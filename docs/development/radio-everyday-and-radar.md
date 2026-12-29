@@ -23,7 +23,7 @@ every row states its cost before it is built; nothing runs every tick for a whol
   leaves once anyone with a hand-held in touch is listening; the only radio pastime (a chat with a radio friend) needs a friendly settlement
   with radio in reach; every other use of a desk is started by an event or by the player; a terminal fills only with a vehicle or turret
   to drive.
-- **Recreation is recorded, not built** [O]: RE1 to RE6 wait for the owner's word.
+- **Recreation is recorded, not built** [O]: RE1 to RE6 wait for the owner's word. RE1 is built since 30 Dec 2026, at a desk only (Radio 0.610.0, [the intercept desk](signals-intelligence-desk.md)).
 - **No new buildings or buttons** [A]: everything here uses the game's and our own desks, scopes, hand-helds and jobs, so nothing waits
   for art. A row that would need a picture says so.
 
@@ -135,7 +135,7 @@ every row states its cost before it is built; nothing runs every tick for a whol
 
 ### Radio Framework 0.131.0: RE9, RE14; RR4 not built
 
-- **RE9** (`RadioRegion`): help heard by radio is the runner's request (`ChoiceLetter_PhobosRunner.SetOverheard`), answered the same way;
+- **RE9** (`RadioRegion`; **since Radio 0.610.0 nothing is rolled**: it answers calls really sent and heard, [as built](signals-intelligence-desk.md#heard-not-rolled-si-s35-re9)): help heard by radio is the runner's request (`ChoiceLetter_PhobosRunner.SetOverheard`), answered the same way;
   a diverted trader is the radio's own trader order, with the usual chance a hostile listener waylays it, at no goodwill and no cooldown
   (the caravan was going somewhere anyway [A]). Rides on Neighbours ask for help. Since 0.159.0 the request may be answered by radio too
   ([help by radio](archive/radio-help-and-favours.md)).

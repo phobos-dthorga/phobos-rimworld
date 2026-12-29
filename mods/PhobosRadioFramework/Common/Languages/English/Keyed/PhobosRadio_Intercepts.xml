@@ -12,9 +12,12 @@
   <PhobosRadioNet_Air>air</PhobosRadioNet_Air>
   <PhobosRadioNet_Sea>shipping</PhobosRadioNet_Sea>
   <PhobosRadioNet_Trade>trade</PhobosRadioNet_Trade>
+  <PhobosRadioNet_Distress>distress</PhobosRadioNet_Distress>
+  <PhobosRadioNet_Numbers>numbers</PhobosRadioNet_Numbers>
 
   <PhobosRadioIntercept_File>calls heard from {NET}, {DATE} ({COUNT})</PhobosRadioIntercept_File>
   <PhobosRadioIntercept_ByStation>the station at {HOME}</PhobosRadioIntercept_ByStation>
+  <PhobosRadioIntercept_ByDesk>the intercept desk at {HOME}</PhobosRadioIntercept_ByDesk>
   <PhobosRadioIntercept_NetNamed>{LISTENER} worked out who {STATION} is: {NET}.</PhobosRadioIntercept_NetNamed>
   <PhobosRadioIntercept_Read>{PAWN} read {FILE}. Understood: {COUNT}. {SAID}.</PhobosRadioIntercept_Read>
   <PhobosRadioIntercept_Said>{SENDER} to {RECEIVER}, {KIND}</PhobosRadioIntercept_Said>

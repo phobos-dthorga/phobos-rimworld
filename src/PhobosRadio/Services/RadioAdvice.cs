@@ -946,8 +946,7 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioWeatherNet.Hourly();
             // Radio 0.130.0 (RE11): the bureau posts by drop pod when the logbook is kept and no visitor has come.
             RadioQsl.MailIfKept();
-            // Radio 0.131.0 (RE9, RE14): the region overheard, and old radios found in ruins.
-            RadioRegion.Hourly();
+            // Radio 0.131.0 (RE14): old radios found in ruins. The region is overheard as it calls (RE9, since Radio 0.610.0).
             RadioFoundRadios.Hourly();
             // Radio 0.133.0 (SS5): a radio friend's picture, now and then.
             RadioSstv.Hourly();

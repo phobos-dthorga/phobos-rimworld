@@ -1,6 +1,7 @@
 # Numbers stations (15 Dec 2026)
 
-**Status (15 Dec 2026):** designed, NS1 to NS10, with the owner's three answers by card (N1 to N3, [below](#the-cards)); nothing is built.
+**Status (15 Dec 2026):** designed, NS1 to NS10, with the owner's three answers by card (N1 to N3, [below](#the-cards)); nothing was built then.
+**Since 30 Dec 2026 NS1 to NS4 and NS8 to NS10 are built** in slice `si-s3` (Signals and Society 0.610.0; [the intercept desk](signals-intelligence-desk.md#numbers-stations-si-s33-ns1-to-ns4)). NS5, NS6 and NS7 are not.
 Built after [air defence zones and enemies' bluffs](air-zones-and-identification.md) [A].
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise.

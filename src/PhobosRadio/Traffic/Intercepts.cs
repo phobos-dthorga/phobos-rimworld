@@ -28,20 +28,26 @@ public static class Intercepts
 
     // ---- Names ----
 
-    static HeardNet? Of(TrafficNet net) => Store?.nets.Find(one => one.faction == net.Faction && one.other == net.Other && one.word == net.Word);
+    internal static HeardNet? Of(TrafficNet net) => Store?.nets.Find(one => one.faction == net.Faction && one.other == net.Other && one.word == net.Word);
 
     /// <summary>Whether the colony knows whose net this is: five of its calls heard, or one read (the owner's card si-desk-names).</summary>
     public static bool Named(TrafficNet net) => Of(net) is { } heard && InterceptRule.Named(heard.calls, heard.read, Figures.callsToName);
 
+    /// <summary>What a net's word is called: "supply".</summary>
+    public static string WordFor(string word) => ("PhobosRadioNet_" + word).TryTranslate(out TaggedString own) ? own.Resolve() : word.ToLower();
+
     /// <summary>A net as whoever knows it calls it: "the trade net of X and Y", "X's supply net".</summary>
     public static string NetName(TrafficNet net)
     {
-        string word = ("PhobosRadioNet_" + net.Word).TryTranslate(out TaggedString own) ? own.Resolve() : net.Word.ToLower();
+        string word = WordFor(net.Word);
         string first = TrafficLedger.FactionOf(net.Faction)?.Name ?? "PhobosRadioNet_Nobody".Translate().Resolve();
         return net.Other == net.Faction || TrafficLedger.FactionOf(net.Other) is not { } second
             ? "PhobosRadioNet_One".Translate(first.Named("FACTION"), word.Named("NET")).Resolve()
             : "PhobosRadioNet_Two".Translate(first.Named("FACTION"), second.Name.Named("OTHER"), word.Named("NET")).Resolve();
     }
+
+    /// <summary>What to call a net the colony has heard: its name once it is known, before that the frequency it was last heard on.</summary>
+    public static string NameOf(HeardNet net) => Named(net.Net) ? NetName(net.Net) : Unknown(net.Net, DefDatabase<BandDef>.GetNamedSilentFail(net.bandLast));
 
     /// <summary>What to call a log's net: its name once it is known, before that the frequency it was heard on.</summary>
     public static string NameOf(PhobosIntercept log) => Named(log.Net) ? NetName(log.Net) : Unknown(log.Net, log.calls.Count > 0 ? log.calls[0].Band : null);
@@ -62,6 +68,9 @@ public static class Intercepts
 
     /// <summary>The net a call is taken to be on: by who it seems to be from.</summary>
     static TrafficNet NetOf(HeardCall call) => TrafficRule.NetOf(call.seems, call.receiverFaction, call.Kind?.net ?? "");
+
+    /// <summary>The same for a message still on the air.</summary>
+    internal static TrafficNet NetOf(TrafficMessage message) => TrafficRule.NetOf(message.Seems, message.Receiver.Faction, message.Kind.net);
 
     /// <summary>
     /// Files a call: in the day's log of its net at a home, or in the notes aboard what heard it, which come home with it. Whoever was listening at home understands one in clear at once.
@@ -106,7 +115,12 @@ public static class Intercepts
         bool named = InterceptRule.Named(heard.calls, heard.read, Figures.callsToName);
         heard.calls++;
         heard.last = System.Math.Max(heard.last, call.tick);
-        if (listener != null && InterceptRule.ReadAtOnce(call.listened, call.Protected)) Understood(call, heard, listener);
+        if (listener != null && InterceptRule.ReadAtOnce(call.listened, call.Protected))
+        {
+            Understood(call, heard, listener);
+            // Radio 0.610.0 (RE9): a call for help, or a trader setting out, may be answered while it is news.
+            RadioRegion.Overheard(call, listener, home);
+        }
         if (!named) Learnt(net, heard, listener, listener?.LabelShort ?? home.LabelCap, call.Band);
     }
 

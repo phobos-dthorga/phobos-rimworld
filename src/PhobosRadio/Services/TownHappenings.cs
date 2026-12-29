@@ -83,7 +83,10 @@ public static class TownHappenings
             }
             else if (TownSavings.Next(town, held) is { } next) TownSavings.Put(town, held, next.price * share, ours: false);
         }
-        return TownPast.Add(town, held, what, about?.defName, told: false);
+        TownEvent happened = TownPast.Add(town, held, what, about?.defName, told: false);
+        // Radio 0.610.0 (RE9): a real blow is what a town calls its friends about, on what still works.
+        if (what.breaks != TownBreaks.None || what.savings.max < 0f) Traffic.TrafficLedger.AskedForHelp(town);
+        return happened;
     }
 
     /// <summary>

@@ -554,11 +554,11 @@ public static class RadioDebugActions
         if (why != null) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
     }
 
-    /// <summary>Radio 0.131.0 (RE9): overhear the region now.</summary>
+    /// <summary>Radio 0.131.0 (RE9): overhear the region now, though nobody called.</summary>
     [DebugAction(Category, "Overhear the region now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void OverhearNow()
     {
-        string? why = RadioRegion.TryOverhear(forced: true);
+        string? why = RadioRegion.Pretend();
         if (why != null) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
     }
 

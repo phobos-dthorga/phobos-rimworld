@@ -757,7 +757,7 @@ attacks overnight slices" under the owner's go for the next several slices.
   the stage seen. Three ways, Signals and Society's (`PlanSigns`): **a recon picture** of the town taken while it gathered (what stood then, by
   `AttackPlanRule.StageAt` over the plan's stage history), **the town's net heard busy** (once a day while it gathers, through the one link
   budget, with someone listening; only factions that keep radios), and **a raid's net overheard** on its way in (which names the home). The
-  first two tell who and where; the third adds the target. **The rough size** FA32 names for a gather is not told: a plan holds no means until
+  first two tell who and where (since Radio 0.610.0 the town's net tells only once its calls were counted as unusual, [the intercept desk](signals-intelligence-desk.md)); the third adds the target. **The rough size** FA32 names for a gather is not told: a plan holds no means until
   slice 4's motor pool, so there is nothing honest to say. A gathering seen is a quiet notice (`PhobosOperations_PlanLearned`, a sender on the
   mailbox's Senders page), never a raid letter, and says it may come to nothing (FA33).
 - **FA84** [A]: a plan the colony knew of that stands down is told once (`PhobosOperations_PlanEnded`). The colony is told at once, a

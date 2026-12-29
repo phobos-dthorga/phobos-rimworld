@@ -1380,6 +1380,7 @@
               "PhobosRadio_UpgradeNoiseCanceller",
               "PhobosRadio_UpgradeFerriteChokes",
               "PhobosRadio_UpgradeBeaconMonitor",
+              "PhobosRadio_UpgradeInterceptDesk",
               "PhobosRadio_UpgradeFrequencyHopping",
               "PhobosRadio_UpgradeBatteryLeadAcid",
               "PhobosRadio_UpgradeBatteryLithium",

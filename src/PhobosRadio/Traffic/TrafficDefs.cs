@@ -23,6 +23,8 @@ public class PhobosTrafficKindDef : Def
     public PhobosTrafficProtectionDef? protection;
     /// <summary>It goes on the bands with a guard frequency and on no other: a pilot's.</summary>
     public bool onAirBand;
+    /// <summary>It is said to whoever listens (Radio 0.610.0), so it goes with nobody named to hear it; on the sender's nearby band, or by shortwave with <see cref="farBands"/>.</summary>
+    public bool broadcast, farBands;
     /// <summary>Bands it may use beside the ordinary ones, where both ends have them: a ship's marine channels.</summary>
     public List<BandDef> alsoOn = new();
     /// <summary>What reading it could teach (SI6, SI25): who, where, when, what. Words for the readers to come; nothing uses them yet.</summary>
@@ -117,6 +119,21 @@ public class PhobosTrafficRulesDef : PhobosRulesDef
     public float raidCallsHomeAt = 0.34f;
     public int raidOperatorFrom = 4;
 
+    // ---- What is made of it (Radio 0.610.0; docs/development/signals-intelligence-desk.md) ----
+
+    /// <summary>The net word of a side's orders, which a gathering raises.</summary>
+    public const string Orders = "Command";
+    /// <summary>The nets whose change is told at once, once they have a name.</summary>
+    public List<string> tellAtOnce = new() { Orders, "Numbers" };
+    /// <summary>How rarely luck alone must give a change before it is told (the owner's card si-desk-sure): 1 in 50 for a line of the day's report, 3 in 20 for a net that carries orders.</summary>
+    public float lineBelow = 0.02f, ordersBelow = 0.15f;
+    /// <summary>The fewest days before the same net is told of again.</summary>
+    public float tellAgainDays = 2f;
+    /// <summary>What a tick on the listening watch teaches in Intellectual.</summary>
+    public float listeningXpPerTick = 0.02f;
+    /// <summary>How many more lists a numbers station reads out a day for each war its side fights and each attack it plans, and the most it reads.</summary>
+    public int numbersPerWar = 4, numbersPerPlan = 8, numbersMost = 24;
+
     public static PhobosTrafficRulesDef Current => Current<PhobosTrafficRulesDef>();
 }
 
@@ -135,6 +152,8 @@ public static class TrafficDefOf
     public static PhobosTrafficKindDef PhobosTraffic_CampTalk = null!;
     public static PhobosTrafficKindDef PhobosTraffic_RaidersTalk = null!;
     public static PhobosTrafficKindDef PhobosTraffic_RaidCallsHome = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_CallsForHelp = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_Numbers = null!;
 
     static TrafficDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TrafficDefOf));
 }

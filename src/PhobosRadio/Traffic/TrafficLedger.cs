@@ -120,6 +120,13 @@ public static class TrafficLedger
     internal static void RaidCalled(RelayNode raid, Faction faction, Settlement town) => Safely("a beaten raid's call", () =>
         Write(TrafficDefOf.PhobosTraffic_RaidCallsHome, raid, new TrafficParty(TrafficEnd.Raid, -1, faction.Name, faction.loadID), SettlementRadios.EndOf(town), Party(town), TrafficEvent.None, -1));
 
+    /// <summary>Something bad befell a town, and it asks its friends for help (Radio 0.610.0; RE9): one that nothing it sends on survived says nothing.</summary>
+    internal static void AskedForHelp(Settlement town) => Safely("a call for help", () =>
+    {
+        if (town.Faction is not { IsPlayer: false } || SettlementRadios.EndOf(town) is not { } net) return;
+        Write(TrafficDefOf.PhobosTraffic_CallsForHelp, net, Party(town), null, new TrafficParty(TrafficEnd.None, -1, "", town.Faction.loadID), TrafficEvent.None, -1);
+    });
+
     /// <summary>
     /// Writes one entry: a call, sent when the net next carries it, or a run, open until <see cref="Close"/>. Nothing where the game has no ledger. The one place an entry is made.
     /// </summary>
@@ -207,6 +214,7 @@ public static class TrafficLedger
         TrafficDeals.Between(from, to, found);
         // Radio 0.609.0: and what is on the air because it stands or walks there now.
         TrafficLive.Between(from, to, found);
+        NumbersStations.Between(from, to, found);
         found.Sort(static (a, b) => a.Tick.CompareTo(b.Tick));
         return found;
     }

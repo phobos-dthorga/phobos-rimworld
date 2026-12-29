@@ -1,17 +1,17 @@
 # Signals intelligence: keeping, reading and using what the colony hears (29 Dec 2026)
 
 **Status (30 Dec 2026):** built are `si-nf-s1` (the flood of recon notices: Framework 0.978.0, Signals and Society 0.591.0),
-`si-s1`, [the traffic ledger](signals-intelligence-ledger.md) (Framework 0.1002.0, Signals and Society 0.608.0), and `si-s2`, [intercept files](signals-intelligence-files.md)
-(Framework 0.1004.0, Signals and Society 0.609.0). On 30 Dec 2026 the owner gave a go for `si-s1` to `si-s4`; the rest of
+`si-s1`, [the traffic ledger](signals-intelligence-ledger.md) (Framework 0.1002.0, Signals and Society 0.608.0), `si-s2`, [intercept files](signals-intelligence-files.md)
+(Framework 0.1004.0, Signals and Society 0.609.0), and `si-s3`, [the intercept desk](signals-intelligence-desk.md) (Signals and Society 0.610.0), all but one piece. On 30 Dec 2026 the owner gave a go for `si-s1` to `si-s4`; the rest of
 `config/designs/si.json` are sketches. The owner answered all twelve of its cards the same day ([the answers](#the-cards-and-the-owners-answers)):
-none of those waits. Three more from `si-s2` do ([its cards](signals-intelligence-files.md#the-cards)). **An answer is not a go.**
+none of those waits. Three more from `si-s2` do ([its cards](signals-intelligence-files.md#the-cards)), and three from `si-s3` ([its cards](signals-intelligence-desk.md#the-cards)). **An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
 **[S]** a real-world source, listed under "Real parallels and their sources" · **[unverified]** a source not confirmed well enough.
 
 ## Read this first
 
-- **What is built**: `si-nf-s1` ([as built](#as-built-29-dec-2026)), `si-s1` ([the traffic ledger](signals-intelligence-ledger.md)) and `si-s2` ([intercept files](signals-intelligence-files.md)). Every other slice is a sketch and needs its own plan and its own go.
+- **What is built**: `si-nf-s1` ([as built](#as-built-29-dec-2026)), `si-s1` ([the traffic ledger](signals-intelligence-ledger.md)) `si-s2` ([intercept files](signals-intelligence-files.md)) and most of `si-s3` ([the intercept desk](signals-intelligence-desk.md)). Every other slice is a sketch and needs its own plan and its own go.
 - **Rule 5 binds every later slice**: silence when nothing changed, and what is told is gathered. No ear, desk or computer may tell
   the player one thing at a time. The owner refused the first plan of this record over exactly that.
 - **The other side's listening is designed, and off.** All of it sits behind "Others deal as you do", which starts off.
@@ -497,14 +497,14 @@ An answer says how a slice is built, not that it may be: each still needs its ow
 
 ## Slices
 
-The list is `config/designs/si.json`. `si-nf-s1`, `si-s1` and `si-s2` are built; the rest are sketches.
+The list is `config/designs/si.json`. `si-nf-s1`, `si-s1`, `si-s2` and most of `si-s3` are built; the rest are sketches.
 
 | Slice | Name | Rows of this record |
 | --- | --- | --- |
 | `si-nf-s1` | Recon results told once: changes only, gathered; reports keep 50 of a kind | SI56 to SI63 |
 | `si-s1` | Keep what is heard: the ledger and its kinds, watch only ([built](signals-intelligence-ledger.md), 30 Dec 2026) | SI1, SI2, SI35 |
 | `si-s2` | An intercept is a file, and every ear writes it ([built](signals-intelligence-files.md), 30 Dec 2026) | SI3, SI7, SI8, SI20 |
-| `si-s3` | The intercept desk, and one rule for reading traffic | SI5, SI6, SI18, SI28 |
+| `si-s3` | The intercept desk, and one rule for reading traffic ([built](signals-intelligence-desk.md) but for SI5, 30 Dec 2026) | SI5, SI6, SI18, SI28 |
 | `si-s4` | A satellite hears, bearings close in | SI9, SI10, SI12 |
 | `si-s5` | Sureness and the daily summary | SI31, SI33 |
 | `si-s6` | Levels of protection, and knowing a net | SI21, SI22, SI27 |

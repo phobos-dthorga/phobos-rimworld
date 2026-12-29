@@ -47,6 +47,7 @@ public static class TrafficNets
     {
         if (kind.onAirBand)
             return from.End.Bands.FirstOrDefault(static band => band.guardMHz > 0f) is { } air ? (tick, air) : null;
+        if (kind.broadcast) return ToAll(kind, from, tick);
         if (to == null) return null;
         RadioRulesDef rules = RadioRulesDef.Current;
         PhobosTrafficRulesDef figures = PhobosTrafficRulesDef.Current;
@@ -79,6 +80,19 @@ public static class TrafficNets
             return (at, day >= night ? net.Day! : net.Night!);
         }
         return null;
+    }
+
+    /// <summary>
+    /// What is said to whoever listens (Radio 0.610.0): on the sender's own nearby band, or by shortwave where that is the kind's way or all there is, by day on the side's day band and by
+    /// night on its night band. It goes whether anybody hears it or not. Null for a sender with no band for it.
+    /// </summary>
+    static (int Tick, BandDef Band)? ToAll(PhobosTrafficKindDef kind, RelayNode from, int tick)
+    {
+        if (!kind.farBands && Shared(kind, from.End, from.End).Where(static band => band.path != BandPath.Hf).OrderBy(static band => band.lowMHz).FirstOrDefault() is { } near) return (tick, near);
+        Faction? side = FactionOf(from);
+        Bands net = OfNet(kind, side, side, from, from, tick);
+        float hour = GenDate.HourFloat((long)tick + Find.TickManager.gameStartAbsTick, Find.WorldGrid.LongLatOf(from.Tile).x);
+        return (hour is >= 6f and < 18f ? net.Day ?? net.Night : net.Night ?? net.Day) is { } band ? (tick, band) : null;
     }
 
     static double MarginAt(RelayNode from, RelayNode to, BandDef? band, int tick)
@@ -155,6 +169,56 @@ public static class TrafficNets
         List<RelayNode> others = theirs.Where(town => town.Tile != main.Tile && WorldPlaces.SameLayer(town.Tile, main.Tile)).ToList();
         for (int i = 0; i < Math.Min(most, others.Count); i++) pairs.Add((main, others[i * others.Count / Math.Min(most, others.Count)]));
         return pairs;
+    }
+
+    /// <summary>One hour to come: the band a net would be on, and what it would have to spare here on a usual day, in dB; minus infinity where it would not be heard.</summary>
+    public readonly record struct HourAhead(BandDef? Band, double MarginDb);
+
+    /// <summary>
+    /// When a net can be heard from here over the next hours (Radio 0.610.0; docs/development/signals-intelligence-desk.md, SI18): of the towns it may be, on the band it takes at that hour, by
+    /// the sums that carry every message, so the forecast and what is then heard come from one place. Storms, flares and jammers to come are nobody's to know. Null for a net with no towns: a
+    /// pilot's, or one whose sides are gone.
+    /// <para>Cost: two to six link sums an hour asked for; a window keeps the answer for the hour.</para>
+    /// </summary>
+    internal static List<HourAhead>? Forecast(TrafficNet net, IReadOnlyList<RelayNode> ours, int hours)
+    {
+        PhobosTrafficKindDef? kind = DefDatabase<PhobosTrafficKindDef>.AllDefsListForReading.Find(each => each.net == net.Word && !each.onAirBand);
+        Faction? first = TrafficLedger.FactionOf(net.Faction), second = TrafficLedger.FactionOf(net.Other);
+        if (kind == null || ours.Count == 0 || first == null || first.IsPlayer || second is { IsPlayer: true }) return null;
+        PhobosTrafficRulesDef figures = PhobosTrafficRulesDef.Current;
+        PlanetTile here = ours[0].Tile;
+        double near = double.NegativeInfinity;
+        BandDef? nearOn = null;
+        if (!kind.farBands)
+            foreach (Settlement town in Find.WorldObjects.Settlements.Where(town => !town.Destroyed && (town.Faction == first || town.Faction == second) && WorldPlaces.SameLayer(town.Tile, here))
+                         .OrderBy(town => WorldPlaces.TilesApart(town.Tile, here)).Take(figures.samplePairs))
+                if (SettlementRadios.EndOf(town) is { } end)
+                    foreach (BandDef band in Shared(kind, end.End, end.End))
+                        if (band.path != BandPath.Hf)
+                            foreach (RelayNode one in ours)
+                                if (one.End.Bands.Contains(band) && LinkBudgetService.UsualMarginDb(end, one, band, RadioRulesDef.Current, figures.leastMetres) is var margin && margin > near)
+                                    (near, nearOn) = (margin, band);
+        List<(RelayNode From, RelayNode To)> pairs = PairsOf(first, second, figures.samplePairs);
+        if (pairs.Count == 0 && WithHf(first) is { Count: > 0 } alone) pairs.Add((alone[0], alone[0]));
+        if (nearOn == null && pairs.Count == 0) return null;
+        var ahead = new List<HourAhead>(hours);
+        int now = Find.TickManager.TicksGame;
+        for (int hour = 0; hour < hours; hour++)
+        {
+            int at = now + hour * GenDate.TicksPerHour;
+            BandDef? on = near >= 0.0 ? nearOn : null;
+            double best = near >= 0.0 ? near : double.NegativeInfinity;
+            foreach ((RelayNode a, RelayNode b) in pairs)
+            {
+                Bands bands = OfNet(kind, first, second, a, b, at);
+                BandDef? band = kind.broadcast ? ToAll(kind, a, at)?.Band : MarginAt(a, b, bands.Day, at) >= MarginAt(a, b, bands.Night, at) ? bands.Day : bands.Night;
+                if (band == null) continue;
+                foreach (RelayNode one in ours)
+                    if (one.End.Bands.Contains(band) && WorldPlaces.SameLayer(a.Tile, one.Tile) && MarginAt(a, one, band, at) is var margin && margin > best) (on, best) = (band, margin);
+            }
+            ahead.Add(new HourAhead(best >= 0.0 ? on : null, best >= 0.0 ? best : double.NegativeInfinity));
+        }
+        return ahead;
     }
 
     static List<RelayNode> WithHf(Faction faction)

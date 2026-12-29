@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using LudeonTK;
+using Phobos.Radio.Physics;
 using Phobos.Radio.Traffic;
 using RimWorld;
 using RimWorld.Planet;
@@ -36,5 +37,38 @@ public static class InterceptDebugActions
             .Select(message => Intercepts.Take(message, 10.0, "dev", map.Tile, listened: false)).ToList();
         Intercepts.Unload(calls, home);
         Messages.Message($"{calls.Count} calls filed, {GameComponent_PhobosIntercepts.Current?.Logs.Count ?? 0} logs kept.", MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    /// <summary>Every net heard, with what was counted and what it says, to the log. Changes nothing.</summary>
+    [DebugAction("Phobos Radio", "Listening: how each net reads (to the log)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void HowEachNetReads()
+    {
+        if (GameComponent_PhobosIntercepts.Current is not { } store) return;
+        var text = new System.Text.StringBuilder("[D'thorga Radio] ").Append(store.Nets.Count).AppendLine(" nets heard.");
+        foreach (HeardNet net in store.Nets)
+        {
+            NetCounts seen = NetReadings.CountsOf(net);
+            NetRead read = NetReadings.Of(net);
+            text.AppendLine($"  {Intercepts.NetName(net.Net)} ({(Intercepts.Named(net.Net) ? "named" : "no name yet")}): {read.What}; {seen.Recent} calls in {seen.RecentHours:0.0} h lately, {seen.Earlier} in {seen.EarlierHours:0.0} h before; {read.Due:0.0} due, luck {read.Chance:0.0000}; told last {net.told}.");
+        }
+        foreach (Faction side in Find.FactionManager.AllFactionsListForReading)
+            if (NumbersStations.ListsADay(side) is > 0 and var lists) text.AppendLine($"  {side.Name} reads out {lists} lists of numbers a day.");
+        Log.Message(text.ToString());
+        Messages.Message("Written to the log.", MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    /// <summary>Counts the last ten days' real talk of the eighty nearest senders as if this home had listened to every band all the while: what is usual is known at once, and what is not is told.</summary>
+    [DebugAction("Phobos Radio", "Listening: this home listened for the last ten days", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void ListenedTenDays()
+    {
+        if (Find.CurrentMap is not { IsPlayerHome: true, Parent: { } home } map || GameComponent_PhobosIntercepts.Current is not { } store) return;
+        const int days = 10;
+        int now = Find.TickManager.TicksGame;
+        List<TrafficMessage> sent = TrafficLedger.Between(System.Math.Max(1, now - days * GenDate.TicksPerDay), now).Where(static message => message.Sender.Faction != Faction.OfPlayer.loadID).ToList();
+        var near = new HashSet<PlanetTile>(sent.Select(static message => message.From.Tile).Distinct().OrderBy(tile => Phobos.Framework.WorldMap.WorldPlaces.TilesApart(map.Tile, tile)).Take(80));
+        sent.RemoveAll(message => !near.Contains(message.From.Tile));
+        Intercepts.Unload(sent.Select(message => Intercepts.Take(message, 10.0, "dev", map.Tile, listened: true)).ToList(), home);
+        NetReadings.Pretend(store, sent, NetReadings.WaysOf(DefDatabase<BandDef>.AllDefsListForReading), days * 4);
+        Messages.Message($"{sent.Count} calls counted on {store.Nets.Count} nets.", MessageTypeDefOf.NeutralEvent, historical: false);
     }
 }

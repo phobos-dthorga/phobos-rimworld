@@ -15,8 +15,9 @@ namespace Phobos.Radio.Services;
 /// <list type="bullet">
 /// <item>A recon picture of the sending town taken while it gathered: who gathers, and where (<see cref="Pictured"/>). What stood then (FA23): a plan
 /// that began gathering after the picture is not in it.</item>
-/// <item>The town's net made out from home while it gathers, its traffic up (<see cref="Listen"/>): who, and where; a faint one tells nothing. Once a day for each plan gathering,
-/// through the one link budget, with someone on watch, as overheard raiders are heard.</item>
+/// <item>The town's net made out from home while it gathers, its traffic up (<see cref="Listen"/>): who, and where; a faint one tells nothing. Since Radio 0.610.0
+/// (docs/development/signals-intelligence-desk.md, SI28) "up" is what the colony counted: only once the side's orders were heard far busier than usual, or for the first time
+/// (<see cref="Traffic.NetReadings"/>), whose own letter is then the only one.</item>
 /// <item>The same net made out by a listening post at a repeater mast (Radio 0.545.0; docs/development/rtg-carried.md, RC17 to RC24): the gathering, and then
 /// the lull once they are ready, which may as well mean they gave up.</item>
 /// <item>A raid's net overheard on its way in (<see cref="Overheard"/>): who, and which home it goes for.</item>
@@ -43,6 +44,14 @@ public static class PlanSigns
         return "PhobosRadioPlan_PicturedLine".Translate().Resolve();
     }
 
+    /// <summary>The orders of these sides were just told of as busier than usual, or as new (Radio 0.610.0): the plans that gather now are known by it, without waiting for the day's look.</summary>
+    internal static void OrdersTold(TrafficNet net)
+    {
+        if (GameComponent_PhobosOperations.Current is not { } operations) return;
+        foreach (PhobosAttackPlan plan in operations.Plans)
+            if (plan.stage == PlanStage.Gather && plan.faction is { } side && (side.loadID == net.Faction || side.loadID == net.Other)) Listen(plan);
+    }
+
     /// <summary>
     /// The day's look at a plan (Radio 0.492.0): while it gathers, its town's net is busy, and a home of the colony's that can hear it does. Since Radio
     /// 0.545.0 (docs/development/rtg-carried.md, RC21) a listening post at a mast hears it too, and then the lull once they are ready.
@@ -51,6 +60,8 @@ public static class PlanSigns
     {
         if (plan.stage is not (PlanStage.Gather or PlanStage.Ripe) || plan.faction is not { } faction || !SettlementRadios.KeepsRadio(faction)) return;
         bool gathering = plan.stage == PlanStage.Gather;
+        // Busy is what somebody counted, never what the plan says (Radio 0.610.0).
+        if (gathering && !Traffic.NetReadings.OrdersUnusual(faction)) return;
         NetBusyness? toTell = ListeningPostRule.News(gathering, plan.stage == PlanStage.Ripe, ToldByPost(plan));
         if (!gathering && toTell == null) return;
         Settlement? town = null;
@@ -64,9 +75,8 @@ public static class PlanSigns
         if (gathering && TownEars.AtHome(net, NetworkRule.MadeOut) is { } home)
         {
             atHome = true;
-            string line = "PhobosRadioPlan_HeardNotice".Translate(home.Listener.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN")).Resolve();
-            if (PlanKnowledge.Learn(plan, RadioKnowledgeDefOf.PhobosRadio_WayTownNetHeard, PlanTold.Sender, PlanStage.Gather, now, line, town))
-                RadioLog.Add(RadioLogKind.World, line);
+            // The letter about their orders said it already.
+            PlanKnowledge.Learn(plan, RadioKnowledgeDefOf.PhobosRadio_WayTownNetHeard, PlanTold.Sender, PlanStage.Gather, now, place: town);
             if (Seen.Wants("radio.plan-net-heard", home.Listener)) Seen.Note("radio.plan-net-heard", home.Listener, faction.Name + " at " + town.LabelCap + ", " + home.How);
         }
         if (toTell is { } news && TownEars.AtPost(net, wholeDay: true) is { } post) HeardByPost(plan, faction, town, post, news, log: !atHome, now);
@@ -81,17 +91,16 @@ public static class PlanSigns
     }
 
     /// <summary>
-    /// A listening post made the net out, and its word came home (RC21, RC22): the first word of a plan is the quiet notice there is for any other; the lull
-    /// only goes in the log and the threats list. <paramref name="log"/>: false where a home heard the same today and the log has it already.
+    /// A listening post made the net out, and its word came home (RC21, RC22): that their orders are busy was told as they were counted (Radio 0.610.0), so it only goes in the threats list;
+    /// the lull goes in the log too. <paramref name="log"/>: false where a home heard the same today and the log has it already.
     /// </summary>
     static void HeardByPost(PhobosAttackPlan plan, Faction faction, Settlement town, PostHeard post, NetBusyness news, bool log, int now)
     {
         bool busy = news == NetBusyness.Busy;
-        string line = (busy
-            ? "PhobosRadioPlan_PostBusy".Translate(post.Listener.LabelShort.Named("LISTENER"), post.Mast.Label.Named("MAST"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN"))
-            : "PhobosRadioPlan_PostLull".Translate(post.Listener.LabelShort.Named("LISTENER"), post.Mast.Label.Named("MAST"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN"))).Resolve();
+        string? line = busy ? null : "PhobosRadioPlan_PostLull".Translate(post.Listener.LabelShort.Named("LISTENER"), post.Mast.Label.Named("MAST"), faction.Name.Named("FACTION"),
+            town.LabelCap.Named("TOWN")).Resolve();
         PlanKnowledge.Learn(plan, RadioKnowledgeDefOf.PhobosRadio_WayPostHeard, PlanTold.Sender, busy ? PlanStage.Gather : PlanStage.Ripe, now, line, town);
-        if (log) RadioLog.Add(RadioLogKind.World, line);
+        if (log && line != null) RadioLog.Add(RadioLogKind.World, line);
         string kind = (busy ? "busy by " : "lull by ") + (post.By == ListeningAerial.Tall ? "tall" : "wire");
         if (Seen.Wants("radio.mast-listening", null, kind))
             Seen.Note("radio.mast-listening", null, faction.Name + " at " + town.LabelCap + " by " + post.Mast.LabelCap, kind, new[] { new KeyValuePair<string, double>("marginDb", post.MarginDb) });

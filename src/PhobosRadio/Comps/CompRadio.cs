@@ -142,6 +142,12 @@ public class CompRadio : ThingComp
     public bool orderSendHelp = true;
     public bool orderPassSightings = true;
 
+    // Radio 0.610.0 (SI6): what its intercept desk is set to listen for, changed only through ListeningDesks.
+    private readonly Traffic.ListeningPlan listening = new();
+
+    /// <summary>What its intercept desk is set to listen for (<see cref="Traffic.ListeningDesks"/>).</summary>
+    internal Traffic.ListeningPlan Listening => listening;
+
     // Radio 0.334.0 (RD17): what other factions' direction finders have on a station of ours.
     private readonly EmitterHunt hunt = new();
 
@@ -153,6 +159,7 @@ public class CompRadio : ThingComp
         base.PostExposeData();
         if (!Props.isStation) return;
         hunt.Expose("PhobosRadioHuntTrail", "PhobosRadioHunter", "PhobosRadioHuntTold", "PhobosRadioHuntFixedUntil");
+        listening.Expose();
         Scribe_Values.Look(ref orderAnswerNeighbours, "PhobosRadio_OrderAnswerNeighbours", true);
         Scribe_Values.Look(ref orderAskTrader, "PhobosRadio_OrderAskTrader");
         Scribe_Values.Look(ref orderTraderSilver, "PhobosRadio_OrderTraderSilver", RadioStandingOrders.DefaultTraderSilver);
@@ -402,6 +409,8 @@ public class CompRadio : ThingComp
             yield return Phobos.Radio.UI.Window_PhobosAirZone.Button(this);
             // Radio 0.192.0 (RU23): a passive radar's scope.
             if (PassiveRadar.ScopeButton(this) is { } scope) yield return scope;
+            // Radio 0.610.0 (SI6): what others are heard to say, and what the intercept desk listens for; greyed with the way to have one until it is fitted.
+            yield return Phobos.Radio.UI.Window_PhobosInterceptDesk.Button(this);
             // Radio 0.73.0 (RN5): what the colonist listening may do unasked. Its own icon since the owner's pick of 30 Nov 2026.
             yield return new Command_Action
             {

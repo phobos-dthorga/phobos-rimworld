@@ -11,51 +11,88 @@ using Phobos.Framework.Trade;
 namespace Phobos.Radio.Services;
 
 /// <summary>
-/// Listening to the region (Radio 0.131.0; docs/development/radio-everyday-and-radar.md, RE9): now and then, whoever is listening overhears
-/// other people's business on the air. A friendly settlement in reach calling its friends for help becomes a request to send someone in person
-/// (the runner's request, heard by radio instead); a trader caravan setting out from a settlement in reach can be asked to call here instead,
-/// for nothing. Rides on the setting for neighbours' calls.
-/// <para>Cost (the record's, stated before building): one chance roll a game hour; on a hit, the listening look (kept 250 ticks) and the reach
-/// list (kept an hour) for one home map.</para>
+/// Listening to the region (Radio 0.131.0; docs/development/radio-everyday-and-radar.md, RE9): whoever is listening overhears other people's business on the air. A friendly town calling its
+/// friends for help becomes a request to send someone in person (the runner's request, heard by radio instead); a trader caravan setting out can be asked to call here instead, for nothing.
+/// Rides on the setting for neighbours' calls.
+/// <para>Since Radio 0.610.0 (docs/development/signals-intelligence-desk.md) nothing is rolled: it answers calls that were really sent and really made out, by a town something bad befell
+/// (<see cref="Traffic.TrafficLedger.AskedForHelp"/>) or a party that has just left. The rules only say how many days lie between two such letters at the least.</para>
+/// <para>Cost: a few comparisons for a call heard as it was sent.</para>
 /// </summary>
 public static class RadioRegion
 {
-    public static void Hourly()
+    /// <summary>A party still counts as setting out for this long after it left.</summary>
+    const int SetOutTicks = 6 * GenDate.TicksPerHour;
+
+    /// <summary>A call in clear was understood as it came in: if it is one that can be answered, a letter asks.</summary>
+    internal static void Overheard(Traffic.HeardCall call, Pawn listener, MapParent home)
     {
-        var rules = RadioRulesDef.Current;
-        if (!RadioNeighbours.On || rules.regionListenMtbDays <= 0f || !Rand.MTBEventOccurs(rules.regionListenMtbDays, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
-        TryOverhear(forced: false);
+        bool help = call.Kind == Traffic.TrafficDefOf.PhobosTraffic_CallsForHelp, leaves = call.Kind == Traffic.TrafficDefOf.PhobosTraffic_PartyOnTheRoad;
+        if (!help && !leaves || !RadioNeighbours.On || home.Map is not { } map || Traffic.GameComponent_PhobosIntercepts.Current is not { } store) return;
+        int now = Find.TickManager.TicksGame;
+        if (store.regionTick > 0 && now - store.regionTick < RadioRulesDef.Current.regionListenLeastDays * GenDate.TicksPerDay) return;
+        bool told = help ? Help(Traffic.TrafficLedger.TownOf(call.sender), map, listener) : Leaves(Traffic.TrafficLedger.TripOf(call.sender), map, listener);
+        if (!told) return;
+        store.regionTick = now;
+        if (Seen.Wants("radio.region-really-heard", listener, help ? "help" : "trader"))
+            Seen.Note("radio.region-really-heard", listener, call.senderName, help ? "help" : "trader", new[] { new KeyValuePair<string, double>("hoursOld", (now - call.tick) / (double)GenDate.TicksPerHour) });
     }
 
-    /// <summary>Overhears something now on a home map where someone listens: why not, or null when something was heard.</summary>
-    public static string? TryOverhear(bool forced)
+    static bool Help(Settlement? town, Map map, Pawn listener)
     {
-        var rules = RadioRulesDef.Current;
+        if (town?.Faction is not { } faction || !WordOfMouth.Friendly(faction) || RadioRunners.WaitingFor(faction)) return false;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        if (RadioRunners.BestSkill(map, rules.neighbourMinSkill) is not { } skill) return false;
+        // What befell it, in the words its past keeps it by.
+        string? what = TownRadios.HeldOf(town)?.past?.FindLast(static each => each.def.time == TownEventTime.InPlay)?.def.label;
+        AskHelp(faction, town, skill, listener, what);
+        return true;
+    }
+
+    static void AskHelp(Faction faction, Settlement town, SkillDef skill, Pawn listener, string? what)
+    {
+        RadioRulesDef rules = RadioRulesDef.Current;
+        var letter = (ChoiceLetter_PhobosRunner)LetterMaker.MakeLetter(WordOfMouthDefOf.PhobosRadio_RunnerRequest);
+        letter.SetOverheard(faction, town, skill, rules.neighbourMinSkill, Find.TickManager.TicksGame + rules.neighbourExpiryTicks, listener, what);
+        Find.LetterStack.ReceiveLetter(letter);
+        Note(listener, faction, "help");
+    }
+
+    static bool Leaves(WorldObject_PhobosRoadTraveller? party, Map map, Pawn listener)
+    {
+        if (party is not { from: { Destroyed: false } town, Faction: { } faction } || Find.TickManager.TicksGame - party.creationGameTicks > SetOutTicks || !WordOfMouth.Friendly(faction)) return false;
+        if (CaravanKinds.Pick(faction, static k => k.requestable) is not { } kind) return false;
+        AskToCall(faction, town, kind, map, listener);
+        return true;
+    }
+
+    static void AskToCall(Faction faction, Settlement town, TraderKindDef kind, Map map, Pawn listener)
+    {
+        var divert = (ChoiceLetter_PhobosDivertTrader)LetterMaker.MakeLetter(RadioRegionDefOf.PhobosRadio_DivertTrader);
+        divert.Set(faction, town, kind, map, listener, Find.TickManager.TicksGame + RadioRulesDef.Current.neighbourExpiryTicks);
+        Find.LetterStack.ReceiveLetter(divert);
+        Note(listener, faction, "trader");
+    }
+
+    /// <summary>For the dev action alone: overhears something now that nobody sent, on a home map where someone listens. Why not, or null when something was heard.</summary>
+    public static string? Pretend()
+    {
         foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
         {
             if (RadioWatch.Reaches(map) is not { } listener) continue;
             IReadOnlyList<FactionDoctorLink> reach = RadioDiplomacy.InReach(map);
             var helps = reach.Where(link => WordOfMouth.Friendly(link.Faction) && !RadioRunners.WaitingFor(link.Faction)).ToList();
             var traders = reach.Where(link => !link.Faction.HostileTo(Faction.OfPlayer) && link.Faction.def.caravanTraderKinds.Any(kind => kind.requestable)).ToList();
-            SkillDef? skill = RadioRunners.BestSkill(map, rules.neighbourMinSkill);
+            SkillDef? skill = RadioRunners.BestSkill(map, RadioRulesDef.Current.neighbourMinSkill);
             bool help = helps.Count > 0 && skill != null;
             if (!help && traders.Count == 0) continue;
             if (help && (traders.Count == 0 || Rand.Bool))
             {
                 FactionDoctorLink link = helps.RandomElement();
-                var letter = (ChoiceLetter_PhobosRunner)LetterMaker.MakeLetter(WordOfMouthDefOf.PhobosRadio_RunnerRequest);
-                letter.SetOverheard(link.Faction, link.Settlement, skill!, rules.neighbourMinSkill, Find.TickManager.TicksGame + rules.neighbourExpiryTicks,
-                    listener);
-                Find.LetterStack.ReceiveLetter(letter);
-                Note(listener, link.Faction, "help");
+                AskHelp(link.Faction, link.Settlement, skill!, listener, null);
                 return null;
             }
             FactionDoctorLink trader = traders.RandomElement();
-            TraderKindDef kind = CaravanKinds.Pick(trader.Faction, static k => k.requestable)!; // the list above keeps only factions with one
-            var divert = (ChoiceLetter_PhobosDivertTrader)LetterMaker.MakeLetter(RadioRegionDefOf.PhobosRadio_DivertTrader);
-            divert.Set(trader.Faction, trader.Settlement, kind, map, listener, Find.TickManager.TicksGame + rules.neighbourExpiryTicks);
-            Find.LetterStack.ReceiveLetter(divert);
-            Note(listener, trader.Faction, "trader");
+            AskToCall(trader.Faction, trader.Settlement, CaravanKinds.Pick(trader.Faction, static k => k.requestable)!, map, listener); // the list above keeps only factions with one
             return null;
         }
         return "nobody listening on a home map, or nobody in reach to overhear";

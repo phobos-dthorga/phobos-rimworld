@@ -54,6 +54,8 @@ public static class RadioUpgrades
     public const string NoiseFigureReductionDb = "noiseFigureReductionDb";
     /// <summary>Whether a station passes calls on between world tiles, 1 for yes (Radio 0.24.0): the repeater.</summary>
     public const string Repeater = "repeater";
+    /// <summary>1 on a desk with the intercept desk (Radio 0.610.0; <see cref="Traffic.ListeningDesks"/>), where a listening watch can be kept on shortwave.</summary>
+    public const string InterceptDesk = "interceptDesk";
     /// <summary>The cross-band link (Radio 0.141.0): 1 when the station passes the calls of the hand-helds it serves to every other station on its
     /// map, not only to those in its room (<see cref="RadioRoutes.Carriers"/>).</summary>
     public const string CrossBandLink = "crossBandLink";

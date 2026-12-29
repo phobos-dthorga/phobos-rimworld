@@ -27,6 +27,7 @@ These fit the radio base station, the radio terminal and the HF station.
 | | **Noise canceller** | It silences the one machine loudest at the station's antenna, with any of its kind right beside it, whatever kind of noise it makes |
 | | **Ferrite chokes** | Ferrite rings clipped on the coax and power leads, so the antenna's RF stays outside instead of coming back down the cables into the radio room |
 | | **Beacon monitor** | On the HF station's bands tab it shows which far towns each band is really open to now, not just how often it usually is |
+| | **Intercept desk** | Whoever is on radio watch can go through the shortwave bands, keep to one, or follow one net from band to band; a subpersona at the station does it alone |
 | | **Frequency hopping** | Enemies who cannot hop themselves can no longer overhear its calls |
 | | **Lead-acid station battery** | When the power fails the station runs on it, for about seven and a half hours on HF, until it cuts out at half its charge to spare itself |
 | | **Lithium station battery** | When the power fails the station runs on it nearly to empty, for about thirteen and a half hours on HF |

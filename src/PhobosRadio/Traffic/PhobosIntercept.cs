@@ -149,14 +149,48 @@ public sealed class PhobosIntercept : IExposable, IDataFile
     }
 }
 
-/// <summary>What the colony knows of a net it has heard: how many of its calls, and how many it read. Its name is known after enough of either.</summary>
+/// <summary>
+/// What the colony knows of a net it has heard: how many of its calls, and how many it read. Its name is known after enough of either. Since Radio 0.610.0 also when in the last quadrum they
+/// were heard and on what (<see cref="NetReadings"/>), and what was told of it last.
+/// </summary>
 public sealed class HeardNet : IExposable
 {
     public int faction = -1, other = -1;
     public string word = "";
     public int calls, read, first, last;
+    /// <summary>The parts of days it was heard in by the homes' own ears, and how many calls in each; the bands, in the words of the record of hours; and the band it was last heard on.</summary>
+    public List<int> slots = new(), counts = new();
+    public List<string> bands = new();
+    public string bandLast = "";
+    /// <summary>What was told of it last, usual for nothing, and when.</summary>
+    public NetReading told = NetReading.Usual;
+    public int toldTick;
 
     public TrafficNet Net => new(faction, other, word);
+
+    internal void Count(int slot, string band)
+    {
+        if (!bands.Contains(band)) bands.Add(band);
+        int at = slots.LastIndexOf(slot);
+        if (at >= 0)
+        {
+            counts[at]++;
+            return;
+        }
+        slots.Add(slot);
+        counts.Add(1);
+    }
+
+    /// <summary>Forgets the parts of days before this one.</summary>
+    internal void Trim(int from)
+    {
+        for (int i = slots.Count - 1; i >= 0; i--)
+        {
+            if (slots[i] >= from) continue;
+            slots.RemoveAt(i);
+            counts.RemoveAt(i);
+        }
+    }
 
     public void ExposeData()
     {
@@ -167,7 +201,21 @@ public sealed class HeardNet : IExposable
         Scribe_Values.Look(ref read, "PhobosHeardNet_Read");
         Scribe_Values.Look(ref first, "PhobosHeardNet_First");
         Scribe_Values.Look(ref last, "PhobosHeardNet_Last");
+        Scribe_Collections.Look(ref slots, "PhobosHeardNet_Parts", LookMode.Value);
+        Scribe_Collections.Look(ref counts, "PhobosHeardNet_Counts", LookMode.Value);
+        Scribe_Collections.Look(ref bands, "PhobosHeardNet_Bands", LookMode.Value);
+        Scribe_Values.Look(ref bandLast, "PhobosHeardNet_BandLast", "");
+        Scribe_Values.Look(ref told, "PhobosHeardNet_Told", NetReading.Usual);
+        Scribe_Values.Look(ref toldTick, "PhobosHeardNet_ToldTick");
         word ??= "";
+        bandLast ??= "";
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        slots ??= new List<int>();
+        counts ??= new List<int>();
+        bands ??= new List<string>();
+        // The two go together, whatever a save was made to hold.
+        while (counts.Count < slots.Count) slots.RemoveAt(slots.Count - 1);
+        while (slots.Count < counts.Count) counts.RemoveAt(counts.Count - 1);
     }
 }
 
@@ -182,6 +230,11 @@ public sealed class GameComponent_PhobosIntercepts : GameComponent
     internal List<PhobosIntercept> logs = new();
     internal List<HeardNet> nets = new();
     internal int nextId = 1;
+    /// <summary>How long the homes' own ears listened, by the part of the day (<see cref="NetReadings"/>); the part last judged; what waits for the day's report; and when somebody was last heard
+    /// asking for help or setting out (<see cref="RadioRegion"/>). All since Radio 0.610.0.</summary>
+    internal List<ListenedPart> listened = new();
+    internal int judged = int.MinValue, regionTick;
+    internal List<string> lines = new();
 
     public GameComponent_PhobosIntercepts(Game game) => Ears.Clear();
 
@@ -193,8 +246,7 @@ public sealed class GameComponent_PhobosIntercepts : GameComponent
 
     public override void GameComponentTick()
     {
-        // Beside the satellites' look (131) and direction finding's (125), never on the same tick.
-        if (Find.TickManager.TicksGame % Ears.LookTicks == 53) Ears.Look(this);
+        if (Find.TickManager.TicksGame % Ears.LookTicks == Ears.LookAt) Ears.Look(this);
     }
 
     public override void ExposeData()
@@ -202,7 +254,14 @@ public sealed class GameComponent_PhobosIntercepts : GameComponent
         Scribe_Collections.Look(ref logs, "PhobosIntercept_Logs", LookMode.Deep);
         Scribe_Collections.Look(ref nets, "PhobosIntercept_Nets", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosIntercept_NextId", 1);
+        Scribe_Collections.Look(ref listened, "PhobosIntercept_Listened", LookMode.Deep);
+        Scribe_Values.Look(ref judged, "PhobosIntercept_Judged", int.MinValue);
+        Scribe_Collections.Look(ref lines, "PhobosIntercept_Lines", LookMode.Value);
+        Scribe_Values.Look(ref regionTick, "PhobosIntercept_RegionTick");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        listened ??= new List<ListenedPart>();
+        listened.RemoveAll(static part => part == null);
+        lines ??= new List<string>();
         logs ??= new List<PhobosIntercept>();
         nets ??= new List<HeardNet>();
         logs.RemoveAll(static log => log == null);

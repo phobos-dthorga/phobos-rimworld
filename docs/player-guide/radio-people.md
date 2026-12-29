@@ -65,7 +65,7 @@ where they stand.
 | **08:00 and 20:00** | **The roll call.** Your caravans give their place, and their people are glad of it. One with a radio that does not answer raises the alert **Not heard from**, with its last report. Allies check in too, and **with nobody on watch an ally due a check-in loses 1 goodwill** |
 | **18:00** | The trade net: what each town in reach has plenty of, and what it is short of. Plan a caravan by it |
 | **19:00** | A guest from a faction in reach calls home, if a desk is free: 1 goodwill |
-| **About every 6 days** | **Other people's business.** A town calling for help becomes a [request you may answer](radio-towns.md#when-a-town-asks-for-help); a trader caravan setting out can be asked to come to you instead, for nothing |
+| **When it happens**, four days apart at least | **Other people's business.** A town calling for help becomes a [request you may answer](radio-towns.md#when-a-town-asks-for-help); a trader caravan setting out can be asked to come to you instead, for nothing |
 | **Any time** | **Weather two hours ahead** from a neighbour, up to 6 with more of them; solar flares; strangers on their way to you. And **raiders overheard**: you are told up to 6 hours ahead on a good line, about 2 on a poor one ([who warns you first](help-from-other-factions.md#who-warns-you-of-a-raid-on-foot)); if it walks in from a town, [a caravan can meet it on the road](help-from-other-factions.md#meeting-a-raid-on-the-road). Your own jammer deafens you to them |
 
 ### What your radios overhear
@@ -78,6 +78,20 @@ where they stand.
 - **Most orders and trade talk are kept secret.** You have them on file, and cannot read them yet.
 - **More ears hear more**: a [listening post](supply-network.md) runs by itself, a vehicle or an aircraft with a direction-finding set brings its notes home, and a satellite with a signals receiver catches a call now and then.
 - **A home keeps 100 logs, for 60 days.** They never push anything else off your data store.
+
+### The intercept desk
+
+**A station with a shortwave antenna can be fitted with an intercept desk, to listen to the world on purpose.** Its window opens from any station's **intercept desk** button.
+
+1. **Fit the upgrade** at a base station, a radio terminal or an HF station.
+2. **Start the watch.** Choose a band or all in turn, a sort of net, and the hours. A colonist with **Radio watch** work sits down to it, and still hears calls to you. A subpersona keeps it alone.
+3. **Give it two days** to learn what is usual. Then each net you hear is marked as usual, busier, quieter, silent or new.
+
+- **You are told only of changes**: one report a day at most. **A net that carries orders is told of at once**, as a faction calling its people together talks far more. It may still come to nothing.
+- **The bars show when a net can be heard** over the next day. Shortwave comes and goes with the hour, so try another band or the night watch.
+- **Follow** keeps the watch on one net from band to band, and off all others.
+- **Numbers stations** are voices that read out figures to spies. Nobody can break them, but one that reads more than usual means trouble.
+- **A colonist may turn the dial for fun** at any shortwave desk, and writes down what goes by.
 
 ### Standing orders
 

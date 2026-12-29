@@ -452,14 +452,16 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter_PhobosOffer
     /// A settlement in reach overheard calling its friends for help (Radio 0.131.0, RE9): the same request as a runner's, in other words, the
     /// listener named.
     /// </summary>
-    public void SetOverheard(Faction asking, Settlement from, SkillDef forSkill, int level, int expires, Pawn listener)
+    public void SetOverheard(Faction asking, Settlement from, SkillDef forSkill, int level, int expires, Pawn listener, string? what = null)
     {
         Set(asking, from, forSkill, level, expires);
         overheard = true;
         string role = (forSkill == SkillDefOf.Medicine ? "PhobosRadioWoM_RunnerHealer" : "PhobosRadioWoM_RunnerBuilder").Translate().Resolve();
         Label = "PhobosRadioRegion_HelpLabel".Translate(asking.Name.Named("FACTION"));
+        // Radio 0.610.0: what befell them, where that is why they call.
+        string said = what == null ? "PhobosRadioRegion_HelpGone".Translate(role.Named("ROLE")).Resolve() : "PhobosRadioRegion_HelpWhat".Translate(what.Named("WHAT")).Resolve();
         Text = "PhobosRadioRegion_HelpText".Translate(listener.LabelShort.Named("LISTENER"), asking.Name.Named("FACTION"), from.LabelCap.Named("SETTLEMENT"),
-            role.Named("ROLE"), forSkill.label.Named("SKILL"), level.Named("LEVEL"), (WorldRule.RunnerTicks / GenDate.TicksPerDay).Named("DAYS"),
+            said.Named("SAID"), forSkill.label.Named("SKILL"), level.Named("LEVEL"), (WorldRule.RunnerTicks / GenDate.TicksPerDay).Named("DAYS"),
             WorldRule.RunnerGoodwill.Named("GOODWILL"), RadioRulesDef.Current.neighbourGoodwill.Named("RADIOGOODWILL")).Resolve()
             + RadioFavours.LetterNote(asking, WorldRule.RunnerGoodwill);
     }

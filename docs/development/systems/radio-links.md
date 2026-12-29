@@ -146,10 +146,14 @@ and protection; an ear then weighs it by `LinkBudgetService` like any other link
 
 ### What the colony hears of it: intercept files
 
-Built (Radio 0.609.0, [its record](../signals-intelligence-files.md)). Every 250 ticks (offset 53) `Ears.Look` weighs each call against every ear: a home's station while somebody listens, near bands only; a
-listening post; a vehicle with a direction-finding set or listening gear (`VehicleEars`). A satellite files its own as its log comes down. The sum is
+Built (Radio 0.609.0, [its record](../signals-intelligence-files.md)). Every 250 ticks (offset 53) `Ears.Look` weighs each call against every ear: a home's station while somebody listens, near bands only; an
+intercept desk while somebody sits at it, shortwave only; a listening post; a vehicle with a direction-finding set or listening gear (`VehicleEars`). A satellite files its own as its log comes down. The sum is
 `LinkBudgetService.EvaluateOnBand`, the one-way link on the very band the call went on. `Intercepts` keeps one log a net, day and home: 40 calls, 100 logs, 60 days. A net has a name after five calls or one
 read. Camps and raiders on the road talk too (`TrafficLive`), worked out and never saved.
+
+**What is made of it** (Radio 0.610.0, [its record](../signals-intelligence-desk.md)). `NetReadings` counts each net's calls against the hours somebody listened where it can be heard, and `NetReadingRule` says busy,
+quiet, silent or new when luck alone would hardly give it. One report a day; a net that carries orders at once. The desk's watch (`ListeningDesks`, `ListeningJobs`) goes through the shortwave bands, keeps to
+one, or follows a net. `TrafficNets.Forecast` says when a net can be heard, by the same sums. Numbers stations (`NumbersStations`) read out lists on shortwave, more in war and before an attack.
 
 ### Bands
 
@@ -254,7 +258,7 @@ jamming**, because both see the same density and the picture needs more.
 | --- | --- |
 | `src/PhobosRadio/Services/LinkBudgetService.cs` | Every link's sum, on a map and between tiles |
 | `src/PhobosRadio/Physics/` | `NoiseFloor`, `LinkSheet` (`LinkMath`, `LinkBudget`, `MarginBands`), `OtherMode`, `DataSpeed`, `Channels`, `PictureRule`, `RelayRule`, `Jamming`, `Coax`, `Amplifier`, `SkyPass`, `Propagation` |
-| `src/PhobosRadio/Traffic/`, `Physics/TrafficRule.cs`, `InterceptRule.cs` | The traffic ledger: what other sides sent, on which net and band; and what the colony's ears made of it |
+| `src/PhobosRadio/Traffic/`, `Physics/TrafficRule.cs`, `InterceptRule.cs`, `NetReadingRule.cs` | The traffic ledger: what other sides sent, on which net and band; and what the colony's ears made of it |
 | `src/PhobosFramework.World/Rules/PathLossRule.cs` | Free space and the horizon, shared with the Framework |
 | `src/PhobosRadio/Services/RelayNodes.cs` | Repeater chains |
 | `src/PhobosRadio/Services/RadioJamming.cs`, `NoiseService.cs`, `Jammers.cs` | Jamming |

@@ -1183,6 +1183,21 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "net-reading",
+      "rule": "Whether others' radio is busier, quieter or silent is judged in one place, from the calls counted and the hours listened: never from what the other side plans (SI28, Radio 0.610.0).",
+      "use": "NetReadings.Of(net), NetReadings.OrdersUnusual(faction) (src/PhobosRadio/Traffic/NetReadings.cs)",
+      "pattern": "\\bNetReadingRule\\.(?:Read|Tell|AtLeast|AtMost)\\s*\\(",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Traffic/NetReadings.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

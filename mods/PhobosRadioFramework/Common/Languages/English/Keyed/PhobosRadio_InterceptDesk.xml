@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- What the listeners make of other people's calls (Radio 0.610.0; docs/development/signals-intelligence-desk.md). Each says what was counted, never why. -->
+  <PhobosRadioNetRead_New>{NET} was heard for the first time: calls in the last day: {CALLS}, after {HOURS} hours of listening with none.</PhobosRadioNetRead_New>
+  <PhobosRadioNetRead_Silent>{NET} has fallen silent: no calls in the last day, where about {USUAL} are usual.</PhobosRadioNetRead_Silent>
+  <PhobosRadioNetRead_Quiet>{NET} is quieter than usual: calls in the last day: {CALLS}, where about {USUAL} are usual.</PhobosRadioNetRead_Quiet>
+  <PhobosRadioNetRead_Busy>{NET} is far busier than usual: calls in the last day: {CALLS}, where about {USUAL} are usual.</PhobosRadioNetRead_Busy>
+  <PhobosRadioNetRead_OrdersMeans>They may be gathering for something, or it may come to nothing: the calls are counted, and what they say is not known until their logs are read. Luck alone gives as much {CHANCE} of the time.</PhobosRadioNetRead_OrdersMeans>
+  <PhobosRadioNetRead_OrdersSilentMeans>They may have stopped, moved to another band, or been told to keep quiet, which people also do before they strike. Luck alone gives as much {CHANCE} of the time.</PhobosRadioNetRead_OrdersSilentMeans>
+  <PhobosRadioNetRead_Headline>Our listeners report changes on {COUNT} nets.</PhobosRadioNetRead_Headline>
+  <PhobosRadioNetRead_HeadlineOne>Our listeners report a change on one net.</PhobosRadioNetRead_HeadlineOne>
+
+  <PhobosRadioListening_Scanned>{PAWN} turned the dial for a while. Other people's calls made out: {COUNT}.</PhobosRadioListening_Scanned>
+
+  <!-- The intercept desk's window. -->
+  <PhobosRadioDesk_Button>intercept desk</PhobosRadioDesk_Button>
+  <PhobosRadioDesk_ButtonDesc>What our radios overhear of other people: which nets are on the air, how busy each is against its usual, and when each can be heard from here. With an intercept desk fitted, set here what the listening watch listens to.</PhobosRadioDesk_ButtonDesc>
+  <PhobosRadioDesk_Title>Intercept desk</PhobosRadioDesk_Title>
+
+  <PhobosRadioDesk_NoDesk>This station has no intercept desk. It can be fitted with the station's upgrades. Until then only its own band and the listening posts are heard.</PhobosRadioDesk_NoDesk>
+  <PhobosRadioDesk_NoAntenna>No shortwave antenna is in reach of this station, so its intercept desk hears nothing.</PhobosRadioDesk_NoAntenna>
+  <PhobosRadioDesk_NowPawn>{PAWN} is listening.</PhobosRadioDesk_NowPawn>
+  <PhobosRadioDesk_NowSubpersona>The station's subpersona is listening.</PhobosRadioDesk_NowSubpersona>
+  <PhobosRadioDesk_NowOff>The listening watch is off.</PhobosRadioDesk_NowOff>
+  <PhobosRadioDesk_NowNobody>Nobody is listening yet. A colonist with radio watch among their work takes it when they are free.</PhobosRadioDesk_NowNobody>
+  <PhobosRadioDesk_NowLater>The listening watch is set, and waits for its hours or for the station to work.</PhobosRadioDesk_NowLater>
+  <PhobosRadioDesk_TurnOn>Start the watch</PhobosRadioDesk_TurnOn>
+  <PhobosRadioDesk_TurnOff>Stop the watch</PhobosRadioDesk_TurnOff>
+
+  <PhobosRadioDesk_StepBand>1. Band</PhobosRadioDesk_StepBand>
+  <PhobosRadioDesk_StepKind>2. Sort of net</PhobosRadioDesk_StepKind>
+  <PhobosRadioDesk_StepHours>3. Hours</PhobosRadioDesk_StepHours>
+  <PhobosRadioDesk_EveryBand>all in turn</PhobosRadioDesk_EveryBand>
+  <PhobosRadioDesk_EveryKind>every sort</PhobosRadioDesk_EveryKind>
+  <PhobosRadioDesk_HoursAll>all day</PhobosRadioDesk_HoursAll>
+  <PhobosRadioDesk_HoursDay>06:00 to 18:00</PhobosRadioDesk_HoursDay>
+  <PhobosRadioDesk_HoursNight>18:00 to 06:00</PhobosRadioDesk_HoursNight>
+  <PhobosRadioDesk_HoursEvening>18:00 to midnight</PhobosRadioDesk_HoursEvening>
+  <PhobosRadioDesk_SumFollow>The watch follows {NET} from band to band, {HOURS}, and hears no other. Choose a band or a sort to go back to searching.</PhobosRadioDesk_SumFollow>
+  <PhobosRadioDesk_SumBand>The watch stays on {BAND}, {HOURS}. Nets listened for: {KIND}.</PhobosRadioDesk_SumBand>
+  <PhobosRadioDesk_SumScan>The watch goes through {BANDS} bands in turn, {MINUTES} minutes on each, {HOURS}, so it misses what is said on the others meanwhile. Nets listened for: {KIND}.</PhobosRadioDesk_SumScan>
+
+  <PhobosRadioDesk_HeadNets>Nets heard</PhobosRadioDesk_HeadNets>
+  <PhobosRadioDesk_HeadReading>In the last day</PhobosRadioDesk_HeadReading>
+  <PhobosRadioDesk_HeadNow>From now</PhobosRadioDesk_HeadNow>
+  <PhobosRadioDesk_HeadHours>+{HOURS} h</PhobosRadioDesk_HeadHours>
+  <PhobosRadioDesk_KeyGood>heard well</PhobosRadioDesk_KeyGood>
+  <PhobosRadioDesk_KeyFair>heard fairly</PhobosRadioDesk_KeyFair>
+  <PhobosRadioDesk_KeyFaint>faint</PhobosRadioDesk_KeyFaint>
+  <PhobosRadioDesk_KeyNo>not heard from here</PhobosRadioDesk_KeyNo>
+  <PhobosRadioDesk_NoNets>Nobody else has been heard on the air yet. Set the listening watch above, or put a listening post on a mast, and what goes by is written down here.</PhobosRadioDesk_NoNets>
+  <PhobosRadioDesk_Detail>calls: {CALLS}, usually about {USUAL}; last heard {AGO}</PhobosRadioDesk_Detail>
+  <PhobosRadioDesk_DetailEarly>calls: {CALLS}, in {HOURS} hours of listening; last heard {AGO}</PhobosRadioDesk_DetailEarly>
+  <PhobosRadioDesk_Ago>{TIME} ago</PhobosRadioDesk_Ago>
+  <PhobosRadioDesk_Follow>Follow</PhobosRadioDesk_Follow>
+  <PhobosRadioDesk_Unfollow>Following</PhobosRadioDesk_Unfollow>
+  <PhobosRadioDesk_FollowTip>The listening watch keeps to this net and goes with it from band to band.</PhobosRadioDesk_FollowTip>
+  <PhobosRadioDesk_FollowAir>Pilots speak on air bands, which this desk does not hear. A listening post does.</PhobosRadioDesk_FollowAir>
+
+  <PhobosRadioDesk_ReadingTooEarly>too early to say</PhobosRadioDesk_ReadingTooEarly>
+  <PhobosRadioDesk_ReadingUsual>as usual</PhobosRadioDesk_ReadingUsual>
+  <PhobosRadioDesk_ReadingBusy>busier</PhobosRadioDesk_ReadingBusy>
+  <PhobosRadioDesk_ReadingQuiet>quieter</PhobosRadioDesk_ReadingQuiet>
+  <PhobosRadioDesk_ReadingSilent>silent</PhobosRadioDesk_ReadingSilent>
+  <PhobosRadioDesk_ReadingNew>new</PhobosRadioDesk_ReadingNew>
+  <PhobosRadioDesk_TipEarly>What is usual is known after {HOURS} hours of listening where this net can be heard.</PhobosRadioDesk_TipEarly>
+  <PhobosRadioDesk_TipCounted>In the last day: calls: {CALLS}, over {RECENT} hours of listening.\nBefore that: calls: {EARLIER}, over {HOURS} hours.</PhobosRadioDesk_TipCounted>
+  <PhobosRadioDesk_TipLuck>Luck alone would give this about 1 time in {ODDS}.</PhobosRadioDesk_TipLuck>
+
+  <PhobosRadioDesk_HoursUnnamed>Known once it has a name (after {CALLS} calls).</PhobosRadioDesk_HoursUnnamed>
+  <PhobosRadioDesk_HoursSoon>Being worked out.</PhobosRadioDesk_HoursSoon>
+  <PhobosRadioDesk_HoursNone>Nobody knows where it is sent from now.</PhobosRadioDesk_HoursNone>
+  <PhobosRadioDesk_HoursTip>When it can be heard from here, as the bands should be:\n{HOURS}</PhobosRadioDesk_HoursTip>
+  <PhobosRadioDesk_HoursOn>{FROM} to {TO}: {BAND}, at best {DB} dB above what is needed</PhobosRadioDesk_HoursOn>
+  <PhobosRadioDesk_HoursNever>No band should carry it here in the coming day.</PhobosRadioDesk_HoursNever>
+  <PhobosRadioDesk_Told>A change is told once a day; one on a net that carries orders is told at once.</PhobosRadioDesk_Told>
+
+</LanguageData>

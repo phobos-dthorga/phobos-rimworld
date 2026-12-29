@@ -672,6 +672,88 @@
    "slices": [
     "si-s2"
    ]
+  },
+  {
+   "id": "si-numbers-who",
+   "question": "Which factions run a numbers station: any with an enemy, or only those at war or planning an attack?",
+   "context": "Since Signals and Society 0.610.0 numbers stations are on the air: a voice on shortwave that reads figures to spies nobody sees. Your earlier card said that each industrial faction with spies, client states or wars runs one, by real events. Nobody has spies yet, so the build takes a faction with any enemy: four lists a day in peace, more for each war and each attack it plans.",
+   "options": [
+    {
+     "id": "any-enemy",
+     "label": "Any with an enemy",
+     "detail": "As built. Most industrial factions read a few lists a day, so you learn what is usual, and more than usual means something."
+    },
+    {
+     "id": "only-at-war",
+     "label": "Only at war, or planning an attack",
+     "detail": "The bands are quieter, and a station that comes on the air is a warning by itself. There is no usual to compare it with."
+    },
+    {
+     "id": "clients-too",
+     "label": "Any with an enemy or a client state",
+     "detail": "As built, and rulers of client towns as well, who send orders to them. A few more stations."
+    }
+   ],
+   "lean": "any-enemy",
+   "why": "The warning is worth most when a station has a usual day to be compared with.",
+   "from": "docs/development/signals-intelligence-desk.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "si-s3"
+   ]
+  },
+  {
+   "id": "si-region-days",
+   "question": "How often may an overheard call for help, or a trader setting out, ask you something?",
+   "context": "These letters used to come by chance, about every 6 days. Now they answer calls that friendly towns and trading parties really send, and that somebody at your station makes out. In a busy world there are more of those than anybody wants letters about, so the build leaves four days between two at the least. Calls in between are still written down.",
+   "options": [
+    {
+     "id": "four-days",
+     "label": "Four days at the least",
+     "detail": "As built. About as often as before, never two close together."
+    },
+    {
+     "id": "every-one",
+     "label": "Every one",
+     "detail": "Each real call that can be answered asks you. The truest, and perhaps several letters in a day once you hear far."
+    },
+    {
+     "id": "help-always",
+     "label": "Every call for help, traders four days apart",
+     "detail": "A town in trouble always reaches you. Traders do not crowd it out."
+    }
+   ],
+   "lean": "four-days",
+   "why": "You asked for fewer notices, and nothing is lost: the calls are in the logs.",
+   "from": "docs/development/signals-intelligence-desk.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "si-s3"
+   ]
+  },
+  {
+   "id": "si-open-sources",
+   "question": "Does reading other people's news wait until towns print papers of their own?",
+   "context": "Row SI5 says that the cheapest ear is their newspaper: free, open, late and sometimes false. No town prints one yet. Their own papers are designed as GZ27 to GZ31 of the newspaper record and not built. This is the one piece of the intercept desk's slice that is not made.",
+   "options": [
+    {
+     "id": "wait-for-papers",
+     "label": "Wait for the towns' papers",
+     "detail": "SI5 comes with them, as a source that costs nothing and may be wrong."
+    },
+    {
+     "id": "their-broadcasts",
+     "label": "Start with their broadcasts",
+     "detail": "A faction's broadcast station says a line or two of its own news each day, picked from true events, and the desk writes it down as an open source. Papers join it later. A slice of its own."
+    }
+   ],
+   "lean": "wait-for-papers",
+   "why": "A paper has a voice, a bias and a price, which is what makes it worth reading. A line of broadcast news would mostly repeat what your own paper prints.",
+   "from": "docs/development/signals-intelligence-desk.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "si-s3"
+   ]
   }
  ]
 }

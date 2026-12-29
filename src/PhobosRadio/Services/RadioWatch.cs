@@ -150,9 +150,10 @@ public static class RadioWatch
         }
     }
 
-    /// <summary>The station desk this colonist is at now, or null: on radio watch, working the console for vehicles, or on a call there.</summary>
+    /// <summary>The station desk this colonist is at now, or null: on radio watch, listening to the bands, working the console for vehicles, or on a call there.</summary>
     public static Thing? DeskOf(Pawn pawn) => pawn.jobs?.curDriver switch
     {
+        Traffic.IBandListener { ListeningAt: { } desk } => desk,
         Work.JobDriver_PhobosRadioWatch { AtDesk: true } watch => watch.Station,
         Work.JobDriver_RemoteOperation { AtConsole: true } console => console.Station,
         IRadioDeskCall call => call.CallingFrom,

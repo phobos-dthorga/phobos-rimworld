@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Listening to other people's radio on purpose (Radio 0.610.0; docs/development/signals-intelligence-desk.md, SI6, SI28 and RE1). A station at rest hears its guard band alone and only
+       calls to it; with an intercept desk, a colonist or a subpersona goes through the shortwave bands in turn, keeps to one, or follows a net from band to band. What the colony hears is
+       counted against the hours it listened, and a change is told only when luck alone would hardly give it. Every figure is authored [A], for the owner to revise. -->
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeInterceptDesk</defName>
+    <label>intercept desk</label>
+    <description>A second receiver with headphones, a notepad and a dial of its own, for listening to what other people say to each other. Whoever is on radio watch can go through the shortwave bands, keep to one, or follow one net from band to band; a subpersona at the station does it alone. It hears nothing without a shortwave antenna.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>1200</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <!-- 1: the station has one (Phobos.Radio.Services.RadioUpgrades.InterceptDesk). -->
+      <li><name>interceptDesk</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Above plain radio watch (50): the listener hears a call to the home too. Below logs already waiting to be read. -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_ListeningWatch</defName>
+    <label>keep the listening watch</label>
+    <giverClass>Phobos.Radio.Traffic.WorkGiver_PhobosListeningWatch</giverClass>
+    <workType>PhobosRadio_RadioWatch</workType>
+    <verb>listen at</verb>
+    <gerund>listening at</gerund>
+    <priorityInType>55</priorityInType>
+    <requiredCapacities>
+      <li>Hearing</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>PhobosRadio_ListeningWatch</defName>
+    <driverClass>Phobos.Radio.Traffic.JobDriver_PhobosListeningWatch</driverClass>
+    <reportString>listening to other people's radio at TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <!-- RE1: turning the dial for fun, at any shortwave desk; no radio friend needed. A kind of recreation of its own, as the radio's others are. -->
+  <JoyKindDef>
+    <defName>PhobosRadio_BandScanning</defName>
+    <label>radio listening</label>
+  </JoyKindDef>
+
+  <JobDef>
+    <defName>PhobosRadio_ScanBands</defName>
+    <driverClass>Phobos.Radio.Traffic.JobDriver_PhobosScanBands</driverClass>
+    <reportString>turning the dial to hear who is on the air.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>PhobosRadio_BandScanning</joyKind>
+    <joySkill>Intellectual</joySkill>
+    <joyXpPerTick>0.002</joyXpPerTick>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_ScanBands</defName>
+    <giverClass>Phobos.Radio.Traffic.JoyGiver_PhobosScanBands</giverClass>
+    <baseChance>0.8</baseChance>
+    <jobDef>PhobosRadio_ScanBands</jobDef>
+    <joyKind>PhobosRadio_BandScanning</joyKind>
+    <requiredCapacities>
+      <li>Hearing</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <!-- A net that carries orders is far busier than usual, new or silent: at once, as it may be a sign of an attack. -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosRadio_OrdersChanged</defName>
+    <label>orders on the air</label>
+    <description>A net that carries a faction's orders has become far busier than usual, has fallen silent, or was heard for the first time.</description>
+    <groupLabel>listening</groupLabel>
+    <grade>Priority</grade>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+  <!-- One report a day at most, and none on a day when nothing changed. -->
+  <Phobos.Framework.Notices.PhobosNoticeKindDef>
+    <defName>PhobosRadio_NetsChanged</defName>
+    <label>listening report</label>
+    <description>Once a day at most: which of the nets the colony overhears became busier, quieter or silent, or are new. Nothing comes when nothing changed.</description>
+    <groupLabel>listening</groupLabel>
+    <grade>Routine</grade>
+  </Phobos.Framework.Notices.PhobosNoticeKindDef>
+
+</Defs>

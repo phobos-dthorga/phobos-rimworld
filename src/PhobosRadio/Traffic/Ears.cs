@@ -18,12 +18,14 @@ public readonly record struct CarriedEar(Thing Carrier, PlanetTile Tile, Map? On
 /// Every ear the colony has, and what they hear (Radio 0.609.0; docs/development/signals-intelligence-files.md, SI3 and SI8: "Every ear writes the same file"). What goes over the air comes from
 /// the ledger of traffic, whether anybody hears it from the one link sum on the very band it went on, with today's sky, noise and jamming, and what is heard is filed (<see cref="Intercepts"/>).
 /// <list type="bullet">
-/// <item><b>A home's station</b>, on VHF, UHF and the bands beside them, while somebody listens or its subpersona keeps watch. Far shortwave nets need the desk of slice si-s3.</item>
+/// <item><b>A home's station</b>, on VHF, UHF and the bands beside them, while somebody listens or its subpersona keeps watch.</item>
+/// <item><b>An intercept desk</b> (Radio 0.610.0; <see cref="ListeningDesks"/>), on shortwave, while somebody sits at it; and any shortwave desk while a colonist scans the bands for fun.</item>
 /// <item><b>A listening post</b> at a repeater mast, by its tall antenna or its long wire, whose word gets home by radio. Its receivers run by themselves.</item>
 /// <item><b>A vehicle or an aircraft with a direction-finding set or listening gear</b>: at home it writes to the home, away it keeps notes aboard until it is back.</item>
 /// </list>
 /// A satellite's listening payload hears what goes on as it passes over (<see cref="Recon.ReconPictures"/>), and its calls come down with its log.
 /// <para>It only listens. Nothing it hears changes when, how or whether anything happens, nothing here opens what is kept secret, and nobody is told of a call.</para>
+/// <para>Since Radio 0.610.0 it also says how long each way of listening went on (<see cref="NetReadings"/>), which is what makes the number of calls heard mean anything.</para>
 /// <para>Cost: every <see cref="LookTicks"/> ticks, a look at what was sent since the last, a few calls in a busy world; with any, one link sum for each of them and each ear. The way home from a
 /// listening post is looked for once an hour.</para>
 /// </summary>
@@ -31,8 +33,13 @@ public static class Ears
 {
     public const int LookTicks = 250;
 
-    /// <summary>A place that hears for one home, or for what carries it.</summary>
-    sealed record Ear(string Label, List<RelayNode> Nodes, bool NearOnly, MapParent? Home, Thing? Carrier, bool Listening, Pawn? Listener, PlanetTile Tile, double Error);
+    /// <summary>The tick of each <see cref="LookTicks"/> they look at: beside the satellites' look (131) and direction finding's (125), never on the same tick.</summary>
+    public const int LookAt = 53;
+
+    /// <summary>A place that hears for one home, or for what carries it. <paramref name="Takes"/>: what it takes down, where that is not all; <paramref name="Ways"/>: how it is written in the
+    /// record of hours, nothing for one that goes about.</summary>
+    sealed record Ear(string Label, List<RelayNode> Nodes, bool NearOnly, MapParent? Home, Thing? Carrier, bool Listening, Pawn? Listener, PlanetTile Tile, double Error,
+        System.Func<TrafficMessage, bool>? Takes = null, List<string>? Ways = null);
 
     static readonly List<Action<List<CarriedEar>>> carried = new();
     static readonly Dictionary<WorldObject_PhobosRelayMast, (int Until, MapParent? Home)> waysHome = new();
@@ -46,6 +53,7 @@ public static class Ears
         last = -1;
         passingAt = -1;
         waysHome.Clear();
+        NumbersStations.Clear();
     }
 
     /// <summary>The look: what went over the air since the last one, heard by whoever can.</summary>
@@ -54,12 +62,15 @@ public static class Ears
         int now = Find.TickManager.TicksGame, from = last >= 0 && now - last <= 4 * LookTicks ? last : now - LookTicks;
         last = now;
         if (store.logs.Count > 0) Intercepts.BringHome(store);
-        List<Ear> ears = All();
+        NetReadings.Look(store, now);
+        List<Ear> ears = All(now);
         if (ears.Count == 0) return;
+        // First the hours, then the calls heard in them.
+        NetReadings.Listened(store, ears.Where(static ear => ear.Ways != null).SelectMany(static ear => ear.Ways!).Distinct(), now - from, now);
         foreach (TrafficMessage message in TrafficLedger.Between(from, now)) Hear(message, ears);
     }
 
-    static List<Ear> All()
+    static List<Ear> All(int now)
     {
         var ears = new List<Ear>();
         foreach (Map map in Find.Maps)
@@ -70,7 +81,10 @@ public static class Ears
             List<RelayNode> ends = FactionDoctors.StationEnds(map);
             if (ends.Count > 0)
                 ears.Add(new Ear("PhobosRadioIntercept_ByStation".Translate(map.Parent.LabelCap.Named("HOME")).Resolve(), ends, true, map.Parent, null, true, watch.Reached, map.Tile,
-                    DirectionFinding.ArrayOn(map) != null ? DirectionFinding.ErrorDegrees : 0.0));
+                    DirectionFinding.ArrayOn(map) != null ? DirectionFinding.ErrorDegrees : 0.0, Ways: new List<string> { NetReadingRule.Near }));
+            foreach (ManningDesk desk in ListeningDesks.Manned(map, now))
+                ears.Add(new Ear("PhobosRadioIntercept_ByDesk".Translate(map.Parent.LabelCap.Named("HOME")).Resolve(), desk.Nodes, false, map.Parent, null, true, desk.Who ?? watch.Reached, map.Tile, 0.0,
+                    desk.Takes, new List<string> { desk.Covers }));
         }
         foreach (WorldObject_PhobosRelayMast mast in MastFittings.WithGenerators())
         {
@@ -80,7 +94,9 @@ public static class Ears
             if (mast.HasAerial(ListeningAerial.Wire) && MastListening.End(mast, ListeningAerial.Wire) is { } wire) nodes.Add(wire);
             if (nodes.Count == 0 || HomeOf(mast) is not { Map: { } home } place) continue;
             RadioWatchState watch = RadioWatch.Of(home);
-            ears.Add(new Ear(mast.LabelCap, nodes, false, place, null, watch.AnyListening || watch.Operator != null, watch.Reached, mast.Tile, 0.0));
+            // Its long wire hears every shortwave band at once: its receivers run by themselves.
+            ears.Add(new Ear(mast.LabelCap, nodes, false, place, null, watch.AnyListening || watch.Operator != null, watch.Reached, mast.Tile, 0.0,
+                Ways: NetReadings.WaysOf(nodes.SelectMany(static node => node.End.Bands))));
         }
         if (carried.Count == 0 || SettlementRadios.EndFor(RelayDefOf.PhobosRadio_ListeningCarriedUnit) is not { } set) return ears;
         var about = new List<CarriedEar>();
@@ -117,6 +133,7 @@ public static class Ears
     {
         // The colony's own calls are nobody's secret here.
         if (message.Sender.Faction == Faction.OfPlayer.loadID) return;
+        bool steady = false;
         foreach (IGrouping<object, (Ear Ear, double Margin)> place in ears.Select(ear => (Ear: ear, Margin: Margin(message, ear))).Where(static one => !double.IsNegativeInfinity(one.Margin))
                      .GroupBy(static one => (object?)one.Ear.Home ?? one.Ear.Carrier!))
         {
@@ -130,17 +147,21 @@ public static class Ears
             Pawn? listener = all.Select(static one => one.Ear.Listener).FirstOrDefault(static pawn => pawn != null);
             Intercepts.File(Intercepts.Take(message, margin, best.Label, bears ? finder.Tile : best.Tile, all.Exists(static one => one.Ear.Listening), bearing, bears ? finder.Error : 0.0),
                 best.Home, best.Carrier, listener);
+            steady |= best.Home != null && all.Exists(static one => one.Ear.Ways != null);
+            foreach ((Ear ear, double _) in all)
+                if (ear.Listener?.jobs?.curDriver is JobDriver_PhobosScanBands { ListeningAt: not null } scans && ear.Takes != null) scans.Heard();
             // Their talk made out gives them away, as it does near a home (RN30): whose they are, and never when they come.
             if (message.Sender.Sort == TrafficEnd.Column && best.Home != null && listener != null && RaidColumns.NameKnown(message.Sender.Number) && Seen.Wants("radio.raid-column-heard", listener))
                 Seen.Note("radio.raid-column-heard", listener, message.Sender.Name + " by " + best.Label, null, new[] { new KeyValuePair<string, double>("marginDb", margin) });
         }
+        if (steady) NetReadings.Counted(message);
     }
 
     /// <summary>How well this ear makes the message out, in dB to spare; minus infinity where it does not follow it.</summary>
     static double Margin(TrafficMessage message, Ear ear)
     {
         double best = double.NegativeInfinity;
-        if (ear.NearOnly && message.Band.path == BandPath.Hf) return best;
+        if (ear.NearOnly && message.Band.path == BandPath.Hf || ear.Takes != null && !ear.Takes(message)) return best;
         RadioRulesDef rules = RadioRulesDef.Current;
         foreach (RelayNode node in ear.Nodes)
             if (LinkBudgetService.EvaluateOnBand(message.From, node, message.Band, rules, PhobosTrafficRulesDef.Current.leastMetres) is { } link
@@ -151,7 +172,7 @@ public static class Ears
     /// <summary>For the dev action: every ear there is now and what of these messages it follows, as text. Files nothing.</summary>
     internal static string Describe(List<TrafficMessage> messages)
     {
-        List<Ear> ears = All();
+        List<Ear> ears = All(Find.TickManager.TicksGame);
         var text = new System.Text.StringBuilder();
         text.Append(ears.Count).AppendLine(" ears now.");
         foreach (Ear ear in ears)

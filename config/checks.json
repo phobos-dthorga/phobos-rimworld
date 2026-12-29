@@ -807,6 +807,21 @@
       "says": "log {number} holds {count(ticks)} calls and counts {more} more",
       "row": "3643",
       "why": "Intercept files, SI7 (docs/development/signals-intelligence-files.md): Intercepts.Write stops writing at callsPerLog (40, Traffic.xml) and counts from there. More than that in one log, or calls counted before it is full, means a call was written twice or lost."
+    },
+    {
+      "id": "listening-hours-kept",
+      "title": "The hours the colony listened are kept for 15 days, each quarter of a day once for each band",
+      "source": "save",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosIntercepts"},
+      "read": {"parts": "PhobosIntercept_Listened/li[*]/PhobosListened_Part", "ticks": "PhobosIntercept_Listened/li[*]/PhobosListened_Ticks", "ways": "PhobosIntercept_Listened/li[*]/PhobosListened_What",
+               "about": "PhobosIntercept_Nets/li[*]/PhobosHeardNet_Word"},
+      "fault": "count(unique(parts)) > 60 or count(parts) > count(unique(parts)) * count(unique(ways))",
+      "says": "{count(parts)} lines for {count(unique(parts))} quarters of a day and {count(unique(ways))} ways of listening",
+      "note": {"key": "check.radio.listened", "mod": "D'thorga Signals and Society",
+               "figures": {"lines": "count(parts)", "quarters": "count(unique(parts))", "ways": "count(unique(ways))", "full": "count(ticks)"},
+               "detail": "{count(unique(parts))} quarters of a day listened, by {unique(ways)}; nets heard about {unique(about)}"},
+      "row": "3652",
+      "why": "The intercept desk, SI28 (docs/development/signals-intelligence-desk.md): what is usual is counted over a quadrum (NetReadingRule.KeptSlots, 60 quarters), trimmed four times a day (NetReadings.Look). More would swell the save for ever, and a quarter written twice for one band would count hours nobody listened."
     }
   ]
 }

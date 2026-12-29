@@ -6,7 +6,8 @@
     "records": [
       "docs/development/signals-intelligence.md",
       "docs/development/signals-intelligence-ledger.md",
-      "docs/development/signals-intelligence-files.md"
+      "docs/development/signals-intelligence-files.md",
+      "docs/development/signals-intelligence-desk.md"
     ]
   },
   "slices": [
@@ -136,12 +137,66 @@
     {
       "id": "si-s3",
       "name": "The intercept desk and its listening watch, the listening forecast, open sources, and one rule for reading traffic",
-      "state": "sketch",
+      "state": "firm",
       "after": ["si-s2"],
-      "waits": [
-        "mn-s6 draws storms in the same waterfall: whichever is second follows the other"
+      "go": {"date": "2026-12-30", "words": "I want you to go through, si-s1, towards, si-s4, sequentially, if need be. One after the other"},
+      "tests": ["3652", "3653", "3654", "3655", "3656", "3657", "3658"],
+      "touches": [
+        "src/PhobosRadio/Traffic/",
+        "src/PhobosRadio/Physics/NetReadingRule.cs",
+        "src/PhobosRadio/Services/PlanSigns.cs",
+        "src/PhobosRadio/Services/RadioRegion.cs",
+        "src/PhobosRadio/Services/TownHappenings.cs",
+        "src/PhobosRadio/UI/InterceptDeskView.cs",
+        "src/PhobosRadio/UI/Window_PhobosInterceptDesk.cs",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/",
+        "tools/Previews/ListeningScenes.cs",
+        "config/save-lists.json",
+        "config/checks.json",
+        "record: docs/development/signals-intelligence-desk.md",
+        "record: docs/development/numbers-stations.md",
+        "record: docs/development/radio-everyday-and-radar.md",
+        "record: docs/development/systems/radio-links.md"
       ],
-      "rows": ["SI5", "SI6", "SI18", "SI28", "NS1-NS4", "NS8-NS10", "RE1"]
+      "rows": ["SI5", "SI6", "SI18", "SI28", "NS1-NS4", "NS8-NS10", "RE1"],
+      "pieces": [
+        {
+          "id": "si-s3.1",
+          "name": "One rule for reading traffic: busy, quiet, silent and new",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.610.0"}],
+          "rows": ["SI28"]
+        },
+        {
+          "id": "si-s3.2",
+          "name": "The intercept desk, its listening watch and the listening forecast",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.610.0"}],
+          "rows": ["SI6", "SI18"]
+        },
+        {
+          "id": "si-s3.3",
+          "name": "Numbers stations",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.610.0"}],
+          "rows": ["NS1-NS4", "NS8-NS10"]
+        },
+        {
+          "id": "si-s3.4",
+          "name": "Scanning the bands for fun",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.610.0"}],
+          "rows": ["RE1"]
+        },
+        {
+          "id": "si-s3.5",
+          "name": "Overheard calls for help and traders setting out are real calls, with no roll",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.610.0"}],
+          "rows": ["SI28"]
+        },
+        {
+          "id": "si-s3.6",
+          "name": "Other people's papers and broadcasts as sources",
+          "waits": ["The towns' own papers (GZ27 to GZ31), which no design has built; the card si-open-sources asks whether to wait"],
+          "rows": ["SI5"]
+        }
+      ]
     },
     {
       "id": "si-s4",

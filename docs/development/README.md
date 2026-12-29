@@ -239,9 +239,10 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures, RD1 to RD36. Slices 1 to 4 built.
 - [Air defence zones and identification](air-zones-and-identification.md) (15 Dec 2026): zones and enemy bluffs built; codebooks designed.
 - [Numbers stations](numbers-stations.md) (15 Dec 2026): factions' HF numbers broadcasts, logs, pads, your own station; NS1 to NS10. Design.
-- [Signals intelligence](signals-intelligence.md) (29 Dec 2026): keeping, reading and using what is heard; SI1 to SI63. `si-nf-s1` to `si-s2` built.
+- [Signals intelligence](signals-intelligence.md) (29 Dec 2026): keeping, reading and using what is heard; SI1 to SI63. `si-nf-s1` to `si-s3` built.
 - [The traffic ledger](signals-intelligence-ledger.md) (30 Dec 2026): slice `si-s1`, who sends what over the air; SI1, SI2, SI35. Built.
 - [Intercept files](signals-intelligence-files.md) (30 Dec 2026): slice `si-s2`, what your radios overhear; raiders' radios. Built.
+- [The intercept desk](signals-intelligence-desk.md) (30 Dec 2026): slice `si-s3`, the listening watch, busy and silent nets, numbers stations. Built.
 - [The analyser bench in the wider world](analyser-bench.md) (29 Nov 2026): the Crawler's lab part made, sold and used in colonies and vehicles. Design.
 - [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.
 - [Everyday radio and the radar on the net](radio-everyday-and-radar.md) (1 Dec 2026): RE1 to RE17, RR1 to RR12; built save RR4; RE1 to RE6 recorded.

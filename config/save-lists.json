@@ -97,7 +97,7 @@
     "nets-heard": {
       "question": "Which nets of other people's has the colony heard, how many of their calls, and how many did it read?",
       "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosIntercepts", "list": "PhobosIntercept_Nets"},
-      "defaults": {"PhobosHeardNet_Faction": -1, "PhobosHeardNet_Other": -1, "PhobosHeardNet_Word": "", "PhobosHeardNet_Calls": 0, "PhobosHeardNet_Read": 0},
+      "defaults": {"PhobosHeardNet_Faction": -1, "PhobosHeardNet_Other": -1, "PhobosHeardNet_Word": "", "PhobosHeardNet_Calls": 0, "PhobosHeardNet_Read": 0, "PhobosHeardNet_Told": "Usual"},
       "columns": [
         {"label": "About", "read": "PhobosHeardNet_Word"},
         {"label": "The faction's number", "read": "PhobosHeardNet_Faction"},
@@ -105,7 +105,18 @@
         {"label": "Calls heard", "read": "PhobosHeardNet_Calls"},
         {"label": "Calls read", "read": "PhobosHeardNet_Read"},
         {"label": "First heard", "read": "PhobosHeardNet_First", "as": "game-tick"},
-        {"label": "Last heard", "read": "PhobosHeardNet_Last", "as": "game-tick"}
+        {"label": "Last heard", "read": "PhobosHeardNet_Last", "as": "game-tick"},
+        {"label": "Last told of as", "read": "PhobosHeardNet_Told"}
+      ]
+    },
+    "listened": {
+      "question": "On which bands has the colony listened, and for how long in each quarter of a day?",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosIntercepts", "list": "PhobosIntercept_Listened"},
+      "defaults": {"PhobosListened_What": "", "PhobosListened_Ticks": 0},
+      "columns": [
+        {"label": "Quarter of a day, counted from the start", "read": "PhobosListened_Part"},
+        {"label": "Listened to", "read": "PhobosListened_What"},
+        {"label": "Ticks listened, of 15,000", "read": "PhobosListened_Ticks"}
       ]
     },
     "raid-radios": {

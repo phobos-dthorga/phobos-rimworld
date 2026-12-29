@@ -5,6 +5,34 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.610.0] - 2026-12-30 - Draft
+
+Listening on purpose, and knowing what is unusual (docs/development/signals-intelligence-desk.md): slice si-s3.1, slice si-s3.2, slice si-s3.3, slice si-s3.4 and slice si-s3.5, rows SI6, SI18, SI28, NS1 to NS4, NS8 to NS10, RE1
+and RE9, on the owner's go of 30 Dec 2026 and their cards si-desk-sure ("1 in 50 for a line, 3 in 20 for orders"), si-desk-follow and si-desk-names. Every figure is agent-authored, for the owner to revise. No setting is
+added, removed or given a new default.
+
+### Added
+
+- **An intercept desk for your radio station.** Fit the upgrade to a station with a shortwave antenna. A colonist on radio watch then listens to other people: through all the bands, on one of them, or for one sort of call, in the hours you choose. They still hear calls to you. A subpersona does it alone.
+- **You learn what is unusual, and only that.** After about two days your listeners know how much each group of people usually talks. When one talks far more, falls silent or is new, it goes in one report a day. A faction whose orders are far busier than usual is told of at once, as it may be gathering its people.
+- **A window with every net you have heard**: how busy each is against its usual, how sure that is, and the hours of the next day when it can be heard from your home. **Follow** keeps the watch on one of them.
+- **Numbers stations.** Factions with enemies read out lists of figures on shortwave, to people nobody knows of. They read more in a war, and before an attack. Nobody can break what they say.
+- **Colonists turn the dial for fun** at a shortwave desk, and write down what they hear.
+
+### Changed
+
+- **Overheard calls for help and traders setting out are real.** They came by chance, about every 6 days. Now a friendly town calls when something has really befallen it, and the letter says what. Four days lie between two such letters at the least.
+- **Your radio knows that a town gathers for an attack only once its calls were counted as unusual.** One letter says so, where there could be two messages before. A listening post or an intercept desk that has listened for a while makes the difference.
+
+### For modders
+
+- NetReadings.Of says how a net compares with its usual. A kind of traffic can be a broadcast to nobody named. Two dev actions, Listening: how each net reads, and Listening: this home listened for the last ten days. The rule regionListenMtbDays gave way to regionListenLeastDays.
+
+### Save compatibility
+
+- Safe to update mid-game. The hours listened are kept for 15 days, and a few numbers for each net heard. An older version of the mod leaves them out without harm.
+
+
 ## [0.609.0] - 2026-12-30 - Draft
 
 What the colony's radios overhear is written down, and a raid has a radio of its own (docs/development/signals-intelligence-files.md): slice si-s2.1 and slice si-s2.3, rows SI3, SI7, SI8, NR4, NR6, NR7 and NR10, on the owner's go of

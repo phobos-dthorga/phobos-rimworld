@@ -51,6 +51,21 @@
     <!-- A raid of four or more has somebody with its radio, who calls home once a third of them are lost. -->
     <raidCallsHomeAt>0.34</raidCallsHomeAt>
     <raidOperatorFrom>4</raidOperatorFrom>
+
+    <!-- What the listeners make of it (Radio 0.610.0; docs/development/signals-intelligence-desk.md). A change in how busy a net is gets a line in the day's report when luck alone would give
+         it less than 1 time in 50, and is told at once, for a net that carries orders and has a name, when luck would give it less than 3 times in 20 (the owner's card). -->
+    <tellAtOnce>
+      <li>Command</li>
+      <li>Numbers</li>
+    </tellAtOnce>
+    <lineBelow>0.02</lineBelow>
+    <ordersBelow>0.15</ordersBelow>
+    <tellAgainDays>2</tellAgainDays>
+    <listeningXpPerTick>0.02</listeningXpPerTick>
+    <!-- A numbers station: so many lists more a day for each war its side fights and each attack it plans, and the most in a day. -->
+    <numbersPerWar>4</numbersPerWar>
+    <numbersPerPlan>8</numbersPerPlan>
+    <numbersMost>24</numbersMost>
   </Phobos.Radio.Traffic.PhobosTrafficRulesDef>
 
   <!-- ===== Levels of protection, the weakest first ===== -->
@@ -275,6 +290,40 @@
     <teaches>
       <li>Who</li>
       <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <!-- A town something bad befell asks whoever listens (Radio 0.610.0; RE9): in clear, as it wants to be understood. -->
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_CallsForHelp</defName>
+    <label>a call for help</label>
+    <description>A town that something bad befell calls its friends for help.</description>
+    <net>Distress</net>
+    <broadcast>true</broadcast>
+    <messages>1</messages>
+    <seconds>60</seconds>
+    <protection>PhobosTraffic_InClear</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <!-- A numbers station (Radio 0.610.0; docs/development/numbers-stations.md, NS1 to NS3 and NS8): a voice reading groups of five figures on shortwave to people nobody knows of. Four lists a day
+       in peace, for a side with an enemy; more in war and before an attack. What it says cannot be broken; how often it speaks can be counted. -->
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_Numbers</defName>
+    <label>a list of numbers read out</label>
+    <description>A voice reads groups of five figures, over and over, to somebody who knows what they mean.</description>
+    <net>Numbers</net>
+    <broadcast>true</broadcast>
+    <farBands>true</farBands>
+    <run>true</run>
+    <messages>4</messages>
+    <seconds>300</seconds>
+    <protection>PhobosTraffic_OneTimePad</protection>
+    <teaches>
+      <li>Who</li>
     </teaches>
   </Phobos.Radio.Traffic.PhobosTrafficKindDef>
 

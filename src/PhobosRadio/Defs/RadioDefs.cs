@@ -1252,8 +1252,8 @@ public class RadioRulesDef : Def
     public int logbookMailAfterTicks = 180000;
 
     // The region and found radios (Radio 0.131.0; RE9, RE14). Authored, for the owner to revise.
-    /// <summary>Days on average between two things overheard on the air, while someone listens.</summary>
-    public float regionListenMtbDays = 6f;
+    /// <summary>The fewest days between two letters about something overheard on the air (Radio 0.610.0: what is overheard is what was really sent, never a roll).</summary>
+    public float regionListenLeastDays = 4f;
     /// <summary>The chance a map with ruins holds an old radio, the walls of no faction it needs, and how battered the radio is.</summary>
     public float foundRadioChance = 0.25f;
     public int foundRuinsWalls = 8;
