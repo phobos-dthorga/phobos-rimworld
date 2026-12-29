@@ -189,14 +189,6 @@ public class ReconRuleTests
     }
 
     [Fact]
-    public void What_changed_is_what_is_new_and_what_is_gone()
-    {
-        var (added, gone) = ReconRule.Changes(new[] { "a town", "a camp" }, new[] { "a town", "a convoy" });
-        Assert.Equal(new[] { "a convoy" }, added);
-        Assert.Equal(new[] { "a camp" }, gone);
-    }
-
-    [Fact]
     public void Neural_analysis_finds_what_the_first_work_up_misses()
     {
         double sharp = 0.6 / ReconRule.Plainness(ReconSeenKind.Convoy, ReconSense.Light, false);

@@ -53,6 +53,26 @@ public class PhobosNoticeKindDef : Def
     }
 }
 
+/// <summary>
+/// One of the places on the world a gathered notice is about (Framework 0.978.0; docs/development/signals-intelligence.md, SI61): where, and what it was called then. Saved with
+/// the report that keeps it, so its jump still works when nothing stands there any more.
+/// </summary>
+public sealed class NoticePlace : IExposable
+{
+    public PlanetTile tile = PlanetTile.Invalid;
+    public string name = "";
+
+    public NoticePlace() { }
+
+    public NoticePlace(PlanetTile tile, string name) => (this.tile, this.name) = (tile, name);
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref tile, "PhobosTile", PlanetTile.Invalid);
+        Scribe_Values.Look(ref name, "PhobosName", "");
+    }
+}
+
 /// <summary>One notice, as sent: what it says, about what, and how urgent.</summary>
 public sealed class Notice
 {
@@ -65,10 +85,23 @@ public sealed class Notice
     /// <summary>What it is about, for the line's and the letter's jump: a thing, a place on the world, or nothing.</summary>
     public Thing? thing;
     public WorldObject? place;
+    /// <summary>A gathered notice's places, where it is about several (Framework 0.978.0).</summary>
+    public IReadOnlyList<NoticePlace> places = Array.Empty<NoticePlace>();
     /// <summary>The colony's home it is about, whose mail keeps it; null for the colony's first.</summary>
     public MapParent? home;
 
-    public LookTargets? Target => thing is { Destroyed: false } ? new LookTargets(thing) : place is { Destroyed: false } ? new LookTargets(place) : null;
+    public LookTargets? Target => TargetOf(thing, place, places);
+
+    /// <summary>What a click on a notice, or on what the mail kept of it, jumps to: its thing, else its place, else the first of its several places; null for nothing.</summary>
+    public static LookTargets? TargetOf(Thing? thing, WorldObject? place, IReadOnlyList<NoticePlace> places)
+    {
+        if (thing is { Destroyed: false }) return new LookTargets(thing);
+        if (place is { Destroyed: false }) return new LookTargets(place);
+        var all = new List<GlobalTargetInfo>();
+        foreach (NoticePlace one in places)
+            if (one.tile.Valid) all.Add(new GlobalTargetInfo(one.tile));
+        return all.Count > 0 ? new LookTargets(all) : null;
+    }
 }
 
 /// <summary>Who keeps notices to be read again: the mail (<c>Phobos.Framework.Mail</c>), which sets itself here at start. The layer works without one, showing only.</summary>
@@ -98,9 +131,29 @@ public static class PhobosNotices
     /// </summary>
     /// <param name="line">Its one line, the subject of its letter.</param>
     /// <param name="words">All it says, where there is more than its line.</param>
-    public static bool Send(PhobosNoticeKindDef kind, string line, Thing? thing = null, WorldObject? place = null, string? words = null, MailGrade? grade = null, MapParent? home = null)
+    public static bool Send(PhobosNoticeKindDef kind, string line, Thing? thing = null, WorldObject? place = null, string? words = null, MailGrade? grade = null, MapParent? home = null) =>
+        Tell(new Notice { kind = kind, line = line, words = words.NullOrEmpty() ? line : words!, grade = grade ?? kind.grade, thing = thing, place = place, home = home ?? thing?.MapHeld?.Parent });
+
+    /// <summary>
+    /// Tells the player of many things at once (Framework 0.978.0; docs/development/signals-intelligence.md, SI61): one headline, and one report with a line for each and a jump to each
+    /// place. <b>For any system that would otherwise tell one thing after another</b>: gather what is new, say nothing while there is none, and call this once it is settled. What cannot
+    /// wait is never gathered; it goes by <see cref="Send"/> at once. True when it was told or kept; with no lines nothing is told and it is false.
+    /// </summary>
+    /// <param name="headline">Its one line, usually from <see cref="NoticeRule.Headline"/>: what a quiet message says, and the subject of its report.</param>
+    /// <param name="lines">What there is to tell, each a line of its own, the weightiest first.</param>
+    /// <param name="places">Where on the world it happened, for the report's jump.</param>
+    public static bool Gathered(PhobosNoticeKindDef kind, string headline, IReadOnlyList<string> lines, IReadOnlyList<NoticePlace>? places = null, MailGrade? grade = null, MapParent? home = null)
     {
-        var notice = new Notice { kind = kind, line = line, words = words.NullOrEmpty() ? line : words!, grade = grade ?? kind.grade, thing = thing, place = place, home = home ?? thing?.MapHeld?.Parent };
+        if (lines.Count == 0) return false;
+        bool told = Tell(new Notice { kind = kind, line = headline, words = lines.ToLineList("- "), grade = grade ?? kind.grade, places = places ?? Array.Empty<NoticePlace>(), home = home });
+        if (Seen.Wants("framework.notice-gathered", null, kind.defName))
+            Seen.Note("framework.notice-gathered", null, headline, kind.defName, new[] { new KeyValuePair<string, double>("lines", lines.Count), new KeyValuePair<string, double>("places", places?.Count ?? 0) });
+        return told;
+    }
+
+    static bool Tell(Notice notice)
+    {
+        (PhobosNoticeKindDef kind, string line) = (notice.kind, notice.line);
         MailTelling usual = NoticeRule.Usual(kind.Usual, notice.grade);
         bool told = kind.kept && Keeper != null ? Keeper.Keep(notice, usual) : Show(notice, Keeper?.Chosen(kind) ?? usual);
         if (Seen.Wants("framework.notice", null, kind.defName)) Seen.Note("framework.notice", null, kind.defName + ": " + line + (told ? "" : " (off)"), kind.defName);

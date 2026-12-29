@@ -89,6 +89,7 @@ public static class ReconPictures
     {
         (waiting, marks, nextId, flying, byTile) = (new List<ReconPicture>(), new List<ReconMark>(), 1, false, null);
         ReconTracks.Clear();
+        ReconNews.Clear();
         AircraftPictures.Clear();
     }
 
@@ -353,40 +354,48 @@ public static class ReconPictures
         return false;
     }
 
+    /// <summary>Whether anybody at this home is reading a picture by eye now (Radio 0.591.0): what they find goes in the same report.</summary>
+    internal static bool BeingRead(Map home)
+    {
+        foreach (Pawn pawn in home.mapPawns.FreeColonistsSpawned)
+            if (pawn.CurJobDef == ReconDefOf.PhobosRadio_ReadReconPicture) return true;
+        return false;
+    }
+
     /// <summary>
     /// Somebody has read a picture by eye: what the eye finds at its sharpness becomes the place's mark for that sense, dated by the picture, unless a newer
     /// picture's mark by the same sense is there; a town found (or heard on the air, from a signals log) counts as heard of from the picture's date (RS12);
-    /// a line goes in the radio log.
+    /// a line goes in the radio log. What is new there is told with the home's next recon report (Radio 0.591.0; <see cref="ReconNews"/>).
     /// </summary>
     public static void Read(ReconPicture picture, Pawn reader) => ReadAs(picture, reader.LabelShort, reader, ReconRule.ByEye, machine: false);
 
     /// <summary>
     /// A computer has worked a picture up (Radio 0.436.0; RS10, the owner's card of 13 Dec 2026, "Reads it, finds more"): read as by eye, but finding what a
-    /// reader needing three quarters of the eye's finds (<see cref="ReconRule.ByMachine"/>), and saying what is new since the place's last mark by the same
-    /// sense and what is gone. Returns its line for the work-up's notice, or null when the picture was read already.
+    /// reader needing three quarters of the eye's finds (<see cref="ReconRule.ByMachine"/>). Whether it was still there to be read. What it found is not told here:
+    /// what is new waits for the home's next recon report (Radio 0.591.0; <see cref="ReconNews"/>).
     /// <para>The far-future research (Radio 0.437.0; the owner's card of 13 Dec 2026, "All four"): after <b>Neural picture analysis</b> it needs half
     /// the eye's (<see cref="ReconRule.ByNeural"/>) and lists its finds by threat; after <b>Picture fusion</b> it joins the other pictures of the place
     /// on the store by other senses, taken within six hours, into one reading, each of them read with it.</para>
     /// <para>On a computer with a mind fitted (Radio 0.441.0: the persona core analyst), it needs a quarter of the eye's (<see cref="ReconRule.ByMind"/>) and
     /// lists its finds by threat, whatever is researched; the kit runs it ten times as fast, as a job a mind helps.</para>
     /// </summary>
-    public static string? WorkUp(ReconPicture picture, Thing computer)
+    public static bool WorkUp(ReconPicture picture, Thing computer)
     {
         bool mind = computer.TryGetComp<Phobos.Framework.Computing.CompPhobosComputerJobs>() is { Sums.HasMind: true };
         bool neural = mind || ReconDefOf.PhobosRadio_NeuralPictureAnalysis.IsFinished;
         double needs = mind ? ReconRule.ByMind : neural ? ReconRule.ByNeural : ReconRule.ByMachine;
         List<ReconPicture> with = ReconDefOf.PhobosRadio_PictureFusion.IsFinished ? JoinedWith(picture) : new List<ReconPicture>();
-        string? text = ReadAs(picture, computer.LabelShort, computer, needs, machine: true, with, neural);
-        if (text != null && neural && !mind && Seen.Wants("radio.recon-workup-neural", computer)) Seen.Note("radio.recon-workup-neural", computer, picture.place);
-        if (text != null && mind && Seen.Wants("radio.recon-workup-mind", computer)) Seen.Note("radio.recon-workup-mind", computer, picture.place);
+        if (!ReadAs(picture, computer.LabelShort, computer, needs, machine: true, with, neural)) return false;
+        if (neural && !mind && Seen.Wants("radio.recon-workup-neural", computer)) Seen.Note("radio.recon-workup-neural", computer, picture.place);
+        if (mind && Seen.Wants("radio.recon-workup-mind", computer)) Seen.Note("radio.recon-workup-mind", computer, picture.place);
         // Radio 0.448.0: after Track prediction, each thing on the move it found with an older sighting is followed.
-        if (text != null && ReconDefOf.PhobosRadio_TrackPrediction.IsFinished) ReconTracks.Predict(picture, computer);
-        if (text == null || with.Count == 0) return text;
+        if (ReconDefOf.PhobosRadio_TrackPrediction.IsFinished) ReconTracks.Predict(picture, computer);
+        if (with.Count == 0) return true;
         foreach (ReconPicture other in with)
             ReadAs(other, computer.LabelShort, computer, needs, machine: true, with.Where(one => one != other).Prepend(picture).ToList(), neural);
         string senses = string.Join(" ", with.Select(one => one.sense.ToString()).Prepend(picture.sense.ToString()).OrderBy(one => one));
         if (Seen.Wants("radio.recon-fused", computer, senses)) Seen.Note("radio.recon-fused", computer, picture.place, senses);
-        return text + " " + "PhobosRadioRecon_FusedWith".Translate(string.Join(", ", with.Select(one => one.FileLabel)).Named("FILES")).Resolve();
+        return true;
     }
 
     /// <summary>The pictures Picture fusion joins with this one: of the same place, on the same home's store, by each other sense that takes pictures,
@@ -416,15 +425,18 @@ public static class ReconPictures
         return ReconRule.Fused(looks);
     }
 
-    internal static bool Hostile(ReconSeen seen) =>
-        seen.faction.Length > 0 && Find.FactionManager.AllFactionsListForReading.FirstOrDefault(one => one.Name == seen.faction) is { } faction
-        && faction.HostileTo(Faction.OfPlayer);
+    internal static bool Hostile(ReconSeen seen) => Hostile(seen.faction);
 
-    static string? ReadAs(ReconPicture picture, string reader, Thing by, double needs, bool machine, IReadOnlyList<ReconPicture>? with = null, bool byThreat = false)
+    /// <summary>Whether a faction, by the name a picture gives it, is hostile to the colony now.</summary>
+    internal static bool Hostile(string name) =>
+        name.Length > 0 && Find.FactionManager.AllFactionsListForReading.FirstOrDefault(one => one.Name == name) is { } faction && faction.HostileTo(Faction.OfPlayer);
+
+    static bool ReadAs(ReconPicture picture, string reader, Thing by, double needs, bool machine, IReadOnlyList<ReconPicture>? with = null, bool byThreat = false)
     {
-        if (!waiting.Remove(picture)) return null;
+        if (!waiting.Remove(picture)) return false;
         double sharp = picture.ReadSharpness;
         var lines = new List<string>();
+        var things = new List<ReconThing>();
         ReconSeenKind? first = null;
         foreach (ReconSeen seen in picture.seen.OrderBy(one => byThreat ? ReconRule.Threat(one.kind, Hostile(one)) : 0).ThenBy(one => one.kind))
         {
@@ -432,6 +444,7 @@ public static class ReconPictures
             if (picture.sense != ReconSense.Signals && Shown(seen, picture, with) < needs) continue;
             first ??= seen.kind;
             lines.Add(Line(seen, sharp, picture.sense, needs));
+            things.Add(Found(seen, sharp, picture.sense, needs));
             if (seen.kind == ReconSeenKind.Town && seen.town is { Destroyed: false } town)
             {
                 LivingEconomy.SeenAt(town, picture.taken);
@@ -442,22 +455,36 @@ public static class ReconPictures
             ReconTracks.Saw(seen, picture.taken);
         }
         ReconMark? mark = marks.FirstOrDefault(one => one.tile == picture.tile && one.sense == picture.sense);
-        // What changed, against the mark as it was: only for a work-up, and only where an older picture made it.
-        (string changed, string compared) = machine && mark != null && mark.taken < picture.taken ? Changed(mark.lines, lines) : ("", "");
+        string changed = "", compared = "";
         if (mark == null || mark.taken < picture.taken || mark.taken == picture.taken && mark.quick && !picture.quick)
         {
-            if (mark == null) marks.Add(mark = new ReconMark { tile = picture.tile, sense = picture.sense });
+            List<ReconMark> here = marks.FindAll(one => one.tile == picture.tile);
+            bool newPlace = here.Count == 0;
+            if (mark == null)
+            {
+                marks.Add(mark = new ReconMark { tile = picture.tile, sense = picture.sense });
+                here.Add(mark);
+            }
+            // Radio 0.591.0 (SI56 and SI57): what changed at the place, against what every sense knew of it. A reading that changed nothing says nothing.
+            if (ReconNews.Learn(mark, here, newPlace, picture, things, with, needs) is { } change)
+                (changed, compared) = (" " + ReconNews.Since(change), change.Any ? "changed" : "same");
             (mark.place, mark.taken, mark.read, mark.reader, mark.first, mark.quick, mark.lines) =
                 (picture.place, picture.taken, Find.TickManager.TicksGame, reader, first is { } kind ? (int)kind : -1, picture.quick, lines);
             byTile = null;
         }
+        // Every mark at the place is told of by the home that read it last, and every reading counts in its report.
+        mark.reads++;
+        if (by.MapHeld?.Parent is { } reads)
+            foreach (ReconMark one in marks)
+                if (one.tile == picture.tile) one.home = reads;
         // Radio 0.562.0 (world industry IN28): a whole close look by light or by radar shows the ground itself, so it surveys the tile it was asked for.
         if (!picture.quick && picture.look == ReconLook.Close && picture.sense is ReconSense.Light or ReconSense.Radar) GroundSurveys.Survey(picture.tile, picture.fromAircraft ? GroundSurveyWay.FromTheAir : GroundSurveyWay.FromOrbit, picture.by);
         string found = lines.Count == 0 ? "PhobosRadioRecon_FoundNothing".Translate().Resolve() : string.Join("; ", lines);
         string ago = (Find.TickManager.TicksGame - picture.taken).ToStringTicksToPeriod();
         string text = machine
             ? "PhobosRadioRecon_WorkedUp".Translate(reader.Named("MACHINE"), picture.FileLabel.Named("FILE"), ago.Named("AGO"), found.Named("FOUND")).Resolve() + changed
-            : picture.Words("Read").Translate(reader.Named("PAWN"), picture.place.Named("PLACE"), ago.Named("AGO"), found.Named("FOUND")).Resolve();
+            : picture.Words("Read").Translate(reader.Named("PAWN"), picture.place.Named("PLACE"), ago.Named("AGO"), found.Named("FOUND")).Resolve() + changed;
+        if (with is { Count: > 0 }) text += " " + "PhobosRadioRecon_FusedWith".Translate(string.Join(", ", with.Select(one => one.FileLabel)).Named("FILES")).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
         string variant = Variant(picture.sense, picture.quick ? "quick" : picture.look.ToString());
         if (machine)
@@ -466,37 +493,33 @@ public static class ReconPictures
                 Seen.Note("radio.recon-workup", by, picture.place + ": " + found + changed, variant, new[] { new KeyValuePair<string, double>("found", lines.Count) });
             if (compared.Length > 0 && Seen.Wants("radio.recon-workup-compared", by, compared))
                 Seen.Note("radio.recon-workup-compared", by, picture.place + ":" + changed, compared);
-            return text;
+            return true;
         }
-        Messages.Message(text, new GlobalTargetInfo(picture.tile), MessageTypeDefOf.NeutralEvent);
         if (picture.fromAircraft)
         {
             if (Seen.Wants("radio.aircraft-picture-read", by, picture.sense.ToString()))
                 Seen.Note("radio.aircraft-picture-read", by, picture.place + ": " + found, picture.sense.ToString(), new[] { new KeyValuePair<string, double>("found", lines.Count) });
-            return text;
+            return true;
         }
         if (Seen.Wants("radio.recon-read", by, variant))
             Seen.Note("radio.recon-read", by, picture.place + ": " + found, variant, new[] { new KeyValuePair<string, double>("found", lines.Count) });
-        return text;
+        return true;
     }
 
-    /// <summary>A work-up's words for what is new and what is gone since the last mark (RS10), with "same" or "changed" for the seen-in-play note.</summary>
-    static (string Text, string Compared) Changed(IReadOnlyList<string> before, IReadOnlyList<string> now)
+    /// <summary>A thing found, as its place's marks keep it (Radio 0.591.0): with a town's siege and hard times where the picture was sharp enough to say.</summary>
+    static ReconThing Found(ReconSeen seen, double sharp, ReconSense sense, double needs)
     {
-        (List<string> added, List<string> gone) = ReconRule.Changes(before, now);
-        if (added.Count == 0 && gone.Count == 0) return (" " + "PhobosRadioRecon_ChangedNothing".Translate().Resolve(), "same");
-        string text = "";
-        if (added.Count > 0) text += " " + "PhobosRadioRecon_ChangedNew".Translate(string.Join("; ", added).Named("LINES")).Resolve();
-        if (gone.Count > 0) text += " " + "PhobosRadioRecon_ChangedGone".Translate(string.Join("; ", gone).Named("LINES")).Resolve();
-        return (text, "changed");
+        ReconThing thing = seen.AsThing();
+        if (seen.kind != ReconSeenKind.Town || sense == ReconSense.Signals) return thing;
+        static ReconState State(bool shows, bool so) => !shows ? ReconState.Unknown : so ? ReconState.Yes : ReconState.No;
+        return thing with { Siege = State(ReconRule.ShowsSiege(sharp, needs), seen.besieged), HardTimes = State(ReconRule.ShowsHardship(sense, sharp, needs), seen.hardship) };
     }
 
     /// <summary>One thing found, in words: what it is, whose, and a town's state where the picture is sharp enough to show it to its sense; from a signals
     /// log, the bands it was heard on and how strongly.</summary>
     static string Line(ReconSeen seen, double sharp, ReconSense sense, double needs = ReconRule.ByEye)
     {
-        string line = ("PhobosRadioRecon_Seen" + seen.kind).Translate(seen.label.Named("NAME")).Resolve();
-        if (seen.faction.Length > 0) line += " " + "PhobosRadioRecon_Whose".Translate(seen.faction.Named("FACTION")).Resolve();
+        string line = ReconNews.Named(seen.kind, seen.label, seen.faction);
         if (sense == ReconSense.Signals)
             return line + ", " + ("PhobosRadioRecon_Heard" + seen.heard).Translate(seen.heardOn.Named("BANDS")).Resolve();
         if (sense == ReconSense.Radar && seen.metal && seen.kind == ReconSeenKind.Convoy) line += ", " + "PhobosRadioRecon_Metal".Translate().Resolve();
@@ -550,6 +573,8 @@ public static class ReconPictures
 [DefOf]
 public static class ReconDefOf
 {
+    /// <summary>The recon report (Radio 0.591.0): its name is from when every work-up sent a notice of its own, and stays, so what the player chose for it does.</summary>
+    public static Phobos.Framework.Notices.PhobosNoticeKindDef PhobosRadio_ReconWorkUps = null!;
     public static JobDef PhobosRadio_ReadReconPicture = null!;
     public static ResearchProjectDef PhobosRadio_NeuralPictureAnalysis = null!;
     public static ResearchProjectDef PhobosRadio_PictureFusion = null!;

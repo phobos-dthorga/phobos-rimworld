@@ -727,6 +727,18 @@
       "fault": "share > 0 and (sum(brought) == 0 or sum(brought) == None)",
       "says": "{id} is {round(share, 2)} through the stage after {done} finished ones, with nothing brought for it",
       "why": "The strategic submarine's yard, YD30b: work on a stage waits until every good is there (StagedWork.Ready), and what was brought is counted until the stage is finished. A look, not a fault: another author's stage may ask for no goods. How many of each good a stage still wants is in the Defs, not the save, so python scripts/query-save.py works says the rest: a stage worked on before its goods were all there, and a frame left standing under the hull it became."
+    },
+    {
+      "id": "recon-news-held",
+      "title": "News from the recon pictures is told within its six hours",
+      "source": "save",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosReconMarks"},
+      "read": {"news": "PhobosReconMarkNews", "place": "PhobosReconMarkPlace"},
+      "when": "news > 0",
+      "fault": "now - news > 16000",
+      "says": "news of {place} has waited {round((now - news) / 2500, 1)} hours to be told",
+      "row": "3416",
+      "why": "Signals intelligence SI58 (docs/development/signals-intelligence.md): what is new waits for the home's computers, and never longer than six hours (ReconNewsRule.HeldHours, 15,000 ticks); a look comes every 250. Longer means the look stopped, and the player hears of nothing."
     }
   ]
 }

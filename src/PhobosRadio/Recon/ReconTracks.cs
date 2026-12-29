@@ -39,6 +39,8 @@ public sealed class ReconTrack : IExposable
 {
     public int thing;
     public string label = "";
+    /// <summary>Whose it is, by name (Radio 0.591.0); empty for nobody's, and in a prediction from an older save.</summary>
+    public string faction = "";
     public PlanetTile earlier = PlanetTile.Invalid, last = PlanetTile.Invalid;
     /// <summary>When it was last seen, in game ticks; its pace in tiles a day; its margin as a share (<see cref="TrackRule.Margin"/>).</summary>
     public int lastSeen;
@@ -50,6 +52,9 @@ public sealed class ReconTrack : IExposable
     public PlanetTile goalTile = PlanetTile.Invalid;
     public int arrives = -1;
     public bool coming;
+    /// <summary>When it was first due to be told with the recon report, in game ticks, and at which home (Radio 0.591.0; <see cref="ReconNews"/>); 0 once it has been, or was told at once.</summary>
+    public int untold;
+    public MapParent? home;
     /// <summary>Whether its patch has been drawn once, for the tests' note.</summary>
     public bool drawn;
 
@@ -57,6 +62,7 @@ public sealed class ReconTrack : IExposable
     {
         Scribe_Values.Look(ref thing, "PhobosTrackThing");
         Scribe_Values.Look(ref label, "PhobosTrackLabel", "");
+        Scribe_Values.Look(ref faction, "PhobosTrackFaction", "");
         Scribe_Values.Look(ref earlier, "PhobosTrackEarlier", PlanetTile.Invalid);
         Scribe_Values.Look(ref last, "PhobosTrackLast", PlanetTile.Invalid);
         Scribe_Values.Look(ref lastSeen, "PhobosTrackLastSeen");
@@ -67,6 +73,9 @@ public sealed class ReconTrack : IExposable
         Scribe_Values.Look(ref goalTile, "PhobosTrackGoalTile", PlanetTile.Invalid);
         Scribe_Values.Look(ref arrives, "PhobosTrackArrives", -1);
         Scribe_Values.Look(ref coming, "PhobosTrackComing");
+        Scribe_Values.Look(ref untold, "PhobosTrackUntold");
+        if (Scribe.mode == LoadSaveMode.Saving && home is { Destroyed: true }) home = null;
+        Scribe_References.Look(ref home, "PhobosTrackHome");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) road ??= new List<int>();
     }
 
@@ -130,7 +139,10 @@ public static class ReconTracks
         while (of.Count > TrackRule.KeptPerThing) of.RemoveAt(0);
     }
 
-    /// <summary>A work-up has read a picture: each thing on the move it found, with an older sighting, is followed, and each prediction told.</summary>
+    /// <summary>
+    /// A work-up has read a picture: each thing on the move it found, with an older sighting, is followed. One heading for the colony is told at once, once a sighting however many senses
+    /// saw it; any other waits for the home's recon report, and only where it is new or has changed course since it was last told of (Radio 0.591.0; SI59 and SI60).
+    /// </summary>
     internal static void Predict(ReconPicture picture, Thing computer)
     {
         foreach (ReconSeen seen in picture.seen)
@@ -139,11 +151,22 @@ public static class ReconTracks
             // Only what this reading found: its sighting is the picture's.
             if (!of.Any(one => one.taken == picture.taken)) continue;
             if (Make(of, ReconPictures.Hostile(seen)) is not { } track) continue;
+            ReconTrack? before = tracks.Find(one => one.thing == track.thing);
             tracks.RemoveAll(one => one.thing == track.thing);
             tracks.Add(track);
-            Tell(track, of, seen, computer);
+            track.home = computer.MapHeld?.Parent;
+            bool sameSighting = before != null && track.lastSeen - before.lastSeen < SameSightingHours * GenDate.TicksPerHour;
+            if (!track.coming)
+            {
+                track.untold = before is { untold: > 0 } ? before.untold : before is { coming: false } && SameCourse(before, track) ? 0 : Find.TickManager.TicksGame;
+                if (track.untold > 0) ReconNews.Waits();
+            }
+            Log(track, of, computer, tell: track.coming && !(before is { coming: true } && before.goalTile == track.goalTile && sameSighting));
         }
     }
+
+    /// <summary>Whether a thing is still going where it was: to the same place, or, with none known, the same way.</summary>
+    static bool SameCourse(ReconTrack before, ReconTrack now) => before.goalTile == now.goalTile && (now.goalTile.Valid || WayOf(before) == WayOf(now));
 
     /// <summary>A prediction from a thing's sightings, or null when it has not moved between the last two.</summary>
     static ReconTrack? Make(List<ReconSighting> of, bool hostile)
@@ -156,7 +179,7 @@ public static class ReconTracks
         if (TrackRule.StandsStill(pace)) return null;
         var track = new ReconTrack
         {
-            thing = b.thing, label = b.label, earlier = a.tile, last = b.tile, lastSeen = b.taken, pace = (float)pace,
+            thing = b.thing, label = b.label, faction = b.faction, earlier = a.tile, last = b.tile, lastSeen = b.taken, pace = (float)pace,
             margin = (float)TrackRule.Margin(gapHours, of.Count),
         };
         List<PlanetTile> road = Road(b.tile, a.tile);
@@ -231,11 +254,13 @@ public static class ReconTracks
 
     static Vector3 U(Vec3 v) => new((float)v.X, (float)v.Y, (float)v.Z);
 
-    /// <summary>A prediction in words, on the notice layer (loud when it heads for one of the colony's homes) and in the radio log.</summary>
-    static void Tell(ReconTrack track, List<ReconSighting> of, ReconSeen seen, Thing computer)
+    static int WayOf(ReconTrack track) => (int)Find.WorldGrid.GetDirection8WayFromTo(track.earlier, track.last);
+
+    /// <summary>A prediction in words: which way it is heading and how fast, and where it should arrive and when, as things stand now.</summary>
+    internal static string Words(ReconTrack track)
     {
-        string name = seen.faction.Length > 0 ? "PhobosRadioTrack_NameWhose".Translate(track.label.Named("NAME"), seen.faction.Named("FACTION")).Resolve() : track.label;
-        string way = ("PhobosRadioTrack_Way" + (int)Find.WorldGrid.GetDirection8WayFromTo(track.earlier, track.last)).Translate().Resolve();
+        string name = track.faction.Length > 0 ? "PhobosRadioTrack_NameWhose".Translate(track.label.Named("NAME"), track.faction.Named("FACTION")).Resolve() : track.label;
+        string way = ("PhobosRadioTrack_Way" + WayOf(track)).Translate().Resolve();
         string pace = track.pace.ToString(track.pace < 10 ? "0.#" : "0");
         string text = "PhobosRadioTrack_Heading".Translate(name.Named("NAME"), way.Named("WAY"), pace.Named("PACE"),
             (track.road.Count > 1 ? "PhobosRadioTrack_OnRoad" : "PhobosRadioTrack_OffRoad").Translate().Named("HOW")).Resolve();
@@ -246,14 +271,14 @@ public static class ReconTracks
             text += " " + "PhobosRadioTrack_Reaches".Translate(track.goal.Named("GOAL"), left.ToStringTicksToPeriod().Named("WHEN"), give.ToStringTicksToPeriod().Named("GIVE")).Resolve();
         }
         else text += " " + "PhobosRadioTrack_NoGoal".Translate().Resolve();
-        text += " " + "PhobosRadioTrack_From".Translate(of.Count.Named("COUNT"), (of[of.Count - 1].taken - of[0].taken).ToStringTicksToPeriod().Named("SPAN"),
+        return text;
+    }
+
+    /// <summary>A prediction in the radio log, and, where it is to be told at once, as a notice: it heads for one of the colony's homes.</summary>
+    static void Log(ReconTrack track, List<ReconSighting> of, Thing computer, bool tell)
+    {
+        string text = Words(track) + " " + "PhobosRadioTrack_From".Translate(of.Count.Named("COUNT"), (of[of.Count - 1].taken - of[0].taken).ToStringTicksToPeriod().Named("SPAN"),
             computer.LabelShort.Named("MACHINE")).Resolve();
-        string line = track.coming
-            ? "PhobosRadioTrack_ComingLine".Translate(track.label.Named("NAME"), track.goal.Named("GOAL")).Resolve()
-            : "PhobosRadioTrack_Line".Translate(track.label.Named("NAME"), way.Named("WAY")).Resolve();
-        Settlement? goal = track.goalTile.Valid ? Find.WorldObjects.SettlementAt(track.goalTile) : null;
-        PhobosNotices.Send(track.coming ? TrackDefOf.PhobosRadio_TrackComing : TrackDefOf.PhobosRadio_Tracks, line, place: goal, words: text,
-            home: computer.MapHeld?.Parent);
         RadioLog.Add(RadioLogKind.World, text);
         string variant = track.road.Count > 1 ? "road" : "line";
         if (Seen.Wants("radio.track-predicted", computer, variant))
@@ -262,7 +287,10 @@ public static class ReconTracks
                 new KeyValuePair<string, double>("pace", track.pace), new KeyValuePair<string, double>("margin", track.margin),
                 new KeyValuePair<string, double>("sightings", of.Count),
             });
-        if (track.coming && Seen.Wants("radio.track-coming", computer)) Seen.Note("radio.track-coming", computer, line);
+        if (!tell) return;
+        string line = "PhobosRadioTrack_ComingLine".Translate(track.label.Named("NAME"), track.goal.Named("GOAL")).Resolve();
+        PhobosNotices.Send(TrackDefOf.PhobosRadio_TrackComing, line, place: Find.WorldObjects.SettlementAt(track.goalTile), words: text, home: track.home);
+        if (Seen.Wants("radio.track-coming", computer)) Seen.Note("radio.track-coming", computer, line);
     }
 
     /// <summary>Where a prediction says the thing should be now, as a point on the globe, and the tile under it where that is known (on its road).</summary>
@@ -379,6 +407,5 @@ public class WorldComponent_PhobosReconTracks : WorldComponent
 public static class TrackDefOf
 {
     public static PhobosNoticeKindDef PhobosRadio_TrackComing = null!;
-    public static PhobosNoticeKindDef PhobosRadio_Tracks = null!;
     static TrackDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TrackDefOf));
 }

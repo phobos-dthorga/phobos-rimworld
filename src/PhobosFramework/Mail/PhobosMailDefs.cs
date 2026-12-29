@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Notices;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -91,6 +92,19 @@ public class PhobosMailWorker
             yield return new MailAction("PhobosMail_ShowThing".Translate(thing.LabelNoCount.Named("THING")).Resolve(), () => CameraJumper.TryJumpAndSelect(thing));
         if (message.place is { Destroyed: false } place)
             yield return new MailAction("PhobosMail_ShowPlace".Translate(place.LabelCap.Named("PLACE")).Resolve(), () => CameraJumper.TryJumpAndSelect(place));
+        // Framework 0.978.0 (SI61): a gathered report's places, one jump or a list to choose from.
+        List<NoticePlace> places = message.places.FindAll(static one => one.tile.Valid);
+        if (places.Count == 1)
+            yield return new MailAction("PhobosMail_ShowPlace".Translate(places[0].name.Named("PLACE")).Resolve(), () => Jump(places[0]));
+        else if (places.Count > 1)
+            yield return new MailAction("PhobosMail_ShowPlaces".Translate(places.Count.Named("COUNT")).Resolve(),
+                () => Find.WindowStack.Add(new FloatMenu(places.ConvertAll(static one => new FloatMenuOption(one.name.CapitalizeFirst(), () => Jump(one))))), null, "PhobosMail_ShowPlacesTip".Translate().Resolve());
+    }
+
+    static void Jump(NoticePlace place)
+    {
+        CameraJumper.TryJumpAndSelect(new GlobalTargetInfo(place.tile));
+        if (Seen.Wants("framework.mail-place-shown")) Seen.Note("framework.mail-place-shown", null, place.name);
     }
 }
 

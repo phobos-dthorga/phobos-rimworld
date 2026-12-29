@@ -8,8 +8,8 @@ namespace Phobos.Radio.Recon;
 /// <summary>
 /// A recon picture worked up by a computer (Radio 0.436.0; docs/development/recon-satellites.md, RS10, and the computers kit's CK10 and CK30): a job on
 /// the queue of a computer that reaches its home's store, for a picture on that store. When it is whole the picture is read as by eye, but finding more
-/// (<see cref="ReconRule.ByMachine"/>) and saying what changed since the place's last mark; a colonist may still read it by eye first, and then the job
-/// is dropped. Its work and memory are its picture's (<see cref="ReconRule.WorkUp"/>).
+/// (<see cref="ReconRule.ByMachine"/>); a colonist may still read it by eye first, and then the job is dropped. It finishes without a word (Radio 0.591.0):
+/// what is new is told with the rest, once the home's computers have finished (<see cref="ReconNews"/>). Its work and memory are its picture's (<see cref="ReconRule.WorkUp"/>).
 /// </summary>
 public class ReconWorkUpWorker : ComputerJobWorker
 {
@@ -28,8 +28,11 @@ public class ReconWorkUpWorker : ComputerJobWorker
         PictureOf(job) is { } picture && at.parent.Map is { } map && picture.home?.Map == map && DataFiles.OnStore(map, picture)
         && map.GetComponent<MapComponent_PhobosDataStore>() is { } store && store.Reaches(at.parent);
 
-    public override string? Finish(ComputerJob job, CompPhobosComputerJobs at) =>
-        PictureOf(job) is { } picture ? ReconPictures.WorkUp(picture, at.parent) : null;
+    public override string Finish(ComputerJob job, CompPhobosComputerJobs at)
+    {
+        if (PictureOf(job) is { } picture) ReconPictures.WorkUp(picture, at.parent);
+        return "";
+    }
 
     public override IEnumerable<ComputerJobOffer> Offers(CompPhobosComputerJobs at)
     {

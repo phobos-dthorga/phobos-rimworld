@@ -44,6 +44,9 @@ public sealed class ReconSeen : IExposable
         Scribe_Values.Look(ref thing, "PhobosReconThing");
         Scribe_Values.Look(ref at, "PhobosReconAt", PlanetTile.Invalid);
     }
+
+    /// <summary>It as one of the things known at a place (Radio 0.591.0), with nothing said of its state: what a reader made out of that is the reading's.</summary>
+    internal ReconThing AsThing() => new(kind, label, faction, thing, metal);
 }
 
 /// <summary>
@@ -136,6 +139,41 @@ public sealed class ReconTask : IExposable
     }
 }
 
+/// <summary>One of the things a mark knows, as it is saved (Radio 0.591.0; docs/development/signals-intelligence.md, SI57): <see cref="ReconThing"/> is game-free and saves nothing itself.</summary>
+public sealed class ReconKnown : IExposable
+{
+    public ReconThing thing;
+
+    public ReconKnown() { }
+
+    public ReconKnown(ReconThing thing) => this.thing = thing;
+
+    public void ExposeData()
+    {
+        (ReconSeenKind kind, string name, string faction, int mover, bool metal, ReconState siege, ReconState hard) = thing;
+        Scribe_Values.Look(ref kind, "PhobosReconKind");
+        Scribe_Values.Look(ref name!, "PhobosReconLabel", "");
+        Scribe_Values.Look(ref faction!, "PhobosReconFaction", "");
+        Scribe_Values.Look(ref mover, "PhobosReconThing");
+        Scribe_Values.Look(ref metal, "PhobosReconMetal");
+        Scribe_Values.Look(ref siege, "PhobosReconSiege");
+        Scribe_Values.Look(ref hard, "PhobosReconHardTimes");
+        if (Scribe.mode == LoadSaveMode.LoadingVars) thing = new ReconThing(kind, name ?? "", faction ?? "", mover, metal, siege, hard);
+    }
+
+    /// <summary>Saves a list of them, or loads it: null, for a mark from before 0.591.0 or with nothing waiting to be told, is not written and comes back as null.</summary>
+    internal static void Look(ref List<ReconThing>? things, string key)
+    {
+        if (Scribe.mode is not (LoadSaveMode.Saving or LoadSaveMode.LoadingVars)) return;
+        List<ReconKnown>? saved = Scribe.mode == LoadSaveMode.Saving ? things?.ConvertAll(static one => new ReconKnown(one)) : null;
+        if (Scribe.mode == LoadSaveMode.Saving && saved == null) return;
+        Scribe_Collections.Look(ref saved, key, LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.LoadingVars) return;
+        saved?.RemoveAll(static one => one == null);
+        things = saved?.ConvertAll(static one => one.thing);
+    }
+}
+
 /// <summary>
 /// What a reading found at a place, as a dated mark on the world map (RS11): the lines found, when the picture was taken and read, and by whom.
 /// One a place and sense, the newest picture's (since Radio 0.402.0: a heat picture's mark does not wipe out a camera's). Saved with the colony's
@@ -154,6 +192,21 @@ public sealed class ReconMark : IExposable
     public bool quick;
     public List<string> lines = new();
 
+    // ---- What is known, and what is still to be told (Radio 0.591.0; docs/development/signals-intelligence.md, SI56 and SI57) ----
+
+    /// <summary>What this sense has found at the place and nothing since has shown gone, however coarse its last picture was. Null in a mark from an older save, until its place is read again.</summary>
+    public List<ReconThing>? known = new();
+    /// <summary>The same as it stood at the last report; null where the player has been told all of it.</summary>
+    public List<ReconThing>? told;
+    /// <summary>When the oldest news at the place that is still to be told came, in game ticks; 0 with none.</summary>
+    public int news;
+    /// <summary>How many pictures have been read for it since the last report, for the report's count.</summary>
+    public int reads;
+    /// <summary>The place has been in a report: what is found here next is a change, not a first look.</summary>
+    public bool toldOf;
+    /// <summary>The home where it was last read, whose report it is in.</summary>
+    public MapParent? home;
+
     public void ExposeData()
     {
         Scribe_Values.Look(ref tile, "PhobosReconMarkTile");
@@ -165,6 +218,13 @@ public sealed class ReconMark : IExposable
         Scribe_Values.Look(ref first, "PhobosReconMarkFirst", -1);
         Scribe_Values.Look(ref quick, "PhobosReconMarkQuick");
         Scribe_Collections.Look(ref lines, "PhobosReconMarkLines", LookMode.Value);
+        ReconKnown.Look(ref known, "PhobosReconMarkKnown");
+        ReconKnown.Look(ref told, "PhobosReconMarkTold");
+        Scribe_Values.Look(ref news, "PhobosReconMarkNews");
+        Scribe_Values.Look(ref reads, "PhobosReconMarkReads");
+        Scribe_Values.Look(ref toldOf, "PhobosReconMarkToldOf");
+        if (Scribe.mode == LoadSaveMode.Saving && home is { Destroyed: true }) home = null;
+        Scribe_References.Look(ref home, "PhobosReconMarkHome");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) lines ??= new List<string>();
     }
 }

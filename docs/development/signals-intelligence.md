@@ -1,8 +1,8 @@
 # Signals intelligence: keeping, reading and using what the colony hears (29 Dec 2026)
 
-**Status (29 Dec 2026):** design only, nothing built. Its list is `config/designs/si.json`: one firm slice with the owner's go
-(`si-nf-s1`, the flood of recon notices), one planned and waiting for a go (`si-s1`, [its plan](signals-intelligence-ledger.md)), and
-sixteen sketches. The owner answered its first six cards the same day ([the answers](#the-cards-and-the-owners-answers)); the plan's two wait.
+**Status (29 Dec 2026):** its first slice is built (`si-nf-s1`, the flood of recon notices: Framework 0.978.0, Signals and Society 0.591.0); nothing
+else is. Its list is `config/designs/si.json`: one more slice is planned and waits for a go (`si-s1`, [its plan](signals-intelligence-ledger.md)), and
+sixteen are sketches. The owner answered its first six cards the same day ([the answers](#the-cards-and-the-owners-answers)); the plan's two wait.
 **An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
@@ -10,7 +10,7 @@ Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or
 
 ## Read this first
 
-- **Nothing here is built.** The first slice, `si-nf-s1`, has the owner's go. `si-s1` is planned in full in
+- **Only the first slice is built**, `si-nf-s1`: [as built](#as-built-29-dec-2026). `si-s1` is planned in full in
   [the traffic ledger](signals-intelligence-ledger.md) and waits for a go. Every other slice is a sketch and needs its own plan and its own go.
 - **Rule 5 binds every later slice**: silence when nothing changed, and what is told is gathered. No ear, desk or computer may tell
   the player one thing at a time. The owner refused the first plan of this record over exactly that.
@@ -81,7 +81,7 @@ flowchart LR
 
 ## Part 0. Telling it without a flood (slice `si-nf-s1`)
 
-**Firm, with the owner's go** (29 Dec 2026, by card: "Record first, flood as a slice"). Built in a session of its own.
+**Built** on the owner's go (29 Dec 2026, by card: "Record first, flood as a slice"): [as built](#as-built-29-dec-2026).
 
 ### What was measured
 
@@ -109,9 +109,6 @@ In the owner's save of 29 Dec 2026, read with `python scripts/query-save.py sql`
   while there is room (`MailboxRule.Takes`). Reports sit in their own quiet folder, which is why the Inbox looks empty of them, but
   they count toward the cap. With 848 unread reports the box is full, so by the code new routine letters are refused. This was read
   in the code and counted in the save; it was not seen happening in play.
-
-**Until it is built**, a player can quieten it by hand: the mailbox's Senders page, the colony's own reports, "recon work-ups", set
-to inbox only or off.
 
 ### The rows
 
@@ -148,6 +145,28 @@ nothing new at all there is no line.
 - **Versions.** The two parked handoffs already name Framework 0.975.0 and 0.976.0, and Radio up to 0.593.0, in their files. Read
   both landing scripts before taking a number, and take a claim on each number used.
 - **No setting is added, removed or given a new default.**
+
+### As built (29 Dec 2026)
+
+Framework 0.978.0, Signals and Society 0.591.0. Its test rows are 3416 to 3422.
+
+| Row | As built |
+| --- | --- |
+| SI56 | **Things are compared, not lines of text, and across every sense at a place** [A]. A thing is gone only when the picture would have shown it had it been there (`ReconNewsRule`, game-free). Before, a quick look called half a place gone and the sharp picture after it called the same half new |
+| SI57 | What is told is the difference since the last report, kept on the marks (`ReconNews`). So one thing is told once however many pictures show it, and a thing that came and went between two reports is not told of [A] |
+| SI58 | As designed: nothing queued at that home, or six hours [A]. **Pictures a colonist reads are held the same way** [A], while one of them is at it |
+| SI59 | A town gathering for an attack was already told by its own letter and still is. A group heading for a home is told at once, **once each time it is seen**: pictures by two senses within an hour are one sighting [A] |
+| SI60 | A group being followed is a line of the report the first time, and again only when its course changes [A]. One pictured but not followed is told of only at the last place it was pictured [A]: 51 of the 220 first looks in the owner's save were groups on the move, each at a place of its own |
+| SI61 | `PhobosNotices.Gathered`, with `NoticeRule.Headline`. The report's button lists its places |
+| SI62 | An empty line from a job's worker means nothing to tell; null still gives the plain words |
+| SI63 | 50 [A], in `NoticeRule.KeptOfAKind`. It holds for every kind of report, not recon alone. Old ones go in the first hour after loading, and one message says so |
+
+**What a player may not expect.** A close look they asked for that finds nothing new is silent too, and so is a first look that finds nothing; the
+radio log has both. **The count in the headline** is every picture read at that home since its last report, quiet ones too.
+
+**Words** [A, for the owner to revise]: "Recon: 14 pictures read. Changes at 2 places, 3 places seen for the first time, 2 groups on the move followed."
+
+**A save from before it** kept only the marks' lines, so what a mark knew is worked out from them at its next picture. At worst, one thing that had already gone goes untold once.
 
 ### Other kinds that could flood next [C]
 
@@ -458,7 +477,7 @@ An answer says how a slice is built, not that it may be: each still needs its ow
 
 ## Slices
 
-The list is `config/designs/si.json`. `si-nf-s1` is firm and has the owner's go; `si-s1` is firm and waits for one; the rest are sketches.
+The list is `config/designs/si.json`. `si-nf-s1` is built; `si-s1` is firm and waits for one; the rest are sketches.
 
 | Slice | Name | Rows of this record |
 | --- | --- | --- |

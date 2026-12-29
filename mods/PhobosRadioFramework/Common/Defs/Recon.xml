@@ -738,7 +738,7 @@
   <Phobos.Framework.Computing.PhobosComputerJobDef>
     <defName>PhobosRadio_ReconWorkUp</defName>
     <label>recon work-up</label>
-    <description>A computer reads a recon picture on the home's store by itself, finding what the eye would miss in a coarse picture, and says what has changed there since the last picture.</description>
+    <description>A computer reads a recon picture on the home's store by itself, finding what the eye would miss in a coarse picture. What is new comes in the next recon report.</description>
     <workerClass>Phobos.Radio.Recon.ReconWorkUpWorker</workerClass>
     <work>50</work>
     <memoryGb>2</memoryGb>
@@ -746,27 +746,22 @@
     <notice>PhobosRadio_ReconWorkUps</notice>
   </Phobos.Framework.Computing.PhobosComputerJobDef>
 
+  <!-- One report for all the pictures read since the last (Radio 0.591.0; docs/development/signals-intelligence.md, SI56 to SI60); before that, a notice for every
+       work-up, which is where its defName is from. It stays, so what the player chose for it on the Senders page does. Words are the agent's [A]. -->
   <Phobos.Framework.Notices.PhobosNoticeKindDef>
     <defName>PhobosRadio_ReconWorkUps</defName>
-    <label>recon work-ups</label>
-    <description>A computer has worked up a recon picture: what it found, and what changed since the last picture of that place.</description>
+    <label>recon reports</label>
+    <description>What is new in the recon pictures read since the last report, by computer or by eye: a line for each place, and for each group on the move that is being followed. With nothing new, no report comes.</description>
     <groupLabel>computers</groupLabel>
   </Phobos.Framework.Notices.PhobosNoticeKindDef>
 
-  <!-- Track prediction's two kinds (Radio 0.448.0; the owner's card of 13 Dec 2026, "Every mover, loud if coming"): loud when a track heads for one of
-       the colony's homes, quiet for every other. Words are the agent's [A]. -->
+  <!-- Track prediction's loud kind (Radio 0.448.0; the owner's card of 13 Dec 2026, "Every mover, loud if coming"): a track that heads for one of the colony's
+       homes. Every other is a line of the recon report since Radio 0.591.0. Words are the agent's [A]. -->
   <Phobos.Framework.Notices.PhobosNoticeKindDef>
     <defName>PhobosRadio_TrackComing</defName>
     <label>track predictions: coming your way</label>
     <description>A work-up followed a caravan, a convoy or a raid from one recon picture to the next, and it is heading for one of the colony's homes.</description>
     <groupLabel>computers</groupLabel>
     <grade>Priority</grade>
-  </Phobos.Framework.Notices.PhobosNoticeKindDef>
-
-  <Phobos.Framework.Notices.PhobosNoticeKindDef>
-    <defName>PhobosRadio_Tracks</defName>
-    <label>track predictions</label>
-    <description>A work-up followed a caravan, a convoy or a raid from one recon picture to the next: which way it is heading, how fast, and where it should arrive.</description>
-    <groupLabel>computers</groupLabel>
   </Phobos.Framework.Notices.PhobosNoticeKindDef>
 </Defs>

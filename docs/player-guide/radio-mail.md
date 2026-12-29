@@ -55,6 +55,7 @@
 
 - **Who writes sets how all mail from one sender comes**: by its grade, opens, letter, lamp, line, silent, or not kept. **Line** is a line at the top of the screen that does not pause the game.
 - **The colony's own reports are under Who writes too**, one row for each kind, such as **Computers**. Quieten one before it ever comes. Until you choose, a routine report comes as a line, and kept ones wait in the **Reports** folder.
+- **Reports keep only the latest 50 of each kind**, read or not, so they never crowd out letters. **Pin** one to keep it.
 - **A stranger's letters only ever count as routine.** **Accept** takes them in as anyone you know. **Block** keeps nothing more from them.
 - **A strip under each letter draws how it came.** A pale part is waiting for a satellite or a band; a red stripe is jamming. Hover over a hop for its hours. **In words** gives the postmarks; **Drawn** goes back.
 - **What came of a letter is listed under it, as figures.** A **green dot** in the list means something more came of it since you read it.

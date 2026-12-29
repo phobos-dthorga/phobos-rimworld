@@ -248,6 +248,10 @@ public static class RadioDebugActions
     [DebugAction(Category, "Recon: bring every picture home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void BringReconHome() => Log.Message($"[PhobosRadio] {Recon.ReconPictures.BringHome()} recon picture(s) and quick look(s) came home. With none: no recon satellite has taken any yet.");
 
+    /// <summary>Radio 0.591.0 (docs/development/signals-intelligence.md, SI58): what the pictures found is told now, whatever is still being read, for testing.</summary>
+    [DebugAction(Category, "Recon: tell what waits now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TellRecon() => Log.Message($"[PhobosRadio] {Recon.ReconNews.TellNow()} recon report(s) told. With none: nothing new is waiting.");
+
     /// <summary>Radio 0.398.0: the selected colonist reads every recon picture at home at once, for testing.</summary>
     [DebugAction(Category, "Recon: read every picture (selected colonist)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void ReadRecon()

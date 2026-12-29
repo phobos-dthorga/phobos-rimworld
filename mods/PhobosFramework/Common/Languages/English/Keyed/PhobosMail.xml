@@ -19,6 +19,10 @@
 
   <PhobosMail_PersonAt>{PLACE}, {FACTION}</PhobosMail_PersonAt>
   <PhobosMail_ShowPlace>Show {PLACE}</PhobosMail_ShowPlace>
+  <!-- Framework 0.978.0: a report about several places at once, and the reports' own limit. Words are the agent's [A], for the owner to revise. -->
+  <PhobosMail_ShowPlaces>Show one of {COUNT} places</PhobosMail_ShowPlaces>
+  <PhobosMail_ShowPlacesTip>Choose one of the places in this report, and the world map goes there.</PhobosMail_ShowPlacesTip>
+  <PhobosMail_ReportsGo>The mail keeps the latest {MOST} reports of each kind. Older ones now go by themselves, read or not: {COUNT} so far. Pin a report to keep it.</PhobosMail_ReportsGo>
   <PhobosMail_ShowThing>Show the {THING}</PhobosMail_ShowThing>
 
   <!-- What the colony's other places have to say (Framework 0.442.0): whole lines, as the people there would write them. -->
@@ -28,6 +32,8 @@
 
   <PhobosFramework_SettingMostMailKept>Most mail kept</PhobosFramework_SettingMostMailKept>
   <PhobosFramework_SettingMostMailKeptDesc>How many letters the colony's mail keeps, in all its homes together. They stay until you throw them away. At this limit the oldest read routine letter goes first, then the oldest read letter of any grade. A letter that is unread or pinned never goes to make room; when nothing else can go, a new routine letter is turned away and you are told.
+
+Your own systems' reports, such as a computer's job done, keep only the latest 50 of each kind, read or not. Pin a report to keep it.
 
 Each letter takes about 2 to 3 kB in the save, so 1,000 of them are 2 to 3 MB.</PhobosFramework_SettingMostMailKeptDesc>
   <PhobosFramework_MostMailKeptOption>{MOST} letters</PhobosFramework_MostMailKeptOption>

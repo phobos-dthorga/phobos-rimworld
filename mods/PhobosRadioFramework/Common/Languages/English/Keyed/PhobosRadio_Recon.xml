@@ -152,6 +152,24 @@
   <PhobosRadioRecon_ChangedNothing>Nothing has changed since the last picture.</PhobosRadioRecon_ChangedNothing>
   <PhobosRadioRecon_ChangedNew>New since the last picture: {LINES}.</PhobosRadioRecon_ChangedNew>
   <PhobosRadioRecon_ChangedGone>Gone since the last picture: {LINES}.</PhobosRadioRecon_ChangedGone>
+  <!-- A town's siege or hard times, begun or over (Radio 0.591.0). -->
+  <PhobosRadioRecon_SiegeOn>{NAME} is under siege.</PhobosRadioRecon_SiegeOn>
+  <PhobosRadioRecon_SiegeOver>The siege of {NAME} is over.</PhobosRadioRecon_SiegeOver>
+  <PhobosRadioRecon_HardOn>{NAME} is in hard times.</PhobosRadioRecon_HardOn>
+  <PhobosRadioRecon_HardOver>The hard times in {NAME} are over.</PhobosRadioRecon_HardOver>
+  <!-- The recon report (Radio 0.591.0; docs/development/signals-intelligence.md, SI57 and SI61): its headline, then a line for each place. -->
+  <PhobosRadioRecon_NewsRead>Recon: {COUNT} pictures read.</PhobosRadioRecon_NewsRead>
+  <PhobosRadioRecon_NewsReadOne>Recon: 1 picture read.</PhobosRadioRecon_NewsReadOne>
+  <PhobosRadioRecon_NewsChanges>changes at {COUNT} places</PhobosRadioRecon_NewsChanges>
+  <PhobosRadioRecon_NewsChangesOne>changes at 1 place</PhobosRadioRecon_NewsChangesOne>
+  <PhobosRadioRecon_NewsFirst>{COUNT} places seen for the first time</PhobosRadioRecon_NewsFirst>
+  <PhobosRadioRecon_NewsFirstOne>1 place seen for the first time</PhobosRadioRecon_NewsFirstOne>
+  <PhobosRadioRecon_NewsMovers>{COUNT} groups on the move followed</PhobosRadioRecon_NewsMovers>
+  <PhobosRadioRecon_NewsMoversOne>1 group on the move followed</PhobosRadioRecon_NewsMoversOne>
+  <PhobosRadioRecon_NewsFirstLine>{PLACE}, seen for the first time {AGO} ago: {LINES}.</PhobosRadioRecon_NewsFirstLine>
+  <PhobosRadioRecon_NewsPlaceLine>{PLACE}, {AGO} ago. {CHANGES}</PhobosRadioRecon_NewsPlaceLine>
+  <PhobosRadioRecon_NewsNew>New: {LINES}.</PhobosRadioRecon_NewsNew>
+  <PhobosRadioRecon_NewsGone>Gone: {LINES}.</PhobosRadioRecon_NewsGone>
   <PhobosRadioRecon_FusedWith>Read together with the {FILES}.</PhobosRadioRecon_FusedWith>
 
   <!-- Radio 0.446.0: the rogue persona core. -->
@@ -188,7 +206,6 @@ It holds them while the rack has power. Cut its power (switch it off, or break i
   <PhobosRadioTrack_NoGoal>Nothing ahead of it looks like where it is going.</PhobosRadioTrack_NoGoal>
   <PhobosRadioTrack_From>{MACHINE} worked this out from {COUNT} sightings over {SPAN}.</PhobosRadioTrack_From>
   <PhobosRadioTrack_ComingLine>{NAME} is heading for {GOAL}</PhobosRadioTrack_ComingLine>
-  <PhobosRadioTrack_Line>{NAME} is heading {WAY}</PhobosRadioTrack_Line>
   <PhobosRadioTrack_MarkLabel>{NAME}?</PhobosRadioTrack_MarkLabel>
   <PhobosRadioTrack_MarkSeen>Where {NAME} should be now, if it kept going. Last seen {AGO} ago.</PhobosRadioTrack_MarkSeen>
   <PhobosRadioTrack_MarkGoal>Heading for {GOAL}, there in about {WHEN}.</PhobosRadioTrack_MarkGoal>

@@ -28,7 +28,8 @@ SAVED = {'PhobosSatU', 'PhobosSatV', 'PhobosSatLaunched', 'PhobosSatTurnFrom', '
          'PhobosSatLife', 'PhobosSatDishOpens', 'PhobosSatListening'}
 # What the game's own WorldObject saves.
 GAME = {'def', 'tile', 'ID', 'tickDelta', 'faction', 'creationGameTicks', 'questTags', 'comps'}
-LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
+# ReconKnown.Look saves a list of the things a mark knows under the key it is given (Radio 0.591.0).
+LOOK = re.compile(r'(?:Scribe_\w+|ReconKnown)\.Look\(\s*ref\s+\w+!?\s*,\s*"(\w+)"')
 
 
 def class_body(text, name):
@@ -211,14 +212,22 @@ class SatelliteSaveKeys(unittest.TestCase):
             ('ReconPicture.cs', 'ReconTask'): {'PhobosReconTaskTile', 'PhobosReconTaskAsked'},
             ('ReconPicture.cs', 'ReconMark'): {'PhobosReconMarkTile', 'PhobosReconMarkPlace', 'PhobosReconMarkTaken', 'PhobosReconMarkRead',
                                                'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines',
-                                               'PhobosReconMarkSense'},
+                                               'PhobosReconMarkSense',
+                                               # Radio 0.591.0 (signals intelligence SI57): what the place is known to hold, and what is still to be told.
+                                               'PhobosReconMarkKnown', 'PhobosReconMarkTold', 'PhobosReconMarkNews', 'PhobosReconMarkReads',
+                                               'PhobosReconMarkToldOf', 'PhobosReconMarkHome'},
+            # Radio 0.591.0: one of the things a mark knows, under a picture's own keys and two for a town's state.
+            ('ReconPicture.cs', 'ReconKnown'): {'PhobosReconKind', 'PhobosReconLabel', 'PhobosReconFaction', 'PhobosReconThing', 'PhobosReconMetal',
+                                                'PhobosReconSiege', 'PhobosReconHardTimes'},
             ('ReconPictures.cs', 'ReconPictures'): {'PhobosReconWaiting', 'PhobosReconMarks', 'PhobosReconNextId'},
             # Radio 0.448.0 (track prediction): the sightings and predictions, saved with the pictures.
             ('ReconTracks.cs', 'ReconTracks'): {'PhobosTrackSightings', 'PhobosTracks'},
             ('ReconTracks.cs', 'ReconSighting'): {'PhobosTrackThing', 'PhobosTrackTile', 'PhobosTrackTaken', 'PhobosTrackLabel', 'PhobosTrackFaction'},
             ('ReconTracks.cs', 'ReconTrack'): {'PhobosTrackThing', 'PhobosTrackLabel', 'PhobosTrackEarlier', 'PhobosTrackLast', 'PhobosTrackLastSeen',
                                                'PhobosTrackPace', 'PhobosTrackMargin', 'PhobosTrackRoad', 'PhobosTrackGoal', 'PhobosTrackGoalTile',
-                                               'PhobosTrackArrives', 'PhobosTrackComing'},
+                                               'PhobosTrackArrives', 'PhobosTrackComing',
+                                               # Radio 0.591.0 (SI60): whose it is, and since when and at which home it waits for the recon report.
+                                               'PhobosTrackFaction', 'PhobosTrackUntold', 'PhobosTrackHome'},
         }
         for (file, name), keys in expected.items():
             text = (RECON / file).read_text(encoding='utf-8')
@@ -230,6 +239,10 @@ class SatelliteSaveKeys(unittest.TestCase):
                      # Radio 0.402.0: the senses and how strongly a station was heard.
                      'Light', 'Heat', 'Radar', 'Signals', 'Faint', 'Clear', 'Strong'):
             self.assertRegex(rule, r'(?m)^\s+' + name + ',')
+        # Radio 0.591.0: what is known of a town's siege and hard times, saved by name too.
+        news = (ROOT / 'src' / 'PhobosRadio' / 'Physics' / 'ReconNewsRule.cs').read_text(encoding='utf-8')
+        for name in ('Unknown', 'No', 'Yes'):
+            self.assertRegex(news, r'(?m)^\s+' + name + ',')
         # The satellite's own keys stay as they were: the camera adds none to it.
         self.assertEqual(SAVED, self.saved_keys())
 

@@ -91,9 +91,9 @@ The owner's card 5, fitted to the four grades. The fitting is the agent's [A].
 - **At the limit, the oldest read Routine message goes first**, then the oldest read of any grade. What is unread, kept with a pin or still waiting somewhere never goes to make room. When nothing may go,
   a new Routine message is turned away and its sender is told.
 - **A setting**, "Most mail kept": 250, 500, **1,000**, 2,500.
-- **Reports, once SI63 is built** (designed 29 Dec 2026 in [signals intelligence](signals-intelligence.md), slice `si-nf-s1`; not built): the colony's own reports keep the
+- **Reports** (SI63 of [signals intelligence](signals-intelligence.md), built 29 Dec 2026, Framework 0.978.0): the colony's own reports keep the
   latest 50 of each kind [O; the 50 is A], and an older one goes by itself, read or not, unless it is pinned. This changes "what is unread never goes" for
-  reports only; letters stay as above. Until then a report counts toward the limit like any mail, so by the code a box full of unread reports turns new
+  reports only; letters stay as above. Before it a report counted toward the limit like any mail, so by the code a box full of unread reports turned new
   Routine letters away [C: read in `MailboxRule`, and counted in the owner's save, where 848 unread reports filled the box; not seen happening in play].
 
 ## The rows

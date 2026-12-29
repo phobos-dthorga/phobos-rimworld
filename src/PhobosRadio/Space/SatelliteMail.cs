@@ -1453,6 +1453,8 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
             Recon.ReconPictures.Look();
             // Radio 0.436.0 (RS10): pictures on a home's store queue their work-ups on its computers.
             Recon.ReconWorkUps.Look();
+            // Radio 0.591.0 (docs/development/signals-intelligence.md, SI58): what they found is told once the last of them is done.
+            Recon.ReconNews.Look();
         }
         if (now % JointResearch.LookTicks == 407) JointResearch.Look();
     }

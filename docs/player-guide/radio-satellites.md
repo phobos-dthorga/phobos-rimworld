@@ -167,8 +167,12 @@ satellites** (after communications satellites), make one at the fabrication benc
   a wide look, two for a close one. By eye, a quick look shows towns; a wide look camps, convoys and a town under siege too; only a close
   look shows a wreck, or whether a town is in hard times.
 - **A computer works up pictures on the home's store by itself** ([computers](computers.md#jobs-and-research-help)): it finds more than
-  the eye in a coarse picture, and says what is new and what is gone since the place's last picture. **Neural picture analysis** and
-  **picture fusion** (research) let it find more again.
+  the eye in a coarse picture. **Neural picture analysis** and **picture fusion** (research) let it find more again.
+- **What is new comes as one line and one report**, when the computers have finished, or after six hours if they are still busy. The
+  report has a line for each place: what is new, what is gone, and what was seen there for the first time. Its button takes you there.
+- **No report means nothing has changed**, also after a close look you asked for. The place's mark shows when it was last pictured.
+- **A blurry picture never calls anything gone.** Only a picture sharp enough to have shown a thing can say that it has left.
+- **What cannot wait never does**: a group heading for your home, or a town gathering for an attack, is a letter at once.
 - **What was read goes on the world map as a mark with its age**, fading over two months; hover over it, or click it, for what was seen
   and when. A town in a picture counts as heard of for [the living economy](radio-towns.md#good-times-and-hard-times-the-living-economy) from the picture's date.
 

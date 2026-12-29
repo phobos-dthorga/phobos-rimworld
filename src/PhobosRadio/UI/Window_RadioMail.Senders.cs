@@ -77,7 +77,8 @@ public sealed partial class Window_RadioMail
             (int letters, long lastAt) = counts.GetValueOrDefault(message.sender);
             counts[message.sender] = (letters + 1, Math.Max(lastAt, message.arrivedAt));
         }
-        senders.AddRange(PhobosMail.Senders.OrderBy(sender => sender.blocked).ThenByDescending(sender => sender.ours).ThenBy(sender => sender.name)
+        // Radio 0.591.0: a kind of notice that is no more has no row, though its reports stay in their folder.
+        senders.AddRange(PhobosMail.Senders.Where(static sender => !MailNotices.Retired(sender)).OrderBy(sender => sender.blocked).ThenByDescending(sender => sender.ours).ThenBy(sender => sender.name)
             .Select(sender => new SenderRow(sender, counts.GetValueOrDefault(sender.key).Letters, counts.GetValueOrDefault(sender.key).LastAt)));
     }
 

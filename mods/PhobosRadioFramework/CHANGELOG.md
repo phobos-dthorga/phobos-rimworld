@@ -5,6 +5,39 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.591.0] - 2026-12-29 - Draft
+
+What the recon pictures found, told once (docs/development/signals-intelligence.md, SI56 to SI60): slice si-nf-s1, on the owner's go of 29 Dec 2026, in one commit with Framework 0.978.0. In the owner's save
+850 of 1,002 kept messages were recon work-ups, and 585 of those said that nothing had changed. The owner chose silence when nothing is new, and one report once the computers have finished. Agent-authored, for
+the owner to revise: the six hours, every word, that pictures read by eye go in the same report, when a group being followed is told of again, and what counts as gone. No setting is added, removed or given a
+new default.
+
+### Changed
+
+- **Recon pictures no longer flood you with notices.** A picture that shows nothing new says nothing. What is new comes as one line and one report, with a line for each place, once your computers have finished,
+  or after six hours at most.
+- **Pictures that a colonist reads go in the same report**, in place of a message for each.
+- **A group followed by Track prediction is a line of that report**, and again only when it changes course. One heading for your home is still a letter at once.
+- **Every picture read still has its line in the radio log**, those that a colonist read now also with what has changed.
+
+### Fixed
+
+- **A blurry picture no longer calls a camp gone, and the next sharp one no longer calls it new.** Only a picture that would have shown a thing can say that it has left, and what one kind of picture has found
+  is no longer new to another.
+- **A group heading for your home is told of once for each time it is seen**, not once for each kind of picture that shows it.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.978.0 or newer.
+
+### For modders
+
+- The notice kind PhobosRadio_Tracks is gone. PhobosRadio_ReconWorkUps is now the recon report.
+
+### Save compatibility
+
+- Safe to update mid-game. What you chose for recon work-ups on the Who writes page now holds for the recon report. Something that left a place before you updated may go untold.
+
 ## [0.590.2] - 2026-12-29 - Draft
 
 One fault from the owner's game of 28 Dec 2026, on 0.580.2, which took back rows 1575, 808 and 1400 of the test list: a null reference in PassiveRadar.Sees as a gravship lifted off with a passive radar

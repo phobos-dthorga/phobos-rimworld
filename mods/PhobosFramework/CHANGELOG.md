@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.978.0] - 2026-12-29 - Draft
+
+A gathered notice, and reports that never crowd out letters (docs/development/signals-intelligence.md, SI61 to SI63): slice si-nf-s1, on the owner's go of 29 Dec 2026, in one commit with Signals and Society
+0.591.0. The owner chose that reports keep the latest few of each kind; the 50 and every word are agent-authored, for the owner to revise. No setting is added, removed or given a new default. The description
+of Most mail kept now says what reports do.
+
+### Added
+
+- **A report about several places has a button that lists them**, and shows the one you choose on the world map.
+
+### Changed
+
+- **The mail keeps the latest 50 reports of each kind**, read or not, so what your own systems report never crowds out letters. Pin a report to keep it. A message says so once, the first time old ones go.
+
+### Fixed
+
+- **A mailbox full of unread reports no longer turns new letters away.**
+
+### For modders
+
+- PhobosNotices.Gathered tells many things as one line and one report, with a line for each and a jump to each place. NoticeRule.Headline words the first line.
+- A computer job's worker may return an empty line from Finish: nothing is told. Null still gives the kind's plain words.
+
+### Save compatibility
+
+- Safe to update mid-game. In the first hour after loading, reports older than the latest 50 of their kind go, unless they are pinned. Letters stay.
+
 ## [0.977.0] - 2026-12-29 - Draft
 
 Fuel tanks that survive (docs/development/aircraft-protection.md, GP12 to GP15): slice gp-s2, on the owner's go of 29 Dec 2026, given by starting its session. The owner chose, by cards the same day, that a burst

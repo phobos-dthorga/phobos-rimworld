@@ -57,7 +57,11 @@ public class ComputerJobWorker
     /// <summary>Whether a queued job is still wanted: false drops it, as when what it works on is gone.</summary>
     public virtual bool StillWanted(ComputerJob job, CompPhobosComputerJobs at) => true;
 
-    /// <summary>It is whole: makes what it makes, and returns the line its notice says; null for the kind's plain words.</summary>
+    /// <summary>
+    /// It is whole: makes what it makes, and returns the line its notice says; null for the kind's plain words. An empty line says there is nothing to tell (Framework 0.978.0;
+    /// docs/development/signals-intelligence.md, SI62), and no notice is sent: for a kind whose results are worth telling only now and then, or are told gathered
+    /// (<see cref="PhobosNotices.Gathered"/>).
+    /// </summary>
     public virtual string? Finish(ComputerJob job, CompPhobosComputerJobs at) => null;
 
     /// <summary>The jobs of this kind a player may add by hand at this computer.</summary>
@@ -309,8 +313,9 @@ public class CompPhobosComputerJobs : ThingComp
     void Finish(ComputerJob job)
     {
         string? line = job.def!.Worker.Finish(job, this);
-        string text = line ?? "PhobosComputing_JobDone".Translate(job.label.Named("JOB"), parent.LabelShort.Named("MACHINE")).Resolve();
-        if (job.def.notice != null) PhobosNotices.Send(job.def.notice, text, parent);
+        // An empty line: its worker has nothing to tell (Framework 0.978.0, SI62).
+        if (job.def.notice != null && line != "")
+            PhobosNotices.Send(job.def.notice, line ?? "PhobosComputing_JobDone".Translate(job.label.Named("JOB"), parent.LabelShort.Named("MACHINE")).Resolve(), parent);
         if (Seen.Wants("computing.job-done", parent, job.def.defName)) Seen.Note("computing.job-done", parent, job.label + " on " + parent.LabelShort, job.def.defName);
     }
 

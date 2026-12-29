@@ -28,10 +28,8 @@
         "record: docs/development/radio-mail.md"
       ],
       "go": {"date": "2026-12-29", "words": "Record first, flood as a slice (by card, after: \"We need some way of handling that far better than what is the situation right now\")"},
-      "waits": [
-        "the two parked handoffs name Framework 0.975.0 and 0.976.0 and Radio up to 0.593.0: read both landing scripts before taking a version number",
-        "fh-s3 moves the Computing folder into Signals and Society: whichever lands second follows the other"
-      ],
+      "tests": ["3416", "3417", "3418", "3419", "3420", "3421", "3422"],
+      "built": [{"mod": "PhobosFramework", "version": "0.978.0"}, {"mod": "PhobosRadioFramework", "version": "0.591.0"}],
       "rows": ["SI56-SI63"]
     },
     {

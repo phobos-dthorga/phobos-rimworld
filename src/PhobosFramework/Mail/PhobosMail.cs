@@ -27,6 +27,8 @@ public static class PhobosMail
     static List<MailSent> sent = new();
     static int nextId = 1;
     static int toldFullTick = -99999;
+    /// <summary>The player has been told once that old reports go by themselves (Framework 0.978.0; SI63). Saved.</summary>
+    static bool toldReportsGo;
 
     // What the alert and the lamps ask every frame or so, counted again only when something has changed.
     static readonly Dictionary<MapParent, int> unreadAt = new();
@@ -55,6 +57,7 @@ public static class PhobosMail
         sent = new List<MailSent>();
         nextId = 1;
         toldFullTick = -99999;
+        toldReportsGo = false;
         // Framework 0.507.0 (MA13 to MA15): the ties between places and the promises made by mail are the mail's, and go with it.
         MailTies.Clear();
         MailPromises.Clear();
@@ -67,6 +70,7 @@ public static class PhobosMail
         Scribe_Collections.Look(ref senders, "PhobosMailSenders", LookMode.Deep);
         Scribe_Collections.Look(ref sent, "PhobosMailSent", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosMailNextId", 1);
+        Scribe_Values.Look(ref toldReportsGo, "PhobosMailToldReportsGo");
         MailTies.ExposeData();
         MailPromises.ExposeData();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
@@ -292,19 +296,42 @@ public static class PhobosMail
     /// Lets go of all but the last few messages of one kind that share their <see cref="PhobosMessage.data"/> (Framework 0.470.0): for letters that go on and on between two people. Pinned
     /// ones stay. Returns how many went.
     /// </summary>
-    public static int KeepLast(PhobosMailKindDef kind, string data, int most)
+    public static int KeepLast(PhobosMailKindDef kind, string data, int most) => KeepLast(message => message.kind == kind && message.data == data, most);
+
+    /// <summary>
+    /// Lets go of all but the latest few reports of each of these kinds of notice (Framework 0.978.0; docs/development/signals-intelligence.md, SI63), read or not: reports nobody reads
+    /// must never crowd letters out of the box. Pinned ones stay. The player is told the first time any go, and never again.
+    /// </summary>
+    /// <param name="keys">The kinds, by their senders' keys.</param>
+    internal static void KeepLatestReports(IReadOnlyList<string> keys, int most)
     {
-        List<PhobosMessage> same = messages.FindAll(message => message.kind == kind && message.data == data);
+        if (messages.Count <= most) return;
+        int gone = 0;
+        foreach (string key in keys) gone += KeepLast(message => message.sender == key, most);
+        if (gone == 0) return;
+        if (Seen.Wants("framework.mail-reports-let-go"))
+            Seen.Note("framework.mail-reports-let-go", null, gone + " of " + (messages.Count + gone), null, new[]
+            {
+                new KeyValuePair<string, double>("gone", gone), new KeyValuePair<string, double>("kept", messages.Count),
+                // The most still kept of one kind, pinned ones apart: read back, so a limit that did not hold shows.
+                new KeyValuePair<string, double>("left", keys.Max(key => messages.Count(message => message.sender == key && !message.pinned))),
+            });
+        if (toldReportsGo) return;
+        toldReportsGo = true;
+        Verse.Messages.Message("PhobosMail_ReportsGo".Translate(NoticeRule.KeptOfAKind.Named("MOST"), gone.Named("COUNT")), MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    static int KeepLast(Predicate<PhobosMessage> which, int most)
+    {
+        List<PhobosMessage> same = messages.FindAll(which);
         if (same.Count <= most) return 0;
         List<int> go = MailboxRule.BeforeTheLast(same.ConvertAll(static message => message.pinned), most);
         if (go.Count == 0) return 0;
-        foreach (int index in go)
-        {
-            messages.Remove(same[index]);
-            Letter_PhobosMail.Drop(same[index]);
-        }
+        var gone = go.Select(index => same[index]).ToHashSet();
+        messages.RemoveAll(gone.Contains);
+        foreach (PhobosMessage message in gone) Letter_PhobosMail.Drop(message);
         Changed();
-        return go.Count;
+        return gone.Count;
     }
 
     // ---- Many at once (Framework 0.464.0): one change of the mail, however many it is done to ----
@@ -520,6 +547,9 @@ public static class PhobosMail
 /// <summary>Saves the colony's mail (Framework 0.439.0), and tidies an older save's once. Nothing is done in play.</summary>
 public sealed class GameComponent_PhobosMail : GameComponent
 {
+    /// <summary>The reports of an older save have been looked over once in this game (Framework 0.978.0). Not saved: with nothing to tidy, a look costs next to nothing.</summary>
+    [Unsaved] bool tidied;
+
     // Made once for each game, new or loaded: nothing of another game's mail stays, even in a save from before this existed.
     public GameComponent_PhobosMail(Game game) => PhobosMail.Clear();
 
@@ -532,10 +562,14 @@ public sealed class GameComponent_PhobosMail : GameComponent
         PhobosMail.KnowNotices();
     }
 
-    // Framework 0.507.0 (MA13): once a game hour, the promises made by mail are looked at; nothing else ticks here.
+    // Framework 0.507.0 (MA13): once a game hour, the promises made by mail are looked at; in the first, old reports go too (Framework 0.978.0, SI63). Nothing else ticks here.
     public override void GameComponentTick()
     {
-        if (Find.TickManager.TicksGame % GenDate.TicksPerHour == 307) MailPromises.Hourly();
+        if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 307) return;
+        MailPromises.Hourly();
+        if (tidied) return;
+        tidied = true;
+        MailNotices.Tidy();
     }
 }
 

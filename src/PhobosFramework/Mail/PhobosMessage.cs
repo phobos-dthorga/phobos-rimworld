@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Notices;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -80,6 +81,8 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
     public string homeName = "?";
     /// <summary>The place it is from, while there is one.</summary>
     public WorldObject? place;
+    /// <summary>The places a gathered report is about, each with its jump (Framework 0.978.0; docs/development/signals-intelligence.md, SI61); mostly none.</summary>
+    public List<NoticePlace> places = new();
     /// <summary>Its stamp: whose sign, in what colour.</summary>
     public FactionDef? stamp;
     public Color stampColour = Color.grey;
@@ -189,6 +192,8 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
         Scribe_References.Look(ref home, "PhobosHome");
         Scribe_Values.Look(ref homeName, "PhobosHomeName", "?");
         Scribe_References.Look(ref place, "PhobosFromPlace");
+        // Written only where there are any: most letters have none.
+        if (Scribe.mode != LoadSaveMode.Saving || places.Count > 0) Scribe_Collections.Look(ref places, "PhobosPlaces", LookMode.Deep);
         Scribe_Defs.Look(ref stamp, "PhobosStamp");
         Scribe_Values.Look(ref stampColour, "PhobosStampColour", Color.grey);
         Scribe_Values.Look(ref subject, "PhobosSubject", "");
@@ -216,6 +221,8 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
         Scribe_Values.Look(ref newResults, "PhobosNewResults");
         Scribe_Values.Look(ref piece, "PhobosPiece");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        places ??= new List<NoticePlace>();
+        places.RemoveAll(static one => one == null);
         marks ??= new List<MailPostmark>();
         marks.RemoveAll(mark => mark == null);
         results ??= new List<MailResult>();

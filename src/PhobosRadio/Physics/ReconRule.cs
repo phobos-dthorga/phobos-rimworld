@@ -119,16 +119,6 @@ public static class ReconRule
         return (quick ? units / 4 : units, gb, wide);
     }
 
-    /// <summary>What a work-up finds new since the place's last mark by the same sense, and what is gone from it, in the order each list had them.</summary>
-    public static (List<string> Added, List<string> Gone) Changes(IReadOnlyList<string> before, IReadOnlyList<string> now)
-    {
-        var added = new List<string>();
-        var gone = new List<string>();
-        foreach (string line in now) if (!before.Contains(line)) added.Add(line);
-        foreach (string line in before) if (!now.Contains(line)) gone.Add(line);
-        return (added, gone);
-    }
-
     /// <summary>How much sharper a close look is than a wide one [authored: after Sentinel-2's 10 m against a wide strip's coarser cells].</summary>
     public const double CloseSharpness = 4.0;
 
