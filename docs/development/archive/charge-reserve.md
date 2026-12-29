@@ -50,4 +50,4 @@ A caller needs a reading on any scale, a floor on the same scale and ranked load
 buildings draw on the game's own power net, whose batteries are not ours to model; a building of ours with its own modelled battery
 would call the rule the same way.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X49: a device's charge follows the same rule, and it charges aboard a vehicle.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X49: a device's charge follows the same rule, and it charges aboard a vehicle.

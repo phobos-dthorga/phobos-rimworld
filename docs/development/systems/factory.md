@@ -6,8 +6,8 @@ bills set aside, the automated fabrication bay with generated bills, the deep fa
 sixteen mods, and piped water with food poisoning under Dubs Bad Hygiene. **Since 0.21.0 (18 Dec 2026)** the "Bring missing
 materials" switch ([below](#bring-missing-materials)). **Passed in game by the owner:** the human-meat bill (28
 Oct 2026), the drug lab bills on their machines (29 Oct), belts taking from switched-on storage only from behind (29 and 30 Oct),
-a bill with no recipe taken off a machine (10 Nov), and row 194 (a deep hopper takes four stacks of output). **Not yet tested in
-game:** everything else, including rows P3, 25, 97 and 169.
+a bill with no recipe taken off a machine (10 Nov), and row 194 (a deep hopper takes four stacks of output). **No verdict
+given yet:** everything else, including rows P3, 25, 97 and 169.
 
 This page says how D'thorga Factory Additions works now: what it adds to **Vanilla Furniture Expanded - Factory** (VFE Factory)
 and the Pipe System inside Vanilla Expanded Framework that runs VFE Factory's machines. Three neighbours have pages or homes of
@@ -406,6 +406,6 @@ None of these is a test in game, bar the rows marked passed.
   drafted report on oversized batches and the earlier modders' notes), [VFE Factory conveyors and
   hoppers](../archive/vfe-factory-conveyors.md) (how VFE Factory's belts pull and push, read from its code).
 - **The guide**: [the player guide's Factory chapter](../../player-guide/factory.md).
-- **Records kept in place** (they cover the factory and another system): [universal hoppers](../universal-hoppers.md).
+- **Records kept in place** (they cover the factory and another system): [universal hoppers](../archive/universal-hoppers.md).
 - **Also cited**: [patches for other authors' faults](../temporary-patches.md), [the crash record of 9
   Nov](../archive/crash-2026-11-09-stack-overflow.md) (the bills 0.12.1 removed).

@@ -52,7 +52,7 @@ With an instrument standing, the next few weathers are chosen a few days early, 
 rainfall, temperature and conditions. The station sees them truly up to a point, plays the days ahead 200 times from there, and
 counts how many had rain. A fire, a drought or a sudden cold still changes the sky as it would without the mod: what was chosen
 early is then dropped and chosen again. The whole of it, and how it was tested, is in
-[the design record](../../docs/development/weather-station.md).
+[the design record](../../docs/development/world/weather-station.md).
 
 ## Settings
 

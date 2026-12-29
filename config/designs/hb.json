@@ -4,9 +4,9 @@
     "id": "hb",
     "title": "Beside Hard Burn",
     "records": [
-      "docs/development/hard-burn-review-2026-12-29.md",
-      "docs/development/things-in-orbit.md",
-      "docs/development/secured-aboard.md"
+      "docs/development/archive/hard-burn-review-2026-12-29.md",
+      "docs/development/archive/things-in-orbit.md",
+      "docs/development/space/secured-aboard.md"
     ]
   },
   "slices": [
@@ -20,7 +20,7 @@
         "src/PhobosRadio/RadioMod.cs",
         "mods/PhobosRadioFramework/Common/Languages/",
         "docs/player-guide/radio-satellites.md",
-        "record: docs/development/radio-from-orbit.md"
+        "record: docs/development/archive/radio-from-orbit.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -45,7 +45,7 @@
         "mods/PhobosRadioFramework/LoadFolders.xml",
         "docs/development/tie-in-register.md",
         "docs/player-guide/radar.md",
-        "record: docs/development/hard-burn-review-2026-12-29.md"
+        "record: docs/development/archive/hard-burn-review-2026-12-29.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -66,8 +66,8 @@
       "name": "Our goods at Hard Burn's stations, the table: which goods of ours at which of its 18 trader kinds, put to the owner by card before anything ships",
       "state": "firm",
       "touches": [
-        "record: docs/development/hard-burn-review-2026-12-29.md",
-        "record: docs/development/trade-stock.md"
+        "record: docs/development/archive/hard-burn-review-2026-12-29.md",
+        "record: docs/development/world/trade-stock.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -92,7 +92,7 @@
         "mods/PhobosFramework/LoadFolders.xml",
         "mods/PhobosRadioFramework/Mods/HardBurn/",
         "docs/development/tie-in-register.md",
-        "record: docs/development/trade-stock.md"
+        "record: docs/development/world/trade-stock.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -130,10 +130,10 @@
         "mods/PhobosRadioFramework/Common/Languages/",
         "docs/player-guide/radar.md",
         "docs/player-guide/radio-satellites.md",
-        "record: docs/development/things-in-orbit.md",
-        "record: docs/development/radar-and-air-defence.md",
-        "record: docs/development/recon-satellites.md",
-        "record: docs/development/launch-control.md"
+        "record: docs/development/archive/things-in-orbit.md",
+        "record: docs/development/signals-and-defence/radar-and-air-defence.md",
+        "record: docs/development/space/recon-satellites.md",
+        "record: docs/development/space/launch-control.md"
       ],
       "go": {
         "date": "2026-12-30",
@@ -244,11 +244,11 @@
         "mods/PhobosFramework/Mods/HardBurn/",
         "mods/PhobosFramework/LoadFolders.xml",
         "docs/development/tie-in-register.md",
-        "record: docs/development/secured-aboard.md",
-        "record: docs/development/vehicle-low-loader.md",
-        "record: docs/development/vehicle-emergent-play.md",
-        "record: docs/development/machine-systems.md",
-        "record: docs/development/tank-farm.md"
+        "record: docs/development/space/secured-aboard.md",
+        "record: docs/development/vehicles/vehicle-low-loader.md",
+        "record: docs/development/archive/vehicle-emergent-play.md",
+        "record: docs/development/machines-and-chemistry/machine-systems.md",
+        "record: docs/development/archive/tank-farm.md"
       ],
       "go": {
         "date": "2026-12-30",

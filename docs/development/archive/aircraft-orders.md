@@ -5,7 +5,7 @@
 mission, here and across the world, AO1 and AO6 ([its section](#what-ao-s2-built)). `ao-s3` is built (Framework 0.893.0): Taxi
 to the start, AO2 ([its section](#what-ao-s3-built)). The owner's three mission answers are built (Framework 0.897.0:
 [what they changed](#the-mission-answers)). No question is open. Since Framework 0.922.0 a mission over another place shows its reach, asks how long to keep fuel for
-and circles a point you pick ([attack runs and sorties](../aircraft-attack-runs.md#what-ar-s3-built-and-how-it-differs-from-the-design)).
+and circles a point you pick ([attack runs and sorties](aircraft-attack-runs.md#what-ar-s3-built-and-how-it-differs-from-the-design)).
 
 ## The owner's choices (9 Dec 2026, by card in the Companion)
 
@@ -218,6 +218,6 @@ Framework 0.897.0, 24 Dec 2026: the owner's three cards above. Figures are uncha
   town whose map is open already is not attacked by arriving, so it is not asked about.
 - **Other factions** do not use missions. **A captured aircraft** does.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: orders given from a desk on the data network.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X17: orders given from a desk on the data network.
 
-**Linked from [attack runs and sorties](../aircraft-attack-runs.md)** (23 Dec 2026, design only): AR28 to AR34: the sortie stands on AO1 and adds no second order; AO3 reads stores as it reads turrets (JW15); AO2 and AO5 are the jet's strip and stand. These rows now have a design list, `config/designs/ao.json` (`ao-s1` to `ao-s3`), so other slices can wait on them. **Two corrections to what this record says of potemkinvillager's Sortie**, from his builds of 15 to 19 Dec 2026: his fuel rule asks for 3,600 ticks over the target, which his text calls a minute, not an hour; and his sortie now opens a place that has no map yet.
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR28 to AR34: the sortie stands on AO1 and adds no second order; AO3 reads stores as it reads turrets (JW15); AO2 and AO5 are the jet's strip and stand. These rows now have a design list, `config/designs/ao.json` (`ao-s1` to `ao-s3`), so other slices can wait on them. **Two corrections to what this record says of potemkinvillager's Sortie**, from his builds of 15 to 19 Dec 2026: his fuel rule asks for 3,600 ticks over the target, which his text calls a minute, not an hour; and his sortie now opens a place that has no map yet.

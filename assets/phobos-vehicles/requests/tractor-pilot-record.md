@@ -3,7 +3,7 @@
 **What was bought.** Two attempts of the medium tractor's body, north facing, bare, from the OpenAI image API (gpt-image-2, **high
 quality**, 1024 x 1792: twice its 4 x 7 drawn size, the owner's lesson of 20 Nov 2026 on fine detail), at the owner's go of 20 Nov 2026
 with a US$0.62 cap. Dry run first: at most US$0.59. Spent: about **US$0.332**. Request: [tractor-pilot.json](tractor-pilot.json); design:
-[farming batch two](../../../docs/development/farming-batch-two.md).
+[farming batch two](../../../docs/development/archive/farming-batch-two.md).
 
 **Reference, our own.** Image 1, the combine's body the owner picked on 19 Nov 2026. No game or other author's art was uploaded. The
 runner's near-copy check flagged neither.

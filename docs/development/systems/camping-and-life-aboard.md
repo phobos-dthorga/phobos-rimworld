@@ -6,7 +6,7 @@ power budget (outlet, house battery, fridge), the camp order with tents, awnings
 tents, the camper trailer as a camp, cab bunks and sleeping aboard, driving through the night, caravan cooking, walk-in cabins,
 life aboard and hotboxing, the cab's climate and moods, the crew water tank, three crew machines, and people using parked
 vehicles by themselves. **Passed in game by the
-owner:** none of this system's rows. **Not yet tested in game:** all of it; its rows are listed under [Tests](#tests).
+owner:** none of this system's rows. **No verdict given yet:** all of it; its rows are listed under [Tests](#tests).
 
 This page says how camping and life aboard work now. Why they are this way is in the [decision
 log](../decisions/camping-and-life-aboard.md) and the [archived records](#why-it-is-this-way). How the vehicle code is laid out
@@ -153,7 +153,7 @@ awning); the rear tent takes either. Sizes are in `Rules/CampLayoutRule.cs`.
 
 - **A walk-in cabin** is a pocket map built from rows in the vehicle's Def: `S` seat, `L`/`l` litter, `B`/`b` bed, `T` tank, `E`
   way out, `.` floor (`CabinLayoutRule`, in the core's `src/PhobosFramework/Rules/` since Framework 0.721.0, with the layout
-  step `GenStep_PhobosInsideLayout` in `src/PhobosFramework.Vehicles/Insides/`; [walk-in machines](../walk-in-machines.md), WR2). The Osprey is the only vehicle with one; its layout changes with its ferry
+  step `GenStep_PhobosInsideLayout` in `src/PhobosFramework.Vehicles/Insides/`; [walk-in machines](../archive/walk-in-machines.md), WR2). The Osprey is the only vehicle with one; its layout changes with its ferry
   tank and litter fittings. Its own wall stands one cell round the layout, never under 4 cells a side (`CabinLayoutRule.MapSide`, Framework
   0.573.1): with the map's edge as its wall the game took it for open ground, so its litters could never be for prisoners, and the
   3-wide map was too narrow for the camera, which keeps 2 cells from each edge and shook.
@@ -440,7 +440,7 @@ None of these is a test in game.
 - **Archived records**, kept unchanged for their history: [vehicle accessories](../archive/vehicle-accessories.md) (camp gear,
   berths and the power budget), [hotboxing](../archive/vehicle-hotboxing.md) and [walk-in cabins](../archive/vehicle-cabins.md).
 - **Records kept in place** (they cover camping and another system): [the world map and the
-  cab](../vehicle-world-map-design.md), [the field kitchen trailer](../vehicle-field-kitchen.md), [crew
-  machines](../vehicle-crew-machines.md), [working trailers](../vehicle-trailers.md).
+  cab](../archive/vehicle-world-map-design.md), [the field kitchen trailer](../archive/vehicle-field-kitchen.md), [crew
+  machines](../vehicles/vehicle-crew-machines.md), [working trailers](../vehicles/vehicle-trailers.md).
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X35: the camp's laptop desk and pocket devices ask one way-finder (design only).
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X35: the camp's laptop desk and pocket devices ask one way-finder (design only).

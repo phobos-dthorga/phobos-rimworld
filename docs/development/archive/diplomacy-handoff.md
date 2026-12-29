@@ -2,15 +2,15 @@
 
 **The owner asked for this** (15 Dec 2026): "Write a hand-off for diplomacy step 1". The session "Wars of ours handoff" built wars of ours'
 step 5 and put the diplomacy review to the owner as fourteen cards on 14 Dec 2026; it wrote this file. The record is
-[client-states-wars-diplomacy.md](../client-states-wars-diplomacy.md): read its
-[Slice 7: diplomacy, a design review](../client-states-wars-diplomacy.md#slice-7-diplomacy-a-design-review-14-dec-2026) first (rows DP1 to
-DP14, every card as put, the owner's answers), then [Slice 6 as built](../client-states-wars-diplomacy.md#slice-6-as-built), step 5, which this
+[client-states-wars-diplomacy.md](../world/client-states-wars-diplomacy.md): read its
+[Slice 7: diplomacy, a design review](../world/client-states-wars-diplomacy.md#slice-7-diplomacy-a-design-review-14-dec-2026) first (rows DP1 to
+DP14, every card as put, the owner's answers), then [Slice 6 as built](../world/client-states-wars-diplomacy.md#slice-6-as-built), step 5, which this
 step stands on.
 
 **Status (15 Dec 2026):** step 1 is designed in full (DS1 to DS14, the owner's ten answers S1 to S10, in the record's
-[Slice 7, step 1: designed](../client-states-wars-diplomacy.md#slice-7-step-1-designed-15-dec-2026)); passage waits for territories of ours, a
+[Slice 7, step 1: designed](../world/client-states-wars-diplomacy.md#slice-7-step-1-designed-15-dec-2026)); passage waits for territories of ours, a
 slice of its own. **Step 1 is built** (Signals and Society 0.480.0, Framework 0.694.0; the record's
-[as built](../client-states-wars-diplomacy.md#step-1-as-built-signals-and-society-04800-framework-06940)); the trade treaty's stock and verdict
+[as built](../world/client-states-wars-diplomacy.md#step-1-as-built-signals-and-society-04800-framework-06940)); the trade treaty's stock and verdict
 wait for step 2. **Check first** for another session already at it:
 `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`), `git log --oneline -20`, and the record's slice 7 section.
 

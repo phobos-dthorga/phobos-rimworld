@@ -3,7 +3,7 @@
 **What was bought.** Thirteen images from fal.ai (`fal-ai/nano-banana-pro/edit`, US$0.15 each) for five parts: the gun ring, a 7.62 mm
 machine gun, a .50 heavy machine gun, a 40 mm grenade launcher and a gun shield, on the owner's card "Gun ring first", with a US$1.55
 cap and then a US$0.50 cap. Dry runs first. Spent: about **US$1.95** (US$1.50, then US$0.45). Request: [gun-ring-set.json](gun-ring-set.json);
-design: [the militarised service trucks](../../../docs/development/vehicle-militarised-service-vehicles.md), "The gun ring and its guns" (MV8).
+design: [the militarised service trucks](../../../docs/development/archive/vehicle-militarised-service-vehicles.md), "The gun ring and its guns" (MV8).
 
 **References, our own.** The Talus tipper's picked body, and for the first ten the picked remote weapon station. No game or other
 author's art was uploaded.

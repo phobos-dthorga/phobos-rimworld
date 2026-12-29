@@ -2,7 +2,7 @@
 
 **How another mod adds to the radio station's mail and its lists.** It covers D'thorga Radio Framework and the parts of D'thorga Framework it stands on (also spelt
 dthorga). Players start at [the player guide](../player-guide/radio-mail.md#the-inbox); the designs and their reasons are in
-[radio mail](../development/radio-mail.md) and [care, friends and frenemies by mail](../development/radio-care-mail.md).
+[radio mail](../development/archive/radio-mail.md) and [care, friends and frenemies by mail](../development/archive/radio-care-mail.md).
 
 ## Read this first (gotchas)
 

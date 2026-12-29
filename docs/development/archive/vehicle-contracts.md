@@ -5,7 +5,7 @@
 map](#at-a-place-on-the-world-map-the-tow-and-the-casualty-framework-03110)) (rows 551 to 554 and 557 to 559 of
 [the test pass](../in-game-test-pass.md)).
 
-Rows EM45 and EM9 of [emergent play](../vehicle-emergent-play.md#h-work-on-the-road-26-nov-2026). The owner chose contracts first in group H
+Rows EM45 and EM9 of [emergent play](vehicle-emergent-play.md#h-work-on-the-road-26-nov-2026). The owner chose contracts first in group H
 (26 Nov 2026, question 8), then said "Build the contracts, please".
 
 ## Read this first
@@ -48,7 +48,7 @@ only all or nothing, and chose both of these [O] ([the whole look](radio-help-an
 
 ## Offered by letter (Framework 0.531.0, Radio Framework 0.320.0)
 
-**With D'thorga Radio Framework, a town in reach may write to offer a contract** ([work offered by post, MA57](../radio-mail-answers.md)):
+**With D'thorga Radio Framework, a town in reach may write to offer a contract** ([work offered by post, MA57](radio-mail-answers.md)):
 the quest is this one, made for the town that wrote. Its settlement node is now the game's own `QuestNode_IsSet`, so a settlement
 already on the slate stays, and with none a nearby one is picked as before. Yes in the letter accepts it; No dismisses it. The setting
 above still rules: at 0% no contract is made, by letter or otherwise. **Cost**: none here; the letter's own is in its record.
@@ -249,4 +249,4 @@ still in the player's care when the mod is removed would stay in the colony as t
   `WorldObject.Tick`. The game's `TradeRequest` quest Def and `Settlement` world object Def, read with `query-defs.py`. Summarised in our
   own words.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X16, the yard's office: a vehicle's logbook as a record file, read at a desk on the data network.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X16, the yard's office: a vehicle's logbook as a record file, read at a desk on the data network.

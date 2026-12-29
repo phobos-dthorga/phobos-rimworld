@@ -25,7 +25,7 @@ The tap is an ordinary Def with two comps, so another building can do the same j
 - `Sewage` is Dubs Bad Hygiene's mode for both water and waste: the fixture replaces a pipe under it and carries the water itself.
 
 The record of how this was worked out, with the code readings behind each figure, is
-[Water tap: research and decisions](../development/water-tap.md).
+[Water tap: research and decisions](../development/archive/water-tap.md).
 
 ## Checks done
 

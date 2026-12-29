@@ -2,7 +2,7 @@
 
 Candidates for D'thorga Medical's equipment part (Medical Equipment until it joined D'thorga Medical on 7 Nov 2026). **What ships is
 recorded beside each texture** in `mods/PhobosMedical/`, and the early picks in the design record. The prompts are agent-authored and
-held for the owner's review. See the [design record](../../docs/development/art-automation-and-medical-equipment.md).
+held for the owner's review. See the [design record](../../docs/development/art-and-sound/art-pipeline.md).
 
 | Request file | What | Run, and what shipped |
 | --- | --- | --- |

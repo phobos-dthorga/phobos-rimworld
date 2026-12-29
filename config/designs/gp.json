@@ -4,7 +4,7 @@
     "id": "gp",
     "title": "Protection for our aircraft: a Spartan gunship that survives",
     "records": [
-      "docs/development/aircraft-protection.md"
+      "docs/development/aircraft/aircraft-protection.md"
     ]
   },
   "slices": [
@@ -21,8 +21,8 @@
         "config/trade-stock.json",
         "config/fitting-depth.json",
         "docs/player-guide/osprey-and-spartan.md",
-        "record: docs/development/aircraft-protection.md",
-        "record: docs/development/vehicle-c27j.md",
+        "record: docs/development/aircraft/aircraft-protection.md",
+        "record: docs/development/archive/vehicle-c27j.md",
         "record: docs/development/systems/vehicle-damage.md"
       ],
       "go": {
@@ -107,9 +107,9 @@
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/",
         "config/trade-stock.json",
         "config/fitting-depth.json",
-        "record: docs/development/aircraft-protection.md",
-        "record: docs/development/autonomous-aircraft.md",
-        "record: docs/development/vehicle-militarised-service-vehicles.md",
+        "record: docs/development/aircraft/aircraft-protection.md",
+        "record: docs/development/aircraft/autonomous-aircraft.md",
+        "record: docs/development/archive/vehicle-militarised-service-vehicles.md",
         "record: docs/development/systems/vehicle-damage.md"
       ],
       "go": {
@@ -127,7 +127,7 @@
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
         "config/fitting-depth.json",
-        "record: docs/development/aircraft-protection.md",
+        "record: docs/development/aircraft/aircraft-protection.md",
         "record: docs/development/systems/vehicle-damage.md"
       ],
       "go": {
@@ -145,7 +145,7 @@
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
         "src/PhobosFramework.Vehicles/Systems/",
-        "record: docs/development/aircraft-protection.md"
+        "record: docs/development/aircraft/aircraft-protection.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -178,8 +178,8 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/Rules/",
         "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/SetupQuestions.xml",
-        "record: docs/development/aircraft-protection.md",
-        "record: docs/development/aircraft-attack-runs.md",
+        "record: docs/development/aircraft/aircraft-protection.md",
+        "record: docs/development/archive/aircraft-attack-runs.md",
         "record: docs/development/systems/flight.md"
       ],
       "go": {
@@ -242,7 +242,7 @@
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
         "mods/PhobosVehicles/Textures/",
-        "record: docs/development/aircraft-protection.md"
+        "record: docs/development/aircraft/aircraft-protection.md"
       ],
       "go": {
         "date": "2026-12-30",
@@ -287,7 +287,7 @@
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
         "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
-        "record: docs/development/aircraft-protection.md"
+        "record: docs/development/aircraft/aircraft-protection.md"
       ],
       "go": {
         "date": "2026-12-30",
@@ -337,8 +337,8 @@
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/",
-        "record: docs/development/aircraft-protection.md",
-        "record: docs/development/vehicle-osprey.md"
+        "record: docs/development/aircraft/aircraft-protection.md",
+        "record: docs/development/archive/vehicle-osprey.md"
       ],
       "go": {
         "date": "2026-12-30",

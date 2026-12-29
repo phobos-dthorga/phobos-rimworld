@@ -25,7 +25,7 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
   (`RadioPropaganda.cs:113`, `rules.callOutBand` = `PhobosRadio_VHF`). A jammer must cover VHF to stop one today.
 - **Found on the way: the barrage is about 10 dB weaker than designed.** A jammer naming no bands spreads its power over every band
   people talk on (`NoiseService.AllBandsSpanHz`). Summed from the band Defs (6 Dec 2026): VHF 4 MHz, UHF 20, air band 19.025, military
-  UHF 174.975, marine 6.025, the nine HF bands 3.45 together: **about 227.5 MHz**. [Electronic warfare](../electronic-warfare.md) (EW1's
+  UHF 174.975, marine 6.025, the nine HF bands 3.45 together: **about 227.5 MHz**. [Electronic warfare](../signals-and-defence/electronic-warfare.md) (EW1's
   as-built row) quotes 24 MHz, from before the aviation, military and marine bands came. 10 × log10(227.5 / 24) ≈ **9.8 dB less per
   hertz**. Nothing is wrong in the code; the figure in the record is old, and every all-bands jammer (the Busbar mast) is that much
   weaker than when it was balanced. **The owner's card: keep the physics** (below).
@@ -44,7 +44,7 @@ Each card as put: the chosen option first, then the others.
 | **The barrage, about 10 dB weaker than designed** | **Keep the physics**: a barrage really is thin when it covers more bands, which is the reason to build band and spot jammers; only the old record's figure is corrected. The Busbar mast still drowns nearby radios, over a shorter reach | **Raise the mast's power** about ten times, to jam as far as designed (more than a truck plausibly carries). **The mast jams its old bands only** (2 m, 70 cm and HF, about 27 MHz); the aviation, military and marine bands need a band jammer |
 | **Mock-up pages** | **None** [O]: "No need for a mockup, we have a central framework for the UI now, I kind of know what to expect, and I've been extremely happy with everyone of your designs so far ^ ^" | A working page for the console; one for the satellite planner; both |
 
-**EW5 is amended**: noise is noise for every jammer below the top tier ([electronic warfare](../electronic-warfare.md)).
+**EW5 is amended**: noise is noise for every jammer below the top tier ([electronic warfare](../signals-and-defence/electronic-warfare.md)).
 
 ## The jammers (JAM1 to JAM7)
 
@@ -74,7 +74,7 @@ Every power and figure [authored], sized against the vehicles' jammers above. Bu
 ## The console (JAM12)
 
 A console building beside each jammer (or one for several, linked by cable [A]), opening a window on the UI kit's picture pieces
-(GAT11 in [three frameworks to gather](../frameworks-to-gather-2026-12-06.md)). **Built to be striking** [O]:
+(GAT11 in [three frameworks to gather](frameworks-to-gather-2026-12-06.md)). **Built to be striking** [O]:
 
 - **The whole spectrum on one strip**: every band as a panel, HF to UHF, each scaled to show its nets as glowing peaks (ours, friends',
   enemies', strangers', in the scope's colours), the noise floor as a living line.
@@ -161,7 +161,7 @@ Radio 0.247.0 and Framework 0.496.0; test row 1977. Everything below is as built
   GAT7). A band jammer's frequencies are one narrow range at each picked band's centre, kept per set of bands, so the radio's cache of the
   bands a list covers (`RadioJamming.BandsIn`, by list) holds. Map jammers drown radios on their own map only, as the vehicles' do.
 - **Changed in Radio 0.559.0** (slice ms-s8.4, the owner's card ms-radio-heat): its heat is a temperature on the machine model, and too hot it sends at a
-  quarter of its power instead of resting ([as built](../machine-systems.md#the-big-transmitters-heat-as-built-slice-ms-s84-27-dec-2026)). The next point is how it was first built.
+  quarter of its power instead of resting ([as built](../machines-and-chemistry/machine-systems.md#the-big-transmitters-heat-as-built-slice-ms-s84-27-dec-2026)). The next point is how it was first built.
 - **Heat and duty** (from JAM12's gauge and JAM11's cooling): heat rises while it sends and falls otherwise; at its limit it rests until 30%,
   with a message. On standby or resting it draws a tenth of its power. **Every jammer starts on standby**, as the carried radars do (the
   owner's card of 6 Dec 2026 for radars, carried over [A]).
@@ -251,12 +251,12 @@ Radio 0.248.0 (needs Framework 0.497.1); test row 1980. As the design above, unt
 - **The allies' check**: a spot drowns a town only where its slice covers the town's place (its spill alone drowns nobody); it also measures
   within one layer of the world now (a jammer in orbit raised tile errors, as Radio 0.247.2 fixed elsewhere).
 - **Cost**: as the design states. A recording with a spot jammer on is owed with the round's others (ask the owner first); the before is
-  `20261206-085321` ([performance savings](../performance-savings.md)).
+  `20261206-085321` ([performance savings](../tools-and-code/performance-savings.md)).
 
 ## Slice 19 as built (7 Dec 2026)
 
 Radio 0.263.0; test row 2019. On the owner's card "Direction finding, then the follower" (`direction-finding-next`, 6 Dec 2026 [O]);
-direction finding came first (EW12 in [electronic warfare](../electronic-warfare.md#slice-5-direction-finding-as-built), Radio 0.262.0).
+direction finding came first (EW12 in [electronic warfare](../signals-and-defence/electronic-warfare.md#slice-5-direction-finding-as-built), Radio 0.262.0).
 Where it differs from JAM4 above:
 
 - **An upgrade, as the spot is** [A]: the **follower's receiver** (`PhobosRadio_UpgradeFollowerReceiver`), on both band jammers, after the
@@ -355,12 +355,12 @@ the jammer design: **our jammer can be found** ("Risk and settings" above). Ever
 - **Setting**: **Other factions find our jammers**, on (moderate, and seen coming, as the record leaned).
 - **Cost**, stated before building: once a game hour, while the setting is on, one walk of the jammers; for each of ours sending at home,
   one walk of the world's towns. Nothing per tick or frame.
-- **Our stations and radars found too**: built in Radio 0.336.0 (EW15, RD17; [as built](../radar-and-air-defence.md#rd17-as-built-radio-0336-8-dec-2026)),
+- **Our stations and radars found too**: built in Radio 0.336.0 (EW15, RD17; [as built](../signals-and-defence/radar-and-air-defence.md#rd17-as-built-radio-0336-8-dec-2026)),
   the same hunt with its own setting, off.
 
 ## Slice 23 as built: frequency hopping (8 Dec 2026)
 
-Radio 0.328.0; test row 2101. On the owner's go-ahead of 8 Dec 2026 [O], for EW23 in [electronic warfare](../electronic-warfare.md): "a hopping
+Radio 0.328.0; test row 2101. On the owner's go-ahead of 8 Dec 2026 [O], for EW23 in [electronic warfare](../signals-and-defence/electronic-warfare.md): "a hopping
 net beats a spot, a follower beats a hopping net" made real. (Slice 22 was the marine radar, in another record.) Every figure is authored [A].
 
 - **Who hops** [A]: the pirate and propaganda stations of every spacer (or higher) faction, and of about a third of industrial factions
@@ -379,7 +379,7 @@ net beats a spot, a follower beats a hopping net" made real. (Slice 22 was the m
   spot yet, so it was given what it does today [A]: **a hopping station is overheard only by a faction that hops itself**
   (`RadioPropaganda.Hops`, the same rule as the pirates': spacer and above, a seeded third one step below), in `RadioDiplomacy.Ears`, which
   the trader ambush and the mail read on its way both ask; and **direction finders find it at half the rate** (`hopFoundFactor`, RD17).
-  Against a spot jammer it would gain about 22 dB on 2 m, once raiders' radios ([NPC radios](../npc-radios.md)) give an enemy one.
+  Against a spot jammer it would gain about 22 dB on 2 m, once raiders' radios ([NPC radios](../signals-and-defence/npc-radios.md)) give an enemy one.
   Cost: one figure read per station when its ends are made (kept a rare tick), and one faction check per listening town. Seen note
   `radio.hop-unheard`.
 - **Cost**, stated before building: one walk of the jammers (a few) each time a hopping station's place is asked for (hourly, and by the open
@@ -388,10 +388,10 @@ net beats a spot, a follower beats a hopping net" made real. (Slice 22 was the m
 
 ## An order of slices [A]
 
-1. GAT5 and GAT7 (one emitter model) from [three frameworks to gather](../frameworks-to-gather-2026-12-06.md).
+1. GAT5 and GAT7 (one emitter model) from [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 2. **Barrage and band jammers** (JAM1, JAM2) with the console's first form (JAM12) and the allies' setting.
 3. **Places in a band** (JAM8), the pirate's band (JAM9), and the **spot jammer** (JAM3).
 4. **The follower** (JAM4), with direction finding (EW12).
 5. **The protected gap** (JAM5), over-printing (JAM10), aimed antennas (JAM6) and the radar jammer (JAM7).
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X42: jamming cuts devices as it cuts every link; text holds on longer than voice.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X42: jamming cuts devices as it cuts every link; text holds on longer than voice.

@@ -3,7 +3,7 @@
 **What was bought.** Three images from fal.ai (`fal-ai/nano-banana-pro/edit`, US$0.15 each) of one bank of four smoke grenade tubes,
 drawn alone on white, on the owner's go of 26 Nov 2026 ("Let's do the smoke dischargers, ammunition locker, and extra gun mounts").
 Dry runs first; caps US$0.35 and then US$0.16. Spent: about **US$0.45**. Request: [smoke-dischargers.json](smoke-dischargers.json);
-design: [the militarised service trucks](../../../docs/development/vehicle-militarised-service-vehicles.md), "Smoke, the locker and
+design: [the militarised service trucks](../../../docs/development/archive/vehicle-militarised-service-vehicles.md), "Smoke, the locker and
 extra mounts, built".
 
 **References, our own.** The Talus tipper's picked body, and for tries 1 and 2 the picked remote weapon station. No game or other

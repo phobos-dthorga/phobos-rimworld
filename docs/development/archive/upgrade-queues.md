@@ -61,16 +61,16 @@ only for the job under way; a satellite is not loaded for launch until its queue
 
 | Design | What it asks | What this does |
 | --- | --- | --- |
-| [One systems model](../machine-systems.md) | One effect vocabulary, two thin Defs (building upgrades, vehicle fittings) | The queue is the same shape: one rule, thin hosts. Written there as MS24. No slice of it needs changing or waits on this |
-| [Computers kit](../computers-kit.md) | A satellite's memory fitted before launch | When built as an upgrade of the item, it queues with no work of its own, and UQ10 holds the launch for it |
-| [Recon satellites](../recon-satellites.md) | Payloads are upgrades of the item; some exclude others | Queued as any upgrade; UQ5 covers rivals |
-| [Launch control](../launch-control.md) | A planned mission asks a silo for a satellite with given parts | Unchanged: it asks what is fitted. A satellite still being fitted is not taken, so the mission waits, as for one not built |
-| [The submarine's yard](../strategic-submarine-yard.md) | YD19's refit list, YD21's overhaul as stages | Both can be a host. Goods for a stage already come through the same builders' jobs. Nothing there is built on this yet |
+| [One systems model](../machines-and-chemistry/machine-systems.md) | One effect vocabulary, two thin Defs (building upgrades, vehicle fittings) | The queue is the same shape: one rule, thin hosts. Written there as MS24. No slice of it needs changing or waits on this |
+| [Computers kit](../mail-and-data/computers-kit.md) | A satellite's memory fitted before launch | When built as an upgrade of the item, it queues with no work of its own, and UQ10 holds the launch for it |
+| [Recon satellites](../space/recon-satellites.md) | Payloads are upgrades of the item; some exclude others | Queued as any upgrade; UQ5 covers rivals |
+| [Launch control](../space/launch-control.md) | A planned mission asks a silo for a satellite with given parts | Unchanged: it asks what is fitted. A satellite still being fitted is not taken, so the mission waits, as for one not built |
+| [The submarine's yard](strategic-submarine-yard.md) | YD19's refit list, YD21's overhaul as stages | Both can be a host. Goods for a stage already come through the same builders' jobs. Nothing there is built on this yet |
 | [Many hands](many-hands.md) | Several people on one job | Kept: one job at a time on a building, by as many builders as fit. Fittings stay side by side |
-| [Vehicle upgrades, round two](../vehicle-upgrades-round-two.md) and the tree rules | Either/or, needs all of, needs any one of | The tree's own checks are asked, `PhobosUpgradeAnyOf` and research too, never copied |
+| [Vehicle upgrades, round two](vehicle-upgrades-round-two.md) and the tree rules | Either/or, needs all of, needs any one of | The tree's own checks are asked, `PhobosUpgradeAnyOf` and research too, never copied |
 | [The service yard](vehicle-service-yard.md) | A bay speeds work on the vehicle in it | Unchanged. A queued upgrade starts wherever at home the vehicle is parked |
-| [Fine chemicals works](../chemistry-fine-chemicals.md) | Its plant takes building upgrades | Queued with no work of its own |
-| [Fewer buttons on the bar](../gizmo-crowding.md) | Fewer buttons | No new button on a building. A vehicle gets one, only while it has a list |
+| [Fine chemicals works](../machines-and-chemistry/chemistry-fine-chemicals.md) | Its plant takes building upgrades | Queued with no work of its own |
+| [Fewer buttons on the bar](../screens-and-first-steps/gizmo-crowding.md) | Fewer buttons | No new button on a building. A vehicle gets one, only while it has a list |
 
 **Thought ahead**: a queue kept as a named outfit ("recon fit") and applied to several vehicles or satellites is the natural next step; the list is
 saved as plain keys, so an outfit is a copy of it. Bringing a list to a dock for a warship's overhaul needs only a new host.

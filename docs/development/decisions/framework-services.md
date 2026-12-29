@@ -117,12 +117,12 @@ overturns an earlier one says so.
 | 24 Dec | Mood file off by default; settings from before keep it on | owner | Only our mood report reads it | [fc], The owner's answers |
 | 24 Dec | A number of defaults saved with the settings | agent choice | Older settings keep an old default | [fc], The owner's answers |
 
-[fc]: ../framework-cost-when-unused.md
+[fc]: ../tools-and-code/framework-cost-when-unused.md
 [pf]: ../archive/phobos-framework.md
 [lg]: ../archive/logging-framework-design.md
-[sg]: ../sound-generation.md
+[sg]: ../art-and-sound/sound-generation.md
 [ms]: ../archive/mood-snapshot.md
-[si]: ../seen-in-play-checks.md
+[si]: ../archive/test-automation.md#seen-in-play-checks-figures-order-parts-and-staleness-18-nov-2026
 [sp]: ../archive/settings-pages.md
 [pl]: ../archive/pick-up-loops.md
 [at]: ../archive/architect-tabs.md

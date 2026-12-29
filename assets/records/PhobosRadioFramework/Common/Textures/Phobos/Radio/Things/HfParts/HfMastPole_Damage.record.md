@@ -7,5 +7,5 @@ part. Nothing new was generated; the master is unchanged. AI assistance: the mas
 
 - Shipped: `mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfMastPole_Damage.png`, sha256 `9ea6cdd12f3010c46ee2bd581c5e51c62339b1e0f00426330d67ac17887ebc84`.
 - Drawn by D'thorga Signals and Society's wire antennas over that part below half their hit points (Signals and Society 0.507.0;
-  `docs/development/damage-marks.md`, the HF antennas).
+  `docs/development/archive/damage-marks.md`, the HF antennas).
 - Run the script again after the part's picture changes.

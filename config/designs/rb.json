@@ -4,7 +4,7 @@
     "id": "rb",
     "title": "Bombs from the ramp: the C-27J Spartan",
     "records": [
-      "docs/development/ramp-bombs.md"
+      "docs/development/aircraft/ramp-bombs.md"
     ]
   },
   "slices": [
@@ -16,7 +16,7 @@
         "src/PhobosFramework.Vehicles/Strikes/",
         "src/PhobosFramework.Vehicles/Rules/LargeBurstRule.cs",
         "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
-        "record: docs/development/ramp-bombs.md"
+        "record: docs/development/aircraft/ramp-bombs.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -36,7 +36,7 @@
         "src/PhobosFramework.Vehicles/Rules/HeavyDropRule.cs",
         "src/PhobosFramework.Vehicles/Strikes/LargeBursts.cs",
         "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
-        "record: docs/development/ramp-bombs.md"
+        "record: docs/development/aircraft/ramp-bombs.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -56,8 +56,8 @@
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
         "mods/PhobosVehicles/Textures/",
         "config/trade-stock.json",
-        "record: docs/development/ramp-bombs.md",
-        "record: docs/development/vehicle-c27j.md"
+        "record: docs/development/aircraft/ramp-bombs.md",
+        "record: docs/development/archive/vehicle-c27j.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -76,7 +76,7 @@
         "src/PhobosFramework.Vehicles/Stores/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
         "config/trade-stock.json",
-        "record: docs/development/ramp-bombs.md"
+        "record: docs/development/aircraft/ramp-bombs.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -109,7 +109,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
         "config/trade-stock.json",
-        "record: docs/development/ramp-bombs.md"
+        "record: docs/development/aircraft/ramp-bombs.md"
       ],
       "go": {
         "date": "2026-12-29",

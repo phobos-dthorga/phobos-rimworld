@@ -9,9 +9,20 @@ for word; the root's rules apply here too.
 ## Documentation
 
 - Player guides live in each mod's README and `docs/`; contributor instructions, research, designs and
-  records in `docs/development/`, each with its index. Add every new document to its index, **in one line**: the record, its date,
-  what it is and its status (`scripts/check-doc-index.py`). Guides lead
+  records in `docs/development/`, each with its index. Guides lead
   with player actions and match the implemented behaviour; dated records keep their original scope.
+- **A design record lives in its subject's folder** (owner, 30 Dec 2026: the design files "need to be cleaned-up, organized, and
+  perhaps merged where likewise meets likewise"; the folders and the rules here are the agent's choices, for the owner to revise).
+  `docs/development/` holds fifteen subject folders, each with a README that lists its records **in one line each**: the record, its
+  date, what it is and its status. Beside the folders stand only the pages kept current for the whole project.
+  `scripts/check-doc-index.py` refuses a loose record, an unlisted one and a long line.
+  - **Before starting a new record, look in its subject's folder.** A hand-off, a slice's plan or a small addition goes into the record
+    it belongs to, as a section; a new file is for a new subject. A record past about 15,000 words is split by part, under a hub.
+  - **A file name is a record's name for good**: code comments and changelogs use it, whatever folder it is in. When a record is merged
+    or renamed, add the old name to `config/moved-records.json`. `python scripts/check-doc-index.py find NAME` says where one is now.
+  - **When its last slice is built, a record goes to the archive in that same commit** (`git mv` to `archive/`, its line moved to the
+    archive's index), and what it leaves open goes to `outstanding-work.md` or its slice list. The archive is never edited after, but for a broken link.
+  - **Upgrade trees are drawn on one page**, `vehicles/upgrade-trees.md`, by `python scripts/check-upgrade-trees.py --write`.
 - **The player guide (`docs/player-guide/`) is the players' front door** (owner's request, 12 Nov 2026): a chapter per mod or
   area, saying what it does today, without version history, illustrated with the mods' own art. A change that alters what a
   player builds, presses or sees updates its chapter in the same commit. Its figures are drawn from shipped textures by
@@ -23,7 +34,7 @@ for word; the root's rules apply here too.
   cell**: change the Def and run the script. A note of your own goes after `"; "` in the cell, and is kept. A new table with facts
   from the Defs gets an entry in `config/doc-tables.json`; the rule in full is in [`scripts/AGENTS.md`](../scripts/AGENTS.md).
 - **The catalogue of fittings is made from the Defs** (owner, 27 Dec 2026: "the full catalogue in the guide would be better";
-  [`fittings-catalogue.md`](development/fittings-catalogue.md)). A new fitting, tune, grade or upgrade, a vehicle's or a building's, in any mod, fails the "doc tables" step until it is
+  [`fittings-catalogue.md`](development/screens-and-first-steps/fittings-catalogue.md)). A new fitting, tune, grade or upgrade, a vehicle's or a building's, in any mod, fails the "doc tables" step until it is
   put in a group in `config/doc-tables.json` (`kind: catalogue`) and `python scripts/doc-tables.py --write` is run. **Never type its line**:
   it is a sentence of the Def's own description.
 - **Every reader page has a word budget, and the gate holds it** (owner, 23 Dec 2026, by card: "Budget in the gate", after the
@@ -36,9 +47,12 @@ for word; the root's rules apply here too.
 - **A mod's main chapter opens with "The five-minute version"** (owner, 23 Dec 2026, by card): what it is, the first steps and
   what bites, in 150 words at most, drawn only from the page, directly after its opening and before its gotchas. Keep it true when
   the chapter changes.
-- **A design record's status is one line at its top** (owner, 17 Nov 2026, after the documentation audit found about thirty records
-  opening with "nothing is built" over a build): `**Status (date):**`, saying what is built and what is not, updated in the change that
-  builds it. What a version delivered goes in its changelog; the record keeps only what differs from its design.
+- **A design record's status is one short line at its top** (owner, 17 Nov 2026, after the documentation audit found about thirty records
+  opening with "nothing is built" over a build): `**Status (date):**`, saying what is built, what is not and what it waits on, **replaced,
+  never added to**, in the change that builds it. The gate holds it to 90 words (30 Dec 2026: many had grown to a page of history, a
+  sentence a slice). What a version delivered goes in its changelog; the record keeps only what differs from its design.
+  **"Out of date below" under a status names sentences known to be wrong**: mend them when you next work on that record, and take the
+  line out.
   `scripts/check-doc-status.py` refuses an opening that says nothing is built while the record records a build, and
   `scripts/check-doc-links.py` checks every `#anchor` against the headings it names.
 - **The tie-in register (`docs/development/tie-in-register.md`) is held to the mods by the gate** (owner's question card, 24 Nov

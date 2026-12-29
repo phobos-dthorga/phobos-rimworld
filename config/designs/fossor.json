@@ -3,7 +3,7 @@
   "project": {
     "id": "fossor",
     "title": "The Fossor excavator",
-    "records": ["docs/development/vehicle-excavator.md", "docs/development/vehicle-working-machines.md"],
+    "records": ["docs/development/vehicles/vehicle-excavator.md", "docs/development/archive/vehicle-working-machines.md"],
     "since": {"PhobosFramework": "0.796.0", "PhobosVehicles": "0.169.0"}
   },
   "slices": [
@@ -28,7 +28,7 @@
     {
       "id": "fossor-s3",
       "name": "F3: the quick coupler, the tool rack, the remaining tools and demolition (job 3), and a bucket gathering loose rock in reach (the owner's card fossor-loose-rock)",
-      "touches": ["src/PhobosFramework.Vehicles/Dig/", "mods/PhobosVehicles/Defs/Phobos/Vehicles/Fossor/", "src/PhobosFramework/Machines/Digging.cs", "src/PhobosFramework.Vehicles/Rules/DigRule.cs", "record: docs/development/vehicle-excavator.md"],
+      "touches": ["src/PhobosFramework.Vehicles/Dig/", "mods/PhobosVehicles/Defs/Phobos/Vehicles/Fossor/", "src/PhobosFramework/Machines/Digging.cs", "src/PhobosFramework.Vehicles/Rules/DigRule.cs", "record: docs/development/vehicles/vehicle-excavator.md"],
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Go for F3 and F4"},
       "after": ["fossor-s2"],
@@ -37,7 +37,7 @@
     {
       "id": "fossor-s4",
       "name": "F4: ditches, banks, firing positions and bunds (job 4)",
-      "touches": ["src/PhobosFramework.Vehicles/Dig/", "src/PhobosFramework/Machines/Digging.cs", "src/PhobosFramework.Vehicles/Rules/DigRule.cs", "mods/PhobosFramework/Common/Defs/Phobos/Framework/Digging.xml", "record: docs/development/vehicle-excavator.md"],
+      "touches": ["src/PhobosFramework.Vehicles/Dig/", "src/PhobosFramework/Machines/Digging.cs", "src/PhobosFramework.Vehicles/Rules/DigRule.cs", "mods/PhobosFramework/Common/Defs/Phobos/Framework/Digging.xml", "record: docs/development/vehicles/vehicle-excavator.md"],
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Go for F3 and F4 (F3's session builds now; F4 follows after F3, as its own session)"},
       "after": ["fossor-s3"],
@@ -46,7 +46,7 @@
     {
       "id": "fossor-s7",
       "name": "The Fossor's own sounds: engine, slewing and digging, through the core's machine signals",
-      "touches": ["mods/PhobosVehicles/Defs/Phobos/Vehicles/Fossor/", "record: docs/development/vehicle-excavator.md"],
+      "touches": ["mods/PhobosVehicles/Defs/Phobos/Vehicles/Fossor/", "record: docs/development/vehicles/vehicle-excavator.md"],
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Yes, propose it (its own session; it asks your go before generating)"},
       "after": ["fossor-s1"],

@@ -4,9 +4,9 @@
 The session "NPC faction vehicle attack research" wrote the design; this hand-off is for the session that builds this half.
 
 **Status (15 Dec 2026):** done. The first half of slice 2 is built, in D'thorga Framework 0.701.0 and Signals and Society 0.486.0, by the
-session "Faction raid reasons and colony ledger"; what differs from this hand-off is in [the record's as-built section](../faction-attacks.md#slice-2-first-half-as-built-15-dec-2026).
+session "Faction raid reasons and colony ledger"; what differs from this hand-off is in [the record's as-built section](../world/faction-attacks.md#slice-2-first-half-as-built-15-dec-2026).
 No setting was added. One card waits: `fa-raid-accounts-window` (where the raids' accounts are shown). The second half is built too
-(Framework 0.709.0, Signals and Society 0.489.0; [as built](../faction-attacks.md#slice-2-second-half-as-built-15-dec-2026)).
+(Framework 0.709.0, Signals and Society 0.489.0; [as built](../world/faction-attacks.md#slice-2-second-half-as-built-15-dec-2026)).
 
 ## What this half is, in three lines
 
@@ -26,7 +26,7 @@ No setting was added. One card waits: `fa-raid-accounts-window` (where the raids
 - **Nothing kept the colony's own wrongs, and the record said otherwise** [C, read 15 Dec 2026]. `ColonyHarms` and the war list's
   `Wrongs` keep what was done **to** the colony. A road party robbed or a coaster boarded turns its faction hostile, costs goodwill
   with its allies and is forgotten. Row FA12 named the wrong store; it is corrected in the record. **The owner chose by card: "A ledger
-  of their own"** ([the card](../faction-attacks.md#slice-2-in-two-halves-the-owners-cards-15-dec-2026)), which is step 2 here.
+  of their own"** ([the card](../world/faction-attacks.md#slice-2-in-two-halves-the-owners-cards-15-dec-2026)), which is step 2 here.
 - **The trust ledger is not to be booked.** The owner was offered "That, and trust falls too" and did not choose it. The new ledger
   changes nothing in play by itself.
 - **No dice.** Which of several causes is named is worked out: the one most strongly felt, the oldest where two are equal. Never
@@ -48,9 +48,9 @@ No setting was added. One card waits: `fa-raid-accounts-window` (where the raids
 
 ## Read first
 
-1. **The record**, [faction-attacks.md](../faction-attacks.md): "Read this first", [part B](../faction-attacks.md#part-b-reasons-from-what-you-did-fa10-to-fa20),
-   [part J](../faction-attacks.md#part-j-the-telling-afterwards-fa82-to-fa88), FA106 in part M, "Saves and removal", and
-   [the two cards](../faction-attacks.md#slice-2-in-two-halves-the-owners-cards-15-dec-2026).
+1. **The record**, [faction-attacks.md](../world/faction-attacks.md): "Read this first", [part B](../world/faction-attacks.md#part-b-reasons-from-what-you-did-fa10-to-fa20),
+   [part J](../world/faction-attacks.md#part-j-the-telling-afterwards-fa82-to-fa88), FA106 in part M, "Saves and removal", and
+   [the two cards](../world/faction-attacks.md#slice-2-in-two-halves-the-owners-cards-15-dec-2026).
 2. **The slice beside you**: [the slice 1 hand-off](faction-attacks-handoff.md), for what not to touch.
 3. **The rules**: [`src/AGENTS.md`](../../../src/AGENTS.md) (the storyteller rule, saves, text in code, seen-in-play notes),
    [`mods/AGENTS.md`](../../../mods/AGENTS.md), [`scripts/AGENTS.md`](../../../scripts/AGENTS.md), and the shared `designs.md`,
@@ -158,7 +158,7 @@ card in `config/decisions.json` with your lean, and carry on with what does not 
 
 | What | Where |
 | --- | --- |
-| The design | [faction-attacks.md](../faction-attacks.md) |
+| The design | [faction-attacks.md](../world/faction-attacks.md) |
 | The slice built beside this one | [faction-attacks-handoff.md](faction-attacks-handoff.md) |
 | Game-free rules and their tests | `src/PhobosFramework/Rules/`, `tests/PhobosFramework.Rules.Tests/` |
 | The wars' saved store | `src/PhobosFramework/WorldMap/WorldWars.cs` (`GameComponent_PhobosWars`) |

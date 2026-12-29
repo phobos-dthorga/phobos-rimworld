@@ -6,7 +6,7 @@
     {
       "says": "ParentName PhobosMachineBody_Hydraulics names no",
       "def": "PhobosVehicleSystem_Hydraulics",
-      "why": "The game finds an XML parent by its Name alone, whatever kind of Def it is (Verse.XmlInheritance.GetBestParentFor, read in the game's code on 18 Dec 2026), so one abstract hydraulics body (a PhobosBuildingSystemDef in Framework's Common/Defs/Phobos/Framework/Hydraulics.xml) is the parent of the vehicles' PhobosVehicleSystemDef too: Framework 0.784.0, docs/development/vehicle-working-machines.md, 'One body, two kinds of machine'. The kit's check takes a parent to be of the same kind; until it reads parents by name, this stays."
+      "why": "The game finds an XML parent by its Name alone, whatever kind of Def it is (Verse.XmlInheritance.GetBestParentFor, read in the game's code on 18 Dec 2026), so one abstract hydraulics body (a PhobosBuildingSystemDef in Framework's Common/Defs/Phobos/Framework/Hydraulics.xml) is the parent of the vehicles' PhobosVehicleSystemDef too: Framework 0.784.0, docs/development/archive/vehicle-working-machines.md, 'One body, two kinds of machine'. The kit's check takes a parent to be of the same kind; until it reads parents by name, this stays."
     }
   ]
 }

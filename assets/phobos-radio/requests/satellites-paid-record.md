@@ -1,7 +1,7 @@
 # Satellites, paid pictures (30 Nov 2026)
 
 - **Owner's direction** (30 Nov 2026, before bed): "we can create some missile silos similar to that of IRBM for now", and "You can spend a
-  few dollars if needed to create the paid art, and I'll do the pickings in the morning". Design: `docs/development/radio-orbit-and-satellites.md`.
+  few dollars if needed to create the paid art, and I'll do the pickings in the morning". Design: `docs/development/archive/radio-orbit-and-satellites.md`.
 - **Scope**: two subjects in the game world (assets/AGENTS.md: paid), two tries each, OpenAI medium, 1024 square. Cap US$1.00.
   - `sat-launch-silo`: the 3 by 3 launch silo, doors closed, seen from directly above. Reference: our approved long-range launcher base, style only.
   - `sat-satellite-item`: the packed satellite on its cradle, as it lies in a stockpile. Reference: our approved long-range missile item, style only.

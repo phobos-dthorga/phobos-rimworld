@@ -10,9 +10,9 @@ try and the plan drawings to `art-references` (`generated/vehicles/c27j/`, 94f53
 
 The owner's question card of 26 Nov 2026 chose Nano Banana Pro through fal, "as the Osprey", with a cap of US$3.00 for this stage
 and a later stage of six overlay edits together, raised the same day to US$3.60 for the propeller's redraw
-([the C-27J's design](../../../docs/development/vehicle-c27j.md#art-owners-card-nano-banana-pro-through-fal-cap-by-card-after-this-plan)).
+([the C-27J's design](../../../docs/development/archive/vehicle-c27j.md#art-owners-card-nano-banana-pro-through-fal-cap-by-card-after-this-plan)).
 Requests: [c27j-paid.json](c27j-paid.json) (the propeller entry holds the correction, tries 5 and 6; tries 1 to 4 each keep their own
-prompt and references in their per-image record). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
+prompt and references in their per-image record). Made under [the paid rules](../../../docs/development/art-and-sound/paid-image-generation-rules.md#running-the-fal-engine).
 How each picture was made is written per image beside it (`assets/phobos-vehicles/generated/c27j-*/c27j-*-N.json`: prompt,
 references with roles and SHA-256, fal's request ID, the size that came back, the AI disclosure and the terms note).
 
@@ -47,7 +47,7 @@ degrees toward or away from the camera and show at half their length (cos 60), a
 
 - **The body cannot meet the 1.5x rule in one picture.** 4K at 5:4 is the most Nano Banana Pro makes, and the aircraft already fills
   over nine tenths of the width. It is about the drawn size at 128 px a cell, and a little above the roughly 120 px a cell the design
-  plans to ship at (the 4K texture limit, [the design](../../../docs/development/vehicle-c27j.md#read-this-first)). So the body can
+  plans to ship at (the 4K texture limit, [the design](../../../docs/development/archive/vehicle-c27j.md#read-this-first)). So the body can
   be shipped at its planned size without scaling up, but **a later enlargement of the C-27J would need it made again** (or made in two
   halves and joined, which the Osprey record judged not worth it). Measured against the biggest on the owner's list, the Osprey
   (about 30 x 20.5 cells) and the Mi-38 it was scaled from: the C-27J is now the largest picture of ours.

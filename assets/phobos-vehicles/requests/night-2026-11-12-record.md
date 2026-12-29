@@ -2,7 +2,7 @@
 
 The owner's go (12 Nov 2026, after the art audit): "proceed with #1 through #4, and get some art created with ChatGPT", against an
 audit estimate of about US$8 with a suggested cap near US$15. Paid images go through the OpenAI image API (gpt-image-2, medium) under
-[the paid generation rules](../../../docs/development/paid-image-generation-rules.md); each run had a dry run first and its own cap.
+[the paid generation rules](../../../docs/development/art-and-sound/paid-image-generation-rules.md); each run had a dry run first and its own cap.
 **Picked** means the owner chose it from cards in the session; nothing here is tested in game.
 
 ## The free half: night 3's local candidates (8 Nov 2026), judged at last

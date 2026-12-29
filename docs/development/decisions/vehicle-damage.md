@@ -137,7 +137,7 @@ overturns an earlier one says so.
 [ar]: ../archive/vehicle-armour.md
 [fi]: ../archive/vehicle-fire.md
 [vf]: ../archive/vehicle-framework-fires.md
-[nk]: ../nuclear-strike-effects.md
-[ms]: ../vehicle-militarised-service-vehicles.md
-[cl]: ../vehicle-crosslinks.md
-[ap]: ../aircraft-protection.md
+[nk]: ../world/nuclear-strike-effects.md
+[ms]: ../archive/vehicle-militarised-service-vehicles.md
+[cl]: ../archive/vehicle-crosslinks.md
+[ap]: ../aircraft/aircraft-protection.md

@@ -75,9 +75,9 @@ overturns an earlier one says so.
 [st]: ../archive/vehicle-steam-design.md
 [lo]: ../archive/vehicle-engine-loads.md
 [pl]: ../archive/vehicle-power-and-lift-design.md
-[rf]: ../vehicle-real-figures-design.md
-[at]: ../vehicle-altitude-and-turbines.md
+[rf]: ../archive/vehicle-real-figures-design.md
+[at]: ../archive/vehicle-altitude-and-turbines.md
 [pe]: ../archive/per-engine-realism.md
-[we]: ../world-elevation-and-descents.md
-[sc]: ../sound-catalogue.md
-[cl]: ../vehicle-crosslinks.md
+[we]: ../archive/world-elevation-and-descents.md
+[sc]: ../art-and-sound/sound-catalogue.md
+[cl]: ../archive/vehicle-crosslinks.md

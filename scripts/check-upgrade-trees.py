@@ -1,4 +1,4 @@
-"""Check our vehicles' upgrade trees without the game, print them, and keep their diagrams in the design records current.
+"""Check our vehicles' upgrade trees without the game, print them, and keep their diagrams current.
 
     python scripts/check-upgrade-trees.py              check every tree and its diagram (part of the gate)
     python scripts/check-upgrade-trees.py show [TREE]  every tree (or those matching TREE) as text: links, exclusions, tie-ins
@@ -10,7 +10,8 @@ Mods/<Other>/ folder), with our "any one of" links (Phobos.VehicleSystems.Phobos
 silently or find only in play: a key used twice, an exclusion written on one side only or naming no node, a prerequisite or any-of
 parent that does not exist, a node of ours that needs a tie-in node (it would be unfittable without that mod), a node that both needs
 and excludes another, a loop of prerequisites, two nodes on one grid cell, and a tree with no diagram, or a stale one, in
-docs/development. A diagram sits under a marker line, <!-- upgrade-tree: DEFNAME -->, followed by its ```mermaid block.
+docs/development. A diagram sits under a marker line, <!-- upgrade-tree: DEFNAME -->, followed by its ```mermaid block. Since 30 Dec 2026
+every diagram is on one page, docs/development/vehicles/upgrade-trees.md, so that a finished design record can go to the archive.
 
 Also fails a layout that has drifted (owner's go-ahead, 20 Nov 2026, after five trees ran below Vehicle Framework's tab as kits were
 added under them): a node drawn past the tab, a first row that does not start at the top, two nodes with no gap between them, and a
@@ -469,9 +470,9 @@ def _rel(path):
 
 
 def diagrams(docs):
-    """Every diagram marker in docs/development: (path, defName, line index of the marker)."""
+    """Every diagram marker in docs/development, but for the archive's: (path, defName, line index of the marker)."""
     found = []
-    for path in sorted(docs.glob('*.md')):
+    for path in sorted(p for p in docs.rglob('*.md') if 'archive' not in p.relative_to(docs).parts):
         for index, line in enumerate(path.read_text(encoding='utf-8').split('\n')):
             match = MARKER.match(line)
             if match:
@@ -494,8 +495,8 @@ def check_diagrams(trees, docs, write):
     problems = []
     found = diagrams(docs)
     for name in sorted(set(trees) - {n for _, n, _ in found}):
-        problems.append(f'{name}: no diagram in {_rel(docs)} (add "<!-- upgrade-tree: {name} -->" to its '
-                        'design record and run with --write)')
+        problems.append(f'{name}: no diagram in {_rel(docs)} (add "<!-- upgrade-tree: {name} -->" to '
+                        'vehicles/upgrade-trees.md there and run with --write)')
     by_path = {}
     for path, name, index in found:
         by_path.setdefault(path, []).append((name, index))

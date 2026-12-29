@@ -4,7 +4,7 @@
     "id": "pf",
     "title": "Aeroplanes that fly like aeroplanes",
     "records": [
-      "docs/development/aeroplane-flight.md"
+      "docs/development/archive/aeroplane-flight.md"
     ]
   },
   "slices": [
@@ -16,7 +16,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/Rules/",
         "mods/PhobosVehicles/Patches/C27J/Flight_C27J.xml",
-        "record: docs/development/aeroplane-flight.md"
+        "record: docs/development/archive/aeroplane-flight.md"
       ],
       "go": {"date": "2026-12-29", "words": "Build it as shown (card pf-go); Every aircraft of ours while it cannot hover (card pf-which)"},
       "rows": ["PF1-PF6", "PF10"],
@@ -30,7 +30,7 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/Rules/",
-        "record: docs/development/aeroplane-flight.md"
+        "record: docs/development/archive/aeroplane-flight.md"
       ],
       "go": {"date": "2026-12-29", "words": "Build it as shown (card pf-go); Every aircraft of ours while it cannot hover (card pf-which)"},
       "after": ["pf-s1"],
@@ -44,7 +44,7 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "record: docs/development/aeroplane-flight.md"
+        "record: docs/development/archive/aeroplane-flight.md"
       ],
       "go": {"date": "2026-12-29", "words": "Both (card pf-lean); Every aircraft of ours while it cannot hover (card pf-which)"},
       "after": ["pf-s1"],
@@ -59,8 +59,8 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/Rules/",
-        "record: docs/development/aeroplane-flight.md",
-        "record: docs/development/airmanship.md"
+        "record: docs/development/archive/aeroplane-flight.md",
+        "record: docs/development/archive/airmanship.md"
       ],
       "go": {"date": "2026-12-29", "words": "Yes, a queue of our own (card pv-strip-queue)"},
       "after": ["pf-s2"],

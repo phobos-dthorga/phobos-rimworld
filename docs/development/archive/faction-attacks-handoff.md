@@ -5,7 +5,7 @@ wrote the design; this hand-off is for the session that starts building it.
 
 **Status (15 Dec 2026):** done: slice 1 is built, steps 1 to 6, in D'thorga Framework 0.700.0 and Signals and Society 0.485.0, and nothing
 in play changed (no setting changed since the commit it started from). What was built, and where it differs from this hand-off, is in the
-record's [slice 1 as built](../faction-attacks.md#slice-1-as-built-15-dec-2026). Step 7's before and after recording waits for the owner's
+record's [slice 1 as built](../world/faction-attacks.md#slice-1-as-built-15-dec-2026). Step 7's before and after recording waits for the owner's
 word. The rest of this file is kept as it was written, for the record.
 
 ## What slice 1 is, in three lines
@@ -50,12 +50,12 @@ word. The rest of this file is kept as it was written, for the record.
 
 ## Read first
 
-1. **The record**, [faction-attacks.md](../faction-attacks.md): "Read this first", [part C](../faction-attacks.md#part-c-what-they-know-of-you-fa21-to-fa28),
-   [part L](../faction-attacks.md#part-l-the-knowledge-kit-fa96-to-fa104) (the kit, and the fifteen stores counted),
-   [part N](../faction-attacks.md#part-n-moving-existing-code-onto-the-kits-fa113-to-fa120) (the move, and the risk of each store) and
+1. **The record**, [faction-attacks.md](../world/faction-attacks.md): "Read this first", [part C](../world/faction-attacks.md#part-c-what-they-know-of-you-fa21-to-fa28),
+   [part L](../world/faction-attacks.md#part-l-the-knowledge-kit-fa96-to-fa104) (the kit, and the fifteen stores counted),
+   [part N](../world/faction-attacks.md#part-n-moving-existing-code-onto-the-kits-fa113-to-fa120) (the move, and the risk of each store) and
    "Saves and removal". It is the design; this file says only where to begin.
-2. **How a kit was gathered before**: [the satellite kit](../satellite-kit.md) (SK1 to SK14, above all SK9 on saved names) and
-   [frameworks to gather](../frameworks-to-gather-2026-12-06.md) (GAT8: the order of a move that changes no behaviour).
+2. **How a kit was gathered before**: [the satellite kit](satellite-kit.md) (SK1 to SK14, above all SK9 on saved names) and
+   [frameworks to gather](frameworks-to-gather-2026-12-06.md) (GAT8: the order of a move that changes no behaviour).
 3. **The rules**: [`src/AGENTS.md`](../../../src/AGENTS.md) (generic functions go to the Framework core; saves; cheap to run),
    [`src/PhobosRadio/AGENTS.md`](../../../src/PhobosRadio/AGENTS.md) (performance first), [`scripts/AGENTS.md`](../../../scripts/AGENTS.md)
    (tests, the gate, commits), and the shared `external/phobos-modkit/rules/one-place.md` (a gathered rule gets its guard in the same
@@ -128,7 +128,7 @@ little from it: these stores repeat an idea, not lines of code, which is why the
 - **A pattern is yours to find.** A start: a new saved class named for a sighting, a hearing or a hunt, outside the kit's folder.
   Keep it narrow; a guard that cries at every `known` field will be switched off.
 - **The exceptions are the twelve stores that have not moved**, each by path with its reason. They are listed in
-  [part L](../faction-attacks.md#part-l-the-knowledge-kit-fa96-to-fa104) of the record (stores 3, and 5 to 15). An exception that
+  [part L](../world/faction-attacks.md#part-l-the-knowledge-kit-fa96-to-fa104) of the record (stores 3, and 5 to 15). An exception that
   excuses nothing any more is listed, not failed, and taken out once its file truly has no copy.
 
 ## Choices left to you, with the agent's lean
@@ -158,7 +158,7 @@ put it to the owner** as a card in `config/decisions.json` with your lean, and c
 
 | What | Where |
 | --- | --- |
-| The design | [faction-attacks.md](../faction-attacks.md) |
+| The design | [faction-attacks.md](../world/faction-attacks.md) |
 | The memory note for sessions | `faction-attacks-record` in the project's memory folder |
 | Game-free rules and their tests | `src/PhobosFramework/Rules/`, `tests/PhobosFramework.Rules.Tests/` |
 | Store helpers already in the core | `src/PhobosFramework/Persistence/` (`PartStore`, `PerGame`, `TickCache`, `KeptWorldPart`) |

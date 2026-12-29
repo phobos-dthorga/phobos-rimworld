@@ -3,7 +3,7 @@
   "project": {
     "id": "ll",
     "title": "Low loader trailer",
-    "records": ["docs/development/vehicle-low-loader.md"]
+    "records": ["docs/development/vehicles/vehicle-low-loader.md"]
   },
   "slices": [
     {
@@ -18,7 +18,7 @@
     {
       "id": "ll-s2",
       "name": "A machine that cannot move, winched aboard; the logbook's carried distance; contracts and mines that reckon the trailer's speed",
-      "touches": ["src/PhobosFramework.Vehicles/Hold/", "src/PhobosFramework.Vehicles/Hitch/Recovery.cs", "src/PhobosFramework.Vehicles/Contracts/", "record: docs/development/vehicle-excavator.md"],
+      "touches": ["src/PhobosFramework.Vehicles/Hold/", "src/PhobosFramework.Vehicles/Hitch/Recovery.cs", "src/PhobosFramework.Vehicles/Contracts/", "record: docs/development/vehicles/vehicle-excavator.md"],
       "state": "firm",
       "go": "waits",
       "after": ["ll-s1"],

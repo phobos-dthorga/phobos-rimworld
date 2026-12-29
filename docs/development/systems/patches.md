@@ -6,7 +6,7 @@ Vehicle Framework, Spaceship Turret Hull, Combat Extended, Fortified Features Fr
 Visit Settlements, Vanilla Factions Expanded - Classical, Nice Research Tab, Vanilla Expanded's outposts and Biotech. **Passed in
 game by the owner:** rows 24 (stuck fires on a vehicle), 190 (drone platforms topped up), 241 (soldiers go back to their own
 guns), 267 (settings pages), 287 (mech rechargers by size), 302 (sidearms that loop), 382 (the research tab opens every time) and
-384 (drones called home). **Seen in play, no verdict yet:** row 227. **Not yet tested in game:** everything else, including rows
+384 (drones called home). **Seen in play, no verdict yet:** row 227. **No verdict given yet:** everything else, including rows
 P1, 6, 25, 62, 79, 98, 118, 134, 138, 143, 228, 299, 313, 331 to 333, 342, 343, 362, 375, 380, 381, 385 and 420.
 
 This page says how D'thorga Patches works now: one mod of small parts, each loaded only while the mod it patches is active. What
@@ -386,4 +386,4 @@ None of these is a test in game, bar the rows marked passed.
   [Vehicle Framework's fires](../archive/vehicle-framework-fires.md).
 - **The register**: [patches for other authors' faults](../temporary-patches.md), living and gate-checked.
 - **Records kept in place** (they cover Patches and another system): [soldiers keep their guns](../archive/soldiers-keep-their-guns.md),
-  [nuclear strikes, vehicles and people](../nuclear-strike-effects.md), [air-defence tie-ins](../air-defence-tie-ins.md).
+  [nuclear strikes, vehicles and people](../world/nuclear-strike-effects.md), [air-defence tie-ins](../signals-and-defence/air-defence-tie-ins.md).

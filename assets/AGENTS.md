@@ -2,7 +2,7 @@
 
 Moved from the repository's `AGENTS.md` on 18 Nov 2026 (owner's go-ahead), text unchanged; that file points here. These are
 standing rules for every picture and sound the mods ship or the tools generate. The pipeline itself is in
-`docs/development/art-pipeline.md`.
+`docs/development/art-and-sound/art-pipeline.md`.
 
 - Match RimWorld's look. Record how each texture or sound was made (tool, prompt, date, source hashes) in
   an asset record (and an exporter's `.export.json`): beside it, or for a file the mods ship under `assets/records/`, in the same place as under `mods/`, so deploy
@@ -13,7 +13,7 @@ standing rules for every picture and sound the mods ship or the tools generate. 
 - **No white where background should be** (owner, 12 Nov 2026: white "on the borders, or inside the picture"): before exporting a new
   original, let the background AI look at it (`python scripts/art/clean_backgrounds.py masks --cpu --stop-at HH:MM`); the exporters then
   clear white the object encloses where the AI is sure it is background, and take the white out of soft edges. Re-exports go through
-  `stage`, a review page and `apply`. The AI runs on the graphics card only with the game closed (`docs/development/background-cleanup.md`).
+  `stage`, a review page and `apply`. The AI runs on the graphics card only with the game closed (`docs/development/art-and-sound/cut-outs-and-paint-masks.md`).
 - **The AI looks at every picture we ship, at every export, not only new ones** (owner, 16 Nov 2026: "so cheap to run that we may as well use
   it for everything"): run `masks` before any export, re-export, crop or overlay, and **never judge a texture from the raw file alone**: a
   vehicle's painted parts are stored grey for the game to tint, so look at it tinted on dark ground before showing it to the owner. A paint
@@ -22,7 +22,7 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   map** (the owner's picks of 16 Nov 2026: regions over parts alone, then the repair): run `scripts/art/paint_segments.py` on a new master and
   repaint with `repaired`; `python scripts/art/repaint_vehicles.py` stages, reviews and applies
   every body's masks again, and **`python scripts/art/paint_check.py` counts the visible flecks** left before the owner sees them
-  (`docs/development/vehicle-paint-masks.md`).
+  (`docs/development/art-and-sound/cut-outs-and-paint-masks.md`).
 - **Cut every vehicle master into its named parts with Segment Anything wherever a part earns it** (owner, 18 Nov 2026: "if we
   can extract some kind of benefit like that"): a damage look on the part its design's parts table names, the anchor of anything
   that turns or sits on the body (a rotor hub, a turret ring, a hook), a paint region, or the part as its own overlay. Prompt each
@@ -55,7 +55,7 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   not known. **When every try of a subject fails the same way, change the wording and the references, not only the seeds**; if that
   fails too, it goes to the paid route.
 - **A floor, deck plate, mat or other surface that repeats is drawn by script, never asked of an image model** (owner, by cards of 20 Dec
-  2026: "All three of her floors at once" and "The mix"; `docs/development/drawn-patterns.md`): a request entry with `"cut": "pattern"`
+  2026: "All three of her floors at once" and "The mix"; `docs/development/archive/drawn-patterns.md`): a request entry with `"cut": "pattern"`
   gives its spacing, its colours and grain come from a generated picture of ours, and `python scripts/art/draw_patterns.py REQUEST.json`
   draws the tries and offers them. It meets itself at every edge with nothing trimmed or blended. `python -m phobos_modkit patterns
   seams PICTURE --tile 64x64` (from `external/phobos-modkit/python`) says whether any picture does.
@@ -64,10 +64,10 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   actual size, on soil and stone; `overlays --vehicle Folder/Name --candidate LABEL=PATH` lays exported gear on the vehicle, tinted in
   its own colours and repainted. Never show the owner a card from a raw original or a smoothed enlargement alone. **Its tries are
   offered on D'thorga Companion's Picks page too** (the owner's choice of 23 Nov 2026), as are a listening page's sounds with
-  `sound_review.py --offer`: the owner picks there, and a session applies the pick and settles it (`docs/development/art-pipeline.md`).
+  `sound_review.py --offer`: the owner picks there, and a session applies the pick and settles it (`docs/development/art-and-sound/art-pipeline.md`).
 - **The owner can have art made and put in without a session** (owner, 4 Dec 2026: D'thorga Companion's plugin, "Let's go ahead with Steps
   #1 through #3"). `config/art.json` says how, and `scripts/art/bench.py` is the program the plugin asks
-  (`docs/development/art-pipeline.md`, "Asked for from the Companion"). So:
+  (`docs/development/art-and-sound/art-pipeline.md`, "Asked for from the Companion"). So:
   - **Leave a paid request or a sound for the owner to run by adding its request file to `waiting` in `config/art.json`**, in the commit
     that writes it; give each entry a `title`, and `art_plan.item`, `ships_as` and, for a sound, `export` (its whole line for
     `exports.json`) or `replaces`, so their pick can go in by a press. Take the file out of `waiting` once its tries are made.
@@ -80,7 +80,7 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   or, when its marks are drawn on purpose (damage marks, frost, spilled seeds, a white icon), listed under `accepted` in
   `config/edge-check.json` with why; a real fault waiting to be fixed goes under `known`. It cannot see a fringe in another colour or
   a part scrubbed away: the cards are for those.
-- **Paid generation follows `docs/development/paid-image-generation-rules.md`** (owner, 8 Nov 2026: the OpenAI image API
+- **Paid generation follows `docs/development/art-and-sound/paid-image-generation-rules.md`** (owner, 8 Nov 2026: the OpenAI image API
   for vehicle bodies, with the rules learnt in Phobos Ostranauts; 18 Nov 2026: other services through fal.ai where the owner
   prefers their look, under the same rules). **Only our own art is ever uploaded** to a provider: the
   game's textures, other authors' art and screenshots stay on this PC, and the engine refuses them as references. Every
@@ -92,8 +92,8 @@ standing rules for every picture and sound the mods ship or the tools generate. 
 - Sounds are quiet, never alarming, and under the one volume setting. **Our vehicles get a full set** (owner, 10 Nov 2026: as rich as
   GTek's Oshkosh L-ATV, doors and all), and **every vehicle and machine of ours sounds like itself**: a sample is shared only where the same
   physical thing makes it (a switch, a fuel nozzle, a kit, a regulator, the dashboard). Engines, doors, brakes and working machinery are never
-  shared, and other mods' vehicles keep their authors' sounds. The plan and every sound's ID are in `docs/development/sound-catalogue.md`.
-- **Sounds are made locally and judged by more than the ear** (owner, 10 Nov 2026; `docs/development/sound-generation.md`): Stable Audio 3
+  shared, and other mods' vehicles keep their authors' sounds. The plan and every sound's ID are in `docs/development/art-and-sound/sound-catalogue.md`.
+- **Sounds are made locally and judged by more than the ear** (owner, 10 Nov 2026; `docs/development/art-and-sound/sound-generation.md`): Stable Audio 3
   through `scripts/art-run.py`, under the same safeguards as images, and **ffmpeg for every audio job** (owner: "a much finer tool"), never
   Python audio libraries. A pick is made from the listening page `scripts/art/sound_review.py` writes, with its spectrograms, measured flags
   and lowered copy; masters stay byte for byte. `art-run.py --cpu` runs small sound models on the processor beside the game (owner's request).

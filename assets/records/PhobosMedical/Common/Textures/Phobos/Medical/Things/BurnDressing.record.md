@@ -2,7 +2,7 @@
 
 **AI-generated, then picked by the owner on 7 November 2026.** Made on 2026-11-05 with FLUX.2 Klein 4B base (Black Forest Labs, Apache 2.0) in local ComfyUI: 50 steps, guidance 4, seed 101.
 
-**No LoRA.** The generator was given the game's industrial and herbal medicine sprites as references, for the layout and the game's look. No game art is in this file. See the [design record](../../../../../../../../docs/development/art-automation-and-medical-equipment.md).
+**No LoRA.** The generator was given the game's industrial and herbal medicine sprites as references, for the layout and the game's look. No game art is in this file. See the [design record](../../../../../../../../docs/development/art-and-sound/art-pipeline.md).
 
 **Near-copy check:** passed. The closest was MeditationSpot.png (structure 0.454, hash distance 27). Flagged at a hash distance of 12 or less, or structure of 0.6 or more. A slightly tilted copy can still pass.
 

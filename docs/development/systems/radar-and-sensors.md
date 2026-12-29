@@ -16,7 +16,7 @@ any change to the sensing it describes.** Why it is this way is in the [decision
   over-the-horizon and passive radar. VHF/UHF radio links count 1 km a tile; see [radio links](radio-links.md#read-this-first-gotchas).
 - **The sensors sit in the Radio, the flight code in the Framework.** `PhobosFramework.Vehicles` cannot reference
   `CarriedRadarPictures` or `RadarContact`; flight code that decides from a picture needs a seam the Radio registers, the way
-  `SkySight.Register` and `EmitterList.Register` work (planned: UA1 in [autonomous aircraft](../autonomous-aircraft.md)).
+  `SkySight.Register` and `EmitterList.Register` work (planned: UA1 in [autonomous aircraft](../aircraft/autonomous-aircraft.md)).
 - **A carried radar works out its picture only when asked** (`CarriedRadarPictures.Look(vehicle)`, at most once every
   `radarLookTicks` 30). Today the scope, the world-map marks and the picture sent home ask.
 - **A carried radar sees over the local map it stands or flies over** (UA3, Radio 0.334.0): `CarriedRadarPictures.OverMap` reads the
@@ -74,7 +74,7 @@ flowchart LR
 | Heard by a warning receiver | One-way sum (`HeardRangeMetres`) | `RadarRule` | Built |
 | Jamming on the colony picture | Burn-through by the sum (`BurnThroughRule`): R = radius × factor × √(d ÷ radius), factor = ((P·G) ÷ (10 kW·30 dBi))^¼ | `src/PhobosFramework.World/Rules/BurnThroughRule.cs` | Built |
 | Jamming of one radar by an aircraft's own (F-35B JS17) | Noise over the jammed radar's floor, one way, spread over 200 MHz (`RadarJamRule.RaiseDb`); 30 dB less where what it looks at is not in line with the jammer; range falls as 1/40 of the dB. A site on the world map through `SkySight.RegisterNoise`, a hostile vehicle on a map through `AirCombat.RadarSeesAt`. Only near the jammer's own frequency (12%), ahead, over the horizon; a site's is `radarMegahertz` | `src/PhobosFramework.World/Rules/RadarJamRule.cs`, `src/PhobosFramework.Vehicles/Service/AimedJamming.cs` | Built (Framework 0.943.0); on no aircraft of ours yet |
-| Jamming on a carried radar | No term in its `Reach()` (as read on 8 Dec) | `CarriedRadar.cs` | Planned: see [autonomous aircraft](../autonomous-aircraft.md) UA27 |
+| Jamming on a carried radar | No term in its `Reach()` (as read on 8 Dec) | `CarriedRadar.cs` | Planned: see [autonomous aircraft](../aircraft/autonomous-aircraft.md) UA27 |
 | World-map rain for the weather radar | `BackboneWeather.RainAt(tile)` exists; the picture's rain is null off a map | | Planned: UA11 |
 
 ### Radar sizes
@@ -127,7 +127,7 @@ sight; anything else is Unknown for `radarIdentifyBaseTicks` (2,500) times a sha
 | Early warning that holds a raid (one hold a raid) | `RadarWarning`, `RaidHolds` | Built |
 | Over-the-horizon radar: blind under 17 tiles, sees 17 to 100, up to a day's warning | `src/PhobosRadio/Services/OverHorizon/` | Built |
 | Passive radar | `PassiveRadar.cs` | Built |
-| Radar rows still research or planned | RD12, RD15, RD18 (an enemy's missiles at our radars), RD20 to RD27, RD29 to RD31, RD34 | Planned: [radar and air defence](../radar-and-air-defence.md) |
+| Radar rows still research or planned | RD12, RD15, RD18 (an enemy's missiles at our radars), RD20 to RD27, RD29, RD31 (RD30 and RD34 are built) | Planned: [radar and air defence](../signals-and-defence/radar-and-air-defence.md) |
 
 ### Being heard
 
@@ -192,7 +192,7 @@ Pictures and bearings are worked out when asked and not saved; tracks and known 
 
 IRBM (`RadarUtility.IsMissileDetected`), Combat Extended shells, Fortified Features Framework's tracks and sensors (read-only), The Dead
 Man's Switch's air defence, VehicleRaid's hover craft (through `OnMapFlight`), Rimatomics' dish (by name). The detail is in
-[radar and air defence](../radar-and-air-defence.md) and [air-defence tie-ins](../air-defence-tie-ins.md).
+[radar and air defence](../signals-and-defence/radar-and-air-defence.md) and [air-defence tie-ins](../signals-and-defence/air-defence-tie-ins.md).
 
 ## Performance
 
@@ -204,8 +204,8 @@ colony pictures. Fixed cadences: hearing and direction finding every 250 ticks, 
 
 The gotchas above, plus: weather does not touch world-map flight except night; nothing puts a crewed vehicle's
 radar on standby when it would be wiser (a crewless aircraft goes silent by itself, UA9). Over the world, direction finding hears only
-radar sites and jammers: ordinary radios are not on the emitter list. Since Radio 0.609.0 a direction-finding set writes a bearing beside each call it hears ([intercept files](../signals-intelligence-files.md));
-since Radio 0.611.0 they are crossed, with a listening post's, an intercept desk's, a client town's and a satellite's pass ([where they send from](../signals-intelligence-places.md)).
+radar sites and jammers: ordinary radios are not on the emitter list. Since Radio 0.609.0 a direction-finding set writes a bearing beside each call it hears ([intercept files](../signals-and-defence/signals-intelligence-slices.md#intercept-files-slice-si-s2-30-dec-2026));
+since Radio 0.611.0 they are crossed, with a listening post's, an intercept desk's, a client town's and a satellite's pass ([where they send from](../signals-and-defence/signals-intelligence-slices.md#where-they-send-from-slice-si-s4-30-dec-2026)).
 
 ## Tests
 
@@ -214,7 +214,7 @@ since Radio 0.611.0 they are crossed, with a listening post's, an intercept desk
 
 ## Sources
 
-The sums are ours, built on these (read 28 Nov 2026 for the radar record; its [Sources](../radar-and-air-defence.md#sources) list the rest).
+The sums are ours, built on these (read 28 Nov 2026 for the radar record; its [Sources](../signals-and-defence/radar-and-air-defence.md#sources) list the rest).
 
 - Naval Air Warfare Center Weapons Division, *Electronic Warfare and Radar Systems Engineering Handbook*, NAWCWD TP 8347, 4th
   edition, 2013 (primary): the radar equations, burn-through, horizon and radar cross-section. Copy read at
@@ -228,12 +228,12 @@ The sums are ours, built on these (read 28 Nov 2026 for the radar record; its [S
 
 ## Why it is this way
 
-[Decision log](../decisions/radar-and-sensors.md); [radar and air defence](../radar-and-air-defence.md); [radar on the move](../archive/radar-on-the-move.md);
-[aircraft countermeasures](../archive/aircraft-countermeasures.md); [electronic warfare](../electronic-warfare.md); [over the horizon](../radio-over-the-horizon.md).
+[Decision log](../decisions/radar-and-sensors.md); [radar and air defence](../signals-and-defence/radar-and-air-defence.md); [radar on the move](../archive/radar-on-the-move.md);
+[aircraft countermeasures](../archive/aircraft-countermeasures.md); [electronic warfare](../signals-and-defence/electronic-warfare.md); [over the horizon](../archive/radio-over-the-horizon.md).
 
-**Records kept in place:** [radar and air defence](../radar-and-air-defence.md), [radar on the move](../archive/radar-on-the-move.md),
-[air-defence tie-ins](../air-defence-tie-ins.md), [aircraft countermeasures](../archive/aircraft-countermeasures.md),
-[electronic warfare](../electronic-warfare.md), [radio jammers](../archive/radio-jammers.md), [over the horizon](../radio-over-the-horizon.md) and
-[autonomous aircraft](../autonomous-aircraft.md).
+**Records kept in place:** [radar and air defence](../signals-and-defence/radar-and-air-defence.md), [radar on the move](../archive/radar-on-the-move.md),
+[air-defence tie-ins](../signals-and-defence/air-defence-tie-ins.md), [aircraft countermeasures](../archive/aircraft-countermeasures.md),
+[electronic warfare](../signals-and-defence/electronic-warfare.md), [radio jammers](../archive/radio-jammers.md), [over the horizon](../archive/radio-over-the-horizon.md) and
+[autonomous aircraft](../aircraft/autonomous-aircraft.md).
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD28 and X41: a device that sends is an emitter, heard and found like any other; the pin "stay unheard" (design only).
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD28 and X41: a device that sends is an emitter, heard and found like any other; the pin "stay unheard" (design only).

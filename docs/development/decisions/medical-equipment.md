@@ -76,5 +76,5 @@ treatments and the chamber's surgery bar in [the health layer](health-layer.md).
 
 [me]: ../archive/medical-equipment.md
 [m2]: ../archive/medical-equipment-2.md
-[sd]: ../soft-dependency-crosslinks.md
-[sc]: ../sound-catalogue.md
+[sd]: ../archive/soft-dependency-crosslinks.md
+[sc]: ../art-and-sound/sound-catalogue.md

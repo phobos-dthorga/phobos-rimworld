@@ -489,4 +489,4 @@ land in its own colour. Sites, camps and caravans hold none.
 
 ## What is coming
 
-Fronts and tension read from territory, towns that ask to join, breaking away and independence are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.
+Fronts and tension read from territory, towns that ask to join, breaking away and independence are designed in [the client states record](../development/world/client-states-wars-diplomacy.md), each built in turn.

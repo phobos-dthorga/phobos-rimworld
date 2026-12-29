@@ -3,7 +3,7 @@
 **What was bought.** Three attempts of one vehicle body, D'thorga Farming's chaser bin, north facing, bare and empty, its auger folded,
 from the OpenAI image API (gpt-image-2, medium quality, 1024 x 2048), at the owner's go of 20 Nov 2026 with a US$0.40 cap. Dry run
 first: at most US$0.36. Spent: about **US$0.151** (US$0.0502 each, from the returned token counts; none an estimate). Request:
-[chaser-bin-pilot.json](chaser-bin-pilot.json); design: [farming batch one](../../../docs/development/farming-batch-one.md).
+[chaser-bin-pilot.json](chaser-bin-pilot.json); design: [farming batch one](../../../docs/development/archive/farming-batch-one.md).
 
 **Reference, our own.** Image 1, the combine harvester's body the owner picked on 19 Nov 2026 (attempt 1), for style and palette only.
 No game or other author's art was uploaded. The runner's near-copy check flagged none of the three.

@@ -73,5 +73,5 @@ overturns an earlier one says so.
 [rc]: ../archive/radiation-control-line.md
 [bs]: ../archive/burns-and-smoke.md
 [cg]: ../archive/caustic-gas.md
-[vh]: ../ventilation-and-hydrogen.md
+[vh]: ../machines-and-chemistry/ventilation-and-hydrogen.md
 [me]: ../archive/medical-equipment.md

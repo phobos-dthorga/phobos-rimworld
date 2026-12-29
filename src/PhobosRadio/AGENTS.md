@@ -2,7 +2,7 @@
 
 Moved from the repository's `AGENTS.md` on 18 Nov 2026 (owner's go-ahead), text unchanged; that file points here. **The radio is
 open again** (owner, 23 Nov 2026), after its time on the back burner from 9 Nov 2026. The design is
-`docs/development/radio-framework-design.md`; the pictures it was reopened for are `docs/development/radio-visuals.md`.
+`docs/development/radio/radio-framework-design.md`; the pictures it was reopened for are `docs/development/archive/radio-visuals.md`.
 
 ## Performance first
 
@@ -27,22 +27,22 @@ open again** (owner, 23 Nov 2026), after its time on the back burner from 9 Nov 
   design's "refined during play" still applies to everything beyond the open phase. Research,
   verification and design records are welcome at any time.
 - **Phase 3 is open** (owner, 27 Nov 2026: "Open Phase 3 and start the jamming-as-noise slice"): links, security, microwave and
-  electronic warfare. Its work follows `docs/development/electronic-warfare.md`, a slice at a time in that record's order, each slice
+  electronic warfare. Its work follows `docs/development/signals-and-defence/electronic-warfare.md`, a slice at a time in that record's order, each slice
   on the owner's word. The radar simulation has its own record since 28 Nov 2026 (the owner asked for one):
-  `docs/development/radar-and-air-defence.md`, **research only: no slice of it is built without the owner's word**, in that record's
+  `docs/development/signals-and-defence/radar-and-air-defence.md`, **research only: no slice of it is built without the owner's word**, in that record's
   order.
-- The living design doc on claude.ai is the master copy; `docs/development/radio-framework-design.md` is
+- The living design doc on claude.ai is the master copy; `docs/development/radio/radio-framework-design.md` is
   a dated snapshot of it. Refresh the snapshot when the owner asks, keeping its text as written and its
   diagrams as Mermaid. Notes from play go in the living doc's "Notes from play" table. Decisions that
   answer the design's open questions are recorded in `docs/development/project-direction.md`.
 - Reference figures the design marks as unverified stay unverified until a record shows a source
-  (`docs/development/radio-reference-checks.md`); a Def may carry a figure with a secondary source if
+  (`docs/development/radio/radio-reference-checks.md`); a Def may carry a figure with a secondary source if
   its description says "approximate", and never one with no source at all.
 
 ## Radio framework rules
 
 - **Every letter nobody asked for draws on its home's one budget** (owner, 29 Dec 2026, card `rw-budget-rule`; RW28 in
-  `docs/development/research-letters-and-payback.md`): "How busy the mail is" says how much, for the colony's every home. Code that would
+  `docs/development/mail-and-data/research-letters-and-payback.md`): "How busy the mail is" says how much, for the colony's every home. Code that would
   write unasked asks `MailBudget.Room(home)` first and sends with `MailBudget.Deliver(letter)`, or goes through the world's post
   (`WorldPost.Happened`). What finds no room **waits**, is **told another way** (news), or **goes anyway because it has a clock** (a warning),
   and each kind says which. **An answer to the colony's own letter never draws on it.** The code guard "radio-unasked-mail" holds this:
@@ -69,7 +69,7 @@ open again** (owner, 23 Nov 2026), after its time on the back burner from 9 Nov 
 - **Cross-link repeaters and relays as we go** (owner, 28 Nov 2026: "We should be adding the appropriate 'cross-links' between
   repeaters and relays as we go", and "Maybe make it an AGENTS rule too for this mod"). A design record, row or feature that leans on
   repeaters (reach, channels on a repeater, a call reaching a listener) links to the section of
-  `docs/development/radio-advice-and-relays.md` that records them and says what it needs from them; in the same change, that record's
+  `docs/development/radio/radio-advice-and-relays.md` that records them and says what it needs from them; in the same change, that record's
   "Relays" section gains a line linking back. Where a problem is one of reach, **the right repeater or upgrade is the first
   answer, before a setting** (the owner's answer of the same day, on calls nobody hears).
 - **Players read "repeater", never "relay"** (owner, 15 Dec 2026, on Hiddensoul's point that "repeater" is much more fitting of the

@@ -368,8 +368,10 @@ class DocStatusCheckTests(unittest.TestCase):
 class DocIndexCheckTests(unittest.TestCase):
     def check(self, index, records):
         with tempfile.TemporaryDirectory() as root:
-            folder = Path(root) / 'docs' / 'development'
+            base = Path(root) / 'docs' / 'development'
+            folder = base / 'radio'
             folder.mkdir(parents=True)
+            (base / 'README.md').write_text('# Index\n\n| [Radio](radio/README.md) | Its records. |\n', encoding='utf-8')
             (folder / 'README.md').write_text(index, encoding='utf-8')
             for record in records:
                 (folder / record).write_text('# Record\n', encoding='utf-8')

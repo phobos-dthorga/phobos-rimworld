@@ -2,8 +2,8 @@
 
 **Status (27 Dec 2026):** done: the trader call it handed over is built (Radio 0.339.0 and 0.340.0); every other use stays in the
 design. As it stood on 8 Dec 2026: the owner answered its three choices, then four cards on the trader call: **the trader
-call is designed** ([slice 1](../npc-radio-uses-and-evidence.md#slice-1-the-trader-call-designed-8-dec-2026)) and **1a is next to build**;
-nothing else is open. The design itself is [NPC radio uses and visible consequences](../npc-radio-uses-and-evidence.md).
+call is designed** ([slice 1](../signals-and-defence/npc-radios.md#slice-1-the-trader-call-designed-8-dec-2026)) and **1a is next to build**;
+nothing else is open. The design itself is [NPC radio uses and visible consequences](../signals-and-defence/npc-radios.md#npc-radio-uses-and-visible-consequences).
 
 ## Gotchas first
 
@@ -14,10 +14,10 @@ nothing else is open. The design itself is [NPC radio uses and visible consequen
   mail's **MD3 production orders** and **MD17 ordering goods from towns**, as the owner chose (8 Dec 2026). **ChatGPT works beside it**
   on research and draft words only (`.local/handoff/2026-12-08-trader-call-chatgpt.md`): a study of Vanilla Trading Expanded's bank and
   contracts, the "wanted notice" mod, the trade mods that touch prices, and draft texts for the trader call. The trader call's "goods they want" and
-  MD3 share one rule: see [One request, two carriers](../mail-and-data-connections.md#one-request-two-carriers).
+  MD3 share one rule: see [One request, two carriers](../mail-and-data/mail-and-data-connections.md#one-request-two-carriers).
 - **Two new settings come with it**, both proposed on: "Traders call ahead by radio" (low risk) and "Traders ask for help on the road"
   (moderate, its own). Tell the owner each one in the reply that delivers it.
-- **[NPC radios](../npc-radios.md) owns the NR rows** and their state (NR1-NR3 and NR5 built in Radio 0.335.0 / Framework 0.548.0, rows
+- **[NPC radios](../signals-and-defence/npc-radios.md) owns the NR rows** and their state (NR1-NR3 and NR5 built in Radio 0.335.0 / Framework 0.548.0, rows
   2115-2118; NR4 and NR6-NR12 recorded). Never renumber them, and never mark one built from the new record. The new record's **NU01-NU21
   are idea numbers, not test rows.**
 - **A raid's net today is "one figure"**: its home town's radio bands, shared by the whole raid (NR1). **No NPC carries a radio item
@@ -34,7 +34,7 @@ nothing else is open. The design itself is [NPC radio uses and visible consequen
 
 ## What the owner asked
 
-On 8 Dec 2026, after the first NPC radio slice (the question card behind [NPC radios](../npc-radios.md), where the owner wrote: "NPCs should
+On 8 Dec 2026, after the first NPC radio slice (the question card behind [NPC radios](../signals-and-defence/npc-radios.md), where the owner wrote: "NPCs should
 carry their own (vehicular) radios, manpacks, etc. too, perhaps in relation to our living towns system at that. We can then, if not now,
 expand on this later in many, MANY, ways"), the owner asked to:
 
@@ -48,7 +48,7 @@ expand on this later in many, MANY, ways"), the owner asked to:
 ## The owner's answers (8 Dec 2026)
 
 The three choices were answered on the Companion's Decisions page, each the agent's lean, with no further words, and removed from
-`config/decisions.json`. They are recorded in [the design record](../npc-radio-uses-and-evidence.md#the-owners-answers-8-dec-2026).
+`config/decisions.json`. They are recorded in [the design record](../signals-and-defence/npc-radios.md#the-owners-answers-8-dec-2026).
 
 | Choice | The owner's answer | What it means |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ The three choices were answered on the Companion's Decisions page, each the agen
 ## How the new ideas meet the existing rows
 
 The design record's NU ideas widen the NR rows; where one matches, **build it under the NR row's number** and record it in
-[NPC radios](../npc-radios.md).
+[NPC radios](../signals-and-defence/npc-radios.md).
 
 | NR row (state) | NU ideas that extend it | Note |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ The design record's NU ideas widen the NR rows; where one matches, **build it un
 | NR9 traders and travellers (recorded) | NU12 trader orders goods ahead, NU16 trader calls on arrival, NU08 casualty, NU09 repair | **The lean's first slice lives here** |
 | NR10 calling home (recorded) | The storyteller boundary above | No new raid from a call |
 | NR11 their jammers (recorded) | None new | EW16's Prowlers are the air form |
-| No NR row | NU04 artillery corrections, NU05 talks with fighters, NU10 weather, NU11 industrial emergency, NU14 research, NU15 familiar callers, NU17 check-ins, NU18 differing witnesses, NU19 emergency net across factions, NU20 NPC listeners | A new NR row is added to [NPC radios](../npc-radios.md) when the owner picks one |
+| No NR row | NU04 artillery corrections, NU05 talks with fighters, NU10 weather, NU11 industrial emergency, NU14 research, NU15 familiar callers, NU17 check-ins, NU18 differing witnesses, NU19 emergency net across factions, NU20 NPC listeners | A new NR row is added to [NPC radios](../signals-and-defence/npc-radios.md) when the owner picks one |
 
 ## Work that waits on it, or is close by
 
@@ -79,8 +79,8 @@ again before building**: this moves daily.
 
 | Work | Where it stands | What it means here |
 | --- | --- | --- |
-| **RD20-RD23**: jamming scatters drop pods, blunts a siege's spotting, cuts calls for help, pauses beacons and drones ([radar and air defence](../radar-and-air-defence.md), Part 5) | Held by the owner: "flesh this out more before thinking about jamming more in this sense" | Once a slice settles how raiders talk (NR6, NR10), read each RD row again against it. RD22 (calls for help) and NR10 are the same call seen from two sides: build one mechanism, not two |
-| **VR8, the rest**: a town's vehicles in town help, faction dispatches and scouting ([VehicleRaid tie-in](../vehicleraid-tie-in.md); handoff `.local/handoff/2026-12-08-vehicleraid-vr8-npc-radios.md`) | Next on the VehicleRaid session's list; the owner picks its parts by card | Overlaps NU13 (town history changes its parties) and NU01/NU18 (reports and witnesses). Use the same "only what the colony could know" rule and `TownVehicles.Guess`; do not build a second scouting record |
+| **RD20-RD23**: jamming scatters drop pods, blunts a siege's spotting, cuts calls for help, pauses beacons and drones ([radar and air defence](../signals-and-defence/radar-and-air-defence.md), Part 5) | Held by the owner: "flesh this out more before thinking about jamming more in this sense" | Once a slice settles how raiders talk (NR6, NR10), read each RD row again against it. RD22 (calls for help) and NR10 are the same call seen from two sides: build one mechanism, not two |
+| **VR8, the rest**: a town's vehicles in town help, faction dispatches and scouting ([VehicleRaid tie-in](vehicleraid-tie-in.md); handoff `.local/handoff/2026-12-08-vehicleraid-vr8-npc-radios.md`) | Next on the VehicleRaid session's list; the owner picks its parts by card | Overlaps NU13 (town history changes its parties) and NU01/NU18 (reports and witnesses). Use the same "only what the colony could know" rule and `TownVehicles.Guess`; do not build a second scouting record |
 | **RD17**: enemies find our running radars, jammers and stations (Radio 0.336.0, rows 2119-2121; setting "Enemies hunt our running radars and stations", off) | Built | **This is NU06 from the enemy side.** NU06 for our listeners reuses the same emitter list and direction finding; never a second one |
 | **EW23**: frequency hopping, other factions' stations (Radio 0.328.0) and ours (Radio 0.338.0); hoppers are found at half the rate | Built | NU07 (captured sets) and NR8 meet this first: a hopping net is heard only by a hopper. Security for captured traffic starts from EW23's rule |
 | **UA4**: a crewless aircraft keeps its round only while its radios reach home (Radio 0.333.0, Framework 0.545.0) | First slice built; step 3 in progress (`.local/handoff/2026-12-08-autonomous-aircraft-step3-on.md`) | The lost-link fallback (wait, loiter, home) is the pattern for NU02's fallback orders: keep the last order, record why |
@@ -134,7 +134,7 @@ Restated from the design record so they are in front of you while building:
 - **Record a cause when the service changes behaviour.** Never work out a cause afterwards because something happened after a call.
 - **Show success as well as failure.** Count real changes, amounts and times; never "lives saved" or "23% less effective".
 - **One link budget and one relay chain decide reach**; channels are capacity. A radio is not a repeater unless it is registered as one in
-  [the relay registry](../radio-advice-and-relays.md#relays).
+  [the relay registry](../radio/radio-advice-and-relays.md#relays).
 - **Each mod owns its outcome**: Medical the patient, Vehicles the repair, Farming, Chemistry, Weather, trade and research their own.
   Screens present and delegate.
 - **A captured set gives no authority.** Listening, false orders and supernatural impersonation are three separate abilities.

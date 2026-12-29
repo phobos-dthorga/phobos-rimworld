@@ -4,7 +4,7 @@
     "id": "fh",
     "title": "A home for every piece of the Framework's code",
     "records": [
-      "docs/development/framework-homes.md"
+      "docs/development/tools-and-code/framework-homes.md"
     ]
   },
   "slices": [
@@ -502,7 +502,7 @@
       "touches": [
         "scripts/framework-homes.py",
         "config/framework-homes.json",
-        "docs/development/framework-homes.md"
+        "docs/development/tools-and-code/framework-homes.md"
       ],
       "go": {
         "date": "2026-12-28",

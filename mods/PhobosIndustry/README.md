@@ -98,8 +98,8 @@ Another mod adds a kind of hall with a **PhobosHallKindDef** in XML alone; this 
 **PhobosPlaceKindDef**, in [PlaceKinds.xml](Common/Defs/Phobos/Industry/PlaceKinds.xml). A place is kept in this mod's own record and marked on the world
 map. A town opens a kind by the choice that names it, in [PlaceChoices.xml](Common/Defs/Phobos/Industry/PlaceChoices.xml): a kind with none is never opened. The
 kinds have no pictures yet, so a place's mark draws nothing. How it is planned is in the design records:
-[world industry](../../docs/development/world-industry.md), [its slice 3, "Towns act"](../../docs/development/world-industry-slice-3.md), and
-[its slice 4, "Places"](../../docs/development/world-industry-slice-4.md).
+[world industry](../../docs/development/world/world-industry.md), [its slice 3, "Towns act"](../../docs/development/archive/world-industry-slice-3.md), and
+[its slice 4, "Places"](../../docs/development/archive/world-industry-slice-4.md).
 
 ## Credits
 

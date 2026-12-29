@@ -254,7 +254,7 @@ Visit Settlements part is working.
 
 **Added 22 Nov 2026:** this design never considered vehicles, and in the owner's game they came through a strike untouched. Why,
 what else it shows, and what a strike could do to vehicles and people is in
-[nuclear strikes, vehicles and people](../nuclear-strike-effects.md), which also corrects two statements below: how far a strike
+[nuclear strikes, vehicles and people](../world/nuclear-strike-effects.md), which also corrects two statements below: how far a strike
 reaches on the world map, and what the pulse finds left to stun.
 
 

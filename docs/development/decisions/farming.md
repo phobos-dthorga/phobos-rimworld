@@ -243,10 +243,10 @@ for when they are.
 | 4 Dec | Goods and kit live in D'thorga Framework | agent choice | Chemistry uses them without Farming | [fs], Field care as built (SL3, 4 Dec 2026) |
 | 4 Dec | Hand lime recipe stays beside the kiln (overturns SL6) | agent choice | Standing down would break a bill | [fs], Field care as built (SL3, 4 Dec 2026) |
 
-[fm]: ../farming-machines.md
-[b1]: ../farming-batch-one.md
-[b2]: ../farming-batch-two.md
-[fs]: ../farming-soil.md
-[rf]: ../farming-remote-farms.md
+[fm]: ../farming/farming-machines.md
+[b1]: ../archive/farming-batch-one.md
+[b2]: ../archive/farming-batch-two.md
+[fs]: ../farming/farming-soil.md
+[rf]: ../farming/farming-remote-farms.md
 [tr]: ../archive/farming-tractor-recordings.md
 [fr]: ../archive/fault-read-2026-11-21.md

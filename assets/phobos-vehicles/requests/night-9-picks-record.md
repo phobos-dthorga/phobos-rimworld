@@ -10,7 +10,7 @@ Night 9 (`.local/art/night-9.json`, 21 Nov 2026, 06:02 to 11:01) ran on the owne
 model (v1) with our depot bay and parts bench as style references, then the training of the new house style model (house-v1, our own
 151 picks, 3,000 steps in 158 minutes), then the four redraws drawn three ways (v1 with references, house-v1 with references, house-v1
 alone), then the fuel pump on house-v1. Local, FLUX.2 Klein 4B base, about 2.5 minutes an image; 58 pictures. The full record is in
-`docs/development/art-backlog.md`.
+`docs/development/archive/art-backlog.md`.
 
 ## Picks
 

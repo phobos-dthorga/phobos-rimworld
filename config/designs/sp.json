@@ -3,7 +3,7 @@
   "project": {
     "id": "sp",
     "title": "D'thorga Companion's own speed",
-    "records": ["docs/development/companion-speed.md"]
+    "records": ["docs/development/tools-and-code/companion-speed.md"]
   },
   "slices": [
     {

@@ -84,7 +84,7 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 19 Nov | Raiders may come by air, a setting, on; the aircraft then leaves | owner | Free transport, as drop pods | [fo], Built: a raider's flight |
 | 19 Nov | They land past the turrets, rope in, or come close | owner | "A mix of all three" | [fo], Built: a raider's flight |
 | 19 Nov | A raiders' aircraft is a wreck, never a prize | owner | No free aircraft. **Overturned 28 Dec** | [fo], Built: a raider's flight |
-| 28 Dec | Nothing, a hull or a prize, by how it came down | owner | "A mix of all three"; chance a last choice, and none is needed | [Attack runs](../aircraft-attack-runs.md), AR47 |
+| 28 Dec | Nothing, a hull or a prize, by how it came down | owner | "A mix of all three"; chance a last choice, and none is needed | [Attack runs](../archive/aircraft-attack-runs.md), AR47 |
 | 19 Nov | An arrival mode for attack-now raids; three aircraft at most | agent choice | No Harmony; VTOL Raids' limit | [fo], Built: a raider's flight |
 | 19 Nov | Stock helicopters: a speed floor of 4 cells a second | agent choice | Else slower than walking | [fo], Built: stock helicopters on our flight |
 | 19 Nov | Passengers on oxygen only with a cabin fitting | owner | Overturns 18 Nov | [fo], Built: the cruising height |
@@ -177,25 +177,25 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 30 Dec | The Systems tab shows an aircraft's weight and the most it may weigh, in Engineer mode | owner's card | "Yes, show the maximum" | [rf], Helicopters at their real weights |
 | 30 Dec | A helicopter with no published figure counts every seat and full guns in its most; aeroplanes and jets stay as they were | agent default | Never overweight by being armed | [rf], Helicopters at their real weights |
 
-[rb]: ../ramp-bombs.md
-[rf]: ../vehicle-real-figures-design.md
+[rb]: ../aircraft/ramp-bombs.md
+[rf]: ../archive/vehicle-real-figures-design.md
 [fo]: ../archive/vehicle-flight-over-the-map.md
 [av]: ../archive/vehicle-avionics.md
 [sl]: ../archive/vehicle-sling-design.md
 [uh]: ../archive/uh60-blackhawk.md
 [c17]: ../archive/c17-globemaster.md
-[drop]: ../airdrop.md
-[c27]: ../vehicle-c27j.md
+[drop]: ../archive/airdrop.md
+[c27]: ../archive/vehicle-c27j.md
 [th]: ../archive/transport-helicopters.md
 [cas]: ../archive/close-air-support-jets.md
 [pr]: ../archive/ea6b-prowler.md
 [pl]: ../archive/vehicle-power-and-lift-design.md
-[at]: ../vehicle-altitude-and-turbines.md
+[at]: ../archive/vehicle-altitude-and-turbines.md
 [cr]: ../archive/vehicle-cargo-refuel.md
-[ad]: ../air-defence-tie-ins.md
+[ad]: ../signals-and-defence/air-defence-tie-ins.md
 [sv]: ../archive/aircraft-service-life-upgrades.md
-[mm]: ../modern-military-vehicles.md
-[os]: ../vehicle-osprey.md
+[mm]: ../archive/modern-military-vehicles.md
+[os]: ../archive/vehicle-osprey.md
 [mu]: ../archive/aircraft-munitions.md
-[f35]: ../vehicle-f35b.md
-[ar]: ../aircraft-attack-runs.md
+[f35]: ../aircraft/vehicle-f35b.md
+[ar]: ../archive/aircraft-attack-runs.md

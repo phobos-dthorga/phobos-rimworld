@@ -66,7 +66,7 @@ the limit. The researched cases (8 Nov 2026):
 | Mi-24 (the Hind) | two TV3-117 | not found | 0.9 **[A]** |
 | The Mosquito | (the mod names no real helicopter) | | 0.9 **[A]** |
 
-**Since 30 Dec 2026** a real helicopter's hover is judged against its published take-off weight ([their real weights](../vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026)).
+**Since 30 Dec 2026** a real helicopter's hover is judged against its published take-off weight ([their real weights](vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026)).
 The Hind and the Mongoose have no gearbox part of their own, so their loadouts append a main rotor gearbox among the engines. The turbine block's `transmissionLimit` (or a loadout's override) is that limit
 as a share of all engines' combined maximum-continuous output, scaled by the `RotorDrive` parts' average condition.
 

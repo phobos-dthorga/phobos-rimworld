@@ -2,7 +2,7 @@
 
 **The owner asked for this** (19 Dec 2026, card `fa-later-slices-go`: "They have my go"): slice `fa-s4`, "A town's real motor pool, and the
 way in; means lost at the sending town shrink or slow a plan" (rows FA37, FA38, FA46, and FA29's and FA36's means lost) of
-[factions that plan their attacks](../faction-attacks.md). Written by the session "fa-s4-motor-pool" before it started building, as the slice 3
+[factions that plan their attacks](../world/faction-attacks.md). Written by the session "fa-s4-motor-pool" before it started building, as the slice 3
 one was, so a later session can pick up wherever this one stops.
 
 **Status (20 Dec 2026):** all four steps built (Framework 0.799.0 to 0.802.0, Signals and Society 0.524.0); each step's line in the table below says which version.
@@ -55,4 +55,4 @@ the town's savings, as Signals and Society's savings are for radios today.
 - Send the fa-s6 session (the tools) the new save keys and their defaults once committed: its plans report and a check read them.
 - Questions for the owner go to `config/decisions.json` with `slices: ["fa-s4"]`; the build goes on with the lean.
 
-**Linked from [the F-35B in the air](../vehicle-f35b-air-to-air.md)** (23 Dec 2026, design only): the motor pools this slice built are where enemy aircraft come from; nothing here changes.
+**Linked from [the F-35B in the air](../aircraft/vehicle-f35b.md#the-f-35b-in-the-air-against-aircraft-23-dec-2026)** (23 Dec 2026, design only): the motor pools this slice built are where enemy aircraft come from; nothing here changes.

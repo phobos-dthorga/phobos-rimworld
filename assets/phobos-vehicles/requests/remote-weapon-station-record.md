@@ -2,8 +2,8 @@
 
 **What was bought.** Two images, two tries of one turret, from fal.ai (`fal-ai/nano-banana-pro/edit`, US$0.15 each), on the owner's
 "Let's work on our own remote weapon station :)", with a US$0.35 cap. Dry run first. Spent: about **US$0.30**. Request:
-[remote-weapon-station-fal.json](remote-weapon-station-fal.json); design: [the militarised service trucks](../../../docs/development/vehicle-militarised-service-vehicles.md),
-"The gun ring and its guns" (MV8), and [autonomous vehicles by radio](../../../docs/development/autonomous-vehicles.md), step 6.
+[remote-weapon-station-fal.json](remote-weapon-station-fal.json); design: [the militarised service trucks](../../../docs/development/archive/vehicle-militarised-service-vehicles.md),
+"The gun ring and its guns" (MV8), and [autonomous vehicles by radio](../../../docs/development/archive/autonomous-vehicles.md), step 6.
 
 **OpenAI first, refused.** The same request to the OpenAI image API ([remote-weapon-station.json](remote-weapon-station.json)) was
 refused by its moderation as a weapon, before any image was made; nothing was spent. The owner chose fal by card ("fal, as the Osprey's

@@ -1,6 +1,6 @@
 # Hand-off: our own merchants, slice 5 of trade stock (15 Dec 2026)
 
-**Status (15 Dec 2026):** done: Framework 0.689.0 and Signals and Society 0.476.0, recorded in [the record](../trade-stock.md), "What slice 5 built". It asked for slice 5 of [our goods at the world's traders](../trade-stock.md): three merchants of our
+**Status (15 Dec 2026):** done: Framework 0.689.0 and Signals and Society 0.476.0, recorded in [the record](../world/trade-stock.md), "What slice 5 built". It asked for slice 5 of [our goods at the world's traders](../world/trade-stock.md): three merchants of our
 own, which also sell the satellites. The owner asked for this hand-off (15 Dec 2026): "Create a handoff for another session to begin
 Step #5, please, as this session has grown quite large."
 
@@ -10,7 +10,7 @@ From the phobos-rimworld session that built slices 1 to 4 (kit 1.245.0 to 1.251.
 
 - **Read before starting**: `mods/AGENTS.md` ("Traders and stock": the eight tags, "every good writes a techLevel"),
   `external/phobos-modkit/rules/trade.md`, `external/phobos-modkit/rules/designs.md`, `external/phobos-modkit/rules/words.md` (labels
-  players read) and [the record](../trade-stock.md) whole, especially "Merchants of our own" and "The owner's answers to the cards".
+  players read) and [the record](../world/trade-stock.md) whole, especially "Merchants of our own" and "The owner's answers to the cards".
 - **The owner's answers are settled; do not ask them again.** `ts-merchants`: **three** (radio dealer, medical supplier, parts trader).
   `ts-satellites`: **only our parts trader's ship** sells them. That was **not** the agent's lean (which added the game's exotic trade
   ships too): **no game trader gets a satellite line.**

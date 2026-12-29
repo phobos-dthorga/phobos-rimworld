@@ -48,7 +48,7 @@ Framework 0.455.0 and Radio 0.206.0, 5 Dec 2026. **Everything here that is not m
 ### In code
 
 - **`Rules/PowerLineRule`, `PowerFlowRule`, `TileRouteRule`, `PowerContractRule`**: the loss, who gets what from whom, the route and the money. Game-free, with tests.
-- **`PowerLines/WorldComponent_PhobosPowerLines`**: the stretches, jobs, leaves and contracts, all saved. `PowerLineWorks` is the line itself on the kit of [world lines](../world-lines.md): the caravans' work since 0.849.0, with vehicles and aircraft helping, and since 0.853.0 the planning, the wear, the saving and the picture too. `PowerTowns` is the towns, and `CompPhobosTransformer` the end at home.
+- **`PowerLines/WorldComponent_PhobosPowerLines`**: the stretches, jobs, leaves and contracts, all saved. `PowerLineWorks` is the line itself on the kit of [world lines](../world/world-lines.md): the caravans' work since 0.849.0, with vehicles and aircraft helping, and since 0.853.0 the planning, the wear, the saving and the picture too. `PowerTowns` is the towns, and `CompPhobosTransformer` the end at home.
 - **`CaravanTravel`** asks whether a caravan or a convoy stands, and sends it on. The vehicles part fills it, as a convoy has a pather of its own. The radar sites use it now too.
 - **Radio**: `WorldObject_PhobosRadarSite.WantsFromLine` is what its other sources leave it short of its best, never less for what the line brings.
 
@@ -231,11 +231,11 @@ All on 4 Dec 2026. Three were answered on the Decisions page, the rest as cards.
 
 ## Links with other records
 
-- **[Mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X36: phone base stations in the wild need the same power.
-- [The over-the-horizon radar](../radio-over-the-horizon.md): the first thing that would use it.
+- **[Mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X36: phone base stations in the wild need the same power.
+- [The over-the-horizon radar](radio-over-the-horizon.md): the first thing that would use it.
 - [Radioisotope power](rtg.md): the generators that do the work now.
-- [Working boats](../working-boats.md): a harbour far from home, and lighthouses.
-- [A living region](../living-region.md): towns that live beside the line.
+- [Working boats](../boats-and-submarines/working-boats.md): a harbour far from home, and lighthouses.
+- [A living region](../world/living-region.md): towns that live beside the line.
 
 ## Still open
 

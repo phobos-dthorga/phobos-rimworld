@@ -5,12 +5,12 @@ This session has already grown quite large. In the meantime, I'll measure the pe
 "Nuclear submarine mod design for Rimworld" wrote the design; this hand-off is for the session that starts building it.
 
 **Status (27 Dec 2026):** done: every step is built. As it was kept while building: steps 1 and 2 built (D'thorga Framework 0.706.0): the game-free rules with their tests, and the ledger
-service in the core, with the part's own record, [rooms that close](../rooms-that-close.md) (RL1 to RL11), which settles the points
+service in the core, with the part's own record, [rooms that close](rooms-that-close.md) (RL1 to RL11), which settles the points
 below. **No host uses it yet, so nothing a player sees has changed.** **Step 3 is built** (Framework 0.713.0: the Osprey's cabin closes and opens), with the owner's go without the recording
 (CB0) (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now"). **On 23 Dec 2026 the owner dropped both checks the slice still waited for**, the recording and the
-round-trip run, and the slice is built ([why](../rooms-that-close.md#two-checks-dropped-23-dec-2026)). **Step 6 is built** (kit 1.264.0) and **step 4's rule** (Framework 0.711.0); step 3's reading of the pocket map's source and of
-who counts as aboard is done ([read before step 3](../rooms-that-close.md#read-before-step-3-15-dec-2026)). Step 5 and step 4's settling
-come after step 3. The design is whole ([strategic-submarine.md](../strategic-submarine.md), rows SB1 to
+round-trip run, and the slice is built ([why](rooms-that-close.md#two-checks-dropped-23-dec-2026)). **Step 6 is built** (kit 1.264.0) and **step 4's rule** (Framework 0.711.0); step 3's reading of the pocket map's source and of
+who counts as aboard is done ([read before step 3](rooms-that-close.md#read-before-step-3-15-dec-2026)). Step 5 and step 4's settling
+come after step 3. The design is whole ([strategic-submarine.md](../boats-and-submarines/strategic-submarine.md), rows SB1 to
 SB74, every card answered). **The owner gave the go for the first slice** with the words above, and chose it by card: "Rooms that
 close, on the workboat". The owner answered card `sb-first-host` the same day: **the Osprey's cabin first**
 ([below](#the-first-host-the-ospreys-cabin)).
@@ -19,13 +19,13 @@ close, on the workboat". The owner answered card `sb-first-host` the same day: *
 
 ## Read this first (gotchas)
 
-- **The large workboat does not exist.** She is slice 3 of [working boats](../working-boats.md#an-order-of-slices-agents-default), with two measurements
+- **The large workboat does not exist.** She is slice 3 of [working boats](../boats-and-submarines/working-boats.md#an-order-of-slices-agents-default), with two measurements
   of her own first, and her rooms are slice 4. So "rooms that close, on the workboat" cannot start on her. **The only rooms we have
   are the Osprey's walk-in cabin and the deck tents.** **The rooms are proved first on the Osprey's cabin** (the owner, card
   `sb-first-host`, 15 Dec 2026). Steps 1 and 2 below need no host, so start there.
 - **The owner recorded the Osprey's cabin on 16 Dec 2026** (row CB0 of [outstanding work](../outstanding-work.md)): open, one person in it,
   27 and 31 ticks a second, but the cabin's own share cannot be told from the colony's yet
-  ([what was found](../rooms-that-close.md#the-first-recording-cb0-16-dec-2026); the owner closed CB0 on 23 Dec 2026). To read a recording: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
+  ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026); the owner closed CB0 on 23 Dec 2026). To read a recording: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
   **Never record their game yourself without asking, and asking them to save first.**
 - **Only this slice has the go.** No mod folder for D'thorga Submarines, no hull, no reactor, no VLF, no missile. Rooms that close live
   in **D'thorga Framework's core** (`src/PhobosFramework`), for any host, and nothing in them names a submarine.
@@ -47,10 +47,10 @@ close, on the workboat". The owner answered card `sb-first-host` the same day: *
 
 ## Read first
 
-1. **The hub record**, [strategic-submarine.md](../strategic-submarine.md): "Read this first", [Part A](../strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74)
-   (the ledger, census, sums, settling up, the round trip), [the order of slices](../strategic-submarine.md#the-order-of-slices),
+1. **The hub record**, [strategic-submarine.md](../boats-and-submarines/strategic-submarine.md): "Read this first", [Part A](../boats-and-submarines/strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74)
+   (the ledger, census, sums, settling up, the round trip), [the order of slices](../boats-and-submarines/strategic-submarine.md#the-order-of-slices),
    "Cost to run" and "Saves and removal". It is the design; this file says only where to begin.
-2. **Working boats, [rooms that close (WB35)](../working-boats.md#rooms-that-close-wb35)**: the owner's rules for them (they open only
+2. **Working boats, [rooms that close (WB35)](../boats-and-submarines/working-boats.md#rooms-that-close-wb35)**: the owner's rules for them (they open only
    when the player opens them, what makes closing wait, one plan one map). The hub changes one thing: things are lifted off and held
    as the gravship does, never packed, so any building may stand on the free floor.
 3. **The cabins as built**: [camping and life aboard](../systems/camping-and-life-aboard.md#walk-in-cabins), then the code below.

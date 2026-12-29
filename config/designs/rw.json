@@ -4,9 +4,9 @@
   "id": "rw",
   "title": "Research, letters and payback: more ways to research, papers that mean something, mail that comes to something",
   "records": [
-   "docs/development/research-letters-and-payback.md",
-   "docs/development/radio-data-links.md",
-   "docs/development/radio-mail-answers.md"
+   "docs/development/mail-and-data/research-letters-and-payback.md",
+   "docs/development/archive/radio-data-links.md",
+   "docs/development/archive/radio-mail-answers.md"
   ]
  },
  "slices": [
@@ -30,9 +30,9 @@
     "config/test-evidence.json",
     "config/code-guards.json",
     "src/PhobosRadio/AGENTS.md",
-    "record: docs/development/radio-mail.md",
-    "record: docs/development/radio-care-mail.md",
-    "record: docs/development/radio-data-links.md"
+    "record: docs/development/archive/radio-mail.md",
+    "record: docs/development/archive/radio-care-mail.md",
+    "record: docs/development/archive/radio-data-links.md"
    ],
    "tests": ["1154", "1501", "1502", "1503", "3344"],
    "built": [{"mod": "PhobosRadioFramework", "version": "0.582.0"}]
@@ -52,7 +52,7 @@
     "src/PhobosRadio/Services/JointResearch.cs",
     "examples/DthorgaMailExample/",
     "record: docs/modding/stability.md",
-    "record: docs/development/radio-data-links.md"
+    "record: docs/development/archive/radio-data-links.md"
    ],
    "tests": ["1075", "3349"],
    "built": [{"mod": "PhobosRadioFramework", "version": "0.583.0"}]
@@ -72,7 +72,7 @@
    "touches": [
     "src/PhobosRadio/Physics/JointFigureRule.cs",
     "src/PhobosRadio/Things/JointPaper.cs",
-    "record: docs/development/radio-data-links.md"
+    "record: docs/development/archive/radio-data-links.md"
    ],
    "tests": [
     "1075",
@@ -108,8 +108,8 @@
     "src/PhobosRadio/Services/WorldPost.cs",
     "scripts/query-save.py",
     "examples/DthorgaMailExample/",
-    "record: docs/development/radio-mail.md",
-    "record: docs/development/mail-and-data-connections.md"
+    "record: docs/development/archive/radio-mail.md",
+    "record: docs/development/mail-and-data/mail-and-data-connections.md"
    ],
    "tests": [
     "3378",
@@ -138,8 +138,8 @@
     "RW30"
    ],
    "touches": [
-    "record: docs/development/colony-gazette.md",
-    "record: docs/development/mail-and-data-connections.md"
+    "record: docs/development/mail-and-data/colony-gazette.md",
+    "record: docs/development/mail-and-data/mail-and-data-connections.md"
    ],
    "tests": [
     "3383",
@@ -171,8 +171,8 @@
    "touches": [
     "src/PhobosRadio/Services/JointResearch.cs",
     "config/trade-stock.json",
-    "record: docs/development/radio-data-links.md",
-    "record: docs/development/chemistry-fine-chemicals.md"
+    "record: docs/development/archive/radio-data-links.md",
+    "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
    ]
   },
   {
@@ -271,7 +271,7 @@
    "name": "The academy's pages in the towns' papers; offprints as gifts",
    "state": "sketch",
    "waits": [
-    "the towns' own newspapers (GZ27 to GZ31, docs/development/colony-gazette.md), which are on no slice list"
+    "the towns' own newspapers (GZ27 to GZ31, docs/development/mail-and-data/colony-gazette.md), which are on no slice list"
    ],
    "rows": [
     "RW25",
@@ -287,7 +287,7 @@
     "rw-s2"
    ],
    "waits": [
-    "the station on the air (MA36, docs/development/radio-mail-answers.md), for a listener's report only"
+    "the station on the air (MA36, docs/development/archive/radio-mail-answers.md), for a listener's report only"
    ],
    "rows": [
     "RW31-RW34",

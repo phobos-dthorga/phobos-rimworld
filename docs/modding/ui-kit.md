@@ -3,7 +3,7 @@
 **D'thorga Framework (from 0.475.0) draws every one of our windows, tabs and pages with one kit, and your mod can use it too**: a
 window that keeps itself on the screen and never kills the log when something throws, rows shaded as ours are, buttons that say why
 they are refused, and one palette. This guide follows the example mod [`examples/DthorgaUiExample`](../../examples/DthorgaUiExample/README.md), a roster on the bottom bar:
-copy it, rename it, build it, and see it in the game. Every example below is taken word for word from its files. The design is [docs/development/ui-kit-2026-12-06.md](../development/ui-kit-2026-12-06.md).
+copy it, rename it, build it, and see it in the game. Every example below is taken word for word from its files. The design is [docs/development/archive/ui-kit-2026-12-06.md](../development/archive/ui-kit-2026-12-06.md).
 [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)

@@ -2,7 +2,7 @@
 
 **Status (28 Nov 2026):** built in Framework 0.365.0; see [As built](#as-built-framework-03650). The
 field fix (FF6) in Framework 0.374.0 (row 766). The
-owner chose by card to build all three of the schematic's missing parts, "each with its own record first" ([the schematic record](../vehicle-schematic.md),
+owner chose by card to build all three of the schematic's missing parts, "each with its own record first" ([the schematic record](vehicle-schematic.md),
 M1), and answered this record's questions on the Decisions page the same day.
 
 ## Read this first
@@ -31,7 +31,7 @@ falls off when it is asked for most, and is changed at routine service (general 
 | Fuel burned | Kept per use | `VehicleFuelLog`, `VehicleFuel.Burn` |
 | Stale fuel | A depot's fuel older than 90 days loses 1 % a day | `DepotPressureRule.StaleShare` |
 | The engine service | Restores engine hours, the air filter and the oil | `Systems_Service.xml` |
-| The schematic | Draws a dashed fuel filter on its pages | [the schematic record](../vehicle-schematic.md) |
+| The schematic | Draws a dashed fuel filter on its pages | [the schematic record](vehicle-schematic.md) |
 
 ## The model [A]
 
@@ -126,4 +126,4 @@ What differs from the model above, and the choices the build made:
 ## Sources
 
 - How fuel filters work: general knowledge, **unverified** here.
-- Our own records: [the schematic](../vehicle-schematic.md), [depots](vehicle-depots.md), [engines and the drivetrain](../systems/engines-and-drivetrain.md).
+- Our own records: [the schematic](vehicle-schematic.md), [depots](vehicle-depots.md), [engines and the drivetrain](../systems/engines-and-drivetrain.md).

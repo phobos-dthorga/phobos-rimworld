@@ -11,7 +11,7 @@ to work with it; the closest cases are named in that mod's section.
 
 [RimWorld](https://rimworldgame.com/) and its expansions are made by **Ludeon Studios**. Nothing from the
 game is redistributed here. Our records cite facts read from the installed game's Defs and code, such as the comms
-console's power draw in the [radio reference checks](docs/development/radio-reference-checks.md); citing a
+console's power draw in the [radio reference checks](docs/development/radio/radio-reference-checks.md); citing a
 value confers no ownership of the game's files. Mods follow [Ludeon's EULA](https://rimworldgame.com/eula/):
 free, clearly community-created, and not official or endorsed by Ludeon. Builds compile against the reference assemblies
 `Krafs.Rimworld.Ref` publishes on NuGet, not against the game's own files.
@@ -19,7 +19,7 @@ free, clearly community-created, and not official or endorsed by Ludeon. Builds 
 ## VOACAP and NTIA's LF/MF model (HF tables in D'thorga Radio Framework)
 
 D'thorga Radio Framework ships two tables made offline from US Government propagation software (Radio 0.62.0;
-`docs/development/radio-hf.md`): `Common/Data/HF/hf-propagation.bin`, a packed summary of VOACAP's HF predictions (run through the
+`docs/development/archive/radio-hf.md`): `Common/Data/HF/hf-propagation.bin`, a packed summary of VOACAP's HF predictions (run through the
 Linux port voacapl), and `Common/Data/HF/ground-wave.bin`, a packed summary of the ground-wave loss from NTIA/ITS's LF/MF model
 (LFMF), the software of Recommendation ITU-R P.368-10. Neither program is shipped or run by the mod.
 

@@ -3,8 +3,8 @@
 **Status (23 Nov 2026):** living; written from the code at D'thorga Framework 0.268.0, Vehicles 0.114.0 and Patches 0.40.0. Built:
 59 fittings, 9 tunes, 3 part grades, 5 families and 12 enemy fit sets; the fittings window and the dyno bay; 22 upgrade trees
 priced like tunes, with any-of links and a scrolling tab; our parts, their substitutes, 28 vehicle parts bills and 13 node bills;
-six service kits. **Passed in game by the owner:** rows 8, 161, 165, 176, 195, 231, 282, 294 and 298; row 64 in part. **Not yet
-tested in game:** everything else, including part grades, prices and parts bills.
+six service kits. **Passed in game by the owner:** rows 8, 161, 165, 176, 195, 231, 282, 294 and 298; row 64 in part. **No verdict
+given yet:** everything else, including part grades, prices and parts bills.
 
 This page says how a vehicle is fitted, tuned, graded and upgraded now. Why it is this way is in the [decision
 log](../decisions/upgrades-and-fittings.md) and the [archived records](#why-it-is-this-way). What an engine fitting or tune does
@@ -277,7 +277,7 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
   replaced part's health and the bay's share of work.
 
 `python scripts/check-upgrade-trees.py` checks every tree (part of the gate); `show` prints them; `--write` redraws the Mermaid
-diagram under each record's `<!-- upgrade-tree: DEFNAME -->` line. `tests/test_parts_bills.py` checks the bills.
+diagram on [the upgrade trees page](../vehicles/upgrade-trees.md), under its `<!-- upgrade-tree: DEFNAME -->` line. `tests/test_parts_bills.py` checks the bills.
 
 [u1]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.VehicleSystems.PhobosVehicleFittingDef.html
 [u2]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.VehicleSystems.PhobosVehicleTuneDef.html
@@ -382,5 +382,5 @@ None of these is a test in game.
   [vehicle stations](../archive/vehicle-stations.md); and, with [power, top-up and machines](power-and-machines.md), [parts
   bills](../archive/parts-bills.md).
 - **Records kept in place** (they cover upgrades and another system): [vehicle upgrades, round
-  two](../vehicle-upgrades-round-two.md), [utility vehicles](../utility-vehicles-design.md), [militarised service
-  vehicles](../vehicle-militarised-service-vehicles.md).
+  two](../archive/vehicle-upgrades-round-two.md), [utility vehicles](../vehicles/utility-vehicles-design.md), [militarised service
+  vehicles](../archive/vehicle-militarised-service-vehicles.md).

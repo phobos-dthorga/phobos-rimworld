@@ -6,8 +6,13 @@ answer. A record's status lives in one bold line at the top:
 
     **Status (17 Nov 2026):** built in D'thorga Framework 0.110.0: the fit; not built: the override Def.
 
-The opening is everything before the record's first "## " heading. This check reads only the Markdown under
-docs/development; no network or game installation.
+The opening is everything before the record's first "## " heading.
+
+By 30 Dec 2026 many status lines had grown into a page of history, a sentence added by each slice, and nobody could see at a
+glance where a design stood. So a record in a subject's folder has a status line, and it holds to MAX_STATUS words: what is built,
+what is not, what it waits on. The story of a build goes in the record's own "as built" section and in the changelog.
+
+This check reads only the Markdown under docs/development; no network or game installation.
 """
 from pathlib import Path
 import re
@@ -28,6 +33,9 @@ BUILT_IN = re.compile(
     r"\b(?:[Bb]uilt|[Ss]hipped)\b\**:?\**\s*(?:in |\()?(?:D'thorga )?"
     r"(?:Framework|Vehicles|Medical|Patches|Factory Additions|Farming|Water Tap|Radio Framework|Signals and Society)(?: Framework)? \d+\.\d+")
 SKIP = {"README.md"}
+MAX_STATUS = 90
+# Folders whose pages keep no such line: finished records, kept as they were, and the living pages with a form of their own.
+NO_STATUS_RULE = {"archive", "systems", "decisions"}
 
 
 def opening_and_body(text):
@@ -61,19 +69,41 @@ def problems(name, text):
     return found
 
 
+def status_line(text):
+    """The status paragraph in a record's opening, or None."""
+    opening, _ = opening_and_body(text)
+    return next((part.strip() for part in re.split(r"\n[ \t]*\n", opening) if STATUS_LINE.match(part.strip())), None)
+
+
+def status_problems(name, text):
+    """A record in a subject's folder has one short status line."""
+    line = status_line(text)
+    if line is None:
+        return [f"{name}: no **Status (date):** line in its opening"]
+    words = len(line.split())
+    if words > MAX_STATUS:
+        return [f"{name}: its status is {words} words (most {MAX_STATUS}): say what is built, what is not and what it waits on; "
+                "the rest belongs in the record's own sections and the changelog"]
+    return []
+
+
 def check(root, names=None):
-    """Return (records checked, faults) for the records under docs/development (default: every one)."""
+    """Return (records checked, faults) for the records under docs/development (default: every one but the archive's)."""
     root = Path(root).resolve()
     folder = root / "docs" / "development"
     if names is None:
-        names = sorted(p.relative_to(root).as_posix() for p in folder.glob("*.md"))
+        names = sorted(p.relative_to(root).as_posix() for p in folder.glob("**/*.md")
+                       if not NO_STATUS_RULE & set(p.relative_to(folder).parts[:-1]))
     faults = []
     checked = 0
     for name in names:
         if Path(name).name in SKIP:
             continue
         checked += 1
-        faults.extend(problems(name, (root / name).read_text(encoding="utf-8-sig")))
+        text = (root / name).read_text(encoding="utf-8-sig")
+        faults.extend(problems(name, text))
+        if Path(name).parent != Path("docs/development"):
+            faults.extend(status_problems(name, text))
     return checked, faults
 
 
@@ -81,5 +111,5 @@ if __name__ == "__main__":
     checked, faults = check(Path(__file__).resolve().parents[1])
     for fault in faults:
         print(fault)
-    print(f"Checked {checked} records; {len(faults)} openings contradict their own record.")
+    print(f"Checked {checked} records' openings: {len(faults)} faults.")
     sys.exit(1 if faults else 0)

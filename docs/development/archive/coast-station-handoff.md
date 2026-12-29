@@ -1,8 +1,8 @@
 # Hand-off: the colony's coast station, slice I2 of traffic at sea (13 Dec 2026)
 
-**Status (14 Dec 2026):** **step 1, LR51 (marine MF), is built** (Radio Framework 0.457.0 with Framework 0.665.0; [what differs](../living-region.md#lr51-marine-mf-as-built-radio-04570)): the two bands, the coast station, the MF receiver, the tables to 2,000 km and P.1147's night sky wave. **Step 2, LR53 (ships on a chart), is built** (Radio Framework 0.460.0; [what differs](../living-region.md#lr53-ships-on-a-chart-as-built-radio-04600)): the AIS receiver, the ships' AIS sets, ships that sail dark, and AIS ships on the world map and the scope. **Step 3, the sea replay, is built** (14 Dec 2026; `python scripts/sea-replay.py`, [what it found](../living-region.md#the-sea-replay-as-built-14-dec-2026-before-lr52)): PG23 sails no coaster (no coastal trading town within 30 tiles of home), and on the nearest real lanes a 12-hour look is caught out in heavy sea eight times as often as the 48-hour one (11.0% of voyages against 1.4%). **Step 4, LR52 (sea forecasts sent to ships), is built** (Radio Framework 0.464.0 with Framework 0.672.0; [what differs](../living-region.md#lr52-sea-forecasts-sent-to-ships-as-built-radio-04640)): a 12-hour own look, a forecast every 4 hours to ports in reach, caught-out cargo losses, gale words and subscriptions. **Step 5, LR66 (the weather radar warns ships at sea), is built** (Radio Framework 0.469.0 with Framework 0.678.0; [what differs](../living-region.md#lr66-the-weather-radar-warns-ships-at-sea-as-built-radio-04690)):
+**Status (14 Dec 2026):** **step 1, LR51 (marine MF), is built** (Radio Framework 0.457.0 with Framework 0.665.0; [what differs](../world/living-region.md#lr51-marine-mf-as-built-radio-04570)): the two bands, the coast station, the MF receiver, the tables to 2,000 km and P.1147's night sky wave. **Step 2, LR53 (ships on a chart), is built** (Radio Framework 0.460.0; [what differs](../world/living-region.md#lr53-ships-on-a-chart-as-built-radio-04600)): the AIS receiver, the ships' AIS sets, ships that sail dark, and AIS ships on the world map and the scope. **Step 3, the sea replay, is built** (14 Dec 2026; `python scripts/sea-replay.py`, [what it found](../world/living-region.md#the-sea-replay-as-built-14-dec-2026-before-lr52)): PG23 sails no coaster (no coastal trading town within 30 tiles of home), and on the nearest real lanes a 12-hour look is caught out in heavy sea eight times as often as the 48-hour one (11.0% of voyages against 1.4%). **Step 4, LR52 (sea forecasts sent to ships), is built** (Radio Framework 0.464.0 with Framework 0.672.0; [what differs](../world/living-region.md#lr52-sea-forecasts-sent-to-ships-as-built-radio-04640)): a 12-hour own look, a forecast every 4 hours to ports in reach, caught-out cargo losses, gale words and subscriptions. **Step 5, LR66 (the weather radar warns ships at sea), is built** (Radio Framework 0.469.0 with Framework 0.678.0; [what differs](../world/living-region.md#lr66-the-weather-radar-warns-ships-at-sea-as-built-radio-04690)):
 a radome upgrade on the coast station that warns coasters at sea within 12 tiles, reading 12 hours ahead. **Steps 6 to 8 (LR54 to LR56) are not built.** Note for LR52: a station with the MF receiver only hears, so a NAVTEX broadcast must be judged one way (the forward direction of the link sum), never as a two-way call, which fails by its reverse. **Its cards are answered** (13 Dec 2026, seven of them;
-[the owner's answers](../living-region.md#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): a skipper's own look of 12 hours; a
+[the owner's answers](../world/living-region.md#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): a skipper's own look of 12 hours; a
 weather radar on the station's mast that warns ships at sea (LR66, new); a mast of its own with a receive-only MF set as an upgrade; the ports
 paying through the forecast trade; a button on the letter to relay a Mayday; AIS on the world map and the radar's scope; and **MF's night sky
 wave modelled**, before the band. Two things found on reading the code: a coaster looks ahead only for the hours left of her trip (6 to 48), and
@@ -11,7 +11,7 @@ and pushed:
 - section H, traffic at sea, whole by Radio Framework 0.438.0;
 - slice I1, real cargo, in Radio Framework 0.440.0 with D'thorga Framework 0.652.0.
 
-The design is [living-region.md, slice I2](../living-region.md#slice-i2-the-colonys-coast-station-lr51-to-lr56). This page says what to know first, what
+The design is [living-region.md, slice I2](../world/living-region.md#slice-i2-the-colonys-coast-station-lr51-to-lr56). This page says what to know first, what
 to ask the owner, and what to build in what order.
 
 This hand-off comes from the session that built section H's LR46 and slice I1. **The owner asked for it** (13 Dec 2026): "Carry on with slice I2,
@@ -31,7 +31,7 @@ the tools before reading code.
   band are not in them, and neither is in the shipped `mods/PhobosRadioFramework/Common/Data/HF/ground-wave.bin`.
   - LR51 needs both added to `BANDS`.
   - Then run `python scripts/hf-tables.py ground --bands ...` (NTIA's LFMF in WSL, offline, at low priority, CPU only), and `ship`.
-  - Read [radio-hf.md](../radio-hf.md#read-this-first) first.
+  - Read [radio-hf.md](radio-hf.md#read-this-first) first.
   - VOACAP's sky-wave tables are for HF, so **MF by night through the sky is not modelled**. Label it as a simplification, or ask whether it
     matters.
 - **Radio rules: performance first.** Read `src/PhobosRadio/AGENTS.md` before any of this. **A design states its cost before it is built**, and
@@ -39,8 +39,8 @@ the tools before reading code.
 - **A feature that needs someone at a desk calls the best colonist to one** (`RadioDeskCall`, Radio 0.346.0, held by a code guard). LR55's relay, if
   it is a button, goes through it. "Nobody is at the desk" is never a refusal by itself.
 - **Cross-link relays as we go.** LR55, the Mayday relay, relays a call. The change that builds it links to the "Relays" section of
-  [radio-advice-and-relays.md](../radio-advice-and-relays.md#relays), and that section gains a line linking back.
-- **Real-world figures stay marked unverified** until [radio-reference-checks.md](../radio-reference-checks.md) shows a source:
+  [radio-advice-and-relays.md](../radio/radio-advice-and-relays.md#relays), and that section gains a line linking back.
+- **Real-world figures stay marked unverified** until [radio-reference-checks.md](../radio/radio-reference-checks.md) shows a source:
   - 518 kHz and its four-hourly slots;
   - AIS on 161.975 and 162.025 MHz, at 12.5 W;
   - DSC on VHF channel 70 and 2187.5 kHz;
@@ -65,7 +65,7 @@ the tools before reading code.
 ## Ask the owner first: the cards
 
 **Asked and answered on 13 Dec 2026**, with two more cards (the weather radar, and MF by night): the answers are in
-[living-region.md](../living-region.md#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026). The table below is the cards as this
+[living-region.md](../world/living-region.md#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026). The table below is the cards as this
 hand-off proposed them.
 
 | # | Question | Options (lean first) | Why the lean |
@@ -88,7 +88,7 @@ does, its default and where it is.
 | The sea, now and ahead | `TileSea` (`src/PhobosFramework/WorldMap/TileSea.cs`) | `Now`, `At`, `WorstAhead`: the true sea, never saved |
 | A coaster's choice to sail | `SeaTravellers.cs` `LookAtSea` and `TooRough`; `SeaVoyageRule` (`src/PhobosFramework/Rules/`) | `MostHoursAhead` 48, `HoursStep` 6, `WaitingLookHours` 6. A wait or a turn back calls `SeaTrade.TurnedBack` (ST3's stormbound) |
 | The colony's sea forecast | The harbour board, `CompPhobosHarbourBoard` (`src/PhobosFramework.Vehicles/Harbour/HarbourBoard.cs`) | `forecastHours` 12 as built, read further by an upgrade's `forecastHours` figure. Its gale alert already names coasters out at sea (Framework 0.648.0) |
-| The forecast trade | `ForecastTradeRule` (Framework `Rules/`), `ForecastTrade` (Radio `Services/LivingEconomy/`) | WF2 to WF6, as built in [living-economy-next.md](../living-economy-next.md#as-built-forecasts-as-a-trade-10-dec-2026). A sea-forecast subscription would be a new kind of it |
+| The forecast trade | `ForecastTradeRule` (Framework `Rules/`), `ForecastTrade` (Radio `Services/LivingEconomy/`) | WF2 to WF6, as built in [living-economy-next.md](living-economy-next.md#as-built-forecasts-as-a-trade-10-dec-2026). A sea-forecast subscription would be a new kind of it |
 | Who hears a coaster | `GroundTraffic.Hears(ship)` (`GameComponent_PhobosGroundTraffic.cs`, near line 172) | A town's own radio mix carried with her, through `TownOwners.HomeHearing`. **AIS would be her own set** (12.5 W VHF at her mast's height), heard by the station's aerial |
 | The listen at sea | `GameComponent_PhobosSeaTraffic` (`src/PhobosRadio/Services/LivingGround/`) | The two-hourly listen near line 144: AIS folds into it |
 | Distress | `IncidentWorker_PhobosCoasterInTrouble` (`SeaDistressCalls.cs`), `SeaDistressRule`, `GameComponent_PhobosSeaRescues` (`src/PhobosFramework/WorldMap/SeaDistress.cs`) | The fixed reach is `seaTrafficRegionTiles` 30 in `Rules.xml` (`seaTrafficSeenTiles` 1). LR54 makes the reach the station's |

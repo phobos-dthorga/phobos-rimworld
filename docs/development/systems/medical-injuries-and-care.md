@@ -6,7 +6,7 @@ moving away from it, acid on the skin, caustic gas, contaminated clothing and wi
 disease, fussing, self-medication and triage with its tags. **Passed in game by the owner:** rows 166 (doctors' work with many
 wounded) and 170 (field care gives way to the carry). **Reported working by the owner before the test list:** burn numbers,
 progression and the tie-ins (5 Nov 2026, on D'thorga Burns and Smoke 0.4.2), and doctors' dosing (5 Nov 2026, on D'thorga
-Emergency Dosing 0.3.0). **Not yet tested in game:** everything else, including rows 95 (the drip stand) and 117 (Search and
+Emergency Dosing 0.3.0). **No verdict given yet:** everything else, including rows 95 (the drip stand) and 117 (Search and
 Rescue's medics) and P2 (caustic gas, when play brings it up).
 
 This page says how D'thorga Medical hurts and cares for people now: burns, smoke, gas and acid, the doctors who dose on their
@@ -24,7 +24,7 @@ guide's Medical chapter](../../player-guide/medical.md).
   per flesh pawn), acts once per 300 ticks, and only for someone burned, burning, carrying one of
   our conditions, or in smoke, carbon monoxide or tox gas. **Animals** (0.43.0, a setting) take burn load, burn shock, smoke and carbon
   monoxide, and airway burns and eschar from 0.44.0; **insects** only the acute smoke condition; acid and tox gas stay people only
-  ([fire, smoke and bad air](../fire-smoke-and-bad-air.md)).
+  ([fire, smoke and bad air](../archive/fire-smoke-and-bad-air.md)).
 - **The burned fraction and burn shock are derived, never trusted from the save.** Each pass reads the burns the pawn has and
   writes both conditions afresh. Tending, healing and Combat Extended's separate burns are all seen.
 - **Area and depth are two numbers.** The game's burn severity is depth. Area comes from it by the burn's kind, so a fire's wide
@@ -306,7 +306,7 @@ no alert. The items, found by what they do:
 
 A condition with no stages (Hydra's) now counts for the redose check, so a dose still working is not doubled.
 
-**Sharper dosing** (0.33.0; [round two](../medical-care-round-two.md), the owner's cards of 27 Nov 2026).
+**Sharper dosing** (0.33.0; [round two](../medical/medical-care-round-two.md), the owner's cards of 27 Nov 2026).
 
 - **The pain ladder** (`PainLadder`, `DoseChoiceRule`): with the patient's pain and the point where they step in (`painThreshold`, 0.4,
   for doctors; the person's own threshold when they take their own), a painkiller is the mildest that does the job: of the items that
@@ -324,7 +324,7 @@ A condition with no stages (Hydra's) now counts for the redose check, so a dose 
   very condition killing them (life-threatening conditions come first in it, the largest part covered first). The patient is then tagged
   by their clock. The bill is ours to withdraw once that stops being true; a letter is sent once per patient and condition.
 
-**Animals and mechanoid doctors** (0.34.0; [round two](../medical-care-round-two.md), the owner's cards of 27 Nov 2026).
+**Animals and mechanoid doctors** (0.34.0; [round two](../medical/medical-care-round-two.md), the owner's cards of 27 Nov 2026).
 
 - **Animals** (`AnimalCare`, `AnimalDoseRule`): the Framework's `Patients.IsPlayersAnimal` (the player's own, flesh, alive), and of those
   only an animal with a master or a bond, behind `animalCare` (on). A care need takes animals when its Def says `forAnimals`: pain,
@@ -337,7 +337,7 @@ A condition with no stages (Hydra's) now counts for the redose check, so a dose 
   (`mechFixedSkillLevel`, 10 unless its race says otherwise). `Doctors.CanDoctorNow` and `BestSurgeonSuccess` count the colony's
   mechanoids with Doctor work on, so triage finds a mechanoid surgeon.
 
-**Vaccines and hygiene** (0.35.0; [round two](../medical-care-round-two.md), the owner's cards of 27 Nov 2026).
+**Vaccines and hygiene** (0.35.0; [round two](../medical/medical-care-round-two.md), the owner's cards of 27 Nov 2026).
 
 - **Vaccines** (`Defs/Phobos/Dosing/Vaccines.xml`): four drug-lab items behind `PhobosResearch_Vaccines`, each giving a condition that
   lasts a year (60 days) and carries `HediffCompProperties_PhobosPrimedImmunity` with its class. While it lasts, every 250 ticks, a
@@ -652,7 +652,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md). None is require
 - **Only Genie's antibiotics name a class** (Medical 0.33.0); every other drug for fighting disease still counts for every disease
   until someone reads what it claims to be.
 - **Prevention reaches only what an item already prevents, and only once a disease is in the colony.** Our own vaccines and hygiene
-  against worms are built (0.35.0); masks wait for diseases that spread ([round two](../medical-care-round-two.md)). Every slice of the [care
+  against worms are built (0.35.0); masks wait for diseases that spread ([round two](../medical/medical-care-round-two.md)). Every slice of the [care
   needs](../archive/medical-care-needs.md) is built; blood loss is left to More Injuries.
 - **Effects in another mod's code are read only through a named reader**: the addiction treatments, the regrowth comp and the biogel
   reservoir are named in the rules Def by class. A rename in that mod stops them being found; the reservoir and refill readers say so
@@ -667,7 +667,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md). None is require
   checks a reader's class and field against the other mod's updates but the one warning in the log at start-up.
 - **Mechanoid doctors** do all of it since Medical 0.34.0; a mechanoid's skill is its race's fixed level, never learnt.
 - **Search and Rescue's evacuation to a vehicle** is not ours to add; a request for its author is drafted in the [soft-dependency
-  record](../soft-dependency-crosslinks.md).
+  record](../archive/soft-dependency-crosslinks.md).
 - **Inferred from the code, not tested in game**: `TriageMod.cs:53` says triage has no Harmony, but the tag overlay
   (`Triage/UI/TriageTagOverlay.cs`) is a Harmony postfix; the comment is stale, the behaviour is as described here.
 
@@ -695,7 +695,7 @@ None of these is a test in game.
   [emergency dosing](../archive/emergency-dosing.md) and [triage](../archive/triage.md) (each with the health layer).
 - **Player guide**: [Medical](../../player-guide/medical.md).
 - **Records kept in place** (they cover part of this system and another, or a design not yet built): [soft-dependency
-  cross-links](../soft-dependency-crosslinks.md) (the drip stand, Search and Rescue's medics), [vaccines and
-  prevention](../vaccines-and-prevention.md) (designed, not built). Also cited: [medical save
+  cross-links](../archive/soft-dependency-crosslinks.md) (the drip stand, Search and Rescue's medics), [vaccines and
+  prevention](../medical/medical-care-round-two.md#vaccines-and-prevention-for-healthy-pawns-design-7-nov-2026) (designed, not built). Also cited: [medical save
   bridge](../archive/medical-save-bridge.md) (More Injuries beside Medical Surgery Expanded 2), [the sound
-  catalogue](../sound-catalogue.md) (coughing) and [mod consolidation](../archive/mod-consolidation.md) (how the five mods became one).
+  catalogue](../art-and-sound/sound-catalogue.md) (coughing) and [mod consolidation](../archive/mod-consolidation.md) (how the five mods became one).

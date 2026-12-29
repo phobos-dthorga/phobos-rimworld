@@ -156,7 +156,7 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
     sleeve's ID number, and a needlecast does the same while it lasts. Not yet seen in a save. Our records key a person three ways
     (ID number for the licence, the searched and keepsake marks, copies' papers and gazette readers; load ID for hours of practice;
     the pawn itself for live correspondences), and each loses a resleeved person. The remedy proposed is one "who is this person"
-    service, answered there by the mind's own number: [Altered Carbon tie-ins](../altered-carbon-tie-ins.md), SV23 and SV37.
+    service, answered there by the mind's own number: [Altered Carbon tie-ins](../other-mods/altered-carbon-tie-ins.md), SV23 and SV37.
 
 ## Risk and settings
 
@@ -229,4 +229,4 @@ The keepsake is a snapshot of a person's cards as plain values, made on request,
 Another game would need a way to mark a body for work (a designation), an item that carries the snapshot, and its own source for
 copies, if it has any.
 
-**Linked from [D'thorga Genomes](../genomes.md)** (29 Dec 2026, design only): GN57: a clone, a body grown from a dead person's genome, is a new person and not a duplicate; GN41: a keepsake whose own material holds a letter.
+**Linked from [D'thorga Genomes](../medical/genomes.md)** (29 Dec 2026, design only): GN57: a clone, a body grown from a dead person's genome, is a new person and not a duplicate; GN41: a keepsake whose own material holds a letter.

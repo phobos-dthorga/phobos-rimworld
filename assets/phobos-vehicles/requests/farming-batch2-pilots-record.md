@@ -3,7 +3,7 @@
 **What was bought.** Ten images, two attempts each of five north-facing bodies, from the OpenAI image API (gpt-image-2, **high
 quality**, at about twice each body's drawn size: the owner's lesson of 20 Nov 2026 on fine detail), at the owner's go of 20 Nov 2026
 ("all pilots in one batch") with a US$2.90 cap. Dry run first: at most US$2.80. Spent: about **US$1.94**. Request:
-[farming-batch2-pilots.json](farming-batch2-pilots.json); design: [farming batch two](../../../docs/development/farming-batch-two.md).
+[farming-batch2-pilots.json](farming-batch2-pilots.json); design: [farming batch two](../../../docs/development/archive/farming-batch-two.md).
 
 **Reference, our own.** Image 1, the Thane T130's standard body the owner kept on 20 Nov 2026
 ([its record](tractor-pilot-record.md)). No game or other author's art was uploaded.

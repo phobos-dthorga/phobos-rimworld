@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Rules this repository keeps in one place (the owner's cards of 1 Dec 2026: lock in the code tidy, and a new copy fails the gate). The rounds that gathered them: docs/development/archive/code-tidy-2026-12-01.md and docs/development/radio-on-the-go.md.",
+  "description": "Rules this repository keeps in one place (the owner's cards of 1 Dec 2026: lock in the code tidy, and a new copy fails the gate). The rounds that gathered them: docs/development/archive/code-tidy-2026-12-01.md and docs/development/archive/radio-on-the-go.md.",
   "guards": [
     {
       "id": "vehicle-at-rest",
@@ -292,7 +292,7 @@
         },
         {
           "path": "src/PhobosMedical/Protection/ProtectionLine.cs",
-          "why": "a dose before crossing a line is another search: any of several drugs, only from outside every controlled area, each asked through DoseAllowed. Moved here from the Framework's core on 28 Dec 2026 as it stood (docs/development/framework-homes.md, fh-s4)"
+          "why": "a dose before crossing a line is another search: any of several drugs, only from outside every controlled area, each asked through DoseAllowed. Moved here from the Framework's core on 28 Dec 2026 as it stood (docs/development/tools-and-code/framework-homes.md, fh-s4)"
         }
       ]
     },
@@ -448,7 +448,7 @@
     },
     {
       "id": "seen-notes",
-      "rule": "A seen-in-play note is written through SeenNotes, so every mod passes the thing, the case and the figures on the same way (sixteen copies had drifted; docs/development/ui-kit-2026-12-06.md).",
+      "rule": "A seen-in-play note is written through SeenNotes, so every mod passes the thing, the case and the figures on the same way (sixteen copies had drifted; docs/development/archive/ui-kit-2026-12-06.md).",
       "use": "SeenNotes, behind each project's small Seen class (src/PhobosFramework/Debug/SeenNotes.cs)",
       "pattern": "SeenInPlay\\.Note\\s*\\(",
       "files": ["src/**/*.cs"],
@@ -461,7 +461,7 @@
     },
     {
       "id": "def-workers",
-      "rule": "A Def's worker is made from its workerClass through DefWorkers, so every Def checks it the same way at load and falls back to its default worker (sixteen copies had drifted; docs/development/ui-kit-2026-12-06.md).",
+      "rule": "A Def's worker is made from its workerClass through DefWorkers, so every Def checks it the same way at load and falls back to its default worker (sixteen copies had drifted; docs/development/archive/ui-kit-2026-12-06.md).",
       "use": "DefWorkers.Make and DefWorkers.Problem (src/PhobosFramework/Rules/DefWorkers.cs)",
       "pattern": "Activator\\.CreateInstance\\(\\s*workerClass",
       "files": ["src/**/*.cs"],
@@ -474,7 +474,7 @@
     },
     {
       "id": "patches-part-names",
-      "rule": "A part of D'thorga Patches reads the mod's version, Harmony ID and log prefix from PatchesPart, never its own copy (sixteen copies; docs/development/ui-kit-2026-12-06.md).",
+      "rule": "A part of D'thorga Patches reads the mod's version, Harmony ID and log prefix from PatchesPart, never its own copy (sixteen copies; docs/development/archive/ui-kit-2026-12-06.md).",
       "use": "PatchesPart.ModVersion, PackageId and LogPrefix (src/Shared/PatchesPart.cs), with the version in src/PhobosPatches.props",
       "pattern": "const string (?:ModVersion|LogPrefix)\\s*=|PackageId\\s*=\\s*\"PhobosDthorga\\.Patches\"",
       "files": ["src/PhobosPatches.*/**/*.cs"],
@@ -549,7 +549,7 @@
       "except": [
         {"path": "src/PhobosFramework/Kit/KitWindow.cs", "why": "the shared place itself"},
         {"path": "src/PhobosFramework/Setup/Dialog_PhobosSetup.cs", "why": "the setup wizard is finished, not clicked away: no close X, and a click outside never closes it"},
-        {"path": "src/PhobosFramework/News/Window_PhobosNews.cs", "why": "the news window opens by itself on the main menu: a click outside never closes it, so news is not lost to a stray click; its close X does (docs/development/mod-news.md, NW6)"},
+        {"path": "src/PhobosFramework/News/Window_PhobosNews.cs", "why": "the news window opens by itself on the main menu: a click outside never closes it, so news is not lost to a stray click; its close X does (docs/development/archive/welcome-kit.md, NW6)"},
         {"path": "src/PhobosFramework/UI/PhobosListBar.cs", "why": "the list filter drops down at the mouse and neither pauses nor blocks the map, as the game's own menus do"},
         {"path": "src/PhobosRadio/UI/Window_Telescope.cs", "why": "the telescope's arrow keys move its own view, so the map behind stays still"},
         {"path": "src/PhobosRadio/UI/Window_JammerConsole.cs", "why": "the jamming console's arrow keys pick its band and jammer, so the map behind stays still"},
@@ -558,7 +558,7 @@
     },
     {
       "id": "radar-sum",
-      "rule": "The two-way radar sum and the free-space loss under it are worked out once, in the Framework (its world part since 0.957.0), so the colony's radars, other factions' stations, the SAM batteries and a vehicle's radar all ask the same sum (GAT6, docs/development/frameworks-to-gather-2026-12-06.md).",
+      "rule": "The two-way radar sum and the free-space loss under it are worked out once, in the Framework (its world part since 0.957.0), so the colony's radars, other factions' stations, the SAM batteries and a vehicle's radar all ask the same sum (GAT6, docs/development/archive/frameworks-to-gather-2026-12-06.md).",
       "use": "RadarRule and PathLossRule (src/PhobosFramework.World/Rules/RadarRule.cs, PathLossRule.cs)",
       "pattern": "\\b(?:38\\.54|32\\.4[45])\\b",
       "files": ["src/**/*.cs"],
@@ -569,7 +569,7 @@
     },
     {
       "id": "world-kit",
-      "rule": "New drawing on the globe (lines, rings, marks and labels placed on the world map) goes through the world map kit, so every mark looks, labels, hovers and clicks the same way (GAT1 to GAT3, docs/development/frameworks-to-gather-2026-12-06.md). Every drawer built before the kit moved onto it in slice 7 (GAT3, 6 Dec 2026), one commit each.",
+      "rule": "New drawing on the globe (lines, rings, marks and labels placed on the world map) goes through the world map kit, so every mark looks, labels, hovers and clicks the same way (GAT1 to GAT3, docs/development/archive/frameworks-to-gather-2026-12-06.md). Every drawer built before the kit moved onto it in slice 7 (GAT3, 6 Dec 2026), one commit each.",
       "use": "KitGlobe (src/PhobosFramework/Kit/KitGlobe.cs): Arc, Ring, Line, Mark, JumpTo, Select",
       "pattern": "GenDraw\\.DrawWorld(?:LineBetween|RadiusRing)\\s*\\(|GenWorldUI\\.WorldToUIPosition\\s*\\(",
       "files": ["src/**/*.cs"],
@@ -601,7 +601,7 @@
     },
     {
       "id": "satellite-layer",
-      "rule": "Satellite and orbit code lives in one folder, so the satellite kit can be split from it: a new type named for satellites or orbits, or one that is a satellite or a thing in space, goes in the Radio's Space folder (the satellite kit, SK2: docs/development/satellite-kit.md).",
+      "rule": "Satellite and orbit code lives in one folder, so the satellite kit can be split from it: a new type named for satellites or orbits, or one that is a satellite or a thing in space, goes in the Radio's Space folder (the satellite kit, SK2: docs/development/archive/satellite-kit.md).",
       "use": "src/PhobosRadio/Space/, or the satellite kit in D'thorga Framework (src/PhobosFramework/Space/) for what is not radio",
       "pattern": "\\b(?:class|struct|interface|enum|record)\\s+(?:struct\\s+|class\\s+)?(?:(?!SatelliteMail)\\w*Satellite\\w*|\\w*Orbit\\w*|SkyPass|SkyTrack)\\b|\\b(?:class|struct|record)\\s+\\w+(?:<[^>]*>)?(?:\\([^)]*\\))?\\s*:[^{;]*\\b(?:WorldObject_PhobosSatellite|WorldObject_PhobosSpaceThing|ISpaceNode)\\b",
       "files": ["src/PhobosRadio/**/*.cs", "src/PhobosRadio.*/**/*.cs"],
@@ -613,7 +613,7 @@
     },
     {
       "id": "space-tracks",
-      "rule": "A satellite's way across a place's sky is worked out and kept by the satellite kit, so every mod reads the same passes and a day's passes are found once (SK4 in docs/development/satellite-kit.md).",
+      "rule": "A satellite's way across a place's sky is worked out and kept by the satellite kit, so every mod reads the same passes and a day's passes are found once (SK4 in docs/development/archive/satellite-kit.md).",
       "use": "SpaceTracks.Kept, Over and FromOrbit (src/PhobosFramework/Space/SpaceTracks.cs)",
       "pattern": "\\bSkyTrack\\.(?:Circling|Fixed|CirclingFromOrbit|FixedFromOrbit)\\s*\\(",
       "files": ["src/**/*.cs"],
@@ -623,14 +623,14 @@
     },
     {
       "id": "port-test",
-      "rule": "Whether a town is a port is asked of Ports, so ships that call, cargo by sea and the economy's sea trade never disagree about a coast (ST1 in docs/development/living-economy-next.md).",
+      "rule": "Whether a town is a port is asked of Ports, so ships that call, cargo by sea and the economy's sea trade never disagree about a coast (ST1 in docs/development/archive/living-economy-next.md).",
       "use": "Ports.Is (src/PhobosFramework.World/WorldMap/Ports.cs)",
       "pattern": "TileSea\\.WaterFor\\(\\s*\\w+\\.Tile\\s*\\)\\.Valid",
       "files": ["src/**/*.cs"]
     },
     {
       "id": "town-holder",
-      "rule": "Who holds a town in a World War (RimPacts' list of occupied towns, wwOccupier) is read in one place, so the economy, change of hands, the air war and the client states never disagree about it (WW2 in docs/development/client-states-wars-diplomacy.md).",
+      "rule": "Who holds a town in a World War (RimPacts' list of occupied towns, wwOccupier) is read in one place, so the economy, change of hands, the air war and the client states never disagree about it (WW2 in docs/development/world/client-states-wars-diplomacy.md).",
       "use": "TownHolders.Of, TownHolders.OccupierOf or TownHolders.RimPactsLedger (src/PhobosFramework.World/WorldMap/TownHolders.cs)",
       "pattern": "\"wwOccupier\"",
       "files": [
@@ -646,7 +646,7 @@
     },
     {
       "id": "computing-notices",
-      "rule": "The computers kit tells the player that something happened through the notice layer, so the player sets how loud it is on the mailbox's Senders page; never with the game's letter or event message by hand (docs/development/notices.md, the owner's card of 13 Dec 2026). A reply to a click (RejectInput) stays a plain message.",
+      "rule": "The computers kit tells the player that something happened through the notice layer, so the player sets how loud it is on the mailbox's Senders page; never with the game's letter or event message by hand (docs/development/screens-and-first-steps/notices.md, the owner's card of 13 Dec 2026). A reply to a click (RejectInput) stays a plain message.",
       "use": "PhobosNotices.Send (src/PhobosFramework/Notices/PhobosNotices.cs), with a PhobosNoticeKindDef",
       "pattern": "LetterStack\\.ReceiveLetter\\(|Messages\\.Message\\((?![^;]*RejectInput)",
       "files": [
@@ -688,7 +688,7 @@
     },
     {
       "id": "raid-aims",
-      "rule": "Where a raid's people go first is decided in one step with a stated order, so a new aim never becomes another patch ordered by Harmony priority (FA119 in docs/development/faction-attacks.md; slice 3, step 4).",
+      "rule": "Where a raid's people go first is decided in one step with a stated order, so a new aim never becomes another patch ordered by Harmony priority (FA119 in docs/development/world/faction-attacks.md; slice 3, step 4).",
       "use": "RaidAims.LetterLines and RaidAims.AfterRaid, adding the aim in its place in the order (src/PhobosRadio/Services/RaidAims.cs)",
       "pattern": "HarmonyPatch\\(typeof\\(IncidentWorker_Raid\\),\\s*\"",
       "files": [
@@ -703,7 +703,7 @@
     },
     {
       "id": "knowledge-kit",
-      "rule": "What a faction, a town or the colony knows of something, with its date and how it was learned, is kept by the knowledge kit, so every mod asks one store (FA102 in docs/development/faction-attacks.md; slice 1, with the owner's go of 15 Dec 2026).",
+      "rule": "What a faction, a town or the colony knows of something, with its date and how it was learned, is kept by the knowledge kit, so every mod asks one store (FA102 in docs/development/world/faction-attacks.md; slice 1, with the owner's go of 15 Dec 2026).",
       "use": "GameComponent_PhobosKnowledge.Note, Known and Forget, with a PhobosWayOfLearningDef (src/PhobosFramework.World/Knowledge/GameComponent_PhobosKnowledge.cs)",
       "pattern": "class\\s+\\w*(?:Sighting|Heard|Hunt|Known|Spotted)\\w*\\s*:[^{\\n]*\\bIExposable",
       "files": [
@@ -810,7 +810,7 @@
     {
       "id": "vehicle-weight-our-figure",
       "rule": "A vehicle is weighed by our own figure, in kilograms, as the hitch weighs it; never by Vehicle Framework's mass stat, an abstract figure (760 for the 21,300 kg Fossor) that let a Fossor into the C-27J's 8,600 kg hold (the owner's card ll-aircraft-hold-weight, 19 Dec 2026; low loader LL16, Framework 0.797.1).",
-      "use": "CompPhobosSling.LoadKilograms (src/PhobosFramework.Vehicles/Sling/CompPhobosSling.cs), or Airdrop.VehicleKg for a held vehicle; the record is docs/development/vehicle-low-loader.md",
+      "use": "CompPhobosSling.LoadKilograms (src/PhobosFramework.Vehicles/Sling/CompPhobosSling.cs), or Airdrop.VehicleKg for a held vehicle; the record is docs/development/vehicles/vehicle-low-loader.md",
       "pattern": "VehicleStatDefOf\\.Mass\\b",
       "files": [
         "src/**/*.cs"

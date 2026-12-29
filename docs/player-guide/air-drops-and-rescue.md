@@ -18,7 +18,7 @@ ambulances.** Part of D'thorga Framework, on any Vehicle Framework aircraft that
 ## Dropping by parachute
 
 **Aircraft that can drop** (the Osprey and C-27J; the C-17, C-130 and C-295 with a setting on) put people, cargo and vehicles down anywhere they can
-fly, without landing. The design and its sources: [parachute airdrops](../development/airdrop.md).
+fly, without landing. The design and its sources: [parachute airdrops](../development/archive/airdrop.md).
 
 1. **Make the parachutes at a rigger's table** (Motor pool, after vehicle parts): a **personnel parachute** for each jumper, a **cargo
    parachute** for each bundle of up to a tonne, a **heavy-drop rig** for each vehicle. **Load them into the cargo.**

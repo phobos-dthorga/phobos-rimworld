@@ -1,6 +1,6 @@
 # The fuel tank items' pictures: foam and liner (29 Dec 2026)
 
-**Status (29 Dec 2026):** done. Both pictures are picked and shipped with D'thorga Framework 0.977.0, for slice `gp-s2` of [aircraft protection](../../../docs/development/aircraft-protection.md) (GP13 and GP14).
+**Status (29 Dec 2026):** done. Both pictures are picked and shipped with D'thorga Framework 0.977.0, for slice `gp-s2` of [aircraft protection](../../../docs/development/aircraft/aircraft-protection.md) (GP13 and GP14).
 The request is [tank-items-paid.json](tank-items-paid.json).
 
 **Spent: US$0.221 of the owner's US$0.60 cap** (their card of 29 Dec 2026: "Paid, up to US$0.60", two tries each, the owner picking). Four pictures by OpenAI gpt-image-2.6-sunburst at high quality, 1024 by 1024.

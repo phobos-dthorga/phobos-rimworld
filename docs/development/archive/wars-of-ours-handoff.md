@@ -4,7 +4,7 @@
 0.664.0; WA3, WA13's first two settings: Radio Framework 0.458.0, Framework 0.667.0; WA4, WA5: Radio Framework 0.459.0, Framework 0.668.0;
 and step 4, WA6, by the session "Wars of ours step 4": Radio Framework 0.463.0, Framework 0.671.0, which also fixed step 3's occupied
 towns; and step 5, WA7 to WA9 and WA13's third setting, by the session "Wars of ours handoff": Radio Framework 0.468.0, Framework
-0.676.0; the record's [Slice 6 as built](../client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). **A new session
+0.676.0; the record's [Slice 6 as built](../world/client-states-wars-diplomacy.md#slice-6-as-built) says what differs from below). **A new session
 starts at step 6** (WA11, clients in wars), **which now goes with diplomacy's step 1** (the owner's card 14, 14 Dec 2026): read
 [the diplomacy hand-off](diplomacy-handoff.md) instead. [Starting step 5](#starting-step-5-14-dec-2026) and
 [Starting step 4](#starting-step-4-14-dec-2026) still hold practical notes. Step 6 is not built, and the measures with perf.py after steps 3 and 5 wait for the owner's word. **All eight of its cards are answered**, so building can go on without asking. What it stands on is built and pushed:
@@ -12,7 +12,7 @@ starts at step 6** (WA11, clients in wars), **which now goes with diplomacy's st
 - slice 4, the move off RimPacts (MV1 to MV7), whole by Radio Framework 0.450.0, with its pictures in 0.451.0 and its save check in
   phobos-modkit 1.237.0.
 
-The design is [client-states-wars-diplomacy.md, slice 6](../client-states-wars-diplomacy.md#slice-6-wars-of-ours-designed-13-dec-2026). That
+The design is [client-states-wars-diplomacy.md, slice 6](../world/client-states-wars-diplomacy.md#slice-6-wars-of-ours-designed-13-dec-2026). That
 section's rows, its cost, its run on the owner's world and its answers table are the specification. This page says what to know first, what
 is built that slice 6 stands on, and what to build in what order.
 
@@ -29,7 +29,7 @@ step 4 and wrote this section. The gotchas further down still hold; so do the pr
 
 - **Step 4 is built** (Radio Framework, now named **D'thorga Signals and Society** for players, 0.463.0; Framework 0.671.0): wars between two
   other factions end from weariness, a cause answered, or a side beaten, with WW7's terms and a 60-day truce. What differs from the design is
-  in the record's [Slice 6 as built](../client-states-wars-diplomacy.md#slice-6-as-built), step 4. **The owner's card `wa6-cause-answered`
+  in the record's [Slice 6 as built](../world/client-states-wars-diplomacy.md#slice-6-as-built), step 4. **The owner's card `wa6-cause-answered`
   is answered** ("A quarter of the foe's facing towns", as built) and off the list.
 - **Step 4 also fixed a fault of step 3**: occupations were all kept on the World War. **Each war now keeps its own towns**
   (`PhobosWar.occupiers`); `GameComponent_PhobosWars.Occupy(town, occupier, fell, war)` takes the war a town fell in. Use that overload for
@@ -41,7 +41,7 @@ step 4 and wrote this section. The gotchas further down still hold; so do the pr
   versions with a claim, and fetch again just before committing.
 - **Work in the owner's D: checkout** (the owner, 14 Dec 2026, now a rule in `AGENTS.md`): edit, commit and push there, never a K: worktree
   or another clone, unless the work truly needs one, and then say so.
-- **A new record touches this step**: [Mail and data from anywhere](../remote-mail-and-data.md), cross-link **X20**: orders to client states
+- **A new record touches this step**: [Mail and data from anywhere](../mail-and-data/remote-mail-and-data.md), cross-link **X20**: orders to client states
   from any desk on the data network, and in a war a cut cable or a taken desk matters. Nothing there is built; read X20 before deciding where
   a declaration or a peace may be sent from, so step 5 does not block it.
 

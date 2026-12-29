@@ -40,7 +40,7 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
   the one stock on each of his aircraft we tie into, the Griffon, C-130, C-295, Apache and Alligator among them.)
 - **No record of ours planned better looks, luring on a map, chaff on radar or a sound.** Earlier records: `vehicle-effects.md` slice 3
   (built in Framework 0.326.0; test row 604, not yet passed), `archive/vehicle-avionics.md` A16 (the magazine), `air-defence-tie-ins.md`
-  AD3 (The Dead Man's Switch's air defence), and RD12 and RD24 in [radar and air defence](../radar-and-air-defence.md) (not built).
+  AD3 (The Dead Man's Switch's air defence), and RD12 and RD24 in [radar and air defence](../signals-and-defence/radar-and-air-defence.md) (not built).
 
 ## His flares, and ours, side by side
 
@@ -69,7 +69,7 @@ and IRBM have none.
 | --- | --- | --- |
 | **"Too dim": which** | **Both: looks and what they do**, with the owner's words above | How they look (glow, light, smoke, fall; play unchanged); what they do (the looks secondary) |
 | **Two flare systems on one aircraft** | **One stock: his.** Where his suite is fitted, our dispensers are not offered; our world-map side (he has none) spends from his flare count through the tie-in, so one magazine, one button, no stacking. Our new look and sums cover the aircraft that have only ours: Harrier, A-10, Su-25, UH-60, C-17, C-27J | **Both, ours off the map**: two stocks; ours works only on the world map. **Ours replaces his**: overrides another author's working feature, which our rules avoid |
-| **An effects kit in the Framework** (in [three frameworks to gather](../frameworks-to-gather-2026-12-06.md)) | Not chosen: these looks are built within today's effects code (`VehicleMotionFx`, `PhobosFx`) | |
+| **An effects kit in the Framework** (in [three frameworks to gather](frameworks-to-gather-2026-12-06.md)) | Not chosen: these looks are built within today's effects code (`VehicleMotionFx`, `PhobosFx`) | |
 | **Automatic dispensing on the player's own aircraft** | **Off by default**, as his: the player presses the button or switches automatic on, per aircraft | On by default (the agent's lean: missiles come fast, cartridges are cheap; the switch turns it off per aircraft) |
 | **Flares starting fires where they land** | **A setting, off by default**: flares that reach dry ground can start a fire, only for players who switch it on | Not at all (the agent's lean): flares burn out before the ground, as his do |
 
@@ -161,4 +161,4 @@ About.xml files name potemkinvillager. Corrected when that page is next touched 
 1. **The looks** (ACM1 to ACM8) with the programmes, on today's play: the quickest change the owner will see.
 2. **One stock** (ACM16, ACM17), before anything new reads the stocks.
 3. **Seekers and luring** (ACM9 to ACM13, ACM15, ACM18), with the rule and its tests.
-4. **Our SAMs** (ACM14), with the emitter model (GAT5, GAT7) from [three frameworks to gather](../frameworks-to-gather-2026-12-06.md).
+4. **Our SAMs** (ACM14), with the emitter model (GAT5, GAT7) from [three frameworks to gather](frameworks-to-gather-2026-12-06.md).

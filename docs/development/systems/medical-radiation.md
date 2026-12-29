@@ -6,8 +6,8 @@ cards of 28 Nov 2026, [what writing the guides found](../archive/guide-audit-dec
 grays and its repair, the course of radiation sickness, care that moves who lives, the harshness presets, a doctor's estimate or
 the exact dose, Dubs Rimatomics' doses taken and its old conditions converted, the strike's dose, worn shielding, fallout dust and
 the thyroid, the three medicines, late effects, harm in pregnancy, the radiation control point and area, and the dev actions.
-**Passed in game by the owner:** row 31a (the radiation control line itself, on the Framework's line machinery). **Not yet tested
-in game:** everything else, including rows 32 (the line's alert), 96 (iodide at the line), 361 to 363 (the course, the strike's
+**Passed in game by the owner:** row 31a (the radiation control line itself, on the Framework's line machinery). **No verdict
+given yet:** everything else, including rows 32 (the line's alert), 96 (iodide at the line), 361 to 363 (the course, the strike's
 dose, conversion), 369 to 374 (late effects, pregnancy, dev actions, shielding, dust, medicines) and 458 (no second course without a
 new dose).
 
@@ -176,7 +176,7 @@ shields a little" (on):
 
 - Gamma rays are stopped by mass per area, whatever the material: about **650 kg a square metre** cuts them to a tenth (from
   Glasstone and Dolan, *The Effects of Nuclear Weapons*, 1977, Table 8.41: 3.3 inches of steel, 11 of concrete, 16 of earth; read
-  for the [strike record](../nuclear-strike-effects.md#sources)).
+  for the [strike record](../world/nuclear-strike-effects.md#sources)).
 - Each garment's mass, as the game has it (so Combat Extended's masses count), is spread over the skin area of the body part
   groups it covers; layers on a group add. The skin areas (about 1.8 m² in all) are the agent's estimates.
 - The share that passes is weighted by the **active bone marrow** under each group, since the marrow's dose decides the blood
@@ -284,7 +284,7 @@ again. Each condition is removed as it is converted.
 D'thorga's nuclear strike (`src/PhobosFramework/Strikes/NuclearStrikeWork.cs` since Framework 0.757.0; D'thorga Patches'
 `Strike/StrikeWork.cs` derives from it for InterRim Ballistic Missile's warheads, and our own nuclear missile runs it as it is) gives its
 dose through the Framework's door. Only the dose path is here; the blast, heat, flash and vehicles are on [vehicle
-damage](vehicle-damage.md) and in the [strike record](../nuclear-strike-effects.md).
+damage](vehicle-damage.md) and in the [strike record](../world/nuclear-strike-effects.md).
 
 - **The dose**: **10 Gy at the fireball's edge** (`radiationGraysAtFireballEdge`, authored), falling with the strike's own
   strength curve, given through `RadiationDoses.Give(pawn, grays, "strike")`. Medical's registration multiplies it by worn
@@ -537,6 +537,6 @@ None of these is a test in game.
   air](gases-and-air.md).
 - **Sources**: the archived record's Sources section lists every source read, and what was looked for and not verified.
 - **Records kept in place** (they cover radiation and another system): [nuclear strikes, vehicles and
-  people](../nuclear-strike-effects.md), [soft-dependency cross-links](../soft-dependency-crosslinks.md) (SD21).
+  people](../world/nuclear-strike-effects.md), [soft-dependency cross-links](../archive/soft-dependency-crosslinks.md) (SD21).
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X7: a lifetime dose history in the patient's chart (design only).
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X7: a lifetime dose history in the patient's chart (design only).

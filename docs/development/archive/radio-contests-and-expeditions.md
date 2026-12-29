@@ -83,5 +83,5 @@ is one lookup added to HF's noise. Nothing per tick.
 
 ## Sources
 
-- Our records: [rare stations and listener cards](radio-qsl-in-play.md), [the beacon chain](radio-hf-upgrades.md), [HF](../radio-hf.md).
+- Our records: [rare stations and listener cards](radio-qsl-in-play.md), [the beacon chain](radio-hf-upgrades.md), [HF](radio-hf.md).
 - Named, not read: how DX expeditions and contests run (the ARRL's and the RSGB's pages on them).

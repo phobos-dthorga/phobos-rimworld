@@ -113,5 +113,5 @@ monoxide's source and fire heat in [gases and air](gases-and-air.md); they are n
 [cg]: ../archive/caustic-gas.md
 [tr]: ../archive/triage.md
 [ed]: ../archive/emergency-dosing.md
-[sd]: ../soft-dependency-crosslinks.md
-[sc]: ../sound-catalogue.md
+[sd]: ../archive/soft-dependency-crosslinks.md
+[sc]: ../art-and-sound/sound-catalogue.md

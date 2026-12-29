@@ -5,7 +5,7 @@
 pawn race (humanlike only until Framework 0.381.1), surgery bars, field care on its own reservation layer, treatment conditions that lapse, conditions that leave a
 lasting one, the per-map patient cache and the radiation-dose door. **Passed in game by the owner:** row 170 (field care gives
 way to the carry). The care-choice comp's corpse fault was reported gone by the owner on 7 Nov 2026, before the test list.
-**Not yet tested in game:** everything else, including row 117 (Search and Rescue's medics with our kits).
+**No verdict given yet:** everything else, including row 117 (Search and Rescue's medics with our kits).
 
 This page says how the Framework's shared health layer works now: the pieces every medical feature of ours asks the same
 questions through. What D'thorga Medical builds on it is on its own pages: [injuries and care](medical-injuries-and-care.md)
@@ -296,4 +296,4 @@ None of these is a test in game.
 - **Modders' guide**: [D'thorga Framework for modders, The health layer and care
   choices](../../framework-modding.md#the-health-layer-and-care-choices).
 - **Records kept in place** (they cover the health layer and D'thorga Medical): [soft-dependency
-  cross-links](../soft-dependency-crosslinks.md).
+  cross-links](../archive/soft-dependency-crosslinks.md).

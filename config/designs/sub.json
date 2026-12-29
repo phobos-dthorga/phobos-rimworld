@@ -4,21 +4,21 @@
     "id": "sub",
     "title": "The strategic submarine",
     "records": [
-      "docs/development/strategic-submarine.md",
+      "docs/development/boats-and-submarines/strategic-submarine.md",
       "docs/development/archive/strategic-submarine-handoff.md",
-      "docs/development/rooms-that-close.md",
-      "docs/development/walk-in-machines.md",
-      "docs/development/strategic-submarine-hull.md",
-      "docs/development/strategic-submarine-other-boats.md",
-      "docs/development/strategic-submarine-plant.md",
-      "docs/development/strategic-submarine-people.md",
-      "docs/development/submarine-finding-and-depth.md",
-      "docs/development/submarine-signals.md",
-      "docs/development/strategic-submarine-tubes.md",
-      "docs/development/strategic-submarine-world.md",
-      "docs/development/strategic-submarine-loss.md",
-      "docs/development/strategic-submarine-yard.md",
-      "docs/development/strategic-submarine-order.md"
+      "docs/development/archive/rooms-that-close.md",
+      "docs/development/archive/walk-in-machines.md",
+      "docs/development/archive/strategic-submarine-hull.md",
+      "docs/development/boats-and-submarines/strategic-submarine-other-boats.md",
+      "docs/development/archive/strategic-submarine-plant.md",
+      "docs/development/boats-and-submarines/strategic-submarine-people.md",
+      "docs/development/archive/submarine-finding-and-depth.md",
+      "docs/development/boats-and-submarines/submarine-signals.md",
+      "docs/development/archive/strategic-submarine-tubes.md",
+      "docs/development/archive/strategic-submarine-world.md",
+      "docs/development/boats-and-submarines/strategic-submarine-loss.md",
+      "docs/development/archive/strategic-submarine-yard.md",
+      "docs/development/boats-and-submarines/strategic-submarine-order.md"
     ],
     "since": {
       "D'thorga Framework": "0.795.0",
@@ -33,7 +33,7 @@
     {
       "id": "sub-s1",
       "name": "Rooms that close: the ledger, census and round trip, first on the Osprey's cabin",
-      "touches": ["record: docs/development/rooms-that-close.md"],
+      "touches": ["record: docs/development/archive/rooms-that-close.md"],
       "state": "firm",
       "go": {
         "date": "2026-12-15",
@@ -245,7 +245,7 @@
         "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
       },
       "rows": [
-        "SB43-SB46",
+        "SB43",
         "VL1-VL13"
       ],
       "pieces": [
@@ -764,7 +764,7 @@
     {
       "id": "sub-s11",
       "name": "Other factions' boats that think (Part J)",
-      "touches": ["record: docs/development/strategic-submarine-other-boats.md"],
+      "touches": ["record: docs/development/boats-and-submarines/strategic-submarine-other-boats.md"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -968,7 +968,7 @@
     {
       "id": "sub-pe-s3",
       "name": "The settling lines, for her rooms and for places that sleep",
-      "touches": ["src/PhobosFramework/Settling/", "src/PhobosFramework.Vehicles/Rooms/", "record: docs/development/places-that-sleep.md"],
+      "touches": ["src/PhobosFramework/Settling/", "src/PhobosFramework.Vehicles/Rooms/", "record: docs/development/world/places-that-sleep.md"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1246,7 +1246,7 @@
     {
       "id": "sub-s14",
       "name": "Rig for quiet stops her generators and printing presses too, unless her charge is low: then the generators run on and she says so",
-      "touches": ["src/PhobosFramework/Machines/QuietOrders.cs", "src/PhobosFramework.Vehicles/Rules/QuietPlantRule.cs", "src/PhobosFramework.Vehicles/Hulls/HullPlant.cs", "src/PhobosFramework.Vehicles/Hulls/HullReserves.cs", "src/PhobosFramework.Vehicles/Hulls/HullRooms.cs", "src/PhobosFramework.Vehicles/Systems/CompPhobosSubmersible.cs", "record: docs/development/strategic-submarine-hull.md"],
+      "touches": ["src/PhobosFramework/Machines/QuietOrders.cs", "src/PhobosFramework.Vehicles/Rules/QuietPlantRule.cs", "src/PhobosFramework.Vehicles/Hulls/HullPlant.cs", "src/PhobosFramework.Vehicles/Hulls/HullReserves.cs", "src/PhobosFramework.Vehicles/Hulls/HullRooms.cs", "src/PhobosFramework.Vehicles/Systems/CompPhobosSubmersible.cs", "record: docs/development/archive/strategic-submarine-hull.md"],
       "state": "firm",
       "built": [{"mod": "D'thorga Framework", "version": "0.906.0"}],
       "go": {"date": "2026-12-27", "words": "please do what you can to process them here and handoff the rest to the appropriate sessions (with their answer to card sub-quiet-plant, \"Yes, unless her charge is low\")"},
@@ -1680,7 +1680,7 @@
         "src/PhobosSubmarines/Orders/",
         "src/PhobosSubmarines/Fleets/",
         "src/PhobosFramework.Vehicles/Sales/AircraftSales.cs",
-        "record: docs/development/strategic-submarine-order.md"
+        "record: docs/development/boats-and-submarines/strategic-submarine-order.md"
       ],
       "state": "firm",
       "go": {
@@ -1712,7 +1712,7 @@
         "src/PhobosFramework.World/WorldMap/ColonyDeliveries.cs",
         "src/PhobosFramework/Kit/KitOffers.cs",
         "src/PhobosRadio/RadioMod.cs",
-        "record: docs/development/strategic-submarine-order.md"
+        "record: docs/development/boats-and-submarines/strategic-submarine-order.md"
       ],
       "state": "firm",
       "go": {
@@ -1746,7 +1746,7 @@
       "touches": [
         "src/PhobosSubmarines/",
         "src/PhobosFramework.Vehicles/Harbour/",
-        "record: docs/development/strategic-submarine-order.md"
+        "record: docs/development/boats-and-submarines/strategic-submarine-order.md"
       ],
       "state": "firm",
       "go": {
@@ -1777,7 +1777,7 @@
         "src/PhobosSubmarines/World/",
         "src/PhobosFramework.Vehicles/Rooms/",
         "src/PhobosRadio/Services/Gazette/",
-        "record: docs/development/strategic-submarine-order.md"
+        "record: docs/development/boats-and-submarines/strategic-submarine-order.md"
       ],
       "state": "firm",
       "go": {
@@ -1811,6 +1811,31 @@
       "state": "sketch",
       "rows": [
         "SO24-SO29"
+      ]
+    },
+    {
+      "id": "sub-s15",
+      "name": "Her masts at periscope depth, a repeater in the air, where she thinks she is, and other factions' stations (the rest of Part G)",
+      "state": "firm",
+      "touches": [
+        "src/PhobosSubmarines/",
+        "src/PhobosRadio/",
+        "record: docs/development/boats-and-submarines/submarine-signals.md"
+      ],
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s5",
+        "sub-s10"
+      ],
+      "waits": [
+        "its plan, with a card for each open question: found on no slice on 30 Dec 2026, though sub-s4 counted SB44 to SB46 as built"
+      ],
+      "rows": [
+        "SB44-SB46",
+        "VL17-VL20"
       ]
     }
   ]

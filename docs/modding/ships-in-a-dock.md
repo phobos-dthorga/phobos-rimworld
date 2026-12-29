@@ -6,7 +6,7 @@ submarine is built this way. **It needs no code.** You can also bring a dock of 
 
 This guide follows the example mod [`examples/DthorgaShipExample`](../../examples/DthorgaShipExample/README.md), a small barge and a small
 dock. Every marked example is taken word for word from its files. The design is
-[docs/development/strategic-submarine-yard.md](../development/strategic-submarine-yard.md), Part seven.
+[docs/development/archive/strategic-submarine-yard.md](../development/archive/strategic-submarine-yard.md), Part seven.
 [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)

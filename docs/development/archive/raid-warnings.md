@@ -12,7 +12,7 @@ the owner's save, **[I]** the agent's inference.
 ## Where it came from
 
 Since D'thorga Framework 0.861.0 a warned raid that walks in from a town is on the world map, and a caravan can fight it there
-([slice 5](../faction-attacks.md#slice-5-move-is-the-hold-as-built-23-dec-2026)). The warnings are two or three hours, so the raiders are only two or
+([slice 5](../world/faction-attacks.md#slice-5-move-is-the-hold-as-built-23-dec-2026)). The warnings are two or three hours, so the raiders are only two or
 three tiles away. The agent asked whether to lengthen them (keep · up to half a day, by distance · a setting) and leaned to half a day. The owner chose none:
 
 > "I feel that we should balance this against our other design decisions like our over-the-horizon RADAR, our listening posts we've just designed, etc." [O]
@@ -143,7 +143,7 @@ pace. Flat land, no rain, no jammer. **These are sums, not play.**
 | **Our own people beside their way**: a halted caravan or a convoy with a radio that reaches home | They see a column pass, but only once something else has warned of it | RH13 |
 | **A truck with its ground surveillance mast up** | Sees caravans and trading parties on foot within 8 km, so on its own tile. A raid's column is not one of its targets yet, and it starts no warning | RH13 |
 | **An aircraft with the early-warning dome** | Sees no ground targets at all. By its sum it would see people at 55 km | RH17: later |
-| **Geophones** ([ground listening](../ground-listening.md), GL9) | Not built. Feet near the walls, minutes ahead | RH17: later |
+| **Geophones** ([ground listening](../world/weather-station.md#listening-to-the-ground-seismographs-and-geophones-5-dec-2026), GL9) | Not built. Feet near the walls, minutes ahead | RH17: later |
 
 **A fault in how we model it, found on the way** [C]: a raid's radios are two different things. Jamming takes the bands of its home town's radios
 (`RaidNets.BandsOf`); overhearing always takes one VHF hand-held (`fieldSet`). RH16 makes them one.
@@ -262,7 +262,7 @@ search for a way home only for what heard them. It has not been measured in a re
 | `rh-pickets` | Should our own people or a radar truck beside their way warn home? | **Yes, both, up to 6 hours** |
 
 `rh-ladder`, `rh-most` and `rh-friends` are answered: [their words](#what-the-owner-answered). `rh-ground-radar` was asked because the owner's card of 28 Nov 2026 kept
-radar's warnings to raids by air (RD7 in [radar and air defence](../radar-and-air-defence.md)).
+radar's warnings to raids by air (RD7 in [radar and air defence](../signals-and-defence/radar-and-air-defence.md)).
 
 ## Limits and unknowns
 

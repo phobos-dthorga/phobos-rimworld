@@ -4,7 +4,7 @@
 first, the Framework's own room gases, the source-mode override), fire smoke and carbon monoxide from roofed fires, masks,
 supplied oxygen as a treatment, an XML gas emitter, and protective-gear lines (D'thorga Medical's radiation line the only
 one). **Passed in game by the owner:** row 31a (the radiation control line itself). The gas layer and supplied oxygen were seen
-working through D'thorga Medical in the owner's game and save on 5 Nov 2026, before the test list. **Not yet tested in game:**
+working through D'thorga Medical in the owner's game and save on 5 Nov 2026, before the test list. **No verdict given yet:**
 everything else, including the line's alert (row 32), exhaust in closed rooms (row 260) and iodide at the line (row 96).
 
 This page says how the Framework's gases, air and protective-gear lines work now. Why they are this way is in the [decision
@@ -21,7 +21,7 @@ built](../architecture.md).
 - **Existing gases first.** Smoke is never the Framework's own: it is the game's blinding smoke, or Combat Extended's smoke
   inhalation while Combat Extended runs with its smoke effects on. The Framework adds an own gas only where nothing else
   carries it. **Two own gases** (`Gases.xml`): carbon monoxide, and since 0.832.0 **hydrogen from batteries on charge**, made only in a
-  sealed room (a map laid out from a hull plan: the strategic submarine's), where it catches at a spark ([her plant record](../strategic-submarine-plant.md), SP22 to SP26).
+  sealed room (a map laid out from a hull plan: the strategic submarine's), where it catches at a spark ([her plant record](../archive/strategic-submarine-plant.md), SP22 to SP26).
 - **Additive, and per room.** No air composition, no oxygen, no pressure and no vacuum model. A room holds a gas only while
   something has added it; outdoors, doorways and rooms in vacuum hold nothing. Supplied oxygen is a treatment condition on a
   pawn, never a gas in a room.
@@ -35,7 +35,7 @@ built](../architecture.md).
   by name. Its black smoke is read the same way (0.403.0), and nothing here adds to it.
 - **People keep out of bad air, and fires starve in it** (0.403.0): `BadAir` and `FireAir`; **a starved, hot room can flare up when
   its door is opened** (0.405.0): `MapComponent_PhobosFlareUps`. Both are described in
-  [fire, smoke and bad air](../fire-smoke-and-bad-air.md).
+  [fire, smoke and bad air](../archive/fire-smoke-and-bad-air.md).
 - **The protective-gear line's machinery is the Framework's, its patches are not.** The core holds the zones, control points,
   rules and alert with no Harmony. D'thorga Medical's two patches on the game's step and allowed-area checks switch it on.
 
@@ -345,7 +345,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **Gravships leave their gases behind.** The game's smoke, Combat Extended's and our room gas all stay on the old map.
 - **Combat Extended's smoke is read only.** A mod that wanted to add its black smoke has no way through the Framework yet.
 - **Only carbon monoxide is an own gas.** Hydrogen from an electrolyser, workstation fumes and vents for them are designed and
-  not built ([ventilation and hydrogen](../ventilation-and-hydrogen.md)).
+  not built ([ventilation and hydrogen](../machines-and-chemistry/ventilation-and-hydrogen.md)).
 - **A line checks a crossing, not a stay.** Someone painted in, or undrafted inside, stays as they are; the alert names them.
   Pathing ignores allowed areas, so a turned-back colonist's route may still lead through a zone; it stops short and waits.
 - **A pawn short of the requirement after suiting up carries on in**: the gear choice adds offsets only, so another mod's
@@ -375,4 +375,4 @@ None of these is a test in game.
 - **Modders' guide**: [D'thorga Framework for modders, Gases](../../framework-modding.md#gases), [Supplied
   oxygen](../../framework-modding.md#supplied-oxygen) and [Protective-gear
   lines](../../framework-modding.md#protective-gear-lines).
-- **Records kept in place** (they cover gases and D'thorga Medical): [ventilation and hydrogen](../ventilation-and-hydrogen.md).
+- **Records kept in place** (they cover gases and D'thorga Medical): [ventilation and hydrogen](../machines-and-chemistry/ventilation-and-hydrogen.md).

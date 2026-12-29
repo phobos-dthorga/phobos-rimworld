@@ -173,5 +173,5 @@ overturns an earlier one says so.
 [sy]: ../archive/vehicle-service-yard.md
 [bt]: ../archive/vehicle-bay-trips.md
 [dp]: ../archive/vehicle-depots.md
-[uh]: ../universal-hoppers.md
-[cl]: ../vehicle-crosslinks.md
+[uh]: ../archive/universal-hoppers.md
+[cl]: ../archive/vehicle-crosslinks.md

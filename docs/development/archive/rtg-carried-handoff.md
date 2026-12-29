@@ -1,9 +1,9 @@
 # Hand-off: a radioisotope generator that works where it is carried (15 Dec 2026)
 
 **The owner asked for this** (15 Dec 2026): "create a handoff for another session to start work with". The session that wrote the
-design ([rtg-carried.md](../rtg-carried.md)) wrote this for the session that builds it.
+design ([rtg-carried.md](rtg-carried.md)) wrote this for the session that builds it.
 
-**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](../rtg-carried.md#as-built-the-vehicle-rc1-to-rc8)); the mast's generator, amplifier and weather station are built, in Signals and Society 0.488.0 ([as built](../rtg-carried.md#as-built-the-mast-step-7-rc9-rc10)); RC11 and RC12 waited for cards and are built since (the listening post in 0.545.0, the beacon in 0.495.0); the caravan is built, in Framework 0.708.0. **This hand-off is done**; RC16 waits, as the owner chose. Before that it read: not started. The design is whole (rows RC1 to RC16, all five cards answered the same day). **The owner chose
+**Status (15 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](rtg-carried.md#as-built-the-vehicle-rc1-to-rc8)); the mast's generator, amplifier and weather station are built, in Signals and Society 0.488.0 ([as built](rtg-carried.md#as-built-the-mast-step-7-rc9-rc10)); RC11 and RC12 waited for cards and are built since (the listening post in 0.545.0, the beacon in 0.495.0); the caravan is built, in Framework 0.708.0. **This hand-off is done**; RC16 waits, as the owner chose. Before that it read: not started. The design is whole (rows RC1 to RC16, all five cards answered the same day). **The owner chose
 by card to build RC1 to RC15 as one piece of work**, in the order vehicle, then mast, then caravan; **RC16 (people who come for one)
 waits until after the rest.** No code, Def, setting, picture or test of it exists. No card waits. **Check first** for another session
 already at it: `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`), `git log --oneline -20`, and the record's
@@ -18,7 +18,7 @@ status line. Take a claim (`claims take "rtg-carried build" --by <your session's
 
 ## Read this first (gotchas)
 
-- **The owner's answers bind it** ([the record](../rtg-carried.md#the-owners-answers)):
+- **The owner's answers bind it** ([the record](rtg-carried.md#the-owners-answers)):
   - **Cradle and loose both work, the cradle better.** Loose in the cargo, a generator gives power only (RC3), and its heat goes into the cargo (RC6).
     The cradle adds engine, battery and cab warmth (RC4, RC5) and the shielding (RC7).
   - **A small dose to people right beside a loose unit, and none through the cradle.**
@@ -29,7 +29,7 @@ status line. Take a claim (`claims take "rtg-carried build" --by <your session's
   second, a heater is 21). Use those figures; do not invent a second set.
 - **A relay mast needs no power, and must keep needing none** (the owner's card of 5 Dec 2026, [remote-power.md](remote-power.md)). The
   amplifier is an extra a mast gains with a generator left there. A mast without one behaves exactly as today.
-- **One machine-systems model** ([machine-systems.md](../machine-systems.md)). The carried supply is one `VehicleSystemInput`, modelled on
+- **One machine-systems model** ([machine-systems.md](../machines-and-chemistry/machine-systems.md)). The carried supply is one `VehicleSystemInput`, modelled on
   `Input_SolarAmps` ([Inputs.cs:600](../../../src/PhobosFramework.Vehicles/Schema/Inputs.cs#L600)), feeding the quantities the house battery,
   the cab (`cabTemperature`) and the cold start already read. **No second way for power or heat to reach a machine.**
 - **Performance first.** Never walk the cargo every look. Keep the carried generators' list and refresh it when the cargo changes. A
@@ -45,16 +45,16 @@ status line. Take a claim (`claims take "rtg-carried build" --by <your session's
   carried one. Update that line in `rtg.md` in the same commit.
 - **RC13 (the ground station through the polar night) does nothing yet**: the ground station's own solar panel never runs out today.
   Build nothing for it, and say so in the record.
-- **RC15 (radios charged in a caravan) leans on X49** of [mail and data from anywhere](../remote-mail-and-data.md), which is in that record's
+- **RC15 (radios charged in a caravan) leans on X49** of [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md), which is in that record's
   slice 4. If X49 is not built when you reach RC15, build the supply side only, and record in both records what X49 needs from it.
 - **Never write "untested"** anywhere. **Never claim a test the owner has not reported.**
 
 ## Read first
 
-1. **The design**, [rtg-carried.md](../rtg-carried.md): every row, the four questions, the risk table, the owner's answers.
+1. **The design**, [rtg-carried.md](rtg-carried.md): every row, the four questions, the risk table, the owner's answers.
 2. **How the generators are built**, [rtg.md](rtg.md): the four sizes, ageing (`RadioisotopeRule.Left`), cracking (`RadioisotopeCapsule`),
    the dust (`MapComponent_PhobosHotDust`), the dose door (`RadiationDoses`).
-3. **The vehicle side**: [the house battery](house-battery.md), [charge reserve](charge-reserve.md), [machine systems](../machine-systems.md),
+3. **The vehicle side**: [the house battery](house-battery.md), [charge reserve](charge-reserve.md), [machine systems](../machines-and-chemistry/machine-systems.md),
    and the rules in [`src/PhobosFramework.Vehicles/AGENTS.md`](../../../src/PhobosFramework.Vehicles/AGENTS.md).
 4. **The radio side**: [`src/PhobosRadio/AGENTS.md`](../../../src/PhobosRadio/AGENTS.md) (performance first).
 5. **The rules**: [`src/AGENTS.md`](../../../src/AGENTS.md), [`mods/AGENTS.md`](../../../mods/AGENTS.md), and the shared `designs.md`,

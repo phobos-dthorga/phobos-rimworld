@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Where D'thorga Framework saves each kind of place it puts away, for phobos-modkit's place-trips history (python scripts/query-save.py places --history PATTERN; external/phobos-modkit/docs/place-trips.md). Rooms that close (docs/development/rooms-that-close.md, RL9) and places that sleep (docs/development/places-that-sleep.md, PS15). The game leaves a value out of the save when it is its default, so an open room has no PhobosRoom_Closed and a resting place no PhobosPlace_Depth: the empty state is mapped for each.",
+  "description": "Where D'thorga Framework saves each kind of place it puts away, for phobos-modkit's place-trips history (python scripts/query-save.py places --history PATTERN; external/phobos-modkit/docs/place-trips.md). Rooms that close (docs/development/archive/rooms-that-close.md, RL9) and places that sleep (docs/development/world/places-that-sleep.md, PS15). The game leaves a value out of the save when it is its default, so an open room has no PhobosRoom_Closed and a resting place no PhobosPlace_Depth: the empty state is mapped for each.",
   "places": [
     {
       "kind": "room",

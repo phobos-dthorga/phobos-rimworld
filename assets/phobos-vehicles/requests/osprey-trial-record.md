@@ -4,8 +4,8 @@
 close call". The pick is on `art-masters` (`vehicles/osprey/`), the other three and the plan drawing on `art-references`
 (`generated/vehicles/osprey/`). Nothing is exported or shipped.
 
-The owner asked for the Osprey's body to come from another service than ChatGPT for its look ([the Osprey's record](../../../docs/development/vehicle-osprey.md#size)),
-so the same brief went to four models through fal.ai (the `fal` engine, [its rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine)).
+The owner asked for the Osprey's body to come from another service than ChatGPT for its look ([the Osprey's record](../../../docs/development/archive/vehicle-osprey.md#size)),
+so the same brief went to four models through fal.ai (the `fal` engine, [its rules](../../../docs/development/art-and-sound/paid-image-generation-rules.md#running-the-fal-engine)).
 Requests: [osprey-trial.json](osprey-trial.json). The plan reference is drawn by [draw_osprey_plan.py](../draw_osprey_plan.py) from the
 published dimensions; the finish reference is our approved tanker body (bulk-tanker-body-north-2). Both are our own art.
 
@@ -34,7 +34,7 @@ shape best but added the least; Nano Banana 2 drew the wrong nacelles; Seedream 
 **Google Nano Banana Pro**, the agent's recommendation too: "Google Nano Banana Pro is my choice too but the Google Nano Banana 2 is a
 very close call." Archived the same evening with `scripts/art/archive_branch.py`: the pick to `art-masters`, the rest to
 `art-references`; none was truly fugly. Nano Banana 2's flat-lying nacelles are kept in mind as a reference for the forward
-nacelle pictures the tilt needs ([the Osprey's record](../../../docs/development/vehicle-osprey.md#tilting-nacelles-18-nov-2026)):
+nacelle pictures the tilt needs ([the Osprey's record](../../../docs/development/archive/vehicle-osprey.md#tilting-nacelles-18-nov-2026)):
 it is our own picture now, so it may be sent as one.
 
 ## Next

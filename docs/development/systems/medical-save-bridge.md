@@ -4,7 +4,7 @@
 `src/PhobosMedical/SaveBridge`). Built: the header gate, re-numbering saved body parts, upgrading saved hediff classes, holding
 More Injuries' first-load wipe, the after-load report and its two dev actions, and the question before converting with its "never"
 list. **Passed in game by the owner:** the first load of a colony with More Injuries added (3 Nov 2026, with the part's 0.1.0 and
-0.1.1), then saved and reloaded. **Not yet tested in game:** the question before converting (added when the part joined D'thorga
+0.1.1), then saved and reloaded. **No verdict given yet:** the question before converting (added when the part joined D'thorga
 Medical), and a new colony.
 
 This page says how D'thorga Medical's save bridge works now: what it does when a mod that adds body parts, More Injuries above

@@ -3,7 +3,7 @@
 **Owner's direction (12 Nov 2026):** "let's do #1", the Pintle trailer's own picture, which had borrowed the tipper's body since 11 Nov,
 and "I agree with your suggestions on #2": the tipper's loading grab (no picture since round two) and the agent's proposal to show the
 recovery winch and the auxiliary fuel tank on our own trucks. Everything through the OpenAI image API under
-[the paid rules](../../../docs/development/paid-image-generation-rules.md). Shipped in D'thorga Framework 0.105.0 and D'thorga Vehicles
+[the paid rules](../../../docs/development/art-and-sound/paid-image-generation-rules.md). Shipped in D'thorga Framework 0.105.0 and D'thorga Vehicles
 0.49.0.
 
 ## Read this first

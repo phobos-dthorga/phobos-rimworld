@@ -5,9 +5,14 @@ the field run, the combine with three fronts, the chaser bin, the field bin and 
 T130 and the articulated T400, two models each), the turnover plough, two cultivators, the seed drill, bought seed, "Hands use
 seed too", field care, the Agricultural Frame's hay limit, research and parts bills. **Passed in game by the owner:** row 298 (tall upgrade
 trees scroll, Farming's among them); row 301 in part (the D'thorga tab). **Seen in play, no verdict yet:** row 283 (the
-Agricultural Frame's hay). **Not yet tested in game:** everything else, including rows 272 to 274 (paddocks and the combine), 276
+Agricultural Frame's hay). **No verdict given yet:** everything else, including rows 272 to 274 (paddocks and the combine), 276
 and 277 (tillage and sowing), 280, 281, 285, 291 to 293 and 379. The side industries, the Realistic soil rules, other harvesters, sprayers and
 farms on other tiles are designs only.
+
+**Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
+
+- This page tells of D'thorga Farming 0.9.0. Built since: mulch and the wood chipper (0.14.0) and the Realistic soil rules' first
+  parts; the [changelog](../../../mods/PhobosFarming/CHANGELOG.md) has each version.
 
 This page says how D'thorga Farming works now: machine-worked paddocks and the machines that work them. Three Framework pieces it
 stands on have pages of their own: the hitch, couplings and the articulated tractor on [hitches and
@@ -204,7 +209,7 @@ its hold tracker so a loadout does not drop it.
 Every paddock has a soil: its acidity, humus, nitrogen, phosphorus and potassium, as averages over its squares, in grams a square. A harvest is multiplied by what
 care has earned, 1 at least and 1.3 at most. Growers lime, feed and test it by hand on three buttons; a **Soil tab** on the zone shows what each step adds, what the last test
 found, and what may be spread. With **Every growing zone, not paddocks alone** (off) a colony with no machines has it too. The sums, figures and sources are in
-[the soil record](../farming-soil.md#field-care-as-built-sl3-4-dec-2026).
+[the soil record](../farming/farming-soil.md#field-care-as-built-sl3-4-dec-2026).
 
 - **`SoilCare` is the one place that decides**: which zones have a soil, what it gives a crop, what a harvest takes, what is spread next. The buttons, the tab, the jobs
   and the patches only ask and tell it. The sums are D'thorga Framework's `SoilRule`.
@@ -459,8 +464,8 @@ None of these is a test in game.
 - **Archived records**: none; every farming record also covers another system or a design not yet built.
 - **Modders' guide**: [Farming for modders](../../modding/farming.md): placing a crop in a class.
 - **Records kept in place** (they cover farming and another system, or designs not yet built): [farm
-  machines](../farming-machines.md), [farming batch one](../farming-batch-one.md), [farming batch two](../farming-batch-two.md),
-  [soil rules](../farming-soil.md), [farms on other tiles](../farming-remote-farms.md), [the fault-read of D'thorga
+  machines](../farming/farming-machines.md), [farming batch one](../archive/farming-batch-one.md), [farming batch two](../archive/farming-batch-two.md),
+  [soil rules](../farming/farming-soil.md), [farms on other tiles](../farming/farming-remote-farms.md), [the fault-read of D'thorga
   Farming](../archive/fault-read-2026-11-21.md).
 - **Also cited**: [tractor recordings](../archive/farming-tractor-recordings.md) (the engine sounds' sources), [what four new mods teach
   us](../archive/four-mods-study-2026-11-21.md) (the side-industry ideas).

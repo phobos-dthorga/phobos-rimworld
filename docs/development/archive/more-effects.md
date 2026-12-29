@@ -221,7 +221,7 @@ Built in Framework 0.807.0 [code], every row as written, with these choices and 
   same rule as a lake's. No spray to 1.25 m, all of it from 4 m [A].
 - **FX20 to FX23 read the submersible comp**: the dive's first half spouts at the vents (three a side [A]), the second half foams; the
   surfacing streams for 6 s [A]; the masts stand at `mastsForwardShare` (0, amidships [A]: her picture may want another).
-- **FX21 and FX23 tie to SF9** ([its record](../submarine-finding-and-depth.md#what-is-built)): for a hull with a ladder, the moving factor
+- **FX21 and FX23 tie to SF9** ([its record](submarine-finding-and-depth.md#what-is-built)): for a hull with a ladder, the moving factor
   in the sight sum is her feather, so it counts only with her masts up; snorkelling multiplies a look by `snorkelSpotFactor` (2 [A]).
   **Snorkelling needs a host that reads her batteries** (`DiveReserves`), and none does yet: until her rooms' host does, no haze shows
   and nothing is seen by it. `DiveReserveReading.BurnsAir` says whether her charging burns air.
@@ -311,7 +311,7 @@ shared rule). The owner chose the feather to be seen (`fx-feather-seen`); the gr
 The emitter runs only on the map being looked at, only over things on screen [code]. **A building is a source only while it can show
 something** [A]: the alarm while it sounds, a works while in trouble or working, so a quiet colony costs a comparison a building, as a
 machine at rest already does (U1, U2 in the machine model). The lamps are a few draw calls each a frame. **Not measured**: the newest
-recording of 20 Dec 2026 is from before this round (the machine model record, [machine-systems.md](../machine-systems.md)).
+recording of 20 Dec 2026 is from before this round (the machine model record, [machine-systems.md](../machines-and-chemistry/machine-systems.md)).
 A recording with a busy harbour and works on screen is the case to take, with the owner's go.
 
 ## Saves

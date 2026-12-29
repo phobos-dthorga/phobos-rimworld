@@ -1,6 +1,6 @@
 # EngineStop.ogg
 
-**Thane T400: engine stop.** Made with generative AI: None, run locally, prompted by the Phobos art scripts, then prepared by scripts/art/export_sound.py. The model's outputs belong to their maker under the Stability AI Community License; shipping them needs no notice (docs/development/sound-generation.md).
+**Thane T400: engine stop.** Made with generative AI: None, run locally, prompted by the Phobos art scripts, then prepared by scripts/art/export_sound.py. The model's outputs belong to their maker under the Stability AI Community License; shipping them needs no notice (docs/development/art-and-sound/sound-generation.md).
 
 | | |
 | --- | --- |

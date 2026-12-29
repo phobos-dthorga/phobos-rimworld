@@ -14,7 +14,7 @@ The owner, 3 Dec 2026:
 3. "I had to send the truck back three times because despite the option being set for it to wait up to a day after arriving, it still
    decided to go back to the home colony immediately after arriving at Barracuda's Stream."
 
-It builds on [trading by radio](../autonomous-vehicles.md#step-11-trading-by-radio-designed-1-dec-2026) (step 11).
+It builds on [trading by radio](autonomous-vehicles.md#step-11-trading-by-radio-designed-1-dec-2026) (step 11).
 
 **Marks:** **[O]** the owner's word or card. **[code]** read in code. **[save]** read in their save and autosaves, read-only. **[A]** an
 agent's choice or figure, for the owner to revise.
@@ -132,4 +132,4 @@ captured one is the player's and is served like any other.
 | The call, the help, the saved work, the buttons, the window | D'thorga Framework (vehicles): `TownCalls`, `TownHelp`, `TownWorks`, `Dialog_PhobosTownCargo` |
 | The shared line, the calling | Radio Framework (`RadioDuties`) |
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X46: help asked for from a device in the field.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X46: help asked for from a device in the field.

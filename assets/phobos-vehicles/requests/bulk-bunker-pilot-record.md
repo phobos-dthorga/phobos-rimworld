@@ -1,6 +1,6 @@
 # The bulk bunker pilot: run and review (17 Nov 2026)
 
-**What was bought.** Two attempts of one building, the bulk bunker (Vehicles 0.63.0; [universal hoppers](../../../docs/development/universal-hoppers.md),
+**What was bought.** Two attempts of one building, the bulk bunker (Vehicles 0.63.0; [universal hoppers](../../../docs/development/archive/universal-hoppers.md),
 UH2), from the OpenAI image API (gpt-image-2, edits endpoint, medium quality, 1536 x 2048), at the owner's go with a US$0.50 cap
 (17 Nov 2026). Dry run first: at most US$0.40. Spent: about **US$0.155** (US$0.0775 each, from the returned token counts). Request:
 [bulk-bunker-pilot.json](bulk-bunker-pilot.json).

@@ -72,8 +72,8 @@ log](health-layer.md); the radiation control line's own rows are in the [gases a
 | 28 Nov | Caesium 80 days in the body, 26 on Prussian blue, from one Goiânia table; overturns the 110 days of 22 Nov | owner's card | Two baselines mixed | [the guide audit's cards][ga], [the Radiogardase label][rg] |
 
 [rm]: ../archive/radiation-model.md
-[nk]: ../nuclear-strike-effects.md
-[sd]: ../soft-dependency-crosslinks.md
+[nk]: ../world/nuclear-strike-effects.md
+[sd]: ../archive/soft-dependency-crosslinks.md
 [m261]: ../../../mods/PhobosMedical/CHANGELOG.md
 [rg]: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=baa68c79-5f3d-468a-a510-58b9e978cd50
 [ga]: ../archive/guide-audit-decisions.md

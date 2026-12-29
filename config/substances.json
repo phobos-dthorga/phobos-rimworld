@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "game": "rimworld",
-  "description": "Where each figure of a substance came from, and the estimated ones worked out again (the fine chemicals works, FC2 to FC4: docs/development/chemistry-fine-chemicals.md). Run: python -m phobos_modkit substance-estimate check --root ../../.. from external/phobos-modkit/python; `list` shows every substance, `estimate --smiles ... --game rimworld` works a new molecule out and prints its figures ready to paste. The gate's \"substances\" step fails a figure that says estimated by a method that cannot read every atom of the molecule, an estimate that no longer comes out as written, and a figure of ours with no source of its own. Without the chemistry libraries (RDKit, thermo, chemicals, pgradd) it checks the words alone, says so, and passes.",
+  "description": "Where each figure of a substance came from, and the estimated ones worked out again (the fine chemicals works, FC2 to FC4: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md). Run: python -m phobos_modkit substance-estimate check --root ../../.. from external/phobos-modkit/python; `list` shows every substance, `estimate --smiles ... --game rimworld` works a new molecule out and prints its figures ready to paste. The gate's \"substances\" step fails a figure that says estimated by a method that cannot read every atom of the molecule, an estimate that no longer comes out as written, and a figure of ours with no source of its own. Without the chemistry libraries (RDKit, thermo, chemicals, pgradd) it checks the words alone, says so, and passes.",
   "defClass": "Phobos.Framework.Plants.PhobosSubstanceDef",
   "everySubstance": true,
   "tolerance": {"formationKj": 0.05, "entropy": 0.05, "heat": 0.001}

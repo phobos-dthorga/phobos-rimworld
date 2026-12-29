@@ -8,7 +8,7 @@
 - **A few first steps** in the letter a new colony gets once it has landed.
 
 This guide follows the example mod [`examples/DthorgaWelcomeExample`](../../examples/DthorgaWelcomeExample/README.md); every example
-below is taken word for word from its files. The design is [docs/development/welcome-kit.md](../development/welcome-kit.md), and the news
+below is taken word for word from its files. The design is [docs/development/archive/welcome-kit.md](../development/archive/welcome-kit.md), and the news
 window itself has [its own guide](news.md). [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)

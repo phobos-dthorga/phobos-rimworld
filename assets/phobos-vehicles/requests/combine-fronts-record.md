@@ -5,7 +5,7 @@ OpenAI image API (gpt-image-2, medium quality): the standard front, 6 cells wide
 2048 x 704 (OpenAI takes no shape longer than 3 to 1, so its canvas is a little taller than the front). The owner's go of 20 Nov 2026,
 two attempts each; dry run first: at most US$0.40; cap US$0.45. Spent: about **US$0.128** (US$0.030 each for the standard, US$0.034
 for the wide, from the returned token counts; none an estimate). Request: [combine-fronts.json](combine-fronts.json); design:
-[farming batch one](../../../docs/development/farming-batch-one.md).
+[farming batch one](../../../docs/development/archive/farming-batch-one.md).
 
 **Why drawn alone.** A front sits in front of the body, not on it, so it is a part of its own with the body as a style reference (as
 the tanker's pressure vessel was), not an edit of a crop of the body (rule 13 covers parts drawn on the body). Each is its own overlay

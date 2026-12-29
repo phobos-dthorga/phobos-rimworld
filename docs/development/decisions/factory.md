@@ -130,6 +130,6 @@ apart from this mod is here.
 
 [fa]: ../archive/vfe-factory-additions.md
 [fc]: ../archive/vfe-factory-conveyors.md
-[uh]: ../universal-hoppers.md
-[wt]: ../water-tap.md
+[uh]: ../archive/universal-hoppers.md
+[wt]: ../archive/water-tap.md
 [tp]: ../temporary-patches.md

@@ -2791,34 +2791,34 @@
       "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, rarely (Signals and Society's Traders_Stock.xml)"
     },
     "PhobosRadio_StrikeMissile": {
-      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB5 and TB20)"
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB5 and TB20)"
     },
     "PhobosRadio_Interceptor": {
-      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB5 and TB20)"
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB5 and TB20)"
     },
     "PhobosRadio_PenetratorMissile": {
-      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB9)"
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB9)"
     },
     "PhobosRadio_SubmunitionMissile": {
-      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB9)"
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB9)"
     },
     "PhobosRadio_HighBurstMissile": {
-      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB9)"
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB9)"
     },
     "PhobosRadio_NuclearMissile": {
-      "nobody": "a nuclear weapon: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB9d)"
+      "nobody": "a nuclear weapon: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB9d)"
     },
     "PhobosRadio_CruiseMissile": {
-      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB19)"
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB19)"
     },
     "PhobosRadio_DecoyMissile": {
-      "nobody": "a weapon of war's decoy: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB19)"
+      "nobody": "a weapon of war's decoy: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB19)"
     },
     "PhobosRadio_TubeSatellite": {
-      "nobody": "made only to fit a submarine's launch tube, at the fabrication bench once researched [A]; the plain satellite for a silo is the one traders carry (docs/development/strategic-submarine-tubes.md, TB19)"
+      "nobody": "made only to fit a submarine's launch tube, at the fabrication bench once researched [A]; the plain satellite for a silo is the one traders carry (docs/development/archive/strategic-submarine-tubes.md, TB19)"
     },
     "PhobosSubmarines_LockoutChamber": {
-      "nobody": "a part only made, at a machining table, to fit a submarine's launch tube [A] (docs/development/strategic-submarine-tubes.md, TB19)"
+      "nobody": "a part only made, at a machining table, to fit a submarine's launch tube [A] (docs/development/archive/strategic-submarine-tubes.md, TB19)"
     },
     "PhobosRadio_SatelliteReconDownlinkX": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
@@ -3290,7 +3290,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "a dock's gear for any boat, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
+      "note": "a dock's gear for any boat, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/archive/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
     },
     "PhobosSubmarines_HullSection": {
       "sellers": [
@@ -3298,7 +3298,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_BulkheadRing": {
       "sellers": [
@@ -3306,7 +3306,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_OuterPanel": {
       "sellers": [
@@ -3314,7 +3314,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_SailSection": {
       "sellers": [
@@ -3322,7 +3322,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_TubeSection": {
       "sellers": [
@@ -3330,7 +3330,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_DoorSet": {
       "sellers": [
@@ -3338,7 +3338,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_ShaftSet": {
       "sellers": [
@@ -3346,7 +3346,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_StationConsole": {
       "sellers": [
@@ -3354,7 +3354,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_SwitchboardSet": {
       "sellers": [
@@ -3362,7 +3362,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_BallastPump": {
       "sellers": [
@@ -3370,7 +3370,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_BatteryCell": {
       "sellers": [
@@ -3378,7 +3378,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosSubmarines_MastSet": {
       "sellers": [
@@ -3386,7 +3386,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
+      "note": "only at a town whose own hall is a shipyard, by its trade tag DThorga_HullParts (the owner's card yd-sections-source, 17 Dec 2026; docs/development/archive/strategic-submarine-yard.md, YD25; Framework 0.936.0)"
     },
     "PhobosVehicles_DockPumpSet": {
       "sellers": [
@@ -3396,7 +3396,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "a dock's gear, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
+      "note": "a dock's gear, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/archive/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
     },
     "PhobosVehicles_DockGateSection": {
       "sellers": [
@@ -3406,7 +3406,7 @@
         "PhobosTrader_ShipyardMedium",
         "PhobosTrader_ShipyardSmall"
       ],
-      "note": "a dock's gear, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
+      "note": "a dock's gear, by its trade tag DThorga_HarbourGear: our parts traders and a town's shipyard (docs/development/archive/strategic-submarine-yard.md, YD26 [A]; Framework 0.936.0)"
     },
     "PhobosRampLoad_DrumPallet": {
       "nobody": "four drums anybody fills at a machining table from steel and chemfuel, which every town sells; only an aircraft with a ramp has a use for it (agent, 29 Dec 2026)"

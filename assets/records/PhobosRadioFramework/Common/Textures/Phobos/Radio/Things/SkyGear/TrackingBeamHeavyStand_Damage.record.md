@@ -8,5 +8,5 @@ Nothing new was generated; the master is unchanged. AI assistance: the master wa
 
 - Shipped: `mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/TrackingBeamHeavyStand_Damage.png`, sha256 `c19810f2d513cdd8b2a950aea1d8584eda82c1ae7db92cff2ad3c329e31e4a56`.
 - Drawn by D'thorga Framework's damage marks over the heavy tracking beam's stand below half its hit points (Signals and Society 0.510.0;
-  `docs/development/damage-marks.md`, batch 2).
+  `docs/development/archive/damage-marks.md`, batch 2).
 - Run the script again after the stand's picture changes.

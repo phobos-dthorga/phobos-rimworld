@@ -1,6 +1,6 @@
 # A satellite planner: when to launch, and what the colony needs (6 Dec 2026)
 
-**Its screen is replaced by [launch control](../launch-control.md)** (Radio 0.538.0, 22 Dec 2026): what the planner showed and did is there, and the
+**Its screen is replaced by [launch control](../space/launch-control.md)** (Radio 0.538.0, 22 Dec 2026): what the planner showed and did is there, and the
 services below (needs, cover, windows, plans) are what launch control reads. The status below is as it was.
 
 **Status (6 Dec 2026):** **SPL1 to SPL4 are built** (Radio 0.235.0, test row 1955, the owner's go of 6 Dec 2026 for the whole round);
@@ -9,7 +9,7 @@ open over a fleet is owed, before and after); **SPL6 and SPL8 are built** (Radio
 (Radio 0.240.0, slice 17, test row 1961). **A place already covered all day says so** (Radio 0.316.0, test row 2091: the owner saw every window
 read "24 h, gap 0" over Amber Anchorage, which the geostationary DO-2 covered all day; the windows now show the trial's own hours too, and are
 ranked by them when the cover ties). Every row is built; what each left out is in its row. Each later slice comes in the round's order. The planner's map
-leans on the world map kit in [three frameworks to gather](../frameworks-to-gather-2026-12-06.md).
+leans on the world map kit in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"I would like to make a planner of some kind for the satellite viewer so that the player can have an easier
 time of when to plan launches, outline what their needs are currently and in the future, etc. those sorts of things."**
@@ -104,14 +104,14 @@ player owns is lost or harmed, so no setting [A]; the letter (SPL4) and the plan
 
 ## Links
 
-- **[Launch control](../launch-control.md)** (20 Dec 2026, design only): the planner's screen is to be replaced by one screen for every
+- **[Launch control](../space/launch-control.md)** (20 Dec 2026, design only): the planner's screen is to be replaced by one screen for every
   launcher, keeping this record's sums. It recorded a fault in SPL8 and SPL11 as built: every silo on a home read alike, so a plan was
   tied to a silo blind (LC1 to LC6). Its first slice put that right in this planner (Radio 0.535.0).
   Its second replaces SPL11's plan tied to a silo: a plan names a home and a satellite, is saved in the Framework, and a held launch goes when
   the hold clears (Radio 0.537.0, Framework 0.846.0).
 
-- **[Mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X38: a device's page says when the next pass gives it a way home.
+- **[Mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X38: a device's page says when the next pass gives it a way home.
 - [Radio to orbit and satellites](radio-orbit-and-satellites.md): the orbit rule, the silo, ageing.
-- [Talking to orbit: gear](radio-orbit-gear.md) and [data over the radio](../radio-data-links.md): what each satellite carries.
-- [Radio advice and relays](../radio-advice-and-relays.md#relays): satellites are relays; this record needs nothing new from them, only
+- [Talking to orbit: gear](radio-orbit-gear.md) and [data over the radio](radio-data-links.md): what each satellite carries.
+- [Radio advice and relays](../radio/radio-advice-and-relays.md#relays): satellites are relays; this record needs nothing new from them, only
   their cover through the day.

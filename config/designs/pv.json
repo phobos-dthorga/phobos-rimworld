@@ -4,8 +4,8 @@
     "id": "pv",
     "title": "After potemkinvillager's updates of December 2026",
     "records": [
-      "docs/development/potemkinvillager-updates-2026-12-29.md",
-      "docs/development/radio-ties-with-other-mods.md"
+      "docs/development/other-mods/potemkinvillager-updates-2026-12-29.md",
+      "docs/development/radio/radio-ties-with-other-mods.md"
     ]
   },
   "slices": [
@@ -44,7 +44,7 @@
       "touches": [
         "src/PhobosRadio.CombatExtended/",
         "mods/PhobosRadioFramework/Mods/CombatExtended/",
-        "record: docs/development/radio-ties-with-other-mods.md"
+        "record: docs/development/radio/radio-ties-with-other-mods.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -67,8 +67,8 @@
         "src/PhobosRadio.CombatExtended/",
         "mods/PhobosRadioFramework/Mods/CombatExtended/",
         "src/PhobosRadio/RadioMod.cs",
-        "record: docs/development/radio-ties-with-other-mods.md",
-        "record: docs/development/electronic-warfare.md"
+        "record: docs/development/radio/radio-ties-with-other-mods.md",
+        "record: docs/development/signals-and-defence/electronic-warfare.md"
       ],
       "rows": [
         "RT1",

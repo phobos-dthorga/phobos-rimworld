@@ -75,4 +75,4 @@ session by a fill over the world's tiles). Each with its letter and its place in
 
 ## Sources
 
-- Our records: [QSL cards, worked out](radio-qsl-cards.md), [HF](../radio-hf.md) (for far contacts and rare stations).
+- Our records: [QSL cards, worked out](radio-qsl-cards.md), [HF](radio-hf.md) (for far contacts and rare stations).

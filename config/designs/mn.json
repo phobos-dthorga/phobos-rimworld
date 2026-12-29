@@ -4,7 +4,7 @@
     "id": "mn",
     "title": "Machine noise, ignition and storms on the radio",
     "records": [
-      "docs/development/radio-machine-noise.md"
+      "docs/development/archive/radio-machine-noise.md"
     ],
     "since": {
       "PhobosRadioFramework": "0.564.0",
@@ -35,7 +35,7 @@
       "touches": [
         "mods/PhobosRadioFramework/Common/Defs/Radio/MachineNoise.xml",
         "src/PhobosRadio/Services/MachineNoiseProfiles.cs",
-        "record: docs/development/radio-machine-noise.md"
+        "record: docs/development/archive/radio-machine-noise.md"
       ]
     },
     {
@@ -59,7 +59,7 @@
       "touches": [
         "src/PhobosRadio/Services/NoiseService.cs",
         "src/PhobosRadio.Vehicles/IgnitionNoise.cs",
-        "record: docs/development/radio-machine-noise.md"
+        "record: docs/development/archive/radio-machine-noise.md"
       ]
     },
     {
@@ -90,7 +90,7 @@
         "src/PhobosRadio/Services/HfService.cs",
         "src/PhobosRadio/Services/HfStorms.cs",
         "src/PhobosFramework/Space/SpaceLaunch.cs",
-        "record: docs/development/radio-machine-noise.md"
+        "record: docs/development/archive/radio-machine-noise.md"
       ]
     },
     {
@@ -123,7 +123,7 @@
       "touches": [
         "src/PhobosRadio/Services/HfStorms.cs",
         "src/PhobosFramework/Forecasts/MapComponent_PhobosForecast.cs",
-        "record: docs/development/radio-machine-noise.md"
+        "record: docs/development/archive/radio-machine-noise.md"
       ]
     },
     {

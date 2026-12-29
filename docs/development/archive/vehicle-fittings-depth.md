@@ -1,9 +1,9 @@
 # How deep each vehicle fitting runs, and which to deepen next (6 Dec 2026)
 
-**Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](../frameworks-to-gather-2026-12-06.md)
+**Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
 test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 is built on the owner's card and pick (Framework 0.495.0, Weather 0.2.0, test row 1976). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 is built as a depth model on the owner's card (Framework 0.493.0, test row 1974). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
-"devices on vehicles" in [three frameworks to gather](../frameworks-to-gather-2026-12-06.md).
+"devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
 which I'm forgetting?"**
@@ -16,7 +16,7 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
   submarines are on the back burner.
 - **The main finding: almost everything electronic on aircraft is a flat number**, while the colony already has full models (radar,
   jamming, the HF tuner, the weather station, medical oxygen) the vehicle versions could share. That sharing is "devices on vehicles"
-  (GAT9) in [three frameworks to gather](../frameworks-to-gather-2026-12-06.md).
+  (GAT9) in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 - **The fittings audit of 27 Nov 2026** ([fittings audit](fittings-audit.md)) asked whether something reads each fitting; it found
   nothing wholly dead. This record asks **how deeply** each is read. The gate's "declared effects" check (`config/effects.json`) still
   asks only the first question.
@@ -40,7 +40,7 @@ Paths are under `src/PhobosFramework.Vehicles/` unless they start with `src/` or
 | --- | --- | --- | --- |
 | Radar kit (`PhobosFitting_Radar`) | `Service/AirCombat.cs:52`, `Service/TurretPace.cs:49` | **flat**: gives back half the aim lost to weather and dark | **Yes**: `src/PhobosRadio/Physics/RadarRule.cs`, the colony radars. [Radar on the move](radar-on-the-move.md) |
 | Osprey terrain-following radar (node `TerrainRadar`) | Only its power load (`Vehicle_Osprey.xml:1098-1107`) | **nothing** | The same radar code. Its words promise more (below) |
-| Warning receiver (`warning`; the Prowler's ICAP III) | `AirCombat.cs:206`, `Flight/EnemySkies.cs:83` | **flat**: hears only The Dead Man's Switch – Expedition's events and world-map sites | The radio's one-way sum: RD16 in [radar and air defence](../radar-and-air-defence.md) |
+| Warning receiver (`warning`; the Prowler's ICAP III) | `AirCombat.cs:206`, `Flight/EnemySkies.cs:83` | **flat**: hears only The Dead Man's Switch – Expedition's events and world-map sites | The radio's one-way sum: RD16 in [radar and air defence](../signals-and-defence/radar-and-air-defence.md) |
 | Night sight | `TurretPace.cs:145`, `AvionicsAimRule` | **flat** aim factor | None |
 | Navigation set, autopilot | `Systems_Avionics.xml:155-215`; `Service/RoughLandings.cs:62`, `Flight/Rounds.cs:252` | **flat** (speed ×0.85 and fuel ×1.15 in poor visibility without them) | None |
 | ECM pod | `Service/EcmPod.cs:23`, `AirCombat.cs:169`, `:182` | **flat**: 30% misses for unmanned turrets, hit ×0.8, lock ×1.4 | **Yes**: the burn-through sum (`src/PhobosFramework/Rules/BurnThroughRule.cs`) |
@@ -154,7 +154,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | --- | --- | --- | --- |
 | FDP1 | **Countermeasures against our own SAMs**, then flares and chaff that look and work like the real thing | The one emitter model, a luring rule | [Aircraft countermeasures](aircraft-countermeasures.md) |
 | FDP2 | **The radar kit and the terrain-following radar made real** | `RadarRule` (moved to the Framework, GAT6) | [Radar on the move](radar-on-the-move.md) (RMV1, RMV2) |
-| FDP3 | **The warning receiver by the sum** | The radar's one-way half | RD16 in [radar and air defence](../radar-and-air-defence.md). **Built**, Framework 0.485.0, row 1962 |
+| FDP3 | **The warning receiver by the sum** | The radar's one-way half | RD16 in [radar and air defence](../signals-and-defence/radar-and-air-defence.md). **Built**, Framework 0.485.0, row 1962 |
 | FDP4 | **The HF tuner by its standing-wave loss** | `TunerRule` | `radio-vehicle-hf.md` already plans it. **Built**, Radio 0.242.0, row 1963 |
 | FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | **Built** as phobos-modkit 1.196.0's `effects depth`, not in vehicle-bindings: see "FDP5 as built" |
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | **Built**, Framework 0.486.0, row 1964 |

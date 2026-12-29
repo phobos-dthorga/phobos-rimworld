@@ -216,7 +216,7 @@ that weighs and slows, a gun ring that needs a gunner, a run that carries on und
 modern military vehicles record and Combat Extended already give. **Agent lean:** research it as its own record when the owner says go,
 with disadvantages as well as advantages, since a truck that is better at everything would leave the tree no choice.
 
-**Researched the same day, at the owner's word:** [militarised service vehicles](../vehicle-militarised-service-vehicles.md), a design
+**Researched the same day, at the owner's word:** [militarised service vehicles](vehicle-militarised-service-vehicles.md), a design
 record with the owner's six answers (a choice of gun mounts; weight counting like cargo; all five trucks, the Talus first; an armoured
 truck may keep working while enemies are about, behind a switch; our own guns plus optional extras; no hard dependency). Nothing of it
 is in code.
@@ -247,4 +247,4 @@ is in code.
 - RimWorld 1.7's decompile: `ThingFilterUI.DoThingFilterConfigWindow`, `ThingFilter`, `ListerThings.ThingsOfDef`, `Area.AssignableAsAllowed`,
   `GenHostility.AnyHostileActiveThreatToPlayer`; the game's own `UI/Designators/Haul` and `UI/Icons/ThingCategories/StoneChunks` pictures.
 - Vehicles at Work's decompile (`.local/decompiled/VehiclesAtWork-1.7`), summarised in our words.
-- Our own: [the tipper](../vehicle-tipper-hauler.md), [universal hoppers](../universal-hoppers.md), `CompPhobosTipper.cs`, `GrabRule`, `TipRule`.
+- Our own: [the tipper](vehicle-tipper-hauler.md), [universal hoppers](universal-hoppers.md), `CompPhobosTipper.cs`, `GrabRule`, `TipRule`.

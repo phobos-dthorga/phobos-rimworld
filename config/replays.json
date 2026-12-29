@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Histories this repository can run through its own rules, for phobos-modkit's replay command (external/phobos-modkit/docs/replay.md). python scripts/economy-replay.py runs the first, python scripts/sea-replay.py the second, python scripts/war-replay.py the third, python scripts/attack-replay.py the fourth. figures are offered as sliders by D'thorga Companion's what-if plugin: their steps are round values [A], and their least and most are the range swept over the owner's save (docs/development/living-economy-next.md, WI). own keeps the owner's chosen figures as a patch laid over the installed Radio (scripts/deploy.py, own/).",
+  "description": "Histories this repository can run through its own rules, for phobos-modkit's replay command (external/phobos-modkit/docs/replay.md). python scripts/economy-replay.py runs the first, python scripts/sea-replay.py the second, python scripts/war-replay.py the third, python scripts/attack-replay.py the fourth. figures are offered as sliders by D'thorga Companion's what-if plugin: their steps are round values [A], and their least and most are the range swept over the owner's save (docs/development/archive/living-economy-next.md, WI). own keeps the owner's chosen figures as a patch laid over the installed Radio (scripts/deploy.py, own/).",
   "replays": [
     {
       "name": "living-economy",

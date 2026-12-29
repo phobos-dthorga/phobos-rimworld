@@ -2,7 +2,7 @@
 
 **Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), and HV4, links and signals (Radio 0.215.0), HV5, prices by mail (0.216.0), and HV7, the station log (0.217.0). **All seven rows are built.** The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
 
-**Where it came from:** with the go for [the sky](../living-region.md#slice-4-the-sky-as-built-radio-02130), the owner wrote: "Although one thing I worry is that we are not providing the player with enough visual aids to track the history of things as they change over time. We are rich in information as it stands *currently* but not with how it has changed over time. What are your thoughts regarding this?" [O]
+**Where it came from:** with the go for [the sky](../world/living-region.md#slice-4-the-sky-as-built-radio-02130), the owner wrote: "Although one thing I worry is that we are not providing the player with enough visual aids to track the history of things as they change over time. We are rich in information as it stands *currently* but not with how it has changed over time. What are your thoughts regarding this?" [O]
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code or the game's.
 
@@ -145,8 +145,8 @@ Not measured yet. It is to be recorded with `python scripts/perf.py` before it i
 
 ## Links with other records
 
-- **[Mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X50: a device's ways home over time, drawn as links and signals are.
-- **[A living region](../living-region.md)**: the sky it was built with, and the towns of HV3.
-- **[Radar and air defence](../radar-and-air-defence.md)** (RD6, RD8): the scope and the world map as they were.
-- **[Radio advice and relays](../radio-advice-and-relays.md#relays)**: HV4 would show what a relay did for a link, before and after. It needs nothing new of them.
-- **[Radio mail](../radio-mail.md)**: HV5's sheets come by it.
+- **[Mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X50: a device's ways home over time, drawn as links and signals are.
+- **[A living region](../world/living-region.md)**: the sky it was built with, and the towns of HV3.
+- **[Radar and air defence](../signals-and-defence/radar-and-air-defence.md)** (RD6, RD8): the scope and the world map as they were.
+- **[Radio advice and relays](../radio/radio-advice-and-relays.md#relays)**: HV4 would show what a relay did for a link, before and after. It needs nothing new of them.
+- **[Radio mail](radio-mail.md)**: HV5's sheets come by it.

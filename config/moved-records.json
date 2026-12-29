@@ -1,0 +1,105 @@
+{
+  "about": "Design records that are no longer a file of their own: the file that holds each now, and its part there. Code comments and changelogs still use the old names; scripts/check-doc-index.py reads this (its 'find' answers from it), and docs/AGENTS.md says when to add a line.",
+  "records": {
+    "air-zones-handoff": {
+      "now": "docs/development/signals-and-defence/air-zones-and-identification.md",
+      "part": "hand-off-after-air-defence-zones-and-enemies-bluffs-15-dec-2026"
+    },
+    "art-automation-and-medical-equipment": {
+      "now": "docs/development/art-and-sound/art-pipeline.md",
+      "part": null
+    },
+    "background-cleanup": {
+      "now": "docs/development/art-and-sound/cut-outs-and-paint-masks.md",
+      "part": "background-clean-up-white-left-where-background-should-be-12-nov-2026"
+    },
+    "first-load-setup-wizard": {
+      "now": "docs/development/archive/welcome-kit.md",
+      "part": "a-setup-wizard-on-first-load-9-nov-2026-designed-28-nov-2026"
+    },
+    "fractional-distillation": {
+      "now": "docs/development/machines-and-chemistry/chemistry.md",
+      "part": "fractional-distillation-crude-oil-split-into-its-cuts-in-dthorga-chemistry-13-dec-2026"
+    },
+    "ground-fallout": {
+      "now": "docs/development/world/nuclear-strike-effects.md",
+      "part": "fallout-in-the-ground-29-nov-2026"
+    },
+    "ground-listening": {
+      "now": "docs/development/world/weather-station.md",
+      "part": "listening-to-the-ground-seismographs-and-geophones-5-dec-2026"
+    },
+    "mod-news": {
+      "now": "docs/development/archive/welcome-kit.md",
+      "part": "the-news-window-big-news-for-our-players-open-to-every-modder-11-dec-2026"
+    },
+    "npc-radio-uses-and-evidence": {
+      "now": "docs/development/signals-and-defence/npc-radios.md",
+      "part": "npc-radio-uses-and-visible-consequences"
+    },
+    "numbers-stations": {
+      "now": "docs/development/signals-and-defence/signals-intelligence.md",
+      "part": "numbers-stations-15-dec-2026"
+    },
+    "radio-pocket-computers": {
+      "now": "docs/development/mail-and-data/remote-mail-and-data.md",
+      "part": "a-laptop-a-pocket-terminal-and-a-mobile-phone-4-dec-2026"
+    },
+    "readable-colours": {
+      "now": "docs/development/archive/ui-kit-2026-12-06.md",
+      "part": "readable-colours-paper-standards-and-the-contrast-rule-7-dec-2026"
+    },
+    "relay-mast-sharing": {
+      "now": "docs/development/radio/radio-advice-and-relays.md",
+      "part": "sharing-a-relay-mast-more-radios-and-what-a-full-mast-costs-6-dec-2026"
+    },
+    "seen-in-play-checks": {
+      "now": "docs/development/archive/test-automation.md",
+      "part": "seen-in-play-checks-figures-order-parts-and-staleness-18-nov-2026"
+    },
+    "signals-intelligence-desk": {
+      "now": "docs/development/signals-and-defence/signals-intelligence-slices.md",
+      "part": "the-intercept-desk-slice-si-s3-30-dec-2026"
+    },
+    "signals-intelligence-files": {
+      "now": "docs/development/signals-and-defence/signals-intelligence-slices.md",
+      "part": "intercept-files-slice-si-s2-30-dec-2026"
+    },
+    "signals-intelligence-ledger": {
+      "now": "docs/development/signals-and-defence/signals-intelligence-slices.md",
+      "part": "the-traffic-ledger-slice-si-s1-29-dec-2026"
+    },
+    "signals-intelligence-places": {
+      "now": "docs/development/signals-and-defence/signals-intelligence-slices.md",
+      "part": "where-they-send-from-slice-si-s4-30-dec-2026"
+    },
+    "vaccines-and-prevention": {
+      "now": "docs/development/medical/medical-care-round-two.md",
+      "part": "vaccines-and-prevention-for-healthy-pawns-design-7-nov-2026"
+    },
+    "vehicle-f35b-air-to-air": {
+      "now": "docs/development/aircraft/vehicle-f35b.md",
+      "part": "the-f-35b-in-the-air-against-aircraft-23-dec-2026"
+    },
+    "vehicle-f35b-keeping": {
+      "now": "docs/development/aircraft/vehicle-f35b.md",
+      "part": "keeping-the-f-35b-her-ground-her-upkeep-her-pilot-and-her-wreck-23-dec-2026"
+    },
+    "vehicle-garage-design": {
+      "now": "docs/development/archive/vehicle-stations.md",
+      "part": "the-vehicle-garage-and-fleet-tools-design-8-nov-2026"
+    },
+    "vehicle-paint-masks": {
+      "now": "docs/development/art-and-sound/cut-outs-and-paint-masks.md",
+      "part": "vehicle-paint-masks-by-region-repaired-by-parts-16-nov-2026"
+    },
+    "vehicle-prisoner-transport": {
+      "now": "docs/development/vehicles/vehicle-trailers.md",
+      "part": "the-prisoner-transport-trailer-13-nov-2026"
+    },
+    "vehicle-road-paver": {
+      "now": "docs/development/vehicles/vehicle-excavator.md",
+      "part": "the-road-paver-and-roller-vehicles-that-lay-asphalt-roads-on-the-world-map-17-dec-2026"
+    }
+  }
+}

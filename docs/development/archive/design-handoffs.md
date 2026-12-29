@@ -47,7 +47,7 @@ Companion's or this repository's files on 19 Dec 2026; **[I]** the agent's infer
   which files it will change. The git cross-check (HO5) finds a wrong guess only after a neighbouring slice is built.
 - **The handoff never starts a session by itself** [A]. The owner pastes it or gives it, as now. Companion never presses anything
   in VS Code (the shared rule: never control the owner's mouse or keyboard). **An Ask a session note is to take the same route**
-  (the owner, by card, 23 Dec 2026: "Claude Code's panel first"; [seven things](../companion-seven-things.md), CG36): filled in, not sent.
+  (the owner, by card, 23 Dec 2026: "Claude Code's panel first"; [seven things](companion-seven-things.md), CG36): filled in, not sent.
 - **Game-free** (the shared rule, 22 Nov 2026): the format and the reader go in phobos-modkit, the buttons in D'thorga Companion;
   a game's repository holds data only.
 
@@ -283,7 +283,7 @@ the Visual Studio add-on, and the server's unit tests; how either looks in an ed
 ### HO10. A slice built wholly in another repository (`ho-s7`)
 
 **Designed and built 22 Dec 2026** (phobos-modkit 1.312.0; the kit's `docs/design-progress.md`, "A slice built wholly in another
-repository"). Found while planning [D'thorga Companion's own speed](../companion-speed.md), whose
+repository"). Found while planning [D'thorga Companion's own speed](../tools-and-code/companion-speed.md), whose
 every slice is built in phobos-companion or phobos-modkit.
 
 - **What was wrong before** [C, the kit's `design_progress.py`]: a handoff takes its repository and its gate from the repository its

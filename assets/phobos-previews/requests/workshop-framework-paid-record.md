@@ -13,7 +13,7 @@ standby power, attempt **2**.
 - **References:** none. Nothing was uploaded but the prompts.
 - **Shipped by** `scripts/art/workshop_cards.py workshop/PhobosFramework/cards.json`: each scene cropped wide, with the house crest
   (the header) and every word laid on by script, never generated, into `workshop/PhobosFramework/images/`, each with its record.
-- **Terms:** OpenAI's Services Agreement as summarised in `docs/development/paid-image-generation-rules.md` (API customers own Output;
+- **Terms:** OpenAI's Services Agreement as summarised in `docs/development/art-and-sound/paid-image-generation-rules.md` (API customers own Output;
   it may not be unique); not re-read for this run.
 
 | Scene | Attempt | Review at native size | Outcome |

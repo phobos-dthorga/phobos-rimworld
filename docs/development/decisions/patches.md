@@ -155,5 +155,5 @@ without naming who made it. A later row that overturns an earlier one says so. A
 [mr]: ../archive/mech-recharging-real-power.md
 [kg]: ../archive/soldiers-keep-their-guns.md
 [tp]: ../temporary-patches.md
-[nk]: ../nuclear-strike-effects.md
-[ad]: ../air-defence-tie-ins.md
+[nk]: ../world/nuclear-strike-effects.md
+[ad]: ../signals-and-defence/air-defence-tie-ins.md

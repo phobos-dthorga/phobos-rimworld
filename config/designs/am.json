@@ -4,7 +4,7 @@
     "id": "am",
     "title": "Airmanship",
     "records": [
-      "docs/development/airmanship.md"
+      "docs/development/archive/airmanship.md"
     ]
   },
   "slices": [
@@ -16,7 +16,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/Rules/GlideRule.cs",
         "src/PhobosFramework.Vehicles/Rules/RoughGroundRule.cs",
-        "record: docs/development/airmanship.md"
+        "record: docs/development/archive/airmanship.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -56,7 +56,7 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
-        "record: docs/development/airmanship.md"
+        "record: docs/development/archive/airmanship.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -97,7 +97,7 @@
         "src/PhobosFramework.Vehicles/Flight/ColdFuel.cs",
         "src/PhobosFramework.Vehicles/Rules/ColdFuelRule.cs",
         "src/PhobosFramework.Vehicles/Service/CruiseHeight.cs",
-        "record: docs/development/airmanship.md"
+        "record: docs/development/archive/airmanship.md"
       ],
       "go": {
         "date": "2026-12-30",
@@ -132,7 +132,7 @@
         "src/PhobosFramework.Vehicles/Flight/HeldJourney.cs",
         "src/PhobosFramework.Vehicles/Rules/RelightRule.cs",
         "src/PhobosFramework.Vehicles/Systems/EngineRelight.cs",
-        "record: docs/development/airmanship.md"
+        "record: docs/development/archive/airmanship.md"
       ],
       "go": {
         "date": "2026-12-30",
@@ -170,7 +170,7 @@
       "touches": [
         "src/PhobosRadio.Vehicles/AircraftMayday.cs",
         "src/PhobosRadio/Rules/MaydayRule.cs",
-        "record: docs/development/airmanship.md"
+        "record: docs/development/archive/airmanship.md"
       ],
       "go": {
         "date": "2026-12-29",
@@ -200,7 +200,7 @@
       "touches": [
         "src/PhobosRadio/Services/MaydayFavours.cs",
         "src/PhobosRadio/Services/WordOfMouth.cs",
-        "record: docs/development/airmanship.md"
+        "record: docs/development/archive/airmanship.md"
       ],
       "go": {
         "date": "2026-12-29",

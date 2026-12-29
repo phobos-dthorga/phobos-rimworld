@@ -3,7 +3,7 @@
   "project": {
     "id": "fg",
     "title": "Fittings catalogue",
-    "records": ["docs/development/fittings-catalogue.md"]
+    "records": ["docs/development/screens-and-first-steps/fittings-catalogue.md"]
   },
   "slices": [
     {

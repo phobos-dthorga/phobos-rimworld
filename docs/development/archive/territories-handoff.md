@@ -4,16 +4,16 @@
 docs" built diplomacy step 1 (Signals and Society 0.480.0, Framework 0.694.0) and designed territories; this hand-off is for the session
 that builds them.
 
-**Status (27 Dec 2026):** done: both commits are built, (b) in Framework 0.718.0 ([the record](../territories.md)). As it stood on
+**Status (27 Dec 2026):** done: both commits are built, (b) in Framework 0.718.0 ([the record](territories.md)). As it stood on
 15 Dec 2026: territories are designed in full (TE1 to TE17, the owner's seven answers T1 to T7, in
-[territories.md](../territories.md)). **Commit (a) is built** (Framework 0.695.0, Signals and Society 0.482.0; the record's "As built" says
+[territories.md](territories.md)). **Commit (a) is built** (Framework 0.695.0, Signals and Society 0.482.0; the record's "As built" says
 how); **commit (b), fronts and tension on land, is not**; its replay is built (Framework 0.698.0, `scripts/war-replay.py`), and its results are in the record's "The war replay". **The owner gave the go** (15 Dec 2026: "Create a handoff for another session to get
 going with building territories, please"): build it, in the two commits below. **Check first** for another session already at it: `python -m phobos_modkit claims list` (from `external/phobos-modkit/python`),
 `git log --oneline -20`, and the record's status line.
 
 ## Read first
 
-1. **The record**, [territories.md](../territories.md): its gotchas, the rows TE1 to TE17, the cost section and the owner's answers. It is the
+1. **The record**, [territories.md](territories.md): its gotchas, the rows TE1 to TE17, the cost section and the owner's answers. It is the
    design; this file only says where things are and what to watch for.
 2. **The radio's rules**, [`src/PhobosRadio/AGENTS.md`](../../../src/PhobosRadio/AGENTS.md): performance first. The picture is the costliest
    part of this work, and the owner chose to show it from the start (card T4).

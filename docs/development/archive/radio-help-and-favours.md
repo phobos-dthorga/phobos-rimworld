@@ -27,7 +27,7 @@ Every figure marked [A] is an agent default, authored, for the owner to revise; 
 - **Offered again on a radio call** [A]: while the town waits and has not been helped by radio, calling that faction shows the same choice.
   So a "yes, we will come" may become radio help later, and so may a runner's request, once the town can be reached.
 - **It needs the faction in reach by voice**, from a home with a station. A choice that cannot be made says why. **A town out of reach is a
-  reason to build a relay or repeater** ([relays](../radio-advice-and-relays.md#relays)). Any settlement of the faction in reach will do [A]:
+  reason to build a relay or repeater** ([relays](../radio/radio-advice-and-relays.md#relays)). Any settlement of the faction in reach will do [A]:
   they pass it on among themselves. A faction that keeps no radio offers only the journey.
 
 ## Favours owed

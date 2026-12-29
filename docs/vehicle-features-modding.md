@@ -2188,7 +2188,7 @@ makes any one-cell building a stand: `linePath` is a cell of its painted outline
 
 `PhobosEnforceUpgradeResearch` **does nothing**: Vehicle Framework enforces the research on every upgrade tree's nodes itself. It is
 kept so older trees that name it still load. **Leave it out.** See
-[the authors' override contract](development/vehicle-author-overrides.md).
+[the authors' override contract](development/vehicles/vehicle-author-overrides.md).
 
 ## Sounds
 

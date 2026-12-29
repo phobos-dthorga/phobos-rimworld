@@ -22,7 +22,7 @@ line.
 - **Already designed for other factions:** enemy fitting sets (Framework 0.41.0, owner's setting); part hits counted on every
   vehicle; another faction's vehicle never refuses to start, so a raid is never stranded (`CompPhobosVehicleSystems.cs:1350`); a
   captured vehicle wakes to the full model at its next rare tick (`:244`); and the submarine mechanics, which their own rule covers
-  ([submarine framework](../submarine-framework.md)).
+  ([submarine framework](submarine-framework.md)).
 - **27 of the 39 vehicle design records say nothing about other factions.** This record stands in for that section until each is next
   touched.
 - **Decisions for the owner** are at the end.
@@ -81,10 +81,10 @@ with the dev-mode timing readout against the 0.05 ms per tick budget.
 
 These say nothing about other factions. Until each is next touched, this record is their section. The vehicle ones that matter most:
 [drivetrain](vehicle-drivetrain-design.md) (the lite tier, above), [sling](vehicle-sling-design.md) (salvage, above),
-[tipper](../vehicle-tipper-hauler.md), [drill rig](../vehicle-drill-rig.md), [generator set](../vehicle-generator-set.md) (F3),
-[survey truck](../vehicle-survey-truck.md), [turbine](vehicle-turbine-design.md) (F1, F2), [electric](vehicle-electric-design.md),
-[world map](../vehicle-world-map-design.md), [depot bays](vehicle-stations.md#home-depot-bays-design-9-nov-2026), [stations](vehicle-stations.md),
-[utility vehicles](../utility-vehicles-design.md). The rest are research, art and reference records, where the rule does not apply.
+[tipper](vehicle-tipper-hauler.md), [drill rig](vehicle-drill-rig.md), [generator set](vehicle-generator-set.md) (F3),
+[survey truck](vehicle-survey-truck.md), [turbine](vehicle-turbine-design.md) (F1, F2), [electric](vehicle-electric-design.md),
+[world map](vehicle-world-map-design.md), [depot bays](vehicle-stations.md#home-depot-bays-design-9-nov-2026), [stations](vehicle-stations.md),
+[utility vehicles](../vehicles/utility-vehicles-design.md). The rest are research, art and reference records, where the rule does not apply.
 
 ## Decisions for the owner
 

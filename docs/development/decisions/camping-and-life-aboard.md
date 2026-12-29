@@ -191,7 +191,7 @@ overturns an earlier one says so.
 [ac]: ../archive/vehicle-accessories.md
 [hb]: ../archive/vehicle-hotboxing.md
 [cb]: ../archive/vehicle-cabins.md
-[cm]: ../vehicle-crew-machines.md
-[wm]: ../vehicle-world-map-design.md
-[fk]: ../vehicle-field-kitchen.md
+[cm]: ../vehicles/vehicle-crew-machines.md
+[wm]: ../archive/vehicle-world-map-design.md
+[fk]: ../archive/vehicle-field-kitchen.md
 [pu]: ../archive/vehicle-parked-use.md

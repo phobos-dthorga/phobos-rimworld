@@ -57,7 +57,7 @@
 
 | Built here | Planned elsewhere, could use it | Not planned |
 | --- | --- | --- |
-| Supply drops; rescue of a vehicle, aircraft, convoy or gravship | A faction doctor who comes in person; a research partner's visit; other factions' flights ([LR6](../living-region.md)); a flight in trouble (LR10); towns helping each other after a strike (LR14) | You sending the dispatch, to rescue **them**; hired guards for a convoy; fuel ordered to a camp; another mod's own kinds, by XML |
+| Supply drops; rescue of a vehicle, aircraft, convoy or gravship | A faction doctor who comes in person; a research partner's visit; other factions' flights ([LR6](../world/living-region.md)); a flight in trouble (LR10); towns helping each other after a strike (LR14) | You sending the dispatch, to rescue **them**; hired guards for a convoy; fuel ordered to a camp; another mod's own kinds, by XML |
 
 **Where the line is drawn** [A]: nothing is added that no use here needs. A use in the last two columns may need one more courier or task, never a new order, journey, price or visitor.
 
@@ -76,7 +76,7 @@
 - **You may have it said again as often as you like**, for nothing: what a weak line costs is your attention. Nothing is paid until you say yes.
 - **A favour** is a second line under each offer: it pays up to 12 and is used up whole. If they find nobody to bring it to, what it paid is remembered again, by the same share as goodwill returns.
 - **A caller with no colony** can still ask for help with something stuck, but not for supplies.
-- **It leans on relays** only as every call does: a town they bring into reach can be asked ([relays](../radio-advice-and-relays.md#relays)).
+- **It leans on relays** only as every call does: a town they bring into reach can be asked ([relays](../radio/radio-advice-and-relays.md#relays)).
 
 ### What they bring for a vehicle or an aircraft
 
@@ -261,7 +261,7 @@ All [A], for the owner to revise.
 - **Each is safe** once every wound is treated, or once somebody has carried them to the edge of the map, or once they have left it alive in any way, a vehicle's stretcher rack included. **10 goodwill each**, or a favour with the radio mod.
 - **A caravan does not take them along**, since they have a purpose of their own; the game would otherwise list them to be captured. Who captures one on purpose gets no thanks.
 - **Enemies may go there** [O, "Sometimes, own setting"]: whoever fired, if they are your enemies too, half the time, times the storyteller's share. You are told as you arrive; they come 1.5 to 5 hours later, at 0.8 of what the game would send against those who are there.
-- **`CrashSites.Make` knows nothing of dispatches**: any flight may end in one, such as [a flight in trouble](../living-region.md) (LR10).
+- **`CrashSites.Make` knows nothing of dispatches**: any flight may end in one, such as [a flight in trouble](../world/living-region.md) (LR10).
 
 ### Your own aircraft, and your own batteries
 
@@ -327,4 +327,4 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 
 ## Related records
 
-[A living region](../living-region.md) · [Radar and air defence](../radar-and-air-defence.md) · [Parachute airdrops](../airdrop.md) · [Help by radio, and favours](radio-help-and-favours.md) · [Friendly towns by radio](town-help-by-radio.md) · [Radio advice and relays](../radio-advice-and-relays.md)
+[A living region](../world/living-region.md) · [Radar and air defence](../signals-and-defence/radar-and-air-defence.md) · [Parachute airdrops](airdrop.md) · [Help by radio, and favours](radio-help-and-favours.md) · [Friendly towns by radio](town-help-by-radio.md) · [Radio advice and relays](../radio/radio-advice-and-relays.md)

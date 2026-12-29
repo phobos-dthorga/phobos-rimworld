@@ -5,7 +5,7 @@ logger with verbose logging, the game log keeper and error notes, the load line,
 Architect's sub-tabs, the colony mood file, drones called home and their wrecks taken home, the sound volume, pictures and
 progress bars, rules Defs, optional mods by name, the save helpers, seen-in-play notes and the uninstall sweep. **Passed in game
 by the owner:** rows 267 (settings pages), 384 (drones called home), 257 (journeys in the logbook); row 301 in part (the D'thorga
-tab: Medical nested under UI Rethemed, Motor pool not). **Not yet tested in game:** everything else, including rows 5 (the log
+tab: Medical nested under UI Rethemed, Motor pool not). **No verdict given yet:** everything else, including rows 5 (the log
 comes back), 114 (verbose logging), 230 (error notes), 303 (the loop watch), 385 (wrecks carried home) and 389 (send someone).
 
 This page says how the Framework's shared services work now: what every D'thorga mod leans on that is not a game system of its
@@ -59,7 +59,7 @@ its defaults.
   next start. A **switched patch** (`SwitchedPatch`) goes in and comes out with its setting while the game runs, so a busy method
   costs nothing until asked for (first used for rain soaking the fields). `CompLookupLock` is one, on by default: it takes the lock out of
   the game's lookup of a thing's comps, for every mod, and spares the search for a comp class nothing is built on
-  ([performance savings](../performance-savings.md)).
+  ([performance savings](../tools-and-code/performance-savings.md)).
 - **`RememberedPart`** finds a map's or a game's component once and keeps it, for questions asked each step or shot. The game's own
   `GetComponent` walks every mod's. A service's `For(map)` goes through it.
 - **`SettingsImport`** carries a player's settings across a move of folder or Mod class, once, while the mod has no file of its
@@ -218,7 +218,7 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   towns' contracts, and settles who gets what (`PowerFlowRule`, game-free) when something changed and once a game hour. **`CaravanTravel`** answers whether a
   caravan or a convoy stands or travels, and sends either on. From 0.457.0: **`SiteBuild`** (`WorldMap/`), a place on the world map built in stages from what caravans
   bring, for the power places and the radio's radar sites; `PowerStations` and `PowerLineDangers`.
-- **World lines** (0.849.0 and 0.853.0, `WorldLines/`, [the record](../world-lines.md), [the guide](../../modding/world-lines.md)): anything laid from tile to tile across the world map. A kind of line is a
+- **World lines** (0.849.0 and 0.853.0, `WorldLines/`, [the record](../world/world-lines.md), [the guide](../../modding/world-lines.md)): anything laid from tile to tile across the world map. A kind of line is a
   `PhobosWorldLineDef` and what it does a `WorldLineWorker`; `WorldComponent_PhobosWorldLines` keeps them. A line that is part of something larger subclasses `WorldLineNet<TStretch>` and keeps itself, as `PowerLineWorks`
   does. Under it is `WorldLineWorks<TStretch>`, a caravan working by itself along it. **`CaravanMachines.Register`** says which machines a caravan has for it, `LineCrew` what they make of the work
   (`LineCrewRule`, game-free, as `WorldLineRule` is for wear and the country). `CaravanTravel.Stuck` says why a caravan on its way does not move.
@@ -262,7 +262,7 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
 - **The version ledger** (`GameComponent_PhobosVersionLedger`, Framework 0.287.0, no setting): at each start of a game, new or
   loaded, one line "tick|mod name|version" for every running D'thorga mod whose version changed since its last line. phobos-modkit's
   test-pass reads the lines from saves, so an event a vehicle saved names the version that recorded it, and evidence older than a
-  test row's change is never fresh ([test automation](../test-automation.md)). Nothing runs during play.
+  test row's change is never fresh ([test automation](../archive/test-automation.md)). Nothing runs during play.
 - **`PhobosTiming`**: a timing scope, free while nothing measures: on in dev mode, or while a tool listens (`SectionMeter`, Framework 0.898.0).
 - **The game's own figures for outside tools** (`GameMeter`, Framework 0.380.0, no setting): a .NET meter, `DThorga.RimWorld`, with
   ticks and frames (counters, so a tool shows them per second), the worst frame since the last reading, the game speed, spawned
@@ -432,7 +432,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **The setup wizard** (Framework 0.362.0; questions since 0.571.0): on the main menu, once per install and again for what is new.
   A card per mod (`PhobosSetupPageDef`), a line per other mod loaded (`PhobosTieInDef`), a play style, then questions by topic
   (`PhobosSetupQuestionDef`, `PhobosSetupTopicDef`), each shown only with its mods and after the answers it waits on. The questions
-  set settings registered by each mod with `SetupSettings`; the pathway is the game-free `SetupRule`. [Its record](../first-load-setup-wizard.md);
+  set settings registered by each mod with `SetupSettings`; the pathway is the game-free `SetupRule`. [Its record](../archive/welcome-kit.md#a-setup-wizard-on-first-load-9-nov-2026-designed-28-nov-2026);
   how to write the Defs: [framework modding](../../framework-modding.md#setup-wizard-questions-framework-05710).
   **Alternate looks** are recorded and not built.
 
@@ -463,5 +463,5 @@ None of these is a test in game.
   [Logging](../../framework-modding.md#logging), [Tools for developers](../../framework-modding.md#tools-for-developers) and
   [Pictures, fades and progress bars](../../framework-modding.md#pictures-fades-and-progress-bars).
 - **Records kept in place** (they cover services and another system, or services not built): [seen-in-play
-  checks](../seen-in-play-checks.md), [mod consolidation](../archive/mod-consolidation.md), [sound generation](../sound-generation.md), [a
-  setup wizard on first load](../first-load-setup-wizard.md), [alternate looks](../alternate-looks.md).
+  checks](../archive/test-automation.md#seen-in-play-checks-figures-order-parts-and-staleness-18-nov-2026), [mod consolidation](../archive/mod-consolidation.md), [sound generation](../art-and-sound/sound-generation.md), [a
+  setup wizard on first load](../archive/welcome-kit.md#a-setup-wizard-on-first-load-9-nov-2026-designed-28-nov-2026), [alternate looks](../art-and-sound/alternate-looks.md).

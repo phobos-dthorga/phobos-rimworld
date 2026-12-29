@@ -6,7 +6,7 @@ where it is from the clock instead of stepping it every tick, so it costs almost
 are built on it, but the kit is the Framework's (also spelt dthorga). This guide follows the example mod
 [`examples/DthorgaSatelliteExample`](../../examples/DthorgaSatelliteExample/README.md), a beacon launched from a pad of its own: copy
 it, rename it, build it, and see it in the game. Every example below is taken word for word from its files. The design is
-[docs/development/satellite-kit.md](../development/satellite-kit.md). [Back to the modders' guides](README.md).
+[docs/development/archive/satellite-kit.md](../development/archive/satellite-kit.md). [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)
 

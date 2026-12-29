@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Where D'thorga Framework saves its plans of attack and the knowledge kit's facts, for phobos-modkit's rimworld-save plans (external/phobos-modkit/docs/plans.md; docs/development/faction-attacks.md, FA121). The paths are the saved keys PhobosAttackPlan and PhobosKnownFact write, pinned by tests/test_attack_plan_save_keys.py and tests/test_knowledge_save_keys.py; defaults are what the game leaves out of a save when a value equals its default. A key added to a plan or a fact is read here once it is written.",
+  "description": "Where D'thorga Framework saves its plans of attack and the knowledge kit's facts, for phobos-modkit's rimworld-save plans (external/phobos-modkit/docs/plans.md; docs/development/world/faction-attacks.md, FA121). The paths are the saved keys PhobosAttackPlan and PhobosKnownFact write, pinned by tests/test_attack_plan_save_keys.py and tests/test_knowledge_save_keys.py; defaults are what the game leaves out of a save when a value equals its default. A key added to a plan or a fact is read here once it is written.",
   "plans": {
     "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_Plans"},
     "read": {

@@ -4,7 +4,7 @@
     "id": "ta",
     "title": "Tests that accept themselves",
     "records": [
-      "docs/development/accepting-tests.md"
+      "docs/development/tools-and-code/accepting-tests.md"
     ]
   },
   "slices": [
@@ -42,7 +42,7 @@
         },
         "AGENTS.md",
         "src/AGENTS.md",
-        "docs/development/game-runs.md",
+        "docs/development/tools-and-code/game-runs.md",
         {
           "repository": "phobos-companion",
           "path": "docs/test-list.md"

@@ -2,7 +2,7 @@
 
 **AI-generated, then picked by the owner on 7 November 2026.** Made on 2026-11-06 with FLUX.2 Klein 4B base (Black Forest Labs, Apache 2.0) in local ComfyUI: 50 steps, guidance 4, seed 14.
 
-**Made with a LoRA trained on game art.** The run used a private LoRA that was trained on 60 upscaled vanilla RimWorld sprites, and industrial medicine and glitterworld medicine (vanilla sprites) as references. The LoRA and its dataset are not shared and not in this repository. No game art is in this file. Ludeon's EULA allows its resources "as a basis or reference for a Mod" and does not mention AI training, so whether that covers this is unsettled. The owner chose to ship it: see the [design record](../../../../../../../../docs/development/art-automation-and-medical-equipment.md).
+**Made with a LoRA trained on game art.** The run used a private LoRA that was trained on 60 upscaled vanilla RimWorld sprites, and industrial medicine and glitterworld medicine (vanilla sprites) as references. The LoRA and its dataset are not shared and not in this repository. No game art is in this file. Ludeon's EULA allows its resources "as a basis or reference for a Mod" and does not mention AI training, so whether that covers this is unsettled. The owner chose to ship it: see the [design record](../../../../../../../../docs/development/art-and-sound/art-pipeline.md).
 
 **Near-copy check:** passed. The closest was Pemmican_c.png (structure 0.47, hash distance 35). Flagged at a hash distance of 12 or less, or structure of 0.6 or more. A slightly tilted copy can still pass.
 

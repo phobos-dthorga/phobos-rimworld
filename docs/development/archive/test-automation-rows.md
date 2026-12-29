@@ -1,6 +1,6 @@
 # Test automation: the rows still without evidence (25 Nov 2026)
 
-**Status (25 Nov 2026):** A list for the next batches of [test automation](../test-automation.md) part 1. Built from an agent's
+**Status (25 Nov 2026):** A list for the next batches of [test automation](test-automation.md) part 1. Built from an agent's
 reading of every waiting row with no evidence (188 rows, 263 claims), reviewed by the session that mapped 26 of them into
 `config/test-evidence.json` the same day. Nothing here is built; a row leaves this list in the change that gives it evidence.
 

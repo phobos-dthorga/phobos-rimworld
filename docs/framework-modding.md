@@ -408,7 +408,7 @@ A blast that removes buildings, such as a nuclear strike, should not hit a vehic
 - **Shelter:** `taker.Sheltered(thing, cell => yourRule(cell))` judges a thing over every cell it stands on.
 - **Vehicles** register a taker by themselves when D'thorga Framework's vehicle part loads; its figures are in
   `PhobosVehicleBlastRulesDef` (`PhobosVehicleBlastRules`), all authored and patchable in XML. D'thorga Patches' strike uses it.
-  The design and its sources: [nuclear strikes, vehicles and people](development/nuclear-strike-effects.md).
+  The design and its sources: [nuclear strikes, vehicles and people](development/world/nuclear-strike-effects.md).
 - **A taker of your own** implements `ILargeBlastTaker` and calls `LargeBlasts.Register` once at startup.
 
 ## Bulk goods: bins, silos and loose grain (Framework 0.182.0)

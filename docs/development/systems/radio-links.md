@@ -28,7 +28,7 @@ the other sensors are on [radar and sensors](radar-and-sensors.md).
 - **Jamming is noise.** It is power-summed into the floor, so it cuts every margin decibel for decibel once it dominates.
 - **The picture is derived from control** on the same path (`OtherMode`): picture margin = control margin − about 15 dB. Pictures
   always fail before control does.
-- **Signal delay is not modelled yet.** Planned as UA24 in [autonomous aircraft](../autonomous-aircraft.md).
+- **Signal delay is not modelled yet.** Planned as UA24 in [autonomous aircraft](../aircraft/autonomous-aircraft.md).
 - **The only setting that touches physics is `dataSpeed`** (Shannon, steps or fixed). Every other figure is in the rules Defs.
 
 ## What it does
@@ -63,9 +63,9 @@ flowchart LR
 | Hills between | Single knife-edge, ITU-R P.526 (`TerrainRule.LossDb`), ground from `WorldTerrain.Between` | `LinkBudgetService` | Built |
 | Walls and roofs (on a map) | `ObstructionService.Walk` | `LinkBudgetService.Evaluate` | Built |
 | Thermal noise | −174 dBm + 10 log B + noise figure | `src/PhobosRadio/Physics/NoiseFloor.cs` (`ThermalDbm`) | Built |
-| Machine noise | Quoted in 12.5 kHz, scaled by bandwidth, power-summed | `NoiseFloor.TotalDbm`, [machine noise](../radio-machine-noise.md) | Built |
+| Machine noise | Quoted in 12.5 kHz, scaled by bandwidth, power-summed | `NoiseFloor.TotalDbm`, [machine noise](../archive/radio-machine-noise.md) | Built |
 | A running petrol engine | −80 dBm at 1 m (12.5 kHz, 146 MHz), clicks; not to its own cell | `Services/CarriedNoises.cs`, `src/PhobosRadio.Vehicles/IgnitionNoise.cs` | Built |
-| The HF sky's noise | VOACAP's for the tile, season and hour, power-summed with thunderstorm static: −65.7 dBm at 50 km on 10 MHz, −37 dB a decade, −20 log d, gone by 290 km | `HfService.NoiseDbm`, `Physics/StormStaticRule.cs`, `Services/HfStorms.cs` ([its design](../radio-machine-noise.md#thunderstorms-on-hf)) | Built |
+| The HF sky's noise | VOACAP's for the tile, season and hour, power-summed with thunderstorm static: −65.7 dBm at 50 km on 10 MHz, −37 dB a decade, −20 log d, gone by 290 km | `HfService.NoiseDbm`, `Physics/StormStaticRule.cs`, `Services/HfStorms.cs` ([its design](../archive/radio-machine-noise.md#thunderstorms-on-hf)) | Built |
 | Jamming | Power-summed into the floor | `NoiseFloor.WithJammingDbm` | Built |
 | Received power | Ptx + Gtx − Ltx − path − obstruction + Grx − Lrx | `src/PhobosRadio/Physics/LinkSheet.cs` (`LinkMath`) | Built |
 | Cable | Loss scales with √f; cables 8, 4.8, 2.65, 1.45 dB per 100 m | `Physics/Coax.cs`, `Feedline.xml` | Built |
@@ -139,23 +139,23 @@ serves lower order first; a kind that pre-empts puts off the weakest radio of th
 
 ### Who sends what: the traffic ledger
 
-Built (Radio 0.608.0, [its record](../signals-intelligence-ledger.md)). `src/PhobosRadio/Traffic/`: other sides' orders, flights, caravans and ships write an **entry** as they happen
+Built (Radio 0.608.0, [its record](../signals-and-defence/signals-intelligence-slices.md#the-traffic-ledger-slice-si-s1-29-dec-2026)). `src/PhobosRadio/Traffic/`: other sides' orders, flights, caravans and ships write an **entry** as they happen
 (`TrafficLedger.Write`); trade is read from the deals of world industry (`TrafficDeals`). **`TrafficLedger.Between(from, to)` answers what was on the air**, each message with its band, place, power
 and protection; an ear then weighs it by `LinkBudgetService` like any other link. Kinds, protection and figures are Defs (`Traffic.xml`). A net keeps a day band and a night band for a quadrum
 (`TrafficNets`), picked by `LinkBudgetService.UsualMarginDb`: the ordinary sum under a usual sky, with no storm, flare or jammer. Near ends use VHF or UHF.
 
 ### What the colony hears of it: intercept files
 
-Built (Radio 0.609.0, [its record](../signals-intelligence-files.md)). Every 250 ticks (offset 53) `Ears.Look` weighs each call against every ear: a home's station while somebody listens, near bands only; an
+Built (Radio 0.609.0, [its record](../signals-and-defence/signals-intelligence-slices.md#intercept-files-slice-si-s2-30-dec-2026)). Every 250 ticks (offset 53) `Ears.Look` weighs each call against every ear: a home's station while somebody listens, near bands only; an
 intercept desk while somebody sits at it, shortwave only; a listening post; a vehicle with a direction-finding set or listening gear (`VehicleEars`). A satellite files its own as its log comes down. The sum is
 `LinkBudgetService.EvaluateOnBand`, the one-way link on the very band the call went on. `Intercepts` keeps one log a net, day and home: 40 calls, 100 logs, 60 days. A net has a name after five calls or one
 read. Camps and raiders on the road talk too (`TrafficLive`), worked out and never saved.
 
-**What is made of it** (Radio 0.610.0, [its record](../signals-intelligence-desk.md)). `NetReadings` counts each net's calls against the hours somebody listened where it can be heard, and `NetReadingRule` says busy,
+**What is made of it** (Radio 0.610.0, [its record](../signals-and-defence/signals-intelligence-slices.md#the-intercept-desk-slice-si-s3-30-dec-2026)). `NetReadings` counts each net's calls against the hours somebody listened where it can be heard, and `NetReadingRule` says busy,
 quiet, silent or new when luck alone would hardly give it. One report a day; a net that carries orders at once. The desk's watch (`ListeningDesks`, `ListeningJobs`) goes through the shortwave bands, keeps to
 one, or follows a net. `TrafficNets.Forecast` says when a net can be heard, by the same sums. Numbers stations (`NumbersStations`) read out lists on shortwave, more in war and before an attack.
 
-**Where they send from** (Radio 0.611.0, [its record](../signals-intelligence-places.md)). Each ear that takes one writes its bearing beside the call, and a satellite its rough place. `PlacingRule` fits them on the
+**Where they send from** (Radio 0.611.0, [its record](../signals-and-defence/signals-intelligence-slices.md#where-they-send-from-slice-si-s4-30-dec-2026)). Each ear that takes one writes its bearing beside the call, and a satellite its rough place. `PlacingRule` fits them on the
 globe, and `StationPlaces` keeps the answer for each net until the next call. It names a side's town in the orders letter, and finds parties and ships on the move. `ReconFollowUps` sends a satellite there, if let.
 
 ### Bands
@@ -163,7 +163,7 @@ globe, and `StationPlaces` keeps the answer for each net until the next call. It
 From `Bands.xml`. VHF 144–148 MHz; UHF 430–450; air band 117.975–137 and military UHF 225–399.975 (both through the aviation
 upgrade); marine 156–162.025; HF 160, 80, 40, 30, 20, 17, 15, 12 and 10 m (25 kHz channels on VHF/UHF, 3 kHz on HF). Built.
 
-**Marine MF** (Radio 0.457.0, [LR51](../living-region.md#lr51-marine-mf-as-built-radio-04570)): NAVTEX on 518 kHz and the 2 MHz marine
+**Marine MF** (Radio 0.457.0, [LR51](../world/living-region.md#lr51-marine-mf-as-built-radio-04570)): NAVTEX on 518 kHz and the 2 MHz marine
 band on 2182 kHz, both on the HF path. **A band marked `upgradeHearsOnly` is heard, never sent, by a station that gains it by an upgrade**
 (the MF receiver, which hears by a ferrite rod in its case, so its bands join the station's built-in antenna, `CompRadio.BuiltInBands`):
 `RadioEndpoint.SendsOn` sends nothing there, so a two-way call on it fails by its reverse direction. Only a set with the band in its own
@@ -171,7 +171,7 @@ Def sends on it (the coast station, 1 kW, its aerial counted 30 m high). **2182 
 worked out per path (`Physics/MfSkyWave.cs`), as VOACAP's is wrong below 2 MHz; 518 kHz takes only its noise from VOACAP, and stays out of
 the HF forecast. The ground-wave tables reach 2,000 km for both. Built.
 
-**VLF** (Radio 0.496.0, [submarine signals](../submarine-signals.md#slice-1-and-2-as-built-radio-04960), VL1 to VL10): 3 to 30 kHz, path
+**VLF** (Radio 0.496.0, [submarine signals](../boats-and-submarines/submarine-signals.md#slice-1-and-2-as-built-radio-04960), VL1 to VL10): 3 to 30 kHz, path
 `Vlf`, **one way and in no radio's band list**: a VLF station is its own comp (`CompVlfStation`), heard by a receiver (the `vlfReceiver`
 upgrade figure on a station; a carried `VlfReceiverExtension` thing in a caravan), so the line-of-sight and HF paths never see it, and
 `BandDef.Talked` keeps it out of every jammer's and noise list. **The sum is `LinkBudgetService.Vlf`** (`LinkBudgetService.Vlf.cs`,
@@ -180,7 +180,7 @@ tile), 2.5 dB per 1,000 km, against the sky's noise by ITU-R P.372's formula wit
 receiving aerial cancels. **Depth below the sea** is `Physics/SignalDepthRule.cs`: free to the crossover, then sea water's loss a metre.
 Modes VLF Morse (18 words a minute), FSK and MSK (modems, held to the station's aerial width, under the one data-speed setting). Each
 station's reach a mode is worked once a world and kept, by the figures it sends with. **The great station** (Radio 0.497.0,
-[as built](../submarine-signals.md#slice-3-as-built-radio-04970), VL8, VL11, VL12) has two arrays, each radiating half: the Framework's
+[as built](../boats-and-submarines/submarine-signals.md#slice-3-as-built-radio-04970), VL8, VL11, VL12) has two arrays, each radiating half: the Framework's
 `IcingRule` ices them from the map's weather, one is heated clear at a time, and with one out of use the station sends at half power and
 its reach is worked again. A station's filler choice changes only its draw. VLF stays on the air in the game's flare. Built.
 
@@ -209,7 +209,7 @@ a duplexer and repeaters only while its vehicle stands still on the world map.
 most three hops; ties broken by repeater class within `relayClassTieDb` 3; a place is leased for `relayLeaseTicks` 2,500. The flying
 repeater (`src/PhobosRadio.Vehicles/AircraftRelay.cs`, `AircraftRelaySource`, EW7): a player's aircraft in flight with the repeater kit
 repeaters through its dual-band radio, else its aviation radio, from cruise height (`FlightRadio.PlaceOf`). Built. More on repeaters:
-[radio advice and repeaters](../radio-advice-and-relays.md#relays).
+[radio advice and repeaters](../radio/radio-advice-and-relays.md#relays).
 
 ### Satellites
 
@@ -228,9 +228,9 @@ repeaters through its dual-band radio, else its aviation radio, from cruise heig
 | Big dish | 50 W, 30 dBi, 12 conversations | `Satellites.xml` | Built |
 | Satellite dome on a vehicle | 9 dBi circular, NF 3, vehicles of 2,000 kg or more; flat antenna (SG12) for smaller | `PhobosRadio.Vehicles/SatelliteDome.cs` | Built |
 | Satellite planner | SPL1 to SPL13 | [satellite planner](../archive/satellite-planner.md) | Built |
-| Deploying satellites from orbit; space telescope | OH7, OH8 | [radio from orbit](../radio-from-orbit.md) | Planned |
-| Recon satellites: pictures as files, a live view | RS1 to RS24 | [recon satellites](../recon-satellites.md) | Planned |
-| The orbit core as a Framework kit for modders | SK1 to SK14 | [the satellite kit](../satellite-kit.md) | Planned |
+| Deploying satellites from orbit; space telescope | OH7, OH8 | [radio from orbit](../archive/radio-from-orbit.md) | Planned |
+| Recon satellites: pictures as files, a live view | RS1 to RS24 | [recon satellites](../space/recon-satellites.md) | Built, but for the live view |
+| The orbit core as a Framework kit for modders | SK1 to SK14 | [the satellite kit](../archive/satellite-kit.md) | Built |
 | Delay over a satellite | about 0.24 s one way through a geostationary repeater (up and down, 35,786 km at least each way), about 0.5 s there and back (arithmetic) | none | Planned: UA24 |
 
 ### Jamming on links
@@ -246,9 +246,9 @@ repeaters through its dual-band radio, else its aviation radio, from cruise heig
 | Which bands a jammer covers | Bands, then slices of a band | `RadioJamming.BandsIn`, `SlicesIn` (JAM3) | Built |
 | Aimed array, radar horns, over-printing, protected gap, amplifier | JAM6, JAM7, JAM10, JAM5, JAM11 | [radio jammers](../archive/radio-jammers.md) | Built (Radio 0.325.0) |
 | Aircraft jamming fields | `JamFieldRule.Share`, `Blinds`, `RadarReach` (√share) | `src/PhobosFramework.Vehicles/` | Built |
-| Raiders' nets jammed | A raid's net works its home town's bands; our aircraft overhead drowning every band hold it 3 h, our map's jammers drowning all where it comes in leave VehicleRaid vehicles 1 h behind, a band covered counts as drowned [simplification] (NR1 to NR3, NR5) | `Services/RaidNets.cs`, [NPC radios](../npc-radios.md) | Built (Radio 0.335.0) |
-| Drones lose their link under jamming | EW22, RD23 | [electronic warfare](../electronic-warfare.md), [radar and air defence](../radar-and-air-defence.md) | Planned: UA25 |
-| Frequency hopping; directional antennas against jamming | EW23, EW24 | [electronic warfare](../electronic-warfare.md) | Planned, later |
+| Raiders' nets jammed | A raid's net works its home town's bands; our aircraft overhead drowning every band hold it 3 h, our map's jammers drowning all where it comes in leave VehicleRaid vehicles 1 h behind, a band covered counts as drowned [simplification] (NR1 to NR3, NR5) | `Services/RaidNets.cs`, [NPC radios](../signals-and-defence/npc-radios.md) | Built (Radio 0.335.0) |
+| Drones lose their link under jamming | EW22, RD23 | [electronic warfare](../signals-and-defence/electronic-warfare.md), [radar and air defence](../signals-and-defence/radar-and-air-defence.md) | Planned: UA25 |
+| Frequency hopping; directional antennas against jamming | EW23, EW24 | [electronic warfare](../signals-and-defence/electronic-warfare.md) | Planned, later |
 
 Jammer powers: heavy barrage 2,000 W and light 400 W (about 227.5 MHz wide); heavy band jammer 1,000 W and light 150 W (up to three
 whole bands); aircraft pod 150 W (30–512 MHz, never HF); Prowler pods 1,000 W (64–150 and 270–500 MHz); ICAP III communications
@@ -290,8 +290,8 @@ ledger is saved: one list, `PhobosTraffic_Entries`, at most 200 entries a factio
 Vehicle Framework (`src/PhobosRadio.Vehicles`), D'thorga Framework (shared rules in `src/PhobosFramework/Rules`), and the jammers
 and fields on aircraft (`src/PhobosFramework.Vehicles`). **Combat Extended**: an aircraft marks for its mortars only over a link: a
 station on their map, a hand-held there, or the way between tiles to a station there
-([PV5](../potemkinvillager-updates-2026-12-29.md#pv5-as-a-behaviour-marking-for-artillery-from-the-air)). A spotter on the ground
-is Combat Extended's own, and asks no link (RT4 of [radio ties](../radio-ties-with-other-mods.md)).
+([PV5](../other-mods/potemkinvillager-updates-2026-12-29.md#pv5-as-a-behaviour-marking-for-artillery-from-the-air)). A spotter on the ground
+is Combat Extended's own, and asks no link (RT4 of [radio ties](../radio/radio-ties-with-other-mods.md)).
 
 ## Performance
 
@@ -303,10 +303,9 @@ Most rows still owe a `perf.py` recording.
 
 - **No one service answers "from this tile to that one, by which way, at what speed"**: reach is spread over `HomeReach`,
   `RelayNodes.BestChain`, `DataWays`, `Backbone`, `SatelliteReach` and `HfReach`. Planned as the way-finder, RMD16 to RMD20 of
-  [mail and data from anywhere](../remote-mail-and-data.md), which adds no link sum of its own; voice at a networked desk (RMD4) and
+  [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md), which adds no link sum of its own; voice at a networked desk (RMD4) and
   pocket devices (RMD22, RMD27) are Planned there too, each a use of the ledger and modes above.
 - No signal delay (UA24).
-- No crewless aircraft data link yet (EW9, taken up as UA4).
 - Two world scales: see the gotcha and the decision log.
 - Microwave is never jammed.
 - **The traffic ledger records what other sides send, not what the colony sends** (our own calls wait for `si-s11`). Trade can be read back only to the start of this quadrum.
@@ -325,14 +324,14 @@ The sums are ours, built on these; each Def figure names its own source in the f
 - C. E. Shannon, ["A Mathematical Theory of Communication" (1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
   (primary, hosted by Harvard's mathematics department): the data-speed limit.
 - The free-space loss, plane-earth loss, 4/3-Earth horizon and thermal noise (−174 dBm/Hz) are textbook forms; the radio's records
-  name the texts used ([radio framework design](../radio-framework-design.md), [world coverage](../radio-world-coverage.md)).
+  name the texts used ([radio framework design](../radio/radio-framework-design.md), [world coverage](../archive/radio-world-coverage.md)).
 - Every "arithmetic" figure on this page is ours, from the Defs.
 
 ## Why it is this way
 
-[Decision log](../decisions/radio-links.md); [radio framework design](../radio-framework-design.md); [data links](../radio-data-links.md);
-[world coverage](../radio-world-coverage.md); [HF](../radio-hf.md); [orbit and satellites](../archive/radio-orbit-and-satellites.md);
-[electronic warfare](../electronic-warfare.md); [radio jammers](../archive/radio-jammers.md).
+[Decision log](../decisions/radio-links.md); [radio framework design](../radio/radio-framework-design.md); [data links](../archive/radio-data-links.md);
+[world coverage](../archive/radio-world-coverage.md); [HF](../archive/radio-hf.md); [orbit and satellites](../archive/radio-orbit-and-satellites.md);
+[electronic warfare](../signals-and-defence/electronic-warfare.md); [radio jammers](../archive/radio-jammers.md).
 
-**Records kept in place:** every `radio-*.md` record in `docs/development/`, [electronic warfare](../electronic-warfare.md),
-[radio jammers](../archive/radio-jammers.md), [satellite planner](../archive/satellite-planner.md) and [autonomous aircraft](../autonomous-aircraft.md).
+**Records kept in place:** every `radio-*.md` record in `docs/development/`, [electronic warfare](../signals-and-defence/electronic-warfare.md),
+[radio jammers](../archive/radio-jammers.md), [satellite planner](../archive/satellite-planner.md) and [autonomous aircraft](../aircraft/autonomous-aircraft.md).

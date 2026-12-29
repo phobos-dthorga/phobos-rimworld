@@ -134,7 +134,7 @@ above come out of the sums; they were not set by hand.
 Heats and entropies of forming, and the pressure of carbon dioxide over hot limestone, are published figures (CODATA, NIST-JANAF,
 the US Bureau of Mines), and so is the speed of making ammonia over iron. The sizes of everything, how fast parts wear, the costs
 and a few speeds with no published figure are ours. Every one is named, with its source or the word "authored", in
-[the design record](../../docs/development/building-systems.md#where-the-figures-come-from).
+[the design record](../../docs/development/archive/building-systems.md#where-the-figures-come-from).
 
 **What we made simpler:**
 

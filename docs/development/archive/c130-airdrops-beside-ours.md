@@ -6,7 +6,7 @@ are built** (Framework 0.855.0, Vehicles 0.172.0; [as built](#world-map-drops-as
 built**, as a setting that starts off (Framework 0.857.0; [our rules on his drops](#our-rules-on-his-drops)). No answer waits.
 
 The owner asked for it on 22 Dec 2026: "Go ahead and study the C-130's airdrops beside ours but as a new session". It answers row NM3 of
-the [new-mods review](../new-mods-review-2026-12-07.md).
+the [new-mods review](new-mods-review-2026-12-07.md).
 
 **How to read it:** **[code]** read in code on 22 Dec 2026 with `scripts/query-code.py` and `scripts/query-patches.py`; **[I]** our
 inference. Nothing here was watched in the game. Decompiles stay in `.local/` and are described in our own words.
@@ -14,7 +14,7 @@ inference. Nothing here was watched in the game. Decompiles stay in `.local/` an
 - **The mods:** Transport Aircraft: C-130 Hercules (`potemkinvillager.c130hercules`, Workshop 3852203901, build of 18 Dec 2026), which
   also holds the C-295, and Supplemental Framework for VTOL Vehicle (`potemkinvillager.vtolsupplemental`, 3850384375, build of
   22 Dec 2026, labelled 05i).
-- **Ours:** the [hold and its tab](vehicle-hold-tab.md), the [airdrops](../airdrop.md), and the loadouts in
+- **Ours:** the [hold and its tab](vehicle-hold-tab.md), the [airdrops](airdrop.md), and the loadouts in
   `mods/PhobosVehicles/Mods/C130Hercules`.
 
 ## Read this first
@@ -51,7 +51,7 @@ both.** The framework's copy is new in the build of 22 Dec; the builds of 7 and 
 - If the aircraft is destroyed on a map, the vehicle is put down beside it (and destroyed too if the aircraft was killed). Off a map it
   goes with the aircraft, as ours does.
 - **It weighs by Vehicle Framework's figure, not ours.** That was NM3's added question. Our own holds use real kilograms since
-  [LL16](../vehicle-low-loader.md). A Fossor is 21,300 kg to us and 760 to him, so by weight his hold takes one with ease.
+  [LL16](../vehicles/vehicle-low-loader.md). A Fossor is 21,300 kg to us and 760 to him, so by weight his hold takes one with ease.
 
 ## His airdrop [code]
 

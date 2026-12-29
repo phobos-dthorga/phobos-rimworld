@@ -3,7 +3,7 @@
 **Status (23 Nov 2026):** living; written from the code at D'thorga Framework 0.265.1. Built: piston, turbine, electric,
 diesel-electric, propeller and thruster engines, the engine-load ledger, fuel that follows the engine, thin air and descents.
 Steam has a boiler but no drivetrain. **Passed in game by the owner:** rows 8, 103, 147, 160, 165, 184, 187 and 282; rows 19 and
-69 in part. **Not yet tested in game:** everything else, including the core gear, rpm and speed-cap model, which has no passed
+69 in part. **No verdict given yet:** everything else, including the core gear, rpm and speed-cap model, which has no passed
 row.
 
 This page says how engines and drivetrains work now. Why they are this way is in the [decision
@@ -396,7 +396,7 @@ None of these is a test in game.
   loads](../archive/vehicle-engine-loads.md), and, with [flight](flight.md), [power and
   lift](../archive/vehicle-power-and-lift-design.md).
 - **Sources and figures**: [vehicle figures research](../archive/vehicle-figures-research.md), [steam and diesel-electric
-  research](../archive/steam-and-diesel-electric-research.md), [vehicle simulation references](../vehicle-references.md).
+  research](../archive/steam-and-diesel-electric-research.md), [vehicle simulation references](../archive/vehicle-references.md).
 - **Records kept in place** (they cover engines and another system): [per-engine realism](../archive/per-engine-realism.md), [thin air,
-  turbines and aircraft fuel](../vehicle-altitude-and-turbines.md), [real figures](../vehicle-real-figures-design.md), [world
-  elevation and descents](../world-elevation-and-descents.md).
+  turbines and aircraft fuel](../archive/vehicle-altitude-and-turbines.md), [real figures](../archive/vehicle-real-figures-design.md), [world
+  elevation and descents](../archive/world-elevation-and-descents.md).

@@ -4,11 +4,11 @@
     "id": "si",
     "title": "Signals intelligence",
     "records": [
-      "docs/development/signals-intelligence.md",
-      "docs/development/signals-intelligence-ledger.md",
-      "docs/development/signals-intelligence-files.md",
-      "docs/development/signals-intelligence-desk.md",
-      "docs/development/signals-intelligence-places.md"
+      "docs/development/signals-and-defence/signals-intelligence.md",
+      "docs/development/signals-and-defence/signals-intelligence-slices.md",
+      "docs/development/signals-and-defence/signals-intelligence-slices.md",
+      "docs/development/signals-and-defence/signals-intelligence-slices.md",
+      "docs/development/signals-and-defence/signals-intelligence-slices.md"
     ]
   },
   "slices": [
@@ -25,10 +25,10 @@
         "mods/PhobosRadioFramework/Common/Defs/Recon.xml",
         "mods/PhobosRadioFramework/Common/Languages/English/Keyed/PhobosRadio_Recon.xml",
         "docs/player-guide/",
-        "record: docs/development/signals-intelligence.md",
-        "record: docs/development/notices.md",
-        "record: docs/development/recon-satellites.md",
-        "record: docs/development/radio-mail.md"
+        "record: docs/development/signals-and-defence/signals-intelligence.md",
+        "record: docs/development/screens-and-first-steps/notices.md",
+        "record: docs/development/space/recon-satellites.md",
+        "record: docs/development/archive/radio-mail.md"
       ],
       "go": {"date": "2026-12-29", "words": "Record first, flood as a slice (by card, after: \"We need some way of handling that far better than what is the situation right now\")"},
       "tests": ["3416", "3417", "3418", "3419", "3420", "3421", "3422"],
@@ -57,7 +57,7 @@
         "config/code-guards.json",
         "config/checks.json",
         "tests/test_save_list_keys.py",
-        "record: docs/development/signals-intelligence-ledger.md",
+        "record: docs/development/signals-and-defence/signals-intelligence-slices.md",
         "record: docs/development/systems/radio-links.md",
         "record: docs/development/systems/radar-and-sensors.md"
       ],
@@ -109,8 +109,8 @@
         "mods/PhobosRadioFramework/Common/Defs/Radio/",
         "config/save-lists.json",
         "config/checks.json",
-        "record: docs/development/signals-intelligence-files.md",
-        "record: docs/development/npc-radios.md",
+        "record: docs/development/signals-and-defence/signals-intelligence-slices.md",
+        "record: docs/development/signals-and-defence/npc-radios.md",
         "record: docs/development/systems/radio-links.md"
       ],
       "rows": ["SI3", "SI7", "SI8", "SI20", "NR4", "NR6", "NR7", "NR10"],
@@ -160,9 +160,9 @@
         "tools/Previews/ListeningScenes.cs",
         "config/save-lists.json",
         "config/checks.json",
-        "record: docs/development/signals-intelligence-desk.md",
-        "record: docs/development/numbers-stations.md",
-        "record: docs/development/radio-everyday-and-radar.md",
+        "record: docs/development/signals-and-defence/signals-intelligence-slices.md",
+        "record: docs/development/signals-and-defence/signals-intelligence.md",
+        "record: docs/development/archive/radio-everyday-and-radar.md",
         "record: docs/development/systems/radio-links.md"
       ],
       "rows": ["SI5", "SI6", "SI18", "SI28", "NS1-NS4", "NS8-NS10", "RE1"],
@@ -223,11 +223,11 @@
         "src/PhobosRadio/Work/FoxHunt.cs",
         "mods/PhobosRadioFramework/Common/Defs/Radio/",
         "tools/Previews/ListeningScenes.cs",
-        "record: docs/development/signals-intelligence-places.md",
-        "record: docs/development/radio-life-on-the-air.md",
-        "record: docs/development/recon-satellites.md",
-        "record: docs/development/electronic-warfare.md",
-        "record: docs/development/altered-carbon-plans.md",
+        "record: docs/development/signals-and-defence/signals-intelligence-slices.md",
+        "record: docs/development/archive/radio-life-on-the-air.md",
+        "record: docs/development/space/recon-satellites.md",
+        "record: docs/development/signals-and-defence/electronic-warfare.md",
+        "record: docs/development/other-mods/altered-carbon-plans.md",
         "record: docs/development/systems/radio-links.md",
         "record: docs/development/systems/radar-and-sensors.md"
       ],

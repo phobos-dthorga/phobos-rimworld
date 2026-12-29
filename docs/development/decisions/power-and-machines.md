@@ -197,4 +197,4 @@ overturns an earlier one says so.
 [rt]: ../archive/research-tree.md
 [nu]: ../archive/network-underlays.md
 [rg]: ../archive/research-gates-audit-2026-11-17.md
-[uh]: ../universal-hoppers.md
+[uh]: ../archive/universal-hoppers.md

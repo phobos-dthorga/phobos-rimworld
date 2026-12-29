@@ -57,12 +57,12 @@ at 20:00 or when the game opens.
 | Request | Tries | What for |
 | --- | --- | --- |
 | `assets/phobos-previews/requests/night-25-scenes-ahead.json` | 144 | 24 scenes |
-| `assets/phobos-sounds/requests/night-25-sounds-ahead.json` | 111 | 37 sounds, S210 to S246 ([the catalogue](../sound-catalogue.md#made-ahead-of-their-features-night-25-5-dec-2026)). Six are for things built and silent today: the weather screen, the barometer, the line transformer, the great dish, its tapes and the tape wallet |
+| `assets/phobos-sounds/requests/night-25-sounds-ahead.json` | 111 | 37 sounds, S210 to S246 ([the catalogue](../art-and-sound/sound-catalogue.md#made-ahead-of-their-features-night-25-5-dec-2026)). Six are for things built and silent today: the weather screen, the barometer, the line transformer, the great dish, its tapes and the tape wallet |
 | `assets/phobos-radio/requests/night-25-icons-ahead.json` | 120 | 40 buttons and icons |
 
-**The designs they are for:** [care by mail](../radio-care-mail.md), [the radio station for music and talk](../radio-broadcast-station.md),
-[the living region](../living-region.md), [listening to the ground](../ground-listening.md), [laptop, pocket terminal and phone](../radio-pocket-computers.md),
-[working boats](../working-boats.md), [farm production](../farming-production.md) and [the weather station](../weather-station.md).
+**The designs they are for:** [care by mail](radio-care-mail.md), [the radio station for music and talk](../radio/radio-broadcast-station.md),
+[the living region](../world/living-region.md), [listening to the ground](../world/weather-station.md#listening-to-the-ground-seismographs-and-geophones-5-dec-2026), [laptop, pocket terminal and phone](../mail-and-data/remote-mail-and-data.md#a-laptop-a-pocket-terminal-and-a-mobile-phone-4-dec-2026),
+[working boats](../boats-and-submarines/working-boats.md), [farm production](../farming/farming-production.md) and [the weather station](../world/weather-station.md).
 
 - **They wait on the shelf.** Whoever builds one of these features looks here first, and offers its tries on the Picks page then. The owner
   is not asked to choose art for what is not built.

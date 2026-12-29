@@ -1,5 +1,5 @@
 {
-  "description": "Rules that say when a save, or the running game, holds a state our mods should never be in (docs/development/test-automation.md). Save checks: python scripts/query-save.py checks. Live checks, which take a snapshot of the running game (ask the owner first): python scripts/perf.py look-check. How a check is written: external/phobos-modkit/docs/checks.md. A rule's note (kit 1.129.0) gives figures for the test list, read by test-pass from the newest saves and judged by config/test-evidence.json. A finding is not an in-game test, and a rule can be wrong.",
+  "description": "Rules that say when a save, or the running game, holds a state our mods should never be in (docs/development/archive/test-automation.md). Save checks: python scripts/query-save.py checks. Live checks, which take a snapshot of the running game (ask the owner first): python scripts/perf.py look-check. How a check is written: external/phobos-modkit/docs/checks.md. A rule's note (kit 1.129.0) gives figures for the test list, read by test-pass from the newest saves and judged by config/test-evidence.json. A finding is not an in-game test, and a rule can be wrong.",
   "checks": [
     {
       "id": "vehicle-numbers",
@@ -493,7 +493,7 @@
       "title": "Every faction's type is defined by an active mod",
       "source": "save",
       "kind": "factions",
-      "why": "The game cannot make a faction whose type is gone when the save loads: it drops it, with errors, and its towns, people and relations go with it. The move off RimPacts' check afterwards (MV7 in docs/development/client-states-wars-diplomacy.md), for any mod taken out of a colony."
+      "why": "The game cannot make a faction whose type is gone when the save loads: it drops it, with errors, and its towns, people and relations go with it. The move off RimPacts' check afterwards (MV7 in docs/development/world/client-states-wars-diplomacy.md), for any mod taken out of a colony."
     },
     {
       "id": "faction-types-without-rimpacts",
@@ -515,7 +515,7 @@
       "when": "closed == True",
       "fault": "count(held) != written",
       "says": "room {key} of {host}: {count(held)} held, {written} written when it closed",
-      "why": "Rooms that close, RL7 and RL9 (docs/development/rooms-that-close.md): nothing is ever in neither place. Closing writes the count after it has checked every id lifted is held, so a save with fewer held has lost a thing or a person since."
+      "why": "Rooms that close, RL7 and RL9 (docs/development/archive/rooms-that-close.md): nothing is ever in neither place. Closing writes the count after it has checked every id lifted is held, so a save with fewer held has lost a thing or a person since."
     },
     {
       "id": "room-closed-no-map",
@@ -536,7 +536,7 @@
       "when": "depth == \"Resting\"",
       "fault": "not contains(maps, map)",
       "says": "a resting place names map {map}, which the save does not hold",
-      "why": "Places that sleep, PS15 (docs/development/places-that-sleep.md): a resting place keeps its map, and a load rests it again from this record. A record whose map is gone means the map was removed while it rested and the record was not forgotten; the load drops it with a warning, but the save should never have held it."
+      "why": "Places that sleep, PS15 (docs/development/world/places-that-sleep.md): a resting place keeps its map, and a load rests it again from this record. A record whose map is gone means the map was removed while it rested and the record was not forgotten; the load drops it with a warning, but the save should never have held it."
     },
     {
       "id": "place-asleep-no-map",
@@ -557,7 +557,7 @@
       "read": {"plan": "PhobosPlanId", "reason": "PhobosPlanReason", "sender": "PhobosPlanFaction"},
       "fault": "reason == None",
       "says": "plan {plan} of {sender} names no reason",
-      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a plan is made only from a cause held against a home (FA10, FA12), and factions that live by raiding hold theirs as a reason too (card 3), so a plan with none was made outside the rules."
+      "why": "Faction attacks, FA122 (docs/development/world/faction-attacks.md): a plan is made only from a cause held against a home (FA10, FA12), and factions that live by raiding hold theirs as a reason too (card 3), so a plan with none was made outside the rules."
     },
     {
       "id": "plan-struck-unripe",
@@ -568,7 +568,7 @@
       "when": "contains(stages, \"Struck\")",
       "fault": "at(stages, -2) != \"Ripe\"",
       "says": "plan {plan} of {sender} struck from {at(stages, -2)}: a strike of their own choosing",
-      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): the storyteller keeps the clock, so a plan strikes only when the storyteller's raid by its faction comes while it is ripe (FA3). No strike of their own choosing exists yet: each Ex row (FA40, FA41, FA49, FA52) will have its own setting, off, so a strike from any other stage is one no setting allows."
+      "why": "Faction attacks, FA122 (docs/development/world/faction-attacks.md): the storyteller keeps the clock, so a plan strikes only when the storyteller's raid by its faction comes while it is ripe (FA3). No strike of their own choosing exists yet: each Ex row (FA40, FA41, FA49, FA52) will have its own setting, off, so a strike from any other stage is one no setting allows."
     },
     {
       "id": "plan-stages-agree",
@@ -578,7 +578,7 @@
       "read": {"plan": "PhobosPlanId", "stage": "PhobosPlanStage", "since": "PhobosPlanSince", "stages": "PhobosPlanStages/li[*]", "ticks": "PhobosPlanStageTicks/li[*]"},
       "fault": "count(stages) != count(ticks) or last(stages) != (\"Look\" if stage == None else stage) or since != last(ticks) or min(diffs(ticks)) < 0",
       "says": "plan {plan} is at {stage} since {since}; its stages are {stages} at {ticks}",
-      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a plan reaches each stage once, in order, and keeps its stage, the tick it came to it and the list of stages with their ticks together (PhobosAttackPlan.Reach). The game leaves out the stage at Look, its default."
+      "why": "Faction attacks, FA122 (docs/development/world/faction-attacks.md): a plan reaches each stage once, in order, and keeps its stage, the tick it came to it and the list of stages with their ticks together (PhobosAttackPlan.Reach). The game leaves out the stage at Look, its default."
     },
     {
       "id": "plan-sender-gone",
@@ -590,7 +590,7 @@
       "when": "(stage == None or stage == \"Look\" or stage == \"Gather\" or stage == \"Ripe\")",
       "fault": "sender == None or not contains(factions, sender)",
       "says": "plan {plan} at {stage} belongs to {sender}, which the save does not hold",
-      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a plan whose faction is gone is dropped at the next day's pass (GameComponent_PhobosOperations.Prune), so one found in a save made within a day of the faction going is fine; an older one is not."
+      "why": "Faction attacks, FA122 (docs/development/world/faction-attacks.md): a plan whose faction is gone is dropped at the next day's pass (GameComponent_PhobosOperations.Prune), so one found in a save made within a day of the faction going is fine; an older one is not."
     },
     {
       "id": "plan-town-gone",
@@ -602,7 +602,7 @@
       "when": "(stage == None or stage == \"Look\" or stage == \"Gather\" or stage == \"Ripe\")",
       "fault": "not contains(worldObjects, town)",
       "says": "plan {plan} at {stage} is sent from {townName} ({town}), which is no longer on the world map",
-      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a sender must hold the means it sends (FA108); until slice 4 keeps a town's motor pool, its town is all the means a plan has. A plan asks again whether its town stands only when it moves to its next stage or a raid calls on it (FA5), so a ripe plan may keep a razed town for days: worth a look, as the means it would send are gone."
+      "why": "Faction attacks, FA122 (docs/development/world/faction-attacks.md): a sender must hold the means it sends (FA108); until slice 4 keeps a town's motor pool, its town is all the means a plan has. A plan asks again whether its town stands only when it moves to its next stage or a raid calls on it (FA5), so a ripe plan may keep a razed town for days: worth a look, as the means it would send are gone."
     },
     {
       "id": "pool-town-gone",
@@ -613,7 +613,7 @@
       "read": {"town": "PhobosPoolTown"},
       "fault": "not contains(worldObjects, town)",
       "says": "a motor pool is kept for town {town}, which is no longer on the world map",
-      "why": "Faction attacks, FA37 (docs/development/faction-attacks.md, slice 4 step 1): a pool is dropped with its town at the next day's pass (MotorPools.Prune), so one found in a save made within a day of the town going is fine: worth a look."
+      "why": "Faction attacks, FA37 (docs/development/world/faction-attacks.md, slice 4 step 1): a pool is dropped with its town at the next day's pass (MotorPools.Prune), so one found in a save made within a day of the town going is fine: worth a look."
     },
     {
       "id": "raider-aircraft-home-gone",
@@ -625,7 +625,7 @@
       "when": "home != None and home != -1",
       "fault": "not contains(worldObjects, home)",
       "says": "a raiders' aircraft is kept by town {home}, which is no longer on the world map",
-      "why": "Faction attacks, FA46 (docs/development/faction-attacks.md, slice 4 step 3): the aircraft's loss comes off its town's pool; with the town gone (razed while the raid was on) the loss finds no pool and costs nothing, which is right, but the save's aircraft names a place there is not: worth a look."
+      "why": "Faction attacks, FA46 (docs/development/world/faction-attacks.md, slice 4 step 3): the aircraft's loss comes off its town's pool; with the town gone (razed while the raid was on) the loss finds no pool and costs nothing, which is right, but the save's aircraft names a place there is not: worth a look."
     },
     {
       "id": "plan-target-gone",
@@ -637,7 +637,7 @@
       "when": "(stage == None or stage == \"Look\" or stage == \"Gather\" or stage == \"Ripe\") and (kind == None or kind == \"Map\")",
       "fault": "not contains(maps, target)",
       "says": "plan {plan} at {stage} is aimed at map {target}, which the save does not hold",
-      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a plan's target is a home of the colony's, named by its map (FA108). One abandoned stands its plans down when they next move (FA5), so a save shortly after may still hold one: worth a look."
+      "why": "Faction attacks, FA122 (docs/development/world/faction-attacks.md): a plan's target is a home of the colony's, named by its map (FA108). One abandoned stands its plans down when they next move (FA5), so a save shortly after may still hold one: worth a look."
     },
     {
       "id": "fact-ends-before-learned",
@@ -647,7 +647,7 @@
       "read": {"way": "PhobosWay", "learned": "PhobosLearned", "until": "PhobosUntil", "sure": "PhobosSure"},
       "fault": "(until != None and until != -1 and until < learned) or (sure != None and (sure < 0 or sure > 1))",
       "says": "a fact of {way} learned at {learned} ends at {until}, {sure} sure",
-      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): the knowledge kit keeps a fact's end after its learning, or -1 for one that lasts until replaced, and how sure as a share (KnowledgeRule, FA97); the game leaves out an end of -1, a learning at 0 and a sureness of 1."
+      "why": "Faction attacks, FA122 (docs/development/world/faction-attacks.md): the knowledge kit keeps a fact's end after its learning, or -1 for one that lasts until replaced, and how sure as a share (KnowledgeRule, FA97); the game leaves out an end of -1, a learning at 0 and a sureness of 1."
     },
     {
       "id": "industry-place-has-town",
@@ -659,7 +659,7 @@
       "fault": "town == None or not contains(worldObjects, town)",
       "says": "a {kind} on tile {tile} belongs to town {town}, which is not on the world map",
       "row": "3012",
-      "why": "World industry slice 4, piece 3 (docs/development/world-industry-slice-4.md): a place is a town's, and a place nobody works is abandoned (the game leaves out a Left of -1, so none saved means worked). Since piece 6 (Industry 0.7.0) a fallen town's places are abandoned or pass to whoever holds the land, the next time the land is worked out: within a game hour. One shut until the peace waits for it."
+      "why": "World industry slice 4, piece 3 (docs/development/archive/world-industry-slice-4.md): a place is a town's, and a place nobody works is abandoned (the game leaves out a Left of -1, so none saved means worked). Since piece 6 (Industry 0.7.0) a fallen town's places are abandoned or pass to whoever holds the land, the next time the land is worked out: within a game hour. One shut until the peace waits for it."
     },
     {
       "id": "industry-place-on-held-land",
@@ -672,7 +672,7 @@
       "fault": "(shut == None and (holder == None or not contains(factions, holder))) or (shut != None and shut != 'Held' and shut != 'Nobodys' and shut != 'Colonys')",
       "says": "a {kind} on tile {tile} of town {town}: on land of {holder}, shut: {shut}",
       "row": "3027",
-      "why": "World industry slice 4, piece 4 (docs/development/world-industry-slice-4.md; the owner, cards wi4-land and wi4-land-lost): a place stands only on its town's people's land. Who holds a tile is never saved, so each place keeps whose land it stood on when that was last worked out, and why it is shut (IndustryPlaceRule.LandUnder's names). Worth a look, not a fault: a place opened by the dev action before Industry 0.5.0 has no holder until the land is next worked out."
+      "why": "World industry slice 4, piece 4 (docs/development/archive/world-industry-slice-4.md; the owner, cards wi4-land and wi4-land-lost): a place stands only on its town's people's land. Who holds a tile is never saved, so each place keeps whose land it stood on when that was last worked out, and why it is shut (IndustryPlaceRule.LandUnder's names). Worth a look, not a fault: a place opened by the dev action before Industry 0.5.0 has no holder until the land is next worked out."
     },
     {
       "id": "industry-place-figures",
@@ -693,7 +693,7 @@
       "counts": {"water": {"terrain": "PhobosVehicles_DockWater", "layer": "temporary-terrain"}, "gates": {"def": "PhobosVehicles_DryDockGate"}},
       "fault": "water > 0 and gates == 0",
       "says": "{water} cells of dock water on a map with no dry dock gate",
-      "why": "The strategic submarine's yard, YD30b (docs/development/strategic-submarine-yard.md): a dock whose gate is lost is drained at once (CompPhobosDryDock.PostDeSpawn), so its water, a temporary terrain of ours over the dock floor, never stands without one. Water left behind could be taken off by nothing in play."
+      "why": "The strategic submarine's yard, YD30b (docs/development/archive/strategic-submarine-yard.md): a dock whose gate is lost is drained at once (CompPhobosDryDock.PostDeSpawn), so its water, a temporary terrain of ours over the dock floor, never stands without one. Water left behind could be taken off by nothing in play."
     },
     {
       "id": "hull-unbuilt-on-dock-water",
@@ -738,7 +738,7 @@
       "fault": "now - news > 16000",
       "says": "news of {place} has waited {round((now - news) / 2500, 1)} hours to be told",
       "row": "3416",
-      "why": "Signals intelligence SI58 (docs/development/signals-intelligence.md): what is new waits for the home's computers, and never longer than six hours (ReconNewsRule.HeldHours, 15,000 ticks); a look comes every 250. Longer means the look stopped, and the player hears of nothing."
+      "why": "Signals intelligence SI58 (docs/development/signals-and-defence/signals-intelligence.md): what is new waits for the home's computers, and never longer than six hours (ReconNewsRule.HeldHours, 15,000 ticks); a look comes every 250. Longer means the look stopped, and the player hears of nothing."
     },
     {
       "id": "traffic-ledger-size",
@@ -754,7 +754,7 @@
                            "gatherings": "contains(kinds, \"PhobosTraffic_Gathering\")"},
                "detail": "{count(kinds)} entries of {count(unique(sides))} factions, of {unique(kinds)}"},
       "row": "3640",
-      "why": "The ledger of radio traffic, SI1 (docs/development/signals-intelligence-ledger.md): the oldest entries go once a faction has 200 or an entry is 60 days old (TrafficRule.Forgotten), as something new is written. A list that grows past that would swell the save for ever."
+      "why": "The ledger of radio traffic, SI1 (docs/development/signals-and-defence/signals-intelligence-slices.md): the oldest entries go once a faction has 200 or an entry is 60 days old (TrafficRule.Forgotten), as something new is written. A list that grows past that would swell the save for ever."
     },
     {
       "id": "traffic-gathering-ends",
@@ -769,7 +769,7 @@
                "figures": {"days": "round(((now if until == -1 else until) - sent) / 60000, 1)"},
                "detail": "{who} called its fighters for {round(((now if until == -1 else until) - sent) / 60000, 1)} days"},
       "row": "3641",
-      "why": "The ledger of radio traffic, SI1 (docs/development/signals-intelligence-ledger.md): the run is closed as the plan leaves its gathering, or as anything is next written once the plan is gone. A gathering lasts 3 days and 2 more for each hundred tiles (AttackPlans.xml), so 30 days would be a target 1,350 tiles away. Open longer, a town would sound busy for ever and every listener would be told so."
+      "why": "The ledger of radio traffic, SI1 (docs/development/signals-and-defence/signals-intelligence-slices.md): the run is closed as the plan leaves its gathering, or as anything is next written once the plan is gone. A gathering lasts 3 days and 2 more for each hundred tiles (AttackPlans.xml), so 30 days would be a target 1,350 tiles away. Open longer, a town would sound busy for ever and every listener would be told so."
     },
     {
       "id": "traffic-entry-ends",
@@ -780,7 +780,7 @@
       "fault": "(until != None and until != -1 and until < sent) or (until == -1 and run != True)",
       "says": "an entry of {kind} sent at {sent} ends at {until}",
       "row": "3640",
-      "why": "The ledger of radio traffic, SI1 (docs/development/signals-intelligence-ledger.md): a call is over when it is sent and a run stays open, at -1, until its plan, flight or trip is over (TrafficLedger.Close, SweepGone). An end before its beginning would leave its messages unheard."
+      "why": "The ledger of radio traffic, SI1 (docs/development/signals-and-defence/signals-intelligence-slices.md): a call is over when it is sent and a run stays open, at -1, until its plan, flight or trip is over (TrafficLedger.Close, SweepGone). An end before its beginning would leave its messages unheard."
     },
     {
       "id": "intercept-logs-size",
@@ -795,7 +795,7 @@
                "figures": {"logs": "count(numbers)", "places": "count(unique(homes))", "calls": "count(bys)", "ears": "count(unique(bys))", "nets": "count(words)"},
                "detail": "{count(numbers)} logs of {count(bys)} calls in {count(unique(homes))} places, heard by {unique(bys)}; {count(words)} nets heard"},
       "row": "3643",
-      "why": "Intercept files, SI7 (docs/development/signals-intelligence-files.md): a home keeps 100 logs and 1,500 calls at most, and none longer than 60 days (InterceptRule.Forgotten), as each new log is made. A list that grows past that would swell the save for ever. Notes aboard a vehicle count as one more place."
+      "why": "Intercept files, SI7 (docs/development/signals-and-defence/signals-intelligence-slices.md): a home keeps 100 logs and 1,500 calls at most, and none longer than 60 days (InterceptRule.Forgotten), as each new log is made. A list that grows past that would swell the save for ever. Notes aboard a vehicle count as one more place."
     },
     {
       "id": "intercept-log-calls",
@@ -806,7 +806,7 @@
       "fault": "count(ticks) > 40 or (more != None and more > 0 and count(ticks) < 40)",
       "says": "log {number} holds {count(ticks)} calls and counts {more} more",
       "row": "3643",
-      "why": "Intercept files, SI7 (docs/development/signals-intelligence-files.md): Intercepts.Write stops writing at callsPerLog (40, Traffic.xml) and counts from there. More than that in one log, or calls counted before it is full, means a call was written twice or lost."
+      "why": "Intercept files, SI7 (docs/development/signals-and-defence/signals-intelligence-slices.md): Intercepts.Write stops writing at callsPerLog (40, Traffic.xml) and counts from there. More than that in one log, or calls counted before it is full, means a call was written twice or lost."
     },
     {
       "id": "listening-hours-kept",
@@ -821,7 +821,7 @@
                "figures": {"lines": "count(parts)", "quarters": "count(unique(parts))", "ways": "count(unique(ways))", "full": "count(ticks)"},
                "detail": "{count(unique(parts))} quarters of a day listened, by {unique(ways)}; nets heard about {unique(about)}"},
       "row": "3652",
-      "why": "The intercept desk, SI28 (docs/development/signals-intelligence-desk.md): what is usual is counted over a quadrum (NetReadingRule.KeptSlots, 60 quarters), trimmed four times a day (NetReadings.Look). More would swell the save for ever, and a quarter written twice for one band would count hours nobody listened."
+      "why": "The intercept desk, SI28 (docs/development/signals-and-defence/signals-intelligence-slices.md): what is usual is counted over a quadrum (NetReadingRule.KeptSlots, 60 quarters), trimmed four times a day (NetReadings.Look). More would swell the save for ever, and a quarter written twice for one band would count hours nobody listened."
     }
   ]
 }

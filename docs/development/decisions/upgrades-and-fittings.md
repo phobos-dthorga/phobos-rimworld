@@ -108,12 +108,12 @@ overturns an earlier one says so.
 | 27 Nov | Supplies already on their way are not fetched again | agent choice | Many drones on one battery | [The system page](../systems/upgrades-and-fittings.md), Upgrade materials |
 
 [tu]: ../archive/vehicle-tuning-and-upgrades.md
-[u2]: ../vehicle-upgrades-round-two.md
+[u2]: ../archive/vehicle-upgrades-round-two.md
 [st]: ../archive/vehicle-stations.md
 [pb]: ../archive/parts-bills.md
 [sv]: ../archive/aircraft-service-life-upgrades.md
-[uv]: ../utility-vehicles-design.md
-[ms]: ../vehicle-militarised-service-vehicles.md
+[uv]: ../vehicles/utility-vehicles-design.md
+[ms]: ../archive/vehicle-militarised-service-vehicles.md
 [rg]: ../archive/research-gates-audit-2026-11-17.md
 [da]: ../archive/dependency-audit-2026-11-18.md
 [ag]: ../../../src/PhobosFramework.Vehicles/AGENTS.md

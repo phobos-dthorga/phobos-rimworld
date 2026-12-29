@@ -3,8 +3,8 @@
 **Status (27 Nov 2026):** all four built. Radio friends are built in Radio Framework 0.29.0 (rows 657 and 658) and School of the Air in 0.35.0 (rows 659 and 660). Neighbours' calls are built in 0.36.0 (row 661), and the medevac in D'thorga Framework 0.345.0 (rows 679 and 680).
 
 The owner chose all four on 27 Nov 2026, after advice by radio, the Elmer and other factions' doctors
-([radio advice and relays](../radio-advice-and-relays.md)). Two are from the owner's October radio design
-([radio framework design](../radio-framework-design.md), Phase 4): "a radio friend and an Elmer" and "School of the Air". Australia's
+([radio advice and relays](../radio/radio-advice-and-relays.md)). Two are from the owner's October radio design
+([radio framework design](../radio/radio-framework-design.md), Phase 4): "a radio friend and an Elmer" and "School of the Air". Australia's
 School of the Air taught children on remote stations by HF radio from 1951, and shared the Royal Flying Doctor Service's network; the
 Flying Doctor's aircraft are the medevac's model. The neighbours' calls make other factions' help run both ways.
 
@@ -118,4 +118,4 @@ A convoy calls home by radio, and an aircraft with stretchers flies out, takes t
   answer is kept 250 ticks. The airdrop's way home is shared (`ReturnFlight`). Downed people and animals of the player's, and the
   colony's prisoners, are taken [A]. The button borrows the litter's "take casualties aboard" picture until its own is drawn.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X4 (a medevac called from a device sends the patient's chart ahead) and X22 (a classroom desk for School of the Air).
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X4 (a medevac called from a device sends the patient's chart ahead) and X22 (a classroom desk for School of the Air).

@@ -5,9 +5,9 @@ picked too** ([the picks](#the-owners-picks-of-the-small-parts)), the 105 mm gun
 is exported** ([what came out](#exported-and-staged)), and **her starting colour is the owner's pick: dark gunship grey**. **Her body, paint, icon, propellers and damage looks shipped with her Def** in
 D'thorga Vehicles 0.193.0 (slice `gs-s2`); her guns, heat shields and bombs stay staged on K: until the slice that makes each work.
 
-**Spent so far: US$3.98 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
+**Spent so far: US$3.98 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/aircraft/vehicle-ac130u.md), rows GS2 and GS34.
 Requests: [ac130u-paid.json](ac130u-paid.json) (the body), [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts) and
-[ac130u-gun-105-paid.json](ac130u-gun-105-paid.json) (the 105 mm gun again: tries 3 and 4). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
+[ac130u-gun-105-paid.json](ac130u-gun-105-paid.json) (the 105 mm gun again: tries 3 and 4). Made under [the paid rules](../../../docs/development/art-and-sound/paid-image-generation-rules.md#running-the-fal-engine).
 
 ## What was spent
 
@@ -45,7 +45,7 @@ Planned before the first picture was asked for [A, for the owner to revise]. The
 | Eleven icons: the four guns, the fire-control package, wing stores, ramp tubes, the strike radar, the television set, the heat shields, and her engine kit (added the same day) | **Local night run**, on the owner's go. The heat camera's icon is already picked (UA8) | | |
 
 **No picture is needed for**: her ramp tubes (inside the closed ramp), her jammers and warning sets (factory fit, inside or under her), her magazines, armour and fire-control package (inside her). The
-[vehicle standard](../../../docs/development/vehicle-standard.md) asks for systems and fittings, never a picture on the body: its radios, lights and mounts use D'thorga Framework's own fitting pictures.
+[vehicle standard](../../../docs/development/vehicles/vehicle-standard.md) asks for systems and fittings, never a picture on the body: its radios, lights and mounts use D'thorga Framework's own fitting pictures.
 
 ### What the check against our other aircraft changed
 

@@ -1,5 +1,5 @@
 {
-  "description": "Defs that tests/test_def_checks.py would point at and that are right, or waiting on the owner, each with why (gate review item 9, docs/development/gate-improvements.md). Take an entry out once its Def changes; the test says when one excuses nothing.",
+  "description": "Defs that tests/test_def_checks.py would point at and that are right, or waiting on the owner, each with why (gate review item 9, docs/development/archive/gate-improvements.md). Take an entry out once its Def changes; the test says when one excuses nothing.",
   "notRotatable": {
     "PhobosRadio_BandJammer": "A tower or mast drawn standing, as the game draws trees: one picture turned would lie it on its side, and the way it points is its own setting, not its facing. Waits on the owner's card rotation-front-pictures, 17 Dec 2026.",
     "PhobosRadio_BandJammerLight": "A tower or mast drawn standing, as the game draws trees: one picture turned would lie it on its side, and the way it points is its own setting, not its facing. Waits on the owner's card rotation-front-pictures, 17 Dec 2026.",

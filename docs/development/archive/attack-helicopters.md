@@ -3,8 +3,8 @@
 **Status (22 Dec 2026):** built: D'thorga Vehicles 0.171.0 (systems, raids), D'thorga Patches 0.66.0 (build costs, missiles, rearming),
 D'thorga Framework 0.854.0 (cruise speeds), D'thorga Signals and Society 0.542.0 (sky traffic). The C-130's airdrops beside ours
 are [studied](c130-airdrops-beside-ours.md). Test rows 2969 to 2973. **29 Dec 2026:** the mod's third helicopter, the AH-1W SuperCobra, was
-given the same: [her figures and sources](../potemkinvillager-updates-2026-12-29.md#pv3-as-built-the-supercobra). **30 Dec 2026:** each of
-the three has its published maximum take-off weight and its own hover figure: [their real weights](../vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026).
+given the same: [her figures and sources](../other-mods/potemkinvillager-updates-2026-12-29.md#pv3-as-built-the-supercobra). **30 Dec 2026:** each of
+the three has its published maximum take-off weight and its own hover figure: [their real weights](vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026).
 
 ## Read this first
 
@@ -97,14 +97,14 @@ Read against the designs under way, 22 Dec 2026. Each note sits in the row its s
 
 | Design | What changed |
 | --- | --- |
-| [Factions' attacks](../faction-attacks.md), the next slice (`fa-s5`) | FA30 and FA39: a road column takes only land vehicles; aircraft make the flight |
+| [Factions' attacks](../world/faction-attacks.md), the next slice (`fa-s5`) | FA30 and FA39: a road column takes only land vehicles; aircraft make the flight |
 | The same, already built | FA37: **a town whose vehicles were already rolled never gains a new mod's**, and its raids then leave them out |
 | The same, later | FA49 and FA54: air strikes and help that flies in can use aircraft a town really keeps |
-| [World lines](../world-lines.md), `wl-s5` | WL19: ask how an aircraft flies, as the code misses how these two take off |
-| [Other factions' boats](../strategic-submarine-other-boats.md), `sub-s11` | OB11: the C-130 and C-295 as aircraft that hunt her |
-| [New mods review](../new-mods-review-2026-12-07.md) | NM3 to NM5: the C-130's hold and weights, airlift contracts, and the jets' rearming before his framework takes it over |
+| [World lines](../world/world-lines.md), `wl-s5` | WL19: ask how an aircraft flies, as the code misses how these two take off |
+| [Other factions' boats](../boats-and-submarines/strategic-submarine-other-boats.md), `sub-s11` | OB11: the C-130 and C-295 as aircraft that hunt her |
+| [New mods review](new-mods-review-2026-12-07.md) | NM3 to NM5: the C-130's hold and weights, airlift contracts, and the jets' rearming before his framework takes it over |
 | [Outstanding work](../outstanding-work.md) | MV7, MV11 to MV13: whether an attack helicopter of our own is still wanted |
-| [Vehicle standard](../vehicle-standard.md) | The lists a new vehicle joins, and that our own are not held to them |
+| [Vehicle standard](../vehicles/vehicle-standard.md) | The lists a new vehicle joins, and that our own are not held to them |
 
 **Searched for the same subjects, with nothing to change:** launch control, world industry, the low loader's trailer, and airmanship.
 
@@ -113,7 +113,7 @@ Read against the designs under way, 22 Dec 2026. Each note sits in the row its s
 - **Towns already rolled in a save get none of the new raid vehicles** (above). Until that changes, they come only from towns whose
   vehicles are rolled from now on.
 
-- **The C-130's hold and airdrops beside ours** (NM3 in the [new-mods review](../new-mods-review-2026-12-07.md)): studied
+- **The C-130's hold and airdrops beside ours** (NM3 in the [new-mods review](new-mods-review-2026-12-07.md)): studied
   the same day, and they do not clash ([the record](c130-airdrops-beside-ours.md)); a held vehicle weighs there since Vehicles 0.171.1.
 
-**Linked from [attack runs and sorties](../aircraft-attack-runs.md)** (23 Dec 2026, design only): AR43: the same kinds of run serve other authors' helicopters once tracker row MV12 is opened; nothing here changes.
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026, design only): AR43: the same kinds of run serve other authors' helicopters once tracker row MV12 is opened; nothing here changes.

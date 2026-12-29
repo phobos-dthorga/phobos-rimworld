@@ -15,8 +15,8 @@ The owner asked for it on 30 Nov 2026 ("Let's create some HF Transceiver upgrade
   13 dB on 80 m.
 - **The convoy's ordinary radio is tried first.** HF is asked only when VHF, through any relay, finds no way home.
 - **HF goes straight home, never through a relay**: the relays are VHF and UHF repeaters
-  ([radio advice and relays](../radio-advice-and-relays.md#relays)).
-- **Everything builds on [HF, the radio's Phase 2](../radio-hf.md)** and [the HF station's upgrades](radio-hf-upgrades.md): the same
+  ([radio advice and relays](../radio/radio-advice-and-relays.md#relays)).
+- **Everything builds on [HF, the radio's Phase 2](radio-hf.md)** and [the HF station's upgrades](radio-hf-upgrades.md): the same
   bands, tables, ground wave, Morse and digital modes, and the one link budget.
 - **Cost** (the owner, 30 Nov 2026): "they are expensive, especially the smaller and more featurefull that they get". The figures are
   the agent's, and **the owner kept them in raw materials** (the Decisions page, 30 Nov 2026; [below](#the-owners-decision-on-cost-30-nov-2026)).
@@ -51,7 +51,7 @@ silver's worth); should they be built from a part of their own, made at a bench?
   locomotive. **On aircraft the mount is an HF aerial mount**, a role of its own, so a whip is never offered on an aircraft nor a
   wire aerial on a truck. Not on trailers (unpowered) or submarines (the owner's back burner).
 - **Appended last**, after every other part, so a saved vehicle keeps its parts where they were.
-- They are [the vehicle standard](../vehicle-standard.md)'s line VS17.
+- They are [the vehicle standard](../vehicles/vehicle-standard.md)'s line VS17.
 
 ### The three sets [O]
 
@@ -109,7 +109,7 @@ a halt (the wire), someone able to talk, or power.
 ### Calls passed on [O]
 
 A hand-held on a camp, site or ambush map already talks to a vehicle's dual-band radio there
-([the cross-band last hop](../radio-advice-and-relays.md#as-built-radio-0250-27-nov-2026-the-cross-band-last-hop)). Where that radio's
+([the cross-band last hop](../radio/radio-advice-and-relays.md#as-built-radio-0250-27-nov-2026-the-cross-band-last-hop)). Where that radio's
 VHF finds no way home, **the same vehicle's HF set passes the call on by voice**. With no automatic linking, **someone able to talk
 must be in the vehicle** to pass it on by hand; the compact set does it alone.
 
@@ -197,7 +197,7 @@ Card 2 chose HF bays on aircraft; the owner asked for the flight itself on 30 No
   in-touch mood for everyone aboard**.
 - **Height:** the aircraft's end is lifted to its cruising height, but HF's ground wave and sky wave here read the antenna's own
   height, so flying high gains little: honest for HF, and unlike the flying VHF relay
-  ([radio advice and relays](../radio-advice-and-relays.md#relays)), which HF never passes through.
+  ([radio advice and relays](../radio/radio-advice-and-relays.md#relays)), which HF never passes through.
 - **Engine noise** applies in the air as on the road (6 dB, the compact set's blanker removes it).
 - **Four questions.** Lets: an aircrew on a long leg stay in touch. Stops: nothing. Changes: a transport's HF fit is worth its
   weight on legs beyond VHF. Outside notices: the people aboard, by mood; nothing else (a choice: no advice or faction calls from
@@ -223,8 +223,8 @@ Nothing here is game-free: it is RimWorld's vehicles and this radio's link budge
 
 ## Sources
 
-- [HF, the radio's Phase 2](../radio-hf.md#sources) and [the HF station's upgrades](radio-hf-upgrades.md#sources): VOACAP, LFMF, the
+- [HF, the radio's Phase 2](radio-hf.md#sources) and [the HF station's upgrades](radio-hf-upgrades.md#sources): VOACAP, LFMF, the
   FT8 paper, the band plan.
 - Named, not read: MIL-STD-188-141 (ALE). No source was read for mobile whip efficiency; those figures are authored.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X31: a vehicle's HF set as a way home for its crew's devices.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X31: a vehicle's HF set as a way home for its crew's devices.

@@ -4,11 +4,11 @@
     "id": "f35",
     "title": "The F-35B Lightning II",
     "records": [
-      "docs/development/vehicle-f35b.md",
-      "docs/development/vehicle-f35b-stores.md",
-      "docs/development/vehicle-f35b-signature-sensors.md",
-      "docs/development/vehicle-f35b-air-to-air.md",
-      "docs/development/vehicle-f35b-keeping.md"
+      "docs/development/aircraft/vehicle-f35b.md",
+      "docs/development/aircraft/vehicle-f35b-stores.md",
+      "docs/development/aircraft/vehicle-f35b-signature-sensors.md",
+      "docs/development/aircraft/vehicle-f35b.md",
+      "docs/development/aircraft/vehicle-f35b.md"
     ]
   },
   "slices": [
@@ -20,7 +20,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.World/Rules/RollRule.cs",
         "src/PhobosFramework.Vehicles/Defs/PowertrainDefs.cs",
-        "record: docs/development/vehicle-f35b.md"
+        "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": {"date": "2026-12-28", "words": "I want you to go through, `f35-s1`, towards, `f35-s6`, sequentially, if need be"},
       "after": [
@@ -41,8 +41,8 @@
         "mods/PhobosVehicles/Languages/",
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/World/",
-        "record: docs/development/vehicle-f35b.md",
-        "record: docs/development/vehicle-f35b-keeping.md"
+        "record: docs/development/aircraft/vehicle-f35b.md",
+        "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": {
         "date": "2026-12-28",
@@ -101,7 +101,7 @@
         "src/PhobosFramework.World/Rules/HungStoresRule.cs",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
         "config/trade-stock.json",
-        "record: docs/development/vehicle-f35b-stores.md"
+        "record: docs/development/aircraft/vehicle-f35b-stores.md"
       ],
       "go": {"date": "2026-12-28", "words": "I want you to go through, `f35-s1`, towards, `f35-s6`, sequentially, if need be"},
       "after": [
@@ -157,7 +157,7 @@
         "src/PhobosFramework/Rules/SignatureRule.cs",
         "src/PhobosFramework.Vehicles/Service/AircraftSignature.cs",
         "src/PhobosFramework.Vehicles.Dmse/AircraftTrack.cs",
-        "record: docs/development/vehicle-f35b-signature-sensors.md"
+        "record: docs/development/aircraft/vehicle-f35b-signature-sensors.md"
       ],
       "go": {
         "date": "2026-12-28",
@@ -187,9 +187,9 @@
         "src/PhobosRadio/Services/",
         "src/PhobosRadio/Recon/",
         "src/PhobosRadio.Vehicles/",
-        "record: docs/development/vehicle-f35b-signature-sensors.md",
+        "record: docs/development/aircraft/vehicle-f35b-signature-sensors.md",
         "config/fitting-depth.json",
-        "record: docs/development/vehicle-f35b-keeping.md"
+        "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": {
         "date": "2026-12-28",
@@ -244,7 +244,7 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Sensors/",
         "src/PhobosRadio/Services/",
-        "record: docs/development/vehicle-f35b-signature-sensors.md"
+        "record: docs/development/aircraft/vehicle-f35b-signature-sensors.md"
       ],
       "go": {
         "date": "2026-12-28",
@@ -266,7 +266,7 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Sky/",
         "src/PhobosFramework/Rules/AirMeetingRule.cs",
-        "record: docs/development/vehicle-f35b-air-to-air.md"
+        "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": "waits",
       "after": [
@@ -287,7 +287,7 @@
         "mods/PhobosVehicles/Defs/Phobos/Buildings/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
         "src/PhobosFramework.Vehicles/Upkeep/",
-        "record: docs/development/vehicle-f35b-keeping.md"
+        "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": "waits",
       "after": [
@@ -307,7 +307,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "src/PhobosFramework.Vehicles/World/",
         "src/PhobosFramework.World/Knowledge/",
-        "record: docs/development/vehicle-f35b-keeping.md"
+        "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": "waits",
       "after": [
@@ -328,8 +328,8 @@
         "mods/PhobosVehicles/Textures/",
         "mods/PhobosVehicles/Sounds/",
         "assets/",
-        "record: docs/development/vehicle-f35b.md",
-        "record: docs/development/vehicle-f35b-keeping.md"
+        "record: docs/development/aircraft/vehicle-f35b.md",
+        "record: docs/development/aircraft/vehicle-f35b.md"
       ],
       "go": {"date": "2026-12-28", "words": "Up to US$5: her body and doors first (card f35-picture-cap)"},
       "rows": [
@@ -359,7 +359,7 @@
         "src/PhobosFramework.Vehicles/Flight/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
-        "record: docs/development/vehicle-osprey.md"
+        "record: docs/development/archive/vehicle-osprey.md"
       ],
       "go": "waits",
       "after": [
@@ -393,9 +393,9 @@
       "name": "The load screen as a private page first, running the real sums: stations filled, and weight, roll, reach, weight on return and radar distances changing at once; its cases become the rules' tests",
       "state": "firm",
       "touches": [
-        "record: docs/development/vehicle-f35b.md",
-        "record: docs/development/vehicle-f35b-stores.md",
-        "record: docs/development/vehicle-f35b-signature-sensors.md"
+        "record: docs/development/aircraft/vehicle-f35b.md",
+        "record: docs/development/aircraft/vehicle-f35b-stores.md",
+        "record: docs/development/aircraft/vehicle-f35b-signature-sensors.md"
       ],
       "go": {"date": "2026-12-23", "words": "My starting this session is the go"},
       "built": [{"commit": "0945f79ca"}],
@@ -413,7 +413,7 @@
         "src/PhobosFramework/Launch/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
         "config/trade-stock.json",
-        "record: docs/development/vehicle-f35b-stores.md"
+        "record: docs/development/aircraft/vehicle-f35b-stores.md"
       ],
       "go": "waits",
       "after": [
@@ -463,7 +463,7 @@
         "mods/PhobosRadioFramework/Common/Defs/Radio/Upgrades.xml",
         "config/fitting-depth.json",
         "config/trade-stock.json",
-        "record: docs/development/vehicle-f35b-signature-sensors.md"
+        "record: docs/development/aircraft/vehicle-f35b-signature-sensors.md"
       ],
       "go": {"date": "2026-12-28", "words": "Aircraft, and vehicles with a radar on a mast (card f35-link-fitting); an upgrade for one of its radio stations (card f35-link-home-end)"},
       "after": [
@@ -482,7 +482,7 @@
         "src/PhobosFramework.Vehicles/Service/AimedJamming.cs",
         "src/PhobosFramework.World/Rules/RadarJamRule.cs",
         "mods/PhobosVehicles/Mods/EA6BProwler/",
-        "record: docs/development/vehicle-f35b-signature-sensors.md"
+        "record: docs/development/aircraft/vehicle-f35b-signature-sensors.md"
       ],
       "go": {"date": "2026-12-28", "words": "Yes, any radar and several at once (card f35-prowler-jams)"},
       "after": [
@@ -500,7 +500,7 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Sensors/",
         "mods/PhobosVehicles/",
-        "record: docs/development/vehicle-f35b-signature-sensors.md"
+        "record: docs/development/aircraft/vehicle-f35b-signature-sensors.md"
       ],
       "go": {"date": "2026-12-28", "words": "That, and a heat warning for the military transports (card f35-older-sensors); Yes, both, after the research that builds each (card f35-osprey-for-sale)"},
       "after": [

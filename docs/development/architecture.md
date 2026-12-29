@@ -16,7 +16,7 @@ owner's docs rewrite, step 4. It says how the code works now; the design records
 - **The vehicle systems live in D'thorga Framework, not D'thorga Vehicles.** `PhobosFramework.Vehicles` is a tie-in assembly
   that loads only with Vehicle Framework. D'thorga Vehicles has no C# at all: it is Defs, patches and art. The systems attach
   to **every** mod's vehicles, not just ours (see [the worked example](#worked-example-a-brake-pad-wearing-down)).
-- **The world code is a part too** (Framework 0.957.0; [a home for every piece of the Framework's code](framework-homes.md)).
+- **The world code is a part too** (Framework 0.957.0; [a home for every piece of the Framework's code](tools-and-code/framework-homes.md)).
   `PhobosFramework.World` holds territory, towns, raids' homes and plans, dispatches, the sky, the sea and remote trade. It
   loads only while Vehicle Framework, Signals and Society or D'thorga Industry is active, before the vehicle part, which builds
   on it. **The core never names it**: the core declares an interface or a hook, and the part fills it at start-up. A small
@@ -380,7 +380,7 @@ and each README. Two mods have a button:
   our code was on an error's path (`Logging/ErrorNotes.cs`), and every mod logs one load line (`LoadReport.cs`). The record
   is in [Framework services](systems/framework-services.md#logging).
 - **Seen-in-play notes** (`Seen.Note`, `src/PhobosFramework/Debug/SeenInPlay.cs`, off by default) tell the test list a
-  feature ran. They prove the code ran, never that it looked right ([seen-in-play checks](seen-in-play-checks.md)).
+  feature ran. They prove the code ran, never that it looked right ([seen-in-play checks](archive/test-automation.md#seen-in-play-checks-figures-order-parts-and-staleness-18-nov-2026)).
 
 ## Tests
 
@@ -407,7 +407,7 @@ and each README. Two mods have a button:
 - [Vehicle health design](archive/vehicle-health-design.md): the condition layer, the tiers and the performance budget.
 - [Tie-ins with other mods](tie-in-register.md) and [patches for other authors' faults](temporary-patches.md). Living.
 - [Every setting of every mod](settings-reference.md) (generated) and [Framework services](systems/framework-services.md):
-  settings pages, logging and the rest of the core's shared services; [seen-in-play checks](seen-in-play-checks.md).
+  settings pages, logging and the rest of the core's shared services; [seen-in-play checks](archive/test-automation.md#seen-in-play-checks-figures-order-parts-and-staleness-18-nov-2026).
 - [Mod consolidation](archive/mod-consolidation.md): why namespaces and keys outlived the mods that named them.
 - [Analysis tooling](analysis-tooling.md): which tool answers which question.
 - [The modders' reference site](https://phobos-dthorga.github.io/phobos-rimworld/), generated from the code (built, not yet

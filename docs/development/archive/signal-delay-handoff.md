@@ -1,6 +1,6 @@
 # Hand-off: signal delay, LT1 and LT2 (14 Dec 2026)
 
-**Status (14 Dec 2026):** done: LT1 and LT2 built in Radio Framework 0.461.0 (rows 2481 and 2482); what the build found is in the record. Build rows **LT1** (the delay sum) and **LT2** (showing it) of [signal delay](../signal-delay.md).
+**Status (14 Dec 2026):** done: LT1 and LT2 built in Radio Framework 0.461.0 (rows 2481 and 2482); what the build found is in the record. Build rows **LT1** (the delay sum) and **LT2** (showing it) of [signal delay](../radio/signal-delay.md).
 The owner asked for this hand-off (14 Dec 2026): "A handoff for another session to start on LT1 and LT2 then, please?"
 
 From the phobos-rimworld session that wrote the signal delay record and put its two cards, both answered the same day.
@@ -9,7 +9,7 @@ From the phobos-rimworld session that wrote the signal delay record and put its 
 
 - **Read the rules before starting**: `src/PhobosRadio/AGENTS.md` (the radio: **performance first**, one link-budget service, decibels,
   every rule visible), `src/AGENTS.md` (C#), `mods/AGENTS.md` (changelog, versions, language files) and
-  `external/phobos-modkit/rules/words.md` (texts players read). Then read [signal delay](../signal-delay.md) whole: its "Read this first"
+  `external/phobos-modkit/rules/words.md` (texts players read). Then read [signal delay](../radio/signal-delay.md) whole: its "Read this first"
   is the owner's guidance, and every row here answers to it.
 - **The owner's guidance: delay must not hurt play too much** (14 Dec 2026). **LT1 and LT2 change no outcome at all.** They work out the
   delay and show it. Nothing may aim, land, fly, fail or slow down because of them; that is LT3, later, on the owner's word.
@@ -35,7 +35,7 @@ From the phobos-rimworld session that wrote the signal delay record and put its 
 ## LT1: the delay sum
 
 **What**: a pure, game-free arithmetic class, `src/PhobosRadio/Physics/LinkDelay.cs` (named in
-[autonomous aircraft](../autonomous-aircraft.md), UA24's "where the code goes"), unit-tested in `tests/PhobosRadio.Physics.Tests`.
+[autonomous aircraft](../aircraft/autonomous-aircraft.md), UA24's "where the code goes"), unit-tested in `tests/PhobosRadio.Physics.Tests`.
 
 - **Light time per hop** = that hop's distance ÷ the speed of light. The distances are already worked out where each hop is evaluated:
   - between world tiles, `LinkBudgetService.EvaluateWorld(..., distanceMetres, ...)` (`src/PhobosRadio/Services/LinkBudgetService.cs`);
@@ -82,7 +82,7 @@ From the phobos-rimworld session that wrote the signal delay record and put its 
 
 ## When done
 
-- **Update [signal delay](../signal-delay.md)**: its status line (LT1 and LT2 built, in which version), the [A] choice per relay source,
+- **Update [signal delay](../radio/signal-delay.md)**: its status line (LT1 and LT2 built, in which version), the [A] choice per relay source,
   and anything found that differs from the design. Update this hand-off's status line to done.
 - **Tell the owner**: what's committed and pushed, the version, and that it's **ready for them in Companion** (they compile and install
   everything there; never offer an install). Also say that the new `RadioRulesDef` figures (`controlFrameBytes`, `delayFeltSeconds`)

@@ -7,7 +7,7 @@ Framework 0.257.0, on the owner's card of 6 Dec 2026 "Now"), test row 2004. **RM
 Framework 0.259.0, the same card), test row 2006. **RMV3 and RMV4 are built too** (slice 21,
 Framework 0.494.0, Radio Framework 0.246.0, with the owner's picks of 6 Dec 2026), test row 1975; see "RMV3 and RMV4
 as built" below. **RMV5, the marine radar, is built** (slice 22, Framework 0.538.0, Radio Framework 0.326.0; the owner's "Build it now", 8 Dec 2026): see "RMV5 as built". Both parts lean on
-[three frameworks to gather](../frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
+[three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
 
 The owner, 6 Dec 2026 [O]:
 
@@ -28,7 +28,7 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
   `src/PhobosFramework.Vehicles/Service/TurretPace.cs:47`). **Nothing on the world map reads it, and no vehicle carries a radar
   picture.** The Osprey's terrain radar only draws power (`UpgradeTree_Osprey.xml:152`).
 - **Why it is flat**: the radar sum lives in the Radio Framework, which D'thorga Framework's vehicle code cannot reach. Moving the sum
-  to the Framework core is GAT6 of [three frameworks to gather](../frameworks-to-gather-2026-12-06.md), and comes first.
+  to the Framework core is GAT6 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md), and comes first.
 - **The scope has no click handling at all** (`src/PhobosRadio/UI/Dialog_RadarScope.cs`): blips have no hit test, list rows only a
   tooltip.
 - **On the world map, contacts are 16-pixel blips with no label** unless the mouse is on one or the colony is selected
@@ -50,7 +50,7 @@ Each card as put: the chosen option first, then the others.
 | Card | Chosen | Not chosen |
 | --- | --- | --- |
 | **Where a vehicle's radar works.** The agent's pushback: the cost is kept low by working a picture out only while someone looks at it, as the colony's is, not by where the vehicle is | **World map and parked**: in flight, in a vehicle convoy, and parked or deployed on any map. A parked aircraft sees little (a low antenna, ground clutter); a radar truck with a mast sees well. An on and standby switch, since a radar that transmits can be heard. And [O]: "I think player's will be discouraged from running RADAR sets in their vehicles while parked because not only will it cause wear and tear for their vehicles, but likely consume fuel and battery as well." | **World map only**: active only while travelling or flying on the world map; parked vehicles add nothing. **Aircraft in flight only**: no radar trucks or boats in this record |
-| **How a contact exists on the world map** | **Marks you can click, one selected**: every contact drawn with its label, rough ones as a patch about a tile wide; a click on the scope or its list jumps there; a click on a mark selects it through **one reusable world object** that follows the selected contact, so the game's info pane and buttons work. Nothing extra is saved | **A world object per contact** (RD8's first design in [radar and air defence](../radar-and-air-defence.md)): simplest to select, but each is saved, and other mods walk the world-object list, so cost and risk grow with air traffic. **Clickable marks only**: jump and open the scope, but no info pane and no buttons |
+| **How a contact exists on the world map** | **Marks you can click, one selected**: every contact drawn with its label, rough ones as a patch about a tile wide; a click on the scope or its list jumps there; a click on a mark selects it through **one reusable world object** that follows the selected contact, so the game's info pane and buttons work. Nothing extra is saved | **A world object per contact** (RD8's first design in [radar and air defence](../signals-and-defence/radar-and-air-defence.md)): simplest to select, but each is saved, and other mods walk the world-object list, so cost and risk grow with air traffic. **Clickable marks only**: jump and open the scope, but no info pane and no buttons |
 | **Which radar showed the friendly aircraft the owner could not find** | **An ordinary colony radar** (a gap-filler, air-search or long-range station, the contact inside its ring) | Not sure; the over-the-horizon radar; a picture sent from elsewhere |
 
 So the likeliest cause is the unlabelled 16-pixel blip, most likely an ally's background flight, which has no world object to select. A
@@ -69,7 +69,7 @@ is found, sized against the colony's three radars (gap-filler: X band 9,400 MHz,
 | --- | --- | --- | --- | --- |
 | RMV1 | **Nose radar** | Fighters and attack jets that have one (the Harrier's; not the A-10 or Su-25, which have none in life) | Aircraft in a forward sector (about 120 degrees), out to well short of a gap-filler | Keeps today's aim help. On the world map, it finds aircraft ahead **Built (slice 11): the existing nose radar fitting carries a `CarriedRadarExtension` (9,700 MHz, 3 kW, 30 dBi, 120 degrees [authored]) and keeps its aim help, now only while switched on. Still offered on any aircraft, as before: limiting it to fighters is left to the owner.** |
 | RMV2 | **Weather and navigation radar** | Transports and helicopters | Rain ahead (the radar's rain model, RD4) and high ground; aircraft only close | Lets a flight see a storm cell and go round it; the Osprey's terrain-following radar becomes this kind made real (RMV9) **Built (slice 11): `PhobosFitting_WeatherRadar` on the same mount (one or the other), 9,375 MHz, 5 kW, 28 dBi, aircraft within 15 km [authored], the rain where it is (on a map; over the world map it cannot tell [A]). Owed: high ground ahead, and the Osprey's terrain radar made this kind (it is an upgrade node, not a fitting).** |
-| RMV3 | **Airborne early warning** | Big transports, as a refit (a dome on the back): real aircraft of the kind are transport and airliner conversions, such as the E-3 on a Boeing 707 and the Erieye on Embraer jets [S, general knowledge, not re-checked this session] | All around, far: the best radar a player can fly | Height is its gift: at cruise height it sees over the terrain shadow that blinds a ground radar. Pairs with the flying relay's "hold station" order (EW7 in [electronic warfare](../electronic-warfare.md)) for patrols **Built (slice 21): see "RMV3 and RMV4 as built".** |
+| RMV3 | **Airborne early warning** | Big transports, as a refit (a dome on the back): real aircraft of the kind are transport and airliner conversions, such as the E-3 on a Boeing 707 and the Erieye on Embraer jets [S, general knowledge, not re-checked this session] | All around, far: the best radar a player can fly | Height is its gift: at cruise height it sees over the terrain shadow that blinds a ground radar. Pairs with the flying relay's "hold station" order (EW7 in [electronic warfare](../signals-and-defence/electronic-warfare.md)) for patrols **Built (slice 21): see "RMV3 and RMV4 as built".** |
 | RMV4 | **Ground surveillance mast** | Trucks (a mast raised when deployed, like the generator set's) | Aircraft low over the hills around it, and **moving things on the ground**: caravans and vehicle convoys on the world map, which no radar of ours sees today | A forward picket for an outpost or a camp **Built (slice 21): see "RMV3 and RMV4 as built".** |
 | RMV5 | **Marine radar** | Surface boats (RD30; never submarines, which stay on the back burner) | Other vessels and the coast; aircraft low | X band in life [S, RD30's own sourcing] **Built (slice 22): see "RMV5 as built". The coast is not shown [A].** |
 
@@ -144,7 +144,7 @@ Built on the world map kit (GAT1, GAT2).
 
 ## An order of slices [A]
 
-1. GAT6, then GAT1 and GAT2 from [three frameworks to gather](../frameworks-to-gather-2026-12-06.md).
+1. GAT6, then GAT1 and GAT2 from [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 2. **Part B** (RMV10 to RMV15): it answers the owner's disappointment first, and needs no new physics.
 3. GAT9 and GAT5, then **part A**: RMV6 to RMV9 with the nose radar (RMV1) and the weather radar (RMV2), since those fittings already
    exist; then the early-warning dome (RMV3) and the ground mast (RMV4), which need new parts and pictures (art cost stated when
@@ -233,8 +233,8 @@ wait for the boats' own test). A fault seen in play may be the boats' or the rad
 
 ## Links
 
-- [Radar and air defence](../radar-and-air-defence.md): RD4 (rain and clutter), RD8 (contacts on the world map; this record's part B
+- [Radar and air defence](../signals-and-defence/radar-and-air-defence.md): RD4 (rain and clutter), RD8 (contacts on the world map; this record's part B
   replaces its "a world object per contact"), RD16 (the warning receiver), RD17 (being found, and switching off), RD29, RD30.
-- [The over-the-horizon radar](../radio-over-the-horizon.md): rough contacts.
-- [A living region](../living-region.md): the background flights a radar sees.
+- [The over-the-horizon radar](radio-over-the-horizon.md): rough contacts.
+- [A living region](../world/living-region.md): the background flights a radar sees.
 - [The depth of vehicle fittings](vehicle-fittings-depth.md): the radar kit is its first example.

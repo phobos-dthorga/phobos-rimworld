@@ -4,7 +4,7 @@
 machines, mechanoids and vehicles, parts bills for placed buildings, the D'thorga research tab with its one-time grant and
 set-aside tabs, pipes and conduits beneath our things, linking like another building, building over what lies under the
 floor, and bulk holds. **Passed in game by the owner:** rows 341 (standby power), 190 and 383 (drone platforms topped up), 130
-(no conduit over a vehicle's wiring); row 26 in part (the grant and the research refusal). **Not yet tested in game:**
+(no conduit over a vehicle's wiring); row 26 in part (the grant and the research refusal). **No verdict given yet:**
 everything else, including rows 83, 87, 255, 428 and 448.
 
 This page says how the Framework's shared machinery for buildings works now: what powers them, what fills them, what they are
@@ -357,5 +357,5 @@ None of these is a test in game.
 - **Modders' guide**: [D'thorga Framework for modders](../../framework-modding.md): parts bills, linking like another
   building, water and pipes beneath things.
 - **Records kept in place** (they cover machines and another system): [research gates
-  audit](../archive/research-gates-audit-2026-11-17.md), [universal hoppers](../universal-hoppers.md), [farming batch
-  one](../farming-batch-one.md).
+  audit](../archive/research-gates-audit-2026-11-17.md), [universal hoppers](../archive/universal-hoppers.md), [farming batch
+  one](../archive/farming-batch-one.md).

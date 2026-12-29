@@ -5,7 +5,7 @@ page, with a picture across the top, your mod's name and a button or two to open
 text and lists. It opens by itself once, the first time the game starts with news a player has not read; everything waits afterwards in an
 archive under **Read the news** in D'thorga Framework's settings. **It needs no code**: a piece of news is one Def in XML. This guide
 follows the example mod [`examples/DthorgaNewsExample`](../../examples/DthorgaNewsExample/README.md); every example below is taken word
-for word from its files. The design is [docs/development/mod-news.md](../development/mod-news.md). [Back to the modders' guides](README.md).
+for word from its files. The design is [docs/development/archive/welcome-kit.md](../development/archive/welcome-kit.md#the-news-window-big-news-for-our-players-open-to-every-modder-11-dec-2026). [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)
 

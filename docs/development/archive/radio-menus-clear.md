@@ -98,8 +98,8 @@ So even a player who reads every word, as the owner did, has no path from the le
 
 ## Principles [A]
 
-Carried over from the Mail and data clean-up ([its record](../radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Net
-tab's new look ([its record](../radio-visuals.md#the-net-tabs-new-look-3-dec-2026)):
+Carried over from the Mail and data clean-up ([its record](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Net
+tab's new look ([its record](radio-visuals.md#the-net-tabs-new-look-3-dec-2026)):
 
 - **One place per task**, and every letter says what to press and where.
 - **The reason comes first** for anything out of reach, in Plain words at every depth; the kit that would help is named (a relay, an
@@ -319,7 +319,7 @@ flowchart TB
 The "Out of reach" group (MC10) names the kit that would bring a place into reach, **a repeater, relay or antenna first, before any
 setting** (the radio's rule of 28 Nov 2026). It needs nothing new of the relays: it reads the reasons the faction call search already
 gives (`FactionCallText.Unreached`), which already include relays and satellites. Cross-linked from
-[radio advice and relays](../radio-advice-and-relays.md#relays).
+[radio advice and relays](../radio/radio-advice-and-relays.md#relays).
 
 ## Order of building
 

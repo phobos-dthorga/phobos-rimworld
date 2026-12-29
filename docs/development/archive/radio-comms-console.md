@@ -5,7 +5,7 @@ downsides the owner chose ([as built](#as-built-radio-framework-0530)). S3, the 
 
 ## Read this first
 
-- **The owner has answered this once already: "Later, with HF"** (27 Nov 2026, [radio ties](../radio-ties-with-other-mods.md) row RT6,
+- **The owner has answered this once already: "Later, with HF"** (27 Nov 2026, [radio ties](../radio/radio-ties-with-other-mods.md) row RT6,
   "The comms console is a long-range station"). Asked again at the radio desk the same day, the owner said: **record it first, and
   "if we are to do this, it must come with its own benefits to make it worthwhile (and possibly downsides as well to weigh things
   out?)"**. This record lays out those benefits and downsides; the timing stays the owner's.
@@ -133,7 +133,7 @@ Each card as put, the chosen option first and marked.
 - **B4** [O, A]: the storyteller's raid on a colony with an ally in reach is queued three hours later [A], with a letter. Any ally in reach
   warns [A]; the raiders' path is not worked out. A raid a quest or the dev tools start, or one already queued, is never held.
   **One hold per raid** (Radio Framework 0.68.1, the owner's card of 28 Nov 2026 in
-  [radar and air defence](../radar-and-air-defence.md), row RD7): a raid Dubs Rimatomics' ATOM radar is letting go is never held again,
+  [radar and air defence](../signals-and-defence/radar-and-air-defence.md), row RD7): a raid Dubs Rimatomics' ATOM radar is letting go is never held again,
   and a raid we held is let through Rimatomics' and Fortified Features Framework's holds when it comes (D'thorga Framework's `RaidHolds`).
   Before this, the radio and Rimatomics together could send the same raid again and again.
   **Why the patch skips the original** (the code rules ask for the reason): the game has no other point at which a raid can be held
@@ -143,7 +143,7 @@ Each card as put, the chosen option first and marked.
 - **B6**: the first call to a settlement earns its QSL card, as a neighbour's call does.
 - **Mishearing** [O]: one in four on a marginal line; the goodwill is spent and the cooldown is not. **Found on 3 Dec 2026: it could not happen**, as a call between tiles was only
   ever made on a workable line. From Radio 0.177.0, while links run as clear as the signal is, faint lines count, and the chance, the price and the time follow the words that get through
-  ([as built](../radio-data-links.md#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)). On the setting's other two choices it stands as it was.
+  ([as built](radio-data-links.md#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)). On the setting's other two choices it stands as it was.
 - **Listeners** [O, A]: each hostile faction with a settlement within the rules' 100 tiles that hears one of the stations directly, at
   least faintly, adds a one-in-four chance [A] that a requested caravan is ambushed; ambushed, it is lost or arrives hurt, half and half
   [A]. Hurt: about half its people take a cut or two [A]. Setting "Hostile listeners can ambush a trader you ask for", on by default.
@@ -157,7 +157,7 @@ The owner's idea, recorded for a later slice, not built: an **encryption fitting
 but cannot understand it, and the ambush above cannot follow from it. On Earth it is not allowed on the amateur bands; on the Rim it is
 the colony's choice. **Its own trouble** [A, to be designed with it]: a faction that hears encrypted traffic distrusts it (a little
 goodwill lost with those that hear it), and a hostile that hears it takes the colony for a military station and takes more interest in
-it. It ties to direction finding (EW15, "we can be found too") in [electronic warfare](../electronic-warfare.md).
+it. It ties to direction finding (EW15, "we can be found too") in [electronic warfare](../signals-and-defence/electronic-warfare.md).
 
 ## Sources
 
@@ -165,7 +165,7 @@ it. It ties to direction finding (EW15, "we can be found too") in [electronic wa
   `PassingShip`, `IncidentWorker_OrbitalTraderArrival`, `LearningGiver_Radiotalking`.
 - The other mods' patches as `scripts/query-patches.py` and `scripts/query-defs.py` list them (27 Nov 2026); their bodies were not all
   read.
-- [Radio ties with other mods](../radio-ties-with-other-mods.md) (RT6, RT9), [electronic warfare](../electronic-warfare.md) (EW15), the radio
-  [design](../radio-framework-design.md) (scheduled ally check-ins; the open question "replace the vanilla comms console, or upgrade it?").
+- [Radio ties with other mods](../radio/radio-ties-with-other-mods.md) (RT6, RT9), [electronic warfare](../signals-and-defence/electronic-warfare.md) (EW15), the radio
+  [design](../radio/radio-framework-design.md) (scheduled ally check-ins; the open question "replace the vanilla comms console, or upgrade it?").
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X18: whether a networked desktop with voice (RMD4) counts as a comms console for calls to factions.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X18: whether a networked desktop with voice (RMD4) counts as a comms console for calls to factions.

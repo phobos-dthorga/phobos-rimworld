@@ -3,7 +3,7 @@
 **What was bought.** Two attempts each of D'thorga Farming's field bin and silo, seen from straight above, from the OpenAI image API
 (gpt-image-2, medium quality, 1024 x 1024), at the owner's go of 20 Nov 2026 with a US$0.45 cap. Dry run first: at most US$0.40. Spent:
 about **US$0.265** (from the returned token counts; none an estimate). Request: [farming-bins.json](farming-bins.json); design:
-[farming batch one](../../../docs/development/farming-batch-one.md).
+[farming batch one](../../../docs/development/archive/farming-batch-one.md).
 
 **Reference, our own.** Image 1, the chaser bin the owner picked on 20 Nov 2026, for style and palette only. No game or other author's art
 was uploaded. The runner's near-copy check flagged none of the four.

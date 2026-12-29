@@ -3,7 +3,7 @@
   "project": {
     "id": "cg",
     "title": "D'thorga Companion: seven things that built up",
-    "records": ["docs/development/companion-seven-things.md"]
+    "records": ["docs/development/archive/companion-seven-things.md"]
   },
   "slices": [
     {
@@ -188,7 +188,7 @@
           "name": "This repository, after cg-s5.4 and the new pin: the Clean up rule, the install script and the installs record follow backups kept store-once",
           "built": [{"commit": "0c94fac6b"}],
           "rows": ["CG19"],
-          "touches": ["config/cleanup.json", "scripts/deploy.py", "docs/development/mod-installs.md"]
+          "touches": ["config/cleanup.json", "scripts/deploy.py", "docs/development/archive/mod-installs.md"]
         },
         {
           "id": "cg-s5.6",

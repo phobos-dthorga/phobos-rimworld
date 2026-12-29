@@ -161,11 +161,11 @@ overturns an earlier one says so.
 | 25 Nov | Keeping to radio cover built before its measurement (overturns 25 Nov) | owner | "You can continue with Step #8" | [av], Step 8: keeping to radio cover |
 
 [hi]: ../archive/vehicle-hitch-design.md
-[tr]: ../vehicle-trailers.md
-[u2]: ../vehicle-upgrades-round-two.md
-[pt]: ../vehicle-prisoner-transport.md
-[fk]: ../vehicle-field-kitchen.md
-[em]: ../vehicle-emergent-play.md
+[tr]: ../vehicles/vehicle-trailers.md
+[u2]: ../archive/vehicle-upgrades-round-two.md
+[pt]: ../vehicles/vehicle-trailers.md#the-prisoner-transport-trailer-13-nov-2026
+[fk]: ../archive/vehicle-field-kitchen.md
+[em]: ../archive/vehicle-emergent-play.md
 [bt]: ../archive/vehicle-bay-trips.md
 [sy]: ../systems/hitches-and-trailers.md
-[av]: ../autonomous-vehicles.md
+[av]: ../archive/autonomous-vehicles.md

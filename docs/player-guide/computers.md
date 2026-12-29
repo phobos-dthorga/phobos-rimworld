@@ -217,7 +217,7 @@ turn it on. On:
 - **A disk takes the room's temperature**, not the chips', and wears faster only in a room above 50 °C.
 - An idle machine seldom gets near any of this.
 
-How it works: [the computers record](../development/computers-kit.md).
+How it works: [the computers record](../development/mail-and-data/computers-kit.md).
 
 <!-- guide covers: PhobosRadio_Desktop, PhobosRadio_ServerRack -->
 <!-- guide covers: PhobosRadio_Part* at the-parts -->

@@ -20,7 +20,7 @@
         "src/PhobosFramework/Setup",
         "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosSetup.xml"
       ],
-      "what": "The setup wizard, one picture per step as the owner's mods show it, for the owner to look at without playing (docs/development/first-load-setup-wizard.md). Closes the wizard without Finish or Skip, so no setting changes.",
+      "what": "The setup wizard, one picture per step as the owner's mods show it, for the owner to look at without playing (docs/development/archive/welcome-kit.md). Closes the wizard without Finish or Skip, so no setting changes.",
       "take": "python scripts/pictures.py take --set setup --apply, on the owner's word (it starts RimWorld and uses the graphics card); or as a step of a night plan for scripts/art-run.py",
       "game": "rimworld",
       "argument": "-dthorga-setup-pictures={folder}"

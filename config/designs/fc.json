@@ -4,7 +4,7 @@
   "id": "fc",
   "title": "The fine chemicals works",
   "records": [
-   "docs/development/chemistry-fine-chemicals.md"
+   "docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
   ],
   "since": {
    "PhobosChemistry": "0.28.0",
@@ -24,7 +24,7 @@
     "config/gate.json",
     "config/substances.json",
     "docs/modding/chemistry.md",
-    "record: docs/development/chemistry-fine-chemicals.md"
+    "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
    ],
    "state": "firm",
    "go": {
@@ -48,7 +48,7 @@
     "mods/PhobosChemistry/Common/Defs/",
     "src/PhobosFramework.Plants/",
     "config/trade-stock.json",
-    "record: docs/development/chemistry-fine-chemicals.md"
+    "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
    ],
    "state": "firm",
    "go": "waits",
@@ -91,7 +91,7 @@
     "ms-s13"
    ],
    "waits": [
-    "the analyser bench's AB1 (docs/development/analyser-bench.md), which is on no list yet"
+    "the analyser bench's AB1 (docs/development/signals-and-defence/analyser-bench.md), which is on no list yet"
    ],
    "rows": [
     "FC13",
@@ -209,9 +209,9 @@
     "fc-s4"
    ],
    "waits": [
-    "a measure of sickness in towns (docs/development/living-economy.md, its slice 2, not designed)",
-    "a person to hold: no faction leader has health (docs/development/client-states-wars-diplomacy.md)",
-    "diseases that spread (docs/development/medical-care-round-two.md, its slice 4)"
+    "a measure of sickness in towns (docs/development/world/living-economy.md, its slice 2, not designed)",
+    "a person to hold: no faction leader has health (docs/development/world/client-states-wars-diplomacy.md)",
+    "diseases that spread (docs/development/medical/medical-care-round-two.md, its slice 4)"
    ],
    "rows": [
     "FC39-FC41"
@@ -273,8 +273,8 @@
     "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Reactions.xml",
     "external/phobos-modkit/python/",
     "docs/modding/chemistry.md",
-    "docs/development/building-systems.md",
-    "record: docs/development/chemistry-fine-chemicals.md"
+    "docs/development/archive/building-systems.md",
+    "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
    ],
    "after": [
     "fc-s1"
@@ -305,7 +305,7 @@
    "touches": [
     "mods/PhobosChemistry/Common/Defs/",
     "config/trade-stock.json",
-    "record: docs/development/chemistry-fine-chemicals.md"
+    "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
    ],
    "state": "sketch",
    "rows": [

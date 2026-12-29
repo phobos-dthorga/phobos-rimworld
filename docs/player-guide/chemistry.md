@@ -380,6 +380,6 @@ The sums are real; what you see is helped a little.
 - The crude column's furnace is electric, and a real one burns some of its own gas and oil.
 - A block of asphalt holds several logs' worth of heat, and burns as one.
 
-Where each figure comes from is in [the design record](../development/building-systems.md#where-the-figures-come-from).
+Where each figure comes from is in [the design record](../development/archive/building-systems.md#where-the-figures-come-from).
 
 <!-- guide covers: PhobosChemistry_* -->

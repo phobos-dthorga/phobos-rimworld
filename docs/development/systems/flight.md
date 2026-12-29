@@ -4,7 +4,7 @@
 our own flight over a map (hover, circling, rolling take-off and landing, ropes and hoist, raiders by air), leaving and arriving
 in flight, cruising height, lift-off limits, the sling, refuelling on a journey, avionics, aim, dodging, countermeasures, jamming,
 the DMS air-defence tie-in and thirteen aircraft in the fold (the Chinook and Caracal added 1 Dec 2026, Vehicles 0.137.0). **Passed in game by the owner:** rows 49, 55, 140, 147, 187, 197, 199,
-254 and 282; row 57 in part. **Not yet tested in game:** everything else, including the hover, circling and the rolling take-off.
+254 and 282; row 57 in part. **No verdict given yet:** everything else, including the hover, circling and the rolling take-off.
 
 This page says how aircraft fly and fight now. Why they are this way is in the [decision log](../decisions/flight.md) and the
 [archived records](#why-it-is-this-way). Engines, turbines and the fuel ledger are on [engines and
@@ -158,7 +158,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 
 ### No engine between places
 
-Framework 0.979.0 ([airmanship](../airmanship.md#what-am-s1-built-and-how-it-differs), AM1, AM2 and AM9), for the player's aircraft with "Fuel and oil faults
+Framework 0.979.0 ([airmanship](../archive/airmanship.md#what-am-s1-built-and-how-it-differs), AM1, AM2 and AM9), for the player's aircraft with "Fuel and oil faults
 stop aircraft engines" on.
 
 - **With every engine out, or the tank down to its last drops, it glides** (`WorldGlide`): to a home with a map, else a town that is not hostile, else the smoothest
@@ -181,7 +181,7 @@ stop aircraft engines" on.
 
 ### Cold fuel between places
 
-Framework 0.988.0 ([airmanship](../airmanship.md#what-am-s3-built-and-how-it-differs), AM5 and AM6), under the same setting and "Cruising height between places".
+Framework 0.988.0 ([airmanship](../archive/airmanship.md#what-am-s3-built-and-how-it-differs), AM5 and AM6), under the same setting and "Cruising height between places".
 
 - **At -40 °C it flies lower** (`ColdFuel`, `ColdFuelRule`): a kilometre at a time, to the first height where the air ahead is warmer than that, never below the
   ground's clearance. At the lowest it may fly it flies faster too (`CruiseSpec.fastShare`), for the square of the speed in fuel (authored). It climbs back with 2 °C to spare.
@@ -192,7 +192,7 @@ Framework 0.988.0 ([airmanship](../airmanship.md#what-am-s3-built-and-how-it-dif
 
 ### Relighting between places
 
-Framework 0.989.0 ([airmanship](../airmanship.md#what-am-s4-built-and-how-it-differs), AM7 and AM8), under the same setting and "Stopped engines must be relit in the air".
+Framework 0.989.0 ([airmanship](../archive/airmanship.md#what-am-s4-built-and-how-it-differs), AM7 and AM8), under the same setting and "Stopped engines must be relit in the air".
 
 - **An engine that stopped between places for want of fuel stays stopped until it is relit** (`EngineRelights`, one kept by each vehicle's comp; `EngineStop.Relight`), whatever gives
   it fuel again. A ruined engine is repaired instead. Engines that stop over a map run again as they always have, and on the ground it is all forgotten.
@@ -210,7 +210,7 @@ Framework 0.989.0 ([airmanship](../airmanship.md#what-am-s4-built-and-how-it-dif
   launch under "Refuse it". Aircraft on our flight answer it themselves. Past the limit under "Allow", a launch costs 0.1 of
   hot-section life, or 8 engine health without a turbine system (authored).
 - **What a hover is judged against** is the most the aircraft may weigh (`Powertrain.MaxGrossKg`): a published take-off weight on the eleven real
-  helicopters and the Osprey, each helicopter with a hover figure from its own rotor (Framework 0.995.0; [the figures](../vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026)).
+  helicopters and the Osprey, each helicopter with a hover figure from its own rotor (Framework 0.995.0; [the figures](../archive/vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026)).
 - **A rotor drive** caps lift power at the main gearbox's `transmissionLimit` × its parts' condition (at least 0.05). Shipped:
   0.9 on most, Mongoose 0.8, Louie 0.86 (0.9 where unsourced, authored).
 - **Thrust-lifted pods** (Frog, Toad, Goliath) lift by `liftToWeightAtMaxGross` (1.5, 1.4, 1.2; authored); each thruster out takes
@@ -351,7 +351,7 @@ munitions](../archive/aircraft-munitions.md).
 
 ### Parachute airdrops and the hold
 
-An aircraft whose Def carries `PhobosAirdropExtension` drops by parachute (Framework 0.288.0; [the design](../airdrop.md)): a
+An aircraft whose Def carries `PhobosAirdropExtension` drops by parachute (Framework 0.288.0; [the design](../archive/airdrop.md)): a
 **drop pass** on our flight (`CompPhobosFlight.Drop.cs`: a straight line through the release point upwind of the target, people then
 bundles then vehicles, then on out), a **hover drop**, and from the world map `ArrivalAction_PhobosAirdrop` (a map, an empty tile as a
 caravan or depot, a gift). Each load is a `PhobosParachuteFaller`, a skyfaller and active transporter whose ground cell moves along its
@@ -576,7 +576,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **VTOL Vehicle's airborne state is read under two names** (`IsAirborne` and `IsFlying`); not checked against the installed mod.
 - **A raiders' aircraft lifts off without the rolling check**; one that cannot hover comes down at the next judge.
 - **Night counts twice in aim**: night is also poor visibility, so without a night sight the factor is 0.49 (inferred).
-- **The Osprey's terrain radar does nothing** but draw 20 A; the pod and infrared jammer keep working while their loads are shed.
+- **The Osprey's pod and infrared jammer** keep working while their loads are shed. (Its terrain radar lets it fly low: UA10.)
 - **The Hind carries 128 cartridges but has no map salvo**; they are spent only against DMS. So do the Chinook (120) and Caracal
   (60), whose map flares are their author's own, loaded with chemfuel: two stocks of flares on one helicopter.
 - **The Chinook's and Caracal's hook and searchlight are ours or their author's by two settings** (ours only by default, Framework
@@ -613,8 +613,8 @@ None of these is a test in game.
   Hawk](../archive/uh60-blackhawk.md), [the C-17](../archive/c17-globemaster.md), [the Chinook and Caracal](../archive/transport-helicopters.md), and, with [upgrades and
   fittings](upgrades-and-fittings.md), [aircraft service-life upgrades](../archive/aircraft-service-life-upgrades.md).
 - **Records kept in place** (they cover flight and another system): [thin air, turbines and aircraft
-  fuel](../vehicle-altitude-and-turbines.md), [refuelling from cargo](../archive/vehicle-cargo-refuel.md), [air-defence
-  tie-ins](../air-defence-tie-ins.md), [modern military aircraft and vehicles](../modern-military-vehicles.md), [the V-22
-  Osprey](../vehicle-osprey.md), [aircraft munitions](../archive/aircraft-munitions.md).
+  fuel](../archive/vehicle-altitude-and-turbines.md), [refuelling from cargo](../archive/vehicle-cargo-refuel.md), [air-defence
+  tie-ins](../signals-and-defence/air-defence-tie-ins.md), [modern military aircraft and vehicles](../archive/modern-military-vehicles.md), [the V-22
+  Osprey](../archive/vehicle-osprey.md), [aircraft munitions](../archive/aircraft-munitions.md).
 
-**Designed, not built** (23 Dec 2026): [attack runs and sorties](../aircraft-attack-runs.md) and [the F-35B](../vehicle-f35b.md). This page is rewritten by the slices that build them.
+**Built since, and not described here yet** (30 Dec 2026): attack runs, stores and their aiming, an aeroplane's own flight, and height as armour. Until this page tells of them, read [attack runs and sorties](../archive/aircraft-attack-runs.md) and [the F-35B](../aircraft/vehicle-f35b.md). This page is rewritten by the slices that build them.

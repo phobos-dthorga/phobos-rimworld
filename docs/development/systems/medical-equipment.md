@@ -8,7 +8,7 @@ electrolyser and the liquid oxygen store; with More Injuries the needle decompre
 plumbing. Not built: hydrogen as a room gas, the vents and the hydrogen detector. **Passed in game by the owner:** row 166
 (doctors still use the oxygen, hand pump and fluids kits with many wounded on the map); row 301 in part (the medical sub-tab).
 Reported working by the owner before the test list: a patient's breathing improving on the concentrator (5 Nov 2026, on 0.1.0) and
-the burn unit bed with its treatment (6 Nov 2026, on 0.2.0). **Not yet tested in game:** everything else, including rows 95, 117,
+the burn unit bed with its treatment (6 Nov 2026, on 0.2.0). **No verdict given yet:** everything else, including rows 95, 117,
 428 and 432.
 
 This page says how D'thorga Medical's machines, beds, kits and showers work now: what each one does to a patient, and how doctors
@@ -44,7 +44,7 @@ and air](gases-and-air.md). Why the equipment is this way is in the [decision lo
 - **Water comes from Dubs Bad Hygiene's plumbing when that mod runs**, not in its lite mode. Otherwise the electrolyser's and the
   showers' water is assumed.
 - **Hydrogen is not built.** The electrolyser's hydrogen is vented and vanishes; the gas and the vents are a design ([ventilation
-  and hydrogen](../ventilation-and-hydrogen.md)).
+  and hydrogen](../machines-and-chemistry/ventilation-and-hydrogen.md)).
 - **Every figure is authored unless a source is named**: power draws, patient counts, breathing offsets, gas use and thresholds.
   The sourced figures are carbon monoxide's half-lives, the shower's water and the electrolyser's energy.
 
@@ -217,7 +217,7 @@ residue and fallout dust that also send someone here, are on [injuries and care]
 
 The electrolyser's hydrogen is vented and vanishes. The design makes hydrogen a flammable room gas of ours, with an extractor
 fan, a passive vent, a fume hood and a hydrogen detector; none is built. The design is in [ventilation and
-hydrogen](../ventilation-and-hydrogen.md); the gas layer it would join is on [gases and air](gases-and-air.md).
+hydrogen](../machines-and-chemistry/ventilation-and-hydrogen.md); the gas layer it would join is on [gases and air](gases-and-air.md).
 
 ### Research and the Architect
 
@@ -484,8 +484,8 @@ None of these is a test in game.
   care](medical-injuries-and-care.md).
 - **Player guide**: [Medical, Equipment](../../player-guide/medical.md#equipment).
 - **Records kept in place** (they cover the equipment and another system): [ventilation and
-  hydrogen](../ventilation-and-hydrogen.md) (designed, not built), [soft-dependency cross-links](../soft-dependency-crosslinks.md)
-  (SD22, SD23). Also cited: [the sound catalogue](../sound-catalogue.md) (the machines' sounds) and [the research gates
+  hydrogen](../machines-and-chemistry/ventilation-and-hydrogen.md) (designed, not built), [soft-dependency cross-links](../archive/soft-dependency-crosslinks.md)
+  (SD22, SD23). Also cited: [the sound catalogue](../art-and-sound/sound-catalogue.md) (the machines' sounds) and [the research gates
   audit](../archive/research-gates-audit-2026-11-17.md) (what is left off the tree).
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X1: the vitals monitor writes its readings into the patient's chart (design only).
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X1: the vitals monitor writes its readings into the patient's chart (design only).

@@ -70,7 +70,7 @@ flowchart TD
 - **A near, clean line is kept** [A] even when a far one is stronger: nothing sounds better than clean, and help from near comes sooner.
 - **Signals are never added together.** Each call goes through the one antenna that serves it best, as before.
 - **Relays carry only the near search.** They are VHF and UHF repeaters
-  ([how relays work](../radio-advice-and-relays.md#relays)); this needs nothing new of them, except that their search now starts from
+  ([how relays work](../radio/radio-advice-and-relays.md#relays)); this needs nothing new of them, except that their search now starts from
   every antenna at once.
 
 ## The beam

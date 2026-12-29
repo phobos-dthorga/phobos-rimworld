@@ -5,7 +5,7 @@ Farming 0.7.9, with the wider way round added at Framework 0.277.0. Built: our o
 of up to three behind, the articulated tractor, trailers that cannot drive, set-up and pack-up by hand, set-out pieces and canvas
 rooms, the cold box on the power lead, five trailers of ours, towing on the map and the world map, the wider way round, the
 recovery winch and tow, and pushing by hand. **Passed in game by the owner:** row 441 (a trailer hitched on its drawbar); row 56
-(towing a trailer) in part. **Not yet tested in game:** everything else, the wider way round (row 485) among it.
+(towing a trailer) in part. **No verdict given yet:** everything else, the wider way round (row 485) among it.
 
 This page says how hitches and trailers work now. Why they are this way is in the [decision
 log](../decisions/hitches-and-trailers.md) and the [archived records](#why-it-is-this-way). How the vehicle code is laid out in
@@ -125,7 +125,7 @@ trailer stopped by a fence.
     thing's own path cost to its cell, 14 for a crop such as corn as written, so a field is already as dear as mud. Nothing to
     protect.
   - **A remote-driven vehicle keeping to radio cover**: built in Framework 0.279.0 and Radio 0.14.0, in
-    [autonomous vehicles](../autonomous-vehicles.md#step-8-keeping-to-radio-cover-framework-02790-radio-0140).
+    [autonomous vehicles](../archive/autonomous-vehicles.md#step-8-keeping-to-radio-cover-framework-02790-radio-0140).
 - **A cost grid must stand down for a drive that needs exact cells** (learned at 0.278.1): ask of any new one which of our runs
   drive a line cell for cell.
 
@@ -185,7 +185,7 @@ the train's weight in Engineer.
 
 ### A deck that carries a vehicle
 
-Framework 0.905.0 ([the low loader's record](../vehicle-low-loader.md)). A trailer with a hold and a deck comp carries a land vehicle.
+Framework 0.905.0 ([the low loader's record](../vehicles/vehicle-low-loader.md)). A trailer with a hold and a deck comp carries a land vehicle.
 
 - **The ramps are its set-up**, done by hand by as many colonists as come, and the only set-up done while hitched. Ramps down holds it still.
 - **A vehicle drives up them** with a driver and fuel, within the hold's reach. Its people stay in it, or get down into the truck's free
@@ -464,7 +464,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **The chain's length is in C# only** (`hitchMostBehind`, 3); add the field to the rules XML to tune it.
 - **The recovery tow is never offered for aircraft, boats or trailers**; pushing exists only inside bay trips.
 - **The catalogue's other trailers are not built**: the dry-goods locker, the prisoner transport and the rest
-  ([working trailers](../vehicle-trailers.md)).
+  ([working trailers](../vehicles/vehicle-trailers.md)).
 - **Found while writing (inferred from the code, not tested in game):**
   - **The second and third vehicles in a chain check traps against the one in front**, not the head (`VehicleTraps.cs:36`).
   - **The world map lists only the first held trailer** of a chain (`Sling/SlingDrawing.cs:35,214`).
@@ -494,5 +494,5 @@ None of these is a test in game.
 - **Archived records**, kept unchanged for their history: [the hitch and the generic trailer](../archive/vehicle-hitch-design.md)
   (with RimThunder's way of following).
 - **Records kept in place** (they cover trailers and another system, or trailers still to build): [working
-  trailers](../vehicle-trailers.md), [the field kitchen trailer](../vehicle-field-kitchen.md), [the prisoner transport
-  trailer](../vehicle-prisoner-transport.md), [vehicle upgrades, round two](../vehicle-upgrades-round-two.md).
+  trailers](../vehicles/vehicle-trailers.md), [the field kitchen trailer](../archive/vehicle-field-kitchen.md), [the prisoner transport
+  trailer](../vehicles/vehicle-trailers.md#the-prisoner-transport-trailer-13-nov-2026), [vehicle upgrades, round two](../archive/vehicle-upgrades-round-two.md).

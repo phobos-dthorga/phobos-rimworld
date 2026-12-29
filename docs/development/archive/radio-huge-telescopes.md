@@ -2,7 +2,7 @@
 
 **Status (4 Dec 2026): built whole** in Radio Framework 0.193.0, its pictures with it. [As built](#as-built-radio-framework-01930-4-dec-2026) says what differs from the design below, which is kept as it was shown to the owner. The owner chose the three shapes, the benefits and the strength of the research by card.
 
-**Where it came from.** The owner, after [a telescope in orbit](../radio-hydrogen-line.md#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026) was built: "Maybe we can implement a really huge radio telescope with enhanced
+**Where it came from.** The owner, after [a telescope in orbit](radio-hydrogen-line.md#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026) was built: "Maybe we can implement a really huge radio telescope with enhanced
 research results and benefits?" Then, on its shape: "How about: A bowl in the ground, a giant dish that turns, a whole valley, off the map. And we can perhaps implement our radio sim code with these too". And on its screens: "This too should be
 visually striking with its UIs as well, perhaps in more ways than one".
 
@@ -348,11 +348,11 @@ Given on the Companion's Decisions page on 4 Dec 2026: **all three, then one tes
 - **Molecules**: McGuire, ["2021 Census of Interstellar, Circumstellar, Extragalactic, Protoplanetary Disk, and Exoplanetary Molecules", arXiv 2109.13848](https://arxiv.org/abs/2109.13848)
 - **Frequencies**: [Recommendation ITU-R RA.314-11](https://www.itu.int/rec/R-REC-RA.314), "Preferred frequency bands for radio astronomical measurements below 1 THz", its table of lines
 - **Pulsars**: [Pulsar, Wikipedia](https://en.wikipedia.org/wiki/Pulsar); ["Autonomous Spacecraft Navigation Based on Pulsar Timing Information", arXiv 1111.1138](https://arxiv.org/abs/1111.1138)
-- **Machine noise**: Recommendation ITU-R P.372, as in [machine noise](../radio-machine-noise.md)
+- **Machine noise**: Recommendation ITU-R P.372, as in [machine noise](radio-machine-noise.md)
 - **A message as a picture**: [the Arecibo message, Wikipedia](https://en.wikipedia.org/wiki/Arecibo_message): 1,679 pulses, which only make sense as 73 rows of 23
 
-**Linked from [Altered Carbon tie-ins](../altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV61: a cast not meant for us, caught as the odd signal is.
+**Linked from [Altered Carbon tie-ins](../other-mods/altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV61: a cast not meant for us, caught as the odd signal is.
 
-**Linked from [D'thorga Genomes](../genomes.md)** (29 Dec 2026, design only): GN79, a sketch: the odd signal (HT14) ending in a message that carries a genome.
+**Linked from [D'thorga Genomes](../medical/genomes.md)** (29 Dec 2026, design only): GN79, a sketch: the odd signal (HT14) ending in a message that carries a genome.
 
-**Linked from [research, letters and payback](../research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): the book of telescope finds (HT8) is a paper of a kind already; RW24 would let kinds be added as data.
+**Linked from [research, letters and payback](../mail-and-data/research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026, design only): the book of telescope finds (HT8) is a paper of a kind already; RW24 would let kinds be added as data.

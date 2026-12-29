@@ -3,7 +3,7 @@
 **What was bought.** Two images, two tries of one part, from the OpenAI image API (gpt-image-2, high quality), on the owner's "Proceed
 with Step #4" (the step's art comes first, by their rule), with a US$0.55 cap. Dry run first: at most US$0.52. Spent: about
 **US$0.28** (US$0.138 each). Request: [remote-kit-antenna.json](remote-kit-antenna.json); design: [autonomous vehicles by
-radio](../../../docs/development/autonomous-vehicles.md), step 4.
+radio](../../../docs/development/archive/autonomous-vehicles.md), step 4.
 
 **The idea [A].** Seen from straight above, an upright whip is a dot, so it is drawn as real military trucks carry their whips:
 bent back and tied down along the vehicle, from a round mount on the cab, with the data radio's box beside it.

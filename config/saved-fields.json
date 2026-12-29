@@ -1,5 +1,5 @@
 {
-  "description": "Fields of our saving classes that their save never names, each with why it need not be saved: worked out again after a load, or saved another way (tests/test_saved_fields.py; gate review item 7, docs/development/gate-improvements.md). A new field that needs no saving says so in its comment, or is marked [Unsaved], rather than coming here; this list is what the check found when it was written. Take an entry out once its field is saved or gone: the test says when one excuses nothing.",
+  "description": "Fields of our saving classes that their save never names, each with why it need not be saved: worked out again after a load, or saved another way (tests/test_saved_fields.py; gate review item 7, docs/development/archive/gate-improvements.md). A new field that needs no saving says so in its comment, or is marked [Unsaved], rather than coming here; this list is what the check found when it was written. Take an entry out once its field is saved or gone: the test says when one excuses nothing.",
   "types": {},
   "fields": {
     "BackboneLink.Signature": "Cache stamp, worked out again when first asked.",

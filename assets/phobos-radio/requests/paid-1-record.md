@@ -9,10 +9,10 @@ are exported and ship in Radio 0.4.0; the terminal, both amplifiers and the seco
   station, the whip (a stand-in) and the mast on the paid route, the coax icon on the local night run, and keeping the coax atlases,
   the signal icon and the hand-held. The owner: "The ones you recommend keeping are genuinely good, yes, so I agree with you there."
 - By card, the same day: the base station's two tries are "One of each, they could each have wildly different stats to each of
-  them :)", so a radio desk and a radio terminal, each its own station ([radio stations](../../../docs/development/radio-stations.md));
+  them :)", so a radio desk and a radio terminal, each its own station ([radio stations](../../../docs/development/archive/radio-stations.md));
   the hand-held is left out; go for the dry run.
 - The rule this batch follows: what appears in the game world is made on the paid route, two tries each, the owner picking one card
-  each (`assets/AGENTS.md`), under [paid image generation rules](../../../docs/development/paid-image-generation-rules.md).
+  each (`assets/AGENTS.md`), under [paid image generation rules](../../../docs/development/art-and-sound/paid-image-generation-rules.md).
 
 ## The requests ([paid-1.json](paid-1.json))
 

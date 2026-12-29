@@ -138,7 +138,7 @@ flowchart TD
     E -- "none" --> F["Morse, then digital,<br/>where the set has them"]
 ```
 
-This leans on relays: [how relays work](../radio-advice-and-relays.md#relays). It needs nothing new of them but the booking of a satellite's
+This leans on relays: [how relays work](../radio/radio-advice-and-relays.md#relays). It needs nothing new of them but the booking of a satellite's
 channel for a call that its search did not go through.
 
 ## Cost
@@ -168,4 +168,4 @@ Stated before building; **to be measured in the game** with `scripts/perf.py` wh
 
 **Risk: none.** Nothing here can lose a thing or a person, so it has no setting of its own. Calls to hostile factions keep theirs.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD22 and RMD23: the pocket terminal on the move, with its button in the world view.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): RMD22 and RMD23: the pocket terminal on the move, with its button in the world view.

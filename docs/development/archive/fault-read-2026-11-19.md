@@ -6,7 +6,7 @@ Vehicles 0.82.0, [as fixed](#as-fixed-framework-01630-and-vehicles-0820)). The f
 once open for the owner, chosen on 19 Nov 2026: A2 with W6 and W8 fixed in Framework 0.167.0 with Vehicles 0.84.0; U2 was no fault.
 
 The Osprey's design asks for "a fault-read by a separate reader before the install" as part of its first batch
-([the V-22 Osprey](../vehicle-osprey.md#the-first-batch)); the owner gave the go on 19 November 2026. Four independent reads, one per
+([the V-22 Osprey](vehicle-osprey.md#the-first-batch)); the owner gave the go on 19 November 2026. Four independent reads, one per
 area, by fresh readers who had seen none of the work: the Osprey's Defs and patches; the core of
 [our own flight over the map](vehicle-flight-over-the-map.md); what was added on top of it (raiders by Osprey, ropes and the hoist,
 stock helicopters, the landing-surface rule); and the Osprey's own systems with [armour by class](vehicle-armour.md). Each read ours

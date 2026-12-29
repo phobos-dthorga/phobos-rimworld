@@ -14,7 +14,7 @@ patients, to pretty much everything [if] there's a medically valid reason for it
 each card, chosen or not**, so a later change of mind starts from the same list.
 
 How dosing works today: [injuries and care](../systems/medical-injuries-and-care.md#doctors-who-dose). The earlier record this one takes
-a part of: [vaccines and prevention](../vaccines-and-prevention.md) (its proposal 1 becomes a care need here; its proposals 2 to 4 stay
+a part of: [vaccines and prevention](../medical/medical-care-round-two.md#vaccines-and-prevention-for-healthy-pawns-design-7-nov-2026) (its proposal 1 becomes a care need here; its proposals 2 to 4 stay
 there).
 
 ## Read this first
@@ -236,7 +236,7 @@ above their floors. Added:
 1. **No addiction for a small need.** An addictive item is given only for a serious or life-threatening need (the owner's card 6).
 2. **Never start a dependency that kills when it stops** (luciferium and its kin). Someone already dependent is the game's own
    schedule to keep supplied; we never begin one. **This covers what doctors do by rule.** A player's own explicit order may begin one
-   (the owner, 24 Dec 2026, by card `fc-own-order` of [the fine chemicals works](../chemistry-fine-chemicals.md)), with its whole
+   (the owner, 24 Dec 2026, by card `fc-own-order` of [the fine chemicals works](../machines-and-chemistry/chemistry-fine-chemicals.md)), with its whole
    consequence; that order is that record's design, not built. **Prisoners are outside this rule's protection where the player's own
    care rule says so** (the owner, 24 Dec 2026, card `fc-prisoner-exception`: "Anyone by order; a prisoner needs no order"): a care rule
    the player sets may begin one on a prisoner, which is that record's design too, and not built. As built today the rule protects everyone.
@@ -532,6 +532,6 @@ its use-effect comp), both by the Vanilla Expanded team; the game's own market v
 patched Defs file, read with a throwaway script for every item that gives a condition through a use effect, or slows bleeding or raises
 consciousness or a blood capacity.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X6: prevention planned from the patient's chart; RMD9 to RMD15 are the chart itself, a paper one at the bed in D'thorga Medical.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X6: prevention planned from the patient's chart; RMD9 to RMD15 are the chart itself, a paper one at the bed in D'thorga Medical.
 
-**Linked from [the fine chemicals works](../chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a sentence on what the lethal-dependency rule covers, written into rule 2 on 24 Dec 2026 on the owner's answer to card fc-own-order.
+**Linked from [the fine chemicals works](../machines-and-chemistry/chemistry-fine-chemicals.md#what-each-other-record-gains)** (24 Dec 2026, design only): a sentence on what the lethal-dependency rule covers, written into rule 2 on 24 Dec 2026 on the owner's answer to card fc-own-order.

@@ -943,7 +943,7 @@ are decides what each building gets.
 to it; a launch bay in D'thorga Framework does this with its chosen load. Show what each building holds wherever the player picks one.
 
 **Ours:** D'thorga Radio's satellite launch silo, where the owner found it "completely random what satellite silo is chosen". The cause was found
-by reading the code while planning the fix on 20 Dec 2026 ([launch control](../development/launch-control.md#lc6-what-was-found), LC6);
+by reading the code while planning the fix on 20 Dec 2026 ([launch control](../development/space/launch-control.md#lc6-what-was-found), LC6);
 nothing in play recorded which launch went wrong. Fixed in Radio 0.535.0 (LC6a): each silo has a **Load** button, a postfix on `FindBestFuel`
 searches again for the chosen kind alone, and each launch writes a line to the log, so the next wrong one can be traced.
 
@@ -987,13 +987,13 @@ common: patches applied from a class marked `[StaticConstructorOnStartup]` go on
 **Ours:** D'thorga Patches cut a damaged Harrier's or Prowler's dodge below its author's figure. On 29 Dec 2026 Supplemental Framework
 for VTOL Vehicle gained a postfix on the same methods that sets the dodge from its new sliders, applied at start-up after ours, so a
 damaged aircraft dodged as well as a sound one. Found by comparing the two builds' code; fixed in Patches 0.67.3 with
-`Priority.Last` ([the record](../development/potemkinvillager-updates-2026-12-29.md), PV2).
+`Priority.Last` ([the record](../development/other-mods/potemkinvillager-updates-2026-12-29.md), PV2).
 
 The other way round, the same day: D'thorga Signals and Society holds a raid back for its warning by skipping `Storyteller.TryFire`, and the
 game fires it again later from its queue. Hard Burn turns a fresh raid on a ship in space into a ship fight from a prefix on the same method,
 and passes over a raid that somebody has already skipped or that comes from the queue. Whichever loaded first decided. Found by reading both
 mods' code before the two were ever run together; ordered with `HarmonyAfter` in 0.594.1
-([the record](../development/hard-burn-review-2026-12-29.md), HB1).
+([the record](../development/archive/hard-burn-review-2026-12-29.md), HB1).
 
 ## A copied job that never gives work
 

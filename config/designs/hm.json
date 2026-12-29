@@ -3,7 +3,7 @@
   "project": {
     "id": "hm",
     "title": "Huge machines and process machinery",
-    "records": ["docs/development/huge-machines-and-process-machinery.md"]
+    "records": ["docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md"]
   },
   "slices": [
     {

@@ -3,7 +3,7 @@
 **What was bought.** Three attempts of one vehicle body, D'thorga Farming's combine harvester, north facing, bare (no front), from
 the OpenAI image API (gpt-image-2, medium quality, 1536 x 2048), at the owner's go of 19 Nov 2026 with a US$0.50 cap. Dry run first:
 at most US$0.46. Spent: about **US$0.223** (US$0.0742 each, from the returned token counts; none an estimate). Request:
-[combine-pilot.json](combine-pilot.json); design: [farming batch one](../../../docs/development/farming-batch-one.md).
+[combine-pilot.json](combine-pilot.json); design: [farming batch one](../../../docs/development/archive/farming-batch-one.md).
 
 **Reference, our own.** Image 1, the approved Talus tipper's north body, for style only. No game or other author's art was uploaded.
 The runner's near-copy check flagged none of the three.
@@ -24,5 +24,5 @@ height; the request asked for a tenth).
 export will set the drawn size to fit the 4-cell footprint rather than regenerate (rule 11: scripts do sizes for free).
 
 **Decision (owner, 19 Nov 2026):** attempt 1 is the combine's default body, and **all three are kept for use**: "I feel that we use
-all of these". Attempts 2 and 3 are the first candidates for [alternate looks](../../../docs/development/alternate-looks.md), so all
+all of these". Attempts 2 and 3 are the first candidates for [alternate looks](../../../docs/development/art-and-sound/alternate-looks.md), so all
 three went to `art-masters` (`vehicles/farming/combine-body-north-1` to `-3`, commit 97380a7), none to `art-references`.

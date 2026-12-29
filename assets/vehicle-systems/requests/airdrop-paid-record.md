@@ -1,6 +1,6 @@
 # Airdrop pictures: run and review (25 Nov 2026)
 
-**The owner's direction.** Answer 9 of the airdrop's question cards (25 Nov 2026, `docs/development/airdrop.md`): paid art, **US$1.50
+**The owner's direction.** Answer 9 of the airdrop's question cards (25 Nov 2026, `docs/development/archive/airdrop.md`): paid art, **US$1.50
 cap**, nine in-world pictures with two tries each, a rigger's table of our own, picks on D'thorga Companion's Picks page; the buttons'
 icons on the free night run.
 

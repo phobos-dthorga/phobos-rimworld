@@ -3,8 +3,8 @@
 **Status (30 Dec 2026):** two tries of her bare body are made, measured and exported. **The owner picked try 2** (card `f35b-body`, 30 Dec 2026). Nothing of hers is
 in the game yet: she waits for her engine sounds (card `f35-sound-first`).
 
-**Spent so far: US$0.60 of the owner's US$5.00 cap** (card `f35-picture-cap`, 28 Dec 2026: "Up to US$5: her body and doors first"). Piece `f35-s10.1` of [her design](../../../docs/development/vehicle-f35b.md).
-Request: [f35b-paid.json](f35b-paid.json). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
+**Spent so far: US$0.60 of the owner's US$5.00 cap** (card `f35-picture-cap`, 28 Dec 2026: "Up to US$5: her body and doors first"). Piece `f35-s10.1` of [her design](../../../docs/development/aircraft/vehicle-f35b.md).
+Request: [f35b-paid.json](f35b-paid.json). Made under [the paid rules](../../../docs/development/art-and-sound/paid-image-generation-rules.md#running-the-fal-engine).
 
 ## What was spent
 

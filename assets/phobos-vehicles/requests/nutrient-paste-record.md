@@ -1,6 +1,6 @@
 # Nutrient paste pictures: run and review (23 Nov 2026)
 
-**What was bought.** Six pictures for D'thorga Vehicles 0.116.0 ([nutrient paste on vehicles](../../../docs/development/vehicle-nutrient-paste.md),
+**What was bought.** Six pictures for D'thorga Vehicles 0.116.0 ([nutrient paste on vehicles](../../../docs/development/archive/vehicle-nutrient-paste.md),
 NP4 and NP5): the Billy's paste tap, the paste bake and the fine paste bake, two attempts each, from the OpenAI image API (gpt-image-2, edits
 endpoint, medium quality), at the owner's word (23 Nov 2026: "Go ahead with NP3 to NP5", art "paid or otherwise"). Dry run first: at most
 US$0.70, the cap the same. Spent: about **US$0.34** for six images. Request: [nutrient-paste.json](nutrient-paste.json); the run's report is

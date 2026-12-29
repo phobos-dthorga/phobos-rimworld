@@ -5,7 +5,7 @@ works, stages that do something when a reading gets high or low, builders who co
 log. The generator hall, the wood chipper and the computers run on it. **It needs no code**: a system is one Def, and your building names
 it in a comp. This guide follows the example mod [`examples/DthorgaMachineExample`](../../examples/DthorgaMachineExample/README.md), a
 small generator; every marked example is taken word for word from its files. The design is
-[docs/development/machine-systems.md](../development/machine-systems.md). [Back to the modders' guides](README.md).
+[docs/development/machines-and-chemistry/machine-systems.md](../development/machines-and-chemistry/machine-systems.md). [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)
 

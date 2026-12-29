@@ -4,11 +4,11 @@
     "id": "fa",
     "title": "Factions that plan their attacks",
     "records": [
-      "docs/development/faction-attacks.md",
+      "docs/development/world/faction-attacks.md",
       "docs/development/archive/faction-attacks-handoff.md",
       "docs/development/archive/faction-attacks-slice-2-handoff.md",
       "docs/development/archive/faction-attacks-slice-3-handoff.md",
-      "docs/development/rtg-carried.md"
+      "docs/development/archive/rtg-carried.md"
     ],
     "since": {
       "D'thorga Framework": "0.795.0",
@@ -188,7 +188,7 @@
     {
       "id": "fa-s9",
       "name": "The listening post at a repeater mast (RC11 of rtg-carried.md): a post and a working generator at a mast hear a plan's stages",
-      "touches": ["src/PhobosRadio/Services/MastListening.cs", "src/PhobosRadio/Services/PlanSigns.cs", "src/PhobosRadio/Services/TownLossNews.cs", "src/PhobosRadio/Services/RelayNodes.cs", "src/PhobosRadio/Services/MastGenerators.cs", "src/PhobosRadio/Defs/", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "mods/PhobosRadioFramework/Common/Defs/Knowledge.xml", "record: docs/development/rtg-carried.md"],
+      "touches": ["src/PhobosRadio/Services/MastListening.cs", "src/PhobosRadio/Services/PlanSigns.cs", "src/PhobosRadio/Services/TownLossNews.cs", "src/PhobosRadio/Services/RelayNodes.cs", "src/PhobosRadio/Services/MastGenerators.cs", "src/PhobosRadio/Defs/", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "mods/PhobosRadioFramework/Common/Defs/Knowledge.xml", "record: docs/development/archive/rtg-carried.md"],
       "state": "firm",
       "go": {
         "date": "2026-12-23",
@@ -336,7 +336,7 @@
         "scripts/AGENTS.md",
         "config/decisions.json",
         "external/phobos-modkit",
-        "record: docs/development/faction-attacks.md"
+        "record: docs/development/world/faction-attacks.md"
       ],
       "pieces": [
         {
@@ -411,8 +411,8 @@
       "name": "Attacks of their own choosing, each behind its own setting, off: far sites, convoys, aircraft on the ground, air strikes",
       "state": "sketch",
       "waits": [
-        "ar-s2 of the attack runs list, for FA49: enemy air strikes fly the shared attack runs (docs/development/aircraft-attack-runs.md)",
-        "what they could know of our convoys: our trade calls overheard (SI47, docs/development/signals-intelligence.md)"
+        "ar-s2 of the attack runs list, for FA49: enemy air strikes fly the shared attack runs (docs/development/archive/aircraft-attack-runs.md)",
+        "what they could know of our convoys: our trade calls overheard (SI47, docs/development/signals-and-defence/signals-intelligence.md)"
       ],
       "rows": [
         "FA40",
@@ -430,7 +430,7 @@
         "rw-s1"
       ],
       "waits": [
-        "a commander's hand on the net, known by listening (SI22, docs/development/signals-intelligence.md)"
+        "a commander's hand on the net, known by listening (SI22, docs/development/signals-and-defence/signals-intelligence.md)"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 # Phobos sounds: generation requests and records
 
 Sound effects for any of our mods, made locally with Stable Audio 3 (Stability AI) through ComfyUI. How it works, the licence
-and the review aids: [sound generation](../../docs/development/sound-generation.md).
+and the review aids: [sound generation](../../docs/development/art-and-sound/sound-generation.md).
 
 - `requests/`: request files for `python scripts/art-run.py generate <file> --stop-at HH:MM`.
 - `generated/`: candidates (FLAC masters with a JSON record each), review copies and the listening page `sound-review.html`.
@@ -9,7 +9,7 @@ and the review aids: [sound generation](../../docs/development/sound-generation.
 
 | Request file | What | Status |
 | --- | --- | --- |
-| [pilot.json](requests/pilot.json) | Generator loop, oxygen concentrator hum, sonar ping, switch click; full-steps and distilled engines, seeds 11 and 12 | Run 10 Nov 2026 on the processor (16 sounds, 8 minutes). **The owner picked** the distilled concentrator hum (12; the full-steps seed 12 with an 11 kHz low-pass is the runner-up), the distilled generator loop (11), sonar ping (11) and switch click (11), all on 10 Nov 2026: [picks.json](picks.json). Findings in the [design record](../../docs/development/sound-generation.md#the-pilot-10-nov-2026) |
+| [pilot.json](requests/pilot.json) | Generator loop, oxygen concentrator hum, sonar ping, switch click; full-steps and distilled engines, seeds 11 and 12 | Run 10 Nov 2026 on the processor (16 sounds, 8 minutes). **The owner picked** the distilled concentrator hum (12; the full-steps seed 12 with an 11 kHz low-pass is the runner-up), the distilled generator loop (11), sonar ping (11) and switch click (11), all on 10 Nov 2026: [picks.json](picks.json). Findings in the [design record](../../docs/development/art-and-sound/sound-generation.md#the-pilot-10-nov-2026) |
 | [generic-library.json](requests/generic-library.json) | The generic library, S3 to S17 (fuel nozzle, jump-start kit, warning chime, tyre burst, knock, brakes, oxygen regulator, cargo and more) | Run 10 Nov 2026; shipped in Framework 0.75.0, Medical 0.13.0, Vehicles 0.34.0 |
 | [phase1-vehicles.json](requests/phase1-vehicles.json) | Phase 1: engines, doors, air brakes and sputter for our vehicles | Run 10 to 11 Nov 2026; shipped in Framework 0.76.0, Vehicles 0.35.0 |
 | [phase2-vehicles-at-work.json](requests/phase2-vehicles-at-work.json) | Phase 2: our vehicles at work (pumping, tipping, drilling, surveying, diving) | Run 11 Nov 2026; shipped in Framework 0.82.0, Vehicles 0.39.0 |

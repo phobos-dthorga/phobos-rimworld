@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "How the art audit (python scripts/art-audit.py, phobos-modkit's art-audit) reads this repository: where shipped images are, the records beside them, how a record says the picture was made, and borrowings and images accepted as they are. Kinds are decided by the pattern that matches first in a record, so a generated picture whose record mentions the stand-in it replaced stays generated. Accepted entries are agent choices from docs/development/art-backlog.md unless they name the owner; the owner may revise any.",
+  "description": "How the art audit (python scripts/art-audit.py, phobos-modkit's art-audit) reads this repository: where shipped images are, the records beside them, how a record says the picture was made, and borrowings and images accepted as they are. Kinds are decided by the pattern that matches first in a record, so a generated picture whose record mentions the stand-in it replaced stays generated. Accepted entries are agent choices from docs/development/archive/art-backlog.md unless they name the owner; the owner may revise any.",
   "game": "rimworld",
   "images": ["mods/*/**/Textures/**/*.png"],
   "groupBy": ["mods/*", "src/*"],
@@ -31,7 +31,7 @@
     {"texture": "Phobos/Vehicles/SeabedCrawler/*", "owner": "*TestHull*",
      "reason": "the Crawler's body on the submarine test hull: kept, dev-only and cannot be built"},
     {"texture": "Things/Building/*", "owner": "PhobosSubmarines_*",
-     "reason": "the game's own column, comms console and battery, by path and tinted, on D'thorga Submarines' tubes, stations and switchboard inside her, and the game's door blueprint on her watertight door: never built by the player, and kept until those pieces have pictures of their own (her wall, bulkheads, doors and hatches took the owner's pick of the paid sheet hull-structure on 19 Dec 2026; docs/development/strategic-submarine-hull.md)"},
+     "reason": "the game's own column, comms console and battery, by path and tinted, on D'thorga Submarines' tubes, stations and switchboard inside her, and the game's door blueprint on her watertight door: never built by the player, and kept until those pieces have pictures of their own (her wall, bulkheads, doors and hatches took the owner's pick of the paid sheet hull-structure on 19 Dec 2026; docs/development/archive/strategic-submarine-hull.md)"},
     {"texture": "UI/Gizmos/ExtractOxygen_Gizmo",
      "reason": "Vanilla Gravship Expanded's own canister button on the liquid oxygen store, used in place (allowed reuse)"},
     {"texture": "Phobos/Radio/World/RelayMast", "owner": "PhobosRadio_SettlementRadio*", "reason": "another faction's settlement radio is never drawn: it has a picture only because the game asks every thing for one (Radio 0.26.0); the spacer and Empire kits' sets (Radio 0.77.0) likewise"},

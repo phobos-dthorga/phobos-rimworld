@@ -4,8 +4,8 @@
   "id": "sv",
   "title": "Altered Carbon 2 tie-ins: minds on our links, bodies kept by our machines",
   "records": [
-   "docs/development/altered-carbon-tie-ins.md",
-   "docs/development/altered-carbon-plans.md"
+   "docs/development/other-mods/altered-carbon-tie-ins.md",
+   "docs/development/other-mods/altered-carbon-plans.md"
   ]
  },
  "slices": [
@@ -95,7 +95,7 @@
     "src/PhobosRadio/Services/RoundTrips.cs",
     "src/PhobosFramework.Vehicles/Remote/RemoteControl.cs",
     "mods/PhobosRadioFramework/LoadFolders.xml",
-    "record: docs/development/signal-delay.md"
+    "record: docs/development/radio/signal-delay.md"
    ]
   },
   {
@@ -130,7 +130,7 @@
     "src/PhobosRadio/Services/DirectionFinding.cs",
     "src/PhobosRadio/Space/",
     "src/PhobosFramework.Vehicles/Sling/SlingWreck.cs",
-    "record: docs/development/autonomous-aircraft.md"
+    "record: docs/development/aircraft/autonomous-aircraft.md"
    ]
   },
   {
@@ -153,7 +153,7 @@
     "src/PhobosFramework/Computing/DataStore.cs",
     "src/PhobosRadio/Services/DataWays.cs",
     "src/PhobosFramework/Uninstall/",
-    "record: docs/development/computers-kit.md"
+    "record: docs/development/mail-and-data/computers-kit.md"
    ]
   },
   {
@@ -288,7 +288,7 @@
    "touches": [
     "src/PhobosFramework.World/Knowledge/",
     "mods/PhobosFramework/Mods/World/Common/Defs/Phobos/Framework/Knowledge.xml",
-    "record: docs/development/faction-attacks.md"
+    "record: docs/development/world/faction-attacks.md"
    ]
   },
   {
@@ -304,7 +304,7 @@
     "SV135-SV137"
    ],
    "touches": [
-    "record: docs/development/chemistry-fine-chemicals.md"
+    "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
    ]
   },
   {
@@ -317,7 +317,7 @@
    ],
    "waits": [
     "the owner's word for spies (card sv-spies: as sketches only)",
-    "client states' trust ledger (DS7, docs/development/client-states-wars-diplomacy.md)"
+    "client states' trust ledger (DS7, docs/development/world/client-states-wars-diplomacy.md)"
    ],
    "rows": [
     "SV69"
@@ -331,7 +331,7 @@
     "sv-s6"
    ],
    "waits": [
-    "the working boats' search under water (docs/development/working-boats.md)"
+    "the working boats' search under water (docs/development/boats-and-submarines/working-boats.md)"
    ],
    "rows": [
     "SV40",

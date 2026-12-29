@@ -8,7 +8,7 @@ Log tab's new look (30 Nov 2026) is built in Radio Framework 0.93.0 with D'thorg
 The owner chose all four on 27 Nov 2026, after the radio friends, School of the Air, neighbours' calls and the medevac
 ([radio friends, school, medevac](radio-friends-school-medevac.md)). Seven radio features were then built and untested; the logbook makes
 them visible in one place, which suits the owner's way of testing what is seen in play. QSL cards and awards were in the owner's October
-radio design ([radio framework design](../radio-framework-design.md), Phase 4: "QSL cards, awards"); slow-scan television (SSTV) is a mode the
+radio design ([radio framework design](../radio/radio-framework-design.md), Phase 4: "QSL cards, awards"); slow-scan television (SSTV) is a mode the
 owner ran on VHF; and a Morse key honours the owner's bug.
 
 Every figure marked [A] is an agent default, authored, for the owner to revise; [O] marks the owner's choices.
@@ -138,7 +138,7 @@ contact. Working means a call with one of its people: a faction's helper, a radi
   Real basis: SSTV sends a still picture in about a minute through a voice channel, and noise ruins it well before speech is lost.
 - **Which advice** [A]: tending, surgery and vehicle repairs; not the trade talks.
 - **Fitted to a vehicle** (3 Dec 2026, Radio 0.149.0) [O]: the **slow-scan console** is this kit built in, and serves as it does;
-  a passenger drives crewless trucks with it ([step 13](../autonomous-vehicles.md#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026)).
+  a passenger drives crewless trucks with it ([step 13](autonomous-vehicles.md#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026)).
 - **Risk: none.** **Cost** [A]: one more look for an item near the carer when an offer is made, as for the chest.
 
 ## The Morse key
@@ -157,4 +157,4 @@ four times the reach between tiles where the ground's curve and plane-earth fadi
 - **Risk: none.** **Cost** [A]: one more link budget, a direct one, only when a convoy's voice search finds no way home and both ends have
   a key, kept as the convoy's reach is kept.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X26: the station's log kept from a desk in another room.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X26: the station's log kept from a desk in another room.

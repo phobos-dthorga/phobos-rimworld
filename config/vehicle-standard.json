@@ -1,5 +1,5 @@
 {
-  "doc": "The vehicle standard as data (docs/development/vehicle-standard.md; the owner's card of 27 Nov 2026: 'An audit kind'). scripts/vehicle-bindings.py's audit reads it against D'thorga Framework's bindings report, so it checks what the game really bound. 'kinds' sorts each vehicle into one kind, the first match winning; 'lines' says what every vehicle of a kind must show; a line marked 'planned' is listed as still to come, not as a fault; 'except' excuses one vehicle from one line, with why. A next game's vehicles would be a file like this one beside its own report.",
+  "doc": "The vehicle standard as data (docs/development/vehicles/vehicle-standard.md; the owner's card of 27 Nov 2026: 'An audit kind'). scripts/vehicle-bindings.py's audit reads it against D'thorga Framework's bindings report, so it checks what the game really bound. 'kinds' sorts each vehicle into one kind, the first match winning; 'lines' says what every vehicle of a kind must show; a line marked 'planned' is listed as still to come, not as a fault; 'except' excuses one vehicle from one line, with why. A next game's vehicles would be a file like this one beside its own report.",
   "kinds": [
     {
       "kind": "trailer",
@@ -40,7 +40,7 @@
           "PhobosSubmarines_SisterBoat"
         ]
       },
-      "why": "Our submarines: no line applies while submarine work is on the owner's back burner (20 Nov 2026); D'thorga Framework leaves the boats' radio bays and the Comms system off them. D'thorga Submarines' measuring hull is a plain hull for one recording, never built by players (docs/development/strategic-submarine-hull.md); the strategic submarine herself (D'thorga Submarines 0.8.0) and her sister boat (0.9.0, another hull of her class with her figures and rooms) are listed here too, and VS22 names both: she takes the standard's other lines when her systems exist (the hub's slices), since no radio bay or Comms system may yet go on a boat with the submersible comp."
+      "why": "Our submarines: no line applies while submarine work is on the owner's back burner (20 Nov 2026); D'thorga Framework leaves the boats' radio bays and the Comms system off them. D'thorga Submarines' measuring hull is a plain hull for one recording, never built by players (docs/development/archive/strategic-submarine-hull.md); the strategic submarine herself (D'thorga Submarines 0.8.0) and her sister boat (0.9.0, another hull of her class with her figures and rooms) are listed here too, and VS22 names both: she takes the standard's other lines when her systems exist (the hub's slices), since no radio bay or Comms system may yet go on a boat with the submersible comp."
     },
     {
       "kind": "boat",
@@ -218,7 +218,7 @@
         "PhobosSubmarines_StrategicSubmarine",
         "PhobosSubmarines_SisterBoat"
       ],
-      "why": "SF24 (docs/development/submarine-finding-and-depth.md; built with her plant, Framework 0.734.0): her own hull Def names it since D'thorga Submarines 0.8.0, and her sister boat's since 0.9.0, with her ladder (Phobos_DepthLadder_Patrol); no DiveReserves reader is registered for her until her plant room's batteries are counted (Part C), so the line stays planned. What it asks is not a system or a part role but the submersible comp's depthLadder and a DiveReserves reader for the hull, so the audit lists it and checks nothing until then."
+      "why": "SF24 (docs/development/archive/submarine-finding-and-depth.md; built with her plant, Framework 0.734.0): her own hull Def names it since D'thorga Submarines 0.8.0, and her sister boat's since 0.9.0, with her ladder (Phobos_DepthLadder_Patrol); no DiveReserves reader is registered for her until her plant room's batteries are counted (Part C), so the line stays planned. What it asks is not a system or a part role but the submersible comp's depthLadder and a DiveReserves reader for the hull, so the audit lists it and checks nothing until then."
     },
     {
       "line": "VS24",
@@ -242,7 +242,7 @@
         "PhobosSubmarines_System_PressureHulls",
         "PhobosSubmarines_System_Age"
       ],
-      "why": "YD17 to YD23 (docs/development/strategic-submarine-yard.md; Framework 0.935.0, D'thorga Submarines 0.31.0): her own loadout, with hull set, so she has no Dashboard, schematic, cab glass or extinguisher bracket."
+      "why": "YD17 to YD23 (docs/development/archive/strategic-submarine-yard.md; Framework 0.935.0, D'thorga Submarines 0.31.0): her own loadout, with hull set, so she has no Dashboard, schematic, cab glass or extinguisher bracket."
     },
     {
       "line": "VS25",
@@ -259,7 +259,7 @@
       "roles": [
         "FuelSafetyBay"
       ],
-      "why": "GP14 and GP15 (docs/development/aircraft-protection.md; Framework 0.977.0): asked only of a vehicle whose fuel tank the loadout found (withRole), since the bay guards that tank. A report written before 0.977.0 shows it missing until the next game start."
+      "why": "GP14 and GP15 (docs/development/aircraft/aircraft-protection.md; Framework 0.977.0): asked only of a vehicle whose fuel tank the loadout found (withRole), since the bay guards that tank. A report written before 0.977.0 shows it missing until the next game start."
     },
     {
       "line": "VS6",

@@ -306,7 +306,7 @@ Our inference: the game has burn depth per injury but nothing for "all round the
   lasting lung injury from smoke is not added while the pawn is itself burning, since its worker burns the lungs at those moments
   (agent choice: the narrowest overlap that avoids damaging the lungs twice).
 - **Phase 2, built in D'thorga Medical 0.7.0** (go given by the owner on 7 Nov 2026). See Phase 2 below.
-- **Vents** for smoke and carbon monoxide may live here (agent lean; [ventilation and hydrogen](../ventilation-and-hydrogen.md)).
+- **Vents** for smoke and carbon monoxide may live here (agent lean; [ventilation and hydrogen](../machines-and-chemistry/ventilation-and-hydrogen.md)).
 - Later: animals, letters for the life-threatening stages. The oxygen treatment came in 0.4.0, through D'thorga Medical Equipment.
 - Upstream, for More Injuries' author: the `CE_WearingGasMask` check never matches Combat Extended's `WearingGasMask`.
 

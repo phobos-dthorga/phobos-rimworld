@@ -96,7 +96,7 @@ How each vehicle works, its buttons, upgrades and armour, are in the player guid
 - **Other mods' vehicles get their real counterparts' systems and figures**: the list is [below](#other-mods-vehicles).
 - **Sounds**: every vehicle here has its own engine, doors and work sounds, under D'thorga Framework's **D'thorga sounds volume**.
   The sounds and pictures were made with generative AI and picked by the owner ([how the sounds were
-  made](../../docs/development/sound-generation.md)).
+  made](../../docs/development/art-and-sound/sound-generation.md)).
 
 ## Other mods' vehicles
 
@@ -132,7 +132,7 @@ systems](../../docs/player-guide/vehicle-systems.md)).
 
 Each figure's source is written beside it in the loadout files under `Mods/`: Oshkosh's and Allison's published figures for the
 L-ATV, a US Army maintenance manual for the HEMTT's air brakes, All-Aero's Pegasus ratings and the Pima Air and Space Museum's
-empty mass for the Harrier, and others ([the real figures record](../../docs/development/vehicle-real-figures-design.md)).
+empty mass for the Harrier, and others ([the real figures record](../../docs/development/archive/vehicle-real-figures-design.md)).
 
 ## Settings
 

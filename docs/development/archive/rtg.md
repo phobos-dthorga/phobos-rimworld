@@ -3,7 +3,7 @@
 **Status (4 Dec 2026):** the **cell for radio stations is built** in Radio 0.186.0 and D'thorga Framework 0.440.0 ([as built](#the-cell-as-built), rows 1255 to 1258).
 **Four generators are built** in Framework 0.441.0 ([as built](#the-generators-as-built), rows 1291 to 1296).
 
-**The owner's request**, 3 Dec 2026, on RU21 of [the radio's upgrades](../radio-upgrades-review.md): "Perhaps we can make our own RTG that is similar to the one found in Rimatomics? I was going to
+**The owner's request**, 3 Dec 2026, on RU21 of [the radio's upgrades](radio-upgrades-review.md): "Perhaps we can make our own RTG that is similar to the one found in Rimatomics? I was going to
 suggest that we use the Rimatomics RTG as a soft-dep but if we make our own, there are no dependencies plus we can improve on it, use our own radiation modelling all the way, etc. ^ ^ Although...
 we could still use their plutonium as a soft-dep and fallback to uranium which is vanilla."
 
@@ -96,9 +96,9 @@ picture. Every figure is authored [A].
 | After | Fabrication | Fabrication | Advanced fabrication | Advanced fabrication |
 
 - **Power and heat fall by half in 87.7 years**, plutonium-238's half-life, about 0.8% a year [C: `RadioisotopeRule.Left`]. The age is worked out from the tick it was built, so nothing is counted.
-- **Packed up it goes on ageing and warms nothing** [simplification], except when it is carried in a vehicle: since Framework 0.707.0 it charges the vehicle's batteries and warms it ([carried](../rtg-carried.md)).
+- **Packed up it goes on ageing and warms nothing** [simplification], except when it is carried in a vehicle: since Framework 0.707.0 it charges the vehicle's batteries and warms it ([carried](rtg-carried.md)).
 - **No switch, no breakdowns, no short circuit in rain and no EMP** [A]: nothing in one moves, and nobody can turn decay off.
-- **No radio noise** [A]: no inverter and no spark. It carries the Radio Framework's own mark for that, read only where that mod is ([machine noise](../radio-machine-noise.md)).
+- **No radio noise** [A]: no inverter and no spark. It carries the Radio Framework's own mark for that, read only where that mod is ([machine noise](radio-machine-noise.md)).
 - **It warms its room up to 150 degrees** [A], so an airtight closet does become an oven.
 - **They stand in the Architect's D'thorga tab itself**, in no sub-tab [A], as they serve every other.
 
@@ -153,4 +153,4 @@ None is open: all four were answered on 4 Dec 2026.
 ## Carried generators
 
 **Carried generators** (a cradle in a vehicle, extras at a relay mast, warm caravans, people who come for one) are designed in
-[a generator that works where it is carried](../rtg-carried.md) (15 Dec 2026); the owner answered its five cards the same day.
+[a generator that works where it is carried](rtg-carried.md) (15 Dec 2026); the owner answered its five cards the same day.

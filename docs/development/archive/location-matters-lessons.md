@@ -10,7 +10,7 @@ are in [The owner's answers](#the-owners-answers).
 
 - **The owner will not run the mod** (6 Dec 2026: "more interested in using this mod for inspiration"). It is subscribed and switched
   off, for study. So nothing here depends on it, and no row ties into it.
-- **Our town sizes already exist.** Its biggest feature, towns of levels 1 to 5, is mostly what [A living region](../living-region.md)
+- **Our town sizes already exist.** Its biggest feature, towns of levels 1 to 5, is mostly what [A living region](../world/living-region.md)
   built as LR28 (Framework 0.446.0: every town has a kind and a number of people, read from Custom Base Framework where it is there).
   The new ideas here are **where a raid comes from**, and **what a raid costs the town that sent it**.
 - **The agent's main lean [A]: add origins and consequences, never take over the storyteller.** The storyteller still decides when a
@@ -49,7 +49,7 @@ How to read it:
 | --- | --- |
 | Town levels | **Town kinds and people** (LR28, `WorldMap/TownKinds.cs`): from Custom Base Framework's plans ("metropolis", "vicus") where present, else drawn by the faction's level |
 | Big towns have more | A town's radio kit follows its size (LR1, LR28); towns save towards their next radio (LR29) |
-| Raids come from somewhere | **Only as an approximation**: the radar's bearing is the raiding faction's nearest town (RD7, marked [A] in [Radar and air defence](../radar-and-air-defence.md)) |
+| Raids come from somewhere | **Only as an approximation**: the radar's bearing is the raiding faction's nearest town (RD7, marked [A] in [Radar and air defence](../signals-and-defence/radar-and-air-defence.md)) |
 | Trade stock by town | Radio trade already reads the town's own stock list (`RadioTradeNet.cs`), so any mod that scales stock shows through |
 | Factions fighting each other | Crossfire between enemy factions (living region, slice 4) |
 
@@ -229,5 +229,5 @@ window. This is unlike a strike, where the town's people were cut down after Rim
 
 - [Location Matters](https://steamcommunity.com/sharedfiles/filedetails/?id=3840582600), Black Phoenix, Steam Workshop; description and
   comments read 6 Dec 2026. Its shipped source, read the same day; nothing copied.
-- Our own records: [A living region](../living-region.md) (LR1, LR28, LR29, slice 4), [Radar and air defence](../radar-and-air-defence.md)
-  (RD7, RD10), [The over-the-horizon radar](../radio-over-the-horizon.md).
+- Our own records: [A living region](../world/living-region.md) (LR1, LR28, LR29, slice 4), [Radar and air defence](../signals-and-defence/radar-and-air-defence.md)
+  (RD7, RD10), [The over-the-horizon radar](radio-over-the-horizon.md).

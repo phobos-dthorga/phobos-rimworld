@@ -2,7 +2,7 @@
 
 **How your own mod can add a radio, a band, an antenna or a noisy machine to D'thorga Radio Framework, with no C#.** Players start at
 [the mod's README](../../mods/PhobosRadioFramework/README.md) and [the player guide](../player-guide/radio.md). The design, its
-phases and its physics are in [the radio framework design](../development/radio-framework-design.md).
+phases and its physics are in [the radio framework design](../development/radio/radio-framework-design.md).
 
 ## Defs to extend
 
@@ -581,7 +581,7 @@ A riskier kind gets its own switch in the mod's settings. From the surgery Def i
 
 Our four: tending, surgery and trade talks in `Common/Defs/Radio/Advice.xml`, and vehicle repairs (with Vehicle Framework) in
 `Mods/VehicleFramework/Common/Defs/AdviceRepair.xml`. The 0.1667 shares (a sixth) are the owner's figures; booked times are
-authored. The design is in [radio advice and relays](../development/radio-advice-and-relays.md#radio-advice).
+authored. The design is in [radio advice and relays](../development/radio/radio-advice-and-relays.md#radio-advice).
 
 ## Far-end radios for the world map's cover picture
 
@@ -648,7 +648,7 @@ And a relay, which is called through rather than calling (`Common/Defs/Radio/Cov
 | `caller` | It is the one that calls (a vehicle), so the link is worked in its mode. False for a relay, which is called through and takes the mode of a convoy selected (true). |
 | `order` | Its place in the menu, lowest first; ties go by defName (0). |
 
-The `label` is what the menu and the button show. The design is in [the world coverage record](../development/radio-world-coverage.md).
+The `label` is what the menu and the button show. The design is in [the world coverage record](../development/archive/radio-world-coverage.md).
 
 ## The dual-band radio on vehicles
 
@@ -710,7 +710,7 @@ vehicle](../vehicle-systems-modding.md#a-fitting-for-your-own-vehicle) and [Part
 
 ## A radar that sees over the horizon
 
-Two kinds of place on the world map, founded by a caravan. Everything is in XML; [the design](../development/radio-over-the-horizon.md) says where the figures come from.
+Two kinds of place on the world map, founded by a caravan. Everything is in XML; [the design](../development/archive/radio-over-the-horizon.md) says where the figures come from.
 
 - **`Phobos.Radio.OverHorizonRulesDef`** (one, `PhobosRadio_OverHorizonRules`):
   - Power and gains in dB, the nearest and farthest kilometres, the width of its quarter, how far apart the halves stand, the longest warning in hours.

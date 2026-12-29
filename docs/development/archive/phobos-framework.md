@@ -136,7 +136,7 @@ service is today; git history keeps the old sections. Where each went:
 | Shared helpers for the vehicle systems (Combat Extended rules, held temperature, item finder, history, widgets, tabs, charges, shelter comfort, biome ground, patch flags, lasting conditions, supply rules, detail tiers, timing, patched Defs, the game log keeper) | 0.15.0 to 0.28.0, 8 Nov 2026 | [Shared helpers](../../framework-modding.md#shared-helpers), [the health layer](../../framework-modding.md#the-health-layer-and-care-choices), [logging](../../framework-modding.md#logging) and [tools for developers](../../framework-modding.md#tools-for-developers) |
 | Pipes beneath things (`PipeUnderlay`; the owner's rule of 9 Nov 2026, "joined, vehicles too") | 0.57.0, 9 Nov 2026 | [Pipes and conduits beneath our things](network-underlays.md#pipes-beneath-things-9-nov-2026-framework-0570), which carries the rule on from 0.107.0; for modders, [water and pipes beneath things](../../framework-modding.md#water-and-pipes-beneath-things-with-dubs-bad-hygiene) |
 | Parts bills | 0.95.0, 11 Nov 2026 | [Parts bills](parts-bills.md); for modders, [parts bills](../../framework-modding.md#parts-bills) |
-| Node looks, and a parked engine's fan (`stoppedBonusStat`) | 0.98.0, 12 Nov 2026 | [Pictures, fades and progress bars](../../framework-modding.md#pictures-fades-and-progress-bars); the fan in [the generator set's record](../vehicle-generator-set.md) |
+| Node looks, and a parked engine's fan (`stoppedBonusStat`) | 0.98.0, 12 Nov 2026 | [Pictures, fades and progress bars](../../framework-modding.md#pictures-fades-and-progress-bars); the fan in [the generator set's record](vehicle-generator-set.md) |
 | Progress bars, fading pictures and damage pictures | 0.100.0, 12 Nov 2026 | [Pictures, fades and progress bars](../../framework-modding.md#pictures-fades-and-progress-bars) |
 
 One decision from those sections stays here, as written (0.6.0, 7 Nov 2026):
@@ -159,4 +159,4 @@ The work queue was then built in 0.7.0; the base class for interval map componen
 - Further own gases where they earn it (chemfuel vapour, Rimatomics, Biological Warfare tie-ins), each argued against the rule.
 - **A Vehicle-Framework-optional part for vehicle systems** (owner, 8 Nov 2026): the schema-driven electrical, cooling and
   lubrication service, loaded only with Vehicle Framework the way the Dubs Bad Hygiene tie-in is; designed in
-  [vehicle systems](../vehicle-systems-design.md), to be built after the owner's review. 1.7 only.
+  [vehicle systems](vehicle-systems-design.md), to be built after the owner's review. 1.7 only.

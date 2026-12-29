@@ -1,0 +1,351 @@
+# The AC-130U Spooky II: design (29 Dec 2026)
+
+**Status (30 Dec 2026):** partly built: she flies, unarmed. **Built:** the aircraft, her armour, thirteen seats, price, two
+upgrades, and all her pictures and icons. **Not built:** her three guns (`gs-s3`), her sensors (`gs-s4`), her defences (`gs-s5`),
+the Ghostrider's fits (`gs-s6`), her own sounds (`gs-s7`), and the sketch `gs-s8`. **Waits on:** the owner's go for each; the guns
+come next.
+
+The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named source;
+**[I]** our inference from sources; **[C]** general knowledge, unsourced; **[code]** read in our code or Defs. **Every US Air Force page refused automated reading on 29 Dec 2026**: a
+fact marked *snippet* was read only as a search result's excerpt, and is unverified until someone opens the page.
+
+## Read this first
+
+- **She is the AC-130U Spooky II** [O]: a four-engined gunship that circles a place and fires three guns out of her left side, a 25 mm, a 40 mm and a 105 mm. Seventeen flew, from 1995
+  to 2020. Her tree later brings the newer AC-130J Ghostrider's fits ("growing").
+- **She is our own aircraft, under her real name** [O], on our flight and systems, with paid pictures and never a stand-in body. potemkinvillager's Hercules, with his own gunship
+  conversion, stays as it is beside her.
+- **She is very large.** At the Osprey's scale her picture is about 47 cells across and 35 long, and she needs a strip of about 55 cells. **She is drawn at that scale, as one picture** [O, card `gs-scale`].
+- **Thirteen people fly the real one, and ours seats all thirteen** [O, card `gs-crew`]: three can fly her and fight, and each further person adds to what she can do.
+- **All three calibres are in the owner's Combat Extended** [code]: `AmmoSet_25x137mmNATO`, `AmmoSet_40x311mmR`, `AmmoSet_105mmHowitzerShell`; and `AmmoSet_30x173mmNATO` for the
+  Ghostrider's gun.
+- **Her real armour is heavy**: specified against one 37 mm shell at 10,000 ft [P, snippet]. So the heaviest tier of [protection](aircraft-protection.md) is real on her.
+- **Raiders already bring gunships** [code]: the Spartan with her gun kit, and potemkinvillager's Hercules with his howitzer. The Spooky II joins those raid lists **only if the player switches her on** [O, card
+  `gs-raiders-fly-her`].
+- **This record reverses an earlier recommendation.** On 18 Nov 2026 the agent advised building the gunship "as the transport aeroplane's gun kit, not as its own aircraft", as
+  "too large to draw or land" ([modern military vehicles](../archive/modern-military-vehicles.md)). The owner chose otherwise on 29 Dec 2026. The Spartan's gun kit stays.
+
+## The owner's choices
+
+By question card, 29 Dec 2026. Every option offered is listed; the agent's lean is in bold.
+
+| Question | Options | Answer [O] |
+| --- | --- | --- |
+| Which aircraft is "the Spook"? | **AC-130U Spooky II, growing** (her three real guns; her tree later brings the AC-130J Ghostrider's fits) · AC-130U as she was · The AC-130J under the nickname · The AC-47, the first Spooky | AC-130U Spooky II, growing |
+| An aircraft of our own, or gun fits on a Hercules already flown? | **Our own aircraft** · Fits on his Hercules · Both, ours first | Our own aircraft |
+| How far may armour go on the Spartan gunship and the Spook? | **Real fits only** · Real fits, plus one heavier tier · A heavier tier behind a setting | Real fits, plus one heavier tier |
+| How large should she be drawn (GS2; card `gs-scale`)? | **Our scale, one picture** · Our scale, wings as a second picture · A smaller scale of her own | Our scale, one picture |
+| What may her paid pictures cost (GS34; card `gs-picture-cap`)? | **Up to US$5, body first** · Up to US$3 · Not yet | Up to US$5, body first |
+| How many people should she seat (GS6; card `gs-crew`)? | **All thirteen seats; three can fly and fight** · Nine seats · Six seats | All thirteen seats; three can fly and fight |
+| When she later gets the Ghostrider's 30 mm gun, which guns does it take the place of (GS22; card `gs-ghostrider-guns`)? | **Both: the 25 mm and the 40 mm** · The 25 mm only · Neither: no 30 mm for her | Both: the 25 mm and the 40 mm |
+| May raiders ever bring one against you (GS30; card `gs-raiders-fly-her`)? | **Only if I switch it on** · Never · Yes, in the richest raids | Only if I switch it on |
+| Her guns fire only from `gs-s3`: until then, how should she appear? | **Unarmed, and says so** · Guns drawn, not firing · Dev mode only until `gs-s3` | "You're welcome to propose the next slice." No option was chosen, so **the agent's lean stands** [A]: unarmed, and her description says so |
+| What should her upgrade tree start with? | **Engine kit** · Engine kit and spall liner · No upgrades until `gs-s5` | Engine kit and spall liner |
+| What should she cost? | **Twice the Spartan** (30,000 silver) · Three times the Spartan (45,000) · A little over the Osprey (22,000) | "37,500 silver ^ ^" |
+| Build slice `gs-s2` as planned? | **Yes, build it** · Not yet · Change the plan first | Yes, build it |
+
+The first three rows were answered in the session; the next five in D'thorga Companion the same day; the last four in the session that built `gs-s2`, the same evening. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
+the card's other answer was "Not yet: no pictures until you say". The Companion's other four answers say how a slice is built, not that it may be.
+
+**Earlier choices this record stands on or reverses:**
+
+| Whose, when | The choice | What this record does with it |
+| --- | --- | --- |
+| Agent's recommendation, 18 Nov 2026 ([modern military vehicles](../archive/modern-military-vehicles.md)) | Build the gunship as the transport's gun kit; the full AC-130 "too large to draw or land" | **Reversed** by the owner's answer above. Her size was asked by card, not assumed away: our scale, one picture |
+| Owner, 18 Nov 2026 (the same record, decision 12) | Real machines keep their real names | **Kept**: the AC-130U Spooky II |
+| Owner, 26 Nov 2026 ([the C-27J](../archive/vehicle-c27j.md)) | "Circle left, gun on the centre" | **Kept**, and widened to several guns (GS12) |
+| Owner, 8 Dec 2026 ([VehicleRaid tie-in](../archive/vehicleraid-tie-in.md), VR7) | Raiders get the "C-27J with its gun kit", for outlanders and pirates | **Kept.** It is why GS30 asked "does she join those lists", not "may raiders ever fly a gunship" |
+| Owner, 29 Dec 2026 ([bombs from the ramp](ramp-bombs.md)) | No raider carries a very large bomb: "a no-brainer; I don't want to lose my entire colony" | Quoted in card `gs-raiders-fly-her`. It pulls the other way from the row above, and the owner settled it: only if the player switches her on |
+| Owner, 28 Dec 2026 ([attack runs](../archive/aircraft-attack-runs.md), AR47) | A raider's aircraft shot down leaves nothing, a hull or a prize, by how it came down | **Kept** for hers (GS29) |
+| The cabins record ([vehicle cabins](../archive/vehicle-cabins.md)) | No new walk-in cabin until the Osprey's is settled | **Kept**: she has none (GS36) |
+
+**No card waits.** The five asked on 29 Dec 2026 are answered, in the first table of this section.
+
+## The real machine
+
+Where sources disagree, both figures are given.
+
+| Figure | Real value | Source |
+| --- | --- | --- |
+| Size | 97 ft 9 in long (29.8 m), 132 ft 7 in across (40.4 m), 38 ft 6 in high | [FAS](https://man.fas.org/dod-101/sys/ac/ac-130.htm) [S]; [The Aviation Zone](https://www.theaviationzone.com/?p=117) [S]; [Wikipedia](https://en.wikipedia.org/wiki/Lockheed_AC-130) [S] |
+| Weight | 155,000 lb at most (70,300 kg). A C-130H weighs 75,800 lb empty (34,400 kg) | The same; [Wikipedia, C-130](https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules) [S] |
+| Engines | Four Allison T56-A-15 turboprops. Each 4,910 shaft horsepower, or 4,300, or 4,590 for the C-130H: sources disagree | The same |
+| Speed, height, range | 300 mph at sea level; a ceiling of 25,000 or 30,000 ft; 1,300 or 2,200 nautical miles, unlimited with refuelling in the air | FAS, The Aviation Zone [S] |
+| Take-off | A C-130H runs 3,586 ft (1,093 m) at 155,000 lb | Wikipedia, C-130 [S] |
+| Crew | **Thirteen**: pilot, co-pilot, navigator, fire control officer, electronic warfare officer, flight engineer, television operator, infrared operator, loadmaster and four gunners | The US Air Force's fact sheet [P, snippet]; FAS, The Aviation Zone [S] |
+| Cabin | **Pressurised**, so she flew about 5,000 ft higher than the older AC-130H. Wikipedia says the AC-130 "has an unpressurized cabin": the sources disagree | FAS, The Aviation Zone [S]; Wikipedia [S] |
+| Numbers | 13 built on new C-130H airframes, four more converted: 17. First flown 20 Dec 1990; in service 1995; the last flew to storage on 26 June 2020 | FAS [S]; [Key.Aero](https://www.key.aero/article/usaf-retires-final-ac-130u-spooky-gunships) [S, snippet] |
+| Unit | The 4th Special Operations Squadron, Hurlburt Field, Florida | The same; [Air Force Magazine, 2006](https://www.airandspaceforces.com/PDF/MagazineArchive/Magazine%20Documents/2006/December%202006/1206nightshift.pdf) [S] |
+| **25 mm gun** | GAU-12/U, five barrels, held to 1,800 rounds a minute; at the front | FAS [S]; [Wikipedia, GAU-12](https://en.wikipedia.org/wiki/GAU-12_Equalizer) [S] |
+| **40 mm gun** | L/60 Bofors: 100 rounds a minute, or single shots or 120. It takes clips dropped in by hand, with a second loader standing by | FAS, The Aviation Zone [S]; Air Force Magazine, 2006 [S] |
+| **105 mm gun** | M102 howitzer: 6 to 10 rounds a minute, loaded by hand one round at a time | The same |
+| Two targets | She could fire on two targets at once, up to a kilometre apart, with two sensors and two guns | FAS, The Aviation Zone [S] |
+| Strike radar | AN/APQ-180, from the F-15E's radar: it finds targets from afar and in bad weather, and follows her own 40 mm and 105 mm shells to say where they land | [Wikipedia, AN/APQ-180](https://en.wikipedia.org/wiki/AN/APQ-180) [S]; FAS [S] |
+| Other sensors | An infrared set (AN/AAQ-17, later -26), and an all-light-level television with a laser to light, mark and range | FAS, The Aviation Zone [S] |
+| Self-protection | Radar and infrared warning sets, two jammers (AN/ALQ-172 and -196), a directional infrared jammer (AN/AAQ-24), chaff and flare dispensers, and heat shields on the engines | FAS, The Aviation Zone, Air Force Magazine [S] |
+| **Armour** | Protects crew stations, people, ammunition and critical systems against **one 37 mm high-explosive incendiary round at 10,000 ft**. Its material and weight were not found | A US test office's report for 2013 [P, snippet]; [Military Times, 2016](https://www.militarytimes.com/news/your-air-force/2016/10/25/meet-the-air-force-s-ultimate-battle-plane-and-your-new-close-air-support/) [S] |
+| How she flew | A turn to the left around a point on the ground: the co-pilot holds height and speed while the pilot holds the bank. At about 7,000 ft in one account, 12,000 ft in another, and at night | [Air Force Magazine, 2015](https://www.airandspaceforces.com/PDF/MagazineArchive/Magazine%20Documents/2015/June%202015/0615gunships.pdf) [S]; Wikipedia [S] |
+| A 30 mm trial | Four had the 25 mm and the 40 mm swapped for two 30 mm guns from 2007. It was cancelled in 2008 for accuracy "at the altitude we were employing it", and the old guns went back | Wikipedia [S] |
+
+**Rounds carried were not found for her.** The only figures are the older AC-130H's: 3,000 of 20 mm, 256 of 40 mm, 100 of 105 mm
+([PBS Frontline](https://www.pbs.org/wgbh/pages/frontline/shows/ambush/weapons/ac130.html) [S]). Ours are authored from those.
+
+**The newer AC-130J Ghostrider**, for her later fits ([Air & Space Forces](https://www.airandspaceforces.com/weapons/ac-130j/) [S]; Military Times [S]):
+
+- A 30 mm GAU-23/A at up to 200 rounds a minute, and the 105 mm with 80 rounds.
+- Up to eight small guided bombs or Hellfire missiles on wing pylons, and ten launch tubes in the ramp and door for small missiles and glide bombs.
+- A crew of nine, or seven in another source: one console and two sensor turrets do what five people did.
+- Her armour asks far less: crew and oxygen against a 7.62 mm ball round [P, snippet].
+- A laser was planned and cancelled in 2024 before it flew ([The War Zone](https://www.twz.com/air/ac-130-gunships-laser-weapon-cancelled-105mm-howitzer-may-be-removed) [S]).
+
+**The name.** The first gunship, the AC-47 of 1965: "Their initial call sign was Puff... but was soon changed to Spooky, suggested by the signature night operations" [S, Air Force
+Magazine, 2015]. "Puff" was after the song about the magic dragon ([The Aviationist](https://theaviationist.com/2024/10/25/the-spooky-story-of-the-ac-47-gunship/) [S]). The nickname
+"now applies to the entire fleet of AC-130U gunships" [S, Air Force Magazine, 2006]. So House D'thorga's gunship is named for a dragon.
+
+**Two losses worth knowing** (both the older AC-130H). Spirit 03, 31 Jan 1991: stayed over a battle into morning light and was shot down by a shoulder-launched missile; all 14 died
+[S]. Jockey 14, 14 Mar 1994: a round burst in the barrel of the 105 mm gun, and she ditched in the sea; eight of 14 died
+([DVIDS](https://www.dvidshub.net/news/314287/hurlburt-honors-jockey-14-crew-with-25th-anniversary-memorial-ceremony) [P]; other pages give seven or nine).
+
+## The four questions
+
+| Question | Answer |
+| --- | --- |
+| **What does she let the player do?** | Hold three guns on one place for as long as her fuel and shells last; hit two places at once; fight at night and through weather with her own radar; choose the right gun for a wall, a vehicle or a crowd |
+| **What does she stop?** | Nothing that was possible. She carries no cargo, no vehicle and no passengers, hits nothing on her right side, and cannot use a short strip |
+| **What does she change?** | A fight gains a slow clock: her fuel and her magazines. A long strip, many trained people and a great deal of ammunition become worth having. Enemies with air defence matter far more |
+| **Who outside notices?** | Everyone under her guns; a town that keeps count of its dead and of who did it (GS32); anyone listening for her radar (GS17); raiders, who may one day fly one (GS30); traders, who sell her shells; a commander who lost people to her ([protection](aircraft-protection.md), GP25) |
+
+## The aircraft (slices `gs-s1`, `gs-s2`)
+
+- **GS1. Her own aircraft, her real name** [O]: the AC-130U Spooky II, a vehicle of D'thorga Vehicles on our flight, as the C-27J is. She never hovers.
+- **GS2. Size** [A; O: "Our scale, one picture", card `gs-scale`, 29 Dec 2026]. At the Osprey's scale (1.175 cells a metre, the C-27J's too) she is about **47 cells across and 35 long**.
+  - A picture can be 4,096 pixels at most (**this limit has no source**: the engine takes the graphics card's own and the submarine ships at 5,888 px; to be measured, HM12 in [huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md)), which gives her 86 pixels a cell, against the Spartan's 120: she would look softer than the Spartan beside her.
+  - potemkinvillager's Hercules is drawn about 21 by 17, so at our scale ours would look twice the size of his beside it.
+  - The card offered: our scale at 86 pixels a cell · our scale with her wings as a second picture, to keep 120 · a smaller scale of her own. **The owner chose the first**: one
+    picture, 47 by 35 cells at 86 pixels a cell. A second picture for her wings can be tried later if the softness at the closest zoom bothers them [A].
+  - **Footprint** 5 by 15 cells [A, the C-27J's 5 by 11 lengthened for her fuselage]; a hit box 7 cells wide under Combat Extended [A].
+- **GS3. Loadout** [A]: four turboprops through gearboxes (the turboshaft kind standing in, as on the C-27J), hydraulics, avionics, wing tanks.
+  - **Corrected when built: cables with hydraulic help, not fly-by-wire**, as this row first said. So she keeps 70% of her flight control with her hydraulics lost, from the factory
+    ([why](#what-differs-from-the-design)).
+  - The T56 drivetrain exists already for his Hercules (`PhobosDrivetrain_T56`, in the tie-in folder that loads only with his mod) [code]. Ours needs it without his mod: the Def
+    moves to where both can read it, in the change that adds its second user (the libraries rule). **Moved in 0.193.0**: `Defs/Phobos/Vehicles/AC130U/Drivetrain_T56.xml`.
+  - Weights from the real figures: 34,400 kg empty, 70,300 kg at most.
+- **GS4. Parts and armour by class** [A]. Her skin is Skin, as any transport's. Her crew stations, magazines and critical systems start at **Heavy machine gun** from the factory.
+  - **Why that class**: her source names a threat, one 37 mm high-explosive shell at 10,000 ft. That is a bursting shell's fragments at long range, not an armour-piercing shot, so
+    the agent chose the class below Autocannon. For the owner to revise.
+  - One outer part to a cell, a Combat Extended patch, checked by `scripts/check-vehicle-armour.py`.
+- **GS5. Flight figures** [A]: circles wider than the Spartan's, sized to her guns' reach; a take-off roll of about **55 cells** at full weight (the real 1,093 m at the Spartan's
+  scale, where 690 m is 35 cells); a rolling landing. The rules are the ones [aeroplane flight](../archive/aeroplane-flight.md) built: only her figures are new.
+- **GS6. Crew** [A; O: "All thirteen seats; three can fly and fight", card `gs-crew`, 29 Dec 2026]. She seats the real thirteen. Two pilots and a gunner fly her and fire one gun
+  slowly; each further person adds a gun, a sensor, a second target or a faster reload. The card also offered nine seats, the Ghostrider's, and six.
+- **GS28. Research, parts and buying** [A]: research after the C-27J's; a parts bill by role, never raw steel alone; bought as any aircraft with a `PhobosAircraftSaleDef` is
+  ([keeping the F-35B](vehicle-f35b.md#keeping-the-f-35b-her-ground-her-upkeep-her-pilot-and-her-wreck-23-dec-2026), JK19, JK21, JK23, built). No second way to buy is added.
+- **GS29. Other factions' Spooky IIs**: parked at a base we attack, her parts can be shot out and she is a great prize; shot down, she leaves nothing, a hull or a prize, by how she
+  came down; one we capture flies as ours, with her fits.
+- **GS36. No cargo, no hold, no walk-in cabin.** Her fuselage is guns, magazines and consoles. Nothing of the airdrop, the vehicle hold or the cabins applies to her.
+
+## Her guns (slice `gs-s3`)
+
+**Read before building (added 29 Dec 2026):** potemkinvillager's framework now lets an airborne aircraft's guns fire down over walls, for
+his own aircraft, with a cover chance of 0.25 [his figure] and its own handling of roofs and of Combat Extended's shots
+([his updates of 29 Dec](../other-mods/potemkinvillager-updates-2026-12-29.md), PV7). Hers are ours, with our own code: read how his rule treats walls and
+roofs first, so the two gunships do not disagree for no reason.
+
+Each button names its calibre (the vehicles' rule): "Side gun, 25 mm", "Side gun, 40 mm", "Side gun, 105 mm".
+
+- **GS7. The 25 mm gun** [A]: the fast one, for people and light vehicles at the shortest reach of the three. 1,800 rounds a minute in reality; ours fires in long bursts.
+- **GS8. The 40 mm gun** [A]: slower, heavier shells, for vehicles and light walls. It is fed by hand in clips.
+- **GS9. The 105 mm gun** [A]: one shell every six to ten seconds, for walls, buildings and anything dug in. Loaded by hand, one round at a time.
+- **GS10. Gun crews, by many hands** [A]. The 40 mm and the 105 mm fire as fast as the gunners really at them can load: one gunner is slow, two are as fast as the real gun.
+  - Vehicle Framework already scales a reload by how many gunners a turret has, where its Def gives a curve ([knocked-out systems](../archive/vehicle-knocked-out-systems.md), T7).
+    So this may need Defs only: a curve for each gun. To read.
+  - A gunner wounded or dead slows his gun; nothing else replaces him.
+- **GS11. Magazines** [A]: 3,000 rounds of 25 mm, 256 of 40 mm and 100 of 105 mm, from the older AC-130H's load. Shells are real things, carried aboard by many haulers on the
+  ground (AR41 in [attack runs](../archive/aircraft-attack-runs.md): guns are refilled by many hands). They weigh what they weigh, and they cook off in a fire as any ammunition aboard does.
+- **GS12. Several side guns in one circle** [A]. **This makes row AR26 of [attack runs](../archive/aircraft-attack-runs.md) firm.** The Spartan already circles left and fires one gun into her
+  circle [code]. Here each gun fires as it bears and as its reach allows, so the circle she flies decides which guns can work: the widest circle is for the 105 mm alone.
+  - Circles and their reach follow PF5 in [aeroplane flight](../archive/aeroplane-flight.md); if [height is armour](aircraft-protection.md#not-hit) is built, the same sum holds for her guns.
+- **GS13. Two targets at once** [A]: one target for each working sensor with its operator, up to two, as far apart as the real kilometre comes to at the map's scale. One sensor or
+  one operator lost, and she is back to one target.
+
+## Her eyes (slice `gs-s4`)
+
+On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b-signature-sensors.md), JS7 to JS16). **Read against the living pages first**:
+[radar and sensors](../systems/radar-and-sensors.md) and [flight](../systems/flight.md).
+
+- **GS14. The strike radar** [A]: it sees the ground through cloud, rain and darkness, and it follows her own shells and reports where they land, so her second shot is better than
+  her first. **No strike or ground-mapping kind of radar is on the list yet**: it is a new kind (the nearest are the surveillance mast and the jet's nose radar).
+- **GS15. The heat camera** [A]: sees people and warm engines in the dark. The camera turret is UA8 of [autonomous aircraft](autonomous-aircraft.md), designed and not built: she
+  uses it and does not build a second.
+- **GS16. The television set** [A]: works in poor light, with a laser that ranges and marks. Her mark can light a target for another aircraft's laser-guided bomb (AR24:
+  only an aircraft may light one).
+- **GS17. Her radar gives her away** [A]. It is a loud emitter. By the rules already built, whoever listens hears it and can find her ([electronic warfare](../signals-and-defence/electronic-warfare.md),
+  EW15; [radar and air defence](../signals-and-defence/radar-and-air-defence.md), RD17; JS19). She may fly with it off and see only by camera.
+- **GS18. Night** [A]: without a working night sensor her shots spread wider in the dark (AR48, built for any aircraft). With one, night is when she is safest.
+
+## Keeping her alive (slice `gs-s5`)
+
+- **GS19. From the factory** [A]: her armour (GS4); radar and missile warning; chaff and flares; two jammers; a directional infrared jammer; heat shields on all four engines. Each is
+  an entry of a kind that exists (defensive aids, the jamming pod's rule, the heat figure).
+- **GS20. The same menu as the Spartan's** [A]: every row of [protection](aircraft-protection.md) that her factory fit lacks, tanks first: foam or inerting, fire bottles, a spall
+  liner behind her plates. **The spall liner came first**, in `gs-s2` (the owner's pick), and any vehicle's tank fittings and the two fire bottles already fit her.
+- **GS21. She flies higher** [A]: pressurised, so her people need no oxygen kit at the heights between tiles where others do ([flight](../systems/flight.md)).
+
+## Growing: the Ghostrider's fits (slice `gs-s6`)
+
+- **GS22. The 30 mm gun** [A; O: "Both: the 25 mm and the 40 mm", card `gs-ghostrider-guns`, 29 Dec 2026]: 200 rounds a minute, fed by belt, so it needs no loader. **It takes the place of
+  both the 25 mm and the 40 mm**, as on the Ghostrider and in the real trial: one fewer gun and two fewer gunners, and the 105 mm stays. The card also offered the 25 mm only, or no
+  30 mm for her at all. It fills the same place as the guns it replaces, so the two fits are either/or and the player can
+  go back. The real lesson goes on the card: the swap was undone within a year because the 30 mm was not accurate enough from her height.
+- **GS23. The fire-control package** [A]: one console and two sensor turrets that do the work of five people. With it she fights fully with nine aboard, not thirteen.
+- **GS24. Wing stores** [A]: eight small guided bombs or missiles on wing stations, on the stores built for any aircraft ([weapons and stores](vehicle-f35b-stores.md), JW1 to JW17).
+  The store classes exist already (`PhobosStoreClass_GuidedBomb` and others) [code]; the first real weapons still wait for their pictures (piece `f35-s3.4`).
+- **GS25. Ramp tubes** [A]: ten tubes in the ramp for small missiles and glide bombs, as stores of the same kind.
+- **GS26. The laser** (sketch): cancelled before it flew. If ever built it is labelled fiction.
+
+## What can go wrong with her (sketches, slice `gs-s8`)
+
+- **GS27. A round bursts in the barrel** (sketch). It happened in 1994. A worn 105 mm barrel, fired on past its life, could burst: a cause the player can see coming and prevent by
+  changing the barrel. **Risk: high** (people aboard may die), so by the shared rule a setting of its own, off. Not designed further.
+
+## Other factions and the grim side
+
+- **GS30. Raiders flying her** [A; O: "Only if I switch it on", card `gs-raiders-fly-her`, 29 Dec 2026]. Raiders already bring gunships, with no setting of ours: the Spartan with her gun kit (VR7), and potemkinvillager's
+  Hercules with his gunship conversion and howitzer (VR10, `mods/PhobosVehicles/Mods/VehicleRaidTied/C130Hercules/NaturalRaidPresets`), by VehicleRaid's lists and the town's real pool
+  of vehicles (FA38).
+  - **She comes only if the player switches her on** [O]: a ready-made list entry that is never loaded by itself, as VR7's six templates are, which the owner or any player can
+    switch on by hand. The card also offered never, and in the lists for the richest raids.
+  - **Not known from play**: whether a raider's gunship really circles and fires. The [VehicleRaid record](../archive/vehicleraid-tie-in.md) flags that VehicleRaid's own flight may fight
+    ours (test row 2098). Nothing here assumes it works.
+  - Strikes away from a raid are FA49 in [faction attacks](../world/faction-attacks.md) ("Enemy air strikes": chosen by the owner, off, **not built**; sketch `fa-s7`).
+- **GS31. A friend's gunship on call** (sketch): beside DP7 in [client states](../world/client-states-wars-diplomacy.md) (fighters called by radio, no goodwill cost). Not designed.
+- **GS32. What a town keeps** [A]: a gunship over a town at night kills people who cannot reach her. The dead are counted by the town struck (AR33, `TownLosses`, built). **Who
+  learns that it was you follows the rule built for missiles** ([the submarine's world](../archive/strategic-submarine-world.md), WM33: by what was seen, with suspicion, else nobody), never a
+  second rule. A gunship is seen and heard for a long time, so she is rarely a secret.
+- **GS33. Firing on those who run** (sketch): new, and owned by no record. A deed with witnesses, on the dealings rules already set ([fine chemicals](../machines-and-chemistry/chemistry-fine-chemicals.md),
+  FC42): the decent way dearer, cruelty faster, a setting for each dark act, a deed known only by who saw it.
+
+## Pictures and sound (slices `gs-s1`, `gs-s7`)
+
+- **GS34. Pictures first, never a stand-in** [A; O: "Up to US$5, body first", card `gs-picture-cap`, 29 Dec 2026]: her body from above, bare, in the facings the vehicle rule asks; her three guns as overlays at the left side;
+  the 30 mm, wing stores and heat shields as overlays of their own; damage parts cut from the picked body; icons by the local night run. **Every picture is planned before the
+  first is made, and the spending cap was asked by card before anything is requested.** The cap is **US$5 for the whole aircraft** [O]: her body first, in a few tries, picked by the
+  owner; then her three guns, the 30 mm, wing stores and heat shields.
+  - **The plan was made on 29 Dec 2026** ([the art record](../../../assets/phobos-vehicles/requests/ac130u-paid-record.md)): six small pictures after the body, at most US$4.50 in all. It keeps the running total.
+  - **All six are the owner's picks** (29 Dec 2026). The 105 mm gun was refused at first, as "more like a pirate cannon from the 1800s", and drawn again from what the real one shows from above: one even barrel, with a
+    single recoil cylinder on top ([why, and what came of it](../../../assets/phobos-vehicles/requests/ac130u-paid-record.md#the-105-mm-gun-asked-for-again)).
+  - **Changed there from this row** [A]: the guns, wing stores and heat shields are drawn alone and laid on by script, not as edits of the body, by the owner's rule of 22 Nov 2026; **four propellers are added**,
+    made by script from the Spartan's; the heat shield is shared with the Spartan's (GP1).
+  - **Each damage look is cut to its own part** [A], never drawn on the whole canvas: at her size the whole-canvas way would take about 740 MiB of graphics memory, worked out and not measured.
+    Done so ([how](../archive/damage-marks.md#each-look-cut-to-its-own-marks)).
+  - **Exported and staged, 29 Dec 2026** ([what came out](../../../assets/phobos-vehicles/requests/ac130u-paid-record.md#exported-and-staged)), by `assets/phobos-vehicles/export_ac130u.py`: a canvas of
+    4,096 x 3,072 px, in steps of 256 px as the C-27J's is ([why](../archive/vehicle-c27j.md#a-canvas-waylith-keeps-packed-built-29-dec-2026)). **`gs-s2` ships them with her Def** [A]: run the exporter with `--out`, and take the Def's
+    lines from `python scripts/art/vehicle_looks.py xml` and the layout. She is wider than long, so her Def also takes `displayRotation` North and `uiIconScale` 0.75, to show all of her in the menus: the owner's answer
+    for the C-27J ("Yes, all of her", 29 Dec 2026), whose card said hers would take the same. **Shipped in 0.193.0**: her body, paint, icon, propellers and damage looks. The guns, shields and bombs stay
+    staged until the slice that makes each work, since the game loads every picture in a mod's folder.
+  - **She leaves the factory in dark gunship grey** [O, card `ac130u-grey`, 29 Dec 2026]: her Def's `color` is (96, 103, 109). The player can repaint her.
+- **GS35. Her own sounds** [A]: four turboprops, and each gun's own voice. They wait for a go for generating.
+
+## Thought through ahead
+
+- **A power cut mid-flight**: she is a vehicle on our flight; what our flight saves, she saves. Nothing new is kept by this design.
+- **Strangers' vehicles**: several side guns in one circle (GS12) and two targets (GS13) are rules any aircraft's Defs could take, his Hercules included, by XML.
+- **Another game**: nothing here is generic; it is one aircraft's Defs on rules that are RimWorld's.
+- **The game or other mods changing**: she adds no patch of her own. GS12 and GS13 sit in our flight's code.
+- **Speed slipping back**: one more large aircraft with a wide hit box; three turrets that aim by themselves. Measured in a recording before `gs-s3` is called done.
+- **Secrets**: what her sensors show the player is only what they really see; an enemy's Spooky II shows no more than any vehicle's Health tab does.
+
+## As built: the aircraft (slice `gs-s2`, 29 Dec 2026)
+
+D'thorga Vehicles 0.193.0, on the owner's go ("Yes, build it"). Defs and patches only: no code, no setting, no new D'thorga Framework. Test rows 3441 to 3449.
+
+**What the owner decided**: the price, 37,500 silver; the first two upgrades; and, from before, her size, colour, thirteen seats and that no raider brings her. **Everything else here is the agent's**, for the owner
+to revise.
+
+| What | As built | Where the figure comes from |
+| --- | --- | --- |
+| Footprint and picture | 5 by 15 cells; drawn 47.6 by 35.7 | GS2 |
+| Weight | 34,382 kg empty, 70,300 kg at most; 5,000 kg of cargo room, for ammunition and stores | Real [S]; the cargo room is the agent's |
+| Fuel | 5,930 units, 335 a day: about 17.7 days | Tanks of a C-130H at the Spartan's units; the burn worked out from about 5,000 lb an hour in cruise [C, unsourced] |
+| Between places | 483 km/h (300 mph), best at 6,100 m, never above 9,144 m, pressurised | FAS and The Aviation Zone [S]; of their two ceilings, the higher |
+| Over a map | 7.2 cells a second; turns at 13 degrees a second; circles of 34, 46 and 58 cells | The Spartan's figures scaled by speed and weight |
+| Strips | 20 to 55 cells to take off, 35 to land; any level ground | GS5 |
+| Seats | Thirteen; two pilots needed | GS6 [O] |
+| Research | **Four-engined gunship**, 6,500, after turboprop transport | A little over the tiltrotor's 6,000 |
+| To build | 3,250 steel, 275 plasteel and 57 components, with four turbines, four gearboxes, four propellers and her other parts | The Spartan's, by the price's ratio |
+| To buy | 37,500 silver from a close ally; an arms dealer would ask 56,250 (JK23) | [O]; no trader deals in arms yet |
+
+**Her armour**, by [the classes](../systems/vehicle-damage.md#armour-classes-and-the-wider-target):
+
+| Class | Where |
+| --- | --- |
+| Heavy machine gun | The outer parts over her people (cockpit, control booth, gun deck); inside, the flight controls, hydraulics, avionics and both ammunition racks |
+| Splinter | Engines and propeller gearboxes |
+| Skin | Everything else: nose body, wings with their tanks, engine cowlings, tail, wheels |
+
+**Her upgrades.** The engine kit is real: Rolls-Royce's Series 3.5 for the T56, flown on a US Air Force C-130H in 2012, "demonstrated reduction in fuel consumption by 9.7%"
+([Airforce Technology, 11 Dec 2012](https://www.airforce-technology.com/news/newsrolls-royce-and-usaf-complete-flight-testing-of-upgraded-t56-engine) [S]). Only the fuel is modelled; the article's "over 22% in reliability" is not. The spall liner covers all three crewed places, so it is larger
+than the Spartan's: 34 cells, ten panels, 250 kg. The tree keeps the left for her guns and fits, and columns 29 and up for protection.
+
+The tree, kept current from the Def: [AC-130U Spooky II](../vehicles/upgrade-trees.md#ac-130u-spooky-ii).
+
+### What differs from the design
+
+- **Unarmed, and she says so.** Her blueprint, her description and the seller's all say that her gun positions are empty. Her gun, shield and bomb pictures are not shipped (GS34).
+- **Plates are on her outer parts, not hidden inside** (GS4 said "crew stations"). The code settled it: spall is thrown only off an **outer** plate of the rifle class or better
+  (`Service/Spall.cs`), so with plates only inside, the liner the owner picked would have done nothing, and every round would have come through her skin first. The Spartan's crew plates work the same way.
+- **Cable controls from the factory** (GS3 said fly-by-wire). A C-130's controls are "mechanical systems with hydraulic boost", and with it lost "the aircraft can still be flown"
+  [S, **unverified**: the page summary of [a training document on Scribd](https://www.scribd.com/presentation/669771552/Flight-Controls1), "C-130 Aircraft Flight Control Overview"]. That the mechanical part is cables is our inference [I].
+- **She is a Transport to Vehicle Framework, not Combat.** Its own raids choose vehicles by that word (land vehicles only, today). `tests/test_ac130u_not_raided.py` holds that and three more ways a raider could
+  get her: our raid flights, VehicleRaid's lists, the sky's traffic. **For the owner's switch (GS30)** a template entry is still to be written, in `gs-s8`.
+- **Two ammunition racks are parts of hers now**, empty until `gs-s3`: a part added later in the middle would shift every saved part after it.
+- **Sounds are the Spartan's**, a little lower, until `gs-s7`.
+- **The engine kit has its own icon** since D'thorga Vehicles 0.198.1 (try 4201, the owner's pick of 30 Dec 2026).
+- **No missile warner, flares or jammers**: all of GS19 but her armour is `gs-s5`.
+
+### Checked against the other designs
+
+| Design | What it meant for her |
+| --- | --- |
+| [Vehicle standard](../vehicles/vehicle-standard.md) | On both VS10 lists: a fridge bay, water tank, outlets and a galley, as his C-130 has. Lamps, oil sumps and freezing fuel come with the kind |
+| [Aeroplane flight](../archive/aeroplane-flight.md) | Every rule taken as it is; only figures are hers (PF2 to PF11) |
+| [Protection](aircraft-protection.md) | Fire bottles for engines and crew (GP16), tank fittings (GP14, GP15), manual reversion (GP18). `gp` rows still to come take her as they take the Spartan |
+| [Keeping the F-35B](vehicle-f35b.md#keeping-the-f-35b-her-ground-her-upkeep-her-pilot-and-her-wreck-23-dec-2026) | Bought by its rule, with a sale Def of her own; no second way added |
+| [Airmanship](../archive/airmanship.md) | Her glide: 13 to 1 at 80 m a second, read over a map now, and between places once slice `am-s1` lands |
+| [VehicleRaid](../archive/vehicleraid-tie-in.md) | In none of its lists, on purpose |
+| [Joint research](../../player-guide/joint-research.md) | Her research is in the field machines' field |
+| [The low loader](../vehicles/vehicle-low-loader.md) | Its draft shares four lists and D'thorga Vehicles' changelog with this slice, which landed first |
+
+## Slices
+
+**`gs-s1` and `gs-s2` had the owner's go**, both 29 Dec 2026, and `gs-s2` is built; the others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
+
+| Slice | What | After |
+| --- | --- | --- |
+| `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Made and picked, 30 Dec 2026**: her guns, heat shields and bombs, and ten of her eleven icons, wait for the slices that use them |
+| `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | **Built, 29 Dec 2026** |
+| `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | `gs-s2` |
+| `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | `gs-s2` |
+| `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | `gs-s2`; `gp-s1` to `gp-s4` |
+| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control package, wing stores, ramp tubes (GS22 to GS25) | `gs-s3`; `f35-s3` (its piece `f35-s3.4`) |
+| `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |
+| `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |
+
+**Each build must also** mind the low loader's uncommitted draft (worktree `ll-build`), which shares `config/fitting-depth.json`, `config/test-evidence.json` and D'thorga Vehicles'
+changelog; and list the raid presets in what it touches, so the raid lists are never forgotten.
+
+## Not read in full
+
+The sweep of 29 Dec 2026 searched these and did not read them whole: the autonomous aircraft, radar, electronic warfare, client states and fine chemicals records. The session
+that builds a slice reads the ones it touches whole first.
+
+## Status until 30 Dec 2026
+
+The opening as it stood before the records were sorted, kept for its history and its links.
+
+**Status (29 Dec 2026):** **she flies, unarmed: slice `gs-s2` is built** (D'thorga Vehicles 0.193.0; [as built](#as-built-the-aircraft-slice-gs-s2-29-dec-2026)): her Def, loadout, armour, thirteen seats, flight, research, price, first two
+upgrades and her pictures. All her pictures (`gs-s1`) are made and picked, her eleven icons last, on 30 Dec 2026 (Vehicles 0.199.1; [plan, tries and running total](../../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). Her guns
+(`gs-s3`), eyes, factory defences, later fits and sounds are designed and not built, and none of those slices has a go. Rows GS1 to GS36; her slices are in `config/designs/gs.json`; no card waits. Her sister record is
+[protection for our aircraft](aircraft-protection.md).

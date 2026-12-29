@@ -2,7 +2,7 @@
 
 **What was bought.** Eight images, one try each (the owner's choice of 20 Nov 2026, over two tries each), from the OpenAI image API
 (gpt-image-2, high quality), at the owner's go with a US$2.15 cap. Dry run first: at most US$2.07. Spent: about **US$1.42**. Request:
-[farming-batch2-parts.json](farming-batch2-parts.json); design: [farming batch two](../../../docs/development/farming-batch-two.md),
+[farming-batch2-parts.json](farming-batch2-parts.json); design: [farming batch two](../../../docs/development/archive/farming-batch-two.md),
 "Upgrade trees".
 
 **References, our own.** The Thane T130's standard body, the Sillion plough's attempt 1, the Tillman cultivator's attempt 1 and the

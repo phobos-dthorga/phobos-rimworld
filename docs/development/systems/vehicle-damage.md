@@ -60,7 +60,7 @@ built](../architecture.md).
   Destroyed.
 - **The damage sheet** draws the vehicle with its hurt parts' cells tinted. **Damage looks** show an overlay per part below a
   health share (0.7 as shipped) on seven of D'thorga Vehicles' designs, six with cracked-glass marks. The C-27J's and the Osprey's are
-  each a small picture of the part's own marks ([how](../damage-marks.md#each-look-cut-to-its-own-marks)).
+  each a small picture of the part's own marks ([how](../archive/damage-marks.md#each-look-cut-to-its-own-marks)).
 
 ### Body integrity and destruction
 
@@ -415,5 +415,5 @@ None of these is a test in game.
   [glass](../archive/vehicle-glass.md), [armour](../archive/vehicle-armour.md), [fire on vehicles](../archive/vehicle-fire.md),
   [fires that never go out](../archive/vehicle-framework-fires.md).
 - **Records kept in place** (they cover damage and another system): [nuclear strikes, vehicles and
-  people](../nuclear-strike-effects.md), [militarised service vehicles](../vehicle-militarised-service-vehicles.md), [vehicle
-  cross-links](../vehicle-crosslinks.md).
+  people](../world/nuclear-strike-effects.md), [militarised service vehicles](../archive/vehicle-militarised-service-vehicles.md), [vehicle
+  cross-links](../archive/vehicle-crosslinks.md).

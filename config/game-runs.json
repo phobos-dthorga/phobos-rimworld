@@ -1,5 +1,5 @@
 {
-  "description": "The game started by the tools to check itself (docs/development/game-runs.md; phobos-modkit's game-runs). D'thorga Framework's GameRuns answers the argument.",
+  "description": "The game started by the tools to check itself (docs/development/tools-and-code/game-runs.md; phobos-modkit's game-runs). D'thorga Framework's GameRuns answers the argument.",
   "game": "rimworld",
   "argument": "-dthorga-run={kind}:{folder}",
   "always": ["brrainz.harmony"],

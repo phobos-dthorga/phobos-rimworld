@@ -67,7 +67,7 @@ for word; the root's rules apply here too.
   `external/phobos-modkit/rules/designs.md`, read before adding or changing an upgrade.
 - **Here, a building's upgrades are drawn by `PhobosUpgradeLooksExtension`**, or by the building itself through `IPhobosUpgradePicture`,
   and the Upgrades window then shows them by itself (`docs/framework-modding.md`, "Upgrades that show"). What does not match yet is
-  listed in `docs/development/radio-upgrades-review.md`.
+  listed in `docs/development/archive/radio-upgrades-review.md`.
 
 ## Versions, changelogs and READMEs
 
@@ -126,7 +126,7 @@ for word; the root's rules apply here too.
 - **Names and public pages follow the shared `external/phobos-modkit/rules/brand.md`**: D'thorga the one brand, plain
   `D'thorga <Plain Word>` names, and the "dthorga" spelling on every public page, which `scripts/check-mod-layout.py` enforces in
   every mod's About description and its README before the first section. **The radio framework's public name is D'thorga Signals
-  and Society** (owner, 14 Dec 2026, by card; the cards are in `docs/development/radio-framework-design.md`, "Public name").
+  and Society** (owner, 14 Dec 2026, by card; the cards are in `docs/development/radio/radio-framework-design.md`, "Public name").
 
 ## Materials, chemistry and balance
 
@@ -165,4 +165,4 @@ for word; the root's rules apply here too.
   every trader kind that sells that category, tribal settlements included, with no patch of ours. The list shows it; a good that
   should not be sold there needs `tradeability`, an exclusion or a category of its own, decided by the owner.
 - **Our own merchants** are TraderKindDefs of ours stocking our tags; how they arrive is in the design record
-  (`docs/development/trade-stock.md`, with the tags, traders and merchants proposed for the owner's cards).
+  (`docs/development/world/trade-stock.md`, with the tags, traders and merchants proposed for the owner's cards).

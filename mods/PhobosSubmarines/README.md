@@ -46,9 +46,9 @@ Version 0.46.0, built 30 December 2026 for House D'thorga.
 | **Air monitor** | Says how many days of food, oxygen, carbon dioxide, fuel, charge and water are left, and which runs out first | Development mode only: the spawner |
 
 How she is planned, and what comes next, is in the design records:
-[the strategic submarine](../../docs/development/strategic-submarine.md), [her hull](../../docs/development/strategic-submarine-hull.md),
-[her plant, air, water and food](../../docs/development/strategic-submarine-plant.md), [her yard](../../docs/development/strategic-submarine-yard.md)
-and [other factions' boats](../../docs/development/strategic-submarine-other-boats.md).
+[the strategic submarine](../../docs/development/boats-and-submarines/strategic-submarine.md), [her hull](../../docs/development/archive/strategic-submarine-hull.md),
+[her plant, air, water and food](../../docs/development/archive/strategic-submarine-plant.md), [her yard](../../docs/development/archive/strategic-submarine-yard.md)
+and [other factions' boats](../../docs/development/boats-and-submarines/strategic-submarine-other-boats.md).
 
 ## Settings
 

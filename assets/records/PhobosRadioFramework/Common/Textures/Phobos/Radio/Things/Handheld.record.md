@@ -2,7 +2,7 @@
 
 **AI-generated, then picked by the owner on 7 November 2026.** Made on 2026-10-19 with ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0): 4 steps, guidance 1, seed 2.
 
-**No LoRA.** No reference images. No game art is in this file. See the [design record](../../../../../../../../docs/development/art-automation-and-medical-equipment.md).
+**No LoRA.** No reference images. No game art is in this file. See the [design record](../../../../../../../../docs/development/art-and-sound/art-pipeline.md).
 
 **Near-copy check:** passed. The closest was FleshmassPieceC.png (structure 0.406, hash distance 22). Flagged at a hash distance of 12 or less, or structure of 0.6 or more. A slightly tilted copy can still pass.
 

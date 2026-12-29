@@ -29,7 +29,7 @@
    ],
    "lean": "right",
    "why": "The chains, the alert and the launch window all warn before a fight, and each slide comes from a burn that really happened. But I have not seen how often they come, and you will.",
-   "from": "docs/development/secured-aboard.md",
+   "from": "docs/development/space/secured-aboard.md",
    "asked": "2026-12-30"
   },
   {
@@ -55,7 +55,7 @@
    ],
    "lean": "trial-first",
    "why": "How a thing looks is only yours to judge, and a kit of parts has never been tried for a whole unit. A floor picked now would be a guess.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s15"
@@ -79,7 +79,7 @@
    ],
    "lean": "three",
    "why": "Passing heat down from hot units to cooler ones is the point of it, and with two grades there is hardly a step to pass it down. It is one sum either way, so it costs the game the same.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s1"
@@ -108,7 +108,7 @@
    ],
    "lean": "needed-or-dearer",
    "why": "It makes the crane a real machine with a job, and never a wall. A colony with no crane still builds, and feels what it is missing.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s5"
@@ -137,7 +137,7 @@
    ],
    "lean": "membrane-and-mercury",
    "why": "Two kinds give the choice the dealings rules ask for, decent and dear against cheap and harmful. The diaphragm cell adds a second picture and little that a player would feel.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s7"
@@ -166,7 +166,7 @@
    ],
    "lean": "ours-and-theirs",
    "why": "The hall must work for every player, and a player who already has salt should not need a second one.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s7"
@@ -195,7 +195,7 @@
    ],
    "lean": "last-year",
    "why": "It is honest data, it rewards tuning the pilot before copying it, and early mistakes do not follow you for ever.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s9"
@@ -229,7 +229,7 @@
    ],
    "lean": "charcoal",
    "why": "It needs nothing we do not have, and its by-products are chemistry worth having. The other two can join later without changing the furnace.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s14"
@@ -258,7 +258,7 @@
    ],
    "lean": "world-good",
    "why": "It gives the far mines a customer and leaves every home map as it is. A furnace this size belongs to a colony that already trades.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s14"
@@ -287,7 +287,7 @@
    ],
    "lean": "lining-moderate",
    "why": "By the shared rules a slow loss the player is warned of is low or moderate, and this one can be prevented three ways. A furnace that cannot be hurt by going cold is not one that must never go cold.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30",
    "slices": [
     "hm-s14"
@@ -316,7 +316,7 @@
    ],
    "lean": "by-budget",
    "why": "Memory is what truly limits us, and long thin machines are cheap in it. A limit in cells would refuse a kiln and allow a far dearer square.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30"
   },
   {
@@ -347,7 +347,7 @@
    ],
    "lean": "heat-ledger",
    "why": "It is what joins the units into one works, and designing it first saves reworking each unit that comes after.",
-   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
    "asked": "2026-12-30"
   }
  ]

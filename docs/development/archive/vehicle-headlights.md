@@ -99,7 +99,7 @@ A study for later, no code. [Directional Lights Framework](https://steamcommunit
 - **Optional only** [agent's lean]. It is a few days old, and our lights must work without it.
 - **It cannot make our headlights cones today** [read in its code]. It works on **things with the game's own glower**. Our beams are lights at a cell with
   nothing behind them (`VehicleLight`), and it has no support for those or for vehicles.
-- **Where it fits now: lamps that stand still.** A parked [excavator](../vehicle-excavator.md), the [floodlight tower](../vehicle-excavator.md#floodlight-tower-trailer), the survey truck and the rig
+- **Where it fits now: lamps that stand still.** A parked [excavator](../vehicles/vehicle-excavator.md), the [floodlight tower](../vehicles/vehicle-excavator.md#floodlight-tower-trailer), the survey truck and the rig
   set up for work. Each already puts down, or could, a small unseen building when set up; that building can carry a glower, and a `MayRequire` line in
   XML makes it a cone when the mod is there. Without it, the same lamp is today's round pool.
 - **Where it would need its author**: lights on a moving vehicle. A hook taking "a cell, a heading, an angle, a reach" would do. Worth asking politely, since a moving cone

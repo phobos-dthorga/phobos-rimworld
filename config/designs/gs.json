@@ -4,7 +4,7 @@
     "id": "gs",
     "title": "The AC-130U Spooky II",
     "records": [
-      "docs/development/vehicle-ac130u.md"
+      "docs/development/aircraft/vehicle-ac130u.md"
     ]
   },
   "slices": [
@@ -15,7 +15,7 @@
       "touches": [
         "assets/phobos-vehicles/requests/",
         "mods/PhobosVehicles/Textures/",
-        "record: docs/development/vehicle-ac130u.md"
+        "record: docs/development/aircraft/vehicle-ac130u.md"
       ],
       "go": {"date": "2026-12-29", "words": "Up to US$5, body first (card gs-picture-cap)"},
       "rows": ["GS2", "GS34"],
@@ -58,8 +58,8 @@
         "config/vehicle-standard.json",
         "docs/player-guide/spooky-ii.md",
         "docs/player-guide/aircraft-and-sling-loads.md",
-        "record: docs/development/vehicle-ac130u.md",
-        "record: docs/development/vehicle-standard.md"
+        "record: docs/development/aircraft/vehicle-ac130u.md",
+        "record: docs/development/vehicles/vehicle-standard.md"
       ],
       "go": {"date": "2026-12-29", "words": "Yes, build it"},
       "rows": ["GS1", "GS3-GS6", "GS28", "GS29", "GS36"],
@@ -78,8 +78,8 @@
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
         "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
         "config/trade-stock.json",
-        "record: docs/development/vehicle-ac130u.md",
-        "record: docs/development/aircraft-attack-runs.md"
+        "record: docs/development/aircraft/vehicle-ac130u.md",
+        "record: docs/development/archive/aircraft-attack-runs.md"
       ],
       "go": "waits",
       "after": ["gs-s2", "pf-s3"],
@@ -98,7 +98,7 @@
         "src/PhobosFramework.Vehicles/Sensors/",
         "src/PhobosRadio.Vehicles/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
-        "record: docs/development/vehicle-ac130u.md",
+        "record: docs/development/aircraft/vehicle-ac130u.md",
         "record: docs/development/systems/radar-and-sensors.md"
       ],
       "go": "waits",
@@ -115,8 +115,8 @@
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
         "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
-        "record: docs/development/vehicle-ac130u.md",
-        "record: docs/development/aircraft-protection.md"
+        "record: docs/development/aircraft/vehicle-ac130u.md",
+        "record: docs/development/aircraft/aircraft-protection.md"
       ],
       "go": "waits",
       "after": ["gs-s2", "gp-s1", "gp-s2", "gp-s3", "gp-s4"],
@@ -130,8 +130,8 @@
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
         "src/PhobosFramework.Vehicles/Stores/",
         "config/trade-stock.json",
-        "record: docs/development/vehicle-ac130u.md",
-        "record: docs/development/vehicle-f35b-stores.md"
+        "record: docs/development/aircraft/vehicle-ac130u.md",
+        "record: docs/development/aircraft/vehicle-f35b-stores.md"
       ],
       "go": "waits",
       "after": ["gs-s3", "f35-s3"],
@@ -146,7 +146,7 @@
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Sounds/",
-        "record: docs/development/vehicle-ac130u.md"
+        "record: docs/development/aircraft/vehicle-ac130u.md"
       ],
       "go": "waits",
       "after": ["gs-s2"],

@@ -95,7 +95,7 @@ Version 0.1007.2, built 30 December 2026 for House D'thorga.
 - **Loud machines are heard**: a machine of ours that is loud (D'thorga Farming's wood chipper first) wakes sleepers it would wake in
   life, and gives those working right beside it a small bad mood. Distance and walls take the noise away; deaf people hear none of it.
 - **Sounds**: one **D'thorga sounds volume** for every D'thorga mod. The sounds were made with generative AI on the owner's PC and
-  picked by the owner ([how](../../docs/development/sound-generation.md)).
+  picked by the owner ([how](../../docs/development/art-and-sound/sound-generation.md)).
 - **Help with faults**: the game's log turned back on when it stops itself at 10,000 messages, a line when D'thorga code was part
   of an error, and a message naming a colonist who keeps fetching and putting away the same thing.
 - **With Vehicle Framework, vehicle systems** that fit what each vehicle is, by what it runs on and whether it drives, floats or

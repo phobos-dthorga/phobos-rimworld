@@ -6,7 +6,7 @@ and is taken up again. Our power lines run on it. **You write the line in XML, a
 
 This guide follows the example mod [`examples/DthorgaLineExample`](../../examples/DthorgaLineExample/README.md), a bell wire between
 homes: copy it, rename it, build it, and see it in the game. Every example below is taken word for word from its files. The design is
-[docs/development/world-lines.md](../development/world-lines.md). [Back to the modders' guides](README.md).
+[docs/development/world/world-lines.md](../development/world/world-lines.md). [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)
 

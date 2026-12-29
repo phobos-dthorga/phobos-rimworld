@@ -4,7 +4,7 @@
     "id": "st",
     "title": "Timers a storyteller could own",
     "records": [
-      "docs/development/storyteller-timers.md"
+      "docs/development/world/storyteller-timers.md"
     ]
   },
   "slices": [
@@ -28,8 +28,8 @@
         "docs/player-guide/radio-people.md",
         "docs/player-guide/radio-towns.md",
         "docs/player-guide/radio-telescopes.md",
-        "record: docs/development/storyteller-timers.md",
-        "record: docs/development/radio-life-on-the-air.md"
+        "record: docs/development/world/storyteller-timers.md",
+        "record: docs/development/archive/radio-life-on-the-air.md"
       ],
       "rows": [
         "ST12",
@@ -55,8 +55,8 @@
         "docs/player-guide/radio-convoys.md",
         "docs/player-guide/radar.md",
         "docs/player-guide/supply-network.md",
-        "record: docs/development/storyteller-timers.md",
-        "record: docs/development/radio-advice-and-relays.md"
+        "record: docs/development/world/storyteller-timers.md",
+        "record: docs/development/radio/radio-advice-and-relays.md"
       ],
       "rows": [
         "ST1"
@@ -76,10 +76,10 @@
         "src/PhobosFramework.World/Operations/",
         "docs/player-guide/radio-mail.md",
         "docs/player-guide/radio-people.md",
-        "record: docs/development/storyteller-timers.md",
-        "record: docs/development/faction-attacks.md",
-        "record: docs/development/radio-mail.md",
-        "record: docs/development/radio-life-on-the-air.md"
+        "record: docs/development/world/storyteller-timers.md",
+        "record: docs/development/world/faction-attacks.md",
+        "record: docs/development/archive/radio-mail.md",
+        "record: docs/development/archive/radio-life-on-the-air.md"
       ],
       "rows": [
         "ST2",
@@ -95,8 +95,8 @@
         "words": "Keep, but look again at war and the odd signal (card st-kept)"
       },
       "touches": [
-        "record: docs/development/storyteller-timers.md",
-        "record: docs/development/client-states-wars-diplomacy.md"
+        "record: docs/development/world/storyteller-timers.md",
+        "record: docs/development/world/client-states-wars-diplomacy.md"
       ],
       "rows": [
         "ST6",

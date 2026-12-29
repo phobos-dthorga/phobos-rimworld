@@ -44,5 +44,5 @@ overturns an earlier one says so.
 [ed]: ../archive/emergency-dosing.md
 [me]: ../archive/medical-equipment.md
 [rm]: ../archive/radiation-model.md
-[sd]: ../soft-dependency-crosslinks.md
+[sd]: ../archive/soft-dependency-crosslinks.md
 [cg]: ../archive/caustic-gas.md

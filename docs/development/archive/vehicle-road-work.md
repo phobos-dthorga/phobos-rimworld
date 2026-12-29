@@ -10,7 +10,7 @@ to 599); the radio mast (EM33) is built in Framework 0.325.0 and Radio 0.21.0
 ([the radio mast](#the-radio-mast-em33-framework-03250-radio-0210)); the Fleet board's road lines, relays and crewless supply runs (EM15) are built in Framework
 0.328.0 and Radio 0.22.0 ([the next round](#the-fleet-board-relays-and-supply-runs-framework-03280-radio-0220)).
 
-Rows EM30 and EM34 of [emergent play](../vehicle-emergent-play.md#h-work-on-the-road-26-nov-2026), the second round of group H after
+Rows EM30 and EM34 of [emergent play](vehicle-emergent-play.md#h-work-on-the-road-26-nov-2026), the second round of group H after
 [contracts](vehicle-contracts.md). The owner, 26 Nov 2026: "Build the running survey and water bore next", then, on the cards' options
 left unpicked, "Document the other possibilities before they are lost". **This record keeps every option offered, chosen or not**, so a
 later change of mind starts from the same list.
@@ -405,7 +405,7 @@ Framework asks the same costs for any vehicle, so another faction's vehicle cara
 The owner, 26 Nov 2026, by card: a convoy in reach of home gets **both** an airdrop talked in and an early ambush warning. On how far a
 world tile is, the owner asked "What does the literature on the Internet say?". **No source gives one**: the RimWorld wiki has none, and
 the Ludeon forum's planet-size thread refuses automated reading. The project had already decided **about 30 km** (owner, 18 Nov 2026,
-[world elevation](../world-elevation-and-descents.md#how-big-a-tile-is): our vehicles' speed and an Earth-sized planet agree). The agent
+[world elevation](world-elevation-and-descents.md#how-big-a-tile-is): our vehicles' speed and an Earth-sized planet agree). The agent
 first offered 7 km from a miscount of the game's tiles, then corrected it. At 30 km a tile, VHF from a 10 m mast reaches about 26 km, so a
 convoy could never be in reach off home's own tile. Asked whether 30 km was an assumption (it is an estimate: the game never says), the
 owner: **"We'll have to make adjustments for the sake of gameplay. Sometimes it's not always about realism but more about gameplay."**
@@ -456,7 +456,7 @@ relay mast built on a tile**; for a crewless run, **a setting** between radio re
 **another** for what it does out of reach (hold, carry on, turn back); **what it does at a stop, chosen per stop**. The owner also said
 another session (radio-autonomy) is formalising relays; it asked that relays be hops through the one link budget, the chain in the Radio
 Framework's core, sources behind a registry, relaying gated in one place, and a node's height one figure; its record is
-[radio advice and relays](../radio-advice-and-relays.md), with the owner's relay cards (a repeater between tiles, all four kinds of relay
+[radio advice and relays](../radio/radio-advice-and-relays.md), with the owner's relay cards (a repeater between tiles, all four kinds of relay
 site, hilltops by hilliness, plane-earth fading). Built to that, but for home stations and outposts as relays. Every figure is the agent's.
 
 | Option offered (26 Nov 2026) | Chosen |

@@ -3,7 +3,7 @@
   "project": {
     "id": "dp",
     "title": "Design progress",
-    "records": ["docs/development/design-progress.md"],
+    "records": ["docs/development/archive/design-progress.md"],
     "since": {"Phobos ModKit": "1.283.0"}
   },
   "slices": [

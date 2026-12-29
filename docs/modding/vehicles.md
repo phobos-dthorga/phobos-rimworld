@@ -20,8 +20,8 @@ dock](ships-in-a-dock.md).
 
 ## The designs
 
-Why each vehicle is the way it is starts at [the utility vehicles design](../development/utility-vehicles-design.md); the real
-figures for other mods' vehicles are in [the real figures record](../development/vehicle-real-figures-design.md).
+Why each vehicle is the way it is starts at [the utility vehicles design](../development/vehicles/utility-vehicles-design.md); the real
+figures for other mods' vehicles are in [the real figures record](../development/archive/vehicle-real-figures-design.md).
 
 ## Checks done
 

@@ -2,9 +2,9 @@
 
 These are the standing rules for work in this repository: owner directions still in force, stated once
 and in their current form. What each version delivered lives in the owning mod's
-`mods/<Mod>/CHANGELOG.md`; designs, research and records live in `docs/development/` (indexed in
+`mods/<Mod>/CHANGELOG.md`; designs, research and records live in `docs/development/`, a folder for each subject (indexed in
 `docs/development/README.md`). The project started on 18 October 2026 from the owner's radio framework
-design (`docs/development/radio-framework-design.md`); its conventions follow Phobos Ostranauts
+design (`docs/development/radio/radio-framework-design.md`); its conventions follow Phobos Ostranauts
 (`phobos-dthorga/phobos-ostranauts`), adapted to RimWorld. Keep this file to rules: when a direction is
 delivered, record the delivery in the changelog or design record, and add or amend only the rule here.
 
@@ -90,7 +90,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | --- | --- |
 | Which of the owner's answers wait to be acted on, by the record that asked (the session-start hook runs it; any session acts on them) | `python -m phobos_modkit decisions brief --root ../../..` (from `external/phobos-modkit/python`); `decisions list` for the answers |
 | Which screen notes the owner left on RimWorld's pages in D'thorga Companion (the session-start hook runs it; raise each with the owner before other work) | `python -m phobos_modkit screen-notes brief --root ../../..` (same folder); `screen-notes show ID`, then `resolve ID --how ...` once dealt with |
-| How far along each design project is, slice by slice, and what each slice waits on (a go, another slice, art); whether a list in `config/designs/` reads and kept every ID | `python -m phobos_modkit design-progress list --root ../../..` (same folder), `brief`, `check`; the queue of saved handoffs, `queue-brief` and `queue-take ID --by NAME` (only when the owner says to take one). **A slice's list changes in the commit that builds it** (claim its file first), and the version's changelog names it as `slice ID` in its opening paragraph, never an item: the gate's "design progress" step holds the two together (`docs/development/design-progress.md`) |
+| How far along each design project is, slice by slice, and what each slice waits on (a go, another slice, art); whether a list in `config/designs/` reads and kept every ID | `python -m phobos_modkit design-progress list --root ../../..` (same folder), `brief`, `check`; the queue of saved handoffs, `queue-brief` and `queue-take ID --by NAME` (only when the owner says to take one). **A slice's list changes in the commit that builds it** (claim its file first), and the version's changelog names it as `slice ID` in its opening paragraph, never an item: the gate's "design progress" step holds the two together (`external/phobos-modkit/docs/design-progress.md`) |
 | What the test list waits for, which rows are accepted (by proof, or seen often) and which a fault took back; the owner's verdicts; the short list for a session's end; a row's claims and their fingerprints | `python scripts/test-pass.py report`; `apply --verdict ... --apply`; `brief --since REV` or `--taken-back`; `claims --rows ID` |
 | Anything in a save | `python scripts/query-save.py` |
 | Whether a save, or the running game, holds a state our rules say it never should | `python scripts/query-save.py checks`; `python scripts/perf.py look-check` (ask first) |
@@ -146,7 +146,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Whether the game starts cleanly with our mods (GR1's start-up check); pictures of our screens on a copy of the owner's save, against the accepted ones (GR3: `standard`, `take --kind screens`, `screens`, `accept`, `flag`, `publish`) | `python scripts/game-runs.py` |
 | What is safely copied; copying trainings and models | `python scripts/safe-copies.py` |
 | Harmony targets and by-name lookups | `python scripts/check-targets.py` |
-| What the in-game D'thorga Guide holds: its pages, which things each page's covers lines open it at, and whether every page reads cleanly | `python -m phobos_modkit guide list --root ../../..`, `guide show PAGE`, `guide check` (from `external/phobos-modkit/python`; the gate's "in-game guide"). **A page's covers lines sit at its foot**: `docs/development/in-game-guide.md` |
+| What the in-game D'thorga Guide holds: its pages, which things each page's covers lines open it at, and whether every page reads cleanly | `python -m phobos_modkit guide list --root ../../..`, `guide show PAGE`, `guide check` (from `external/phobos-modkit/python`; the gate's "in-game guide"). **A page's covers lines sit at its foot**: `docs/development/screens-and-first-steps/in-game-guide.md` |
 | Whether every element of our Defs fills a real field, and every class and Def it names exists | `python -m phobos_modkit rimworld-def-check --root ../../..` (from `external/phobos-modkit/python`; the gate's "Def check") |
 | Which mods use each folder and file of the Framework's core, where each belongs, and whether new code went to the right mod (**new code starts in the mod it is for**: the shared rule `external/phobos-modkit/rules/libraries.md`, and `src/AGENTS.md`) | `python scripts/framework-homes.py` (`list`, `folder NAME`, `rules`; `check` is the gate's "framework homes") |
 | Whether a rule we keep in one place has a new copy | `python -m phobos_modkit code guards --root ../../..` (from `external/phobos-modkit/python`; the gate's "code guards") |
@@ -155,6 +155,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Which of our patches wait on another mod gaining a feature, and whether an update brought it | `python -m phobos_modkit patch-watch list --root ../../..` (same folder; the list is `config/patch-watch.json`: a patch that exists only because another mod can't say it in data gets a watch) |
 | What a mod of ours is called anywhere (folder, package ID, old names), and which version is installed | `python -m phobos_modkit products list --root ../../..`, `products installed` (same folder; the gate's "products") |
 | Which reader pages (the guide, the modder pages, the READMEs) have least room left in their word budget, and whether one is over | `python -m phobos_modkit doc-budget list --root ../../..` (same folder; the gate's "doc budget": `docs/AGENTS.md`) |
+| Where a design record is now, by its name or any older path (code comments and changelogs keep the old ones) | `python scripts/check-doc-index.py find NAME` |
 | The generated tables in our docs (projects, Harmony patches, mod needs, settings, the player guide's fact columns) | `python scripts/doc-tables.py` (`--write`) |
 
 ## Git and publication boundaries

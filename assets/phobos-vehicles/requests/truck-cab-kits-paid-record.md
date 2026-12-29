@@ -7,13 +7,13 @@ Nothing is picked or shipped.
 
 - 19 Nov 2026, question card on the cab pictures after night 7: **"Straight to paid editing."**
 - Earlier the same day: the armoured cab, heavy cab plates, body plates and ram bar are drawn kits, "code first, they wait for
-  pictures" ([the record](../../../docs/development/vehicle-militarised-service-vehicles.md), "The kits").
+  pictures" ([the record](../../../docs/development/archive/vehicle-militarised-service-vehicles.md), "The kits").
 
 ## Why paid
 
 Night 7 tried the cab kits on the local model (FLUX.2 Klein 4B base) as edits of each picked body's cab: 54 tries, about 75 seconds
 each. **The model redraws the cab rather than editing it**: shapes drift, some turn end to end, and both ram bars landed on the roof.
-At most two of the 54 kept the cab's layout ([art backlog](../../../docs/development/art-backlog.md), night 7). An overlay has to sit
+At most two of the 54 kept the cab's layout ([art backlog](../../../docs/development/archive/art-backlog.md), night 7). An overlay has to sit
 exactly on the body, so the kits need an editing model that keeps what it is not asked to change. fal's Nano Banana Pro edit did that
 for the Osprey's pieces (18 Nov 2026, [Osprey overlays](osprey-overlays-record.md)).
 

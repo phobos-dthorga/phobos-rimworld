@@ -1,7 +1,7 @@
 # An intake separator for turbine aircraft (28 Nov 2026)
 
 **Status (28 Nov 2026):** built in Framework 0.365.0; see [As built](#as-built-framework-03650). The
-owner chose by card to build all three of the schematic's missing parts, "each with its own record first" ([the schematic record](../vehicle-schematic.md),
+owner chose by card to build all three of the schematic's missing parts, "each with its own record first" ([the schematic record](vehicle-schematic.md),
 M2), and answered this record's questions on the Decisions page the same day. Not built: IS6.
 
 ## Read this first
@@ -116,4 +116,4 @@ What differs from the model above, and the choices the build made:
 ## Sources
 
 - How separators and barrier filters work: general knowledge, **unverified** here.
-- Our own records: [the schematic](../vehicle-schematic.md), [the compressor wash](compressor-wash.md), [per-engine realism](per-engine-realism.md), [flight](../systems/flight.md).
+- Our own records: [the schematic](vehicle-schematic.md), [the compressor wash](compressor-wash.md), [per-engine realism](per-engine-realism.md), [flight](../systems/flight.md).

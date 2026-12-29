@@ -14,7 +14,7 @@ input, condition or effect. The schema may change before the first public releas
 - **Every field of every class**: the reference site's
   [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page, rebuilt from the code on every change.
 - **The fields in use**: the shipped Defs under `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/`;
-  [the authors' override contract](development/vehicle-author-overrides.md) describes one of them.
+  [the authors' override contract](development/vehicles/vehicle-author-overrides.md) describes one of them.
 - **Parts bills** (what a vehicle is built from, by role): core Framework services, on
   [D'thorga Framework for modders](framework-modding.md#parts-bills).
 
@@ -862,7 +862,7 @@ and a `RefuseMove` effect stops it; the caravan's inspect text carries the reaso
 - **RimHUD.** `Mods/VehiclesRimHUD/Common` holds a `RimHUD.CustomValueDef` naming `Phobos.VehicleSystems.RimHudVehicleValue`, loaded
   only with both Vehicle Framework and RimHUD. RimHUD calls its `GetParameters(Pawn)` by reflection.
 
-The design of the last four is in `docs/development/vehicle-world-map-design.md`.
+The design of the last four is in `docs/development/archive/vehicle-world-map-design.md`.
 
 ## How a system appears in the tabs
 
@@ -1140,7 +1140,7 @@ See D'thorga Vehicles' bulk tanker for a worked example.
 Give a Sea vehicle a `Phobos.VehicleSystems.CompProperties_PhobosSubmersible` and the stats `Phobos_DiveEndurance` (hours) and
 `Phobos_DiveControl`, and list those stats in the categories of the parts that feed them. To let a small boat dive in chest-deep water
 and rivers, set `divesInChestDeepWater`. To have sonar or the like find a boat, call `Spot()` on its comp. Every figure is optional in
-XML; [the design](development/submarine-framework.md) lists the fields, and D'thorga Vehicles' Seabed Crawler is the worked example.
+XML; [the design](development/archive/submarine-framework.md) lists the fields, and D'thorga Vehicles' Seabed Crawler is the worked example.
 How it plays is in the player guide's [submarines chapter](player-guide/submarines.md).
 
 ## Upgrade costs like tunes
@@ -1900,7 +1900,7 @@ Visits happen only on the player's parked vehicles open to the colony (the vehic
 
 An aircraft on our flight (`CompPhobosFlight`) can fly an attack run with any Vehicle Framework turret, or any bomb, rocket or missile
 aboard it, whose Def names a **run kind**: it then gets a **Run:** button, a placer with a preview, and flies the line. The design is in
-[the attack runs record](development/aircraft-attack-runs.md). From `AttackRuns.xml`:
+[the attack runs record](development/archive/aircraft-attack-runs.md). From `AttackRuns.xml`:
 
 ```xml
 <Phobos.VehicleSystems.PhobosAttackRunKindDef>
@@ -2130,4 +2130,4 @@ a `path`, or nothing is drawn. **For your own pictures of open doors**, a look i
 
 Every figure's source, or the word authored, is in the comment at the top of each system's file
 (`mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/`). The design and the reasons behind it
-are in [the design record](development/vehicle-systems-design.md).
+are in [the design record](development/archive/vehicle-systems-design.md).

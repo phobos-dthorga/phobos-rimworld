@@ -3,7 +3,7 @@
   "project": {
     "id": "ms",
     "title": "One systems model for vehicles and buildings",
-    "records": ["docs/development/machine-systems.md"],
+    "records": ["docs/development/machines-and-chemistry/machine-systems.md"],
     "since": {"PhobosFramework": "0.795.0", "PhobosRadioFramework": "0.523.0", "PhobosVehicles": "0.169.0"}
   },
   "slices": [
@@ -48,7 +48,7 @@
     {
       "id": "ms-s4",
       "name": "Reactions inside: plants as one kind of system, with one log, alert and mending rule",
-      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Plants/", "record: docs/development/machine-systems.md"],
+      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Plants/", "record: docs/development/machines-and-chemistry/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-18", "words": "You know me, I always go all-in where it's reasonable"},
       "after": ["ms-s3"],
@@ -58,7 +58,7 @@
     {
       "id": "ms-s5",
       "name": "Then decide whether other mods' and the game's buildings follow",
-      "touches": ["docs/modding/", "record: docs/development/machine-systems.md"],
+      "touches": ["docs/modding/", "record: docs/development/machines-and-chemistry/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-23", "words": "Go to build, by card: Page for other authors"},
       "rows": ["MS16"],
@@ -67,7 +67,7 @@
     {
       "id": "ms-s6",
       "name": "Measure: a cost line for each kind of machine",
-      "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
+      "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machines-and-chemistry/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Go: build ms-s6.1"},
       "waits": ["the owner's next ordinary recording with D'thorga Framework 0.898.0 or newer installed: nothing to switch on, and nothing to click"],
@@ -90,7 +90,7 @@
     {
       "id": "ms-s8",
       "name": "The candidates measured after step 4, in their order, radio last",
-      "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
+      "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machines-and-chemistry/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-24", "words": "I want you to go through, ms-s6, towards, ms-s11, sequentially, if need be"},
       "tests": ["3135", "3136", "3162", "3163"],
@@ -108,7 +108,7 @@
     {
       "id": "ms-s9",
       "name": "Phobos Scope's recorder behind PhobosTiming's present calls: captures kept as files, runs compared, a short timeline",
-      "touches": ["src/PhobosFramework/Debug/", "Directory.Build.targets", "record: docs/development/timing-and-phobos-scope.md"],
+      "touches": ["src/PhobosFramework/Debug/", "Directory.Build.targets", "record: docs/development/archive/timing-and-phobos-scope.md"],
       "state": "firm",
       "go": {"date": "2026-12-24", "words": "I want you to go through, ms-s6, towards, ms-s11, sequentially, if need be"},
       "after": ["ms-s6"],
@@ -119,7 +119,7 @@
     {
       "id": "ms-s10",
       "name": "Breakdowns follow use, not dice, for our own machines first: running days, hard use, a spread of lives, and a service before failure",
-      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machine-systems.md"],
+      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machines-and-chemistry/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-23", "words": "go ahead with ms-s10, but as a new session"},
       "after": ["ms-s2"],
@@ -130,7 +130,7 @@
     {
       "id": "ms-s11",
       "name": "Stepped work: a machine works through named steps in order, each with its conditions, and a quantity of dirt that builds up and is cleaned away",
-      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machine-systems.md", "record: docs/development/chemistry-fine-chemicals.md"],
+      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machines-and-chemistry/machine-systems.md", "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"],
       "state": "firm",
       "go": {"date": "2026-12-24", "words": "I want you to go through, ms-s6, towards, ms-s11, sequentially, if need be"},
       "after": ["ms-s4"],

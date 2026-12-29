@@ -2,7 +2,7 @@
 
 **What was bought.** Two images from fal.ai (`fal-ai/nano-banana-pro/edit`, US$0.15 each) for the base turret's pedestal, on the owner's
 "Let's do the base turret", with a US$0.35 cap. Dry run first. Spent: about **US$0.30**. Request:
-[remote-turret-pedestal.json](remote-turret-pedestal.json); design: [autonomous vehicles by radio](../../../docs/development/autonomous-vehicles.md),
+[remote-turret-pedestal.json](remote-turret-pedestal.json); design: [autonomous vehicles by radio](../../../docs/development/archive/autonomous-vehicles.md),
 "The base turret".
 
 **Reference, our own.** The Talus tipper's picked body only, for style: the remote weapon station was left out as a reference, since it

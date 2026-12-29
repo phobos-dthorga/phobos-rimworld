@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Where each folder of D'thorga Framework's core belongs (the owner, 28 Dec 2026: the Framework 'has become the dumping ground for all new code'). 'core' is loaded for every player of every mod of ours, so it takes only what two of our mods or more use; any other home is the mod, or the part of the Framework, the folder moves to. Every home is an agent default [A] for the owner to revise. 'baseline' is every file the core held on 28 Dec 2026 and only shrinks; a file new to the core must pass scripts/framework-homes.py check, or be listed under 'shared' with the mods that use it and why. The record: docs/development/framework-homes.md.",
+  "description": "Where each folder of D'thorga Framework's core belongs (the owner, 28 Dec 2026: the Framework 'has become the dumping ground for all new code'). 'core' is loaded for every player of every mod of ours, so it takes only what two of our mods or more use; any other home is the mod, or the part of the Framework, the folder moves to. Every home is an agent default [A] for the owner to revise. 'baseline' is every file the core held on 28 Dec 2026 and only shrinks; a file new to the core must pass scripts/framework-homes.py check, or be listed under 'shared' with the mods that use it and why. The record: docs/development/tools-and-code/framework-homes.md.",
   "core": "src/PhobosFramework",
   "source": "src",
   "coreMod": "PhobosFramework",
@@ -1074,7 +1074,7 @@
         "vehicle part",
         "plants part"
       ],
-      "why": "the jolt of a ship, told once to whoever listens (Framework 0.993.0; docs/development/secured-aboard.md, SA1): vehicles aboard slide, and the core's generators and the chemistry part's works trip"
+      "why": "the jolt of a ship, told once to whoever listens (Framework 0.993.0; docs/development/space/secured-aboard.md, SA1): vehicles aboard slide, and the core's generators and the chemistry part's works trip"
     },
     {
       "path": "Machines/HardBurnJolts.cs",
@@ -1098,7 +1098,7 @@
         "vehicle part",
         "plants part"
       ],
-      "why": "a hard hit aboard a ship trips the vehicle part's generator halls and the plants part's works alike (Framework 0.994.0; docs/development/secured-aboard.md, SA11): one comp, one reset job, given only with Odyssey"
+      "why": "a hard hit aboard a ship trips the vehicle part's generator halls and the plants part's works alike (Framework 0.994.0; docs/development/space/secured-aboard.md, SA11): one comp, one reset job, given only with Odyssey"
     },
     {
       "path": "Machines/Alert_PhobosPlantTrouble.cs",

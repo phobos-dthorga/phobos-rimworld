@@ -1,14 +1,14 @@
 # Hand-off: LR66, the coast station's weather radar warns ships at sea (14 Dec 2026)
 
-**Status (14 Dec 2026):** **built** (Radio Framework 0.469.0 with Framework 0.678.0; [what differs](../living-region.md#lr66-the-weather-radar-warns-ships-at-sea-as-built-radio-04690), [the five
-cards' answers](../living-region.md#lr66-the-weather-radar-the-answers-14-dec-2026)): 12 tiles, a warning that reads 12 hours (card E, after the
+**Status (14 Dec 2026):** **built** (Radio Framework 0.469.0 with Framework 0.678.0; [what differs](../world/living-region.md#lr66-the-weather-radar-warns-ships-at-sea-as-built-radio-04690), [the five
+cards' answers](../world/living-region.md#lr66-the-weather-radar-the-answers-14-dec-2026)): 12 tiles, a warning that reads 12 hours (card E, after the
 sea replay found a radar's own 2 hours saved nothing), a turn back costing by its hours, and a paid picture on the Picks page. This page is
 kept as written below. This is **step 5 of the [coast station hand-off](coast-station-handoff.md)**; steps 1 to 4 are built and
 pushed (LR51, LR53, the sea replay, LR52). **The owner asked for this page** (14 Dec 2026): "Create a handoff for another session to begin with
 LR66, the weather radar for ships." It comes from the session that built LR52, its follow-ups and the MF whip, which had grown too big to go on.
 
-The design is one row, [LR66 in living-region.md](../living-region.md#slice-i2-the-colonys-coast-station-lr51-to-lr56), chosen by the owner on card 1b
-([the answers](../living-region.md#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): "**Warn ships at sea**". A weather radar on the
+The design is one row, [LR66 in living-region.md](../world/living-region.md#slice-i2-the-colonys-coast-station-lr51-to-lr56), chosen by the owner on card 1b
+([the answers](../world/living-region.md#traffic-at-sea-the-coast-station-slice-i2s-answers-13-dec-2026)): "**Warn ships at sea**". A weather radar on the
 coast station's mast sees the sea within its range [unverified: a few hundred km, about 8 tiles]. When rough sea lies on the lane of a ship at sea
 within it, the station warns her at once: she looks again now, in place of her next daily look, and turns back or runs on for the nearer shelter.
 
@@ -25,7 +25,7 @@ within it, the station warns her at once: she looks again now, in place of her n
   unless the rule changes. **The radar's worth is the hours between her daily looks**: a gale that rises after she looked.
 - **She is caught out by the sea where she is, once a voyage**: `WorldObject_PhobosShip.LookCaughtOut` runs every hour from
   `GameComponent_PhobosSeaTraffic` and raises `SeaTrade.CaughtOut`. A warning only helps if it comes before that hour.
-- **RD28, the weather station's own radar, is not built.** [radar-and-air-defence.md](../radar-and-air-defence.md) is research only: no slice of it
+- **RD28, the weather station's own radar, is not built.** [radar-and-air-defence.md](../signals-and-defence/radar-and-air-defence.md) is research only: no slice of it
   without the owner's word. LR66 is its own row, chosen by card, so build LR66 alone, and leave a seam for RD28 ("ties to RD28 where that is
   built"). Do not build RD28.
 - **The coast station has no upgrades yet**: `PhobosRadio_CoastStation` (`mods/PhobosRadioFramework/Common/Defs/ThingDefs/CoastStation.xml`) has no

@@ -18,7 +18,7 @@ for word; the root's rules apply here too.
   with `python scripts/test-pass.py report`**, and write the owner's verdicts and new sightings into it with `apply --apply` (phobos-modkit's
   test-pass; a preview without the flag), never by hand-copying them. **A verdict the owner gives in conversation** goes in the same way:
   `apply --verdict "ROW:WORD:NOTE" --apply`, WORD `passed`, `partial` (part of the row, the note saying which), `failed` or `taken-back` (never accept it without them).
-- **A new test row comes with its claims, in the same commit** (owner's go, 23 Dec 2026; `docs/development/accepting-tests.md`, TA1 and TA8):
+- **A new test row comes with its claims, in the same commit** (owner's go, 23 Dec 2026; `docs/development/tools-and-code/accepting-tests.md`, TA1 and TA8):
   from the number `claimsFrom` names in `config/test-evidence.json`, every thing "what passes" says is a part of its own, with how it is settled:
   `{"proof": "figure" | "result" | "saved" | "absence", "evidence": [...]}`, `{"proof": "clean"}` for "no red error", or `{"owner": "look" | "sound" | "words" |
   "feel"}` for what only the owner can judge. `python scripts/test-pass.py claims --rows ID` prints the `claims` fingerprint; `read` names your
@@ -28,7 +28,7 @@ for word; the root's rules apply here too.
   hold is written even after a good one, and takes the row back. Read the figure back from the game, never the number just set. It works out
   `held` at every event, so it suits what happens now and then, not every tick. **A row a fault took back is a session's work**: find the
   cause; only a newer version proves it again.
-- **A note carries what makes it evidence** (owner, 18 Nov 2026: `docs/development/seen-in-play-checks.md`): pass the thing it was seen on,
+- **A note carries what makes it evidence** (owner, 18 Nov 2026: `docs/development/archive/test-automation.md`): pass the thing it was seen on,
   the case (`variant`) where one feature has several (a stage, a warning level), and its figures (`values`) where the row expects an amount.
   **A note that builds its text or key at the call sits behind `Seen.Wants("key", thing)`** (or `Seen.On` for a built key), so it costs
   nothing with the setting off and only its first sighting with it on; `tests/test_seen_note_cost.py` refuses one that does not. In `config/test-evidence.json` split a row of several claims into `parts`, narrow a generic note with a `detail`
@@ -88,7 +88,7 @@ for word; the root's rules apply here too.
   - **`python scripts/framework-homes.py` answers who uses what** (`list`, `folder NAME`, `rules`), and its `check` is the
     gate's "framework homes" step: it refuses a file new to the core that one mod alone uses, or that sits in a folder
     bound for another mod. Each folder's home is in `config/framework-homes.json`; the plan for moving the code that is
-    already there is [`docs/development/framework-homes.md`](../docs/development/framework-homes.md).
+    already there is [`docs/development/tools-and-code/framework-homes.md`](../docs/development/tools-and-code/framework-homes.md).
 - **D'thorga Framework is that library** (owner, 4 November 2026; `mods/PhobosFramework`, `src/PhobosFramework`; how it
   works: [framework services](../docs/development/systems/framework-services.md), [gases and air](../docs/development/systems/gases-and-air.md)
   and [the health layer](../docs/development/systems/health-layer.md); its first record is
@@ -118,7 +118,7 @@ for word; the root's rules apply here too.
   every plant, as of the vehicles before them). A plant's `<ports>` say which store joins which pipe, never where: no cell, side or flange,
   no arrows or marks showing where to connect, and every edge cell joins (`MapComponent_PhobosPipes`). Where a plant has several goods on
   one pipe, each edge joins the store whose good is on the pipe beside it.
-- **What a thing of ours is built from is a parts bill, by role** (owner, 11 Nov 2026; `docs/development/parts-bills.md`): a vehicle or
+- **What a thing of ours is built from is a parts bill, by role** (owner, 11 Nov 2026; `docs/development/archive/parts-bills.md`): a vehicle or
   a placed building lists its roles in a `PhobosBillDef`, keeps only its shell in its own `costList`, and each role is filled at start-up
   by an installed mod's part where it suits and ours otherwise, from the same table repairs use. Never swap a cost with patch folders per
   mix of mods. A new soft dependency is a substitute added to a role, with `MayRequire`.
@@ -189,7 +189,7 @@ for word; the root's rules apply here too.
   facts hold. Our code says when it may happen, never when it does: no clock, countdown or chance of our own. A thing that must come at
   a set time (a warning, an answer to the player's own act, a promise with a date) says why in its design record. Existing designs
   change only when next touched. The first built this way is the favour asked back after a Mayday (`IncidentWorker_PhobosFavourAsked`).
-  **Today's 32 timers, the owner's answers on them and the reason each kept one has are in `docs/development/storyteller-timers.md`**
+  **Today's 32 timers, the owner's answers on them and the reason each kept one has are in `docs/development/world/storyteller-timers.md`**
   (list `st`); mail nobody asked for keeps its own draws, because the mail's one budget paces it (card `st-mail`).
 - **Many hands on one task, where possible** (owner, 7 Dec 2026: "multiple pawns are to be given the ability to work on any single
   given task at a time, where possible"). Every work task our mods give colonists (building, repairing, fitting or upgrading a vehicle
@@ -223,7 +223,7 @@ for word; the root's rules apply here too.
   its registration, question and entry with it; a new default or new answers raises its question's `version`, so players who saw
   it are asked again. `tests/test_setup_coverage.py` holds every saved key of every settings class to this; its
   `notYetRegistered` list is the backlog of 18 Dec 2026, which only shrinks. A setting kept to the settings window needs no registration:
-  its saved key goes under `settingsWindowOnly` with its reason. The design is `docs/development/first-load-setup-wizard.md`.
+  its saved key goes under `settingsWindowOnly` with its reason. The design is `docs/development/archive/welcome-kit.md`.
 
 ## Builds, installation and checks
 

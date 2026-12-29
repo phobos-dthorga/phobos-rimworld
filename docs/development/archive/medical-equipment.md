@@ -2,7 +2,7 @@
 
 **Since 7 November 2026 this mod is a part of [D'thorga Medical](../../../mods/PhobosMedical/README.md)** ([why](mod-consolidation.md)); paths below are updated, the rest is as recorded.
 
-The record behind [D'thorga Medical Equipment](../../../mods/PhobosMedical/README.md). **The owner reports a patient's breathing improving on the concentrator (5 Nov 2026, on 0.1.0) and the burn unit bed working (6 Nov 2026, on 0.2.0); the bedside stand and everything added in 0.3.0 are not yet tested in game.** The wider plan's medical half, with the oxygen chain, is [at the end of this record](#the-first-designs-medical-half-4-to-5-nov-2026); its art half is in the [art pipeline](../art-pipeline.md).
+The record behind [D'thorga Medical Equipment](../../../mods/PhobosMedical/README.md). **The owner reports a patient's breathing improving on the concentrator (5 Nov 2026, on 0.1.0) and the burn unit bed working (6 Nov 2026, on 0.2.0); the bedside stand and everything added in 0.3.0 are not yet tested in game.** The wider plan's medical half, with the oxygen chain, is [at the end of this record](#the-first-designs-medical-half-4-to-5-nov-2026); its art half is in the [art pipeline](../art-and-sound/art-pipeline.md).
 
 How gases and air works now: [systems/gases-and-air.md](../systems/gases-and-air.md); this record keeps its history.
 
@@ -49,7 +49,7 @@ The owner wants our own medical equipment, hospital and field. Carbon monoxide a
 | One oxygen network, Vanilla Gravship Expanded's; no network of our own | Owner, 7 Nov 2026, confirming the agent's choice |
 | Patients who need oxygen go to a free chamber first, and there is no surgery in a chamber | Owner, 7 Nov 2026 |
 | With Dubs Bad Hygiene active, the electrolyser draws its water from the plumbing; without it, water stays assumed | Owner, 7 Nov 2026 |
-| The electrolyser's hydrogen becomes a flammable room gas of ours, with vents to deal with it ([ventilation and hydrogen](../ventilation-and-hydrogen.md)) | Owner, 7 Nov 2026 |
+| The electrolyser's hydrogen becomes a flammable room gas of ours, with vents to deal with it ([ventilation and hydrogen](../machines-and-chemistry/ventilation-and-hydrogen.md)) | Owner, 7 Nov 2026 |
 | An unpowered liquid oxygen store stops filling; it still gives out what it holds, and boils off | Owner, 7 Nov 2026 |
 | The store's frost waits for its art; the code follows | Owner, 7 Nov 2026 |
 | The second set of equipment, all eight pieces ([medical equipment, second set](medical-equipment-2.md)) | Owner, 7 Nov 2026 |
@@ -135,7 +135,7 @@ Moved again on 24 November 2026, with the README's slimming, to the living page
 
 ## The first design's medical half (4 to 5 Nov 2026)
 
-*Moved here on 17 Nov 2026 from `art-automation-and-medical-equipment.md` ("Art automation and medical equipment: design"); kept as written. Its opening and its art half went to the [art pipeline](../art-pipeline.md#the-first-designs-art-half-4-nov-2026-updated-5-nov-2026); its tables of where everything stood and of decisions, and its open questions, were split by row, the medical rows here; the table of where everything stands is as of 7 Nov 2026. Dropped because this record already says them: the paragraph "Pipes come free" (see What exists, above), the bullet on airway support (Decisions: no Questionable Ethics), the paragraph on treatment tiers for carbon monoxide (Figures, and the note under For modders), and the engineering note that it is its own mod (Decisions).*
+*Moved here on 17 Nov 2026 from `art-automation-and-medical-equipment.md` ("Art automation and medical equipment: design"); kept as written. Its opening and its art half went to the [art pipeline](../art-and-sound/art-pipeline.md#the-first-designs-art-half-4-nov-2026-updated-5-nov-2026); its tables of where everything stood and of decisions, and its open questions, were split by row, the medical rows here; the table of where everything stands is as of 7 Nov 2026. Dropped because this record already says them: the paragraph "Pipes come free" (see What exists, above), the bullet on airway support (Decisions: no Questionable Ethics), the paragraph on treatment tiers for carbon monoxide (Figures, and the note under For modders), and the engineering note that it is its own mod (Decisions).*
 
 ### Where everything stands
 
@@ -219,5 +219,5 @@ None of the oxygen above treats a patient yet, as far as these Defs show: it ser
 | Question | For |
 | --- | --- |
 | ~~Is the electrolyser's water a Dubs Bad Hygiene pipe tie-in or a water item?~~ Settled 7 Nov 2026: with Dubs Bad Hygiene it draws from the plumbing; without it, water stays assumed ([medical equipment record](medical-equipment.md)) | Owner |
-| ~~Should vented hydrogen be a room gas of ours, flammable in a closed room?~~ Settled 7 Nov 2026: yes, the owner's call; not built ([ventilation and hydrogen](../ventilation-and-hydrogen.md)) | Owner |
+| ~~Should vented hydrogen be a room gas of ours, flammable in a closed room?~~ Settled 7 Nov 2026: yes, the owner's call; not built ([ventilation and hydrogen](../machines-and-chemistry/ventilation-and-hydrogen.md)) | Owner |
 | ~~Is the frost one overlay texture or several frames?~~ Settled 12 Nov 2026: neither; the frost is drawn in code from the store's outline (Medical 0.15.0) | Agent, when the store's art is picked |

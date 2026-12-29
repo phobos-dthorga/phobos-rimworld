@@ -81,8 +81,8 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Service/VehicleMotionFx.cs",
         "src/PhobosSubmarines/",
-        "record: docs/development/submarine-finding-and-depth.md",
-        "record: docs/development/submarine-finding-and-depth.md (SF9, the feather seen)"
+        "record: docs/development/archive/submarine-finding-and-depth.md",
+        "record: docs/development/archive/submarine-finding-and-depth.md (SF9, the feather seen)"
       ],
       "state": "firm",
       "rows": [

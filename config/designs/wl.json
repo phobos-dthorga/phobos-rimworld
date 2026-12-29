@@ -3,7 +3,7 @@
   "project": {
     "id": "wl",
     "title": "World lines",
-    "records": ["docs/development/world-lines.md"]
+    "records": ["docs/development/world/world-lines.md"]
   },
   "slices": [
     {
@@ -79,7 +79,7 @@
     {
       "id": "wl-s8",
       "name": "A cable hut: a telephone cable ends at a small powered building at home, which a raid can wreck and a crew can mend",
-      "touches": ["src/PhobosRadio/", "mods/PhobosRadioFramework/Common/Defs/Radio/TelephoneCable.xml", "assets/", "record: docs/development/world-lines.md"],
+      "touches": ["src/PhobosRadio/", "mods/PhobosRadioFramework/Common/Defs/Radio/TelephoneCable.xml", "assets/", "record: docs/development/world/world-lines.md"],
       "state": "firm",
       "go": {"date": "2026-12-27", "words": "please do what you can to process them here and handoff the rest to the appropriate sessions (with their answer to card wl-cable-hut, \"Yes, a cable hut\")"},
       "after": ["wl-s4"],

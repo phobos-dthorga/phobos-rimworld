@@ -287,4 +287,4 @@ In a folder that loads only with Dubs Bad Hygiene, as `mods/PhobosChemistry/Mods
 ## Checks done
 
 What each version was checked by is in [the changelog](../../mods/PhobosChemistry/CHANGELOG.md), and how the sums work, with their sources, in
-[building systems](../development/building-systems.md).
+[building systems](../development/archive/building-systems.md).

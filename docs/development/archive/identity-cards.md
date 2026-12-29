@@ -57,7 +57,7 @@ Not yet checked: whether another mod on the owner's list adds a pawn tab called 
 - **Pen pals are real people.** `PenPalPerson(Pawn Pawn, ...)` ([PenPals.cs:14](../../../src/PhobosRadio/Services/PenPals.cs#L14)): a
   pen pal is a pawn somewhere in the world, so one can arrive with a raid.
 - **Tapes know their listener** (`PhobosTape.ListenerId`), and the care mail keeps correspondence per pair
-  ([Care, friends and frenemies by mail](../radio-care-mail.md)).
+  ([Care, friends and frenemies by mail](radio-care-mail.md)).
 - **Tabs.** The Framework and Vehicles already add inspect tabs (`ITab_PhobosSoil`, `ITab_PhobosVehicleHealth` and others); none is
   on a person yet.
 
@@ -197,6 +197,6 @@ Painting from seeds and the card registry are game-free in shape: a next game ne
 into the same rule, and its own tab or window. The QSL painter's rule is already game-free; the card registry would follow the same
 split, rule apart from the game.
 
-**Linked from [mail and data from anywhere](../remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X11: the card names whose patient chart it is, and a stranger's chart can be asked for from their home town by mail.
+**Linked from [mail and data from anywhere](../mail-and-data/remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X11: the card names whose patient chart it is, and a stranger's chart can be asked for from their home town by mail.
 
-**Linked from [D'thorga Genomes](../genomes.md)** (29 Dec 2026, design only): GN16: a person's genome would be one more card on the Identity tab, closed for a stranger until they are scanned or looked through.
+**Linked from [D'thorga Genomes](../medical/genomes.md)** (29 Dec 2026, design only): GN16: a person's genome would be one more card on the Identity tab, closed for a stranger until they are scanned or looked through.

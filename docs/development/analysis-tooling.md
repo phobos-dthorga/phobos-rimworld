@@ -233,7 +233,7 @@ the owner's ask for debugging tools in D'thorga Companion).** The kit's heap rea
 pause on the owner's colony) and reads it with Microsoft's ClrMD and the game's own memory-reading library: all 27 to 28 million
 objects in 12 to 18 s, no cap, any object's values, what holds it and paths from a root; no collection forced, so it counts garbage
 too, and `look-why` tells the two apart. Its first use found 453 MB of patch XML kept alive
-([patch-xml-kept-alive-2026-11-21.md](patch-xml-kept-alive-2026-11-21.md)).
+([patch-xml-kept-alive-2026-11-21.md](archive/patch-xml-kept-alive-2026-11-21.md)).
 
 **Memory over time: `python scripts/perf.py watch` (phobos-modkit 1.42.0, 19 Nov 2026, the owner's request).** Follows the
 running game for minutes or hours **without pausing it**: what it claimed and what is in RAM (Windows' own figures, every few
@@ -271,7 +271,7 @@ reached the test list. `python scripts/test-pass.py report` reads `docs/developm
 seen-in-play notes (with its setting on) and the owner's verdicts from D'thorga Companion's Tests page; `apply --apply` writes them in.
 `config/test-evidence.json` ties each note to its rows. A note says a feature ran without an error, never that it looked right.
 
-**Judged, 18 Nov 2026 (phobos-modkit 1.19.1, D'thorga Framework 0.138.0; [seen-in-play checks](seen-in-play-checks.md)):** notes carry
+**Judged, 18 Nov 2026 (phobos-modkit 1.19.1, D'thorga Framework 0.138.0; [seen-in-play checks](archive/test-automation.md#seen-in-play-checks-figures-order-parts-and-staleness-18-nov-2026)):** notes carry
 what they were seen on, their case and their figures; the map splits rows into parts, narrows notes and sets expected figures and order
 rules; the report lists figures off, notes out of order, sightings older than their row, how widely a row was seen and notes no row names,
 and apply takes back a seen sentence no note stands for any more. The owner's "make a row" and "no row needed" come from Companion.
@@ -335,7 +335,7 @@ Declined, with reasons: outside Python frameworks (click, pandas, rich), because
 library alone; clap for the Rust program, which has one command; and sharing code with Phobos Scope, whose HTML
 reports for people differ from the kit's Markdown for agents.
 
-**Sound tools (10 Nov 2026, this repository's `scripts/art/`, ffmpeg underneath; [sound generation](sound-generation.md)):**
+**Sound tools (10 Nov 2026, this repository's `scripts/art/`, ffmpeg underneath; [sound generation](art-and-sound/sound-generation.md)):**
 `game_sounds.py` finds and measures RimWorld's own sounds where they lie in its `Assets.zip` archives and reads its SoundDefs, so a
 question such as "how loud is the game's generator?" is one command, not an extraction (no game file is kept). `sound_review.py`
 measures and flags generated candidates for a listening page; `export_sound.py` levels the owner's picks against the game's sounds

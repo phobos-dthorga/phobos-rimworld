@@ -4,7 +4,7 @@
   "id": "gn",
   "title": "D'thorga Genomes: living things read, kept, sent and written, and a House's line",
   "records": [
-   "docs/development/genomes.md"
+   "docs/development/medical/genomes.md"
   ]
  },
  "slices": [
@@ -25,7 +25,7 @@
     "GN81"
    ],
    "touches": [
-    "record: docs/development/genomes.md",
+    "record: docs/development/medical/genomes.md",
     "record: docs/development/third-party-sources.md"
    ]
   },
@@ -43,8 +43,8 @@
    ],
    "touches": [
     "src/PhobosFramework/Computing/DataStore.cs",
-    "record: docs/development/computers-kit.md",
-    "record: docs/development/altered-carbon-plans.md"
+    "record: docs/development/mail-and-data/computers-kit.md",
+    "record: docs/development/other-mods/altered-carbon-plans.md"
    ]
   },
   {
@@ -55,8 +55,8 @@
     "gn-s2"
    ],
    "waits": [
-    "fetching across the way out (CK28's second half, docs/development/computers-kit.md; remote mail's slices, docs/development/remote-mail-and-data.md)",
-    "how a heard transfer is kept: as an intercept file (SI7, docs/development/signals-intelligence.md), once si-s2 is built"
+    "fetching across the way out (CK28's second half, docs/development/mail-and-data/computers-kit.md; remote mail's slices, docs/development/mail-and-data/remote-mail-and-data.md)",
+    "how a heard transfer is kept: as an intercept file (SI7, docs/development/signals-and-defence/signals-intelligence.md), once si-s2 is built"
    ],
    "rows": [
     "GN27-GN30",
@@ -96,7 +96,7 @@
     "sv-s2"
    ],
    "waits": [
-    "Altered Carbon 2's next version, read again (docs/development/altered-carbon-tie-ins.md)",
+    "Altered Carbon 2's next version, read again (docs/development/other-mods/altered-carbon-tie-ins.md)",
     "the owner's word for spies, for the borrowed face (card sv-spies: as sketches only)"
    ],
    "rows": [
@@ -151,8 +151,8 @@
     "gn-s7"
    ],
    "waits": [
-    "settling your own people at a client town (NC8, docs/development/settling-people-with-clients.md, design only)",
-    "the kinds of treaty (DP1, docs/development/client-states-wars-diplomacy.md)"
+    "settling your own people at a client town (NC8, docs/development/world/settling-people-with-clients.md, design only)",
+    "the kinds of treaty (DP1, docs/development/world/client-states-wars-diplomacy.md)"
    ],
    "rows": [
     "GN64-GN75"

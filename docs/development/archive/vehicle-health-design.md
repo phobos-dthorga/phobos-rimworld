@@ -392,7 +392,7 @@ vehicles). Record TPS and our milliseconds in the table below.
 - The authors of the Hind Helicopter Gunship and Mongoose Attack Helicopter (Workshop 3822052079 and 3819896964), decompiled for
   research into `.local/decompiled/`.
 - The Combat Extended team, Vehicle Framework compatibility (`.local/decompiled/CE-VehiclesCompat/`).
-- Our records: [vehicle systems](../vehicle-systems-design.md), [Vehicle Framework mechanics](../vehicle-framework-mechanics.md),
+- Our records: [vehicle systems](vehicle-systems-design.md), [Vehicle Framework mechanics](../vehicles/vehicle-framework-mechanics.md),
   [the vehicle tabs](vehicle-tabs-design.md), [analysis tooling](../analysis-tooling.md) (why milliseconds per tick have no file we
   can read), [the RimWorld modding reference](../rimworld-modding-reference.md) (the 1.7 Frame Profiler).
 
@@ -450,7 +450,7 @@ Proposed: a part at 0% is skipped by the repair job until its supplies are in th
 them, and using them brings the part back to a small share of health, from which ordinary free repair continues. The inspect text and
 the tab name what it waits for. The caravan path does the same.
 
-Supplies come **from providers by role**, as [the utility vehicles' table](../utility-vehicles-design.md) already sets out (RimThunder
+Supplies come **from providers by role**, as [the utility vehicles' table](../vehicles/utility-vehicles-design.md) already sets out (RimThunder
 for engine, transmission, fuel tank and running gear; Vanilla Vehicles Expanded for electrical and cooling; our fallback parts when
 neither is present), named in XML and resolved through `IfModActive` folders, never in C#. A part with no role (most of an imported
 vehicle's armour and hull) costs steel and components in proportion to its health.
@@ -572,7 +572,7 @@ radiator, oil pump, battery, starter, clutch, fuel pump or water pump, so we app
 ### Sources
 
 - SmashPhil, Vehicle Framework 1.6 (`.local/decompiled/VehicleFramework-1.6/`) and its `develop` branch, MIT; read for research, not copied.
-- Our records: [the vehicle health design](vehicle-health-design.md), [utility vehicles](../utility-vehicles-design.md),
+- Our records: [the vehicle health design](vehicle-health-design.md), [utility vehicles](../vehicles/utility-vehicles-design.md),
   [the garage](vehicle-stations.md#the-vehicle-garage-and-fleet-tools-design-8-nov-2026).
 
 ## The two tabs, one answer (23 Nov 2026)

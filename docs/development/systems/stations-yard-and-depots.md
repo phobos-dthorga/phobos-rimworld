@@ -4,7 +4,7 @@
 motor pool tab and its stations (parts bench, inspection pit, dyno bay, depot bay, fuel pump), building upgrades, the service yard
 and its line, bay trips (driven, towed or pushed), the vehicle park, the fleet board, the garage, depots on the world map and what
 time does to them, loading chutes and unloading bays. **Passed in game by the owner:** rows 165, 251, 271, 294 and 310; rows 36
-and 301 in part. **Not yet tested in game:** everything else, including depot bays, depots, the garage and building upgrades.
+and 301 in part. **No verdict given yet:** everything else, including depot bays, depots, the garage and building upgrades.
 
 This page says how the vehicles' stations, yard and depots work now. Why they are this way is in the [decision
 log](../decisions/stations-yard-and-depots.md) and the [archived records](#why-it-is-this-way). How the vehicle code is laid out
@@ -309,7 +309,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **Vanilla Expanded Framework's outposts library**: the garage (`Outpost`, `OutpostExtension`), with one private field written by
   reflection after a load. Its pipes fill the depot bay's tank.
 - **Vehicles at Work**: by name, postfixes only, each standing down when its target is absent: its health and move checks see our
-  conditions, and its parking takes the depot bay's cell as a vehicle's home ([Vehicles at Work](../vehicles-at-work-tie-ins.md)).
+  conditions, and its parking takes the depot bay's cell as a vehicle's home ([Vehicles at Work](../archive/vehicles-at-work-tie-ins.md)).
 - **Vanilla Factions Expanded - Factory**: belts take from the bulk bunker and feed the loading chute as ordinary storage.
 - **Vanilla Gravship Expanded**: the motor pool's nested category. **Vanilla Furniture Expanded - Production**: its machining
   cabinets link to the parts bench. **RimPacts**: wars reach depots through hostile neighbours.
@@ -361,5 +361,5 @@ None of these is a test in game.
   bays, the garage and fleet tools; with [upgrades and fittings](upgrades-and-fittings.md)), [the service
   yard](../archive/vehicle-service-yard.md), [bay trips](../archive/vehicle-bay-trips.md) and [depots and forward fuel
   points](../archive/vehicle-depots.md).
-- **Records kept in place** (they cover stations and another system): [universal hoppers](../universal-hoppers.md), [vehicle
-  cross-links](../vehicle-crosslinks.md), [Vehicles at Work](../vehicles-at-work-tie-ins.md).
+- **Records kept in place** (they cover stations and another system): [universal hoppers](../archive/universal-hoppers.md), [vehicle
+  cross-links](../archive/vehicle-crosslinks.md), [Vehicles at Work](../archive/vehicles-at-work-tie-ins.md).
