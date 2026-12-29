@@ -51,6 +51,10 @@
     <!-- A raid of four or more has somebody with its radio, who calls home once a third of them are lost. -->
     <raidCallsHomeAt>0.34</raidCallsHomeAt>
     <raidOperatorFrom>4</raidOperatorFrom>
+    <!-- When that one falls: from this storyteller's say up, only the call home is lost; below the second figure they lose their plan and give up sooner; between them, one of the two. -->
+    <cutOffHardFrom>0.85</cutOffHardFrom>
+    <cutOffKindBelow>0.4</cutOffKindBelow>
+    <cutOffRunsSooner>0.1</cutOffRunsSooner>
 
     <!-- What the listeners make of it (Radio 0.610.0; docs/development/signals-intelligence-desk.md). A change in how busy a net is gets a line in the day's report when luck alone would give
          it less than 1 time in 50, and is told at once, for a net that carries orders and has a name, when luck would give it less than 3 times in 20 (the owner's card). -->

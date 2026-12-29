@@ -93,7 +93,7 @@
       "state": "firm",
       "after": ["si-s1"],
       "go": {"date": "2026-12-30", "words": "I want you to go through, si-s1, towards, si-s4, sequentially, if need be. One after the other"},
-      "tests": ["3643", "3644", "3645", "3646", "3647", "3648", "3649", "3650", "3651"],
+      "tests": ["3643", "3644", "3645", "3646", "3647", "3648", "3649", "3650", "3651", "3666", "3667", "3668"],
       "touches": [
         "src/PhobosFramework/Computing/DataStore.cs",
         "src/PhobosFramework.World/Operations/CarriedHome.cs",
@@ -132,6 +132,12 @@
           "name": "Raiders' own nets: talk on the road, the one with the radio, and the call home",
           "built": [{"mod": "PhobosFramework", "version": "0.1004.0"}, {"mod": "PhobosRadioFramework", "version": "0.609.0"}],
           "rows": ["NR4", "NR6", "NR7", "NR10"]
+        },
+        {
+          "id": "si-s2.4",
+          "name": "What a raid loses when the one with the radio falls, as the storyteller's say has it",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.612.0"}],
+          "rows": ["NR6"]
         }
       ]
     },

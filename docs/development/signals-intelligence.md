@@ -5,7 +5,7 @@
 (Framework 0.1004.0, Signals and Society 0.609.0), `si-s3`, [the intercept desk](signals-intelligence-desk.md) (Signals and Society 0.610.0), and `si-s4`,
 [where they send from](signals-intelligence-places.md) (Signals and Society 0.611.0), all but one piece of each. On 30 Dec 2026 the owner gave a go for `si-s1` to `si-s4`; the rest of
 `config/designs/si.json` are sketches. The owner answered all twelve of its cards the same day ([the answers](#the-cards-and-the-owners-answers)):
-none of those waits. Three more from `si-s2` do ([its cards](signals-intelligence-files.md#the-cards)), three from `si-s3` ([its cards](signals-intelligence-desk.md#the-cards)) and three from `si-s4`
+none of those waits. The three from `si-s2` are answered too ([the answers](signals-intelligence-files.md#the-cards)). Three from `si-s3` do ([its cards](signals-intelligence-desk.md#the-cards)) and three from `si-s4`
 ([its cards](signals-intelligence-places.md#the-cards)). **An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
@@ -529,7 +529,7 @@ named here is where it is planned and built. Every row was read again in its rec
 
 | Slice | Older rows it holds | Their record | As it stands there |
 | --- | --- | --- | --- |
-| `si-s2` | NR4, NR6, NR7, NR10 | [Raiders' radios](npc-radios.md) | Recorded, not built |
+| `si-s2` | NR4, NR6, NR7, NR10 | [Raiders' radios](npc-radios.md) | Built in part (Radio 0.609.0 and 0.612.0) |
 | `si-s3` | NS1 to NS4, NS8 to NS10 | [Numbers stations](numbers-stations.md) | Designed; the owner's cards N1 to N3 are answered ("By real events"; "Logs, then a pad"; "Orders and deception") and stand |
 | `si-s3` | RE1 | [Everyday radio and radar](radio-everyday-and-radar.md) | Recorded only |
 | `si-s4` | RS4's "not yet feeding direction finding" | [Recon satellites](recon-satellites.md) | RS4 is built (Radio 0.402.0); only the join waits |

@@ -207,6 +207,7 @@ With **D'thorga Signals and Society**:
 
 **In a raid of four or more, one of them carries the radio.** Select the raiders: that one's line says so.
 
+- **Down that one, and the raid may fall apart.** On a colony that has had it hard, or on an easy difficulty, they drop a plan to dig or break through your walls, or run sooner. A message says which.
 - **Once a third of them are lost, they call home**, and their town learns what stands here, as it does from any raider who gets away.
 - **Down that raider first, or jam them, and nobody calls.** A town with no shortwave radio cannot be reached from far away either.
 - **No second raid comes of it by itself.** If somebody listens at your station, they tell you that the call was made.

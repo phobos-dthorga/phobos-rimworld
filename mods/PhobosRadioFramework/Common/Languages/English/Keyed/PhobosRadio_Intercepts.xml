@@ -30,6 +30,9 @@
   <PhobosRaidOperator_Line>Carries the raiders' radio. If the raid goes badly, they can call home and say what stands here.</PhobosRaidOperator_Line>
   <PhobosRaidOperator_LineDown>Carries the raiders' radio, and cannot use it.</PhobosRaidOperator_LineDown>
   <PhobosRaidOperator_LineCalled>Carries the raiders' radio, and has called home: their town knows what stands here.</PhobosRaidOperator_LineCalled>
+  <PhobosRaidOperator_LostPlan>The raiders of {FACTION} have lost their radio. They give up their plan and come straight at the colony.</PhobosRaidOperator_LostPlan>
+  <PhobosRaidOperator_LostSooner>The raiders of {FACTION} have lost their radio. Cut off from home, they will give up sooner.</PhobosRaidOperator_LostSooner>
+  <PhobosRaidOperator_LostBoth>The raiders of {FACTION} have lost their radio. They give up their plan, come straight at the colony, and will give up sooner.</PhobosRaidOperator_LostBoth>
   <PhobosRaidOperator_Called>{LISTENER} heard the raiders of {FACTION} call home. Their town knows what stands here now.</PhobosRaidOperator_Called>
 
 </LanguageData>

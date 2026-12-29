@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.612.0] - 2026-12-30 - Draft
+
+What a raid loses with its radio (docs/development/signals-intelligence-files.md): slice si-s2.4, row NR6, on the owner's card si-raid-operator-lost, "A mix of all three, as determined by the Storyteller?". That the storyteller
+decides by the difficulty and by how the colony has fared is the agent's reading, and every figure is agent-authored, for the owner to revise. The cards si-sat-towns and si-raid-help are answered as built. No setting is added.
+
+### Added
+
+- **Down the raider with the radio, and the raid may fall apart.** On a colony that has had it hard, or on an easy difficulty, the raiders drop their plan to dig or break through your walls, give up sooner, or both. A message says which. On a strong colony they lose only their call home, as before.
+
+### Save compatibility
+
+- Safe to update mid-game. Each raid with a radio on your map keeps two more small values.
+
+
 ## [0.611.0] - 2026-12-30 - Draft
 
 Where other people send from (docs/development/signals-intelligence-places.md): slice si-s4.1, slice si-s4.2 and slice si-s4.3, rows SI9, SI10, SI12 and RN38, on the owner's go of 30 Dec 2026. Every figure is

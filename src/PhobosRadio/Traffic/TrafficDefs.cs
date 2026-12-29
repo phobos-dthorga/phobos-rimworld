@@ -118,6 +118,9 @@ public class PhobosTrafficRulesDef : PhobosRulesDef
     /// <summary>How much of a raid must be lost before its people call home, as a share of those who came; and the least who came for them to have a radio operator.</summary>
     public float raidCallsHomeAt = 0.34f;
     public int raidOperatorFrom = 4;
+    /// <summary>What a raid loses with its operator goes by the storyteller's say in trouble (Radio 0.612.0): from the first figure up only the call home, below the second both its plan and some
+    /// of its will to go on; and how much smaller a share of losses it then stands.</summary>
+    public float cutOffHardFrom = 0.85f, cutOffKindBelow = 0.4f, cutOffRunsSooner = 0.1f;
 
     // ---- What is made of it (Radio 0.610.0; docs/development/signals-intelligence-desk.md) ----
 

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using Phobos.Framework.Incidents;
 using Phobos.Framework.Operations;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.WorldMap;
@@ -24,6 +25,9 @@ public sealed class RaidOperator : IExposable
     /// <summary>The group's own number, among its map's.</summary>
     public int lord = -1;
     public bool called;
+    /// <summary>Whether they have fallen, once and for all of this raid, and how much sooner the group gives up for it: 0 for no sooner (Radio 0.612.0).</summary>
+    public bool fallen;
+    public float sooner;
 
     public void ExposeData()
     {
@@ -33,6 +37,8 @@ public sealed class RaidOperator : IExposable
         Scribe_Values.Look(ref town, "PhobosRaidOperator_Town", -1);
         Scribe_Values.Look(ref lord, "PhobosRaidOperator_Lord", -1);
         Scribe_Values.Look(ref called, "PhobosRaidOperator_Called");
+        Scribe_Values.Look(ref fallen, "PhobosRaidOperator_Fallen");
+        Scribe_Values.Look(ref sooner, "PhobosRaidOperator_Sooner");
     }
 }
 
@@ -44,8 +50,11 @@ public sealed class RaidOperator : IExposable
 /// <item><b>What they carry</b> is what their town has (NR7): the same field set on their town's bands as the raid's net (<see cref="RaidNets"/>). A town with no shortwave cannot be reached from far away.</item>
 /// <item><b>The call</b>: once a third of them are lost in the fighting, whoever carries the set tells the town what stands here (<see cref="CarriedHome.Told"/>), as survivors would have done on foot. So a raid
 /// wiped out can still be told of. <b>It cannot call</b> with the operator down, dead or taken, with our jammers over them on every band they could use, or with no band open.</item>
+/// <item><b>When the operator falls</b> (Radio 0.612.0; the owner's card si-raid-operator-lost): the storyteller's say in trouble (<see cref="StoryMercy.Share"/>) decides what else the group loses
+/// (<see cref="RaidCutOffRule"/>): nothing for a colony that can take it, its plan or its staying power in between, both for one that has fared badly. A plan is a wall to dig or break through,
+/// or something of the colony's they came to wreck: without it they assault as any raid does. Told in one message, where it makes a difference.</item>
 /// </list>
-/// <para>It changes nothing about this raid, and adds none: the storyteller's choices stand. What the town learns is what it learns today from any raider who gets away.</para>
+/// <para>It adds no raid and makes none larger: the storyteller's choices stand. What the town learns is what it learns today from any raider who gets away.</para>
 /// <para>Cost: one look over a group's people as it comes. While such a raid is on a map, every 250 ticks a comparison, and a link sum only once it goes badly. Nothing otherwise.</para>
 /// </summary>
 public static class RaidOperators
@@ -88,10 +97,22 @@ public static class RaidOperators
     /// <summary>One raid's look: whether it is over, and whether they call home now. False once there is nothing more to look for.</summary>
     internal static bool Look(RaidOperator raid)
     {
-        if (raid.pawn is not { Dead: false, Destroyed: false } pawn || raid.map is not { } map || !Find.Maps.Contains(map) || raid.faction is not { } faction || raid.called) return false;
-        // Gone from the map, a prisoner, or of another side: no radio operator of theirs any more.
-        if (pawn.MapHeld != map || pawn.Faction != faction || pawn.IsPrisoner) return false;
+        if (raid.map is not { } map || !Find.Maps.Contains(map) || raid.faction is not { } faction) return false;
         if (map.lordManager.lords.Find(lord => lord.loadID == raid.lord) is not { } group) return false;
+        if (!raid.fallen && raid.pawn is { } one && (one.Dead || one.Downed || one.IsPrisoner)) Fell(raid, one, group);
+        bool waits = raid.sooner > 0f && !RunsAlready(group);
+        if (waits && RaidCutOffRule.RunsNow(group.numPawnsEverGained, group.numPawnsLostViolently, RunsAt(group), raid.sooner) && ToRun(group) is { } run)
+        {
+            if (Seen.Wants("radio.raid-ran-sooner", null))
+                Seen.Note("radio.raid-ran-sooner", null, faction.Name, null, new[] { new KeyValuePair<string, double>("lost", group.numPawnsLostViolently),
+                    new KeyValuePair<string, double>("came", group.numPawnsEverGained), new KeyValuePair<string, double>("normallyAt", RunsAt(group)) });
+            // The game's own way out, with its own message.
+            run.Execute(group);
+            waits = false;
+        }
+        if (raid.called || raid.pawn is not { Dead: false, Destroyed: false } pawn) return waits;
+        // Gone from the map, a prisoner, or of another side: no radio operator of theirs any more.
+        if (pawn.MapHeld != map || pawn.Faction != faction || pawn.IsPrisoner) return waits;
         if (pawn.Downed || !pawn.Spawned || !pawn.Awake() || !InterceptRule.GoesBadly(group.numPawnsEverGained, group.numPawnsLostViolently, Figures.raidCallsHomeAt)) return true;
         if (TrafficLedger.TownOf(raid.town) is not { } town || SettlementRadios.EndOf(town) is not { } home || TrafficLedger.SetOf(town, map.Tile, TrafficEnd.Raid) is not { } set) return true;
         int now = Find.TickManager.TicksGame;
@@ -114,6 +135,46 @@ public static class RaidOperators
         Messages.Message(text, pawn, MessageTypeDefOf.NegativeEvent, historical: false);
         RadioLog.Add(RadioLogKind.Urgent, text);
         return false;
+    }
+
+    // ---- When the operator falls (Radio 0.612.0) ----
+
+    /// <summary>The share of losses at which the game makes this group run: its own figure, drawn from the group's number, so the same however often it is asked.</summary>
+    static float RunsAt(Lord group) => group.faction.def.attackersDownPercentageRangeForAutoFlee.RandomInRangeSeeded(group.loadID);
+
+    static bool RunsAlready(Lord group) => group.CurLordToil is LordToil_PanicFlee or LordToil_ExitMap;
+
+    /// <summary>The game's own step from what the group does now to running, or null for those who never run.</summary>
+    static Transition? ToRun(Lord group) => group.Graph.transitions.Find(step => step.target is LordToil_PanicFlee && step.sources.Contains(group.CurLordToil));
+
+    static bool HasPlan(Lord group) => group.CurLordToil is LordToil_AssaultColonySappers or LordToil_AssaultColonyBreaching or LordToil_AssaultThings
+        && group.Graph.lordToils.Exists(static toil => toil is LordToil_AssaultColony);
+
+    static void Fell(RaidOperator raid, Pawn pawn, Lord group)
+    {
+        raid.fallen = true;
+        if (RunsAlready(group)) return;
+        PhobosTrafficRulesDef figures = Figures;
+        float share = StoryMercy.Share();
+        RaidCutOff cut = RaidCutOffRule.Of(share, HasPlan(group), ToRun(group) != null, figures.cutOffHardFrom, figures.cutOffKindBelow);
+        if (cut.PlanLost) DropPlan(group);
+        if (cut.GivesUpSooner) raid.sooner = figures.cutOffRunsSooner;
+        if (Seen.Wants("radio.raid-cut-off", null, Case(cut))) Seen.Note("radio.raid-cut-off", null, group.faction.Name, Case(cut), new[] { new KeyValuePair<string, double>("storytellersSay", share) });
+        if (cut == default) return;
+        string text = (cut is { PlanLost: true, GivesUpSooner: true } ? "PhobosRaidOperator_LostBoth".Translate(group.faction.Name.Named("FACTION"))
+            : cut.PlanLost ? "PhobosRaidOperator_LostPlan".Translate(group.faction.Name.Named("FACTION")) : "PhobosRaidOperator_LostSooner".Translate(group.faction.Name.Named("FACTION"))).Resolve();
+        Messages.Message(text, new LookTargets(pawn.PositionHeld, group.Map), MessageTypeDefOf.PositiveEvent, historical: false);
+        RadioLog.Add(RadioLogKind.World, text);
+    }
+
+    static string Case(RaidCutOff cut) => cut is { PlanLost: true, GivesUpSooner: true } ? "both" : cut.PlanLost ? "plan" : cut.GivesUpSooner ? "sooner" : "call only";
+
+    /// <summary>They leave what they came for, by its own way on where it has one, and assault the colony as any raid does.</summary>
+    static void DropPlan(Lord group)
+    {
+        if (group.CurLordToil is LordToil_AssaultThings now)
+            group.Graph.transitions.Find(step => step.sources.Contains(now) && step.target is LordToil_AssaultColony or LordToil_AssaultColonySappers or LordToil_AssaultColonyBreaching)?.Execute(group);
+        if (HasPlan(group) && group.Graph.lordToils.Find(static toil => toil is LordToil_AssaultColony) is { } assault) group.GotoToil(assault);
     }
 
     /// <summary>What selecting this colonist's enemy says about the radio they carry, or null for anybody else.</summary>
@@ -152,7 +213,8 @@ public sealed class GameComponent_PhobosRaidOperators : GameComponent
         Scribe_Collections.Look(ref raids, "PhobosRaidOperators", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         raids ??= new List<RaidOperator>();
-        raids.RemoveAll(static raid => raid?.pawn == null);
+        // The dead are not kept by the save; a group that gives up sooner is, without them.
+        raids.RemoveAll(static raid => raid == null || raid.pawn == null && raid.sooner <= 0f);
     }
 }
 
