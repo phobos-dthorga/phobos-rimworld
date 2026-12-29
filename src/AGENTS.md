@@ -172,7 +172,9 @@ for word; the root's rules apply here too.
   a player might potentially have, which is anything"). A player's storyteller may come from any mod, with parts of its own, and some are not
   kinder after losses. Trouble paced by the storyteller is an ordinary incident any of them may pick, or a chance multiplied by
   `StoryMercy.Share()` and told to `StoryMercy.Note()`, which go by what the storyteller does. **No storyteller's name or known part decides
-  anything in code, none is named in a text players read, and where nothing is known of one, no kindness of ours is added.**
+  anything in code, none is named in a text players read, and where nothing is known of one, no kindness of ours is added.** **The share is
+  for what exists** (owner, 29 Dec 2026, card `st-story-share`: "Yes, for what exists"): trouble on the world's lines and at a crash site
+  keeps it, and a new design uses an ordinary incident.
 - **Never override the storyteller's choices without a strong reason** (owner, 6 Dec 2026: "the storyteller should never be overridden
   except [with] a strong exception otherwise", after Location Matters showed what doing so does to other mods;
   `docs/development/archive/location-matters-lessons.md`). When a threat comes, which kind it is, who sends it and how large it is stay the
@@ -187,6 +189,8 @@ for word; the root's rules apply here too.
   facts hold. Our code says when it may happen, never when it does: no clock, countdown or chance of our own. A thing that must come at
   a set time (a warning, an answer to the player's own act, a promise with a date) says why in its design record. Existing designs
   change only when next touched. The first built this way is the favour asked back after a Mayday (`IncidentWorker_PhobosFavourAsked`).
+  **Today's 32 timers, the owner's answers on them and the reason each kept one has are in `docs/development/storyteller-timers.md`**
+  (list `st`); mail nobody asked for keeps its own draws, because the mail's one budget paces it (card `st-mail`).
 - **Many hands on one task, where possible** (owner, 7 Dec 2026: "multiple pawns are to be given the ability to work on any single
   given task at a time, where possible"). Every work task our mods give colonists (building, repairing, fitting or upgrading a vehicle
   or a building, servicing, loading, refuelling and the like) lets several pawns work on the same one at once: the work left is held

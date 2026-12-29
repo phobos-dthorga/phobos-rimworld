@@ -27,6 +27,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Test automation](test-automation.md) (25 and 26 Nov 2026): checks, saved histories and figures as evidence. Built.
 - [Gate and CI improvements](gate-improvements.md) (13 Dec 2026): why CI failed after the gate passed, what reaches play, 12 checks. First batch built.
 - [Patches for other authors' faults](temporary-patches.md) (10 Nov 2026): each such patch, temporary or permanent, and how to retire it. Living.
+- [Where our mods keep the clock](storyteller-timers.md) (29 Dec 2026): 32 timers a storyteller could own. Six cards answered, list `st`; none built.
 - [Tie-ins with other mods](tie-in-register.md) (13 Nov 2026): every tie-in folder and C# tie-in, by our mod. Living.
 - [Other authors' mods and where their source is](third-party-sources.md) (22 Dec 2026): most used first, with licences; generated. Living.
 
@@ -144,8 +145,8 @@ research or design with nothing built, and **living** means kept current by ever
 - [Soft-dependency cross-links](soft-dependency-crosslinks.md) (13 Nov 2026): new tie-ins with mods on the owner's list, SD1 to SD47. Partly built.
 - [Vehicles at Work](vehicles-at-work-tie-ins.md) (19 Nov 2026): what we gain from it and learn from it, VW1 to VW7. VW1 to VW3 built; two faults fixed.
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
-- [Hard Burn: what it means for us](hard-burn-review-2026-12-29.md) (29 Dec 2026): checks against our mods and designs, HB1 to HB15. HB1 fixed; five cards wait.
-- [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): his week's changes for us, PV1 to PV8. PV1, PV2 fixed; four cards wait.
+- [Hard Burn: what it means for us](hard-burn-review-2026-12-29.md) (29 Dec 2026): HB1 to HB16, HB1 fixed. Five cards answered, list `hb`; `hb-chains` waits.
+- [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): PV1 to PV8; PV1, PV2 fixed. Four cards answered, list `pv`; none built.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.
 - [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (27 Dec 2026): minds on our links, bodies as machines; SV1 to SV83. Checks done, six picks to plan.

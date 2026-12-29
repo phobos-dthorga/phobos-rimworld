@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "st",
+    "title": "Timers a storyteller could own",
+    "records": [
+      "docs/development/storyteller-timers.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "st-s1",
+      "name": "The six asks by radio or runner become ordinary incidents any storyteller may pick; their hourly rolls go",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-29",
+        "words": "All six now (card st-asks)"
+      },
+      "touches": [
+        "src/PhobosRadio/Services/WordOfMouth.cs",
+        "src/PhobosRadio/Services/RadioNeighbours.cs",
+        "src/PhobosRadio/Services/RadioRegionalNet.cs",
+        "src/PhobosRadio/Services/RadioRegion.cs",
+        "src/PhobosRadio/Services/RadioFarCalls.cs",
+        "src/PhobosRadio/Services/TelescopeGuests.cs",
+        "src/PhobosRadio/Services/RadioAdvice.cs",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/",
+        "docs/player-guide/radio-people.md",
+        "docs/player-guide/radio-towns.md",
+        "docs/player-guide/radio-telescopes.md",
+        "record: docs/development/storyteller-timers.md",
+        "record: docs/development/radio-life-on-the-air.md"
+      ],
+      "rows": [
+        "ST12",
+        "ST13",
+        "ST14",
+        "ST15",
+        "ST16",
+        "ST17"
+      ]
+    },
+    {
+      "id": "st-s2",
+      "name": "A raid on a repeater mast or radar site becomes an ordinary incident any storyteller may pick; each mast's own roll goes",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-29",
+        "words": "The three threats now (card st-trouble)"
+      },
+      "touches": [
+        "src/PhobosRadio/Services/RelayNodes.cs",
+        "src/PhobosRadio/Physics/RelayMastRule.cs",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/",
+        "docs/player-guide/radio-convoys.md",
+        "docs/player-guide/radar.md",
+        "docs/player-guide/supply-network.md",
+        "record: docs/development/storyteller-timers.md",
+        "record: docs/development/radio-advice-and-relays.md"
+      ],
+      "rows": [
+        "ST1"
+      ]
+    },
+    {
+      "id": "st-s3",
+      "name": "Enemies who read the colony's mail, and a prisoner's people: no raid forced by us; a cause and something known, for the storyteller's own raid",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-29",
+        "words": "The three threats now (card st-trouble); Hand both over, as I answered (card st-own-act)"
+      },
+      "touches": [
+        "src/PhobosRadio/Services/MailEyes.cs",
+        "src/PhobosRadio/Services/RadioGuests.cs",
+        "src/PhobosFramework.World/Operations/",
+        "docs/player-guide/radio-mail.md",
+        "docs/player-guide/radio-people.md",
+        "record: docs/development/storyteller-timers.md",
+        "record: docs/development/faction-attacks.md",
+        "record: docs/development/radio-mail.md",
+        "record: docs/development/radio-life-on-the-air.md"
+      ],
+      "rows": [
+        "ST2",
+        "ST3"
+      ]
+    },
+    {
+      "id": "st-s4",
+      "name": "A design, shown to the owner before anything is built: how a storyteller could pick the day a faction declares war, and the day the odd signal's sender comes",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-29",
+        "words": "Keep, but look again at war and the odd signal (card st-kept)"
+      },
+      "touches": [
+        "record: docs/development/storyteller-timers.md",
+        "record: docs/development/client-states-wars-diplomacy.md"
+      ],
+      "rows": [
+        "ST6",
+        "ST7"
+      ]
+    },
+    {
+      "id": "st-s5",
+      "name": "Building what the design for war and the odd signal shows, once the owner has seen it",
+      "state": "sketch",
+      "after": [
+        "st-s4"
+      ]
+    }
+  ]
+}
