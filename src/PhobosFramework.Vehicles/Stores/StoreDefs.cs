@@ -64,6 +64,9 @@ public class PhobosCarriedStoreExtension : DefModExtension
     public bool bursts = true;
     /// <summary>The share of its weight that counts as explosive when it does: 1 for a bomb, far less for a load that only burns (Framework 0.964.0).</summary>
     public float burstShare = 1f;
+    /// <summary>How it is drawn while it hangs in the open, where that is not as it falls or as it lies (Framework 0.1003.0): a pod, which never falls on
+    /// purpose, says how long it is.</summary>
+    public HungLook? hungLook;
 
     /// <summary>The kilograms of explosive one of these is to a hit or a fire; 0 for one that never bursts.</summary>
     public static float Explosive(Thing? thing) => thing != null && Of(thing.def) is { bursts: true } figures ? StoreWeight.Now(thing) * figures.burstShare : 0f;
@@ -85,6 +88,8 @@ public class PhobosStoreCarrierExtension : DefModExtension
 {
     public float outsideSquareMetres = 0.1f;
     public float outsideLoss = 0.03f;
+    /// <summary>How it is drawn on the aircraft (Framework 0.1003.0); none: as it lies on the ground.</summary>
+    public HungLook? hungLook;
 
     public static PhobosStoreCarrierExtension? Of(ThingDef? def) => def?.GetModExtension<PhobosStoreCarrierExtension>();
 }

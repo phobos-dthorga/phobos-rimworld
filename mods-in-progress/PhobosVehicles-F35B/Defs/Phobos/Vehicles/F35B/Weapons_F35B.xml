@@ -21,6 +21,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/F35B/Stores/Pylon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7, 1.7)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -45,6 +46,10 @@
     </recipeMaker>
     <modExtensions>
       <li Class="Phobos.VehicleSystems.PhobosStoreCarrierExtension">
+        <hungLook>
+          <path>Phobos/Vehicles/F35B/Stores/Pylon</path>
+          <length>2.4</length>
+        </hungLook>
         <outsideSquareMetres>0.1</outsideSquareMetres>
         <outsideLoss>0.03</outsideLoss>
       </li>
@@ -59,6 +64,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/F35B/Stores/Rail</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6, 1.6)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -83,6 +89,10 @@
     </recipeMaker>
     <modExtensions>
       <li Class="Phobos.VehicleSystems.PhobosStoreCarrierExtension">
+        <hungLook>
+          <path>Phobos/Vehicles/F35B/Stores/Rail</path>
+          <length>2.6</length>
+        </hungLook>
         <outsideSquareMetres>0.1</outsideSquareMetres>
         <outsideLoss>0.01</outsideLoss>
       </li>
@@ -143,6 +153,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/F35B/Stores/GunPod</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 2)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -171,6 +182,10 @@
       <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
         <storeClass>PhobosStoreClass_GunPod</storeClass>
         <plainly>25 mm cannon in a pod, 220 rounds</plainly>
+        <hungLook>
+          <path>Phobos/Vehicles/F35B/Stores/GunPod</path>
+          <length>4.7</length>
+        </hungLook>
         <outsideSquareMetres>0.06</outsideSquareMetres>
         <outsideLoss>0.04</outsideLoss>
         <outsideOnly>true</outsideOnly>
@@ -192,6 +207,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/F35B/Stores/BombPlain</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5, 1.5)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -225,6 +241,7 @@
         <kind>PhobosAttackRun_Bombs</kind>
         <damageAmount>60</damageAmount>
         <blastRadius>4.9</blastRadius>
+        <fallingPath>Phobos/Vehicles/F35B/Stores/BombPlain</fallingPath>
         <drawLength>2.6</drawLength>
         <drawWidth>0.7</drawWidth>
       </li>
@@ -251,6 +268,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/F35B/Stores/BombLaser</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7, 1.7)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -288,6 +306,7 @@
         <guidance>Laser</guidance>
         <reachCells>60</reachCells>
         <driftCellsPerSecond>3</driftCellsPerSecond>
+        <fallingPath>Phobos/Vehicles/F35B/Stores/BombLaser</fallingPath>
         <drawLength>3.9</drawLength>
         <drawWidth>1.0</drawWidth>
       </li>
@@ -314,6 +333,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/F35B/Stores/BombSatellite</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7, 1.7)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -351,6 +371,7 @@
         <guidance>Satellite</guidance>
         <reachCells>60</reachCells>
         <driftCellsPerSecond>3</driftCellsPerSecond>
+        <fallingPath>Phobos/Vehicles/F35B/Stores/BombSatellite</fallingPath>
         <drawLength>3.6</drawLength>
         <drawWidth>1.0</drawWidth>
       </li>
@@ -377,6 +398,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/F35B/Stores/BombSatelliteHeavy</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 2)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -415,6 +437,7 @@
         <guidance>Satellite</guidance>
         <reachCells>60</reachCells>
         <driftCellsPerSecond>3</driftCellsPerSecond>
+        <fallingPath>Phobos/Vehicles/F35B/Stores/BombSatelliteHeavy</fallingPath>
         <drawLength>4.5</drawLength>
         <drawWidth>1.2</drawWidth>
       </li>

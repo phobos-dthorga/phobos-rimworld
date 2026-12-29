@@ -1,6 +1,6 @@
 # The F-35B Lightning II: our multirole jet (23 Dec 2026)
 
-**Status (28 Dec 2026):** the flight gaps and the engine's three ways of running (`f35-s1`, rows JT1 to JT10) are built in D'thorga Framework 0.918.0, for any aircraft; of `f35-s2`, what a jet's lift system, a heavy way home and hot exhaust do (JT11, JT13, JT14) in 0.921.0, buying an aircraft whole (JK19, JK23) in 0.925.0, and a research helped by one to study (JK21) in 0.927.0; of `f35-s3`, a reach that follows what an aircraft weighs, in 0.928.0, stations and stores in 0.929.0 and 0.930.0; her signature (`f35-s4`) in 0.931.0; her sensors, data links and helmet display (`f35-s5`) in 0.939.0 to 0.942.0; and jamming and silence (`f35-s6`) in 0.943.0. Nothing of her own is in the game yet: her Defs are written and wait for her pictures in [`mods-in-progress`](../../mods-in-progress/README.md). Designed 23 Dec 2026, rows JT1 to JT32. **Her load screen exists as a private page** (slice `f35-s13`):
+**Status (28 Dec 2026):** the flight gaps and the engine's three ways of running (`f35-s1`, rows JT1 to JT10) are built in D'thorga Framework 0.918.0, for any aircraft; of `f35-s2`, what a jet's lift system, a heavy way home and hot exhaust do (JT11, JT13, JT14) in 0.921.0, buying an aircraft whole (JK19, JK23) in 0.925.0, and a research helped by one to study (JK21) in 0.927.0; of `f35-s3`, a reach that follows what an aircraft weighs, in 0.928.0, stations and stores in 0.929.0 and 0.930.0; her signature (`f35-s4`) in 0.931.0; her sensors, data links and helmet display (`f35-s5`) in 0.939.0 to 0.942.0; and jamming and silence (`f35-s6`) in 0.943.0. What hangs outside any aircraft is drawn since 0.1003.0. Nothing of her own is in the game yet: her Defs are written, and **her body waits for the owner's pick** (30 Dec 2026, card `f35b-body` on the Picks page; both tries are exported), in [`mods-in-progress`](../../mods-in-progress/README.md). Designed 23 Dec 2026, rows JT1 to JT32. **Her load screen exists as a private page** (slice `f35-s13`):
 [the page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy), and [what it showed](vehicle-f35b-stores.md#what-the-page-showed). **The owner answered her 17 cards the same day**
 ([the answers](#open-questions-as-cards)); and then the seven questions those answers raised (six here, one in attack runs). This is the hub; four part records hold her weapons, her signature and
 sensors, air to air, and keeping her. Her slices are in `config/designs/f35.json`, and what is still open is on the Decisions page
@@ -224,7 +224,12 @@ saved once built and never renamed.
 | `RefuellingProbe` | Takes fuel in flight | Free-standing; the Osprey's node of the same name | The real probe |
 | `ReflectorMounts` | Radar reflectors may be fitted, so friends and our own batteries see her on purpose | Free-standing | Real F-35s fly with reflectors in peacetime [C] |
 
-Its Mermaid diagram is drawn by `python scripts/check-upgrade-trees.py --write` when the tree's Def exists (slice `f35-s2`).
+**Written on 30 Dec 2026, waiting with her Def: one node, `EngineGrowthCore`**, the engine half of the row `EnginePowerAndCooling`. It cuts her fuel by 5.5%, 21.3 of 387 units a day: Pratt & Whitney's Growth Option 1.0
+for the F135 burned 5 to 6% less on a test engine in 2017 [P, [the maker's release](https://www.rtx.com/prattwhitney/newsroom/news/2017/06/19/faster-and-farther-with-growth-option-1-0)]. The same release gives 6 to 10%
+more thrust, which is not modelled: no node changes a drivetrain's thrust yet. **The others would do nothing today**, so none is written: the skin needs `f35-s8`, the probe `f35-s11`; no pilot blacks out in our
+flight, and nothing reads a mission computer. `ReflectorMounts` could work now (0.931.0) but needs a picture on her. Which come with her is the card `f35-first-upgrades`.
+
+Its Mermaid diagram is drawn by `python scripts/check-upgrade-trees.py --write` when the tree's Def ships (piece `f35-s2.4`).
 
 ## Other factions' F-35Bs
 
@@ -275,8 +280,10 @@ stand-in body. The body is bare: no stores, no pylons, no pilot, no damage, door
 | Icons | One per button, per store and per upgrade node, drawn locally |
 | Colours | Her greys as drawn, with paint masks for any colour, and a House D'thorga template on those masks ([keeping her](vehicle-f35b-keeping.md), JK20) [O]. No second picture set |
 
-**Canvas** [A]: about 13 by 18 cells at 128 px a cell, generated at one and a half times that, inside the services' 4K limit (the C-27J did not
-fit and ships at 120 px). **The pictures agree both ways**: a store is drawn when carried and gone when released; nothing is drawn that is not aboard.
+**Her body is made and waits for the pick** (30 Dec 2026): two tries, US$0.60 of US$5.00, both exported; the plan, the spending and what is left are in
+[her picture record](../../assets/phobos-vehicles/requests/f35b-paid-record.md).
+
+**Canvas** [A]: 14.9 by 19.2 cells at 120 px a cell, as the C-27J, so that it falls on whole blocks of 256 px (128 was planned). **The pictures agree both ways**: a store is drawn when carried and gone when released; nothing is drawn that is not aboard.
 
 ## Sound
 
@@ -348,6 +355,8 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 
 | Card | Question | Options | Answer [O], 23 Dec 2026 |
 | --- | --- | --- | --- |
+| `f35-first-upgrades` (30 Dec 2026) | Which upgrades does she have when she first comes into the game? | **The engine core alone** · The engine core and the reflectors · Wait until all six do something | Waits |
+| `f35-sound-first` (30 Dec 2026) | Should she wait for her own engine sounds? | Bring her in, silent until they are made · **Wait for her sounds** · Borrow the Osprey's turbines for now | Waits |
 | `f35-first-stores` | Which weapons does the F-35B carry first? | Her real loads only · Real loads, plus rockets, incendiaries and cluster bombs · **Real loads on her; every kind built in the kit** | Real loads on her; every kind built in the kit |
 | `f35-munitions-tag` | Should munitions get a trade tag of their own, beside your eight? | **Yes, their own tag** · Use an existing tag · Never sold | Yes, their own tag |
 | `f35-nuclear` | Should she be able to carry a nuclear bomb? | **No** · Left room for, not designed · Yes, design it | Yes, design it |

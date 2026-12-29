@@ -2060,7 +2060,7 @@ Give the vehicle the comp:
 | `key`, `label` | Its key, **kept in saves: never change one that has shipped**, and its name for the player. **Required.** |
 | `place` | `Bay`, `Wing` (default) or `Centreline`. What a bay holds costs no reach and does not show on radar; its doors open before anything leaves it. |
 | `mostKilograms`, `classes` | The most that hangs there (500) and the classes of store it takes. **Required.** |
-| `carrier` | The item that must hang there first, a pylon or a rail (none). Its Def has `PhobosStoreCarrierExtension`: `outsideSquareMetres` (0.1), `outsideLoss` (0.03). |
+| `carrier` | The item that must hang there first, a pylon or a rail (none). Its Def has `PhobosStoreCarrierExtension`: `outsideSquareMetres` (0.1), `outsideLoss` (0.03), `hungLook`. |
 | `part` | The vehicle part it hangs from, or whose door covers it. A hit there reaches what hangs there, and a bay whose part is badly hurt is jammed. |
 | `aside`, `along` | Cells to the right of the aircraft's middle and ahead of it: where it shows on the picture, and where a bomb falls from. |
 | `twin` | The station opposite, which "both sides at once" fills too. |
@@ -2086,6 +2086,11 @@ A store's own Def has this extension, and `PhobosStoreExtension` too when a run 
 | `outsideSquareMetres`, `outsideLoss` | Each one's radar cross-section in the open (0.1), and the share of the aircraft's reach it costs there (0.03). |
 | `outsideOnly`, `bursts` | Too big for any bay (false), and whether a hit or a fire can set it off (true). |
 | `burstShare` | The share of its weight that counts as explosive then (1); less for a load that only burns. |
+| `hungLook` | How it is drawn on the aircraft (Framework 0.1003.0): `path` (its own picture), `length` (2) and `width` (0.6) in cells. None: a bomb as it falls, anything else as it lies. |
+
+**What hangs outside is drawn** beneath the body at its station, nose up, so the wing covers part of it. Up to three of a rack show, side by side. A `Graphic_StackCount` item needs a `hungLook` with
+a `path`, or nothing is drawn. **For your own pictures of open doors**, a look in `CompProperties_PhobosNodeLooks` takes `<when>PhobosBaysOpen</when>` (the bay doors are open) or
+`<when>PhobosLiftOpen</when>` (a jet's lift system holds it up).
 
 - **A pod with a gun in it** (Framework 0.930.0) has a comp too, `Phobos.VehicleSystems.CompProperties_PhobosGunPod`, whose `gun` names a `VehicleTurretDef` that no vehicle
   lists. That Def gives its `projectile`, `shotSound`, first fire mode, `magazineCapacity`, `ammunition` and `chargePerAmmoCount`, and names a gun line's run kind with

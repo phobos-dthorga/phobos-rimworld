@@ -2,6 +2,99 @@
  "schemaVersion": 1,
  "decisions": [
   {
+   "id": "f35-weapon-pictures",
+   "question": "How much may the pictures of the F-35B's first weapons cost?",
+   "context": "Seven things of hers have no picture: her pylon, her missile rail, her gun pod, and four bombs (Mk 82, GBU-12, GBU-32 and GBU-31). Each needs one picture, which serves lying in store, hanging under a wing and falling. Your US$5 is for her body and doors: US$0.60 is spent and the doors may take up to US$3.60 more. Her weapons' figures, costs and recipes are written and wait only for these. The Mk 82 also lets the C-27J drop plain bombs (slice rb-s4.2).",
+   "options": [
+    {
+     "id": "two-fifty",
+     "label": "Up to US$2.50 for the seven",
+     "detail": "Two tries of each at US$0.15, US$2.10, and a little over for one bad try. You pick each on the Picks page."
+    },
+    {
+     "id": "local-first",
+     "label": "Try them free on this PC first",
+     "detail": "The night queue draws them, four tries each. Small bombs may come out well; anything you don't like is asked for again as a paid picture, with a new card."
+    },
+    {
+     "id": "mk82-now",
+     "label": "The Mk 82 bomb alone now, up to US$0.30",
+     "detail": "The C-27J gets its plain bombs, and you see the style before the other six are paid for."
+    },
+    {
+     "id": "not-yet",
+     "label": "Not yet",
+     "detail": "She can come into the game without weapons first."
+    }
+   ],
+   "lean": "two-fifty",
+   "why": "They are seen in the world, on the aircraft and on the ground, where our rule is paid pictures. All seven in one style, made together, match each other best.",
+   "from": "docs/development/vehicle-f35b-stores.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "f35-s3"
+   ]
+  },
+  {
+   "id": "f35-first-upgrades",
+   "question": "Which upgrades should the F-35B have when she first comes into the game?",
+   "context": "Six were planned. Two can change something in the game today. A newer engine core burns 5.5% less fuel, from the maker's own test of 2017; it is written, and needs no picture. Reflector mounts make her show on every radar on purpose, so your own batteries and friends see her; they need a small picture on her, paid from her US$5. The other four wait for parts of the game that are not built: her skin's wear, fuel in the air, a pilot who blacks out, and a limit on what her computer can follow.",
+   "options": [
+    {
+     "id": "engine-only",
+     "label": "The engine core alone",
+     "detail": "She comes sooner. The reflectors follow with her doors' pictures."
+    },
+    {
+     "id": "both",
+     "label": "The engine core and the reflectors",
+     "detail": "She waits until the reflectors' picture is made and picked."
+    },
+    {
+     "id": "four-more",
+     "label": "Wait until all six do something",
+     "detail": "She waits for slices f35-s8 and f35-s11, and for two things nobody has designed yet."
+    }
+   ],
+   "lean": "engine-only",
+   "why": "An upgrade that does nothing is worse than none, and one more picture need not hold her back.",
+   "from": "docs/development/vehicle-f35b.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "f35-s2"
+   ]
+  },
+  {
+   "id": "f35-sound-first",
+   "question": "Once you have picked the F-35B's body, should she wait for her own engine sounds before she comes into the game?",
+   "context": "Her sounds are planned from real recordings that anyone may use, such as US government footage (piece f35-s10.3), and none is chosen yet. The Spooky II came in with the C-27J's voice, since both are propeller transports. We have no other jet of ours to borrow from.",
+   "options": [
+    {
+     "id": "silent",
+     "label": "Bring her in, silent until they are made",
+     "detail": "You can fly her as soon as her picture is picked. Her engine makes no sound at all for now."
+    },
+    {
+     "id": "wait",
+     "label": "Wait for her sounds",
+     "detail": "She comes in whole. Sounds for you to pick from are the next piece of work."
+    },
+    {
+     "id": "borrow",
+     "label": "Borrow the Osprey's turbines for now",
+     "detail": "She is heard, but as a propeller aircraft, lower in pitch."
+    }
+   ],
+   "lean": "wait",
+   "why": "You have asked before for a thing to be whole before its first test, and a silent jet is an odd first meeting.",
+   "from": "docs/development/vehicle-f35b.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "f35-s2",
+    "f35-s10"
+   ]
+  },
+  {
    "id": "am-fast-price",
    "question": "An aircraft whose fuel is near freezing, and which is as low as it can fly, flies faster to warm the air that meets its tanks. What should that cost in fuel?",
    "context": "A jet is pushed 8% past its cruising speed, a propeller aircraft 4%, a helicopter not at all. Our rule of no drag keeps air resistance out of every other figure, so this is an exception to it, and its price is mine. It matters only over ground colder than about -48 °C.",

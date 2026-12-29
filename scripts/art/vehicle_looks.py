@@ -121,11 +121,12 @@ def part_marks(masks, picture_size, marks_master, mapping, pixels_per_cell, rota
     return canvas
 
 
-def cracked_glass(body_north, out, name, pixels_per_cell):
-    """Cracks over a vehicle's own glass, by the one tool every vehicle's glass uses, from its exported north; then cut as any look."""
+def cracked_glass(body_north, out, name, pixels_per_cell, where=()):
+    """Cracks over a vehicle's own glass, by the one tool every vehicle's glass uses, from its exported north; then cut as any look. where: that
+    tool's own arguments for glass that is not at the front, or is gold."""
     with tempfile.TemporaryDirectory() as folder:
         whole = Path(folder) / 'glass'
-        subprocess.run([sys.executable, str(GLASS_TOOL), str(CRACKS), str(body_north), str(whole)], check=True, stdin=subprocess.DEVNULL)
+        subprocess.run([sys.executable, str(GLASS_TOOL), str(CRACKS), str(body_north), str(whole), *map(str, where)], check=True, stdin=subprocess.DEVNULL)
         with Image.open(f'{whole}_north.png') as picture:
             north = picture.convert('RGBA')
     return write_look(north, out, name, pixels_per_cell)
@@ -158,6 +159,22 @@ def fields(place):
 def placed(layout):
     """Every look and overlay a layout places, by texture name."""
     return {name: place for kind in KINDS for name, place in layout.get(kind, {}).items()}
+
+
+def comp(layout, textures):
+    """The whole CompProperties_PhobosDamageLooks a Def carries, from a layout and its texture folder (Phobos/Vehicles/F35B): each picture is named
+    for its part, and the glass lies over the rest and shows at 70% health."""
+    lines = ['<li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">', '  <looks>']
+    for name, place in sorted(layout['damage_looks'].items(), key=lambda look: not look[0].endswith('_DamageGlass')):
+        part = name.split('_Damage', 1)[1]
+        glass = part == 'Glass'
+        lines += ['    <li>', f'      <part>{"PhobosGlass" if glass else part}</part>']
+        lines += ['      <belowHealth>0.7</belowHealth>'] if glass else []
+        lines += ['      <overlay>', '        <graphicData>', f'          <texPath>{textures}/{name}</texPath>',
+                  '          <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>', '          <shaderType>Cutout</shaderType>']
+        lines += [f'          <{field}>{value}</{field}>' for field, value in fields(place).items()]
+        lines += [f'          <layer>{3 if glass else 2}</layer>', '        </graphicData>', '      </overlay>', '    </li>']
+    return '\n'.join(lines + ['  </looks>', '</li>'])
 
 
 def layouts(root=ROOT):
@@ -215,12 +232,18 @@ def main(argv=None):
     commands = parser.add_subparsers(dest='command', required=True)
     xml = commands.add_parser('xml', help="the Def's drawSize and offsets for each look of a layout")
     xml.add_argument('layout', type=Path)
+    whole = commands.add_parser('comp', help="the whole damage-looks comp a new vehicle's Def carries")
+    whole.add_argument('layout', type=Path)
+    whole.add_argument('textures', help='the texture folder the Def names, as Phobos/Vehicles/F35B')
     commands.add_parser('check', help='every Def against its layout, and every layout against its pictures')
     args = parser.parse_args(argv)
     if args.command == 'check':
         found = faults()
         print('\n'.join(found) if found else f'{sum(len(looks) for _, looks in layouts())} looks and overlays lie where their layouts say')
         return 1 if found else 0
+    if args.command == 'comp':
+        print(comp(json.loads(args.layout.read_text(encoding='utf-8')), args.textures.strip('/')))
+        return 0
     for name, place in placed(json.loads(args.layout.read_text(encoding='utf-8'))).items():
         print(f'{name} (waits for {place["waits_for"]})' if 'waits_for' in place else name)
         for field, value in fields(place).items():

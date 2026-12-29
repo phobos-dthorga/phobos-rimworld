@@ -1,6 +1,6 @@
 # The F-35B's weapons and stores (23 Dec 2026)
 
-**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far, for any aircraft: a reach that follows what it weighs (Framework 0.928.0, piece `f35-s3.1`), the arming kit with its load screen (0.929.0, `f35-s3.2`), and pods with a gun that shoots (0.930.0, `f35-s3.3`). None uses them until she ships; her weapons' Defs wait for pictures (`f35-s3.4`). The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
+**Status (28 Dec 2026):** designed 23 Dec 2026, rows JW1 to JW30. Built so far, for any aircraft: a reach that follows what it weighs (Framework 0.928.0, piece `f35-s3.1`), the arming kit with its load screen (0.929.0, `f35-s3.2`), pods with a gun that shoots (0.930.0, `f35-s3.3`), and what hangs outside is drawn (0.1003.0, `f35-s3.5`). None uses them until she ships; her weapons' Defs wait for pictures (`f35-s3.4`), which wait for the card `f35-weapon-pictures`. The load screen exists as [a private page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy). A part of [the F-35B's record](vehicle-f35b.md); its slices are `f35-s3`,
 `f35-s13` (the load screen as a page first) and `f35-s14` (a nuclear bomb) in `config/designs/f35.json`. The stores themselves are a shared kit in D'thorga Framework, for any aircraft.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
@@ -208,6 +208,14 @@ with its reason.
 - **An empty pod is no weapon** to "Come home dry". It cannot burst, and dropping what hangs outside drops it too.
 - **Simplified** [A]: its weight stays what it was full; 220 rounds of 25 mm are about 110 kg [C].
 
+**What hangs outside is drawn: Framework 0.1003.0, piece `f35-s3.5`** (30 Dec 2026). Nothing drew it before, against JW1 and JW13; found when her pictures were made. The agent's choices [A]:
+
+- **Each pylon and store has one picture, nose up, laid beneath the body** at its station, a store beneath its pylon. The wing hides most of it from above, as on the real one.
+- **It is laid when the load changes**, never each frame. A bomb leaves the picture as it leaves the wing.
+- **One picture serves lying, hanging and falling.** On the ground it is drawn smaller, to fit its cell better.
+- **What is in a bay is never drawn**: it is under her. The open doors, where they stick out past the body, will be her own pictures, shown by the state `PhobosBaysOpen`.
+- **Her stations were measured on her pictures**: they sit 0.3 to 0.5 cells further back than first written, since the wings sweep.
+
 **Her first weapons are written and wait for their pictures** (`f35-s3.4`), in [`mods-in-progress`](../../mods-in-progress/README.md): the gun pod, Mk 82, GBU-12, GBU-32
 and GBU-31, her pylon and rail, and five parts: three bomb cases and two guidance kits. Costs follow [the Mk. 82's rule](archive/aircraft-munitions.md): the case at its real
 empty weight in steel, 3.5 chemfuel a kilogram of real explosive, with 0.23 FSX beside it under Combat Extended. The parts are our own Defs, not D'thorga Patches' [A],
@@ -351,7 +359,7 @@ only on those events.
 
 **The owner**: runs after potemkinvillager's example; Combat Extended first; real names; and by card on 23 Dec 2026, real loads on her with every kind in
 the kit, a munitions tag, a nuclear bomb, a weapon against ships later, and the load screen as a page first. **Agent proposals**: every row [A], the first
-weapons and their batches, the screen. **The owner, 28 Dec 2026**: a reach stretched like the fleet's, and one person to hang a heavy store. No card is open.
+weapons and their batches, the screen. **The owner, 28 Dec 2026**: a reach stretched like the fleet's, and one person to hang a heavy store. One card is open: `f35-weapon-pictures`.
 
 ### Open questions, as cards
 
@@ -359,4 +367,5 @@ Every option offered is listed; the agent's lean is in bold.
 
 | Card | Options | Answer [O] |
 | --- | --- | --- |
+| `f35-weapon-pictures` (30 Dec 2026) | **Up to US$2.50 for the seven** · Try them free on this PC first · The Mk 82 bomb alone now, up to US$0.30 · Not yet | Waits |
 | `f35-reach-scale` | **Her real reach: about 28 tiles out and back** · Stretched like the rest of our aircraft: about 370 tiles · Real for her, and our other aircraft brought down to theirs too | Stretched like the rest of our aircraft (28 Dec 2026) |

@@ -88,7 +88,7 @@
           "id": "f35-s2.4",
           "name": "Her own Def, loadout, parts bill, upgrade tree and the vehicle standard's lines",
           "rows": ["JT12", "JT21", "JT23"],
-          "waits": ["her pictures (piece f35-s10.1); her Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
+          "waits": ["the owner's pick of her body (card f35b-body on the Picks page); her Defs and first upgrade are written, in mods-in-progress/PhobosVehicles-F35B"]
         }
       ]
     },
@@ -138,7 +138,14 @@
           "id": "f35-s3.4",
           "name": "The first weapons, with their parts, their trade tag and their rows",
           "rows": ["JW17", "JW20-JW22"],
-          "waits": ["their pictures (piece f35-s10.2); their Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
+          "waits": ["their pictures (card f35-weapon-pictures; piece f35-s10.2); their Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
+        },
+        {
+          "id": "f35-s3.5",
+          "name": "What hangs outside is drawn at its station, and two states for pictures of open bays and an open lift system",
+          "rows": ["JW1", "JW13"],
+          "tests": ["3700"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1003.0"}]
         }
       ]
     },

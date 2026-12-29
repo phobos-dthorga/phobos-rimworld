@@ -135,20 +135,6 @@ def part_masks(work):
     return paths
 
 
-def file_parts_map(masks, body_master):
-    """Her named parts as the parts map the paint's repair and the fleck check read (paint_segments.py's place, under the shrunk body's own
-    hash): every pixel's part by number, 0 for none."""
-    size = Image.open(body_master).size
-    labels = np.zeros(size[::-1], np.uint8)
-    for number, name in enumerate(sorted(masks), 1):
-        labels[np.asarray(Image.open(masks[name]).resize(size, Image.NEAREST)) >= 128] = number
-    target = art_paths.work('segments', f'{sha(body_master)}.png')
-    target.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(labels).save(target)
-    target.with_suffix('.json').write_text(json.dumps({'made_by': 'assets/phobos-vehicles/export_ac130u.py, from her named parts',
-                                                       'parts': sorted(masks)}, indent=2), encoding='utf-8')
-
-
 def clear_of_body(picture, body):
     """What her body hides taken away: a gun's root inside her, a shield's front and a bomb's tail under the wing."""
     hidden = body.getchannel('A').point(lambda alpha: 0 if alpha >= 128 else 255)
@@ -319,7 +305,7 @@ def main(argv=None):
     pick = art.darken_spinners(Image.open(PICK).convert('RGB'), SPINNERS.values(), SPINNER_HALF_WIDTH)
     body_master = work / 'ac130u-body-at-scale.png'
     prescale = art.prepare_body(PICK, pick, body_master, CELLS_LONG, PIXELS_PER_CELL)
-    file_parts_map(masks, body_master)
+    art.file_parts_map(masks, body_master, 'assets/phobos-vehicles/export_ac130u.py')
     result = ev.export_body(body_master, out, NAME, CELLS_LONG, DRAW, PAINT['main_hue'], PAINT['accent_hue'], PAINT['min_saturation'],
                             main_max_saturation=PAINT['main_max_saturation'], trim=1, paint='repaired', line=LINES)
     files = list(result['files'])

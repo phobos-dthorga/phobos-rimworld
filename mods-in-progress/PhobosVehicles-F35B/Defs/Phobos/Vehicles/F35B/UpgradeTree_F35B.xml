@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The F-35B's upgrades (docs/development/vehicle-f35b.md, "Upgrades"). Only what changes something the game reads today stands here: the engine's
+       newer core. Reflectors wait for a picture on her (JS1), her new skin for slice f35-s8, her probe for f35-s11; the ground collision guard and the
+       mission computer wait for something to act on. Node keys are saved in the game: never rename or remove one. -->
+  <Vehicles.UpgradeTreeDef>
+    <defName>Phobos_F35B_UpgradeTree</defName>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosUpgradeCostsLikeTunes" />
+    </modExtensions>
+    <nodes>
+    <li>
+      <!-- Pratt and Whitney's Growth Option 1.0 for the F135, run on a test engine in 2017: 5 to 6% less fuel [P, the maker's news release of 19 June
+           2017]. The middle, 5.5%, is 21.3 of her 387 units a day. The same release gives 6 to 10% more thrust, and up to 5% more for the lift system;
+           neither is modelled, since her thrust is her drivetrain's and no node changes one yet. Its parts, cost and work are the agent's [A]. Inside the
+           engine, so it needs no picture on her. Its icon is the engine economy tune's until one of its own is drawn. -->
+      <key>EngineGrowthCore</key>
+      <label>newer engine core</label>
+      <displayLabel>true</displayLabel>
+      <description>A newer compressor and turbine inside the same engine. It burns 5.5% less fuel for the same power, so the aircraft stays up longer on a tank and needs less for every flight.</description>
+      <upgradeExplanation>Fuel burned: 5.5% less, on the map and between places.</upgradeExplanation>
+      <icon>Phobos/VehicleSystems/Fittings/TuneEngineEconomy</icon>
+      <work>8000</work>
+      <gridCoordinate>(2, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_F35B</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <statCategories>
+            <li>
+              <def>FuelConsumptionRate</def>
+              <value>-21.3</value>
+              <type>Add</type>
+            </li>
+          </statCategories>
+        </li>
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_TurbineBlades>2</PhobosVehicles_TurbineBlades>
+        <Plasteel>40</Plasteel>
+        <ComponentSpacer>2</ComponentSpacer>
+      </ingredients>
+    </li>
+    </nodes>
+  </Vehicles.UpgradeTreeDef>
+</Defs>

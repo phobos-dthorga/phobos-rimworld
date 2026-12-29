@@ -3,6 +3,7 @@ the way from the pick's pixels to cells, a part drawn alone on white cut out and
 tint. Pillow and numpy, processor only; a master is never changed. The body's own export is export_vehicle.py's, the cut looks are
 vehicle_looks.py's; an aircraft's exporter keeps its measurements and its placements (assets/phobos-vehicles/export_*.py).
 """
+import json
 import math
 from pathlib import Path
 import sys
@@ -52,6 +53,19 @@ def prepare_body(pick_path, picture, path, cells_long, pixels_per_cell):
     target.parent.mkdir(parents=True, exist_ok=True)
     Image.open(mask).convert('L').resize(size, Image.LANCZOS).save(target)
     return prescale
+
+
+def file_parts_map(masks, body_master, made_by):
+    """An aircraft's named parts (each a mask on the pick: {name: path}) as the parts map the paint's repair and the fleck check read
+    (paint_segments.py's place, under the shrunk body's own hash): every pixel's part by number, 0 for none."""
+    size = Image.open(body_master).size
+    labels = np.zeros(size[::-1], np.uint8)
+    for number, name in enumerate(sorted(masks), 1):
+        labels[np.asarray(Image.open(masks[name]).resize(size, Image.NEAREST)) >= 128] = number
+    target = art_paths.work('segments', f'{file_sha256(body_master)}.png')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(labels).save(target)
+    target.with_suffix('.json').write_text(json.dumps({'made_by': f'{made_by}, from its named parts', 'parts': sorted(masks)}, indent=2), encoding='utf-8')
 
 
 class Mapping:

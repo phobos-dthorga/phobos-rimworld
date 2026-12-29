@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1003.0] - 2026-12-30 - Draft
+
+What hangs under an aircraft is drawn (docs/development/vehicle-f35b-stores.md, "What the kit became"): slice f35-s3.5, rows JW1 and JW13, found missing while the F-35B's pictures were made. Its look is the agent's.
+Seen so far only on drawings and in the code. No setting is added, removed or given a new default.
+
+### Added
+
+- **You can see what an aircraft carries outside.** Pylons, rails, bombs, missiles and gun pods are drawn under its wings from the moment they are hung, and gone the moment they are let go or taken off. The wing covers what lies beneath it. What is inside a weapon bay stays out of sight. The F-35B will be the first aircraft of ours with stations under its wings; until then, dev mode's test stations show it.
+
+### For modders
+
+- A carried store or a pylon may say how it is drawn on the aircraft: hungLook, with path, length and width. Without it, a bomb is drawn as it falls, and anything else as it lies on the ground. The test pylon and rail show one.
+- Two states for the when of CompProperties_PhobosNodeLooks: PhobosBaysOpen while the weapon bay doors are open, and PhobosLiftOpen while a jet's lift system holds it up. A design uses them for its own pictures of open doors.
+- scripts/art/vehicle_looks.py comp prints the whole damage-looks comp for a new vehicle from its layout file, and the cracked-glass tool finds gold canopies.
+
 ## [0.1002.0] - 2026-12-30 - Draft
 
 What the colony knows of others goes by one name, and two small events for the radio's record of who sends what (docs/development/signals-intelligence-ledger.md): slice si-s1.1 and slice si-s1.3, rows SI1 and SI35, on the owner's go

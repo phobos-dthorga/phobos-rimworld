@@ -4,8 +4,8 @@
     The F-35B Lightning II, our first jet (docs/development/vehicle-f35b.md, slice f35-s2; MV10 in modern-military-vehicles.md). She keeps her
     real name (that record's decision 12). Her figures are the record's, marked there [P] primary, [S] secondary, [I] inferred, [A] authored.
 
-    WAITING IN mods-in-progress UNTIL HER PICTURES EXIST (docs/development/vehicle-f35b.md, "Art"): never a stand-in body. Every picture named
-    below is still to be drawn, and drawSize is the record's plan (1.175 cells a metre) until the picked art is measured.
+    WAITING IN mods-in-progress FOR THE OWNER'S PICK OF HER BODY (card f35b-body on the Picks page). Both tries are exported and measured
+    alike; the damage looks below are try 2's, and the landing script lays the picked try's in their place.
 
     Footprint 3 x 7 (the owner's card of 23 Dec 2026): cells x -1 to 1, z -3 (tail) to 3 (nose). The wings and tail reach far past the footprint,
     so their parts are laid on its outer cells, one outer part to a cell (vehicle-armour.md): the nose, the cockpit and the forward fuselage
@@ -20,16 +20,23 @@
       <texPath>Phobos/Vehicles/F35B/F35B</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
       <shaderType>CutoutComplexPattern</shaderType>
-      <!-- 10.7 m span and 15.6 m length [P] at 1.175 cells a metre: 12.6 x 18.3 cells of airframe. Set from the export's layout file. -->
-      <drawSize>(14, 19)</drawSize>
-      <!-- Her greys [O, card f35-colours]: set from the pick by its export. -->
+      <!-- 10.7 m span and 15.6 m length [P] at 1.175 cells a metre: 12.6 x 18.3 cells of airframe. From the export's layout file. -->
+      <drawSize>(14.9333, 19.2)</drawSize>
+      <!-- Her greys [O, card f35-colours], looked at on both tries. -->
       <color>(142, 146, 150)</color>
       <colorTwo>(118, 122, 127)</colorTwo>
     </graphicData>
+    <drawProperties>
+      <displayRotation>North</displayRotation>
+    </drawProperties>
+    <!-- Her share of the canvas's length, so she fills a button as the others do (the layout file). -->
+    <uiIconScale>0.7778</uiIconScale>
     <fillPercent>1</fillPercent>
     <buildDef>Phobos_F35B_Blueprint</buildDef>
     <size>(3, 7)</size>
-    <vehicleCategory>Combat</vehicleCategory>
+    <!-- Not Combat, though she is a fighter: Vehicle Framework picks its own raids' vehicles by that word. Raiders have her only by our own raid flights
+         (FA49), from a kept aircraft. As the AC-130U. -->
+    <vehicleCategory>Transport</vehicleCategory>
     <techLevel>Spacer</techLevel>
     <vehicleType>Air</vehicleType>
     <statBases>
@@ -657,6 +664,10 @@
         <landingRollCells>30</landingRollCells>
         <needsBuiltFloor>true</needsBuiltFloor>
         <dashSpeedFactor>1.6</dashSpeedFactor>
+        <!-- With her one engine out she glides 9 cells forward for each one down, at about 400 km/h [A]: a fighter's thin wings, near the
+             Prowler's 10 and 100. No figure of hers was read. -->
+        <glideFigure>9</glideFigure>
+        <glideMetresPerSecond>110</glideMetresPerSecond>
         <orbitSpeedCellsPerSecond>10</orbitSpeedCellsPerSecond>
         <!-- On her wings she flies where her nose points (D'thorga Framework 0.967.0; docs/development/aeroplane-flight.md, the owner's card
              pf-which). Her own three circles, 34, 50 and 75 cells from the centre, and a turn that eases in and out over 0.8 seconds: the agent's
@@ -686,8 +697,8 @@
         </exhaust>
       </li>
       <!-- Her eleven stations [S: the layout; I: the count] (JW1): four inside, two to a bay, one on the door for an air-to-air missile and one in the roof;
-           six under the wings; and the centreline for her gun pod. The most each holds is the record's. Places are measured off the real span at her
-           picture's scale [A], to be set again on the picked picture. She takes only what the real F-35B carries, by class (JW17). -->
+           six under the wings; and the centreline for her gun pod. The most each holds is the record's. Places are measured on her
+           pictures, whose wings sweep: a store's middle lies under its pylon's, with the nose just ahead of the wing [A]. She takes only what the real F-35B carries, by class (JW17). -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosStores">
         <stations>
           <li>
@@ -701,7 +712,7 @@
             <carrier>PhobosHung_Rail</carrier>
             <part>LeftWing</part>
             <aside>-5.5</aside>
-            <along>-1.2</along>
+            <along>-1.7</along>
             <twin>WingOuterRight</twin>
           </li>
           <li>
@@ -718,7 +729,7 @@
             <carrier>PhobosHung_Pylon</carrier>
             <part>LeftWing</part>
             <aside>-4.2</aside>
-            <along>-0.7</along>
+            <along>-1.1</along>
             <twin>WingMiddleRight</twin>
           </li>
           <li>
@@ -734,7 +745,7 @@
             <carrier>PhobosHung_Pylon</carrier>
             <part>LeftWing</part>
             <aside>-2.8</aside>
-            <along>-0.2</along>
+            <along>-0.5</along>
             <twin>WingInnerRight</twin>
           </li>
           <li>
@@ -818,7 +829,7 @@
             <carrier>PhobosHung_Pylon</carrier>
             <part>RightWing</part>
             <aside>2.8</aside>
-            <along>-0.2</along>
+            <along>-0.5</along>
             <twin>WingInnerLeft</twin>
           </li>
           <li>
@@ -835,7 +846,7 @@
             <carrier>PhobosHung_Pylon</carrier>
             <part>RightWing</part>
             <aside>4.2</aside>
-            <along>-0.7</along>
+            <along>-1.1</along>
             <twin>WingMiddleLeft</twin>
           </li>
           <li>
@@ -849,10 +860,177 @@
             <carrier>PhobosHung_Rail</carrier>
             <part>RightWing</part>
             <aside>5.5</aside>
-            <along>-1.2</along>
+            <along>-1.7</along>
             <twin>WingOuterLeft</twin>
           </li>
         </stations>
+      </li>
+      <!-- Damage pictures while a part is below 60% health, and the canopy's cracked glass. Printed by scripts/art/vehicle_looks.py comp from her
+           layout file; tests/test_vehicle_looks.py holds them once she ships. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>PhobosGlass</part>
+            <belowHealth>0.7</belowHealth>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageGlass</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(2.6667, 3.2)</drawSize>
+                <drawOffsetNorth>(0, 0, 4.7333)</drawOffsetNorth>
+                <drawOffsetEast>(4.7333, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, -4.7333)</drawOffsetSouth>
+                <drawOffsetWest>(-4.7333, 0, 0)</drawOffsetWest>
+                <layer>3</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Nose</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageNose</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(1.6, 1.6)</drawSize>
+                <drawOffsetNorth>(0.4667, 0, 7.4667)</drawOffsetNorth>
+                <drawOffsetEast>(7.4667, 0, -0.4667)</drawOffsetEast>
+                <drawOffsetSouth>(-0.4667, 0, -7.4667)</drawOffsetSouth>
+                <drawOffsetWest>(-7.4667, 0, -0.4667)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Cockpit</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageCockpit</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(3.7333, 4.2667)</drawSize>
+                <drawOffsetNorth>(0.0667, 0, 5.0667)</drawOffsetNorth>
+                <drawOffsetEast>(5.0667, 0, -0.0667)</drawOffsetEast>
+                <drawOffsetSouth>(-0.0667, 0, -5.0667)</drawOffsetSouth>
+                <drawOffsetWest>(-5.0667, 0, -0.0667)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>ForwardFuselage</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageForwardFuselage</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(4.8, 3.7333)</drawSize>
+                <drawOffsetNorth>(0, 0, 2)</drawOffsetNorth>
+                <drawOffsetEast>(2, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, -2)</drawOffsetSouth>
+                <drawOffsetWest>(-2, 0, 0)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>CentreFuselage</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageCentreFuselage</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(4.8, 3.7333)</drawSize>
+                <drawOffsetNorth>(0, 0, -2)</drawOffsetNorth>
+                <drawOffsetEast>(-2, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, 2)</drawOffsetSouth>
+                <drawOffsetWest>(2, 0, 0)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>AftFuselage</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageAftFuselage</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(4.2667, 5.3333)</drawSize>
+                <drawOffsetNorth>(-0.4, 0, -5.8)</drawOffsetNorth>
+                <drawOffsetEast>(-5.8, 0, 0.4)</drawOffsetEast>
+                <drawOffsetSouth>(0.4, 0, 5.8)</drawOffsetSouth>
+                <drawOffsetWest>(5.8, 0, 0.4)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>LeftWing</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageLeftWing</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(5.8667, 6.9333)</drawSize>
+                <drawOffsetNorth>(-3.8667, 0, -1)</drawOffsetNorth>
+                <drawOffsetEast>(-1, 0, 3.8667)</drawOffsetEast>
+                <drawOffsetSouth>(3.8667, 0, 1)</drawOffsetSouth>
+                <drawOffsetWest>(1, 0, 3.8667)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>RightWing</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageRightWing</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(5.3333, 6.4)</drawSize>
+                <drawOffsetNorth>(4.2, 0, -1.8667)</drawOffsetNorth>
+                <drawOffsetEast>(-1.8667, 0, -4.2)</drawOffsetEast>
+                <drawOffsetSouth>(-4.2, 0, 1.8667)</drawOffsetSouth>
+                <drawOffsetWest>(1.8667, 0, -4.2)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>LeftTail</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageLeftTail</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(5.8667, 6.9333)</drawSize>
+                <drawOffsetNorth>(-2.3333, 0, -5.9333)</drawOffsetNorth>
+                <drawOffsetEast>(-5.9333, 0, 2.3333)</drawOffsetEast>
+                <drawOffsetSouth>(2.3333, 0, 5.9333)</drawOffsetSouth>
+                <drawOffsetWest>(5.9333, 0, 2.3333)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>RightTail</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/F35B/F35B_DamageRightTail</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <shaderType>Cutout</shaderType>
+                <drawSize>(4.8, 5.8667)</drawSize>
+                <drawOffsetNorth>(2.7333, 0, -6.0667)</drawOffsetNorth>
+                <drawOffsetEast>(-6.0667, 0, -2.7333)</drawOffsetEast>
+                <drawOffsetSouth>(-2.7333, 0, 6.0667)</drawOffsetSouth>
+                <drawOffsetWest>(6.0667, 0, -2.7333)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
       </li>
       <li Class="Vehicles.CompProperties_FueledTravel">
         <fuelType>Chemfuel</fuelType>
@@ -902,6 +1080,9 @@
           </landingProperties>
         </launchProtocol>
       </li>
+      <li Class="Vehicles.CompProperties_UpgradeTree">
+        <def>Phobos_F35B_UpgradeTree</def>
+      </li>
     </comps>
     <!-- Drawn over hidden ground while she flies there: the game hides a thing on a fogged cell unless its Def says otherwise. -->
     <seeThroughFog>true</seeThroughFog>
@@ -914,7 +1095,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/F35B/F35B</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(14, 19)</drawSize>
+      <drawSize>(14.9333, 19.2)</drawSize>
     </graphicData>
     <statBases>
       <MaxHitPoints>550</MaxHitPoints>

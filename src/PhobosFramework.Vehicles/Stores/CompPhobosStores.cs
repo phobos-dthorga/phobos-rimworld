@@ -172,6 +172,7 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         emptying = null;
         sum = null;
         pods = null;
+        looksStale = true;
     }
 
     /// <summary>Something came aboard or left: her weight, her sums and what her runs may let go are worked out again.</summary>

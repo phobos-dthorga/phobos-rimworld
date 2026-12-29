@@ -317,7 +317,7 @@ public class CompProperties_PhobosFlight : VehicleCompProperties
 /// its true position and heading, and decides what it may do from the engine model's one hover margin. It ticks only while airborne
 /// (Vehicle Framework's tick by request), so a parked aircraft costs nothing. Orders are services here; the gizmos only call them.
 /// </summary>
-public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
+public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLookSwitch
 {
     /// <summary>Whether it still needs its tick (fault-read W11): in the air, or a raiders' aircraft unloading on the ground.</summary>
     public bool WantsTicks => Vehicle.Spawned && (Airborne || raider != null || RotorsWantTicks || GroundBusy);
@@ -2065,10 +2065,24 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         return text;
     }
 
+    /// <summary>The state a design's own picture of its open lift system is shown by (<see cref="NodeLook.when"/>; Framework 0.1003.0): the doors over a
+    /// lift fan, a nozzle turned down.</summary>
+    public const string LiftOpenLook = "PhobosLiftOpen";
+    // Whether that picture is shown now; not saved.
+    bool liftShown;
+
+    public bool ShowsLook(string when) => when == LiftOpenLook && LiftOpen;
+
+    /// <summary>Whether her lift system holds her up, or helps to: in a hover, going straight up or down, and on a short take-off roll. Never on a glide.</summary>
+    bool LiftOpen => (state is FlightState.LiftingOff or FlightState.Hover or FlightState.Settling or FlightState.LineWork
+            || (state == FlightState.ComingDown && down == DownHow.None) || (state == FlightState.TakeoffRoll && rollWay != TakeoffWay.RunwayRoll))
+        && Train is { LiftsByThrust: true };
+
     /// <summary>Draws its shadow on the ground beneath it while it is up.</summary>
     public override void PostDraw()
     {
         base.PostDraw();
+        LookStates.Follow(Vehicle, ref liftShown, LiftOpen);
         if (Airborne)
         {
             FlightDrawing.Shadow(this);

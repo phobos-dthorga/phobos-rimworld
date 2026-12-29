@@ -32,6 +32,10 @@
       <li Class="Phobos.VehicleSystems.PhobosStoreCarrierExtension">
         <outsideSquareMetres>0.1</outsideSquareMetres>
         <outsideLoss>0.03</outsideLoss>
+        <hungLook>
+          <path>Things/Item/Resource/ComponentIndustrial/ComponentIndustrial_a</path>
+          <length>1</length>
+        </hungLook>
       </li>
     </modExtensions>
   </ThingDef>
@@ -50,6 +54,10 @@
       <li Class="Phobos.VehicleSystems.PhobosStoreCarrierExtension">
         <outsideSquareMetres>0.1</outsideSquareMetres>
         <outsideLoss>0.01</outsideLoss>
+        <hungLook>
+          <path>Things/Item/Resource/ComponentIndustrial/ComponentIndustrial_a</path>
+          <length>1</length>
+        </hungLook>
       </li>
     </modExtensions>
   </ThingDef>
