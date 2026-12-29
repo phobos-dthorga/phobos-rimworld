@@ -246,7 +246,7 @@ easiest to find while she charges.**
   never do. She never sails or fires yet.
 - **Attack that town and she lies in the water near it**, with nobody aboard. A town with no water wide enough for her has her out at sea.
 - **Beat everyone armed on the map and claim her** as any vehicle. A message says she is yours. Her faction builds another in about 120 days.
-- **Or buy her**: a close friend that keeps one sells it for 105,000 silver, from the comms console
+- **Or buy her**: a close friend that keeps one sells it for 105,000 silver, or builds you a new one in about 60 days, from the comms console
   ([buying a missile boat whole](buying-a-submarine.md)).
 - **She is as good as the yards that built her**: a richer or more advanced faction's boat is a little quieter, a poorer one's a little
   louder. Her inspect pane says whose yards built her, and she keeps it when she is yours.

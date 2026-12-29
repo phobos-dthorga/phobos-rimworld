@@ -8,6 +8,9 @@
   <PhobosSubmarines_SettingBuildPaceDesc>How much work each stage of building her takes. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do.</PhobosSubmarines_SettingBuildPaceDesc>
   <PhobosSubmarines_SettingDivesTire>Dives tire her hull</PhobosSubmarines_SettingDivesTire>
   <PhobosSubmarines_SettingDivesTireDesc>Each dive uses up some of what her last inspection allows, a deep one far more than a shallow one: about twenty-five to her test depth. Past that she is held one step above her deepest until her pressure hulls are inspected in a drained dry dock. Off, her systems still wear, but her hull never needs inspecting.</PhobosSubmarines_SettingDivesTireDesc>
+  <PhobosSubmarines_SectionBuying>Buying one</PhobosSubmarines_SectionBuying>
+  <PhobosSubmarines_SettingYardMayKeep>A yard may keep a boat you ordered</PhobosSubmarines_SettingYardMayKeep>
+  <PhobosSubmarines_SettingYardMayKeepDesc>A submarine you bought or ordered from a faction that becomes your enemy is held for one year. Make peace in that time and she is yours again; after it she is theirs, with the silver you paid. Off, she waits for peace however long that takes.</PhobosSubmarines_SettingYardMayKeepDesc>
   <PhobosSubmarines_SectionCrew>Her crew</PhobosSubmarines_SectionCrew>
   <PhobosSubmarines_SettingMonthsBelow>Months below weigh on her crew</PhobosSubmarines_SettingMonthsBelow>
   <PhobosSubmarines_SettingMonthsBelowDesc>People riding in her while she is under the surface miss the open air, as they would anywhere indoors, instead of coming home refreshed. A daylight panel aboard, or coming up to the surface, eases it. Off, they are treated as if outdoors, and people shut in her closed rooms come out with their need for the open air and their recreation as they went in.</PhobosSubmarines_SettingMonthsBelowDesc>

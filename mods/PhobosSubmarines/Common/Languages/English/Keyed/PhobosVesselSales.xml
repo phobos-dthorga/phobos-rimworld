@@ -56,7 +56,7 @@
   <PhobosVesselSale_SealTip>Her makers seal all her tubes before she is handed over, at no cost. A sealed tube takes no missile and does not count under a treaty. Your builders can open one again later, which takes work and breaks the seal for good.</PhobosVesselSale_SealTip>
 
   <!-- What could go wrong. -->
-  <PhobosVesselSale_Wrong>Until you take her over she lies at {TOWN}, for as long as that takes. If you and {SELLER} become enemies, they hold her until there is peace again. If {TOWN} falls, she is moved to another town of theirs on a sea; if they have none, she is lost with it and no silver comes back. If {SELLER} itself is destroyed, so is she.</PhobosVesselSale_Wrong>
+  <PhobosVesselSale_Wrong>Until you take her over she lies at {TOWN}, for as long as that takes. If you and {SELLER} become enemies, they hold her. {LIMIT} If {TOWN} falls, she is moved to another town of theirs on a sea; if they have none, she is lost with it and no silver comes back. If {SELLER} itself is destroyed, so is she.</PhobosVesselSale_Wrong>
 
   <!-- A boat bought and waiting. -->
   <PhobosVesselSale_Waits>Your {VEHICLE}, bought from {SELLER}, lies at {TOWN}. A caravan of yours that stops there can take her over.</PhobosVesselSale_Waits>
@@ -64,7 +64,7 @@
   <PhobosVesselSale_LetterBoughtLabel>Bought: {VEHICLE}</PhobosVesselSale_LetterBoughtLabel>
   <PhobosVesselSale_LetterBought>{SELLER} has sold you its {VEHICLE} for {SILVER} silver. She lies at {TOWN} and is yours.\n\nSend a caravan there with people to sail her. Once it has stopped at the town, its button "Take over the {VEHICLE}" lets you choose who goes aboard. She is kept for you for as long as that takes.</PhobosVesselSale_LetterBought>
   <PhobosVesselSale_LetterHeldLabel>Held: {VEHICLE}</PhobosVesselSale_LetterHeldLabel>
-  <PhobosVesselSale_LetterHeld>You and {SELLER} are enemies now. The {VEHICLE} you bought from them still lies at {TOWN}, and they will not hand her over while that lasts.\n\nMake peace and she is yours to collect again.</PhobosVesselSale_LetterHeld>
+  <PhobosVesselSale_LetterHeld>You and {SELLER} are enemies now. The {VEHICLE} you bought from them still lies at {TOWN}, and they will not hand her over while that lasts.\n\n{LIMIT}</PhobosVesselSale_LetterHeld>
   <PhobosVesselSale_LetterFreedLabel>Released: {VEHICLE}</PhobosVesselSale_LetterFreedLabel>
   <PhobosVesselSale_LetterFreed>You and {SELLER} are at peace again. The {VEHICLE} you bought from them lies at {TOWN}, and a caravan of yours can take her over.</PhobosVesselSale_LetterFreed>
   <PhobosVesselSale_LetterMovedLabel>Moved: {VEHICLE}</PhobosVesselSale_LetterMovedLabel>

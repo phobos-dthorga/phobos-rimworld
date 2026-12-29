@@ -650,6 +650,8 @@ public class RadioMod : SettingsBookMod
         Phobos.Framework.Computing.DataFiles.Register(Recon.ReconFiles.Instance);
         // Radio 0.429.0: copies, lessons and drawings waiting to be printed, too.
         Phobos.Framework.Computing.DataFiles.Register(Services.PrintFiles.Instance);
+        // Radio 0.597.0: goods another mod of ours hands to a town, as a boat's price paid partly in goods is, count as brought there (YD27).
+        Phobos.Framework.WorldMap.ColonyDeliveries.Listen(static (town, goods) => Services.ColonyTrade.Record(town, System.Array.Empty<(ThingDef Thing, int Count, float Worth)>(), goods));
         // Radio 0.446.0: a persona core's restraint falls, and keepers are wanted, only while its rogue setting is on.
         Phobos.Framework.Computing.ComputerMinds.Unrest = static () => Settings.personaCoresGoRogue;
         // Radio 0.53.0: the radio's own patches (the raid warning), each switched off by itself if its target is gone.

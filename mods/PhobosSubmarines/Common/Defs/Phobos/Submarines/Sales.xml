@@ -19,6 +19,60 @@
     <research>
       <li>PhobosResearch_DryDocks</li>
     </research>
+    <!-- A new one, built to order (0.43.0, slice sub-so-s2). The days are the owner's (card so-how-long: "A yard that works for silver works faster than one
+         that works for its own navy"), as are goods for up to half (so-pay-goods) and the year she is held (so-war-keeps). The rest is the agent's [A]:
+         the stages are her own dock's five, each its share of the days by its work there; the four parts are 30, 20, 20 and 30 percent, the middle two when
+         her hulls are joined and when she is afloat; a shipyard hall saves a tenth, a fifth or three tenths by its size. -->
+    <buildDays>60</buildDays>
+    <firstPayment>0.3</firstPayment>
+    <stages>
+      <li>
+        <label>laying her down</label>
+        <done>her keel is laid</done>
+        <work>10</work>
+      </li>
+      <li>
+        <label>her pressure hulls</label>
+        <done>her pressure hulls are joined</done>
+        <work>50</work>
+        <payment>0.2</payment>
+      </li>
+      <li>
+        <label>her outer hull, sail and tubes</label>
+        <done>her outer hull is on, and she is afloat</done>
+        <work>40</work>
+        <payment>0.2</payment>
+      </li>
+      <li>
+        <label>fitting out at the quay</label>
+        <done>she is fitted out</done>
+        <work>40</work>
+      </li>
+      <li>
+        <label>her trials</label>
+        <done>her trials are done</done>
+        <work>30</work>
+        <payment>0.3</payment>
+      </li>
+    </stages>
+    <hallMaking>PhobosGoods_BoatParts</hallMaking>
+    <hallSaves>
+      <li>0.1</li>
+      <li>0.2</li>
+      <li>0.3</li>
+    </hallSaves>
+    <goodsShare>0.5</goodsShare>
+    <goods>
+      <li>Steel</li>
+      <li>Plasteel</li>
+      <li>ComponentIndustrial</li>
+    </goods>
+    <goodsTags>
+      <li>DThorga_HullParts</li>
+    </goodsTags>
+    <waitDays>15</waitDays>
+    <alertDays>7</alertDays>
+    <heldDays>60</heldDays>
   </Phobos.Submarines.PhobosVesselSaleDef>
 
   <!-- SO17: the faction that sold her built her, so it knows that she exists, with her tubes counted and empty. Told: the buyer knows they know. It adds

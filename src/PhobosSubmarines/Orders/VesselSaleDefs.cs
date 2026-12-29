@@ -23,6 +23,30 @@ public class PhobosVesselSaleDef : Def
     /// <summary>The goodwill that counts as close without an alliance (75: the figure aircraft sales, wars and treaties use).</summary>
     public int closeGoodwill = 75;
 
+    // ---- A new one, built to order (0.43.0; SO6 to SO13). Every figure is authored [A] but the days, the share goods may pay and the days she is held
+    //      (the owner's cards so-how-long, so-pay-goods and so-war-keeps, 29 Dec 2026). ----
+
+    /// <summary>The days her seller's yard takes to build a new one for silver (SO7); 0 and none is built to order.</summary>
+    public float buildDays = 60f;
+    /// <summary>The stages she is built in, in order (SO8): each takes its share of the days by its work, and may end with a part of her price.</summary>
+    public List<VesselStage> stages = new();
+    /// <summary>The share of her price paid as she is ordered (SO6).</summary>
+    public float firstPayment = 0.3f;
+    /// <summary>The family of goods whose hall, in any town of her seller's, makes the build shorter (SO7); none when empty.</summary>
+    public string? hallMaking;
+    /// <summary>The share of her days such a hall saves, by its size: small, medium, large.</summary>
+    public List<float> hallSaves = new();
+    /// <summary>The most of her price that goods may pay (SO6).</summary>
+    public float goodsShare = 0.5f;
+    /// <summary>The goods her seller's yard can use, counted at their market worth.</summary>
+    public List<ThingDef> goods = new();
+    /// <summary>Trade tags whose goods it can use too: her own parts.</summary>
+    public List<string> goodsTags = new();
+    /// <summary>The days her seller waits for a part that fell due before it keeps her (SO10), and the days before a part falls due that an alert counts down.</summary>
+    public float waitDays = 15f, alertDays = 7f;
+    /// <summary>The days her seller holds her while the two are enemies before she is theirs (SO12), with the setting on.</summary>
+    public float heldDays = 60f;
+
     public VehicleDef Vessel => kind.vehicle;
 
     /// <summary>Whether the colony may buy one: its researches done.</summary>
@@ -36,6 +60,9 @@ public class PhobosVesselSaleDef : Def
         foreach (string error in base.ConfigErrors()) yield return error;
         if (kind == null) yield return "names no kind of vessel";
         if (price <= 0) yield return "price must be above 0";
+        if (buildDays > 0 && stages.Count > 0 && firstPayment + stages.Sum(static s => s.payment) is < 0.999f or > 1.001f)
+            yield return "the first payment and the stages' payments must add up to 1";
+        if (stages.Any(static s => s.work <= 0)) yield return "every stage needs work above 0";
     }
 }
 
@@ -61,8 +88,21 @@ public sealed class VesselOrder : IExposable
     public int built = -1;
     /// <summary>Whether her tubes are sealed at the yard (SO22).</summary>
     public bool sealTubes;
-    /// <summary>Whether the buyer was told that she is held while they and her seller are enemies, so it is said once.</summary>
-    public bool toldHeld;
+    /// <summary>The tick her seller began to hold her, the two being enemies; -1 while it does not. Said once, and counted from (SO12).</summary>
+    public int heldSince = -1;
+    /// <summary>The work a new one takes, in ticks, as agreed when she was ordered; 0 for a boat bought as she was.</summary>
+    public int buildTicks;
+    /// <summary>The work done on a new one, in ticks: an hour her seller did not work is not counted.</summary>
+    public int worked;
+    /// <summary>How much of what is paid was paid in goods (SO6).</summary>
+    public int goods;
+    /// <summary>How many of her stages were reported done; all of them once the buyer was told that she is ready.</summary>
+    public int toldStage;
+    /// <summary>The tick a part of her price fell due and was not there; -1 while none waits (SO10).</summary>
+    public int payWaitSince = -1;
+
+    /// <summary>Held, since a tick an older save did not keep.</summary>
+    public const int HeldSinceUnknown = int.MaxValue;
 
     public int Owed => System.Math.Max(0, price - paid);
 
@@ -79,7 +119,19 @@ public sealed class VesselOrder : IExposable
         Scribe_Values.Look(ref quietDecibels, "PhobosVesselOrder_Quiet");
         Scribe_Values.Look(ref built, "PhobosVesselOrder_Built", -1);
         Scribe_Values.Look(ref sealTubes, "PhobosVesselOrder_SealTubes");
-        Scribe_Values.Look(ref toldHeld, "PhobosVesselOrder_ToldHeld");
+        Scribe_Values.Look(ref heldSince, "PhobosVesselOrder_HeldSince", -1);
+        Scribe_Values.Look(ref buildTicks, "PhobosVesselOrder_BuildTicks");
+        Scribe_Values.Look(ref worked, "PhobosVesselOrder_Worked");
+        Scribe_Values.Look(ref goods, "PhobosVesselOrder_Goods");
+        Scribe_Values.Look(ref toldStage, "PhobosVesselOrder_ToldStage");
+        Scribe_Values.Look(ref payWaitSince, "PhobosVesselOrder_PayWaitSince", -1);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            // A save of 0.42.0 kept only that she was held, not since when: the hourly look counts her days from the first hour after the load.
+            bool toldHeld = false;
+            Scribe_Values.Look(ref toldHeld, "PhobosVesselOrder_ToldHeld");
+            if (toldHeld && heldSince < 0) heldSince = HeldSinceUnknown;
+        }
         townName ??= "";
     }
 }

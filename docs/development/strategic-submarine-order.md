@@ -1,7 +1,6 @@
 # Buying her whole: a missile boat ordered from another faction's yard (29 Dec 2026)
 
-**Status (29 Dec 2026):** **`sub-so-s1`, buying the boat a faction has, is built** (D'thorga Submarines 0.42.0, D'thorga Framework 0.983.0;
-[what it built](#what-sub-so-s1-built-and-where-it-differs)); the other slices are not. Designed on the owner's word of 29 Dec 2026 ("yes, write up
+**Status (29 Dec 2026):** **`sub-so-s1`, buying the boat a faction has, and `sub-so-s2`, a new one built to order, are built** (D'thorga Submarines 0.42.0 and 0.43.0, D'thorga Framework 0.983.0 and 0.984.0, D'thorga Signals and Society 0.597.0; [what the first built](#what-sub-so-s1-built-and-where-it-differs), [what the second built](#what-sub-so-s2-built-and-where-it-differs)); `sub-so-s3` to `sub-so-s5` are not, and three cards from the builds wait. Designed on the owner's word of 29 Dec 2026 ("yes, write up
 the shipyard order design with question cards"). **The owner gave the go for its first four slices that evening** [O], by card: "Go for s1 to s2 but as a new session. Then s3 to s4
 can continue as new sessions thusly from there." So `sub-so-s1` and `sub-so-s2` are for one new session, and `sub-so-s3` and `sub-so-s4` for new
 sessions after it (that all four have their go is the agent's reading [A]). **The owner answered all eight cards the same day** ([the cards](#the-cards)): seven as the agent leaned, and **a new
@@ -189,8 +188,8 @@ flowchart LR
 | Slice | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
 | `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | **Built, 29 Dec 2026** (Submarines 0.42.0, Framework 0.983.0) |
-| `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | `sub-so-s1`; it has its go, for the same session |
-| `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | `sub-so-s1` and `sub-so-s2` first, as the owner ordered them; it has its go, for a later session |
+| `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | **Built, 29 Dec 2026** (Submarines 0.43.0, Framework 0.984.0, Signals and Society 0.597.0) |
+| `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | It has its go, for a new session; the two before it are built |
 | `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | The same; it has its go, for a later session |
 | `sub-so-s5` | A sketch: the later ideas | SO24 to SO29 | Firming |
 
@@ -223,6 +222,35 @@ only what differs from the rows above, or was left open by them. Each is the age
 buyer off any map, `RoleHelper.Distribute` seats the chosen people, and `CaravanHelper.MakeVehicleCaravan` makes the convoy on the town's tile,
 taking each pawn out of whatever held it. Nothing of ours patches any of the three.
 
+## What `sub-so-s2` built, and where it differs
+
+Built on 29 Dec 2026 (D'thorga Submarines 0.43.0, D'thorga Framework 0.984.0, D'thorga Signals and Society 0.597.0); what the versions delivered
+is in the mods' changelogs. This keeps only what differs from rows SO6 to SO13, or was left open by them. Each is the agent's [A] unless marked,
+for the owner to revise.
+
+| Row | What is built | Why |
+| --- | --- | --- |
+| SO6 | **Each later part is taken by itself** from the trade beacons of a home of yours that reaches it, in the hour it falls due. No button pays one | As an aircraft's balance is taken [C]. Open: card `so-parts-taken` |
+| SO6 | **Goods count at their market worth**, for no more than half her price in all and never more than is still owed. What is handed over beyond that is not taken | The trade window's own worth, with no haggling: the yard is not trading |
+| SO6 | **A caravan hands goods over** by a button of its own at the yard's town, once it has stopped there. Her own parts are whatever carries the hull shop's trade tag | The tag is there already [C], so a new hull part counts with no change here |
+| SO6 | **"Counts as trade with that town" goes through a new call in the Framework**, `ColonyDeliveries`: Submarines says what was brought, and Signals and Society counts it as goods the town has had | Signals and Society's book of trade stays its own; any mod that takes goods at a town can say so through the Framework, and two mods use the call today |
+| SO7 | **Her days are agreed when you sign**, with the largest shipyard hall her seller has on that day. A hall built or lost afterwards changes nothing | A contract's date; the window says the days before you pay |
+| SO7 | **Her yard is the town where her seller's own boat lies**, not the town with the hall. The seller keeps its own boat, and a new one is as quiet as theirs | The ledger says where a faction's yard is [C]; the hall is its supplier |
+| SO8 | **Work is counted in hours worked**, not in days since signing. The window shows her stage and the days of work left, not the day of the year | So days lost to enemies or to a part not paid are added by themselves (SO10, SO12) |
+| SO8 | Four letters report her first four stages; the fifth is the letter that she is ready, which comes only once the last part is paid | One letter for one piece of news |
+| SO9 | One order **in work** at a time. Boats bought or finished may wait beside it | As `sub-so-s1` left it |
+| SO10 | The alert counts **days of work** to the part, and is silent while she is held by an enemy. The yard's 15 days stop while she is held, and go on after | A held boat is not being worked on, and no part falls due |
+| SO10, SO12 | **A boat the yard keeps is not added to its ledger**: the order ends, and the faction has the one boat it had | The ledger holds one boat a faction [C]. What a second would mean is `sub-s11.3`'s question |
+| SO12 | **The year, and its setting, hold for a boat bought or finished and waiting too**, as `sub-so-s1`'s table promised. A boat already held when 0.43.0 first loads counts her year from that hour | One rule for a boat a seller holds |
+| SO13 | **What comes back is the share of her price for the stages not yet begun, by their work, and never more than was paid.** It is silver, dropped at home where traders' goods are | Early on that is everything paid; in her trials, nothing. The sum is `VesselOrderRule.Refund` |
+| SO13 | Begun again elsewhere, **she takes her full days from that day**, and what was paid stands: the next part falls due when the work reaches its stage again | "At its own cost" |
+| SO13 | A boat **paid for and finished** whose town falls with no other town on a sea is still lost with the silver | As `sub-so-s1` built it. Open: card `so-paid-boat-town-falls` |
+| Cost | One look an hour at each order, and the alert's look every 250 ticks while there is an order; nothing with none. Nothing is measured | As `sub-so-s1` |
+| Kit | Two offers side by side were given the height of the taller one, so a long offer beside one with a refusal under its button lay over its own button. `KitOffers` now adds the tallest body to the tallest foot | Found drawing this window; a fix in the Framework, 0.984.0 |
+| Dev | Three dev actions: order one with the first part unpaid, work the order to the end of its stage, let its wait run out | So 60 days can be tried in minutes |
+
+**What another game would need** is unchanged: the sums in `VesselOrderRule` name no game.
+
 ### Why these come on set days
 
 By the rule that when a thing of ours happens is the storyteller's unless a reason is written (`src/AGENTS.md`, 29 Dec 2026;
@@ -235,13 +263,23 @@ By the rule that when a thing of ours happens is the storyteller's unless a reas
 | The letters that she was moved, or lost | Within an hour of her town or her seller being gone | The same: the town is already gone. Nothing of ours decides that it falls |
 | A faction's next boat, 120 days after the sale (SO23) | A set day | A promise with a date, said in the window; it is the ledger's own figure, built before this [C] |
 
-**`sub-so-s2` adds dated things of its own** (stages, payments, the 15 days' wait, the year she is held): each is a contract's date, said in the
-window before the player signs, and its build adds its lines here.
+`sub-so-s2` added dated things of its own. Each is a contract's date, said in the window before the player signs:
+
+| What comes | When | Why it is not an incident |
+| --- | --- | --- |
+| A stage's letter | When the hours worked reach the end of the stage | A report on work the player ordered, at the pace the window promised |
+| A part of her price taken, or the letter that it was missed | In the hour the work reaches its stage | The contract's own date; an alert has counted down to it |
+| The yard keeps her for a part not paid | 15 days after the miss | A term of the contract, said in the window, the letter and the alert |
+| The yard keeps a held boat | A year after the two became enemies, with the setting on | The owner's answer (`so-war-keeps`), said in the window and in the letter on the first day |
+| Begun again, or silver sent back | Within an hour of her yard's town being gone | A consequence of a fact the game already holds |
 
 ## The cards
 
-Asked on 29 Dec 2026 and **answered by the owner the same day** [O], on the Decisions page. Seven are the agent's lean; `so-how-long` is not. None waits in
-`config/decisions.json`.
+Asked on 29 Dec 2026 and **answered by the owner the same day** [O], on the Decisions page. Seven are the agent's lean; `so-how-long` is not.
+
+**Three more came from the builds, and wait in `config/decisions.json`** (29 Dec 2026): `so-parts-taken` (later parts taken by themselves, or
+paid by hand), `so-paid-boat-town-falls` (a paid boat whose town falls with nowhere to move her) and `so-sold-on-a-map` (a boat sold while
+she lies on an open town map). Each is built one way already, the way its card says, so none holds a slice back.
 
 | Card | The owner chose [O] | What was offered beside it |
 | --- | --- | --- |
@@ -283,12 +321,18 @@ third payment has a day.
 - **The agent's, for the owner to revise:** everything marked [A], and above all: no shipyard hall needed; one price for both ways; the four
   parts and the days they fall on; afloat at the end of the third stage; a shipyard's tenth, fifth and three tenths; goods brought early; the alert from seven days
   before; one order at a time; 15 days' wait; a quarter of her fuel; 2,000 silver to have her brought; 6 dB; +10 trust.
+- **The agent's, in the builds:** every row of the two "what it built" tables, and above all: parts taken by themselves; work counted in
+  hours worked; her days fixed at signing; her yard at the town of her seller's own boat; what comes back when her yard is lost; the year
+  holding for a paid boat too.
 
 ## Limits and unknowns
 
 - **How she becomes a convoy at a town that has no map** was read before `sub-so-s1` and is built
   ([above](#what-sub-so-s1-built-and-where-it-differs)). Only the owner's game shows whether Vehicle Framework's convoy of one boat sails from a town's
   tile as it should: test row 3467.
+- **Nothing shows what a yard does with a boat it keeps** (SO10, SO12): the order ends and the faction's ledger is as it was.
+- **Goods toward her price reach a town's prices only with the living economy on.** How much 50,000 silver of steel moves a town's price
+  for it has not been looked at.
 - **Whether their crew can sail her to a mooring** by the code that brings coasters in is not read; it is `sub-so-s3`'s first question.
 - **6 dB is authored.** What it does to the range at which she is heard has not been worked out yet.
 - **Her Def's value of 20,000 stays** [A]: it is what the colony's wealth counts for her, and so what raids are measured by. Raising it would

@@ -1,13 +1,17 @@
 # Buying a missile boat whole
 
-How to buy the great missile boat of **D'thorga Submarines** from a faction that keeps one, with no dry dock and no season of work. Building
+How to buy the great missile boat of **D'thorga Submarines** from a faction that keeps one, the one it has or a new one built to order, with no
+dry dock and no season of work of your own. Building
 her yourself is in [the strategic submarine](strategic-submarine.md); what the world makes of her is in
 [the world and your missile boat](missile-boat-and-the-world.md). [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
 - **Only a close friend sells her**: an ally, or a faction at 75 goodwill or more, that keeps one at a town on a sea.
-- **She costs 105,000 silver, all of it at once**, taken from what your trade beacons reach.
+- **She costs 105,000 silver either way.** The one they have: all of it at once. A new one: 31,500 on ordering and three more parts as she
+  is built, over about 60 days. Silver is taken from what your trade beacons reach.
+- **A part of a new one's price that is not there stops the work**, and after 15 days costs you the boat and what you paid: see
+  [ordering a new one](#ordering-a-new-one).
 - **You must have finished the research Dry docks.** Nobody sells her to people who could not refit her.
 - **She is not brought to you.** She lies at the seller's town until a caravan of yours goes there and takes her over.
 - **Her tubes are empty.** Nobody sells missiles or warheads.
@@ -33,7 +37,40 @@ or the one thing it lacks:
 worn as her age has left her. No upgrades are fitted and nobody is aboard. She is in commission from the day you take her over: her makers
 ran her trials.
 
-Read **What it costs** before you press **Buy her**: its last sentence says the whole sale, with the seller, the price and the town.
+**What it costs** shows both ways of buying side by side. Read an offer before you press its button: its last sentence says the whole
+sale, with the seller, the price and the town.
+
+## Ordering a new one
+
+**A new one** is built at the town where the seller's own boat lies, and the seller keeps its boat. She comes unworn, as quiet as theirs.
+One boat can be on order at a time.
+
+| When | What you pay | What the yard reports |
+| --- | --- | --- |
+| On ordering | 31,500 silver | Work begins |
+| About day 3 | nothing | Her keel is laid |
+| About day 21 | 21,000 silver | Her pressure hulls are joined |
+| About day 35 | 21,000 silver | Her outer hull is on, and she is afloat |
+| About day 49 | nothing | She is fitted out |
+| About day 60 | 31,500 silver | Her trials are done: she is ready |
+
+The days are for a yard that takes 60; the window's line **Then** gives them for this seller.
+
+- **Each later part is taken from your trade beacons by itself**, on its day. An alert counts down to it from seven days before, and says
+  how much your beacons reach.
+- **If it is not there, work stops** and a letter says so. The yard waits 15 days: put the silver within reach of your beacons and work
+  goes on, the days lost added to her build. **After 15 days they finish her for themselves and keep what you paid.**
+- **A town of theirs with a shipyard builds her quicker**: a tenth, a fifth or three tenths fewer days, by the shipyard's size. The line
+  **Ready** says the days she will take from this seller.
+- **The comms console's window shows how she stands** while she is built, and has the button **Call the order off**. What you paid stays
+  with the yard, nothing more is owed, and no goodwill is lost.
+
+### Paying in goods
+
+**Up to half her price, 52,500 silver, may be paid in goods**: steel, plasteel, components, and her own parts from your hull shop. Send a
+caravan with them to her yard's town at any time once she is ordered. When it has stopped there, press **Pay in goods toward the strategic
+submarine** and choose how many of each to hand over. They count at their market worth toward the parts still to pay, so a part already
+covered by goods takes no silver on its day.
 
 ## Collecting her
 
@@ -55,11 +92,15 @@ the yard, free** and she comes with every tube sealed, so she adds nothing; your
 
 ## What could go wrong
 
-| What happens | What it does to a boat you have paid for |
-| --- | --- |
-| **You and the seller become enemies** | They hold her. Make peace and she is yours to collect again. A letter says so on the day |
-| **Her town falls, or changes hands** | Her makers move her to another town of theirs on a sea. If they have none, she is lost, and no silver comes back |
-| **The seller is destroyed** | She is lost with it |
+| What happens | A boat bought, or finished and waiting | A boat still being built |
+| --- | --- | --- |
+| **You and the seller become enemies** | They hold her. Make peace within a year and she is yours to collect again | Work stops, and they hold her. Make peace within a year and work goes on where it stopped |
+| **You stay enemies for a year** | She is theirs, with the silver you paid | The same |
+| **Her town falls, or changes hands** | She is moved to another town of theirs on a sea. If they have none, she is lost, and no silver comes back | They begin again at another town of theirs on a sea, at their own cost. If they have none, they send back what the stages not yet begun would have cost |
+| **The seller is destroyed** | She is lost with it | The same |
+
+A letter says each of these on the day, and how long is left. **The year can be switched off**: in Options, Mod settings, D'thorga
+Submarines, under **Buying one**, untick **A yard may keep a boat you ordered**, and she waits for peace however long that takes.
 
 ## Who notices
 

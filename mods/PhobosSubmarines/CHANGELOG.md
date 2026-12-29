@@ -4,6 +4,35 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-29 - Draft
+
+A missile boat built to order (docs/development/strategic-submarine-order.md): slice sub-so-s2, rows SO6 to SO13, on the owner's go of 29 Dec 2026 and their cards so-how-long (60 days), so-pay-goods (up to half in
+goods) and so-war-keeps (held a year, then theirs, with a setting). Needs D'thorga Framework 0.984.0, in one commit with it and with D'thorga Signals and Society 0.597.0, which counts the goods as brought to the town. The stages, the
+four parts of her price and their days, the 15 days a yard waits, what a shipyard saves, which goods a yard takes, that parts are taken from the trade beacons by themselves, and every word are agent-authored,
+for the owner to revise. One setting is added: A yard may keep a boat you ordered, on by default.
+
+### Added
+
+- **A close friend that keeps a missile submarine builds you a new one**, for the same 105,000 silver, in about 60 days. The comms console's window now offers both: the one they have, and a new one. You pay 31,500 silver on ordering, 21,000 when her hulls are joined, 21,000 when she is afloat, and 31,500 when her trials are done. The seller keeps its own boat.
+- **Her yard reports each stage by letter**, and the window shows how she stands. Each later part is taken from your trade beacons on its day, and an alert counts down to it from seven days before.
+- **A part that is not there stops the work.** The yard waits 15 days. Pay in that time and work goes on, with the days lost added; after it they finish her for themselves and keep what you paid.
+- **Up to half her price may be paid in goods**: steel, plasteel, components, and her own parts from your hull shop. A caravan that has stopped at her yard's town gets the button Pay in goods, and they count at their market worth.
+- **You may call the order off at any time**, from the same window. What you paid stays with the yard, nothing more is owed, and no goodwill is lost.
+- **A town of theirs with a shipyard builds her quicker**: a tenth, a fifth or three tenths fewer days, by the shipyard's size. The window says so on the line Ready.
+- **A new one comes unworn**: her systems are as new on the day you take her over, however long she waited. You collect her at her yard's town, as you would the one they have.
+- **If her yard's town falls while she is built**, they begin again at another town of theirs on a sea, at their own cost. With none, they send back what the stages not yet begun would have cost.
+- A setting, on by default: **A yard may keep a boat you ordered** (mod settings, D'thorga Submarines, under Buying one). A boat you bought or ordered from a faction that becomes your enemy is held for one year; make peace in that time and she is yours again, and after it she is theirs, with the silver you paid. Off, she waits for peace however long that takes.
+- Three dev actions: Submarine sales: order a new one, first part unpaid; work the order to the end of its stage; and let the order's wait run out.
+
+### Changed
+
+- **A boat you bought and have not collected is now kept by a seller that stays your enemy for a year**, where before she waited for ever. The window and the letter say how long is left; the new setting switches it off.
+- The guide page Buying a missile boat whole covers ordering a new one.
+
+### Save compatibility
+
+- Safe to update mid-game. A boat bought before this version and already held by an enemy counts her year from the day you load. **Going back to an older version loses a boat on order, with what was paid for her**, as it does a boat bought and not yet collected.
+
 ## [0.42.0] - 2026-12-29 - Draft
 
 Buying a missile boat whole from a faction that keeps one (docs/development/strategic-submarine-order.md): slice sub-so-s1, rows SO1 to SO5, SO14 to SO17, SO22 and SO23, on the owner's go of 29 Dec 2026.

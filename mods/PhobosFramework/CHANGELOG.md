@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.984.0] - 2026-12-29 - Draft
+
+One small part for a missile boat built to order (docs/development/strategic-submarine-order.md): slice sub-so-s2, on the owner's go of 29 Dec 2026, in one commit with D'thorga Submarines 0.43.0, which does the
+ordering, and D'thorga Signals and Society 0.597.0, which listens. The fix was found drawing that mod's window. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Two offers side by side no longer lie over their own buttons.** Where one offer was long and the other had a line under its button saying why it is refused, the long one's last sentence ran across its button.
+
+### For modders
+
+- ColonyDeliveries.Brought says that the colony brought goods to a town other than by trade: the town, and each good with its count and worth. ColonyDeliveries.Listen takes a function that hears of each. A mod that takes goods at a town (toward a price, as a gift of its own kind) calls the first; a mod that follows what a town has had from the colony takes the second. With nobody listening it does nothing.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.983.0] - 2026-12-29 - Draft
 
 Two small parts for buying a missile boat whole (docs/development/strategic-submarine-order.md): slice sub-so-s1, on the owner's go of 29 Dec 2026, in one commit with D'thorga Submarines 0.42.0, which does the

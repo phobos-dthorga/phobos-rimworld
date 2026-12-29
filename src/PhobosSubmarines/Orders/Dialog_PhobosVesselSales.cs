@@ -13,18 +13,24 @@ namespace Phobos.Submarines;
 /// <summary>
 /// Buying a missile boat whole, from the comms console (D'thorga Submarines 0.42.0; docs/development/strategic-submarine-order.md, "The order window"): who
 /// keeps one and how each stands as a seller, the boat the one picked has, what she costs with the whole sale said in a sentence, and what could go wrong,
-/// all before any silver is paid. Presentation only: <see cref="VesselSales"/> answers and acts. What it shows is read as it opens and after each press;
-/// the game stands still meanwhile.
+/// all before any silver is paid. From 0.43.0 a second way stands beside the first, a new one built to order, and an order in work is shown at the top with
+/// the button that calls it off. Presentation only: <see cref="VesselSales"/> and <see cref="VesselOrders"/> answer and act. What it shows is read as it
+/// opens and after each press; the game stands still meanwhile.
 /// </summary>
 public sealed class Dialog_PhobosVesselSales : KitDialog
 {
-    const float Gap = 10f, RowHeight = 28f, PickHeight = 30f, PickWidth = 190f, NameShare = 0.34f;
+    const float Gap = 10f, RowHeight = 28f, PickHeight = 30f, PickWidth = 190f, NameShare = 0.34f, CallOffWidth = 190f;
 
     readonly Map map;
     readonly List<PhobosVesselSaleDef> defs;
     readonly KitScroll scroll = new();
     readonly List<KitOffer> offers = new();
     readonly List<string> waiting = new();
+    // Whether each offer is a new one built to order, beside the offers themselves.
+    readonly List<bool> offerNew = new();
+    VesselOrder? inWork;
+    string? callOff;
+    bool stale;
     PhobosVesselSaleDef? shown;
     List<VesselSeller> sellers = new();
     readonly List<string> stands = new();
@@ -58,14 +64,23 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
     void Read()
     {
         offers.Clear();
+        offerNew.Clear();
         waiting.Clear();
         stands.Clear();
-        nobody = boat = wrong = treaty = null;
+        nobody = boat = wrong = treaty = callOff = null;
         seller = null;
+        inWork = null;
+        stale = false;
         if (shown is not { } def) return;
         NamedArgument vehicle = def.Vessel.label.Named("VEHICLE");
         foreach (VesselOrder order in GameComponent_PhobosVesselSales.Current?.Orders ?? (IReadOnlyList<VesselOrder>)new List<VesselOrder>())
-            if (order.def == def) waiting.Add(VesselSales.Standing(order));
+        {
+            if (order.def != def) continue;
+            waiting.Add(VesselSales.Standing(order));
+            if (!VesselOrders.InWork(order)) continue;
+            inWork = order;
+            callOff = "PhobosVesselOrder_CallOffAsk".Translate(vehicle, order.seller.Name.Named("SELLER"), order.paid.ToString("N0").Named("PAID")).Resolve();
+        }
         sellers = VesselSales.Sellers(def);
         foreach (VesselSeller each in sellers) stands.Add(VesselSales.StandingWords(each));
         silver = "PhobosVesselSale_Silver".Translate(VesselSales.SilverAt(map).ToString("N0").Named("SILVER")).Resolve();
@@ -95,6 +110,7 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
                 Button = "PhobosVesselSale_Buy".Translate(price).Resolve(),
                 Refused = VesselSales.Refusal(seller, map),
             });
+            offerNew.Add(false);
             return;
         }
         NamedArgument place = town.Label.Named("TOWN");
@@ -113,7 +129,43 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
             Button = "PhobosVesselSale_Buy".Translate(price).Resolve(),
             Refused = VesselSales.Refusal(seller, map),
         });
-        wrong = "PhobosVesselSale_Wrong".Translate(who, place).Resolve();
+        offerNew.Add(false);
+        string heldLimit = VesselSales.HeldLimit(def, seller.Faction.Name, (int)def.heldDays);
+        wrong = "PhobosVesselSale_Wrong".Translate(who, place, heldLimit.Named("LIMIT")).Resolve();
+        if (VesselOrders.Offered(def))
+        {
+            int days = VesselOrders.BuildDays(def, seller.Faction);
+            int[] parts = VesselOrders.Parts(def);
+            long[] ends = VesselOrderRule.StageEnds((long)days * GenDate.TicksPerDay, def.stages.Select(static s => (double)s.work).ToList());
+            var later = new List<string>();
+            for (int i = 1; i < parts.Length; i++)
+                if (parts[i] > 0)
+                    later.Add("PhobosVesselOrder_PartOn".Translate(parts[i].ToString("N0").Named("SILVER"), (ends[i - 1] / GenDate.TicksPerDay).Named("DAY")).Resolve());
+            NamedArgument first = parts[0].ToString("N0").Named("SILVER"), length = days.Named("DAYS");
+            string date = GenDate.DateFullStringAt(GenTicks.TicksAbs + (long)days * GenDate.TicksPerDay, Find.WorldGrid.LongLatOf(map.Tile));
+            (Settlement Town, float Saves)? hall = VesselOrders.Hall(def, seller.Faction);
+            offers.Add(new KitOffer("PhobosVesselOrder_HeadNew".Translate().Resolve())
+            {
+                Who = seller.Faction.Name,
+                Lines = new KitOfferLine[]
+                {
+                    new("PhobosVesselSale_LinePrice".Translate().Resolve(), "PhobosVesselSale_SilverOf".Translate(price).Resolve(), Strong: true),
+                    new("PhobosVesselSale_LineNow".Translate().Resolve(), "PhobosVesselSale_SilverOf".Translate(first).Resolve()),
+                    new("PhobosVesselOrder_LineLater".Translate().Resolve(), later.ToCommaList(useAnd: true)),
+                    new("PhobosVesselOrder_LineGoods".Translate().Resolve(),
+                        "PhobosVesselOrder_GoodsUpTo".Translate(((int)(def.price * def.goodsShare)).ToString("N0").Named("SILVER")).Resolve(),
+                        Tip: "PhobosVesselOrder_GoodsTip".Translate(VesselOrders.GoodsWords(def).Named("GOODS"), place).Resolve()),
+                    new("PhobosVesselOrder_LineReady".Translate().Resolve(), "PhobosVesselOrder_ReadyIn".Translate(length, date.Named("DATE")).Resolve(),
+                        Tip: hall is { } speeds
+                            ? "PhobosVesselOrder_HallTip".Translate(speeds.Town.Label.Named("TOWN"), ((int)def.buildDays).Named("DAYS")).Resolve() : null),
+                },
+                Words = "PhobosVesselOrder_WordsNew".Translate(who, vehicle, def.price.ToString("N0").Named("PRICE"), first, length, place).Resolve(),
+                Button = "PhobosVesselOrder_Order".Translate(first).Resolve(),
+                Refused = VesselOrders.Refusal(seller, map),
+            });
+            offerNew.Add(true);
+            wrong += "\n\n" + "PhobosVesselOrder_Wrong".Translate(who, place, ((int)def.waitDays).Named("DAYS"), heldLimit.Named("LIMIT")).Resolve();
+        }
         if (VesselSales.Treaty(def, sealTubes) is not { } pact) return;
         NamedArgument with = pact.With.Name.Named("FACTION"), limit = pact.Limit.Named("LIMIT"), tubes = def.Launchers.Named("TUBES"), over = pact.Over.Named("OVER"),
             held = pact.Held.Named("HELD");
@@ -130,10 +182,22 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
             KitText.Empty(body, "PhobosVesselSale_EmptyNone".Translate().Resolve());
             return;
         }
+        if (stale) Read();
         Rect view = scroll.Begin(body);
         float y = 0f, width = view.width;
         if (defs.Count > 1) y = Picks(width, y);
         foreach (string line in waiting) y = Banner(width, y, KitLampState.Waiting, line);
+        if (inWork is { } order)
+        {
+            // Calling an order off loses what was paid, so the game's own question is asked first.
+            if (KitButtons.ActInRow(new Rect(0f, y - 4f, width, RowHeight), CallOffWidth, "PhobosVesselOrder_CallOff".Translate().Resolve(), null))
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(callOff, () =>
+                {
+                    VesselOrders.CallOff(order);
+                    stale = true;
+                }, destructive: true));
+            y += RowHeight + Gap;
+        }
 
         y = KitRows.SectionBar(y, width, null, "PhobosVesselSale_PartSellers".Translate().Resolve(), sellers.Count == 0 ? null : sellers.Count.ToString()) + 4f;
         for (int i = 0; i < sellers.Count; i++)
@@ -180,7 +244,8 @@ public sealed class Dialog_PhobosVesselSales : KitDialog
             y += tall + 6f;
             if (pressed >= 0 && seller != null)
             {
-                VesselSales.Buy(seller, map, sealTubes && treaty != null);
+                if (offerNew[pressed]) VesselOrders.Order(seller, map, sealTubes && treaty != null);
+                else VesselSales.Buy(seller, map, sealTubes && treaty != null);
                 Read();
                 scroll.End(y);
                 return;
@@ -296,5 +361,90 @@ public sealed class Dialog_PhobosVesselTakeOver : KitDialog
         if (!KitButtons.ActInRow(foot, ButtonWidth, "PhobosVesselSale_TakeButton".Translate(order.def.Vessel.label.Named("VEHICLE")).Resolve(), refused)) return;
         if (VesselSales.TakeOver(order, caravan, chosen.ToList())) Close();
         else Read();
+    }
+}
+
+/// <summary>
+/// Goods a caravan hands over toward a boat on order, at her yard's town (0.43.0; SO6): each kind her yard can use, how many the caravan has, what one is
+/// worth, and how many to give, in the game's own number box. Its foot says what they are worth and what they count for. Presentation only:
+/// <see cref="VesselOrders.PayInGoods"/> acts, and refuses for itself.
+/// </summary>
+public sealed class Dialog_PhobosVesselGoods : KitDialog
+{
+    const float RowHeight = 30f, FootHeight = 36f, ButtonWidth = 200f, Gap = 10f, EntryWidth = 200f;
+
+    readonly VesselOrder order;
+    readonly Caravan caravan;
+    readonly List<(ThingDef Good, int Count, float Each)> goods;
+    readonly int[] give;
+    readonly string[] buffers;
+    readonly KitScroll scroll = new();
+    readonly int room;
+    readonly string intro;
+    string foot = "";
+    string? refused;
+
+    public Dialog_PhobosVesselGoods(VesselOrder order, Caravan caravan)
+    {
+        this.order = order;
+        this.caravan = caravan;
+        goods = VesselOrders.GoodsOf(order, caravan);
+        give = new int[goods.Count];
+        buffers = new string[goods.Count];
+        room = VesselOrders.GoodsRoom(order);
+        intro = "PhobosVesselOrder_GoodsIntro".Translate(order.def.Vessel.label.Named("VEHICLE"), order.seller.Name.Named("SELLER"), room.ToString("N0").Named("SILVER"),
+            order.paid.ToString("N0").Named("PAID"), order.price.ToString("N0").Named("PRICE")).Resolve();
+        Read();
+    }
+
+    protected override Vector2 WantedSize => new(600f, 520f);
+
+    protected override string Title => "PhobosVesselOrder_GoodsTitle".Translate(order.def.Vessel.label.Named("VEHICLE")).Resolve();
+
+    protected override string GuideName => "vessel-sales";
+
+    void Read()
+    {
+        double worth = 0;
+        for (int i = 0; i < goods.Count; i++) worth += give[i] * (double)goods[i].Each;
+        int credit = VesselOrderRule.GoodsCredit(worth, room);
+        foot = (worth > room ? "PhobosVesselOrder_GoodsFootOver" : "PhobosVesselOrder_GoodsFoot").Translate(
+            ((int)worth).ToString("N0").Named("WORTH"), credit.ToString("N0").Named("SILVER")).Resolve();
+        refused = VesselOrders.GoodsRefusal(order, caravan) ?? (credit <= 0 ? "PhobosVesselOrder_GoodsChoose".Translate().Resolve() : null);
+    }
+
+    protected override void DrawBody(Rect body, Rect whole)
+    {
+        float y = body.y + KitText.Quiet(new Rect(body.x, body.y, body.width, 90f), intro) + Gap;
+        var list = new Rect(body.x, y, body.width, body.yMax - y - FootHeight - Gap);
+        Rect view = scroll.Begin(list);
+        float at = 0f;
+        for (int i = 0; i < goods.Count; i++)
+        {
+            (ThingDef good, int count, float each) = goods[i];
+            KitRows.Row(new Rect(0f, at, view.width, RowHeight), i, give[i] > 0);
+            float name = view.width - EntryWidth - 12f;
+            KitText.Cut(new Rect(8f, at, name * 0.5f, RowHeight), "PhobosVesselOrder_GoodsHave".Translate(good.LabelCap.Named("GOOD"), count.Named("COUNT")).Resolve());
+            KitText.Cut(new Rect(8f + name * 0.5f, at, name * 0.5f - 8f, RowHeight), "PhobosVesselOrder_GoodsEach".Translate(each.ToString("0.##").Named("SILVER")).Resolve(),
+                GameFont.Small, KitColours.Quiet);
+            int was = give[i];
+            Widgets.IntEntry(new Rect(view.width - EntryWidth - 4f, at + 2f, EntryWidth, RowHeight - 4f), ref give[i], ref buffers[i], good.stackLimit >= 50 ? 10 : 1);
+            give[i] = Mathf.Clamp(give[i], 0, count);
+            if (give[i] != was)
+            {
+                buffers[i] = give[i].ToString();
+                Read();
+            }
+            at += RowHeight;
+        }
+        scroll.End(at);
+        var row = new Rect(body.x, body.yMax - FootHeight, body.width, FootHeight);
+        KitText.Cut(new Rect(row.x, row.y, row.width - ButtonWidth - 12f, row.height), foot, GameFont.Small, KitColours.Quiet);
+        if (!KitButtons.Act(new Rect(row.xMax - ButtonWidth, row.y + 2f, ButtonWidth, row.height - 4f), "PhobosVesselOrder_GoodsButton".Translate().Resolve(), refused)) return;
+        var counts = new Dictionary<ThingDef, int>();
+        for (int i = 0; i < goods.Count; i++)
+            if (give[i] > 0) counts[goods[i].Good] = give[i];
+        VesselOrders.PayInGoods(order, caravan, counts);
+        Close();
     }
 }

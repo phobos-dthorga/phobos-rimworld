@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.597.0] - 2026-12-29 - Draft
+
+Goods handed to a town toward a price count as brought there (docs/development/strategic-submarine-order.md, SO6): slice sub-so-s2, on the owner's go of 29 Dec 2026, in one commit with D'thorga Framework
+0.984.0, which carries the word, and D'thorga Submarines 0.43.0, whose yards take the goods. That such goods count is the agent's choice, for the owner to revise. Needs D'thorga Framework 0.984.0. No setting is
+added, removed or given a new default.
+
+### Changed
+
+- **Goods a caravan hands to a town toward the price of a boat count as goods you brought there**, as goods you sell or give it do: the town's prices count them as goods it has had.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.596.0] - 2026-12-29 - Draft
 
 What help after a Mayday costs (docs/development/airmanship.md, AM11): slice am-s6, on the owner's answer of 29 Dec 2026 to the card am-mayday-cost: free, but you owe them a favour, with their note that the

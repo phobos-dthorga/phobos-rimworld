@@ -24,6 +24,8 @@ public class WorldObjectComp_PhobosVesselHandover : WorldObjectComp
 {
     /// <summary>The game's own button for forming a caravan, which exists in every install: she sets out as one.</summary>
     static readonly Texture2D TakeIcon = KitIcons.Get("UI/Commands/FormCaravan");
+    /// <summary>The game's own button for offering gifts to a town, which exists in every install: goods are handed to it.</summary>
+    static readonly Texture2D GoodsIcon = KitIcons.Get("UI/Commands/OfferGifts");
 
     public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
     {
@@ -43,14 +45,28 @@ public class WorldObjectComp_PhobosVesselHandover : WorldObjectComp
             if (VesselSales.TakeOverRefusal(bought, caravan) is { } why) take.Disable(why);
             yield return take;
         }
+        // 0.43.0 (SO6): goods toward a boat still on order here.
+        if (VesselOrders.TakesGoodsAt(town) is not { } ordered) yield break;
+        NamedArgument boat = ordered.def.Vessel.label.Named("VEHICLE");
+        var pay = new Command_Action
+        {
+            defaultLabel = "PhobosVesselOrder_GoodsCommand".Translate(boat),
+            defaultDesc = "PhobosVesselOrder_GoodsCommandDesc".Translate(boat, VesselOrders.GoodsWords(ordered.def).Named("GOODS"),
+                VesselOrders.GoodsRoom(ordered).ToString("N0").Named("SILVER")),
+            icon = GoodsIcon,
+            action = () => KitWindow.Open(new Dialog_PhobosVesselGoods(ordered, caravan)),
+        };
+        if (VesselOrders.GoodsRefusal(ordered, caravan) is { } whyNot) pay.Disable(whyNot);
+        yield return pay;
     }
 
     public override string? CompInspectStringExtra()
     {
         if (GameComponent_PhobosVesselSales.Current is not { Orders.Count: > 0 } || parent is not Settlement town) return null;
         StringBuilder? lines = null;
-        foreach (VesselOrder order in VesselSales.WaitingAt(town))
+        foreach (VesselOrder order in GameComponent_PhobosVesselSales.Current.Orders)
         {
+            if (order.town != town.ID || order.seller != town.Faction) continue;
             lines ??= new StringBuilder();
             if (lines.Length > 0) lines.AppendLine();
             lines.Append(VesselSales.Standing(order));

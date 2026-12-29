@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.42.0, built 29 December 2026 for House D'thorga.
+Version 0.43.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -29,7 +29,7 @@ Version 0.42.0, built 29 December 2026 for House D'thorga.
 | **Strategic submarine** | Her own boat, drawn as her own bare hull: a helmsman's place and room for eight crew, the patrol boat's four depths, eight missile tubes loaded from her hold ([her tubes](../../docs/player-guide/strategic-submarine.md#her-tubes)), her main deck and plant room to go aboard and fit out, and **Larger ballast tanks**, **Larger sea-water exchangers** and **Rafted machinery** on her Upgrades tab. Her running generators decide how far off she is heard ([how far](../../docs/player-guide/strategic-submarine.md#how-far-off-she-is-heard)) | Her frame's fourth stage (below); in development mode also **Vehicle systems: spawn a submersible** |
 | **Her class's name** | The name you give your first strategic submarine becomes her class's: she and every sister then read by it, as "Audeamus-class submarine" for a first boat named Audeamus, yours and other factions' alike. Until then both read "strategic submarine". Rename her and the class follows; once she is lost it keeps her name. Only a boat your own dock builds names it, never one taken from another faction | Rename her with the pencil button on her inspect pane |
 | **Her sister** | Another boat of her class, read by her class's name too: her own picture (ducted propellers, a broad stern cross), every figure, room, tube and depth of the strategic submarine's, and her own Upgrades tab. **Every industrial faction with a coast keeps one** at its largest coast town, a little quieter or louder by the yards that built her; take the town and you can claim her | Moored at an industrial faction's coast town; in development mode also **Vehicle systems: spawn a submersible** |
-| **Buying one whole** | A close friend that keeps her sister sells it for 105,000 silver, to collect at its town ([buying a missile boat whole](../../docs/player-guide/buying-a-submarine.md)) | A comms console: **Call about buying a submarine** |
+| **Buying one whole** | A close friend that keeps her sister sells it for 105,000 silver, or builds a new one in 60 days; collect her at its town ([guide](../../docs/player-guide/buying-a-submarine.md)) | A comms console: **Call about buying a submarine** |
 | **Her window** | Her deck from end to end without going aboard: each compartment and who is in it, her rooms, and her weight, balance, power, cooling and air | The **Her window** button on her or her sister |
 | **Measuring hull, 9 by 45** | A plain hull of her size, with her rooms, tubes and depths, for measuring what so large a hull costs on a map. It is not a finished design | Development mode only: the dev action **Vehicle systems: spawn a submersible** |
 | **Hull shop** | A long bench for the great pieces of a hull: keel blocks, hull sections, bulkhead rings, outer panels, sail and tube sections, door sets and shafts. Up to four people share each bill. It draws 3,000 W and is loud | The Motor pool tab, after **dry docks** research |
@@ -60,6 +60,7 @@ In **Options > Mod settings > D'thorga Submarines**.
 | Dives tire her hull | Each dive uses up some of what her hull's last inspection allows, a deep one far more than a shallow one. Past that she is held one step above her deepest until her pressure hulls are inspected in a drained dry dock. Off, her systems still wear but her hull never needs inspecting | On |
 | Months below weigh on her crew | People riding in her while she is under the surface miss the open air, as anyone indoors does, instead of being treated as outdoors. A daylight panel or coming up to the surface eases it. Off, riders are treated as outdoors, and her people come out of a closed room with their need for the open air and their recreation as they went in | On |
 | Sickness spreads in her shared air | Everyone aboard breathes the same air: someone with flu or plague passes it on to the others by the hours they share it (about a day, less for someone who catches things easily, none for someone immune). Each person's exposure shows in their Health tab. Off, nothing spreads aboard | On |
+| A yard may keep a boat you ordered | A boat bought or ordered from a faction turned enemy is held one year; peace gives her back, and after it she is theirs, with the silver paid. Off, she waits for peace | On |
 | A short watch tires her crew | People shut in her closed rooms on too few watches (two where three are needed) come out as tired as their long watches left them. Off, they come out as rested as a full watch bill leaves them | On |
 
 ## Credits

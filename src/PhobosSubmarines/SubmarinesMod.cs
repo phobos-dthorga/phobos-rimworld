@@ -42,6 +42,13 @@ public class SubmarinesSettings : ModSettings
     /// </summary>
     public bool divesTireHull = true;
 
+    /// <summary>
+    /// "A yard may keep a boat you ordered" (0.43.0; docs/development/strategic-submarine-order.md, SO12, the owner's card so-war-keeps, "Settings and risk":
+    /// moderate risk, on): a boat bought or ordered from a faction that becomes an enemy is held for a year, and is theirs after it with what was paid.
+    /// Off, she waits for peace however long that takes. Silver, never life.
+    /// </summary>
+    public bool yardMayKeep = true;
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -50,6 +57,7 @@ public class SubmarinesSettings : ModSettings
         Scribe_Values.Look(ref shortWatchTires, "PhobosSubmarines_ShortWatchTires", true);
         Scribe_Values.Look(ref sicknessInSharedAir, "PhobosSubmarines_SicknessInSharedAir", true);
         Scribe_Values.Look(ref divesTireHull, "PhobosSubmarines_DivesTireHull", true);
+        Scribe_Values.Look(ref yardMayKeep, "PhobosSubmarines_YardMayKeep", true);
     }
 }
 
@@ -63,7 +71,7 @@ public class SubmarinesMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Submarines";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.42.0";
+    public const string ModVersion = "0.43.0";
     public const string LogPrefix = "[D'thorga Submarines]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Submarines");
@@ -98,6 +106,8 @@ public class SubmarinesMod : SettingsBookMod
             () => "PhobosSubmarines_SettingSharedAirDesc".Translate(), () => Settings.sicknessInSharedAir, x => Settings.sicknessInSharedAir = x, true);
         Framework.Setup.SetupSettings.Tick("submarines.divesTireHull", this, () => "PhobosSubmarines_SettingDivesTire".Translate(),
             () => "PhobosSubmarines_SettingDivesTireDesc".Translate(), () => Settings.divesTireHull, x => Settings.divesTireHull = x, true);
+        Framework.Setup.SetupSettings.Tick("submarines.yardMayKeep", this, () => "PhobosSubmarines_SettingYardMayKeep".Translate(),
+            () => "PhobosSubmarines_SettingYardMayKeepDesc".Translate(), () => Settings.yardMayKeep, x => Settings.yardMayKeep = x, true);
     }
 
     /// <summary>Saves the settings, then gives her stages the pace chosen and her hull its choice, so both take effect without a restart.</summary>
@@ -129,6 +139,8 @@ public class SubmarinesMod : SettingsBookMod
             x => ("PhobosSubmarines_BuildPace" + x).Translate(), x => ("PhobosSubmarines_BuildPace" + x + "Desc").Translate(),
             "PhobosSubmarines_SettingBuildPaceDesc".Translate());
         list.Check("PhobosSubmarines_SettingDivesTire".Translate(), ref s.divesTireHull, true, "PhobosSubmarines_SettingDivesTireDesc".Translate());
+        list.Section("PhobosSubmarines_SectionBuying".Translate());
+        list.Check("PhobosSubmarines_SettingYardMayKeep".Translate(), ref s.yardMayKeep, true, "PhobosSubmarines_SettingYardMayKeepDesc".Translate());
         list.Section("PhobosSubmarines_SectionCrew".Translate());
         list.Check("PhobosSubmarines_SettingMonthsBelow".Translate(), ref s.monthsBelow, true, "PhobosSubmarines_SettingMonthsBelowDesc".Translate());
         list.Check("PhobosSubmarines_SettingShortWatch".Translate(), ref s.shortWatchTires, true, "PhobosSubmarines_SettingShortWatchDesc".Translate());

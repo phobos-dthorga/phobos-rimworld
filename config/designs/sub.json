@@ -1708,6 +1708,9 @@
       "name": "One built to order in 60 days: her stages, four payments, up to half of it in goods, held for a year if you fall out, and what else can go wrong (Part M)",
       "touches": [
         "src/PhobosSubmarines/",
+        "src/PhobosFramework.World/WorldMap/ColonyDeliveries.cs",
+        "src/PhobosFramework/Kit/KitOffers.cs",
+        "src/PhobosRadio/RadioMod.cs",
         "record: docs/development/strategic-submarine-order.md"
       ],
       "state": "firm",
@@ -1720,6 +1723,20 @@
       ],
       "rows": [
         "SO6-SO13"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.43.0"
+        },
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.984.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.597.0"
+        }
       ]
     },
     {

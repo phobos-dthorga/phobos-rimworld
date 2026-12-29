@@ -35,12 +35,19 @@ public static class KitOffers
 
     static float ColumnWidth(float width, int count) => (width - Gap * (count - 1)) / Mathf.Max(1, count);
 
-    /// <summary>How tall the offers are across <paramref name="width"/>: as the tallest of them.</summary>
+    /// <summary>
+    /// How tall the offers are across <paramref name="width"/>: the tallest body over the tallest foot, since the buttons stand in one line (0.984.0: it
+    /// was the tallest offer, so a long offer beside one with a refusal under its button lay over its own button).
+    /// </summary>
     public static float HeightOf(IReadOnlyList<KitOffer> offers, float width)
     {
-        float tallest = 0f, inner = ColumnWidth(width, offers.Count) - 2f * Inset;
-        foreach (KitOffer offer in offers) tallest = Mathf.Max(tallest, BodyHeight(offer, inner) + FootHeight(offer, inner));
-        return tallest + 2f * Inset;
+        float body = 0f, foot = 0f, inner = ColumnWidth(width, offers.Count) - 2f * Inset;
+        foreach (KitOffer offer in offers)
+        {
+            body = Mathf.Max(body, BodyHeight(offer, inner));
+            foot = Mathf.Max(foot, FootHeight(offer, inner));
+        }
+        return body + foot + 2f * Inset;
     }
 
     static float BodyHeight(KitOffer offer, float inner)

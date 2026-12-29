@@ -32,9 +32,10 @@
       ]
     },
     "boats-bought": {
-      "question": "Which vessels has the colony bought whole, from whom, and where does each lie until it is taken over?",
+      "question": "Which vessels has the colony bought whole or ordered new, from whom, how far along and how far paid is each, and where does it lie until it is taken over?",
       "select": {"component": "Phobos.Submarines.GameComponent_PhobosVesselSales", "list": "PhobosVesselSales_Orders"},
-      "defaults": {"PhobosVesselOrder_SealTubes": "False", "PhobosVesselOrder_ToldHeld": "False"},
+      "defaults": {"PhobosVesselOrder_SealTubes": "False", "PhobosVesselOrder_HeldSince": -1, "PhobosVesselOrder_BuildTicks": 0, "PhobosVesselOrder_Worked": 0,
+                   "PhobosVesselOrder_Goods": 0, "PhobosVesselOrder_PayWaitSince": -1},
       "columns": [
         {"label": "Kind", "read": "PhobosVesselOrder_Def"},
         {"label": "Seller", "read": "PhobosVesselOrder_Seller", "as": "reference"},
@@ -43,7 +44,11 @@
         {"label": "Paid", "read": "PhobosVesselOrder_Paid"},
         {"label": "Agreed", "read": "PhobosVesselOrder_Signed", "as": "game-tick"},
         {"label": "Tubes sealed at the yard", "read": "PhobosVesselOrder_SealTubes"},
-        {"label": "Held", "read": "PhobosVesselOrder_ToldHeld"}
+        {"label": "Paid in goods", "read": "PhobosVesselOrder_Goods"},
+        {"label": "Work agreed, in ticks (0: bought as she was)", "read": "PhobosVesselOrder_BuildTicks"},
+        {"label": "Work done, in ticks", "read": "PhobosVesselOrder_Worked"},
+        {"label": "Held since (-1: not held)", "read": "PhobosVesselOrder_HeldSince"},
+        {"label": "A part due since (-1: none)", "read": "PhobosVesselOrder_PayWaitSince"}
       ]
     },
     "letters": {

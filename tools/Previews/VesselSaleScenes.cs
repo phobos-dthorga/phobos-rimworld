@@ -18,7 +18,8 @@ public sealed class VesselSaleScenes : IScenes
 
     public void Add(SceneList scenes)
     {
-        scenes.Part("vessel-sale", "Buying a submarine: a close friend has one, and a treaty counts her tubes", new Vector2(Width + 2f * Edge, 800f), rect => Draw(rect, treaty: true));
+        scenes.Part("vessel-sale", "Buying a submarine: a close friend has one or builds a new one, and a treaty counts her tubes", new Vector2(Width + 2f * Edge, 1060f), rect => Draw(rect, treaty: true));
+        scenes.Part("vessel-order", "Buying a submarine: one on order, a part of her price missed", new Vector2(Width + 2f * Edge, 230f), rect => InWork(rect));
         scenes.Part("vessel-sale-nobody", "Buying a submarine: nobody is close enough yet", new Vector2(Width + 2f * Edge, 250f), rect => Nobody(rect));
     }
 
@@ -83,13 +84,41 @@ public sealed class VesselSaleScenes : IScenes
                 Button = "PhobosVesselSale_Buy".Translate(price).Resolve(),
                 Refused = "PhobosVesselSale_RefuseSilver".Translate(price).Resolve(),
             },
+            new("PhobosVesselOrder_HeadNew".Translate().Resolve())
+            {
+                Who = Sellers[0].Name,
+                Lines = new KitOfferLine[]
+                {
+                    new("PhobosVesselSale_LinePrice".Translate().Resolve(), "PhobosVesselSale_SilverOf".Translate(price).Resolve(), Strong: true),
+                    new("PhobosVesselSale_LineNow".Translate().Resolve(), "PhobosVesselSale_SilverOf".Translate("31,500".Named("SILVER")).Resolve()),
+                    new("PhobosVesselOrder_LineLater".Translate().Resolve(), "PhobosVesselOrder_PartOn".Translate("21,000".Named("SILVER"), 21.Named("DAY")).Resolve() + ", "
+                        + "PhobosVesselOrder_PartOn".Translate("21,000".Named("SILVER"), 35.Named("DAY")).Resolve() + " and "
+                        + "PhobosVesselOrder_PartOn".Translate("31,500".Named("SILVER"), 60.Named("DAY")).Resolve()),
+                    new("PhobosVesselOrder_LineGoods".Translate().Resolve(), "PhobosVesselOrder_GoodsUpTo".Translate("52,500".Named("SILVER")).Resolve()),
+                    new("PhobosVesselOrder_LineReady".Translate().Resolve(), "PhobosVesselOrder_ReadyIn".Translate(60.Named("DAYS"), "6th of Decembary, 5505".Named("DATE")).Resolve()),
+                },
+                Words = "PhobosVesselOrder_WordsNew".Translate(who, vehicle, "105,000".Named("PRICE"), "31,500".Named("SILVER"), 60.Named("DAYS"), place).Resolve(),
+                Button = "PhobosVesselOrder_Order".Translate("31,500".Named("SILVER")).Resolve(),
+            },
         };
         float tall = KitOffers.HeightOf(offers, rect.width);
         KitOffers.Draw(new Rect(rect.x, y, rect.width, tall), offers);
         y += tall + 6f;
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 40f), "PhobosVesselSale_Silver".Translate("41,250".Named("SILVER")).Resolve()) + Gap;
         y = KitRows.SectionBar(new Rect(rect.x, y, rect.width, KitRows.SectionHeight), null, "PhobosVesselSale_PartWrong".Translate().Resolve()) + 4f;
-        KitText.Quiet(new Rect(rect.x, y, rect.width, 160f), "PhobosVesselSale_Wrong".Translate(who, place).Resolve());
+        string limit = "PhobosVesselOrder_HeldLimit".Translate(who, 60.Named("DAYS")).Resolve();
+        KitText.Quiet(new Rect(rect.x, y, rect.width, 320f), "PhobosVesselSale_Wrong".Translate(who, place, limit.Named("LIMIT")).Resolve() + "\n\n"
+            + "PhobosVesselOrder_Wrong".Translate(who, place, 15.Named("DAYS"), limit.Named("LIMIT")).Resolve());
+    }
+
+    /// <summary>The top of the window with an order in work: how it stands, and the button that calls it off.</summary>
+    static void InWork(Rect whole)
+    {
+        var rect = new Rect(whole.x + Edge, whole.y + Edge, Width, whole.height - 2f * Edge);
+        float y = Banner(rect, rect.y, KitLampState.Waiting, "PhobosVesselOrder_StandsDue".Translate("strategic submarine".Named("VEHICLE"), Sellers[0].Name.Named("SELLER"),
+            "Fungoberium Stronghold".Named("TOWN"), "21,000".Named("SILVER"), 12.Named("DAYS"), "31,500".Named("PAID"), "105,000".Named("PRICE")).Resolve());
+        KitButtons.ActInRow(new Rect(rect.x, y - 4f, rect.width, RowHeight), 190f, "PhobosVesselOrder_CallOff".Translate().Resolve(), null);
+        Rows(rect, y + RowHeight + Gap, 0);
     }
 
     static void Nobody(Rect whole)

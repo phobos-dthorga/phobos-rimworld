@@ -289,13 +289,30 @@ public static class VesselSales
     /// <summary>Whether her seller holds her now: they and the buyer are enemies.</summary>
     public static bool Held(VesselOrder order) => order.seller.HostileTo(Faction.OfPlayer);
 
+    /// <summary>Whether her seller keeps a boat it has held for its days (SO12): the setting, and a kind with such days.</summary>
+    static bool Keeps(VesselOrder order) => SubmarinesMod.Settings.yardMayKeep && order.def.heldDays > 0;
+
+    /// <summary>What a buyer at odds with her seller can still do, in a sentence: peace within its days, or peace whenever it comes.</summary>
+    public static string HeldLimit(PhobosVesselSaleDef def, string seller, int daysLeft) =>
+        (SubmarinesMod.Settings.yardMayKeep && def.heldDays > 0 ? "PhobosVesselOrder_HeldLimit" : "PhobosVesselOrder_HeldNoLimit").Translate(
+            seller.Named("SELLER"), daysLeft.Named("DAYS")).Resolve();
+
+    static int HeldDaysLeft(VesselOrder order) =>
+        VesselOrderRule.DaysLeft(order.heldSince == VesselOrder.HeldSinceUnknown ? -1 : order.heldSince, Find.TickManager.TicksGame, order.def.heldDays, GenDate.TicksPerDay);
+
     /// <summary>How a bought boat stands now, in a sentence, for the window and the town's own line.</summary>
-    public static string Standing(VesselOrder order) =>
-        (Held(order) ? "PhobosVesselSale_WaitsHeld" : "PhobosVesselSale_Waits").Translate(Name(order), Seller(order), Town(order)).Resolve();
+    public static string Standing(VesselOrder order)
+    {
+        if (VesselOrders.InWork(order)) return VesselOrders.Describe(order) + (Held(order) ? " " + HeldLimit(order.def, order.seller.Name, HeldDaysLeft(order)) : "");
+        return Held(order)
+            ? "PhobosVesselSale_WaitsHeld".Translate(Name(order), Seller(order), Town(order)).Resolve() + " " + HeldLimit(order.def, order.seller.Name, HeldDaysLeft(order))
+            : "PhobosVesselSale_Waits".Translate(Name(order), Seller(order), Town(order)).Resolve();
+    }
 
     /// <summary>
-    /// Once an hour for each that waits: her seller gone, she is lost; her town fallen, she goes to another coast town of theirs or is lost with it; and the day
-    /// they and the buyer become enemies, and the day that ends, are each said once.
+    /// Once an hour for each bought boat, waiting or still in work: her seller gone, she is lost; her town fallen, one that waits goes to another coast town of
+    /// theirs or is lost with it, and one in work is begun again or paid back (<see cref="VesselOrders.YardLost"/>); the day they and the buyer become
+    /// enemies, and the day that ends, are each said once, and held for her days she is theirs (SO12, with its setting); and one in work is worked on.
     /// </summary>
     internal static void Look(GameComponent_PhobosVesselSales sales, VesselOrder order)
     {
@@ -304,34 +321,65 @@ public static class VesselSales
             Lost(sales, order, "PhobosVesselSale_LetterLostSeller", "seller");
             return;
         }
+        int now = Find.TickManager.TicksGame;
+        bool inWork = VesselOrders.InWork(order);
         Settlement? town = TownOf(order.town, order.seller);
         if (town == null)
         {
             Settlement? other = Find.WorldObjects.Settlements.Where(t => t.Faction == order.seller && SailsFrom(t, order.def.Vessel))
                 .OrderByDescending(static t => TownKinds.Of(t)?.People ?? 0).FirstOrDefault();
-            if (other == null)
+            if (inWork)
+            {
+                VesselOrders.YardLost(sales, order, other);
+                if (other == null) return;
+            }
+            else if (other == null)
             {
                 Lost(sales, order, "PhobosVesselSale_LetterLostTown", "town");
                 return;
             }
-            NamedArgument fell = order.townName.Named("FELL");
+            else
+            {
+                NamedArgument fell = order.townName.Named("FELL");
+                order.town = other.ID;
+                order.townName = other.Label;
+                Find.LetterStack.ReceiveLetter("PhobosVesselSale_LetterMovedLabel".Translate(Name(order)),
+                    "PhobosVesselSale_LetterMoved".Translate(Name(order), Seller(order), Town(order), fell), LetterDefOf.NeutralEvent, other);
+                if (Seen.Wants("submarines.boat-waits", null, "moved")) Seen.Note("submarines.boat-waits", null, order.def.defName + ": " + other.Label, "moved");
+            }
             town = other;
-            order.town = other.ID;
-            order.townName = other.Label;
-            Find.LetterStack.ReceiveLetter("PhobosVesselSale_LetterMovedLabel".Translate(Name(order)),
-                "PhobosVesselSale_LetterMoved".Translate(Name(order), Seller(order), Town(order), fell), LetterDefOf.NeutralEvent, other);
-            if (Seen.Wants("submarines.boat-waits", null, "moved")) Seen.Note("submarines.boat-waits", null, order.def.defName + ": " + other.Label, "moved");
         }
-        bool held = Held(order);
-        if (held == order.toldHeld) return;
-        order.toldHeld = held;
-        Find.LetterStack.ReceiveLetter((held ? "PhobosVesselSale_LetterHeldLabel" : "PhobosVesselSale_LetterFreedLabel").Translate(Name(order)),
-            (held ? "PhobosVesselSale_LetterHeld" : "PhobosVesselSale_LetterFreed").Translate(Name(order), Seller(order), Town(order)),
-            held ? LetterDefOf.NegativeEvent : LetterDefOf.PositiveEvent, town);
-        if (Seen.Wants("submarines.boat-waits", null, held ? "held" : "freed")) Seen.Note("submarines.boat-waits", null, order.def.defName, held ? "held" : "freed");
+        if (Held(order))
+        {
+            // A save of 0.42.0 knew only that she was held: her days count from this hour, and the letter was sent then.
+            if (order.heldSince == VesselOrder.HeldSinceUnknown) order.heldSince = now;
+            else if (order.heldSince < 0)
+            {
+                order.heldSince = now;
+                Find.LetterStack.ReceiveLetter("PhobosVesselSale_LetterHeldLabel".Translate(Name(order)),
+                    (inWork ? "PhobosVesselOrder_LetterHeldInWork" : "PhobosVesselSale_LetterHeld").Translate(Name(order), Seller(order), Town(order),
+                        HeldLimit(order.def, order.seller.Name, HeldDaysLeft(order)).Named("LIMIT")), LetterDefOf.NegativeEvent, town);
+                if (Seen.Wants("submarines.boat-waits", null, "held"))
+                    Seen.Note("submarines.boat-waits", null, order.def.defName, "held", new[] { new KeyValuePair<string, double>("keeps", Keeps(order) ? 1 : 0) });
+            }
+            else if (Keeps(order) && VesselOrderRule.Over(order.heldSince, now, order.def.heldDays, GenDate.TicksPerDay))
+                Lost(sales, order, "PhobosVesselOrder_LetterKept", "kept");
+            return;
+        }
+        if (order.heldSince >= 0)
+        {
+            // The days she was held are no part of her seller's wait for a part due: that wait goes on from where it stood.
+            if (order.payWaitSince >= 0 && order.heldSince != VesselOrder.HeldSinceUnknown)
+                order.payWaitSince = Math.Min(now, order.payWaitSince + Math.Max(0, now - order.heldSince));
+            order.heldSince = -1;
+            Find.LetterStack.ReceiveLetter("PhobosVesselSale_LetterFreedLabel".Translate(Name(order)),
+                (inWork ? "PhobosVesselOrder_LetterFreedInWork" : "PhobosVesselSale_LetterFreed").Translate(Name(order), Seller(order), Town(order)), LetterDefOf.PositiveEvent, town);
+            if (Seen.Wants("submarines.boat-waits", null, "freed")) Seen.Note("submarines.boat-waits", null, order.def.defName, "freed");
+        }
+        if (inWork) VesselOrders.Hour(sales, order);
     }
 
-    static void Lost(GameComponent_PhobosVesselSales sales, VesselOrder order, string letter, string how)
+    internal static void Lost(GameComponent_PhobosVesselSales sales, VesselOrder order, string letter, string how)
     {
         sales.Remove(order);
         Find.LetterStack.ReceiveLetter("PhobosVesselSale_LetterLostLabel".Translate(Name(order)),
@@ -346,7 +394,7 @@ public static class VesselSales
     {
         if (GameComponent_PhobosVesselSales.Current is not { } sales) yield break;
         foreach (VesselOrder order in sales.Orders)
-            if (order.town == town.ID && order.seller == town.Faction && order.Owed <= 0) yield return order;
+            if (order.town == town.ID && order.seller == town.Faction && !VesselOrders.InWork(order)) yield return order;
     }
 
     /// <summary>Whether a caravan lies at a town, stopped: where she can be taken over.</summary>
@@ -406,7 +454,7 @@ public static class VesselSales
     /// </summary>
     public static bool TakeOver(VesselOrder order, Caravan caravan, List<Pawn> chosen)
     {
-        if (GameComponent_PhobosVesselSales.Current is not { } sales || !sales.Orders.Contains(order)) return false;
+        if (GameComponent_PhobosVesselSales.Current is not { } sales || !sales.Orders.Contains(order) || VesselOrders.InWork(order)) return false;
         chosen = chosen.Where(p => Choosable(caravan, p) == null).ToList();
         if ((TakeOverRefusal(order, caravan) ?? CrewRefusal(order, caravan, chosen)) is { } refused)
         {
@@ -471,7 +519,8 @@ public static class VesselSalesDebug
             foreach (VesselSeller seller in VesselSales.Sellers(def))
                 text.AppendLine($"{def.defName}: {seller.Faction.Name}, {seller.Standing}, {seller.Vessel.state}, at {seller.Town?.Label ?? "no town"}, goodwill {seller.Faction.PlayerGoodwill}");
         foreach (VesselOrder order in GameComponent_PhobosVesselSales.Current?.Orders ?? (IReadOnlyList<VesselOrder>)Array.Empty<VesselOrder>())
-            text.AppendLine($"Bought: {order.def.defName} from {order.seller.Name} at {order.townName}, paid {order.paid} of {order.price}{(VesselSales.Held(order) ? ", held" : "")}");
+            text.AppendLine($"Bought: {order.def.defName} from {order.seller.Name} at {order.townName}, paid {order.paid} of {order.price} ({order.goods} in goods), "
+                + $"{VesselOrders.Standing(order)}{(VesselOrders.ToOrder(order) ? $", {order.worked / (double)GenDate.TicksPerDay:0.0} of {order.buildTicks / GenDate.TicksPerDay} days' work done" : "")}");
         Log.Message("[D'thorga Submarines] Submarine sales:\n" + (text.Length == 0 ? "Nobody keeps one, and none is bought." : text.ToString()));
     }
 
