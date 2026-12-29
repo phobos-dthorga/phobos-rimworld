@@ -354,7 +354,7 @@
     "1456": {"claims": "5877e03e4a", "read": "ta-s4 to ta-s6 session", "parts": {"It is about 2 dB better on 70 cm toward a quiet sky": {"needs": "what the cooler adds to a 70 cm link up, in dB"}, "It is about half a decibel on 2 m": {"needs": "the same on 2 m"}, "It is nothing beside a loud machine": {"needs": "the same with local noise well above the sky's"}}},
     "1459": {"claims": "7c6f7aedb5", "read": "ta-s4 to ta-s6 session", "parts": {"In peace nobody goes to keep watch by themselves": {"needs": "watches begun unasked, in peace, with a subpersona at a station: none"}, "In a fight somebody does": {"needs": "in the watch's note, that hostiles were on the map and a subpersona fitted"}, "Whoever you send goes": {"needs": "in the watch's note, that the player ordered it"}}},
     "1461": {"claims": "37b6809935", "read": "ta-s4 to ta-s6 session", "parts": {"The pictures are as they were": {"owner": "look"}, "What is fitted is as it was": {"needs": "each building's fitted upgrades the same in a save and one made just after loading it"}, "The power drawn is as it was": {"needs": "the stations' watts before and after the load"}, "The link on light is as it was": {"needs": "the laser link up again after the load"}, "The watch is as it was": {"needs": "the subpersona on watch after the load"}}},
-    "1479": {"claims": "090f9f2899", "read": "ta-s4 to ta-s6 session", "parts": {"Radio astronomy is in the list": {"owner": "look"}, "That colonist works out tapes faster, by 10% for each level": {"proof": "result", "evidence": [{"key": "radio.tape-expertise", "detail": "Radio astronomy*", "expect": {"speed": "> 1", "percentEach": "9.9..10.1"}}]}}},
+    "1479": {"claims": "090f9f2899", "read": "ta-s4 to ta-s6 session", "parts": {"Radio astronomy is in the list": {"owner": "look"}, "That colonist works out tapes faster, by 10% for each level": {"proof": "result", "evidence": [{"key": "radio.tape-expertise", "detail": "*: Radio astronomy*", "expect": {"speed": "> 1", "percentEach": "9.9..10.1"}}]}}},
     "1480": {"claims": "38aecd8b18", "read": "ta-s4 to ta-s6 session", "parts": {"The rings come back within a few seconds": {"needs": "rings drawn again after a load, with the ticks since"}, "There is no second letter": {"needs": "letters about rings or the commission sent just after a load: none"}, "No warning says something has changed, so this is off": {"needs": "tie-ins switched off at start-up for a changed method: none"}, "The log is clean": {"proof": "clean"}}},
     "1492": {"claims": "dc92fb5f28", "read": "ta-s4 to ta-s6 session", "parts": {"A town's letter comes, with postmarks": {"proof": "result", "evidence": [{"key": "radio.own-post", "variant": "PhobosRadio_TownWrites", "expect": {"hours": "> 0"}}]}, "There is one every few days": {"needs": "days since the last letter from the world"}, "Never two in a day but for family and the like": {"needs": "two in a day, by kind: none but family's"}, "Each has postmarks from a real town": {"needs": "that the first postmark is a settlement on the map"}, "Nothing comes while no station can take mail in": {"needs": "an hour when a letter was due and held for want of a station"}}},
     "1506": {"claims": "0ced3986a1", "read": "ta-s4 to ta-s6 session", "parts": {"No stranger writes by themselves": {"needs": "strangers' letters begun with the setting off: none"}, "Towns and others still do": {"needs": "in the letter's note, that strangers are off"}, "After loading, the letters have their buttons": {"owner": "look"}, "The answer arrives": {"needs": "an answer under way at the load, arrived after it"}, "No error is in the log": {"proof": "clean"}}},
@@ -643,7 +643,7 @@
     "3138": {"claims": "d5675c5489", "read": "ms-s6 to ms-s11", "parts": {"it breaks down at the end of its life": {"proof": "result", "evidence": [{"key": "machines.breakdown-by-use"}]}, "a builder repairs it and it runs on": {"owner": "look"}, "no red error": {"proof": "clean"}}},
     "3139": {"claims": "274dd10ae1", "read": "ms-s6 to ms-s11", "parts": {"a builder services it": {"proof": "result", "evidence": [{"key": "machines.serviced-before-failing"}]}, "its text says so, and the words go": {"owner": "words"}, "nothing breaks at once with the setting off": {"owner": "look"}, "no red error": {"proof": "clean"}}},
     "3137": {"claims": "215cf13069", "read": "ms-s6 to ms-s11", "parts": {"it is written and its cost is told": {"proof": "result", "evidence": [{"key": "framework.timing-capture"}]}, "the game ran no slower to the eye": {"owner": "look"}, "no red error": {"proof": "clean"}}},
-    "3135": {"claims": "5a308ddfea", "read": "ms-s6 to ms-s11", "parts": {"past 60% it is worn": {"proof": "result", "evidence": [{"key": "machines.stage.vatRollWear", "variant": "worn"}, {"key": "machines.stage.duplicatorInk", "variant": "clogged"}, {"key": "machines.stage.pressRollerWear", "variant": "worn"}]}, "a builder puts it right": {"proof": "result", "evidence": [{"key": "machines.serviced", "detail": "vatRollWear*"}, {"key": "machines.serviced", "detail": "duplicatorInk*"}, {"key": "machines.serviced", "detail": "pressRollerWear*"}]}, "it rises only while worked at": {"owner": "look"}, "the work goes slower": {"owner": "look"}, "no red error": {"proof": "clean"}}},
+    "3135": {"claims": "5a308ddfea", "read": "ms-s6 to ms-s11", "parts": {"past 60% it is worn": {"proof": "result", "evidence": [{"key": "machines.stage.vatRollWear", "variant": "worn"}, {"key": "machines.stage.duplicatorInk", "variant": "clogged"}, {"key": "machines.stage.pressRollerWear", "variant": "worn"}]}, "a builder puts it right": {"proof": "result", "evidence": [{"key": "machines.serviced", "detail": "*: vatRollWear*"}, {"key": "machines.serviced", "detail": "*: duplicatorInk*"}, {"key": "machines.serviced", "detail": "*: pressRollerWear*"}]}, "it rises only while worked at": {"owner": "look"}, "the work goes slower": {"owner": "look"}, "no red error": {"proof": "clean"}}},
     "3136": {"claims": "af3e2bc771", "read": "ms-s6 to ms-s11", "parts": {"it cuts itself off when too hot": {"proof": "result", "evidence": [{"key": "machines.transformer-oil", "variant": "cut off"}]}, "it starts again by itself": {"proof": "result", "evidence": [{"key": "machines.transformer-oil", "variant": "back"}]}, "the oil settles warmer at the higher load": {"owner": "look"}, "its text and the alert say so": {"owner": "words"}, "the far end goes without": {"owner": "look"}, "no red error": {"proof": "clean"}}},
     "3100": {"claims": "c8e0ed0fdc", "read": "wl-s3 to wl-s5 session", "parts": {"chemfuel gets to the other home": {"proof": "result", "evidence": [{"key": "framework.pipe-line", "variant": "PhobosFramework_FuelLine arrived"}]}, "the window says what each pipe brings a day": {"owner": "words"}, "haulers fill the pump that sends": {"owner": "look"}, "nothing arrives until the pipe is full, then chemfuel lies round the pump": {"owner": "look"}, "nothing is lost on the way": {"proof": "figure", "evidence": [{"key": "framework.pipe-line.kept", "variant": "PhobosFramework_FuelLine", "must": {"lost": "<= 0.05"}}]}, "each pump says what it does now": {"owner": "words"}}},
     "3101": {"claims": "ec2609de65", "read": "wl-s3 to wl-s5 session", "parts": {"the fuel that ran out burns": {"proof": "result", "evidence": [{"key": "framework.pipe-line", "variant": "PhobosFramework_FuelLine burnt"}]}, "the letter says how much ran out and that it burns": {"owner": "words"}, "puddles and fires at the home's edge": {"owner": "look"}, "the far pump says no whole pipe joins it": {"owner": "words"}}},
@@ -667,13 +667,13 @@
     "3186": {"claims": "096f1d1ac8", "read": "Altered Carbon SetAshore and litter fixes", "parts": {"A letter says that what was in the cabin was set down": {"owner": "words"}, "The body lies on the map, dried out": {"proof": "figure", "evidence": [{"key": "rooms.ashore-bodies", "must": {"offMap": "= 0"}, "expect": {"bodies": ">= 1", "rotTicks": ">= 300000"}}]}, "The person's stack lies beside it": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3281": {"claims": "910191897a", "read": "Strategic submarine build stages paid request", "parts": {"The hull shop fills its 7 by 3 cells each way round": {"owner": "look"}, "with its yellow and black strip on the side where the worker stands": {"owner": "look"}, "Each part looks like what it is called, with clean edges": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3272": {"claims": "af1fab764d", "read": "Strategic submarine build stages paid request", "parts": {"The first shows only the game's frame look": {"owner": "look"}, "The second shows twelve keel blocks, with one round piece of hull on two of them": {"owner": "look"}, "The third shows two long hulls with a shorter one between them": {"owner": "look"}, "The fourth shows her whole shape, plain, with no propellers": {"owner": "look"}, "Each is whole, with nothing over it": {"owner": "look"}}},
-    "3275": {"claims": "f9625f79d5", "read": "Staged build contract for strategic submarine yard", "parts": {"She is laid down as before": {"proof": "result", "evidence": [{"key": "vehicles.dry-dock.laid-down", "detail": "PhobosSubmarines_*"}]}, "the strategic submarine lies on exactly the cells her frame lay on": {"proof": "result", "evidence": [{"key": "framework.staged-build.same-cells", "variant": "PhobosSubmarines_StrategicSubmarine"}]}, "No red error": {"proof": "clean"}}},
+    "3275": {"claims": "f9625f79d5", "read": "Staged build contract for strategic submarine yard", "parts": {"She is laid down as before": {"proof": "result", "evidence": [{"key": "vehicles.dry-dock.laid-down", "detail": "*: PhobosSubmarines_*"}]}, "the strategic submarine lies on exactly the cells her frame lay on": {"proof": "result", "evidence": [{"key": "framework.staged-build.same-cells", "variant": "PhobosSubmarines_StrategicSubmarine"}]}, "No red error": {"proof": "clean"}}},
     "3282": {"claims": "bd63114582", "read": "Staged build contract for strategic submarine yard", "parts": {"The steel lies beside her frame": {"owner": "look"}, "none of it is lost": {"proof": "result", "evidence": [{"key": "vehicles.dry-dock.goods-kept", "detail": "*steel*"}]}, "No red error": {"proof": "clean"}}},
     "3312": {"claims": "da29783b2c", "read": "yd-raid-first raiders target submarine", "parts": {"The letter says that they go for her first, and for how long": {"owner": "words"}, "They go to her before anything else": {"owner": "look"}, "Work comes off the stage under way": {"proof": "figure", "evidence": [{"key": "radio.great-work-raid-over", "expect": {"undone": "> 0"}, "must": {"left": ">= 0"}}]}, "Within three hours of coming they leave her": {"proof": "figure", "evidence": [{"key": "radio.great-work-raid-over", "must": {"hours": "<= 3.1"}}]}, "a message says so": {"owner": "words"}, "Then they turn on the rest of the colony": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3313": {"claims": "29ecab6f3c", "read": "yd-raid-first raiders target submarine", "parts": {"They still go for her after the load": {"owner": "look"}, "They leave her within three hours of when they came": {"proof": "figure", "evidence": [{"key": "radio.great-work-raid-over", "variant": "after a load", "must": {"hours": "<= 3.1"}}]}, "No red error": {"proof": "clean"}}},
     "3314": {"claims": "e0411993cc", "read": "yd-raid-first raiders target submarine", "parts": {"With the roof, the first button says that none is in the open": {"owner": "words"}, "Neither raid's letter says anything of her": {"owner": "words"}, "both raids assault as they always did": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3315": {"claims": "cf2ed808d6", "read": "yd-raid-first raiders target submarine", "parts": {"The stage under way loses some of its work": {"proof": "figure", "evidence": [{"key": "vehicles.hull-yard.hit", "must": {"lost": "> 0", "left": ">= 0"}}]}, "a message says so": {"owner": "words"}, "None of her parts is hurt": {"owner": "look"}, "No red error": {"proof": "clean"}}},
-    "3276": {"claims": "e14f9fcdab", "read": "Staged build contract for strategic submarine yard", "parts": {"The gate needs no pumps fitted": {"proof": "figure", "evidence": [{"key": "vehicles.dry-dock.flooded", "detail": "50 cells", "must": {"basin": "= 50"}}]}, "The first stage's picture stands in place of the frame's look, with no tiles over it": {"owner": "look"}, "The frame then becomes a barge on the same cells": {"proof": "result", "evidence": [{"key": "framework.staged-build.same-cells", "variant": "DthorgaShipExample_Barge"}]}, "the gate says that she is still being built": {"owner": "words"}, "After the last stage a message says that she can sail": {"owner": "words"}, "The dock floods and she sails out": {"owner": "look"}, "No red error": {"proof": "clean"}}},
+    "3276": {"claims": "e14f9fcdab", "read": "Staged build contract for strategic submarine yard", "parts": {"The gate needs no pumps fitted": {"proof": "figure", "evidence": [{"key": "vehicles.dry-dock.flooded", "detail": "*: 50 cells", "must": {"basin": "= 50"}}]}, "The first stage's picture stands in place of the frame's look, with no tiles over it": {"owner": "look"}, "The frame then becomes a barge on the same cells": {"proof": "result", "evidence": [{"key": "framework.staged-build.same-cells", "variant": "DthorgaShipExample_Barge"}]}, "the gate says that she is still being built": {"owner": "words"}, "After the last stage a message says that she can sail": {"owner": "words"}, "The dock floods and she sails out": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3277": {"claims": "1debfb6f38", "read": "Staged build contract for strategic submarine yard", "parts": {"At the small gate the submarine's button is grey": {"owner": "look"}, "says that the dock takes hulls up to 3 cells wide and 8 long": {"owner": "words"}, "At the large gate both can be pressed": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3271": {"claims": "e95765c9b2", "read": "Submarine yard s3 to s8", "parts": {"The whole basin turns to water at once, then dries at once": {"owner": "look"}, "With her hull in it the button is refused": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3270": {"claims": "40e314e5b6", "read": "Submarine yard s3 to s8", "parts": {"Its steel costs more than before": {"proof": "figure", "evidence": [{"key": "radio.colony-trade-prices", "must": {"took": "> 0", "factor": "> 0"}}]}, "A town you sold much to pays less for it": {"owner": "look"}, "No red error": {"proof": "clean"}}},
@@ -691,7 +691,7 @@
     "3198": {"claims": "eff22f4225", "read": "Submarine yard s3 to s8", "parts": {"Her window lists ten worn systems": {"owner": "look"}, "says which need the dock": {"owner": "words"}, "A message says that she is home and what her refit wants": {"proof": "figure", "evidence": [{"key": "vehicles.hull-home", "must": {"systems": ">= 1", "days": ">= 3"}}]}, "At her berth the seven above the water are refitted": {"proof": "figure", "evidence": [{"key": "vehicles.hull-refit.done", "variant": "berth", "must": {"after": "<= 0.41"}}]}, "Her pane then says that the rest waits for a drained dry dock": {"proof": "result", "evidence": [{"key": "vehicles.hull-refit.waits-dock"}]}, "In the drained dock they are done too": {"proof": "figure", "evidence": [{"key": "vehicles.hull-refit.done", "variant": "dock", "must": {"after": "<= 0.41"}}]}, "No red error": {"proof": "clean"}}},
     "3197": {"claims": "733af59cc1", "read": "Submarine yard s3 to s8", "parts": {"In the old save dry docks is finished": {"owner": "look"}, "a message says so": {"owner": "words"}, "it waits for Stonecutting, Machining and Electricity": {"owner": "look"}, "shows three projects in order": {"owner": "look"}, "The Fathom's are on": {"owner": "look"}, "only where they were begun": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3196": {"claims": "81749079bf", "read": "Submarine yard s3 to s8", "parts": {"Up to four people work on one bill together": {"owner": "look"}, "A pressure hull section is made": {"proof": "result", "evidence": [{"key": "framework.bill-made", "variant": "PhobosSubmarines_MakeHullSection"}]}, "The shop is 7 by 3 cells and its picture fits it": {"owner": "look"}, "The eight great pieces are at the shop": {"owner": "look"}, "the five fitted ones at the parts bench": {"owner": "look"}, "a builder grinds its rolls": {"owner": "look"}, "No red error": {"proof": "clean"}}},
-    "3195": {"claims": "e4f9c99972", "read": "Submarine yard s3 to s8", "parts": {"Before the research the button is grey": {"owner": "look"}, "names what is left to research": {"owner": "words"}, "Its tooltip lists each stage's goods and days": {"owner": "words"}, "her frame lies in the dock": {"proof": "result", "evidence": [{"key": "vehicles.dry-dock.laid-down", "detail": "PhobosSubmarines_*"}]}, "costs nothing": {"owner": "look"}, "Her pane asks for keel block sets and pressure hull sections": {"owner": "words"}, "Colonists carry a hull section to her one at a time": {"owner": "look"}, "No red error": {"proof": "clean"}}},
+    "3195": {"claims": "e4f9c99972", "read": "Submarine yard s3 to s8", "parts": {"Before the research the button is grey": {"owner": "look"}, "names what is left to research": {"owner": "words"}, "Its tooltip lists each stage's goods and days": {"owner": "words"}, "her frame lies in the dock": {"proof": "result", "evidence": [{"key": "vehicles.dry-dock.laid-down", "detail": "*: PhobosSubmarines_*"}]}, "costs nothing": {"owner": "look"}, "Her pane asks for keel block sets and pressure hull sections": {"owner": "words"}, "Colonists carry a hull section to her one at a time": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3194": {"claims": "cbc9f0291c", "read": "Submarine yard s3 to s8", "parts": {"Her pane says nothing of stages or trials": {"owner": "look"}, "she sails as before": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3193": {"claims": "4f0949d265", "read": "Submarine yard s3 to s8", "parts": {"Her pane says that she is fitting out and lists what is left": {"owner": "words"}, "Each depth drops off the list as she reaches it": {"proof": "figure", "evidence": [{"key": "vehicles.hull-yard.trial-depth", "must": {"rung": ">= 1"}}]}, "The hours below grow while her generator runs": {"proof": "figure", "evidence": [{"key": "vehicles.hull-yard.trial-sealed", "must": {"hours": ">= 24"}}]}, "When all three are done": {"proof": "result", "evidence": [{"key": "vehicles.hull-yard.trial-budgets"}]}, "a letter says that she is in commission": {"proof": "result", "evidence": [{"key": "vehicles.hull-yard.commissioned"}]}, "the list is gone": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3192": {"claims": "74378e0562", "read": "Submarine yard s3 to s8", "parts": {"her pane asks for goods for stage 5 of 5": {"owner": "words"}, "The gate's button is grey": {"owner": "look"}, "says that she is still being built": {"owner": "words"}, "Several builders work on her at once": {"owner": "look"}, "When her machinery is done a message says that she is built": {"proof": "figure", "evidence": [{"key": "vehicles.hull-yard.stage", "variant": "5", "must": {"stage": "= 5", "stages": "= 5"}}]}, "the button can be pressed": {"owner": "look"}, "No red error": {"proof": "clean"}}},
@@ -1570,7 +1570,7 @@
     "2592": {"parts": {"oil due": [{"key": "machines.stage.hallOilUse", "variant": "due for a change"}],
       "worn": [{"key": "machines.stage.hallEngineWear", "variant": "worn"}],
       "running hot": [{"key": "machines.stage.hallCoolant", "variant": "running hot"}],
-      "seen to": [{"key": "machines.serviced", "detail": "hall*"}]}},
+      "seen to": [{"key": "machines.serviced", "detail": "*: hall*"}]}},
     "2593": {"parts": {"the inside opens": ["walk-in.opened"], "a team goes in": ["walk-in.entered"], "many hands": ["walk-in.many-hands"],
       "the bearings are replaced": [{"key": "walk-in.repaired", "variant": "hallBearingWear"}], "they walk out": ["walk-in.left-idle"], "it closes": ["walk-in.closed"]}},
     "2594": {"parts": {"deafening inside": [{"key": "walk-in.deafening", "expect": {"decibels": ">= 85"}}], "out by the hatch": ["walk-in.left"]}},
@@ -1583,8 +1583,8 @@
     "2602": {"parts": {"they ate from storage": [{"key": "places.settled", "variant": "lived", "expect": {"eaten": "> 0"}}], "wounds healed": [{"key": "places.settled", "variant": "lived", "expect": {"healed": "> 0"}}]}},
     "2603": [{"key": "places.went-hungry", "expect": {"hungry": "> 0"}}],
     "2604": {"parts": {"crops grew": [{"key": "places.settled", "expect": {"grown": "> 0"}}], "milk, wool or eggs filled": [{"key": "places.settled", "variant": "lived", "expect": {"filled": "> 0"}}]}},
-    "2610": {"parts": {"sent": [{"key": "radio.vlf-sent", "variant": "PhobosRadio_VlfMorse", "detail": "broadcast", "expect": {"seconds": "> 0"}}], "heard": [{"key": "radio.vlf-heard", "variant": "caravan", "expect": {"marginDb": ">= 0"}}]}},
-    "2611": [{"key": "radio.vlf-sent", "detail": "letter", "expect": {"bytes": "> 0"}}],
+    "2610": {"parts": {"sent": [{"key": "radio.vlf-sent", "variant": "PhobosRadio_VlfMorse", "detail": "*: broadcast", "expect": {"seconds": "> 0"}}], "heard": [{"key": "radio.vlf-heard", "variant": "caravan", "expect": {"marginDb": ">= 0"}}]}},
+    "2611": [{"key": "radio.vlf-sent", "detail": "*: letter", "expect": {"bytes": "> 0"}}],
     "2612": [{"key": "radio.vlf-heard", "variant": "home", "expect": {"marginDb": ">= 0", "km": "> 0"}}],
     "2670": [{"key": "radio.vlf-heard", "variant": "boat", "expect": {"marginDb": ">= 0", "aerialMetres": "<= 60"}}],
     "2680": [{"key": "framework.power-line", "variant": "planned", "detail": "*ELF aerial wire*"}],
@@ -1594,7 +1594,7 @@
       "a message says the line is warm enough": {"needs": "a note as it is sent"},
       "the tank stays at 150 C": {"needs": "its heat read back"},
       "the line in light brown and the gauge climbing": {"owner": "look"}}},
-    "2693": [{"key": "framework.heated-spare", "variant": "spare-only", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"spareWatts": "> 0", "gridWatts": "= 0"}}],
+    "2693": [{"key": "framework.heated-spare", "variant": "spare-only", "detail": "*: PhobosChemistry_HeatedPipe*", "expect": {"spareWatts": "> 0", "gridWatts": "= 0"}}],
     "2713": [{"key": "framework.pipe-old-taken-up", "variant": "Liquid"}, {"key": "framework.pipe-old-taken-up", "variant": "Gas"}],
     "2714": {"claims": "65f20cd797", "read": "ta-s4 to ta-s6 session", "parts": {"No red error about drawing a pipe in the log": {"proof": "clean"}, "Pipes worked out while the map is drawn are redrawn at the next frame": {"proof": "result", "evidence": [{"key": "framework.pipe-redrawn-later", "variant": "Liquid"}, {"key": "framework.pipe-redrawn-later", "variant": "Gas"}]}, "Each pipe shows the colour of what it carries within a moment": {"owner": "look"}}},
     "2830": {"parts": {"the wake as lines": [{"key": "boats.fx-wake", "variant": "line"}], "the wake as ripples": [{"key": "boats.fx-wake", "variant": "ripples"}],
@@ -1675,19 +1675,19 @@
       "the heater": [{"key": "framework.work-looks", "variant": "PhobosCamp_Heater"}],
       "the kitchen box": [{"key": "framework.work-looks", "variant": "PhobosCamp_KitchenBox"}]
     }},
-    "2712": {"parts": {"fills from the pipe": [{"key": "framework.pipe-vehicle", "variant": "in", "detail": "PhobosLiquid_Chemfuel"}], "empties into it": [{"key": "framework.pipe-vehicle", "variant": "out", "detail": "PhobosLiquid_Chemfuel"}]}},
+    "2712": {"parts": {"fills from the pipe": [{"key": "framework.pipe-vehicle", "variant": "in", "detail": "*: PhobosLiquid_Chemfuel"}], "empties into it": [{"key": "framework.pipe-vehicle", "variant": "out", "detail": "*: PhobosLiquid_Chemfuel"}]}},
     "2691": [{"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_FuelTank*"}, {"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_GasHolder*"}],
     "2692": {"parts": {
-      "kerosene": [{"key": "framework.pipe-edge-store", "variant": "kerosene", "detail": "PhobosLiquid_RocketKerosene"}],
-      "oxygen": [{"key": "framework.pipe-edge-store", "variant": "oxygen", "detail": "PhobosLiquid_LiquidOxygen"}]
+      "kerosene": [{"key": "framework.pipe-edge-store", "variant": "kerosene", "detail": "satellite launch silo*: PhobosLiquid_RocketKerosene"}],
+      "oxygen": [{"key": "framework.pipe-edge-store", "variant": "oxygen", "detail": "satellite launch silo*: PhobosLiquid_LiquidOxygen"}]
     }},
     "2696": {"claims": "ea4b383322", "read": "ta-s4 to ta-s6 session", "parts": {"A selected fuel tank shows its liquid pipe underneath": {"proof": "result", "evidence": [{"key": "framework.pipe-underside", "variant": "Liquid", "detail": "fuel tank*"}]}, "A selected gas holder shows its gas pipe underneath": {"proof": "result", "evidence": [{"key": "framework.pipe-underside", "variant": "Gas", "detail": "gas holder*"}]}, "A selected silo or kerosene still shows its pipes underneath": {"proof": "result", "evidence": [{"key": "framework.pipe-underside", "variant": "Liquid", "detail": "satellite launch silo*"}, {"key": "framework.pipe-underside", "variant": "Liquid", "detail": "kerosene still*"}]}, "While placing a pipe, every machine that takes it shows its underside": {"needs": "The undersides drawn while a pipe is being placed, by kind and machine"}, "The pipe is drawn across the whole underside and joins the pipes beside it": {"owner": "look"}, "A tank shows the colour of what it holds": {"owner": "look"}, "The silo's sides each show the colour of the pipe beside them, the rest bare": {"owner": "look"}, "Nothing shows once it is not selected": {"owner": "look"}, "No red errors": {"proof": "clean"}}},
     "2702": {"parts": {
-      "fills": [{"key": "framework.heated-fill", "variant": "full", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"kilograms": "> 0"}}],
-      "spills": [{"key": "framework.heated-giveback", "variant": "spill", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"kilograms": "> 0"}}],
-      "blocks": [{"key": "framework.heated-giveback", "variant": "blocks", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"blocks": ">= 1"}}]
+      "fills": [{"key": "framework.heated-fill", "variant": "full", "detail": "*: PhobosChemistry_HeatedPipe*", "expect": {"kilograms": "> 0"}}],
+      "spills": [{"key": "framework.heated-giveback", "variant": "spill", "detail": "*: PhobosChemistry_HeatedPipe*", "expect": {"kilograms": "> 0"}}],
+      "blocks": [{"key": "framework.heated-giveback", "variant": "blocks", "detail": "*: PhobosChemistry_HeatedPipe*", "expect": {"blocks": ">= 1"}}]
     }},
-    "2703": [{"key": "framework.piped-fuel", "detail": "PhobosFramework_GeneratorHall*", "expect": {"kilograms": "> 0"}}],
+    "2703": [{"key": "framework.piped-fuel", "detail": "*: PhobosFramework_GeneratorHall*", "expect": {"kilograms": "> 0"}}],
     "2704": {"claims": "f36ed5813c", "read": "Third reader of ta-s4 test claims", "checked": {"by": "Fourth reader of the test claims", "as": "9e08753d33"}, "parts": {
       "the burner is fitted": {"proof": "result", "evidence": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeOilBurner"}]},
       "the burner is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosChemistry_UpgradeOilBurner"}]},
@@ -1699,8 +1699,8 @@
       "the fire box and the shaft reach burning heat, and the tank's gauge falls by what is burnt": {"needs": "both temperatures, and the tank before and after"},
       "the burner over the fire door, and in the window": {"owner": "look"}}},
     "2701": {"parts": {
-      "tank": [{"key": "framework.heated-room", "variant": "store", "detail": "PhobosChemistry_AsphaltTank", "expect": {"watts": "> 0"}}],
-      "line": [{"key": "framework.heated-room", "variant": "line", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"watts": "> 0"}}]
+      "tank": [{"key": "framework.heated-room", "variant": "store", "detail": "*: PhobosChemistry_AsphaltTank", "expect": {"watts": "> 0"}}],
+      "line": [{"key": "framework.heated-room", "variant": "line", "detail": "*: PhobosChemistry_HeatedPipe*", "expect": {"watts": "> 0"}}]
     }},
     "2705": {"parts": {
       "pass": [{"key": "radio.industry-quadrum", "expect": {"towns": "> 0"}}],
@@ -1755,7 +1755,7 @@
     "2912": {"parts": {"floods": [{"key": "vehicles.hull-flooding", "expect": {"waterKg": "> 0", "depth": "> 0"}}], "blows when flooded": [{"key": "vehicles.hull-blown", "variant": "flooded"}], "blows when too deep": [{"key": "vehicles.hull-blown", "variant": "too-deep"}]}},
     "2913": {"parts": {"shut when empty": [{"key": "vehicles.hull-shut", "variant": "empty"}], "shut now with people": [{"key": "vehicles.hull-shut", "variant": "with-people", "expect": {"inside": ">= 1"}}], "drowned": [{"key": "vehicles.hull-drowned", "expect": {"people": ">= 1"}}]}},
     "2921": {"parts": {"mourned": [{"key": "vehicles.hull-mourned", "expect": {"mourners": ">= 1"}}]}},
-    "2902": [{"key": "machines.tab-system", "detail": "PhobosPlantReadings_*"}],
+    "2902": [{"key": "machines.tab-system", "detail": "*: PhobosPlantReadings_*"}],
     "2903": {"parts": {"hydrogen gathers to the warning": [{"key": "plant.hydrogen", "variant": "Warning", "expect": {"share": ">= 0.25"}}], "the burner clears it": [{"key": "plant.burner-took"}], "it catches at a spark": [{"key": "plant.hydrogen", "variant": "Catches", "expect": {"share": ">= 1"}}, {"key": "plant.hydrogen-caught", "expect": {"reach": ">= 1.9"}}]}},
     "2926": [{"key": "radio.silo-menu", "expect": {"silos": ">= 2"}}],
     "2927": ["radio.silo-trial-loaded"],
@@ -1799,12 +1799,12 @@
     "2755": [{"key": "vehicles.tool-arm.drawn", "variant": "Tucked"}, {"key": "vehicles.tool-arm.drawn", "variant": "Working"}, {"key": "vehicles.tool-arm.drawn", "variant": "Stretched"}],
     "2756": [{"key": "vehicles.house-look.drawn", "variant": "GradeControl"}],
     "2773": {"parts": {"loaded by its real weight": [{"key": "vehicle.hold-weight", "variant": "loaded", "expect": {"kilograms": "> 100"}}], "refused by its real weight": [{"key": "vehicle.hold-weight", "variant": "refused", "expect": {"kilograms": "> 3000"}}]}},
-    "2766": {"parts": {"rock is broken out": [{"key": "vehicles.quarry-mined", "variant": "Digging", "expect": {"yield": "> 0"}}], "it goes into the truck": [{"key": "vehicles.quarry-loaded", "detail": "Phobos_Tipper", "expect": {"units": "> 0", "kg": "> 0"}}]}},
+    "2766": {"parts": {"rock is broken out": [{"key": "vehicles.quarry-mined", "variant": "Digging", "expect": {"yield": "> 0"}}], "it goes into the truck": [{"key": "vehicles.quarry-loaded", "detail": "*: Phobos_Tipper", "expect": {"units": "> 0", "kg": "> 0"}}]}},
     "2767": [{"key": "vehicles.quarry-mined", "expect": {"share": "0.89..0.91"}}],
     "2768": ["vehicles.tool-swapped"],
     "2769": ["vehicles.quarry-roof-warning"],
     "2770": {"parts": {"the lines are drawn": [{"key": "vehicles.house-look.drawn", "variant": "AuxiliaryHydraulics"}], "the breaker breaks rock out": [{"key": "vehicles.quarry-mined", "variant": "Breaking"}]}},
-    "2860": {"parts": {"the wall comes down": [{"key": "vehicles.demolished", "variant": "Digging", "expect": {"refunds": "> 0"}}], "it goes into the truck": [{"key": "vehicles.quarry-loaded", "detail": "Phobos_Tipper", "expect": {"units": "> 0"}}]}},
+    "2860": {"parts": {"the wall comes down": [{"key": "vehicles.demolished", "variant": "Digging", "expect": {"refunds": "> 0"}}], "it goes into the truck": [{"key": "vehicles.quarry-loaded", "detail": "*: Phobos_Tipper", "expect": {"units": "> 0"}}]}},
     "2861": [{"key": "vehicles.floor-removed", "variant": "Digging"}],
     "2944": [{"key": "framework.ditch-met", "variant": "PhobosEarthwork_Ditch"}],
     "2945": {"parts": {"the Fossor digs a ditch": [{"key": "vehicles.dig-finished", "variant": "PhobosEarthwork_Ditch"}], "the Fossor throws up a bank": [{"key": "vehicles.dig-finished", "variant": "PhobosEarthwork_Bank"}]}},
@@ -1910,12 +1910,12 @@
     "2760": {"parts": {"a mechanic fits new track pins": ["saved.vehicle-service.PhobosVehicleSystem_TrackPins"]}},
     "2762": ["vehicles.lite-tier-tracks"],
     "2772": {"parts": {"hot": [{"key": "framework.radioisotope.room", "variant": "hot", "expect": {"share": "< 1"}}], "cold": [{"key": "framework.radioisotope.room", "variant": "cold", "expect": {"share": "> 1"}}]}},
-    "2763": [{"key": "machines.upgrade-moves", "detail": "PhobosFramework_UpgradeHallRadiatorFan*"}],
+    "2763": [{"key": "machines.upgrade-moves", "detail": "*: PhobosFramework_UpgradeHallRadiatorFan*"}],
     "2764": [{"key": "machines.radioisotope", "expect": {"left": "> 0"}}],
     "2765": ["machines.standby-battery"],
     "2682": {"parts": {
-      "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
-      "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]
+      "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "*: PhobosChemistry_HeatedPipe*"}],
+      "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "*: PhobosChemistry_HeatedPipe*"}]
     }},
     "2671": [{"key": "radio.elf-heartbeat", "expect": {"tiles": ">= 2", "reachMetres": "> 0"}}, {"key": "radio.elf-sent", "variant": "code"}],
     "2672": [{"key": "radio.elf-sent", "variant": "letter"}],
@@ -1933,7 +1933,7 @@
     "2685": [{"key": "radio.vlf-towers-laid", "variant": "PhobosRadio_VlfGreatStationTowers"}],
     "2686": [{"key": "radio.vlf-aerial", "variant": "towers"}],
     "2689": [{"key": "radio.vlf-aerial", "variant": "no-towers"}],
-    "2616": [{"key": "radio.vlf-sent", "variant": "PhobosRadio_VlfMsk", "detail": "broadcast", "expect": {"seconds": "> 0"}}],
+    "2616": [{"key": "radio.vlf-sent", "variant": "PhobosRadio_VlfMsk", "detail": "*: broadcast", "expect": {"seconds": "> 0"}}],
     "2625": {"parts": {"loaded while shut": [{"key": "bridges.sent", "variant": "Shut"}], "the list is done": ["bridges.hatch-loaded"], "set down on opening": [{"key": "bridges.unstowed", "expect": {"stacks": "> 0"}}]}},
     "2626": ["bridges.trunk-sent"],
     "2627": [{"key": "bridges.fed", "expect": {"units": "> 0"}}],
@@ -1986,7 +1986,7 @@
     "2520": [{"key": "framework.town-shop", "variant": "PhobosTownShop_RadioDealer"}],
     "2521": [{"key": "radio.trade-window-shop", "variant": "PhobosTownShop_RadioDealer"}],
     "2522": [{"key": "radio.town-goods-shop", "variant": "PhobosTownShop_RadioDealer"}],
-    "2523": [{"key": "radio.town-goods-shop", "detail": "placed truck*"}],
+    "2523": [{"key": "radio.town-goods-shop", "detail": "*: placed truck*"}],
     "2634": ["framework.merchant-letter"],
     "2635": [{"key": "framework.merchant-first-visit", "variant": "caravan"}],
     "2636": [{"key": "framework.merchant-first-visit", "variant": "ship"}],
@@ -2775,42 +2775,47 @@
       "the gauge climbs in the kerosene's colour": {"owner": "look"}}},
     "2641": {"claims": "6408e98081", "read": "ta-s4 to ta-s6 session", "parts": {"The sphere takes in liquid oxygen": {"proof": "result", "evidence": [{"key": "framework.plant-fed", "variant": "PhobosChemistry_ColdSphere", "detail": "*liquid oxygen"}]}, "It loses a little to boil-off": {"proof": "result", "evidence": [{"key": "framework.store-loss", "variant": "PhobosChemistry_ColdSphere"}]}, "Its window opens to show the reading": {"proof": "result", "evidence": [{"key": "framework.plant-window", "variant": "PhobosChemistry_ColdSphere"}]}, "The reading falls by about a fifth of a percent a day": {"needs": "The share of what it holds lost in a day"}, "Flasks in a stockpile lose about one and a half percent a day": {"needs": "The share a stack of flasks lost in a day"}, "Nothing else goes into it": {"needs": "No sphere holds anything but liquid oxygen"}}},
     "2642": {"parts": {
-      "fuel leaks": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_FuelTank"}],
-      "oxygen vents": [{"key": "framework.tank-leak", "variant": "vents", "detail": "PhobosChemistry_ColdSphere"}]
+      "fuel leaks": [{"key": "framework.tank-leak", "variant": "spills", "detail": "*: PhobosChemistry_FuelTank"}],
+      "oxygen vents": [{"key": "framework.tank-leak", "variant": "vents", "detail": "*: PhobosChemistry_ColdSphere"}]
     }},
     "2643": {"parts": {
-      "burst": [{"key": "framework.tank-burst", "detail": "PhobosChemistry_FuelTank"}],
-      "split": [{"key": "framework.tank-split", "detail": "PhobosChemistry_ColdSphere"}]
+      "burst": [{"key": "framework.tank-burst", "detail": "*: PhobosChemistry_FuelTank"}],
+      "split": [{"key": "framework.tank-split", "detail": "*: PhobosChemistry_ColdSphere"}]
     }},
-    "2646": {"parts": {
-      "held hot": [{"key": "framework.heated-store", "variant": "runs", "detail": "PhobosChemistry_AsphaltTank"}],
-      "gone cold": [{"key": "framework.heated-store", "variant": "cold", "detail": "PhobosChemistry_AsphaltTank"}]
+    "2646": {"claims": "322d641e1b", "read": "Test evidence details that fit no note", "parts": {
+      "held hot": {"proof": "result", "evidence": [{"key": "framework.heated-store", "variant": "runs", "detail": "*: PhobosChemistry_AsphaltTank", "expect": {"celsius": ">= 145"}}]},
+      "gone cold": {"proof": "result", "evidence": [{"key": "framework.heated-store", "variant": "cold", "detail": "*: PhobosChemistry_AsphaltTank", "expect": {"celsius": "90..100"}}]},
+      "It draws about 2 kW while warming and about 1.6 kW once hot": {"needs": "a note of the tank's draw while warming, and again once held hot"},
+      "Blocks put in dip it a little": {"needs": "a note of its heat before and after blocks go in"},
+      "Below 100 °C haulers take nothing out, and the order by hand is refused": {"needs": "a note of an order refused because the tank is too cold to run"},
+      "Its gauge climbs in a dark brown": {"owner": "look"},
+      "Its text says how long until it sets, and how long until it runs again": {"owner": "words"}
     }},
     "2647": {"parts": {
       "filled": [{"key": "framework.plant-fed", "variant": "PhobosChemistry_BulkSilo"}],
       "gives out": [{"key": "framework.plant-emptied", "variant": "PhobosChemistry_BulkSilo"}]
     }},
     "2648": {"parts": {
-      "asphalt leaks": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_AsphaltTank"}],
-      "dust spills": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_BulkSilo"}]
+      "asphalt leaks": [{"key": "framework.tank-leak", "variant": "spills", "detail": "*: PhobosChemistry_AsphaltTank"}],
+      "dust spills": [{"key": "framework.tank-leak", "variant": "spills", "detail": "*: PhobosChemistry_BulkSilo"}]
     }},
-    "2657": [{"key": "framework.store-heater", "variant": "5", "detail": "PhobosChemistry_AsphaltTank"}],
+    "2657": [{"key": "framework.store-heater", "variant": "5", "detail": "*: PhobosChemistry_AsphaltTank"}],
     "2658": {"parts": {
-      "holes shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "PhobosChemistry_*"}],
-      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "PhobosChemistry_*"}]
+      "holes shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "*: PhobosChemistry_*"}],
+      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "*: PhobosChemistry_*"}]
     }},
     "2660": {"parts": {
-      "kerosene fed": [{"key": "framework.pipe-fed", "variant": "PhobosLiquid_RocketKerosene", "detail": "PhobosRadio_LaunchSilo"}],
-      "oxygen fed": [{"key": "framework.pipe-fed", "variant": "PhobosLiquid_LiquidOxygen", "detail": "PhobosRadio_LaunchSilo"}]
+      "kerosene fed": [{"key": "framework.pipe-fed", "variant": "PhobosLiquid_RocketKerosene", "detail": "*: PhobosRadio_LaunchSilo"}],
+      "oxygen fed": [{"key": "framework.pipe-fed", "variant": "PhobosLiquid_LiquidOxygen", "detail": "*: PhobosRadio_LaunchSilo"}]
     }},
     "2661": [{"key": "framework.pipe-holder-apart", "variant": "PhobosLiquid_RocketKerosene"}],
     "2662": {"parts": {
-      "marks shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "PhobosRadio_*"}],
-      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "PhobosRadio_*"}]
+      "marks shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "*: PhobosRadio_Dipole*", "expect": {"health": "> 0"}}, {"key": "framework.damage-mark", "variant": "shown", "detail": "*: PhobosRadio_Hf*", "expect": {"health": "> 0"}}],
+      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "*: PhobosRadio_Dipole*"}, {"key": "framework.damage-mark", "variant": "hidden", "detail": "*: PhobosRadio_Hf*"}]
     }},
     "2674": {"parts": {
-      "marks shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "PhobosRadio_TrackingBeam*"}],
-      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "PhobosRadio_TrackingBeam*"}]
+      "marks shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "*: PhobosRadio_TrackingBeam*"}],
+      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "*: PhobosRadio_TrackingBeam*"}]
     }},
     "2649": {"parts": {
       "chemfuel in": [{"key": "framework.plant-link-evened", "variant": "in PhobosChemistry_FuelTank"}],
@@ -3021,8 +3026,8 @@
     "565": {"parts": {"a running survey finds a lump near the convoy": ["vehicles.road-survey-find"]}},
     "566": {"parts": {"a bore is drilled": [{"key": "vehicles.road-bore", "variant": "drilled"}],
       "and fills the tanks": [{"key": "vehicles.road-bore", "variant": "filled"}]}},
-    "570": {"parts": {"a parked kit treats a load clean": [{"key": "vehicles.water-treated", "detail": "on a map*"}]}},
-    "571": {"parts": {"a kit treats on the road": [{"key": "vehicles.water-treated", "detail": "on the road*"}]}},
+    "570": {"parts": {"a parked kit treats a load clean": [{"key": "vehicles.water-treated", "detail": "*: on a map*"}]}},
+    "571": {"parts": {"a kit treats on the road": [{"key": "vehicles.water-treated", "detail": "*: on the road*"}]}},
     "551": {"parts": {"a settlement's contract is offered": ["vehicles.contract-offered"]}},
     "552": {"parts": {"a fluid is handed over from the tanks": [{"key": "vehicles.contract-done", "variant": "DeliverFluid"}],
       "or things from the cargo": [{"key": "vehicles.contract-done", "variant": "DeliverThings"}]}},
@@ -3651,39 +3656,39 @@
     "2986": [{"key": "industry.hall", "variant": "slowed"}],
     "2985": {"parts": {"a hall opens": [{"key": "industry.hall", "variant": "opened"}], "halls take part": [{"key": "industry.halls-ran", "expect": {"halls": "> 0"}}]}},
     "2984": {"parts": {
-      "a holed sphere leaks gas": [{"key": "framework.toxic-release", "variant": "leak", "detail": "PhobosChemistry_ColdSphere", "expect": {"cells": "> 0"}}],
-      "split or let out, all at once": [{"key": "framework.toxic-release", "variant": "at once", "detail": "PhobosChemistry_ColdSphere", "expect": {"cells": "> 0"}}]
+      "a holed sphere leaks gas": [{"key": "framework.toxic-release", "variant": "leak", "detail": "*: PhobosChemistry_ColdSphere", "expect": {"cells": "> 0"}}],
+      "split or let out, all at once": [{"key": "framework.toxic-release", "variant": "at once", "detail": "*: PhobosChemistry_ColdSphere", "expect": {"cells": "> 0"}}]
     }},
     "2983": {"parts": {
-      "kept for ammonia": [{"key": "framework.store-kept", "variant": "ammonia", "detail": "PhobosChemistry_ColdSphere"}],
-      "ammonia taken in": [{"key": "framework.bulk-gas", "variant": "PhobosGas_Ammonia", "detail": "PhobosChemistry_ColdSphere"}],
-      "the urea works fed": [{"key": "framework.pipe-fed", "variant": "PhobosGas_Ammonia", "detail": "PhobosChemistry_UreaWorks"}]
+      "kept for ammonia": [{"key": "framework.store-kept", "variant": "ammonia", "detail": "*: PhobosChemistry_ColdSphere"}],
+      "ammonia taken in": [{"key": "framework.bulk-gas", "variant": "PhobosGas_Ammonia", "detail": "*: PhobosChemistry_ColdSphere"}],
+      "the urea works fed": [{"key": "framework.pipe-fed", "variant": "PhobosGas_Ammonia", "detail": "*: PhobosChemistry_UreaWorks"}]
     }},
     "2982": {"parts": {
       "a person lands under the author's canopy": [{"key": "airdrop.author-landed", "variant": "person"}, {"key": "airdrop.author-landed", "variant": "person-hurt"}],
       "a vehicle lands": [{"key": "airdrop.author-landed", "variant": "vehicle"}, {"key": "airdrop.author-landed", "variant": "vehicle-hard"}]
     }},
     "2981": {"parts": {
-      "people scatter": [{"key": "airdrop.author-wind", "variant": "person", "detail": "Hercules_Transport"}, {"key": "airdrop.author-wind", "variant": "person", "detail": "C295_Transport"}],
-      "crates scatter": [{"key": "airdrop.author-wind", "variant": "bundle", "detail": "Hercules_Transport"}, {"key": "airdrop.author-wind", "variant": "bundle", "detail": "C295_Transport"}],
-      "a vehicle scatters": [{"key": "airdrop.author-wind", "variant": "vehicle", "detail": "Hercules_Transport"}, {"key": "airdrop.author-wind", "variant": "vehicle", "detail": "C295_Transport"}]
+      "people scatter": [{"key": "airdrop.author-wind", "variant": "person"}],
+      "crates scatter": [{"key": "airdrop.author-wind", "variant": "bundle"}],
+      "a vehicle scatters": [{"key": "airdrop.author-wind", "variant": "vehicle"}]
     }},
     "2980": {"parts": {
       "It says the satellite is never in view": [{"key": "radio.satellite-windows", "variant": "never-in-view"}]
     }},
     "2979": {"parts": {
-      "an empty place is offered": [{"key": "airdrop.tile-offered", "detail": "Hercules_Transport"}, {"key": "airdrop.tile-offered", "detail": "C295_Transport"}],
-      "the reason is given": [{"key": "airdrop.tile-refused-why", "detail": "Hercules_Transport"}, {"key": "airdrop.tile-refused-why", "detail": "C295_Transport"}]
+      "an empty place is offered": [{"key": "airdrop.tile-offered", "detail": "*: Hercules_Transport"}, {"key": "airdrop.tile-offered", "detail": "*: C295_Transport"}],
+      "the reason is given": [{"key": "airdrop.tile-refused-why", "detail": "*: Hercules_Transport"}, {"key": "airdrop.tile-refused-why", "detail": "*: C295_Transport"}]
     }},
     "2978": {"parts": {
-      "people form a caravan": [{"key": "airdrop.tile", "variant": "caravan", "detail": "Hercules_Transport"}, {"key": "airdrop.tile", "variant": "caravan", "detail": "C295_Transport"}],
-      "cargo waits at a depot": [{"key": "airdrop.tile", "variant": "depot", "detail": "Hercules_Transport"}, {"key": "airdrop.tile", "variant": "depot", "detail": "C295_Transport"}],
-      "a gift to a settlement": [{"key": "airdrop.tile", "variant": "gift", "detail": "Hercules_Transport"}, {"key": "airdrop.tile", "variant": "gift", "detail": "C295_Transport"}]
+      "people form a caravan": [{"key": "airdrop.tile", "variant": "caravan", "detail": "*: Hercules_Transport"}, {"key": "airdrop.tile", "variant": "caravan", "detail": "*: C295_Transport"}],
+      "cargo waits at a depot": [{"key": "airdrop.tile", "variant": "depot", "detail": "*: Hercules_Transport"}, {"key": "airdrop.tile", "variant": "depot", "detail": "*: C295_Transport"}],
+      "a gift to a settlement": [{"key": "airdrop.tile", "variant": "gift", "detail": "*: Hercules_Transport"}, {"key": "airdrop.tile", "variant": "gift", "detail": "*: C295_Transport"}]
     }},
     "2975": {"parts": {
-      "the vehicle is weighed": [{"key": "vehicles.held-mass", "detail": "Hercules_Transport", "expect": {"kilograms": "> 100"}}, {"key": "vehicles.held-mass", "detail": "C295_Transport", "expect": {"kilograms": "> 100"}}],
-      "the Hold tab shows": [{"key": "vehicle.hold-tab", "variant": "other", "detail": "Hercules_Transport"}, {"key": "vehicle.hold-tab", "variant": "other", "detail": "C295_Transport"}],
-      "the tab puts it out": [{"key": "vehicle.hold", "variant": "unloaded", "detail": "Hercules_Transport"}, {"key": "vehicle.hold", "variant": "unloaded", "detail": "C295_Transport"}]
+      "the vehicle is weighed": [{"key": "vehicles.held-mass", "detail": "*: Hercules_Transport", "expect": {"kilograms": "> 100"}}, {"key": "vehicles.held-mass", "detail": "*: C295_Transport", "expect": {"kilograms": "> 100"}}],
+      "the Hold tab shows": [{"key": "vehicle.hold-tab", "variant": "other", "detail": "*: Hercules_Transport"}, {"key": "vehicle.hold-tab", "variant": "other", "detail": "*: C295_Transport"}],
+      "the tab puts it out": [{"key": "vehicle.hold", "variant": "unloaded", "detail": "*: Hercules_Transport"}, {"key": "vehicle.hold", "variant": "unloaded", "detail": "*: C295_Transport"}]
     }},
     "2974": {"parts": {
       "one of its guns hits a load": ["patches.ciws-parachute"],
@@ -4071,10 +4076,10 @@
       "a body purist left out": [{"key": "medical.triage-part-belief"}]
     }},
     "654": {"parts": {
-      "a painkiller draught by a doctor": [{"key": "medical.dose-job-made", "detail": "painkiller draught"}],
-      "an antitox draught taken in toxins": [{"key": "medical.toxic-self", "detail": "antitox draught"}, {"key": "medical.toxic-job-made", "detail": "antitox draught"}]
+      "a painkiller draught by a doctor": [{"key": "medical.dose-job-made", "detail": "*: painkiller draught"}],
+      "an antitox draught taken in toxins": [{"key": "medical.toxic-self", "detail": "*: antitox draught"}, {"key": "medical.toxic-job-made", "detail": "*: antitox draught"}]
     }},
-    "655": [{"key": "medical.dose-job-made", "detail": "antibiotics"}],
+    "655": [{"key": "medical.dose-job-made", "detail": "*: antibiotics"}],
     "615": {"parts": {
       "Neuroglue for biogel": [{"key": "medical.longterm-self", "variant": "Reservoir"}, {"key": "medical.longterm-job-made", "variant": "Reservoir"}],
       "the serum for a missing part": [{"key": "medical.longterm-self", "variant": "MissingPart"}, {"key": "medical.longterm-job-made", "variant": "MissingPart"}]
@@ -4273,13 +4278,13 @@
     "948": {"claims": "91ac42b487", "read": "ta-s4 to ta-s6 session", "parts": {"The evening call is made on the go": {"proof": "result", "evidence": [{"key": "radio.on-the-go", "variant": "EveningCallOnTheGo"}]}, "The caller never stops their work for it": {"needs": "the caller's job at the start and at the end of the call"}, "The hand-held's lamp shows it keyed": {"owner": "look"}, "The Log lists the call": {"owner": "words"}, "An evening call that ran its course gives both of them the mood": {"proof": "result", "evidence": ["radio.air-evening-call"]}, "Both get the mood after a call made on the go": {"needs": "whether the finished evening call was on the go or at a desk, with the mood read back from both"}, "A colonist with no hand-held in touch walks to a desk": {"needs": "an evening call begun at a desk by someone with no hand-held in touch"}, "No red error": {"proof": "clean"}}},
     "949": {"claims": "26cb9fc899", "read": "ta-s4 to ta-s6 session", "parts": {"The neighbour's call is taken on the go": {"proof": "result", "evidence": [{"key": "radio.on-the-go", "variant": "NeighbourCallOnTheGo"}]}, "The colonist keeps working for the hour": {"needs": "the colonist's job at the start and at the end of the call"}, "A neighbour's call carried to its end earns its thanks": {"proof": "result", "evidence": [{"key": "radio.neighbour-call", "variant": "medicine"}, {"key": "radio.neighbour-call", "variant": "repairs"}]}, "The neighbour's goodwill rises at the end of a call on the go": {"needs": "the goodwill read before and after, and that the call was on the go"}, "No red error": {"proof": "clean"}}},
     "950": {"parts": {"advice runs on the go": [{"key": "radio.on-the-go", "variant": "AdviceOnTheGo"}],
-      "split attention": [{"key": "radio.split-attention", "detail": "talking * through their work"}]}},
+      "split attention": [{"key": "radio.split-attention", "detail": "*: talking * through their work"}]}},
     "951": {"parts": {"the lesson runs on the go": [{"key": "radio.on-the-go", "variant": "LessonOnTheGo"}],
-      "split attention": [{"key": "radio.split-attention", "detail": "a lesson for *"}]}},
+      "split attention": [{"key": "radio.split-attention", "detail": "*: a lesson for *"}]}},
     "952": [{"key": "radio.on-the-go-ordered", "variant": "FactionCallOnTheGo"}],
     "953": {"claims": "7e624ff8e9", "read": "ta-s4 to ta-s6 session", "parts": {"The order puts the colony on the air from a hand-held": {"proof": "result", "evidence": [{"key": "radio.on-the-go-ordered", "variant": "BroadcastOnTheGo"}]}, "A message says the broadcast has begun": {"owner": "words"}, "The Log has a line for the broadcast": {"owner": "words"}, "The colonist keeps working while on the air": {"needs": "the colonist's job at the start and at the end of the broadcast"}, "The broadcast ends after its usual time": {"needs": "the length, and whether it was from a hand-held, in the note of a broadcast that ended"}, "No red error": {"proof": "clean"}}},
     "954": {"parts": {"ordered through a carrier": [{"key": "radio.on-the-go-ordered", "variant": "ContestOnTheGo"}],
-      "split attention": [{"key": "radio.split-attention", "detail": "working the contest"}]}},
+      "split attention": [{"key": "radio.split-attention", "detail": "*: working the contest"}]}},
     "955": [{"key": "radio.on-the-go-ordered", "variant": "ExpeditionOnTheGo"}],
     "956": [{"key": "radio.on-the-go-ordered", "variant": "SstvOnTheGo"}],
     "962": ["vehicles.errand-on-battery"],
@@ -4486,7 +4491,7 @@
     "732": [{"key": "framework.setup-wizard", "variant": "opened"}],
     "733": {"claims": "d1629f5d11", "read": "ta-s4 to ta-s6 session", "parts": {"a play style is picked": {"proof": "result", "evidence": [{"key": "framework.setup-wizard", "variant": "preset", "detail": "style *"}]}, "an answer is picked by hand": {"proof": "result", "evidence": [{"key": "framework.setup-wizard", "variant": "preset", "detail": "phobossetupq_*"}]}, "Harsh moves every question not answered by hand to its harsher answer": {"needs": "a note after a style is picked, with how many questions moved and how many should have"}, "the answer changed by hand stays": {"needs": "the hand-picked answers read again after the style is picked"}, "Show each setting lists that question's settings": {"needs": "a note when a question's settings are shown, with how many"}, "the last step lists every change": {"needs": "how many changes the last step listed, beside how many were made"}, "finished, the changed choices are kept": {"proof": "result", "evidence": [{"key": "framework.setup-wizard", "variant": "finished", "detail": "[1-9]* change(s)"}]}, "the choice of vehicles brings the restart question": {"needs": "a note when the wizard asks for a restart"}, "each mod's own settings show the same values": {"needs": "each changed setting read again from its mod after finishing"}}},
     "734": [{"key": "framework.setup-wizard", "variant": "skipped"}],
-    "735": {"parts": {"the page opens from the Dashboard": [{"key": "vehicles.schematic.opened", "detail": "PhobosVehicleSchematic_PistonLand"}], "flow marks drift with the setting on": ["vehicles.schematic.flow-marks"]}},
+    "735": {"parts": {"the page opens from the Dashboard": [{"key": "vehicles.schematic.opened", "detail": "*: PhobosVehicleSchematic_PistonLand"}], "flow marks drift with the setting on": ["vehicles.schematic.flow-marks"]}},
     "737": {"claims": "92e788cb25", "read": "ta-s4 to ta-s6 session", "parts": {"fallout doses people on the map": {"proof": "result", "evidence": [{"key": "health.fallout-dose", "detail": "*: [0-9]*.[1-9] mgy*"}, {"key": "health.fallout-dose", "detail": "*: [1-9]*"}]}, "each one's exposure climbs through the day": {"needs": "a person's gathered dose read hour by hour"}, "in the open it comes to about 5 Gy": {"needs": "the gathered dose after a day, with the cover the person had: open"}, "a wooden room takes about half": {"needs": "the share the person's cover let through, and the kind of cover: wood"}, "stone takes about a tenth": {"needs": "the share the person's cover let through, and the kind of cover: stone"}, "deep in a mountain almost nothing comes": {"needs": "the share the person's cover let through, and the kind of cover: mountain"}, "a late caravan takes it too, and less": {"needs": "hours since the burst and hours since the person arrived, in the dose note"}, "people outdoors gather dust on skin and clothes": {"needs": "a note when fallout dust settles on a person"}, "Rimatomics' clouds and sky still show": {"owner": "look"}, "Rimatomics' own dose does not add to ours": {"needs": "a check that a person's dose grew only by what we gave"}, "no red errors": {"proof": "clean"}}},
     "738": {"parts": {"a reserve is brought out": ["environment.held-pawns-out"]}},
     "739": {"parts": {"a lamp when dirty": [{"key": "vehicles.stage.fuelFilter", "variant": "dirty"}], "clogged, it loses power": [{"key": "vehicles.stage.fuelFilter", "variant": "clogged"}], "stale depot fuel is dirty": ["vehicles.fuel-dirt"]}},
@@ -4507,11 +4512,11 @@
     "745": [{"key": "vehicles.galley-caravan", "expect": {"meals": ">= 1"}}],
     "762": [{"key": "aircraft.control-held", "variant": "TakeoffRoll"}],
     "790": {"parts": {"each engine its own heat": [{"key": "vehicles.schematic.engine-heat", "variant": "differs"}]}},
-    "791": {"parts": {"the turbofan cutaway": [{"key": "vehicles.schematic.cutaway", "detail": "PhobosVehicleSchematic_TurbofanAircraft"}]}},
-    "792": [{"key": "vehicles.schematic.opened", "detail": "PhobosVehicleSchematic_PistonBoat"}],
-    "793": [{"key": "vehicles.schematic.opened", "detail": "PhobosVehicleSchematic_ElectricLand"}],
-    "794": {"parts": {"the boiler cutaway": [{"key": "vehicles.schematic.cutaway", "detail": "PhobosVehicleSchematic_Steam"}], "the water level": ["vehicles.schematic.level"]}},
-    "802": [{"key": "vehicles.schematic.opened", "detail": "PhobosVehicleSchematic_TurbineLand"}],
+    "791": {"parts": {"the turbofan cutaway": [{"key": "vehicles.schematic.cutaway", "detail": "*: PhobosVehicleSchematic_TurbofanAircraft"}]}},
+    "792": [{"key": "vehicles.schematic.opened", "detail": "*: PhobosVehicleSchematic_PistonBoat"}],
+    "793": [{"key": "vehicles.schematic.opened", "detail": "*: PhobosVehicleSchematic_ElectricLand"}],
+    "794": {"parts": {"the boiler cutaway": [{"key": "vehicles.schematic.cutaway", "detail": "*: PhobosVehicleSchematic_Steam"}], "the water level": ["vehicles.schematic.level"]}},
+    "802": [{"key": "vehicles.schematic.opened", "detail": "*: PhobosVehicleSchematic_TurbineLand"}],
     "804": {"parts": {"a watch at the desk": ["radio.watch-on"], "heard at the desk": [{"key": "radio.watch-heard", "variant": "desk"}], "heard on a hand-held": [{"key": "radio.watch-heard", "variant": "handheld"}], "the selective call wakes the one on call": [{"key": "radio.watch-heard", "variant": "selective call"}], "a missed call": [{"key": "radio.call-missed", "variant": "neighbour"}, {"key": "radio.call-missed", "variant": "raid warning"}]}},
     "805": {"claims": "f16aa83443", "read": "ta-s4 to ta-s6 session", "parts": {"A neighbour is answered by order": {"proof": "result", "evidence": [{"key": "radio.standing-order", "variant": "neighbours"}]}, "A message comes instead of the letter": {"needs": "that no letter was sent for a call answered by order"}, "The colonist goes on the radio for an hour": {"needs": "the hour given, noted with that it was by order"}, "A trader is asked for by order": {"proof": "result", "evidence": [{"key": "radio.standing-order", "variant": "trader"}]}, "Goodwill is spent": {"needs": "the faction's goodwill before and after the asking"}, "The faction's reply is in a message": {"owner": "words"}, "The Log names who called": {"owner": "words"}, "With too little silver nothing is asked": {"needs": "the order held back for want of silver, with the silver there and the silver set"}, "With too little silver a message says why": {"owner": "words"}, "No red error": {"proof": "clean"}}},
     "817": {"parts": {"a call for help heard": ["radio.help-call"], "a downed caller carried to a bed": [{"key": "radio.help-sent", "variant": "rescue"}], "a bleeding caller tended": [{"key": "radio.help-sent", "variant": "tend"}], "served on the urgent channel": ["radio.urgent-net"], "a call waits for a channel": ["radio.urgent-waiting"]}},
@@ -4549,14 +4554,14 @@
     "821": {"claims": "41f274a098", "read": "ta-s4 to ta-s6 session", "parts": {"An industrial town has its own set": {"proof": "result", "evidence": [{"key": "radio.settlement-kit", "variant": "PhobosRadio_KitIndustrial"}]}, "A spacer town has its own set": {"proof": "result", "evidence": [{"key": "radio.settlement-kit", "variant": "PhobosRadio_KitSpacer"}]}, "The Empire's town has its own set": {"proof": "result", "evidence": [{"key": "radio.settlement-kit", "variant": "PhobosRadio_KitEmpire"}]}, "Tribes and medieval towns are never listed and never answer": {"needs": "that no town of a faction below industrial has a radio without having been given one"}, "A spacer town reaches you from further away than an industrial one": {"needs": "the furthest a spacer town and an industrial one were heard, with the distances"}, "Calls to factions work": {"proof": "result", "evidence": ["radio.faction-call"]}, "Radio friends work": {"proof": "result", "evidence": ["radio.friend-chat"]}, "Factions' doctors work": {"proof": "result", "evidence": ["radio.faction-doctor"]}, "No red error": {"proof": "clean"}}},
     "803": {"parts": {"a search across the pages": [{"key": "framework.settings-pages", "variant": "search", "detail": "PhobosDthorga.RadioFramework"}], "changed only": [{"key": "framework.settings-pages", "variant": "changed only", "detail": "PhobosDthorga.RadioFramework"}], "a page reset to its defaults": [{"key": "framework.settings-pages", "variant": "reset", "detail": "PhobosDthorga.RadioFramework"}]}},
     "807": [{"key": "vehicles.warning-rising-quiet"}],
-    "828": [{"key": "vehicles.schematic.opened", "detail": "PhobosVehicleSchematic_*"}],
-    "777": {"parts": {"the turbine cutaway": [{"key": "vehicles.schematic.cutaway", "detail": "PhobosVehicleSchematic_TurbineAircraft"}], "the heat gradient": ["vehicles.schematic.heat"]}},
+    "828": [{"key": "vehicles.schematic.opened", "detail": "*: PhobosVehicleSchematic_*"}],
+    "777": {"claims": "2eb4531ec0", "read": "Test evidence details that fit no note", "parts": {"the turbine cutaway": {"proof": "result", "evidence": [{"key": "vehicles.schematic.cutaway", "detail": "*: PhobosVehicleSchematic_TurbineAircraft"}]}, "the heat gradient": {"proof": "result", "evidence": ["vehicles.schematic.heat"]}, "The compressor, hot section and turbine draw as one section with no seams": {"owner": "look"}, "The gas is cold blue when off, amber and orange at the burners when running, and fades back to blue after a stop": {"owner": "look"}}},
     "776": ["vehicles.schematic.order"],
     "775": {"parts": {"the Schematic tab": ["vehicles.schematic.tab"], "a lamp opens it at its part": ["vehicles.schematic.from-lamp"]}},
-    "768": [{"key": "vehicles.schematic.cutaway", "detail": "PhobosVehicleSchematic_PistonLand"}],
+    "768": [{"key": "vehicles.schematic.cutaway", "detail": "*: PhobosVehicleSchematic_PistonLand"}],
     "767": ["vehicles.chip-diagnosed"],
     "766": [{"key": "vehicles.partial-restore", "variant": "fuelFilter", "expect": {"before": "> 0"}}],
-    "765": {"parts": {"the aircraft page opens": [{"key": "vehicles.schematic.opened", "detail": "PhobosVehicleSchematic_Turb*Aircraft"}], "an engine's tab is pressed": ["vehicles.schematic.engine-tab"]}},
+    "765": {"parts": {"the aircraft page opens": [{"key": "vehicles.schematic.opened", "detail": "*: PhobosVehicleSchematic_Turb*Aircraft"}], "an engine's tab is pressed": ["vehicles.schematic.engine-tab"]}},
     "713": [{"key": "radio.world-cover-network", "variant": "PhobosRadioCover_RelayMast"}],
     "714": ["radio.world-cover-full-relay"],
     "704": {"claims": "417179c054", "read": "Second-reader pass on ta-s4 test claims", "checked": {"by": "Third reader of ta-s4 test claims", "as": "18652095c3"}, "parts": {
@@ -5368,7 +5373,7 @@
       "the loading grab burns fuel": [{"key": "vehicles.tipper-work-fuel", "variant": "grab"}],
       "an electric vehicle's lights draw on its pack": ["vehicles.converter-draw"]
     }},
-    "404": [{"key": "vehicles.part-restored", "detail": "hotSectionLife*"}],
+    "404": [{"key": "vehicles.part-restored", "detail": "*: hotSectionLife*"}],
     "403": {"claims": "91f7921bb9", "read": "ta-s4 to ta-s6 session", "parts": {"both wheels of the axle are ordered": {"needs": "the parts ordered by one choice on one wheel"}, "with one done the axle's row says it waits for the other": {"owner": "words"}, "once both are in, the axle is matched": {"proof": "result", "evidence": ["vehicles.axle-matched"]}, "the axle then gains the effect": {"needs": "the tyres' factor on the vehicle before and after the second wheel"}}},
     "421": ["vehicles.held-mass"],
     "410": {"parts": {
@@ -5379,7 +5384,7 @@
     "409": [{"key": "aircraft.strip-debris", "variant": "own-flight"}, {"key": "aircraft.strip-debris", "variant": "phase"}],
     "408": {"claims": "d82f37702a", "read": "ta-s4 to ta-s6 session", "parts": {"the launch is refused while engines are starting": {"needs": "a refusal, with how many engines were running"}, "the refusal says how many engines are running": {"owner": "words"}, "it is allowed once every engine runs": {"proof": "result", "evidence": ["aircraft.engines-started-in-turn"]}, "that takes about eight seconds": {"needs": "the time from the first engine to the last"}, "with the setting off it is allowed at once": {"needs": "no launch held for its engines while the setting is off"}}},
     "407": ["aircraft.engine-out-rating"],
-    "406": [{"key": "vehicles.part-restored", "detail": "brakeWear*"}],
+    "406": [{"key": "vehicles.part-restored", "detail": "*: brakeWear*"}],
     "405": {"claims": "7acabc792c", "read": "ta-s4 to ta-s6 session", "parts": {"a lopsided twin jet burns more fuel": {"proof": "result", "evidence": [{"key": "aircraft.lopsided-fuel", "detail": "*A-10*", "expect": {"factor": "> 1"}}, {"key": "aircraft.lopsided-fuel", "detail": "*Su-25*", "expect": {"factor": "> 1"}}]}, "it burns at most 7.5 % more": {"proof": "result", "evidence": [{"key": "aircraft.lopsided-fuel", "detail": "*A-10*", "expect": {"factor": "1.07..1.0751"}}, {"key": "aircraft.lopsided-fuel", "detail": "*Su-25*", "expect": {"factor": "1.07..1.0751"}}]}, "with one engine out it reaches a little less far": {"needs": "the route planner's range with one engine out and with both"}, "a helicopter with an engine out burns as before": {"needs": "no added fuel for a helicopter with an engine out"}, "the setting off restores the old burn": {"needs": "no added fuel while the setting is off"}}},
     "402": ["aircraft.lopsided-thrust"],
     "401": ["vehicles.damaged-engine-weaker"],

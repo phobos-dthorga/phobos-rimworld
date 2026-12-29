@@ -32,7 +32,7 @@ for word; the root's rules apply here too.
   the case (`variant`) where one feature has several (a stage, a warning level), and its figures (`values`) where the row expects an amount.
   **A note that builds its text or key at the call sits behind `Seen.Wants("key", thing)`** (or `Seen.On` for a built key), so it costs
   nothing with the setting off and only its first sighting with it on; `tests/test_seen_note_cost.py` refuses one that does not. In `config/test-evidence.json` split a row of several claims into `parts`, narrow a generic note with a `detail`
-  wildcard or a case, give `expect` figures where a hollow note could pass for a real one, and add an `order` rule where the design promises
+  wildcard or a case (a note puts its thing's name first, so ask for `*: WORDS`, never the bare Def name), give `expect` figures where a hollow note could pass for a real one, and add an `order` rule where the design promises
   one thing before another (a warning before a refusal). A note with nothing narrowing it stands for one row unless `shared` says why. The
   report's "figures off", "out of order" and "seen only before the row last changed" sections are faults to look into, never passes.
 

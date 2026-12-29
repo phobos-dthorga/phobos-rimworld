@@ -56,6 +56,41 @@ def noted_keys():
     return keys
 
 
+def arguments(text, at):
+    """The arguments of the call whose first one starts at <at>, split at its own commas."""
+    found, depth, start, quoted = [], 0, at, False
+    for i in range(at, len(text)):
+        c = text[i]
+        if c == '"' and text[i - 1] != '\\':
+            quoted = not quoted
+        if quoted:
+            continue
+        if c in '([{':
+            depth += 1
+        elif c in ')]}' and depth:
+            depth -= 1
+        elif c == ')' or c == ',' and not depth:
+            found.append(text[start:i].strip())
+            start = i + 1
+            if c == ')':
+                return found
+    return found
+
+
+def keys_named_first():
+    """The keys whose every note is given the thing it was seen on and what was seen, so its detail reads "thing: what" (SeenNotes.Detail)."""
+    first = {}
+    for text in code('src/**/*.cs'):
+        for call in NOTE.finditer(text):
+            given = [a for a in arguments(text, call.end()) if a]
+            if 'Result' in call[0]:
+                given = given[1:]
+            on = next((a[3:].strip() for a in given if a.startswith('on:')), given[0] if given and not re.match(r'\w+:(?!:)', given[0]) else 'null')
+            what = next((a[5:].strip() for a in given if a.startswith('what:')), given[1] if len(given) > 1 and not re.match(r'\w+:(?!:)', given[1]) else 'null')
+            first[call[1]] = first.get(call[1], True) and 'null' not in (on, what)
+    return {key for key, always in first.items() if always}
+
+
 def check_note_keys():
     """The keys the save checks' notes write (kit 1.129.0); a key with a {placeholder} counts up to it, as a prefix."""
     checks = json.loads(read('config/checks.json'))['checks']
@@ -142,6 +177,18 @@ class TestEvidenceMapTests(unittest.TestCase):
         cards = {card.get('id') for card in json.loads(read('config/decisions.json')).get('decisions', [])}
         self.assertEqual(set(), set(self.SAMPLED_BY_DETAIL.values()) - cards,
                          'a known one whose card is gone from config/decisions.json: act on the answer, then take it out here')
+
+    def test_a_detail_allows_for_the_things_name_before_it(self):
+        """Seen.Note writes "thing: what" when it is given both, so a detail asking for the bare "what" fits no note, ever, and says
+        nothing (29 Dec 2026: 55 rows, one with 767 notes waiting). A Def's name is never a thing's label, and words with neither a wildcard
+        nor a ": " are the whole detail. The report names the rest once a note comes (phobos-modkit's test-pass)."""
+        first = keys_named_first()
+        self.assertIn('framework.pipe-fed', first)
+        self.assertNotIn('health.fallout-laid', first, 'noted with no thing, so nothing stands before its detail')
+        bare = sorted({f'{row}: {item.key} "{item.detail}"' for row, parts in testpass.parse_mapping(self.map).items() for part in parts
+                       for item in part.items if item.key in first and item.detail is not None and not item.detail.startswith('*')
+                       and ': ' not in item.detail and ('_' in item.detail or '*' not in item.detail)})
+        self.assertEqual([], bare, 'ask for "*: WORDS": the note puts the name of the thing it was seen on first')
 
     def test_a_new_row_comes_with_its_claims(self):
         """docs/development/accepting-tests.md, TA8: from the map's claimsFrom on, each thing a row says passes is a part, with what settles it."""
