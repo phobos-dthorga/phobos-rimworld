@@ -1,0 +1,51 @@
+{
+  "file": "hold-mat-1.png",
+  "sha256": "5d66a209e51f62c3469d03da6652ea8179ea58e3707b04ada48fbb35477eef9d",
+  "date": "2026-12-29T17:11:07",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: one heavy protective floor mat, half rolled up. The lower half lies flat as a wide rectangle of thick dark grey-green woven fibre, sewn in a grid of six large squares with bold paler stitching, with a round steel eyelet in each of its two lower corners and a dark bound edge. The upper half is rolled into one fat roll lying straight across the full width at the top, the same dark grey-green, held by two tan webbing straps, each with a square dull steel buckle. The mat looks thick and heavy, never like a blanket or a sleeping bag. One object only.\n\nImage 1 is an approved item from the same game: match its outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/aircraft-armour-goods-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 588,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 332
+    },
+    "output_tokens": 1449,
+    "output_tokens_details": {
+      "image_tokens": 1449,
+      "text_tokens": 0
+    },
+    "total_tokens": 2037
+  },
+  "cost_usd": 0.0472,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 19.4,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+      "sha256": "283fee89f1e229f26791aca01cbdc852d01a82c792b721761b508370a01e40b8",
+      "role": "our approved satellite on its cradle from the same game: match its outline weight, shading and finish only; draw a completely different object"
+    }
+  ]
+}
