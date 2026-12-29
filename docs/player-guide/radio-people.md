@@ -100,7 +100,7 @@ where they stand.
 - **What takes a bearing:** a home with a **direction-finding array** on a mast, a listening post, a vehicle with a direction-finding set, and your client towns. A satellite that listens gives a rough place by itself.
 - **Spread them out.** Two ears side by side are little better than one. More calls close the place in.
 - **Where...** beside a net shows its stations on the world map, or asks a satellite for a picture of the likeliest town.
-- **The letter about a faction's orders says where they come from.** Switch on **follow up what is heard** on a recon satellite, and it goes to look by itself.
+- **The letter about a faction's orders says where they come from.** Switch on **follow up what is heard** on a recon satellite, and it goes to look by itself. It also takes one look at everybody you hear for the first time.
 - **Traders and ships that nobody had seen are found** when their calls are placed.
 - **Fox hunts**: colonists look for a hidden transmitter out of doors, for fun.
 

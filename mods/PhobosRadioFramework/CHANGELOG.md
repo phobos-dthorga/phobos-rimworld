@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.613.0] - 2026-12-30 - Draft
+
+A satellite that follows up what is heard looks at every net new to the colony too (docs/development/signals-intelligence-places.md): slice si-s4.5, row SI12, on the owner's answer of 30 Dec 2026 to card si-follow-orders, "Orders, and every net heard for the first time". The ten days are the agent's,
+for the owner to revise. The other five si- cards of that day are answered as built or as left out, and change nothing here. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A recon satellite that follows up what is heard now looks at everybody new, once.** When a station you never heard before has a name and a place, the satellite is asked for one close picture of its town. It does so within ten days of the first call, and only when it has little else to do: a faction's unusual orders still go first. The radio's log says so; no letter comes. The switch on the satellite still starts off.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Each net keeps one more small value.
+
 ## [0.612.0] - 2026-12-30 - Draft
 
 What a raid loses with its radio (docs/development/signals-intelligence-files.md): slice si-s2.4, row NR6, on the owner's card si-raid-operator-lost, "A mix of all three, as determined by the Storyteller?". That the storyteller

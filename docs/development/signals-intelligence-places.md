@@ -1,7 +1,7 @@
 # Where they send from: slice `si-s4` (30 Dec 2026)
 
-**Status (30 Dec 2026):** built but for one piece, on the owner's go of 30 Dec 2026 for `si-s1` to `si-s4` (Signals and Society 0.611.0). Test rows 3659 to 3665.
-Tracking collars (`si-s4.4`) wait for a card. Three cards wait for the owner: [the cards](#the-cards).
+**Status (30 Dec 2026):** built, on the owner's go of 30 Dec 2026 for `si-s1` to `si-s4` (Signals and Society 0.611.0, and one look at every new net, `si-s4.5`, 0.613.0). Test rows 3659 to 3665 and 3771.
+Tracking collars (`si-s4.4`) are left out, by the owner's answer. No card waits: [the cards](#the-cards).
 
 This is the plan and the build of rows **SI9, SI10 and SI12** of [signals intelligence](signals-intelligence.md), and **RN38 and RN42** of [life on the air](radio-life-on-the-air.md). Its slice is `si-s4` in
 `config/designs/si.json`. It reads the bearings that [intercept files](signals-intelligence-files.md) have kept since Signals and Society 0.609.0.
@@ -71,8 +71,11 @@ Nothing is saved but the bearings: a place is worked out again from the logs.
 ## One sensor tells another (`si-s4.2`, SI12)
 
 - **Where...** in the desk's window: show a station on the world map, or ask a satellite for a close picture of the likeliest town. Greyed with its reason without a satellite that takes pictures.
-- **Follow up what is heard**, a switch on each recon satellite, **off as built** [A, card `si-follow-orders`]. When a side's orders read as busier than usual or new, it is asked for a close look at the towns they come from:
+- **Follow up what is heard**, a switch on each recon satellite, **off as built** [A]. When a side's orders read as busier than usual or new, it is asked for a close look at the towns they come from:
   two at once [A], and none pictured in the last two days [A]. A town that gathers for an attack shows it in the picture, as it did before (FA32). It never reads the plan.
+- **Every net new to the colony gets one look, once** (`si-s4.5`) [O, card `si-follow-orders`: "Orders, and every net heard for the first time"; Signals and Society 0.613.0]. With the same switch on, a net that has a name, and
+  one town placed, within ten days of its first call [A] is pictured once. **Orders keep their place**: a new net takes only a satellite with fewer than two places to look at, where orders may use four [A]. If none is free, it is
+  tried again a quarter of a day later. No letter: a line in the radio's log. The ten days keep an old save from having every net it ever heard looked at. A town of your own is never looked at so.
 - **Picture fusion takes the signals log in** [O, SI12]. A thing heard sending at a place counts two fifths of what the eye needs [A] beside the pictures of that place taken within six hours. So a party the picture alone
   barely shows is found.
 
@@ -85,7 +88,7 @@ Real parallel: radio orienteering, with rules by the International Amateur Radio
 
 ## Tracking collars (`si-s4.4`, RN42)
 
-**Not built** [A]. A player can already see and select any animal on their map, so a collar would find what nobody lost. It would also need a paid picture for a new item. Card `si-collars`.
+**Left out** [O, card `si-collars`: "Leave them out"]. A player can already see and select any animal on their map, so a collar would find what nobody lost. It would also need a paid picture for a new item.
 
 ## The screens
 
@@ -100,6 +103,7 @@ may be; hovering lists every place; a net keeps its one name. Drawn as `intercep
 | A client town's | A link sum for a shortwave call your desk heard, a few a day, for each town until three have helped; the way home once an hour |
 | Places | The logs walked once when the window or a letter asks and a call has come in since: 1,500 calls a home at the most |
 | Somebody on the move | One walk of the logs for each of their calls that has a bearing |
+| A new net's look | Four times a day, for each net younger than ten days that has had none: its age, then a walk of the few recon satellites, then its places |
 | The save | About 100 bytes for each bearing beyond the first [A] |
 
 No figure is measured in the owner's game. Two dev actions help: **Listening: bearings on the last two days** and **Listening: where each station is placed**, which also says how far off each truly is, and how long it took.
@@ -110,15 +114,17 @@ New: more bearings and a rough place with a call, and one switch with each recon
 
 ## How it is proved
 
-Unit tests of `PlacingRule` and `FoxHuntRule`, one of them with 500 seeded pairs of bearings; rows 3659 to 3665.
+Unit tests of `PlacingRule` and `FoxHuntRule`, one of them with 500 seeded pairs of bearings, and of `NetReadingRule.StillNew`; rows 3659 to 3665 and 3771.
 
 ## The cards
 
-| Card | Question | Lean |
-| --- | --- | --- |
-| `si-follow-orders` | What may a satellite follow up by itself? | A side's orders only, as built |
-| `si-client-ears` | Do client towns take bearings for you for nothing? | Yes, as built |
-| `si-collars` | Tracking collars for animals: build them? | No |
+All three were answered on 30 Dec 2026.
+
+| Card | Question | Lean | Answer [O] |
+| --- | --- | --- | --- |
+| `si-follow-orders` | What may a satellite follow up by itself? | A side's orders only, as built | **"Orders, and every net heard for the first time"** (not the lean; built, `si-s4.5`) |
+| `si-client-ears` | Do client towns take bearings for you for nothing? | Yes, as built | "Yes, for nothing": as built |
+| `si-collars` | Tracking collars for animals: build them? | No | "Leave them out" |
 
 ## What a next game would need
 

@@ -152,6 +152,8 @@ public class PhobosTrafficRulesDef : PhobosRulesDef
     /// <summary>The most towns a satellite that follows up what is heard is sent to at once, and for how many days a place it pictured is left alone.</summary>
     public int followUpsAtOnce = 2;
     public float followUpAgainDays = 2f;
+    /// <summary>For how many days after its first call a net counts as new, and may have its one look (Radio 0.613.0).</summary>
+    public float newNetDays = 10f;
     /// <summary>How plainly a thing heard sending counts beside its pictures, where Picture fusion joins them: as a share of what the eye needs.</summary>
     public float heardPlainness = 0.4f;
     /// <summary>A fox hunt: how far off the transmitter is hidden, in cells, and what each tick of it teaches in Intellectual.</summary>

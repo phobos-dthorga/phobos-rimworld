@@ -36,7 +36,7 @@ Each named source is the source's own finding; how we use it is ours.
 
 | Row | What | Labels |
 | --- | --- | --- |
-| NS1 | **Who runs one.** Each industrial or higher faction with spies, client states or wars runs a station on HF, heard as any HF signal is (the radio's propagation tables). | [O] card N1 |
+| NS1 | **Who runs one.** Each industrial or higher faction with spies, client states or wars runs a station on HF, heard as any HF signal is (the radio's propagation tables). | [O] card N1; since Signals and Society 0.610.0 any with an enemy, and by the card `si-numbers-who` (30 Dec 2026) any with a client state, once another faction than the colony can have one |
 | NS2 | **What it sends follows real events.** How much it sends rises as a war of that faction nears or goes on (the wars' tension and fronts), with its client states and its raids; a quiet faction is a quiet station. No dice. | [O] card N1 |
 | NS3 | **Logging.** A colonist at an HF radio desk logs a station over days (a job, like radio watch), keeping groups in a log (an item, or pages of the radio log). | [A] |
 | NS4 | **Traffic analysis.** The log's volume alone warns: a station sending more than its usual warns of trouble coming from that faction, in a letter. | [O] card N2 |

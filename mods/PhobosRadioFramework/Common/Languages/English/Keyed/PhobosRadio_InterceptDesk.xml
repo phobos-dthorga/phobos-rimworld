@@ -78,7 +78,7 @@
   <PhobosRadioDesk_WhereNoSatellite>no satellite of ours takes pictures</PhobosRadioDesk_WhereNoSatellite>
   <PhobosRadioDesk_WhereAsked>asked for already</PhobosRadioDesk_WhereAsked>
   <PhobosRadioRecon_Follows>follow up what is heard</PhobosRadioRecon_Follows>
-  <PhobosRadioRecon_FollowsDesc>When a faction's orders on the air become busier than usual, or are heard for the first time, this satellite is asked by itself for a close picture of the towns they come from, as soon as those are placed by ear. Towns at one time, at most: {MOST}. The close pictures take room aboard and time to send down, as any other does.</PhobosRadioRecon_FollowsDesc>
+  <PhobosRadioRecon_FollowsDesc>When a faction's orders on the air become busier than usual, or are heard for the first time, this satellite is asked by itself for a close picture of the towns they come from, as soon as those are placed by ear. Towns at one time, at most: {MOST}. Any other station heard for the first time gets one look too, once it has a name and a place, when the satellite has little else to do. The close pictures take room aboard and time to send down, as any other does.</PhobosRadioRecon_FollowsDesc>
 
   <PhobosRadioDesk_ReadingTooEarly>too early to say</PhobosRadioDesk_ReadingTooEarly>
   <PhobosRadioDesk_ReadingUsual>as usual</PhobosRadioDesk_ReadingUsual>

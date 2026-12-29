@@ -177,6 +177,8 @@ public sealed class HeardNet : IExposable
     /// <summary>What was told of it last, usual for nothing, and when.</summary>
     public NetReading told = NetReading.Usual;
     public int toldTick;
+    /// <summary>Whether a satellite that follows up what is heard was sent to look at it as a new one, which happens once (Radio 0.613.0).</summary>
+    public bool looked;
 
     public TrafficNet Net => new(faction, other, word);
 
@@ -219,6 +221,7 @@ public sealed class HeardNet : IExposable
         Scribe_Values.Look(ref bandLast, "PhobosHeardNet_BandLast", "");
         Scribe_Values.Look(ref told, "PhobosHeardNet_Told", NetReading.Usual);
         Scribe_Values.Look(ref toldTick, "PhobosHeardNet_ToldTick");
+        Scribe_Values.Look(ref looked, "PhobosHeardNet_Looked");
         word ??= "";
         bandLast ??= "";
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;

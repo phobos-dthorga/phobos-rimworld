@@ -84,6 +84,7 @@
     <freshTicks>15000</freshTicks>
     <followUpsAtOnce>2</followUpsAtOnce>
     <followUpAgainDays>2</followUpAgainDays>
+    <newNetDays>10</newNetDays>
     <heardPlainness>0.4</heardPlainness>
     <!-- A fox hunt, a colonist's own fun. -->
     <foxCells>25~60</foxCells>

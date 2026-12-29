@@ -139,6 +139,13 @@ public class NetReadingRuleTests
         Assert.Equal(24, NetReadingRule.NumberLists(3, 2, 4, 4, 8, 24));
     }
 
+    [Theory]
+    [InlineData(1000, 1000, true)]
+    [InlineData(1000, 601000, true)]
+    [InlineData(1000, 601001, false)]
+    [InlineData(2000, 1000, false)]
+    public void ANetIsNewForAWhileAfterItsFirstCall(int first, int now, bool isNew) => Assert.Equal(isNew, NetReadingRule.StillNew(first, now, 600000));
+
     [Fact]
     public void PartsOfADayRunOnThroughZero()
     {

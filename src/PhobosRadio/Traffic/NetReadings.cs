@@ -83,6 +83,8 @@ public static class NetReadings
             // Radio 0.611.0: a town placed only since its orders were told of is looked at now.
             if (net.word == PhobosTrafficRulesDef.Orders && Unusual(net.told) && Unusual(Of(net).What)) Recon.ReconFollowUps.Consider(net.Net);
         }
+        // Radio 0.613.0: once every side's orders have had their turn, a net new to the colony gets its one look.
+        foreach (HeardNet net in store.nets) Recon.ReconFollowUps.ConsiderNew(net, now);
         if (slot % 4 == 0) Report(store);
     }
 

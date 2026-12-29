@@ -3,10 +3,10 @@
 **Status (30 Dec 2026):** built are `si-nf-s1` (the flood of recon notices: Framework 0.978.0, Signals and Society 0.591.0),
 `si-s1`, [the traffic ledger](signals-intelligence-ledger.md) (Framework 0.1002.0, Signals and Society 0.608.0), `si-s2`, [intercept files](signals-intelligence-files.md)
 (Framework 0.1004.0, Signals and Society 0.609.0), `si-s3`, [the intercept desk](signals-intelligence-desk.md) (Signals and Society 0.610.0), and `si-s4`,
-[where they send from](signals-intelligence-places.md) (Signals and Society 0.611.0), all but one piece of each. On 30 Dec 2026 the owner gave a go for `si-s1` to `si-s4`; the rest of
+[where they send from](signals-intelligence-places.md) (Signals and Society 0.611.0 and 0.613.0). Of `si-s3`, other people's papers wait for towns that print them; tracking collars are left out. On 30 Dec 2026 the owner gave a go for `si-s1` to `si-s4`; the rest of
 `config/designs/si.json` are sketches. The owner answered all twelve of its cards the same day ([the answers](#the-cards-and-the-owners-answers)):
-none of those waits. The three from `si-s2` are answered too ([the answers](signals-intelligence-files.md#the-cards)). Three from `si-s3` do ([its cards](signals-intelligence-desk.md#the-cards)) and three from `si-s4`
-([its cards](signals-intelligence-places.md#the-cards)). **An answer is not a go.**
+none of those waits. The three from `si-s2` are answered too ([the answers](signals-intelligence-files.md#the-cards)). So are the three from `si-s3` ([its cards](signals-intelligence-desk.md#the-cards)) and the three from `si-s4`
+([its cards](signals-intelligence-places.md#the-cards)), on 30 Dec 2026. **An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
 **[S]** a real-world source, listed under "Real parallels and their sources" · **[unverified]** a source not confirmed well enough.
@@ -507,7 +507,7 @@ The list is `config/designs/si.json`. `si-nf-s1`, `si-s1`, `si-s2` and most of `
 | `si-s1` | Keep what is heard: the ledger and its kinds, watch only ([built](signals-intelligence-ledger.md), 30 Dec 2026) | SI1, SI2, SI35 |
 | `si-s2` | An intercept is a file, and every ear writes it ([built](signals-intelligence-files.md), 30 Dec 2026) | SI3, SI7, SI8, SI20 |
 | `si-s3` | The intercept desk, and one rule for reading traffic ([built](signals-intelligence-desk.md) but for SI5, 30 Dec 2026) | SI5, SI6, SI18, SI28 |
-| `si-s4` | A satellite hears, bearings close in ([built](signals-intelligence-places.md) but for RN42, 30 Dec 2026) | SI9, SI10, SI12 |
+| `si-s4` | A satellite hears, bearings close in ([built](signals-intelligence-places.md), 30 Dec 2026; RN42 left out) | SI9, SI10, SI12 |
 | `si-s5` | Sureness and the daily summary | SI31, SI33 |
 | `si-s6` | Levels of protection, and knowing a net | SI21, SI22, SI27 |
 | `si-s7` | Breaking as work; keys and captured books; old logs | SI24 to SI26 |

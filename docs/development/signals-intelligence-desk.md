@@ -1,7 +1,7 @@
 # The intercept desk: slice `si-s3` (30 Dec 2026)
 
 **Status (30 Dec 2026):** built but for one piece, on the owner's go of 30 Dec 2026 for `si-s1` to `si-s4` (Signals and Society 0.610.0). Test rows 3652 to 3658.
-Reading other people's papers (`si-s3.6`) waits. Three cards wait for the owner: [the cards](#the-cards).
+Reading other people's papers (`si-s3.6`) waits for towns that print their own. No card waits: [the cards](#the-cards).
 
 This is the plan and the build of rows **SI6, SI18 and SI28** of [signals intelligence](signals-intelligence.md), **NS1 to NS4 and NS8 to NS10** of [numbers stations](numbers-stations.md), and
 **RE1 and RE9** of [everyday radio](radio-everyday-and-radar.md). Its slice is `si-s3` in `config/designs/si.json`. It reads [intercept files](signals-intelligence-files.md).
@@ -71,7 +71,9 @@ table says what to do. The watch's button and **Follow** stay visible, greyed wi
 
 ## Numbers stations (`si-s3.3`, NS1 to NS4)
 
-- **Who** [A, card `si-numbers-who`]: any industrial faction or better with an enemy and a town that sends on shortwave. Its main town reads them out.
+- **Who** [O, card `si-numbers-who`: "Any with an enemy or a client state"]: any industrial faction or better with an enemy and a town that sends on shortwave. Its main town reads them out.
+  **The client states change nothing yet** [C]: only the colony has any in this game. No other faction is ever anybody's patron, so there is none to add, and the card was wrong to promise "a few more stations". When other
+  factions can hold client states, one without an enemy runs a station too. The colony's own messages to its clients are NS6 (slice `si-s11`).
 - **How much:** four lists a day of five minutes, four more for each war it fights and eight for each attack it plans, 24 at most [A]. So how often it speaks is true, and there is no dice [O, card N1].
 - **What it says** is under a one-time pad, which nothing breaks [O, card N2].
 - **NS3 and NS4 need nothing of their own:** the log is an intercept file, and a station that reads out more than usual is told at once by the rule above, as a net that carries orders.
@@ -85,12 +87,12 @@ were made out. Not built: scanning on a hand-held, and finding a listener card t
 ## Heard, not rolled (`si-s3.5`, RE9)
 
 The roll "about every 6 days" is gone. A town that something bad befell now calls for help on the air, in clear; a trading party reports as it sets out, as it did. When somebody at home understands such a call from a
-friend, the same letter comes as before. Four days lie between two at the least [A, card `si-region-days`]. The letter for help says what befell the town. The trader who turns for you is still a caravan of its own: the
+friend, the same letter comes as before. Four days lie between two at the least [O, card `si-region-days`]. The letter for help says what befell the town. The trader who turns for you is still a caravan of its own: the
 party on the road goes on [a simplification, as before].
 
 ## Other people's papers (`si-s3.6`, SI5)
 
-**Not built.** It needs towns that print their own papers (GZ27 to GZ31), and none do. Card `si-open-sources`.
+**Not built.** It waits for towns that print their own papers (GZ27 to GZ31), and none do [O, card `si-open-sources`].
 
 ## What it costs
 
@@ -115,11 +117,13 @@ Unit tests of `NetReadingRule`; save check `listening-hours-kept`; rows 3652 to 
 
 ## The cards
 
-| Card | Question | Lean |
-| --- | --- | --- |
-| `si-numbers-who` | Which factions run a numbers station? | Any with an enemy, as built |
-| `si-region-days` | How often may an overheard call for help, or a trader setting out, ask you something? | Every four days at most, as built |
-| `si-open-sources` | Does reading other people's news wait for towns' own papers? | Yes |
+All three were answered on 30 Dec 2026.
+
+| Card | Question | Lean | Answer [O] |
+| --- | --- | --- | --- |
+| `si-numbers-who` | Which factions run a numbers station? | Any with an enemy, as built | **"Any with an enemy or a client state"** (not the lean; the second half waits until another faction can have one) |
+| `si-region-days` | How often may an overheard call for help, or a trader setting out, ask you something? | Every four days at most, as built | "Four days at the least": as built |
+| `si-open-sources` | Does reading other people's news wait for towns' own papers? | Yes | "Wait for the towns' papers" |
 
 ## What a next game would need
 

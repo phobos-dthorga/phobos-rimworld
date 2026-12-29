@@ -130,7 +130,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     List<ReconSense> off = new();
     /// <summary>The senses carried and switched on, worked out again when a switch moves. Never saved.</summary>
     List<ReconPayloadProps>? on;
-    /// <summary>Whether it is sent by itself to the towns a side's orders come from, once they are heard to be busy (Radio 0.611.0, SI12; <see cref="ReconFollowUps"/>). Off as built. Saved.</summary>
+    /// <summary>Whether it is sent by itself to the towns a side's orders come from, once they are heard to be busy, and once to each net new to the colony (Radio 0.611.0, 0.613.0, SI12; <see cref="ReconFollowUps"/>). Off as built. Saved.</summary>
     bool followsHeard;
 
     /// <summary>Whether it follows up what is heard, and can: it is not silent, and has a sense switched on that takes pictures.</summary>

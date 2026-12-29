@@ -1038,7 +1038,7 @@ written below as it was put, every option kept, the agent's lean first.
 | Row | What | Asked by card |
 | --- | --- | --- |
 | DP1 | **The kinds of treaty** | 1 |
-| DP2 | **Treaties between other factions** | 2 |
+| DP2 | **Treaties between other factions**. Should they ever come to hold client states, such a side runs a numbers station too ([NS1](numbers-stations.md), the owner's card `si-numbers-who`) | 2 |
 | DP3 | **What decides a yes**: goodwill and trust lines per kind (agent's figures, below) | 3 |
 | DP4 | **Trust from a ledger of promises**: kept and broken, fading with the years | 4 |
 | DP5 | **How long a treaty runs** | 5 |

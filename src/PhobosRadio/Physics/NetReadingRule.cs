@@ -165,6 +165,9 @@ public static class NetReadingRule
         return read.Chance < line ? NetTelling.Line : NetTelling.Nothing;
     }
 
+    /// <summary>Whether a net first heard at a tick is still new to the colony: within so many ticks of its first call.</summary>
+    public static bool StillNew(int first, int now, int forTicks) => first <= now && now - first <= forTicks;
+
     // ---- The desk's own ear ----
 
     /// <summary>The place in a list of bands that somebody going through them all is on at a tick: so long on each, then the next, round and round. -1 with none.</summary>
