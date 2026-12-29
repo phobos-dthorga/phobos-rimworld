@@ -11,6 +11,7 @@
   <PhobosRadioNetRead_Headline>Our listeners report changes on {COUNT} nets.</PhobosRadioNetRead_Headline>
   <PhobosRadioNetRead_HeadlineOne>Our listeners report a change on one net.</PhobosRadioNetRead_HeadlineOne>
 
+  <PhobosRadioFoxHunt_Found>{PAWN} found the hidden transmitter. Bearings taken: {COUNT}.</PhobosRadioFoxHunt_Found>
   <PhobosRadioListening_Scanned>{PAWN} turned the dial for a while. Other people's calls made out: {COUNT}.</PhobosRadioListening_Scanned>
 
   <!-- The intercept desk's window. -->
@@ -57,6 +58,27 @@
   <PhobosRadioDesk_Unfollow>Following</PhobosRadioDesk_Unfollow>
   <PhobosRadioDesk_FollowTip>The listening watch keeps to this net and goes with it from band to band.</PhobosRadioDesk_FollowTip>
   <PhobosRadioDesk_FollowAir>Pilots speak on air bands, which this desk does not hear. A listening post does.</PhobosRadioDesk_FollowAir>
+
+  <!-- Where a net is sent from (Radio 0.611.0; docs/development/signals-intelligence-places.md). {WHERE} is PhobosRadioPlaced_Where. -->
+  <PhobosRadioPlaced_Where>{PLACE}, give or take {KM} km</PhobosRadioPlaced_Where>
+  <PhobosRadioPlaced_ByEars>bearings from {COUNT} places</PhobosRadioPlaced_ByEars>
+  <PhobosRadioPlaced_ByPass>a satellite passing over</PhobosRadioPlaced_ByPass>
+  <PhobosRadioPlaced_ByBoth>a satellite passing over; places on the ground with a bearing: {COUNT}</PhobosRadioPlaced_ByBoth>
+  <PhobosRadioPlaced_From>The last of its stations we could place: {WHERE}.</PhobosRadioPlaced_From>
+  <PhobosRadioPlaced_Looks>{SATELLITE} looks at {TOWN} on its next pass that can.</PhobosRadioPlaced_Looks>
+  <PhobosRadioPlaced_LooksLog>{SATELLITE} is to picture {TOWN}, where {NET} was placed by ear.</PhobosRadioPlaced_LooksLog>
+  <PhobosRadioDesk_Where>Where...</PhobosRadioDesk_Where>
+  <PhobosRadioDesk_WhereTip>Where its stations stand, as far as bearings and satellites say: see one on the world map, or ask a satellite for a picture of the town it most likely is.</PhobosRadioDesk_WhereTip>
+  <PhobosRadioDesk_WhereUnknown>None of its stations is placed yet. That takes bearings from two places well apart (a direction-finding array at a home, a listening post on a mast, a vehicle with a direction-finding set, a client town), or a satellite that listens.</PhobosRadioDesk_WhereUnknown>
+  <PhobosRadioDesk_WhereOne>Placed: {WHERE}</PhobosRadioDesk_WhereOne>
+  <PhobosRadioDesk_WhereMore>Placed: {WHERE}, and {MORE} more</PhobosRadioDesk_WhereMore>
+  <PhobosRadioDesk_WhereAll>Stations placed, the last heard first:\n{PLACES}</PhobosRadioDesk_WhereAll>
+  <PhobosRadioDesk_WhereShow>Show on the world map: {WHERE}</PhobosRadioDesk_WhereShow>
+  <PhobosRadioDesk_WhereAsk>Ask a satellite for a picture of {TOWN}, the likeliest town</PhobosRadioDesk_WhereAsk>
+  <PhobosRadioDesk_WhereNoSatellite>no satellite of ours takes pictures</PhobosRadioDesk_WhereNoSatellite>
+  <PhobosRadioDesk_WhereAsked>asked for already</PhobosRadioDesk_WhereAsked>
+  <PhobosRadioRecon_Follows>follow up what is heard</PhobosRadioRecon_Follows>
+  <PhobosRadioRecon_FollowsDesc>When a faction's orders on the air become busier than usual, or are heard for the first time, this satellite is asked by itself for a close picture of the towns they come from, as soon as those are placed by ear. Towns at one time, at most: {MOST}. The close pictures take room aboard and time to send down, as any other does.</PhobosRadioRecon_FollowsDesc>
 
   <PhobosRadioDesk_ReadingTooEarly>too early to say</PhobosRadioDesk_ReadingTooEarly>
   <PhobosRadioDesk_ReadingUsual>as usual</PhobosRadioDesk_ReadingUsual>

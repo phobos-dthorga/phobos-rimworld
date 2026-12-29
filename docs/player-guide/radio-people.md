@@ -93,6 +93,17 @@ where they stand.
 - **Numbers stations** are voices that read out figures to spies. Nobody can break them, but one that reads more than usual means trouble.
 - **A colonist may turn the dial for fun** at any shortwave desk, and writes down what goes by.
 
+### Where they send from
+
+**Two ears far apart can place a station on the map.** Each gives a line, and the lines cross. The desk's window says where, and how far off that may be.
+
+- **What takes a bearing:** a home with a **direction-finding array** on a mast, a listening post, a vehicle with a direction-finding set, and your client towns. A satellite that listens gives a rough place by itself.
+- **Spread them out.** Two ears side by side are little better than one. More calls close the place in.
+- **Where...** beside a net shows its stations on the world map, or asks a satellite for a picture of the likeliest town.
+- **The letter about a faction's orders says where they come from.** Switch on **follow up what is heard** on a recon satellite, and it goes to look by itself.
+- **Traders and ships that nobody had seen are found** when their calls are placed.
+- **Fox hunts**: colonists look for a hidden transmitter out of doors, for fun.
+
 ### Standing orders
 
 **A button on each station: what whoever listens may do without asking you.** An order ticked on any working station counts.

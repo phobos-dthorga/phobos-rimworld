@@ -25,7 +25,7 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
     public const string ReasonOwn = "own", ReasonFriend = "friend", ReasonWeekly = "weekly";
 
     /// <summary>How it was found out, as saved keys.</summary>
-    public const string FoundRadio = "radio", FoundRadar = "radar", FoundSeen = "seen", FoundMail = "mail", FoundAis = "ais", FoundSonar = "sonar";
+    public const string FoundRadio = "radio", FoundRadar = "radar", FoundSeen = "seen", FoundMail = "mail", FoundAis = "ais", FoundSonar = "sonar", FoundPlaced = "placed";
 
     const int LookTicks = GenDate.TicksPerHour, ListenEvery = 2;
 
@@ -262,10 +262,19 @@ public static class GroundTraffic
         else Found(party, GameComponent_PhobosGroundTraffic.FoundRadio, reader);
     }
 
+    /// <summary>Bearings from several places crossed on a party or a ship as it called (Radio 0.611.0; docs/development/signals-intelligence-places.md): found, whoever listened.</summary>
+    internal static void PlacedByEar(WorldObject_PhobosRoadTraveller party, Traffic.PlacedStation at)
+    {
+        if (party is WorldObject_PhobosShip ship) SeaTraffic.Found(ship, GameComponent_PhobosGroundTraffic.FoundPlaced, null);
+        else Found(party, GameComponent_PhobosGroundTraffic.FoundPlaced, null);
+    }
+
     static void Found(WorldObject_PhobosRoadTraveller party, string how, Pawn? who)
     {
         party.foundBy = how;
-        string text = (how == GameComponent_PhobosGroundTraffic.FoundRadio
+        string text = (how == GameComponent_PhobosGroundTraffic.FoundPlaced
+            ? "PhobosRadioGround_Placed".Translate(party.Faction.Name.Named("FACTION"), party.fromName.Named("FROM"), party.toName.Named("TO"))
+            : how == GameComponent_PhobosGroundTraffic.FoundRadio
             ? "PhobosRadioGround_Heard".Translate(who!.LabelShort.Named("LISTENER"), party.Faction.Name.Named("FACTION"), party.fromName.Named("FROM"), party.toName.Named("TO"))
             : "PhobosRadioGround_Seen".Translate(party.Faction.Name.Named("FACTION"), party.fromName.Named("FROM"), party.toName.Named("TO"))).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
@@ -398,6 +407,7 @@ public static class GroundTraffic
         {
             GameComponent_PhobosGroundTraffic.FoundRadio => "PhobosRadioGround_KnownRadio".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundRadar => "PhobosRadioGround_KnownRadar".Translate().Resolve(),
+            GameComponent_PhobosGroundTraffic.FoundPlaced => "PhobosRadioGround_KnownPlaced".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundSeen => "PhobosRadioGround_KnownSeen".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundMail => "PhobosRadioGround_KnownMail".Translate().Resolve(),
             _ => "PhobosRadioGround_KnownAll".Translate().Resolve(),

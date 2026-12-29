@@ -130,6 +130,14 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     List<ReconSense> off = new();
     /// <summary>The senses carried and switched on, worked out again when a switch moves. Never saved.</summary>
     List<ReconPayloadProps>? on;
+    /// <summary>Whether it is sent by itself to the towns a side's orders come from, once they are heard to be busy (Radio 0.611.0, SI12; <see cref="ReconFollowUps"/>). Off as built. Saved.</summary>
+    bool followsHeard;
+
+    /// <summary>Whether it follows up what is heard, and can: it is not silent, and has a sense switched on that takes pictures.</summary>
+    internal bool FollowsHeard => followsHeard && Looks;
+
+    /// <summary>Whether it can be asked for a picture at all now.</summary>
+    internal bool Looks => !Satellite.Silent && On.Any(static one => one.Pictures);
 
     public WorldObjectCompProperties_ReconCamera Props => (WorldObjectCompProperties_ReconCamera)props;
     public WorldObject_PhobosSatellite Satellite => (WorldObject_PhobosSatellite)parent;
@@ -406,6 +414,14 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
                 };
             }
         }
+        yield return new Command_Toggle
+        {
+            defaultLabel = "PhobosRadioRecon_Follows".Translate(),
+            defaultDesc = "PhobosRadioRecon_FollowsDesc".Translate(Traffic.PhobosTrafficRulesDef.Current.followUpsAtOnce.Named("MOST")),
+            icon = UI.RadioTextures.FollowsHeard,
+            isActive = () => followsHeard,
+            toggleAction = () => followsHeard = !followsHeard,
+        };
         if (tasks.Count > 0)
             yield return new Command_Action
             {
@@ -436,6 +452,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         Scribe_Values.Look(ref sweep, "PhobosReconSweep", ReconSweep.Standard);
         Scribe_Collections.Look(ref off, "PhobosReconOff", LookMode.Value);
         Scribe_Values.Look(ref turns, "PhobosReconTurns");
+        Scribe_Values.Look(ref followsHeard, "PhobosReconFollowsHeard");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         aboard ??= new List<ReconPicture>();
         tasks ??= new List<ReconTask>();

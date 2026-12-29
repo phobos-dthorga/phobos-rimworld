@@ -171,6 +171,7 @@ public static class SeaTraffic
             : how == GameComponent_PhobosGroundTraffic.FoundRadar ? "PhobosRadioSea_OnRadar".Translate(name, faction, from, to)
             : how == GameComponent_PhobosGroundTraffic.FoundAis ? "PhobosRadioSea_OnAis".Translate(name, faction, from, to)
             : how == GameComponent_PhobosGroundTraffic.FoundSonar ? "PhobosRadioSea_OnSonar".Translate(name, faction, from, to)
+            : how == GameComponent_PhobosGroundTraffic.FoundPlaced ? "PhobosRadioSea_Placed".Translate(name, faction, from, to)
             : "PhobosRadioSea_Seen".Translate(name, faction, from, to)).Resolve());
         // LR50 (Radio 0.440.0): what she carries, as her crew or her papers say it.
         if (ship.CargoNow is { Empty: false } hold)
@@ -226,6 +227,7 @@ public static class SeaTraffic
             GameComponent_PhobosGroundTraffic.FoundRadio => "PhobosRadioSea_KnownRadio".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundAis => "PhobosRadioSea_KnownAis".Translate().Resolve(),
             GameComponent_PhobosGroundTraffic.FoundSonar => "PhobosRadioSea_KnownSonar".Translate().Resolve(),
+            GameComponent_PhobosGroundTraffic.FoundPlaced => "PhobosRadioSea_KnownPlaced".Translate().Resolve(),
             _ => "PhobosRadioSea_KnownAll".Translate().Resolve(),
         };
         // LR53: while a home's AIS receiver hears her, what she says of herself, and her course as the home's tracks follow it.

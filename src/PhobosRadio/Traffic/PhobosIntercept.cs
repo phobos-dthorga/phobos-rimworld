@@ -35,8 +35,15 @@ public sealed class HeardCall : IExposable
     public float bearing, error;
     /// <summary>Whether somebody was listening as it was heard, and whether what it said is known.</summary>
     public bool listened, read;
+    /// <summary>Bearings other ears took on the same call; null for none. And from a satellite, which takes no bearing, about where it was sent from and within how many tiles (Radio 0.611.0).</summary>
+    public List<EarBearing>? others;
+    public PlanetTile near = PlanetTile.Invalid;
+    public float within;
 
     public bool HasBearing => error > 0f;
+
+    /// <summary>Whether it says anything of where it was sent from (<see cref="StationPlaces"/>).</summary>
+    public bool Places => HasBearing || others is { Count: > 0 } || within > 0f;
 
     public PhobosTrafficKindDef? Kind => DefDatabase<PhobosTrafficKindDef>.GetNamedSilentFail(kind);
 
@@ -75,7 +82,12 @@ public sealed class HeardCall : IExposable
         Scribe_Values.Look(ref error, "PhobosIntercept_Error");
         Scribe_Values.Look(ref listened, "PhobosIntercept_Listened");
         Scribe_Values.Look(ref read, "PhobosIntercept_Read");
+        Scribe_Values.Look(ref near, "PhobosIntercept_Near", PlanetTile.Invalid);
+        Scribe_Values.Look(ref within, "PhobosIntercept_Within");
+        // Written only where there are any: most calls have none.
+        if (Scribe.mode != LoadSaveMode.Saving || others is { Count: > 0 }) Scribe_Collections.Look(ref others, "PhobosIntercept_Others", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        others?.RemoveAll(static one => one == null);
         band ??= "";
         kind ??= "";
         protection ??= "";

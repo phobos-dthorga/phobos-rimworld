@@ -1,0 +1,80 @@
+[
+ {
+  "name": "radio-intercept-desk-button",
+  "title": "Intercept desk",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A pair of dark grey headphones with two big round ear cups resting on an open notebook with cream pages covered in short grey lines, and a yellow pencil lying across the page. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No flag, no text, no letters, no numbers, no hands, no people.",
+  "subject": "a pair of dark grey headphones with two big round ear cups resting on an open notebook with cream pages covered in short grey lines, and a yellow pencil lying across the page",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   5011,
+   5012,
+   5013,
+   5014
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/InterceptDesk.png",
+   "pixels": 128,
+   "why": "The intercept desk button on every radio station (Signals and Society 0.610.0, docs/development/signals-intelligence-desk.md). It borrows the radar's Listen headphones and finds this picture by itself once it ships. An icon, so made locally (assets/AGENTS.md). The owner's words, going to bed on 30 Dec 2026: \"There's a GPU queue running and if you require any art or sounds, just let it know what you need and the priority.\""
+  }
+ },
+ {
+  "name": "radio-intercept-desk-fitting",
+  "title": "Intercept desk upgrade",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A squat dark green metal radio receiver box seen from the front, with one very large round cream dial in the middle, a red needle on the dial, two black knobs below it, and a pair of black headphones hanging over its top right corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No flag, no text, no letters, no numbers, no hands, no people.",
+  "subject": "a squat dark green metal radio receiver box seen from the front, with one very large round cream dial in the middle, a red needle on the dial, two black knobs below it, and a pair of black headphones hanging over its top right corner",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   5021,
+   5022,
+   5023,
+   5024
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Fittings/InterceptDesk.png",
+   "pixels": 128,
+   "why": "The intercept desk upgrade (PhobosRadio_UpgradeInterceptDesk) has no picture. Once picked, its iconPath is Phobos/Radio/Fittings/InterceptDesk. An icon, so made locally (assets/AGENTS.md). The owner's words, going to bed on 30 Dec 2026: \"There's a GPU queue running and if you require any art or sounds, just let it know what you need and the priority.\""
+  }
+ },
+ {
+  "name": "radio-follow-up-heard-button",
+  "title": "Follow up what is heard",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A big round grey satellite dish on a short stand, tilted up to the right, and in front of its lower left side a large magnifying glass with a pale blue lens and a brown handle. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No flag, no text, no letters, no numbers, no hands, no people.",
+  "subject": "a big round grey satellite dish on a short stand, tilted up to the right, and in front of its lower left side a large magnifying glass with a pale blue lens and a brown handle",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   5031,
+   5032,
+   5033,
+   5034
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/FollowUpHeard.png",
+   "pixels": 128,
+   "why": "The satellite's switch that sends it to look where a radio order was heard (Signals and Society 0.611.0, docs/development/signals-intelligence-places.md). It borrows another picture and finds this one by itself once it ships. An icon, so made locally (assets/AGENTS.md). The owner's words, going to bed on 30 Dec 2026: \"There's a GPU queue running and if you require any art or sounds, just let it know what you need and the priority.\""
+  }
+ }
+]

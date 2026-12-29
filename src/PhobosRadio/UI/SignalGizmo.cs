@@ -12,6 +12,8 @@ public static class RadioTextures
     /// <summary>The station's standing orders button (the owner's pick, 30 Nov 2026); the signal icon if it is ever missing.</summary>
     public static readonly Texture2D StandingOrders = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/StandingOrders", false) ?? Signal;
     /// <summary>The station's intercept desk button (Radio 0.610.0): its own picture once the owner has picked one, until then the radar's Listen button's, a pair of headphones.</summary>
+    /// <summary>A satellite that follows up what is heard (Radio 0.611.0); the signals log's own picture until its own one ships.</summary>
+    public static readonly Texture2D FollowsHeard = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/FollowUpHeard", false) ?? ContentFinder<Texture2D>.Get("Phobos/Radio/UI/RadarNoiseListen", false) ?? Signal;
     public static readonly Texture2D InterceptDesk = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/InterceptDesk", false) ?? ContentFinder<Texture2D>.Get("Phobos/Radio/UI/RadarNoiseListen", false) ?? Signal;
     /// <summary>The HF station's Call the rare station button (the owner's pick, 30 Nov 2026); the signal icon if it is ever missing.</summary>
     public static readonly Texture2D CallRareStation = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/CallRareStation", false) ?? Signal;

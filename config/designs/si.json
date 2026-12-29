@@ -7,7 +7,8 @@
       "docs/development/signals-intelligence.md",
       "docs/development/signals-intelligence-ledger.md",
       "docs/development/signals-intelligence-files.md",
-      "docs/development/signals-intelligence-desk.md"
+      "docs/development/signals-intelligence-desk.md",
+      "docs/development/signals-intelligence-places.md"
     ]
   },
   "slices": [
@@ -201,9 +202,56 @@
     {
       "id": "si-s4",
       "name": "A satellite hears, bearings close in: the signals log joins direction finding, a net of finders, one sensor telling another where to look",
-      "state": "sketch",
-      "after": ["si-s2", "sv-s6"],
-      "rows": ["SI9", "SI10", "SI12", "RN38", "RN42"]
+      "state": "firm",
+      "after": ["si-s2"],
+      "go": {"date": "2026-12-30", "words": "I want you to go through, si-s1, towards, si-s4, sequentially, if need be. One after the other"},
+      "tests": ["3659", "3660", "3661", "3662", "3663", "3664", "3665"],
+      "touches": [
+        "src/PhobosRadio/Traffic/",
+        "src/PhobosRadio/Physics/PlacingRule.cs",
+        "src/PhobosRadio/Physics/FoxHuntRule.cs",
+        "src/PhobosRadio/Recon/",
+        "src/PhobosRadio/Services/LivingGround/",
+        "src/PhobosRadio/UI/InterceptDeskView.cs",
+        "src/PhobosRadio/UI/Window_PhobosInterceptDesk.cs",
+        "src/PhobosRadio/Work/FoxHunt.cs",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/",
+        "tools/Previews/ListeningScenes.cs",
+        "record: docs/development/signals-intelligence-places.md",
+        "record: docs/development/radio-life-on-the-air.md",
+        "record: docs/development/recon-satellites.md",
+        "record: docs/development/electronic-warfare.md",
+        "record: docs/development/altered-carbon-plans.md",
+        "record: docs/development/systems/radio-links.md",
+        "record: docs/development/systems/radar-and-sensors.md"
+      ],
+      "rows": ["SI9", "SI10", "SI12", "RN38", "RN42"],
+      "pieces": [
+        {
+          "id": "si-s4.1",
+          "name": "Places by ear: bearings from every ear, client towns and satellites' passes, crossed on the globe",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.611.0"}],
+          "rows": ["SI9", "SI10"]
+        },
+        {
+          "id": "si-s4.2",
+          "name": "One sensor tells another where to look: pictures of what is placed, and the signals log in Picture fusion",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.611.0"}],
+          "rows": ["SI12"]
+        },
+        {
+          "id": "si-s4.3",
+          "name": "Fox hunts",
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.611.0"}],
+          "rows": ["RN38"]
+        },
+        {
+          "id": "si-s4.4",
+          "name": "Tracking collars",
+          "waits": ["The card si-collars asks whether they are worth building"],
+          "rows": ["RN42"]
+        }
+      ]
     },
     {
       "id": "si-s5",

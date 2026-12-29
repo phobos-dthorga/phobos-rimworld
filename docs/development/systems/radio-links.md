@@ -155,6 +155,9 @@ read. Camps and raiders on the road talk too (`TrafficLive`), worked out and nev
 quiet, silent or new when luck alone would hardly give it. One report a day; a net that carries orders at once. The desk's watch (`ListeningDesks`, `ListeningJobs`) goes through the shortwave bands, keeps to
 one, or follows a net. `TrafficNets.Forecast` says when a net can be heard, by the same sums. Numbers stations (`NumbersStations`) read out lists on shortwave, more in war and before an attack.
 
+**Where they send from** (Radio 0.611.0, [its record](../signals-intelligence-places.md)). Each ear that takes one writes its bearing beside the call, and a satellite its rough place. `PlacingRule` fits them on the
+globe, and `StationPlaces` keeps the answer for each net until the next call. It names a side's town in the orders letter, and finds parties and ships on the move. `ReconFollowUps` sends a satellite there, if let.
+
 ### Bands
 
 From `Bands.xml`. VHF 144–148 MHz; UHF 430–450; air band 117.975–137 and military UHF 225–399.975 (both through the aviation
@@ -258,7 +261,7 @@ jamming**, because both see the same density and the picture needs more.
 | --- | --- |
 | `src/PhobosRadio/Services/LinkBudgetService.cs` | Every link's sum, on a map and between tiles |
 | `src/PhobosRadio/Physics/` | `NoiseFloor`, `LinkSheet` (`LinkMath`, `LinkBudget`, `MarginBands`), `OtherMode`, `DataSpeed`, `Channels`, `PictureRule`, `RelayRule`, `Jamming`, `Coax`, `Amplifier`, `SkyPass`, `Propagation` |
-| `src/PhobosRadio/Traffic/`, `Physics/TrafficRule.cs`, `InterceptRule.cs`, `NetReadingRule.cs` | The traffic ledger: what other sides sent, on which net and band; and what the colony's ears made of it |
+| `src/PhobosRadio/Traffic/`, `Physics/TrafficRule.cs`, `InterceptRule.cs`, `NetReadingRule.cs`, `PlacingRule.cs` | The traffic ledger: what other sides sent, on which net and band; and what the colony's ears made of it |
 | `src/PhobosFramework.World/Rules/PathLossRule.cs` | Free space and the horizon, shared with the Framework |
 | `src/PhobosRadio/Services/RelayNodes.cs` | Repeater chains |
 | `src/PhobosRadio/Services/RadioJamming.cs`, `NoiseService.cs`, `Jammers.cs` | Jamming |

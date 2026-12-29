@@ -325,6 +325,8 @@ heard a few tiles away, so the direction finder must come near.
 emitter on the list and not the beacon alone, because a satellite's signals log joining direction finding (slice `si-s4`) uses the same
 sum next. **The owner said yes** ("Yes, any transmitter", card `si-sat-hears`, 29 Dec 2026), so this is part of `sv-s6`: the hearing is
 written for anything on the list of emitters and used for beacons. A player sees nothing different in `sv-s6`.
+**Written first in `si-s4`** (30 Dec 2026, Radio 0.611.0): a satellite's pass and bearings place anything that sends a call in the traffic ledger ([where they send from](signals-intelligence-places.md)). So `sv-s6` writes the
+beacon's burst as a kind of traffic, and needs no hearing of its own.
 
 ### The screens, against the seven lines
 

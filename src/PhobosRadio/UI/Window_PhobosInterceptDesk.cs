@@ -2,9 +2,11 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
+using Phobos.Radio.Recon;
 using Phobos.Radio.Services;
 using Phobos.Radio.Traffic;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -82,6 +84,9 @@ public class Window_PhobosInterceptDesk : KitPanel
             case DeskPart.Hours:
                 ListeningDesks.SetHours(station, Watches[click.Index].From, Watches[click.Index].To);
                 break;
+            case DeskPart.Place:
+                Find.WindowStack.Add(new FloatMenu(PlaceMenu(shown[click.Index])));
+                break;
             case DeskPart.Follow when station.Listening.Follows == shown[click.Index].Net:
                 ListeningDesks.Unfollow(station);
                 break;
@@ -89,6 +94,41 @@ public class Window_PhobosInterceptDesk : KitPanel
                 ListeningDesks.Follow(station, shown[click.Index].Net);
                 break;
         }
+    }
+
+    // ---- Where a net is sent from (Radio 0.611.0) ----
+
+    const int MostPlaces = 10;
+
+    /// <summary>For each station of the net that is placed: to see it on the world map, and to ask for a picture of the town it most likely is.</summary>
+    static List<FloatMenuOption> PlaceMenu(HeardNet net)
+    {
+        var options = new List<FloatMenuOption>();
+        WorldObjectComp_ReconCamera? camera = ReconFollowUps.ToAsk();
+        foreach (PlacedStation station in StationPlaces.Of(net.Net).Take(MostPlaces))
+        {
+            string where = StationPlaces.Words(station);
+            options.Add(new FloatMenuOption("PhobosRadioDesk_WhereShow".Translate(where.Named("WHERE")), () => Show(station)));
+            if (StationPlaces.LikelyTown(net.Net, station) is not { } town) continue;
+            string? refused = camera == null ? "PhobosRadioDesk_WhereNoSatellite".Translate().Resolve() : ReconFollowUps.Asked(town.Tile) ? "PhobosRadioDesk_WhereAsked".Translate().Resolve() : null;
+            string label = "PhobosRadioDesk_WhereAsk".Translate(town.LabelCap.Named("TOWN")).Resolve();
+            options.Add(refused != null ? new FloatMenuOption(label + " (" + refused + ")", null) : new FloatMenuOption(label, () => Ask(camera!, town)));
+        }
+        return options;
+    }
+
+    static void Show(PlacedStation station)
+    {
+        KitGlobe.JumpTo(station.Tile);
+        KitGlobe.Flash(() => Find.WorldGrid.GetTileCenter(station.Tile), KitColours.Caution, 4f, 40f);
+        if (Seen.Wants("radio.placed-shown", null)) Seen.Note("radio.placed-shown", null, StationPlaces.Words(station));
+    }
+
+    static void Ask(WorldObjectComp_ReconCamera camera, Settlement town)
+    {
+        camera.Ask(town.Tile);
+        Messages.Message("PhobosRadioPlaced_Looks".Translate(camera.Satellite.Label.Named("SATELLITE"), town.LabelCap.Named("TOWN")), camera.Satellite, MessageTypeDefOf.TaskCompletion, historical: false);
+        if (Seen.Wants("radio.placed-asked", null)) Seen.Note("radio.placed-asked", null, camera.Satellite.Label + " to " + town.LabelCap);
     }
 
     // ---- Reading it ----
@@ -187,6 +227,14 @@ public class Window_PhobosInterceptDesk : KitPanel
             Followed = plan.Follows == net.Net,
             FollowRefused = refused ?? (net.word == "Air" ? "PhobosRadioDesk_FollowAir".Translate().Resolve() : null),
         };
+        IReadOnlyList<PlacedStation> placed = StationPlaces.Of(net.Net);
+        if (placed.Count == 0) row.PlaceRefused = "PhobosRadioDesk_WhereUnknown".Translate().Resolve();
+        else
+        {
+            string first = StationPlaces.Short(placed[0]);
+            row.Place = (placed.Count == 1 ? "PhobosRadioDesk_WhereOne".Translate(first.Named("WHERE")) : "PhobosRadioDesk_WhereMore".Translate(first.Named("WHERE"), (placed.Count - 1).Named("MORE"))).Resolve();
+            row.PlaceTip = "PhobosRadioDesk_WhereAll".Translate(placed.Take(MostPlaces).Select(StationPlaces.Words).ToLineList("- ").Named("PLACES")).Resolve();
+        }
         if (!named) row.NoHours = "PhobosRadioDesk_HoursUnnamed".Translate(PhobosTrafficRulesDef.Current.callsToName.Named("CALLS")).Resolve();
         else if (!ahead.TryGetValue(net.Net, out var kept)) row.NoHours = "PhobosRadioDesk_HoursSoon".Translate().Resolve();
         else if (kept.Ahead == null) row.NoHours = "PhobosRadioDesk_HoursNone".Translate().Resolve();

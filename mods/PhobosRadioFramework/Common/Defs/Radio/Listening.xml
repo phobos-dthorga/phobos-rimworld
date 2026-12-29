@@ -76,6 +76,33 @@
     </requiredCapacities>
   </JoyGiverDef>
 
+  <!-- A fox hunt (Radio 0.611.0; RN38 in docs/development/radio-life-on-the-air.md): somebody finds a small hidden transmitter out of doors by its bearings, for fun. -->
+  <JoyKindDef>
+    <defName>PhobosRadio_FoxHunting</defName>
+    <label>radio fox hunting</label>
+  </JoyKindDef>
+
+  <JobDef>
+    <defName>PhobosRadio_FoxHunt</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosFoxHunt</driverClass>
+    <reportString>hunting a hidden transmitter.</reportString>
+    <joyDuration>4000</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>PhobosRadio_FoxHunting</joyKind>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_FoxHunt</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosFoxHunt</giverClass>
+    <baseChance>0.6</baseChance>
+    <jobDef>PhobosRadio_FoxHunt</jobDef>
+    <joyKind>PhobosRadio_FoxHunting</joyKind>
+    <requiredCapacities>
+      <li>Hearing</li>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
   <!-- A net that carries orders is far busier than usual, new or silent: at once, as it may be a sign of an attack. -->
   <Phobos.Framework.Notices.PhobosNoticeKindDef>
     <defName>PhobosRadio_OrdersChanged</defName>

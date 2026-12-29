@@ -754,6 +754,93 @@
    "slices": [
     "si-s3"
    ]
+  },
+  {
+   "id": "si-follow-orders",
+   "question": "What may a satellite follow up by itself, once you switch that on for it?",
+   "context": "Since Signals and Society 0.611.0 bearings place other people's stations on the map, and a recon satellite can be let look at them by itself. As built it goes only to towns a faction's orders come from, while those orders are far busier than usual or new: two towns at once at the most, and none pictured in the last two days. The switch is on each satellite and starts off. Every close picture takes room aboard and time to send down.",
+   "options": [
+    {
+     "id": "orders-only",
+     "label": "A side's orders only",
+     "detail": "As built. It goes where an attack may be gathering, and the picture shows whether one is."
+    },
+    {
+     "id": "orders-and-new",
+     "label": "Orders, and every net heard for the first time",
+     "detail": "You also get a picture of who is new on the air. More pictures of quiet towns."
+    },
+    {
+     "id": "all-placed",
+     "label": "Every station once it is placed",
+     "detail": "The satellite works through the map by itself. Its memory fills, and your computers read a great many pictures."
+    }
+   ],
+   "lean": "orders-only",
+   "why": "You asked for fewer readings with nothing new in them. Orders that are suddenly busy are the case worth a picture.",
+   "from": "docs/development/signals-intelligence-places.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "si-s4"
+   ]
+  },
+  {
+   "id": "si-client-ears",
+   "question": "Do your client towns take bearings for you for nothing?",
+   "context": "A net of finders far apart places stations that one home cannot. As built, up to three of your client towns add a bearing to a shortwave call that your own home heard, if they hear it too and can reach you by radio. It costs you and them nothing.",
+   "options": [
+    {
+     "id": "for-nothing",
+     "label": "Yes, for nothing",
+     "detail": "As built. Having clients far apart is worth something by itself."
+    },
+    {
+     "id": "loyal-only",
+     "label": "Only loyal ones",
+     "detail": "A town whose loyalty has fallen below half stops telling you what it hears. You notice that places get vaguer."
+    },
+    {
+     "id": "asked-of-them",
+     "label": "Only if you ask it of them",
+     "detail": "An order on the client's page, which counts as part of what you ask of them each year."
+    }
+   ],
+   "lean": "for-nothing",
+   "why": "Three towns far off are a help you cannot steer, so a price on it would be one more thing to look after.",
+   "from": "docs/development/signals-intelligence-places.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "si-s4"
+   ]
+  },
+  {
+   "id": "si-collars",
+   "question": "Tracking collars for animals: build them?",
+   "context": "Row RN42 of life on the air: collar a tame or wild animal and find it again by direction finding. It is the one piece of the bearings slice that is not made. On your own map you can already see and select every animal, so there is little to find, and a collar is a new thing in the world, which needs a paid picture.",
+   "options": [
+    {
+     "id": "drop",
+     "label": "Leave them out",
+     "detail": "RN42 is marked as set aside, with the reason."
+    },
+    {
+     "id": "off-map",
+     "label": "Only for animals that leave the map",
+     "detail": "A collared herd that wanders off is a mark on the world for a season, and comes back with news of where it was. A design of its own is needed first."
+    },
+    {
+     "id": "as-written",
+     "label": "Build them as written",
+     "detail": "An item put on an animal at a bench, and a line to it while a direction finder works. Small, and it looks nice."
+    }
+   ],
+   "lean": "drop",
+   "why": "It would answer a question the game already answers.",
+   "from": "docs/development/signals-intelligence-places.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "si-s4"
+   ]
   }
  ]
 }

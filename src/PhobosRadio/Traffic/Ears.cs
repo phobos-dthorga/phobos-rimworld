@@ -19,11 +19,15 @@ public readonly record struct CarriedEar(Thing Carrier, PlanetTile Tile, Map? On
 /// the ledger of traffic, whether anybody hears it from the one link sum on the very band it went on, with today's sky, noise and jamming, and what is heard is filed (<see cref="Intercepts"/>).
 /// <list type="bullet">
 /// <item><b>A home's station</b>, on VHF, UHF and the bands beside them, while somebody listens or its subpersona keeps watch.</item>
-/// <item><b>An intercept desk</b> (Radio 0.610.0; <see cref="ListeningDesks"/>), on shortwave, while somebody sits at it; and any shortwave desk while a colonist scans the bands for fun.</item>
-/// <item><b>A listening post</b> at a repeater mast, by its tall antenna or its long wire, whose word gets home by radio. Its receivers run by themselves.</item>
+/// <item><b>An intercept desk</b> (Radio 0.610.0; <see cref="ListeningDesks"/>), on shortwave, while somebody sits at it; and any shortwave desk while a colonist scans the bands for fun. With a
+/// direction-finding array at that home it takes bearings too (Radio 0.611.0).</item>
+/// <item><b>A listening post</b> at a repeater mast, by its tall antenna or its long wire, whose word gets home by radio. Its receivers run by themselves, and take rough bearings
+/// (Radio 0.611.0).</item>
 /// <item><b>A vehicle or an aircraft with a direction-finding set or listening gear</b>: at home it writes to the home, away it keeps notes aboard until it is back.</item>
 /// </list>
 /// A satellite's listening payload hears what goes on as it passes over (<see cref="Recon.ReconPictures"/>), and its calls come down with its log.
+/// <para>Every ear that takes a bearing gives its own, and a few of the colony's client towns add theirs to a shortwave call (Radio 0.611.0; SI10): crossed, they say where a station is
+/// (<see cref="StationPlaces"/>).</para>
 /// <para>It only listens. Nothing it hears changes when, how or whether anything happens, nothing here opens what is kept secret, and nobody is told of a call.</para>
 /// <para>Since Radio 0.610.0 it also says how long each way of listening went on (<see cref="NetReadings"/>), which is what makes the number of calls heard mean anything.</para>
 /// <para>Cost: every <see cref="LookTicks"/> ticks, a look at what was sent since the last, a few calls in a busy world; with any, one link sum for each of them and each ear. The way home from a
@@ -54,6 +58,7 @@ public static class Ears
         passingAt = -1;
         waysHome.Clear();
         NumbersStations.Clear();
+        StationPlaces.Clear();
     }
 
     /// <summary>The look: what went over the air since the last one, heard by whoever can.</summary>
@@ -78,13 +83,14 @@ public static class Ears
             if (!map.IsPlayerHome) continue;
             RadioWatchState watch = RadioWatch.Of(map);
             if (!watch.HasStation || !watch.AnyListening && watch.Operator == null) continue;
+            bool array = DirectionFinding.ArrayOn(map) != null;
             List<RelayNode> ends = FactionDoctors.StationEnds(map);
             if (ends.Count > 0)
                 ears.Add(new Ear("PhobosRadioIntercept_ByStation".Translate(map.Parent.LabelCap.Named("HOME")).Resolve(), ends, true, map.Parent, null, true, watch.Reached, map.Tile,
-                    DirectionFinding.ArrayOn(map) != null ? DirectionFinding.ErrorDegrees : 0.0, Ways: new List<string> { NetReadingRule.Near }));
+                    array ? DirectionFinding.ErrorDegrees : 0.0, Ways: new List<string> { NetReadingRule.Near }));
             foreach (ManningDesk desk in ListeningDesks.Manned(map, now))
-                ears.Add(new Ear("PhobosRadioIntercept_ByDesk".Translate(map.Parent.LabelCap.Named("HOME")).Resolve(), desk.Nodes, false, map.Parent, null, true, desk.Who ?? watch.Reached, map.Tile, 0.0,
-                    desk.Takes, new List<string> { desk.Covers }));
+                ears.Add(new Ear("PhobosRadioIntercept_ByDesk".Translate(map.Parent.LabelCap.Named("HOME")).Resolve(), desk.Nodes, false, map.Parent, null, true, desk.Who ?? watch.Reached, map.Tile,
+                    array ? PhobosTrafficRulesDef.Current.deskBearingDegrees : 0.0, desk.Takes, new List<string> { desk.Covers }));
         }
         foreach (WorldObject_PhobosRelayMast mast in MastFittings.WithGenerators())
         {
@@ -95,7 +101,7 @@ public static class Ears
             if (nodes.Count == 0 || HomeOf(mast) is not { Map: { } home } place) continue;
             RadioWatchState watch = RadioWatch.Of(home);
             // Its long wire hears every shortwave band at once: its receivers run by themselves.
-            ears.Add(new Ear(mast.LabelCap, nodes, false, place, null, watch.AnyListening || watch.Operator != null, watch.Reached, mast.Tile, 0.0,
+            ears.Add(new Ear(mast.LabelCap, nodes, false, place, null, watch.AnyListening || watch.Operator != null, watch.Reached, mast.Tile, PhobosTrafficRulesDef.Current.postBearingDegrees,
                 Ways: NetReadings.WaysOf(nodes.SelectMany(static node => node.End.Bands))));
         }
         if (carried.Count == 0 || SettlementRadios.EndFor(RelayDefOf.PhobosRadio_ListeningCarriedUnit) is not { } set) return ears;
@@ -139,14 +145,16 @@ public static class Ears
         {
             List<(Ear Ear, double Margin)> all = place.ToList();
             (Ear best, double margin) = all[InterceptRule.Best(all.ConvertAll(static one => one.Margin))];
-            // A bearing comes from whichever of them takes one: the operator writes it beside the call.
-            Ear finder = best.Error > 0.0 ? best : all.Find(static one => one.Ear.Error > 0.0).Ear ?? best;
-            bool bears = finder.Error > 0.0 && finder.Tile != message.From.Tile && WorldPlaces.SameLayer(finder.Tile, message.From.Tile);
-            double bearing = bears ? BearingRule.Read(SpacePath.Heading(finder.Tile, message.From.Tile), finder.Error,
-                2.0 * TrafficRule.Share((uint)message.Tick, (uint)Gen.HashCombineInt(finder.Tile.tileId, message.Sender.Number)) - 1.0) : 0.0;
+            // The operator writes beside the call the bearing of the ear that made it out best, of those that take one, and then every other place's (Radio 0.611.0).
+            List<EarBearing> bearings = all.Where(one => one.Ear.Error > 0.0 && one.Ear.Tile != message.From.Tile && WorldPlaces.SameLayer(one.Ear.Tile, message.From.Tile))
+                .OrderByDescending(static one => one.Margin).Select(one => Bear(message, one.Ear.Tile, one.Ear.Error)).ToList();
+            if (best.Home?.Map is { } at) bearings.AddRange(StationPlaces.FromClients(message, at));
+            EarBearing? first = bearings.Count > 0 ? bearings[0] : null;
             Pawn? listener = all.Select(static one => one.Ear.Listener).FirstOrDefault(static pawn => pawn != null);
-            Intercepts.File(Intercepts.Take(message, margin, best.Label, bears ? finder.Tile : best.Tile, all.Exists(static one => one.Ear.Listening), bearing, bears ? finder.Error : 0.0),
-                best.Home, best.Carrier, listener);
+            HeardCall call = Intercepts.Take(message, margin, best.Label, first?.ear ?? best.Tile, all.Exists(static one => one.Ear.Listening), first?.bearing ?? 0f, first?.error ?? 0f);
+            if (bearings.Count > 1) call.others = bearings.GetRange(1, bearings.Count - 1);
+            Intercepts.File(call, best.Home, best.Carrier, listener);
+            if (bearings.Count > 1 && Seen.Wants("radio.call-crossed", null, Case(message, bearings))) NoteCrossed(message, bearings);
             steady |= best.Home != null && all.Exists(static one => one.Ear.Ways != null);
             foreach ((Ear ear, double _) in all)
                 if (ear.Listener?.jobs?.curDriver is JobDriver_PhobosScanBands { ListeningAt: not null } scans && ear.Takes != null) scans.Heard();
@@ -155,6 +163,28 @@ public static class Ears
                 Seen.Note("radio.raid-column-heard", listener, message.Sender.Name + " by " + best.Label, null, new[] { new KeyValuePair<string, double>("marginDb", margin) });
         }
         if (steady) NetReadings.Counted(message);
+    }
+
+    /// <summary>A bearing on a message from a place, off by as much as its set is, the same for the same call however often it is asked.</summary>
+    internal static EarBearing Bear(TrafficMessage message, PlanetTile from, double error) => new()
+    {
+        ear = from, error = (float)error,
+        bearing = (float)BearingRule.Read(SpacePath.Heading(from, message.From.Tile), error, 2.0 * TrafficRule.Share((uint)message.Tick, (uint)Gen.HashCombineInt(from.tileId, message.Sender.Number)) - 1.0),
+    };
+
+    /// <summary>Whether somebody else's station makes a message out, by the same sum.</summary>
+    internal static bool MakesOut(TrafficMessage message, RelayNode node) => node.End.Bands.Contains(message.Band)
+        && LinkBudgetService.EvaluateOnBand(message.From, node, message.Band, RadioRulesDef.Current, PhobosTrafficRulesDef.Current.leastMetres) is { } link
+        && NetworkRule.MadeOut(RadioRulesDef.Current.MarginBands.Classify(link.Budget.Forward.MarginDb));
+
+    /// <summary>How a call was crossed: with a client town's help, by two or more of ours on shortwave, or on the bands beside it.</summary>
+    static string Case(TrafficMessage message, List<EarBearing> bearings) => bearings.Exists(static one => one.error == PhobosTrafficRulesDef.Current.clientBearingDegrees) ? "client town"
+        : message.Band.path == BandPath.Hf ? "shortwave" : "near";
+
+    static void NoteCrossed(TrafficMessage message, List<EarBearing> bearings)
+    {
+        string which = Case(message, bearings), who = message.Sender.Name + " on " + message.Band.defName;
+        Seen.Note("radio.call-crossed", null, who, which, new[] { new KeyValuePair<string, double>("bearings", bearings.Count) });
     }
 
     /// <summary>How well this ear makes the message out, in dB to spare; minus infinity where it does not follow it.</summary>

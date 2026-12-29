@@ -48,13 +48,21 @@ public sealed class ListeningScenes : IScenes
 
     static List<DeskNetRow> Nets(string refused) => new()
     {
-        Row(One("Harrow", "Command"), "Busy", KitColours.Caution, 14, 4, "2 hours", refused, night: 3, followed: true),
+        Placed(Row(One("Harrow", "Command"), "Busy", KitColours.Caution, 14, 4, "2 hours", refused, night: 3, followed: true), "60 km north-west of Hollow Creek", "75", 0),
         Row("PhobosRadioNet_Two".Translate("The Union of the Long Salt Flats".Named("FACTION"), "Ryumon Protectorate".Named("OTHER"), Net("Trade").Named("NET")).Resolve().CapitalizeFirst(), "Usual", KitColours.Good, 3, 3, "5 hours", refused, night: 1),
-        Row(One("Anlium", "Numbers"), "Silent", KitColours.Caution, 0, 4, "1.3 days", refused, night: 2),
+        Placed(Row(One("Anlium", "Numbers"), "Silent", KitColours.Caution, 0, 4, "1.3 days", refused, night: 2), "at Saltmarsh Landing", "42", 3),
         Row(One("Hinistia", "Sea"), "Quiet", KitColours.Planned, 1, 5, "12 hours", refused, night: 0),
         Row(One("The Cannibal Lineup", "Air"), "New", KitColours.Caution, 4, 0, "1 hour", "PhobosRadioDesk_FollowAir".Translate().Resolve(), night: -1),
         Row("PhobosRadioNet_UnknownOn".Translate("7.1".Named("MHZ")).Resolve().CapitalizeFirst(), "TooEarly", KitColours.Quiet, 2, 0, "3 hours", refused, night: -2),
     };
+
+    static DeskNetRow Placed(DeskNetRow row, string place, string km, int more)
+    {
+        string where = "PhobosRadioPlaced_Where".Translate(place.Named("PLACE"), km.Named("KM")).Resolve();
+        row.Place = more == 0 ? "PhobosRadioDesk_WhereOne".Translate(where.Named("WHERE")).Resolve() : "PhobosRadioDesk_WhereMore".Translate(where.Named("WHERE"), more.Named("MORE")).Resolve();
+        row.PlaceRefused = null;
+        return row;
+    }
 
     static string One(string faction, string word) => "PhobosRadioNet_One".Translate(faction.Named("FACTION"), Net(word).Named("NET")).Resolve().CapitalizeFirst();
 
@@ -63,7 +71,7 @@ public sealed class ListeningScenes : IScenes
         NamedArgument last = "PhobosRadioDesk_Ago".Translate(ago.Named("TIME")).Resolve().Named("AGO");
         var row = new DeskNetRow
         {
-            Name = name, Reading = Say("Reading" + reading), Colour = colour, Followed = followed, FollowRefused = refused,
+            Name = name, Reading = Say("Reading" + reading), Colour = colour, Followed = followed, FollowRefused = refused, PlaceRefused = Say("WhereUnknown"),
             Detail = (reading == "TooEarly" ? "PhobosRadioDesk_DetailEarly".Translate(calls.Named("CALLS"), 7.Named("HOURS"), last)
                 : "PhobosRadioDesk_Detail".Translate(calls.Named("CALLS"), usual.Named("USUAL"), last)).Resolve(),
         };

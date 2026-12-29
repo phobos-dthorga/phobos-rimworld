@@ -134,6 +134,27 @@ public class PhobosTrafficRulesDef : PhobosRulesDef
     /// <summary>How many more lists a numbers station reads out a day for each war its side fights and each attack it plans, and the most it reads.</summary>
     public int numbersPerWar = 4, numbersPerPlan = 8, numbersMost = 24;
 
+    // ---- Where it is sent from (Radio 0.611.0; docs/development/signals-intelligence-places.md) ----
+
+    /// <summary>How far a bearing may be off either way, in degrees: an intercept desk's on shortwave with a direction-finding array at its home, a listening post's, and a client town's.</summary>
+    public float deskBearingDegrees = 4f, postBearingDegrees = 6f, clientBearingDegrees = 5f;
+    /// <summary>How many client towns at most add a bearing to one call.</summary>
+    public int clientFinders = 3;
+    /// <summary>Within how many tiles a satellite's receiver places a call it heard as it passed.</summary>
+    public float satellitePlacesTiles = 2f;
+    /// <summary>The most tiles a place may be off and still be one; and the most for somebody on the move to be found by it.</summary>
+    public float placedWithinTiles = 8f, findsWithinTiles = 4f;
+    /// <summary>For how long the calls of somebody on the move belong to one place, and how old a call may be and still find them, in ticks.</summary>
+    public int moverTicks = 2500, freshTicks = 15000;
+    /// <summary>The most towns a satellite that follows up what is heard is sent to at once, and for how many days a place it pictured is left alone.</summary>
+    public int followUpsAtOnce = 2;
+    public float followUpAgainDays = 2f;
+    /// <summary>How plainly a thing heard sending counts beside its pictures, where Picture fusion joins them: as a share of what the eye needs.</summary>
+    public float heardPlainness = 0.4f;
+    /// <summary>A fox hunt: how far off the transmitter is hidden, in cells, and what each tick of it teaches in Intellectual.</summary>
+    public IntRange foxCells = new(25, 60);
+    public float foxXpPerTick = 0.01f;
+
     public static PhobosTrafficRulesDef Current => Current<PhobosTrafficRulesDef>();
 }
 

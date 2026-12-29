@@ -80,6 +80,8 @@ public static class NetReadings
         {
             net.Trim(kept);
             Judge(store, net, now);
+            // Radio 0.611.0: a town placed only since its orders were told of is looked at now.
+            if (net.word == PhobosTrafficRulesDef.Orders && Unusual(net.told) && Unusual(Of(net).What)) Recon.ReconFollowUps.Consider(net.Net);
         }
         if (slot % 4 == 0) Report(store);
     }
@@ -146,9 +148,13 @@ public static class NetReadings
         string line = Line(net, read, seen);
         RadioLog.Add(RadioLogKind.World, line);
         if (telling == NetTelling.AtOnce)
-            PhobosNotices.Send(ListeningNotices.PhobosRadio_OrdersChanged, line, words: line + "\n\n" + (read.What == NetReading.Silent
-                ? "PhobosRadioNetRead_OrdersSilentMeans" : "PhobosRadioNetRead_OrdersMeans").Translate(((float)Math.Max(0.01, read.Chance)).ToStringPercent().Named("CHANCE")).Resolve(),
-                home: HomeWithLogs(store));
+        {
+            // Radio 0.611.0: where they come from, once that is placed, and which satellite looks at it, where one follows up what is heard.
+            string from = StationPlaces.Sentence(net.Net), looks = Unusual(read.What) ? Recon.ReconFollowUps.Consider(net.Net) : "";
+            PhobosNotices.Send(ListeningNotices.PhobosRadio_OrdersChanged, line, words: line + (from.Length > 0 ? "\n\n" + from : "") + (looks.Length > 0 ? " " + looks : "") + "\n\n"
+                + (read.What == NetReading.Silent ? "PhobosRadioNetRead_OrdersSilentMeans" : "PhobosRadioNetRead_OrdersMeans")
+                    .Translate(((float)Math.Max(0.01, read.Chance)).ToStringPercent().Named("CHANCE")).Resolve(), home: HomeWithLogs(store));
+        }
         else store.lines.Add(line);
         if (Seen.Wants(orders ? "radio.orders-changed" : "radio.net-read", null, read.What.ToString()))
         {

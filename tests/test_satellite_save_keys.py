@@ -195,7 +195,9 @@ class SatelliteSaveKeys(unittest.TestCase):
         expected = {
             ('ReconCamera.cs', 'WorldObjectComp_ReconCamera'): {'PhobosReconAboard', 'PhobosReconTasks', 'PhobosReconSweep', 'PhobosReconOff',
                                                                        # Radio 0.415.0 (RS24): turns off its track used.
-                                                                       'PhobosReconTurns'},
+                                                                       'PhobosReconTurns',
+                                                                       # Radio 0.611.0: whether it follows up what is heard.
+                                                                       'PhobosReconFollowsHeard'},
             ('ReconPicture.cs', 'ReconSeen'): {'PhobosReconKind', 'PhobosReconLabel', 'PhobosReconFaction', 'PhobosReconTown', 'PhobosReconBesieged',
                                                'PhobosReconHardship',
                                                # Radio 0.402.0 (RS3, RS4): metal to a radar, and what a signals log heard.

@@ -5,6 +5,34 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.611.0] - 2026-12-30 - Draft
+
+Where other people send from (docs/development/signals-intelligence-places.md): slice si-s4.1, slice si-s4.2 and slice si-s4.3, rows SI9, SI10, SI12 and RN38, on the owner's go of 30 Dec 2026. Every figure is
+agent-authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Your ears work together to place other people's radios on the map.** Two that are far apart cross their bearings on the same call. A home with a direction-finding array, a listening post, a vehicle with a direction-finding set and your client towns all take one. The intercept desk says where a net is sent from, and how far off that may be.
+- **A listening satellite gives a rough place by itself**, and bearings from the ground close it in.
+- **The letter about a faction's orders says where they come from**, once one of its stations is placed.
+- **Traders and ships that nobody had seen are found** when bearings cross on their calls. Raiders on the road are named the same way.
+- **See it, or have it looked at.** The new **Where...** button beside each net shows its stations on the world map, or asks a satellite for a picture of the likeliest town.
+- **A recon satellite can follow up what is heard.** Switch it on at the satellite, and it is asked to picture the towns that a faction's unusual orders come from. It starts off.
+- **Fox hunts.** On a fair day, a colonist may go out to find a hidden transmitter by its bearings, for fun. They learn a little Intellectual.
+
+### Changed
+
+- **Picture fusion joins signals logs too.** Something heard sending from a place is easier to find in the pictures of it.
+
+### For modders
+
+- StationPlaces.Of gives a net's stations with their places. Two dev actions, Listening: bearings on the last two days, and Listening: where each station is placed.
+
+### Save compatibility
+
+- Safe to update mid-game. A few more bearings are kept with each call, and one switch with each recon satellite. An older version of the mod leaves them out without harm.
+
+
 ## [0.610.0] - 2026-12-30 - Draft
 
 Listening on purpose, and knowing what is unusual (docs/development/signals-intelligence-desk.md): slice si-s3.1, slice si-s3.2, slice si-s3.3, slice si-s3.4 and slice si-s3.5, rows SI6, SI18, SI28, NS1 to NS4, NS8 to NS10, RE1

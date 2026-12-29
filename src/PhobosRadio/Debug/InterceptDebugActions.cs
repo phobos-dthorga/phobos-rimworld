@@ -57,6 +57,39 @@ public static class InterceptDebugActions
         Messages.Message("Written to the log.", MessageTypeDefOf.NeutralEvent, historical: false);
     }
 
+    /// <summary>Every station placed by ear now, and how far that is from the truth, to the log. Changes nothing.</summary>
+    [DebugAction("Phobos Radio", "Listening: where each station is placed (to the log)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void WhereEachIsPlaced()
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        string text = StationPlaces.Describe();
+        watch.Stop();
+        Log.Message("[D'thorga Radio] Stations placed by ear:\n" + text + $"\nWorked out in {watch.Elapsed.TotalMilliseconds:0.0} ms.");
+        Messages.Message("Written to the log.", MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    /// <summary>Files the last two days' real talk of the forty nearest senders as if this home and a post twelve tiles off, north and east of it in turn, had each taken a bearing on every
+    /// call: stations are placed at once.</summary>
+    [DebugAction("Phobos Radio", "Listening: bearings on the last two days", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void BearingsOnTwoDays()
+    {
+        if (Find.CurrentMap is not { IsPlayerHome: true, Parent: { } home } map || !Phobos.Framework.WorldMap.WorldPlaces.OnSurface(map.Tile)) return;
+        int now = Find.TickManager.TicksGame;
+        List<TrafficMessage> sent = TrafficLedger.Between(System.Math.Max(1, now - 2 * GenDate.TicksPerDay), now).Where(message => message.Sender.Faction != Faction.OfPlayer.loadID
+            && message.From.Tile != map.Tile && Phobos.Framework.WorldMap.WorldPlaces.SameLayer(message.From.Tile, map.Tile)).ToList();
+        var near = new HashSet<PlanetTile>(sent.Select(static message => message.From.Tile).Distinct().OrderBy(tile => Phobos.Framework.WorldMap.WorldPlaces.TilesApart(map.Tile, tile)).Take(40));
+        sent.RemoveAll(message => !near.Contains(message.From.Tile));
+        PlanetTile[] posts = { StationPlaces.Away(map.Tile, 0.0, 12f), StationPlaces.Away(map.Tile, 90.0, 12f) };
+        Intercepts.Unload(sent.Select(message =>
+        {
+            EarBearing here = Ears.Bear(message, map.Tile, 4.0);
+            HeardCall call = Intercepts.Take(message, 10.0, "dev", map.Tile, true, here.bearing, here.error);
+            call.others = posts.Where(post => post != message.From.Tile).Select(post => Ears.Bear(message, post, 6.0)).ToList();
+            return call;
+        }).ToList(), home);
+        Messages.Message($"{sent.Count} calls with bearings filed.", MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
     /// <summary>Counts the last ten days' real talk of the eighty nearest senders as if this home had listened to every band all the while: what is usual is known at once, and what is not is told.</summary>
     [DebugAction("Phobos Radio", "Listening: this home listened for the last ten days", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     static void ListenedTenDays()

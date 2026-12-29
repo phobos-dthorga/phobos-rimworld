@@ -112,6 +112,8 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadioGround_ReasonOwn>Taking goods to {TO}, a town of their own.</PhobosRadioGround_ReasonOwn>
   <PhobosRadioGround_ReasonFriend>Going to trade with {FRIEND}, who are friends of theirs.</PhobosRadioGround_ReasonFriend>
   <PhobosRadioGround_KnownRadio>Your radio heard them.</PhobosRadioGround_KnownRadio>
+  <PhobosRadioGround_Placed>Bearings from more than one of our ears crossed on {FACTION} traders as they called, on the road from {FROM} to {TO}.</PhobosRadioGround_Placed>
+  <PhobosRadioGround_KnownPlaced>Bearings on their radio crossed where they are.</PhobosRadioGround_KnownPlaced>
   <PhobosRadioGround_KnownRadar>Your radar saw them.</PhobosRadioGround_KnownRadar>
   <PhobosRadioGround_KnownSeen>Your people saw them pass.</PhobosRadioGround_KnownSeen>
   <PhobosRadioGround_ReasonWeekly>Its weekly run to {TO}.</PhobosRadioGround_ReasonWeekly>

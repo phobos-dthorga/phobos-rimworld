@@ -66,6 +66,24 @@
     <numbersPerWar>4</numbersPerWar>
     <numbersPerPlan>8</numbersPerPlan>
     <numbersMost>24</numbersMost>
+
+    <!-- Where stations are placed from bearings and satellites' passes (Radio 0.611.0; docs/development/signals-intelligence-places.md). Degrees are how far a bearing may be off either way: a
+         vehicle's or a mast's set keeps its own 3. A place is given while it is within eight tiles, about 240 km; somebody on the move is found by one within four. -->
+    <deskBearingDegrees>4</deskBearingDegrees>
+    <postBearingDegrees>6</postBearingDegrees>
+    <clientBearingDegrees>5</clientBearingDegrees>
+    <clientFinders>3</clientFinders>
+    <satellitePlacesTiles>2</satellitePlacesTiles>
+    <placedWithinTiles>8</placedWithinTiles>
+    <findsWithinTiles>4</findsWithinTiles>
+    <moverTicks>2500</moverTicks>
+    <freshTicks>15000</freshTicks>
+    <followUpsAtOnce>2</followUpsAtOnce>
+    <followUpAgainDays>2</followUpAgainDays>
+    <heardPlainness>0.4</heardPlainness>
+    <!-- A fox hunt, a colonist's own fun. -->
+    <foxCells>25~60</foxCells>
+    <foxXpPerTick>0.01</foxXpPerTick>
   </Phobos.Radio.Traffic.PhobosTrafficRulesDef>
 
   <!-- ===== Levels of protection, the weakest first ===== -->

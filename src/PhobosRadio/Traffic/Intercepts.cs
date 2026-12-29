@@ -67,7 +67,7 @@ public static class Intercepts
     };
 
     /// <summary>The net a call is taken to be on: by who it seems to be from.</summary>
-    static TrafficNet NetOf(HeardCall call) => TrafficRule.NetOf(call.seems, call.receiverFaction, call.Kind?.net ?? "");
+    internal static TrafficNet NetOf(HeardCall call) => TrafficRule.NetOf(call.seems, call.receiverFaction, call.Kind?.net ?? "");
 
     /// <summary>The same for a message still on the air.</summary>
     internal static TrafficNet NetOf(TrafficMessage message) => TrafficRule.NetOf(message.Seems, message.Receiver.Faction, message.Kind.net);
@@ -122,6 +122,7 @@ public static class Intercepts
             RadioRegion.Overheard(call, listener, home);
         }
         if (!named) Learnt(net, heard, listener, listener?.LabelShort ?? home.LabelCap, call.Band);
+        StationPlaces.Came(call);
     }
 
     /// <summary>A net that had no name may have one now: a line of the radio log, once a net.</summary>
@@ -166,6 +167,7 @@ public static class Intercepts
         if (gone.Count == 0) return;
         var going = new HashSet<PhobosIntercept>(gone.Select(i => here[i]));
         store.logs.RemoveAll(going.Contains);
+        StationPlaces.Changed();
     }
 
     /// <summary>What is aboard something of ours that is back at a home is that home's now; what was aboard something lost is lost with it, as are the logs of a home given up.</summary>
@@ -278,7 +280,11 @@ public static class Intercepts
     }
 
     /// <summary>Loses a log, to make room or with its disk; whether it was there.</summary>
-    internal static bool Lose(PhobosIntercept log) => Store?.logs.Remove(log) == true;
+    internal static bool Lose(PhobosIntercept log)
+    {
+        StationPlaces.Changed();
+        return Store?.logs.Remove(log) == true;
+    }
 }
 
 /// <summary>The logs at a home as files of that home, beside its recon pictures and its letters.</summary>

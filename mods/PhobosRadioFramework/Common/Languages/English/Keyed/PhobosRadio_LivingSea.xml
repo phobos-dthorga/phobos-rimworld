@@ -27,6 +27,8 @@
   <!-- Found by radar and radio (Radio 0.399.0, LR41). -->
   <PhobosRadioSea_OnRadar>Your radar picked up the coaster {SHIP}, of {FACTION}, at sea, bound from {FROM} to {TO}.</PhobosRadioSea_OnRadar>
   <PhobosRadioSea_Heard>{LISTENER} heard the coaster {SHIP}, of {FACTION}, on the marine channel, bound from {FROM} to {TO}.</PhobosRadioSea_Heard>
+  <PhobosRadioSea_Placed>Bearings from more than one of our ears crossed on the coaster {SHIP}, of {FACTION}, as she called, bound from {FROM} to {TO}.</PhobosRadioSea_Placed>
+  <PhobosRadioSea_KnownPlaced>Bearings on her radio crossed where she is.</PhobosRadioSea_KnownPlaced>
   <PhobosRadioSea_KnownRadar>Your radar saw her.</PhobosRadioSea_KnownRadar>
   <PhobosRadioSea_KnownRadio>Your radio heard her on the marine channel.</PhobosRadioSea_KnownRadio>
   <!-- Ships on a chart (Radio 0.460.0, LR53): found by her AIS, the set that sends a ship's name and course. -->

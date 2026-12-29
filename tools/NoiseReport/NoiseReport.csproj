@@ -22,6 +22,8 @@
     <Compile Include="../../src/PhobosFramework/Rules/CardArtRule.cs" Link="Rules/CardArtRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CorrespondenceRule.cs" Link="Rules/CorrespondenceRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/SpanRule.cs" Link="Rules/SpanRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/FlatMapRule.cs" Link="Rules/FlatMapRule.cs" />
+    <Compile Include="../../src/PhobosFramework.World/Rules/BearingRule.cs" Link="Rules/BearingRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/Vec3.cs" Link="Rules/Vec3.cs" />
     <Compile Include="../../src/PhobosFramework/Computing/Rules/TransferRule.cs" Link="Computing/Rules/TransferRule.cs" />
     <Compile Include="../../src/PhobosFramework/Computing/Rules/StoreRule.cs" Link="Computing/Rules/StoreRule.cs" />

@@ -12,6 +12,9 @@ public enum HearingHour { No, Faint, Fair, Good }
 public sealed class DeskNetRow
 {
     public string Name = "", Detail = "", Reading = "", ReadingTip = "", HoursTip = "";
+    /// <summary>Where it is sent from as far as it is placed, or empty; every station placed, for the tooltip; and why the button for it cannot be used, or null (Radio 0.611.0).</summary>
+    public string Place = "", PlaceTip = "";
+    public string? PlaceRefused;
     public Color Colour = Color.white;
     /// <summary>The hours to come, from this one on; null while they are worked out, or where nobody can say (<see cref="NoHours"/>).</summary>
     public IReadOnlyList<HearingHour>? Hours;
@@ -40,15 +43,15 @@ public sealed class DeskPicture
 /// <summary>What was clicked: <paramref name="Index"/> is the choice's or the row's.</summary>
 public readonly record struct DeskClick(DeskPart Part, int Index);
 
-public enum DeskPart { None, On, Band, Kind, Hours, Follow }
+public enum DeskPart { None, On, Band, Kind, Hours, Follow, Place }
 
 /// <summary>
 /// Draws the intercept desk (Radio 0.610.0; docs/development/signals-intelligence-desk.md, SI6, SI18 and SI28): who listens now, the three steps of the watch with what they come to, and the
-/// nets heard with their reading and the hours they can be heard in. Presentation only; no game in it.
+/// nets heard with their reading, the hours they can be heard in and, since Radio 0.611.0, where they are sent from. Presentation only; no game in it.
 /// </summary>
 public sealed class InterceptDeskView
 {
-    const float RowHeight = 50f, PillWidth = 118f, HourWidth = 11f, FollowWidth = 92f, Gap = 10f, StepLabel = 128f, HoursHeight = 30f;
+    const float RowHeight = 66f, PillWidth = 118f, HourWidth = 11f, FollowWidth = 92f, Gap = 10f, StepLabel = 128f, HoursHeight = 30f;
     const int HoursShown = 24;
 
     static float HoursWidth => HoursShown * HourWidth;
@@ -149,7 +152,15 @@ public sealed class InterceptDeskView
             KitRows.Pill(pill, net.Reading, net.Colour);
             if (net.ReadingTip.Length > 0) TooltipHandler.TipRegion(pill, net.ReadingTip);
             Hours(new Rect(HoursX(row), y + (RowHeight - HoursHeight) / 2f, HoursWidth, HoursHeight), net);
-            var follow = new Rect(row.xMax - FollowWidth, y + (RowHeight - 28f) / 2f, FollowWidth, 28f);
+            if (net.Place.Length > 0)
+            {
+                var place = new Rect(row.x + 6f, y + 44f, words, 20f);
+                KitText.Cut(place, net.Place, GameFont.Tiny, KitColours.Planned);
+                if (net.PlaceTip.Length > 0) TooltipHandler.TipRegion(place, net.PlaceTip);
+            }
+            if (KitButtons.Act(new Rect(row.xMax - FollowWidth, y + 35f, FollowWidth, 27f), "PhobosRadioDesk_Where".Translate(), net.PlaceRefused, "PhobosRadioDesk_WhereTip".Translate()))
+                click = new DeskClick(DeskPart.Place, i);
+            var follow = new Rect(row.xMax - FollowWidth, y + 4f, FollowWidth, 27f);
             if (KitButtons.Act(follow, (net.Followed ? "PhobosRadioDesk_Unfollow" : "PhobosRadioDesk_Follow").Translate(), net.FollowRefused, "PhobosRadioDesk_FollowTip".Translate()))
                 click = new DeskClick(DeskPart.Follow, i);
         }

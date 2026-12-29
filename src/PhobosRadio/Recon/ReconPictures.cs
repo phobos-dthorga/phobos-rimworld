@@ -179,7 +179,10 @@ public static class ReconPictures
             double heard = ReconRule.HeardDbm(message.From.End.TransmitPowerWatts, skyGainDbi, message.Band.centreMHz, metres);
             if (ReconRule.Heard(heard) == null) continue;
             sentOn.Add(message.Band);
-            calls.Add(Traffic.Intercepts.Take(message, heard - ReconRule.ListenDbm, satellite.Label, PlanetTile.Invalid, listened: false));
+            Traffic.HeardCall call = Traffic.Intercepts.Take(message, heard - ReconRule.ListenDbm, satellite.Label, PlanetTile.Invalid, listened: false);
+            // Radio 0.611.0 (SI9): it takes no bearing, but one pass says roughly where from.
+            (call.near, call.within) = (Roughly(thing.Tile, message), Traffic.PhobosTrafficRulesDef.Current.satellitePlacesTiles);
+            calls.Add(call);
         }
         if (calls.Count > before && Seen.Wants("radio.recon-calls", null))
             Seen.Note("radio.recon-calls", null, satellite.Label + " heard " + thing.LabelCap, null, new[] { new KeyValuePair<string, double>("calls", calls.Count - before) });
@@ -198,6 +201,16 @@ public static class ReconPictures
             Seen.Note("radio.recon-heard", null, satellite.Label + " heard " + seen.label + " on " + seen.heardOn, seen.heard.ToString(),
                 new[] { new KeyValuePair<string, double>("dbm", best), new KeyValuePair<string, double>("km", metres / 1000.0) });
         return seen;
+    }
+
+    /// <summary>A tile as near the sender as one pass places it, the same however often it is asked: never the true one kept as if it were read off.</summary>
+    static PlanetTile Roughly(PlanetTile from, Traffic.TrafficMessage message)
+    {
+        float within = Traffic.PhobosTrafficRulesDef.Current.satellitePlacesTiles;
+        double way = 360.0 * TrafficRule.Share((uint)message.Tick, (uint)message.Sender.Number),
+            far = within * TrafficRule.Share((uint)message.Sender.Number, (uint)message.Tick) / System.Math.Max(1f, WorldPlaces.TilesOfAngle(1f));
+        var finder = new Phobos.Framework.Kit.KitNearestTile(from.Layer);
+        return finder.Reach(PlacingRule.Along(Phobos.Framework.Kit.KitNearestTile.AtOf(from), way, far)) ? new PlanetTile(finder.Tile, from.Layer) : from;
     }
 
     /// <summary>A place in words: the town or ruin there, else the ground.</summary>
@@ -419,30 +432,31 @@ public static class ReconPictures
         return true;
     }
 
-    /// <summary>The pictures Picture fusion joins with this one: of the same place, on the same home's store, by each other sense that takes pictures,
-    /// the nearest in time within <see cref="ReconRule.FusionWindowHours"/>.</summary>
+    /// <summary>The pictures Picture fusion joins with this one: of the same place, on the same home's store, by each other sense, the nearest in time within
+    /// <see cref="ReconRule.FusionWindowHours"/>. Since Radio 0.611.0 (SI12) a signals log is one of them: who was heard sending there helps to find them in a picture.</summary>
     static List<ReconPicture> JoinedWith(ReconPicture picture)
     {
         var with = new List<ReconPicture>();
         if (picture.sense == ReconSense.Signals || picture.home?.Map is not { } map) return with;
         int window = (int)(ReconRule.FusionWindowHours * GenDate.TicksPerHour);
         foreach (IGrouping<ReconSense, ReconPicture> bySense in waiting
-                     .Where(one => one != picture && one.tile == picture.tile && one.sense != picture.sense && one.sense != ReconSense.Signals
-                                   && one.home?.Map == map && Math.Abs(one.taken - picture.taken) <= window && DataFiles.OnStore(map, one))
+                     .Where(one => one != picture && one.tile == picture.tile && one.sense != picture.sense && one.home?.Map == map
+                                   && Math.Abs(one.taken - picture.taken) <= window && DataFiles.OnStore(map, one))
                      .GroupBy(one => one.sense))
             with.Add(bySense.OrderBy(one => Math.Abs(one.taken - picture.taken)).First());
         return with;
     }
 
     /// <summary>How plainly a thing shows: in its own picture, plus, joined by Picture fusion, in each picture with it that shows a thing of the same
-    /// kind and name.</summary>
+    /// kind and name, and in a signals log that heard it.</summary>
     static double Shown(ReconSeen seen, ReconPicture picture, IReadOnlyList<ReconPicture>? with)
     {
         var looks = new List<(double, double)> { (ReconRule.Plainness(seen.kind, picture.sense, seen.metal), picture.ReadSharpness) };
         if (with != null)
             foreach (ReconPicture other in with)
                 if (other.seen.FirstOrDefault(one => one.kind == seen.kind && one.label == seen.label) is { } same)
-                    looks.Add((ReconRule.Plainness(same.kind, other.sense, same.metal), other.ReadSharpness));
+                    looks.Add(other.sense == ReconSense.Signals ? (Traffic.PhobosTrafficRulesDef.Current.heardPlainness, 1.0)
+                        : (ReconRule.Plainness(same.kind, other.sense, same.metal), other.ReadSharpness));
         return ReconRule.Fused(looks);
     }
 
