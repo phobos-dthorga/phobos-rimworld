@@ -2,8 +2,8 @@
 
 **Status (29 Dec 2026):** its first slice is built (`si-nf-s1`, the flood of recon notices: Framework 0.978.0, Signals and Society 0.591.0); nothing
 else is. Its list is `config/designs/si.json`: one more slice is planned and waits for a go (`si-s1`, [its plan](signals-intelligence-ledger.md)), and
-sixteen are sketches. The owner answered its first six cards the same day ([the answers](#the-cards-and-the-owners-answers)); the plan's two wait.
-**An answer is not a go.**
+sixteen are sketches. The owner answered its first six cards the same day ([the answers](#the-cards-and-the-owners-answers)); the plan's two
+and the desk mock-up's four wait. **An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
 **[S]** a real-world source, listed under "Real parallels and their sources" · **[unverified]** a source not confirmed well enough.
@@ -456,8 +456,15 @@ The owner's answers of 29 Dec 2026, with every option that was offered. The firs
 | The old notices | A button, the owner's press · fold them once, with a message · leave them | None: the owner asked "Unless you mean the Board, there is no huge build up of email like that in the Inbox?", and the question was asked again with the Reports folder named |
 | How reports are kept | Latest 50 of each kind · reports outside the cap, and a button · a button only · leave reports as they are | **Latest 50 of each kind** |
 
-**Offered and not taken, kept for later:** a mock-up page of the intercept desk run on the real rules; a button on the Senders page,
-"Remove all mail from this sender"; a daily recon report at a set hour.
+**Offered and not taken, kept for later:** a button on the Senders page, "Remove all mail from this sender"; a daily recon report at a set hour.
+
+**The intercept desk's mock-up, also kept for later, was made the same day:** [the page](https://claude.ai/artifact/PZPukTwYD9BN2b2sL2FqNQ)
+(private to the owner; its source is kept outside git, at `mockups/intercept-desk` in the owner's folder for project data). It shows SI6, SI7,
+SI18 and SI28 (`si-s3`) on an invented region, by our own link sum. It is a drawing, not a build. What it found:
+
+- **How a net picks its band decides what one listener can hear**: [the figures](signals-intelligence-ledger.md#nets-and-bands).
+- **"Too early to tell" has to be a word of its own**, beside busy, quiet, new and silent: four calls a day cannot tell busy from usual in an evening.
+- **Most calls last 8 to 60 seconds**, so an hour of waterfall is mostly noise, and the list beside it matters more than the picture.
 
 ## The cards, and the owner's answers
 
@@ -465,6 +472,8 @@ Six cards, asked and answered on 29 Dec 2026. Every option offered is listed; th
 An answer says how a slice is built, not that it may be: each still needs its own go.
 
 **Two more wait, from the plan of `si-s1`**: `si-net-band` and `si-ledger-deals`. [Their options and the leans](signals-intelligence-ledger.md#the-cards).
+**Four more wait, from the desk's mock-up**: `si-desk-follow`, `si-desk-names`, `si-desk-clear` and `si-desk-sure`. Their options and leans are in
+`config/decisions.json`.
 
 | Card | Question | Options offered | The owner chose [O] |
 | --- | --- | --- | --- |

@@ -118,15 +118,28 @@ yesterday.
   away, and only its long links are on shortwave.
 - **The air band is for flights alone**, or the sum would pick it for a town's trade.
 
-**The agent's lean: each net keeps a day band and a night band**, picked for the net from the bands its sets have, and each message takes
-the better of the two at that hour. When neither carries, it waits. Real circuits worked much like this: ITU-R's report on fixed shortwave
+**The agent's lean: each net keeps a day band and a night band**, picked for the net once a quadrum from the bands its sets have, and each
+message takes the better of the two at that hour. When neither carries, it waits. Real circuits worked much like this: ITU-R's report on fixed shortwave
 systems describes a planned schedule of frequency changes through the day, from which the operator would "select the best frequency from the
 limited set available" ([Report ITU-R F.2061, 2006](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-F.2061-2006-PDF-E.pdf), read 29 Dec 2026).
 Two bands, chosen by our own sum, are our simplification.
 
-**Why not simply the best of all bands**, which was this plan's first lean: the session drawing the intercept desk's mock-up ran it through our
-link sum (one sample region, in winter). One net used **six bands in a day**, 80 to 15 m, so somebody watching one band would hear it for about
-3 hours in 24 and could not tell busy from quiet for weeks.
+**What each answer costs**, from the [intercept desk's mock-up](https://claude.ai/artifact/PZPukTwYD9BN2b2sL2FqNQ) (private to the owner;
+its source is kept outside git, at `mockups/intercept-desk` in the owner's folder for project data). This is a sum, not seen in play: one
+invented region, one faction's trade net (three pairs of towns, 296 deals in eight days), 100 sunspots, and somebody listening round the
+clock on the net's best single band, by our own link sum. Where two figures stand together, they are winter · summer.
+
+| Which band | Its bands, winter | Hours a day it can be heard | Deals heard | Deals that waited an hour or more |
+| --- | --- | --- | --- | --- |
+| **A day band and a night band** | 40 and 17 m | 13 · 10 | 119 · 112 | 47 · 35 |
+| Whatever carries best | six, 80 to 15 m | 8 · 7 | 53 · 45 | 2 · 0 |
+| One fixed band | 40 m | 15 · 14 | 194 · 252 | 111 · 121 |
+
+**One fixed band is the easiest to listen to, and waiting is its price.** The best of all bands is the reverse. Two bands lie between.
+
+**The two are picked once a quadrum, not each day** [A]: picked daily, the sample's summer day band went back and forth between 20 and 17 m,
+and nobody could have learnt it. A quadrum is also how often keys change (SI25), and the pick is worked out from the quadrum's number, so
+nothing more is saved.
 
 **A party needs its near set as well** (the same run): with only a back-carried shortwave set, 8 tiles from its town, no shortwave band carried it
 at any hour. So a party carries what its town has, as a raid's net does (NR1), and the near set comes first.
@@ -304,7 +317,7 @@ In `config/decisions.json`, before the submarine's two. **An answer is not a go.
 
 | Card | Question | Options | The agent's lean |
 | --- | --- | --- | --- |
-| `si-net-band` | Which band does another faction's net use? | A day band and a night band · whatever carries best of all bands · one fixed band for each kind | **A day band and a night band**: close to what operators did, and somebody who learns the two can hear the net |
+| `si-net-band` | Which band does another faction's net use? | A day band and a night band · whatever carries best of all bands · one fixed band for each kind | **A day band and a night band**: close to what operators did, and somebody who learns the two can hear the net. One fixed band is easier still, at the price of waiting |
 | `si-ledger-deals` | How do the world's trade deals get on the air? | Read from the deals already kept · one line for each pair of towns · only near a home · leave trade out | **Read from the deals**: nothing is saved twice, and every town gets a usual to compare with |
 
 ## The agent's own choices, for the owner to revise
