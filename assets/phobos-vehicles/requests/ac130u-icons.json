@@ -1,0 +1,283 @@
+[
+ {
+  "name": "ac130u-icon-gun-25",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A slim dark grey gun lying at an angle, five thin round barrels bundled side by side in a ring and held by two bands, on a low olive steel turntable with an olive curved chute feeding into its side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a slim dark grey gun lying at an angle, five thin round barrels bundled side by side in a ring and held by two bands, on a low olive steel turntable with an olive curved chute feeding into its side",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/NoseGun.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/GunKit.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4101,
+   4102,
+   4103,
+   4104
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: her 25 mm gun.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun25.png",
+   "why": "docs/development/vehicle-ac130u.md, GS7: her 25 mm gun (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-gun-30",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, One single thick dark grey gun barrel with a short slotted end, coming out of a big square olive steel box, a wide belt of large brass shells running into the box from one side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "one single thick dark grey gun barrel with a short slotted end, coming out of a big square olive steel box, a wide belt of large brass shells running into the box from one side",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/RampGun50.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/GunKit.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4111,
+   4112,
+   4113,
+   4114
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: the 30 mm gun that takes the place of both smaller guns.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun30.png",
+   "why": "docs/development/vehicle-ac130u.md, GS22: the 30 mm gun that takes the place of both smaller guns (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-gun-40",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, One long slender dark grey gun barrel that widens into a cone at its end, on a boxy olive steel cradle, four tall brass shells standing upright in a row in a rack on top of the cradle. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "one long slender dark grey gun barrel that widens into a cone at its end, on a boxy olive steel cradle, four tall brass shells standing upright in a row in a rack on top of the cradle",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/GunKit.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4121,
+   4122,
+   4123,
+   4124
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: her 40 mm gun.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun40.png",
+   "why": "docs/development/vehicle-ac130u.md, GS8: her 40 mm gun (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-gun-105",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, One very thick short grey cannon barrel lying on two heavy olive steel rails, an open square block at its back end, one big brass shell with a dark pointed nose lying on the floor beside it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "one very thick short grey cannon barrel lying on two heavy olive steel rails, an open square block at its back end, one big brass shell with a dark pointed nose lying on the floor beside it",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/GunKit.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4131,
+   4132,
+   4133,
+   4134
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: her 105 mm howitzer.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun105.png",
+   "why": "docs/development/vehicle-ac130u.md, GS9: her 105 mm howitzer (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-fire-control",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A wide olive steel desk with two dark glowing green screens side by side and one short black control stick, and two round olive balls with dark glass windows standing on the desk's two ends. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a wide olive steel desk with two dark glowing green screens side by side and one short black control stick, and two round olive balls with dark glass windows standing on the desk's two ends",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InfraredJammer.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/Upgrades/PoweredArray.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4141,
+   4142,
+   4143,
+   4144
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: the fire-control package, one console and two sensor turrets.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/FireControl.png",
+   "why": "docs/development/vehicle-ac130u.md, GS23: the fire-control package, one console and two sensor turrets (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-wing-stores",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Four slim pale grey bombs with pointed noses and small square tail fins, hanging close together in a bundle under one short thick olive steel beam. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "four slim pale grey bombs with pointed noses and small square tail fins, hanging close together in a bundle under one short thick olive steel beam",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/NoseGun.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4151,
+   4152,
+   4153,
+   4154
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: eight small guided bombs on wing stations.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/WingStores.png",
+   "why": "docs/development/vehicle-ac130u.md, GS24: eight small guided bombs on wing stations (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-ramp-tubes",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A thick sloping olive steel plate with ten round dark holes in two straight rows of five, a pale grey pointed nose sticking out of one hole. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a thick sloping olive steel plate with ten round dark holes in two straight rows of five, a pale grey pointed nose sticking out of one hole",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/Upgrades/PoweredArray.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InletBarrier.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4161,
+   4162,
+   4163,
+   4164
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: ten tubes in the ramp.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/RampTubes.png",
+   "why": "docs/development/vehicle-ac130u.md, GS25: ten tubes in the ramp (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-strike-radar",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A flat upright rectangular pale grey panel covered in small square tiles, held by an olive steel fork on a round olive base, tilted to look downwards. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a flat upright rectangular pale grey panel covered in small square tiles, held by an olive steel fork on a round olive base, tilted to look downwards",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/Upgrades/PoweredArray.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InfraredJammer.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4171,
+   4172,
+   4173,
+   4174
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: the strike radar.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/StrikeRadar.png",
+   "why": "docs/development/vehicle-ac130u.md, GS14: the strike radar (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-television",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A round olive steel ball held in a fork, one large round shiny blue glass eye and one small round red glass eye side by side on its front, a thin straight red line of light coming out of the small red eye. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a round olive steel ball held in a fork, one large round shiny blue glass eye and one small round red glass eye side by side on its front, a thin straight red line of light coming out of the small red eye",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InfraredJammer.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4181,
+   4182,
+   4183,
+   4184
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: the television set, with a laser that ranges and marks.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/TelevisionSet.png",
+   "why": "docs/development/vehicle-ac130u.md, GS16: the television set, with a laser that ranges and marks (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "ac130u-icon-heat-shields",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A short round dark steel pipe glowing orange inside its open end, with a wide curved pale grey metal cover arched over it like a half tunnel, a clear gap between the pipe and the cover. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a short round dark steel pipe glowing orange inside its open end, with a wide curved pale grey metal cover arched over it like a half tunnel, a clear gap between the pipe and the cover",
+  "references": [
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InletBarrier.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4191,
+   4192,
+   4193,
+   4194
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: heat shields on her exhausts (the same picture serves the Spartan's, slice gp-s6).",
+   "slices": [
+    "gs-s1",
+    "gp-s6"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/HeatShields.png",
+   "why": "docs/development/vehicle-ac130u.md, GS19: heat shields on her exhausts (the same picture serves the Spartan's, slice gp-s6) (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ }
+]

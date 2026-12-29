@@ -40,7 +40,7 @@
         },
         {
           "id": "gs-s1.4",
-          "name": "Ten icons by the local night run",
+          "name": "Ten icons by the local night run: the request is written (ac130u-icons.json), four tries each",
           "waits": [
             "the owner's go for a night run"
           ]

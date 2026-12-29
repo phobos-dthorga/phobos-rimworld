@@ -155,6 +155,22 @@ What try 3 did differently, each a rule for later requests:
    at export, by the cell sizes in `art_plan`, not by the generator.
 6. **One change per try, or say which one is unproven** (rule 7 of this record). Try 2 broke it, so its cause stays a likely one.
 
+### A long round thing lying down: the Spooky II's guns (29 Dec 2026)
+
+**Give a gun barrel, pipe or tank a flat layout drawing of our own from its first try.** Asked for in words alone, with the overhead wording that
+held for the aircraft's body, her 25 mm, 40 mm and 105 mm guns all came back standing up and seen at a slant: oval rings, and the bore looking at
+the camera. The C-27J's 30 mm barrels of November have the same slant. With two changes at once, four guns out of four came back flat, so which one
+did it is not known:
+
+1. **A layout drawing as the second reference**, of plain Pillow shapes on white, with the role "follow its outline, proportions and straight
+   ends exactly; its finish comes from image 1" (`assets/phobos-vehicles/draw_ac130u_guns.py`).
+2. **Wording that leaves no opening to look into**: "Every end of every tube, ring, band and cylinder is ONE STRAIGHT HORIZONTAL LINE. There are
+   no ovals, no circles and no curved ends anywhere, and no opening, hole or inside of a tube can be seen." The first tries had asked for "a small
+   dark open end", which can only be seen from an angle.
+
+The small bomb, long and round but with a pointed nose, came out flat in words alone both times. The requests are in
+`assets/phobos-vehicles/requests/ac130u-parts-paid.json`; each try's own prompt is in its record beside it.
+
 ### What the provider does and does not honour
 
 - **What happened.** The built-in tool returned 1254 x 1254 for 2048 x 2048 requests, and 971 x 1619 for a 3:5 request;

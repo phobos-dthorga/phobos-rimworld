@@ -146,4 +146,5 @@ the old one's answer on every pixel of five masks.
 
 - The owner's picks of the six small parts, and their word on her parts as cut (`ac130u-parts.json`), before anything is exported. Then the export, the masks and the damage looks.
 - The small parts to the art branches after their picks. Her body is there: try 1 on `art-masters`, tries 2 and 3 and the plan drawing on `art-references` (29 Dec 2026).
-- The ten icons' request, for a night run on the owner's go.
+- The ten icons: `ac130u-icons.json` asks for four tries of each on this PC, at no cost, in a night run on the owner's go. A dry run reads all
+  ten (29 Dec 2026). No icon is made yet.
