@@ -176,6 +176,40 @@
    ]
   },
   {
+   "id": "gp-armour-pictures",
+   "question": "Shall I make the Spartan's armour its own pictures?",
+   "context": "The C-27J Spartan's five new armour upgrades and the two goods they are made of (the ceramic armour tile and the hold mat) are in the game with pictures borrowed from our trucks' armour. The five upgrade icons can be made on your PC, on the graphics card, for nothing. The two goods are small objects lying on the ground, which come out better from the paid model. Whatever is made waits for your picks before it goes in.",
+   "options": [
+    {
+     "id": "both",
+     "label": "Yes, all seven",
+     "detail": "Five icons on your PC, when you are not in a game, and the two goods from the paid model, up to US$1 in all."
+    },
+    {
+     "id": "icons-only",
+     "label": "Only the five icons",
+     "detail": "Made on your PC for nothing. The tile and the mat keep their borrowed pictures."
+    },
+    {
+     "id": "all-local",
+     "label": "All seven on this PC",
+     "detail": "Nothing is paid. The tile and the mat may take more tries, and may stay less crisp."
+    },
+    {
+     "id": "keep",
+     "label": "Keep the borrowed ones",
+     "detail": "Nothing is made. A ceramic tile looks like the heavy cab plates' icon, and a hold mat like the spall liner's."
+    }
+   ],
+   "lean": "both",
+   "why": "You will see the tile and the mat lying in stockpiles, where a borrowed icon looks out of place, and the cost is small.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gp-s1"
+   ]
+  },
+  {
    "id": "wm-visitor-berth",
    "question": "Should a visitor who walks past her at her berth, once she is finished, tell their people of her?",
    "context": "While she is being built, a visitor who comes within 30 cells with a clear view, and gets home, tells their people of her. Once she is afloat a visitor who passes her berth tells nobody yet: only satellites, raiders who got away, and whoever finds her at sea do. Factions never forget that she exists once they know, so this decides how long you can keep a finished boat secret.",
