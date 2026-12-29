@@ -50,6 +50,9 @@ public partial class CompPhobosFlight
     double ForwardFuelPerSecond() => Vehicle.CompFueledTravel is not { } fuel ? 0
         : CompPhobosVehicleSystems.Of(Vehicle)?.Powertrain?.MapFuelPerSecond(Vehicle, PhaseReader_OwnFlight.Forward) ?? fuel.ConsumptionRatePerTickRaw * TicksPerSecond;
 
+    /// <summary>For a dev action: the fuel so many seconds of flying ahead burn.</summary>
+    internal float FuelFor(double seconds) => (float)(ForwardFuelPerSecond() * seconds);
+
     MissionRule MissionFuel => new(ForwardFuelPerSecond(), Props.speedCellsPerSecond * LoadSpeedShare);
 
     /// <summary>Why it cannot set out on a mission from where it is, or null.</summary>

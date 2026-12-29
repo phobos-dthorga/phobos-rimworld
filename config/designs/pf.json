@@ -64,7 +64,9 @@
       ],
       "go": {"date": "2026-12-29", "words": "Yes, a queue of our own (card pv-strip-queue)"},
       "after": ["pf-s2"],
-      "rows": ["PF13"]
+      "rows": ["PF13"],
+      "tests": ["3487", "3488", "3489", "3490", "3491", "3492"],
+      "built": [{"mod": "PhobosFramework", "version": "0.986.0"}]
     }
   ]
 }

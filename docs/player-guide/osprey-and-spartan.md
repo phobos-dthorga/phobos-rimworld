@@ -137,6 +137,8 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
 - **Land here lays a strip of 25 cells and draws its way in**: green where it may land, red where not. The rotate keys turn the strip
   a quarter. It comes down a straight approach of 20 to 45 cells and touches where the strip begins.
   **Leave open sky before the strip.** Out of line, too high or the strip blocked, it **goes round**, says why and tries again.
+- **Several may use one strip.** Each circles until its turn: one coming down with no engine first, then one low on fuel, then the rest as you
+  sent them. **Move one that has landed off the strip**, or give it a stand, or the next goes round.
 - **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
   fuel bar's target down**.
 - **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg.

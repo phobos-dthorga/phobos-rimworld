@@ -385,8 +385,7 @@ public partial class CompPhobosFlight
     /// <summary>She leaves what she was doing and flies the way onto the line.</summary>
     void BeginRunFlight()
     {
-        landCell = IntVec3.Invalid;
-        landRolling = false;
+        NoLanding();
         LeaveOrbit();
         ClearTarget();
         if (state == FlightState.Hover) state = FlightState.Moving;

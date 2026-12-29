@@ -448,6 +448,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         Scribe_Values.Look(ref sideGunAimed, "PhobosFlight_SideGunAimed");
         ExposeLeaving();
         ExposeWings();
+        ExposeTurn();
         ExposeLines();
         ExposeRaider();
         ExposeDrop();
@@ -530,8 +531,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         climb = 0f;
         speed = 0f;
         ClearTarget();
-        landCell = IntVec3.Invalid;
-        landRolling = false;
+        NoLanding();
         orbitX = orbitZ = float.NaN;
         rollFromX = rollFromZ = float.NaN;
         rollAfterburner = false;
@@ -736,7 +736,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (!Airborne) Leave(UsualPlan, launchEventFollows: true);
         departNodes = nodes;
         departAction = arrivalAction;
-        landCell = IntVec3.Invalid;
+        NoLanding();
         PlanetTile first = nodes[0].Tile;
         PlanetTile here = v.Map.Tile;
         double bearing = first.Valid && first != here ? Find.WorldGrid.GetHeadingFromTo(here, first) : heading;
@@ -830,7 +830,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         climb = 1f;
         speed = Props.speedCellsPerSecond;
         ClearTarget();
-        landCell = IntVec3.Invalid;
+        NoLanding();
         departNodes = null;
         departAction = null;
         state = FlightState.Hover;
@@ -878,10 +878,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         CancelDeparture();
         Vector3 c = cell.ToVector3Shifted();
-        landCell = IntVec3.Invalid;
         // As circling and the two passes do (Framework 0.802.1): a rolling landing ordered earlier is given up with its spot, or an engine
         // switched off in the air later would not look for a clear spot nearby.
-        landRolling = false;
+        NoLanding();
         // Just come in over the edge it has not been judged yet: whether it can hover is asked now.
         if (!judged) NeedsRollingLanding();
         if (state != FlightState.Settling && KeepsFlying)
@@ -900,13 +899,14 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     /// <summary>Whether it is flying somewhere, or circling, so that it could be told to hold.</summary>
     public bool CanHold => state is FlightState.Moving or FlightState.Orbit;
 
-    /// <summary>Why it may not hold now, or null: not moving, or circling already and unable to hover.</summary>
+    /// <summary>Why it may not hold now, or null: not moving, or circling already and unable to hover. One circling until its turn to land may: it then
+    /// gives that landing up.</summary>
     public string? HoldRefusal()
     {
         if (LinesOutRefusal() is { } lines) return lines;
         NamedArgument who = Vehicle.LabelShort.Named("VEHICLE");
         if (!CanHold) return "PhobosFlight_RefuseNotMoving".Translate(who).Resolve();
-        if (state == FlightState.Orbit && hold != FlightHold.Hover) return "PhobosFlight_RefuseCirclingNoHover".Translate(who).Resolve();
+        if (state == FlightState.Orbit && hold != FlightHold.Hover && !landWaits) return "PhobosFlight_RefuseCirclingNoHover".Translate(who).Resolve();
         return null;
     }
 
@@ -920,6 +920,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             return;
         }
         CancelDeparture();
+        // Framework 0.986.0: a landing it was on its way to is given up, as for every other order. Before, a helicopter told to hold on its way to
+        // land came down where it had stopped, and was then put on the spot it had first been sent to.
+        NoLanding();
         if (hold != FlightHold.Hover)
         {
             // The design's holding: where a hovering aircraft would hold, one that cannot hover circles, starting on its present course.
@@ -960,7 +963,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         {
             // Framework 0.151.0: it cannot hover, so it lands on a strip of its full roll ahead of the spot, facing as asked.
             if (!CanRoll) return "PhobosFlight_RefuseCannotHoverNoStrip".Translate(who).Resolve();
-            return FlightRules.StripRefusal(Vehicle, cell, rot, Props.LandingRollCells, Props.needsBuiltFloor, out _) is { } strip
+            // PF13: an aircraft landing on it, or just down, will be off it: this one waits its turn.
+            return FlightRules.StripRefusal(Vehicle, cell, rot, Props.LandingRollCells, Props.needsBuiltFloor, out _, waits: true) is { } strip
                 ? "PhobosFlight_RefuseLand".Translate(who, strip.Named("WHY")).Resolve() : null;
         }
         return FlightRules.SpotRefusal(Vehicle, cell, rot, forced: false) is { } why
@@ -992,6 +996,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         landCell = cell;
         landRot = rot;
         landRolling = NeedsRollingLanding();
+        ForgetTurn();
+        landAsked = Find.TickManager.TicksGame;
         goRounds = blockedRounds = 0;
         wingFinalFrom = float.NaN;
         Vector3 c = Ext_Vehicles.TrueCenter(cell, new Rot8(rot), Vehicle.VehicleDef.Size, 0f);
@@ -1023,8 +1029,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             return;
         }
         CancelDeparture();
-        landCell = IntVec3.Invalid;
-        landRolling = false;
+        NoLanding();
         ClearTarget();
         Vector3 c = cell.ToVector3Shifted();
         BeginOrbit(c.x, c.z);
@@ -1168,6 +1173,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
                 break;
             case FlightState.Orbit:
                 OrbitStep(dt);
+                // Framework 0.986.0 (PF13): circling until its turn on a busy strip.
+                if (landWaits) WaitLook(now);
                 break;
             case FlightState.LineWork:
                 LineStep(dt, now);
@@ -1419,6 +1426,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         // is looked at now.
         if (landCell.IsValid && (landRolling || hold == FlightHold.ForwardOnly) && CanRoll)
         {
+            // Framework 0.986.0 (PF13): another aircraft on it, or coming down on it: it waits, and spends no go-round on it.
+            if (KeepsFlying && OthersGoFirst(0))
+            {
+                WaitForStrip();
+                return;
+            }
             // Fault-read W7 (Framework 0.167.0): the whole strip is looked at as it arrives, a rolling landing chosen earlier too.
             if (FlightRules.StripRefusal(Vehicle, landCell, landRot, Props.LandingRollCells, Props.needsBuiltFloor, out _) is not { } blocked)
             {
@@ -1449,7 +1462,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             {
                 Messages.Message("PhobosFlight_MsgCannotLandCircling".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.CautionInput);
             }
-            landCell = IntVec3.Invalid;
+            NoLanding();
             ClearTarget();
             // Framework 0.967.0 (PF4): the circle begins beside its course, so it is on it at once; before, it was round the point it had
             // just reached, which it then had to fly out of.
@@ -1460,6 +1473,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         }
         speed = 0f;
         ClearTarget();
+        // Told to hold, it is where it stopped: read back, whether a landing was left to go on with from there.
+        if (stopThere && Seen.WantsResult("aircraft.holds-where-told", !landCell.IsValid, Vehicle))
+            Seen.Result("aircraft.holds-where-told", !landCell.IsValid, Vehicle);
         if (landCell.IsValid)
         {
             heading = landRot.AsAngle;
@@ -1549,6 +1565,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             }
         }
         else heading = landRot.AsAngle;
+        NoteAloneOnStrip();
         goRounds = blockedRounds = 0;
         rollFromX = x;
         rollFromZ = z;
@@ -1618,6 +1635,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         landRolling = false;
         rollFromX = rollFromZ = float.NaN;
         PutDown(cell, landRot);
+        stoppedAt = Find.TickManager.TicksGame;
         LandingSurface.OnTouchDown(v, rolling: true);    // Framework 0.158.0, judged where it came to rest
         if (!VehicleSystemsMod.Settings.showOnly)
         {
@@ -1651,12 +1669,13 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         {
             if (v.Faction == Faction.OfPlayer)
                 Messages.Message("PhobosFlight_MsgSpotBlocked".Translate(v.LabelShort.Named("VEHICLE"), blocked.Named("WHY")).Resolve(), v, MessageTypeDefOf.RejectInput);
-            landCell = IntVec3.Invalid;
+            NoLanding();
             state = FlightState.LiftingOff;
             Seen.Note("aircraft.flight-landed", v, variant: "climbed-back");
             return;
         }
         PutDown(landCell, landRot);
+        stoppedAt = Find.TickManager.TicksGame;
         LandingSurface.OnTouchDown(v, rolling: false);    // Framework 0.158.0
         Seen.Note("aircraft.flight-landed", v, variant: "landed");
         EnginesOffAfterLanding(v);
@@ -1709,7 +1728,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         // Framework 0.155.0: whoever is on a rope or the hoist falls from where they were (the owner's real consequences).
         if (state == FlightState.LineWork) DropLines();
         state = FlightState.ComingDown;
-        landCell = IntVec3.Invalid;
+        NoLanding();
         // Framework 0.923.0 (AR37): it is steered down as far as anything of it still answers. Engines cut by order keep the fall that order names.
         if (Emergencies && !enginesCut)
         {

@@ -196,7 +196,6 @@ public partial class CompPhobosFlight
         CancelDeparture();
         BeginPass(cell, new Vector3((float)layout.Line.X, 0f, (float)layout.Line.Z), along, raid: false);
         ClearTarget();
-        landRolling = false;
         drop!.way = new FlownWay(layout.Path);
         (drop.firstLeaves, drop.lastLeaves) = ((float)layout.FirstLeaves, (float)layout.LastLeaves);
         dropLayout = layout;
@@ -286,7 +285,7 @@ public partial class CompPhobosFlight
 
     void BeginPass(IntVec3 cell, Vector3 release, double along, bool raid)
     {
-        landCell = IntVec3.Invalid;
+        NoLanding();
         LeaveOrbit();
         if (state == FlightState.Hover) state = FlightState.Moving;
         PhobosAirdropExtension ext = Airdrop.Ext(Vehicle) ?? new PhobosAirdropExtension();

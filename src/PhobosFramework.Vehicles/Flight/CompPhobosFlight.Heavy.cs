@@ -153,8 +153,7 @@ public partial class CompPhobosFlight
         if (HeavyAt(v.Map.Tile, 0) is not { TooHeavy: true, FuelIsEnough: true }) return false;
         CancelDeparture();
         EndMission();
-        landCell = IntVec3.Invalid;
-        landRolling = false;
+        NoLanding();
         ClearTarget();
         Vector3 c = spot.Cell.ToVector3Shifted();
         BeginOrbit(c.x, c.z);

@@ -237,9 +237,31 @@ public static class FlightRules
         _ => "PhobosFlight_SpotGround".Translate().Resolve(),
     };
 
+    /// <summary>
+    /// Whether another vehicle stands on this cell. One flying past overhead does not (Framework 0.986.0): before, an aircraft circling over a strip, or
+    /// crossing a landing spot, counted as parked on it, and one coming down with no engine was wrecked on it. With <paramref name="waits"/>, nor does an
+    /// aircraft landing there or just down (PF13): whoever asks waits its turn.
+    /// </summary>
+    static bool Taken(VehiclePawn vehicle, VehiclePositionManager claims, IntVec3 c, bool waits)
+    {
+        if (claims.ClaimedBy(c) is not { } other || other == vehicle) return false;
+        if (InTheWay(other, waits)) return true;
+        if (other.GetComp<CompPhobosFlight>() is { PassesOver: true } above && Seen.Wants("aircraft.clear-beneath", vehicle))
+            Seen.Note("aircraft.clear-beneath", vehicle, other.def.defName, values: new List<KeyValuePair<string, double>> { new("height", above.HeightMetresNow) });
+        // Vehicle Framework keeps one claim to a cell, the first made: under one flying over, another may have parked since.
+        foreach (VehiclePawn under in claims.AllClaimants)
+        {
+            if (under != other && under != vehicle && InTheWay(under, waits) && under.OccupiedRect().Contains(c)) return true;
+        }
+        return false;
+    }
+
+    static bool InTheWay(VehiclePawn other, bool waits) =>
+        other.GetComp<CompPhobosFlight>() is not { } flight || (!flight.PassesOver && !(waits && flight.SoonOffStrip));
+
     /// <summary>Why one cell will not take the vehicle on the ground, or none.</summary>
     static SpotFault CellFault(VehiclePawn vehicle, Map map, VehiclePositionManager claims, IntVec3 c, bool forced, bool needsFloor, bool knowsGround = false,
-        bool roofed = false)
+        bool roofed = false, bool waits = false)
     {
         if (!c.InBounds(map)) return SpotFault.Edge;
         if (!forced && !knowsGround && c.Fogged(map)) return SpotFault.Unseen;
@@ -247,7 +269,7 @@ public static class FlightRules
         // Framework 0.171.1: a trap is a building a vehicle drives over, so it refuses an ordered landing but does not wreck a forced one,
         // which lands hard on it (and may set it off, as on the ground).
         if (c.GetEdifice(map) is { } edifice && !(forced && edifice is Building_Trap)) return SpotFault.Building;
-        if (claims.ClaimedBy(c) is { } other && other != vehicle) return SpotFault.Vehicle;
+        if (Taken(vehicle, claims, c, waits)) return SpotFault.Vehicle;
         if (!c.Standable(vehicle, map))
         {
             // Fault-read F8 (Framework 0.163.0): trees, bushes or rubble refuse an ordered landing, said as such; they do not wreck a forced
@@ -262,16 +284,16 @@ public static class FlightRules
     /// <summary>
     /// The clear strips on the vehicle's map, or on another it is on its way to, for a roll of so many cells, nearest to a place first (Framework
     /// 0.891.0; AO2 and AO5): by where they start, or with <paramref name="byEnd"/> by where they end. Every cell is looked at once as the first is
-    /// asked for, so this is for an order, never for each frame.
+    /// asked for, so this is for an order, never for each frame. <paramref name="waits"/> as in <see cref="StripRefusal"/>.
     /// </summary>
     public static IEnumerable<(IntVec3 Start, Rot4 Rot)> StripsNear(VehiclePawn vehicle, IntVec3 near, int cells, bool needsFloor, bool byEnd, Rot4 firstFacing,
-        Map? on = null)
+        Map? on = null, bool waits = false)
     {
         Map? map = on ?? vehicle.Map;
         if (map == null || !near.InBounds(map)) yield break;
         VehiclePositionManager claims = map.GetDetachedMapComponent<VehiclePositionManager>();
         var ground = new ClearGround(map.Size.x, map.Size.z,
-            (x, z) => CellFault(vehicle, map, claims, new IntVec3(x, 0, z), forced: false, needsFloor) == SpotFault.None);
+            (x, z) => CellFault(vehicle, map, claims, new IntVec3(x, 0, z), forced: false, needsFloor, waits: waits) == SpotFault.None);
         var body = new Reach[4];
         for (int f = 0; f < 4; f++)
         {
@@ -304,8 +326,9 @@ public static class FlightRules
     }
 
     /// <summary>Why a strip will not do for a roll, as words finishing "it cannot land there:", or null: every cell as a landing spot's,
-    /// and a built floor where the aircraft needs one. The first blocked cell, for the picture.</summary>
-    public static string? StripRefusal(VehiclePawn vehicle, IntVec3 start, Rot4 rot, int cells, bool needsFloor, out IntVec3 blockedAt)
+    /// and a built floor where the aircraft needs one. The first blocked cell, for the picture. With <paramref name="waits"/> an aircraft landing on it,
+    /// or just down on it, does not count (PF13): the one that asks will wait for it.</summary>
+    public static string? StripRefusal(VehiclePawn vehicle, IntVec3 start, Rot4 rot, int cells, bool needsFloor, out IntVec3 blockedAt, bool waits = false)
     {
         blockedAt = IntVec3.Invalid;
         Map map = vehicle.Map;
@@ -319,7 +342,7 @@ public static class FlightRules
         VehiclePositionManager claims = map.GetDetachedMapComponent<VehiclePositionManager>();
         foreach (IntVec3 c in StripCells(vehicle, start, rot, cells))
         {
-            SpotFault fault = CellFault(vehicle, map, claims, c, forced: false, needsFloor);
+            SpotFault fault = CellFault(vehicle, map, claims, c, forced: false, needsFloor, waits: waits);
             if (fault != SpotFault.None)
             {
                 blockedAt = c;
@@ -652,8 +675,10 @@ public static class FlightText
             FlightState.RollingLanding => "PhobosFlight_StateRollingLanding".Translate().Resolve(),
             FlightState.Moving or FlightState.Orbit when flight.ClimbingOut => "PhobosFlight_StateClimbingOut".Translate().Resolve(),
             FlightState.Moving when flight.GoingRound => "PhobosFlight_StateGoingRound".Translate().Resolve(),
+            FlightState.Moving when flight.OnApproach && flight.NumberToLand > 0 => "PhobosFlight_StateOnApproachNumber".Translate(flight.NumberToLand.Named("NUMBER")).Resolve(),
             FlightState.Moving when flight.OnApproach => "PhobosFlight_StateOnApproach".Translate().Resolve(),
             FlightState.Moving => "PhobosFlight_StateMoving".Translate().Resolve(),
+            FlightState.Orbit when flight.WaitsForStrip => "PhobosFlight_StateWaitsForStrip".Translate(flight.NumberToLand.Named("NUMBER")).Resolve(),
             FlightState.Orbit => "PhobosFlight_StateOrbit".Translate().Resolve(),
             FlightState.LineWork when flight.Lines == LineJob.RopeDown => "PhobosFlight_StateRoping".Translate().Resolve(),
             FlightState.LineWork => "PhobosFlight_StateHoisting".Translate().Resolve(),

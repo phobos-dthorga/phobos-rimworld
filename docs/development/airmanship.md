@@ -15,6 +15,9 @@ read in our code or Vehicle Framework's on 14 Dec 2026; **[S]** a source read fo
 
 ## Read this first
 
+- **Coming down with no engine goes first at a busy strip** (`pf-s4`, Framework 0.986.0): every other aircraft of ours circles clear of the strip
+  its way down crosses ([aeroplane flight, PF13](aeroplane-flight.md#pf13-a-queue-for-a-busy-strip-added-29-dec-2026)). It is read from the engines,
+  not from the call, so a crew kept silent goes first too.
 - **Where it came from.** The owner's C-17 had "fuel near freezing" warnings for about an hour, then its fuel froze and all four engines
   stopped [code: its saved event log]. Nobody aboard did anything about the warnings, because nothing in our code lets a crew act on them.
   Real crews do act: they descend into warmer air, fly faster, or go round the cold air [S, summary: Veillette]. The owner, 14 Dec 2026 [O]: "Yes,

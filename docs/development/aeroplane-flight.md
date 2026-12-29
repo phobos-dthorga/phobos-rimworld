@@ -1,8 +1,8 @@
 # Aeroplanes that fly like aeroplanes (29 Dec 2026)
 
-**Status (29 Dec 2026):** all three slices are built: flight where the nose points, eased turns, a least speed, ways onto circles,
+**Status (29 Dec 2026):** all four slices are built: flight where the nose points, eased turns, a least speed, ways onto circles,
 circle sizes of an aircraft's own and the straight climb after take-off (D'thorga Framework 0.967.0, D'thorga Vehicles 0.188.0); the landing's
-approach, going round, the roll after it and the way in drawn by Land here (0.968.0, 0.189.0); the lean in turns and the growth with height (0.969.0). The owner answered its three cards the same day and gave the go for all three. **A fourth slice, `pf-s4`, a queue for a busy strip (PF13), was added later that day on the owner's answer and has its go; it is not built yet.**
+approach, going round, the roll after it and the way in drawn by Land here (0.968.0, 0.189.0); the lean in turns and the growth with height (0.969.0). The owner answered its three cards the same day and gave the go for all three. **The fourth, `pf-s4`, a queue for a busy strip (PF13), was added later that day on the owner's answer and is built too (0.986.0).**
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
 named source, in our own words; **[code]** read in our own code. **Not seen**: the agent watched none of this in the running game.
@@ -101,7 +101,7 @@ All three [O], 29 Dec 2026, on the Decisions page. The session that builds the s
 
 ## PF13. A queue for a busy strip (added 29 Dec 2026)
 
-**Slice `pf-s4`; the owner's answer is its go; not built yet.** Asked by card `pv-strip-queue`, after potemkinvillager's aircraft gained a runway queue
+**Slice `pf-s4`; the owner's answer is its go; built in D'thorga Framework 0.986.0** ([what differs](#what-is-built)). Asked by card `pv-strip-queue`, after potemkinvillager's aircraft gained a runway queue
 ([his updates of 29 Dec](potemkinvillager-updates-2026-12-29.md), PV4). The owner: **"Yes, a queue of our own"** [O]. Also offered: only
 stop counting a busy strip toward the go-rounds, with no order of turns; leave it as it is.
 
@@ -119,8 +119,13 @@ stop counting a busy strip toward the go-rounds, with no order of turns; leave i
 | **Who else notices** | The crews, who say they are holding and where they stand in the turn; airmanship's fuel and Mayday rules, since waiting burns real fuel; raiders' aeroplanes, which fly the same rules among themselves [A] |
 
 - **Risk: low** [A]. Waiting burns fuel the player can see, and the one shortest of fuel lands first. No setting of its own.
-- **Figures the slice authors** [A, for the owner to revise]: what counts as low on fuel (the lean: the reserve airmanship already
-  warns at, never a new figure), and how long a strip stays busy after a touch-down (the lean: until the aircraft has left its roll).
+- **Figures the slice authored** [A, for the owner to revise]:
+  - **Low on fuel**: no more aboard than her way in burns and **60 seconds** of flying ahead. That is the time every mission already keeps
+    in hand, "a circuit and a second try at landing" (`MissionRule.ReserveSeconds`), so it is no new figure. The lean named airmanship's
+    warning; airmanship has none at a reserve [code], and this is the one we have.
+  - **How long a strip stays busy**: until the aircraft landing on it has stopped, then for up to **30 seconds** more while it still
+    stands there, or for as long as it is taxiing to its stand. Thirty is half of the 60 above, so one that is low on fuel and waits all of
+    it still has half its time in hand. After it, what stands on the strip is parked there and blocks it as anything does (PF8).
 - **Our own code**: nothing of potemkinvillager's is read or copied for it.
 
 ## What is built
@@ -192,6 +197,35 @@ it looks is the owner's to judge.
   rotors; ours changes one call inside the original, so the two do not meet.
 - **For the next aeroplane** [A]: `leanDegrees` (35; 0 for none) and `growShare` (left out: 0.12 on wings, 0 for one that hovers).
 - **Saves** [code]: nothing new is saved. Her lean is worked out again, from level, after a load.
+
+**Slice `pf-s4`, PF13** (D'thorga Framework 0.986.0; test rows 3487 to 3492). Not seen: the agent watched none of it in the running game.
+
+- **The rule** is `StripQueueRule` (the vehicle part's `Rules/`), game-free, with 15 rule tests. One flies 300 made-up sets of two to six
+  landings: never two on the strip, never two given their turn, and everybody comes down. Of any two aircraft exactly one goes first, so
+  nobody waits for somebody who waits for them.
+- **The order** [O for Mayday, fuel and asking; A for the first and third]: whoever is on the strip; one coming down on it with no engine; one given
+  its turn and already on its straight approach; one low on fuel; the rest as they asked.
+- **"Has called Mayday" is read as "is coming down with no engine"** [A]. Airmanship calls one when every engine is out [code], and over a map such
+  an aircraft always glides down at once, so it can never wait. Going first therefore means that the strip its way down crosses is
+  busy for everybody else, one on its straight approach included. It holds without a radio, and for anybody's aircraft. A **Pan-Pan**, some engines
+  out, gives no place of its own.
+- **When she looks** [A]: she flies her whole way in, and asks where her straight approach begins. Told to wait, she circles beside her course
+  there, so she is near when her turn comes; then her way in is laid afresh. On the straight approach she looks again every half second.
+- **A go-round keeps her place** [A]. It is still spent on being out of line, too high or blocked by something parked.
+- **A strip in use can be ordered** [A]: **Land here** and coming home take a strip that somebody is landing on or has just landed on, and
+  the picture says which number she would be. Before, it was refused as blocked.
+- **Two strips that cross count as one** [code]: what matters is whether the ground of the two landings overlaps.
+- **Enemies** [A]: raiders' aeroplanes, a seller's and a visitor's keep the same turns. An enemy gives ours no place by fuel or by asking, and
+  is given none; both still see who is on the strip and who is on a straight approach. A raiders' aeroplane that waits no longer counts as one that
+  cannot land and goes home.
+- **Helicopters do not queue** [A]: one that can hover comes down beside. While it settles on the strip, aeroplanes wait for it.
+- **Found on the way, and fixed**:
+  - an aircraft flying over ground counted as standing on it [code], so one circling over a strip blocked it, or wrecked one coming down
+    beneath. A circling queue would have blocked itself;
+  - **Hold** did not end a landing [code]: a helicopter told to hold on its way came down where it stopped, and was then put on the
+    spot it had first been sent to.
+- **Saves** [code]: when she asked, her turn, that she waits and that she is low on fuel are saved. One saved on her way in before this version asks as
+  she next looks.
 
 ## Sources
 

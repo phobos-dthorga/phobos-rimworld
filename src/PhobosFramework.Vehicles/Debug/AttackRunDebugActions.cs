@@ -202,6 +202,11 @@ public static class AttackRunDebugActions
             HashSet<VehicleComponent> kept = comp.PartsOf("Engine").Concat(Controls(v)).ToHashSet();
             foreach (VehicleComponent part in v.statHandler.components.Where(p => !kept.Contains(p)).ToList()) comp.BreakPart(part, Mathf.Max(0f, part.HealthPercent - 0.05f));
         });
+        // Under what it keeps in hand for a landing, so it goes first on a busy strip (PF13), with enough left to come down.
+        Add("Fuel for 75 seconds of flight left", (v, _) =>
+        {
+            if (v.CompFueledTravel is { } fuel && v.GetComp<CompPhobosFlight>() is { } flight) fuel.ConsumeFuel(Mathf.Max(0f, fuel.Fuel - flight.FuelFor(75)));
+        });
         // Nobody can fly it, so it falls; and nobody of its own is fit to wreck it once it is down (AR47).
         Add("Everyone aboard asleep", (v, _) =>
         {

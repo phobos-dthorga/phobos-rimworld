@@ -74,8 +74,7 @@ public partial class CompPhobosFlight
         }
         VehiclePawn v = Vehicle;
         CancelDeparture();
-        landCell = IntVec3.Invalid;
-        landRolling = false;
+        NoLanding();
         LeaveOrbit();
         if (state == FlightState.Hover) state = FlightState.Moving;
         Vector3 start = cell.ToVector3Shifted();

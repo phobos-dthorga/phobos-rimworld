@@ -197,7 +197,7 @@ public partial class CompPhobosFlight
         double wanted = WingFlightRule.Pace(path, along, speed, figures);
         if (!float.IsNaN(wingFinalFrom) && ApproachStep(along, aside, ref wanted, figures, dt))
         {
-            // Gone round: it flies this tick on as it was steering, and its new way is laid at the next. Given up, it is circling already.
+            // Gone round: it flies this tick on as it was steering, and its new way is laid at the next. Waiting or given up, it is circling already.
             if (state == FlightState.Moving) WingFly(wish, figures.Speed, figures, dt);
             return;
         }
@@ -244,17 +244,28 @@ public partial class CompPhobosFlight
 
     /// <summary>
     /// One tick of an approach, before it moves: its speed comes back to its approach speed and its height falls toward the strip over the
-    /// descent's length. On the final and close in, it goes round if it is out of line, still too high, or the strip is blocked. True where the way ended here:
-    /// it went round, or gave the landing up and circles.
+    /// descent's length. Where the final begins it takes its turn on the strip, or circles until it has it (PF13). On the final and close in, it goes round
+    /// if it is out of line, still too high, or the strip is blocked. True where the way ended here: it went round, waits, or gave the landing up and circles.
     /// </summary>
     bool ApproachStep(double along, double aside, ref double wanted, in WingFigures figures, float dt)
     {
         double left = wingEnds - along;
         if (left < Props.approachDescentCells) wanted = Math.Min(wanted, WingFlightRule.FinalSpeed(left, ApproachSpeedNow, figures.LeastSpeed));
         climb = (float)WingFlightRule.HeightToward(climb, WingFlightRule.ApproachHeight(left, Props.approachDescentCells), Props.climbSeconds, dt);
-        if (along < wingFinalFrom) return false;
         VehiclePawn v = Vehicle;
         int look = Find.TickManager.TicksGame + v.thingIDNumber;
+        bool onFinal = along >= wingFinalFrom;
+        if (look % StripLookTicks == 0 || (onFinal && landGiven < 0))
+        {
+            // Before its final it only keeps count, and its fuel; on it, it goes on only while nobody goes before it.
+            if (OthersGoFirst(left) && onFinal)
+            {
+                WaitForStrip();
+                return true;
+            }
+            if (onFinal && landGiven < 0) landGiven = Find.TickManager.TicksGame;
+        }
+        if (!onFinal) return false;
         if (look % JudgeEveryTicks == ApproachLookOffset && Seen.Wants("aircraft.wing-landing", v, "final"))
         {
             Seen.Note("aircraft.wing-landing", v, v.def.defName, "final", new List<KeyValuePair<string, double>>
@@ -284,6 +295,8 @@ public partial class CompPhobosFlight
         goRounds++;
         if (blocked != null) blockedRounds++;
         if (WingFlightRule.GivesUp(goRounds, blockedRounds)) return false;
+        // PF13: it asks for its turn again where its next final begins, in the place it had.
+        landGiven = NotYet;
         wingWay = null;
         wingFinalFrom = float.NaN;
         string variant = blocked != null ? "went-round-blocked" : high ? "went-round-high" : "went-round";
@@ -313,8 +326,7 @@ public partial class CompPhobosFlight
             Messages.Message(text, v, MessageTypeDefOf.NegativeEvent);
         }
         Seen.Note("aircraft.wing-landing", v, variant: "gave-up");
-        landCell = IntVec3.Invalid;
-        landRolling = false;
+        NoLanding();
         goRounds = blockedRounds = 0;
         wingWay = null;
         ClearTarget();

@@ -240,8 +240,9 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         int cells = Props.LandingRollCells;
         if (!CanRoll) return (IntVec3.Invalid, spot.Rot);
-        if (LeftFrom(v.Map) is { } left && FlightRules.StripRefusal(v, left.Cell, left.Rot, cells, Props.needsBuiltFloor, out _) == null) return (left.Cell, left.Rot);
-        foreach ((IntVec3 start, Rot4 rot) in FlightRules.StripsNear(v, spot.Cell, cells, Props.needsBuiltFloor, byEnd: true, spot.Rot)) return (start, rot);
+        if (LeftFrom(v.Map) is { } left && FlightRules.StripRefusal(v, left.Cell, left.Rot, cells, Props.needsBuiltFloor, out _, waits: true) == null)
+            return (left.Cell, left.Rot);
+        foreach ((IntVec3 start, Rot4 rot) in FlightRules.StripsNear(v, spot.Cell, cells, Props.needsBuiltFloor, byEnd: true, spot.Rot, waits: true)) return (start, rot);
         return (IntVec3.Invalid, spot.Rot);
     }
 
@@ -251,7 +252,7 @@ public partial class CompPhobosFlight
     {
         if (!CanRoll) return false;
         IntVec3 near = AircraftHome.SpotOn(Vehicle, home, IntVec3.Invalid, Rot4.North)?.Cell ?? home.Center;
-        foreach ((IntVec3, Rot4) _ in FlightRules.StripsNear(Vehicle, near, Props.LandingRollCells, Props.needsBuiltFloor, byEnd: true, Rot4.North, home)) return true;
+        foreach ((IntVec3, Rot4) _ in FlightRules.StripsNear(Vehicle, near, Props.LandingRollCells, Props.needsBuiltFloor, byEnd: true, Rot4.North, home, waits: true)) return true;
         return false;
     }
 

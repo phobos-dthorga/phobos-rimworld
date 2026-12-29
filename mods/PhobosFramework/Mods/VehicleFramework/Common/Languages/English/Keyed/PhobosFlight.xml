@@ -42,9 +42,10 @@
   <PhobosFlight_StopLines>Stop</PhobosFlight_StopLines>
   <PhobosFlight_StopLinesDesc>Send nobody more down the ropes or on the hoist. Whoever is on a line now finishes, then the {VEHICLE} climbs back up.</PhobosFlight_StopLinesDesc>
   <PhobosFlight_Land>Land here</PhobosFlight_Land>
-  <PhobosFlight_LandDesc>Pick a clear, open spot and which way to face. The {VEHICLE} flies over it, turns and comes straight down. It needs open sky and firm ground with nothing built on it. If it cannot hover, it lands along a strip instead: you lay the strip, and its way in is drawn with it, green where it may land and red where it may not. It flies a straight approach onto the strip, touches down where the strip begins and rolls to its end, so the whole strip must be clear.</PhobosFlight_LandDesc>
+  <PhobosFlight_LandDesc>Pick a clear, open spot and which way to face. The {VEHICLE} flies over it, turns and comes straight down. It needs open sky and firm ground with nothing built on it. If it cannot hover, it lands along a strip instead: you lay the strip, and its way in is drawn with it, green where it may land and red where it may not. It flies a straight approach onto the strip, touches down where the strip begins and rolls to its end, so the whole strip must be clear. If another aircraft is using the strip, it circles until its turn.</PhobosFlight_LandDesc>
   <PhobosFlight_PlacerLandTitle>Land here: {VEHICLE}</PhobosFlight_PlacerLandTitle>
   <PhobosFlight_PlacerLandWay>A straight approach of {FINAL} cells, then a roll of {ROLL} cells. Wheels down in about {SECONDS} s.</PhobosFlight_PlacerLandWay>
+  <PhobosFlight_PlacerLandTurn>Others go first on this strip. It would circle until it is its turn, number {NUMBER} to land.</PhobosFlight_PlacerLandTurn>
   <PhobosFlight_PlacerLandEdge>Its way in passes beyond the map's edge.</PhobosFlight_PlacerLandEdge>
   <PhobosFlight_PlacerLandTouch>wheels down</PhobosFlight_PlacerLandTouch>
   <PhobosFlight_PlacerLandKeys>Press: place. Drag: point. {LEFT} and {RIGHT}: turn a quarter. Arrows: move a cell. Enter: order. Escape or right press: leave.</PhobosFlight_PlacerLandKeys>
@@ -156,6 +157,12 @@
   <PhobosFlight_MsgGoingRound>The {VEHICLE} is not lined up with its strip. It is going round to try again.</PhobosFlight_MsgGoingRound>
   <PhobosFlight_MsgGoingRoundHigh>The {VEHICLE} is still too high to put down on its strip. It is going round to try again.</PhobosFlight_MsgGoingRoundHigh>
   <PhobosFlight_MsgGoingRoundBlocked>The {VEHICLE} is going round, because its strip is not clear: {WHY}. It tries again.</PhobosFlight_MsgGoingRoundBlocked>
+  <PhobosFlight_MsgWaitsLanding>The {VEHICLE} is circling until the {OTHER} has landed and left the strip. It is number {NUMBER} to land.</PhobosFlight_MsgWaitsLanding>
+  <PhobosFlight_MsgWaitsAsked>The {VEHICLE} is circling until the {OTHER}, which asked for the strip first, has landed. It is number {NUMBER} to land.</PhobosFlight_MsgWaitsAsked>
+  <PhobosFlight_MsgWaitsLowOnFuel>The {VEHICLE} is circling. The {OTHER} is low on fuel, so it lands first. The {VEHICLE} is number {NUMBER} to land.</PhobosFlight_MsgWaitsLowOnFuel>
+  <PhobosFlight_MsgWaitsNoEngine>The {VEHICLE} is circling clear of its strip. The {OTHER} is coming down there with no engine. The {VEHICLE} is number {NUMBER} to land.</PhobosFlight_MsgWaitsNoEngine>
+  <PhobosFlight_MsgLowGoesFirst>The {VEHICLE} is low on fuel, so it goes before the others that wait for its strip.</PhobosFlight_MsgLowGoesFirst>
+  <PhobosFlight_MsgTurnToLand>The strip is the {VEHICLE}'s now. It is coming in to land.</PhobosFlight_MsgTurnToLand>
   <PhobosFlight_MsgLandingGivenUp>The {VEHICLE} has gone round {COUNT} times and could not come down in line with its strip. It is circling nearby: pick a strip with more open sky before it.</PhobosFlight_MsgLandingGivenUp>
   <PhobosFlight_MsgLandingGivenUpBlocked>The {VEHICLE} has gone round {COUNT} times and its strip is still not clear: {WHY}. It is circling nearby. Clear the strip, or pick another place to land.</PhobosFlight_MsgLandingGivenUpBlocked>
   <PhobosFlight_MsgCirclingInstead>The {VEHICLE}'s engines cannot hold it in a hover, so it circles here instead.</PhobosFlight_MsgCirclingInstead>
@@ -223,6 +230,8 @@
   <PhobosFlight_StateMoving>flying</PhobosFlight_StateMoving>
   <PhobosFlight_StateClimbingOut>climbing straight out</PhobosFlight_StateClimbingOut>
   <PhobosFlight_StateOnApproach>on its way in to its strip</PhobosFlight_StateOnApproach>
+  <PhobosFlight_StateOnApproachNumber>on its way in to its strip, number {NUMBER} to land</PhobosFlight_StateOnApproachNumber>
+  <PhobosFlight_StateWaitsForStrip>circling until it is its turn to land, number {NUMBER}</PhobosFlight_StateWaitsForStrip>
   <PhobosFlight_StateGoingRound>going round to try its landing again</PhobosFlight_StateGoingRound>
   <PhobosFlight_StateSettling>coming in to land</PhobosFlight_StateSettling>
   <PhobosFlight_StateComingDown>coming down</PhobosFlight_StateComingDown>

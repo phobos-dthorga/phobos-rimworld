@@ -336,6 +336,8 @@ public sealed class LandingLayout : PassLayout
     public readonly List<IntVec3> Strip = new();
     /// <summary>The first cell of the strip that will not do, where one will not.</summary>
     public IntVec3 BlockedAt = IntVec3.Invalid;
+    /// <summary>How many aircraft would go before her on it (PF13).</summary>
+    public int Ahead;
 
     public double SecondsToStrip => Speed <= 0 ? 0 : (Path.Length + FinalCells) / Speed;
 }
@@ -364,7 +366,7 @@ public sealed class PlacedLanding : PlacedPass
         for (int i = 0; i < 4; i++)
         {
             var rot = new Rot4(i);
-            bool clear = FlightRules.StripRefusal(v, cell, rot, roll, Flight.Props.needsBuiltFloor, out _) == null;
+            bool clear = FlightRules.StripRefusal(v, cell, rot, roll, Flight.Props.needsBuiltFloor, out _, waits: true) == null;
             RunPath way = Flight.ApproachTo(cell, rot, out _, out double final);
             double cost = way.Length + final + (clear ? 0 : 1e6);
             if (cost >= least) continue;
@@ -386,7 +388,8 @@ public sealed class PlacedLanding : PlacedPass
             if (c.InBounds(map)) layout.Strip.Add(c);
         }
         layout.Refusal = Flight.LandRefusal(cell, rot);
-        if (layout.Refusal != null) FlightRules.StripRefusal(v, cell, rot, layout.RollCells, Flight.Props.needsBuiltFloor, out layout.BlockedAt);
+        if (layout.Refusal != null) FlightRules.StripRefusal(v, cell, rot, layout.RollCells, Flight.Props.needsBuiltFloor, out layout.BlockedAt, waits: true);
+        else layout.Ahead = Flight.AheadIfAsked(cell, rot);
         return layout;
     }
 
@@ -412,6 +415,7 @@ public sealed class PlacedLanding : PlacedPass
         {
             text.AppendLine("PhobosFlight_PlacerLandWay".Translate(Mathf.RoundToInt((float)now.FinalCells).Named("FINAL"), now.RollCells.Named("ROLL"),
                 Mathf.CeilToInt((float)now.SecondsToStrip).Named("SECONDS")).Resolve());
+            if (now.Ahead > 0) text.AppendLine("PhobosFlight_PlacerLandTurn".Translate((now.Ahead + 1).Named("NUMBER")).Resolve());
             if (!now.Path.Inside(Flight.RunBounds())) text.AppendLine("PhobosFlight_PlacerLandEdge".Translate().Resolve());
         }
         text.Append(Keys("PhobosFlight_PlacerLandKeys"));

@@ -80,7 +80,7 @@ public partial class CompPhobosFlight
         else
         {
             orbitX = orbitZ = float.NaN;
-            landCell = IntVec3.Invalid;
+            NoLanding();
             Vector3 over = cell.ToVector3Shifted();
             (targetX, targetZ) = Clamped(over.x, over.z);
         }
@@ -91,9 +91,9 @@ public partial class CompPhobosFlight
     void MakeFor(IntVec3 cell, Rot4 rot)
     {
         orbitX = orbitZ = float.NaN;
+        NoLanding();
         landCell = cell;
         landRot = rot;
-        landRolling = false;
         Vector3 c = Ext_Vehicles.TrueCenter(cell, new Rot8(rot), Vehicle.VehicleDef.Size, 0f);
         (targetX, targetZ) = (c.x, c.z);
         if (state is FlightState.Hover or FlightState.Orbit) state = FlightState.Moving;
@@ -145,8 +145,9 @@ public partial class CompPhobosFlight
                     PlanApproach();
                 }
                 break;
-            case RaiderStage.Inbound when state == FlightState.Orbit:
+            case RaiderStage.Inbound when state == FlightState.Orbit && !landWaits:
                 // Fault-read R1 (Framework 0.163.0): it cannot hover to put them down here; it goes back to the edge and they walk in from there.
+                // (One circling until its turn on a strip still means to land.)
                 Leave();
                 break;
             case RaiderStage.Unloading:
@@ -183,7 +184,7 @@ public partial class CompPhobosFlight
     {
         RaiderPlan plan = raider!;
         plan.stage = RaiderStage.Leaving;
-        landCell = IntVec3.Invalid;
+        NoLanding();
         (targetX, targetZ) = Clamped(plan.exitX, plan.exitZ);
         if (state is FlightState.Hover or FlightState.Orbit) state = FlightState.Moving;
     }

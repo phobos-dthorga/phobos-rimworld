@@ -47,8 +47,7 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         CompPhobosFireTank tank = FireTank!;
         CancelDeparture();
-        landCell = IntVec3.Invalid;
-        landRolling = false;
+        NoLanding();
         LeaveOrbit();
         if (state == FlightState.Hover) state = FlightState.Moving;
         Vector3 c = cell.ToVector3Shifted();

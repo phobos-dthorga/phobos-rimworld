@@ -5,7 +5,8 @@
 answered](#the-cards-answered)), and each answer is the go for its slice: `pv-s1` (the SuperCobra) and `pv-s2` (marking for artillery
 from the air) in `config/designs/pv.json`, `pf-s4` (the queue for a busy strip) in the aeroplane flight list, and a new row, JA15, in
 the F-35B's air to air (`f35-s7`). **The SuperCobra is built** (D'thorga Patches 0.68.0, Vehicles 0.194.0; [what she was
-given](#pv3-as-built-the-supercobra), test rows 3495 to 3499); the other three are not yet. Building her brought out PV9, below, which is not fixed.
+given](#pv3-as-built-the-supercobra), test rows 3495 to 3499), and so is **the queue for a busy strip**
+(D'thorga Framework 0.986.0, test rows 3487 to 3492); the other two are not yet. Building her brought out PV9, below, which is not fixed.
 
 The owner asked (29 Dec 2026): "see if anything of ours needs changing, or anything new of his needs adapting towards". The same
 request asked about Hard Burn, which has [a record of its own](hard-burn-review-2026-12-29.md), written the same day.
@@ -175,7 +176,7 @@ process them here and handoff the rest to the appropriate sessions", sends each 
 | Slice | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
 | `pv-s1` (**built**, 29 Dec 2026) | **The AH-1W SuperCobra in the fold**: shell cost and parts bill, loadout with her real engines, cruise figures, self-protection node, sky traffic, a raid preset, and her rockets and missiles checked against our fabricator bills | PV3 | Nothing: the answer is the go |
-| `pf-s4` (list `pf`) | **A queue for a busy strip**: row PF13 of [aeroplane flight](aeroplane-flight.md#pf13-a-queue-for-a-busy-strip-added-29-dec-2026) | PV4, PF13 | Nothing: the answer is the go |
+| `pf-s4` (list `pf`; **built**, 29 Dec 2026) | **A queue for a busy strip**: row PF13 of [aeroplane flight](aeroplane-flight.md#pf13-a-queue-for-a-busy-strip-added-29-dec-2026) | PV4, PF13 | Nothing: the answer is the go |
 | `pv-s2` | **An aircraft marks for artillery**, below | PV5 | Nothing: the answer is the go |
 | `f35-s7` (list `f35`) | Row JA15 of [the F-35B's air to air](vehicle-f35b-air-to-air.md): air targets both ways with his aircraft | PV6 | That slice's own go, not given |
 

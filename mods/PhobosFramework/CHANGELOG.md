@@ -4,6 +4,43 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.986.0] - 2026-12-29 - Draft
+
+Aeroplanes take turns at a busy strip (docs/development/aeroplane-flight.md, PF13): slice pf-s4, on the owner's go of 29 Dec 2026. The texts and two figures are agent-authored, with 15 rule tests: what counts as
+low on fuel, and how long a strip stays busy. No setting is added, removed or given a new default.
+
+### Added
+
+- **Aeroplanes wait their turn for a strip.** While another aircraft is landing on it, or has just landed and not left it, an aeroplane circles close by and then comes in. It no longer spends its tries at landing on that.
+- **Who goes first:** one coming down there with no engine, then one low on fuel, then the rest in the order you sent them. Nobody already on the strip or on a straight approach is sent away for one that is low on fuel.
+- **Its crew say so**: who goes first and why, and its number to land. Its pane shows the number too.
+- **Low on fuel** means that what is left covers its way in and about a minute more, the same minute that a mission keeps in hand.
+- **Land here takes a strip that is in use.** The words by the pointer say that others go first, and which number it would be. Coming home may choose such a strip too.
+
+### Changed
+
+- **A strip stays busy for 30 seconds after an aircraft stops on it**, or until it has taxied to its stand. Move it off in that time, or the next one goes round, and gives up after three tries as before.
+- Raiders' aeroplanes, and those of sellers and visitors, keep the same turns.
+
+### Fixed
+
+- **An aircraft flying over a strip no longer blocks it.** One circling above counted as parked there, so a landing was refused or broken off, and one coming down with no engine could be wrecked on it.
+- **Hold ends a landing.** A helicopter told to hold on its way to land came down where it had stopped, and was then put on the spot it had first been sent to. It now stops and hovers.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft saved on its way in to a strip asks for its turn as it next looks. Going back to an older version drops the turns, and one that was circling for its turn stays on its circle until you send it somewhere.
+
+### Compatibility and limits
+
+- Only aircraft that fly on our own flight take turns. Another mod's aircraft on the strip still sends ours round, as does one taking off.
+- One that can hover does not wait: it comes down beside the strip or on it, and aeroplanes wait for it while it does.
+
+### For modders
+
+- StripQueueRule is the rule. CompPhobosFlight.WaitsForStrip, NumberToLand and AheadIfAsked say where an aircraft stands.
+- One more choice in the debug action that hurts an aircraft: fuel for 75 seconds of flight left.
+
 ## [0.985.0] - 2026-12-29 - Draft
 
 A cruise figure for Potemkin Villager's AH-1W SuperCobra: slice pv-s1 (PV3 of docs/development/potemkinvillager-updates-2026-12-29.md), on the owner's go of 29 Dec 2026 (card pv-supercobra: "Yes, as its own slice now"), in one commit with D'thorga Patches 0.68.0, Vehicles 0.194.0 and

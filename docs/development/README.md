@@ -67,7 +67,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [The F-35B against aircraft](vehicle-f35b-air-to-air.md) (23 Dec 2026): who she fights, how a meeting is settled; JA1 to JA14. Designed, not built.
 - [Keeping the F-35B](vehicle-f35b-keeping.md) (23 Dec 2026): pad, ramp, shelter, upkeep, skin, pilot, wreck, buying; JK1 to JK24. JK15, 19, 21, 23 built.
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study.
-- [Aeroplanes that fly like aeroplanes](aeroplane-flight.md) (29 Dec 2026): turns, circles, take-off, landing reworked; PF1 to PF12. All three slices built.
+- [Aeroplanes that fly like aeroplanes](aeroplane-flight.md) (29 Dec 2026): turns, circles, take-off, landing, busy strips; PF1 to PF13. All four slices built.
 - [Bombs from the ramp](ramp-bombs.md) (29 Dec 2026): the C-27J drops the M121, BLU-82 and MOAB, rows, fire and drums; RB1 to RB34. All built but rb-s4.2.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and its fits. Built (Vehicles 0.123.0 to 0.128.0).
 - [Protection for our aircraft](aircraft-protection.md) (29 Dec 2026): armour, safer tanks, height as armour; GP1 to GP26. Partly built.
