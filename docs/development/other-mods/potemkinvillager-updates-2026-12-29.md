@@ -1,9 +1,8 @@
 # potemkinvillager's updates of 22 to 29 Dec 2026: what changed for us
 
-**Status (30 Dec 2026):** partly built. **Built:** faults PV1 and PV2, the SuperCobra (pv-s1), aircraft marking targets for
-artillery (pv-s2) and the queue for a busy strip (pf-s4). **Not built:** pv-s3, Combat Extended's radio pack as a real radio; and
-PV9, a fault: the Viper's and Chinook Block II's upgrades add far more speed than they say. **Waits on:** the owner's go for both.
-JA15 waits in f35-s7.
+**Status (30 Dec 2026):** partly built. **Built:** faults PV1, PV2 and PV9, the SuperCobra (pv-s1), aircraft marking targets for
+artillery (pv-s2) and the queue for a busy strip (pf-s4). **Not built:** pv-s3, Combat Extended's radio pack as a real radio.
+**Waits on:** the owner's go for it. JA15 waits in f35-s7.
 
 The owner asked (29 Dec 2026): "see if anything of ours needs changing, or anything new of his needs adapting towards". The same
 request asked about Hard Burn, which has [a record of its own](../archive/hard-burn-review-2026-12-29.md), written the same day.
@@ -144,7 +143,7 @@ Marks: [S] secondary source, [M] from memory and unverified, [A] authored by the
 [AH-1Z](https://aerocorner.com/aircraft/ah-1z-viper/); [Flight International, 4 January 1995, "Powering the
 SuperCobra"](https://www.flightglobal.com/archive/1995/01/powering-the-supercobra/).
 
-### PV9. An upgrade that adds speed adds too much (found 29 Dec 2026, not fixed)
+### PV9. An upgrade that adds speed adds too much (found 29 Dec 2026, fixed 30 Dec 2026)
 
 - **What you would see:** his **Viper Upgrade** says "about 10% faster". With **Aircraft fly at real speeds between places** on (it is, to
   start with), she goes from 274 to about 349 km/h, 27 % faster. Transport Helicopters' Chinook has the same with **Block II**: about 23 %,
@@ -155,6 +154,9 @@ SuperCobra"](https://www.flightglobal.com/archive/1995/01/powering-the-supercobr
   257 to 296 [S: AeroCorner, Wikipedia]. These are the only two upgrade trees in the owner's Workshop folder that add flight speed.
 - **Why it is not in this slice:** it is a fault of the Framework's speed table, not of the SuperCobra, and it changes the Chinook too. It
   is offered to the owner as work of its own.
+- **Fixed in Framework 0.1007.4**, as planned. Vehicle Framework adds an upgrade's amount after everything else, so the correction comes after
+  that (`AfterUpgradeOffsets`, `WorldSpeeds.WithUpgrades`); his Defs are left as he wrote them. The Upgrades tab says what is really added
+  (`RealSpeedOnUpgradesTab`): about +0.4 t/s for the Viper. Test row 3774.
 
 ## The cards, answered
 

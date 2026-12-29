@@ -10,7 +10,7 @@ What other authors' mods and their updates mean for ours. Each tie-in we ship is
 
 Part is built; each status says what is left.
 
-- [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): PV1 to PV9. Built but `pv-s3`; the speed fault PV9 is not fixed.
+- [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): PV1 to PV9. Built but `pv-s3`.
 
 ## Designed, nothing built yet
 

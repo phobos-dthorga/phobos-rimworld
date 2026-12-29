@@ -477,17 +477,20 @@ public static class VehicleSystems
     // ---- In a running game ----
 
     /// <summary>Every vehicle with the service's comp, anywhere: on maps, in caravans, among world pawns.</summary>
-    public static IEnumerable<VehiclePawn> AllVehicles()
+    public static IEnumerable<VehiclePawn> AllVehicles() => EveryVehicle().Where(static vehicle => vehicle.GetComp<CompPhobosVehicleSystems>() != null);
+
+    /// <summary>Every vehicle there is, whatever it has of ours, anywhere: on maps, in caravans, among world pawns.</summary>
+    public static IEnumerable<VehiclePawn> EveryVehicle()
     {
         var seen = new HashSet<Pawn>();
         foreach (Pawn pawn in PawnsFinder.All_AliveOrDead)
         {
-            if (seen.Add(pawn) && pawn is VehiclePawn vehicle && vehicle.GetComp<CompPhobosVehicleSystems>() != null) yield return vehicle;
+            if (seen.Add(pawn) && pawn is VehiclePawn vehicle) yield return vehicle;
         }
         if (Find.WorldPawns == null) yield break;
         foreach (Pawn pawn in Find.WorldPawns.AllPawnsAliveOrDead)
         {
-            if (seen.Add(pawn) && pawn is VehiclePawn vehicle && vehicle.GetComp<CompPhobosVehicleSystems>() != null) yield return vehicle;
+            if (seen.Add(pawn) && pawn is VehiclePawn vehicle) yield return vehicle;
         }
     }
 

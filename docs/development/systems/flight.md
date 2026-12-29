@@ -1,6 +1,6 @@
 # Flight
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Framework 0.1007.3, Vehicles 0.199.1 and Patches 0.70.0.
+**Status (30 Dec 2026):** living; written from the code at D'thorga Framework 0.1007.4, Vehicles 0.199.1 and Patches 0.70.0.
 Built: our own flight over a map (hovering, flight on wings, circling, rolling take-off and landing, attack runs, ropes and
 hoist, raiders by air), stores and the load screen, coming down when hurt, height as armour, leaving and arriving in flight,
 missions and coming home, cruising height, lift-off limits, the sling, refuelling on a journey, avionics, aim, dodging,
@@ -246,6 +246,9 @@ be shot down over a map" (on). It holds for any side's aircraft on our flight. E
 - **Each aircraft crosses the world map at its real cruising speed**, a tile counting as about 30 km. The Osprey cruises at 446
   km/h.
 - **One with no row in the table** has its author's speed divided by 3 (the listed ones were about that much too fast).
+- **An upgrade that makes it faster adds the share its author meant** (`WorldSpeeds.WithUpgrades`, `RealSpeedOnUpgradesTab`;
+  Framework 0.1007.4): Vehicle Framework adds an upgrade's amount last, so it is scaled by the same share as the speed. The
+  SuperCobra's Viper Upgrade adds 10% and the Chinook's Block II 9%, and the Upgrades tab says what is added.
 - **Its range stays its author's**: the fuel a tile takes is scaled by the same share. With the setting off, the authors'
   figures go back.
 

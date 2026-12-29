@@ -40,6 +40,18 @@ public static class WorldFlightSpeedRule
     /// fuel by the tick, so an aircraft at a sixth of its speed spends six times the ticks on a leg and must burn a sixth as much each tick.
     /// 1 when either speed is not a speed.
     /// </summary>
-    public static double FuelFactor(double authoredSpeed, double newSpeed) =>
+    public static double FuelFactor(double authoredSpeed, double newSpeed) => Share(authoredSpeed, newSpeed);
+
+    /// <summary>
+    /// What a point of flight speed in an author's terms comes to in the aircraft's new ones (Framework 0.1007.4). 1 when either speed is not a speed.
+    /// </summary>
+    public static double Share(double authoredSpeed, double newSpeed) =>
         authoredSpeed <= 0 || newSpeed <= 0 ? 1 : newSpeed / authoredSpeed;
+
+    /// <summary>
+    /// A speed with its upgrades counted in the measure of the speed they add to. An upgrade is written as a flat amount on its author's own
+    /// speed (+1 on 10, "about 10% faster"), and Vehicle Framework adds that amount last, whatever the speed has become: on the SuperCobra's real
+    /// 3.65 the same +1 was 27% (PV9). <paramref name="withOffsets"/> is the speed after it was added, <paramref name="offsets"/> what was added.
+    /// </summary>
+    public static double WithUpgrades(double withOffsets, double offsets, double share) => withOffsets + offsets * (share - 1);
 }

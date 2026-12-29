@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1007.4] - 2026-12-30 - Draft
+
+The fault PV9 of docs/development/other-mods/potemkinvillager-updates-2026-12-29.md (docs/development/outstanding-work.md, row LB177). It was found by reading the code.
+No setting is added, removed or given a new default. It only matters while "Aircraft fly at real speeds between places" is on, as it is to start with (D'thorga Framework's settings, Aircraft and sling loads, Flight).
+
+### Fixed
+
+- **An upgrade that makes an aircraft faster on the world map adds what it says.** The SuperCobra's **Viper Upgrade** says about 10% and added 27%: it cruises at about 301 km/h now, not 349. The Chinook's **Block II** says about 8% and added 23%: about 317 km/h now, not 357. How far a full tank takes them grows by the same share, no longer by more.
+- **The Upgrades tab shows what is really added** beside **Flight Speed**, not its author's figure.
+- **Switching real speeds on or off takes effect at once.** An aircraft kept its old speed until it was next loaded, unloaded or damaged.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1007.3] - 2026-12-30 - Draft
 
 A fault found by reading the design records on 30 Dec 2026 (docs/development/outstanding-work.md, row LB73; docs/development/archive/vehicle-real-figures-design.md, "Hulls, bills and prices weigh the same"). It was found by reading the code.

@@ -505,7 +505,6 @@ owner's word unless it says otherwise.
 | LB174 | GAT11: the radar plan display and the sky arc are still the radio's own, not in the UI kit ([record](archive/frameworks-to-gather-2026-12-06.md)) | Tools, tests and code | — | Open: A second mod that needs them |
 | LB175 | GAT4: older jumps of the camera move to the map kit ([record](archive/frameworks-to-gather-2026-12-06.md)) | Tools, tests and code | — | Open: each file being next touched |
 | LB176 | **A fault: a vehicle's real weight set by a loadout is ignored** in three places: what a sling can lift (`CompPhobosSling.cs`), a vehicle's parts bill (`VehicleBillDefs.cs`) and an upgrade's price (`UpgradePricing.cs`). Read in the code, not yet met in play | Framework | — | Open: A session to mend it |
-| LB177 | **A fault, PV9:** the Viper's engine upgrade adds about 27% speed where it says 10%, and the Chinook Block II's about 23% where it says 9% | Patches | — | Open: A session to mend it |
 | LB178 | **Unbuilt designs that are on no slice list:** the living region, the living economy's rest, settling people, world travel speeds, the weather station and ground listening, the nuclear pulse's rest, about ten rows of the submarine's people, and the gazette's GZ27 to GZ31, which `rw-s15` waits on | All | — | Open: Each gets a list when next worked on |
 
 ## Housekeeping (8 Nov 2026)
@@ -884,3 +883,4 @@ lists it. A row that is only partly done stays in its table above.
 | # | Item | Subject | Owner's decision | Status |
 | --- | --- | --- | --- | --- |
 | LB73 | A wrecked vehicle's hull on the sling, a vehicle's bill size and its upgrade prices use an empty weight worked from Vehicle Framework's own Mass, so they miss a real weight given by a loadout: a Ka-27PS hull weighs about 78 t. Read in code, not seen in play ([record](archive/vehicle-real-figures-design.md)) | Vehicles on the ground | The owner, 30 Dec 2026: mend it | Fixed: Framework 0.1007.3; test row 3773 |
+| LB177 | **A fault, PV9:** the Viper's engine upgrade adds about 27% speed where it says 10%, and the Chinook Block II's about 23% where it says 9% | Patches | The owner, 30 Dec 2026: mend it | Fixed: Framework 0.1007.4; test row 3774 |

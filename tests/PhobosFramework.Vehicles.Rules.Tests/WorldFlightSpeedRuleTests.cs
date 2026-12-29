@@ -37,6 +37,26 @@ public class WorldFlightSpeedRuleTests
         Assert.Equal(1, WorldFlightSpeedRule.FuelFactor(3, 0));
     }
 
+    // PV9: his Viper Upgrade adds 1 to a flight speed of 10 and says "about 10% faster"; the Chinook's Block II adds 0.88 and says about 8%.
+    [Theory]
+    [InlineData(10, 274, 1, 10, 301.4)]
+    [InlineData(10, 291, 0.88, 8.8, 316.6)]
+    public void AnUpgradeAddsTheShareItsAuthorMeant(double authored, double cruiseKmh, double adds, double percent, double fliesKmh)
+    {
+        double real = WorldFlightSpeedRule.SpeedFor(cruiseKmh);
+        double upgraded = WorldFlightSpeedRule.WithUpgrades(real + adds, adds, WorldFlightSpeedRule.Share(authored, real));
+        Assert.Equal(percent, (upgraded / real - 1) * 100, 6);
+        Assert.Equal(fliesKmh, WorldFlightSpeedRule.KmhFor(upgraded), 1);
+    }
+
+    [Fact]
+    public void WithTheAuthorsOwnSpeedAnUpgradeStaysWhole() =>
+        Assert.Equal(11, WorldFlightSpeedRule.WithUpgrades(11, 1, WorldFlightSpeedRule.Share(10, 10)), 9);
+
+    [Fact]
+    public void AnUpgradeThatSlowsTakesItsShareToo() =>
+        Assert.Equal(2.7, WorldFlightSpeedRule.WithUpgrades(3 - 1, -1, WorldFlightSpeedRule.Share(10, 3)), 9);
+
     [Fact]
     public void NoCruiseGivesNoSpeed() => Assert.Equal(0, WorldFlightSpeedRule.SpeedFor(0));
 }

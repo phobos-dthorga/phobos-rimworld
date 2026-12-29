@@ -226,17 +226,24 @@ public class VehicleStatPart_PhobosSystems : VehicleStatPart
 }
 
 /// <summary>
-/// A thrown track stops the vehicle even with a speed upgrade (Framework 0.120.5, fault-read K2): Vehicle Framework adds an upgrade's
-/// MoveSpeed offset after every stat part (`VehicleStatWorker.TransformValue`), so our part's 0 became the offset (Vanilla Vehicles
-/// Expanded's Bulldog drove on at about 0.7 cells a second with a track gone). A postfix on that step, which has no extension point after
-/// the offset, keeps the 0. It reads only when the stat is recalculated, and skips nothing.
+/// What has to be settled after Vehicle Framework has added an upgrade's own amount to a stat, which it does last of all, after every stat
+/// part (`VehicleStatWorker.TransformValue`); it has no extension point after that. It reads only when the stat is recalculated, and skips nothing.
+/// <para>A thrown track stops the vehicle even with a speed upgrade (Framework 0.120.5, fault-read K2): our part's 0 became the upgrade's amount
+/// (Vanilla Vehicles Expanded's Bulldog drove on at about 0.7 cells a second with a track gone). This keeps the 0.</para>
+/// <para>A flight speed upgrade counts in the measure of the aircraft's real speed (Framework 0.1007.4, PV9): <see cref="WorldSpeeds.WithUpgrades"/>.</para>
 /// </summary>
 [HarmonyPatch(typeof(VehicleStatWorker), nameof(VehicleStatWorker.TransformValue))]
-public static class ThrownTrackAfterOffsets
+public static class AfterUpgradeOffsets
 {
     public static void Postfix(VehicleStatWorker __instance, VehiclePawn vehicle, ref float __result)
     {
-        if (__result <= 0f || __instance.statDef != VehicleStatDefOf.MoveSpeed || vehicle == null) return;
+        if (vehicle == null) return;
+        if (__instance.statDef == VehicleStatDefOf.FlightSpeed)
+        {
+            __result = WorldSpeeds.WithUpgrades(vehicle, __result);
+            return;
+        }
+        if (__result <= 0f || __instance.statDef != VehicleStatDefOf.MoveSpeed) return;
         CompPhobosVehicleSystems? comp = vehicle.GetComp<CompPhobosVehicleSystems>();
         if (comp == null || !comp.Usable) return;
         if (Mobility.ThrownTrack(vehicle, comp.Props) != null) __result = 0f;

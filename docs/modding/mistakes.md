@@ -100,6 +100,7 @@ still waiting to be fixed when written up here.
 | Goods left behind on the ground when a gravship lifts off | Your `PostDeSpawn` put them down for a thing that was only being lifted | Ask `BeingTransportedOnGravship` before putting anything down |
 | A research project's tooltip says what was true an hour ago, or in another game | You changed the Def's description; the game keeps the tip it first built | Empty the game's kept tip when you change the words |
 | One thing has two different figures: a vehicle weighs 6 tonnes, and its wreck 78 | A method was called with `null` where it asks for what decides the answer | Give the method only the Def, and let it look the rest up |
+| Another mod's upgrade says "10% faster" and makes the thing 27% faster, only with your mod | You changed the base figure, and the upgrade still adds its flat amount from the old one | Scale what upgrades add by the same share as the base |
 | The one line you are waiting for never comes, though the code runs | A sample keeps the first ten of a kind, and yours is one in hundreds | Never pick one thing out of a sampled set; give it a line of its own |
 | A check or a tool reports nothing wrong after files were moved | The lists that name those files by path still point at the old folders | Hold every such path to a file on disk with a test |
 
@@ -1499,6 +1500,25 @@ public static double KerbOf(VehicleDef vehicle)
 ```
 
 Whenever `null` is allowed for an argument, search for the calls that pass it, and ask of each whether the caller knew what it gave up. Ours was in three places at once. Fixed in Framework 0.1007.3.
+
+## A base figure changed, and the amounts added to it left alone
+
+**What you see:** another mod's upgrade gives far more, or far less, than its description says, and only while your mod is on. Nothing is in the log.
+
+**Why:** an upgrade is often written as a flat amount: `+1` on a flight speed of 10, "about 10% faster". Your mod puts another figure in place of the 10, such as a real cruising speed that comes to 3.65. The `+1` is still added,
+and is now 27%. Vehicle Framework makes this easy to miss: it adds an upgrade's amount after every `VehicleStatPart`, so a stat part of yours never sees it.
+
+**The fix:** whatever share you change the base by, change the added amounts by it too.
+
+```csharp
+float share = newBase / authoredBase;                 // 0.365
+float added = vehicle.statHandler.GetStatOffset(stat); // 1
+result += added * (share - 1f);                        // the 1 already added becomes 0.365
+```
+
+Do it where the figure is worked out, not in the other mod's Def, so that switching your change off puts everything back. Then look for places that show the amount to the player, and mend those as well: the upgrade's own tab still said "+1.0".
+
+**Before you rescale a figure of somebody else's, search for everything that adds to it.** Ours was the real speeds of aircraft between places, from 9 Dec 2026 on. Fixed in Framework 0.1007.4.
 
 ## Catching these before players do
 
