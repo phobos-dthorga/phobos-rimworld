@@ -17,6 +17,8 @@ PARTS.json says, in the plan's metres (across from the centre line, back from th
              keeps it, then the smaller part
   "sections" [{"name", "of", "from_m", "to_m"}]: a band of an object, cut along the plan's length where no line in the picture
              divides the parts (a cockpit, a cabin, a ramp along one fuselage)
+  "share_gaps" true: what no part claims inside the vehicle's outline goes to the part nearest it, for a body whose parts are to
+             cover all of it (left out: gaps stay gaps)
 
 Writes to parts/<the master's SHA-256>/ in the art tools' working folder (art_paths.py; formerly .local/art): one mask per part (white is the part), parts.json with each part's area, box, centre
 and score in the master's pixels, and review.png: the picture on dark ground with every part outlined and named. Uses the graphics
@@ -82,12 +84,30 @@ def box_px(to_px, box_m, width, height):
 
 
 def smooth(mask, inside):
-    """Close, then open, a mask with PIL's rank filters: holes the size of a rivet row fill, specks at the edge go."""
-    from PIL import ImageFilter
-    picture = Image.fromarray((mask * 255).astype(np.uint8))
-    closed = picture.filter(ImageFilter.MaxFilter(SMOOTH)).filter(ImageFilter.MinFilter(SMOOTH))
-    opened = closed.filter(ImageFilter.MinFilter(SMOOTH)).filter(ImageFilter.MaxFilter(SMOOTH))
-    return (np.asarray(opened) > 127) & inside
+    """Close, then open, a mask: holes the size of a rivet row fill, specks at the edge go. scipy's filters give PIL's own answer
+    (the edge repeated past the border) and take a fraction of the time on a 4K master (29 Dec 2026)."""
+    from scipy.ndimage import maximum_filter, minimum_filter
+
+    def grown(picture):
+        return maximum_filter(picture, SMOOTH, mode='nearest')
+
+    def shrunk(picture):
+        return minimum_filter(picture, SMOOTH, mode='nearest')
+    return (grown(shrunk(shrunk(grown(mask.astype(np.uint8))))) > 0) & inside
+
+
+def without_holes(mask, free):
+    """The mask with the holes inside it filled where no other part claims them (29 Dec 2026: the AC-130U's rear body had a dozen)."""
+    from scipy.ndimage import binary_fill_holes
+    return mask | (binary_fill_holes(mask) & free)
+
+
+def gaps_shared(owner, inside):
+    """Each pixel of the vehicle no part claims, given to the part nearest it; its outer edge, half a SMOOTH wide, stays unclaimed."""
+    from scipy.ndimage import distance_transform_edt, minimum_filter
+    rows, cols = distance_transform_edt(owner == -1, return_distances=False, return_indices=True)
+    free = (owner == -1) & (minimum_filter(inside.astype(np.uint8), SMOOTH, mode='nearest') > 0)
+    return np.where(free, owner[rows, cols], owner)
 
 
 def describe(name, mask, score=None):
@@ -190,8 +210,10 @@ def main(argv):
         owner = np.full((height, width), -1, dtype=np.int16)
         for index, name in enumerate(order):
             owner[found[name][0]] = index
+        if spec.get('share_gaps') and found:
+            owner = gaps_shared(owner, inside)
         for index, name in enumerate(order):
-            mask = owner == index
+            mask = without_holes(owner == index, inside & (owner == -1))
             found[name] = (mask, found[name][1], found[name][2])
         for item in spec['objects']:
             if item['name'] not in found:

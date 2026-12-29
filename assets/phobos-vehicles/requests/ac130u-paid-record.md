@@ -1,10 +1,10 @@
-# The AC-130U Spooky II's pictures: the plan, and her body (29 Dec 2026)
+# The AC-130U Spooky II's pictures: the plan, her body and her small parts (29 Dec 2026)
 
-**Status (29 Dec 2026):** every picture planned; three tries of the bare body made on Google Nano Banana Pro through fal.ai and offered on D'thorga Companion's Picks page. **None is picked, and nothing is
-cut, exported or shipped**: nothing is cut from a body until the owner has picked it.
+**Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). Her six small parts are made, two tries each, and
+**wait for the owner's picks** there; her propeller cost nothing. Nothing is exported or shipped yet.
 
-**Spent so far: US$0.90 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
-Request: [ac130u-paid.json](ac130u-paid.json). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
+**Spent so far: US$2.70 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
+Requests: [ac130u-paid.json](ac130u-paid.json) (the body) and [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
 
 ## What was spent
 
@@ -13,7 +13,10 @@ Costs are the engine's table ceilings (US$0.30 at 4K, US$0.15 at 2K); fal's answ
 | Date | What | Tries | At most | Running total |
 | --- | --- | --- | --- | --- |
 | 29 Dec 2026 | Body, try 1 (4K) | 1 | US$0.30 | US$0.30 |
-| 29 Dec 2026 | Body, tries 2 and 3 (4K) | 2 | US$0.60 | **US$0.90** |
+| 29 Dec 2026 | Body, tries 2 and 3 (4K) | 2 | US$0.60 | US$0.90 |
+| 29 Dec 2026 | Try 1 of the 25 mm, 40 mm and 105 mm guns, the heat shield and the small bomb (2K) | 5 | US$0.75 | US$1.65 |
+| 29 Dec 2026 | Try 2 of the same five | 5 | US$0.75 | US$2.40 |
+| 29 Dec 2026 | The 30 mm gun, tries 1 and 2 (2K) | 2 | US$0.30 | **US$2.70** |
 
 ## The whole plan
 
@@ -91,11 +94,56 @@ Checked on all three: straight overhead, nose up, white ground (nothing outside 
 **Try 1's prompt named the exhausts inside the engines' sentence and none was drawn.** Tries 2 and 3 changed that one thing: the exhausts became a numbered part of their own, and all four came both times. Each
 try's own prompt is in its record beside it (`generated/ac130u-body/ac130u-body-N.json`).
 
-**The agent's lean (for the owner to overrule): try 3**, with its wing edge redrawn straight by script after the pick. That repair is free and **has not been tried yet**; the same kind of repair worked on the
-C-27J's propeller. If it fails, one paid correction is inside the plan.
+**The owner picked try 1** (29 Dec 2026). The agent's lean had been try 3, with its stepped wing edge redrawn; that repair is no longer needed.
+
+### What try 1 changes in the plan
+
+Measured on the pick: 113.4 px a metre, her centre line at x 2400, mirror-symmetrical. **All places below are the agent's, for the owner to revise.**
+
+| Thing | On the plan drawing | On the picked body |
+| --- | --- | --- |
+| Wing's front edge | 10.0 m behind the nose | 12.0 m, so what stands behind the wing moves back |
+| Engines, out from her centre line | 4.95 and 10.2 m | 5.38 and 11.26 m |
+| 25 mm gun | 5.6 m back | 6.6 m back, 1.1 m beyond her side |
+| 40 mm gun | 16.9 m back | 18.9 m back, 1.7 m beyond |
+| 105 mm gun | 18.7 m back | 20.4 m back, 2.2 m beyond |
+| Small bombs | not placed | four a side, 13 to 16 m out, noses ahead of the wing |
+
+**Her missing exhausts need no correction**: the heat shields are factory fit on all four engines (GS19), and they stand out behind the wing just where the exhausts would show.
+
+## The small parts, and what each try made (agent's review at full size)
+
+| Part | Try 1 | Try 2 |
+| --- | --- | --- |
+| 25 mm gun | **Wrong view**: standing up and seen at a slant, oval clamps, the bores showing | Flat and straight overhead: three barrels side by side, two clamps, the base |
+| 40 mm gun | **Wrong view**, the same way; the finer spring | Flat; the flared tip, the slim barrel, the spring as slanting bands |
+| 105 mm gun | **Wrong view**, the worst: the bore points at the camera; the cradle too wide | Flat: the barrel, the olive cradle with its bolts, the two polished recoil rods |
+| 30 mm gun | Flat from the first try, made after the others: a slotted tip, a stepped sleeve, rounded corners | Flat; a slimmer barrel, squarer corners |
+| Heat shield | Good: a riveted front, four slots, a browned mouth that opens upward, as a shield that hides heat from below does | Weaker: seen from behind and wider at the mouth, with a nick in its right outline |
+| Small guided bomb | Good: flat, slim, its wings folded along its back, two square fins | Good too: a longer nose and a tapered tail, a little fatter |
+
+All twelve exports show 0 loose specks by the edge check. **The agent's leans (for the owner to overrule)**: try 2 of the 25 mm, 40 mm and 105 mm guns; try 1 of the 30 mm gun, the heat shield and the small bomb.
+
+**What was learnt: words alone did not keep a long round thing lying flat.** All three guns failed the same way, with the same camera wording that held for the body, the shield and the bomb. For try 2 two
+things changed at once: each gun got a flat layout drawing of our own ([draw_ac130u_guns.py](../draw_ac130u_guns.py)), and the wording said that every end is one straight line and no opening can be seen,
+where try 1's had asked for "a dark open end". All three came out flat. How much each change helped is not known.
+
+**The propeller (free)**: [derive_ac130u_propeller.py](../derive_ac130u_propeller.py) keeps the long blade on each side of the Spartan's picked propeller, drops the shorter ones, and straightens the two
+that stay, since a C-130H's blades do not sweep back as the Spartan's do. Four blades with two of them level show as two from above.
+
+**The 30 mm gun was nearly free, and is not**: the Spartan's unused second barrel (`c27j-gun-barrel-2.png`) was to be laid on her, after the owner's November question about that pair, "Maybe both of
+these can be used?". Seen at full size beside her other guns it has the same slant, as the Spartan's shipped one does, so hers was drawn flat, as first planned. **The Spartan's stays as the owner picked it.**
+
+## Her parts as cut (for the damage looks)
+
+Cut from the pick by Segment Anything on the processor ([ac130u-parts.json](ac130u-parts.json)), three times: the first left ragged wing roots, holes in the rear body and half the fuel tanks out; the second small gaps; the third
+covers all of her. Cockpit, forward, middle and rear body, tail, two wings (each with its own tank's two ends), four engines, two gear fairings. **It waits for the owner's word before anything is exported.**
+
+The tool changed with it: `scripts/art/name_parts.py` fills holes no other part claims, can give leftover patches to the nearest part (`"share_gaps"`), and takes 25 seconds for her in place of 269, by a faster filter that gave
+the old one's answer on every pixel of five masks.
 
 ## Owed
 
-- The owner's pick on the Picks page. Then, in order: the wing edge if try 3, the parts cut and shown to the owner, the guns and other small parts (each its own card), the export, the masks and damage looks.
-- Every try to the art branches after the pick: the pick to `art-masters`, the others and the plan drawing to `art-references`.
+- The owner's picks of the six small parts, and their word on her parts as cut (`ac130u-parts.json`), before anything is exported. Then the export, the masks and the damage looks.
+- The small parts to the art branches after their picks. Her body is there: try 1 on `art-masters`, tries 2 and 3 and the plan drawing on `art-references` (29 Dec 2026).
 - The ten icons' request, for a night run on the owner's go.

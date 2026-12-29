@@ -1,0 +1,407 @@
+{
+ "about": "The AC-130U Spooky II's named parts, for scripts/art/name_parts.py (29 Dec 2026), for her damage looks. Boxes are in metres (across from the centre line, back from the nose), measured on the owner's body pick (try 1, 113.4 px a metre), whose wing sits about 2 m further back than the plan drawing's. Agent placements, for the owner to see before anything is exported. Second cut: more prompts along the body where the wing crosses it, the tail as one part, and the fuel tanks' ends by themselves (each wing's damage look takes its own tank's two ends), after the first left ragged wing roots, holes in the rear body and half the tanks out. Third cut: what no part claims goes to the nearest one.",
+ "master": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+ "frame": {
+  "left_m": -20.205,
+  "right_m": 20.205,
+  "front_m": 0.0,
+  "rear_m": 29.79
+ },
+ "share_gaps": true,
+ "objects": [
+  {
+   "name": "Fuselage",
+   "box_m": [
+    -2.12,
+    0.0,
+    2.12,
+    21.96
+   ],
+   "pick": "best",
+   "priority": 2,
+   "points_m": [
+    [
+     0,
+     7.0
+    ],
+    [
+     -1.6,
+     13.0
+    ],
+    [
+     1.6,
+     13.0
+    ],
+    [
+     0,
+     14.5
+    ],
+    [
+     -1.6,
+     16.2
+    ],
+    [
+     1.6,
+     16.2
+    ],
+    [
+     -1.6,
+     21.0
+    ],
+    [
+     1.6,
+     21.0
+    ],
+    [
+     0,
+     23.0
+    ]
+   ],
+   "negative_m": [
+    [
+     -4.0,
+     14.0
+    ],
+    [
+     4.0,
+     14.0
+    ],
+    [
+     -2.95,
+     17.4
+    ],
+    [
+     2.95,
+     17.4
+    ]
+   ]
+  },
+  {
+   "name": "Tail",
+   "box_m": [
+    -8.0,
+    25.2,
+    8.0,
+    29.79
+   ],
+   "pick": "best",
+   "priority": 1,
+   "points_m": [
+    [
+     -5.0,
+     26.8
+    ],
+    [
+     5.0,
+     26.8
+    ],
+    [
+     -1.6,
+     26.5
+    ],
+    [
+     1.6,
+     26.5
+    ],
+    [
+     0,
+     26.0
+    ],
+    [
+     0,
+     29.2
+    ]
+   ]
+  },
+  {
+   "name": "LeftWing",
+   "box_m": [
+    -20.205,
+    11.8,
+    -4.46,
+    17.1
+   ],
+   "pick": "best",
+   "priority": 1,
+   "points_m": [
+    [
+     -7.0,
+     14.2
+    ],
+    [
+     -13.5,
+     14.2
+    ],
+    [
+     -17.5,
+     14.0
+    ],
+    [
+     -3.8,
+     14.5
+    ]
+   ],
+   "negative_m": [
+    [
+     -1.2,
+     14.2
+    ],
+    [
+     -8.35,
+     17.6
+    ]
+   ]
+  },
+  {
+   "name": "RightWing",
+   "box_m": [
+    4.46,
+    11.8,
+    20.205,
+    17.1
+   ],
+   "pick": "best",
+   "priority": 1,
+   "points_m": [
+    [
+     7.0,
+     14.2
+    ],
+    [
+     13.5,
+     14.2
+    ],
+    [
+     17.5,
+     14.0
+    ],
+    [
+     3.8,
+     14.5
+    ]
+   ],
+   "negative_m": [
+    [
+     1.2,
+     14.2
+    ],
+    [
+     8.35,
+     17.6
+    ]
+   ]
+  },
+  {
+   "name": "LeftInnerNacelle",
+   "box_m": [
+    -6.2,
+    8.7,
+    -4.6,
+    17.1
+   ],
+   "pick": "best",
+   "priority": 3,
+   "points_m": [
+    [
+     -5.38,
+     11.0
+    ],
+    [
+     -5.38,
+     14.0
+    ]
+   ]
+  },
+  {
+   "name": "RightInnerNacelle",
+   "box_m": [
+    4.6,
+    8.7,
+    6.2,
+    17.1
+   ],
+   "pick": "best",
+   "priority": 3,
+   "points_m": [
+    [
+     5.38,
+     11.0
+    ],
+    [
+     5.38,
+     14.0
+    ]
+   ]
+  },
+  {
+   "name": "LeftOuterNacelle",
+   "box_m": [
+    -12.0,
+    8.8,
+    -10.5,
+    16.5
+   ],
+   "pick": "best",
+   "priority": 3,
+   "points_m": [
+    [
+     -11.26,
+     11.0
+    ],
+    [
+     -11.26,
+     14.0
+    ]
+   ]
+  },
+  {
+   "name": "RightOuterNacelle",
+   "box_m": [
+    10.5,
+    8.8,
+    12.0,
+    16.5
+   ],
+   "pick": "best",
+   "priority": 3,
+   "points_m": [
+    [
+     11.26,
+     11.0
+    ],
+    [
+     11.26,
+     14.0
+    ]
+   ]
+  },
+  {
+   "name": "LeftMainGear",
+   "box_m": [
+    -3.3,
+    10.3,
+    -2.4,
+    18.2
+   ],
+   "pick": "best",
+   "priority": 3,
+   "points_m": [
+    [
+     -2.9,
+     17.4
+    ]
+   ]
+  },
+  {
+   "name": "RightMainGear",
+   "box_m": [
+    2.4,
+    10.3,
+    3.3,
+    18.2
+   ],
+   "pick": "best",
+   "priority": 3,
+   "points_m": [
+    [
+     2.9,
+     17.4
+    ]
+   ]
+  },
+  {
+   "name": "LeftTankFront",
+   "box_m": [
+    -8.95,
+    10.95,
+    -7.75,
+    12.25
+   ],
+   "pick": "best",
+   "priority": 0,
+   "points_m": [
+    [
+     -8.35,
+     11.6
+    ]
+   ]
+  },
+  {
+   "name": "RightTankFront",
+   "box_m": [
+    7.75,
+    10.95,
+    8.95,
+    12.25
+   ],
+   "pick": "best",
+   "priority": 0,
+   "points_m": [
+    [
+     8.35,
+     11.6
+    ]
+   ]
+  },
+  {
+   "name": "LeftTankRear",
+   "box_m": [
+    -8.95,
+    16.55,
+    -7.75,
+    18.0
+   ],
+   "pick": "best",
+   "priority": 0,
+   "points_m": [
+    [
+     -8.35,
+     17.3
+    ]
+   ]
+  },
+  {
+   "name": "RightTankRear",
+   "box_m": [
+    7.75,
+    16.55,
+    8.95,
+    18.0
+   ],
+   "pick": "best",
+   "priority": 0,
+   "points_m": [
+    [
+     8.35,
+     17.3
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "name": "Cockpit",
+   "of": "Fuselage",
+   "from_m": 0.0,
+   "to_m": 5.2
+  },
+  {
+   "name": "ForwardBody",
+   "of": "Fuselage",
+   "from_m": 5.2,
+   "to_m": 11.8
+  },
+  {
+   "name": "MiddleBody",
+   "of": "Fuselage",
+   "from_m": 11.8,
+   "to_m": 18.0
+  },
+  {
+   "name": "RearBody",
+   "of": "Fuselage",
+   "from_m": 18.0,
+   "to_m": 25.4
+  }
+ ]
+}

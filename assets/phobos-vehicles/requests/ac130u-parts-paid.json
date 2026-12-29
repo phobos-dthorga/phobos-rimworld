@@ -1,0 +1,203 @@
+[
+  {
+    "name": "ac130u-gun-25",
+    "title": "AC-130U Spooky II: 25 mm gun, seen from above",
+    "engine": "fal",
+    "model": "fal-ai/nano-banana-pro/edit",
+    "width": 1366,
+    "height": 2048,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+        "role": "Image 1 is our approved AC-130U aircraft (the owner's body pick, 29 Dec 2026), seen from directly above: match its outline weight, shading and finish only; do not redraw it"
+      },
+      {
+        "image": "assets/phobos-vehicles/references/ac130u-gun-25-plan.png",
+        "role": "Image 2 is our own flat layout drawing of this gun (draw_ac130u_guns.py), seen from directly above: follow its outline, proportions and straight ends exactly; its finish comes from image 1"
+      }
+    ],
+    "art_plan": {
+      "node": "her 25 mm GAU-12/U, five barrels; only the barrels show from above, reaching out of her left side ahead of the wing",
+      "this_request": "the barrels alone on white, pointing up; laid by script as a turret picture at her left side 6.6 m behind the nose, about 1.1 m beyond the side (agent's figures, measured on the picked body)",
+      "pixels": 106,
+      "design": "docs/development/vehicle-ac130u.md, GS34",
+      "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
+      "correction": "try 1 (words alone) stood up and was seen at a slant, with oval rings and the bore showing; try 2 has a flat layout drawing of our own and wording with straight ends and no opening. Each try's own prompt is in its record",
+      "context": "The Spooky II's 25 mm gun, reaching out of her left side ahead of the wing. About 110 pixels long in the game. Try 1 is seen at a slant; try 2 is flat, as the game needs.",
+      "slices": [
+        "gs-s1"
+      ]
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nThe object lies FLAT on the ground and is seen EXACTLY from the side of its length, like a rolling pin on a table seen from the ceiling. Every end of every tube, ring, band and cylinder is ONE STRAIGHT HORIZONTAL LINE. There are no ovals, no circles and no curved ends anywhere, and no opening, hole or inside of a tube can be seen.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE bundle of slim parallel dark steel tubes, alone, lying flat and its front end toward the TOP of the canvas: the front end of an aircraft's rotary cannon. Nothing else is in the picture: no aircraft, no door, no gun body, no mounting, no ammunition belt. It is symmetrical left to right, centred, about 70 percent of the canvas tall and 14 percent of the canvas wide.\n\nImage 1 is our own approved aircraft: match its outline weight, its shading and its clean finish only. Do NOT redraw it and draw no part of it.\n\nImage 2 is our own flat layout drawing of this object: three tubes side by side, two straight clamp bands, and a wide base at the bottom. FOLLOW ITS OUTLINE, its proportions and its straight ends exactly, and give it the finish of image 1: finer panel lines, softer shading and small bolts.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The front ends of the tubes: three slim tubes side by side, all ending level in one straight line.\n2. Just below, one narrow clamp band straight across the tubes, a little wider than the bundle.\n3. The tubes, straight and parallel, with thin dark gaps between them, for most of the length.\n4. Half way down, a second straight clamp band like the first.\n5. At the bottom, a short, smooth, wide dark gunmetal cylinder lying flat, seen as a plain rectangle with a highlight along its length.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "ac130u-gun-30",
+    "title": "AC-130U Spooky II: 30 mm gun, seen from above",
+    "engine": "fal",
+    "model": "fal-ai/nano-banana-pro/edit",
+    "width": 1366,
+    "height": 2048,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+        "role": "Image 1 is our approved AC-130U aircraft (the owner's body pick, 29 Dec 2026), seen from directly above: match its outline weight, shading and finish only; do not redraw it"
+      },
+      {
+        "image": "assets/phobos-vehicles/references/ac130u-gun-30-plan.png",
+        "role": "Image 2 is our own flat layout drawing of this gun (draw_ac130u_guns.py), seen from directly above: follow its outline, proportions and straight ends exactly; its finish comes from image 1"
+      }
+    ],
+    "art_plan": {
+      "node": "her 30 mm gun, the Ghostrider fit (an upgrade in the 25 mm's place); only the barrel shows from above",
+      "this_request": "the barrel alone on white, pointing up; laid by script as a turret picture at the 25 mm's place, 6.6 m behind the nose, about 1.6 m beyond the side (the Spartan's own figure for its 30 mm)",
+      "pixels": 160,
+      "design": "docs/development/vehicle-ac130u.md, GS34",
+      "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
+      "correction": "the C-27J's two 30 mm barrels (26 Nov 2026) are seen at a slant, as try 1 of her other guns was; this one has a flat layout drawing of our own from its first try",
+      "context": "The Spooky II's 30 mm gun, an upgrade that takes the 25 mm's place. About 160 pixels long in the game.",
+      "slices": [
+        "gs-s1"
+      ]
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nThe object lies FLAT on the ground and is seen EXACTLY from the side of its length, like a rolling pin on a table seen from the ceiling. Every end of every tube, ring, band and cylinder is ONE STRAIGHT HORIZONTAL LINE. There are no ovals, no circles and no curved ends anywhere, and no opening, hole or inside of a tube can be seen.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE long slim dark steel gun barrel with a slotted tip, alone, lying flat with its front end toward the TOP of the canvas. Nothing else is in the picture: no aircraft, no door, no gun body, no mounting, no ammunition. It is symmetrical left to right, centred, about 75 percent of the canvas tall; the barrel is about 6 percent of the canvas wide.\n\nImage 1 is our own approved aircraft: match its outline weight, its shading and its clean finish only. Do NOT redraw it and draw no part of it.\n\nImage 2 is our own flat layout drawing of this object: a slotted tip, a slim tube, a thicker sleeve, and a wide base at the bottom. FOLLOW ITS OUTLINE, its proportions and its straight ends exactly, and give it the finish of image 1: finer panel lines, softer shading and small bolts.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The front end: a thicker straight sleeve about one and a half times the barrel's width, ending in one straight line, with three short dark slots cut into each of its two sides.\n2. The barrel: one long, straight, plain dark gunmetal tube.\n3. Near the bottom, a short thicker steel sleeve round the barrel, seen as a plain rectangle.\n4. At the bottom, a short, wide dark steel collar lying flat, seen as a plain rectangle with a highlight along its length.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "ac130u-gun-40",
+    "title": "AC-130U Spooky II: 40 mm gun, seen from above",
+    "engine": "fal",
+    "model": "fal-ai/nano-banana-pro/edit",
+    "width": 1366,
+    "height": 2048,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+        "role": "Image 1 is our approved AC-130U aircraft (the owner's body pick, 29 Dec 2026), seen from directly above: match its outline weight, shading and finish only; do not redraw it"
+      },
+      {
+        "image": "assets/phobos-vehicles/references/ac130u-gun-40-plan.png",
+        "role": "Image 2 is our own flat layout drawing of this gun (draw_ac130u_guns.py), seen from directly above: follow its outline, proportions and straight ends exactly; its finish comes from image 1"
+      }
+    ],
+    "art_plan": {
+      "node": "her 40 mm L/60 Bofors; only the barrel shows from above, reaching out of her left side behind the wing",
+      "this_request": "the barrel alone on white, pointing up; laid by script as a turret picture at her left side 18.9 m behind the nose, about 1.7 m beyond the side (agent's figures, measured on the picked body)",
+      "pixels": 164,
+      "design": "docs/development/vehicle-ac130u.md, GS34",
+      "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
+      "correction": "try 1 (words alone) stood up and was seen at a slant, with oval rings and the bore showing; try 2 has a flat layout drawing of our own and wording with straight ends and no opening. Each try's own prompt is in its record",
+      "context": "The Spooky II's 40 mm gun, reaching out of her left side behind the wing. About 170 pixels long in the game. Try 1 is seen at a slant; try 2 is flat, as the game needs.",
+      "slices": [
+        "gs-s1"
+      ]
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nThe object lies FLAT on the ground and is seen EXACTLY from the side of its length, like a rolling pin on a table seen from the ceiling. Every end of every tube, ring, band and cylinder is ONE STRAIGHT HORIZONTAL LINE. There are no ovals, no circles and no curved ends anywhere, and no opening, hole or inside of a tube can be seen.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE long slim dark steel gun barrel, alone, lying flat and its front end toward the TOP of the canvas. Nothing else is in the picture: no aircraft, no door, no gun body, no mounting, no ammunition. It is symmetrical left to right, centred, about 75 percent of the canvas tall; the barrel is about 5 percent of the canvas wide.\n\nImage 1 is our own approved aircraft: match its outline weight, its shading and its clean finish only. Do NOT redraw it and draw no part of it.\n\nImage 2 is our own flat layout drawing of this object: a flared tip, a slim tube, a spring in slanting bands, and a wide base at the bottom. FOLLOW ITS OUTLINE, its proportions and its straight ends exactly, and give it the finish of image 1: finer panel lines, softer shading and small bolts.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The front end: a flared cone seen from its side, a plain wedge shape, narrow where it meets the barrel and widest at the top, ending in one straight line.\n2. The barrel: one long, straight, plain dark gunmetal tube.\n3. Over the lowest third, a thick coil spring wound tightly round the barrel, its turns seen as evenly spaced slanting bands of lighter steel.\n4. At the bottom, a short, wide dark steel collar lying flat, seen as a plain rectangle with a highlight along its length.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "ac130u-gun-105",
+    "title": "AC-130U Spooky II: 105 mm gun, seen from above",
+    "engine": "fal",
+    "model": "fal-ai/nano-banana-pro/edit",
+    "width": 1366,
+    "height": 2048,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+        "role": "Image 1 is our approved AC-130U aircraft (the owner's body pick, 29 Dec 2026), seen from directly above: match its outline weight, shading and finish only; do not redraw it"
+      },
+      {
+        "image": "assets/phobos-vehicles/references/ac130u-gun-105-plan.png",
+        "role": "Image 2 is our own flat layout drawing of this gun (draw_ac130u_guns.py), seen from directly above: follow its outline, proportions and straight ends exactly; its finish comes from image 1"
+      }
+    ],
+    "art_plan": {
+      "node": "her 105 mm M102 howitzer; only the barrel and the front of its cradle show from above, reaching out of her left side behind the 40 mm",
+      "this_request": "the barrel alone on white, pointing up; laid by script as a turret picture at her left side 20.4 m behind the nose, about 2.2 m beyond the side (agent's figures, measured on the picked body)",
+      "pixels": 211,
+      "design": "docs/development/vehicle-ac130u.md, GS34",
+      "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
+      "correction": "try 1 (words alone) stood up and was seen at a slant, with oval rings and the bore showing; try 2 has a flat layout drawing of our own and wording with straight ends and no opening. Each try's own prompt is in its record",
+      "context": "The Spooky II's 105 mm gun, behind the 40 mm. About 220 pixels long in the game. Try 1 points up at the camera; try 2 is flat, as the game needs.",
+      "slices": [
+        "gs-s1"
+      ]
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nThe object lies FLAT on the ground and is seen EXACTLY from the side of its length, like a rolling pin on a table seen from the ceiling. Every end of every tube, ring, band and cylinder is ONE STRAIGHT HORIZONTAL LINE. There are no ovals, no circles and no curved ends anywhere, and no opening, hole or inside of a tube can be seen.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE thick heavy dark steel cannon barrel with its cradle, alone, lying flat and its front end toward the TOP of the canvas. Nothing else is in the picture: no aircraft, no door, no wheels, no shield, no gun carriage, no shells. It is symmetrical left to right, centred, about 75 percent of the canvas tall; the barrel is about 11 percent of the canvas wide.\n\nImage 1 is our own approved aircraft: match its outline weight, its shading and its clean finish only. Do NOT redraw it and draw no part of it.\n\nImage 2 is our own flat layout drawing of this object: a thick tube with a slightly wider band at its tip, lying over a flat cradle with a slim rod on each side. FOLLOW ITS OUTLINE, its proportions and its straight ends exactly, and give it the finish of image 1: finer panel lines, softer shading and small bolts.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The front end: a slightly wider plain band round the tip of the barrel, seen as a narrow rectangle, ending in one straight line. No muzzle brake, no slots.\n2. The barrel: one thick, straight, smooth dark gunmetal tube of even width.\n3. Under the lower half, a flat-topped olive grey steel cradle, about twice the barrel's width, with straight sides and a few small bolt heads along each edge.\n4. On each side of the barrel, lying on the cradle, one slim polished steel rod, straight and parallel to the barrel.\n5. At the bottom, the cradle ends in a flat straight edge.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "ac130u-heat-shield",
+    "title": "AC-130U Spooky II and C-27J Spartan: exhaust heat shield, seen from above",
+    "engine": "fal",
+    "model": "fal-ai/nano-banana-pro/edit",
+    "width": 2048,
+    "height": 2048,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+        "role": "Image 1 is our approved AC-130U aircraft (the owner's body pick, 29 Dec 2026), seen from directly above: match its outline weight, shading and finish only; do not redraw it"
+      }
+    ],
+    "art_plan": {
+      "node": "a heat shield over an engine's exhaust: factory fit on all four of hers (GS19), and the Spartan's heat suppressors (GP1, slice gp-s6)",
+      "this_request": "one shield alone on white, its open end at the bottom; laid by script behind the wing's trailing edge at each of her four engines (5.4 and 11.3 m out), its front end hidden under the wing, and on the Spartan's two nacelles",
+      "pixels": 186,
+      "design": "docs/development/vehicle-ac130u.md, GS34",
+      "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
+      "context": "The shield over each of the Spooky II's four exhausts, standing out behind the wing. The Spartan's heat suppressors use the same picture.",
+      "slices": [
+        "gs-s1",
+        "gp-s6"
+      ]
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE short, broad, box-shaped metal duct, alone, lying flat: a cover that hides an aircraft engine's hot exhaust pipe. Nothing else is in the picture: no aircraft, no wing, no engine, no pipe, no flame. It is symmetrical left to right, centred, about 65 percent of the canvas tall and 45 percent of the canvas wide.\n\nImage 1 is our own approved aircraft: match its outline weight, its shading and its clean finish only. Do NOT redraw it and draw no part of it.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The front end: a flat straight edge with a narrow flange and a row of small bolt heads.\n2. The top: a smooth, gently rounded plate of matt mid-grey steel with softly rounded sides, narrowing a little toward the bottom.\n3. Across the middle of the top, four short straight cooling slots, side by side, running up and down.\n4. The rear end: a wide, flat, open mouth, seen from above as a dark band under a thin rounded steel lip, with the metal round it slightly browned by heat.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "ac130u-small-bomb",
+    "title": "Small guided bomb, seen from above",
+    "engine": "fal",
+    "model": "fal-ai/nano-banana-pro/edit",
+    "width": 1366,
+    "height": 2048,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+        "role": "Image 1 is our approved AC-130U aircraft (the owner's body pick, 29 Dec 2026), seen from directly above: match its outline weight, shading and finish only; do not redraw it"
+      }
+    ],
+    "art_plan": {
+      "node": "one small guided bomb (110 kg class) for her wing stations (GS24), and the same bomb lying in a stockpile",
+      "this_request": "one bomb alone on white, nose up; laid by script beneath her wing outboard of the outer engines, four on each side, their noses showing ahead of the wing",
+      "pixels": 173,
+      "design": "docs/development/vehicle-ac130u.md, GS34",
+      "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
+      "context": "The small guided bomb, four under each of the Spooky II's wings, and lying in a stockpile.",
+      "slices": [
+        "gs-s1"
+      ]
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE slim, long, pencil-shaped metal cylinder with a sharp nose and small tail fins, alone, lying flat with its nose pointing straight toward the TOP of the canvas: a small guided bomb. Nothing else is in the picture: no aircraft, no wing, no rack, no pylon, no other bomb. It is symmetrical left to right, centred, about 75 percent of the canvas tall; the body is about 9 percent of the canvas wide.\n\nImage 1 is our own approved aircraft: match its outline weight, its shading and its clean finish only. Do NOT redraw it and draw no part of it.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The nose: a long, smooth, sharp dark grey cone.\n2. The body: one straight pale grey cylinder of even width, with two thin panel seams across it.\n3. Along the top of the body, two long narrow flat grey blades folded together, side by side and parallel to it: its wings, folded shut.\n4. Near the bottom, two small square-cut dark grey fins, one sticking out on each side.\n5. A short, slightly narrower tail end, flat at the bottom.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only."
+  }
+]

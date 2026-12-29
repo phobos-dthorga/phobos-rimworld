@@ -1,7 +1,7 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows GS1 to GS36; no Def, code or sound exists for her. **Slice `gs-s1`, her pictures, has begun** (the owner's go: card `gs-picture-cap`, 29 Dec 2026, up to US$5, body first): every picture is planned, and three tries of her bare body
-are made and wait for the owner's pick, US$0.90 spent ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). Nothing is cut from a body until it is picked. No other slice has a go. Her slices
+**Status (29 Dec 2026):** designed, rows GS1 to GS36; no Def, code or sound exists for her. **Slice `gs-s1`, her pictures, has begun** (the owner's go: card `gs-picture-cap`, 29 Dec 2026, up to US$5, body first): every picture is planned, **her bare body is picked (try 1,
+the owner, 29 Dec 2026)**, and her four guns, heat shield and small bomb wait for the owner's picks, US$2.70 spent ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). No other slice has a go. Her slices
 are in `config/designs/gs.json`; her five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and none waits. Her sister record is [protection for our aircraft](aircraft-protection.md).
 
 The owner, 29 Dec 2026, after flying the [C-27J](vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
