@@ -998,6 +998,27 @@
       "depth": "full",
       "note": "the work vehicle's own model (the inventory's work-vehicle family)"
     },
+    "Phobos_C27J_UpgradeTree/CrewArmour": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_C27J_UpgradeTree/HeavyCrewPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_C27J_UpgradeTree/HoldMatting": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_C27J_UpgradeTree/EngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_C27J_UpgradeTree/ArmouredGlazing": {
+      "depth": "partial",
+      "note": "makes the glass part armoured glass: what breaks it, what it throws and what re-glazes it follow its kind",
+      "code": "src/PhobosFramework.Vehicles/Service/Glass.cs"
+    },
     "Phobos_C27J_UpgradeTree/BombCradle": {
       "depth": "full",
       "note": "brings a station whose bomb is filled, fuzed, weighed, flown and burnt by its own model, and whose pallets of drums land and burn by theirs",

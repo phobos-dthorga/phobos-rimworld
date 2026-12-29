@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.975.0] - 2026-12-29 - Draft
+
+The Framework's part of armour for the C-27J Spartan (docs/development/aircraft-protection.md): slice gp-s1.1, row GP10, on the owner's go of 29 Dec 2026. The kits are D'thorga Vehicles 0.190.0's. No setting is
+added, removed or given a new default.
+
+### Added
+
+- **An aircraft's upgrade can bring armoured glass with it.** The V-22 Osprey's armour kit does now, and so does the C-27J Spartan's new armoured glazing, as a truck's armoured cab always has. Armoured glass cracks far less often, and is mended with armoured panes.
+
+### For modders
+
+- **The glass rules name a list of upgrades that bring armoured glass**: armouredCabNodes, in place of the one name in armouredCabNode. Add your own upgrade's key to the list with a patch. A patch that sets the old field must name the new one.
+
+### Save compatibility
+
+- Safe to update mid-game. An Osprey with its armour kit on has armoured glass from the first load, as cracked or whole as it was.
+
 ## [0.974.0] - 2026-12-29 - Draft
 
 A boat under in another side's water (docs/development/strategic-submarine-world.md): slice sub-wm-s4, rows WM21 to WM25, on the owner's go of 16 Dec 2026 and their cards of 18 Dec 2026. The trust is

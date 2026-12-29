@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What an aircraft's armour kits are built from (D'thorga Vehicles 0.190.0; docs/development/aircraft-protection.md, GP21: "A kit is built from
+       these parts, never from raw steel alone"). Made at the vehicle parts bench and sold by whoever sells vehicle parts. Mass, value, cost and
+       work are authored; both pictures are borrowed from upgrade icons until their own are drawn. -->
+  <!-- Real tiles are boron carbide, silicon carbide or alumina on aramid or polyethylene. Plasteel stands in for the ceramic, synthread for the aramid and
+       chemfuel for the resin that binds it [agent's choice], as in the spall liner panel. The British Hercules kit weighs about 32 kg a square metre
+       (the record), so a tile is about 0.8 square metres. -->
+  <ThingDef ParentName="PhobosServiceKitBase">
+    <defName>PhobosVehicles_CeramicArmourTile</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <label>ceramic armour tile</label>
+    <description>A thick tile of hard ceramic on a backing of layered fibre, held in place with tape and straps. The ceramic breaks up a bullet and the backing catches what is left. Aircraft wear them round the crew, because they stop a rifle round for far less weight than steel.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Upgrades/HeavyCabPlates</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <MarketValue>75</MarketValue>
+      <Mass>25</Mass>
+      <Flammability>0.2</Flammability>
+      <WorkToMake>900</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>4</Plasteel>
+      <Synthread>6</Synthread>
+      <Chemfuel>3</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_OspreyArmourKit</researchPrerequisite>
+      <skillRequirements Inherit="False">
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+  <!-- Synthread stands in for aramid and chemfuel for the resin [agent's choice]. Lighter in fibre than a liner panel for its size: it stops less. -->
+  <ThingDef ParentName="PhobosServiceKitBase">
+    <defName>PhobosVehicles_HoldMat</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <label>hold mat</label>
+    <description>A heavy mat of layered synthetic fibre, laid over the floor and lower walls of an aircraft's hold. It stops fragments and pistol rounds coming up from below, though not a rifle's.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Upgrades/SpallLiner</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <MarketValue>58</MarketValue>
+      <Mass>35</Mass>
+      <Flammability>0.6</Flammability>
+      <WorkToMake>700</WorkToMake>
+    </statBases>
+    <costList>
+      <Synthread>10</Synthread>
+      <Chemfuel>5</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_OspreyArmourKit</researchPrerequisite>
+      <skillRequirements Inherit="False">
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+</Defs>

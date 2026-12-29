@@ -11,8 +11,8 @@ plumbing (Vehicles 0.129.0, Framework 0.331.0).
 
 **As a bomber**: very large bombs, rows of ordinary ones, fire and cluster bombs and fuel drums from her ramp are designed in [bombs from the ramp](ramp-bombs.md) (29 Dec 2026), with a fourth hold fit.
 
-**As a gunship that survives**: crew armour, a spall liner, armoured glass, tanks that do not burst, fire bottles and height as armour are designed in
-[protection for our aircraft](aircraft-protection.md) (29 Dec 2026). Designed, not built; it also lists what already fits her today (the jamming pod and the extinguisher).
+**As a gunship that survives**: [protection for our aircraft](aircraft-protection.md) (29 Dec 2026). **Built**: crew armour, heavy plates, hold matting, engine guards, armoured glazing and a
+spall liner (Vehicles 0.190.0, Framework 0.975.0). Tanks that do not burst, fire bottles and height as armour are designed there.
 
 The owner asked, 26 Nov 2026, after the parachute airdrops were built ([airdrops](airdrop.md)): "C-27J Spartan", the transport aeroplane
 that record and [modern military vehicles](modern-military-vehicles.md) (MV7, "the rough-strip transport aeroplane") named as the real
@@ -117,8 +117,14 @@ explained in a comment beside it there. The main ones:
 | MC-27J gun kit | **Built**: a 30 mm gun on a pallet (`Phobos_C27J_GunKit`, 200 rounds a minute **[S]**, 45 cells, 75 with Combat Extended's 30x173 mm **[A]**), out of the left door, worked by the loadmaster; its side-gun marker makes it circle left; it aims by itself and shoots over walls (Framework 0.966.0, after it stood silent: [mistakes](../modding/mistakes.md)); 1,000 kg **[A]**; either/or with the stretchers and the tank | Leonardo's MC-27J **[S]** |
 | Fire-fighting tank | **Built**: a roll-on tank of 7,950 L (Framework's `CompPhobosFireTank`), pumped from open water at 400 L a minute within 6 cells **[A]**, emptied along a water drop pass 3 cells wide at 100 L a cell (the bucket's rule); 2,000 kg empty **[A]**, its water weighed as cargo; either/or with the others | Leonardo's fit **[P1]** |
 | Bomb cradle and roller floor | **Built** (Vehicles 0.185.0): one very large bomb, filled and fuzed in the hold, or up to twelve pallets of fuel drums (0.186.0), fire bombs or cluster bombs (0.187.0), let go over the ramp; 400 kg **[A]**; either/or with the others. The whole of it: [bombs from the ramp](ramp-bombs.md) | None known for her; C-130s dropped both **[S]** |
+| Crew armour | **Built** (Vehicles 0.190.0): cockpit and aft hold from Skin to Rifle; 450 kg **[A]** | Her own specification's two places **[S]** |
+| Heavy crew plates | **Built** (0.190.0): the same parts to Armour-piercing rifle; 250 kg **[A]**; needs the crew armour | QinetiQ's tiles **[S]** |
+| Hold matting | **Built** (0.190.0): forward and centre hold from Skin to Splinter; 700 kg **[A]** | The Chinook's floor and wall kits **[P]** |
+| Engine and gearbox guards | **Built** (0.190.0): both engines and propeller gearboxes from Splinter to Rifle; 300 kg **[A]** | None found: authored |
+| Armoured glazing | **Built** (0.190.0): her cockpit glass becomes the armoured kind; 120 kg **[A]**; needs the crew armour | The Chinook's transparent armour **[P]** |
+| Spall liner | **Built** (0.190.0), with Combat Extended: the Osprey's liner over the cockpit and aft hold; 150 kg; needs the crew armour | The A-10's nylon spall shield **[S]** |
 
-The four hold fits are either/or (they fill the same hold); defensive aids stand alone. The tree's Mermaid diagram comes from
+The four hold fits are either/or (they fill the same hold); defensive aids stand alone, and her armour goes with any of them ([the whole of it](aircraft-protection.md#what-gp-s1-built)). The tree's Mermaid diagram comes from
 `scripts/check-upgrade-trees.py --write` once built.
 
 <!-- upgrade-tree: Phobos_C27J_UpgradeTree -->
@@ -131,6 +137,17 @@ flowchart TB
     BombCradle["Bomb cradle and roller floor"]
   end
   DefensiveAids["Defensive aids"]
+  CrewArmour["Crew armour"]
+  HeavyCrewPlates["Heavy crew plates"]
+  HoldMatting["Hold matting"]
+  EngineGuards["Engine and gearbox guards"]
+  ArmouredGlazing["Armoured glazing"]
+  PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
+  CrewArmour --> HeavyCrewPlates
+  CrewArmour --> ArmouredGlazing
+  CrewArmour --> PhobosSpallLiner
+  classDef tiein stroke-dasharray: 5 5
+  class PhobosSpallLiner tiein
 ```
 
 ## Other factions' C-27Js

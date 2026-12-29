@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.590.1] - 2026-12-29 - Draft
+
+One line toward slice gp-s1.1 of aircraft protection (docs/development/aircraft-protection.md), in one commit with Framework 0.975.0 and D'thorga Vehicles 0.190.0. No setting is added, removed or given a
+new default.
+
+### Fixed
+
+- **Joint research counts heavy aircraft armour as engines and machines**, beside the Osprey's armour. The project is new in D'thorga Vehicles.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.590.0] - 2026-12-29 - Draft
 
 The towns' notice boards, and everyday news that is true (docs/development/research-letters-and-payback.md, slice rw-s5, rows RW29 and RW30), on the owner's go of 29 Dec 2026 and their answer to card rw-board,

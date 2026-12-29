@@ -161,7 +161,7 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/SecondHook.png" width="48" alt=""> | **Second cargo hook** | A second hook beside the first, the two sharing one load: the sling lifts up to 6,804 kg instead of 4,536 kg |
-| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/ArmourKit.png" width="48" alt=""> | **Armour kit** | Ballistic plates in the cockpit and cabin: rifle rounds no longer go through them |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/ArmourKit.png" width="48" alt=""> | **Armour kit** | Ballistic plates in the cockpit and cabin, and armoured glass in the cockpit's frames: rifle rounds no longer go through the plates, and the glass cracks far less often |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InfraredJammer.png" width="48" alt=""> | **Infrared jammer** | Air defences hit far less often, and it never runs out; it draws power while the engines run |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/TerrainRadar.png" width="48" alt=""> | **Terrain-following radar** | Switched on, it flies the aircraft low over the ground, under enemy radars |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InletBarrier.png" width="48" alt=""> | **Inlet barrier** | Filters over the engine intakes that keep most of the sand and dust out when it lands on loose ground, for a little engine power |
@@ -173,7 +173,7 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 
 ## C-27J Spartan
 
-**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit.
+**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour goes with any of them; the heavy crew plates, the armoured glazing and the spall liner need the crew armour first.
 
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
@@ -182,6 +182,12 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png" width="48" alt=""> | **Fire-fighting tank** | Pumped full from open water on the ground, it empties along a water drop pass, putting out the fires beneath |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/BombCradle.png" width="48" alt=""> | **Bomb cradle and roller floor** | A very large bomb is filled and fuzed in the hold on the ground |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/GunKit.png" width="48" alt=""> | **MC-27J gun kit** | Told to circle a point, the aircraft turns left so the gun faces the centre and fires on what is inside the circle |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/ArmourKit.png" width="48" alt=""> | **Crew armour** | Ceramic tiles round the cockpit, and round the loadmaster's and gun station in the aft hold: rifle rounds no longer go through them |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/HeavyCabPlates.png" width="48" alt=""> | **Heavy crew plates** | A second, thicker layer of tiles over the crew armour: rifle rounds made to pierce armour no longer go through it |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/BodyPlates.png" width="48" alt=""> | **Hold matting** | Fibre mats over the floor and lower walls of the forward and centre hold: fragments and pistol rounds no longer go through them, though rifle rounds still do |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png" width="48" alt=""> | **Engine and gearbox guards** | Plates under and beside each engine and its propeller gearbox: rifle rounds no longer go through to them |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/ArmouredCab.png" width="48" alt=""> | **Armoured glazing** | Thick armoured panes in the cockpit's frames in place of ordinary glass |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/SpallLiner.png" width="48" alt=""> | **Spall liner** (with Combat Extended) | When a round gets through the tiles, their shattered inner face flies at the people behind; the liner catches most of it |
 
 ## Fittings for other mods' aircraft
 

@@ -777,6 +777,17 @@
       ],
       "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
+    "PhobosVehicles_CeramicArmourTile": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the spall liner panel (Vehicles 0.190.0, aircraft-protection.md GP21; cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
     "PhobosVehicles_ClutchKit": {
       "sellers": [
         "Base_Outlander_Standard",
@@ -853,6 +864,17 @@
         "PhobosTrader_PartsTraderShip"
       ],
       "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosVehicles_HoldMat": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the spall liner panel (Vehicles 0.190.0, aircraft-protection.md GP21; cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
     "PhobosVehicles_HotSectionKit": {
       "sellers": [

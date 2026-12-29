@@ -9,10 +9,10 @@ aircraft flies and lifts loads is in [aircraft and sling loads](aircraft-and-sli
 
 - **Both pilots are needed** in either aircraft.
 - **Built from aircraft parts**: make them at the vehicle parts bench first.
-- **The Osprey is thirsty**: 200 chemfuel a day from a 1,500 tank. If it cannot stay up it comes down where it is, wrecked over a
-  building, a roof, another vehicle or deep water. **Watch its fuel.**
+- **The Osprey is thirsty**: 200 chemfuel a day from a 1,500 tank. Run dry, it comes down where it is, wrecked over a building, roof,
+  vehicle or deep water.
 - **Landing stops the engines. Draft it again to start them.**
-- **Dry soil and sand wear the Osprey's engines** at each take-off and landing. **Build it a landing pad.**
+- **Dry soil and sand wear the Osprey's engines. Build it a landing pad.**
 - **Hold steady on ropes and the hoist**: if it comes down while anyone is on a line, they fall 20 m.
 - **Either can be bought** after its research, from a close spacer-level ally at the comms console: 18,000 silver for the Osprey, 15,000 for the
   Spartan, half of it now. **Have a stand or a clear strip ready.**
@@ -34,43 +34,39 @@ for ours, and Rimefeller's composite for the blades' plasteel.
 | Paint | The grey takes your main colour, the orange bands your second |
 <!-- end generated -->
 
-**Its weights and engines are the real machine's**: it lifts less on a hot day or high up, and flies a full cabin below the
-height where passengers need oxygen.
+**It lifts less on a hot day or high up**, and flies a full cabin below the height where passengers need oxygen.
 
 ### Flying over the map
 
 1. **Draft it with both pilots aboard and press Take off.** A take-off waits a few seconds for the rotors.
-2. **Fly to** a spot, or right-click the ground. **Hold here** stops it. **Circle here** flies round a spot, with **Circles** picking
-   tight, wide or very wide (12, 19 or 30 cells) and the way round.
-3. **Land here** shows its outline at the mouse (turn it with the usual keys). It needs open sky and firm ground with nothing built
-   or growing on it.
+2. **Fly to** a spot, or right-click the ground. **Hold here** stops it. **Circle here** flies round a spot; **Circles** picks
+   the size (12, 19 or 30 cells) and the way round.
+3. **Land here** shows its outline at the mouse (turn it with the usual keys). It needs open sky and firm, empty ground.
 
 - **It flies over walls, rivers and buildings, and its guns fire from the air.** Nobody boards, unloads or steps out until it lands.
-- **To go to another place**, press the launch button, on the ground or in the air: it leaves from the map's edge on that side, and
-  comes in over the same edge, already flying.
+- **To go to another place**, press the launch button, on the ground or in the air: it leaves over the map's edge on that side, and
+  arrives flying.
 - **Switching its engines off in the air lands it** on the nearest clear spot within about 15 cells, or says why it cannot.
 
 **Too heavy to hover, it rolls.** Hot, high or loaded, select it and the strip it needs is outlined ahead, **green
-when clear, red when blocked**: 5 to 20 cells, longer the heavier it is. While it cannot hover it flies and [lands as an aeroplane does](#c-27j-spartan), **circling** wherever it would stop,
+when clear, red when blocked**: 5 to 20 cells. While it cannot hover it flies and [lands as an aeroplane does](#c-27j-spartan), **circling** wherever it would stop,
 and **Land here** rolls on 20 cells. **Dump fuel** lightens it in flight. Heavier still, the button says how much to unload. **Right-click Take off to
 choose how it goes**, each with its strip and fuel.
 
-**Where it lands matters.** Each lift-off or landing on **loose, dry soil or sand** wears its engines a little: about seventy such
-trips wear a new engine right down. Rolling halves it, and the **inlet barrier** stops most of it. Over **dry grass or bushes** its
+**Where it lands matters.** About seventy lift-offs or landings on **loose, dry soil or sand** wear a new engine right down;
+rolling halves it, and the **inlet barrier** stops most of it. Over **dry grass or bushes** its
 exhaust may start a fire. **Floors, rock, wet ground and snow cost nothing.**
 
 ### Attack runs
 
-An aircraft with a gun that points ahead can fly an **attack run**: you lay a line on the map, and it flies the line low and
-straight, firing down it.
-
-**The Osprey does it with her belly gun**, which swings ahead and is yours again after its last round, **or her nose gun**.
+On an **attack run** an aircraft flies low and straight down a line you lay, firing along it. **The Osprey does it with
+her belly gun**, which swings ahead until its last round, **or her nose gun**.
 
 1. **Press Run:** and the weapon's name. It must be flying.
 2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell,
    the rotate keys turn it 15 degrees, **Enter** orders it, **Escape** leaves. Hold **Shift** and press on a person, animal or building to
    lay it on that target; it follows the target until the last turn.
-3. **Read the label before you press.** It says how many rounds go over how many cells, when the guns open, and **how many of yours are
+3. **Read the label before you press**: how many rounds over how many cells, when the guns open, and **how many of yours are
    inside**, outlined. **The press gives the order: nothing asks again, and the aircraft never holds fire for them.**
 
 - **What is drawn is what is hit**: the way in, the bar marked **guns open**, each cell the rounds land on, and the run-out.
@@ -80,7 +76,7 @@ straight, firing down it.
   it are safe from that side. A roof takes the round. Under a mountain the run is refused.
 - **At night its fire lands wider**, as the preview shows, unless you fit a [night sight](aircraft-and-sling-loads.md#avionics).
 - **Near the map's edge it turns in from outside**, where nobody can shoot at it.
-- **It fires only when lined up**, within 4 degrees and a cell. [Worn controls or a gale](aircraft-and-sling-loads.md#shot-down-over-a-map) swing it off.
+- **It fires only when lined up.** [Worn controls or a gale](aircraft-and-sling-loads.md#shot-down-over-a-map) swing it off.
 - **Runs:** chooses **short and dense** or **long and thin** (the same rounds over twice the cells), and **once** or **again until
   empty**. **Break off**, any other order, low fuel or an empty gun ends a run.
 - **Several aircraft** selected together fly it one after another. **A run burns more fuel**, and is refused with too little.
@@ -98,7 +94,7 @@ straight, firing down it.
   about a minute each (up to 272 kg with their gear). It needs someone else awake aboard and **draws heavily on the battery: keep
   the engines running**.
 
-For either, it comes down to about 20 m and takes no other order until the last person is off a line.
+Either way it takes no other order until the last person is off a line.
 
 ### Upgrades and guns
 
@@ -108,12 +104,12 @@ Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-
 | --- | --- |
 | **Litter kit, ferry tank, cabin oxygen, cargo hook** | As on every aircraft ([fittings](aircraft-and-sling-loads.md)); the hook slings 4,536 kg |
 | **Second cargo hook** | With the first, slings 6,804 kg |
-| **Armour kit** | Rifle-proof cockpit and cabins; 360 kg as cargo. Without it, thin sheet metal everywhere but the engines and gearboxes |
+| **Armour kit** | Rifle-proof cockpit and cabins, and armoured glass; 360 kg as cargo. Bare, it is thin sheet metal |
 | **Spall liner** (Combat Extended; after the armour kit) | Six panels, 150 kg, as on the [trucks](truck-armour.md#spall); re-lined once a sixth is worn |
 | **Infrared jammer** | Air defences hit far less often; draws power |
 | **Terrain-following radar** | A fuller nose; draws power. Switched on, it flies low between places, under enemy radars |
 | **Inlet barrier** | Keeps most of the dust out, for a little engine power |
-| **Ramp gun, 7.62 mm or .50** (one mount) | The **crew chief** works it, by hand, behind the aircraft and 60 degrees to each side. The .50 swings slower and hits harder |
+| **Ramp gun, 7.62 mm or .50** (one mount) | The **crew chief** works it, 60 degrees to each side of straight back. The .50 swings slower and hits harder |
 | **Belly gun** | A minigun that **fires all round by itself**, low or high rate; it needs power. 360 kg as cargo |
 | **Nose gun, .50** | Fixed ahead, **attack runs only**: about eight passes. 210 kg as cargo |
 
@@ -125,23 +121,21 @@ Bring one down whole, with its people past wrecking it, and
 [you may claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
 
 **A raid comes by air only from a town that keeps aircraft**, with **Enemies plan their raids** and **A beaten raid weakens the town it
-came from** on (both start on): a large town has one to three, and sends only those that can reach you and return on
-a full tank. **One you shoot down is gone from that town** for about fifteen days.
+came from** on (both start on): a large town has one to three, and sends only those that can reach you and return. **One you shoot down is gone from that town** for about fifteen days.
 
 ## C-27J Spartan
 
-Leonardo's twin-turboprop transport. Research **turboprop transport** (after tiltrotor aircraft) and build it at the motor pool from
-aircraft parts.
+Research **turboprop transport** (after tiltrotor aircraft); build it at the motor pool.
 
-- **It never hovers, and flies as an aeroplane does**: only where its nose points, in wide turns it leans into, drawn a little larger up high. It takes off and lands along a
-  strip, and cannot sling a load, work ropes or a hoist; its drops are passes.
+- **It never hovers, and flies as an aeroplane does**: only where its nose points, in wide, leaning turns. It takes off and lands along a
+  strip, and has no sling, ropes or hoist; its drops are passes.
 - **Fly to** and **Circle here** put it on a circle round the spot, 28, 36 or 45 cells out; after take-off it climbs straight
   ahead first. **Give it room**: near the map's edge it may fly outside for some seconds.
 - **Crew:** two pilots, a loadmaster at the ramp, 40 seats in the hold.
 - **Its take-off roll grows with its weight**: about 12 cells light, up to 35 at its full 32,500 kg. Selected, its strip is
   outlined, green when clear. **Rough ground will do.**
 - **Land here lays a strip of 25 cells and draws its way in**: green where it may land, red where not. The rotate keys turn the strip
-  a quarter. It flies a straight approach of 20 to 45 cells, coming down, and its wheels touch where the strip begins.
+  a quarter. It comes down a straight approach of 20 to 45 cells and touches where the strip begins.
   **Leave open sky before the strip.** Out of line, too high or the strip blocked, it **goes round**, says why and tries again.
 - **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
   fuel bar's target down**.
@@ -149,20 +143,32 @@ aircraft parts.
 - **It drops by parachute**: people from two doors, bundles two a second, and up to two vehicles on platforms of up to 6,000 kg
   ([dropping by parachute](air-drops-and-rescue.md#dropping-by-parachute)).
 - **Low extraction (LAPES)**: press **Low extraction** and pick where the load touches down and which way it slides, on a clear
-  level strip. A few feet up, it pulls one empty vehicle of up to 5,000 kg out on its platform. It needs a heavy-drop rig in its cargo. **The load lands hard more often than by parachute, and
+  level strip. It pulls out one empty vehicle of up to 5,000 kg, on a heavy-drop rig from its cargo. **The load lands hard more often than by parachute, and
   sometimes the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
-- **Defensive aids**, its upgrade: an infrared jammer and chaff and flare dispensers, cued by its missile warning receiver. Haulers
-  fill the dispensers' 60 cartridges.
-- **Enemy C-27Js bring paratroopers**, and your guns can shoot them down.
+- **Defensive aids**, its upgrade: an infrared jammer, and 60 chaff and flare cartridges haulers load.
+- **Enemy C-27Js bring paratroopers**, and your guns can shoot them down. With VehicleRaid Framework
+  gunships raid too, some of them armoured in the biggest raids.
 
 **Its hold fits one of these at a time**, each weighing as cargo:
 
 | Fit | What it does |
 | --- | --- |
 | **Stretchers** | 36 for downed people, tended by anyone in the crew who can doctor |
-| **MC-27J gun kit** | A 30 mm cannon out of the left door, worked by the loadmaster. **Told to circle, it always turns left**, so the gun faces the centre. It aims by itself, over walls but not under roofs; her text says what it is doing |
+| **MC-27J gun kit** | A 30 mm cannon out of the left door, worked by the loadmaster. **Told to circle, it always turns left**, so the gun faces the centre. It aims by itself, over walls but not under roofs |
 | **Fire-fighting tank** | 7,950 litres. Landed beside water, **Pump water aboard** fills it in about 20 minutes (plumbing first, then a water bowser or tanker, then a river, lake or marsh within 6 cells). In the air, **Water drop pass** empties it along a 26-cell line. Full, it weighs nearly 8 tonnes more |
 | **Bomb cradle and roller floor** | [Large bombs or drums](bombs-from-the-ramp.md) |
+
+**Its armour goes with any hold fit** ([pictures](vehicle-upgrades.md#c-27j-spartan)): bare, it is thin sheet metal. Research **aircraft armour**
+first. All six weigh nearly two tonnes, a third of what it lifts with full tanks:
+
+| Armour | What it does | Weight |
+| --- | --- | --- |
+| **Crew armour** | Rifle-proof cockpit and aft hold | 450 kg |
+| **Heavy crew plates** (then **heavy aircraft armour**) | Stop armour-piercing rifle rounds there too | 250 kg |
+| **Hold matting** | Stops fragments and pistols in the rest of the hold | 700 kg |
+| **Engine and gearbox guards** | Rifle-proof; the fuel tanks stay bare | 300 kg |
+| **Armoured glazing** (after crew armour) | Cockpit glass that seldom cracks | 120 kg |
+| **Spall liner** (Combat Extended; after crew armour) | As the Osprey's | 150 kg |
 
 <!-- guide covers: Phobos_Osprey at v-22-osprey -->
 <!-- guide covers: Phobos_C27J at c-27j-spartan -->

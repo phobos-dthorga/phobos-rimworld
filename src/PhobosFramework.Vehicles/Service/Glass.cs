@@ -75,17 +75,20 @@ public static class Glass
         if (ArmouredCabFitted(vehicle)) return GlassKind.Armoured;
         GlassKind byLoadout = vehicle.GetComp<CompPhobosVehicleSystems>()?.Props.loadout?.glass ?? GlassKind.Ordinary;
         // Another author's armoured vehicle (Framework 0.244.0, the shared extension): armoured glass where its loadout says ordinary. Ours
-        // say it through the armoured cab instead, so a design with that node is left to it.
+        // say it through an upgrade instead, so a design with such a node is left to it.
         if (byLoadout == GlassKind.Ordinary && !HasArmouredCabNode(vehicle.VehicleDef) && FireFighting.Armoured(vehicle.VehicleDef)) return GlassKind.Armoured;
         return byLoadout;
     }
 
-    /// <summary>Whether the design's own upgrade tree has the armoured cab node (ours do).</summary>
+    /// <summary>Whether this node brings armoured glass with it: a truck's armoured cab, an aircraft's armour kit or glazing (Framework 0.975.0).</summary>
+    static bool BringsArmouredGlass(UpgradeNode node) => node.key != null && Rules.armouredCabNodes.Contains(node.key);
+
+    /// <summary>Whether the design's own upgrade tree has a node that brings armoured glass (ours do).</summary>
     static bool HasArmouredCabNode(VehicleDef def)
     {
         foreach (CompProperties comp in def.comps)
         {
-            if (comp is CompProperties_UpgradeTree { def.nodes: { } nodes } && nodes.Exists(n => n.key == Rules.armouredCabNode)) return true;
+            if (comp is CompProperties_UpgradeTree { def.nodes: { } nodes } && nodes.Exists(BringsArmouredGlass)) return true;
         }
         return false;
     }
@@ -93,8 +96,13 @@ public static class Glass
     static bool ArmouredCabFitted(VehiclePawn vehicle)
     {
         CompUpgradeTree? tree = vehicle.CompUpgradeTree;
-        UpgradeNode? node = tree?.Props?.def?.nodes?.FirstOrDefault(n => n.key == Rules.armouredCabNode);
-        return node != null && tree!.NodeUnlocked(node);
+        List<UpgradeNode>? nodes = tree?.Props?.def?.nodes;
+        if (nodes == null) return false;
+        foreach (UpgradeNode node in nodes)
+        {
+            if (BringsArmouredGlass(node) && tree!.NodeUnlocked(node)) return true;
+        }
+        return false;
     }
 
     public static double Share(VehicleComponent glass) => glass.MaxHealth > 0f ? glass.Health / glass.MaxHealth : 0;

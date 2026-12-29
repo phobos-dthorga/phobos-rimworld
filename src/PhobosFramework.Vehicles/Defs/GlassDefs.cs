@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.Framework.Defs;
 using Phobos.Framework.Vehicles.Rules;
 using Verse;
@@ -22,8 +23,11 @@ public class PhobosGlassRulesDef : PhobosRulesDef
     /// <summary>The work of re-glazing: a set amount for the job, and this much more for all of it.</summary>
     public float reglazeBaseWork = 400f;
     public float reglazeWorkForAll = 1200f;
-    /// <summary>The upgrade node that makes a cab armoured, and so its glass armoured glass.</summary>
-    public string armouredCabNode = "PhobosArmouredCab";
+    /// <summary>
+    /// The keys of the upgrade nodes that bring armoured glass with them (one key until Framework 0.975.0; docs/development/aircraft-protection.md, GP10):
+    /// with any of them fitted, the vehicle's glass is armoured glass. Another mod adds its own node's key with a patch.
+    /// </summary>
+    public List<string> armouredCabNodes = new() { "PhobosArmouredCab" };
 
     public static PhobosGlassRulesDef Current => Current<PhobosGlassRulesDef>();
 }

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The C-27J Spartan's upgrades (docs/development/vehicle-c27j.md, "The upgrade tree"): the defensive aids, which stand alone, and the
+  <!-- The C-27J Spartan's upgrades (docs/development/vehicle-c27j.md, "The upgrade tree"): the defensive aids, which stand alone, the
        four hold fits (D'thorga Vehicles 0.128.0 and 0.185.0), either/or with each other because each fills the hold: stretchers, the MC-27J gun
-       kit, the fire-fighting tank and the bomb cradle. Each fit's weight is carried mass, taking cargo room (owner, 19 Nov 2026: "weight counts like cargo");
+       kit, the fire-fighting tank and the bomb cradle; and her protection (0.190.0), which goes with any of them. Each fit's weight is carried mass, taking cargo room (owner, 19 Nov 2026: "weight counts like cargo");
        the weights are authored. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_C27J_UpgradeTree</defName>
@@ -278,6 +278,286 @@
       <ingredients>
         <Steel>120</Steel>
         <ComponentIndustrial>6</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Protection (D'thorga Vehicles 0.190.0; docs/development/aircraft-protection.md, GP6 to GP11, slice gp-s1; the owner, 29 Dec 2026: "weakly, if
+           at all, armoured"). Five kits here, and a spall liner with Combat Extended (Mods/CombatExtended/Patches/SpallLiner.xml). Armour adds by
+           class (vehicle-armour.md); Combat Extended's figures for the same steps are in C27J_Armour.xml, and scripts/check-vehicle-armour.py
+           holds both. Weights are carried mass [A, from the real kits the record names]. Every icon is borrowed until its own is drawn.
+           Crew armour (GP6): ceramic tiles round the cockpit and the loadmaster's and gun station, the two places her own specification
+           names [S]; Skin to Rifle, as the Osprey's kit. 450 kg: 18 tiles of 25 kg. -->
+      <key>CrewArmour</key>
+      <label>Crew armour</label>
+      <displayLabel>true</displayLabel>
+      <description>Ceramic tiles round the cockpit, and round the loadmaster's and gun station in the aft hold: rifle rounds no longer go through them. The tiles weigh 450 kg, carried as cargo would be.</description>
+      <upgradeExplanation>Cockpit, and aft hold and ramp: from skin to rifle armour, which stops ordinary rifle bullets.\nCargo room: 450 kg less.\nKit weight: 450 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Osprey/Upgrades/ArmourKit</icon>
+      <work>4000</work>
+      <gridCoordinate>(34, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyArmourKit</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>Cockpit</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.27</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>AftHold</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.27</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-450</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>450</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_CeramicArmourTile>18</PhobosVehicles_CeramicArmourTile>
+        <Cloth>40</Cloth>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Heavy crew plates (GP7): thicker tiles over the same places, Rifle to Armour-piercing rifle, the rounds the real tiles are said to
+           stop [S]. They build on the crew armour. 250 kg: ten tiles. The titanium tubs of slice gp-s7 will be either/or with them. -->
+      <key>HeavyCrewPlates</key>
+      <label>Heavy crew plates</label>
+      <displayLabel>true</displayLabel>
+      <description>A second, thicker layer of tiles over the crew armour: rifle rounds made to pierce armour no longer go through it. The tiles weigh 250 kg more, carried as cargo would be.</description>
+      <upgradeExplanation>Cockpit, and aft hold and ramp: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 250 kg less.\nKit weight: 250 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Upgrades/HeavyCabPlates</icon>
+      <work>3000</work>
+      <gridCoordinate>(34, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_HeavyAircraftArmour</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>CrewArmour</li>
+      </prerequisiteNodes>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>Cockpit</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>AftHold</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-250</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>250</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_CeramicArmourTile>10</PhobosVehicles_CeramicArmourTile>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Hold matting (GP8): mats over the floor and lower walls of the two hold sections between the crew places, Skin to Splinter, after the
+           Chinook's floor and wall kits [P]. Below the Rifle class on purpose: it throws no spall. 700 kg: 20 mats of 35 kg. -->
+      <key>HoldMatting</key>
+      <label>Hold matting</label>
+      <displayLabel>true</displayLabel>
+      <description>Fibre mats over the floor and lower walls of the forward and centre hold: fragments and pistol rounds no longer go through them, though rifle rounds still do. The mats weigh 700 kg, carried as cargo would be.</description>
+      <upgradeExplanation>Forward hold and centre hold: from skin to splinter armour, which stops fragments and pistol bullets.\nCargo room: 700 kg less.\nKit weight: 700 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Upgrades/BodyPlates</icon>
+      <work>3500</work>
+      <gridCoordinate>(39, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyArmourKit</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>ForwardHold</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>CentreHold</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-700</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>700</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_HoldMat>20</PhobosVehicles_HoldMat>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Engine and gearbox guards (GP9): plates under and beside each engine and its propeller gearbox, Splinter to Rifle. No real kit for a
+           transport was found: authored, as the trucks' engine guards. 300 kg. -->
+      <key>EngineGuards</key>
+      <label>Engine and gearbox guards</label>
+      <displayLabel>true</displayLabel>
+      <description>Plates under and beside each engine and its propeller gearbox: rifle rounds no longer go through to them. They do nothing for the fuel tanks. The plates weigh 300 kg, carried as cargo would be.</description>
+      <upgradeExplanation>Both engines and both propeller gearboxes: from splinter to rifle armour, which stops ordinary rifle bullets.\nCargo room: 300 kg less.\nKit weight: 300 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Upgrades/EngineGuards</icon>
+      <work>3500</work>
+      <gridCoordinate>(24, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyArmourKit</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>LeftEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-300</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>300</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_CeramicArmourTile>10</PhobosVehicles_CeramicArmourTile>
+        <Steel>80</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Armoured glazing (GP10): the glass rule reads this node's key (armouredCabNodes in the Framework's Glass.xml), and makes her glass the
+           armoured kind. 120 kg: five panes in steel frames. -->
+      <key>ArmouredGlazing</key>
+      <label>Armoured glazing</label>
+      <displayLabel>true</displayLabel>
+      <description>Thick armoured panes in the cockpit's frames in place of ordinary glass. They crack far less often, and throw no splinters at the crew unless they go altogether. Broken ones are replaced with armoured panes. They weigh 120 kg, carried as cargo would be.</description>
+      <upgradeExplanation>Cockpit glass: from ordinary to armoured glass.\nCargo room: 120 kg less.\nKit weight: 120 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Upgrades/ArmouredCab</icon>
+      <work>2000</work>
+      <gridCoordinate>(39, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyArmourKit</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>CrewArmour</li>
+      </prerequisiteNodes>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-120</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>120</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosArmouredPane>5</PhobosArmouredPane>
+        <Steel>25</Steel>
       </ingredients>
     </li>
     </nodes>

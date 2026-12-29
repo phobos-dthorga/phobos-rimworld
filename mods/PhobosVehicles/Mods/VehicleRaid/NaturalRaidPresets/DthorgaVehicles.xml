@@ -12,6 +12,10 @@
   owner to revise [A]: the points and the smallest raid each needs; which loadouts; the aircraft only fly in on raids and stand parked
   at settlements and outposts; neither aircraft lies in ambush.
 
+  The protected Spartan (Vehicles 0.190.0; aircraft-protection.md, GP23; the owner's card, 29 Dec 2026: in richer raids only): raids alone, beside
+  the bare one, whose entries are as they were. Her pawn kind is ours (../Defs/RaiderVehicleKinds.xml), since one kind takes one entry. 550 points
+  from raids of 5,000 [A]; tank foam joins her loadout when slice gp-s2 has built it.
+
   Copy-ready templates for your own lists are in ../Templates beside this folder.
 -->
 <VRF_NaturalRaidPreset formatVersion="2">
@@ -140,6 +144,23 @@
                 <nodeKeys>
                   <li>GunKit</li>
                   <li>DefensiveAids</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
+          <li>
+            <vehicleKindDefName>Phobos_C27J_Protected_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>550</combatPowerOverride>
+            <minRaidPoints>5000</minRaidPoints>
+            <helicopterMode>true</helicopterMode>
+            <airVehicleType>Airplane</airVehicleType>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>GunKit</li>
+                  <li>DefensiveAids</li>
+                  <li>CrewArmour</li>
                 </nodeKeys>
               </li>
             </upgradeLoadouts>
@@ -619,6 +640,23 @@
               </li>
             </upgradeLoadouts>
           </li>
+          <li>
+            <vehicleKindDefName>Phobos_C27J_Protected_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>550</combatPowerOverride>
+            <minRaidPoints>5000</minRaidPoints>
+            <helicopterMode>true</helicopterMode>
+            <airVehicleType>Airplane</airVehicleType>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>GunKit</li>
+                  <li>DefensiveAids</li>
+                  <li>CrewArmour</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
         </vehicleEntries>
         <settlementVehicleEntries>
           <li>
@@ -1090,6 +1128,23 @@
                 <nodeKeys>
                   <li>GunKit</li>
                   <li>DefensiveAids</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
+          <li>
+            <vehicleKindDefName>Phobos_C27J_Protected_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <combatPowerOverride>550</combatPowerOverride>
+            <minRaidPoints>5000</minRaidPoints>
+            <helicopterMode>true</helicopterMode>
+            <airVehicleType>Airplane</airVehicleType>
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>GunKit</li>
+                  <li>DefensiveAids</li>
+                  <li>CrewArmour</li>
                 </nodeKeys>
               </li>
             </upgradeLoadouts>

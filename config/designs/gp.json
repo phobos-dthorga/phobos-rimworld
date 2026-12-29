@@ -25,13 +25,38 @@
         "record: docs/development/vehicle-c27j.md",
         "record: docs/development/systems/vehicle-damage.md"
       ],
-      "go": "waits",
-      "waits": [
-        "her upgrade tree is shared with slices rb-s4 (ramp racks) and f35-s17 (the wide data link), which have the owner's go: take the grid places they leave",
-        "the low loader's uncommitted draft (worktree ll-build) shares config/fitting-depth.json, config/test-evidence.json and D'thorga Vehicles' changelog",
-        "docs/player-guide/osprey-and-spartan.md is two words under its budget: tighten it first"
-      ],
-      "rows": ["GP6-GP11", "GP20", "GP21", "GP23"]
+      "go": {
+        "date": "2026-12-29",
+        "words": "Started the session that builds it, from its button"
+      },
+      "rows": ["GP6-GP11", "GP20", "GP21", "GP23"],
+      "tests": ["3394", "3395", "3396", "3397", "3398", "3399"],
+      "pieces": [
+        {
+          "id": "gp-s1.1",
+          "name": "The six kits, their goods and research, armoured glass on both aircraft, and the raiders' protected Spartan",
+          "rows": ["GP6-GP11", "GP20", "GP21", "GP23"],
+          "tests": ["3394", "3395", "3396", "3397", "3398", "3399"],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.975.0"
+            },
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.190.0"
+            }
+          ]
+        },
+        {
+          "id": "gp-s1.2",
+          "name": "Icons of their own for the five kits, and pictures of their own for the ceramic armour tile and the hold mat",
+          "rows": ["GP6-GP10", "GP21"],
+          "waits": [
+            "the owner's go to generate: five icons on this PC, and two item pictures, which are paid, with a cap of theirs"
+          ]
+        }
+      ]
     },
     {
       "id": "gp-s2",
@@ -112,7 +137,7 @@
       ],
       "go": "waits",
       "waits": [
-        "its overlay on her nacelles: a paid picture, with its cap asked by card first"
+        "its overlay on her nacelles: the heat shield bought once for the AC-130U (piece gs-s1.2), then laid on the Spartan's by script"
       ],
       "rows": ["GP1"]
     },

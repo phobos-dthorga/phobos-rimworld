@@ -920,7 +920,12 @@ public class ITab_PhobosVehicleHealth : KitTab
             if (ArmourClasses.For(part) is { } armourClass)
             {
                 text.Append('\n').Append("PhobosVehicleSystems_HealthArmourClass".Translate(armourClass.LabelCap.Named("CLASS"), armourClass.stops.Named("STOPS")).Resolve());
-                if (Seen.Wants("vehicles.armour-class-shown", part.vehicle)) Seen.Note("vehicles.armour-class-shown", part.vehicle, armourClass.defName);
+                // The part and its class are the case (Framework 0.975.0), so an armour kit's change of class is noted when it is seen.
+                if (Seen.On)
+                {
+                    string shown = part.props.key + "-" + armourClass.defName;
+                    if (Seen.Wants("vehicles.armour-class-shown", part.vehicle, shown)) Seen.Note("vehicles.armour-class-shown", part.vehicle, armourClass.defName, shown);
+                }
             }
             if (HasReactor<Reactor_Explosive>(part)) text.Append('\n').Append("PhobosVehicleSystems_HealthReactorExplosive".Translate());
             return text.ToString();

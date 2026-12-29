@@ -4,6 +4,31 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.190.0] - 2026-12-29 - Draft
+
+Armour for the C-27J Spartan, which the owner likes as a gunship and found "weakly, if at all, armoured" (docs/development/aircraft-protection.md): slice gp-s1.1, rows GP6 to GP11, GP20, GP21 and GP23, on the
+owner's go of 29 Dec 2026 and their card the same day about raiders. Needs D'thorga Framework 0.975.0. Weights, costs, research and texts are agent-authored, for the owner to revise. The new kits and goods
+borrow pictures we already ship until their own are drawn. No setting is added, removed or given a new default.
+
+### Added
+
+- **The C-27J Spartan can be armoured.** Five kits in its Upgrades tab go with any hold fit: crew armour and heavy crew plates round the cockpit and the gun station, hold matting, engine and gearbox guards, and armoured glazing. Each weighs as cargo, 1,820 kg for all five.
+- **They stop what their class stops.** The crew armour and the guards stop rifle rounds, the heavy plates armour-piercing rifle rounds, and the matting fragments and pistol rounds. The fuel tanks stay bare.
+- **A spall liner for the Spartan, with Combat Extended**: six panels, 150 kg, behind the crew armour. It catches most of what a holed tile throws at the crew.
+- **Ceramic armour tiles and hold mats**, what the kits are made of. Make them at the vehicle parts bench, or buy them from traders who sell vehicle parts.
+- **Research: heavy aircraft armour**, after aircraft armour, for the heavy crew plates.
+- **In the biggest raids, raiders' Spartan gunship may come in crew armour**, with VehicleRaid Framework. It has a line of its own in that mod's Raids list, so you can untick it. Smaller raids bring it bare, as before.
+
+### Changed
+
+- **The V-22 Osprey's armour kit brings armoured glass with it**, for the same weight and cost.
+- **The research Osprey armour kit is now called aircraft armour**, and covers the Spartan too. If you have it, you keep it.
+
+### Save compatibility
+
+- Safe to update mid-game. A Spartan you have keeps every part as it is.
+- Before removing the mod, take these kits off or scrap the aircraft, as with every upgrade.
+
 ## [0.189.0] - 2026-12-29 - Draft
 
 The landing of the aeroplane flight the owner asked for on 29 Dec 2026: slice pf-s2 of docs/development/aeroplane-flight.md. Needs D'thorga Framework 0.968.0, which holds the approach. The

@@ -79,6 +79,10 @@ for the owner to revise.
 - **Agent choices [A], for the owner to revise:** points and smallest raid (Talus 250 from 800, Busbar 200 from 800, Kelly and Ullage
   300 from 2000, C-27J 400 from 2500, Osprey 300 from 1500); the loadouts; the aircraft fly in on raids only and stand parked at
   settlements and outposts; neither aircraft lies in ambush.
+- **A protected Spartan in richer raids** (Vehicles 0.190.0; [aircraft protection](aircraft-protection.md), GP23; the owner's card of 29 Dec 2026): a second entry in the raids list of the same
+  three factions, 550 points from raids of 5,000 [A], with crew armour beside the gun kit and the defensive aids. **It has a pawn kind of its own**
+  (`Phobos_C27J_Protected_PawnKind`, in `Mods/VehicleRaid/Defs`): VehicleRaid's preset merger keeps one entry for each kind and skips a second [code]. It is the same aircraft,
+  and has a line of its own to untick in VehicleRaid's window.
 - **Four questions.** Lets: the player meet armed technicals and transports, and capture them with their fittings. Stops: nothing.
   Changes: raids and attacks on bases bring our trucks. Outside notices: VR1 and VR2 (radar, warnings) already see them.
 - **Risk [I], to watch:** the C-27J gets VehicleRaid's airplane flight as a raider, as the Osprey does its hover (test row 2098);

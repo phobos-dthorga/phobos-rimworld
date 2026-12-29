@@ -1,6 +1,7 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows GP1 to GP25; research and record only, at the owner's word. No Def, code or picture exists for any row, and no slice has a go. Its slices are in
+**Status (29 Dec 2026):** designed, rows GP1 to GP25. **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
+borrowed pictures until the owner's go for their own; [what was built](#what-gp-s1-built).** Not built: everything else. Its slices are in
 `config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and none waits. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
 
 The owner, 29 Dec 2026: "I really, really like using the C27J as a gunship! The only problem is that it's weakly, if at all, armoured. What ways can we possibly up-armour it under
@@ -12,8 +13,8 @@ marked *snippet* was read only as a search result's excerpt, and is unverified u
 
 ## Read this first
 
-- **She is thin all over today** [code]. Every outer part of the [C-27J](vehicle-c27j.md) is the Skin class (2 mm); only her engines and gearboxes are Splinter (5 mm). Her upgrade tree
-  has no protection node. The [Osprey](vehicle-osprey.md) has an armour kit and a spall liner; she has neither.
+- **Bare, she is thin all over** [code]. Every outer part of the [C-27J](vehicle-c27j.md) is the Skin class (2 mm); only her engines and gearboxes are Splinter (5 mm). Until `gp-s1` her
+  upgrade tree had no protection node, while the [Osprey](vehicle-osprey.md) had an armour kit and a spall liner.
 - **Three things already fit her, today, with nothing built**: her defensive aids node (jammer, chaff and flares); the **self-protection jamming pod** fitting (150 kg, automated turrets
   miss her more often); and the **vehicle extinguisher** fitting (three charges). See [what she can fit today](#what-she-can-fit-today).
 - **Real aircraft survive in four layers**, and plate is the last and heaviest: not aimed at, not hit, not holed, not killed. This record follows them in that order.
@@ -96,7 +97,8 @@ Nothing here needs building. Each was read in the Defs on 29 Dec 2026 [code].
 | **Vehicle extinguisher** (`PhobosFitting_Extinguisher`) | Three charges, each knocking a fire aboard down | Her Fittings tab; its bracket is given to every vehicle with a loadout |
 | **Cabin oxygen** | Lets her cross high country between tiles with passengers | Her Fittings tab |
 
-What she **cannot** fit today: any armour, a spall liner, armoured glass, automatic fire suppression (its mounts go only to a tree that has suppression nodes), or anything for her tanks.
+What she **could not** fit on that day: any armour, a spall liner or armoured glass (all three since `gp-s1`), automatic fire suppression (its mounts go only to a tree that has suppression
+nodes), or anything for her tanks.
 
 ## The four questions
 
@@ -114,7 +116,8 @@ What she **cannot** fit today: any armour, a spall liner, armoured glass, automa
   - **Here**: it lowers her heat figure, the one her flares are measured against ([signature and sensors](vehicle-f35b-signature-sensors.md), JS6, built as `AircraftSignature.Heat`).
     A cooler aircraft makes each flare worth more. Nothing that sees by heat is built yet except the lure rule, so that is all it does until shoulder missiles exist (RD12, designed).
   - **Weight**: 60 kg for her two engines [A, from the real kit's 38 kg and its fixed fittings].
-  - **Needs**: Defs, and **an overlay on her nacelles, so it waits for its picture** (the shared rule: what an upgrade adds outside is drawn). Slice `gp-s6`.
+  - **Needs**: Defs, and **an overlay on her nacelles, so it waits for its picture** (the shared rule: what an upgrade adds outside is drawn). The picture is shared with the
+    AC-130U's (`assets/phobos-vehicles/requests/ac130u-paid-record.md`): one heat shield, laid on by script. Slice `gp-s6`.
   - **Risk**: none.
 - **GP2. The jamming pod is already hers** [code]. See [what she can fit today](#what-she-can-fit-today). The only work is words: her guide chapter should say so. No slice.
 
@@ -161,30 +164,30 @@ What she **cannot** fit today: any armour, a spall liner, armoured glass, automa
 Every kit below adds to her parts' own class by `Add`, as the Osprey's kit does, with a Combat Extended patch beside it that `scripts/check-vehicle-armour.py` checks. The classes are the
 armour record's [code]: Skin 2 mm, Splinter 5, Rifle 8, Armour-piercing rifle 15, Heavy machine gun 30. All are **inside gear**: tiles on the inside of her skin need no picture.
 
-- **GP6. Crew armour** [A]. Ceramic tiles around the cockpit and around the loadmaster's and gun station in the aft hold.
+- **GP6. Crew armour** [A; **built**]. Ceramic tiles around the cockpit and around the loadmaster's and gun station in the aft hold.
   - **Real basis**: her own specification names exactly those two places [S]; the tiles are the C-130's [P].
   - **Here**: the cockpit and the aft hold from Skin to **Rifle**. That is the class the Osprey's kit gives, and the threat its source names is rifle fire.
   - **Weight**: 450 kg [A, between the real kits' 330 and 585 kg].
   - **Risk**: none. Slice `gp-s1`.
-- **GP7. Heavy crew plates** [A]. Thicker tiles over the same places. **Needs crew armour** (it builds on it).
+- **GP7. Heavy crew plates** [A; **built**]. Thicker tiles over the same places. **Needs crew armour** (it builds on it).
   - **Real basis**: the same tiles stop 7.62 mm armour-piercing rounds [S].
   - **Here**: those parts to **Armour-piercing rifle**. **Weight**: 250 kg more [A].
-- **GP8. Hold matting** [A]. Composite mats on the floor and lower walls of the forward and centre hold.
+- **GP8. Hold matting** [A; **built**]. Composite mats on the floor and lower walls of the forward and centre hold.
   - **Real basis**: the Chinook's floor and wall kits [P].
   - **Here**: those two parts from Skin to **Splinter**: fragments and pistol rounds. It stays below the Rifle class on purpose, so it throws no spall and needs no liner.
   - **Weight**: 700 kg [A, from the Chinook kit's composite weight and her larger floor]. The heaviest real fit, and the first to leave off.
-- **GP9. Engine and gearbox guards** [A]. Plates under and beside each engine and its propeller gearbox.
+- **GP9. Engine and gearbox guards** [A; **built**]. Plates under and beside each engine and its propeller gearbox.
   - **Real basis**: **none found for a transport**; authored, as the trucks' engine guards were.
   - **Here**: engines and gearboxes from Splinter to **Rifle**. **Weight**: 300 kg [A].
-- **GP10. Armoured glazing** [A]. Her cockpit glass becomes the armoured kind once crew armour is fitted.
+- **GP10. Armoured glazing** [A; **built**]. Her cockpit glass becomes the armoured kind once crew armour is fitted.
   - **Real basis**: the transparent armour in the Chinook's kit [P].
-  - **Here**: the glass rule holds the one node key that makes glass armoured as data (`armouredCabNode` in the Framework's `Glass.xml`): the trucks' `PhobosArmouredCab`. It becomes
-    a list of keys. **The Osprey's armour kit gives no armoured glass today for the same reason**, and gains it in the same change.
-  - **Weight**: 120 kg [A]. **Needs**: that small change to the rule and its Def.
+  - **Here**: the glass rule holds as data the node keys that make glass armoured: a list since `gp-s1` (`armouredCabNodes` in the Framework's `Glass.xml`), the trucks'
+    `PhobosArmouredCab`, the Osprey's `ArmourKit` and her own `ArmouredGlazing`. Until then it held one key, so **the Osprey's armour kit gave no armoured glass**; it does now.
+  - **Weight**: 120 kg [A].
 
 ## Not killed
 
-- **GP11. Spall liner** [A]. The liner part that exists already (`PhobosSpallLiner`, the trucks' and the Osprey's), over her cockpit and gun station. **Needs crew armour.**
+- **GP11. Spall liner** [A; **built**]. The liner part that exists already (`PhobosSpallLiner`, the trucks' and the Osprey's), over her cockpit and gun station. **Needs crew armour.**
   - **Real basis**: the A-10's nylon spall shield [S].
   - **Here**: spall flies only behind plates of the Rifle class or more, and only with Combat Extended ([spall](archive/vehicle-spall.md)). So a liner does nothing on her bare skin,
     and matters the moment GP6 is fitted. It is made of the panels already sold (`PhobosVehicles_SpallLinerPanel`).
@@ -289,8 +292,8 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
 - **In a raid on us**: **raiders already fly the Spartan with her gun kit** ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7; the owner's word of 8 Dec 2026). Their kits are fitted
   at spawn by VehicleRaid's own `upgradeLoadouts` in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`. So **GP23: their Spartans may come protected, in richer raids only**
   [O: "Yes, in richer raids only", card `gp-raiders-protected`, 29 Dec 2026]: a **second entry in that file**, the gun kit with crew armour and tank foam, at a higher points cost and
-  a larger smallest raid than the bare gunship's entry, which stays as it is, so small raids bring her bare as now. Its two figures are the agent's, set when `gp-s1` is planned, and
-  the foam joins the entry only once `gp-s2` has built it. The reach rule (GP3) holds for theirs as for ours.
+  a larger smallest raid than the bare gunship's entry, which stays as it is, so small raids bring her bare as now. **Built** (`gp-s1`): 550 points, from raids of 5,000 [A]; in the
+  raids list alone, for the three factions that fly her. The foam joins the entry only once `gp-s2` has built it. The reach rule (GP3) holds for theirs as for ours.
 - **Parked at a base we attack**: armour is in the Def and the node, so a parked one has what it was given, and its parts can be shot out as any vehicle's.
 - **One we capture**: it keeps its kits and its fittings, and flies as ours.
 - **Cost with several on a map**: nothing ticks. Armour is read when a hit lands; the reach sum runs once a shot.
@@ -298,9 +301,9 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
 
 ## What outside notices
 
-- **GP20. Weight** is carried mass on every row: it takes cargo room and loads her engines, and so lengthens her take-off roll by the rule that already reads her whole weight.
+- **GP20. Weight** [**built** for the six kits] is carried mass on every row: it takes cargo room and loads her engines, and so lengthens her take-off roll by the rule that already reads her whole weight.
 - **GP21. Goods for traders**, each with its own row in `config/trade-stock.json` when built (a new item with none fails the gate): ceramic armour tiles, hold matting, tank foam,
-  self-sealing liner. The spall liner panel is sold already. A kit is built from these parts, never from raw steel alone.
+  self-sealing liner. The spall liner panel is sold already. A kit is built from these parts, never from raw steel alone. **Built**: the first two (`gp-s1`).
 - **GP22. Her logbook** (sketch, `gp-s9`): an entry when a plate stopped a round at a seat somebody was in. **One for a fight, never one for a hit** (the spall record's rule: "No
   message per hit"). The logbook already writes under-fire, spall and liner entries (`Service/VehicleStory.cs`).
 - **GP24. The same menu on the Osprey** [A; O: "Yes, after the Spartan's are built", card `gp-osprey-too`, 29 Dec 2026]: she has the armour kit and the liner; she lacks armoured
@@ -313,6 +316,29 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
   - **a gap**: no row yet keeps a town's own guns or shoulder missiles (RD12 is designed, not built). So today nothing a commander could bring reaches her but a battery. Whatever
     he brings must be in his town's real pool (FA38). No dice.
 
+## What gp-s1 built
+
+D'thorga Framework 0.975.0 and D'thorga Vehicles 0.190.0, 29 Dec 2026. Every figure here is the agent's [A], for the owner to revise.
+
+| Kit | Made from | Work | Research | Its picture today |
+| --- | --- | --- | --- | --- |
+| Crew armour | 18 ceramic armour tiles, 40 cloth | 4,000 | aircraft armour | the Osprey's armour kit |
+| Heavy crew plates | 10 tiles | 3,000 | heavy aircraft armour | the trucks' heavy cab plates |
+| Hold matting | 20 hold mats | 3,500 | aircraft armour | the trucks' body plates |
+| Engine and gearbox guards | 10 tiles, 80 steel, 2 components | 3,500 | aircraft armour | the trucks' engine guards |
+| Armoured glazing | 5 armoured panes, 25 steel | 2,000 | aircraft armour | the trucks' armoured cab |
+| Spall liner (Combat Extended) | 6 spall liner panels | 3,000 | aircraft armour | the trucks' liner, for good: the same panels |
+
+- **The goods weigh what the kits weigh**: a tile is 25 kg and a mat 35 kg. A tile is 4 plasteel (standing in for the ceramic), 6 synthread and 3 chemfuel; a mat 10 synthread and 5
+  chemfuel. Both are made at the vehicle parts bench and sold by whoever sells vehicle parts.
+- **Research**: the Osprey's armour kit project is now called **aircraft armour** and covers both aircraft (its defName stands, so no colony loses it); **heavy aircraft armour** (2,400) follows it.
+- **The liner part goes last among her parts** (`last`, `lastOrder` 6), so a saved Spartan's other parts keep their places. The next part added to her takes 7 or more.
+- **The raiders' protected Spartan is a pawn kind of its own** (`Phobos_C27J_Protected_PawnKind`). VehicleRaid keeps one entry for each kind in a faction's list and skips a second
+  one [code, `VRF_PresetMerger`], so a second entry for the same kind would never have been read. The aircraft it brings is the same `Phobos_C27J`. **No other mod among those looked at
+  writes a vehicle's pawn kind in XML, so this is read from the code, and the owner's game is the first to show it.**
+- **Her tree's grid**: crew armour (34, 2), heavy plates (34, 7), matting (39, 2), guards (24, 2), glazing (39, 7), liner (29, 7). (24, 7) is left for the tubs of `gp-s7`.
+- **Pictures**: the five kits and the two goods borrow pictures we ship (piece `gp-s1.2`): the tile the heavy cab plates' icon, the mat the liner's.
+
 ## Thought through ahead
 
 - **A power cut mid-fit or mid-flight**: a kit's state is its upgrade node's, which Vehicle Framework already saves; a fitting's is ours and saved the same way. Nothing new is kept.
@@ -320,15 +346,15 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
 - **Another game**: the reach sum and the tank's burst are RimWorld engine code. A next game would need its own hook where a shot is launched, and a fuel level to read.
 - **The game or Combat Extended changing**: the reach check sits in a prefix `scripts/upstream.py` already watches; nothing is patched inside Combat Extended's bullets.
 - **Speed slipping back**: nothing ticks; measured in a recording before `gp-s5` is called done.
-- **Pictures**: only GP1 shows outside, and waits for its overlay. Every other row is inside gear.
+- **Pictures**: only GP1 shows outside, and waits for its overlay. Every other row is inside gear, with an icon alone.
 
 ## Slices
 
-All without a go: the cards' answers of 29 Dec 2026 say how each is built, not that it may be. `config/designs/gp.json` holds them.
+`gp-s1` had the owner's go on 29 Dec 2026 and is built. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
 
 | Slice | What | After |
 | --- | --- | --- |
-| `gp-s1` | Crew armour, heavy plates, hold matting, engine guards, armoured glazing (the Osprey's too) and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23). **Raiders** [O]: a second, protected entry in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`, for richer raids only; the bare entry is left alone | Shares her tree with `rb-s4` and `f35-s17` |
+| `gp-s1` | **Built, but its own pictures.** Crew armour, heavy plates, hold matting, engine guards, armoured glazing (the Osprey's too) and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23). **Raiders** [O]: a second, protected entry in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`, for richer raids only; the bare entry is left alone | Shares her tree with `rb-s4` and `f35-s17` |
 | `gp-s2` | Tanks that survive: the burst that follows the round, how empty the tank is and the outdoor temperature [O]; self-sealing, foam and inerting as fittings for any vehicle [O], with the one patch that quiets Vehicle Framework's roll where one is fitted (GP12 to GP15) | - |
 | `gp-s3` | Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
 | `gp-s4` | Controls that work without hydraulics, and the standby pack once read (GP17, GP18) | - |
@@ -338,7 +364,7 @@ All without a go: the cards' answers of 29 Dec 2026 say how each is built, not t
 | `gp-s8` | The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
 | `gp-s9` (sketch) | Logbook entries for a plate that saved someone (GP22) | `gp-s1` |
 
-**Each build must also**: tighten [the Osprey and Spartan chapter](../player-guide/osprey-and-spartan.md) before adding to it (it is two words under its budget); reword and prove
+**Each build must also**: tighten [the Osprey and Spartan chapter](../player-guide/osprey-and-spartan.md) before adding to it (it is close to its budget); reword and prove
 again any test row whose claim it changes (`gp-s2`: rows 158 and 3304; `gp-s5`: rows 3300 to 3311), never leave one standing on old proof; and mind the low loader's uncommitted draft
 (worktree `ll-build`), which shares `config/fitting-depth.json`, `config/test-evidence.json` and D'thorga Vehicles' changelog.
 

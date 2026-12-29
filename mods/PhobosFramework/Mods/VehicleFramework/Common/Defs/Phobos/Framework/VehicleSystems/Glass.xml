@@ -17,7 +17,13 @@
     <!-- Re-glazing: 400 work for the job, and 1,200 more for all of it. -->
     <reglazeBaseWork>400</reglazeBaseWork>
     <reglazeWorkForAll>1200</reglazeWorkForAll>
-    <!-- Our trucks' armoured cab brings armoured glass with it, as its windscreen frame says. -->
-    <armouredCabNode>PhobosArmouredCab</armouredCabNode>
+    <!-- The upgrade nodes that bring armoured glass with them, by key (a list since Framework 0.975.0; docs/development/aircraft-protection.md,
+         GP10): our trucks' armoured cab, as its windscreen frame says; the Osprey's armour kit; and the C-27J's armoured glazing. Another
+         mod's patch adds its own node's key here. -->
+    <armouredCabNodes>
+      <li>PhobosArmouredCab</li>
+      <li>ArmourKit</li>
+      <li>ArmouredGlazing</li>
+    </armouredCabNodes>
   </Phobos.VehicleSystems.PhobosGlassRulesDef>
 </Defs>

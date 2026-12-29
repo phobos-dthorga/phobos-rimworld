@@ -111,16 +111,17 @@ can leave a hull (a setting of the vehicle stories), marked burnt out when it di
   loses 0.5 health per point stopped, and lines only the plates on its cells.
 - **Fragments**: three unlined, one behind a narrow liner, one for shock; each misses at 0.3, with a third of the plate's sharp
   armour as penetration, as CE's small fragment. They reach crew in enclosed seats and inner parts on those cells.
-- **Liner state**: not fitted, sound, worn (0.5), spent (0.25). A re-line takes a panel per quarter missing (the Osprey's per
-  sixth), 2,400 work; removing it refunds what is left. A panel is 20 synthread and 8 chemfuel, 25 kg.
-- **Who has one**: our five trucks and the Osprey by upgrade, and another author's design marked `lined` (RimThunder's M2A3) with
+- **Liner state**: not fitted, sound, worn (0.5), spent (0.25). A re-line takes a panel per quarter missing (the Osprey's and
+  the Spartan's per sixth), 2,400 work; removing it refunds what is left. A panel is 20 synthread and 8 chemfuel, 25 kg.
+- **Who has one**: our five trucks, the Osprey and the C-27J Spartan by upgrade, and another author's design marked `lined` (RimThunder's M2A3) with
   a 60-health liner born whole. "Also on other mods' vehicles" (on) spreads spall to every CE design.
 
 ### Glass
 
 - **The part**: `PhobosGlass`, 40 health, inside, on the cab's cells, hit weight 0.05, not counted, on every closed-cab design
   with our loadout unless it is a trailer or marked `noGlass`, and on an open one marked with a windscreen. **States**: sound,
-  cracked below 0.7, gone at 0. **Kinds**: ordinary, armoured (the armoured-cab upgrade, or another author's armoured design),
+  cracked below 0.7, gone at 0. **Kinds**: ordinary, armoured (an upgrade whose key is
+  in the glass rules' list: the trucks' armoured cab, the Osprey's armour kit, the Spartan's glazing; or another author's armoured design),
   vision blocks (tracked loadouts) and windscreen (an open vehicle that keeps one, such as the open-top Humvee).
 - **Open or closed** is one answer for the cab and the glass: a marking first, then a loadout that says open, then a ground
   vehicle whose author marked every seat exposed counts as open; otherwise closed. Aircraft are left out, as their exposed seats
@@ -260,8 +261,8 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
   `fieldFixable`. `ConfigErrors` wants at least one stage, stages in order within 0 to 1, and a service where one is needed. Six
   ship in `Conditions.xml`. A part-hit rule's `condition` gives one.
 - **[`PhobosKnockOutRulesDef`][d2]**: mounts, tracks, pace, power, crank aim, re-fit, turret popping, bail-out.
-- **[`PhobosSpallRulesDef`][d3]** and the liner node **[`PhobosSpallLinerUpgrade`][d4]** (`panels`; six nodes).
-- **[`PhobosGlassRulesDef`][d5]**: part health and label, the four goods, re-glaze work, the armoured-cab node.
+- **[`PhobosSpallRulesDef`][d3]** and the liner node **[`PhobosSpallLinerUpgrade`][d4]** (`panels`; seven nodes).
+- **[`PhobosGlassRulesDef`][d5]**: part health and label, the four goods, re-glaze work, the nodes that bring armoured glass (`armouredCabNodes`).
 - **[`PhobosFireWearRulesDef`][d6]**: `roles` (role, share an hour, soft), the least share, wiring.
 - **[`PhobosFireFightingRulesDef`][d7]**: role zones, spread hours, extinguisher, suppression, `armouredFrom`, leaks, tyres; with
   the suppression node **[`PhobosSuppressionUpgrade`][d8]** (`zone`; ten nodes in five trees).

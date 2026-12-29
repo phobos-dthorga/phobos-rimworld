@@ -11,7 +11,7 @@
       <li>DThorga_VehicleParts</li>
     </tradeTags>
     <label>spall liner panel</label>
-    <description>A stiff panel of layered synthetic fibre set in resin, shaped to bolt inside an armoured cab. When a round gets through the armour, the shattered inside of the plate flies at the crew; a lining of these panels catches most of it. Four line a truck's cab, and a worn lining is renewed with fresh panels.</description>
+    <description>A stiff panel of layered synthetic fibre set in resin, shaped to bolt inside an armoured cab. When a round gets through the armour, the shattered inside of the plate flies at the crew; a lining of these panels catches most of it. Four line a truck's cab and six an aircraft's, and a worn lining is renewed with fresh panels.</description>
     <graphicData>
       <texPath>Phobos/Vehicles/Parts/SpallLinerPanel</texPath>
       <graphicClass>Graphic_Single</graphicClass>

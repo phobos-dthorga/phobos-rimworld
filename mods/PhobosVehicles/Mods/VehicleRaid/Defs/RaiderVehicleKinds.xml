@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The protected C-27J Spartan, as raiders bring her (D'thorga Vehicles 0.190.0; docs/development/aircraft-protection.md, GP23; the owner's card
+    gp-raiders-protected, 29 Dec 2026: "Yes, in richer raids only"). VehicleRaid Framework keeps one entry for each pawn kind in a faction's list
+    (VRF_PresetMerger adds only a kind that is missing), so a second entry for the same aircraft, with its own smallest raid, needs a kind of its
+    own; it also gives the player a line of its own to untick. The vehicle is the same Phobos_C27J: VehicleRaid spawns it from the kind's race.
+    The rest is what Vehicle Framework writes for a vehicle's own kind.
+  -->
+  <PawnKindDef>
+    <defName>Phobos_C27J_Protected_PawnKind</defName>
+    <label>C-27J Spartan, protected</label>
+    <race>Phobos_C27J</race>
+    <combatPower>550</combatPower>
+    <ignoresPainShock>true</ignoresPainShock>
+    <canBeSapper>true</canBeSapper>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Phobos/Vehicles/C27J/C27J</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>(34, 27)</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>
