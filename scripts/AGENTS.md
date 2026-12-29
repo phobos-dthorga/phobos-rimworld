@@ -92,6 +92,9 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   commit the work started from) gives the short list for a session's end: at most five of its own rows, for the owner's yes or no
   in a line; write each answer with `apply --verdict ROW:passed --apply`. Every session that wrote or changed rows shows it at its end:
   the shared rule (kit 1.294.0, card rv-brief-rule).
+- **`test-pass.py report` names evidence no note can fit** (kit 1.356.0): under "Evidence no note can fit", a row whose `detail` leaves out the
+  thing's name every note opens with, and the detail to ask for instead (`*: WORDS`). **It should be empty: mend `config/test-evidence.json`
+  when it is not.** `tests/test_test_evidence.py` refuses a bare Def name before a commit; this finds the rest once a note comes.
 - **test-pass reads the saves' histories too** (`saved` in `config/test-evidence.json`): a key under `saved.` is the kit's, from a
   vehicle's event log or logbook, never a `Seen.Note`; its version comes from Framework's version ledger (0.287.0).
 - **A figure a save holds is evidence through a save check's `note`** (owner's choice, 26 Nov 2026; kit 1.129.0): a key under
