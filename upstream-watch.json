@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T20:38:55Z",
+ "checked": "2026-12-29T00:37:30Z",
  "clonesRead": 49,
  "days": 30,
  "findings": [
@@ -129,7 +129,7 @@
    "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/d14fed0e",
    "member": "VehicleCaravan_PathFollower.StartPath",
    "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Remote/RoadOrders.cs:339",
+   "ours": "src/PhobosFramework.Vehicles/Harbour/WaterChallenge.cs:74",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-416: Refactor world path grid and reachability."
   },
@@ -149,7 +149,7 @@
    "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
    "member": "VehicleCaravan_PathFollower.StartPath",
    "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Remote/RoadOrders.cs:339",
+   "ours": "src/PhobosFramework.Vehicles/Harbour/WaterChallenge.cs:74",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-416: Refactor world pathfinder to waylith jobs."
   },

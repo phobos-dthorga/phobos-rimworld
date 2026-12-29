@@ -2,13 +2,13 @@
  "format": 1,
  "feed": "phobos-rimworld",
  "title": "Phobos RimWorld, nightly",
- "updated": "2026-12-27T20:39:49Z",
+ "updated": "2026-12-29T00:38:42Z",
  "files": [
   {
    "path": "upstream-watch.json",
    "kind": "upstream-watch",
-   "bytes": 8511,
-   "sha256": "043bcb8c85f2cc857a416cef0b460f2f04280286a60156d85816698ff8b8af29"
+   "bytes": 8519,
+   "sha256": "5a64f0e7a278bb076888f0c7ba2001b6117cdc0cc7e30dfd5e457f0df4b37aa0"
   }
  ]
 }
