@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1001.0] - 2026-12-30 - Draft
+
+A substance says where each figure came from (docs/development/chemistry-fine-chemicals.md): slice fc-s1, rows FC2 to FC5, on the owner's go of 30 Dec 2026 and their cards
+fc-figure-sources and fc-benson-method of that day, in one commit with D'thorga Chemistry 0.29.0; the estimator is phobos-modkit 1.360.0. The three words and the
+field names are the agent's. Nothing a player does changes. No setting is added, removed or given a new default.
+
+### For modders
+
+- PhobosSubstanceDef has sources: one for each figure (formation, entropy, heat, density, airShare), each with a kind of Measured, Estimated or Authored, its source in words, and for an estimate the method and the library that worked it out. The one line, source, still serves a real compound.
+- PhobosSubstanceDef has invented, for a substance that does not exist: every figure it carries then needs a source of its own, or the Def is a config error. Its structure field holds a SMILES line, which an estimated figure needs.
+- A figure that says Measured and cites nothing, or says Estimated and names no method and library, is a config error.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing saved changes.
+
 ## [0.1000.0] - 2026-12-30 - Draft
 
 What hides an engine's heat (docs/development/aircraft-protection.md, "What gp-s6 built"): slice gp-s6.1, on the owner's go of 30 Dec 2026, in one commit with D'thorga Vehicles 0.198.0, whose Spartan is the first to

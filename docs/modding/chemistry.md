@@ -15,7 +15,12 @@ in its next version. Every field of every class is on the reference site's [XML 
   mend. Read the log once before testing.
 - **Never write a heat of reaction, a yield or a ceiling.** They are worked out from the substances' own figures. If yours comes out wrong, a substance's figure is wrong.
 - **A shipped name never changes.** Saves hold a substance's defName and the keys of vessels, parts, controls and readings.
-- **Every figure says where it comes from** (`source`), or the Def is an error. "authored" is a fair answer.
+- **Every figure says where it comes from**, or the Def is an error: under `sources`, one for each figure, as `Measured` (with its citation), `Estimated`
+  (with the method and the library that worked it out) or `Authored` (yours, said so). "Authored" is a fair answer. The older one line, `source`, still serves a
+  real compound.
+- **A substance that does not exist says so** (`<invented>true</invented>`, Framework 0.1001.0), and then every figure it carries needs a source of its own.
+- **Never label an estimate "Measured", and never estimate what a method cannot read.** Joback's method returns a confident heat of formation for a boron cage
+  from its one carbon; a figure like that is `Authored`, with what it rests on.
 - **Temperatures are written in °C**; only a substance's `heat` ranges are in kelvin, as the NIST WebBook prints them.
 - **The plant ticks by itself**: it is looked at once every 250 ticks, whatever the building's `tickerType`.
 - **All that can come along a pipe must be in the plant's `substances`**, argon with the nitrogen, or the port is an error.
@@ -24,7 +29,7 @@ in its next version. Every field of every class is on the reference site's [XML 
 
 | Def or class (`Phobos.Framework.Plants.`) | What it is |
 | --- | --- |
-| `PhobosSubstanceDef` | One state of one compound: formula, heat and entropy of forming, heat capacity, density. Water and steam are two |
+| `PhobosSubstanceDef` | One state of one compound: formula, heat and entropy of forming, heat capacity, density, and where each figure came from. Water and steam are two |
 | `PhobosReactionDef` | What goes in, what comes out, how fast at one heat, and how that changes with heat |
 | `PhobosPlantDef` | One building's works: vessels, devices, parts, controls, readings, and its window, map looks, sounds, ports, hatches and services |
 | `CompProperties_PhobosPlant` | On the building: names its plant. Uses the building's own power comp, switch and upgrades where it has them |
@@ -32,6 +37,49 @@ in its next version. Every field of every class is on the reference site's [XML 
 | `PhobosLiquidDef` | One liquid our liquid pipes carry (Framework 0.743.0), written as a gas is |
 | `PhobosPlantChangesExtension` | On a `PhobosBuildingUpgradeDef`: which figures of which plants it changes while fitted |
 | `CompProperties_PhobosPlantWater` (`Phobos.Framework.Hygiene.`) | With Dubs Bad Hygiene: fills one store from the plumbing |
+
+## A substance, and where its figures came from
+
+From `mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Substances.xml`:
+
+```xml
+<Phobos.Framework.Plants.PhobosSubstanceDef>
+  <defName>PhobosMatter_CarbonDioxide</defName>
+  <label>carbon dioxide</label>
+  <description>What limestone gives up when it burns to lime.</description>
+  <sources>                          <!-- one for each figure written below: formation, entropy, heat, density, airShare -->
+    <formation><kind>Measured</kind><source>CODATA Key Values, 1989</source></formation>
+    <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+    <airShare><kind>Authored</kind><source>Its share of the air, rounded</source></airShare>
+    <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></heat>
+  </sources>
+  <colour>(169, 176, 174)</colour>
+  <figures>
+    <formula>CO2</formula>
+    <phase>Gas</phase>
+    <formationKj>-393.51</formationKj>   <!-- kJ/mol at 25 °C; left out for an element -->
+    <entropy>213.785</entropy>           <!-- J/(mol K) at 25 °C and 1 bar -->
+    <airShare>0.0004</airShare>
+    <heat><li><from>298</from><to>1200</to><a>24.99735</a><b>55.18696</b><c>-33.69137</c><d>7.948387</d><e>-0.136638</e></li></heat>
+  </figures>
+</Phobos.Framework.Plants.PhobosSubstanceDef>
+```
+
+**For a molecule nobody has measured**, an estimated figure names its method and library, and the substance gives its structure as SMILES, so that the
+figure can be worked out again:
+
+```xml
+<invented>true</invented>
+<structure>CC(C)(C)N</structure>
+<sources>
+  <formation><kind>Estimated</kind><source>Benson's group additivity</source><method>Benson</method><library>pgradd 2.9.14</library></formation>
+  ...
+</sources>
+```
+
+Our own tool prints such a block ready to paste, beside any published value and how far each method misses on measured molecules like yours
+(`substance-estimate`, in [phobos-modkit](https://github.com/phobos-dthorga/phobos-modkit/blob/main/docs/substance-estimate.md); it needs RDKit, thermo,
+chemicals and pgradd installed). The game never runs it and needs none of them.
 
 ## A reaction
 

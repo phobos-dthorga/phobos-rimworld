@@ -53,7 +53,47 @@ public class ShippedPlantTests
         }
         foreach (KeyValuePair<string, ReactionFigures> one in ShippedPlants.Reactions) PlantCheck.CheckReaction(one.Key, one.Value, all, problems);
         Assert.Empty(problems);
-        Assert.All(ShippedPlants.Substances.Keys.Concat(ShippedPlants.Reactions.Keys), key => Assert.True(ShippedPlants.Sources.GetValueOrDefault(key, "").Length > 20, key + " names no source"));
+        Assert.All(ShippedPlants.Reactions.Keys, key => Assert.True(ShippedPlants.Sources.GetValueOrDefault(key, "").Length > 20, key + " names no source"));
+        // Our own substances say it figure by figure (Framework 0.1001.0), each as measured, estimated or authored.
+        Assert.All(ShippedPlants.Substances, one =>
+        {
+            (bool invented, string structure, SubstanceSources? sources) = ShippedPlants.SubstanceSources[one.Key];
+            Assert.Empty(SubstanceSourceRule.Problems(one.Value, invented, structure, "", sources, everyFigure: true).Select(problem => one.Key + " " + problem));
+        });
+    }
+
+    /// <summary>Neutroamine's three molecules ship marked invented, with every figure authored: no method reads a boron cage (chemistry-fine-chemicals.md, FC56).</summary>
+    [Fact]
+    public void Neutroamines_molecules_are_invented_and_claim_no_estimate()
+    {
+        foreach (string name in new[] { "PhobosMatter_Carborane", "PhobosMatter_CarboraneAmine", "PhobosMatter_LithiumAmine" })
+        {
+            (bool invented, _, SubstanceSources? sources) = ShippedPlants.SubstanceSources[name];
+            Assert.True(invented, name);
+            Assert.All(sources!.All().Where(one => one.Source != null), one => Assert.Equal(FigureKind.Authored, one.Source!.kind));
+        }
+        Assert.Equal(144.2, ShippedPlants.Substances["PhobosMatter_Carborane"].Build("x").MolarMass, 1);
+    }
+
+    [Fact]
+    public void A_figures_source_says_one_of_three_words_and_backs_it()
+    {
+        var figures = new SubstanceFigures { formula = "C2H6O", formationKj = -235, entropy = 281, heat = { new HeatRangeSpec { from = 298, to = 600, a = 65 } } };
+        static FigureSource Of(FigureKind kind, string source = "", string method = "", string library = "") => new() { kind = kind, source = source, method = method, library = library };
+        List<string> Ask(SubstanceSources? sources, bool invented = false, string structure = "CCO", string overall = "") => SubstanceSourceRule.Problems(figures, invented, structure, overall, sources);
+
+        // The older one line still serves a real compound; nothing at all does not.
+        Assert.Empty(Ask(null, overall: "A handbook"));
+        Assert.Single(Ask(null));
+        // An invented substance needs a source for each figure it carries, and only those: it has no density here.
+        Assert.Equal(3, Ask(null, invented: true, overall: "A handbook").Count);
+        var whole = new SubstanceSources { formation = Of(FigureKind.Estimated, method: "Joback", library: "thermo 0.6.1"), entropy = Of(FigureKind.Authored), heat = Of(FigureKind.Measured, "A handbook") };
+        Assert.Empty(Ask(whole, invented: true));
+        // Each word must be backed: a kind, a citation, a method with its library, a structure to work an estimate out from.
+        Assert.Single(Ask(new SubstanceSources { formation = Of(FigureKind.Unsaid, "A handbook") }));
+        Assert.Single(Ask(new SubstanceSources { formation = Of(FigureKind.Measured) }));
+        Assert.Single(Ask(new SubstanceSources { formation = Of(FigureKind.Estimated, method: "Joback") }));
+        Assert.Single(Ask(whole, structure: ""));
     }
 
     /// <summary>The shipped figures are the ones the published tables were checked against (<see cref="ReactionTests"/>).</summary>
@@ -65,7 +105,8 @@ public class ShippedPlantTests
         {
             Assert.Contains(shipped, s => s.Formula == known.Formula && s.Phase == known.Phase && Math.Abs(s.Enthalpy(700) - known.Enthalpy(700)) < 1 && Math.Abs(s.Entropy(700) - known.Entropy(700)) < 0.01);
         }
-        Assert.Equal(Chem.All.Length, shipped.Count);
+        // An invented substance has no published table to be checked against: its figures are ours, and say so.
+        Assert.Equal(Chem.All.Length, shipped.Count - ShippedPlants.SubstanceSources.Values.Count(one => one.Invented));
     }
 
     static PlantRun LitKiln()

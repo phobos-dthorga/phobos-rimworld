@@ -363,6 +363,145 @@
    "slices": [
     "gp-s8"
    ]
+  },
+  {
+   "id": "fc-road-to-kettle",
+   "question": "The first kettle (fc-s2) waits on three slices that are only sketches: fc-s18, fc-s19 and fc-s20. Which way do we go to it?",
+   "context": "fc-s1 is built: substances say where each figure came from, and neutroamine's three molecules ship as Defs. Nothing can make them yet. fc-s18 lets a reaction change one element into another and works out its heat from nuclear masses (engine only, no art, no setting). fc-s19 is where neutrons come from: heavy water, the fusor, a sealed source and the dose near them (buildings, goods, a setting, paid pictures). fc-s20 is boron from the ground and its refining to the cage (ore, several plants, paid pictures). fc-s2 also needs paid pictures of its own for the kettle and the amination bed. fc-s18 now has a plan in the record, checked against the other designs, with two cards of its own (fc-nuclear-formulas, fc-neutron-held); the other two have none. None has a go, so the session that built fc-s1 stopped there.",
+   "options": [
+    {
+     "id": "s18-now",
+     "label": "Go for fc-s18 now, plan the other two",
+     "detail": "A session builds fc-s18 from its plan, the engine's nuclear step, which needs no pictures. Another writes the plans for fc-s19 and fc-s20 with their cards and picture requests, for you to read before either is built."
+    },
+    {
+     "id": "plan-all",
+     "label": "Plan all three first, build none yet",
+     "detail": "One session writes the three plans, checked against the other designs, with every card and picture request. Nothing is built until you have read them."
+    },
+    {
+     "id": "kettle-first",
+     "label": "Build the kettle on bought goods first",
+     "detail": "fc-s2 is reordered: the kettle and amination bed are built first, making the carborane amine from a cage bought at traders, and the neutron step and the boron chain follow. You play with a kettle sooner; neutroamine itself comes later."
+    },
+    {
+     "id": "hold",
+     "label": "Hold the works for now",
+     "detail": "Nothing more is planned or built until you say."
+    }
+   ],
+   "lean": "s18-now",
+   "why": "fc-s18 is small, has no art and no setting, and everything after it needs it. The other two are large enough that their plans deserve your reading before any building.",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "fc-s2",
+    "fc-s18",
+    "fc-s19",
+    "fc-s20"
+   ]
+  },
+  {
+   "id": "fc-cage-measured",
+   "question": "Measured heats of formation for the boron cage probably exist after all, in sources this session could not open. Does anyone go after them?",
+   "context": "The plan said no measured value exists. That was wrong: DECHEMA's DETHERM database lists tables of the heats of combustion and formation of ortho-carborane, behind a login, and the leads are papers by Gal'chenko, Martynovskaya and Stanko in Doklady Akademii Nauk SSSR, about 1969 to 1970. The cage ships with an authored figure, -199 kJ a mole for the solid, anchored on a computed value and a measured heat of subliming. If a measured one is read, only three Defs' figures change: no save holds a figure.",
+   "options": [
+    {
+     "id": "leave",
+     "label": "Leave the authored figures",
+     "detail": "They say plainly what they rest on. The record keeps the leads, for anyone who later has access."
+    },
+    {
+     "id": "owner",
+     "label": "I will look them up myself",
+     "detail": "You, or someone you know with a university library, reads DETHERM or the papers. A session then writes the figures in as measured, with the citation."
+    },
+    {
+     "id": "session",
+     "label": "A session tries again",
+     "detail": "A session spends an hour on open routes: translations of the Doklady papers, later papers that quote the values, review articles. It may find nothing."
+    }
+   ],
+   "lean": "leave",
+   "why": "You allowed authored figures on 24 Dec, the game cannot tell 20 kJ a mole apart, and a session has already spent its reading on it. The leads are written down.",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "fc-s1"
+   ]
+  },
+  {
+   "id": "fc-substance-names",
+   "question": "Neutroamine's three molecules shipped as carborane, carborane amine and lithium amine. Keep those names?",
+   "context": "They are the names a plant's window will show once something makes them, and the names inside saves (PhobosMatter_Carborane, PhobosMatter_CarboraneAmine, PhobosMatter_LithiumAmine). No plant uses them yet, so they can still change freely; once fc-s2 ships they are fixed. To give names of your own, write them as your answer.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep all three",
+     "detail": "Plain chemists' names. Neutroamine, the item, keeps its own name; the lithium amine is the molecule in it."
+    },
+    {
+     "id": "neutroamine",
+     "label": "Call the last one neutroamine",
+     "detail": "The lithium amine is labelled neutroamine and saved as PhobosMatter_Neutroamine, so the plant's window shows the word players know. The other two stay."
+    }
+   ],
+   "lean": "keep",
+   "why": "The record's later parts may dilute or dress the molecule before it is the game's neutroamine, so the molecule and the item are better kept apart by name.",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "fc-s1",
+    "fc-s2"
+   ]
+  },
+  {
+   "id": "fc-nuclear-formulas",
+   "question": "A nuclear step turns one boron of the cage into lithium. Does the step say which atom changes, or do the molecules' formulas name the isotope?",
+   "context": "The engine checks that every atom going into a reaction comes out. A nuclear step breaks that on purpose, so it must balance protons and neutrons instead, and for that it has to know which isotope is meant. Natural boron is a mix: about a fifth is boron-10, the one that takes a neutron. The three molecules shipped in fc-s1 are written with natural boron.",
+   "options": [
+    {
+     "id": "step",
+     "label": "The step names the change",
+     "detail": "The reaction keeps the molecules as they shipped and adds one line: boron-10 and a neutron become lithium-7 and helium-4. The check balances that line, and the rest as elements. Nine cages in ten hold a boron-10, so natural boron is honest."
+    },
+    {
+     "id": "formulas",
+     "label": "The formulas name the isotope",
+     "detail": "The amine is rewritten with one boron marked as boron-10 and the product with lithium-7. Stricter, but the kettle would then need boron-10 sorted from natural boron first: one more plant and one more good on the road."
+    }
+   ],
+   "lean": "step",
+   "why": "It keeps what shipped, needs no enrichment plant, and is still checked proton by proton. The stricter way can be added later for a mod that wants it.",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "fc-s18"
+   ]
+  },
+  {
+   "id": "fc-neutron-held",
+   "question": "Are neutrons a substance held in the vessel, or something a neutron source gives straight to the step?",
+   "context": "The record's row FC53 says the neutron is a substance. Reading the engine on 30 Dec showed what that brings: anything held in a vessel as a gas counts in its pressure, is moved by any pump or valve, can be vented to the air, and is saved. A device already drives a reaction directly in one case: the cell that splits water with electricity.",
+   "options": [
+    {
+     "id": "device",
+     "label": "A source drives the step",
+     "detail": "A neutron source is a device on one vessel, like the cell: while it has power it turns so many atoms an hour, there and nowhere else. No neutron is ever stored, piped or vented. Its window shows neutrons an hour."
+    },
+    {
+     "id": "held",
+     "label": "Neutrons are held in the vessel",
+     "detail": "As FC53 was written. The vessel's window would show an amount of neutrons, and the engine needs rules so that they add no pressure, pass no valve and fade when the source stops."
+    }
+   ],
+   "lean": "device",
+   "why": "It is how the engine already handles electricity, it keeps the step to its vessel with no new rule, and it avoids a gas of neutrons that could be piped into a tank.",
+   "from": "docs/development/chemistry-fine-chemicals.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "fc-s18"
+   ]
   }
  ]
 }

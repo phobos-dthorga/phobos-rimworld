@@ -4,6 +4,28 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-30 - Draft
+
+Needs D'thorga Framework 0.1001.0. Slice fc-s1 of the fine chemicals works (docs/development/chemistry-fine-chemicals.md, rows FC2 to FC5, FC52 and FC56), on the owner's go of
+30 Dec 2026 and their cards fc-cage-figures-authored and fc-molecule-defs-now. The three molecules' names and figures are the agent's, authored, for the owner to revise
+(cards fc-substance-names and fc-cage-measured). No setting is added, removed or given a new default.
+
+### Added
+
+- **Three new substances, the molecule neutroamine is built on**: carborane, carborane amine and lithium amine. Nothing makes them yet; the works that will come later.
+
+### Changed
+
+- **Every substance says where each of its figures came from**: measured, with its publication, or ours. Nothing in play changes.
+
+### For modders
+
+- Each of our substances names a source for each figure under sources. The three new ones are marked invented, and every figure of theirs is authored and says what it rests on.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.28.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.915.0. The owner's direction of 28 Dec 2026, that hidden pipes are "hidden from view until you go to build with" them, as the game's hidden conduits are (test

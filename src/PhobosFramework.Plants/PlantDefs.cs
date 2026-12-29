@@ -21,8 +21,20 @@ public class PhobosSubstanceDef : Def
     /// thick as gas goes. 0, and it harms nobody. Ammonia.
     /// </summary>
     public float toxicKilogramsPerCell;
-    /// <summary>Where the figures come from; one that is ours says "authored".</summary>
+    /// <summary>
+    /// The older way to say where the figures come from: one line for all of them. Still read, for another mod's real compound; ours, and every invented
+    /// substance, say it figure by figure in <see cref="sources"/>.
+    /// </summary>
     [NoTranslate] public string source = "";
+    /// <summary>
+    /// It does not exist (Framework 0.1001.0; docs/development/chemistry-fine-chemicals.md, FC2): its figures are ours or an estimate, and each says which. Nothing
+    /// in play reads this; the gate's "substances" step does, and the modder pages show it.
+    /// </summary>
+    public bool invented;
+    /// <summary>Its structure as SMILES, for a substance with an estimated figure: what the kit's substance-estimate works the figure out from again.</summary>
+    [NoTranslate] public string structure = "";
+    /// <summary>Where each figure came from: measured, estimated or authored, with its citation, or its method and library.</summary>
+    public SubstanceSources? sources;
 
     public static SubstanceFigures? FiguresOf(string name) => DefDatabase<PhobosSubstanceDef>.GetNamedSilentFail(name)?.figures;
 
@@ -33,7 +45,7 @@ public class PhobosSubstanceDef : Def
         PlantCheck.Make(defName, figures, problems);
         foreach (string problem in problems) yield return problem;
         if (toxicKilogramsPerCell < 0f) yield return "has a toxicKilogramsPerCell below nothing";
-        if (source.NullOrEmpty()) yield return "does not say where its figures come from (source)";
+        foreach (string problem in SubstanceSourceRule.Problems(figures, invented, structure, source, sources)) yield return problem;
     }
 }
 

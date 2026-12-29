@@ -18,10 +18,11 @@
    "name": "Invented substances: the mark on a substance, the estimator in the kit, the gate step that holds the two together, and neutroamine's molecule",
    "touches": [
     "src/PhobosFramework.Plants/PlantDefs.cs",
-    "src/PhobosFramework.Plants/Rules/Substance.cs",
+    "src/PhobosFramework.Plants/Rules/SubstanceSources.cs",
     "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Substances.xml",
     "external/phobos-modkit/python/",
     "config/gate.json",
+    "config/substances.json",
     "docs/modding/chemistry.md",
     "record: docs/development/chemistry-fine-chemicals.md"
    ],
@@ -30,8 +31,9 @@
     "date": "2026-12-30",
     "words": "Go, as a new session (asked once its four cards were answered; it waits on pgradd being installed)"
    },
-   "waits": [
-    "pgradd installed by the owner (pip install --user pgradd, bringing pmutt and ipython): the owner's answer of 30 Dec 2026, card fc-benson-method, that Benson's method is used from the start"
+   "built": [
+    {"mod": "PhobosFramework", "version": "0.1001.0"},
+    {"mod": "PhobosChemistry", "version": "0.29.0"}
    ],
    "rows": [
     "FC2-FC5",
@@ -261,6 +263,15 @@
    "id": "fc-s18",
    "name": "Nuclear steps in the engine: an isotope in a formula, the neutron as a substance, the balance of protons and neutrons, heat from published nuclear masses, and the share of a batch that is turned",
    "state": "sketch",
+   "touches": [
+    "src/PhobosFramework.Plants/Rules/",
+    "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Substances.xml",
+    "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Reactions.xml",
+    "external/phobos-modkit/python/",
+    "docs/modding/chemistry.md",
+    "docs/development/building-systems.md",
+    "record: docs/development/chemistry-fine-chemicals.md"
+   ],
    "after": [
     "fc-s1"
    ],
@@ -273,6 +284,9 @@
    "id": "fc-s19",
    "name": "Neutrons of our own: heavy water three ways (an upgrade to the hydrogen cell, a plant of its own, and bought), the fusor, a sealed source, the tie to another mod's research reactor, and the dose near them behind its setting, on",
    "state": "sketch",
+   "after": [
+    "fc-s18"
+   ],
    "rows": [
     "FC57",
     "FC58"

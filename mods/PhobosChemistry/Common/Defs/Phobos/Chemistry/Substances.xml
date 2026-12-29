@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The substances of D'thorga Chemistry (docs/development/building-systems.md). Each is one state of one compound with its measured figures: nothing about a
-       reaction is written anywhere else, as its heat and where it stops are worked out from these. Every figure's source is named beside it; a figure marked
-       authored is ours. Formation enthalpies are in kJ/mol and entropies in J/(mol K), at 25 °C and 1 bar; heat capacities are Shomate coefficients as the NIST
+       reaction is written anywhere else, as its heat and where it stops are worked out from these. Every figure names its own source under sources, as Measured, Estimated or Authored; a figure marked
+       Authored is ours. Formation enthalpies are in kJ/mol and entropies in J/(mol K), at 25 °C and 1 bar; heat capacities are Shomate coefficients as the NIST
        Chemistry WebBook prints them, over kelvin. A shipped name never changes: saves hold it. -->
 
   <Phobos.Framework.Plants.PhobosSubstanceDef>
     <defName>PhobosMatter_Nitrogen</defName>
     <label>nitrogen</label>
     <description>Four fifths of the air. It hardly reacts with anything, which is why plants starve in the middle of it.</description>
-    <source>Entropy: CODATA Key Values (Cox, Wagman and Medvedev, 1989). Heat capacity: Chase, NIST-JANAF tables, 1998. Share of dry air by volume: US Standard Atmosphere, 1976.</source>
+    <sources>
+      <entropy><kind>Measured</kind><source>CODATA Key Values (Cox, Wagman and Medvedev, 1989)</source></entropy>
+      <airShare><kind>Measured</kind><source>Share of dry air by volume: US Standard Atmosphere, 1976</source></airShare>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></heat>
+    </sources>
     <colour>(111, 134, 148)</colour>
     <figures>
       <formula>N2</formula>
@@ -27,7 +31,11 @@
     <defName>PhobosMatter_Oxygen</defName>
     <label>oxygen</label>
     <description>What fires and people breathe. It ruins an ammonia catalyst by sitting on the iron.</description>
-    <source>Entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998. Share of dry air: US Standard Atmosphere, 1976.</source>
+    <sources>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <airShare><kind>Measured</kind><source>Share of dry air: US Standard Atmosphere, 1976</source></airShare>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></heat>
+    </sources>
     <colour>(230, 71, 60)</colour>
     <figures>
       <formula>O2</formula>
@@ -44,7 +52,11 @@
     <defName>PhobosMatter_Argon</defName>
     <label>argon</label>
     <description>Nearly a hundredth of the air, and it reacts with nothing at all. It comes along with nitrogen, and gathers wherever gas goes round and round.</description>
-    <source>Entropy: CODATA Key Values, 1989. Heat capacity: five halves of the gas constant, as for any gas of single atoms. Share of dry air: US Standard Atmosphere, 1976.</source>
+    <sources>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <airShare><kind>Measured</kind><source>Share of dry air: US Standard Atmosphere, 1976</source></airShare>
+      <heat><kind>Authored</kind><source>Five halves of the gas constant, as for any gas of single atoms</source></heat>
+    </sources>
     <colour>(69, 196, 200)</colour>
     <figures>
       <formula>Ar</formula>
@@ -61,7 +73,12 @@
     <defName>PhobosMatter_CarbonDioxide</defName>
     <label>carbon dioxide</label>
     <description>What limestone gives up when it burns to lime, and what fires and people breathe out.</description>
-    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998. Its share of the air is rounded.</source>
+    <sources>
+      <formation><kind>Measured</kind><source>CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <airShare><kind>Authored</kind><source>Its share of the air, rounded</source></airShare>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></heat>
+    </sources>
     <colour>(169, 176, 174)</colour>
     <figures>
       <formula>CO2</formula>
@@ -79,7 +96,10 @@
     <defName>PhobosMatter_Hydrogen</defName>
     <label>hydrogen</label>
     <description>The lightest gas there is. Split from water with a great deal of electricity, and it burns back to water.</description>
-    <source>Entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
+    <sources>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></heat>
+    </sources>
     <colour>(228, 233, 240)</colour>
     <figures>
       <formula>H2</formula>
@@ -95,7 +115,11 @@
     <defName>PhobosMatter_Ammonia</defName>
     <label>ammonia</label>
     <description>Nitrogen a plant can use, as a gas that takes the breath away long before it harms.</description>
-    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
+    <sources>
+      <formation><kind>Measured</kind><source>CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></heat>
+    </sources>
     <colour>(240, 200, 70)</colour>
     <figures>
       <formula>NH3</formula>
@@ -115,7 +139,12 @@
     <!-- Authored [A]: 5 kg fills a cell with the game's gas at its thickest, so a full sphere a quarter sound lets out about ten cells of it every 250 ticks,
          which the game's own fading holds to a cloud some 8 or 9 cells round, and one that splits lets out 850 cells at once. -->
     <toxicKilogramsPerCell>5</toxicKilogramsPerCell>
-    <source>From the gas above and the heat of its boiling: 22.7 kJ/mol at 35 °C (Zander and Thomas, 1979, by the NIST WebBook), placed to boil at 239.7 K and 1 bar. Heat capacity and density: authored, near the published ones.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>From the gas above and the heat of its boiling: 22.7 kJ/mol at 35 °C (Zander and Thomas, 1979, by the NIST WebBook), placed to boil at 239.7 K and 1 bar</source></formation>
+      <entropy><kind>Authored</kind><source>From the gas above and the heat of its boiling: 22.7 kJ/mol at 35 °C (Zander and Thomas, 1979, by the NIST WebBook), placed to boil at 239.7 K and 1 bar</source></entropy>
+      <density><kind>Authored</kind><source>Near the published ones</source></density>
+      <heat><kind>Authored</kind><source>Near the published ones, held level</source></heat>
+    </sources>
     <colour>(240, 214, 120)</colour>
     <figures>
       <formula>NH3</formula>
@@ -133,7 +162,12 @@
     <defName>PhobosMatter_Water</defName>
     <label>water</label>
     <description>Water, as a liquid.</description>
-    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: the usual 75.4 J/(mol K), held level.</source>
+    <sources>
+      <formation><kind>Measured</kind><source>CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <density><kind>Authored</kind><source>The usual round figure</source></density>
+      <heat><kind>Authored</kind><source>The usual 75.4 J/(mol K), held level</source></heat>
+    </sources>
     <colour>(77, 159, 214)</colour>
     <figures>
       <formula>H2O</formula>
@@ -151,7 +185,11 @@
     <defName>PhobosMatter_Steam</defName>
     <label>steam</label>
     <description>Water, as a gas.</description>
-    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
+    <sources>
+      <formation><kind>Measured</kind><source>CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></heat>
+    </sources>
     <colour>(214, 226, 232)</colour>
     <figures>
       <formula>H2O</formula>
@@ -168,7 +206,12 @@
     <defName>PhobosMatter_Limestone</defName>
     <label>limestone</label>
     <description>Old sea floor, and almost half carbon dioxide by weight.</description>
-    <source>Ko, Ahmad and Chang, US Bureau of Mines Report of Investigations 8647, 1982: calcite, and the pressure of gas over it.</source>
+    <sources>
+      <formation><kind>Measured</kind><source>Ko, Ahmad and Chang, US Bureau of Mines Report of Investigations 8647, 1982: calcite, and the pressure of gas over it</source></formation>
+      <entropy><kind>Measured</kind><source>Ko, Ahmad and Chang, US Bureau of Mines Report of Investigations 8647, 1982: calcite, and the pressure of gas over it</source></entropy>
+      <density><kind>Authored</kind><source>Calcite's usual figure; no source was written for it when it shipped</source></density>
+      <heat><kind>Measured</kind><source>Ko, Ahmad and Chang, US Bureau of Mines Report of Investigations 8647, 1982: calcite, and the pressure of gas over it</source></heat>
+    </sources>
     <colour>(206, 202, 188)</colour>
     <figures>
       <formula>CaCO3</formula>
@@ -186,7 +229,12 @@
     <defName>PhobosMatter_Quicklime</defName>
     <label>quicklime</label>
     <description>Burned limestone. It sweetens sour soil, and it burns wet skin.</description>
-    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
+    <sources>
+      <formation><kind>Measured</kind><source>CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <density><kind>Authored</kind><source>The usual figure for lime; no source was written for it when it shipped</source></density>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></heat>
+    </sources>
     <colour>(240, 240, 234)</colour>
     <figures>
       <formula>CaO</formula>
@@ -204,7 +252,12 @@
     <defName>PhobosMatter_Wood</defName>
     <label>wood</label>
     <description>Dry wood, reckoned as the cellulose it mostly is.</description>
-    <source>Placed so that a kilogram gives 17.3 MJ, cellulose's heat of burning to liquid water. Entropy, heat capacity and density: authored.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>Placed so that a kilogram gives 17.3 MJ, cellulose's heat of burning to liquid water</source></formation>
+      <entropy><kind>Authored</kind><source>Ours</source></entropy>
+      <density><kind>Authored</kind><source>Ours</source></density>
+      <heat><kind>Authored</kind><source>Ours</source></heat>
+    </sources>
     <colour>(150, 104, 62)</colour>
     <figures>
       <formula>C6H10O5</formula>
@@ -222,7 +275,12 @@
     <defName>PhobosMatter_Carbamate</defName>
     <label>ammonium carbamate</label>
     <description>What ammonia and carbon dioxide make first: a melt on its way to being urea, and quick to fall back apart.</description>
-    <source>The melt is placed by two figures: turning to urea and water takes 15.5 kJ/mol (Wikipedia, "Urea"), and reaches about half at 185 °C (US patent 6,632,967, DSM). Heat capacity and density: authored.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>The melt is placed by two figures: turning to urea and water takes 15.5 kJ/mol (Wikipedia, "Urea"), and reaches about half at 185 °C (US patent 6,632,967, DSM)</source></formation>
+      <entropy><kind>Authored</kind><source>The melt is placed by two figures: turning to urea and water takes 15.5 kJ/mol (Wikipedia, "Urea"), and reaches about half at 185 °C (US patent 6,632,967, DSM)</source></entropy>
+      <density><kind>Authored</kind><source>Ours</source></density>
+      <heat><kind>Authored</kind><source>Ours</source></heat>
+    </sources>
     <colour>(226, 190, 128)</colour>
     <figures>
       <formula>NH4CO2NH2</formula>
@@ -240,7 +298,12 @@
     <defName>PhobosMatter_Urea</defName>
     <label>urea</label>
     <description>Nearly half nitrogen by weight, harmless to handle, and it keeps for years in a dry sack.</description>
-    <source>From the solid, -333.1 kJ/mol and 104.3 J/(mol K) (NIST WebBook: Kabo and others, 1990; Andersson and others, 1993), melting at 406 K with 14.6 kJ/mol. Heat capacity and density of the melt: authored.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>From the solid, -333.1 kJ/mol and 104.3 J/(mol K) (NIST WebBook: Kabo and others, 1990; Andersson and others, 1993), melting at 406 K with 14.6 kJ/mol</source></formation>
+      <entropy><kind>Authored</kind><source>From the solid, -333.1 kJ/mol and 104.3 J/(mol K) (NIST WebBook: Kabo and others, 1990; Andersson and others, 1993), melting at 406 K with 14.6 kJ/mol</source></entropy>
+      <density><kind>Authored</kind><source>Ours, for the melt</source></density>
+      <heat><kind>Authored</kind><source>Ours, for the melt</source></heat>
+    </sources>
     <colour>(244, 239, 226)</colour>
     <figures>
       <formula>CO(NH2)2</formula>
@@ -261,7 +324,11 @@
     <defName>PhobosMatter_NaphthaVapour</defName>
     <label>naphtha vapour</label>
     <description>The light cut of a fuel, petrol's range, stood for by heptane. As a vapour, off a hot still.</description>
-    <source>Gas formation and entropy: near those the NIST Chemistry WebBook prints for n-heptane; only its boiling matters in a still. Heat capacity: authored, the liquid's, held level so that the boiling point stays where it is placed.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>Near the one the NIST Chemistry WebBook prints for n-heptane; only its boiling matters in a still</source></formation>
+      <entropy><kind>Authored</kind><source>Near the one the NIST Chemistry WebBook prints for n-heptane; only its boiling matters in a still</source></entropy>
+      <heat><kind>Authored</kind><source>The liquid's, held level so that the boiling point stays where it is placed</source></heat>
+    </sources>
     <colour>(226, 214, 168)</colour>
     <figures>
       <formula>C7H16</formula>
@@ -278,7 +345,12 @@
     <defName>PhobosMatter_Naphtha</defName>
     <label>naphtha</label>
     <description>The light cut of a fuel, petrol's range, stood for by heptane.</description>
-    <source>Placed to boil at 371.6 K and 1 bar with 31.77 kJ/mol, the heat of boiling of n-heptane there (NIST Chemistry WebBook), from the gas above. Heat capacity and density: those of n-heptane as a liquid, near 25 °C.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>Placed to boil at 371.6 K and 1 bar with 31.77 kJ/mol, the heat of boiling of n-heptane there (NIST Chemistry WebBook), from the gas above</source></formation>
+      <entropy><kind>Authored</kind><source>Placed to boil at 371.6 K and 1 bar with 31.77 kJ/mol, the heat of boiling of n-heptane there (NIST Chemistry WebBook), from the gas above</source></entropy>
+      <density><kind>Authored</kind><source>That of n-heptane as a liquid, near 25 °C</source></density>
+      <heat><kind>Authored</kind><source>That of n-heptane as a liquid, near 25 °C, held level</source></heat>
+    </sources>
     <colour>(236, 222, 160)</colour>
     <figures>
       <formula>C7H16</formula>
@@ -296,7 +368,11 @@
     <defName>PhobosMatter_KeroseneVapour</defName>
     <label>kerosene vapour</label>
     <description>The middle cut of a fuel, stood for by dodecane. Narrowed and kept clean, it is rocket kerosene. As a vapour, off a hot still.</description>
-    <source>Gas formation and entropy: near those the NIST Chemistry WebBook prints for n-dodecane; only its boiling matters in a still. Heat capacity: authored, the liquid's, held level so that the boiling point stays where it is placed.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>Near the one the NIST Chemistry WebBook prints for n-dodecane; only its boiling matters in a still</source></formation>
+      <entropy><kind>Authored</kind><source>Near the one the NIST Chemistry WebBook prints for n-dodecane; only its boiling matters in a still</source></entropy>
+      <heat><kind>Authored</kind><source>The liquid's, held level so that the boiling point stays where it is placed</source></heat>
+    </sources>
     <colour>(196, 210, 226)</colour>
     <figures>
       <formula>C12H26</formula>
@@ -313,7 +389,12 @@
     <defName>PhobosMatter_Kerosene</defName>
     <label>kerosene</label>
     <description>The middle cut of a fuel, stood for by dodecane. Narrowed and kept clean, it is rocket kerosene.</description>
-    <source>Placed to boil at 489.5 K and 1 bar with 44.1 kJ/mol, the heat of boiling of n-dodecane there (NIST Chemistry WebBook), from the gas above. Heat capacity and density: those of n-dodecane as a liquid, near 25 °C.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>Placed to boil at 489.5 K and 1 bar with 44.1 kJ/mol, the heat of boiling of n-dodecane there (NIST Chemistry WebBook), from the gas above</source></formation>
+      <entropy><kind>Authored</kind><source>Placed to boil at 489.5 K and 1 bar with 44.1 kJ/mol, the heat of boiling of n-dodecane there (NIST Chemistry WebBook), from the gas above</source></entropy>
+      <density><kind>Authored</kind><source>That of n-dodecane as a liquid, near 25 °C</source></density>
+      <heat><kind>Authored</kind><source>That of n-dodecane as a liquid, near 25 °C, held level</source></heat>
+    </sources>
     <colour>(206, 218, 232)</colour>
     <figures>
       <formula>C12H26</formula>
@@ -331,7 +412,11 @@
     <defName>PhobosMatter_GasOilVapour</defName>
     <label>heavy cut vapour</label>
     <description>The heavy cut of a fuel, diesel's range, stood for by hexadecane. It is left in the still. As a vapour, off a hot still.</description>
-    <source>Gas formation and entropy: near those the NIST Chemistry WebBook prints for n-hexadecane; only its boiling matters in a still. Heat capacity: authored, the liquid's, held level so that the boiling point stays where it is placed.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>Near the one the NIST Chemistry WebBook prints for n-hexadecane; only its boiling matters in a still</source></formation>
+      <entropy><kind>Authored</kind><source>Near the one the NIST Chemistry WebBook prints for n-hexadecane; only its boiling matters in a still</source></entropy>
+      <heat><kind>Authored</kind><source>The liquid's, held level so that the boiling point stays where it is placed</source></heat>
+    </sources>
     <colour>(196, 150, 80)</colour>
     <figures>
       <formula>C16H34</formula>
@@ -348,7 +433,12 @@
     <defName>PhobosMatter_GasOil</defName>
     <label>heavy cut</label>
     <description>The heavy cut of a fuel, diesel's range, stood for by hexadecane. It is left in the still.</description>
-    <source>Placed to boil at 560.0 K and 1 bar with 51.2 kJ/mol, the heat of boiling of n-hexadecane there (NIST Chemistry WebBook), from the gas above. Heat capacity and density: those of n-hexadecane as a liquid, near 25 °C.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>Placed to boil at 560.0 K and 1 bar with 51.2 kJ/mol, the heat of boiling of n-hexadecane there (NIST Chemistry WebBook), from the gas above</source></formation>
+      <entropy><kind>Authored</kind><source>Placed to boil at 560.0 K and 1 bar with 51.2 kJ/mol, the heat of boiling of n-hexadecane there (NIST Chemistry WebBook), from the gas above</source></entropy>
+      <density><kind>Authored</kind><source>That of n-hexadecane as a liquid, near 25 °C</source></density>
+      <heat><kind>Authored</kind><source>That of n-hexadecane as a liquid, near 25 °C, held level</source></heat>
+    </sources>
     <colour>(186, 132, 58)</colour>
     <figures>
       <formula>C16H34</formula>
@@ -368,7 +458,12 @@
     <defName>PhobosMatter_LiquidOxygen</defName>
     <label>liquid oxygen</label>
     <description>Oxygen chilled until it runs, pale blue, at minus 183 °C. A rocket burns its kerosene in it.</description>
-    <source>From the gas above and the heat of its boiling: 6.82 kJ/mol at 90.19 K (NIST Chemistry WebBook), placed to boil there at 1 bar. Heat capacity 53 J/(mol K) and density 1.141: near the published ones.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>From the gas above and the heat of its boiling: 6.82 kJ/mol at 90.19 K (NIST Chemistry WebBook), placed to boil there at 1 bar</source></formation>
+      <entropy><kind>Authored</kind><source>From the gas above and the heat of its boiling: 6.82 kJ/mol at 90.19 K (NIST Chemistry WebBook), placed to boil there at 1 bar</source></entropy>
+      <density><kind>Authored</kind><source>1.141: near the published ones</source></density>
+      <heat><kind>Authored</kind><source>53 J/(mol K): near the published ones, held level</source></heat>
+    </sources>
     <colour>(132, 186, 240)</colour>
     <figures>
       <formula>O2</formula>
@@ -386,7 +481,12 @@
     <defName>PhobosMatter_LiquidNitrogen</defName>
     <label>liquid nitrogen</label>
     <description>Nitrogen chilled until it runs, at minus 196 °C. It boils first, so it leaves the oxygen behind.</description>
-    <source>From the gas above and the heat of its boiling: 5.57 kJ/mol at 77.36 K (NIST Chemistry WebBook), placed to boil there at 1 bar. Heat capacity 57 J/(mol K) and density 0.807: near the published ones.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>From the gas above and the heat of its boiling: 5.57 kJ/mol at 77.36 K (NIST Chemistry WebBook), placed to boil there at 1 bar</source></formation>
+      <entropy><kind>Authored</kind><source>From the gas above and the heat of its boiling: 5.57 kJ/mol at 77.36 K (NIST Chemistry WebBook), placed to boil there at 1 bar</source></entropy>
+      <density><kind>Authored</kind><source>0.807: near the published ones</source></density>
+      <heat><kind>Authored</kind><source>57 J/(mol K): near the published ones, held level</source></heat>
+    </sources>
     <colour>(214, 226, 236)</colour>
     <figures>
       <formula>N2</formula>
@@ -406,7 +506,11 @@
     <defName>PhobosMatter_Propane</defName>
     <label>gas cut</label>
     <description>The lightest cut of crude oil, bottled gas's range, stood for by propane. It is a gas at any heat a still has.</description>
-    <source>Formation and entropy: those the NIST Chemistry WebBook prints for propane gas. Heat capacity: authored, a mean over 300 to 700 K of NIST's figures, held level.</source>
+    <sources>
+      <formation><kind>Measured</kind><source>The NIST Chemistry WebBook's figure for propane gas</source></formation>
+      <entropy><kind>Measured</kind><source>The NIST Chemistry WebBook's figure for propane gas</source></entropy>
+      <heat><kind>Authored</kind><source>A mean over 300 to 700 K of NIST's figures, held level</source></heat>
+    </sources>
     <colour>(204, 214, 226)</colour>
     <figures>
       <formula>C3H8</formula>
@@ -423,7 +527,12 @@
     <defName>PhobosMatter_Residue</defName>
     <label>residue</label>
     <description>What is left of crude oil when everything that boils has gone: heavy oil and bitumen, stood for by triacontane. It becomes asphalt.</description>
-    <source>Formation, entropy and heat capacity: authored, carried on from n-hexadecane's (NIST Chemistry WebBook) by each further carbon's share along the alkanes; no table prints them for the liquid. Density: near that of the molten wax.</source>
+    <sources>
+      <formation><kind>Authored</kind><source>Carried on from n-hexadecane's (NIST Chemistry WebBook) by each further carbon's share along the alkanes; no table prints it for the liquid</source></formation>
+      <entropy><kind>Authored</kind><source>Carried on from n-hexadecane's (NIST Chemistry WebBook) by each further carbon's share along the alkanes; no table prints it for the liquid</source></entropy>
+      <density><kind>Authored</kind><source>Near that of the molten wax</source></density>
+      <heat><kind>Authored</kind><source>Carried on from n-hexadecane's (NIST Chemistry WebBook) by each further carbon's share along the alkanes; no table prints it for the liquid</source></heat>
+    </sources>
     <colour>(38, 34, 32)</colour>
     <figures>
       <formula>C30H62</formula>
@@ -433,6 +542,82 @@
       <density>0.81</density>
       <heat>
         <li><from>250</from><to>800</to><a>942</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <!-- Neutroamine's molecule, drawn once (Chemistry 0.29.0; docs/development/chemistry-fine-chemicals.md, FC5, FC52 and FC56). The boron cage is a real compound
+       whose heat of formation nobody seems to have measured; the cage with an amine on it is real and has no published figures; what a neutron makes of it is
+       ours. So every figure of the three is authored and says what it rests on, and none claims to be an estimate: no method we have can read a boron cage,
+       whose bonds a structure line cannot write. No plant names them yet, so they cost nothing in play. A shipped name never changes: saves hold it. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Carborane</defName>
+    <label>carborane</label>
+    <description>A closed cage of ten boron atoms and two of carbon. A white solid that stands heat which would char any oil.</description>
+    <invented>true</invented>
+    <sources>
+      <formation><kind>Authored</kind><source>No measured heat of formation was found. Anchored on a computed one for the gas, about -134 kJ/mol (Sarrami, Yu and Karton, Canadian Journal of Chemistry 94, 1082, 2016, as a search summary gave it; the paper itself not read), less the measured heat of its subliming, 65.4 kJ/mol (Pilcher and Skinner, 1983, by the NIST Chemistry WebBook)</source></formation>
+      <entropy><kind>Authored</kind><source>None was found for this cage. Near the one the NIST Chemistry WebBook prints for its sister, meta-carborane (Gorbunov and others, 1981)</source></entropy>
+      <density><kind>Authored</kind><source>A round figure, near the published ones for the crystal</source></density>
+      <heat><kind>Authored</kind><source>None was found for this cage. Near the one the NIST Chemistry WebBook prints for its sister, meta-carborane (Gorbunov and others, 1981), held level</source></heat>
+    </sources>
+    <colour>(232, 232, 224)</colour>
+    <figures>
+      <formula>C2B10H12</formula>
+      <phase>Solid</phase>
+      <formationKj>-199</formationKj>
+      <entropy>212</entropy>
+      <density>1.0</density>
+      <heat>
+        <li><from>250</from><to>560</to><a>229</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_CarboraneAmine</defName>
+    <label>carborane amine</label>
+    <description>The boron cage with an amine on one of its carbons. It keeps on a shelf for years; it is the boron in it that neutrons find.</description>
+    <invented>true</invented>
+    <sources>
+      <formation><kind>Authored</kind><source>From the cage above by what an amine adds on a carbon with no hydrogen of its own: isobutane to tert-butylamine, as the NIST Chemistry WebBook's figures stand in the chemicals library, 14 kJ/mol</source></formation>
+      <entropy><kind>Authored</kind><source>From the cage above by what an amine adds on a carbon with no hydrogen of its own: isobutane to tert-butylamine, as the NIST Chemistry WebBook's figures stand in the chemicals library as liquids, 34 J/(mol K)</source></entropy>
+      <density><kind>Authored</kind><source>Ours, the cage's</source></density>
+      <heat><kind>Authored</kind><source>Ours: the cage's and a round 20 J/(mol K) for the amine, held level</source></heat>
+    </sources>
+    <colour>(226, 220, 196)</colour>
+    <figures>
+      <formula>C2B10H13N</formula>
+      <phase>Solid</phase>
+      <formationKj>-185</formationKj>
+      <entropy>246</entropy>
+      <density>1.0</density>
+      <heat>
+        <li><from>250</from><to>560</to><a>249</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_LithiumAmine</defName>
+    <label>lithium amine</label>
+    <description>What the carborane amine becomes when a neutron splits one boron of its cage into lithium and helium, and the lithium stays. Nothing makes it but neutrons.</description>
+    <invented>true</invented>
+    <sources>
+      <formation><kind>Authored</kind><source>Ours outright: no compound like it is known. Set below the carborane amine so that it keeps once made</source></formation>
+      <entropy><kind>Authored</kind><source>Ours outright, a little above the carborane amine's</source></entropy>
+      <density><kind>Authored</kind><source>Ours, the cage's</source></density>
+      <heat><kind>Authored</kind><source>Ours outright, a little above the carborane amine's, held level</source></heat>
+    </sources>
+    <colour>(214, 168, 226)</colour>
+    <figures>
+      <formula>C2B9LiH13N</formula>
+      <phase>Solid</phase>
+      <formationKj>-250</formationKj>
+      <entropy>250</entropy>
+      <density>1.0</density>
+      <heat>
+        <li><from>250</from><to>560</to><a>255</a></li>
       </heat>
     </figures>
   </Phobos.Framework.Plants.PhobosSubstanceDef>

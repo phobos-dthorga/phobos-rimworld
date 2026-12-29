@@ -20,6 +20,8 @@ public static class ShippedPlants
 {
     public static readonly Dictionary<string, SubstanceFigures> Substances = new();
     public static readonly Dictionary<string, ReactionFigures> Reactions = new();
+    /// <summary>For each substance: whether it is marked invented, its structure, and where each figure came from (none, for one that says it in one line).</summary>
+    public static readonly Dictionary<string, (bool Invented, string Structure, SubstanceSources? Sources)> SubstanceSources = new();
     public static readonly Dictionary<string, PlantSpec> Plants = new();
     /// <summary>The live picture of each plant that has one.</summary>
     public static readonly Dictionary<string, PlantViewSpec> Views = new();
@@ -97,6 +99,8 @@ public static class ShippedPlants
         {
             case "Phobos.Framework.Plants.PhobosSubstanceDef":
                 Substances[name] = Read<SubstanceFigures>(def.Element("figures")!);
+                SubstanceSources[name] = (def.Element("invented")?.Value.Trim() == "true", def.Element("structure")?.Value.Trim() ?? "",
+                    def.Element("sources") is { } sources ? Read<SubstanceSources>(sources) : null);
                 double[] colour = def.Element("colour")!.Value.Trim('(', ')', ' ').Split(',').Select(part => double.Parse(part, CultureInfo.InvariantCulture) / 255).ToArray();
                 Colours[name] = new SceneColour(colour[0], colour[1], colour[2]);
                 break;
