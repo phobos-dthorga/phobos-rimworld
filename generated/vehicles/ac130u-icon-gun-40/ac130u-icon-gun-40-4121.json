@@ -1,0 +1,33 @@
+{
+  "file": "ac130u-icon-gun-40-4121.png",
+  "sha256": "9c5aeb135e38cc6e8fddda4e8714a5581a0757e5a39632f4e092627f82e81f8a",
+  "date": "2026-12-30T04:08:20",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A long slender dark grey gun lying at an angle, one thin straight barrel pointing down to the right that widens into a short cone at its very end, its back resting on a low boxy olive steel cradle, four tall brass shells standing upright in a row in a rack on top of the cradle. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 4121,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-vehicles/requests/ac130u-icons.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 150.1,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/GunKit.png",
+      "sha256": "ebedef522da15a4b3631ac9ca088296d96a984a588c6c69fa2f66bc84cbf3fa6"
+    },
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/RampGun50.png",
+      "sha256": "2a6b767dfa080337aecdc7641aec10616927240af2dde3f767b722561d07534c"
+    }
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}

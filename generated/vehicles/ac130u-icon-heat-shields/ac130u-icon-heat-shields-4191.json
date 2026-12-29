@@ -1,0 +1,33 @@
+{
+  "file": "ac130u-icon-heat-shields-4191.png",
+  "sha256": "c848feb538d40e8eaabe099227919d66afcc64bfda7c80436236e85fb97cf007",
+  "date": "2026-12-30T03:46:38",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A short round dark steel pipe glowing orange inside its open end, with a wide curved pale grey metal cover arched over it like a half tunnel, a clear gap between the pipe and the cover. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 4191,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-vehicles/requests/ac130u-icons.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 151.3,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png",
+      "sha256": "1b93c77bc6295dd0ea9f6d0d9220bbd6acb65125b471dbec2770fc7e91dc4efa"
+    },
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InletBarrier.png",
+      "sha256": "9416c099695da115cc102cdfe61fb31d165b69dffd792abfefb1e4ce3ede5e71"
+    }
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}
