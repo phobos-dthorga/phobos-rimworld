@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.198.1] - 2026-12-30 - Draft
+
+Painted pictures in place of drawn and borrowed ones, all the owner's picks of 30 Dec 2026: slice gp-s1.4, slice gp-s6.2 and slice gp-s7.2 (docs/development/aircraft-protection.md), and the engine kit's icon, toward slice
+gs-s1.4 (docs/development/vehicle-ac130u.md). The icons were made on the owner's PC and the plate by the paid model. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Four aircraft upgrades have icons of their own.** The C-27J Spartan's crew armour and heavy crew plates (the V-22 Osprey's plates too), its heat suppressors, and the AC-130U Spooky II's Series 3.5 engine kit.
+- **The titanium armour plate has a painted picture**: two grey plates, one on the other, with a blue and straw tint where the metal was cut.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.198.0] - 2026-12-30 - Draft
 
 Heat suppressors for the C-27J Spartan: slice gp-s6.1 (GP1 of docs/development/aircraft-protection.md, "What gp-s6 built"), on the owner's go of 30 Dec 2026, in one commit with D'thorga Framework 0.1000.0, which it

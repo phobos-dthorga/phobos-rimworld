@@ -309,7 +309,7 @@ flowchart TB
   get her: our raid flights, VehicleRaid's lists, the sky's traffic. **For the owner's switch (GS30)** a template entry is still to be written, in `gs-s8`.
 - **Two ammunition racks are parts of hers now**, empty until `gs-s3`: a part added later in the middle would shift every saved part after it.
 - **Sounds are the Spartan's**, a little lower, until `gs-s7`.
-- **The engine kit borrows the engine economy tune's icon** until its own is picked: asked for with her other icons, for the night of 29 to 30 Dec 2026.
+- **The engine kit has its own icon** since D'thorga Vehicles 0.198.1 (try 4201, the owner's pick of 30 Dec 2026).
 - **No missile warner, flares or jammers**: all of GS19 but her armour is `gs-s5`.
 
 ### Checked against the other designs

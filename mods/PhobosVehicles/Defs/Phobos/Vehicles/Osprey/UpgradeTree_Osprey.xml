@@ -117,7 +117,7 @@
       <displayLabel>true</displayLabel>
       <description>A second, thicker layer of tiles over the armour kit in the cockpit and cabins: rifle rounds made to pierce armour no longer go through it. The tiles weigh 200 kg more, carried as cargo would be.</description>
       <upgradeExplanation>Cockpit, forward cabin and aft cabin: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 200 kg less.\nKit weight: 200 kg more, carried as cargo.</upgradeExplanation>
-      <icon>Phobos/Vehicles/Upgrades/HeavyCabPlates</icon>
+      <icon>Phobos/Vehicles/C27J/Upgrades/HeavyCrewPlates</icon>
       <work>3000</work>
       <gridCoordinate>(24, 7)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>

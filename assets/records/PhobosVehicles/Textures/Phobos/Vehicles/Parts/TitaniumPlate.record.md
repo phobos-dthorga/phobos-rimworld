@@ -1,8 +1,6 @@
 # TitaniumPlate
 
-**Drawn by script, no image generator** (30 Dec 2026), by `scripts/art/draw_aircraft_upgrade_icons.py`: the titanium armour plate (GP19 of docs/development/aircraft-protection.md), two bevelled plates lying one on the other, seen from above, drawn at eight times and shrunk
-to 128 x 128 px with Lanczos. Drawn by script as the agent's choice, for the owner to revise, to match the other aircraft icons drawn so (the
-attack runs', the bomb cradle's). The look follows vanilla's icons (thick near-black outline, flat two-tone shading, rounded corners). No game or
-other author's art was used; running the script again draws the same file.
+Made with OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image): **AI-generated**. Titanium armour plate. Picked by the owner on the Picks page (try 2). The request is `assets/phobos-vehicles/requests/titanium-plate-paid.json`. Its references were our own approved art, for style only; no game or other author's art was uploaded or used. Exported by `scripts/art/export_sprite.py` at 128 px after the background AI had looked at the master, by `scripts/art/ship_picks.py`. The master and its record go to the `art-masters` branch, the other tries to `art-references`.
 
-- `TitaniumPlate.png`: SHA-256 `c369ee17bf65903c8c29090d2bd405472daf5f4a8afa3c0a1284ba5fe0ca1bd9`
+- Master: `titanium-armour-plate-2`, SHA-256 `fb4e637600da1ca1d63504c978d9c7efd14d37d3f6240b05c961bbc63c1f6e73`
+- `TitaniumPlate.png`: SHA-256 `fb1f0f822808d35a5446cd85b385f3652331668ceef60128881c50cb050bb6dc` (see its export.json)

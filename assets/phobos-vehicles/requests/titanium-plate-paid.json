@@ -1,0 +1,28 @@
+[
+ {
+  "name": "titanium-armour-plate",
+  "title": "Titanium armour plate",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+    "role": "our approved satellite on its cradle from the same game: match its outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosVehicles_TitaniumPlate, lying in a stockpile or carried",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/TitaniumPlate.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "It lies in the game world, so it takes the paid route (assets/AGENTS.md); one drawn by script ships today. The owner's go: card gp-titanium-pictures, 30 Dec 2026, \"Paint all three\" (two tries, about US$0.10 each), and by message the same night: \"You're welcome to go ahead with the paid picture requests\""
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: two thick square titanium armour plates lying flat, one on top of the other. The upper plate lies up and to the left, and the lower one shows as an even L-shaped strip along its right and bottom edges. Each plate has slightly rounded corners and a wide flat bevelled edge all round. The metal is bare, a cool mid grey, clearly darker than the white background, with two soft broad slanting highlights across the upper face. The upper plate has one round dark bolt hole near each of its four corners, and a narrow band of faint straw and blue heat tint runs just inside its right edge, where a torch cut it. No straps, no handles, no tape, nothing lying on the plates. One stack only.\n\nImage 1 is an approved item from the same game: match its outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ }
+]

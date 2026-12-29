@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/CrewArmour.png",
+  "source": "assets/phobos-vehicles/generated/spartan-crew-armour/spartan-crew-armour-2902.png",
+  "source_sha256": "028332ae2cea39e699940431758e04c2cb7044c5a7cf347782baa76d7b12bbe4",
+  "target_sha256": "e7e845c527f7aa00e07fba03809240315235505510ef26e4795d1c49b3b6b7e1",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "028332ae2cea39e699940431758e04c2cb7044c5a7cf347782baa76d7b12bbe4",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-30T07:00:52",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

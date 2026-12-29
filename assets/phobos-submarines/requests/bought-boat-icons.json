@@ -1,0 +1,54 @@
+[
+ {
+  "name": "vessel-take-over",
+  "title": "Take a bought submarine over",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A long dark grey submarine lying on flat blue water beside a low grey stone quay, one thick rope looped round a short black bollard. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a long dark grey submarine lying on flat blue water beside a low grey stone quay, one thick rope looped round a short black bollard",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3651,
+   3652,
+   3653,
+   3654
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/TakeOver.png",
+   "pixels": 128,
+   "why": "The button borrows one of the game's icons today (src/PhobosSubmarines/Orders/VesselHandover.cs, slice sub-so-s1). Proposed by the session that built it; the owner has not said yes to this picture itself, only asked on 30 Dec 2026 that open sessions' requests be gathered for the night's queue"
+  }
+ },
+ {
+  "name": "vessel-pay-goods",
+  "title": "Pay in goods for a submarine on order",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Three wooden crates stacked on a low grey stone quay, the rounded dark grey bow of a submarine behind them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "three wooden crates stacked on a low grey stone quay, the rounded dark grey bow of a submarine behind them",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3661,
+   3662,
+   3663,
+   3664
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/UI/PayInGoods.png",
+   "pixels": 128,
+   "why": "The button borrows one of the game's icons today (src/PhobosSubmarines/Orders/VesselHandover.cs, slice sub-so-s2). Proposed by the session that built it; the owner has not said yes to this picture itself, only asked on 30 Dec 2026 that open sessions' requests be gathered for the night's queue"
+  }
+ }
+]

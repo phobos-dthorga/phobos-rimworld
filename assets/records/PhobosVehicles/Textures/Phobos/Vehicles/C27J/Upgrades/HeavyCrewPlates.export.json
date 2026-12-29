@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeavyCrewPlates.png",
+  "source": "assets/phobos-vehicles/generated/spartan-heavy-crew-plates/spartan-heavy-crew-plates-2912.png",
+  "source_sha256": "95b5a610652914555d2c0956098b7390ae7a91adf711697fafa1b83b0a47c743",
+  "target_sha256": "6134bc2c8ff4d26ea7d8e2709612082e56284cb69ed96561e01b1c346c28bb6b",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "95b5a610652914555d2c0956098b7390ae7a91adf711697fafa1b83b0a47c743",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-30T07:00:54",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

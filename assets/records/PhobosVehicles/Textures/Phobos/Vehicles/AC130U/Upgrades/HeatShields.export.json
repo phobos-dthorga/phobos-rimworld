@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/HeatShields.png",
+  "source": "assets/phobos-vehicles/generated/ac130u-icon-heat-shields/ac130u-icon-heat-shields-4194.png",
+  "source_sha256": "3ccdcab12713ebb3b692840e5bb7fc2f0355e9b63756d9baaca9e7e32f6c4f6f",
+  "target_sha256": "c97bf553dd5ff81f3196e5a86fcdc6bf76389e9404edb5e1d3cf46564df61a81",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "3ccdcab12713ebb3b692840e5bb7fc2f0355e9b63756d9baaca9e7e32f6c4f6f",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-30T07:00:48",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

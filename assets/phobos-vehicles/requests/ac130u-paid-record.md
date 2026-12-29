@@ -243,4 +243,6 @@ use the same picture, and were begun that night. The others ship with the slice 
 
 ## Owed
 
-- The rest of the icons, then the owner's picks. The engine kit's then goes in `UpgradeTree_AC130U.xml`, in place of the engine economy tune's.
+- **Seven icons by the paid model.** The night made all eleven. The owner's picks, 30 Dec 2026: engine kit 4201, 30 mm gun 4114, heat shields 4194, television 4181. **Refused, every try**: the 25 mm, 40 mm and
+  105 mm guns, fire control, wing stores, ramp tubes and strike radar: "None of these look appropriate so we'll have to go with a paid option." The engine kit's icon is in the game since D'thorga Vehicles 0.198.1; the heat shields' serves
+  the Spartan's heat suppressors; the other two ship ahead of the slices that use them.

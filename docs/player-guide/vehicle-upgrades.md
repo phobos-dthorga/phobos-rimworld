@@ -164,7 +164,7 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | --- | --- | --- |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/SecondHook.png" width="48" alt=""> | **Second cargo hook** | A second hook beside the first, the two sharing one load: the sling lifts up to 6,804 kg instead of 4,536 kg |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/ArmourKit.png" width="48" alt=""> | **Armour kit** | Ballistic plates in the cockpit and cabin, and armoured glass in the cockpit's frames: rifle rounds no longer go through the plates, and the glass cracks far less often |
-| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/HeavyCabPlates.png" width="48" alt=""> | **Heavy crew plates** | A second, thicker layer of tiles over the armour kit in the cockpit and cabins: rifle rounds made to pierce armour no longer go through it |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeavyCrewPlates.png" width="48" alt=""> | **Heavy crew plates** | A second, thicker layer of tiles over the armour kit in the cockpit and cabins: rifle rounds made to pierce armour no longer go through it |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png" width="48" alt=""> | **Engine and gearbox guards** | Plates inside each nacelle, round the engine and its proprotor gearbox: rifle rounds no longer go through to them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InfraredJammer.png" width="48" alt=""> | **Infrared jammer** | Air defences hit far less often, and it never runs out; it draws power while the engines run |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/TerrainRadar.png" width="48" alt=""> | **Terrain-following radar** | Switched on, it flies the aircraft low over the ground, under enemy radars |
@@ -182,13 +182,13 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/DefensiveAids.png" width="48" alt=""> | **Defensive aids** | Air defences hit far less often and lock on more slowly; the turrets draw power while the engines run |
-| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeatSuppressors.png" width="48" alt=""> | **Heat suppressors** | Shields over both exhausts mix cold air into the jet and hide the hot metal, so flares draw off heat-seeking missiles more surely |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/HeatShields.png" width="48" alt=""> | **Heat suppressors** | Shields over both exhausts mix cold air into the jet and hide the hot metal, so flares draw off heat-seeking missiles more surely |
 | <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/LitterKit.png" width="48" alt=""> | **Stretchers** | Downed people are carried lying down, and anyone in the crew who can doctor tends them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/FireTank.png" width="48" alt=""> | **Fire-fighting tank** | Pumped full from open water on the ground, it empties along a water drop pass, putting out the fires beneath |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/BombCradle.png" width="48" alt=""> | **Bomb cradle and roller floor** | A very large bomb is filled and fuzed in the hold on the ground |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/GunKit.png" width="48" alt=""> | **MC-27J gun kit** | Told to circle a point, the aircraft turns left so the gun faces the centre and fires on what is inside the circle |
-| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/ArmourKit.png" width="48" alt=""> | **Crew armour** | Ceramic tiles round the cockpit, and round the loadmaster's and gun station in the aft hold: rifle rounds no longer go through them |
-| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/HeavyCabPlates.png" width="48" alt=""> | **Heavy crew plates** | A second, thicker layer of tiles over the crew armour: rifle rounds made to pierce armour no longer go through it |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/CrewArmour.png" width="48" alt=""> | **Crew armour** | Ceramic tiles round the cockpit, and round the loadmaster's and gun station in the aft hold: rifle rounds no longer go through them |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeavyCrewPlates.png" width="48" alt=""> | **Heavy crew plates** | A second, thicker layer of tiles over the crew armour: rifle rounds made to pierce armour no longer go through it |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/TitaniumTubs.png" width="48" alt=""> | **Titanium tubs** | Thick titanium plates welded into a tub round the cockpit, and another round the gun and loadmaster's station: heavy machine gun rounds no longer go through them, though autocannon shells and missiles still do |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/BodyPlates.png" width="48" alt=""> | **Hold matting** | Fibre mats over the floor and lower walls of the forward and centre hold: fragments and pistol rounds no longer go through them, though rifle rounds still do |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png" width="48" alt=""> | **Engine and gearbox guards** | Plates under and beside each engine and its propeller gearbox: rifle rounds no longer go through to them |
@@ -203,7 +203,7 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
-| <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/TuneEngineEconomy.png" width="48" alt=""> | **Series 3.5 engine kit** | They burn 9.7% less fuel for the same power, so the aircraft stays up longer on a tank and needs less for every flight |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/EngineSeries35.png" width="48" alt=""> | **Series 3.5 engine kit** | They burn 9.7% less fuel for the same power, so the aircraft stays up longer on a tank and needs less for every flight |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/SpallLiner.png" width="48" alt=""> | **Spall liner** (with Combat Extended) | When a round gets through a plate, its shattered inner face flies at the people behind; the liner catches most of it |
 
 ## Fittings for other mods' aircraft

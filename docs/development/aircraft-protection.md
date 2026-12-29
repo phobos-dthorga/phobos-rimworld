@@ -1,8 +1,8 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: heat suppressors on the Spartan's exhausts, GP1 (slice `gp-s6`, but its painted icon; Framework 0.1000.0, Vehicles 0.198.0); [what was built](#what-gp-s6-built).** **Built before them: the Spartan's menu on the Osprey, GP24, but its heat suppressors (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0); [what was built](#what-gp-s5-built); and the Spartan's titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
+**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: heat suppressors on the Spartan's exhausts, GP1 (slice `gp-s6`; Framework 0.1000.0, Vehicles 0.198.0, its painted icon 0.198.1); [what was built](#what-gp-s6-built).** **Built before them: the Spartan's menu on the Osprey, GP24, but its heat suppressors (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0); [what was built](#what-gp-s5-built); and the Spartan's titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
 **Built before them: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
-borrowed icons on the five kits until their own are picked (the owner's go, 29 Dec 2026: piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
+borrowed icons on three of the five kits until their own are picked (piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`, the crew armour and the heavy crew plates since 0.198.1, piece `gp-s1.4`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
 `config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and so were three more the same day: the armour's own pictures, fire in the air (GP26) and a standby pump (GP18). Those that wait are in `config/decisions.json`. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
 
@@ -461,8 +461,8 @@ D'thorga Vehicles 0.196.0, 30 Dec 2026, and nothing in the Framework. That the t
 - **Raiders' Spartans get neither**: the tier is the player's.
 - **The spall liner moved to (29, 12)** in her tree, to leave the tubs a place beside the plates they replace. Nothing saved holds a place in the tree.
 - **Pictures**: both icons and the plate's are drawn by script (`scripts/art/draw_aircraft_upgrade_icons.py`). Both kits are inside her, so nothing is drawn on her. **All three are to be
-  painted** [O: "Paint all three", card `gp-titanium-pictures`, 30 Dec 2026; piece `gp-s7.2`]: the plate by the paid model, two tries at about US$0.10 each, and the icons on this PC in the night of
-  29 to 30 Dec. The drawn ones ship until the owner picks.
+  painted** [O: "Paint all three", card `gp-titanium-pictures`, 30 Dec 2026]. **The plate is**, since Vehicles 0.198.1: try 2 of the paid model, US$0.095 for two tries (piece `gp-s7.2`). The two icons wait for another
+  night on this PC, then the owner's picks (piece `gp-s7.3`); the drawn ones ship until then.
 
 ## What gp-s8 built
 
@@ -489,7 +489,7 @@ D'thorga Vehicles 0.197.0 and D'thorga Framework 0.999.0, 30 Dec 2026. That the 
 - **Both mounts go last among her parts** (`last`, `lastOrder` 9, after the fuel safety bay's 8), so a saved Osprey's other parts keep their places. **The next part added to any aircraft takes 10 or more.**
 - **Raiders' Ospreys come with none of it** [code: no raid entry names the nodes and no fit set the fittings].
 - **Her liner moved to (24, 12)** in her tree, below the plates. Nothing saved holds a place in the tree.
-- **Pictures**: both upgrades wear the icons the Spartan's do, and take the Spartan's own once those are picked (`gp-s1.2`). Both kits are inside her, so nothing is drawn on her.
+- **Pictures**: both upgrades wear the icons the Spartan's do, and take the Spartan's own once those are picked: the plates' since Vehicles 0.198.1, the guards' with `gp-s1.2`. Both kits are inside her, so nothing is drawn on her.
 - **What the real one has from new** [P, [the Osprey's record](vehicle-osprey.md)]: fire extinguishing in the engine compartments and the wing, self-sealing tanks filled with nitrogen, and heat suppressors. **Ours
   buys the first two, as every vehicle does. Card `gp-osprey-from-new` asks whether it should come with them.**
 - **Not in the game**: the real gearbox runs 30 minutes with no oil [P]. Ours says nothing of it.
@@ -546,12 +546,12 @@ D'thorga Vehicles 0.198.0 and D'thorga Framework 0.1000.0, 30 Dec 2026, on the o
 
 | Slice | What | After |
 | --- | --- | --- |
-| `gp-s1` | **Built, but the five kits' own icons** (`gp-s1.2`, which has the owner's go); the two goods have their pictures (`gp-s1.3`). Crew armour, heavy plates, hold matting, engine guards, armoured glazing (the Osprey's too) and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23). **Raiders** [O]: a second, protected entry in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`, for richer raids only; the bare entry is left alone | Shares her tree with `rb-s4` and `f35-s17` |
+| `gp-s1` | **Built, but three of the five kits' own icons** (`gp-s1.2`, which has the owner's go); the two goods have their pictures (`gp-s1.3`). Crew armour, heavy plates, hold matting, engine guards, armoured glazing (the Osprey's too) and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23). **Raiders** [O]: a second, protected entry in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`, for richer raids only; the bare entry is left alone | Shares her tree with `rb-s4` and `f35-s17` |
 | `gp-s2` | **Built.** Tanks that survive: the burst that follows the round, how empty the tank is and the outdoor temperature [O]; self-sealing, foam and inerting as fittings for any vehicle [O], with the one patch that quiets Vehicle Framework's roll where one is fitted (GP12 to GP15) | - |
 | `gp-s3` | **Built.** Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
 | `gp-s4` | **Built.** Controls that work without hydraulics (GP17). Its second piece, the standby pump, is slice `gp-s11` now | - |
 | `gp-s5` | **Built** (Framework 0.998.0): height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
-| `gp-s6` | **Built, but its painted icon** (`gp-s6.2`): heat suppressors (GP1) | Its picture |
+| `gp-s6` | **Built**: heat suppressors (GP1) | Its picture |
 | `gp-s7` | **Built, but its painted pictures** (`gp-s7.2`). Titanium tubs and heavy engine guards (GP19) | `gp-s1` |
 | `gp-s8` | **Built, but her heat suppressors** (`gp-s8.2`, waiting for the card `gp-osprey-from-new`). The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
 | `gp-s9` (sketch) | Logbook entries for a plate that saved someone (GP22) | `gp-s1` |

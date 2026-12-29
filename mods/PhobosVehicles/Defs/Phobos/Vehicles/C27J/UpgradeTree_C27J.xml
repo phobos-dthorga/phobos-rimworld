@@ -74,7 +74,7 @@
       <displayLabel>true</displayLabel>
       <description>Shields over both exhausts mix cold air into the jet and hide the hot metal, so flares draw off heat-seeking missiles more surely. They help the flares of the defensive aids, and do nothing against missiles guided by radar. They weigh 60 kg, carried as cargo would be.</description>
       <upgradeExplanation>Heat seen from behind: a third less.\nEach flare against a heat-seeking missile: counts for half as much again.\nCargo room: 60 kg less.\nKit weight: 60 kg more, carried as cargo.</upgradeExplanation>
-      <icon>Phobos/Vehicles/C27J/Upgrades/HeatSuppressors</icon>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/HeatShields</icon>
       <work>2000</work>
       <gridCoordinate>(7, 7)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>
@@ -353,7 +353,8 @@
       <!-- Protection (D'thorga Vehicles 0.190.0; docs/development/aircraft-protection.md, GP6 to GP11, slice gp-s1; the owner, 29 Dec 2026: "weakly, if
            at all, armoured"). Five kits here, and a spall liner with Combat Extended (Mods/CombatExtended/Patches/SpallLiner.xml). Armour adds by
            class (vehicle-armour.md); Combat Extended's figures for the same steps are in C27J_Armour.xml, and scripts/check-vehicle-armour.py
-           holds both. Weights are carried mass [A, from the real kits the record names]. Every icon is borrowed until its own is drawn.
+           holds both. Weights are carried mass [A, from the real kits the record names]. The hold matting,
+           the engine guards and the glazing borrow their icons until their own are picked.
            Crew armour (GP6): ceramic tiles round the cockpit and the loadmaster's and gun station, the two places her own specification
            names [S]; Skin to Rifle, as the Osprey's kit. 450 kg: 18 tiles of 25 kg. -->
       <key>CrewArmour</key>
@@ -361,7 +362,7 @@
       <displayLabel>true</displayLabel>
       <description>Ceramic tiles round the cockpit, and round the loadmaster's and gun station in the aft hold: rifle rounds no longer go through them. The tiles weigh 450 kg, carried as cargo would be.</description>
       <upgradeExplanation>Cockpit, and aft hold and ramp: from skin to rifle armour, which stops ordinary rifle bullets.\nCargo room: 450 kg less.\nKit weight: 450 kg more, carried as cargo.</upgradeExplanation>
-      <icon>Phobos/Vehicles/Osprey/Upgrades/ArmourKit</icon>
+      <icon>Phobos/Vehicles/C27J/Upgrades/CrewArmour</icon>
       <work>4000</work>
       <gridCoordinate>(34, 2)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>
@@ -416,7 +417,7 @@
       <displayLabel>true</displayLabel>
       <description>A second, thicker layer of tiles over the crew armour: rifle rounds made to pierce armour no longer go through it. The tiles weigh 250 kg more, carried as cargo would be. Either these or the titanium tubs.</description>
       <upgradeExplanation>Cockpit, and aft hold and ramp: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 250 kg less.\nKit weight: 250 kg more, carried as cargo.</upgradeExplanation>
-      <icon>Phobos/Vehicles/Upgrades/HeavyCabPlates</icon>
+      <icon>Phobos/Vehicles/C27J/Upgrades/HeavyCrewPlates</icon>
       <work>3000</work>
       <gridCoordinate>(34, 7)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>

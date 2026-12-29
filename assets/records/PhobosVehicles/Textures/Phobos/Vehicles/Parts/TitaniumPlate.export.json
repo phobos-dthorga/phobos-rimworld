@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Parts/TitaniumPlate.png",
+  "source": "assets/phobos-vehicles/generated/titanium-armour-plate/titanium-armour-plate-2.png",
+  "source_sha256": "fb4e637600da1ca1d63504c978d9c7efd14d37d3f6240b05c961bbc63c1f6e73",
+  "target_sha256": "fb1f0f822808d35a5446cd85b385f3652331668ceef60128881c50cb050bb6dc",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "fb4e637600da1ca1d63504c978d9c7efd14d37d3f6240b05c961bbc63c1f6e73",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-30T07:00:42",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
