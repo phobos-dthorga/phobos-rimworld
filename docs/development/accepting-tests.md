@@ -149,10 +149,15 @@ bound or the code is wrong.
 | What takes it back | What happens then |
 | --- | --- |
 | A `must` missed, or an order rule broken, in the accepted version or newer | Only notes from versions **newer than the fault's** count from then on, so a fix has to prove itself afresh |
-| A save check with that row finds a fault | The same |
+| A save check with that row finds a fault | The same. It stands after that save is replaced (kit 1.355.0) |
 | An error of ours from the row's own code (TA5) | The same |
 | The row's words, its version or its evidence change | Its claims are read again, then it is judged on what counts |
 | The owner says no, or presses **Take back** | It waits for the owner's own word, and proof no longer moves it |
+
+**A save being replaced takes nothing back** (the owner's card of 29 Dec 2026, "Remember them"; kit 1.355.0). Test-pass reads the newest four
+saves, and until then a row lost its sentence when the save that showed it was gone: row 539, and row 30's acceptance. Every note a save
+gives is now remembered, good and bad, so days and saves add up over time. When something cannot be read at all, nothing is taken back and
+nothing is newly accepted (1.354.1). `python scripts/test-pass.py apply --saves 60`, without `--apply`, remembers what every save on disk shows.
 
 **A row taken back is work for a session, not for the owner.** It heads the report and is listed as a session starts, with the note
 that did it. An error of ours that fits no row is listed by itself and takes back nothing.

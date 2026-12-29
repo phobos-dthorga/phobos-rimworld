@@ -150,7 +150,7 @@ page, behind its snapshot card.
 
 - A check's two levels, `fault` and `look`.
 - Save checks run on the newest save by default.
-- Saved histories read the newest four saves, the same event counted once.
+- Saved histories read the newest four saves, the same event counted once; what older ones showed is remembered (kit 1.355.0).
 - Save checks and live checks start with the rules in As built, all on vehicles; the work store's 300 and 100 are authored lines.
 - A saved order problem is a lead, not a fault (the event log's hourly merge, under Limits).
 - An event older than the ledger is never fresh evidence.
@@ -190,7 +190,7 @@ page, behind its snapshot card.
   repairs and fittings could use (every option counted, plus an authored 100 for due services' supplies, which are not read), and a
   destroyed vehicle's systems still in memory (garbage or a leak: `perf.py look-why` tells them apart). **Not yet run on the owner's game.**
 - **Saved histories**: test-pass reads the newest four saves' vehicle event logs and logbooks (about 350 notes on 25 Nov 2026) unless
-  given `--no-saves`. Keys: `saved.vehicle-stage.<quantity>` with the stage's position in its list as the case (for `turbineStart`, 0 is
+  given `--no-saves`, and remembers them once those saves are replaced (kit 1.355.0). Keys: `saved.vehicle-stage.<quantity>` with the stage's position in its list as the case (for `turbineStart`, 0 is
   "too weak to light" and 1 "barely enough to light"), `saved.vehicle-fault.<condition>`, `saved.vehicle-service.<system>`,
   `saved.vehicle-jump-start`, `saved.logbook.<entry kind>`. Rows 69 and 74 take them beside the game's notes, with three order rules.
 - **The version ledger** (Framework 0.287.0): saves made before it hold none, so their notes are version 0 and stale for any row naming
