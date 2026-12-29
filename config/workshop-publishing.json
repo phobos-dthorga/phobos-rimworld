@@ -70,7 +70,7 @@
         "PhobosRadioFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held); D'thorga Submarines 0.1.0 holds only a measuring hull",
-      "uploadedVersion": "0.36.0",
+      "uploadedVersion": "0.40.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -157,9 +157,14 @@
           "version": "0.36.0",
           "date": "2026-12-28",
           "visibility": "private"
+        },
+        {
+          "version": "0.40.0",
+          "date": "2026-12-29",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "0915f7b67de4eebb",
+      "uploadedPage": "4e30297d5c5dd920",
       "pageUploads": [
         {
           "version": "0.28.0",
@@ -202,11 +207,17 @@
           "visibility": "private"
         }
       ],
-      "uploadedPage": "0702847f290116a2",
+      "uploadedPage": "32621d5b59e57b6c",
       "pageUploads": [
         {
           "version": "0.5.0",
           "date": "2026-12-28",
+          "visibility": "private",
+          "tag": "PhobosWeather-v0.5.0-page2"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-12-29",
           "visibility": "private",
           "tag": "PhobosWeather-v0.5.0-page2"
         }
@@ -313,13 +324,19 @@
           "visibility": "private"
         }
       ],
-      "uploadedPage": "33391a5555603770",
+      "uploadedPage": "047bcdbeb5c7a9ec",
       "pageUploads": [
         {
           "version": "0.27.0",
           "date": "2026-12-28",
           "visibility": "private",
           "tag": "PhobosChemistry-v0.27.0-page2"
+        },
+        {
+          "version": "0.28.0",
+          "date": "2026-12-29",
+          "visibility": "private",
+          "tag": "PhobosChemistry-v0.28.0-page2"
         }
       ]
     },
@@ -489,13 +506,19 @@
           "visibility": "private"
         }
       ],
-      "uploadedPage": "30ba29d44867a856",
+      "uploadedPage": "dfdb6ac79758b27f",
       "pageUploads": [
         {
           "version": "0.23.0",
           "date": "2026-12-28",
           "visibility": "private",
           "tag": "PhobosFarming-v0.23.0-page2"
+        },
+        {
+          "version": "0.24.0",
+          "date": "2026-12-29",
+          "visibility": "private",
+          "tag": "PhobosFarming-v0.24.0-page2"
         }
       ]
     },
@@ -503,7 +526,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.965.0",
+      "uploadedVersion": "0.978.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -875,9 +898,14 @@
           "version": "0.965.0",
           "date": "2026-12-29",
           "visibility": "private"
+        },
+        {
+          "version": "0.978.0",
+          "date": "2026-12-29",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "3d4fb8f6280d5fdd"
+      "uploadedPage": "b2e82ef0026dd791"
     },
     "PhobosMedical": {
       "itemId": "3852218178",
@@ -1041,7 +1069,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.580.2",
+      "uploadedVersion": "0.591.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1381,9 +1409,14 @@
           "version": "0.580.2",
           "date": "2026-12-29",
           "visibility": "private"
+        },
+        {
+          "version": "0.591.0",
+          "date": "2026-12-29",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "eace3ed846e9ceaa"
+      "uploadedPage": "94a19e2caf955b96"
     },
     "PhobosVehicles": {
       "itemId": "3852218563",
@@ -1391,7 +1424,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.187.1",
+      "uploadedVersion": "0.192.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1550,9 +1583,14 @@
           "version": "0.187.1",
           "date": "2026-12-29",
           "visibility": "private"
+        },
+        {
+          "version": "0.192.0",
+          "date": "2026-12-29",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "58377b4332021089",
+      "uploadedPage": "9f30a002db814339",
       "pageUploads": [
         {
           "version": "0.176.1",
