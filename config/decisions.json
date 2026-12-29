@@ -259,35 +259,6 @@
    ]
   },
   {
-   "id": "gp-titanium-pictures",
-   "question": "The titanium armour plate and the Spartan's two new upgrades have pictures drawn by script. Keep them, or have them painted?",
-   "context": "The plate lies in a stockpile or is carried, and shows two bevelled plates with bolt holes. The icons show a pilot's seat in a titanium tub, and an engine with a thick plate under it. All three are in the game from D'thorga Vehicles 0.196.0, so you can look at them first: test rows 3610 to 3612.",
-   "options": [
-    {
-     "id": "plate",
-     "label": "Paint the plate only",
-     "detail": "Two tries of the paid model for you to pick from, about US$0.10 each. The two icons stay as they are."
-    },
-    {
-     "id": "all",
-     "label": "Paint all three",
-     "detail": "The plate as above. The two icons are made on this PC while you are not in a game, and then you pick."
-    },
-    {
-     "id": "keep",
-     "label": "Keep all three",
-     "detail": "Nothing is spent, and nothing more is made."
-    }
-   ],
-   "lean": "plate",
-   "why": "The plate lies beside the ceramic tile and the hold mat, which are painted, so it is the one that looks out of place. The icons are read at a small size, where a plain drawing is clear.",
-   "from": "docs/development/aircraft-protection.md",
-   "asked": "2026-12-30",
-   "slices": [
-    "gp-s7"
-   ]
-  },
-  {
    "id": "gp-height-others",
    "question": "Should height also protect aircraft that fly by another author's mod?",
    "context": "With Combat Extended, a gun must now reach the straight line up to an aircraft of ours in the air, 60 metres up. Aircraft that fly by their own mod, such as the Hind, the Mongoose, the Harrier and the A-10, do not say how high they are. They are shot at as before, and they fire as before.",
@@ -338,6 +309,59 @@
    "asked": "2026-12-30",
    "slices": [
     "gp-s5"
+   ]
+  },
+  {
+   "id": "gp-osprey-tubs",
+   "question": "Should the V-22 Osprey get the titanium tubs and heavy engine guards too, as the C-27J Spartan has?",
+   "context": "They are the one tier no real transport carries. You asked for it on the Spartan. The tubs would stop heavy machine gun rounds at the Osprey's cockpit and cabins, for about 950 kg, and the heavy guards would stop armour-piercing rifle rounds at its engines, for about 300 kg. The Osprey carries 5,600 kg, and a loaded one already has to roll to take off on a hot day.",
+   "options": [
+    {
+     "id": "no",
+     "label": "No, the Spartan only",
+     "detail": "The Osprey stops at armour-piercing rifle rounds for its crew and ordinary rifle rounds for its engines. The Spartan stays the one to send into heavy fire."
+    },
+    {
+     "id": "yes",
+     "label": "Yes, both",
+     "detail": "Two more upgrades on the Osprey, made from the same titanium armour plates. A small piece of work: definitions and a Combat Extended patch."
+    }
+   ],
+   "lean": "no",
+   "why": "Weight costs the Osprey more than it costs the Spartan, because it hovers. Leaving the tier to the Spartan also gives each aircraft something the other lacks.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "gp-s8"
+   ]
+  },
+  {
+   "id": "gp-osprey-from-new",
+   "question": "Every real Osprey leaves the factory with fire extinguishing, self-sealing tanks filled with nitrogen, and heat suppressors. Should ours?",
+   "context": "In the game today you buy the first two for it, as for any vehicle: two fire bottles, a liner for each tank and the nitrogen system, about 320 kg in all. Heat suppressors come next, and make each flare worth more. Whatever is fitted from new goes to every Osprey once, free: new ones, yours that already fly, and raiders'. One you take off stays off.",
+   "options": [
+    {
+     "id": "all",
+     "label": "All of them, from new",
+     "detail": "As the real one. It carries about 320 kg less, the nitrogen system draws a little power while the engines run, and a raider's Osprey is as hard to burn as yours."
+    },
+    {
+     "id": "heat",
+     "label": "Heat suppressors only",
+     "detail": "They are part of its engine nacelles, so they weigh nothing extra. The bottles and the tank protection stay things you make and fit."
+    },
+    {
+     "id": "none",
+     "label": "Nothing from new",
+     "detail": "The bottles and tank protection stay as they are, and the heat suppressors become an upgrade you build, as on the Spartan."
+    }
+   ],
+   "lean": "all",
+   "why": "It is what the real one has, and it sets the Osprey apart from the Spartan, which has to be given all of this. It is also a costly aircraft that lands under fire.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "gp-s8"
    ]
   }
  ]

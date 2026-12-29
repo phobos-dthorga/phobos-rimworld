@@ -83,6 +83,9 @@ The fuller table is in [modern military vehicles](modern-military-vehicles.md#th
 | If a proprotor gearbox fails | "that proprotor cannot be feathered, and both engines must be stopped before an emergency landing" | **[S]** |
 | Autorotation | "technically capable of autorotation if both engines fail in helicopter mode, a safe landing is difficult" | **[S]** |
 | Armour kit | "66 plates fitting along interior bulkheads and deck", "adding 800 lb (360 kg)" | **[S]** |
+| Protection from new (read 30 Dec 2026) | "Cockpit seats are armored to withstand a 7.62mm small arms round. Fuel tanks are self-sealing and contain inert nitrogen gas"; "Advanced IR Suppressors", "Cooled Nacelles", "No Exhaust on Airframe"; "Swashplate Actuator Armor"; "Fire detection and extinguishing systems are provided in the engine compartments, wing bays and mid-wing areas" | **[P]** V-22 guidebook, 2013/2014 |
+| The middle of the wing on fire | 17 gas generators and 16 optical detectors flood it with inert gas in 1.1 seconds. It put out a real fire, on the tenth development aircraft, on 30 Nov 1997 | **[P]** Bein and Leach, Naval Air Warfare Center, 1998 |
+| A proprotor gearbox with no oil | "An emergency lubrication system provides 30 minutes of flight". **Not in the game**: ours says nothing of it | **[P]** V-22 guidebook, 2013/2014 |
 | Under fire | South Sudan, December 2013: three aircraft "hit 119 times, wounding four crew", "causing flight control failures and hydraulic and fuel leaks on all three aircraft" | **[S]** |
 | Flight controls | "triple-redundant fly-by-wire flight control systems" | **[S]** |
 | Sand | "an inlet barrier system to reduce the power loss from the engine ingesting dust and sand particles"; engines "failed after less than 400 hours of service, as compared to the estimated life of 500–600 hours" | **[S]** |
@@ -234,6 +237,9 @@ plates stop is not stated in what was read; Rifle is **[A]**.
 a width of 5, and the armour kit adds Skin to Rifle by `Add` (0.35 and 0.27; 6 mm and 36 MPa) where it had set Rifle's figures.
 `scripts/check-vehicle-armour.py` holds every part and the kit to its class on both scales.
 
+**The Spartan's protection on the Osprey** (D'thorga Vehicles 0.197.0, 30 Dec 2026): heavy crew plates, guards for its engines and gearboxes, and fire bottles for its engines and crew.
+What was built, what was left out and why: [protection for our aircraft](aircraft-protection.md#what-gp-s8-built).
+
 ### Guns
 
 | Gun | Real | In game |
@@ -310,6 +316,8 @@ overlay. Node keys are fixed here, before the first picture.
 | Belly | `BellyGun` | The remote minigun; 360 kg | | 1 |
 | Nose | `NoseGun` | A fixed .50 for attack runs; 210 kg. Goes with `TerrainRadar` (owner, 23 Dec 2026) | | Vehicles 0.175.0 |
 | Protection | `ArmourKit` | Cockpit and cabin to the Rifle class; 360 kg | | 1 |
+| | `HeavyCrewPlates` | The same three places to the Armour-piercing rifle class; 200 kg **[A]** | Needs `ArmourKit` | Vehicles 0.197.0 |
+| | `EngineGuards` | Both engines and proprotor gearboxes from Splinter to Rifle; 300 kg **[A]** | | Vehicles 0.197.0 |
 | | `InfraredJammer` | Countermeasures | | 1 |
 | Flying | `CabinOxygen` | Troops at the design cruise height | | 1 |
 | | `TerrainRadar` | Full speed at night and in weather | | 1 |
@@ -337,12 +345,15 @@ flowchart TB
   end
   SecondHook["Second cargo hook"]
   ArmourKit["Armour kit"]
+  HeavyCrewPlates["Heavy crew plates"]
+  EngineGuards["Engine and gearbox guards"]
   InfraredJammer["Infrared jammer"]
   TerrainRadar["Terrain-following radar"]
   InletBarrier["Inlet barrier"]
   BellyGun["Belly minigun"]
   NoseGun["Nose gun, .50"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
+  ArmourKit --> HeavyCrewPlates
   ArmourKit --> PhobosSpallLiner
   classDef tiein stroke-dasharray: 5 5
   class PhobosSpallLiner tiein
@@ -536,6 +547,8 @@ Web pages were read by a research helper on 18 Nov 2026.
 | Bell, product page for the Bell Boeing V-22 ([page](https://www.bellflight.com/products/bell-boeing-v-22)) | Fuel aboard, take-off weights, hooks, 24 troops, cruise 266 kt, one-engine ceiling, "400 nm on one tank" | The page |
 | Boeing, product page for the V-22 ([page](https://www.boeing.com/defense/military-rotorcraft/v-22-osprey)) | Dimensions, the engines' 6,150 shp, the vertical maximum | The page |
 | Rolls-Royce, AE 1107C ([page](https://www.rolls-royce.com/products-and-services/defence/aerospace/transport-tanker-patrol-and-tactical/ae-1107c.aspx)) | "7,000shp"; no ratings stated | The page |
+| Bell Boeing, *Osprey Guidebook 2013/2014* ([a copy](https://aviation-assets.info/wp-content/uploads/V-22-Guidebook-2013_update_PREVIEW_LR2.pdf)) | What protects it from new, its fire systems, 30 minutes with no gearbox oil | The document's text, 30 Dec 2026 |
+| Bein and Leach, "V-22 Aircraft Protection Success Story", Halon Options Technical Working Conference, 1998 ([NIST](https://www.nist.gov/document-8243)) | The gas generators in the middle of the wing | The paper's text, 30 Dec 2026 |
 | Bell Boeing, *V-22 Osprey Pocket Guide*, 2007, and a 2002 fact sheet, as read for [modern military vehicles](modern-military-vehicles.md) | Empty weight, the hover ceiling, ceilings, cabin tanks, stretchers, hoist, landing gear | That record's reading |
 | Wikipedia, "Bell Boeing V-22 Osprey" ([page](https://en.wikipedia.org/wiki/Bell_Boeing_V-22_Osprey)) | The specifications block; armour kit; South Sudan; redundancy; guns; gearbox failure; autorotation; downwash; cabin tanks; tanker kit | The page |
 | Wikipedia, "Rolls-Royce T406" ([page](https://en.wikipedia.org/wiki/Rolls-Royce_T406)) | Ratings, fuel consumption, the inlet barrier, engine life | The page |

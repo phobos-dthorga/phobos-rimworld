@@ -109,6 +109,145 @@
       </ingredients>
     </li>
     <li>
+      <!-- Heavy crew plates (docs/development/aircraft-protection.md, GP24, slice gp-s8; D'thorga Vehicles 0.197.0): the Spartan's second layer over the
+           armour kit's own places, Rifle to Armour-piercing rifle. 200 kg [A]: eight tiles, the Spartan's share of her first layer's weight. The real
+           Osprey's cabin kit is up to 66 plates of about 800 lb in all [S, the record]; no source says what it stops. -->
+      <key>HeavyCrewPlates</key>
+      <label>Heavy crew plates</label>
+      <displayLabel>true</displayLabel>
+      <description>A second, thicker layer of tiles over the armour kit in the cockpit and cabins: rifle rounds made to pierce armour no longer go through it. The tiles weigh 200 kg more, carried as cargo would be.</description>
+      <upgradeExplanation>Cockpit, forward cabin and aft cabin: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 200 kg less.\nKit weight: 200 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Upgrades/HeavyCabPlates</icon>
+      <work>3000</work>
+      <gridCoordinate>(24, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_HeavyAircraftArmour</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>ArmourKit</li>
+      </prerequisiteNodes>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>Cockpit</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>ForwardCabin</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>AftCabin</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-200</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>200</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_CeramicArmourTile>8</PhobosVehicles_CeramicArmourTile>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Engine and gearbox guards (GP24, slice gp-s8): the Spartan's, inside the Osprey's nacelles, Splinter to Rifle. The real one armours the
+           actuators that tilt its rotor heads [P, the record], so plate in a nacelle is real; these plates are authored. 300 kg [A], as the Spartan's.
+           The shaft between the rotors stays bare, and the words say so. -->
+      <key>EngineGuards</key>
+      <label>Engine and gearbox guards</label>
+      <displayLabel>true</displayLabel>
+      <description>Plates inside each nacelle, round the engine and its proprotor gearbox: rifle rounds no longer go through to them. They do nothing for the fuel tanks, or for the shaft that joins the two rotors. The plates weigh 300 kg, carried as cargo would be.</description>
+      <upgradeExplanation>Both engines and both proprotor gearboxes: from splinter to rifle armour, which stops ordinary rifle bullets.\nCargo room: 300 kg less.\nKit weight: 300 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Upgrades/EngineGuards</icon>
+      <work>3500</work>
+      <gridCoordinate>(17, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyArmourKit</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>LeftEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftProprotorGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightProprotorGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-300</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>300</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_CeramicArmourTile>10</PhobosVehicles_CeramicArmourTile>
+        <Steel>80</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
       <!-- "Directional Infrared Counter Measures" [S]: cued by its missile warning receiver, it needs no cartridges; its draw, 40 A, is
            authored, in its loadout. Its two turrets on the sponsons are the owner's pick of 19 Nov 2026. -->
       <key>InfraredJammer</key>

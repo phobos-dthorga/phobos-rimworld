@@ -4,9 +4,29 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.197.0] - 2026-12-30 - Draft
+
+The C-27J Spartan's protection on the V-22 Osprey, where it lacked it: slice gp-s8.1 (GP24 of docs/development/aircraft-protection.md, "What gp-s8 built"), on the owner's go of 30 Dec 2026 and their choice of 29 Dec 2026
+("Yes, after the Spartan's are built"), in one commit with D'thorga Framework 0.999.0, which it needs. Every figure is the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Heavy crew plates for the Osprey.** A second layer over its armour kit: rifle rounds made to pierce armour no longer go through to the cockpit and cabins. They need heavy aircraft armour researched and weigh 200 kg, carried as cargo.
+- **Engine and gearbox guards for the Osprey.** Its engines and the gearboxes behind its rotors now stop rifle rounds. The fuel tanks and the shaft between the rotors stay bare. 300 kg.
+- **Fire bottles for the Osprey**, one set for its engines and one for its crew. Order them in Fittings and tunes, after Firefoam. Each puts out one fire by itself, on the ground only.
+
+### Changed
+
+- **A fire on the Osprey starts where it was hit.** One lit in its cockpit or aft cabin counted as an engine fire.
+- **Its spall liner sits lower on its Upgrades tab**, to leave the new plates their place. A liner already fitted stays fitted. With Combat Extended.
+
+### Save compatibility
+
+- Safe to add mid-game. An Osprey you already have keeps its parts, its wear and its fittings.
+
 ## [0.196.0] - 2026-12-30 - Draft
 
-The one tier of armour beyond what a real transport carries, on the C-27J Spartan: slice gp-s7 (GP19 of docs/development/aircraft-protection.md, "What gp-s7 built"), on the owner's go of 30 Dec 2026; the tier is
+The one tier of armour beyond what a real transport carries, on the C-27J Spartan: slice gp-s7.1 (GP19 of docs/development/aircraft-protection.md, "What gp-s7 built"), on the owner's go of 30 Dec 2026; the tier is
 their choice of 29 Dec 2026 ("Real fits, plus one heavier tier"). It needs nothing new from D'thorga Framework. Every figure is the agent's, for the owner to revise. No setting is added, removed or given a new default.
 
 ### Added

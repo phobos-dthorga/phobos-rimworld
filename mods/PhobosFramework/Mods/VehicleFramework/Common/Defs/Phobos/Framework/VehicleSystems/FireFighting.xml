@@ -31,6 +31,9 @@
       <!-- Framework 0.976.0 (docs/development/aircraft-protection.md, GP16): a place for people beside the one the Cabin role names, on a design
            whose cockpit and hold are several parts. The role does nothing else. -->
       <li><role>CrewSpace</role><zone>CrewCompartment</zone></li>
+      <!-- Framework 0.999.0 (the same record, GP24): a part that runs through the engines' own space and is something else besides, so its fire is theirs: the
+           Osprey's shaft between the rotors, which is a drive shaft too. Read before DriveShaft, so this one wins. The role does nothing else. -->
+      <li><role>EngineSpace</role><zone>EngineBay</zone></li>
       <li><role>Glass</role><zone>CrewCompartment</zone></li>
       <li><role>SleeperBerth</role><zone>CrewCompartment</zone></li>
       <li><role>Avionics</role><zone>CrewCompartment</zone></li>

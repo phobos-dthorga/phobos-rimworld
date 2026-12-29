@@ -1,6 +1,6 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0); [what was built](#what-gp-s5-built).** **Built before it: her titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
+**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: the Spartan's menu on the Osprey, GP24, but its heat suppressors (slice `gp-s8`; Framework 0.999.0, Vehicles 0.197.0); [what was built](#what-gp-s8-built).** **Built before it: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0); [what was built](#what-gp-s5-built); and her titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
 **Built before them: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
 borrowed icons on the five kits until their own are picked (the owner's go, 29 Dec 2026: piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
@@ -357,7 +357,7 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
   self-sealing liner. The spall liner panel is sold already. A kit is built from these parts, never from raw steel alone. **Built**: the first two (`gp-s1`) and the other two (`gp-s2`).
 - **GP22. Her logbook** (sketch, `gp-s9`): an entry when a plate stopped a round at a seat somebody was in. **One for a fight, never one for a hit** (the spall record's rule: "No
   message per hit"). The logbook already writes under-fire, spall and liner entries (`Service/VehicleStory.cs`).
-- **GP24. The same menu on the Osprey** [A; O: "Yes, after the Spartan's are built", card `gp-osprey-too`, 29 Dec 2026]: she has the armour kit and the liner; she lacks armoured
+- **GP24. The same menu on the Osprey** [**built** but her heat suppressors, `gp-s8`: [what was built](#what-gp-s8-built); A; O: "Yes, after the Spartan's are built", card `gp-osprey-too`, 29 Dec 2026]: she has the armour kit and the liner; she lacks armoured
   glass, tank protection, fire bottles and heat suppressors. She gets them in a slice of her own, `gp-s8`, once the Spartan's are built. **Her armoured glass comes sooner, with the
   Spartan's in `gp-s1`**, since it is the same small change (GP10). Tank protection reached her with `gp-s2`, being a fitting for any vehicle.
 - **GP25. They learn.** In history the gunships were answered: first 37 mm and 57 mm guns, then missiles, until they could no longer fly there [S]. **Here that is not a new idea: it
@@ -460,8 +460,39 @@ D'thorga Vehicles 0.196.0, 30 Dec 2026, and nothing in the Framework. That the t
 - **Research**: none of its own. Both need heavy aircraft armour, whose words now name them; their price is their weight and their plates.
 - **Raiders' Spartans get neither**: the tier is the player's.
 - **The spall liner moved to (29, 12)** in her tree, to leave the tubs a place beside the plates they replace. Nothing saved holds a place in the tree.
-- **Pictures**: both icons and the plate's are drawn by script (`scripts/art/draw_aircraft_upgrade_icons.py`). Both kits are inside her, so nothing is drawn on her. **Card
-  `gp-titanium-pictures` asks whether the plate and the icons should be painted instead.**
+- **Pictures**: both icons and the plate's are drawn by script (`scripts/art/draw_aircraft_upgrade_icons.py`). Both kits are inside her, so nothing is drawn on her. **All three are to be
+  painted** [O: "Paint all three", card `gp-titanium-pictures`, 30 Dec 2026; piece `gp-s7.2`]: the plate by the paid model, two tries at about US$0.10 each, and the icons on this PC in the night of
+  29 to 30 Dec. The drawn ones ship until the owner picks.
+
+## What gp-s8 built
+
+D'thorga Vehicles 0.197.0 and D'thorga Framework 0.999.0, 30 Dec 2026. That the Osprey gets the Spartan's menu is the owner's [O]; every figure here is the agent's [A], for the owner to revise.
+
+| On the Spartan's menu | On the Osprey |
+| --- | --- |
+| Crew armour, spall liner | Hers from before: the armour kit and its liner |
+| Armoured glass | In her armour kit since `gp-s1` |
+| Self-sealing tanks, foam, nitrogen | Hers since `gp-s2`, as any vehicle's |
+| **Heavy crew plates** | **Built.** Cockpit and both cabins, Rifle to **Armour-piercing rifle**. 8 ceramic tiles, 3,000 work, 200 kg, after the armour kit and heavy aircraft armour. At (24, 7) |
+| **Engine and gearbox guards** | **Built.** Both engines and proprotor gearboxes, Splinter to **Rifle**. 10 tiles, 80 steel, 2 components, 3,500 work, 300 kg, after aircraft armour. At (17, 2) |
+| **Fire bottles** | **Built.** One system for the engines, one for the cockpit and cabins: the two fittings the Spartan takes |
+| Hold matting | Left out: her armour kit already makes both cabins rifle-proof, and the mats stop less |
+| Cable controls | Left out: the real one flies by wire, through three separate systems [P], so there are no cables to give her. Her answer to lost hydraulics is the standby pump, `gp-s11` |
+| Titanium tubs, heavy engine guards | Not built: the owner chose that tier for the Spartan. Card `gp-osprey-tubs` asks |
+| Heat suppressors | Waits for `gp-s6`, which makes the figure they work on: piece `gp-s8.2` |
+
+- **Her plates keep the Spartan's proportion to the layer under them** [A]: 200 kg over a 360 kg kit, as 250 over 450.
+- **The shaft that joins her rotors stays bare**, and so do her tanks: the upgrade's words say so. The guards sit in the nacelles, and the shaft runs through the wing.
+- **A fire starts where the hit landed**, as on the Spartan. One lit in her cockpit or aft cabin counted as an engine fire until now; `CrewSpace` marks both. **One lit at the shaft is the engines' system's
+  to put out**, as the real aircraft's covers the wing bays and the middle of the wing [P]; until now it counted as a fire in the running gear, which nothing puts out. That is the new role `EngineSpace`, the
+  one line the Framework gains.
+- **Both mounts go last among her parts** (`last`, `lastOrder` 9, after the fuel safety bay's 8), so a saved Osprey's other parts keep their places. **The next part added to any aircraft takes 10 or more.**
+- **Raiders' Ospreys come with none of it** [code: no raid entry names the nodes and no fit set the fittings].
+- **Her liner moved to (24, 12)** in her tree, below the plates. Nothing saved holds a place in the tree.
+- **Pictures**: both upgrades wear the icons the Spartan's do, and take the Spartan's own once those are picked (`gp-s1.2`). Both kits are inside her, so nothing is drawn on her.
+- **What the real one has from new** [P, [the Osprey's record](vehicle-osprey.md)]: fire extinguishing in the engine compartments and the wing, self-sealing tanks filled with nitrogen, and heat suppressors. **Ours
+  buys the first two, as every vehicle does. Card `gp-osprey-from-new` asks whether it should come with them.**
+- **Not in the game**: the real gearbox runs 30 minutes with no oil [P]. Ours says nothing of it.
 
 ## What gp-s5 built
 
@@ -494,7 +525,7 @@ the agent's [A]. Test rows 3600 to 3605. **Not seen**: none of it was watched in
 
 ## Slices
 
-`gp-s1` to `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named; `gp-s7` had it on 30 Dec 2026 and is built. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
+`gp-s1` to `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named; `gp-s7` and `gp-s8` had it on 30 Dec 2026 and are built, but for the pieces named. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
 
 | Slice | What | After |
 | --- | --- | --- |
@@ -504,8 +535,8 @@ the agent's [A]. Test rows 3600 to 3605. **Not seen**: none of it was watched in
 | `gp-s4` | **Built.** Controls that work without hydraulics (GP17). Its second piece, the standby pump, is slice `gp-s11` now | - |
 | `gp-s5` | **Built** (Framework 0.998.0): height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
 | `gp-s6` | Heat suppressors (GP1) | Its picture |
-| `gp-s7` | **Built.** Titanium tubs and heavy engine guards (GP19) | `gp-s1` |
-| `gp-s8` | The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
+| `gp-s7` | **Built, but its painted pictures** (`gp-s7.2`). Titanium tubs and heavy engine guards (GP19) | `gp-s1` |
+| `gp-s8` | **Built, but her heat suppressors** (`gp-s8.2`, after `gp-s6`). The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
 | `gp-s9` (sketch) | Logbook entries for a plate that saved someone (GP22) | `gp-s1` |
 | `gp-s10` (sketch) | Fire in the air [O] (GP26) | `gp-s2`, `gp-s3` |
 | `gp-s11` (sketch) | A standby hydraulic pump, a fitting for any aircraft with boosted controls [O] (GP18) | `gp-s4` |

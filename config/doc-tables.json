@@ -1006,6 +1006,8 @@
           "Phobos_FlatbedTrailer_UpgradeTree.PhobosTrailerHighSides": 1,
           "Phobos_Osprey_UpgradeTree.SecondHook": 1,
           "Phobos_Osprey_UpgradeTree.ArmourKit": 1,
+          "Phobos_Osprey_UpgradeTree.HeavyCrewPlates": 1,
+          "Phobos_Osprey_UpgradeTree.EngineGuards": 1,
           "Phobos_Osprey_UpgradeTree.RampGun762": 1,
           "Phobos_Osprey_UpgradeTree.RampGun50": 1,
           "Phobos_Osprey_UpgradeTree.BellyGun": 1,
@@ -1206,6 +1208,7 @@
           },
           {
             "title": "V-22 Osprey",
+            "words": "**The ramp takes one gun or the other**; everything else can go together. The heavy crew plates and the spall liner need the armour kit first.",
             "things": [
               "Phobos_Osprey_UpgradeTree.*"
             ]

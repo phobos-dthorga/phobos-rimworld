@@ -230,7 +230,7 @@ message says when it reaches the crew.
 - **Automatic fire suppression** on our trucks with the armoured cab: **Engine fire suppression** and **Crew fire suppression**,
   two upgrades (a **suppressant bottle** each, 30 kg as cargo). Each goes off by itself, once, when fire is in its own part of the
   truck, puts it out, and is **spent** until a mechanic recharges it with another bottle. **Another author's armoured vehicle** (a
-  tank, an armoured car) and **our C-27J Spartan** take both as fittings. **On an aircraft they work on the ground**: nothing burns in
+  tank, an armoured car) and **our three aircraft** take both as fittings. **On an aircraft they work on the ground**: nothing burns in
   the air.
 - **The Fire protection spent** alert names vehicles whose systems are spent or whose extinguisher is empty.
 - **Firefoam that lands on a burning vehicle shrinks the fire on it**, with Combat Extended too.

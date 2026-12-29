@@ -80,4 +80,76 @@
       </armor>
     </value>
   </Operation>
+  <!-- Its heavier protection (D'thorga Vehicles 0.197.0; docs/development/aircraft-protection.md, GP24), each the same step between classes: heavy crew
+       plates, Rifle to Armour-piercing rifle; engine and gearbox guards, Splinter to Rifle. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_Osprey_UpgradeTree"]/nodes/li[key="HeavyCrewPlates"]/upgrades/li[@Class="Vehicles.VehicleUpgrade"]/armor</xpath>
+    <value>
+      <armor>
+        <li>
+          <key>Cockpit</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>7</ArmorRating_Sharp>
+            <ArmorRating_Blunt>80</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>ForwardCabin</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>7</ArmorRating_Sharp>
+            <ArmorRating_Blunt>80</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>AftCabin</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>7</ArmorRating_Sharp>
+            <ArmorRating_Blunt>80</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_Osprey_UpgradeTree"]/nodes/li[key="EngineGuards"]/upgrades/li[@Class="Vehicles.VehicleUpgrade"]/armor</xpath>
+    <value>
+      <armor>
+        <li>
+          <key>LeftEngine</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>3</ArmorRating_Sharp>
+            <ArmorRating_Blunt>20</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>RightEngine</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>3</ArmorRating_Sharp>
+            <ArmorRating_Blunt>20</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>LeftProprotorGearbox</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>3</ArmorRating_Sharp>
+            <ArmorRating_Blunt>20</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>RightProprotorGearbox</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>3</ArmorRating_Sharp>
+            <ArmorRating_Blunt>20</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+      </armor>
+    </value>
+  </Operation>
 </Patch>

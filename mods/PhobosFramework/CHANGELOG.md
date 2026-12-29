@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.999.0] - 2026-12-30 - Draft
+
+One line for the V-22 Osprey's fire bottles, in one commit with D'thorga Vehicles 0.197.0: slice gp-s8.1 (GP24 of docs/development/aircraft-protection.md), on the owner's go of 30 Dec 2026. No setting is added, removed or
+given a new default.
+
+### Fixed
+
+- **A fire at the shaft between the Osprey's rotors is an engine fire**, so its engines' fire bottle can put it out. It counted as a fire in the running gear, which no bottle reaches. Needs D'thorga Vehicles.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
+### For modders
+
+- A new part role, EngineSpace, for a part that runs through the engines' own space and is something else besides: a fire lit there is in the engine bay. Fire zones alone read it.
+
 ## [0.998.0] - 2026-12-30 - Draft
 
 Height is armour (docs/development/aircraft-protection.md, GP3 to GP5): slice gp-s5.1, on the owner's go of 30 Dec 2026. The sum is the owner's choice of 29 Dec 2026, "by reach, with Combat Extended only"; the setting,

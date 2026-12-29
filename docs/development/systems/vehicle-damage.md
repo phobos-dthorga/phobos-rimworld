@@ -175,7 +175,7 @@ can leave a hull (a setting of the vehicle stories), marked burnt out when it di
 - **The extinguisher**: a bracket on every non-trailer design of our loadouts takes a fitting with 3 charges, each knocking a fire
   down by 0.75 (out below 0.1). Someone aboard uses it, else the nearest free colonist is sent. A mechanic refills it.
 - **Automatic suppression**: engine-bay and crew systems, by upgrade on our trucks or as a fitting on another author's armoured
-  design, or on one whose loadout adds the mounts itself (the C-27J, Framework 0.976.0). It discharges when its zone burns; the fire
+  design, or on one whose loadout adds the mounts itself (our three aircraft, since Framework 0.976.0). It discharges when its zone burns; the fire
   shrinks by the zones left or goes out; then it is spent until recharged. A "Fire protection spent" alert. **An aircraft's works on
   the ground only**: no fire catches one of ours in the air (`Patch_TryAttachFire_Flight`).
 - **Cook-off** ("Ammunition aboard can cook off in a fire", on; needs CE's ammunition system): a blast every half hour on average

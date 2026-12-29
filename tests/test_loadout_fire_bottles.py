@@ -1,5 +1,5 @@
 """A loadout that adds the fire suppression mounts itself uses the keys and roles the code reads, and cable controls are read by the flight
-hydraulics (D'thorga Framework 0.976.0, Vehicles 0.191.0; docs/development/aircraft-protection.md, GP16 and GP17). A misspelt key fails
+hydraulics (D'thorga Framework 0.976.0, Vehicles 0.191.0; docs/development/aircraft-protection.md, GP16, GP17 and GP24). A misspelt key fails
 silently in the game: the bottle never discharges, or the cables do nothing. Reads our XML and one source file only.
 """
 import re
@@ -11,7 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MODS = ROOT / 'mods'
 SYSTEMS = MODS / 'PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems'
 CODE = ROOT / 'src/PhobosFramework.Vehicles/Service/FireFighting.cs'
-SPARTAN = MODS / 'PhobosVehicles/Defs/Phobos/Vehicles/C27J'
+VEHICLES = MODS / 'PhobosVehicles/Defs/Phobos/Vehicles'
+SPARTAN = VEHICLES / 'C27J'
+# Every loadout that adds the mounts itself, with the last lastOrder a save of it already held when they came: the Spartan's liner (6), the Osprey's
+# fuel safety bay (8, the Framework's), and none on the Spooky II, which was built with them.
+LOADOUTS = {'C27J/Vehicle_C27J.xml': 6, 'Osprey/Vehicle_Osprey.xml': 8, 'AC130U/Vehicle_AC130U.xml': 0}
 LINER = MODS / 'PhobosVehicles/Mods/CombatExtended/Patches/SpallLiner.xml'
 STAT = 'Phobos_ManualReversion'
 
@@ -29,21 +33,35 @@ class LoadoutFireBottleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.code = constants()
-        cls.parts = added(ET.parse(SPARTAN / 'Vehicle_C27J.xml').getroot())
+        cls.loadouts = {name: added(ET.parse(VEHICLES / name).getroot()) for name in LOADOUTS}
 
     def test_mounts_use_the_keys_and_roles_the_code_reads(self):
-        for key, role in (('EngineSystemKey', 'EngineMountRole'), ('CrewSystemKey', 'CrewMountRole')):
-            self.assertIn(self.code[key], self.parts)
-            self.assertEqual(self.code[role], self.parts[self.code[key]][0])
+        for name, parts in self.loadouts.items():
+            for key, role in (('EngineSystemKey', 'EngineMountRole'), ('CrewSystemKey', 'CrewMountRole')):
+                with self.subTest(loadout=name, part=key):
+                    self.assertIn(self.code[key], parts)
+                    self.assertEqual(self.code[role], parts[self.code[key]][0])
+
+    def test_every_loadout_that_adds_a_mount_is_listed_here(self):
+        found = {path.relative_to(VEHICLES).as_posix() for path in VEHICLES.glob('*/Vehicle_*.xml')
+                 if self.code['EngineSystemKey'] in added(ET.parse(path).getroot())}
+        self.assertEqual(set(LOADOUTS), found)
 
     def test_mounts_come_after_every_part_a_save_already_has(self):
-        liner = added(ET.parse(LINER).getroot())['PhobosSpallLiner'][1]
-        orders = [int(add.findtext('lastOrder') or 0) for key, (_, add) in self.parts.items() if not key.startswith('PhobosSuppression')]
-        before = max(orders + [int(liner.findtext('lastOrder'))])
-        for key in (self.code['EngineSystemKey'], self.code['CrewSystemKey']):
-            add = self.parts[key][1]
-            self.assertEqual('true', add.findtext('last'))
-            self.assertGreater(int(add.findtext('lastOrder')), before)
+        for name, parts in self.loadouts.items():
+            orders = [int(add.findtext('lastOrder') or 0) for key, (_, add) in parts.items() if not key.startswith('PhobosSuppression')]
+            before = max(orders + [LOADOUTS[name]])
+            for key in (self.code['EngineSystemKey'], self.code['CrewSystemKey']):
+                with self.subTest(loadout=name, part=key):
+                    add = parts[key][1]
+                    self.assertEqual('true', add.findtext('last'))
+                    self.assertGreater(int(add.findtext('lastOrder')), before)
+
+    def test_every_fire_zone_role_a_loadout_names_is_one_the_rules_know(self):
+        zones = {li.findtext('role') for li in ET.parse(SYSTEMS / 'FireFighting.xml').getroot().iter('li') if li.findtext('zone')}
+        for name in LOADOUTS:
+            roles = {li.findtext('role') for li in ET.parse(VEHICLES / name).getroot().iter('li') if li.findtext('role')}
+            self.assertEqual(set(), {role for role in roles if role.endswith('Space')} - zones, name)
 
     def test_fittings_go_on_those_mounts(self):
         fittings = {d.findtext('defName'): [li.text for li in d.findall('roles/li')] for d in ET.parse(SYSTEMS / 'FireFighting.xml').getroot()}

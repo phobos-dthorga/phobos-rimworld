@@ -693,6 +693,14 @@
       "depth": "full",
       "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
     },
+    "Phobos_Osprey_UpgradeTree/HeavyCrewPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Osprey_UpgradeTree/EngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
     "Phobos_Osprey_UpgradeTree/InfraredJammer": {
       "depth": "flat",
       "note": "never runs out",

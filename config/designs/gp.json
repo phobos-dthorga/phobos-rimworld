@@ -218,7 +218,28 @@
       "after": ["gp-s1"],
       "rows": ["GP19"],
       "tests": ["3610", "3611", "3612", "3613"],
-      "built": [{"mod": "PhobosVehicles", "version": "0.196.0"}]
+      "pieces": [
+        {
+          "id": "gp-s7.1",
+          "name": "The two upgrades and the titanium armour plate, with pictures drawn by script",
+          "rows": ["GP19"],
+          "tests": ["3610", "3611", "3612", "3613"],
+          "built": [
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.196.0"
+            }
+          ]
+        },
+        {
+          "id": "gp-s7.2",
+          "name": "Painted pictures for the plate and the two upgrades",
+          "rows": ["GP19"],
+          "waits": [
+            "the owner's picks: the plate's two paid tries and the icons made in the night of 29 to 30 Dec 2026 (card gp-titanium-pictures, \"Paint all three\")"
+          ]
+        }
+      ]
     },
     {
       "id": "gp-s8",
@@ -229,9 +250,40 @@
         "record: docs/development/aircraft-protection.md",
         "record: docs/development/vehicle-osprey.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-30",
+        "words": "I want you to go through, gp-s7, towards, gp-s8, sequentially, if need be"
+      },
       "after": ["gp-s1", "gp-s2", "gp-s3", "gp-s4"],
-      "rows": ["GP24"]
+      "rows": ["GP24"],
+      "tests": ["3620", "3621", "3622", "3623", "3624"],
+      "pieces": [
+        {
+          "id": "gp-s8.1",
+          "name": "Heavy crew plates, engine and gearbox guards, and fire bottles for the Osprey",
+          "rows": ["GP24"],
+          "tests": ["3620", "3621", "3622", "3623", "3624"],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.999.0"
+            },
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.197.0"
+            }
+          ]
+        },
+        {
+          "id": "gp-s8.2",
+          "name": "The Osprey's heat suppressors",
+          "rows": ["GP24"],
+          "waits": [
+            "slice gp-s6, which makes the heat figure they lower",
+            "card gp-osprey-from-new: built in, as on every real one, or an upgrade"
+          ]
+        }
+      ]
     },
     {
       "id": "gp-s9",

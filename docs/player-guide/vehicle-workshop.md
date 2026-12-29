@@ -242,7 +242,7 @@ heavy-duty air filter, a deep-cycle battery or a battery warmer.
 | **Foam-filled fuel tanks**, **nitrogen inerting system** | fuel safety bay (one of the two) | [Fuel tanks](vehicle-damage-and-repairs.md#fuel-tanks) |
 | **Recovery winch** | winch mount | [Recovering a stuck vehicle](vehicles-on-the-road.md#recovering-a-stuck-vehicle) |
 | **Vehicle extinguisher** | extinguisher bracket | [Fire](vehicle-damage-and-repairs.md#fire) |
-| **Engine fire suppression**, **crew fire suppression** | the parts of the same names (armoured and military vehicles, and the C-27J) | [Fire](vehicle-damage-and-repairs.md#fire) |
+| **Engine fire suppression**, **crew fire suppression** | the parts of the same names (armoured and military vehicles, and our aircraft) | [Fire](vehicle-damage-and-repairs.md#fire) |
 
 #### Radio (with D'thorga Signals and Society)
 

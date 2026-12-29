@@ -1265,6 +1265,28 @@
         </find>
       </li>
       <li>
+        <!-- The other places people are (docs/development/aircraft-protection.md, GP24): a fire lit by a hit on one starts in the crew spaces, not in the
+             engines as it did. Fire zones alone read the role. -->
+        <role>CrewSpace</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>Cockpit</li>
+              <li>AftCabin</li>
+            </keyContainsAny>
+          </li>
+        </find>
+      </li>
+      <li>
+        <!-- The shaft between the rotors runs through the wing over the cabin, where the real aircraft's fire extinguishing covers the wing bays and the
+             middle of the wing with the engines [P, the record]: a fire lit there is the engines' system's to put out, not a fire in running gear. -->
+        <role>EngineSpace</role>
+        <find>
+          <li><key>InterconnectShaft</key></li>
+        </find>
+      </li>
+      <li>
         <!-- D'thorga Framework 0.366.0 (docs/development/vehicle-standard.md, VS10; the owner's card of 28 Nov 2026, "Bays only, unless some have a kitchenette"): the land vehicles' fridge bay, water tank bay and outlet panel, so a fridge, a water tank or an outlet can be fitted as on a truck. Appended last, so a saved vehicle keeps its parts where they were; health and hit weights the land base's. -->
         <role>FridgeBay</role>
         <add>
@@ -1304,6 +1326,45 @@
           <hitWeight>0.08</hitWeight>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- Fire bottles (GP24, as the Spartan's GP16): the mounts of the two suppression fittings, under the keys and roles FireFighting.cs reads. One
+             system serves both engines, as one fire zone does [A]; it sits in the nacelles, not in the cabin where this loadout puts parts placed by the
+             engine's cells. After every part a saved Osprey has, the fuel safety bay (8) too, so each keeps its wear. The health and hit weight are the
+             Framework's own for these parts. -->
+        <role>SuppressionEngineMount</role>
+        <add>
+          <key>PhobosSuppressionEngine</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>engine fire suppression</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.02</hitWeight>
+          <cells>
+            <li>(-2, 1)</li><li>(2, 1)</li>
+          </cells>
+          <armor>
+            <ArmorRating_Sharp>0</ArmorRating_Sharp>
+            <ArmorRating_Blunt>0</ArmorRating_Blunt>
+          </armor>
+          <last>true</last>
+          <lastOrder>9</lastOrder>
+        </add>
+      </li>
+      <li>
+        <!-- GP24: as the engines'. -->
+        <role>SuppressionCrewMount</role>
+        <add>
+          <key>PhobosSuppressionCrew</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>crew fire suppression</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.02</hitWeight>
+          <cellsOf>Cabin</cellsOf>
+          <last>true</last>
+          <lastOrder>9</lastOrder>
         </add>
       </li>
     </partRoles>

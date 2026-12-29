@@ -11,6 +11,8 @@ aircraft flies and lifts loads is in [aircraft and sling loads](aircraft-and-sli
 - **The Osprey is thirsty**: 200 chemfuel a day from a 1,500 tank. Run dry, it comes down where it is, wrecked over a building, roof,
   vehicle or deep water.
 - **Landing stops the engines. Draft it again to start them.**
+- **Either can burn, and its fuel tanks can burst.** [Protect the tanks](vehicle-damage-and-repairs.md#fuel-tanks), and fit **fire bottles** for the
+  engines and the crew (**Fittings and tunes**, after **Firefoam**). Each puts out one fire by itself, **on the ground** only.
 - **Dry soil and sand wear the Osprey's engines. Build it a landing pad.**
 - **Hold steady on ropes and the hoist**: if it comes down, anyone on a line falls 20 m.
 - **Either can be bought** after its research, from a close spacer-level ally at the comms console: 18,000 silver for the Osprey, 15,000 for the
@@ -65,7 +67,7 @@ her belly gun**, which swings ahead until its last round, **or her nose gun**.
 2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell,
    the rotate keys turn it 15 degrees, **Enter** orders it, **Escape** leaves. Hold **Shift** and press on a person, animal or building to
    lay it on that target, followed until the last turn.
-3. **Read the label before you press**: how many rounds over how many cells, when the guns open, and **how many of yours are
+3. **Read the label first**: how many rounds over how many cells, when the guns open, and **how many of yours are
    inside**, outlined. **The press gives the order: nothing asks again, and the aircraft never holds fire for them.**
 
 - **What is drawn is what is hit**: the way in, the bar marked **guns open**, each cell the rounds land on, and the run-out.
@@ -93,30 +95,31 @@ her belly gun**, which swings ahead until its last round, **or her nose gun**.
   about a minute each (up to 272 kg with their gear). It needs someone else awake aboard and **draws heavily on the battery: keep
   the engines running**.
 
-Either way it takes no other order until the last person is off a line.
+It takes no other order until the last person is off a line.
 
 ### Upgrades and guns
 
-Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-osprey)).
+Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-osprey)). **Weights count as cargo.**
 
 | Upgrade | What it does |
 | --- | --- |
-| **Litter kit, ferry tank, cabin oxygen, cargo hook** | As on every aircraft ([fittings](aircraft-and-sling-loads.md)); the hook slings 4,536 kg |
-| **Second cargo hook** | With the first, slings 6,804 kg |
-| **Armour kit** | Rifle-proof cockpit and cabins, and armoured glass; 360 kg as cargo. Bare, it is thin sheet metal |
+| **Litter kit, ferry tank, cabin oxygen, two cargo hooks** | As on every aircraft ([fittings](aircraft-and-sling-loads.md)); one hook slings 4,536 kg, both 6,804 |
+| **Armour kit** | Rifle-proof cockpit and cabins, and armoured glass; 360 kg |
+| **Heavy crew plates** (after the kit and **heavy aircraft armour**) | Stop armour-piercing rifle rounds there too; 200 kg |
+| **Engine and gearbox guards** | Rifle-proof; the fuel tanks stay bare; 300 kg |
 | **Spall liner** (Combat Extended; after the armour kit) | Six panels, 150 kg, as on the [trucks](truck-armour.md#spall); re-lined once a sixth is worn |
 | **Infrared jammer** | Air defences hit far less often; draws power |
 | **Terrain-following radar** | A fuller nose; draws power. Switched on, it flies low between places, under enemy radars |
 | **Inlet barrier** | Keeps most of the dust out, for a little engine power |
-| **Ramp gun, 7.62 mm or .50** (one mount) | The **crew chief** works it, 60 degrees to each side of straight back. The .50 swings slower and hits harder |
-| **Belly gun** | A minigun that **fires all round by itself**, low or high rate; it needs power. 360 kg as cargo |
-| **Nose gun, .50** | Fixed ahead, **attack runs only**: about eight passes. 210 kg as cargo |
+| **Ramp gun, 7.62 mm or .50** (one mount) | The **crew chief** works it, 60 degrees to each side of straight back. The .50 is slower and hits harder |
+| **Belly gun** | A minigun that **fires all round by itself**, low or high rate; it needs power. 360 kg |
+| **Nose gun, .50** | Fixed ahead, **attack runs only**: about eight passes. 210 kg |
 
 **Colonists fill the guns while it is parked**: 7.62x51 mm NATO or .50 BMG under Combat Extended's ammunition, otherwise a little steel. A gun stops if
 the aft cabin (nose gun: the cockpit) is wrecked.
 
 **Raiders may come in by Osprey**, up to three from an industrial or better faction, landing beyond your turrets or roping in close.
-Bring one down whole and [you may claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
+Bring one down whole and [claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
 
 **Only a town that keeps aircraft raids by air**, while **Enemies plan their raids** and **A beaten raid weakens the town it came from**
 are on (both start on). A large town has one to three; **one you shoot down is gone** for about fifteen days.
@@ -147,11 +150,8 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
   sometimes the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
 - **Defensive aids**, an upgrade: an infrared jammer, and 60 chaff and flare cartridges haulers load.
 - **Cable controls** (80 kg): with the hydraulics lost it keeps 70% of its flight control, not half.
-- **Fire bottles**, for the engines and the crew spaces: **Fittings and tunes**, after **Firefoam**. Each puts out
-  one fire by itself, **on the ground** only.
-- **Its fuel tanks can burst**: [how to stop that](vehicle-damage-and-repairs.md#fuel-tanks).
 - **Enemy C-27Js bring paratroopers**, and your guns can shoot them down. With VehicleRaid Framework
-  gunships raid too, some of them armoured in the biggest raids.
+  gunships raid too, some armoured in the biggest raids.
 
 **Its hold fits one of these at a time**, each weighing as cargo:
 
@@ -162,7 +162,7 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
 | **Fire-fighting tank** | 7,950 litres. Landed beside water, **Pump water aboard** fills it in about 20 minutes (plumbing first, then a water bowser or tanker, then a river, lake or marsh within 6 cells). In the air, **Water drop pass** empties it along a 26-cell line. Full, it weighs nearly 8 tonnes more |
 | **Bomb cradle and roller floor** | [Large bombs or drums](bombs-from-the-ramp.md) |
 
-**Its armour goes with any hold fit** ([pictures](vehicle-upgrades.md#c-27j-spartan)): bare, it is thin sheet metal. Research **aircraft armour**
+**Its armour goes with any hold fit** ([pictures](vehicle-upgrades.md#c-27j-spartan)): bare, either aircraft is thin sheet metal. Research **aircraft armour**
 first, then **heavy aircraft armour** for the three marked \*. **Weigh it against the 5,800 kg it lifts with full tanks**:
 
 | Armour | What it does | Weight |

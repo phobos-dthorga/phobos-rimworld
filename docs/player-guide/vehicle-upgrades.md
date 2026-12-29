@@ -158,10 +158,14 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 
 ## V-22 Osprey
 
+**The ramp takes one gun or the other**; everything else can go together. The heavy crew plates and the spall liner need the armour kit first.
+
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/SecondHook.png" width="48" alt=""> | **Second cargo hook** | A second hook beside the first, the two sharing one load: the sling lifts up to 6,804 kg instead of 4,536 kg |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/ArmourKit.png" width="48" alt=""> | **Armour kit** | Ballistic plates in the cockpit and cabin, and armoured glass in the cockpit's frames: rifle rounds no longer go through the plates, and the glass cracks far less often |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/HeavyCabPlates.png" width="48" alt=""> | **Heavy crew plates** | A second, thicker layer of tiles over the armour kit in the cockpit and cabins: rifle rounds made to pierce armour no longer go through it |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png" width="48" alt=""> | **Engine and gearbox guards** | Plates inside each nacelle, round the engine and its proprotor gearbox: rifle rounds no longer go through to them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InfraredJammer.png" width="48" alt=""> | **Infrared jammer** | Air defences hit far less often, and it never runs out; it draws power while the engines run |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/TerrainRadar.png" width="48" alt=""> | **Terrain-following radar** | Switched on, it flies the aircraft low over the ground, under enemy radars |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InletBarrier.png" width="48" alt=""> | **Inlet barrier** | Filters over the engine intakes that keep most of the sand and dust out when it lands on loose ground, for a little engine power |
