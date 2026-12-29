@@ -75,6 +75,12 @@ public readonly record struct LargeBurstTouch(double Cells, LargeBurstZone Zone,
             return new LargeBurstTouch(up, LargeBurstRule.Zone(up, reach), false, true);
         }
         double from = (pawn.Position - at).LengthHorizontal;
+        // Another author's aircraft in the air, as high as the height rule says it is (Framework 0.1007.1); 0 where that rule does not hold.
+        if (HeightReach.Aloft(pawn) is > 0f and var height)
+        {
+            double up = LargeBurstRule.AirDistance(from, height);
+            return new LargeBurstTouch(up, LargeBurstRule.Zone(up, reach), false, true);
+        }
         return new LargeBurstTouch(from, LargeBurstRule.Zone(from, reach), pawn.Position.GetRoof(map) is { isThickRoof: true }, false);
     }
 }

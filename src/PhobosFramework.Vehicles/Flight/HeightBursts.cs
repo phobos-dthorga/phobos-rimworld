@@ -24,37 +24,46 @@ public static class HeightBursts
     /// <summary>A burst stands this near the point where its shot went off, cells: a shot on the edge of a cell bursts in the next.</summary>
     const float SamePlace = 1.5f;
 
-    static readonly List<(VehiclePawn aircraft, IntVec3 cell, int tick)> atAircraft = new();
+    static readonly List<(VehiclePawn aircraft, IntVec3 cell, float height, int tick)> atAircraft = new();
 
     /// <summary>A shot goes off at this aircraft, up where it is.</summary>
     internal static void WentOffAt(VehiclePawn aircraft, IntVec3 cell)
     {
         int now = Find.TickManager.TicksGame;
         atAircraft.RemoveAll(burst => now > burst.tick + KeepTicks || now < burst.tick);
-        atAircraft.Add((aircraft, cell, now));
+        atAircraft.Add((aircraft, cell, HeightReach.Aloft(aircraft), now));
     }
 
-    /// <summary>Whether what comes from this cell comes from a burst at the aircraft itself.</summary>
-    static bool FromUpThere(VehiclePawn aircraft, IntVec3 cell)
+    /// <summary>
+    /// How far beneath or above the aircraft what comes from this cell went off, cells: its own height, unless a shot has just gone off there at an aircraft. Then it is
+    /// none for that one, and the height between the two for another beside it (Framework 0.1007.1), so two flying together share a burst.
+    /// </summary>
+    static float Between(VehiclePawn aircraft, IntVec3 cell)
     {
+        float up = HeightReach.Aloft(aircraft);
+        if (up <= 0f) return 0f;
+        float nearest = up;
         int now = Find.TickManager.TicksGame;
         for (int i = 0; i < atAircraft.Count; i++)
         {
-            (VehiclePawn at, IntVec3 place, int tick) = atAircraft[i];
-            if (at == aircraft && now >= tick && now <= tick + KeepTicks && place.InHorDistOf(cell, SamePlace)) return true;
+            (VehiclePawn at, IntVec3 place, float height, int tick) = atAircraft[i];
+            if (now < tick || now > tick + KeepTicks || !place.InHorDistOf(cell, SamePlace)) continue;
+            if (at == aircraft) return 0f;
+            nearest = Mathf.Min(nearest, Mathf.Abs(up - height));
         }
-        return false;
+        return nearest;
     }
 
     /// <summary>Whether this burst goes off too far beneath the aircraft to touch it.</summary>
     public static bool TooFarBeneath(Explosion burst, VehiclePawn aircraft)
     {
         if (!HeightReach.On) return false;
-        float height = HeightReach.Aloft(aircraft);
-        if (height <= 0f || FromUpThere(aircraft, burst.Position)) return false;
+        float height = Between(aircraft, burst.Position);
+        if (height <= 0f) return false;
         float ground = Mathf.Sqrt(aircraft.OccupiedRect().ClosestDistSquaredTo(burst.Position));
-        // Its own fuel or stores going off aboard: no shot made it. A bomb it let go has a shot's name, or lies away from it.
-        if (burst.instigator == aircraft && burst.projectile == null && ground <= 0f) return false;
+        // Its own fuel or stores going off aboard: neither a shot nor a weapon made it. A bomb it let go is named as the weapon (StoresInAir.Burst), and lies
+        // right beneath it as it flies on.
+        if (burst.instigator == aircraft && burst.projectile == null && burst.weapon == null && ground <= 0f) return false;
         // A missile that is not one of Combat Extended's shots, meant for the aircraft and gone off at it.
         if (burst.intendedTarget == aircraft && ground <= SamePlace) return false;
         if (HeightReachRule.Reaches(burst.radius, ground, height)) return false;
@@ -65,8 +74,8 @@ public static class HeightBursts
     /// <summary>Whether this fragment, thrown from this cell, stays beneath the aircraft.</summary>
     internal static bool StaysBeneath(VehiclePawn aircraft, IntVec3 from)
     {
-        float height = HeightReach.Aloft(aircraft);
-        if (height <= 0f || FromUpThere(aircraft, from)) return false;
+        float height = Between(aircraft, from);
+        if (height <= SamePlace) return false;
         Noted(aircraft, "Fragment", 0, Mathf.Sqrt(aircraft.OccupiedRect().ClosestDistSquaredTo(from)), height);
         return true;
     }

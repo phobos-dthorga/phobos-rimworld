@@ -171,11 +171,11 @@ public static class AirborneEvasionCombatExtendedPatch
     /// </summary>
     static bool Beneath(VehiclePawn aircraft, Thing shot, Thing? launcher, bool lobbed, bool meantForIt, Vector2 origin)
     {
-        if (lobbed) return !meantForIt && HeightReach.Aloft(aircraft) > 0f;
+        if (lobbed) return launcher != aircraft && !meantForIt && HeightReach.Aloft(aircraft) > 0f;
         var weapon = weaponField?.GetValue(shot) as ThingDef;
-        return weapon != null && weapon == shot.def
-            ? HeightBursts.StaysBeneath(aircraft, new IntVec3(Mathf.FloorToInt(origin.x), 0, Mathf.FloorToInt(origin.y)))
-            : HeightReach.PassesBeneath(aircraft, launcher, weapon, meantForIt, origin);
+        // A fragment names whoever fired what burst: those of its own rocket stay beneath it as any other's do (Framework 0.1007.1).
+        if (weapon != null && weapon == shot.def) return HeightBursts.StaysBeneath(aircraft, new IntVec3(Mathf.FloorToInt(origin.x), 0, Mathf.FloorToInt(origin.y)));
+        return launcher != aircraft && HeightReach.PassesBeneath(aircraft, launcher, weapon, meantForIt, origin);
     }
 
     public static void Postfix(object __instance, Thing thing, ref bool __result)
@@ -183,7 +183,7 @@ public static class AirborneEvasionCombatExtendedPatch
         if (!__result || thing is not VehiclePawn vehicle || __instance is not Thing { def.projectile: { } projectile } shot) return;
         Thing? launcher = launcherField?.GetValue(shot) as Thing;
         // Framework 0.998.0 (GP3): one whose weapon cannot reach so high goes by beneath her, before anything is lured, dodged or spent on it.
-        if (HeightReach.On && launcher != vehicle && originField?.GetValue(shot) is Vector2 origin && targetField?.GetValue(shot) is LocalTargetInfo meant
+        if (HeightReach.On && originField?.GetValue(shot) is Vector2 origin && targetField?.GetValue(shot) is LocalTargetInfo meant
             && Beneath(vehicle, shot, launcher, projectile.flyOverhead, meant.Thing == vehicle, origin))
         {
             __result = false;

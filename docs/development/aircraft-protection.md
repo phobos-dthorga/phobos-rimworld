@@ -543,6 +543,9 @@ the agent's [A]. Test rows 3600 to 3605, and 3761 to 3763 for what 0.1006.0 adde
   touch her, her glass included, nor does a lobbed shell meant for something else.
 - **What still does** [A]: a shot that strikes her and bursts there; one meant for her that its own fuze sets off in the air; her own fuel and stores; and a burst whose radius covers the straight line, which only
   the very large ones do. `HeightBursts` notes where each shot goes off at an aircraft, for two seconds, since the game keeps no height with a burst.
+- **Put right in 0.1007.1**, found by a second reading of the code: her own bombs, which burst right beneath her as she flies on, and the fragments of her own rockets, still hurt her; a very large bomb
+  took another author's aircraft to stand on the ground; and a burst in the air at one aircraft spared another beside it. **Left as it is** [A]: a burst has no height in the game, so munitions of another
+  author's that go off aboard their own aircraft in flight are taken for a burst on the ground, and so is a missile that is not Combat Extended's when it strikes an aircraft it was not meant for (the strike itself still hurts).
 - **Her guns were checked against her circles** [code]: her 30 mm, and the Osprey's 7.62 mm and .50 guns, reach the middle of all three.
 
 ## What gp-s6 built

@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1007.1] - 2026-12-30 - Draft
+
+Height protection from bursts, put right (docs/development/aircraft-protection.md, "What gp-s5 built", row GP3): faults of 0.1006.0 found by a second reading of its code. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **With Combat Extended, an aircraft's own bombs no longer hurt it from the ground.** They burst right beneath it as it flies on, and that was taken for a fire aboard. Fragments of its own rockets and bombs stay below too.
+- **A very large bomb now knows that another mod's aircraft is in the air.** It hurts it by the distance up to it, as it does ours. Until now it was hurt as if it stood on the ground.
+- **A burst in the air beside two aircraft reaches both.** Only the one it was meant for was hurt.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1007.0] - 2026-12-30 - Draft
 
 A vehicle can leave the factory with a fitting on every part it suits, for the V-22 Osprey's three fuel tanks: slice gp-s8.2 (docs/development/aircraft-protection.md, "What gp-s8 built"), in one commit with D'thorga

@@ -166,7 +166,8 @@ static class HeightReach_Turret
         float ground = (target.Cell.ToVector3Shifted() - __instance.TurretLocation).MagnitudeHorizontal();
         if (HeightReachRule.Reaches(__instance.MaxRange, ground, height)) return;
         __result = false;
-        HeightReach.NotedRefusal(__instance.vehicle, HeightReach.Aloft(__instance.vehicle) > 0f ? "Down" : "Vehicle", __instance.MaxRange, ground, height);
+        bool down = HeightReach.Aloft(__instance.vehicle) > 0f;
+        HeightReach.NotedRefusal(down ? __instance.vehicle : target.Thing, down ? "Down" : "Vehicle", __instance.MaxRange, ground, height);
     }
 }
 
