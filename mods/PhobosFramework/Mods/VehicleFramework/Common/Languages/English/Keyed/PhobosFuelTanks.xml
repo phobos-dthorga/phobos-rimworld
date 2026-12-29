@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Fuel tanks that burst, and what stops them (Framework 0.977.0; docs/development/aircraft-protection.md, GP12 to GP15). -->
+
+  <!-- Messages. {CAUSE} is one of the two that follow. -->
+  <PhobosFuelTank_Lit>{VEHICLE}: {CAUSE} lit the vapour in the {PART} ({FULL} full, {TEMPERATURE} outdoors). It bursts in {TIME}!</PhobosFuelTank_Lit>
+  <PhobosFuelTank_LitByExplosion>an exploding round</PhobosFuelTank_LitByExplosion>
+  <PhobosFuelTank_LitByFire>a burning round</PhobosFuelTank_LitByFire>
+  <PhobosFuelTank_HeldFoam>{VEHICLE}: the foam in the {PART} stopped it from bursting.</PhobosFuelTank_HeldFoam>
+  <PhobosFuelTank_HeldInerting>{VEHICLE}: the nitrogen in the {PART} stopped it from bursting.</PhobosFuelTank_HeldInerting>
+
+  <!-- The Health tab, pointing at a fuel tank. -->
+  <PhobosFuelTank_TipBurst>A round that explodes or burns can burst it, more easily the emptier it is and the hotter the day. A plain bullet only makes it leak.</PhobosFuelTank_TipBurst>
+  <PhobosFuelTank_TipBurstNow>Bursts now if one round that explodes or burns takes {HEALTH} health or more from it ({FULL} full, {TEMPERATURE} outdoors). It takes less when the tank is emptier or the day hotter. A plain bullet only makes it leak.</PhobosFuelTank_TipBurstNow>
+  <PhobosFuelTank_TipFoam>Filled with foam: it cannot burst.</PhobosFuelTank_TipFoam>
+  <PhobosFuelTank_TipInerting>Filled with nitrogen while the engine runs: it cannot burst now.</PhobosFuelTank_TipInerting>
+  <PhobosFuelTank_TipInertingStopped>The nitrogen inerting system is not running, so nothing stops this tank from bursting.</PhobosFuelTank_TipInertingStopped>
+  <PhobosFuelTank_TipLined>Self-sealing: small holes close by themselves and do not leak.</PhobosFuelTank_TipLined>
+  <PhobosFuelTank_TipSealed>Self-sealing: its liner has closed holes, which do not leak. The tank still needs repair.</PhobosFuelTank_TipSealed>
+  <PhobosFuelTank_TipSealedFigure>Self-sealing: its liner has closed holes that cost it {HEALTH} health, which do not leak. The tank still needs repair.</PhobosFuelTank_TipSealedFigure>
+
+  <!-- The fittings window, on foam and liners. -->
+  <PhobosFuelTank_UnitsNote>This vehicle's fuel tanks need {COUNT} of these for each part they go on: the cost, the weight and what comes back when it is taken off are all {COUNT} times as much.</PhobosFuelTank_UnitsNote>
+</LanguageData>

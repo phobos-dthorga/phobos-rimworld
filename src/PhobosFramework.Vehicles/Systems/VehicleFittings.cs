@@ -222,11 +222,14 @@ public sealed class VehicleFittings
                 : FitCostRule.Count(m.count, factor))).ToList();
     }
 
-    /// <summary>How many units of this fitting the vehicle takes in series (Framework 0.333.0): two 12-volt house batteries on a 24-volt truck.</summary>
+    /// <summary>How many units of this fitting one part of the vehicle takes: in series by its voltage (Framework 0.333.0: two 12-volt house
+    /// batteries on a 24-volt truck), or by the fuel its tanks were built to hold (Framework 0.977.0: foam and liners).</summary>
     public int UnitsOf(PhobosVehicleFittingDef? def) =>
-        def == null || def.unitVolts <= 0f ? 1 : FittingRule.UnitsInSeries(comp.ElectricalVolts(), def.unitVolts);
+        def == null ? 1
+        : def.unitFuel > 0f ? FittingRule.UnitsForFuel(comp.Vehicle.VehicleDef.GetCompProperties<CompProperties_FueledTravel>()?.fuelCapacity ?? 0f, def.unitFuel, PartsOf(def))
+        : def.unitVolts <= 0f ? 1 : FittingRule.UnitsInSeries(comp.ElectricalVolts(), def.unitVolts);
 
-    /// <summary>The materials a fitting takes on this vehicle: its list, times the units in series, then by the vehicle's weight as above.</summary>
+    /// <summary>The materials a fitting takes on this vehicle: its list, times its units, then by the vehicle's weight as above.</summary>
     public List<ThingDefCountClass> MaterialsFor(PhobosVehicleFittingDef def)
     {
         int units = UnitsOf(def);
@@ -1563,7 +1566,7 @@ public sealed class VehicleFittings
         for (int i = fitted.Count - 1; i >= 0; i--)
         {
             VehicleComponent? part = handler.GetComponent(fitted[i].partKey);
-            if (part != null && part.Health > 0f) continue;
+            if (part != null && (part.Health > 0f || fitted[i].def?.staysWithoutPart == true)) continue;
             if (player && part != null)
             {
                 TellLost(fitted[i].def!, part);
@@ -1926,6 +1929,13 @@ public sealed class VehicleFittings
         setRolled = true;
         Faction? faction = comp.Vehicle.Faction;
         if (faction == null || faction == Faction.OfPlayer || !Settings.enemyFitSets) return;
+        // The sets that go with an upgrade the vehicle came with (Framework 0.977.0) are not a matter of chance.
+        foreach (PhobosVehicleFitSetDef with in DefDatabase<PhobosVehicleFitSetDef>.AllDefsListForReading)
+        {
+            if (with.withUpgrades.Count == 0 || !with.withUpgrades.All(CameWith) || !FitsSomething(with)) continue;
+            Apply(with);
+            if (Seen.Wants("vehicles.came-with-upgrade", comp.Vehicle, with.defName)) Seen.Note("vehicles.came-with-upgrade", comp.Vehicle, null, with.defName);
+        }
         if (!Rand.Chance(PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().enemyFitSetChance)) return;
         TechLevel tech = faction.def.techLevel;
         // Only a set with something for this vehicle (aircraft service-life upgrades, 21 Nov 2026): an aircraft's set rolled for a truck, or a
@@ -1935,7 +1945,6 @@ public sealed class VehicleFittings
         Apply(set);
     }
 
-    /// <summary>Puts a set on the vehicle: each fitting on every free part it suits (one axle of four would be a sliver of the effect), and each tune the vehicle can take.</summary>
     /// <summary>Puts a fitting straight on a part, with no order, materials or mechanic: for the self-test, which needs a cargo hook on a
     /// throwaway helicopter.</summary>
     internal void FitForTest(string partKey, PhobosVehicleFittingDef def)
@@ -1945,11 +1954,15 @@ public sealed class VehicleFittings
         Changed();
     }
 
+    /// <summary>Whether the vehicle carries the upgrade node of this key.</summary>
+    bool CameWith(string node) => comp.Vehicle.CompUpgradeTree is { Props.def: { } tree } upgrades && tree.GetNode(node) is { } found && upgrades.NodeUnlocked(found);
+
     /// <summary>Whether a set has a fitting this vehicle would take, or a tune it can take.</summary>
     bool FitsSomething(PhobosVehicleFitSetDef set) =>
         set.fittings.Any(def => def != null && Suits(def) && HasBayFor(def))
         || set.tunes.Any(tune => tune != null && !tune.isDefault && CanTune(tune.axis));
 
+    /// <summary>Puts a set on the vehicle: each fitting on every free part it suits (one axle of four would be a sliver of the effect), and each tune the vehicle can take.</summary>
     public void Apply(PhobosVehicleFitSetDef set)
     {
         foreach (PhobosVehicleFittingDef def in set.fittings)

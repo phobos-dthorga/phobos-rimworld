@@ -14,8 +14,8 @@ namespace Phobos.VehicleSystems;
 /// The fire already wears the fuel tank (FR3), and Vehicle Framework already leaks fuel from a tank worn below its own threshold; here, while
 /// the vehicle burns and its tank leaks with fuel in it, the leak catches as a pool of fire on the ground beneath it, which burns there by
 /// the game's own rules: it spreads, relights the vehicle after an extinguisher, and reaches whatever stands near. Each pool takes fuel from
-/// the tank. Any faction's vehicle. A setting, off: risk high, the agent's grade (a spreading ground fire can take people and other vehicles
-/// nearby). Reads nothing unless the vehicle burns.
+/// the tank. Any faction's vehicle. Always on since Framework 0.977.0, when its setting went (owner, 16 Dec 2026: "things leaking and burning are
+/// an exception in the game", and the owner's card of 29 Dec 2026). Reads nothing unless the vehicle burns.
 /// </summary>
 public static class LeakFire
 {
@@ -28,8 +28,7 @@ public static class LeakFire
     /// <summary>Called on the vehicle's rare tick, on either tier.</summary>
     public static void RareTick(CompPhobosVehicleSystems comp)
     {
-        VehicleSystemsSettings settings = VehicleSystemsMod.Settings;
-        if (!settings.fuelFeedsFire || settings.showOnly) return;
+        if (VehicleSystemsMod.Settings.showOnly) return;
         VehiclePawn vehicle = comp.Vehicle;
         if (vehicle == null || !vehicle.Spawned) return;
         float fire = comp.FireShare;

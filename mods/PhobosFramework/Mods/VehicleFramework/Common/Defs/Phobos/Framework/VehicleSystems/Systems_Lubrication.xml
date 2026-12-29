@@ -627,6 +627,8 @@
         <condition>PhobosVehicleCondition_HoledTank</condition>
         <perHealthLost>0.03</perHealthLost>
         <unlessReactor>Vehicles.Reactor_FuelLeak</unlessReactor>
+        <!-- Framework 0.977.0: nor on one whose self-sealing liner closed the hole. -->
+        <unlessSealed>true</unlessSealed>
         <armorCategories>
           <li>Sharp</li>
           <li>Blunt</li>

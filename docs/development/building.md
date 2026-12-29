@@ -138,7 +138,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework` | 50 | 2 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Plants` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.Vehicles` | 153 | 24 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 155 | 24 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -165,7 +165,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-348 patched methods named in attributes, 57 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+350 patched methods named in attributes, 57 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -283,7 +283,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 153 patched methods, 24 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 155 patched methods, 24 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -313,6 +313,7 @@ Every HarmonyPatch attribute was read.
 | `CompFueledTravel.CanMove` | postfix | `Systems/BatteryDrive.cs` |
 | `CompFueledTravel.ChargeRate (getter)` | postfix | `Service/Patches.cs` |
 | `CompFueledTravel.ShouldConsumeNow (getter)` | postfix | `Systems/BatteryDrive.cs` |
+| `CompFueledTravel.TicksPerLeak` | postfix | `Systems/VehicleFuelTanks.cs` |
 | `CompUpgradeTree.FinishUnlock` | postfix | `Service/UpgradePricing.cs` |
 | `CompUpgradeTree.PrerequisitesMet` | postfix | `Service/UpgradeAnyOf.cs`, `Service/UpgradeResearch.cs` |
 | `CompUpgradeTree.ResetUnlock` | prefix, finalizer | `Service/UpgradePricing.cs` |
@@ -367,6 +368,7 @@ Every HarmonyPatch attribute was read.
 | `PawnGroupMakerUtility.TryGetRandomFactionForCombatPawnGroup` | prefix | `Service/RoadDangers.cs` |
 | `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Flight/AttackRunPlacer.cs` |
 | `Projectile.Launch` | prefix | `Service/AirborneEvasion.cs` |
+| `Reactor_Explosive.SpawnExploder` | prefix | `Systems/VehicleFuelTanks.cs` |
 | `ResearchManager.IsCurrentProject` | postfix | `Service/FieldResearchPatches.cs` |
 | `ResearchManager.SetCurrentProject` | prefix | `Service/FieldResearchPatches.cs` |
 | `ResearchManager.StopProject` | postfix | `Service/FieldResearchPatches.cs` |

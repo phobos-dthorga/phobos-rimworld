@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.976.0, built 29 December 2026 for House D'thorga.
+Version 0.977.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -272,7 +272,6 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Dangers and raids | Other factions' vehicles burn as yours do | A fire on a raider's or a trader's vehicle wears its parts as on yours. Off: only their ammunition cooks off | On |
 | Dangers and raids | Fire underneath burns fireproof vehicles' tyres and hoses | A fire beneath a vehicle built never to catch fire (tanks, trains) still burns its tyres or tracks, belts and hoses | On |
 | Dangers and raids | Your crews get out of a burning vehicle | Once it has stopped, and never in the air; off, they stay aboard until ordered out | On |
-| Dangers and raids | Leaking fuel feeds a vehicle fire | A high risk: a burning vehicle's leaking fuel catches as a pool of fire beneath it, which spreads and reaches people and vehicles near | Off |
 | Dangers and raids | Burnt tyres can light again | Tyres smoulder about two game hours after a fire is put out and may catch again, unless it rains | On |
 | Dangers and raids | Burning tyres can burst | A high risk: a burning tyre may burst, hurting anyone within about two cells | Off |
 | Dangers and raids | Breaking glass cuts the people behind it | When a cab's glass breaks, the people behind it take small cuts, now and then an eye | On |

@@ -64,20 +64,25 @@
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Service/",
+        "src/PhobosFramework.Vehicles/Systems/",
+        "src/PhobosFramework.Vehicles/Rules/",
         "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/",
         "config/trade-stock.json",
         "config/fitting-depth.json",
         "record: docs/development/aircraft-protection.md",
         "record: docs/development/autonomous-aircraft.md",
-        "record: docs/development/vehicle-militarised-service-vehicles.md"
+        "record: docs/development/vehicle-militarised-service-vehicles.md",
+        "record: docs/development/systems/vehicle-damage.md"
       ],
-      "go": "waits",
-      "waits": [
-        "test rows 158 (tank leaks, passed by the owner) and 3304 (spilt fuel may burn) change what they claim: reword them and prove them again in this slice's own commit",
-        "the low loader's uncommitted draft (worktree ll-build) shares config/fitting-depth.json and config/test-evidence.json"
-      ],
-      "rows": ["GP12-GP15"]
+      "go": {
+        "date": "2026-12-29",
+        "words": "The owner starting this session is its go"
+      },
+      "rows": ["GP12-GP15"],
+      "tests": ["158", "398", "3304", "3408", "3409", "3410", "3411", "3412", "3413", "3414", "3415"],
+      "built": [{"mod": "PhobosFramework", "version": "0.977.0"}, {"mod": "PhobosVehicles", "version": "0.192.0"}]
     },
     {
       "id": "gp-s3",

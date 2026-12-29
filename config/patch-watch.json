@@ -364,6 +364,30 @@
           "contains": "canTargetTile"
         }
       ]
+    },
+    {
+      "id": "vf-reactor-condition",
+      "game": "rimworld",
+      "mod": "SmashPhil.VehicleFramework",
+      "name": "Vehicle Framework",
+      "ours": "src/PhobosFramework.Vehicles/Systems/VehicleFuelTanks.cs (TankFoamHoldsPatch)",
+      "waitsFor": "A condition a part's Reactor_Explosive can ask before it goes off, so a fitting could answer for it",
+      "retiresAs": "That condition on the explosive reactors of other authors' fuel tanks, in place of the patch on SpawnExploder",
+      "checked": "2026-12-29",
+      "signs": [
+        {
+          "kind": "type",
+          "contains": "ReactorCondition"
+        },
+        {
+          "kind": "type",
+          "contains": "ReactorWorker"
+        },
+        {
+          "kind": "field",
+          "contains": "Reactor_Explosive.condition"
+        }
+      ]
     }
   ]
 }

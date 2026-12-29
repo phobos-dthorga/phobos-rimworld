@@ -158,6 +158,8 @@
         <!-- Framework 0.123.0, cross-links round three G11: the vehicle's own fuel tank, by name (ours are FuelTank, Vanilla Vehicles Expanded's
              Chemtank). Never added: a vehicle whose author drew no tank part has none to hole. -->
         <role>FuelTank</role>
+        <!-- Framework 0.977.0: every one of them, as on aircraft (Trains of the Rim's locomotives have several). -->
+        <all>true</all>
         <find>
           <li>
             <keyContainsAny>
@@ -166,6 +168,26 @@
             </keyContainsAny>
           </li>
         </find>
+      </li>
+      <li>
+        <!-- Framework 0.977.0 (docs/development/aircraft-protection.md, GP14 and GP15): a bay by the fuel lines for what keeps a tank from
+             bursting, foam put in from it or the nitrogen machine that stands in it, one or the other. Only where the vehicle has a fuel tank
+             part. Appended last, lastOrder 8, so a saved vehicle keeps its parts where they were. Health and hit weight authored, the water
+             tank bay's. -->
+        <role>FuelSafetyBay</role>
+        <notOnSubmersibles>true</notOnSubmersibles>
+        <onlyWithRole>FuelTank</onlyWithRole>
+        <add>
+          <key>PhobosFuelSafetyBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>fuel safety bay</label>
+          <health>25</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>8</lastOrder>
+        </add>
       </li>
       <li>
         <!-- Framework 0.103.0, the long range family (docs/development/vehicle-upgrades-round-two.md): a cradle for an auxiliary fuel tank,
@@ -2105,9 +2127,32 @@
               <li>fueltank</li>
               <li>chemtank</li>
               <li>fuelcell</li>
+              <!-- Framework 0.977.0: the Osprey's three, which no name here matched, so her tanks were no tanks to our systems. -->
+              <li>wingtank</li>
+              <li>forwardtank</li>
             </keyContainsAny>
           </li>
         </find>
+      </li>
+      <li>
+        <!-- Framework 0.977.0 (docs/development/aircraft-protection.md, GP14 and GP15): a bay by the fuel lines for what keeps a tank from
+             bursting, foam put in from it or the nitrogen machine that stands in it, one or the other. Only where the vehicle has a fuel tank
+             part. Appended last, lastOrder 8, so a saved vehicle keeps its parts where they were. Health and hit weight authored, the water
+             tank bay's. -->
+        <role>FuelSafetyBay</role>
+        <notOnSubmersibles>true</notOnSubmersibles>
+        <onlyWithRole>FuelTank</onlyWithRole>
+        <add>
+          <key>PhobosFuelSafetyBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>fuel safety bay</label>
+          <health>25</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>8</lastOrder>
+        </add>
       </li>
       <li>
         <!-- Framework 0.258.0 (the same report: skids and landing wheels unwatched, so a hard landing wore nothing): the landing gear, by

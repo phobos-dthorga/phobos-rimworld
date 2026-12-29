@@ -216,7 +216,7 @@ range of the transports on the list (the Cherokee 2,090 in all, the Mi-38 2,760)
 | Left engine, right engine | Inner | 130 each | Splinter | `Engine1`, `Engine2`; may explode |
 | Left and right proprotor gearbox | Inner | 110 each | Splinter | The rotor drive |
 | Interconnect shaft | Inner | 70 | Skin | The rotor drive |
-| Forward tank, wing tanks | Inner | 120, 100 | Skin | Leak; may explode |
+| Forward tank, wing tanks | Inner | 120, 100 | Skin | Leak; a burning or exploding round may burst one ([GP12](aircraft-protection.md#what-gp-s2-built), Vehicles 0.192.0). They take liners, foam or inerting |
 | Three flight-control channels | Inner | 50 each | Skin | "Triple-redundant" **[S]**; control is lost only with all three |
 | Hydraulics | Inner | 80 | Skin | Leaks when hit, as in South Sudan **[S]** |
 | Avionics bay | Inner | 60 | Skin | |

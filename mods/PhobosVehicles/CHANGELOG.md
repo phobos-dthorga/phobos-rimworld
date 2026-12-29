@@ -4,6 +4,25 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.192.0] - 2026-12-29 - Draft
+
+Fuel tanks that survive on the C-27J and the Osprey (docs/development/aircraft-protection.md, GP12 to GP15 and GP23): slice gp-s2, on the owner's go of 29 Dec 2026 and their cards the same day. Needs D'thorga
+Framework 0.977.0, which brings the fittings. No setting is added, removed or given a new default by this mod.
+
+### Added
+
+- **The C-27J Spartan and the V-22 Osprey take foam, nitrogen and self-sealing liners in their fuel tanks**, under Fittings and tunes. The Spartan takes 13 packs of foam, 260 kg, and 10 sheets of liner for each of its two tanks.
+- **In the biggest raids, a raiders' Spartan in crew armour has foam in its tanks too.** A lucky hit no longer ends it.
+
+### Changed
+
+- **A plain bullet no longer bursts a fuel tank of the Spartan or the Osprey.** It makes a leak. Before, one hit in ten on a badly damaged tank blew it up, whatever had been fired.
+- **A round that burns or explodes can burst one**, if it takes enough of the tank at once: less when the tank is emptier, and less on a hot day. The blast comes about three seconds later, as before.
+
+### Save compatibility
+
+- Safe to update mid-game. Both aircraft get a fuel safety bay, empty, and their other parts keep their wear.
+
 ## [0.191.0] - 2026-12-29 - Draft
 
 Two protections for the C-27J (docs/development/aircraft-protection.md, GP16 and GP17): slice gp-s3 and slice gp-s4.1, on the owner's go of 29 Dec 2026, given by starting their session. Needs D'thorga

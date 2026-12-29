@@ -61,11 +61,12 @@ public static class FittingRule
 
     /// <summary>
     /// What extra tanks add to a vehicle's fuel capacity (the long range family, Framework 0.103.0): the capacity it has without them, times
-    /// the tanks' factor less one. Capacity is additive in Vehicle Framework, so this is the difference, as a grade's health is. Nothing
-    /// for a vehicle with no tank or a factor of one or less.
+    /// the tanks' factor less one. Capacity is additive in Vehicle Framework, so this is the difference, as a grade's health is. Below nothing
+    /// for a factor under one (Framework 0.977.0: foam takes some of the tank's room). Nothing for a vehicle with no tank, or for a factor that
+    /// would leave it none.
     /// </summary>
     public static double FuelCapacityOffset(double capacityWithout, double factor) =>
-        capacityWithout <= 0 || factor <= 1 ? 0 : capacityWithout * (factor - 1);
+        capacityWithout <= 0 || factor <= 0 ? 0 : capacityWithout * (factor - 1);
 
     /// <summary>The fuel left above a tank's capacity once a tank comes off (never below nothing).</summary>
     public static double FuelAbove(double fuel, double capacity) => Math.Max(0, fuel - Math.Max(0, capacity));
@@ -90,6 +91,13 @@ public static class FittingRule
     /// </summary>
     public static int UnitsInSeries(double systemVolts, double unitVolts) =>
         unitVolts <= 0 || systemVolts <= unitVolts ? 1 : Math.Max(1, (int)Math.Round(systemVolts / unitVolts));
+
+    /// <summary>
+    /// How many units of a fitting each of <paramref name="parts"/> fuel tanks takes, when one unit covers <paramref name="unitFuel"/> of fuel
+    /// (Framework 0.977.0: a pack of foam, a sheet of liner): the vehicle's fuel shared by its tanks, rounded up. Never fewer than one.
+    /// </summary>
+    public static int UnitsForFuel(double fuelCapacity, double unitFuel, int parts) =>
+        unitFuel <= 0 || fuelCapacity <= 0 ? 1 : Math.Max(1, (int)Math.Ceiling(fuelCapacity / Math.Max(1, parts) / unitFuel - 1e-6));
 
     /// <summary>
     /// The share a fitting takes over from the kits it was made from (Framework 0.333.0: a house battery's charge travels with the

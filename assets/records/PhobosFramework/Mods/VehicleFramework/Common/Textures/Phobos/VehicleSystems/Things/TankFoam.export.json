@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/TankFoam.png",
+  "source": "assets/vehicle-systems/generated/item-tank-foam/item-tank-foam-1.png",
+  "source_sha256": "c4ec5a20041f3e160e68f00c6c23044272a5b403639edc91060f1070f841764f",
+  "target_sha256": "a0e975e859cac812a4363dc82a1e9fde47ea32e5d56bff0e5046375d9f55d157",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "c4ec5a20041f3e160e68f00c6c23044272a5b403639edc91060f1070f841764f",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-29T13:56:07",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

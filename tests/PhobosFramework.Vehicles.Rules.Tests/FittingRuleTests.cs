@@ -84,10 +84,23 @@ public class FittingRuleTests
 
     [Theory]
     [InlineData(250, 1)]
-    [InlineData(250, 0.8)]
+    [InlineData(250, 0)]
     [InlineData(0, 1.5)]
     [InlineData(-10, 1.5)]
     public void NoTankOrNoGainAddsNothing(double capacity, double factor) => Assert.Equal(0, FittingRule.FuelCapacityOffset(capacity, factor), 6);
+
+    [Theory]
+    [InlineData(2830, 220, 1, 13)]    // the C-27J's foam
+    [InlineData(2830, 142, 2, 10)]    // the liner of each of its two wing tanks
+    [InlineData(120, 220, 1, 1)]    // a truck
+    [InlineData(440, 220, 1, 2)]    // exactly two, never three
+    [InlineData(0, 220, 1, 1)]
+    [InlineData(2830, 0, 1, 1)]
+    [InlineData(2830, 220, 0, 13)]
+    public void BiggerTanksTakeMoreUnits(double fuel, double unitFuel, int parts, int units) => Assert.Equal(units, FittingRule.UnitsForFuel(fuel, unitFuel, parts));
+
+    [Fact]
+    public void FoamTakesItsShareOfTheTank() => Assert.Equal(-141.5, FittingRule.FuelCapacityOffset(2830, 0.95), 6);
 
     [Fact]
     public void FuelAboveTheCapacityIsTheDifference() => Assert.Equal(80, FittingRule.FuelAbove(330, 250), 6);

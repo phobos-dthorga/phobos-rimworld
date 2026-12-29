@@ -41,7 +41,7 @@ every display mode: "skin armour: stops nothing aimed at it: thin sheet metal".
   and under load). **Repair the part to full health to clear them.**
 - **Every fault says what caused it**, in a grey line under the fault and in a diagnosis report: see [diagnosing a
   vehicle](vehicle-systems.md#diagnosing-a-vehicle).
-- **A shot-through fuel tank leaks fuel**, even parked, wherever the vehicle's maker did not already make its tank leak.
+- **A holed fuel tank leaks, even parked, and a burning or exploding round may burst it**: see [fuel tanks](#fuel-tanks).
 - **A hit on the battery or alternator can short the wiring**: a message names what stopped working (the headlights, a heater...),
   and the Systems tab says it is dead. Repair the part, or patch it in the field.
 - **A damaged oil pump wears the engine down over time, and a damaged gearbox slows the vehicle.**
@@ -92,6 +92,33 @@ another mod that makes a suitable part (RimThunder, Vanilla Vehicles Expanded), 
 
 **A salvaged-grade part is cheaper**: order the salvaged grade for a destroyed part in **Fittings and tunes**, and **salvaged
 vehicle parts** in the cargo pay for it as new materials would. It takes less punishment and faults more easily.
+
+## Fuel tanks
+
+**A plain bullet only makes a tank leak. A round that explodes or burns can burst it**, on the C-27J Spartan and the V-22 Osprey: about
+three seconds later a blast of fire goes off beneath the aircraft. It has to take enough health from the tank at once, and how much is
+enough depends on two things:
+
+- **How empty the tank is.** An emptier tank holds more vapour, so it bursts more easily. A full one is the hardest to burst.
+- **How hot it is outdoors.** Easiest on a hot day; in hard frost a full tank does not burst at all.
+
+**Point at a tank on the Health tab** to see the figure as it stands now. Other vehicles keep their makers' own rule: some have a
+small chance to blow up each time a badly damaged tank is hit.
+
+**Three fittings protect the tanks of any vehicle that has a fuel tank part**, other makers' vehicles too. Order them in **Fittings and
+tunes**:
+
+| Fitting | What it stops | What it costs you |
+| --- | --- | --- |
+| **Self-sealing fuel tank** | Leaks from small holes. The tank is still damaged and still needs repair | Weight. It goes on each tank by itself |
+| **Foam-filled fuel tanks** | Bursting, always | Weight, and 5% of the fuel they hold |
+| **Nitrogen inerting system** | Bursting, **only while the engine runs and it has power** | Weight, power, and parts that can be shot out |
+
+- **Foam or nitrogen, never both**: they take the same place, the **fuel safety bay**.
+- **None of them stops a large hole from leaking**, and leaking fuel feeds a fire.
+- **A bigger vehicle takes more** self-sealing liner and foam: the window says how many. Make both at the vehicle parts bench, or buy
+  them from traders who sell vehicle parts.
+- **Raiders' Spartan in crew armour has foam in its tanks**, so don't count on a lucky hit.
 
 ## Knocked out, not destroyed
 
@@ -218,7 +245,6 @@ message says when it reaches the crew.
 | --- | --- |
 | **Other factions' vehicles burn as yours do** | On |
 | **Fire underneath burns fireproof vehicles' tyres and hoses** | On |
-| **Leaking fuel feeds a vehicle fire** | Off |
 | **Burnt tyres can light again** | On |
 | **Burning tyres can burst** | Off |
 | **Ammunition aboard can cook off in a fire** | On |
@@ -227,7 +253,7 @@ message says when it reaches the crew.
 - **Other factions' vehicles burn as yours do**, so fire is a way to stop a raider's truck.
 - **Some vehicles never catch fire** (tanks and trains among them, as their makers built them), but **a ground fire under one
   still burns its tyres or tracks, belts and hoses**.
-- **Leaking fuel feeds the fire** (off by default): with it on, once the fire has worn the fuel tank into leaking, the fuel
+- **Leaking fuel feeds the fire**: once a tank leaks under a burning vehicle, the fuel
   catches as a **pool of fire on the ground** beneath the vehicle, which spreads and can set it alight again after an
   extinguisher. **Keep people and other vehicles clear.**
 - **Burnt tyres can light again**: a fire that reached a wheeled vehicle's tyres leaves them **smouldering for about two game

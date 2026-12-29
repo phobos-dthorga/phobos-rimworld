@@ -4,6 +4,45 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.977.0] - 2026-12-29 - Draft
+
+Fuel tanks that survive (docs/development/aircraft-protection.md, GP12 to GP15): slice gp-s2, on the owner's go of 29 Dec 2026, given by starting its session. The owner chose, by cards the same day, that a burst
+follows the round, how empty the tank is and the outdoor temperature, that it does so as kerosene would, that the three fittings go on any vehicle, that leaking fuel always feeds a fire, and that Vehicle
+Framework's leak fault is mended here and reported. The weights, costs, the size of hole a liner closes and the texts are agent-authored, for the owner to revise. One setting is removed: Leaking fuel feeds a
+vehicle fire, which was off by default and is now always on. The pictures of the foam and the liner are AI-generated (OpenAI gpt-image-2.6-sunburst) and the owner's picks; the inerting system's icon is drawn by script.
+
+### Added
+
+- **Three fittings that protect the fuel tanks of any vehicle**, other makers' too, under Fittings and tunes. A bigger vehicle takes more of the first two.
+- **Self-sealing fuel tank**: a liner that closes small holes, so the tank does not leak. It still needs repair. After vehicle tuning.
+- **Foam-filled fuel tanks**: they cannot burst, for some weight and 5% less fuel. After Firefoam.
+- **Nitrogen inerting system**: the tanks cannot burst while the engine runs and it has power, and they lose no room. After microelectronics. A vehicle takes this or the foam, not both.
+- **Self-sealing liners and fuel tank foam**, made at the vehicle parts bench or bought from traders who sell vehicle parts.
+- **The Health tab says what would burst a fuel tank now**, how full it is and how warm it is outdoors, when you point at one.
+- **Raiders' and visitors' vehicles may come with foam and liners in their tanks.**
+
+### Changed
+
+- **Leaking fuel always feeds a vehicle fire.** Its setting, Leaking fuel feeds a vehicle fire, is gone. A burning vehicle with a holed tank sets the ground beneath it alight, so put it out or move it off the grass.
+
+### Fixed
+
+- **A holed fuel tank no longer drains the sound ones beside it.** With two tanks and one small hole, a full C-27J Spartan ran dry in under a minute. The fault is Vehicle Framework's, mended here until it is mended there.
+- **A fuel tank holed under Combat Extended starts to leak at once.** It used to wait until something else touched the vehicle's health.
+
+### For modders
+
+- Reactor_PhobosTankBurst on a fuel tank part makes it burst by the round, its fill and the weather, in place of Vehicle Framework's chance. Its figures are in the Def PhobosFuelTankRules.
+- A fitting may ask for more units on a bigger vehicle (unitFuel), and stay when the part it was fitted from is lost (staysWithoutPart). It may grant SelfSealingTank, FuelTankFoam or FuelTankInerting.
+- A fit set may name upgrades (withUpgrades): a vehicle that arrives with them gets the set for certain.
+- A part-hit rule may stand aside when a liner closed the hole (unlessSealed).
+- The setting name fuelFeedsFire still reads in XML, and always answers on.
+- Two debug hits, a burning and an exploding round, and the fuel in the tanks under Vehicle systems: set a quantity.
+
+### Save compatibility
+
+- Safe to update mid-game. Every vehicle with a fuel tank gets a fuel safety bay, empty, and its other parts keep their wear.
+
 ## [0.976.0] - 2026-12-29 - Draft
 
 What D'thorga Vehicles 0.191.0 needs for the C-27J's fire bottles and cable controls (docs/development/aircraft-protection.md, GP16 and GP17): slice gp-s3 and slice gp-s4.1, on the owner's go of 29 Dec 2026,

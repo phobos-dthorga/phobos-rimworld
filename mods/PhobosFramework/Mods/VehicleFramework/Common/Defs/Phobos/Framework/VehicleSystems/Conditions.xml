@@ -140,7 +140,7 @@
 
   <Phobos.VehicleSystems.PhobosVehicleConditionDef>
     <!-- Framework 0.123.0, cross-links round three G11: a fuel tank shot through, on a vehicle whose author gave its tank no leak of its own (the
-         rule in Systems_Lubrication.xml passes over a tank with Vehicle Framework's Reactor_FuelLeak). The same ladder as the radiator's, as a
+         rule in Systems_Lubrication.xml passes over a tank with Vehicle Framework's Reactor_FuelLeak, and a hole a self-sealing liner closed). The same ladder as the radiator's, as a
          share of the tank an hour (authored): a seep loses a full tank in about two days, a bad leak in half a day, a tank torn open in about
          four hours. Agent-authored text, held for the owner's review. -->
     <defName>PhobosVehicleCondition_HoledTank</defName>

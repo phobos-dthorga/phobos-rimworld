@@ -1,6 +1,7 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows GP1 to GP26. **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
+**Status (29 Dec 2026):** designed, rows GP1 to GP26. **Built last: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was
+built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
 borrowed pictures until their own are made (the owner's go, 29 Dec 2026: piece `gp-s1.2`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
 `config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and so were three more the same day: the armour's own pictures, fire in the air (GP26) and a standby pump (GP18). None waits. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
@@ -21,8 +22,8 @@ marked *snippet* was read only as a search result's excerpt, and is unverified u
 - **Real aircraft survive in four layers**, and plate is the last and heaviest: not aimed at, not hit, not holed, not killed. This record follows them in that order.
 - **Plate cannot make a transport a tank.** Steel 30 mm thick weighs about 235 kg a square metre [C: steel is 7,850 kg a cubic metre]. Her hold's floor and walls are about 60 m² [I],
   so plating them would weigh more than her whole 11,300 kg payload. Real aircraft armour the people and the few things that kill the aircraft, and so does this design.
-- **Her worst weakness is not thin skin: it is her fuel.** Her wing tanks burst on a dice roll of Vehicle Framework's (1 hit in 10) that no fitting can quiet today [code]. Real
-  transports stop that with foam or nitrogen in the tanks, and those are here too.
+- **Her worst weakness is not thin skin: it is her fuel.** Until `gp-s2` her wing tanks burst on a dice roll of Vehicle Framework's that no fitting could quiet [code]. Now a burst follows the
+  round, how empty the tank is and the outdoor temperature, and foam or nitrogen in the tanks stops it, as on real transports.
 - **Height protects nothing today.** In the air she is hit as if she stood on the ground (the owner's choice of 18 Nov 2026 for the first build). GP3 proposes the later slice that
   choice left open, and the owner said yes to it **with Combat Extended only** (card `gp-height-reach`, 29 Dec 2026).
 - **Everything has a weight, and weight is carried mass** (the vehicles' rule): it takes cargo room and loads her engines. [The weight budget](#the-weight-budget) shows the trade
@@ -44,8 +45,12 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | Shall the Spartan's armour get its own pictures (piece `gp-s1.2`; card `gp-armour-pictures`)? | **Yes, all seven: five icons on this PC, the tile and the mat from the paid model, up to US$1 in all** · Only the five icons · All seven on this PC · Keep the borrowed ones | Yes, all seven |
 | Should an aircraft of ours be able to burn in the air (GP26; card `gp-air-fires`)? | **Yes, engine and fuel fires** · No, only on the ground | Yes, engine and fuel fires |
 | Should the Spartan also get a standby hydraulic pump, beside her cable controls (GP18; card `gp-standby-pack`)? | **Leave it out** · Build it, for every aircraft · Build it, for our own aircraft only | **Build it, for every aircraft** (not the agent's lean): "Mention though that this is our own choice of flavour. Or it could even be some hacked-together kind of thing in the lore of Rimworld ^ ^" |
+| How should the outdoor temperature move a burst (GP12)? Asked in `gp-s2`'s session, of the owner as the chemist | **Like kerosene**: the bar ×3 at -20 °C, ×1.75 at 20, ×1 at 38, ×0.75 at 50 · A gentle slope: ×1.5 at -20, ×1 at 20, ×0.75 at 40 · A hump, like the wide-cut fuel JP-4: ×1.5 at -40, ×0.85 from -20 to 15, ×1.5 at 40 | Like kerosene |
+| Vehicle Framework makes every sound tank leak once one leaks. What shall we do about it? (`gp-s2`) | **Fix it here, and draft a report for its author** · Draft a report only · Leave it for now | Fix it, and draft a report |
+| Shall the two new goods, tank foam and self-sealing liner, get pictures from the paid model? (`gp-s2`) | **Yes, up to US$0.60, two tries each** · Make all of them on this PC · Reuse pictures we have | Yes, up to US$0.60 |
+| "Leaking fuel feeds a vehicle fire" is a setting, off by default. Your rule of 16 Dec 2026 says that leaks and fire need none. What shall it be? (`gp-s2`) | **Always on, with the setting removed** · On by default, with the setting kept · Off by default, as it is | Always on, setting removed |
 
-The first row was answered in the session; the others in D'thorga Companion the same day. **An answer is not a go**: no slice is built on these until the owner gives its go.
+The first row was answered in the session; the next eight in D'thorga Companion the same day, and the last four in `gp-s2`'s session, that day too. **An answer is not a go**: no slice is built on these until the owner gives its go. (`gp-s2` had its go: the owner started its session.)
 The other two cards of the session are about the Spook, and are in [her record](vehicle-ac130u.md#the-owners-choices).
 
 **Earlier choices this record stands on, touches or would change:**
@@ -54,10 +59,10 @@ The other two cards of the session are about the Spook, and are in [her record](
 | --- | --- | --- |
 | Owner, 18 Nov 2026, on the agent's recommendation ([armour](archive/vehicle-armour.md), "In the air") | In the first build an aircraft in the air has the hit box it has on the ground; real height "may follow as a later slice" | GP3 **is that later slice, in a cheaper form**: it refuses shots by reach and never touches Combat Extended's per-bullet height code, which that record warned against. **The owner said yes, with Combat Extended only** (card `gp-height-reach`, 29 Dec 2026) |
 | Agent's row AR35, with the owner's card `ar-speed-miss` of 23 Dec 2026 ([attack runs](aircraft-attack-runs.md)) | "Under Combat Extended nothing is added" to shots at an aircraft | GP3 adds the reach rule under Combat Extended, by the owner's answer. **AR35's sentence is reworded in the commit that builds `gp-s5`, and not before**: until then it is true |
-| The trucks' record, 19 Nov 2026 ([militarised service vehicles](vehicle-militarised-service-vehicles.md)) | "A guard cannot remove a hazard": a tank still bursts when holed, whatever plate it has | **Kept for plates.** GP12 to GP15 add the real things that do stop a burst (foam, inerting). That sentence gains a pointer when `gp-s2` is built |
+| The trucks' record, 19 Nov 2026 ([militarised service vehicles](vehicle-militarised-service-vehicles.md)) | "A guard cannot remove a hazard": a tank still bursts when holed, whatever plate it has | **Kept for plates.** GP12 to GP15 add the real things that do stop a burst (foam, inerting). That sentence has pointed here since `gp-s2` |
 | The armour record's rule ([armour](archive/vehicle-armour.md)) | A real machine's class is chosen from a sourced threat; "where no source states one, the part is Skin" | The titanium tubs (GP19) break it on purpose, **by the owner's answer above**. Every other row keeps it: a class is chosen from the threat its source names |
 | The flight design ([flight over the map](archive/vehicle-flight-over-the-map.md)) | "One height per aircraft" | **Kept**: on card `gp-height-reach` the owner did not take the option of a low or high orbit, which would have ended it for circling aircraft |
-| Owner, 16 Dec 2026 (the root rules) | Leaks and fire need no setting in this game | **Kept**: GP12 adds none |
+| Owner, 16 Dec 2026 (the root rules) | Leaks and fire need no setting in this game | **Kept**: GP12 adds none, and `gp-s2` removed the one that stood against it, "Leaking fuel feeds a vehicle fire", which was off by default (the owner's card, 29 Dec 2026) |
 | Owner, 19 Nov 2026 (the vehicles' rules) | A kit's weight is carried mass; no drag | **Kept**: no row changes speed or fuel through the air, only through weight |
 | Owner, 8 Dec 2026 ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7) | Raiders get the "C-27J with its gun kit", for outlanders and pirates | **Kept.** GP23 adds a protected Spartan of theirs in richer raids only (the owner's card `gp-raiders-protected`) |
 | Owner's card, 15 Dec 2026 ([faction attacks](faction-attacks.md), FA75) | A commander's memory may weigh his next plan: yes, with a setting, on | **Kept**: "they learn" (GP25) joins that design and adds no card of its own |
@@ -88,7 +93,7 @@ any; whether she flies on without hydraulics; how high a rifle is of any use aga
 
 **A note on the fuel itself** [C, unsourced here; the owner is the chemist]. Whether the space above the fuel can burn depends on the fuel. Kerosene's vapour is too thin to burn below
 its flash point of about 38 °C, so a cool kerosene tank is hard to light. Petrol's vapour is usually too rich. The wide-cut fuel the Vietnam gunships burned, JP-4, sat between them and
-could burn over most of the temperatures aircraft fly in. Chemfuel is none of these, which is why GP12's rule is a card.
+could burn over most of the temperatures aircraft fly in. Chemfuel is none of these, which is why GP12's rule was a card: the owner chose the kerosene-like one.
 
 ## What she can fit today
 
@@ -102,7 +107,7 @@ Nothing here needs building. Each was read in the Defs on 29 Dec 2026 [code].
 | **Cabin oxygen** | Lets her cross high country between tiles with passengers | Her Fittings tab |
 
 What she **could not** fit on that day: any armour, a spall liner or armoured glass (all three since `gp-s1`), automatic fire suppression (since `gp-s3`), or anything for her
-tanks.
+tanks (since `gp-s2`).
 
 ## The four questions
 
@@ -196,36 +201,34 @@ armour record's [code]: Skin 2 mm, Splinter 5, Rifle 8, Armour-piercing rifle 15
   - **Here**: spall flies only behind plates of the Rifle class or more, and only with Combat Extended ([spall](archive/vehicle-spall.md)). So a liner does nothing on her bare skin,
     and matters the moment GP6 is fitted. It is made of the panels already sold (`PhobosVehicles_SpallLinerPanel`).
   - **Weight**: 150 kg, the Osprey's [code].
-- **GP12. A tank's burst follows what happened, not a roll** [A]. Today each wing tank carries Vehicle Framework's `Reactor_Explosive` at a chance of 0.1, and each engine one at 0.05
-  [code]: one hit in ten or twenty destroys her whatever was fired. On our own aircraft it becomes a reactor of ours that reads what the game holds:
-  - **What holed it**: only a round that explodes or burns can light a tank. A plain bullet makes a leak, as now.
+- **GP12. A tank's burst follows what happened, not a roll** [A; **built**]. Until `gp-s2` each wing tank carried Vehicle Framework's `Reactor_Explosive`, and each engine still does: a roll of 1
+  in 10 (the engines 1 in 20) at each hit once the part is below a quarter of its health [code]. **This corrects the first text here**, which said that one hit in ten destroyed her whatever was
+  fired: the roll came only on a tank already shot to pieces, and it lights a blast of fire under her, not her end by itself. On our own aircraft a tank now carries a reactor of ours that
+  reads what the game holds:
+  - **What holed it**: only a round that explodes or burns can light a tank. A plain bullet makes a leak, as before.
   - **How empty it is**: the emptier the tank, the more room for vapour, and the smaller the hit that bursts it. A full tank is the hardest to burst.
-  - **How warm it is outdoors** [O: "Those, and the outdoor temperature", card `gp-fuel-vapour`, 29 Dec 2026; the agent's lean was the first two alone]: a hot day makes a burst
-    easier and a freezing one harder, from the outdoor temperature the game holds for the map she is over. It is read when the hit lands, never each tick.
-  - **Proposed figures** [A, to tune in play]: the hit must do at least 15 damage to an empty tank, rising to 60 for a full one, after armour. **For temperature** [A, a first
-    figure for the owner, as the chemist, to set: chemfuel is no real fuel]: that bar is as written at 20 °C, a quarter lower at 40 °C and above, half as high again at -20 °C and
-    below, and a straight line between.
-  - **What the player is told**: the tank's line on the Health tab, and the message when one bursts, name all three facts (the round, how full, how warm), so the rule can be seen coming.
-  - **What a fitting does**: GP13 to GP15 raise that bar or remove the burst.
-  - **Other authors' vehicles keep Vehicle Framework's roll while they carry none of our tank fittings**: another author's dice are theirs (the shared rule). One that has our foam,
-    liner or inerting fitted has that roll quieted by one patch of ours, which stands down when none is fitted (the owner's card `gp-tank-fittings`; see
-    [fittings or nodes](#fittings-or-nodes)).
+  - **How warm it is outdoors** [O: "Those, and the outdoor temperature", card `gp-fuel-vapour`, 29 Dec 2026; the agent's lean was the first two alone]: from the outdoor temperature the game
+    holds for the map she is over, read when the hit lands, never each tick.
+  - **The figures**: a round must take 15 health from an empty tank at once, rising to 60 for a full one, after armour [A, to tune in play]. That bar is multiplied by the temperature, **like
+    kerosene** [O, `gp-s2`'s card]: ×3 at -20 °C, ×1.75 at 20, ×1 at 38, ×0.75 at 50 and above, in straight lines between. The table is in [what was built](#what-gp-s2-built).
+  - **What the player is told**: the tank's line on the Health tab gives the figure as it stands now, and the message when one bursts names the round, how full and how warm.
+  - **What a fitting does**: GP13 stops small leaks; GP14 and GP15 remove the burst.
+  - **Other authors' vehicles keep Vehicle Framework's roll while they carry neither foam nor inerting**: another author's dice are theirs (the shared rule). One that has either fitted has that
+    roll quieted by one patch of ours, which stands down when none is fitted (the owner's card `gp-tank-fittings`; see [fittings or nodes](#fittings-or-nodes)).
   - **No setting**: leaks and fire need none in this game [O, 16 Dec 2026].
-  - **What it changes elsewhere**: a blown tank is one of the hits that destroy an aircraft outright ([autonomous aircraft](autonomous-aircraft.md), UA40, built). With foam that
-    cause is gone, and UA40's row says so when this is built.
-  - **Risk**: it lowers one. **Needs**: C# for the reactor; a read of what Combat Extended tells us about a round (explosive, incendiary). Slice `gp-s2`.
-- **GP13. Self-sealing liners** [A]. A layer of raw rubber in the tank wall that swells shut when fuel reaches it [C].
-  - **Here**: a hole from a small round closes: no leak below a damage figure [A]. Larger holes leak as now. It does nothing for a burst.
-  - **Weight**: 200 kg [A; no figure was found].
-- **GP14. Foam** [A]. Open-cell foam filling the tanks, so a flame has nowhere to run. **Either foam or inerting**, not both: they fill the same place.
+- **GP13. Self-sealing liners** [A; **built**]. A layer of raw rubber in the tank wall that swells shut when fuel reaches it [C].
+  - **Here**: a hole from a small round closes and does not leak: up to 25 health taken at once, or 45 with Combat Extended, whose rounds take more [A]. A larger hole, or any torn by an
+    explosion, leaks as before. The tank is still hurt and still needs repair. It does nothing for a burst.
+  - **Weight**: 200 kg for her two tanks [A; no figure was found], in sheets of 10 kg, one for each 142 units a tank holds.
+- **GP14. Foam** [A; **built**]. Open-cell foam filling the tanks, so a flame has nowhere to run. **Either foam or inerting**, not both: they fill the same place, a fuel safety bay.
   - **Real basis**: the C-130J's 541 kg [P].
   - **Here**: a tank with foam does not burst. It still leaks and still feeds a fire. It takes 5% of her fuel room [A, below the one patent's 7%].
-  - **Weight**: 260 kg [A, about half the C-130J's, as her tanks are about half the size; the C-130J's fuel load was not sourced here].
-- **GP15. Nitrogen inerting** [A]. A machine that fills the space above the fuel with nitrogen-rich air.
+  - **Weight**: 260 kg [A, about half the C-130J's, as her tanks are about half the size; the C-130J's fuel load was not sourced here], in packs of 20 kg, one for each 220 units.
+- **GP15. Nitrogen inerting** [A; **built**]. A machine that fills the space above the fuel with nitrogen-rich air.
   - **Real basis**: the US Navy paper's system [P]. One secondary page says the real C-27J has one [S, snippet, not on Leonardo's page].
   - **Here**: a tank does not burst **while the machine runs**. It is a part that can be shot out and a load on her electrics; with it dead or unpowered the tanks are bare again.
     It costs no fuel room. Lighter and cleverer than foam, and it can fail: that is the choice.
-  - **Weight**: 150 kg [A, from the paper's 220 kg for a larger aircraft]. **Draws**: power, in the air and on the ground with engines running.
+  - **Weight**: 150 kg [A, from the paper's 220 kg for a larger aircraft]. **Draws**: 12 A, in the air and on the ground with an engine running [A].
 - **GP16. Fire bottles** [A; **built**]. Automatic fire suppression for her engines and her crew spaces.
   - **Real basis**: standard on transports [I]; counts were not found.
   - **Here**: the suppression built for the trucks ([fire](archive/vehicle-fire.md), FR10; the owner chose crew and engine nodes on 23 Nov 2026). Each puts out one fire by itself
@@ -321,8 +324,8 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
 - **Armour is upgrade nodes** [A]: each kit names her own parts, so it belongs to her tree.
 - **Tank protection is fittings for any vehicle** [O: "Fittings for any vehicle", card `gp-tank-fittings`, 29 Dec 2026]: every loadout of any mod has a fuel tank role, so a truck, a
   boat or another author's aircraft can take foam too. As fittings they also reach raiders through the built setting "Enemy vehicles may carry fittings" and its fit sets (the owner,
-  9 Nov 2026). On another author's vehicle a fitted foam must quiet Vehicle Framework's own roll: **one patch of ours on their reactor**, which stands down when none of our tank
-  fittings is fitted. `gp-s2` builds it, gives it a row in the Harmony table, and a watch in `config/patch-watch.json` if Vehicle Framework could one day say it in data.
+  9 Nov 2026). On another author's vehicle a fitted foam, or a running inerting machine, quiets Vehicle Framework's own roll: **one patch of ours on their reactor** (`TankFoamHoldsPatch`), which
+  stands down when neither is fitted. **Built** in `gp-s2`, with a watch in `config/patch-watch.json` for the day Vehicle Framework can say it in data.
 - **Fire bottles are fittings too** [A; built in `gp-s3`]: the two that exist already, which another author's armoured vehicle takes as well. The card asked of tank protection only, so this
   is the agent's choice. The cable controls are a node of her own tree. **The standby pump is a fitting for any aircraft** [O] (GP18).
 - **Her tree's shape, when built** (the four links): crew armour stands alone; heavy plates and the tubs are **either/or**, and each **needs** crew armour; the liner **needs** crew
@@ -335,7 +338,7 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
   at spawn by VehicleRaid's own `upgradeLoadouts` in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`. So **GP23: their Spartans may come protected, in richer raids only**
   [O: "Yes, in richer raids only", card `gp-raiders-protected`, 29 Dec 2026]: a **second entry in that file**, the gun kit with crew armour and tank foam, at a higher points cost and
   a larger smallest raid than the bare gunship's entry, which stays as it is, so small raids bring her bare as now. **Built** (`gp-s1`): 550 points, from raids of 5,000 [A]; in the
-  raids list alone, for the three factions that fly her. The foam joins the entry only once `gp-s2` has built it. The reach rule (GP3) holds for theirs as for ours.
+  raids list alone, for the three factions that fly her. **Her foam came with `gp-s2`**, by a fit set tied to the crew armour rather than by the raid's file ([what was built](#what-gp-s2-built)). The reach rule (GP3) holds for theirs as for ours.
 - **Parked at a base we attack**: armour is in the Def and the node, so a parked one has what it was given, and its parts can be shot out as any vehicle's.
 - **One we capture**: it keeps its kits and its fittings, and flies as ours.
 - **Fire bottles and cables**: raiders' Spartans come with neither [code: no fit set names the two suppression fittings, and no raid entry the node].
@@ -346,12 +349,12 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
 
 - **GP20. Weight** [**built** for the six kits] is carried mass on every row: it takes cargo room and loads her engines, and so lengthens her take-off roll by the rule that already reads her whole weight.
 - **GP21. Goods for traders**, each with its own row in `config/trade-stock.json` when built (a new item with none fails the gate): ceramic armour tiles, hold matting, tank foam,
-  self-sealing liner. The spall liner panel is sold already. A kit is built from these parts, never from raw steel alone. **Built**: the first two (`gp-s1`).
+  self-sealing liner. The spall liner panel is sold already. A kit is built from these parts, never from raw steel alone. **Built**: the first two (`gp-s1`) and the other two (`gp-s2`).
 - **GP22. Her logbook** (sketch, `gp-s9`): an entry when a plate stopped a round at a seat somebody was in. **One for a fight, never one for a hit** (the spall record's rule: "No
   message per hit"). The logbook already writes under-fire, spall and liner entries (`Service/VehicleStory.cs`).
 - **GP24. The same menu on the Osprey** [A; O: "Yes, after the Spartan's are built", card `gp-osprey-too`, 29 Dec 2026]: she has the armour kit and the liner; she lacks armoured
   glass, tank protection, fire bottles and heat suppressors. She gets them in a slice of her own, `gp-s8`, once the Spartan's are built. **Her armoured glass comes sooner, with the
-  Spartan's in `gp-s1`**, since it is the same small change (GP10). Tank protection reaches her with `gp-s2` anyway, being a fitting for any vehicle.
+  Spartan's in `gp-s1`**, since it is the same small change (GP10). Tank protection reached her with `gp-s2`, being a fitting for any vehicle.
 - **GP25. They learn.** In history the gunships were answered: first 37 mm and 57 mm guns, then missiles, until they could no longer fly there [S]. **Here that is not a new idea: it
   is FA74 and FA75** in [faction attacks](faction-attacks.md). A commander remembers "what killed his people (turrets, mortars, mines, aircraft, a battery)", and his memory aims his
   next plan (the owner's card of 15 Dec 2026: yes, with a setting, on; sketch slice `fa-s8`). This record adds no slice and no card for it, only two notes to that design:
@@ -384,6 +387,40 @@ D'thorga Framework 0.975.0 and D'thorga Vehicles 0.190.0, 29 Dec 2026. Every fig
   card `gp-armour-pictures`, 29 Dec 2026; piece `gp-s1.2`]: five icons made on this PC while the owner is not in a game, the tile and the mat from the paid model, up to US$1 in all. What
   is made waits for the owner's picks before it goes in.
 
+## What gp-s2 built
+
+D'thorga Framework 0.977.0 and D'thorga Vehicles 0.192.0, 29 Dec 2026. The temperature curve and the setting's end are the owner's [O]; every other figure is the agent's [A], for the owner to revise.
+
+**The health one burning or exploding round must take from a tank to burst it** (her tanks have 120 and the Osprey's 100 to 120, so a figure above that is a tank that cannot be burst that day):
+
+| Outdoors | Empty | Half full | Full |
+| --- | --- | --- | --- |
+| -20 °C | 45 | 113 | 180 |
+| 20 °C | 26 | 66 | 105 |
+| 38 °C | 15 | 38 | 60 |
+| 50 °C | 11 | 28 | 45 |
+
+| Fitting | Made of, for the Spartan | Work | Research | Weight on her |
+| --- | --- | --- | --- | --- |
+| Self-sealing fuel tank, on each tank | 10 sheets of self-sealing liner a tank | 4,000, skill 5 | vehicle tuning | 100 kg a tank |
+| Foam-filled fuel tanks, in the fuel safety bay | 13 packs of fuel tank foam | 8,000, skill 5 | firefoam | 260 kg, and 5% of the fuel |
+| Nitrogen inerting system, in the same bay | 45 steel, 8 components, 1 advanced component | 9,000, skill 8 | microelectronics | 150 kg |
+
+- **Any vehicle with a fuel tank part takes them**, any author's: 77 in the owner's game have one [code, `VehicleBindings.json`]. Sheets and packs follow the fuel each vehicle carries, so a car needs one of each.
+- **The goods**: a sheet is 12 chemfuel and 6 cloth, a pack 20 chemfuel, both at the vehicle parts bench, and sold by whoever sells vehicle parts. Chemfuel stands for rubber and polymer, as in our tyres.
+- **The fuel safety bay** is a part of ours beneath the vehicle, appended last (`lastOrder` 8), so no saved vehicle's parts move. The next part takes 9 or more. It is vehicle standard line VS25.
+- **Choices of the agent's to revise**: what one round takes from one tank in one tick is counted together, since Combat Extended deals a bullet and its fire apart; foam counts even when its bay is
+  wrecked, as it is in the tanks, while the nitrogen machine must stand and run; the blast is as large as it was (radius 4, fire, three seconds' fuse), whether the tank is full or empty,
+  although a full one would burn for longer; the player is told of a burst each time, and of one that was stopped at most once an hour for each vehicle.
+- **Raiders**: their Spartan in crew armour (GP23) always has foam. The raid's own file cannot say so, because it knows upgrades and not fittings, so a fit set does: `withUpgrades` names the crew
+  armour, and a vehicle that comes with it gets the set for certain. Others may come with lined and foam-filled tanks by the fit sets' ordinary chance.
+- **The Osprey's three tanks were bound to nothing** [code]: the aircraft loadout looked for a "fuel tank", and hers are called wing and forward tanks. They are bound now, so they take these
+  fittings, a fire wears them as it wears any tank, and replacing one costs what a fuel tank costs.
+- **A fault of Vehicle Framework's, mended here**: while one tank leaks, every sound tank beside it loses a unit of fuel each tick. The patch is row 35 of [the
+  register](temporary-patches.md); the report is drafted for the owner. The same day's reading found that Combat Extended does not tell Vehicle Framework that a tank's health changed, so a
+  tank shot under it did not begin to leak until something else asked; ours asks at each hit.
+- **Pictures**: the two goods from the paid model, each the owner's pick of two (foam try 1, liner try 2, US$0.22 in all); the inerting system's icon by script.
+
 ## What gp-s3 and gp-s4 built
 
 D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every figure here is the agent's [A], for the owner to revise.
@@ -403,7 +440,7 @@ D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every fig
 ## Thought through ahead
 
 - **A power cut mid-fit or mid-flight**: a kit's state is its upgrade node's, which Vehicle Framework already saves; a fitting's is ours and saved the same way. Nothing new is kept.
-- **Strangers' vehicles**: armour nodes touch only our trees. Tank fittings would reach any mod's vehicle, which is why they were a card. Fire bottles reach another author's armoured vehicle, as before.
+- **Strangers' vehicles**: armour nodes touch only our trees. Tank fittings reach any mod's vehicle, which is why they were a card. Fire bottles reach another author's armoured vehicle, as before.
 - **Another game**: the reach sum and the tank's burst are RimWorld engine code. A next game would need its own hook where a shot is launched, and a fuel level to read.
 - **The game or Combat Extended changing**: the reach check sits in a prefix `scripts/upstream.py` already watches; nothing is patched inside Combat Extended's bullets.
 - **Speed slipping back**: nothing ticks; measured in a recording before `gp-s5` is called done.
@@ -411,12 +448,12 @@ D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every fig
 
 ## Slices
 
-`gp-s1`, `gp-s3` and `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
+`gp-s1` to `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
 
 | Slice | What | After |
 | --- | --- | --- |
 | `gp-s1` | **Built, but its own pictures**, which have the owner's go. Crew armour, heavy plates, hold matting, engine guards, armoured glazing (the Osprey's too) and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23). **Raiders** [O]: a second, protected entry in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`, for richer raids only; the bare entry is left alone | Shares her tree with `rb-s4` and `f35-s17` |
-| `gp-s2` | Tanks that survive: the burst that follows the round, how empty the tank is and the outdoor temperature [O]; self-sealing, foam and inerting as fittings for any vehicle [O], with the one patch that quiets Vehicle Framework's roll where one is fitted (GP12 to GP15) | - |
+| `gp-s2` | **Built.** Tanks that survive: the burst that follows the round, how empty the tank is and the outdoor temperature [O]; self-sealing, foam and inerting as fittings for any vehicle [O], with the one patch that quiets Vehicle Framework's roll where one is fitted (GP12 to GP15) | - |
 | `gp-s3` | **Built.** Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
 | `gp-s4` | **Built.** Controls that work without hydraulics (GP17). Its second piece, the standby pump, is slice `gp-s11` now | - |
 | `gp-s5` | Height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
@@ -428,7 +465,7 @@ D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every fig
 | `gp-s11` (sketch) | A standby hydraulic pump, a fitting for any aircraft with boosted controls [O] (GP18) | `gp-s4` |
 
 **Each build must also**: tighten [the Osprey and Spartan chapter](../player-guide/osprey-and-spartan.md) before adding to it (it is close to its budget); reword and prove
-again any test row whose claim it changes (`gp-s2`: rows 158 and 3304; `gp-s5`: rows 3300 to 3311), never leave one standing on old proof; and mind the low loader's uncommitted draft
+again any test row whose claim it changes (`gp-s2` did rows 158, 398 and 3304; `gp-s5`: rows 3300 to 3311), never leave one standing on old proof; and mind the low loader's uncommitted draft
 (worktree `ll-build`), which shares `config/fitting-depth.json`, `config/test-evidence.json` and D'thorga Vehicles' changelog.
 
 ## Not read in full

@@ -408,7 +408,6 @@
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
           <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>
           <li><setting>vehicles.fireWearUnderFireproof</setting><value>true</value></li>
-          <li><setting>vehicles.fuelFeedsFire</setting><value>false</value></li>
           <li><setting>vehicles.tyreBursts</setting><value>false</value></li>
           <li><setting>vehicles.batteryFires</setting><value>false</value></li>
           <li><setting>vehicles.flaresStartFires</setting><value>false</value></li>
@@ -432,7 +431,6 @@
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
           <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>
           <li><setting>vehicles.fireWearUnderFireproof</setting><value>true</value></li>
-          <li><setting>vehicles.fuelFeedsFire</setting><value>false</value></li>
           <li><setting>vehicles.tyreBursts</setting><value>false</value></li>
           <li><setting>vehicles.batteryFires</setting><value>false</value></li>
           <li><setting>vehicles.flaresStartFires</setting><value>false</value></li>
@@ -441,7 +439,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, and leaking fuel feeds a fire, burning tyres burst, batteries can catch fire and flares can start fires where they land.</description>
+        <description>As built, and burning tyres burst, batteries can catch fire and flares can start fires where they land.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.ammoCookOff</setting><value>true</value></li>
@@ -455,7 +453,6 @@
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
           <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>
           <li><setting>vehicles.fireWearUnderFireproof</setting><value>true</value></li>
-          <li><setting>vehicles.fuelFeedsFire</setting><value>true</value></li>
           <li><setting>vehicles.tyreBursts</setting><value>true</value></li>
           <li><setting>vehicles.batteryFires</setting><value>true</value></li>
           <li><setting>vehicles.flaresStartFires</setting><value>true</value></li>

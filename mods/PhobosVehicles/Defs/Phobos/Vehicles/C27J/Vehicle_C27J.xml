@@ -424,7 +424,9 @@
         </categories>
       </li>
       <li>
-        <!-- Its fuel is in its wings [I]: one tank a side, each feeding its own engine (the loadout's side tanks). -->
+        <!-- Its fuel is in its wings [I]: one tank a side, each feeding its own engine (the loadout's side tanks). It bursts by our own rule
+             (Framework 0.977.0; docs/development/aircraft-protection.md, GP12): only to a round that explodes or burns, and sooner the
+             emptier it is and the hotter the day. The blast is what it was. -->
         <key>LeftWingFuelTank</key>
         <label>left wing tank</label>
         <health>120</health>
@@ -440,9 +442,7 @@
         </hitbox>
         <reactors>
           <li Class="Vehicles.Reactor_FuelLeak" />
-          <li Class="Vehicles.Reactor_Explosive">
-            <chance>0.1</chance>
-            <healthPercent>0.25</healthPercent>
+          <li Class="Phobos.VehicleSystems.Reactor_PhobosTankBurst">
             <radius>4</radius>
             <damageDef>Flame</damageDef>
           </li>
@@ -464,9 +464,7 @@
         </hitbox>
         <reactors>
           <li Class="Vehicles.Reactor_FuelLeak" />
-          <li Class="Vehicles.Reactor_Explosive">
-            <chance>0.1</chance>
-            <healthPercent>0.25</healthPercent>
+          <li Class="Phobos.VehicleSystems.Reactor_PhobosTankBurst">
             <radius>4</radius>
             <damageDef>Flame</damageDef>
           </li>

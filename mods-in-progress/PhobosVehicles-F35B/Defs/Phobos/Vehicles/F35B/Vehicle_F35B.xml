@@ -417,9 +417,7 @@
         </hitbox>
         <reactors>
           <li Class="Vehicles.Reactor_FuelLeak" />
-          <li Class="Vehicles.Reactor_Explosive">
-            <chance>0.1</chance>
-            <healthPercent>0.25</healthPercent>
+          <li Class="Phobos.VehicleSystems.Reactor_PhobosTankBurst">
             <radius>4</radius>
             <damageDef>Flame</damageDef>
           </li>
@@ -441,9 +439,7 @@
         </hitbox>
         <reactors>
           <li Class="Vehicles.Reactor_FuelLeak" />
-          <li Class="Vehicles.Reactor_Explosive">
-            <chance>0.1</chance>
-            <healthPercent>0.25</healthPercent>
+          <li Class="Phobos.VehicleSystems.Reactor_PhobosTankBurst">
             <radius>4</radius>
             <damageDef>Flame</damageDef>
           </li>
@@ -465,9 +461,7 @@
         </hitbox>
         <reactors>
           <li Class="Vehicles.Reactor_FuelLeak" />
-          <li Class="Vehicles.Reactor_Explosive">
-            <chance>0.1</chance>
-            <healthPercent>0.25</healthPercent>
+          <li Class="Phobos.VehicleSystems.Reactor_PhobosTankBurst">
             <radius>4</radius>
             <damageDef>Flame</damageDef>
           </li>

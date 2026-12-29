@@ -536,11 +536,13 @@ public class Dialog_PhobosVehicleFittings : KitPanel
     /// <summary>The word across a choice's foot while research holds it back (the owner's card of 25 Nov 2026: dimmed alone, it "looked normal").</summary>
     static string NeedsResearchMark => "PhobosVehicleSystems_MarkNeedsResearch".Translate();
 
-    /// <summary>Says when this vehicle takes several units in series (Framework 0.333.0: two 12-volt house batteries on 24-volt electrics).</summary>
+    /// <summary>Says when a part of this vehicle takes several units: in series (Framework 0.333.0: two 12-volt house batteries on 24-volt
+    /// electrics), or for the size of its tanks (Framework 0.977.0: foam and liners).</summary>
     string? UnitsNote(PhobosVehicleFittingDef def)
     {
         int units = Fittings.UnitsOf(def);
         if (units <= 1) return null;
+        if (def.unitFuel > 0f) return "PhobosFuelTank_UnitsNote".Translate(units.Named("COUNT")).Resolve();
         return "PhobosVehicleSystems_FitUnitsNote".Translate(units.Named("COUNT"), ((int)def.unitVolts).Named("UNIT"), ((int)(def.unitVolts * units)).Named("VOLTS")).Resolve();
     }
 

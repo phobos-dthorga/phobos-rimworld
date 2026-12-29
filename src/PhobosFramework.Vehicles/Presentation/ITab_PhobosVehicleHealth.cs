@@ -800,7 +800,7 @@ public class ITab_PhobosVehicleHealth : KitTab
                     : "PhobosVehicleSystems_FitWaitingLine".Translate((waiting.fitting?.label ?? "").Named("FITTING")).Resolve();
                 row.Conditions.Add(new ConditionRow { Label = line, Colour = PhobosWidgets.Off });
             }
-            if (leaking && HasReactor<Reactor_FuelLeak>(part)) row.Conditions.Add(new ConditionRow { Label = "PhobosVehicleSystems_HealthLeaking".Translate(), Colour = PhobosWidgets.Bad });
+            if (leaking && comp.FuelTanks.Leaks(part)) row.Conditions.Add(new ConditionRow { Label = "PhobosVehicleSystems_HealthLeaking".Translate(), Colour = PhobosWidgets.Bad });
             if (systems != null) foreach (SystemState state in systems) row.Conditions.AddRange(Stages(state));
             AddConditions(comp, part, figures, row);
             // Test row 102: the avionics bay we append, listed among the tab's parts, by its vehicle's Def.
@@ -927,7 +927,9 @@ public class ITab_PhobosVehicleHealth : KitTab
                     if (Seen.Wants("vehicles.armour-class-shown", part.vehicle, shown)) Seen.Note("vehicles.armour-class-shown", part.vehicle, armourClass.defName, shown);
                 }
             }
-            if (HasReactor<Reactor_Explosive>(part)) text.Append('\n').Append("PhobosVehicleSystems_HealthReactorExplosive".Translate());
+            // A fuel tank says when it bursts, what stops it, and what its liner closed (Framework 0.977.0).
+            if (FuelTankText.Lines(part, figures) is { } tank) text.Append('\n').Append(tank);
+            else if (HasReactor<Reactor_Explosive>(part)) text.Append('\n').Append("PhobosVehicleSystems_HealthReactorExplosive".Translate());
             return text.ToString();
         }
     }

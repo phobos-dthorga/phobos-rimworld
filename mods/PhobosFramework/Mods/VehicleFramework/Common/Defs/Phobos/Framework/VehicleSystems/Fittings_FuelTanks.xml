@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Fuel tanks that survive (Framework 0.977.0; docs/development/aircraft-protection.md, GP12 to GP15; the owner's cards gp-tank-burst and
+    gp-tank-fittings, 29 Dec 2026: a holed tank's burst follows the round, how empty the tank is and the temperature outdoors; liners, foam and
+    nitrogen are fittings any vehicle can take). The rules are PhobosFramework.Vehicles/Systems/VehicleFuelTanks.cs. Each figure is authored
+    unless it says whose it is.
+  -->
+  <Phobos.VehicleSystems.PhobosFuelTankRulesDef>
+    <defName>PhobosFuelTankRules</defName>
+    <!-- The health a tank must lose to one round for it to burst, if the round explodes or burns: 15 with nothing in it but vapour, 60 brim
+         full, straight between. Our tanks have 100 to 120. A plain bullet never bursts one: it makes a leak. -->
+    <burstLossEmpty>15</burstLossEmpty>
+    <burstLossFull>60</burstLossFull>
+    <!-- What those are multiplied by at an outdoor temperature in degrees Celsius: like kerosene, too cold to make much vapour below about 38
+         (the owner's card of 29 Dec 2026: "Kerosene-like"). -->
+    <burstLossByTemperature>
+      <points>
+        <li>(-20, 3)</li>
+        <li>(20, 1.75)</li>
+        <li>(38, 1)</li>
+        <li>(50, 0.75)</li>
+      </points>
+    </burstLossByTemperature>
+    <!-- The largest hole a self-sealing liner closes: a rifle's or a heavy machine gun's in the game's own figures, and the same under Combat
+         Extended, whose rounds take more from a part. -->
+    <sealedLoss>25</sealedLoss>
+    <sealedLossCombatExtended>45</sealedLossCombatExtended>
+    <heldMessageHours>1</heldMessageHours>
+  </Phobos.VehicleSystems.PhobosFuelTankRulesDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <!-- GP13. A real self-sealing tank has a layer of raw rubber between cured ones, which swells where fuel touches it and closes the hole. One
+         liner a tank, in sheets of 10 kg, one for each 142 units the tank holds: ten sheets, 100 kg, for each of the C-27J's two. -->
+    <defName>PhobosFitting_SelfSealingTank</defName>
+    <iconPath>Phobos/VehicleSystems/Things/TankLiner</iconPath>
+    <label>self-sealing fuel tank</label>
+    <description>A rubber liner inside the fuel tank that swells where fuel touches it and closes the hole behind a bullet, so the tank does not leak. A hole too large for it, or one torn by an explosion, stays open. The tank is still damaged and still needs repair. A bigger tank takes more sheets of liner, and weighs more.</description>
+    <roles><li>FuelTank</li></roles>
+    <materials><PhobosVehicleSystems_TankLiner>1</PhobosVehicleSystems_TankLiner></materials>
+    <unitFuel>142</unitFuel>
+    <kilograms>10</kilograms>
+    <work>4000</work>
+    <minSkill>5</minSkill>
+    <researchPrerequisite>PhobosResearch_VehicleTuning</researchPrerequisite>
+    <grants><li>SelfSealingTank</li></grants>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <!-- GP14. Open-celled polyurethane foam packed into a tank stops a flame front from crossing the vapour; it takes a little of the room and
+         keeps back a little of the fuel. One pack of 20 kg for each 220 units the vehicle holds: thirteen packs, 260 kg, in the C-27J. It is
+         spread through every tank, so losing the bay it was fitted from does not undo it (staysWithoutPart). -->
+    <defName>PhobosFitting_TankFoam</defName>
+    <iconPath>Phobos/VehicleSystems/Things/TankFoam</iconPath>
+    <label>foam-filled fuel tanks</label>
+    <description>Open-celled foam packed into every fuel tank. A flame cannot travel through it, so a round that would have burst a tank does not. It takes no power and nothing switches it off. It takes up a little of the tanks' room, so they hold a little less fuel, and it does nothing about leaks. Bigger tanks take more packs of foam, and weigh more. Any fuel the tanks can no longer hold is drained into containers beside the vehicle.</description>
+    <roles><li>FuelSafetyBay</li></roles>
+    <materials><PhobosVehicleSystems_TankFoam>1</PhobosVehicleSystems_TankFoam></materials>
+    <unitFuel>220</unitFuel>
+    <kilograms>20</kilograms>
+    <work>8000</work>
+    <minSkill>5</minSkill>
+    <researchPrerequisite>Firefoam</researchPrerequisite>
+    <fuelCapacityFactor>0.95</fuelCapacityFactor>
+    <staysWithoutPart>true</staysWithoutPart>
+    <grants><li>FuelTankFoam</li></grants>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <!-- GP15. A machine that takes air from the engine, passes it through membranes that hold back oxygen, and feeds the nitrogen to the tanks.
+         It takes the same bay as the foam: a vehicle has one or the other. It costs no fuel room, but it needs the engine and its power. -->
+    <defName>PhobosFitting_FuelTankInerting</defName>
+    <iconPath>Phobos/VehicleSystems/Fittings/FuelTankInerting</iconPath>
+    <label>nitrogen inerting system</label>
+    <description>A machine that takes air from the running engine, filters most of the oxygen out of it and fills the space above the fuel with the nitrogen that is left, so a round that would have burst a tank does not. The tanks keep all their room. It works only while the engine runs and it has power: a parked vehicle, or one with a flat battery or a wrecked fuel safety bay, has no protection. It does nothing about leaks.</description>
+    <roles><li>FuelSafetyBay</li></roles>
+    <materials><Steel>45</Steel><ComponentIndustrial>8</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></materials>
+    <kilograms>150</kilograms>
+    <work>9000</work>
+    <minSkill>8</minSkill>
+    <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    <grants><li>FuelTankInerting</li></grants>
+    <feed>
+      <load>fuelTankInerting</load>
+      <engineRunning>true</engineRunning>
+    </feed>
+    <loads>
+      <li>
+        <name>fuelTankInerting</name>
+        <label>nitrogen inerting</label>
+        <description>Fills the space above the fuel with nitrogen, so the tanks cannot burst. It runs while the engine turns.</description>
+        <amps>12</amps>
+        <shedOrder>7</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+    </loads>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosVehicleSystems_TankLiner</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <label>self-sealing liner</label>
+    <description>A sheet of layered rubber and cloth for the inside of a fuel tank. The middle layer swells where fuel touches it and closes a bullet hole. A mechanic fits it at the vehicle; a big tank takes many sheets.</description>
+    <graphicData>
+      <texPath>Phobos/VehicleSystems/Things/TankLiner</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>10</Mass>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <MarketValue>50</MarketValue>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosVehicleSystems_TankFoam</defName>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <label>fuel tank foam</label>
+    <description>A pack of open-celled foam blocks, cut to go through a fuel tank's filler and fill it. Fuel flows through it freely; a flame does not. A mechanic fits it at the vehicle; bigger tanks take more packs.</description>
+    <graphicData>
+      <texPath>Phobos/VehicleSystems/Things/TankFoam</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.95</drawSize>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Mass>20</Mass>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+      <MarketValue>65</MarketValue>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- Chemfuel stands for the rubber and the polymer, as in our tyres and belts: a gameplay simplification. -->
+  <RecipeDef>
+    <defName>PhobosVehicleSystems_MakeTankLiner</defName>
+    <label>make self-sealing liner</label>
+    <description>Lay up a sheet of rubber and cloth that closes bullet holes in a fuel tank.</description>
+    <jobString>Making a self-sealing liner.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <workAmount>900</workAmount>
+    <ingredients>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>12</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>6</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Chemfuel</li><li>Cloth</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosVehicleSystems_TankLiner>1</PhobosVehicleSystems_TankLiner></products>
+    <skillRequirements><Crafting>5</Crafting></skillRequirements>
+    <researchPrerequisite>PhobosResearch_VehicleTuning</researchPrerequisite>
+    <recipeUsers><li>PhobosVehicles_PartsBench</li></recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>PhobosVehicleSystems_MakeTankFoam</defName>
+    <label>make fuel tank foam</label>
+    <description>Foam and cut a pack of open-celled blocks that stop a fuel tank from bursting.</description>
+    <jobString>Making fuel tank foam.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>900</workAmount>
+    <ingredients>
+      <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>20</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosVehicleSystems_TankFoam>1</PhobosVehicleSystems_TankFoam></products>
+    <skillRequirements><Crafting>5</Crafting></skillRequirements>
+    <researchPrerequisite>Firefoam</researchPrerequisite>
+    <recipeUsers><li>PhobosVehicles_PartsBench</li></recipeUsers>
+  </RecipeDef>
+
+  <!-- Other factions' vehicles: some come with their tanks lined and filled. -->
+  <Phobos.VehicleSystems.PhobosVehicleFitSetDef>
+    <defName>PhobosFitSet_ProtectedTanks</defName>
+    <minTech>Industrial</minTech>
+    <maxTech>Archotech</maxTech>
+    <fittings>
+      <li>PhobosFitting_SelfSealingTank</li>
+      <li>PhobosFitting_TankFoam</li>
+    </fittings>
+  </Phobos.VehicleSystems.PhobosVehicleFitSetDef>
+
+  <!-- GP23 (the owner's card gp-raiders-protected, 29 Dec 2026: "Yes, in richer raids only"): an aircraft that comes with crew armour comes
+       with foam in its tanks too. The armour is an upgrade the raid gives it, and only the richer raids' does. -->
+  <Phobos.VehicleSystems.PhobosVehicleFitSetDef>
+    <defName>PhobosFitSet_FoamWithCrewArmour</defName>
+    <withUpgrades>
+      <li>CrewArmour</li>
+    </withUpgrades>
+    <fittings>
+      <li>PhobosFitting_TankFoam</li>
+    </fittings>
+  </Phobos.VehicleSystems.PhobosVehicleFitSetDef>
+</Defs>

@@ -147,8 +147,9 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
   sometimes the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
 - **Defensive aids**, an upgrade: an infrared jammer, and 60 chaff and flare cartridges haulers load.
 - **Cable controls**, an upgrade (80 kg): with the hydraulics lost it keeps 70% of its flight control, not half.
-- **Fire bottles**, for the engines and for the crew spaces: fit them under **Fittings and tunes**, after **Firefoam**. Each puts out
-  one fire by itself, **on the ground**: nothing burns in the air.
+- **Fire bottles**, for the engines and the crew spaces: **Fittings and tunes**, after **Firefoam**. Each puts out
+  one fire by itself, **on the ground** only.
+- **Its fuel tanks can burst**: [how to stop that](vehicle-damage-and-repairs.md#fuel-tanks).
 - **Enemy C-27Js bring paratroopers**, and your guns can shoot them down. With VehicleRaid Framework
   gunships raid too, some of them armoured in the biggest raids.
 

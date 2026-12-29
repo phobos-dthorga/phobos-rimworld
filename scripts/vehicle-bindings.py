@@ -131,6 +131,9 @@ def below_standard(data: dict, std: dict | None = None) -> dict:
                 continue
             if line.get('trackedOnly') and vehicle['def'] not in tracked:
                 continue
+            # Framework 0.977.0 (VS25): a line that only makes sense beside another part, such as a fuel tank's own guards.
+            if line.get('withRole') and line['withRole'] not in roles:
+                continue
             # Framework 0.382.0 (VS16): a line asking for a systems schematic page, judged by the report's own "schematic" (the page the game
             # chose, empty for none); a report from before has none, and such a line then waits for a game start.
             if line.get('schematic') and 'schematic' not in vehicle:

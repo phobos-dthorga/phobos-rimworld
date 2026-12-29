@@ -56,7 +56,9 @@ to power and fuel is on [engines and drivetrains](engines-and-drivetrain.md); wh
 - **Work and cost**: the listed work and materials × a weight factor (against 5,000 kg, held between 0.5 and 3) × "Time to fit and
   tune" or "Materials to fit and tune", counts rounded up, never to nothing. A packed machine named as a material stays one
   machine. Taking a fitting off is half its work.
-- **Lost with its part**: a part at 0 health loses its fitting and any work ordered on it, with a message on the player's vehicle.
+- **Lost with its part**: a part at 0 health loses its fitting and any work ordered on it, with a message on the player's vehicle. One with
+  `staysWithoutPart` (tank foam) stays.
+- **More units for more fuel**: with `unitFuel`, a vehicle takes one unit for each part of that much its tanks were built to hold.
 - **New tyres** take away their share of tread wear. **Extra tanks** raise Vehicle Framework's own fuel capacity, with no Harmony;
   fuel over the new capacity is drained into containers when a mechanic removes a tank, and lost when a tank is destroyed.
 - **Abilities** count only while the fitting counts and its part stands. The sling, camp, litters, winch, fire fighting, the ECM
@@ -74,6 +76,7 @@ to power and fuel is on [engines and drivetrains](engines-and-drivetrain.md); wh
 | Heavy-duty brakes | Brakes; per axle | brake wear × 0.6, heat × 0.75 | 3,000, 4 |
 | Avionics kits (4) | Avionics and kit mounts; aircraft | a capability's floor to 1 | 2,400 to 6,000 |
 | Pegasus 11-61 (Harrier); R-195 (Su-25); uprated TF34 (A-10) | Engines; the jets matched | thrust × 1.088 / 1.10 / 1.15 | 10,000 to 14,000 |
+| Self-sealing fuel tank; foam; nitrogen inerting | Fuel tank; fuel safety bay | small holes do not leak; no burst, capacity × 0.95; no burst while it runs | 4,000 to 9,000, 5 to 8 |
 | Camp and cab accessories | Roof mount, side rail, berth, fridge bay … | abilities and 1 to 150 kg; most give their kit back | 300 to 9,000 |
 
 ### Tunes and boost
@@ -104,7 +107,7 @@ taken.
 
 On another faction's vehicle's first spawn, with "Enemy vehicles may carry fittings" on, a 0.25 chance of a set picked by weight
 among those whose tech window holds the faction's level and that fit something. Each fitting goes on every free part of its roles;
-each tune replaces its axis. Twelve sets ship: four general, a camp tourer, two aircraft refits, two Close Air Support, two
+each tune replaces its axis. A set with `withUpgrades` is no matter of chance: a vehicle that comes with those upgrades gets it. Fourteen sets ship: four general, two for fuel tanks, a camp tourer, two aircraft refits, two Close Air Support, two
 Prowler and a Harrier. A captured vehicle keeps what it carries.
 
 ### Older saves
@@ -258,7 +261,7 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
   `finalDriveFactor`, `parameterFactors`. Nine.
 - **[`PhobosVehiclePartGradeDef`][u3]**: cost, health and fault factors, `holdsFitting`, `paidWithSalvage`, skill, research.
   Three.
-- **[`PhobosVehicleFitSetDef`][u4]**: tech window, `weight`, `fittings`, `tunes`. Twelve.
+- **[`PhobosVehicleFitSetDef`][u4]**: tech window, `weight`, `fittings`, `tunes`, `withUpgrades`. Fourteen.
 - **[`PhobosVehicleFamilyDef`][u5]**: `order`, `fittings`, `switchOn`. Five.
 - **On an upgrade tree**: [`PhobosUpgradeAnyOf`][u6] (`links`: `node`, `anyOf`, `holdsParent`) and
   [`PhobosUpgradeCostsLikeTunes`][u7]. **Upgrade classes**: [`PhobosSystemsUpgrade`][u8] and [`PhobosAutoTargetUpgrade`][u9]

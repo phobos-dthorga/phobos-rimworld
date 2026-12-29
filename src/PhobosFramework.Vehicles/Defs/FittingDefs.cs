@@ -78,6 +78,11 @@ public class PhobosVehicleFittingDef : Def
     /// <summary>Kilograms the fitting takes from the vehicle's cargo capacity while fitted (Framework 0.129.0, vehicle accessories: a flat
     /// weight rather than a share, so a 20 kg fridge costs a road train what it costs a ute). No drag or speed change (owner).</summary>
     public float kilograms;
+    /// <summary>
+    /// Stays fitted, and goes on working, when its part is wrecked (Framework 0.977.0, GP14): foam is in the tanks, and the part it is fitted
+    /// through is only where it is ordered. Every other fitting is lost with its part (owner).
+    /// </summary>
+    public bool staysWithoutPart;
     /// <summary>What taking the fitting off gives back into the cargo (owner, 13 Nov 2026: a removed accessory gives its kit back; brackets
     /// and wiring are not returned). Empty: nothing comes back, as before.</summary>
     public List<ThingDefCountClass> givesBack = new();
@@ -88,6 +93,12 @@ public class PhobosVehicleFittingDef : Def
     /// on any vehicle.
     /// </summary>
     public float unitVolts;
+    /// <summary>
+    /// The fuel one unit of this fitting covers (Framework 0.977.0; docs/development/aircraft-protection.md, GP13 and GP14): foam for the fuel
+    /// tanks, or a liner. The fuel the vehicle was built to hold, shared by the parts the fitting goes on, says how many units each part takes,
+    /// so its materials, its kilograms and what comes back grow with the tanks (FittingRule.UnitsForFuel). 0: one unit on any vehicle.
+    /// </summary>
+    public float unitFuel;
     /// <summary>
     /// A system quantity that travels with the kit (Framework 0.333.0: a house battery's charge, "houseCharge"): fitting it sets the
     /// quantity from the kits it was made from (their <c>CompPhobosCharges</c>), and taking it off writes the quantity back into the kits
@@ -190,7 +201,8 @@ public class PhobosVehicleFittingDef : Def
             if (spec.parameter.NullOrEmpty()) yield return "a parameter floor names no parameter";
         }
         if (kilograms < 0f) yield return "kilograms must not be below 0";
-        if (unitVolts < 0f) yield return "unitVolts must not be below 0";
+        if (unitVolts < 0f || unitFuel < 0f) yield return "unitVolts and unitFuel must not be below 0";
+        if (unitVolts > 0f && unitFuel > 0f) yield return "takes its units from unitVolts or from unitFuel, not both";
         if (!kitCarries.NullOrEmpty() && givesBack.Count == 0) yield return "kitCarries needs a kit in givesBack to carry it";
         if (gridWatts < 0f) yield return "gridWatts must not be below 0";
         if (gridWhen != null && gridWatts <= 0f) yield return "gridWhen has no gridWatts to switch";
@@ -299,8 +311,14 @@ public class PhobosVehicleFitSetDef : Def
     public float weight = 1f;
     public List<PhobosVehicleFittingDef> fittings = new();
     public List<PhobosVehicleTuneDef> tunes = new();
+    /// <summary>
+    /// Upgrade nodes, by key (Framework 0.977.0; docs/development/aircraft-protection.md, GP23). A set that names any goes for certain on
+    /// another faction's vehicle that comes with all of them, whatever its tech level, and is never one of those chosen by chance: a raid that
+    /// armours an aircraft fills its tanks with foam too. The raid says what an aircraft comes with only by its upgrades.
+    /// </summary>
+    public List<string> withUpgrades = new();
 
-    public bool Suits(TechLevel tech) => tech >= minTech && tech <= maxTech;
+    public bool Suits(TechLevel tech) => withUpgrades.Count == 0 && tech >= minTech && tech <= maxTech;
 
     public override IEnumerable<string> ConfigErrors()
     {

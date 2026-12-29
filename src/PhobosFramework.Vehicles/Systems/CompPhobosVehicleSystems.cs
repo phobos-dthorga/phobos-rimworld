@@ -600,6 +600,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>Each aircraft engine's own fuel feed and oil (Framework 0.360.0, the vehicle standard's batch 3). Its sumps are saved here.</summary>
     public EngineFeeds EngineFeeds => engineFeeds ??= new EngineFeeds(this);
+    VehicleFuelTanks? fuelTanks;
+    /// <summary>What a hit does to a fuel tank: its burst, its foam, and the holes its liner closed (Framework 0.977.0). Those holes are saved here.</summary>
+    public VehicleFuelTanks FuelTanks => fuelTanks ??= new VehicleFuelTanks(this);
     FuelDirt? fuelDirt;
     /// <summary>How dirty the tank's fuel is (Framework 0.365.0, the fuel filter).</summary>
     public FuelDirt FuelDirt => fuelDirt ??= new FuelDirt(this);
@@ -657,6 +660,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Scribe_Values.Look(ref SideTanks.leakSide, "PhobosVehicleSystems_SideTankLeak", -1);
         Scribe_Values.Look(ref SideTanks.mode, "PhobosVehicleSystems_CrossFeed", CrossFeedMode.Automatic);
         Scribe_Values.Look(ref SideTanks.crewOpened, "PhobosVehicleSystems_CrossFeedCrewOpened", false);
+        // Framework 0.977.0: the health each lined fuel tank lost to holes its liner closed, by part key.
+        Scribe_Collections.Look(ref FuelTanks.sealedHoles, "PhobosVehicleSystems_SealedHoles", LookMode.Value, LookMode.Value);
         // Framework 0.360.0: each aircraft engine's own sump (the vehicle standard, batch 3).
         Scribe_Collections.Look(ref EngineFeeds.oil, "PhobosVehicleSystems_EngineOil", LookMode.Value);
         // Framework 0.365.0: each engine's and gearbox's metal in its oil, by part key (the chip detectors).
@@ -748,6 +753,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         // Raiders arrive with the journey behind them (Framework 0.192.0, EM5): set once, on another faction's first spawn.
         if (!respawningAfterLoad) RaidFuel.SetOnArrival(this);
         powertrain?.ForgetGround();
+        // Framework 0.977.0: a lined tank's sealed holes, told to Vehicle Framework again.
+        fuelTanks?.ApplyLeaks();
         // After a load, once every thing stands: the old hidden pipes earlier versions laid are taken back once and made visible, and the pipes and conduits
         // are laid as the vehicle stands. Never from here directly (AGENTS.md: nothing is spawned from PostSpawnSetup).
         if (respawningAfterLoad && Usable) LongEventHandler.ExecuteWhenFinished(SettlePipesAfterLoad);
@@ -955,8 +962,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 WorkStore?.TakeOutOfCargo(this);
                 WorkStore?.SetDownLeftovers(this);
                 FireWear.RareTick(this, lite: false);
-                // A leaking tank feeds the fire (Framework 0.245.0, FR4; a setting, off): read only while the vehicle burns.
+                // A leaking tank feeds the fire (Framework 0.245.0, FR4): read only while the vehicle burns.
                 LeakFire.RareTick(this);
+                fuelTanks?.RareTick();
                 // Fire zones, their spread and the suppression systems (Framework 0.241.0, FR10): read only while the vehicle burns.
                 if (Vehicle.GetComp<CompPhobosFireFighting>() is { } fireFighting) FireFighting.Look(fireFighting);
                 // The player's crew leaves a burning vehicle once it stops (Framework 0.245.0, FR8; a setting): after suppression has had its go.
@@ -981,6 +989,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 // Fire wears another faction's vehicle as it does the player's (Framework 0.221.0, FR6; a setting).
                 FireWear.RareTick(this, lite: true);
                 LeakFire.RareTick(this);
+                fuelTanks?.RareTick();
                 // Any faction's vehicle with suppression fitted puts its fire out (Framework 0.241.0, FR10).
                 if (Vehicle.GetComp<CompPhobosFireFighting>() is { } fireFightingLite) FireFighting.Look(fireFightingLite);
                 // Another faction's crew leaves a burning vehicle or a dead hull (Framework 0.115.0, C2).
@@ -1265,7 +1274,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// <summary>The health each bound part had when the systems last saw it, and what a hit's loss does.</summary>
     internal VehiclePartWatch PartWatch => partWatch ??= new VehiclePartWatch(this);
 
-    public void Notify_PartSeen(string role, VehicleComponent part, DamageDef? damage = null) => PartWatch.Notify_PartSeen(role, part, damage);
+    public void Notify_PartSeen(string role, VehicleComponent part, DamageDef? damage = null, ThingDef? weapon = null) => PartWatch.Notify_PartSeen(role, part, damage, weapon);
     public void RememberAllPartHealths() => PartWatch.RememberAllPartHealths();
     public string DebugPartMemory() => PartWatch.DebugPartMemory();
 
@@ -1281,6 +1290,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         HealthViewVersion++;
         // A newly fitted extinguisher arrives full (Framework 0.241.0, FR10).
         FireFighting.FittingsChanged(this);
+        // A liner taken off opens the holes it had closed (Framework 0.977.0).
+        fuelTanks?.FittingsChanged();
         // A station an upgrade brings comes and goes with it (Framework 0.963.0).
         Vehicle.GetComp<CompPhobosStores>()?.FittingsChanged();
         // A turbocharger fitted is a new one, and one taken off leaves its part at nothing (Framework 0.320.0).

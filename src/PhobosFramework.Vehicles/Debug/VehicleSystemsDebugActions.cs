@@ -75,7 +75,8 @@ public static class VehicleSystemsDebugActions
     }
 
     /// <summary>Select vehicles with systems: pick one of the first vehicle's quantities and a value (its minimum, a quarter, half,
-    /// three quarters or its maximum), and every selected vehicle is set to it, saved as play would leave it.</summary>
+    /// three quarters or its maximum), and every selected vehicle is set to it, saved as play would leave it. The fuel in its tanks is one
+    /// of them (Framework 0.977.0): Vehicle Framework's own buttons know only empty, half and full.</summary>
     [DebugAction(DebugCategory.Name, "Vehicle systems: set a quantity", allowedGameStates = AllowedGameStates.PlayingOnMap)]
     static void SetQuantity()
     {
@@ -83,6 +84,11 @@ public static class VehicleSystemsDebugActions
         var choices = new List<FloatMenuOption>();
         if (first != null)
         {
+            if (first.Vehicle.CompFueledTravel != null)
+            {
+                choices.Add(DebugChoices.Submenu("Fuel in the tanks", () => new[] { 0f, 0.25f, 0.5f, 0.75f, 1f }.Select(share =>
+                    DebugChoices.Choice(share.ToStringPercent(), () => SetFuel(share))), SelectAVehicle));
+            }
             foreach (SystemState state in first.States)
             {
                 foreach (QuantitySpec quantity in state.Def.quantities.Where(q => !q.Derived))
@@ -104,6 +110,19 @@ public static class VehicleSystemsDebugActions
             }
         }
         DebugChoices.Open(choices, SelectAVehicle);
+    }
+
+    /// <summary>Fills or drains the selected vehicles' tanks to a share of what they hold, without emptying them on the way, which would stop
+    /// a running engine.</summary>
+    static void SetFuel(float share)
+    {
+        foreach (CompPhobosVehicleSystems comp in Selected())
+        {
+            if (comp.Vehicle.CompFueledTravel is not { } tanks) continue;
+            float change = tanks.FuelCapacity * share - tanks.Fuel;
+            if (change > 0f) tanks.Refuel(change);
+            else tanks.ConsumeFuel(-change);
+        }
     }
 
     /// <summary>Gives the selected vehicles' part of a role a condition at a severity, so each stage can be seen without arranging a
@@ -158,6 +177,8 @@ public static class VehicleSystemsDebugActions
     /// path Combat Extended and the helicopter mods patch, where outer parts and armour may take it first. Each hit says what it did,
     /// including when the part was untouched. The cells are the part's built hit box (<c>Hitbox</c>), not the Def's <c>cells</c> list,
     /// which is empty for a part placed by side or by corners: reading that list made every hit skip silently (owner, 10 Nov 2026).
+    /// Two more (Framework 0.977.0) take half the part's health with a round that burns or explodes, straight onto it: what a fuel tank asks
+    /// before it bursts, which a plain bullet never does.
     /// </summary>
     [DebugAction(DebugCategory.Name, "Vehicle systems: hit a part", allowedGameStates = AllowedGameStates.PlayingOnMap)]
     static void HitPart()
@@ -172,18 +193,20 @@ public static class VehicleSystemsDebugActions
         {
             DebugChoices.Choice("straight onto the part", () => HitRole(role, asShot: false)),
             DebugChoices.Choice("as a shot at its cells (armour may stop it)", () => HitRole(role, asShot: true)),
+            DebugChoices.Choice("a burning round that takes half of it", () => HitRole(role, asShot: false, DamageDefOf.Flame)),
+            DebugChoices.Choice("an exploding round that takes half of it", () => HitRole(role, asShot: false, DamageDefOf.Bomb)),
         }, SelectAVehicle)), "The selected vehicle has no parts with roles.");
     }
 
-    static void HitRole(string role, bool asShot)
+    static void HitRole(string role, bool asShot, DamageDef? halfOfItBy = null)
     {
-        List<string> lines = Selected().Select(comp => HitOne(comp, role, asShot)).ToList();
+        List<string> lines = Selected().Select(comp => HitOne(comp, role, asShot, halfOfItBy)).ToList();
         string text = lines.Count > 0 ? string.Join("\n", lines) : SelectAVehicle;
         Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
         Log.Message(VehicleSystemsMod.LogPrefix + " " + text);
     }
 
-    static string HitOne(CompPhobosVehicleSystems comp, string role, bool asShot)
+    static string HitOne(CompPhobosVehicleSystems comp, string role, bool asShot, DamageDef? halfOfItBy)
     {
         VehiclePawn vehicle = comp.Vehicle;
         if (!comp.Props.roleKeys.TryGetValue(role, out List<string>? keys) || keys.Count == 0) return "The " + vehicle.LabelShort + " has no part for " + role + ".";
@@ -191,7 +214,9 @@ public static class VehicleSystemsDebugActions
         if (part == null) return "The " + vehicle.LabelShort + " has no part " + keys[0] + ".";
         float before = part.Health;
         if (before <= 0f) return role + " (" + keys[0] + ") on the " + vehicle.LabelShort + " is already destroyed.";
-        var dinfo = new DamageInfo(DamageDefOf.Bullet, DebugHitDamage, DebugHitArmourPenetration, instigator: vehicle);
+        var dinfo = halfOfItBy == null
+            ? new DamageInfo(DamageDefOf.Bullet, DebugHitDamage, DebugHitArmourPenetration, instigator: vehicle)
+            : new DamageInfo(halfOfItBy, part.MaxHealth * 0.5f, DebugHitArmourPenetration, instigator: vehicle);
         if (asShot)
         {
             List<IntVec2>? cells = part.props.hitbox?.Hitbox;

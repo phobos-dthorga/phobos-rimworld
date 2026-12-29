@@ -158,6 +158,11 @@
       "depth": "flat",
       "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
     },
+    "PhobosFitting_FuelTankInerting": {
+      "depth": "full",
+      "note": "no burst while it stands and runs: the engine turning and the load fed (GP15); its watts and kilograms are the vehicle's own",
+      "code": "src/PhobosFramework.Vehicles/Systems/VehicleFuelTanks.cs"
+    },
     "PhobosFitting_Galley": {
       "depth": "full",
       "code": "src/PhobosFramework.Vehicles/SetOut/CaravanCooking.cs"
@@ -355,6 +360,11 @@
       "note": "a pool a few cells ahead, or turned by a crew member onto a spot or a person within 25 cells (FDP9, slice 29)",
       "code": "src/PhobosFramework.Vehicles/Systems/Searchlight.cs"
     },
+    "PhobosFitting_SelfSealingTank": {
+      "depth": "full",
+      "note": "closes a hole by the health it cost, the round and what is already closed; the leak follows the open holes (GP13)",
+      "code": "src/PhobosFramework.Vehicles/Systems/VehicleFuelTanks.cs"
+    },
     "PhobosFitting_SideFly": {
       "depth": "full",
       "note": "camp kits",
@@ -382,6 +392,11 @@
     "PhobosFitting_SuppressionEngine": {
       "depth": "full",
       "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "PhobosFitting_TankFoam": {
+      "depth": "full",
+      "note": "no burst; its packs, weight and lost room follow the fuel the tanks were built to hold (GP14)",
+      "code": "src/PhobosFramework.Vehicles/Systems/VehicleFuelTanks.cs"
     },
     "PhobosFitting_TransmissionCooler": {
       "depth": "flat",

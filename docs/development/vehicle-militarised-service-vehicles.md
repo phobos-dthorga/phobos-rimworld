@@ -265,7 +265,9 @@ Classes are those of [the armour design](archive/vehicle-armour.md): Splinter 5 
   62.8 kg at the Rifle class's 8 mm, 117.8 kg at 15 mm. A truck cab's doors, sides, back and roof come to about 14 square metres
   **[A]**, so about 880 kg of plate at 8 mm; with heavier glass, 1,000 kg. The unverified real kits above are of the same order.
 - **A guard cannot remove a hazard.** Reactors are fixed to parts, so the fuel tank still leaks and the engine still explodes when
-  they are finally holed. A guard makes that take a heavier round. The record does not call it self-sealing.
+  they are finally holed. A guard makes that take a heavier round. The record does not call it self-sealing. **What does remove it is no guard**:
+  since Framework 0.977.0 any vehicle, these trucks too, may be fitted with self-sealing tanks, and with foam or nitrogen inerting ([protection for our
+  aircraft](aircraft-protection.md#what-gp-s2-built)).
 - **Tyres**: armour on the wheel parts only. Our own tread and wear model is untouched.
 - **Body plates wait on art.** The Talus has three bodies, so plates on it are three overlay sets; the tanker's shell is one.
 - **EMP hardening needs a code change** **[I]**: today a vehicle's EMP class is rated once per Def at start-up, from the loadout's choice

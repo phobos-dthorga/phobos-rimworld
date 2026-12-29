@@ -41,6 +41,8 @@ public class PartHitRule
     /// <summary>Not on a part whose author already gave it a reaction of this kind (Framework 0.123.0, cross-links G11: a fuel tank whose
     /// author made it leak with Vehicle Framework's Reactor_FuelLeak gets no holed tank of ours as well). Named in XML by the class's full name.</summary>
     public System.Type? unlessReactor;
+    /// <summary>Not for a hole the fuel tank's self-sealing liner has closed (Framework 0.977.0, GP13): the tank is weaker, and does not leak.</summary>
+    public bool unlessSealed;
 
     bool Filtered => armorCategories != null || damageDefs != null;
 

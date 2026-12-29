@@ -18,6 +18,7 @@ still waiting to be fixed when written up here.
 | "Inspect string for ... contains empty lines" | One `AppendLine` too many | `Append`, like the lines beside it |
 | Items lost when a building is taken down | The building held them as data, not as things | Give them back in `PostDestroy` |
 | Something that should end never does, at the very end of a process | A filter hides the final state | Check what your filter leaves out |
+| A thing that should do nothing does its work every tick | -1 for "never" was used as a number of ticks, and everything divides by -1 | Skip it when the answer is "never", before you divide |
 | "In place of: none.", or "none" where a line should not be there at all | `ToCommaList` gives the word "none" for an empty list | `emptyIfNone: true`, or test the list itself |
 | Words in a window run into each other, or a heading loses its first line | Labels drawn without measuring them | Measure, then move, cut or wrap what doesn't fit |
 | A window meant to open on the main menu at start-up never does, with no error | It was opened before the game made the main menu | Wait for the main menu to settle, then open it |
@@ -1354,6 +1355,21 @@ if (!rivals.NullOrEmpty()) DrawLine("In place of: " + rivals);
 ```
 
 Ours was in every building's Upgrades window, and showed the first time that window was drawn without the game.
+
+## "Never" that comes round every tick
+
+**What you see:** something that ought to do nothing does its work every tick. In the case we met, a vehicle with two fuel tanks and a small hole in one of them ran dry in under a minute.
+
+**Why:** a method worked out how many ticks lie between two events, and answered `-1` for "never". Its caller asked the usual question, `TicksGame % interval == 0`. Every whole number divides by -1 with nothing left over, so
+"never" became "always". Zero is no better: it throws a `DivideByZeroException`.
+
+**The fix:** test for "never" before the division, or answer with `int.MaxValue`.
+
+```csharp
+if (interval <= 0 || Find.TickManager.TicksGame % interval != 0) return;
+```
+
+A test with one tank could not show it, as nothing was asked until a tank leaked, and then the only tank was the leaking one. **When a rule runs over a list, test it with one that applies beside one that does not.**
 
 ## Catching these before players do
 

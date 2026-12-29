@@ -124,6 +124,11 @@ overturns an earlier one says so.
 | 23 Nov | The Cherokee's two turboshafts stay its engines | owner | NASA, DTIC sources | [he], The two tabs, one answer |
 | 23 Nov | A windscreen kind: open vehicles keep their glass part | owner | The open-top Humvee had full glass | [gl], The glass part, as built |
 | 23 Nov | All seats exposed counts as open; aircraft left out | owner | Canopies cover aircraft seats | [gl], The glass part, as built |
+| 29 Dec | A tank's burst follows the round, how empty it is and the outdoor temperature | owner's card | "Those, and the outdoor temperature" | [ap], GP12 |
+| 29 Dec | The temperature works as for kerosene: ×3 at -20 °C, 1.75 at 20, 1 at 38, 0.75 at 50 | owner's card | The owner is a chemist | [ap], The owner's choices |
+| 29 Dec | Liners, foam and inerting are fittings for any vehicle; others' tanks keep their own roll without them | owner's card | Another author's dice are theirs | [ap], Fittings or nodes |
+| 29 Dec | Leaking fuel always feeds a fire; its setting is gone (overturns the 23 Nov default, off) | owner's card | Leaks and fire need no setting here | [ap], The owner's choices |
+| 29 Dec | Vehicle Framework's leaking sound tanks mended here, and reported | owner's card | A full aircraft dry in under a minute | [ap], What gp-s2 built |
 
 [he]: ../archive/vehicle-health-design.md
 [ko]: ../archive/vehicle-knocked-out-systems.md
@@ -135,3 +140,4 @@ overturns an earlier one says so.
 [nk]: ../nuclear-strike-effects.md
 [ms]: ../vehicle-militarised-service-vehicles.md
 [cl]: ../vehicle-crosslinks.md
+[ap]: ../aircraft-protection.md

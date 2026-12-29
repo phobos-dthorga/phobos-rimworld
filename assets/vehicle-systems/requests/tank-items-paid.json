@@ -1,0 +1,54 @@
+[
+ {
+  "name": "item-tank-foam",
+  "title": "Fuel tank foam: a strapped pack of open-celled blocks",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/SuppressantBottle.png",
+    "role": "our approved item from the same game: match its outline weight, flat shading, finish and slight angle only; do not draw it"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosVehicleSystems_TankFoam and the icon of the foam-filled fuel tanks fitting (docs/development/aircraft-protection.md, GP14, slice gp-s2)",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/TankFoam.png",
+   "size": "128 px in game; near 900 px here",
+   "why": "it lies in store and on the ground, so in the game world and the paid route (assets/AGENTS.md)",
+   "cut": "ai"
+  },
+  "prompt": "BACKGROUND: plain pure white, everywhere, edge to edge. No black, no dark backdrop, no gradient, no vignette, no glow, no halo and no shadow anywhere. The white must touch the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE object, alone and centred, filling about 85 percent of the canvas: a pack of soft foam blocks held together by two straps, seen from above at a slight angle, the way an item lies on the ground. Nothing else is in the picture: no person, no machine, no tank, no ground.\n\n1. The pack is SIX thick, plain, square-edged blocks of pale straw-yellow foam, stacked close in two layers of three, making one chunky bundle a little wider than it is tall. The edges are soft and very slightly rounded.\n2. Each block shows its open cells as a FEW large, simple, darker honey-coloured round holes, well spaced, no more than about eight on a face. No fine grain and no speckle.\n3. One block at the upper right has a corner cut away in a clean straight step, so it can be seen that the blocks are cut to shape.\n4. Two flat dark grey webbing straps run across the bundle, one near the left end and one near the right end, each with one small plain steel buckle on top.\n\nImage 1 is an approved item from the same game: match its outline weight, flat shading, finish and slight angle only; draw a completely different object.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a muted palette, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when shrunk to 64 pixels.\n\nNo text, no letters, no numbers, no logo, no label, no cheese, no bread, no sponge face, no frame, no border."
+ },
+ {
+  "name": "item-tank-liner",
+  "title": "Self-sealing liner: a rolled sheet of layered rubber",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/SuppressantBottle.png",
+    "role": "our approved item from the same game: match its outline weight, flat shading, finish and slight angle only; do not draw it"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosVehicleSystems_TankLiner and the icon of the self-sealing fuel tank fitting (docs/development/aircraft-protection.md, GP13, slice gp-s2)",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/TankLiner.png",
+   "size": "128 px in game; near 900 px here",
+   "why": "it lies in store and on the ground, so in the game world and the paid route (assets/AGENTS.md)",
+   "cut": "ai"
+  },
+  "prompt": "BACKGROUND: plain pure white, everywhere, edge to edge. No black, no dark backdrop, no gradient, no vignette, no glow, no halo and no shadow anywhere. The white must touch the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE object, alone and centred, filling about 85 percent of the canvas: a thick sheet of layered rubber, partly rolled up, seen from above at a slight angle, the way an item lies on the ground. Nothing else is in the picture: no person, no machine, no tank, no ground.\n\n1. The left two thirds is a fat roll lying from the lower left to the upper left, its open end facing the viewer, so that the spiral of layers shows. The layers are THREE clear bands only: charcoal grey rubber outside, a warm red-brown rubber in the middle, charcoal grey again inside.\n2. The right third is the loose end of the same sheet lying flat, a plain charcoal grey rectangle with softly rounded corners. Its cut edge shows the same red-brown middle layer as one clean stripe between two grey ones.\n3. The flat part has ONE small round bullet hole that is closed: a small neat red-brown plug filling it, flush with the sheet.\n4. One flat tan canvas strap goes round the roll at its middle, with one small plain steel buckle.\n\nImage 1 is an approved item from the same game: match its outline weight, flat shading, finish and slight angle only; draw a completely different object.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a muted palette, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when shrunk to 64 pixels.\n\nNo text, no letters, no numbers, no logo, no label, no carpet pattern, no tyre tread, no frame, no border."
+ }
+]

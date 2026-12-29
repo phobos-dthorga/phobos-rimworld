@@ -12,7 +12,8 @@ plumbing (Vehicles 0.129.0, Framework 0.331.0).
 **As a bomber**: very large bombs, rows of ordinary ones, fire and cluster bombs and fuel drums from her ramp are designed in [bombs from the ramp](ramp-bombs.md) (29 Dec 2026), with a fourth hold fit.
 
 **As a gunship that survives**: [protection for our aircraft](aircraft-protection.md) (29 Dec 2026). **Built**: crew armour, heavy plates, hold matting, engine guards, armoured glazing and a
-spall liner (Vehicles 0.190.0, Framework 0.975.0), then fire bottles and cable controls (Vehicles 0.191.0, Framework 0.976.0). Tanks that do not burst and height as armour are designed there.
+spall liner (Vehicles 0.190.0, Framework 0.975.0), then fire bottles and cable controls (Vehicles 0.191.0, Framework 0.976.0), then fuel tanks
+that burst only from a burning or exploding round and can be lined, foam-filled or inerted (Vehicles 0.192.0, Framework 0.977.0). Height as armour is designed there.
 
 The owner asked, 26 Nov 2026, after the parachute airdrops were built ([airdrops](airdrop.md)): "C-27J Spartan", the transport aeroplane
 that record and [modern military vehicles](modern-military-vehicles.md) (MV7, "the rough-strip transport aeroplane") named as the real

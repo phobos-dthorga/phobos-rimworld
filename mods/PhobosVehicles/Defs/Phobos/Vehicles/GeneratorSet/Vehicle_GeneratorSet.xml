@@ -1311,6 +1311,24 @@
           <lastOrder>4</lastOrder>
         </add>
       </li>
+      <li>
+        <!-- Framework 0.977.0: the fuel safety bay, as on every fuelled land vehicle (Loadouts_Default.xml): foam in the tanks, or nitrogen.
+             Appended last, lastOrder 8, so a saved vehicle keeps its parts where they were. -->
+        <role>FuelSafetyBay</role>
+        <notOnSubmersibles>true</notOnSubmersibles>
+        <onlyWithRole>FuelTank</onlyWithRole>
+        <add>
+          <key>PhobosFuelSafetyBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>fuel safety bay</label>
+          <health>25</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>8</lastOrder>
+        </add>
+      </li>
     </partRoles>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 </Defs>

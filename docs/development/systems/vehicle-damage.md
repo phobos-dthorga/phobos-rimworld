@@ -22,7 +22,7 @@ built](../architecture.md).
   Fire wear, cook-off, leak fires, suppression and bail-out run on both tiers.
 - **Parts we append are saved by key**, not by Vehicle Framework's list of positions, and each new kind is appended after the
   ones before it so older saves line up. **Never rename** `PhobosGlass`, `PhobosSpallLiner`, `PhobosWeaponMount`,
-  `PhobosExtinguisherBracket`, `PhobosSuppressionEngine` or `PhobosSuppressionCrew`.
+  `PhobosExtinguisherBracket`, `PhobosSuppressionEngine`, `PhobosSuppressionCrew` or `PhobosFuelSafetyBay`.
 - **Body integrity leaves out our empty mounting points** (glass, liner, bracket, suppression), through a stat worker swapped in
   by XML, with no Harmony. The appended weapon mount does count.
 - **Some parts are mended only with goods**: liner, glass, bracket and the two suppression parts are never mended free and never
@@ -115,6 +115,21 @@ can leave a hull (a setting of the vehicle stories), marked burnt out when it di
 - **Who has one**: our five trucks, the Osprey and the C-27J Spartan by upgrade, and another author's design marked `lined` (RimThunder's M2A3) with
   a 60-health liner born whole. "Also on other mods' vehicles" (on) spreads spall to every CE design.
 
+### Fuel tanks
+
+- **A hit on a tank** is counted for each part and tick, so Combat Extended's bullet and the fire it carries are one. Reading the round: it
+  lights fuel if its damage, its extra damages or CE's second effects explode or burn (`TankRounds`). Rounds are never rolled for.
+- **A burst** (the C-27J's and the Osprey's tanks, `Reactor_PhobosTankBurst`): a round that lights fuel and takes at least (15 + 45 × how
+  full) × the temperature's factor in health at once. The factor is 3 at -20 °C, 1.75 at 20, 1 at 38 and 0.75 at 50, from the map's outdoor
+  temperature. The blast is Vehicle Framework's own: 180 ticks' fuse, radius 4, fire. Off a map nothing bursts.
+- **Foam, or nitrogen inerting while its part stands, the engine runs and it has power**, stops the burst. On another author's tank it stops
+  Vehicle Framework's own roll as it lights the fuse (`TankFoamHoldsPatch`); a tank with neither keeps that roll.
+- **A self-sealing liner** closes a hole of up to 25 health (45 under CE), never one torn by an explosion. The health lost to closed holes is
+  saved by tank, and the tank leaks that much later. Repair takes it away; a liner taken off opens the holes.
+- **Leaks**: a holed tank tells Vehicle Framework to look again at each hit under CE, which raises no health event. A sound tank beside a
+  leaking one no longer leaks (`LeakOnlyWhereHoledPatch`, a fix for Vehicle Framework).
+- **"Figures only, no consequences"** leaves every tank as its maker made it, without the burst.
+
 ### Glass
 
 - **The part**: `PhobosGlass`, 40 health, inside, on the cab's cells, hit weight 0.05, not counted, on every closed-cab design
@@ -164,7 +179,7 @@ can leave a hull (a setting of the vehicle stories), marked burnt out when it di
   the ground only**: no fire catches one of ours in the air (`Patch_TryAttachFire_Flight`).
 - **Cook-off** ("Ammunition aboard can cook off in a fire", on; needs CE's ammunition system): a blast every half hour on average
   at full fire, each using a quarter of the prone ammunition aboard (2 kg at least); radius 1.5 + 0.6 ∛kg, damage 10 + 6 ∛kg.
-- **A leaking tank** ("Leaking fuel feeds a vehicle fire", off) lights a ground fire beneath it at 3 × fire size an hour.
+- **A leaking tank** (always, with no setting, since Framework 0.977.0) lights a ground fire beneath it at 3 × fire size an hour.
 - **Tyres** on wheeled designs smoulder 2 hours after the gear's fire is out and relight at 1 an hour unless it rains ("Burnt
   tyres can light again", on); they can burst while burning, an 8-damage blast that spares the vehicle ("Burning tyres can burst",
   off).
@@ -243,6 +258,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Service/Spall.cs`, `Rules/SpallRule.cs`, `Defs/SpallDefs.cs` | Spall and liners |
 | `Service/Glass.cs`, `GlassBlastPatch.cs`, `Rules/GlassRule.cs`, `Defs/GlassDefs.cs` | Glass |
 | `Armour/ArmourDefs.cs`, `Armour/CombatExtendedHitWidth.cs`, `src/PhobosFramework.Vehicles/Rules/ArmourClassRule.cs` | Classes; CE hit box |
+| `Systems/VehicleFuelTanks.cs`, `Rules/TankBurstRule.cs`, `Defs/FuelTankDefs.cs`, `Presentation/FuelTankText.cs` | Fuel tanks: bursts, liners, foam, inerting, leaks |
 | `Service/FireWear.cs`, `FireFighting.cs`, `CookOff.cs`, `LeakFire.cs`, `TyreFire.cs`, `ShortCircuits.cs` | Fire |
 | `Rules/FireWearRule.cs`, `FireFightingRule.cs`, `CookOffRule.cs`, `Defs/FireWearDefs.cs`, `FireFightingDefs.cs` | Fire rules |
 | `Service/VehicleBlasts.cs`, `VehicleEmp.cs`, `Rules/VehicleBlastRule.cs`, `EmpRule.cs`, `Defs/VehicleBlastDefs.cs` | Blasts and EMP |
@@ -271,10 +287,11 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
   `appendedPartsInside`).
 - **[`PhobosFittedEquipmentExtension`][d12]**: marks another author's design `armoured`, `lined`, its `glass` kind, or `noGlass`.
 - **[`CompProperties_PhobosDamageLooks`][d13]**: `looks` (part, health below, overlay).
-- **Reactors** usable from XML by full name: `Reactor_PhobosSpall`, `Reactor_PhobosGlass`, `Reactor_PhobosTurretPopper`,
+- **[`PhobosFuelTankRulesDef`][d14]**: the health a burst takes, empty and full, its temperature curve, and the largest hole a liner closes.
+- **Reactors** usable from XML by full name: `Reactor_PhobosTankBurst`, `Reactor_PhobosSpall`, `Reactor_PhobosGlass`, `Reactor_PhobosTurretPopper`,
   `Reactor_PhobosVehicleSystems`. The stat worker `VehicleStatWorker_PhobosBodyIntegrity` is set by `BodyIntegrity.xml`.
 - **In `PhobosVehicleRulesDef`**: cook-off and EMP figures, field fixes, replaced parts' health, the dyno bay's share of work, the
-  danger clock and the repair watchdog. **Schema**: `PartHitRule` (`condition`, `perHealthLost`, `perShareLost`),
+  danger clock and the repair watchdog. **Schema**: `PartHitRule` (`condition`, `perHealthLost`, `perShareLost`, `unlessReactor`, `unlessSealed`),
   `PartToAdd.countsTowardDestruction`, `Effect_AddCondition`, `When_GlassGone`.
 
 `python scripts/check-vehicle-schemas.py` and `python scripts/check-vehicle-armour.py` read them offline.
@@ -292,6 +309,7 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
 [d11]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.VehicleSystems.PhobosArmourExtension.html
 [d12]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.VehicleSystems.PhobosFittedEquipmentExtension.html
 [d13]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.VehicleSystems.CompProperties_PhobosDamageLooks.html
+[d14]: https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.VehicleSystems.PhobosFuelTankRulesDef.html
 
 ## Settings
 
@@ -305,7 +323,6 @@ Patches](../settings-reference.md#dthorga-patches).
 | Other factions' vehicles burn as yours do | On | Dangers and raids |
 | Fire underneath burns fireproof vehicles' tyres and hoses | On | Dangers and raids |
 | Your crews get out of a burning vehicle | On | Dangers and raids |
-| Leaking fuel feeds a vehicle fire | Off | Dangers and raids |
 | Burnt tyres can light again | On | Dangers and raids |
 | Burning tyres can burst | Off | Dangers and raids |
 | Beaten armour throws spall inside | On | Dangers and raids, Spall inside vehicles |

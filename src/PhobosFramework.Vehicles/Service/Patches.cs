@@ -336,7 +336,7 @@ public class Reactor_PhobosVehicleSystems : Reactor
 
     public override void Hit(VehiclePawn vehicle, VehicleComponent component, ref DamageInfo dinfo, VehicleComponent.Penetration penetration)
     {
-        vehicle.GetComp<CompPhobosVehicleSystems>()?.Notify_PartSeen(role, component, dinfo.Def);
+        vehicle.GetComp<CompPhobosVehicleSystems>()?.Notify_PartSeen(role, component, dinfo.Def, dinfo.Weapon);
     }
 }
 

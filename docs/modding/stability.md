@@ -64,7 +64,8 @@ saved object loads as the copy of its class its own mod holds, even in a save wr
 (`SettingsImport`). XML that names a setting, such as `When_Setting`'s `setting`, is checked at load: an unknown name is a config
 error naming your Def ([the list of names](../vehicle-systems-modding.md#conditions)). The owner is told whenever a setting is added,
 removed or given a new default (root `AGENTS.md`). **A setting's name, as XML reads it, is stable like a saved key** (the owner,
-28 Nov 2026): never renamed, and a setting we retire keeps answering "off" rather than becoming a config error in your mod.
+28 Nov 2026): never renamed, and a setting we retire keeps giving one fixed answer ("off", or "on" where
+what it switched is now always on) rather than becoming a config error in your mod.
 
 ## What may still change before the first public release
 

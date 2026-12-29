@@ -682,7 +682,7 @@ Every condition takes `invert`, which turns it round.
 `airdropLapes`, `airdropPackerSkill`, `altitudeHypoxia`, `ammoCookOff`, `assumeBoosterPack`, `authorDropsOurRules`, `avionicsAim`, `batteryFires`,
 `blindFlightWarnOnly`, `boilerExplosions`, `brakeFade`, `cabMoods`, `caravanCooking`, `climateControlAll`, `compressorFouling`, `cruiseHeight`,
 `damagedEnginesWeaker`, `driveThroughNight`, `electricLightning`, `enginesStartInTurn`, `exhaustIndoors`, `fireWearOthers`,
-`fireWearUnderFireproof`, `fuelFeedsFire`, `fuelFilters`, `fuelFilterStarves` (on only with `fuelFilters` on too), `fuelGelling`,
+`fireWearUnderFireproof`, `fuelFeedsFire` (retired: always on), `fuelFilters`, `fuelFilterStarves` (on only with `fuelFilters` on too), `fuelGelling`,
 `glassSplinters`, `hotboxing`, `houseBatteryFreezes`, `houseBatteryWear`, `hullsStay`, `intakeSeparators`,
 `jumpStartNeedsKit`, `keepVehicleFrameworkHealthTab`, `lopsidedThrust`, `lostConvoysStay`, `lowOilCallsService`, `nightHeater`,
 `parkedVehicleUse`, `playerCrewsBailOut`, `raidersArriveByAir`, `realisticFeedWater`, `roughGroundWear`, `roughLandings`, `shockSpall`, `showOnly`,
@@ -1321,6 +1321,8 @@ loadouts bind them. Naming one of these puts your fitting on every vehicle that 
 | `loads` | Electrical loads it brings while fitted, written as a loadout's `loads` are ([Electrical loads](#electrical-loads)). **Names must not repeat a loadout's load.** An ability read through `comp.Fittings.GrantsPowered(ability)` works only while all of them run. |
 | `kilograms` | Cargo capacity it takes while fitted, a flat weight (0). No drag or speed change. |
 | `givesBack` | What taking it off puts into the vehicle's cargo (nothing): the kit, not its brackets. |
+| `unitFuel` | The fuel one unit serves (0: one unit on any vehicle): the vehicle takes one more unit for each part of this much its tanks were built to hold, and pays for, carries and gets back that many. On a fitting for a fuel tank it goes by that tank's share (tank foam and self-sealing liners). |
+| `staysWithoutPart` | Stays fitted, and keeps its abilities, when the part it was fitted from is destroyed (false). For what is spread through the vehicle, as foam is through its tanks. |
 | `unitVolts` | The voltage of one unit (0: one unit on any vehicle). A vehicle whose electrics run at a multiple takes that many in series, and pays for, carries and gets back that many: a 12-volt house battery is two on a 24-volt truck. |
 | `kitCarries` | A system quantity, or a comp's store, that travels with the kit (none): fitting sets it from the kits used, taking it off writes it back into them (a house battery's charge). **Needs a kit in `givesBack`.** |
 | `kitHealthCarries` | A system quantity that is the kit's own health (none): a worn battery stays worn wherever it goes. **Needs a kit in `givesBack`.** |
@@ -1591,6 +1593,7 @@ vehicle can take is set, all with no materials or work. From `Fittings.xml`:
 | `minTech`, `maxTech` | The faction's tech level window, inclusive (`Undefined`, `Archotech`). |
 | `weight` | Its chance against the other sets that suit (1). Above 0. |
 | `fittings`, `tunes` | What it puts on (none). It must hold at least one of either. |
+| `withUpgrades` | Upgrade node keys (none). A set that names any is never drawn by chance: a vehicle that arrives with all of them unlocked gets it for certain, whatever its faction's tech level. Raiders' Spartan in crew armour gets tank foam this way. |
 
 Stat fittings act at once; power and tunes matter once the player captures the vehicle. A set is rolled once per vehicle, never again
 after a load. Aircraft sets beside the truck ones are fine: a set with nothing for this vehicle is never picked for it.
@@ -1599,7 +1602,7 @@ after a load. Aircraft sets beside the truck ones are fine: a set with nothing f
 
 **Rules Defs are patched, not added.** Each holds the authored figures for one feature as a single Def: the first loaded wins, so patch
 its figures rather than adding a second. With none loaded, the code uses its built-in defaults and warns in the log. All
-nine are D'thorga Framework's, in `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/`. Every
+ten are D'thorga Framework's, in `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/`. Every
 figure in them is authored unless its file's comment names a source. The reference site's
 [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page lists every field with its default.
 
@@ -1608,6 +1611,7 @@ figure in them is authored unless its file's comment names a source. The referen
 | `PhobosAirCombatRulesDef` | `PhobosAirCombatRules` (`AirCombat.xml`) | What another mod's air defence does to our aircraft, and what warning receivers, chaff and flares, the jamming pod and oxygen do about it; rough landings and aiming with poor avionics. | `roughLandingChance` 0.4 (halved by an autopilot), `interceptDamage` 60 in `interceptHits` 4, `airframeFailsBelow` 0.2, `shortProgrammeCartridges` 4 (a salvo of four cartridges over `shortProgrammeSeconds` 1; the long programme eight over two), `hitChanceFactorCued` 0.6, `evasionCap` 0.85, `hypoxiaHediff` `PhobosAltitudeHypoxia`. |
 | `PhobosFireFightingRulesDef` | `PhobosFireFightingRules` (`FireFighting.xml`) | Where a fire on a vehicle starts and spreads (by the role of the part hit before it), the hand extinguisher, the engine and crew suppression systems, a leaking tank feeding the fire, burning tyres, and which other authors' vehicles count as armoured. A loadout may add the two suppression mounts itself, as the C-27J's does (part keys `PhobosSuppressionEngine` and `PhobosSuppressionCrew`, roles `SuppressionEngineMount` and `SuppressionCrewMount`). | `roleZones` (each `role` and `zone`: `EngineBay`, `CrewCompartment` or `RunningGear`), `extinguisherCharges` 3, `knockDown` 0.75, `gearToEngineHours` 0.4, `engineToCrewHours` 0.25, `armouredFrom` 0.8 (8 mm under Combat Extended). |
 | `PhobosFireWearRulesDef` | `PhobosFireWearRules` (`FireWear.xml`) | Which part roles a fire wears, how fast at full fire, and the wiring it shorts. | `roles` (each `role`, `sharePerHour`, `soft`): the radiator and belt 0.5, glass 0.6; `leastShareOfRate` 0.1; `wiringRole` `Battery` at 0.3 an hour. |
+| `PhobosFuelTankRulesDef` | `PhobosFuelTankRules` (`Fittings_FuelTanks.xml`) | When a fuel tank with `Phobos.VehicleSystems.Reactor_PhobosTankBurst` bursts, and the largest hole a self-sealing liner closes. | `burstLossEmpty` 15 and `burstLossFull` 60, times `burstLossByTemperature`, a curve by outdoor °C: 3 at -20, 1.75 at 20, 1 at 38, 0.75 at 50; `sealedLoss` 25, `sealedLossCombatExtended` 45; `heldMessageHours` 1. |
 | `PhobosGlassRulesDef` | `PhobosGlassRules` (`Glass.xml`) | The glass part: its health and name, the panes that re-glaze it, the re-glazing work, and the upgrade nodes that make a cab's glass armoured, a list of keys: add your own node's. | `partHealth` 40, `reglazeBaseWork` 400 plus `reglazeWorkForAll` 1200, `armouredCabNodes` (`PhobosArmouredCab`, `ArmourKit`, `ArmouredGlazing`). |
 | `PhobosKnockOutRulesDef` | `PhobosKnockOutRules` (`KnockOut.xml`) | What a vehicle loses before it is a wreck: weapons tied to their mount (see [Weapon mounts](#weapon-mounts)), thrown tracks, a weapon's pace on a damaged mount or with a hurt gunner, turret power and hand cranking, a cranked turret's aim, field re-fitting a track, an ammunition rack blowing the turret off, and crews bailing out. Each feature has an on/off switch here. | `stopsAtOrBelow` 0.1, `authorMountKeys` (`MainTurret`, `PhobosPylons`), `trackKeySuffixes` (`Track`), `handCrankTraversePace` 0.2, `handSwungTurretKeys`, `coaxialTurretKeys`, `ownMountTurretKeys`, `ammoRackKeys` (`AmmoRack`), `popChanceOnHit` 0.25. |
 | `PhobosLandingSurfaceRulesDef` | `PhobosLandingSurfaceRules` (`LandingSurface.xml`) | What loose, dry or rough ground does to an aircraft on our own flight as it lifts off or touches down: dust wearing the engines, dry growth catching fire, and debris striking the intakes. | `engineWearPerEvent` 0.005, `engineWearFloor` 0.3, `barrierStops` 0.8, `fireChancePerEvent` 0.04 (×3 in a heat wave), `debrisDamage` 0.15, `debrisPhases` (each `phase`, `weight`, `movingOnly`). |

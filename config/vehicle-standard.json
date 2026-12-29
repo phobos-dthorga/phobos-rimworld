@@ -245,6 +245,23 @@
       "why": "YD17 to YD23 (docs/development/strategic-submarine-yard.md; Framework 0.935.0, D'thorga Submarines 0.31.0): her own loadout, with hull set, so she has no Dashboard, schematic, cab glass or extinguisher bracket."
     },
     {
+      "line": "VS25",
+      "label": "a fuel safety bay, for tank foam or nitrogen inerting",
+      "status": "built",
+      "kinds": [
+        "land",
+        "fixed-wing",
+        "rotor",
+        "boat",
+        "trailer"
+      ],
+      "withRole": "FuelTank",
+      "roles": [
+        "FuelSafetyBay"
+      ],
+      "why": "GP14 and GP15 (docs/development/aircraft-protection.md; Framework 0.977.0): asked only of a vehicle whose fuel tank the loadout found (withRole), since the bay guards that tank. A report written before 0.977.0 shows it missing until the next game start."
+    },
+    {
       "line": "VS6",
       "label": "each engine's own fuel feed and fuel pump",
       "status": "built",

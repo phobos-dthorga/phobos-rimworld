@@ -266,9 +266,6 @@ public class VehicleSystemsSettings : ModSettings
     /// <summary>The player's crews get out of a burning vehicle by themselves once it stops (Framework 0.245.0, vehicle-fire.md FR8; the owner's
     /// card of 23 Nov 2026). Risk low, the agent's grade (it saves people; a crew may leave a gun it was firing): on. Live.</summary>
     public bool playerCrewsBailOut = true;
-    /// <summary>A burning vehicle's leaking fuel tank catches as a pool of fire beneath it (Framework 0.245.0, vehicle-fire.md FR4; the owner's
-    /// card of 23 Nov 2026). Risk high, the agent's grade (a spreading ground fire can take people and other vehicles nearby): off. Live.</summary>
-    public bool fuelFeedsFire;
     /// <summary>A wheeled vehicle's tyres smoulder after a fire in its running gear is out, and may light again (Framework 0.245.0, FR11). Risk
     /// moderate, the agent's grade (the vehicle burns again, in sight): on. Live.</summary>
     public bool tyresRelight = true;
@@ -452,6 +449,12 @@ public class VehicleSystemsSettings : ModSettings
     public static string? UnknownFlag(string? name, string holder) => name == null || IsFlag(name) ? null
         : holder + " names the setting \"" + name + "\", which is no setting of the vehicle systems, so it always reads off";
 
+    /// <summary>
+    /// Settings that are gone, with the answer each now gives for good, so another mod's XML that names one still loads and reads what the
+    /// game does (docs/modding/stability.md). The first went in Framework 0.977.0: leaking fuel always feeds a fire.
+    /// </summary>
+    static readonly Dictionary<string, bool> RetiredFlags = new() { ["fuelFeedsFire"] = true };
+
     /// <summary>The one list of settings XML may name: the setting's value, or null for an unknown name.</summary>
     bool? Flag(string name) => name switch
     {
@@ -502,7 +505,6 @@ public class VehicleSystemsSettings : ModSettings
         "fireWearOthers" => fireWearOthers,
         "fireWearUnderFireproof" => fireWearUnderFireproof,
         "playerCrewsBailOut" => playerCrewsBailOut,
-        "fuelFeedsFire" => fuelFeedsFire,
         "tyresRelight" => tyresRelight,
         "tyreBursts" => tyreBursts,
         "spallInsideVehicles" => spallInsideVehicles,
@@ -531,7 +533,7 @@ public class VehicleSystemsSettings : ModSettings
         "hullsStay" => hullsStay,
         "lostConvoysStay" => lostConvoysStay,
         "electricLightning" => electricLightning,
-        _ => null,
+        _ => RetiredFlags.TryGetValue(name, out bool always) ? always : null,
     };
 
     public override void ExposeData()
@@ -621,7 +623,6 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref fireWearOthers, "PhobosVehicleSystems_FireWearOthers", true);
         Scribe_Values.Look(ref fireWearUnderFireproof, "PhobosVehicleSystems_FireWearUnderFireproof", true);
         Scribe_Values.Look(ref playerCrewsBailOut, "PhobosVehicleSystems_PlayerCrewsBailOut", true);
-        Scribe_Values.Look(ref fuelFeedsFire, "PhobosVehicleSystems_FuelFeedsFire", false);
         Scribe_Values.Look(ref tyresRelight, "PhobosVehicleSystems_TyresRelight", true);
         Scribe_Values.Look(ref tyreBursts, "PhobosVehicleSystems_TyreBursts", false);
         Scribe_Values.Look(ref spallInsideVehicles, "PhobosVehicleSystems_SpallInsideVehicles", true);
@@ -845,7 +846,6 @@ public class VehicleSystemsMod : SettingsBookMod
         Tick("vehicles.spallOnOtherVehicles", "PhobosVehicleSystems_SettingSpallOthers", () => Settings.spallOnOtherVehicles, x => Settings.spallOnOtherVehicles = x, Defaults.spallOnOtherVehicles);
         Tick("vehicles.fireWearOthers", "PhobosVehicleSystems_SettingFireWearOthers", () => Settings.fireWearOthers, x => Settings.fireWearOthers = x, Defaults.fireWearOthers);
         Tick("vehicles.fireWearUnderFireproof", "PhobosVehicleSystems_SettingFireWearUnderFireproof", () => Settings.fireWearUnderFireproof, x => Settings.fireWearUnderFireproof = x, Defaults.fireWearUnderFireproof);
-        Tick("vehicles.fuelFeedsFire", "PhobosVehicleSystems_SettingFuelFeedsFire", () => Settings.fuelFeedsFire, x => Settings.fuelFeedsFire = x, Defaults.fuelFeedsFire);
         Tick("vehicles.tyreBursts", "PhobosVehicleSystems_SettingTyreBursts", () => Settings.tyreBursts, x => Settings.tyreBursts = x, Defaults.tyreBursts);
         Tick("vehicles.batteryFires", "PhobosVehicleSystems_SettingBatteryFires", () => Settings.batteryFires, x => Settings.batteryFires = x, Defaults.batteryFires);
         Tick("vehicles.flaresStartFires", "PhobosVehicleSystems_SettingFlaresStartFires", () => Settings.flaresStartFires, x => Settings.flaresStartFires = x, Defaults.flaresStartFires);
@@ -920,7 +920,6 @@ public class VehicleSystemsMod : SettingsBookMod
         if (!Settings.fireWearOthers) report.Off("fire wearing other factions' vehicles", "off (setting)");
         if (!Settings.fireWearUnderFireproof) report.Off("ground fire wearing fireproof vehicles' soft parts", "off (setting)");
         if (!Settings.playerCrewsBailOut) report.Off("your crews leaving a burning vehicle", "off (setting)");
-        if (Settings.fuelFeedsFire) report.On("leaking fuel feeding vehicle fires (setting)");
         if (!Settings.tyresRelight) report.Off("burning tyres relighting", "off (setting)");
         if (!Settings.damagedEnginesWeaker) report.Off("damaged turbine engines giving less power", "off (setting)");
         if (!Settings.lopsidedThrust) report.Off("lopsided thrust costing twin jets their dodge", "off (setting)");
@@ -1183,7 +1182,6 @@ public class VehicleSystemsMod : SettingsBookMod
             "PhobosVehicleSystems_SettingFireWearUnderFireproofDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingPlayerCrewsBailOut".Translate(), ref s.playerCrewsBailOut, d.playerCrewsBailOut,
             "PhobosVehicleSystems_SettingPlayerCrewsBailOutDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingFuelFeedsFire".Translate(), ref s.fuelFeedsFire, d.fuelFeedsFire, "PhobosVehicleSystems_SettingFuelFeedsFireDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingTyresRelight".Translate(), ref s.tyresRelight, d.tyresRelight, "PhobosVehicleSystems_SettingTyresRelightDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingTyreBursts".Translate(), ref s.tyreBursts, d.tyreBursts, "PhobosVehicleSystems_SettingTyreBurstsDesc".Translate());
         list.Section("PhobosVehicleSystems_SectionSpall".Translate());

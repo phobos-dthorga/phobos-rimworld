@@ -200,6 +200,15 @@ class VehicleStandardTests(unittest.TestCase):
         found = vehicle_bindings.below_standard({'vehicles': [tank, truck]}, std)
         self.assertEqual([('Test_Tank', ['PhobosVehicleSystem_Tracks', 'Tracks'])], [(f['vehicle'], f['lacks']) for f in found['belowStandard']])
 
+    def test_a_line_beside_a_part_asks_only_of_vehicles_with_that_part(self):
+        std = {**STANDARD, 'lines': [{'line': 'VS25', 'label': 'fuel safety bay', 'status': 'built', 'kinds': ['land'], 'withRole': 'FuelTank',
+                                      'roles': ['FuelSafetyBay']}]}
+        tanked = _vehicle('Test_Tanked', 'PhobosVehicleLoadout_Truck', ['Electrical'], ['FuelTank'])
+        guarded = _vehicle('Test_Guarded', 'PhobosVehicleLoadout_Truck', ['Electrical'], ['FuelTank', 'FuelSafetyBay'])
+        tankless = _vehicle('Test_Tankless', 'PhobosVehicleLoadout_Truck', ['Electrical'], [])
+        found = vehicle_bindings.below_standard({'vehicles': [tanked, guarded, tankless]}, std)
+        self.assertEqual([('Test_Tanked', ['FuelSafetyBay'])], [(f['vehicle'], f['lacks']) for f in found['belowStandard']])
+
     def test_the_shipped_standard_reads(self):
         std = vehicle_bindings.standard()
         self.assertTrue(std['lines'])

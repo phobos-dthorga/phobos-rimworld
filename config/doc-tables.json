@@ -888,6 +888,9 @@
             "title": "Range, recovery and fire",
             "things": [
               "PhobosFitting_AuxFuelTank",
+              "PhobosFitting_SelfSealingTank",
+              "PhobosFitting_TankFoam",
+              "PhobosFitting_FuelTankInerting",
               "PhobosFitting_RecoveryWinch",
               "PhobosFitting_Extinguisher",
               "PhobosFitting_SuppressionEngine",
