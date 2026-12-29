@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "hb",
+    "title": "Beside Hard Burn",
+    "records": [
+      "docs/development/hard-burn-review-2026-12-29.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "hb-s1",
+      "name": "A home in orbit stays over its tile while Hard Burn is active, whatever the setting says; the setting greyed with its reason; one place that says which settings another mod holds",
+      "state": "firm",
+      "touches": [
+        "src/PhobosRadio/Space/OrbitalHomes.cs",
+        "src/PhobosRadio/RadioMod.cs",
+        "mods/PhobosRadioFramework/Common/Languages/",
+        "docs/player-guide/",
+        "record: docs/development/radio-from-orbit.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Stay still with Hard Burn: We might need to code-up a guard for this kind of thing too. (card hb-orbit-circling)"
+      },
+      "rows": [
+        "HB3"
+      ]
+    },
+    {
+      "id": "hb-s2",
+      "name": "Our radars and jammers are ship systems aboard a gravship in Hard Burn's fights: XML only, loaded only with Hard Burn, each figure authored from the machine's own reach",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosRadioFramework/Mods/HardBurn/",
+        "mods/PhobosRadioFramework/LoadFolders.xml",
+        "docs/development/tie-in-register.md",
+        "docs/player-guide/",
+        "record: docs/development/hard-burn-review-2026-12-29.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Radars and jammers (card hb-ship-systems)"
+      },
+      "rows": [
+        "HB10"
+      ]
+    },
+    {
+      "id": "hb-s3",
+      "name": "Our goods at Hard Burn's stations, the table: which goods of ours at which of its 18 trader kinds, put to the owner by card before anything ships",
+      "state": "firm",
+      "touches": [
+        "record: docs/development/hard-burn-review-2026-12-29.md",
+        "record: docs/development/trade-stock.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Where it suits (card hb-station-goods)"
+      },
+      "rows": [
+        "HB12"
+      ]
+    },
+    {
+      "id": "hb-s4",
+      "name": "Our goods at Hard Burn's stations, the rows: the trade table's rows and the XML patch, loaded only with Hard Burn",
+      "state": "firm",
+      "touches": [
+        "config/trade-stock.json",
+        "docs/development/tie-in-register.md",
+        "record: docs/development/trade-stock.md"
+      ],
+      "go": "waits",
+      "after": [
+        "hb-s3"
+      ],
+      "waits": [
+        "the owner's yes to the table of hb-s3, which is this slice's go"
+      ],
+      "rows": [
+        "HB12"
+      ]
+    },
+    {
+      "id": "hb-s5",
+      "name": "One seam for things in orbit: what the space surveillance radar counts as found agrees with Hard Burn's own finding; the ground-to-orbit strike (RD34) designed again on the seam, with a warning before a strike on anything not hostile; faction attacks from orbit (FA72) read it",
+      "state": "sketch",
+      "waits": [
+        "a plan and its cards: the owner chose 'Both, through one seam' (card hb-orbit-targets, 29 Dec 2026)"
+      ],
+      "rows": [
+        "HB11"
+      ]
+    },
+    {
+      "id": "hb-s6",
+      "name": "Chains for vehicles aboard a ship, and what else of ours feels a hit",
+      "state": "sketch",
+      "waits": [
+        "the owner's look at a fight with a vehicle parked aboard, on a copy of the save (card hb-vehicles-thrown, 29 Dec 2026: 'See it first')"
+      ],
+      "rows": [
+        "HB2",
+        "HB16"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "pv",
+    "title": "After potemkinvillager's updates of December 2026",
+    "records": [
+      "docs/development/potemkinvillager-updates-2026-12-29.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "pv-s1",
+      "name": "The AH-1W SuperCobra in the fold, as the Apache and Alligator are: shell cost and parts bill, loadout with her real engines, cruise figures, self-protection node, sky traffic, a raid preset; her rockets and missiles checked against our fabricator bills",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosPatches/Mods/AttackHelicopters/",
+        "mods/PhobosVehicles/Mods/AttackHelicopters/",
+        "mods/PhobosVehicles/Mods/VehicleRaidTied/AttackHelicopters/",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/AircraftCruise.xml",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/SkyTraffic.xml",
+        "docs/player-guide/patches-aircraft.md",
+        "docs/development/outstanding-work.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Yes, as its own slice now (card pv-supercobra)"
+      },
+      "rows": [
+        "PV3"
+      ]
+    },
+    {
+      "id": "pv-s2",
+      "name": "An aircraft of ours with a night sight or targeting fit, a free crew member and a radio link to the guns marks a target for Combat Extended's artillery; the link rule of RT4 built for it",
+      "state": "firm",
+      "touches": [
+        "src/PhobosRadio.CombatExtended/",
+        "src/PhobosFramework.Vehicles/",
+        "mods/PhobosRadioFramework/Mods/CombatExtended/",
+        "record: docs/development/radio-ties-with-other-mods.md"
+      ],
+      "go": {
+        "date": "2026-12-29",
+        "words": "Yes, with a sight fitted (card pv-air-spotter)"
+      },
+      "rows": [
+        "PV5"
+      ]
+    }
+  ]
+}

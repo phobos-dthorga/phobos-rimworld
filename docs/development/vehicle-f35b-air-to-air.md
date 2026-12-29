@@ -1,6 +1,6 @@
 # The F-35B in the air against aircraft (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JA1 to JA14; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slice is `f35-s7`
+**Status (29 Dec 2026):** designed, rows JA1 to JA15 (JA15 added on the owner's answer of 29 Dec 2026); nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slice is `f35-s7`
 in `config/designs/f35.json`. **Nothing of ours fights in the air today**: this is new ground.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[C]** general knowledge, **[code]** read in code.
@@ -36,6 +36,11 @@ Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[C]** general kn
 - **JA4. Escort** [A] (UA16): she keeps station on one of our aircraft and meets what approaches it.
 - **JA5. Over a map** [A]: an enemy aircraft in the air is a target for her gun pod and short-range missiles, by a pass at it (attack runs,
   AR27). Misses do not fall on the ground beneath as hits.
+- **JA15. Air targets both ways with potemkinvillager's aircraft** [O, card `pv-air-targets`, 29 Dec 2026: "Both ways, when the F-35B's
+  air to air is built"]. His helicopters' air-to-air missiles pick targets by his own aircraft classes, so they cannot see our aircraft
+  in the air, and JA5 cannot see his. In this slice each side's aircraft in the air count as targets for the other's air weapons, only
+  while his mods are active. Also offered: both ways now, as its own slice (for a while it would only make ours targets for his); keep
+  them apart ([his updates of 29 Dec](potemkinvillager-updates-2026-12-29.md), PV6).
 
 ## How a meeting is settled
 
@@ -67,9 +72,8 @@ Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[C]** general kn
 - **JA12. Factions that fly patrols and escorts of their own**, drawn from real pools (slice `fa-s7`).
 - **JA13. Holding the sky over a region** as a standing thing others notice ([territories](territories.md); hub row JT28).
 - **JA14. Ground batteries and aircraft working together**: our own batteries hold fire where she is fighting, by the air zones' rules.
-- **Added 29 Dec 2026: potemkinvillager's helicopters now carry air-to-air missiles** (his framework's build 06l), picking targets by
-  his own aircraft classes. They cannot see our aircraft in the air, and JA5 cannot yet see his. Whether each should is card
-  `pv-air-targets` ([his updates of 29 Dec](potemkinvillager-updates-2026-12-29.md), PV6).
+- **potemkinvillager's air-to-air missiles** (added 29 Dec 2026) are not held with these: the owner's answer put them in the first
+  part, as JA15.
 
 ## Risk and settings
 

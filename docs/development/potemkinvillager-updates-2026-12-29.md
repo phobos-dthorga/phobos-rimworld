@@ -1,9 +1,10 @@
 # potemkinvillager's updates of 22 to 29 Dec 2026: what changed for us
 
 **Status (29 Dec 2026):** PV1 and PV2, two faults of ours that his updates brought out, are fixed (D'thorga Patches 0.67.3, Vehicles
-0.193.2; test row 3458). PV3 to PV7 are recorded; their four questions for the owner (cards `pv-supercobra`, `pv-strip-queue`,
-`pv-air-spotter` and `pv-air-targets`) are in `config/decisions.json` (added in the commit after this record's, as another session held
-that file when it was written). Nothing else is built.
+0.193.2; test row 3458). **The owner answered all four cards the same day, each as the agent leaned** ([the cards,
+answered](#the-cards-answered)), and each answer is the go for its slice: `pv-s1` (the SuperCobra) and `pv-s2` (marking for artillery
+from the air) in `config/designs/pv.json`, `pf-s4` (the queue for a busy strip) in the aeroplane flight list, and a new row, JA15, in
+the F-35B's air to air (`f35-s7`). None of the four is built yet.
 
 The owner asked (29 Dec 2026): "see if anything of ours needs changing, or anything new of his needs adapting towards". The same
 request asked about Hard Burn, which has [a record of its own](hard-burn-review-2026-12-29.md), written the same day.
@@ -91,7 +92,7 @@ his stay as they are beside ours. He writes that he is not interested in fighter
 
 ## What needs adapting, and ideas worth taking
 
-PV3 to PV6 are each a question for the owner. None has a go.
+PV3 to PV6 were each a question for the owner, and all four are answered: [the cards, answered](#the-cards-answered).
 
 | # | What | How it relates to what we have | Card |
 | --- | --- | --- | --- |
@@ -106,8 +107,52 @@ PV3 to PV6 are each a question for the owner. None has a go.
 tick), and three sliders, **jet**, **transport** and **helicopter evasion**, each −40 to +40 points in steps of 5. Ours scales whatever
 they leave.
 
+## The cards, answered
+
+All four [O], 29 Dec 2026, on the Decisions page, each as the agent leaned. The owner's message of the same day, "do what you can to
+process them here and handoff the rest to the appropriate sessions", sends each to a session of its own.
+
+| Card | The owner's answer | What else was offered |
+| --- | --- | --- |
+| `pv-supercobra`: should the SuperCobra get our parts, costs and loadout? | **"Yes, as its own slice now"**: built as her two sisters were, her rockets and missiles checked against our fabricator bills; it loads only while his mod is on | Only when his mod is switched on again; leave her as he made her |
+| `pv-strip-queue`: should our aeroplanes wait their turn for a busy strip? | **"Yes, a queue of our own"**: an aircraft whose strip another is landing on circles without spending a go-round; one that has called Mayday or is low on fuel goes first | Only stop counting it (no order of turns); leave it as it is |
+| `pv-air-spotter`: should our aircraft mark a target for artillery from the air? | **"Yes, with a sight fitted"**: any aircraft of ours with a night sight or targeting fit, a free crew member and a radio link to the guns; needs Combat Extended | Any aircraft with a spare crew member (no fitting); no |
+| `pv-air-targets`: should his air weapons see our aircraft, and ours his? | **"Both ways, when the F-35B's air to air is built"**: part of that slice | Both ways now, as its own slice; keep them apart |
+
+## The slices
+
+| Slice | What it builds | Rows | Waits for |
+| --- | --- | --- | --- |
+| `pv-s1` | **The AH-1W SuperCobra in the fold**: shell cost and parts bill, loadout with her real engines, cruise figures, self-protection node, sky traffic, a raid preset, and her rockets and missiles checked against our fabricator bills | PV3 | Nothing: the answer is the go |
+| `pf-s4` (list `pf`) | **A queue for a busy strip**: row PF13 of [aeroplane flight](aeroplane-flight.md#pf13-a-queue-for-a-busy-strip-added-29-dec-2026) | PV4, PF13 | Nothing: the answer is the go |
+| `pv-s2` | **An aircraft marks for artillery**, below | PV5 | Nothing: the answer is the go |
+| `f35-s7` (list `f35`) | Row JA15 of [the F-35B's air to air](vehicle-f35b-air-to-air.md): air targets both ways with his aircraft | PV6 | That slice's own go, not given |
+
+### PV5 as a behaviour: marking for artillery from the air
+
+| The question | The answer |
+| --- | --- |
+| **What it lets the player do** | Mark a target for Combat Extended's mortars and guns from an aircraft of ours that has a night sight or a targeting fit and a crew member free to work it |
+| **What it stops them doing** | Marking from an aircraft with no sight, with every seat busy flying or shooting, or with no radio link to the guns |
+| **How it changes the way they play** | An aircraft with a sight is worth holding over a fight for the guns' sake, and the radio link to it matters in that fight |
+| **Who else notices** | The gun crews, whose aim improves; the enemy under the shells. Nothing else [A] |
+
+- **Our own code** [O], in the Combat Extended tie-in, loaded only with it. Nothing of potemkinvillager's is copied or needed.
+- **The link first.** RT4 of [radio ties](radio-ties-with-other-mods.md) (marking asks the radio link) is **designed, not built** [C: no
+  code of ours names Combat Extended's marking today]. `pv-s2` builds RT4's rule for an aircraft that marks. Whether it also applies it to
+  a spotter on the ground, as RT4 says, changes play for everyone with Combat Extended: the session asks by card before it does.
+- **It sits beside AD4** ([air defence tie-ins](air-defence-tie-ins.md): a laser mark guides bombs), which reads another author's mark and
+  is not changed.
+- **Risk: none of its own** [A]: the aircraft is already over the fight. No setting.
+
 ## Checked against the other designs
 
+- **For the answers (29 Dec 2026):** `pf-s4` is after `pf-s2` (built) and changes no built row; `gs-s3` (the Spooky II's guns) keeps
+  PF5 and PF11, which it does not touch. It reads the Mayday of [airmanship](airmanship.md) (built) to know who goes first. `pv-s1`
+  works in the folders the Apache and Alligator were given on 22 Dec 2026 ([attack helicopters](archive/attack-helicopters.md)), and
+  `ar-s6`, a sketch, is still where she would take an attack-run kind. Row MV13 of [outstanding work](outstanding-work.md) names
+  `pv-s1`. JA15 joins `f35-s7`, the first part of air to air, since JA5 (her weapons over a map) is in that part; it had been noted
+  under the held part, which was wrong.
 - **Aeroplane flight** (list `pf`, all built): PV4 would add a row and a slice to it. It changes no built row; PF8's three go-rounds stay
   for a strip blocked by something that is not landing.
 - **The Spooky II** (list `gs`): `gs-s3` has no go. PV7 adds a line to her record's "Her guns" section, nothing to her list.
@@ -132,7 +177,10 @@ they leave.
 
 ## Who chose what
 
-- **The owner:** the review itself; "build a dodge" for these jets (21 Nov 2026); his aircraft stay as they are beside ours.
+- **The owner:** the review itself; "build a dodge" for these jets (21 Nov 2026); his aircraft stay as they are beside ours; the four
+  answers in [the cards, answered](#the-cards-answered).
+- **Agent choices of 29 Dec 2026, on the answers:** reading each answer as its slice's go, since each card described the whole of what
+  is built; PV5's four answers and its grade; putting JA15 in the first part of air to air.
 - **Agent choices, for the owner to revise:** fixing PV1 and PV2 at once, as faults under a rule the owner already set; taking our own
   dodge off rather than switching his off; running our postfixes last; which ideas became cards, and each card's lean.
 

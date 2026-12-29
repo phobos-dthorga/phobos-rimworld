@@ -2,7 +2,7 @@
 
 **Status (29 Dec 2026):** all three slices are built: flight where the nose points, eased turns, a least speed, ways onto circles,
 circle sizes of an aircraft's own and the straight climb after take-off (D'thorga Framework 0.967.0, D'thorga Vehicles 0.188.0); the landing's
-approach, going round, the roll after it and the way in drawn by Land here (0.968.0, 0.189.0); the lean in turns and the growth with height (0.969.0). The owner answered its three cards the same day and gave the go for all three.
+approach, going round, the roll after it and the way in drawn by Land here (0.968.0, 0.189.0); the lean in turns and the growth with height (0.969.0). The owner answered its three cards the same day and gave the go for all three. **A fourth slice, `pf-s4`, a queue for a busy strip (PF13), was added later that day on the owner's answer and has its go; it is not built yet.**
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
 named source, in our own words; **[code]** read in our own code. **Not seen**: the agent watched none of this in the running game.
@@ -98,6 +98,30 @@ All three [O], 29 Dec 2026, on the Decisions page. The session that builds the s
 | `pf-which`: which aircraft? | **"Every aircraft of ours while it cannot hover"**: the C-27J, the Osprey when too heavy to hover, the F-35B on her wings, and raiders' ones, each with its own figures | The C-27J first and the others after a look; the C-27J alone |
 
 **Helicopters stay as they are** [O]. The Osprey's and the F-35B's own figures for turning and circling are the agent's [A], for the owner to revise.
+
+## PF13. A queue for a busy strip (added 29 Dec 2026)
+
+**Slice `pf-s4`; the owner's answer is its go; not built yet.** Asked by card `pv-strip-queue`, after potemkinvillager's aircraft gained a runway queue
+([his updates of 29 Dec](potemkinvillager-updates-2026-12-29.md), PV4). The owner: **"Yes, a queue of our own"** [O]. Also offered: only
+stop counting a busy strip toward the go-rounds, with no order of turns; leave it as it is.
+
+- **The rule** [O for the rule, A for the words]: an aeroplane of ours whose strip another aircraft is landing on, or still rolling
+  out on, **circles and waits its turn without spending a go-round**. **One that has called Mayday goes first, then one low on fuel**,
+  then the rest in the order they asked to land. A strip blocked by anything that is not a landing aircraft is PF8's as before: three
+  go-rounds end the landing.
+- **Honest data**: the turn order comes from who called Mayday, each aircraft's real fuel and when each asked. Nothing is rolled.
+
+| The question | The answer |
+| --- | --- |
+| **What it lets the player do** | Bring several aeroplanes home to one strip at once, with none giving up because another was ahead of it |
+| **What it stops them doing** | Nothing new: two aircraft could never land on one strip together |
+| **How it changes the way they play** | Fuel kept for the wait matters when several come home together, and a second strip earns its place |
+| **Who else notices** | The crews, who say they are holding and where they stand in the turn; airmanship's fuel and Mayday rules, since waiting burns real fuel; raiders' aeroplanes, which fly the same rules among themselves [A] |
+
+- **Risk: low** [A]. Waiting burns fuel the player can see, and the one shortest of fuel lands first. No setting of its own.
+- **Figures the slice authors** [A, for the owner to revise]: what counts as low on fuel (the lean: the reserve airmanship already
+  warns at, never a new figure), and how long a strip stays busy after a touch-down (the lean: until the aircraft has left its roll).
+- **Our own code**: nothing of potemkinvillager's is read or copied for it.
 
 ## What is built
 

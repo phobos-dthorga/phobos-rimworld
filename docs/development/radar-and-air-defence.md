@@ -583,10 +583,11 @@ and the medium one reaches both: the reason the three were built, and none of it
 (a few), and only then reads the radar picture over the map (itself worked out at most every 30 ticks). A missile is one thing for a
 few seconds. The world-map firing rides the held raids' own 250-tick look. **Not yet measured in play** (perf.py, asking first).
 
-**Read before building RD33 or RD34 (added 29 Dec 2026).** The owner means to play with Hard Burn, which puts 23 kinds of place and ship on the
-orbit layer and fights its battles beside a ship in space, never over a ground colony. Both rows were designed for Vanilla Gravship Expanded's
-threats alone. [The Hard Burn review](hard-burn-review-2026-12-29.md) (HB11) says what that changes, and the card `hb-orbit-targets` asks the owner
-whether both rows should read "things in orbit" from either mod.
+**Read before building RD34 or changing RD33 (added 29 Dec 2026).** The owner means to play with Hard Burn, which puts 23 kinds of place and ship on the
+orbit layer and fights its battles beside a ship in space, never over a ground colony. RD33 is built and already watches whatever stands on the
+orbit layer, whoever made it; RD34 was designed for Vanilla Gravship Expanded's threats alone. **The owner chose "Both, through one seam"** (card
+`hb-orbit-targets`, 29 Dec 2026): both rows read "things in orbit" from whichever mod made them, and a friendly station is never struck without a
+warning first. [The Hard Burn review](hard-burn-review-2026-12-29.md) (HB11) has the reading; the plan is its sketch `hb-s5`, which comes before any building here.
 
 **Not built in part 1, said plainly:** enemy gravships (RD34); other mods'
 countermeasures lowering a missile's chance; jammers escorting a raid on the world map; nothing else: the batteries' pictures shipped on 30 Nov 2026 (a pilot of four, then eleven; the owner's picks; the

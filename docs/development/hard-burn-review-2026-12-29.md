@@ -1,8 +1,9 @@
 # Hard Burn: what it means for our mods and designs (29 Dec 2026)
 
-**Status (29 Dec 2026):** HB1, the one clash found, is fixed (D'thorga Signals and Society 0.594.1; test row 3459). HB2, HB3 and HB10 to
-HB12 wait for the owner's answers: five cards (`hb-vehicles-thrown`, `hb-orbit-circling`, `hb-ship-systems`, `hb-orbit-targets`,
-`hb-station-goods`). Nothing else is built.
+**Status (29 Dec 2026):** HB1, the one clash found, is fixed (D'thorga Signals and Society 0.594.1; test row 3459). **The owner answered
+all five cards the same day** ([the cards, answered](#the-cards-answered)), and the work that follows is the list `hb` in
+`config/designs/hb.json` ([its slices](#the-slices)): `hb-s1`, `hb-s2` and `hb-s3` have their go and are not built yet; `hb-s4` follows `hb-s3`;
+`hb-s5` and `hb-s6` are sketches that need a plan. **One new card waits**, `hb-chains` (HB16). Nothing else is built.
 
 The owner asked (29 Dec 2026): "I really want to make use of the new mod, "Hard Burn", so for that one as well, see if there is
 anything of our current mods and for our future designs that we are even working through right now need to be done differently or
@@ -69,8 +70,8 @@ is named nowhere in it.** Save Our Ship 2 is marked incompatible.
 | ID | What | What was found | What was done |
 | --- | --- | --- | --- |
 | HB1 | **Our raid warnings and its ship fights** | Both patch `Storyteller.TryFire` with a prefix that may skip it. Ours holds a raid for its warning and has the game fire it again later from its queue. Hard Burn turns a raid into a ship contact only while the raid is fresh and nobody has skipped it yet, never when it comes from the queue [C, both sides]. With no order between the two, load order decided: where ours came first, a raid that a radio or radar aboard warned of **landed on the ship as an ordinary raid, and never became a ship fight** [I: read, not seen] | **Fixed, Signals and Society 0.594.1**: our prefix is ordered after Hard Burn's (`[HarmonyAfter("cjessop.hardburn")]`). Hard Burn takes its raid first; a raid it leaves is warned of as before. It does nothing while Hard Burn is absent. Test row 3459 |
-| HB2 | **Vehicles aboard in a fight** | When the ship jerks or is struck, Hard Burn moves every spawned pawn that is not strapped in, cell by cell, until a cell that is not walkable stops it, then stuns and bruises it [C: `GForceEffects.Throw`, `Impact`, `Move`]. A vehicle is a pawn, cannot strap in, and covers many cells; only the cell under its centre is asked about. So a parked truck would be slid across the deck, perhaps into a wall or over other things [I]. Its shots meet a vehicle only at its centre cell [I] | **Card `hb-vehicles-thrown`.** The agent's lean: see it on a copy of the save first (its dev action "Engagement: fight ship class..." starts a fight), then tell its author, who answers within hours; a guard of ours only if that fails |
-| HB3 | **Where a home in orbit is** | Our setting "Homes in orbit circle the planet" (on by default, [OH6](radio-from-orbit.md)) gives a home in orbit a path round the planet for every radio rule, and a new path each time the ship moves. Hard Burn plays the orbit layer as fixed places: stations a hop away, fights within 6 tiles, short hops paid for in fuel [C]. With both on, the radio says the ship is over the far side while she lies docked above the colony, and every short hop reshuffles the passes [I] | **Card `hb-orbit-circling`.** Until it is answered: **switch that setting off while playing with Hard Burn** (Mod options, D'thorga Signals and Society: "Homes in orbit circle the planet"). The agent's lean: with Hard Burn active a home in orbit stays over its tile whatever the setting says, and the setting's line says why |
+| HB2 | **Vehicles aboard in a fight** | When the ship jerks or is struck, Hard Burn moves every spawned pawn that is not strapped in, cell by cell, until a cell that is not walkable stops it, then stuns and bruises it [C: `GForceEffects.Throw`, `Impact`, `Move`]. A vehicle is a pawn, cannot strap in, and covers many cells; only the cell under its centre is asked about. So a parked truck would be slid across the deck, perhaps into a wall or over other things [I]. Its shots meet a vehicle only at its centre cell [I] | **The owner: "See it first"** (card `hb-vehicles-thrown`, 29 Dec 2026), on a copy of the save: its dev action "Engagement: fight ship class..." starts a fight. Nothing is built until they have looked. They also asked whether we can make use of it: HB16, below |
+| HB3 | **Where a home in orbit is** | Our setting "Homes in orbit circle the planet" (on by default, [OH6](radio-from-orbit.md)) gives a home in orbit a path round the planet for every radio rule, and a new path each time the ship moves. Hard Burn plays the orbit layer as fixed places: stations a hop away, fights within 6 tiles, short hops paid for in fuel [C]. With both on, the radio says the ship is over the far side while she lies docked above the colony, and every short hop reshuffles the passes [I] | **The owner: "Stay still with Hard Burn"** (card `hb-orbit-circling`, 29 Dec 2026): with Hard Burn active a home in orbit stays over its tile whatever the setting says, and the setting is greyed and says why. Slice `hb-s1`. Until it is built: **switch that setting off while playing with Hard Burn** (Mod options, D'thorga Signals and Society: "Homes in orbit circle the planet") |
 
 ### Checked and found fine
 
@@ -126,12 +127,13 @@ mod feed a live reading into a fight**: a sensor's reach or a jammer's strength 
 
 | ID | Idea | How | What it gives | State |
 | --- | --- | --- | --- | --- |
-| HB10 | **Our radars and jammers count aboard a ship** | By XML alone, only with Hard Burn active: a surveillance radar of ours gains its ship-system comp as a sensor (`sensorKm`), a jammer of ours as electronic countermeasures (`ecmStrength`, which it caps at 1.5 for a whole ship). The figures are ours to author, from each machine's own reach | A radar built for the colony earns its place on Audeamus: she finds contacts further off, and a jammer spoils their aim. It uses only what his guide promises | **Card `hb-ship-systems`** |
-| HB11 | **Space surveillance and the strike to orbit meet its world** | RD33 and RD34 of [radar and air defence](radar-and-air-defence.md) are designed, not built. Designed for Vanilla Gravship Expanded's threats, they would pass Hard Burn's 23 kinds of place and ship by. Its hostile named ships and pirate outposts are world objects on the orbit layer, which any mod may read | The long-range radar finds its derelicts, outposts and ships; a missile from the ground can reach a pirate outpost. Its own rule for finding places (1 or 2 orbit tiles) must not fight ours | **Card `hb-orbit-targets`** |
-| HB12 | **Our goods at its stations** | Its 18 trader kinds are ordinary ones. Rows in `config/trade-stock.json` and an XML patch behind its package ID put suitable goods of ours in a station's stock: vehicle and machine parts at a shipyard, chemicals at a trading post | The colony's own industry has buyers and sellers in orbit | **Card `hb-station-goods`** |
+| HB10 | **Our radars and jammers count aboard a ship** | By XML alone, only with Hard Burn active: a surveillance radar of ours gains its ship-system comp as a sensor (`sensorKm`), a jammer of ours as electronic countermeasures (`ecmStrength`, which it caps at 1.5 for a whole ship). The figures are ours to author, from each machine's own reach | A radar built for the colony earns its place on Audeamus: she finds contacts further off, and a jammer spoils their aim. It uses only what his guide promises | **The owner: "Radars and jammers"** (card `hb-ship-systems`). Slice `hb-s2`, with its go |
+| HB11 | **Space surveillance and the strike to orbit meet its world** | **Corrected the same day: RD33 is built** (Radio Framework 0.96.0, `GameComponent_PhobosOrbitWatch`), and it already watches whatever stands on the orbit layer, whoever made it [C, ours], so with its two settings on it hides and finds Hard Burn's places too. The card said neither row was built; only RD34 is not. RD34 of [radar and air defence](radar-and-air-defence.md) was designed for Vanilla Gravship Expanded's threats and would pass Hard Burn's hostile ships and outposts by. Those are world objects on the orbit layer, which any mod may read | The long-range radar finds its derelicts, outposts and ships; a missile from the ground can reach a pirate outpost. Its own rule for finding places (1 or 2 orbit tiles) must not fight ours: today each keeps its own list of what is found | **The owner: "Both, through one seam"** (card `hb-orbit-targets`). Sketch `hb-s5`: it needs a plan first |
+| HB12 | **Our goods at its stations** | Its 18 trader kinds are ordinary ones. Rows in `config/trade-stock.json` and an XML patch behind its package ID put suitable goods of ours in a station's stock: vehicle and machine parts at a shipyard, chemicals at a trading post | The colony's own industry has buyers and sellers in orbit | **The owner: "Where it suits"** (card `hb-station-goods`): a table first. Slices `hb-s3` (the table, with its go) and `hb-s4` |
 | HB13 | **Its captains and its starship by our radio** | Its pirate captains and the arriving starship are lines on the comms console that answer whatever our radio reaches. Our reach rule could ask for a station that reaches orbit. Its starship already answers after light's own delay, as [signal delay](signal-delay.md) does for ours | One rule for who can be raised | Later: it needs his comms entries read by name, which he does not promise to keep. No card |
 | HB14 | **Its air and our gases** | Its rooms have pressure; our gases are per room too. A room that loses its air could lose our gases with it, and a machine of ours that burns fuel could want air | A leak aboard behaves as one | Later: nothing in its air model is promised to other mods. Worth asking its author for a seam before patching into it. No card |
 | HB15 | **Lessons for the strategic submarine** | Damage control as a work type of its own, a watch rota, crew posts that make veterans, air by room, hits traced through the hull cell by cell | She is a closed hull under attack too | Ideas only, in our own design and code: nothing of his may be copied. Noted in this record alone |
+| HB16 | **Chains for vehicles aboard, and a hit that our things feel** (added 29 Dec 2026, on the owner's question: "Can we take advantageous use of this in anyway too, in order to make our mod(s) more realistic?") | A real ship lashes down what she carries, and so does [the low loader](vehicle-low-loader.md): four chains by hand, and no load leaves unchained (LL8, LL21). The same chains for a vehicle parked aboard a ship: **chained, a jolt never moves it, and it cannot drive off until unchained; left loose, it slides**, is hurt by our own damage rules, hurts what it strikes, and may spill its load as its goods. An alert names the loose vehicles when a fight begins. **This is honest data, not dice**: a jolt comes from a real hit or a real burn in Hard Burn's fight [C]. A second step could let our machines aboard feel a hit: a running plant trips, a tank may leak | A fight asks something of the crew before it starts, as "secure for sea" does. A truck left loose on the deck is a danger the player chose | **Card `hb-chains`**; sketch `hb-s6`. Both chains and a plain guard patch Hard Burn's throw by name [A], so either waits for the owner's look (HB2). Graded **moderate** [A]: one vehicle hurt at a time, warned of by the alert, so its setting would start on |
 
 Not worth doing, and why:
 
@@ -144,7 +146,7 @@ Not worth doing, and why:
 
 | Design | What to do differently | The edit made now |
 | --- | --- | --- |
-| [Radar and air defence](radar-and-air-defence.md), RD33 (orbital surveillance) and RD34 (enemy gravships) | Design both round "things in orbit", whoever makes them, with Vanilla Gravship Expanded and Hard Burn as two sources. **Hard Burn's enemies never come over a ground colony**: its incidents refuse any map that is not a ship in space [C]. So RD34's warning and strike, over a ground home, still meet only Vanilla Gravship Expanded's threats; of Hard Burn's, only what lies on the orbit layer can be struck. The owner finds chapter 2's fights "boring and flaccid" (29 Dec 2026), which the card says | A "read before building" paragraph there |
+| [Radar and air defence](radar-and-air-defence.md), RD33 (orbital surveillance) and RD34 (enemy gravships) | RD33 is built and reads the orbit layer as it stands; RD34 is not built. Design RD34, and what RD33 counts as found, round "things in orbit", whoever makes them, with Vanilla Gravship Expanded and Hard Burn as two sources (the owner's answer, sketch `hb-s5`). **Hard Burn's enemies never come over a ground colony**: its incidents refuse any map that is not a ship in space [C]. So RD34's warning and strike, over a ground home, still meet only Vanilla Gravship Expanded's threats; of Hard Burn's, only what lies on the orbit layer can be struck. The owner finds chapter 2's fights "boring and flaccid" (29 Dec 2026), which the card says | A "read before building" paragraph there |
 | [Radio from a home in orbit](radio-from-orbit.md), OH6 to OH8 | HB3. OH7 and OH8, not built, should be planned once the card is answered | A line under its status |
 | [Signal delay](signal-delay.md), LT8 (towns on other planets) | LT8's facts are from Universe: Interplanetary Exploration. Hard Burn's own partner for other planets is Interstellar Framework; whether Universe and Hard Burn run together is open (its author was "checking that mod now" on 28 Dec) [P]. The session that designs LT8 reads both | A paragraph in LT8 |
 | [Faction attacks](faction-attacks.md), FA72 (from orbit, and by gravship) | Its named ships and pirate boss are a second kind of sender in orbit beside RD34's. Generation 5, nothing planned yet | None: this record is linked from RD34, which FA72 points to |
@@ -152,6 +154,53 @@ Not worth doing, and why:
 | [Launch control](launch-control.md), [the satellite kit](satellite-kit.md), [electronic warfare](electronic-warfare.md) | Nothing. A launcher aboard a ship in space, a satellite and our fields work as before; EW21 (other mods' jammers feed our fields) could take its countermeasure comps too, which HB10's card covers from the other side | None |
 | [The strategic submarine](strategic-submarine.md) | Nothing: she is at sea, and Hard Burn acts in vacuum. HB15's lessons | None |
 | The aircraft (lists `pf`, `gs`, `f35`, `am`, `ar`) | Nothing: Hard Burn has no aircraft and names no vehicle. Our aircraft already refuse a launch from a map in space unless built for it | None |
+
+## The cards, answered
+
+All five [O], 29 Dec 2026, on the Decisions page. Four follow the agent's lean; the owner added words of their own to two.
+
+| Card | The owner's answer | What else was offered |
+| --- | --- | --- |
+| `hb-vehicles-thrown`: what to do about vehicles aboard in a fight? | **"See it first"**, with: "Can we take advantageous use of this in anyway too, in order to make our mod(s) more realistic?" (answered as HB16) | Tell its author (a short note drafted for its Workshop page); our own guard (a small patch in D'thorga Patches: a jolt never moves a vehicle); tell him, and guard |
+| `hb-orbit-circling`: should a home in orbit stay over its tile with Hard Burn? | **"Stay still with Hard Burn"**, with: "We might need to code-up a guard for this kind of thing too." | Ask once (a letter the first time a save loads with both, which sets the setting); leave it to the setting (nothing built; the guide says to switch it off) |
+| `hb-ship-systems`: should our radars and jammers count as ship systems? | **"Radars and jammers"**: every surveillance radar of ours a sensor aboard, every jammer countermeasures, by XML loaded only with Hard Burn | Radars only (our jamming has rules of its own that one figure would flatten); neither |
+| `hb-orbit-targets`: should RD33 and RD34 take Hard Burn's ships and places too? | **"Both, through one seam"**: they read "things in orbit" from whichever mod made them, and a friendly station is never struck without a warning first | Hard Burn first (Vanilla Gravship Expanded's threats later, if ever); as designed (Hard Burn's orbit left to Hard Burn) |
+| `hb-station-goods`: should its stations buy and sell our goods? | **"Where it suits"**: parts at a shipyard, chemicals and fuels at a trading post, medical goods where a station treats people, **a table first** | A few staples only (fuel, parts, medicine); none |
+
+**How the agent read "a guard for this kind of thing"** [A, for the owner to correct]: the card before it offered "our own guard", a small
+piece of code of ours that holds whatever the other mod does. So: the rule is held in code and never left to the player remembering a
+setting, and it is written so that the next setting another mod contradicts is a line, not a new patch. `hb-s1` builds it that way.
+
+## The slices
+
+The list is `config/designs/hb.json`. Each has the four questions answered in its row above (HB3, HB10 to HB12, HB16).
+
+| Slice | What it builds | Rows | Waits for |
+| --- | --- | --- | --- |
+| `hb-s1` | **A home in orbit stays over its tile while Hard Burn is active**, whatever the setting says; the setting greyed, with the reason; one place in Signals and Society that says which settings another mod holds, and why | HB3 | Nothing: the answer is the go |
+| `hb-s2` | **Our radars and jammers are ship systems aboard**, by XML loaded only with Hard Burn; each figure authored from the machine's own reach and shown in a table here for the owner to revise | HB10 | Nothing: the answer is the go |
+| `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written here and put to the owner by card | HB12 | Nothing: the answer is the go |
+| `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | `hb-s3`; the owner's yes to its table, which is this slice's go |
+| `hb-s5` | A sketch: **one seam for things in orbit**. What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it | HB11 | A plan and its cards |
+| `hb-s6` | A sketch: **chains for vehicles aboard**, and what else of ours feels a hit | HB2, HB16 | The owner's look at a fight with a vehicle aboard; card `hb-chains` |
+
+**Checked against the other designs, for the answers (29 Dec 2026):**
+
+- **[Radio from a home in orbit](radio-from-orbit.md)**: `hb-s1` changes OH6's one rule (`OrbitalHomes.On`) and nothing else. OH7 and
+  OH8 are free to be planned now; with Hard Burn active a deployer on the ship gives a satellite the station's height and no plane of
+  its own to copy, which OH7's plan must say.
+- **[Radar and air defence](radar-and-air-defence.md)**: its "read before building" paragraph now says that RD33 is built and what the
+  owner chose. RD34 has no list of its own; `hb-s5` is where it is planned.
+- **[Electronic warfare](electronic-warfare.md), EW21** (other mods' jammers feed our fields): `hb-s2` goes the other way, ours into
+  his fight, and reads no field of ours. A jammer of ours aboard still jams by our own rules as well.
+- **Trade**: every good `hb-s3` places needs its row in `config/trade-stock.json` (the gate's "trade stock"), and the shared rule
+  `trade.md` is read first. Fine chemicals' dealings rules decide what a station will not sell.
+- **[The low loader](vehicle-low-loader.md)**, whose Framework half is built and whose trailer waits for its picture: `hb-s6` would
+  reuse its chains (LL8, LL21) and its ratchet binders (LL24). It changes nothing there until it has a plan.
+- **`GravshipPlacementUtility.PlaceGravshipInMap`**, where ours turns vehicles aboard as the ship lands: a chained vehicle is still
+  turned with her; `hb-s6`'s plan says so.
+- **The handoff `rw-s6`** (parked, lands on the owner's word): its script puts its card before the first card in
+  `config/decisions.json`, whichever it is, so the new card `hb-chains` does not disturb it.
 
 ## Thought through ahead
 
@@ -168,10 +217,12 @@ Not worth doing, and why:
 
 ## Who chose what
 
-- **The owner:** to use Hard Burn, and to have our mods and designs looked over for it (29 Dec 2026).
+- **The owner:** to use Hard Burn, and to have our mods and designs looked over for it (29 Dec 2026); the five answers in
+  [the cards, answered](#the-cards-answered).
 - **The agent, for the owner to revise:** fixing HB1 at once, by ordering and not by standing our warnings down on ships in space;
   leaving HB2 and HB3 to cards; the three ideas put as cards and the three left as notes; the figures in HB10, which are not yet
-  authored.
+  authored; the reading of "a guard for this kind of thing"; HB16 and its grade; which answers count as a go (those whose card
+  described the whole of what is built: `hb-s1`, `hb-s2` and the table, `hb-s3`).
 
 ## Sources
 

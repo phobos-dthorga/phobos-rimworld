@@ -51,6 +51,20 @@
       "rows": ["PF11"],
       "tests": ["3343"],
       "built": [{"mod": "PhobosFramework", "version": "0.969.0"}]
+    },
+    {
+      "id": "pf-s4",
+      "name": "A queue for a busy strip: an aeroplane whose strip another is landing on circles without spending a go-round; one that has called Mayday goes first, then one low on fuel",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/Rules/",
+        "record: docs/development/aeroplane-flight.md",
+        "record: docs/development/airmanship.md"
+      ],
+      "go": {"date": "2026-12-29", "words": "Yes, a queue of our own (card pv-strip-queue)"},
+      "after": ["pf-s2"],
+      "rows": ["PF13"]
     }
   ]
 }
