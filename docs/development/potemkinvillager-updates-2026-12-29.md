@@ -179,6 +179,7 @@ process them here and handoff the rest to the appropriate sessions", sends each 
 | `pv-s1` (**built**, 29 Dec 2026) | **The AH-1W SuperCobra in the fold**: shell cost and parts bill, loadout with her real engines, cruise figures, self-protection node, sky traffic, a raid preset, and her rockets and missiles checked against our fabricator bills | PV3 | Nothing: the answer is the go |
 | `pf-s4` (list `pf`; **built**, 29 Dec 2026) | **A queue for a busy strip**: row PF13 of [aeroplane flight](aeroplane-flight.md#pf13-a-queue-for-a-busy-strip-added-29-dec-2026) | PV4, PF13 | Nothing: the answer is the go |
 | `pv-s2` (**built**, 29 Dec 2026) | **An aircraft marks for artillery**, below | PV5 | Nothing: the answer is the go |
+| `pv-s3` | **Ground spotters and the real radio pack**, together ([how](radio-ties-with-other-mods.md#ground-spotters-and-the-radio-pack-29-dec-2026)) | RT1, RT4 | The owner's go (card `rt-ground-spotters` is answered) |
 | `f35-s7` (list `f35`) | Row JA15 of [the F-35B's air to air](vehicle-f35b-air-to-air.md): air targets both ways with his aircraft | PV6 | That slice's own go, not given |
 
 ### PV5 as a behaviour: marking for artillery from the air

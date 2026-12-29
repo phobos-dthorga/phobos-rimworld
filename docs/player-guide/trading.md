@@ -20,7 +20,8 @@ make the goods.
 - **Once in every game, new or old, a letter introduces them**: who sends them in your world and the nearest towns with a shop. The
   first caravan of each from a faction that sends it, and the first trade ship of each, is that merchant. Turn this off with
   **Introduce new merchants** (D'thorga Framework's settings, Other factions).
-- **Satellites come only from the parts trader's trade ship**, about one visit in four.
+- **Satellites come only from the parts trader's trade ship**, about one visit in four; with the mod Hard Burn, a
+  [research outpost in orbit](#at-hard-burns-stations) has one now and then too.
 - **Heavy machines are rare**: a radioisotope generator turns up now and then at an exotic goods trader, and a jammer or heavy
   amplifier at a combat supplier.
 
@@ -54,6 +55,25 @@ The game's own traders, and ours after the semicolon.
 | **Vehicle parts and fittings** | Outlander bulk goods caravans and combat suppliers, outlander towns, bulk goods trade ships; our parts trader |
 | **Camp gear**: tents and camp furniture, parachutes, rations, the water bottle tap | Outlander bulk goods caravans, outlander towns, bulk goods trade ships, imperial traders; our radio dealer and parts trader |
 | **Missiles** for your launchers | Combat suppliers, caravan and trade ship, as they sell mortar shells |
-| **Satellites**, and the missile that brings one down | Our parts trader's trade ship only |
+| **Satellites**, and the missile that brings one down | Our parts trader's trade ship only, unless you play with Hard Burn (below) |
 
 A trader that sells a kind of goods also buys it, so these are also where your colony can sell what it makes.
+
+## At Hard Burn's stations
+
+With the mod **Hard Burn**, its stations and one of its ships in orbit sell and buy our goods as well, a few at a time beside their own. You trade there
+with a docked ship; none of them visits a home on the ground.
+
+| Where | Ours it sells and buys |
+| --- | --- |
+| **Shipyard** | Vehicle parts, 3 to 5 kinds; now and then a jammer, which aboard a ship is countermeasures |
+| **Salvage yard** | Vehicle parts, 2 or 3 kinds |
+| **Fuel depot** | Rocket kerosene and liquid oxygen |
+| **Port market** | A few chemicals, radios and camp gear |
+| **Medical station** | Medical goods, 4 to 6 kinds |
+| **Research outpost** | Computers and their parts; now and then a satellite, to carry home and launch |
+| **Mining outpost** | Camp gear **at double the price, both ways**; vehicle parts at the usual price |
+| **Military picket** | A radio or two |
+| **Ship arms dealer** | A few bombs and missiles, to carry home; now and then a jammer |
+
+"Now and then" is about one visit in six. The other stations have nothing new of ours.

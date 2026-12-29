@@ -11,6 +11,11 @@ town trucks reaching a town's shop.
 **The shops by radio are built (15 Dec 2026)**: radio trade, goods orders and town trucks reach a town's shop (Framework 0.690.0,
 Signals and Society 0.477.0); see "What the shops-by-radio slice built".
 
+**Hard Burn's stations are built (30 Dec 2026)**: nine of its trader kinds sell and buy our goods, by the same tags, only with that mod (Framework 0.987.0, Signals
+and Society 0.602.0, slice `hb-s4`): the table, the cards and the counts are in [the Hard Burn review](hard-burn-review-2026-12-29.md#hb-s4-as-built). **They are the
+first traders of another author's that the table names**: `traderMods` in `config/trade-stock.json` lists them, and the check reads them where Hard Burn is installed
+(phobos-modkit 1.359.0). `ts-other-mods` stands: other mods' traders only when the owner asks, as they did here.
+
 **The introductions are built (16 Dec 2026)**: a once-in-a-game letter, the first visit of each merchant, asking a faction at peace for
 one by radio, and every industrial outlander faction sending them (Framework 0.736.0, Signals and Society 0.503.0); see "Introductions".
 

@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.602.0] - 2026-12-30 - Draft
+
+Jammers, missiles and satellites at the stations of Hard Burn (docs/development/hard-burn-review-2026-12-29.md): slice hb-s4, on the owner's yes of 29 Dec 2026 (card hb-goods-table) and their cards hb-goods-jammers,
+hb-goods-munitions and hb-goods-satellites. XML only, loaded only with that mod; D'thorga Framework 0.987.0 adds the goods sold there by kind. The counts are agent-authored, as is leaving out the jamming console, the heavy
+amplifier and the anti-satellite missile. No setting is added, removed or given a new default.
+
+### Added
+
+- **With Hard Burn, its shipyard and its ship arms dealer now and then have a jammer**, one at a time, about one visit in six. Built aboard a ship it is countermeasures in a fight.
+- **The ship arms dealer sells a few air-defence missiles**, 2 to 6 of one kind, to carry home for your launchers.
+- **A research outpost now and then has a satellite**, one of any kind, about one visit in six. Carry it home and launch it. Until now only the parts trader's ship sold them.
+
+### Save compatibility
+
+- Safe to update mid-game. A station you have already visited shows the new goods when its stock is next renewed.
+
 ## [0.601.0] - 2026-12-29 - Draft
 
 An aircraft marks a target for artillery (docs/development/potemkinvillager-updates-2026-12-29.md, PV5): slice pv-s2, on the owner's answer of 29 Dec 2026 to the card about it, for any aircraft of ours with a

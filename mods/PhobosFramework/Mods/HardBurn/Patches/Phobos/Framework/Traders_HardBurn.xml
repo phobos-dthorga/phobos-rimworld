@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Our goods at Hard Burn's stations, by trade tag, only with that mod (Framework 0.987.0; docs/development/hard-burn-review-2026-12-29.md,
+       hb-s3's table; the owner's cards of 29 Dec 2026: hb-goods-table, hb-goods-munitions, hb-goods-outpost-price). The game's own traders are in
+       Common/Patches/Phobos/Framework/Traders_Tags.xml. Each kind of station is named once, so its own goods stay the main thing on its
+       shelves; a line that sells a tag buys it too. How many are authored [A]. Nothing of Hard Burn's is changed.
+       Its kinds are named by config/trade-stock.json as well ("traderMods"), where the trade check reads them from the installed mod: a kind
+       it drops fails the gate there, and here says nothing to a player ("success" Always). -->
+  <!-- shipyard -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_Shipyard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_VehicleParts</tradeTag>
+        <thingDefCountRange>3~5</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- salvage yard -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_SalvageYard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_VehicleParts</tradeTag>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- fuel depot -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_FuelDepot"]/stockGenerators</xpath>
+    <value>
+      <!-- propellants, by value; both are D'thorga Chemistry's -->
+      <li Class="StockGenerator_SingleDef" MayRequire="PhobosDthorga.Chemistry">
+        <thingDef>PhobosRocketKerosene</thingDef>
+        <totalPriceRange>200~600</totalPriceRange>
+      </li>
+      <li Class="StockGenerator_SingleDef" MayRequire="PhobosDthorga.Chemistry">
+        <thingDef>PhobosLiquidOxygen</thingDef>
+        <totalPriceRange>200~600</totalPriceRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- port market -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_Hub"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_LabChemicals</tradeTag>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <totalPriceRange>100~400</totalPriceRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_RadioGoods</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_CampGear</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- medical station -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_Medical"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Medical</tradeTag>
+        <thingDefCountRange>4~6</thingDefCountRange>
+        <countRange>1~3</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- research outpost -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_Research"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Computing</tradeTag>
+        <thingDefCountRange>2~4</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- mining outpost -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_Mining"]/stockGenerators</xpath>
+    <value>
+      <!-- double, as this outpost pays for what it lacks (card hb-goods-outpost-price); parts at the usual price -->
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_CampGear</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+        <price>Expensive</price>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_VehicleParts</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- military picket -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_MilitaryPicket"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_RadioGoods</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- ship arms dealer -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Orbital_ShipArms"]/stockGenerators</xpath>
+    <value>
+      <!-- bombs, their cases and their parts, as a combat supplier does (card hb-goods-munitions) -->
+      <li Class="StockGenerator_Tag">
+        <tradeTag>DThorga_Munitions</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~2</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

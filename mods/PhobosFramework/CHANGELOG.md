@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.987.0] - 2026-12-30 - Draft
+
+Our goods at the stations of Hard Burn (docs/development/hard-burn-review-2026-12-29.md): slice hb-s4, on the owner's yes to its table of 29 Dec 2026 (card hb-goods-table) and their cards hb-goods-munitions and
+hb-goods-outpost-price. XML only, loaded only with that mod. How many of each a station has is agent-authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **With Hard Burn, its stations in orbit sell and buy D'thorga goods**, a few at a time beside their own. The shipyard and the salvage yard deal in vehicle parts, the fuel depot in rocket kerosene and liquid oxygen, the port market in chemicals, radios and camp gear, the medical station in medical goods, the research outpost in computers and their parts, and the military picket in radios.
+- **A mining outpost pays double for camp gear**, and charges double for its own few. It deals in vehicle parts at the usual price.
+- **The ship arms dealer has a kind or two of bomb** to carry home, as the game's combat suppliers do.
+- The guide page Buying D'thorga goods from traders says who sells what there.
+
+### Save compatibility
+
+- Safe to update mid-game. A station you have already visited shows the new goods when its stock is next renewed.
+
 ## [0.986.0] - 2026-12-29 - Draft
 
 Aeroplanes take turns at a busy strip (docs/development/aeroplane-flight.md, PF13): slice pf-s4, on the owner's go of 29 Dec 2026. The texts and two figures are agent-authored, with 15 rule tests: what counts as

@@ -4,7 +4,8 @@
     "id": "pv",
     "title": "After potemkinvillager's updates of December 2026",
     "records": [
-      "docs/development/potemkinvillager-updates-2026-12-29.md"
+      "docs/development/potemkinvillager-updates-2026-12-29.md",
+      "docs/development/radio-ties-with-other-mods.md"
     ]
   },
   "slices": [
@@ -54,6 +55,25 @@
       ],
       "tests": ["3493", "3494", "3500", "3501", "3502"],
       "built": [{"mod": "PhobosRadioFramework", "version": "0.601.0"}]
+    },
+    {
+      "id": "pv-s3",
+      "name": "Combat Extended's radio pack is a real manpack radio on its own band, and whoever marks for artillery with it needs a link to the mortars; a setting turns the link rule off",
+      "state": "firm",
+      "after": [
+        "pv-s2"
+      ],
+      "touches": [
+        "src/PhobosRadio.CombatExtended/",
+        "mods/PhobosRadioFramework/Mods/CombatExtended/",
+        "src/PhobosRadio/RadioMod.cs",
+        "record: docs/development/radio-ties-with-other-mods.md",
+        "record: docs/development/electronic-warfare.md"
+      ],
+      "rows": [
+        "RT1",
+        "RT4"
+      ]
     }
   ]
 }

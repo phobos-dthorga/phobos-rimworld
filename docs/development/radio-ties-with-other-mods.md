@@ -215,7 +215,7 @@ Card `rt-ground-spotters`, asked when aircraft began to mark (slice `pv-s2`) and
 radio"** [lean]. RT4 for people on the ground is built **together with RT1**, in one change: somebody with a pack marks where their call gets through to the mortars, and a
 relay or a tall mast makes that ground larger; behind rock, out of reach or under jamming the order is refused, and says why. **With a setting to turn it off.** Where a
 mortar stands on the same map nothing changes. Offered beside it: now, by the hand-held they carry, so that whoever marks by the pack would need a second radio until then;
-never, leaving Combat Extended's spotters alone. **It waits for the owner's go**; the way an aircraft is asked (`pv-s2`: a station by the mortars, or somebody there with a hand-held) is
+never, leaving Combat Extended's spotters alone. **It is slice `pv-s3` of `config/designs/pv.json`, and waits for the owner's go**; the way an aircraft is asked (`pv-s2`: a station by the mortars, or somebody there with a hand-held) is
 what the ground rule reuses.
 
 ## Who chose what

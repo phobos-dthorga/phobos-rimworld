@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Signals and Society's jammers, missiles and satellites at Hard Burn's stations, only with that mod (Radio 0.602.0;
+       docs/development/hard-burn-review-2026-12-29.md; the owner's cards of 29 Dec 2026: hb-goods-jammers, hb-goods-munitions, hb-goods-satellites).
+       The goods sold there by trade tag are D'thorga Framework's Mods/HardBurn; these are named, as Common/Patches/Traders_Stock.xml names
+       them for the game's traders. A count range below zero is a chance, as the game's own (-4~1: one time in six). Counts authored [A]. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_Shipyard"]/stockGenerators</xpath>
+    <value>
+      <!-- a jammer, about one visit in six (card hb-goods-jammers): aboard a ship it is countermeasures -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_BandJammer</li>
+          <li>PhobosRadio_BandJammerLight</li>
+          <li>PhobosRadio_BarrageJammer</li>
+          <li>PhobosRadio_BarrageJammerLight</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Orbital_ShipArms"]/stockGenerators</xpath>
+    <value>
+      <!-- a jammer, about one visit in six (card hb-goods-jammers): aboard a ship it is countermeasures -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_BandJammer</li>
+          <li>PhobosRadio_BandJammerLight</li>
+          <li>PhobosRadio_BarrageJammer</li>
+          <li>PhobosRadio_BarrageJammerLight</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Orbital_ShipArms"]/stockGenerators</xpath>
+    <value>
+      <!-- missiles of one kind, as a combat supplier sells them (card hb-goods-munitions) -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_MissileShortRange</li>
+          <li>PhobosRadio_MissileMediumRange</li>
+          <li>PhobosRadio_MissileLongRange</li>
+        </thingDefs>
+        <countRange>2~6</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="HB_Station_Research"]/stockGenerators</xpath>
+    <value>
+      <!-- one satellite, about one visit in six (card hb-goods-satellites), to carry home and launch -->
+      <li Class="StockGenerator_MultiDef">
+        <thingDefs>
+          <li>PhobosRadio_Satellite</li>
+          <li>PhobosRadio_SatelliteBigDish</li>
+          <li>PhobosRadio_SatelliteGeo</li>
+          <li>PhobosRadio_SatelliteLinear</li>
+          <li>PhobosRadio_SatelliteMail</li>
+          <li>PhobosRadio_SatelliteRecon</li>
+          <li>PhobosRadio_SatelliteTelescope</li>
+        </thingDefs>
+        <countRange>-4~1</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

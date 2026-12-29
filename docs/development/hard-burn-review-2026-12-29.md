@@ -2,9 +2,10 @@
 
 **Status (29 Dec 2026):** HB1, the one clash found, is fixed (D'thorga Signals and Society 0.594.1; test row 3459). **The owner answered
 all five cards the same day** ([the cards, answered](#the-cards-answered)), and the work that follows is the list `hb` in
-`config/designs/hb.json` ([its slices](#the-slices)): **`hb-s1` and `hb-s2` are built** (Signals and Society 0.598.0 and 0.599.0; test rows 3481 and 3482); [the table of `hb-s3`](#hb-s3-our-goods-at-its-stations-the-table) is written, and **its five cards wait for the owner**; `hb-s4` follows their answers;
+`config/designs/hb.json` ([its slices](#the-slices)): **`hb-s1`, `hb-s2` and `hb-s4` are built** (Signals and Society 0.598.0, 0.599.0 and 0.602.0, Framework 0.987.0; test rows 3481, 3482 and
+3510 to 3512). [The table of `hb-s3`](#hb-s3-our-goods-at-its-stations-the-table) was approved as written, and [its five cards are answered](#the-five-cards-of-hb-s3).
 **`hb-s5` and `hb-s6` are planned, each in a record of its own**: [things in orbit](things-in-orbit.md) and [secured aboard](secured-aboard.md). Nothing of
-either is built; nine cards wait, and `hb-s6` waits for the owner's look at a fight too.
+either is built; their nine cards are answered too. **`hb-s5` waits only for the owner's go; `hb-s6` for their look at a fight, and a go.**
 
 The owner asked (29 Dec 2026): "I really want to make use of the new mod, "Hard Burn", so for that one as well, see if there is
 anything of our current mods and for our future designs that we are even working through right now need to be done differently or
@@ -185,9 +186,9 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
 | `hb-s1` | **A home in orbit stays over its tile while Hard Burn is active**, whatever the setting says; the setting greyed, with the reason; one place in Signals and Society that says which settings another mod holds, and why | HB3 | **Built**, Signals and Society 0.598.0 |
 | `hb-s2` | **Our radars and jammers are ship systems aboard**, by XML loaded only with Hard Burn; each figure authored from the machine's own reach and shown in [a table here](#hb-s2-as-built) for the owner to revise | HB10 | **Built**, Signals and Society 0.599.0 |
 | `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written [here](#hb-s3-our-goods-at-its-stations-the-table) and put to the owner by card | HB12 | **Written** 29 Dec 2026, with five cards |
-| `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | `hb-s3`; the owner's yes to its table, which is this slice's go |
-| `hb-s5` | **One seam for things in orbit.** What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it. Four pieces: [things in orbit](things-in-orbit.md) | HB11, TO1 to TO18 | The owner's go; its four cards, which the first piece does not need |
-| `hb-s6` | **Chains for vehicles aboard, and machines of ours that feel a hit** (a running works or generator trips, a tank may leak), each part behind its own setting. Three pieces: [secured aboard](secured-aboard.md) | HB2, HB16, SA1 to SA18 | The owner's look at a fight with a vehicle aboard; its five cards; a go |
+| `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | **Built**, Framework 0.987.0 and Signals and Society 0.602.0 ([as built](#hb-s4-as-built)) |
+| `hb-s5` | **One seam for things in orbit.** What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it. Four pieces: [things in orbit](things-in-orbit.md) | HB11, TO1 to TO18 | The owner's go (its four cards are answered) |
+| `hb-s6` | **Chains for vehicles aboard, and machines of ours that feel a hit** (a running works or generator trips, a tank may leak), each part behind its own setting. Three pieces: [secured aboard](secured-aboard.md) | HB2, HB16, SA1 to SA18 | The owner's look at a fight with a vehicle aboard; a go (its five cards are answered) |
 
 ### hb-s1 as built
 
@@ -239,7 +240,7 @@ component his guide offers to other mods to seven of our buildings, and changes 
 ### hb-s3: our goods at its stations, the table
 
 Written 29 Dec 2026 on the owner's "Where it suits" (card `hb-station-goods`): parts at a shipyard, chemicals and fuels at a trading post, medical
-goods where a station treats people. **Nothing here is in the game.** `hb-s4` builds it, once the owner has answered [the five cards](#the-five-cards-of-hb-s3).
+goods where a station treats people. The owner approved it as it stands (card `hb-goods-table`), and `hb-s4` built it, with what the other four cards added ([as built](#hb-s4-as-built)).
 Every count is the agent's [A].
 
 **The card said that none of its stations stocks anything of ours. That was wrong.** Read by the trade tool's own rules with Hard Burn's Defs
@@ -304,20 +305,37 @@ worth a hold of our goods; and what notices are his stations' standing and silve
 
 #### The five cards of hb-s3
 
-In `config/decisions.json`, each with `slices: ["hb-s4"]`.
+Asked on 29 Dec 2026 and **answered by the owner the same evening** [O]. The first two are the agent's lean; the other three are not.
 
-| Card | The question | The agent's lean |
+| Card | The owner chose [O] | What was offered beside it |
 | --- | --- | --- |
-| `hb-goods-table` | The table as a whole | As the table says |
-| `hb-goods-jammers` | Jammers, which since `hb-s2` are countermeasures aboard | Rarely, at the shipyard and the ship arms dealer |
-| `hb-goods-munitions` | Our bombs and air-defence missiles | At none of them |
-| `hb-goods-satellites` | Satellites | Only our own parts trader's ship, until a ship can set one loose (OH7) |
-| `hb-goods-outpost-price` | What a mining outpost pays for our camp gear and parts | The usual price |
+| `hb-goods-table`: the table as a whole | **As the table says** [lean] | Only the three the owner had named: parts at the shipyard, chemicals and fuels at the port market, medical goods at the medical station. They buy ours, and sell none |
+| `hb-goods-jammers`: jammers, which since `hb-s2` are countermeasures aboard | **Rarely, at the shipyard and the ship arms dealer** [lean]: one at a time, about one visit in six | At the ship arms dealer alone. Under the counter at the shipyard, for friends, about every second visit. None of them |
+| `hb-goods-munitions`: our bombs and air-defence missiles | **The ship arms dealer, as a combat supplier does**: one or two kinds of bomb and a few missiles, to carry home | None of them, since nothing aboard a ship can use them [lean]. The military picket, a few |
+| `hb-goods-satellites`: should a station in orbit sell satellites? | **The research outpost, rarely**: one satellite, about one visit in six, to carry home and launch | Not until a ship can set one loose [lean]. Never at a station |
+| `hb-goods-outpost-price`: what a mining outpost pays for our camp gear and parts | **Double for camp gear, usual for parts**: "A lantern, a heater or a kitchen box is what people living rough lack." Its own few cost double too | The usual price for both [lean]. Double for both |
 
 **The history behind the last one** (searched 29 Dec 2026): on Victoria's goldfields in the 1850s demand sent flour and sugar up tenfold
 ([State Library Victoria](https://ergo.slv.vic.gov.au/explore-history/golden-victoria/life-fields/conditions)). A settled camp with a store of its own was another matter: in 1922 the stores of
 two West Virginia mining districts charged about 9 and 5 in 100 more than the city nearby ([EH.net, from the United States Coal Commission's survey](https://eh.net/encyclopedia/the-company-town/)).
 So double suits a rush, and the usual price a settled outpost.
+
+#### hb-s4 as built
+
+D'thorga Framework 0.987.0 and D'thorga Signals and Society 0.602.0, 30 Dec 2026. The table above, and the answers to its cards. What the build added is the agent's [A], for the
+owner to revise:
+
+| What | As built | Why |
+| --- | --- | --- |
+| Where the lines are | Those by trade tag in the Framework's `Mods/HardBurn`, those naming a jammer, a missile or a satellite in Signals and Society's | As the game's own traders have them |
+| Jammers | The four jammers alone, not the jamming console or the heavy amplifier the combat suppliers also have | The card spoke of jammers, and only they are countermeasures aboard |
+| Bombs | 1 or 2 kinds, 1 or 2 of each, cases of great bombs included | A ship carries them home; no pack animal has to |
+| Missiles | 2 to 6 of one kind | The combat supplier's own count |
+| Satellites | One of the seven; not the missile that brings one down | The card said a satellite |
+| Double | Hard Burn's own way of saying it, the game's price type "expensive": twice the usual, both ways | So its page and ours read alike |
+| A kind Hard Burn drops | The line does nothing, and a player sees no error. On a machine with Hard Burn installed the trade check fails, and names the kind | His mod is days old and changes fast |
+
+**What the trade check found** (phobos-modkit 1.359.0, with Hard Burn installed): every row holds, and no good that "nobody sells" can turn up at a station.
 
 **Checked against the other designs, for the answers (29 Dec 2026):**
 
@@ -328,6 +346,8 @@ So double suits a rush, and the usual price a settled outpost.
   owner chose. RD34 has no list of its own; it is planned in [things in orbit](things-in-orbit.md), `hb-s5`.
 - **[Electronic warfare](electronic-warfare.md), EW21** (other mods' jammers feed our fields): `hb-s2` goes the other way, ours into
   his fight, and reads no field of ours. A jammer of ours aboard still jams by our own rules as well.
+- **[Radio from a home in orbit](radio-from-orbit.md), OH7**: a satellite can now be bought in orbit before a ship can set one loose. Until the deployer is built it is carried down and launched by rocket; OH7's
+  plan needs nothing more from here.
 - **Trade**: every good `hb-s3` places needs its row in `config/trade-stock.json` (the gate's "trade stock"), and the shared rule
   `trade.md` is read first. Fine chemicals' dealings rules decide what a station will not sell.
 - **[The low loader](vehicle-low-loader.md)**, whose Framework half is built and whose trailer waits for its picture: `hb-s6` would
