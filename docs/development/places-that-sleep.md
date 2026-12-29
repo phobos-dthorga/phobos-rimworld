@@ -337,3 +337,5 @@ recording (M2), asked first; then the first slice, rest in place, after the owne
   saves of 15 Dec 2026.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV25 and SV45: a far place that holds powered sleeve caskets needs their power in its ledger. Its plan is [here](altered-carbon-plans.md#life-support-through-a-power-cut-sv-s3) (28 Dec 2026).
+
+**Linked from [huge machines and process machinery](huge-machines-and-process-machinery.md#checked-against-the-other-designs)** (30 Dec 2026, design only): HM37 to HM40: a works on a world tile that runs as a ledger of what its pilot plant did at home.

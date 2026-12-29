@@ -110,7 +110,7 @@ Rows SC1 to SC12 are proposals. None is built.
 
 | Row | What | Rests on |
 | --- | --- | --- |
-| SC1 | **A flow sheet from data**, for every vehicle: symbols for tanks, pumps, coolers and boxes, joined by pipes, each coloured by its reading's stage | Lines and boxes we already draw |
+| SC1 | **A flow sheet from data**, for every vehicle: symbols for tanks, pumps, coolers and boxes, joined by pipes, each coloured by its reading's stage. The same drawing for a whole works is sketched as HM21 in [huge machines and process machinery](huge-machines-and-process-machinery.md) | Lines and boxes we already draw |
 | SC2 | **A cutaway at the centre**, for the kinds of engine that earn one | SC7 |
 | SC3 | Point at a part: its reading, and the part lights on the vehicle. Click: the Systems tab opens at its system | `DamageSheet`, `VehicleHighlight`, the Dashboard's `OpenSystem` |
 | SC4 | **Orders from the page**, each a one-line call to work that exists; an order that cannot be given says why | "UI presents, services decide" |

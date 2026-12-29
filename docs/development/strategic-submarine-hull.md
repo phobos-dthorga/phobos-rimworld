@@ -22,7 +22,7 @@ inference.
 - **The owner's four choices this record builds on** (15 Dec 2026, by card) [O]: **a scaled hull at a berth**, larger inside than
   outside, anchoring offshore where a coast cannot take her; **a fixed hull with free decks**; **our own design, Typhoon-inspired**:
   two hulls side by side, tubes ahead of the sail; and **her own mod**, D'thorga Submarines.
-- **The image service cannot draw her in one picture at the size our rule asks.** A hull of 9 by 45 cells drawn 10 by 46 is 1,280 by
+- **The image service cannot draw her in one picture at the size our rule asks.** (Methods for pictures past the services' reach are gathered in [huge machines and process machinery](huge-machines-and-process-machinery.md), part one.) A hull of 9 by 45 cells drawn 10 by 46 is 1,280 by
   5,888 pixels in game at Vehicle Framework's 128 a cell, and our rule asks for a master 1.5 times that. The OpenAI image service
   draws nothing longer than 3 to 1, nor past 3,840 pixels [C: `scripts/art/openai_images.py`, from its API reference]. So her picture is
   either one whole hull at about 83 pixels a cell, or sections joined. **The owner chose the whole hull, with the detailed parts drawn

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "hm",
+    "title": "Huge machines and process machinery",
+    "records": ["docs/development/huge-machines-and-process-machinery.md"]
+  },
+  "slices": [
+    {
+      "id": "hm-s15",
+      "name": "How a gargantuan thing is pictured: a kit of parts laid out by data, sections that repeat, the body as terrain, a picture budget tool, two measurements and three trials; the 3D method on paper only",
+      "state": "sketch",
+      "rows": ["HM1-HM14"]
+    },
+    {
+      "id": "hm-s1",
+      "name": "Steam and heat as a ledger for a works: grades of heat, who gives and who takes, a boiler, a cooling tower, and the heated asphalt line as its first user",
+      "state": "sketch",
+      "after": ["ms-s6"],
+      "rows": ["HM15-HM20"]
+    },
+    {
+      "id": "hm-s2",
+      "name": "The works on one screen: a flow sheet of the whole pipe net with each stream's moles and heat, and a control room",
+      "state": "sketch",
+      "after": ["hm-s1"],
+      "rows": ["HM21", "HM22"]
+    },
+    {
+      "id": "hm-s3",
+      "name": "Plants built in stages, with heavy parts carried on the low loader and set by a crane",
+      "state": "sketch",
+      "after": ["hm-s15", "ll-s1"],
+      "rows": ["HM23", "HM24"]
+    },
+    {
+      "id": "hm-s4",
+      "name": "Turnarounds: a works taken down after so many working days and refitted in stages, with fouling as its dirt",
+      "state": "sketch",
+      "rows": ["HM25", "HM26"]
+    },
+    {
+      "id": "hm-s5",
+      "name": "Machines on rails: a carriage on one line, as a gantry crane over the dry dock and the yard, an overhead crane in a hall, and a stacker over a stockyard",
+      "state": "sketch",
+      "after": ["hm-s15"],
+      "rows": ["HM29-HM32"]
+    },
+    {
+      "id": "hm-s6",
+      "name": "Long machines by zone: the rotary kiln, whose length is its residence time, and cement",
+      "state": "sketch",
+      "after": ["hm-s15"],
+      "rows": ["HM33-HM36"]
+    },
+    {
+      "id": "hm-s7",
+      "name": "The cell hall: chlorine, caustic soda and hydrogen from brine, for the chlorate cell, the boron refining, the pulp mill and the soap kettle",
+      "state": "sketch",
+      "rows": ["HM50-HM61"]
+    },
+    {
+      "id": "hm-s8",
+      "name": "The arc furnace and the forging press: scrap melted by the arc, and heavy forgings as parts of other bills",
+      "state": "sketch",
+      "rows": ["HM62-HM64"]
+    },
+    {
+      "id": "hm-s9",
+      "name": "Scale-up: a pilot plant at home, then a works on a world tile that runs as the pilot ran",
+      "state": "sketch",
+      "after": ["wi-s5"],
+      "rows": ["HM37-HM40"]
+    },
+    {
+      "id": "hm-s10",
+      "name": "The open cut and its bucket-wheel dredger as a place on the world map, an overland conveyor as a world line, and a briquette and gas works beside the pit",
+      "state": "sketch",
+      "after": ["hm-s15", "fossor-s5", "wl-s6"],
+      "rows": ["HM41-HM44"]
+    },
+    {
+      "id": "hm-s11",
+      "name": "The powerhouse: a walk-in hall with a boiler and a steam turbine, fired by fuel oil, asphalt, wood gas or furnace gas; no reactor",
+      "state": "sketch",
+      "after": ["hm-s1"],
+      "waits": ["a recording of what an open inside costs (sub-s2 waits for the same one)"],
+      "rows": ["HM27", "HM28"]
+    },
+    {
+      "id": "hm-s12",
+      "name": "Tall things have height: a stack lifts fumes, endangers low flyers, is seen from far, and may carry an aerial",
+      "state": "sketch",
+      "rows": ["HM45-HM49"]
+    },
+    {
+      "id": "hm-s13",
+      "name": "The grim side, by the dealings rules: a rendering and bone works, the cheap mercury cell, and the works as a prize and a target",
+      "state": "sketch",
+      "after": ["hm-s7"],
+      "rows": ["HM71", "HM72", "HM74"]
+    },
+    {
+      "id": "hm-s14",
+      "name": "The blast furnace chain: a fuel works, the furnace and its stoves, a campaign of years that must not go cold, and a steelworks",
+      "state": "sketch",
+      "after": ["hm-s15", "hm-s1", "hm-s6"],
+      "rows": ["HM65-HM70", "HM73"]
+    }
+  ]
+}

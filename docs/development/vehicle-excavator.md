@@ -282,7 +282,7 @@ shares tracks, blade edges (a wearing tool) and hydraulics. **The best second ma
 ### Mobile crane
 
 Lifts whole things: a wreck, a minifiable building, a gravship part, a hull section into the [dry dock](strategic-submarine-yard.md). It is the
-balance rule's real home, with outriggers and a load chart. **Wait until something heavy needs lifting** [A]: without that it is a slow hauler.
+balance rule's real home, with outriggers and a load chart. **Wait until something heavy needs lifting** [A]: without that it is a slow hauler. A column's shell or a furnace's bell would be that load (HM24 in [huge machines and process machinery](huge-machines-and-process-machinery.md), design only).
 
 ### Low loader trailer
 
@@ -307,7 +307,7 @@ The smallest of the five to build, and it draws on the generator set's parts.
 | **F2** (**built** 19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0: [as built](#f2-as-built-19-dec-2026)) | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
 | **F3** (**built** 20 Dec 2026, Framework 0.813.0, Vehicles 0.170.0: [as built](#f3-as-built-20-dec-2026)) | Quick coupler, rack, remaining tools; demolition (job 3); a bucket gathering loose rock in reach (the owner's card fossor-loose-rock) | A ruin comes down into a truck |
 | **F4** (**built** 22 Dec 2026, Framework 0.848.0: [as built](#f4-as-built-22-dec-2026)) | Ditches, banks, firing positions, bunds (job 4) | A raid meets a ditch |
-| **F5** | World map: quarry halts and contracts ([road work](archive/vehicle-road-work.md)), and world industry's mines ([world industry](world-industry.md)) | A contract names it |
+| **F5** | World map: quarry halts and contracts ([road work](archive/vehicle-road-work.md)), and world industry's mines ([world industry](world-industry.md)); an open cut with a dredger is sketched as HM41 in [huge machines and process machinery](huge-machines-and-process-machinery.md) | A contract names it |
 | **F6** (after F4) | Raiders who dig, behind its setting | A sapper raid brings one |
 
 Digging comes before quarrying because it is the smaller half and pays off at once in the dock.

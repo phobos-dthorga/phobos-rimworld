@@ -184,3 +184,5 @@ Answered by the owner on 15 Dec 2026, and taken out of `config/decisions.json`.
 - The bearing's wear figures and the job's work are authored [A], not drawn from a real engine's service intervals.
 - How the hall's power compares with other mods' generators on the owner's list: to be read with `scripts/query-defs.py` when its
   size card is answered.
+
+**Linked from [huge machines and process machinery](huge-machines-and-process-machinery.md#checked-against-the-other-designs)** (30 Dec 2026, design only): HM27, HM28: a powerhouse with a boiler and a steam turbine, no reactor; HM67: a retort's wood gas for the tune kept in WR17.

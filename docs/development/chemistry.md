@@ -198,11 +198,11 @@ flowchart LR
 
 | # | Row | What it is | Needs first |
 | --- | --- | --- | --- |
-| CH11 | **The sulphur chain** | Sulphur from volcanic ground, or from Rimefeller's oil where active → sulphuric acid over a vanadium catalyst | An acid-proof lining; acid burns (Medical's chemical burns) |
-| CH12 | **Superphosphate** | Phosphate rock, or **bone ash**, and sulphuric acid → the **P** of N, P and K, with gypsum left over [C: Ca3(PO4)2 + 2 H2SO4 → Ca(H2PO4)2 + 2 CaSO4]. Bones are where the trade began, and a rim colony never runs short of them | CH11. Gypsum then makes plaster |
+| CH11 | **The sulphur chain** | Sulphur from volcanic ground, or from Rimefeller's oil where active → sulphuric acid over a vanadium catalyst. A real plant gives steam as well: HM16 in [huge machines and process machinery](huge-machines-and-process-machinery.md) | An acid-proof lining; acid burns (Medical's chemical burns) |
+| CH12 | **Superphosphate** | Phosphate rock, or **bone ash**, and sulphuric acid → the **P** of N, P and K, with gypsum left over [C: Ca3(PO4)2 + 2 H2SO4 → Ca(H2PO4)2 + 2 CaSO4]. Bones are where the trade began, and a rim colony never runs short of them; a bone works is sketched as HM71 in [huge machines and process machinery](huge-machines-and-process-machinery.md) | CH11. Gypsum then makes plaster |
 | CH13 | **Nitric acid and ammonium nitrate** | Ammonia burned over a catalyst → nitric acid → a stronger fertiliser, and a store that can go up in a fire | **High risk, its setting starts off** (CH18) |
 | CH14 | **Weed killer and blight treatment** | For Farming's [sprayer](farming-machines.md), which is designed and waits | The sprayer |
-| CH15 | **Soap, methanol, biodiesel** | With the [farm's press and mill](farming-production.md): oil and potash lye → soap and glycerol; oil and methanol → biodiesel and glycerol | The oil press |
+| CH15 | **Soap, methanol, biodiesel** | With the [farm's press and mill](farming-production.md): oil and potash lye → soap and glycerol; oil and methanol → biodiesel and glycerol. Methanol also comes from wood heated without air (HM67 in [huge machines and process machinery](huge-machines-and-process-machinery.md)) | The oil press |
 | CH16 | **Catalysts as goods** | Iron, vanadium, platinum, mined or salvaged: rare, recoverable, worth stealing. [The fine chemicals works](chemistry-fine-chemicals.md) proposes one more kind: a key that makes one mirror form of a medicine (its FC16) | CH6 in play first |
 
 ## Part two: when it goes wrong

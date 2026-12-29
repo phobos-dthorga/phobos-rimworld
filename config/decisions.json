@@ -31,6 +31,324 @@
    "why": "The chains, the alert and the launch window all warn before a fight, and each slide comes from a burn that really happened. But I have not seen how often they come, and you will.",
    "from": "docs/development/secured-aboard.md",
    "asked": "2026-12-30"
+  },
+  {
+   "id": "hm-pixel-floor",
+   "question": "For a picture too large for the image services to draw at full detail: what rule holds?",
+   "context": "Our rule is a picture at 1.5 times its drawn size, at 128 pixels a cell. The services draw nothing past about 3,840 to 4,800 pixels, so the rule runs out at 20 to 25 cells. You chose the whole picture at less detail three times: the submarine (about 83 pixels a cell), the AC-130U (86), and against halves for the C-27J. That was never written as a rule, and the 1.5 times rule was written for vehicles. The huge units of the new record (a blast furnace, a kiln, a gantry crane) all go past the services' reach.",
+   "options": [
+    {
+     "id": "trial-first",
+     "label": "Judge by trial first",
+     "detail": "No rule yet. One unit is drawn both ways, as a kit of parts laid out by data and as one whole picture at less detail, and you pick with both in front of you. The rule is written from that."
+    },
+    {
+     "id": "stated-floor",
+     "label": "A stated floor of detail",
+     "detail": "A thing past the services' reach is one whole picture at no less than about 80 pixels a cell, as the submarine and the AC-130U have. Below that it must be made of parts."
+    },
+    {
+     "id": "always-parts",
+     "label": "Always parts",
+     "detail": "A building past the services' reach is always built from parts, each drawn alone at full detail and laid out by data. No whole picture at less detail for buildings."
+    }
+   ],
+   "lean": "trial-first",
+   "why": "How a thing looks is only yours to judge, and a kit of parts has never been tried for a whole unit. A floor picked now would be a guess.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s15"
+   ]
+  },
+  {
+   "id": "hm-steam-grades",
+   "question": "How many grades of heat does a works pass down: three, or two?",
+   "context": "The heat ledger (HM15 to HM20) lets a hot unit give its spare heat to a cooler one, as one sum for a works at each look, with no flow or pressure in pipes. A grade says how hot the heat is. Heat passes only down the grades: a giver feeds a taker of its own grade or a lower one.",
+   "options": [
+    {
+     "id": "three",
+     "label": "Three: high steam, low steam, warm water",
+     "detail": "Closest to a real works. The ammonia converter and an acid plant give high steam; reboilers take it; kettle jackets and the asphalt line take low steam; rooms take warm water. One more line to read on each unit."
+    },
+    {
+     "id": "two",
+     "label": "Two: steam and warm water",
+     "detail": "Simpler to read and to balance. Any steam giver feeds any steam taker, so where units stand matters less."
+    }
+   ],
+   "lean": "three",
+   "why": "Passing heat down from hot units to cooler ones is the point of it, and with two grades there is hardly a step to pass it down. It is one sum either way, so it costs the game the same.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s1"
+   ]
+  },
+  {
+   "id": "hm-crane-role",
+   "question": "What is a gantry crane for, in a build that goes up in stages?",
+   "context": "The record sketches a gantry crane on rails over the dry dock and the yard (HM30), and plants that go up in stages with heavy lifts (HM23, HM24). The question is whether a heavy stage, such as a hull ring or a column's shell, can be set without one.",
+   "options": [
+    {
+     "id": "needed-or-dearer",
+     "label": "Needed for heavy stages, with a dearer way round",
+     "detail": "A heavy stage takes the crane, or else a far slower way: many hands, jacks and timber, and more days. Nobody is stopped, and the crane pays for itself."
+    },
+    {
+     "id": "speeds-only",
+     "label": "It only speeds a build",
+     "detail": "Every stage can be set without it. With it, heavy stages take fewer days. The crane is never asked for."
+    },
+    {
+     "id": "needed",
+     "label": "Needed for heavy stages",
+     "detail": "A heavy stage waits until a crane stands over the site. The crane becomes part of every large project."
+    }
+   ],
+   "lean": "needed-or-dearer",
+   "why": "It makes the crane a real machine with a job, and never a wall. A colony with no crane still builds, and feels what it is missing.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s5"
+   ]
+  },
+  {
+   "id": "hm-cell-kinds",
+   "question": "Which kinds of cell does the cell hall have?",
+   "context": "The cell hall (HM50 to HM61) parts brine by electricity into chlorine, caustic soda and hydrogen. Real halls use three kinds of cell. For a tonne of chlorine a mercury cell takes about 3.4 MWh, a diaphragm cell 3.3 and a membrane cell 2.8 (Royal Society of Chemistry). A mercury cell makes strong caustic with no evaporator, and older ones lost 100 to 200 g of mercury for each tonne of chlorine. The grim side follows the dealings rules you set for the fine chemicals: the decent way always exists and costs more.",
+   "options": [
+    {
+     "id": "membrane-and-mercury",
+     "label": "Membrane and mercury",
+     "detail": "The membrane cell is the decent way: dearer to build, cleaner, and it takes least power. The mercury cell is the cheap way: cheaper to build, and it poisons the river and the ground. Two kinds, one clear choice."
+    },
+    {
+     "id": "all-three",
+     "label": "All three",
+     "detail": "The diaphragm cell joins them as a middle way: cheap, no mercury, and weak caustic that needs an evaporator and steam. More to draw and to balance."
+    },
+    {
+     "id": "membrane-only",
+     "label": "Membrane only",
+     "detail": "One kind of cell and no grim side to the hall. Least work, and the mercury is left out."
+    }
+   ],
+   "lean": "membrane-and-mercury",
+   "why": "Two kinds give the choice the dealings rules ask for, decent and dear against cheap and harmful. The diaphragm cell adds a second picture and little that a player would feel.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s7"
+   ]
+  },
+  {
+   "id": "hm-cell-salt",
+   "question": "Where does the cell hall's salt come from?",
+   "context": "A tonne of chlorine takes about 1.65 tonnes of salt. Your game has one salt, from Vanilla Cooking Expanded, and many players will have none. Every unit of ours must work with no other mod loaded.",
+   "options": [
+    {
+     "id": "ours-and-theirs",
+     "label": "Our own brine and salt, and another mod's salt where loaded",
+     "detail": "A brine well, or sea water in pans, gives our own salt. Where another mod's salt is loaded, the hall takes that too."
+    },
+    {
+     "id": "ours-only",
+     "label": "Our own brine and salt only",
+     "detail": "One salt, ours. Simplest to balance; a second salt in the same game may confuse."
+    },
+    {
+     "id": "bought",
+     "label": "Bought only",
+     "detail": "Salt is a trade good from the world's towns and nothing at home makes it. Least to build; the hall then depends on trade."
+    }
+   ],
+   "lean": "ours-and-theirs",
+   "why": "The hall must work for every player, and a player who already has salt should not need a second one.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s7"
+   ]
+  },
+  {
+   "id": "hm-pilot-figures",
+   "question": "Which of your pilot plant's figures does a works on a world tile take?",
+   "context": "Scale-up (HM37 to HM40): you prove a process small at home, then build it huge on a world tile, and the huge works runs as your pilot ran. Its yield, its heat and power for each tonne, its wear and its stoppages come from what your own plant logged, never from dice.",
+   "options": [
+    {
+     "id": "last-year",
+     "label": "The average over its last working year",
+     "detail": "The works is as good as your plant has lately been. Tuning the pilot before you copy it pays, and a bad year shows."
+    },
+    {
+     "id": "best-run",
+     "label": "Its best run",
+     "detail": "The works is as good as your plant ever was. Kinder; one lucky run sets it for good."
+    },
+    {
+     "id": "whole-life",
+     "label": "The average over its whole life",
+     "detail": "Every day the pilot ever ran counts, its first clumsy ones too. Harshest; later tuning moves the figure slowly."
+    }
+   ],
+   "lean": "last-year",
+   "why": "It is honest data, it rewards tuning the pilot before copying it, and early mistakes do not follow you for ever.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s9"
+   ]
+  },
+  {
+   "id": "hm-furnace-fuel",
+   "question": "What fuel does the blast furnace burn?",
+   "context": "You chose the full blast furnace chain. The game has no coal, and your mod list holds no coal, coke, peat or lignite good, only a decorative coal burner. Wood heated without air gives charcoal, and with it wood gas (the tune you kept for the generator hall), tar, and a watery acid that holds acetic acid and methanol.",
+   "options": [
+    {
+     "id": "charcoal",
+     "label": "Charcoal from wood, in retorts of ours",
+     "detail": "It works for every player. The retorts also give wood gas, tar, acetic acid and methanol, so the fuel works feeds other works. Charcoal iron is real history."
+    },
+    {
+     "id": "brown-coal",
+     "label": "Brown coal from the open cut",
+     "detail": "Briquettes and char from the dredger's open cut, as a world good first, so no new rock is added to maps. The furnace then waits for the open cut."
+    },
+    {
+     "id": "other-mods-coal",
+     "label": "Another mod's coal",
+     "detail": "Only where a mod with coal is loaded, by a tie-in. No fuel works of ours; players without such a mod have no furnace."
+    },
+    {
+     "id": "all-three",
+     "label": "All three, charcoal first",
+     "detail": "Charcoal is built with the furnace; brown coal joins when the open cut is built; another mod's coal is taken where loaded."
+    }
+   ],
+   "lean": "charcoal",
+   "why": "It needs nothing we do not have, and its by-products are chemistry worth having. The other two can join later without changing the furnace.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s14"
+   ]
+  },
+  {
+   "id": "hm-furnace-ore",
+   "question": "What ore does the blast furnace take?",
+   "context": "The game mines steel ready-made, and your mod list holds no iron ore good. A blast furnace needs something to make iron from that is not already steel.",
+   "options": [
+    {
+     "id": "world-good",
+     "label": "Iron ore as a world good, from Industry's mines",
+     "detail": "Ore comes by trade or from a mine of your own on a world tile. No new rock on any map, and no change to what a home map gives."
+    },
+    {
+     "id": "own-rock",
+     "label": "Our own ore rock on maps",
+     "detail": "A new rock to mine at home. It changes map generation for every player with the mod, and old maps have none."
+    },
+    {
+     "id": "mined-steel",
+     "label": "Mined steel counts as ore",
+     "detail": "The furnace takes the game's mined steel and gives more, or better, steel for it. Nothing new to find; the least true to life."
+    }
+   ],
+   "lean": "world-good",
+   "why": "It gives the far mines a customer and leaves every home map as it is. A furnace this size belongs to a colony that already trades.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s14"
+   ]
+  },
+  {
+   "id": "hm-cold-furnace",
+   "question": "What does a blast furnace lose when it goes cold with its charge in it?",
+   "context": "A real furnace is lit once and kept hot for years; relining a large one takes two to three months. In the sketch (HM73) a furnace that goes cold loses its lining, and its next run starts with a relining in stages. Standby power, shedding it last and a banked fire all guard against it, and the furnace says so where you look. A high-risk behaviour has its own setting, off at first, by the shared rule; the grade is yours to set.",
+   "options": [
+    {
+     "id": "lining-moderate",
+     "label": "Its lining: moderate risk, on at first",
+     "detail": "A costly repair in stages, seen coming for hours, with three ways to prevent it. No setting of its own beyond the usual."
+    },
+    {
+     "id": "lining-high",
+     "label": "Its lining: high risk, its own setting, off at first",
+     "detail": "The same loss, treated as high risk. Until a player turns the setting on, a cold furnace only takes long to warm again."
+    },
+    {
+     "id": "slow-only",
+     "label": "Nothing but time",
+     "detail": "A cold furnace takes days to warm and loses its charge. The lining is never lost this way; it only wears with use."
+    }
+   ],
+   "lean": "lining-moderate",
+   "why": "By the shared rules a slow loss the player is warned of is low or moderate, and this one can be prevented three ways. A furnace that cannot be hurt by going cold is not one that must never go cold.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s14"
+   ]
+  },
+  {
+   "id": "hm-home-size",
+   "question": "How large may one thing of ours be on the home map?",
+   "context": "You chose \"Both, by kind\": the largest things up to about the great bowl's size (25 x 25) on the home map, and larger or creeping things as world places built in stages. In our model size costs almost nothing to simulate: one look, whatever the footprint. What size costs is picture memory, roofs and paths.",
+   "options": [
+    {
+     "id": "by-budget",
+     "label": "By picture budget, with about 625 cells as a guide",
+     "detail": "No hard limit in cells. Each design states its picture memory before any art is paid for, and about 625 cells (25 x 25) is the size past which it must say why it is not a world place. A long thin thing, such as a kiln or a crane's track, may be longer than 25."
+    },
+    {
+     "id": "hard-25",
+     "label": "25 x 25 at most, no exceptions",
+     "detail": "Simple to hold. A kiln or a crane's track longer than 25 cells is then several buildings joined."
+    },
+    {
+     "id": "dock-size",
+     "label": "Up to the dry dock's size (11 x 49)",
+     "detail": "The largest thing we have built on a map is the limit, in either shape."
+    }
+   ],
+   "lean": "by-budget",
+   "why": "Memory is what truly limits us, and long thin machines are cheap in it. A limit in cells would refuse a kiln and allow a far dearer square.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30"
+  },
+  {
+   "id": "hm-next-unit",
+   "question": "Which unit is worked out next, to the depth the cell hall has?",
+   "context": "The cell hall is written furthest, by your choice. Every other unit in the record is a sketch of a few rows. This picks which one gets its vessels, mass balance, parts and pictures written out next. It gives no go to build anything.",
+   "options": [
+    {
+     "id": "heat-ledger",
+     "label": "Steam and heat as a ledger",
+     "detail": "No new picture but the cooling tower, and every later unit gives or takes heat, so each is designed with it in mind. It waits for the machines' cost figures before it could be built."
+    },
+    {
+     "id": "rotary-kiln",
+     "label": "The rotary kiln and cement",
+     "detail": "The first long machine and the first trial of a picture made of sections. Cement is wanted by docks, dams, strips and roads."
+    },
+    {
+     "id": "blast-furnace",
+     "label": "The blast furnace chain",
+     "detail": "The largest of all. It rests on the heat ledger, the kiln's slag cement and three cards above, so worked out now it would lean on guesses."
+    },
+    {
+     "id": "gantry-crane",
+     "label": "The gantry crane on rails",
+     "detail": "The first huge mover that is not a vehicle, over the dry dock you already have."
+    }
+   ],
+   "lean": "heat-ledger",
+   "why": "It is what joins the units into one works, and designing it first saves reworking each unit that comes after.",
+   "from": "docs/development/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30"
   }
  ]
 }

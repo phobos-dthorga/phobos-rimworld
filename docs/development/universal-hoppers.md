@@ -195,7 +195,7 @@ building it would take. Verdicts are the agent's, for the owner to overrule.
 
 | # | Idea | Verdict |
 | --- | --- | --- |
-| UH16 | **Crushed stone.** A crusher at the bunker turning chunks into a loose road stone, for Rails and Roads of the Rim (on the owner's list; Vampiresbane) | Parked. The owner meant chunks, and no road in the owner's game asks for a new material. It would be a new item, a new machine and a tie-in with a mod not read for this record |
+| UH16 | **Crushed stone.** A crusher at the bunker turning chunks into a loose road stone, for Rails and Roads of the Rim (on the owner's list; Vampiresbane) | Parked. The owner meant chunks, and no road in the owner's game asks for a new material. It would be a new item, a new machine and a tie-in with a mod not read for this record. A crusher at a stockyard's head is sketched as HM32 in [huge machines and process machinery](huge-machines-and-process-machinery.md) |
 
 ### The bunker: two ways to hold a truckload
 

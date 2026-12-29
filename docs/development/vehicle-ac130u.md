@@ -121,7 +121,7 @@ Magazine, 2015]. "Puff" was after the song about the magic dragon ([The Aviation
 
 - **GS1. Her own aircraft, her real name** [O]: the AC-130U Spooky II, a vehicle of D'thorga Vehicles on our flight, as the C-27J is. She never hovers.
 - **GS2. Size** [A; O: "Our scale, one picture", card `gs-scale`, 29 Dec 2026]. At the Osprey's scale (1.175 cells a metre, the C-27J's too) she is about **47 cells across and 35 long**.
-  - A picture can be 4,096 pixels at most, which gives her 86 pixels a cell, against the Spartan's 120: she would look softer than the Spartan beside her.
+  - A picture can be 4,096 pixels at most (**this limit has no source**: the engine takes the graphics card's own and the submarine ships at 5,888 px; to be measured, HM12 in [huge machines and process machinery](huge-machines-and-process-machinery.md)), which gives her 86 pixels a cell, against the Spartan's 120: she would look softer than the Spartan beside her.
   - potemkinvillager's Hercules is drawn about 21 by 17, so at our scale ours would look twice the size of his beside it.
   - The card offered: our scale at 86 pixels a cell · our scale with her wings as a second picture, to keep 120 · a smaller scale of her own. **The owner chose the first**: one
     picture, 47 by 35 cells at 86 pixels a cell. A second picture for her wings can be tried later if the softness at the closest zoom bothers them [A].

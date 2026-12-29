@@ -13,7 +13,7 @@ asphalt tank's heater card (`tf-asphalt-heater`) with **"A setting"**, built in 
 **TF7 is built** (Framework 0.750.0, Chemistry 0.17.0): the fuel tank and the cold sphere feed the launch silo by liquid pipe
 ([below](#tf7-as-built)); every tank on the run gives at once, by what it can spare (the owner's card `tf-feed-order`, 17 Dec 2026).
 **TF8 is built** (Framework 0.758.0, Chemistry 0.18.0): the heated asphalt pipe from the crude column to the asphalt tank, which sets
-solid without power and clears once warmed again (the owner's card `asphalt-tank-piped`, 17 Dec 2026; [below](#tf8-as-built)).
+solid without power and clears once warmed again (the owner's card `asphalt-tank-piped`, 17 Dec 2026; [below](#tf8-as-built)). A heat ledger for a whole works would take this line in as its first user (a sketch: HM20 in [huge machines and process machinery](huge-machines-and-process-machinery.md)); it stays as built until then.
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.

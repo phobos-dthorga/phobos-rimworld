@@ -608,3 +608,5 @@ The other fourteen antennas did not change.
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X29: desktops, switches and racks as noise sources; moving desks out of the radio room quietens its floor.
 
 **Linked from [Altered Carbon tie-ins](altered-carbon-tie-ins.md#cross-links)** (27 Dec 2026, design only): SV10: the other mod's matrix, gestators and relays as noise sources.
+
+**Linked from [huge machines and process machinery](huge-machines-and-process-machinery.md#checked-against-the-other-designs)** (30 Dec 2026, design only): HM61, HM62: a cell hall's rectifier and an arc furnace as machines to judge by the four layers; nothing is claimed for them yet.

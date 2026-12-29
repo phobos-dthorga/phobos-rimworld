@@ -33,7 +33,7 @@ choices, agent defaults and agent choices are labelled as such.
 - **LAPES is on by default** (owner's card, against our rule that high-risk behaviours start off; the owner's choice): it flies a metre or
   two above a clear strip and pulls a platform out of the ramp. No drift, pinpoint, and a small chance of striking the ground.
 - **Big picture**: drawn at the Osprey's scale (owner's card), about 34 by 27 cells on a 5 by 11 footprint, shipped at about 120 pixels a
-  cell (past the 4K limit at 128).
+  cell (past the 4K limit at 128; that limit has no source and is to be measured, HM12 in [huge machines and process machinery](huge-machines-and-process-machinery.md)).
 
 ## The owner's decisions (26 Nov 2026, question cards)
 

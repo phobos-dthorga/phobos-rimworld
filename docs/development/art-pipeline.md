@@ -405,3 +405,5 @@ The runner checks every batch against the game's textures kept on this PC and th
 | ~~Pick the radio art candidates still waiting since 19 October (`assets/phobos-radio/generated/review.html`)~~ Settled: picked on 7 Nov 2026, the base station on 12 Nov (Radio 0.1.7) | Owner |
 | ~~Review the medical art prompts (`assets/phobos-medical/requests/first-batch.json`)~~ Settled: the batch ran on 5 Nov 2026 and the owner picked from it | Owner |
 | Licences of any further model or tool | Agent, before use |
+
+**Linked from [huge machines and process machinery](huge-machines-and-process-machinery.md#checked-against-the-other-designs)** (30 Dec 2026, design only): HM1 to HM14: methods for pictures past the image services' reach (a kit of parts, sections, terrain, a picture budget).

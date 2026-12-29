@@ -89,6 +89,8 @@ made [A].
 
 ## Candles and canisters from traders and D'thorga Chemistry (SP21, 16 Dec 2026)
 
+**Linked from [huge machines and process machinery](huge-machines-and-process-machinery.md#checked-against-the-other-designs)** (30 Dec 2026, design only): HM50 to HM61: a cell hall that makes the chlorine and caustic soda a chlorate cell starts from.
+
 **The owner's answer to `sp-candle-source`: "Traders and D'thorga Chemistry".** **The traders half is built** (Submarines 0.3.0): both
 goods carry D'thorga Framework's lab chemicals trade tag, so the game's bulk goods and outlander traders, the orbital bulk goods ships
 and our medical and parts merchants can stock them (`config/trade-stock.json`), as real boats buy them as stores.
