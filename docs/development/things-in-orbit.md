@@ -1,13 +1,13 @@
 # Things in orbit: one list for our radar and our missile (29 Dec 2026)
 
-**Status (30 Dec 2026):** **pieces 1 and 2 are built** (D'thorga Signals and Society 0.603.0 and 0.604.0, [as built](#piece-1-as-built)); pieces 3 and 4 are being built, on the
-owner's go of 30 Dec 2026: "go through, `hb-s5`, towards, `hb-s6`, sequentially". It is slice `hb-s5` of `config/designs/hb.json`, in
-four pieces ([the slice](#the-slice-in-four-pieces)). **The owner answered its four cards on 29 Dec** ([the cards](#the-cards)): each as the agent
+**Status (30 Dec 2026):** **built, all four pieces** (D'thorga Signals and Society 0.603.0 to 0.606.0, [as built](#piece-1-as-built)), on the
+owner's go of 30 Dec 2026: "go through, `hb-s5`, towards, `hb-s6`, sequentially". Whether batteries fire at salvagers' dropships (TO14) waits for test
+row 3525. It is slice `hb-s5` of `config/designs/hb.json`, in four pieces ([the slice](#the-slice-in-four-pieces)). **The owner answered its four cards on 29 Dec** ([the cards](#the-cards)): each as the agent
 leaned, and with one more setting of their own asking (TO12, TO17).
 
 **The owner's words:** "Both, through one seam" (card `hb-orbit-targets`, 29 Dec 2026). The card's option read: they read "things in
 orbit" from whichever mod made them, and a friendly station is never struck without a warning first. The reading of Hard Burn behind
-it is [the Hard Burn review](hard-burn-review-2026-12-29.md) (HB11); the two rows it changes are RD33 (built) and RD34 (not built) of
+it is [the Hard Burn review](hard-burn-review-2026-12-29.md) (HB11); the two rows it changes are RD33 (built before) and RD34 (built here) of
 [radar and air defence](radar-and-air-defence.md).
 
 **In short:**
@@ -202,6 +202,43 @@ it, and `GameComponent_PhobosOrbitWatch.FindHidden` asks the radars once an hour
 - **Named ships are not found this way.** Hard Burn shows one only near a ship of yours, and keeps no hidden list of them.
 - **The setting is greyed where no mod that hides places is in the game**, with a line saying so.
 - **Cost as built:** nothing without Hard Burn. With it, one angle and one fourth root for each hidden place (a handful) and each such radar, once an hour.
+
+## Piece 3 as built
+
+D'thorga Signals and Society 0.605.0, 30 Dec 2026; test rows 3517 to 3521. TO9 to TO13 and TO17 as planned: `src/PhobosRadio/Space/OrbitStrikes.cs` decides, the launcher
+(`SatelliteMissile.cs`) holds the order, and `OrbitStrikeRule` has the sums. What differs, or was not said:
+
+- **A wreck is nobody's, so it is struck at once**, with no question and nothing after it.
+- **A place whose holder nobody has told you of is asked and warned like one at peace.** Its hour is given once: after a first hit no second warning. A faction at peace is warned **every time**, also
+  where a struck station has changed hands to a new one.
+- **The other ship of a Hard Burn fight may be struck too**, while she lies on the orbit layer: one burst at what stands nearest the middle of what is built, with the strike missile's radius and
+  damage. Never once you have taken her, or while anyone of yours is aboard.
+- **The arriving starship and the named ships are never struck** ([found while building](#piece-1-as-built)), and neither is a place a contract names, in Hard Burn's own list of those.
+- **Checked again as the missile arrives.** If a ship of yours came there meanwhile it is steered clear, and a message says so. If the place is gone, a message says that too.
+- **The region's figures** [A, on the scale of that mod's own, 0.02 to 0.15]: pirates −0.1 for a broken outpost; trade −0.04 for a hit on a station or trading post, −0.1 where it breaks up. Its page gives the
+  strike as the reason.
+- **A struck faction also remembers it as a wrong** in the ledger that plans of attack read (`NoteColonyWrong`, as for a strike on a town). It never adds a raid.
+- **Hits are kept by the place's own key** until it breaks up, since its object goes while a ship lies there. That is a few words in the save.
+- **The missile climbs for the same quarter of an hour** wherever the place lies within reach [simplification]. The call is heard: 10 W at 121.5 MHz over 1,000 km loses about 134 dB, so some −94 dBm arrive.
+- **Which Hard Burn deals may stand open at a place** beyond its own list was not looked for [I].
+- **Cost as built:** nothing unless a launcher is selected, waits with such an order (a look each 250 ticks), or a missile lands.
+
+## Piece 4 as built
+
+D'thorga Signals and Society 0.606.0, 30 Dec 2026; test rows 3522 to 3525. TO15 and TO16 as planned, in `src/PhobosRadio/Space/GravshipThreatOrbit.cs`: the second source. TO14 needed no code.
+
+- **An order in advance is offered for what is sure to come** [A]: a warplatform, an enemy gravjumper or gravship, an orbital cluster. **Not for the salvagers' station**: its countdown ends in a demand, and it
+  comes only if that is not paid [C]. Once it is there it is on the menu like the others.
+- **The order stands while the threat is on its way**, also when it is put off (a jammer, a cluster passed on). When the player's ship gets away first, the launcher says that it is not coming, and the missile stays
+  loaded. If it has come and the missile cannot leave, one message says why.
+- **A threat is always an enemy here**, whatever its faction thinks of the colony elsewhere: it is firing on the player's ship. So nothing is asked, and nobody is warned.
+- **A beaten one is never struck**: it falls apart by itself, and that mod lets the player fetch what is left. A missile already on its way is steered clear.
+- **One burst on its map**, as for the other ship of a Hard Burn fight, at what stands nearest the middle of what is built. The letter says that what drives the attack may still stand.
+- **"Radar on the ground finds hidden places in orbit" stays greyed with this mod alone**: it hides nothing.
+- **The dropships, read in the code** [C]: the dropship comes down as a falling thing of the game's own kind, with its raiders in the shuttle inside it, where our battery's search looks. So a battery should fire at one as at a
+  pod, and by the same rule of friend or foe: once the raid was seen coming and held, or with "Air defence fires at unidentified contacts" on. Those that chapter 2 sends itself, a day or so after an escape,
+  are not held by our early warning [C], so for them it takes that setting. Row 3525 decides.
+- **Cost as built:** nothing without that mod, or without an order. With one, a look each 250 ticks at one flag of its, and one walk over the world's objects as the threat comes.
 
 ## Checked against the other designs
 

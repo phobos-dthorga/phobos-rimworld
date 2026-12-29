@@ -140,6 +140,18 @@ public class RadioSettings : ModSettings
     public bool radarFindsHiddenPlaces = true;
 
     /// <summary>
+    /// Whether an anti-satellite missile may be aimed at ships and stations in orbit as well as satellites (Radio 0.605.0; TO17 in
+    /// docs/development/things-in-orbit.md). On by default: the risk is moderate, and the player chooses each strike, twice where it starts a war.
+    /// </summary>
+    public bool missilesStrikeOrbit = true;
+
+    /// <summary>
+    /// Whether every faction at peace with the colony thinks a little less of it after a strike on a peaceful place in orbit (Radio 0.605.0; TO17, the
+    /// owner's own words of 29 Dec 2026: "a setting, disabled by default ... for those who want the truest realism"). Off by default.
+    /// </summary>
+    public bool allHearOrbitStrike;
+
+    /// <summary>
     /// How long a satellite takes to go round the planet once, in in-game minutes (Radio 0.102.0; the owner's answer of 30 Nov 2026: "A
     /// setting, 6 hours by default"). 90 is a real low orbit; the longer laps give passes long enough to use at the game's pace.
     /// </summary>
@@ -539,6 +551,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref orbitFoundOnlyByRadar, "orbitFoundOnlyByRadar");
         Scribe_Values.Look(ref orbitShownOnlyWhileCovered, "orbitShownOnlyWhileCovered");
         Scribe_Values.Look(ref radarFindsHiddenPlaces, "radarFindsHiddenPlaces", true);
+        Scribe_Values.Look(ref missilesStrikeOrbit, "missilesStrikeOrbit", true);
+        Scribe_Values.Look(ref allHearOrbitStrike, "allHearOrbitStrike");
         Scribe_Values.Look(ref satelliteLapMinutes, "satelliteLapMinutes", 360);
         Scribe_Values.Look(ref orbitalHomesCircle, "orbitalHomesCircle", true);
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
@@ -1159,8 +1173,14 @@ public class RadioMod : SettingsBookMod
             Defaults.orbitShownOnlyWhileCovered, "PhobosRadio_SettingOrbitShownOnlyWhileCoveredDesc".Translate());
         // Radio 0.604.0 (TO5): on, the owner's word. Greyed where no mod in the game hides places up there, since it would change nothing.
         list.Check("PhobosRadio_SettingRadarFindsHiddenPlaces".Translate(), ref s.radarFindsHiddenPlaces, Defaults.radarFindsHiddenPlaces,
-            "PhobosRadio_SettingRadarFindsHiddenPlacesDesc".Translate(), enabled: Services.OrbitThings.AnySource);
+            "PhobosRadio_SettingRadarFindsHiddenPlacesDesc".Translate(), enabled: Services.OrbitThings.AnyHides);
+        // Radio 0.605.0 (TO17): strikes on places in orbit, on; and the owner's harsher answer to one, off, greyed while the first is off.
+        list.Check("PhobosRadio_SettingMissilesStrikeOrbit".Translate(), ref s.missilesStrikeOrbit, Defaults.missilesStrikeOrbit,
+            "PhobosRadio_SettingMissilesStrikeOrbitDesc".Translate(), enabled: Services.OrbitThings.AnySource);
+        list.Check("PhobosRadio_SettingAllHearOrbitStrike".Translate(), ref s.allHearOrbitStrike, Defaults.allHearOrbitStrike,
+            "PhobosRadio_SettingAllHearOrbitStrikeDesc".Translate(), enabled: Services.OrbitThings.AnySource && s.missilesStrikeOrbit);
         if (!Services.OrbitThings.AnySource) list.Note("PhobosRadio_NoPlacesHiddenInOrbit".Translate());
+        else if (!Services.OrbitThings.AnyHides) list.Note("PhobosRadio_NoneHiddenInOrbit".Translate());
         // Radio 0.102.0: the satellites' lap, by preset (the owner's answer of 30 Nov 2026; presets, not a slider).
         list.Section("PhobosRadio_SectionSatellites".Translate());
         list.Radio("PhobosRadio_SettingSatelliteLap".Translate(), ref s.satelliteLapMinutes, Defaults.satelliteLapMinutes,

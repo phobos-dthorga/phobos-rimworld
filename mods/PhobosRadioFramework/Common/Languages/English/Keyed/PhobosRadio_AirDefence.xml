@@ -61,12 +61,85 @@
   <PhobosOrbit_StandNobody>Held by nobody.</PhobosOrbit_StandNobody>
   <PhobosOrbit_StandUnknown>Nobody has told you who holds it. A ship of yours that goes there finds out.</PhobosOrbit_StandUnknown>
   <PhobosRadio_SectionOrbit>Orbital surveillance (needs Odyssey)</PhobosRadio_SectionOrbit>
+  <!-- A missile fired at a place in orbit (Radio 0.605.0). A REASON is always a whole sentence. -->
+  <PhobosOrbitStrike_FireLabel>Fire at something in orbit</PhobosOrbitStrike_FireLabel>
+  <PhobosOrbitStrike_FireDesc>Choose a hostile recon satellite you know of, or a place in orbit. A satellite is hit the next time it passes over this home. An enemy is struck at once, and one still on its way as soon as it comes. Anybody else is called first and given an hour to get away, and you are asked before that. The missile reaches {KM} km, and one of your radars must see a place as the missile leaves.</PhobosOrbitStrike_FireDesc>
+  <PhobosOrbitStrike_NothingKnown>Nothing in orbit is known. A long-range radar with space surveillance finds things there.</PhobosOrbitStrike_NothingKnown>
+  <PhobosOrbitStrike_OptionEnemy>{THING} (enemy).</PhobosOrbitStrike_OptionEnemy>
+  <PhobosOrbitStrike_OptionNobody>{THING} (nobody's).</PhobosOrbitStrike_OptionNobody>
+  <PhobosOrbitStrike_OptionUnknown>{THING} (nobody has told you whose). Warned first, struck an hour later.</PhobosOrbitStrike_OptionUnknown>
+  <PhobosOrbitStrike_OptionPeace>{THING} (not your enemy). Warned first, struck an hour later.</PhobosOrbitStrike_OptionPeace>
+  <PhobosOrbitStrike_OptionHits>Hits needed: {HITS}.</PhobosOrbitStrike_OptionHits>
+  <PhobosOrbitStrike_OptionNo>{THING}: {REASON}</PhobosOrbitStrike_OptionNo>
+  <PhobosOrbitStrike_OptionRocks>Rocks and other things in orbit ({COUNT}): too heavy for this missile to harm.</PhobosOrbitStrike_OptionRocks>
+  <PhobosOrbitStrike_NeverOurs>It is yours.</PhobosOrbitStrike_NeverOurs>
+  <PhobosOrbitStrike_NeverOursThere>You have a ship or people there.</PhobosOrbitStrike_NeverOursThere>
+  <PhobosOrbitStrike_NeverQuest>A quest of yours names it.</PhobosOrbitStrike_NeverQuest>
+  <PhobosOrbitStrike_NeverBoats>People adrift are aboard.</PhobosOrbitStrike_NeverBoats>
+  <PhobosOrbitStrike_NeverContract>A contract of yours names it.</PhobosOrbitStrike_NeverContract>
+  <PhobosOrbitStrike_NeverShip>She never stays in one place long enough to be hit.</PhobosOrbitStrike_NeverShip>
+  <PhobosOrbitStrike_NeverStarship>She is far too big for a missile to harm.</PhobosOrbitStrike_NeverStarship>
+  <PhobosOrbitStrike_NeverBeaten>It is beaten already, and falls apart by itself.</PhobosOrbitStrike_NeverBeaten>
+  <!-- An enemy that is still on its way, named by the mod that sends it (Radio 0.606.0). -->
+  <PhobosOrbitStrike_OptionComing>{THING} (enemy), coming in {TIME}. The missile waits, and leaves when it comes.</PhobosOrbitStrike_OptionComing>
+  <PhobosOrbitStrike_AimedComing>Waiting for {THING}, coming in {TIME}. The missile leaves when it comes.</PhobosOrbitStrike_AimedComing>
+  <PhobosOrbitStrike_CameWaits>{THING} has come, and the missile cannot leave yet. {REASON}</PhobosOrbitStrike_CameWaits>
+  <PhobosOrbitStrike_LostNotComing>It is not coming now.</PhobosOrbitStrike_LostNotComing>
+  <PhobosOrbitStrike_OnItsWay>A missile is already on its way there.</PhobosOrbitStrike_OnItsWay>
+  <PhobosOrbitStrike_AlreadyAimed>The launcher already aims at it.</PhobosOrbitStrike_AlreadyAimed>
+  <PhobosOrbitStrike_TooFar>It is too far off. The missile reaches {KM} km.</PhobosOrbitStrike_TooFar>
+  <PhobosOrbitStrike_NotSeen>None of your radars sees it now. It takes a long-range radar with space surveillance.</PhobosOrbitStrike_NotSeen>
+  <PhobosOrbitStrike_NoGuardRadio>Its people must be warned first, and no radio station here works the aviation band. An aviation transceiver does.</PhobosOrbitStrike_NoGuardRadio>
+  <PhobosOrbitStrike_AskTitle>Strike {THING}?</PhobosOrbitStrike_AskTitle>
+  <PhobosOrbitStrike_AskHeld>{THING} is held by {FACTION}, who are not your enemies.</PhobosOrbitStrike_AskHeld>
+  <PhobosOrbitStrike_AskUnknown>Nobody has told you who holds {THING}.</PhobosOrbitStrike_AskUnknown>
+  <PhobosOrbitStrike_AskWarned>- Your radio calls its people now. The missile leaves in {TIME}, so they can get away.</PhobosOrbitStrike_AskWarned>
+  <PhobosOrbitStrike_AskWar>- As it strikes, {FACTION} become your enemies.</PhobosOrbitStrike_AskWar>
+  <PhobosOrbitStrike_AskTrade>Trade in orbit suffers for a time.</PhobosOrbitStrike_AskTrade>
+  <PhobosOrbitStrike_AskOthers>- Every other faction at peace with you thinks less of you: {GOODWILL} goodwill each.</PhobosOrbitStrike_AskOthers>
+  <PhobosOrbitStrike_AskHits>- Hits needed to break it up: {HITS}.</PhobosOrbitStrike_AskHits>
+  <PhobosOrbitStrike_AskCallOff>- You can call it off before the missile leaves. That costs {GOODWILL} goodwill with them.</PhobosOrbitStrike_AskCallOff>
+  <PhobosOrbitStrike_AskLast>Warn the people of {THING}, and strike it in an hour?</PhobosOrbitStrike_AskLast>
+  <PhobosOrbitStrike_Warned>Warning sent to {THING}. The missile leaves in {TIME}.</PhobosOrbitStrike_Warned>
+  <PhobosOrbitStrike_LogWarned>Called {THING} on guard: a missile leaves for it in {TIME}, and its people should get away.</PhobosOrbitStrike_LogWarned>
+  <PhobosOrbitStrike_LogCalledOff>Called {THING} again: the strike is off.</PhobosOrbitStrike_LogCalledOff>
+  <PhobosOrbitStrike_CallOffLabel>Call it off</PhobosOrbitStrike_CallOffLabel>
+  <PhobosOrbitStrike_CallOffDesc>Stop the strike on {THING}, and tell its people. The missile stays loaded. If they are not your enemies, the threat costs {GOODWILL} goodwill with them.</PhobosOrbitStrike_CallOffDesc>
+  <PhobosOrbitStrike_CalledOff>The strike on {THING} is off. The missile stays loaded.</PhobosOrbitStrike_CalledOff>
+  <PhobosOrbitStrike_CalledOffCost>The strike on {THING} is off. The missile stays loaded. {FACTION} remember the threat: {GOODWILL} goodwill lost.</PhobosOrbitStrike_CalledOffCost>
+  <PhobosOrbitStrike_LostGone>It is gone.</PhobosOrbitStrike_LostGone>
+  <PhobosOrbitStrike_LostOff>Missiles are kept for satellites now.</PhobosOrbitStrike_LostOff>
+  <PhobosOrbitStrike_LostUnknown>You no longer know where it is.</PhobosOrbitStrike_LostUnknown>
+  <PhobosOrbitStrike_LostPeace>Its people are not your enemies now.</PhobosOrbitStrike_LostPeace>
+  <PhobosOrbitStrike_Lost>The launcher no longer aims at {THING}. {REASON}</PhobosOrbitStrike_Lost>
+  <PhobosOrbitStrike_AimedWarned>Warning sent to {THING}. The missile leaves in {TIME}.</PhobosOrbitStrike_AimedWarned>
+  <PhobosOrbitStrike_AimedNow>Aimed at {THING}: firing as soon as it can.</PhobosOrbitStrike_AimedNow>
+  <PhobosOrbitStrike_AimedWaits>Aimed at {THING}, and waiting. {REASON}</PhobosOrbitStrike_AimedWaits>
+  <PhobosOrbitStrike_FoundNothing>The missile found nothing to hit: {THING} was gone.</PhobosOrbitStrike_FoundNothing>
+  <PhobosOrbitStrike_SteeredClear>The missile was steered clear of {THING}. {REASON}</PhobosOrbitStrike_SteeredClear>
+  <PhobosOrbitStrike_HitLabel>Struck: {THING}</PhobosOrbitStrike_HitLabel>
+  <PhobosOrbitStrike_BrokeUpLabel>Broken up: {THING}</PhobosOrbitStrike_BrokeUpLabel>
+  <PhobosOrbitStrike_HitMap>The missile has burst in the middle of {THING}.</PhobosOrbitStrike_HitMap>
+  <PhobosOrbitStrike_BrokeUp>The missile has broken up {THING}. Only wreckage is left, and nothing can be fetched from it.</PhobosOrbitStrike_BrokeUp>
+  <PhobosOrbitStrike_Holds>The missile has struck {THING}, and it still holds together. Hits needed to break it up: {HITS}.</PhobosOrbitStrike_Holds>
+  <PhobosOrbitStrike_ThreatFightsOn>If it goes on firing, what drives it still stands.</PhobosOrbitStrike_ThreatFightsOn>
+  <PhobosOrbitStrike_HadWarning>Its people had an hour's warning, and got away.</PhobosOrbitStrike_HadWarning>
+  <PhobosOrbitStrike_TradeSuffers>Trade in orbit suffers for it.</PhobosOrbitStrike_TradeSuffers>
+  <PhobosOrbitStrike_PiratesWeaker>The pirates up there are weaker for it.</PhobosOrbitStrike_PiratesWeaker>
+  <PhobosOrbitStrike_RegionWhy>A missile from the ground struck {THING}</PhobosOrbitStrike_RegionWhy>
+  <PhobosOrbitStrike_OthersHeard>Others have heard of it, and think less of you ({GOODWILL} goodwill each): {FACTIONS}.</PhobosOrbitStrike_OthersHeard>
+
   <PhobosRadio_SettingOrbitFoundOnlyByRadar>Orbital objects are found only by radar</PhobosRadio_SettingOrbitFoundOnlyByRadar>
   <PhobosRadio_SettingOrbitFoundOnlyByRadarDesc>Asteroids, stations and wrecks in orbit are hidden on the world map until you find them: with a long-range radar fitted with the space surveillance upgrade, through a quest or your orbital scanner, or by landing there. You may still fly anywhere. Your own things in orbit always show, and so do places you were told of and places a ship of yours has found up there. It changes how the whole orbit is explored, and it takes effect on a colony already under way: everything not yet found disappears from the map until found.</PhobosRadio_SettingOrbitFoundOnlyByRadarDesc>
   <PhobosRadio_SettingOrbitShownOnlyWhileCovered>Orbital objects show only while a radar covers them</PhobosRadio_SettingOrbitShownOnlyWhileCovered>
   <PhobosRadio_SettingRadarFindsHiddenPlaces>Radar on the ground finds hidden places in orbit</PhobosRadio_SettingRadarFindsHiddenPlaces>
   <PhobosRadio_SettingRadarFindsHiddenPlacesDesc>Hard Burn keeps wrecks, outposts and trading posts in orbit hidden until a ship of yours comes near enough to see them. With this on, a long-range radar on the ground with the space surveillance upgrade finds the ones it can see, once an hour, and a message names them. Off, only a ship finds them.</PhobosRadio_SettingRadarFindsHiddenPlacesDesc>
-  <PhobosRadio_NoPlacesHiddenInOrbit>No mod in your game hides places in orbit, so the setting above changes nothing now.</PhobosRadio_NoPlacesHiddenInOrbit>
+  <PhobosRadio_SettingMissilesStrikeOrbit>Missiles may strike places in orbit</PhobosRadio_SettingMissilesStrikeOrbit>
+  <PhobosRadio_SettingMissilesStrikeOrbitDesc>Your anti-satellite launcher may also be aimed at the outposts, stations and wrecks that Hard Burn puts in orbit, and at the enemies that come after your gravship in Vanilla Gravship Expanded - Chapter 2. An enemy is struck at once, or as it comes. Anybody else is called by radio first, an hour ahead, and you are asked before that: the strike makes them your enemies, and trade in orbit suffers. Off: only satellites.</PhobosRadio_SettingMissilesStrikeOrbitDesc>
+  <PhobosRadio_SettingAllHearOrbitStrike>Everyone hears of a strike on a peaceful place in orbit</PhobosRadio_SettingAllHearOrbitStrike>
+  <PhobosRadio_SettingAllHearOrbitStrikeDesc>For those who want the harsher answer. After a strike on a place whose people are not your enemies, every other faction at peace with you thinks a little less of you as well, once for each place, and the letter names them. Off: only the people you struck turn against you, and trade in orbit suffers. It needs the setting above it.</PhobosRadio_SettingAllHearOrbitStrikeDesc>
+  <PhobosRadio_NoPlacesHiddenInOrbit>No mod in your game puts places of its own in orbit, so the three settings above change nothing now.</PhobosRadio_NoPlacesHiddenInOrbit>
+  <PhobosRadio_NoneHiddenInOrbit>No mod in your game hides places in orbit, so there is nothing hidden for a radar on the ground to find.</PhobosRadio_NoneHiddenInOrbit>
   <PhobosRadio_SettingOrbitalHomesCircle>Homes in orbit circle the planet</PhobosRadio_SettingOrbitalHomesCircle>
   <PhobosRadio_SettingOrbitalHomesCircleDesc>A home of yours in orbit goes round the planet as a satellite does, once a lap at the satellites' lap setting, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass. Its inspect pane says what it is over now and when it next passes over your home. Off, it stays over the place it parked, always in touch with the ground beneath it. The world map still draws it where it parked.</PhobosRadio_SettingOrbitalHomesCircleDesc>
   <PhobosRadio_HeldOrbitalHomesCircle>Held off by {MOD}: its stations, ships and fights keep fixed places in orbit, so a home of yours in orbit stays over the place it parked. Your choice here is kept, and counts again without {MOD}.</PhobosRadio_HeldOrbitalHomesCircle>

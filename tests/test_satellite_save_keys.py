@@ -257,8 +257,9 @@ class SatelliteSaveKeys(unittest.TestCase):
             ('Watchers.cs', 'GameComponent_PhobosWatchers'): {'PhobosWatchFactions', 'PhobosWatchSightings',
                                                               # Radio 0.421.0: missiles on their way up.
                                                               'PhobosWatchShots'},
-            ('SatelliteMissile.cs', 'CompSatelliteMissileLauncher'): {'PhobosMissileTarget'},
-            ('SatelliteMissile.cs', 'SatelliteMissileShot'): {'satellite', 'from', 'arrives'},
+            # Radio 0.605.0 (docs/development/things-in-orbit.md): a place aimed at, its warning's end, and the order that waits for a yes.
+            ('SatelliteMissile.cs', 'CompSatelliteMissileLauncher'): {'PhobosMissileTarget', 'PhobosMissileWarnedUntil', 'PhobosMissileAwaited'},
+            ('SatelliteMissile.cs', 'SatelliteMissileShot'): {'satellite', 'from', 'arrives', 'what', 'warned'},
         }
         for (file, name), keys in expected.items():
             text = (space / file).read_text(encoding='utf-8')

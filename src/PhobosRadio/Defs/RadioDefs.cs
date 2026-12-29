@@ -1451,6 +1451,14 @@ public class RadioRulesDef : Def
     public float orbitPostSquareMetres = 500f;
     public float orbitStationSquareMetres = 2000f;
     public float orbitStarshipSquareMetres = 5000f;
+    /// <summary>
+    /// What a missile does to a place in orbit (Radio 0.605.0; docs/development/things-in-orbit.md, TO10), each authored: one hit breaks up this much of
+    /// a place's radar size, in m²; on an open map it bursts with the strike missile's radius and damage, since a 50 kg body met at 7.67 km/s brings
+    /// about 350 kg of TNT, near that missile's 500 kg warhead.
+    /// </summary>
+    public float orbitStrikeSquareMetresAHit = 1500f;
+    public float orbitStrikeBurstRadius = 8f;
+    public int orbitStrikeBurstDamage = 120;
     /// <summary>Radio 0.132.0 (EM2): one of our satellites' radar size as a passive reflector for a bounce, m² [authored: a small satellite].</summary>
     public float satelliteReflectorSquareMetres = 2f;
 

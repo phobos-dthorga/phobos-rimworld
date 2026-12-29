@@ -192,6 +192,19 @@
           ],
           "waits": [
             "hb-s5.1"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.605.0"
+            }
+          ],
+          "tests": [
+            "3517",
+            "3518",
+            "3519",
+            "3520",
+            "3521"
           ]
         },
         {
@@ -202,6 +215,18 @@
           ],
           "waits": [
             "hb-s5.3"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.606.0"
+            }
+          ],
+          "tests": [
+            "3522",
+            "3523",
+            "3524",
+            "3525"
           ]
         }
       ]

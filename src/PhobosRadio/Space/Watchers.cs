@@ -137,11 +137,11 @@ public class GameComponent_PhobosWatchers : GameComponent
     List<SatelliteMissileShot> shots = new();
 
     /// <summary>Keeps a missile fired at a satellite, which destroys it when it arrives.</summary>
-    internal void Shoot(WorldObject_PhobosWatcherSatellite satellite, Map from, int arrives) =>
-        shots.Add(new SatelliteMissileShot { satellite = satellite, from = from, arrives = arrives });
+    internal void Shoot(WorldObject satellite, Map from, int arrives, bool warned) =>
+        shots.Add(new SatelliteMissileShot { satellite = satellite, from = from, arrives = arrives, what = satellite.LabelCap, warned = warned });
 
-    /// <summary>Whether a missile is already on its way up at a satellite.</summary>
-    public bool Shot(WorldObject_PhobosWatcherSatellite satellite) => shots.Any(one => one.satellite == satellite);
+    /// <summary>Whether a missile is already on its way up at a satellite, or a place in orbit.</summary>
+    public bool Shot(WorldObject satellite) => shots.Any(one => one.satellite == satellite);
 
     /// <summary>Each missile that arrives destroys its satellite (Radio 0.421.0): no roll. One the satellite left orbit before is spent for nothing.</summary>
     void Arrivals()
@@ -152,6 +152,12 @@ public class GameComponent_PhobosWatchers : GameComponent
             SatelliteMissileShot shot = shots[i];
             if (shot.arrives > now) continue;
             shots.RemoveAt(i);
+            // A place in orbit, there or gone (Radio 0.605.0): a shot from an older save has no name, and only ever went at a satellite.
+            if (shot.satellite is not WorldObject_PhobosWatcherSatellite && !shot.what.NullOrEmpty())
+            {
+                OrbitStrikes.Land(shot);
+                continue;
+            }
             if (shot.satellite is not { Destroyed: false } satellite) continue;
             string label = satellite.Label, faction = satellite.Faction?.Name ?? "?";
             satellite.Destroy();

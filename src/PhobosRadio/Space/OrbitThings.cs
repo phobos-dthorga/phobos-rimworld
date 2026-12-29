@@ -62,11 +62,43 @@ public class OrbitSource
         return StandOf(faction);
     }
 
+    /// <summary>Whether that mod hides places at all: else the setting for finding them would change nothing.</summary>
+    public virtual bool HidesPlaces => false;
+
     /// <summary>Places the mod that made them keeps hidden until something finds them (TO5). They have no world object yet.</summary>
     public virtual IEnumerable<HiddenInOrbit> Hidden(RadioRulesDef rules) => Array.Empty<HiddenInOrbit>();
 
     /// <summary>The line its info pane gains, or null where the game's own lines say enough (TO7).</summary>
     public virtual string? StandLine(WorldObject thing) => null;
+
+    /// <summary>
+    /// The thing's own key, for what must outlast its world object: the hits a place has taken (TO10). Another mod may take its object away and put it back.
+    /// </summary>
+    public virtual string Key(WorldObject thing) => "id:" + thing.ID;
+
+    /// <summary>Whether enough is known of it for a missile to be aimed there. The game's own rocks and anything no source knows are never a target.</summary>
+    public virtual bool MayBeStruck(WorldObject thing) => false;
+
+    /// <summary>Why this one is never struck, in the words the player reads, or null (TO13). What holds for every thing in orbit is asked elsewhere.</summary>
+    public virtual string? NeverStruck(WorldObject thing) => null;
+
+    /// <summary>Its open map, where the burst does the work; null for a place without one, where hits are counted.</summary>
+    public virtual Map? OpenMap(WorldObject thing) => null;
+
+    /// <summary>What a strike on it brings beside the war, told before the player agrees; null where nothing does.</summary>
+    public virtual string? WhatFollows(WorldObject thing) => null;
+
+    /// <summary>A missile has struck it, or broken it up: what that mod is told, and the words for the letter, or null. Called while it still stands.</summary>
+    public virtual string? Struck(WorldObject thing, OrbitStand stand, bool brokeUp) => null;
+
+    /// <summary>It breaks up. No cargo is left to fetch: what is broken up there is wreckage at 7 km a second.</summary>
+    public virtual void BreakUp(WorldObject thing) => thing.Destroy();
+
+    /// <summary>An enemy that mod has told the player is on its way, for an order given in advance (TO15); null while none is.</summary>
+    public virtual ComingToOrbit? Coming() => null;
+
+    /// <summary>The enemy that was on its way, once it is here; null where none is.</summary>
+    public virtual WorldObject? Came() => null;
 
     protected static OrbitStand StandOf(Faction? faction) =>
         faction == null ? OrbitStand.Nobody
@@ -80,6 +112,9 @@ public class OrbitSource
 /// (null where it could not, as where the tile is taken).
 /// </summary>
 public readonly record struct HiddenInOrbit(PlanetTile Tile, float SquareMetres, Func<WorldObject?> Show);
+
+/// <summary>An enemy on its way into orbit (Radio 0.606.0, TO15): what it is, and how many ticks until it comes.</summary>
+public readonly record struct ComingToOrbit(string Name, int Ticks);
 
 /// <summary>What was asked of a thing's source at a look, kept until the next one.</summary>
 public readonly record struct OrbitFacts(bool Told, bool FoundByItsOwnRules, bool InAShipsSight);
@@ -99,6 +134,7 @@ public static class OrbitThings
     {
         var made = new List<OrbitSource>();
         if (HardBurnOrbit.Make() is { } hardBurn) made.Add(hardBurn);
+        if (GravshipThreatOrbit.Make() is { } threats) made.Add(threats);
         return made;
     }
 
@@ -130,8 +166,30 @@ public static class OrbitThings
         return hidden;
     }
 
-    /// <summary>Whether any mod in the game puts places in orbit of its own up there, and may hide them.</summary>
+    /// <summary>Whether any mod in the game puts places of its own up there that our missiles know of.</summary>
     public static bool AnySource => Sources.Count > 0;
+
+    /// <summary>Whether any of them hides places until they are found.</summary>
+    public static bool AnyHides => Sources.Exists(static source => source.HidesPlaces);
+
+    /// <summary>The enemy some mod has told the player is on its way; null while none is.</summary>
+    public static ComingToOrbit? Coming()
+    {
+        foreach (OrbitSource source in Sources)
+            if (source.Coming() is { } coming) return coming;
+        return null;
+    }
+
+    /// <summary>The one that was on its way, once it is here.</summary>
+    public static WorldObject? Came()
+    {
+        foreach (OrbitSource source in Sources)
+            if (source.Came() is { } came) return came;
+        return null;
+    }
+
+    /// <summary>Whether it stands on Odyssey's orbit layer.</summary>
+    public static bool OnOrbitLayer(WorldObject thing) => PlanetLayerDefOf.Orbit != null && thing.Tile.Valid && thing.Tile.LayerDef == PlanetLayerDefOf.Orbit;
 
     /// <summary>The direction from the planet's centre to it, as long as the map's own units.</summary>
     public static Vector3 Direction(WorldObject thing) =>

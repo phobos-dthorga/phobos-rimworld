@@ -328,7 +328,8 @@ every 250 ticks; the alert reads one list kept for 250 ticks.
   starts no war [O]. One paid picture. Cost: every 250 ticks a read of the kept list of satellites overhead; at each daytime pass a look
   over the colony's buildings for a ready dazzler. **The missile**: a later slice, its shape chosen by the owner's cards of 12 Dec 2026 [O]:
   - **Hostile owners only**: it fires only at a known satellite of a faction already hostile to the player, so no goodwill is lost (the war
-    is already on). A friendly or neutral faction's satellite can only be dazzled.
+    is already on). A friendly or neutral faction's satellite can only be dazzled. **Since Signals and Society 0.605.0 the same launcher also strikes
+    places in orbit that Hard Burn puts there** ([things in orbit](things-in-orbit.md#piece-3-as-built)); there, anybody not hostile is asked about and warned first.
   - **A launcher and missiles**: a launcher building loaded with missiles the colony crafts, one missile a shot, at a high-end parts cost
     [figures to come, authored]. The launcher stays and is reloaded.
   - **The player orders each shot**: a button on the launcher lists the known hostile satellites within its reach on their next pass. It

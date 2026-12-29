@@ -5,6 +5,56 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.606.0] - 2026-12-30 - Draft
+
+The anti-satellite missile may strike the enemies that come after a gravship in Vanilla Gravship Expanded - Chapter 2 (docs/development/things-in-orbit.md, TO14 to TO16): slice hb-s5.4, on the owner's go of
+30 Dec 2026 and their cards hb-orbit-targets ("Both, through one seam") and to-gravship-warning. That no order can wait for the salvagers' station, and every text, are the agent's, for the owner to revise.
+
+### Added
+
+- **With Vanilla Gravship Expanded - Chapter 2, your anti-satellite launcher may strike the enemies that come after your gravship:** warplatforms, enemy gravships, orbital clusters and the salvagers' station.
+  The missile bursts in the middle of what is built there. It seldom ends the attack alone: that mod's own rule says when they are beaten.
+- **The order can be given in advance.** While the enemy is still on its way, "Fire at something in orbit" lists it with the time left. The missile waits, and leaves when it comes. If it does not come, the
+  launcher says so and the missile stays loaded.
+
+### Changed
+
+- "Missiles may strike places in orbit" now works with either mod. "Radar on the ground finds hidden places in orbit" stays greyed without Hard Burn, since only that mod hides any, and a line under it says so.
+
+### Save compatibility
+
+- Safe to update mid-game. An order in advance is kept in the save. Taking Vanilla Gravship Expanded - Chapter 2 out calls the order off. Safe to take out as before.
+
+### For modders
+
+- A mod with enemies on their way into orbit gives them to the launcher through OrbitSource.Coming and Came in src/PhobosRadio/Space/OrbitThings.cs.
+
+## [0.605.0] - 2026-12-30 - Draft
+
+The anti-satellite missile may strike places in orbit (docs/development/things-in-orbit.md, TO9 to TO13 and TO17): slice hb-s5.3, on the owner's go of 30 Dec 2026 and their cards hb-orbit-targets
+("a friendly station is never struck without a warning first"), to-warning and to-after-strike. The number of hits, the goodwill figures, the region's figures and every text are the agent's, for the owner to
+revise.
+
+### Added
+
+- **With Hard Burn, your anti-satellite launcher may strike outposts, stations and wrecks in orbit.** "Fire at something in orbit" lists every place you know of, enemies first. One that cannot be struck is
+  greyed, and says why. The missile reaches 1,000 km, and a long-range radar with space surveillance must see the place as the missile leaves.
+- **A place that is not your enemy's is warned first.** You are asked, and told what it costs. Then your radio calls its people, and the missile leaves an hour later. "Call it off" stops it for 10 goodwill
+  with them. It needs a radio station that works the aviation band.
+- **What follows a strike.** A wreck, an outpost or a trading post breaks up at the first hit, a station at the second. Whoever held it becomes your enemy. Breaking an outpost weakens the pirates up there, and
+  striking a station or a trading post hurts trade in orbit.
+- **A new setting, "Missiles may strike places in orbit", on by default** (page Radar, section "Orbital surveillance (needs Odyssey)"). Off, the launcher fires only at satellites.
+- **A new setting, "Everyone hears of a strike on a peaceful place in orbit", off by default** (the same section). On, every other faction at peace with you loses 5 goodwill as well.
+
+### Save compatibility
+
+- Safe to update mid-game. An order at a satellite, or a missile on its way up, goes on as before. Taking Hard Burn out calls off an order at one of its places. Safe to take out as before.
+
+### For modders
+
+- What a thing in orbit is, and whether a missile may strike it, is one class for each mod: OrbitSource in src/PhobosRadio/Space/OrbitThings.cs. The figures are orbitStrikeSquareMetresAHit,
+  orbitStrikeBurstRadius and orbitStrikeBurstDamage of the radio's rules Def.
+
 ## [0.604.0] - 2026-12-30 - Draft
 
 A radar on the ground finds the places in orbit that Hard Burn hides (docs/development/things-in-orbit.md, TO5): slice hb-s5.2, on the owner's go of 30 Dec 2026 and their card to-radar-uncovers

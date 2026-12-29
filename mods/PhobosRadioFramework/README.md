@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.604.0, built 30 December 2026 for House D'thorga.
+Version 0.606.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -329,6 +329,8 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Orbital objects are found only by radar | Asteroids, stations and wrecks in orbit are hidden on the world map until found: by a long-range radar with space surveillance, a quest, your orbital scanner, or landing there. **It changes a colony already under way**: everything not yet found disappears from the map | Off |
 | Orbital objects show only while a radar covers them | An object in orbit is drawn only while a radar with space surveillance sees it; out of sight it is still known and can be flown to | Off |
 | Radar on the ground finds hidden places in orbit | Needs Hard Burn, which hides wrecks, outposts and trading posts in orbit until a ship of yours comes near. A long-range radar with space surveillance finds the ones it can see, once an hour, and a message names them. Off: only a ship finds them | On |
+| Missiles may strike places in orbit | Needs Hard Burn or Vanilla Gravship Expanded - Chapter 2. The anti-satellite launcher may also be aimed at Hard Burn's outposts, stations and wrecks, and at the enemies that come after your gravship. An enemy is struck at once, or as it comes; anybody else is called by radio an hour ahead, and you are asked before that. Off: only satellites | On |
+| Everyone hears of a strike on a peaceful place in orbit | After a strike on a place whose people are not your enemies, every other faction at peace with you loses 5 goodwill as well, once for each place. Off: only the people you struck turn against you, and trade in orbit suffers. It needs the setting above | Off |
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
 | Other factions' flights | How many aircraft of other factions fly over your part of the world: none, few, some or many. A radar sees them and an air band radio hears their pilots. They attack nobody | Some |
 | Enemies of each other exchange missiles | About every eight days two factions at war send a few missiles or an air strike at one another's towns, never at you. A town that is hit may lose a radio for some days and ask for medicine. None is wiped out or changes hands | On |

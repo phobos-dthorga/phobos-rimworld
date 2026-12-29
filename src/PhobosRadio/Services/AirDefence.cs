@@ -389,7 +389,7 @@ public class MapComponent_PhobosAirDefence : MapComponent
         NoteCables(control, pick);
         string kind = !Ours(control) ? "enemy" : aircraft ? "aircraft" : "pod";
         if (Seen.Wants("radio.sam-launch", pick.parent, kind))
-            Seen.Note("radio.sam-launch", pick.parent, "at " + target.LabelShort + ", chance " + chance.ToString("0.00"), kind);
+            Seen.Note("radio.sam-launch", pick.parent, "at " + target.LabelShort + ", chance " + chance.ToString("0.00"), kind, new[] { new KeyValuePair<string, double>("chance", chance) });
         if (away > control.BurnThroughMetres && Seen.Wants("radio.camera-track", control.parent, "missile"))
             Seen.Note("radio.camera-track", control.parent, AirDefence.Distance(away) + " off, jammed past " + AirDefence.Distance(control.BurnThroughMetres), "missile");
         return pick;

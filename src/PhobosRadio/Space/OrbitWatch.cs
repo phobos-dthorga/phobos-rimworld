@@ -46,6 +46,8 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
     // Kept by the object's number. Another mod's things that end and come back as new objects are found by that mod's own rules, so none needs a find kept.
     private HashSet<int> discovered = new();
     private readonly HashSet<int> covered = new();
+    // The hits places have taken, by their own keys, for the few that take more than one. Kept until the place breaks up: its object may go and come back.
+    private Dictionary<string, int> hits = new();
     /// <summary>What each thing's source said at the last look, by its number, asked again at the next; not saved.</summary>
     private readonly Dictionary<int, OrbitFacts> facts = new();
     /// <summary>The sources have been read since this game was started or loaded; not saved.</summary>
@@ -84,8 +86,16 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
     }
 
     /// <summary>What it watches: what is on Odyssey's orbit, and (Radio 0.413.0, RS21) another faction's satellite of the kit's, which stands on the surface tile beneath it.</summary>
-    static bool Watched(WorldObject thing) => thing is WorldObject_PhobosSpaceThing { Ours: false }
-        || PlanetLayerDefOf.Orbit != null && thing.Tile.Valid && thing.Tile.LayerDef == PlanetLayerDefOf.Orbit;
+    static bool Watched(WorldObject thing) => thing is WorldObject_PhobosSpaceThing { Ours: false } || OrbitThings.OnOrbitLayer(thing);
+
+    /// <summary>How many missiles have struck a place, by its own key (Radio 0.605.0, TO10).</summary>
+    public int HitsOn(string key) => hits.TryGetValue(key, out int taken) ? taken : 0;
+
+    /// <summary>One more missile strikes it; how many have by now.</summary>
+    internal int Hit(string key) => hits[key] = HitsOn(key) + 1;
+
+    /// <summary>It has broken up: its hits are dropped.</summary>
+    internal void ForgetHits(string key) => hits.Remove(key);
 
     /// <summary>Whether the world map should hide this object now.</summary>
     public static bool Hides(WorldObject thing)
@@ -108,7 +118,7 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
         int tick = Find.TickManager.TicksGame;
         if (tick % LookTicks != 0) return;
         if (Active) Look();
-        if (tick % TidyTicks == HiddenLookAt && RadioMod.Settings.radarFindsHiddenPlaces && OrbitThings.AnySource) FindHidden();
+        if (tick % TidyTicks == HiddenLookAt && RadioMod.Settings.radarFindsHiddenPlaces && OrbitThings.AnyHides) FindHidden();
     }
 
     /// <summary>
@@ -208,7 +218,12 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
     {
         base.ExposeData();
         Scribe_Collections.Look(ref discovered, "PhobosOrbit_Discovered", LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) discovered ??= new HashSet<int>();
+        Scribe_Collections.Look(ref hits, "PhobosOrbit_Hits", LookMode.Value, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            discovered ??= new HashSet<int>();
+            hits ??= new Dictionary<string, int>();
+        }
         current = this;
     }
 }

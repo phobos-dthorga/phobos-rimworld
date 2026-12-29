@@ -21,9 +21,10 @@ public sealed class HardBurnOrbit : OrbitSource
     /// <summary>Its kinds of place, by the names its own list gives them.</summary>
     public enum PlaceKind { Derelict, Outpost, TradePost, Station, Starship, Other }
 
-    readonly Type? placeObject, shipObject, boatsObject, contractObject;
-    readonly FieldInfo? place, placeKind, placeState, placeTile, stateFaction, rocks, rockObject, hidden;
-    readonly MethodInfo? region, places, showAgain;
+    readonly Type? placeObject, shipObject, boatsObject, contractObject, foeObject;
+    readonly FieldInfo? place, placeId, placeKind, placeState, placeTile, stateFaction, rocks, rockObject, hidden, foeClaimed;
+    readonly MethodInfo? region, places, showAgain, push;
+    readonly Func<HashSet<int>>? promised;
     readonly Func<Map, bool>? shipInSpace;
     readonly Func<Map, int>? seeTiles;
 
@@ -41,6 +42,12 @@ public sealed class HardBurnOrbit : OrbitSource
         shipObject = Need(OptionalMods.TypeNamed("HardBurn.WorldObject_HBShip"), "WorldObject_HBShip");
         boatsObject = Need(OptionalMods.TypeNamed("HardBurn.WorldObject_HBBoats"), "WorldObject_HBBoats");
         contractObject = Need(OptionalMods.TypeNamed("HardBurn.WorldObject_HBContractSite"), "WorldObject_HBContractSite");
+        foeObject = Need(OptionalMods.TypeNamed("HardBurn.MapParent_HBEnemyShip"), "MapParent_HBEnemyShip");
+        foeClaimed = Need(AccessTools.Field("HardBurn.MapParent_HBEnemyShip:claimed"), "MapParent_HBEnemyShip.claimed");
+        placeId = Need(AccessTools.Field("HardBurn.OrbitPlace:id"), "OrbitPlace.id");
+        push = Need(AccessTools.Method("HardBurn.Region:Push"), "Region.Push");
+        promised = Need(AccessTools.Method("HardBurn.GameComponent_HBWorldStations:Promised"), "GameComponent_HBWorldStations.Promised") is { } named
+            ? AccessTools.MethodDelegate<Func<HashSet<int>>>(named) : null;
         place = Need(AccessTools.Field("HardBurn.WorldObject_HBOrbitPlace:place"), "WorldObject_HBOrbitPlace.place");
         placeKind = Need(AccessTools.Field("HardBurn.OrbitPlace:kind"), "OrbitPlace.kind");
         placeState = Need(AccessTools.Field("HardBurn.OrbitPlace:stationState"), "OrbitPlace.stationState");
@@ -67,7 +74,7 @@ public sealed class HardBurnOrbit : OrbitSource
     }
 
     public override bool Speaks(WorldObject thing) =>
-        IsPlace(thing) || Is(shipObject, thing) || Is(boatsObject, thing) || Is(contractObject, thing) || toldRocks.Contains(thing);
+        IsPlace(thing) || Is(shipObject, thing) || Is(boatsObject, thing) || Is(contractObject, thing) || Is(foeObject, thing) || toldRocks.Contains(thing);
 
     static bool Is(Type? type, WorldObject thing) => type != null && type.IsInstanceOfType(thing);
 
@@ -105,7 +112,7 @@ public sealed class HardBurnOrbit : OrbitSource
     }
 
     public override float SquareMetres(WorldObject thing, RadioRulesDef rules) =>
-        IsShip(thing) ? rules.orbitShipSquareMetres : IsPlace(thing) ? SquareMetres(KindOf(thing), rules) : rules.orbitObjectSquareMetres;
+        IsShip(thing) || Is(foeObject, thing) ? rules.orbitShipSquareMetres : IsPlace(thing) ? SquareMetres(KindOf(thing), rules) : rules.orbitObjectSquareMetres;
 
     public static float SquareMetres(PlaceKind kind, RadioRulesDef rules) => kind switch
     {
@@ -129,6 +136,8 @@ public sealed class HardBurnOrbit : OrbitSource
     {
         faction = thing.Faction;
         if (IsShip(thing)) return faction == null ? OrbitStand.Unknown : StandOf(faction);
+        // The other ship of a fight: where that mod gave her no faction, nobody has told whose she is.
+        if (Is(foeObject, thing)) return faction == null ? OrbitStand.Unknown : StandOf(faction);
         if (Is(boatsObject, thing)) return OrbitStand.Ours;
         if (!IsPlace(thing)) return StandOf(faction);
         object? itsPlace = place?.GetValue(thing);
@@ -143,6 +152,58 @@ public sealed class HardBurnOrbit : OrbitSource
         if (faction is not { defeated: false }) faction = null;
         return faction == null ? OrbitStand.Unknown : StandOf(faction);
     }
+
+    // A place's object goes while a ship of the player's lies there and is a new one after, so its own number is what lasts.
+    public override string Key(WorldObject thing) =>
+        IsPlace(thing) && place?.GetValue(thing) is { } itsPlace && placeId?.GetValue(itsPlace) is int id ? "hb-place:" + id : base.Key(thing);
+
+    public override bool MayBeStruck(WorldObject thing) => !toldRocks.Contains(thing);
+
+    public override string? NeverStruck(WorldObject thing)
+    {
+        if (Is(boatsObject, thing)) return "PhobosOrbitStrike_NeverBoats".Translate().Resolve();
+        if (Is(contractObject, thing)) return "PhobosOrbitStrike_NeverContract".Translate().Resolve();
+        // It moves her each hour and puts her back itself, so a hit on her would do nothing.
+        if (IsShip(thing)) return "PhobosOrbitStrike_NeverShip".Translate().Resolve();
+        if (Is(foeObject, thing)) return foeClaimed?.GetValue(thing) is true ? "PhobosOrbitStrike_NeverOurs".Translate().Resolve() : null;
+        if (!IsPlace(thing)) return null;
+        object? itsPlace = place?.GetValue(thing);
+        // It keeps the arriving starship on the map whatever happens to her.
+        if (KindOf(itsPlace) == PlaceKind.Starship) return "PhobosOrbitStrike_NeverStarship".Translate().Resolve();
+        return itsPlace != null && placeId?.GetValue(itsPlace) is int id && promised?.Invoke().Contains(id) == true
+            ? "PhobosOrbitStrike_NeverContract".Translate().Resolve() : null;
+    }
+
+    public override Map? OpenMap(WorldObject thing) => Is(foeObject, thing) && thing is MapParent { HasMap: true } ship ? ship.Map : null;
+
+    // How far one deed moves a force in the region: that mod's own run from 0.02 to 0.15 [A].
+    const float PiratesBroken = -0.1f, TradeHit = -0.04f, TradeBroken = -0.1f;
+
+    bool MovesTrade(WorldObject thing) => push != null && IsPlace(thing) && KindOf(thing) is PlaceKind.Station or PlaceKind.TradePost;
+
+    public override string? WhatFollows(WorldObject thing) => MovesTrade(thing) ? "PhobosOrbitStrike_AskTrade".Translate().Resolve() : null;
+
+    /// <summary>
+    /// The region hears of it, by the call its modding guide promises: fewer pirates once an outpost is broken, and less trade for a hit on a station or a
+    /// trading post, more so where it breaks up.
+    /// </summary>
+    public override string? Struck(WorldObject thing, OrbitStand stand, bool brokeUp)
+    {
+        if (IsPlace(thing) && KindOf(thing) == PlaceKind.Outpost && brokeUp)
+            return Push("Pirates", PiratesBroken, thing) ? "PhobosOrbitStrike_PiratesWeaker".Translate().Resolve() : null;
+        if (!MovesTrade(thing)) return null;
+        return Push("Trade", brokeUp ? TradeBroken : TradeHit, thing) ? "PhobosOrbitStrike_TradeSuffers".Translate().Resolve() : null;
+    }
+
+    bool Push(string force, float by, WorldObject thing)
+    {
+        if (push?.GetParameters() is not { Length: 5 } wants || !wants[0].ParameterType.IsEnum) return false;
+        // "Deed" is that mod's own word for a reason given as a sentence.
+        push.Invoke(null, new[] { Enum.Parse(wants[0].ParameterType, force), by, "Deed", "PhobosOrbitStrike_RegionWhy".Translate(thing.LabelCap.Named("THING")).Resolve() });
+        return true;
+    }
+
+    public override bool HidesPlaces => true;
 
     /// <summary>
     /// The places it still hides (TO5). It keeps them on a public list, and shows one by the same quiet call it uses for the place a contract names.

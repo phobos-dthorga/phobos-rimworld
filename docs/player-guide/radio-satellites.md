@@ -213,6 +213,14 @@ satellites** (after communications satellites), make one at the fabrication benc
   missile. **Press "Fire at a satellite"** and pick one: it fires at once if the satellite is over this home with time to reach it, or
   waits for its next pass. One too high (above 1,000 km) or never over this home is greyed out. "Hold fire" stands it down. It needs
   power, and only satellites of hostile factions can be picked.
+- **With Hard Burn, the same launcher strikes outposts, stations and wrecks in orbit** ("Fire at something in orbit"). It reaches 1,000 km, and
+  a long-range radar with space surveillance must see the place. A greyed line says why it cannot be struck.
+  - **An enemy's place, or a wreck, is struck at once.** One hit breaks up a wreck, an outpost or a trading post; a station takes two.
+  - **Anybody else is warned first**: you are asked, a station with an aviation transceiver calls them, and the missile leaves an hour later.
+    **It starts a war with them, and hurts trade in orbit.** "Call it off" costs 10 goodwill.
+  - **With Vanilla Gravship Expanded - Chapter 2**, it also strikes the warplatforms and ships that come after your gravship. Order it while they are
+    still on their way, and the missile leaves when they come. One seldom ends the attack.
+  - Settings (Radar page): **Missiles may strike places in orbit**, on; **Everyone hears of a strike on a peaceful place in orbit**, off.
 - **Keep people clear of the launcher**: its missile lights in the tube and burns and stuns anyone within the ring drawn when it is
   selected. **The missile silo upgrade** (Upgrades) throws the missile out cold, so it harms no one. The settings **Launch smoke** and
   **Launch backblasts hurt people** are D'thorga Framework's, on its General page.
