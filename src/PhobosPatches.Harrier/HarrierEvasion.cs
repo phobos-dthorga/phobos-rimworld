@@ -13,6 +13,10 @@ namespace Phobos.VehiclePatches;
 /// covers both. A sound jet with a working receiver dodges exactly as its author set; D'thorga Framework's air-combat service does the sums.
 /// A postfix, so the author's own figure is always worked out first and nothing is skipped. Reached by name: this assembly does not
 /// reference the Harrier's.
+/// <para>It runs last (Patches 0.67.3). From its build 06l (29 Dec 2026) Supplemental Framework for VTOL Vehicle postfixes the same method
+/// and puts its own figure in place of whatever is there (its evasion sliders: <c>Patch_JetEvasionSettings</c>, read from a decompile of
+/// that build). It patches at start-up, after our Mod constructor, so at the same priority its postfix ran after ours and threw our
+/// sums away. Last, ours scales the figure his sliders leave.</para>
 /// </summary>
 [HarmonyPatch]
 public static class HarrierEvasionPatch
@@ -21,6 +25,7 @@ public static class HarrierEvasionPatch
 
     static MethodBase? TargetMethod() => AccessTools.Method("AV8BHarrier.Evasion:ChanceFor");
 
+    [HarmonyPriority(Priority.Last)]
     public static void Postfix(Thing target, ref float __result)
     {
         if (__result <= 0f || target is not VehiclePawn vehicle) return;

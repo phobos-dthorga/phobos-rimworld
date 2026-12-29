@@ -67,6 +67,7 @@ still waiting to be fixed when written up here.
 | An order given while a colonist was busy is forgotten after a load: they go, and do nothing | What the job is for was held in its driver, and the game saves a queued job without one | Save it yourself, by the job's `loadID`, and hand it back after the load |
 | A letter's "Yes" still works after what it asks about is gone, and then nothing happens | The answer never looks again at what it asks about | Grey the answer with the reason, and refuse in the service as well |
 | Something saved inside your object is `null` for a moment during a load, in a save from before you added it | The game reads a missing node as `null`, and your fallback runs only after the load | Make the fallback while loading, right after the `Scribe_Deep` line |
+| Your change to another mod's figure stops working after that mod updates, with no error | Its own new patch on the same method runs after yours and writes the result afresh | Give your postfix `[HarmonyPriority(Priority.Last)]`, or order it with `[HarmonyAfter]` |
 | A feature never happens for anyone, with no error and a clean log | A question that always has an answer was compared with `null` | Ask the yes-or-no question by its own name |
 | A detector reads far too much wherever it stands, though the same spot read low before you built it | It counts itself among what it measures | Leave the thing itself out, or mark it silent |
 | A rule holds for the game's own turrets, and never for another mod's guns | It asks for a class of the game's that the other mod didn't build on | Look at the class before writing the rule, and test what the thing does |
@@ -932,6 +933,29 @@ the cost is not what you wrote, work it out again from your copy. Log what you p
 **Ours:** D'thorga Framework's parts bills for aircraft. The other mod was Supplemental Framework for VTOL Vehicle, after its update
 of 21 Dec 2026 began writing engines and steel into aircraft costs. The fault was found by reading both mods' code on 22 Dec 2026, and
 fixed in Framework 0.846.1.
+
+## A patch that another mod's patch undoes
+
+**What you see.** A change you make to another mod's figure worked for months. After that mod updates, the figure is the other mod's own
+again, as if your patch were not there. Nothing appears in the log, and your patch still reports that it found its target.
+
+**Why.** Several patches on one method run in a set order: by priority first, and among equal priorities in the order they were applied.
+A postfix that *writes* the result (`__result = mine`) wipes whatever an earlier postfix did to it. When the other author adds such a
+postfix to their own method, and applies it after yours, yours still runs, and its work is thrown away a moment later. Applying late is
+common: patches applied from a class marked `[StaticConstructorOnStartup]` go on after every patch applied from a `Mod` constructor.
+
+**The fix.** Say where your patch belongs instead of leaving it to load order.
+
+- A postfix that adjusts another patch's answer: `[HarmonyPriority(Priority.Last)]`, so it runs after every postfix of ordinary priority.
+- A patch that must come after one known mod's: `[HarmonyAfter("their.harmony.id")]`. It does nothing when that mod is absent.
+- **Adjust, never replace**, where you can: multiply or add to `__result`, so that the order matters less to the next mod along.
+- After another mod updates, list every patch on the methods you patch (`Harmony.GetPatchInfo(method)` gives them; we use
+  `python scripts/query-patches.py who METHOD`) and look for a new neighbour.
+
+**Ours:** D'thorga Patches cut a damaged Harrier's or Prowler's dodge below its author's figure. On 29 Dec 2026 Supplemental Framework
+for VTOL Vehicle gained a postfix on the same methods that sets the dodge from its new sliders, applied at start-up after ours, so a
+damaged aircraft dodged as well as a sound one. Found by comparing the two builds' code; fixed in Patches 0.67.3 with
+`Priority.Last` ([the record](../development/potemkinvillager-updates-2026-12-29.md), PV2).
 
 ## A copied job that never gives work
 

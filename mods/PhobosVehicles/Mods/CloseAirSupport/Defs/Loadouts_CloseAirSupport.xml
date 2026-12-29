@@ -9,9 +9,11 @@
     the turbine model halves the thrust available, so the other runs at or past its limits, hot, wearing its hot section (the real
     single-engine A-10 climbs about 200 ft a minute, gear down, at 40,000 lb: the A-10A flight manual, T.O. 1A-10A-1, appendix A2).
     The hydraulics part is D'thorga Patches' (its parts list for these jets); without it, as for the Harrier, the flight hydraulics have no
-    pump to read. Neither jet carries a radar, so no radar part is added or found. Each gets our own dodge in the air (mapEvasion,
-    Framework 0.203.0): the Harrier author's 40 % for the AV-8B, scaled by each jet's top speed at sea level against the AV-8B's
-    (agent's derivation, authored), since their own mod gives them none.
+    pump to read. Neither jet carries a radar, so no radar part is added or found. Neither carries a dodge of ours (mapEvasion) since
+    Vehicles 0.193.2: from its build of 29 Dec 2026 their own mod gives each a 40 % dodge in the air (its WarthogExtension's
+    flightEvasion), so ours on top dodged every shot twice. D'thorga Patches 0.67.3 scales the author's figure by flight controls and
+    the warning receiver, as it does the Harrier's. Before that build they carried 0.26 (the A-10) and 0.35 (the Su-25) of ours, the
+    Harrier author's 40 % scaled by top speed (Framework 0.203.0).
   -->
 
   <!--
@@ -158,8 +160,6 @@
         <lowCruiseMetres>1500</lowCruiseMetres>
         <size>1.8</size>
       </airTrack>
-      <!-- Our dodge (Framework 0.203.0): 0.40 x 706 / 1,083 = 0.26. -->
-      <mapEvasion>0.26</mapEvasion>
     </avionics>
     <partRoles>
       <li>
@@ -270,8 +270,6 @@
         <lowCruiseMetres>1500</lowCruiseMetres>
         <size>1.6</size>
       </airTrack>
-      <!-- Our dodge: 0.40 x 950 / 1,083 = 0.35. -->
-      <mapEvasion>0.35</mapEvasion>
     </avionics>
     <partRoles>
       <li>

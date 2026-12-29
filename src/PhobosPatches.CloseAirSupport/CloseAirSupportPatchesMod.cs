@@ -1,3 +1,4 @@
+using HarmonyLib;
 using Phobos.Framework;
 using Phobos.Framework.Patching;
 using Phobos.Shared;
@@ -24,6 +25,7 @@ public class CloseAirSupportPatchesSettings : ModSettings
 /// only while Close Air Support is active (this assembly lives in its load folder). Its parts lists, parts bills and fabricator recipes are
 /// XML; this registers the one setting, realistic handling, off by default (owner's choice), as a patch flag in the Mod constructor, which
 /// the game runs before it applies any patch. Its XML (Handling_CloseAirSupport.xml) holds every figure and where it comes from.
+/// From 0.67.3 it also applies the one Harmony patch of this part (<see cref="WarthogEvasionPatch"/>).
 /// </summary>
 public class CloseAirSupportPatchesMod : SettingsBookMod
 {
@@ -36,6 +38,7 @@ public class CloseAirSupportPatchesMod : SettingsBookMod
         Settings = GetSettings<CloseAirSupportPatchesSettings>();
         PatchFlags.Register(RealisticHandlingFlag, () => Settings.realisticHandling);
         AddSettingsPages();
+        HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(CloseAirSupportPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
 
@@ -44,6 +47,8 @@ public class CloseAirSupportPatchesMod : SettingsBookMod
         var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Close Air Support");
         report.On("the A-10's and Su-25's fuller parts lists (D'thorga Framework's flight controls rule grounds them when they are too damaged)");
         report.On("the jets built from parts by role, their engines turbines");
+        if (WarthogEvasionPatch.Found) report.On("their dodge follows their flight controls and warning receiver");
+        else report.Off("their dodge following their flight controls", "their code has changed, or is older than their build of 29 Dec 2026");
         if (DefDatabase<ThingDef>.GetNamedSilentFail("DMS_TableAmmoPrinter") != null) report.On("their bombs at the ammunition fabricator");
         else report.Off("their bombs at the ammunition fabricator", "The Dead Man's Switch's fabricator is not loaded");
         const string handling = "realistic handling (the jets' speeds by their real figures, the A-10 slower on one engine)";

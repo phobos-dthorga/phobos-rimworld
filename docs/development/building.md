@@ -51,7 +51,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosPatches.ApexMechanoids` | `mods/PhobosPatches/Mods/ApexMechanoids/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Biotech` | `mods/PhobosPatches/Mods/Biotech/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Classical` | `mods/PhobosPatches/Mods/Classical/` | `PhobosFramework` | none | yes | none |
-| `PhobosPatches.CloseAirSupport` | `mods/PhobosPatches/Mods/CloseAirSupport/` | `PhobosFramework` | none | no | none |
+| `PhobosPatches.CloseAirSupport` | `mods/PhobosPatches/Mods/CloseAirSupport/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools` | yes | none |
 | `PhobosPatches.CombatExtended` | `mods/PhobosPatches/Mods/CombatExtended/` | `PhobosFramework` | none | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.DmsLegion` | `mods/PhobosPatches/Mods/DmsLegion/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Harrier` | `mods/PhobosPatches/Mods/HarrierVtol/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `UpdateLogTool` | yes | `PhobosPatches.Rules.Tests` |
@@ -72,7 +72,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework`, `PhobosFramework.Vehicles`, `PhobosRadio` | `Vehicles`, `SmashTools`, `CoreLib` | no | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-42 projects (32 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+42 projects (33 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:
@@ -149,6 +149,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.ApexMechanoids` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.Biotech` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.Classical` | 1 | 0 | 0 | 0 |
+| `PhobosPatches.CloseAirSupport` | 0 | 1 | 0 | 0 |
 | `PhobosPatches.CombatExtended` | 1 | 4 | 1 | 0 |
 | `PhobosPatches.DmsLegion` | 0 | 1 | 0 | 0 |
 | `PhobosPatches.Harrier` | 13 | 5 | 5 | 0 |
@@ -165,7 +166,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-353 patched methods named in attributes, 59 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+353 patched methods named in attributes, 60 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -562,6 +563,14 @@ Every HarmonyPatch attribute was read.
 | Patched method | Kinds | Where (in `src/PhobosPatches.Classical/`) |
 | --- | --- | --- |
 | `Lord.ExposeData` | postfix | `RaidOrdersOnLoad.cs` |
+
+</details>
+
+<details><summary><code>PhobosPatches.CloseAirSupport</code>: 0 patched methods, 1 by name</summary>
+
+| Patched method | Kinds | Where (in `src/PhobosPatches.CloseAirSupport/`) |
+| --- | --- | --- |
+| by name in TargetMethod | postfix | `WarthogEvasion.cs` |
 
 </details>
 

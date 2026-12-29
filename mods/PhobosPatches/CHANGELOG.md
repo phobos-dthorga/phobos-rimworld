@@ -6,6 +6,24 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.67.3] - 2026-12-29 - Draft
+
+Found in the review of potemkinvillager's updates of 22 to 29 Dec 2026 (docs/development/potemkinvillager-updates-2026-12-29.md, PV1 and PV2), which the owner asked for. In one commit with D'thorga Vehicles
+0.193.2, which takes our own dodge off the A-10 and Su-25. Needs D'thorga Framework 0.982.0 or newer, and Vehicle Framework for the Close Air Support part, as before. No setting is added, removed or given a
+new default.
+
+### Fixed
+
+- **A damaged Harrier or Prowler dodges less again.** Since Supplemental Framework for VTOL Vehicle's update of late December 2026 its evasion sliders replaced our figure, so shot-up flight controls or a dead warning receiver no longer cost these jets any of their dodge, and a salvo of our chaff and flares added nothing. Our sums now run after his sliders.
+
+### Changed
+
+- **The A-10 and Su-25 dodge by their author's figure.** Close Air Support now gives both a 40 percent dodge in the air. We scale it by flight controls and the warning receiver, and a salvo adds to it, as for the Harrier.
+
+### Save compatibility
+
+- Safe to update mid-game. Update D'thorga Vehicles to 0.193.2 at the same time, or the A-10 and Su-25 dodge twice.
+
 ## [0.67.2] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.957.0. This is slice fh-s5.4 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: two game-free rules only this mod uses moved here from the Framework's

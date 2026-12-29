@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.193.2] - 2026-12-29 - Draft
+
+Found in the review of potemkinvillager's updates of 22 to 29 Dec 2026 (docs/development/potemkinvillager-updates-2026-12-29.md, PV1), which the owner asked for, in one commit with D'thorga Patches 0.67.3. The
+figures taken off were 0.26 for the A-10 and 0.35 for the Su-25 (Framework 0.203.0). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The A-10 and Su-25 no longer dodge twice.** Close Air Support's update of 29 December 2026 gave both jets a dodge of their own, and ours was still on top, so about six shots in ten missed them. Ours is gone; with D'thorga Patches 0.67.3 their own follows flight-control damage.
+
+### Balance
+
+- With Close Air Support's update, a sound A-10 or Su-25 in the air is missed by 40 percent of shots, its author's figure, where ours gave the A-10 26 and the Su-25 35.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.193.1] - 2026-12-29 - Draft
 
 How far other authors' aircraft and the Osprey glide between places with no engine (docs/development/airmanship.md, AM1): slice am-s1, on the owner's go of 29 Dec 2026, in one commit with D'thorga Framework

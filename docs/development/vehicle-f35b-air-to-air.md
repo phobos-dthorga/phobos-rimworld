@@ -67,6 +67,9 @@ Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[C]** general kn
 - **JA12. Factions that fly patrols and escorts of their own**, drawn from real pools (slice `fa-s7`).
 - **JA13. Holding the sky over a region** as a standing thing others notice ([territories](territories.md); hub row JT28).
 - **JA14. Ground batteries and aircraft working together**: our own batteries hold fire where she is fighting, by the air zones' rules.
+- **Added 29 Dec 2026: potemkinvillager's helicopters now carry air-to-air missiles** (his framework's build 06l), picking targets by
+  his own aircraft classes. They cannot see our aircraft in the air, and JA5 cannot yet see his. Whether each should is card
+  `pv-air-targets` ([his updates of 29 Dec](potemkinvillager-updates-2026-12-29.md), PV6).
 
 ## Risk and settings
 

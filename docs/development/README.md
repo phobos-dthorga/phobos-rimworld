@@ -144,6 +144,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Soft-dependency cross-links](soft-dependency-crosslinks.md) (13 Nov 2026): new tie-ins with mods on the owner's list, SD1 to SD47. Partly built.
 - [Vehicles at Work](vehicles-at-work-tie-ins.md) (19 Nov 2026): what we gain from it and learn from it, VW1 to VW7. VW1 to VW3 built; two faults fixed.
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
+- [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): his week's changes for us, PV1 to PV8. PV1, PV2 fixed; four cards wait.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.
 - [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (27 Dec 2026): minds on our links, bodies as machines; SV1 to SV83. Checks done, six picks to plan.

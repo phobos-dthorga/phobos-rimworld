@@ -86,6 +86,8 @@ public class ProwlerPatchesMod : SettingsBookMod
 /// as the Harrier's does (Patches 0.21.0). The Prowler asks its static Evasion.ChanceFor(target, launcher) on both its own and its Combat
 /// Extended paths (read from its source of 19 Nov 2026), so one postfix covers both. A sound jet with a working receiver dodges exactly as
 /// its author set; D'thorga Framework's air-combat service does the sums. A postfix: the author's figure is always worked out first.
+/// It runs last (Patches 0.67.3), for the Harrier patch's reason: Supplemental Framework for VTOL Vehicle's later postfix on the same
+/// method puts its own figure in place of ours.
 /// </summary>
 [HarmonyPatch]
 public static class ProwlerEvasionPatch
@@ -96,6 +98,7 @@ public static class ProwlerEvasionPatch
 
     static MethodBase? TargetMethod() => AccessTools.Method("EA6BProwler.Evasion:ChanceFor");
 
+    [HarmonyPriority(Priority.Last)]
     public static void Postfix(Thing target, ref float __result)
     {
         if (__result <= 0f || target is not VehiclePawn vehicle) return;

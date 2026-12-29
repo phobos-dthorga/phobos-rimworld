@@ -148,6 +148,11 @@ Magazine, 2015]. "Puff" was after the song about the magic dragon ([The Aviation
 
 ## Her guns (slice `gs-s3`)
 
+**Read before building (added 29 Dec 2026):** potemkinvillager's framework now lets an airborne aircraft's guns fire down over walls, for
+his own aircraft, with a cover chance of 0.25 [his figure] and its own handling of roofs and of Combat Extended's shots
+([his updates of 29 Dec](potemkinvillager-updates-2026-12-29.md), PV7). Hers are ours, with our own code: read how his rule treats walls and
+roofs first, so the two gunships do not disagree for no reason.
+
 Each button names its calibre (the vehicles' rule): "Side gun, 25 mm", "Side gun, 40 mm", "Side gun, 105 mm".
 
 - **GS7. The 25 mm gun** [A]: the fast one, for people and light vehicles at the shortest reach of the three. 1,800 rounds a minute in reality; ours fires in long bursts.
