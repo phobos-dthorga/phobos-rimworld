@@ -1,0 +1,337 @@
+# Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
+
+**Status (29 Dec 2026):** designed, rows GP1 to GP25; research and record only, at the owner's word. No Def, code or picture exists for any row, and no slice has a go. Its slices are in
+`config/designs/gp.json`; five question cards wait in `config/decisions.json`. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
+
+The owner, 29 Dec 2026: "I really, really like using the C27J as a gunship! The only problem is that it's weakly, if at all, armoured. What ways can we possibly up-armour it under
+customizations? Add things like spall liners? Things like that."
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named source;
+**[I]** our inference from sources; **[C]** general knowledge, unsourced; **[code]** read in our code or Defs. **Many official pages refused automated reading on 29 Dec 2026**: a fact
+marked *snippet* was read only as a search result's excerpt, and is unverified until someone opens the page.
+
+## Read this first
+
+- **She is thin all over today** [code]. Every outer part of the [C-27J](vehicle-c27j.md) is the Skin class (2 mm); only her engines and gearboxes are Splinter (5 mm). Her upgrade tree
+  has no protection node. The [Osprey](vehicle-osprey.md) has an armour kit and a spall liner; she has neither.
+- **Three things already fit her, today, with nothing built**: her defensive aids node (jammer, chaff and flares); the **self-protection jamming pod** fitting (150 kg, automated turrets
+  miss her more often); and the **vehicle extinguisher** fitting (three charges). See [what she can fit today](#what-she-can-fit-today).
+- **Real aircraft survive in four layers**, and plate is the last and heaviest: not aimed at, not hit, not holed, not killed. This record follows them in that order.
+- **Plate cannot make a transport a tank.** Steel 30 mm thick weighs about 235 kg a square metre [C: steel is 7,850 kg a cubic metre]. Her hold's floor and walls are about 60 m² [I],
+  so plating them would weigh more than her whole 11,300 kg payload. Real aircraft armour the people and the few things that kill the aircraft, and so does this design.
+- **Her worst weakness is not thin skin: it is her fuel.** Her wing tanks burst on a dice roll of Vehicle Framework's (1 hit in 10) that no fitting can quiet today [code]. Real
+  transports stop that with foam or nitrogen in the tanks, and those are here too.
+- **Height protects nothing today.** In the air she is hit as if she stood on the ground (the owner's choice of 18 Nov 2026 for the first build). GP3 proposes the later slice that
+  choice left open, and asks by card.
+- **Everything has a weight, and weight is carried mass** (the vehicles' rule): it takes cargo room and loads her engines. [The weight budget](#the-weight-budget) shows the trade
+  before anything is bought.
+- **One tier goes beyond what any real transport carries** [O]: titanium tubs, labelled a gameplay choice, at a large cost in weight (GP19).
+
+## The owner's choices
+
+By question card, 29 Dec 2026. Every option offered is listed; the agent's lean is in bold.
+
+| Question | Options | Answer [O] |
+| --- | --- | --- |
+| How far may armour go on the Spartan gunship and the Spook? | **Real fits only** · Real fits, plus one heavier tier · A heavier tier behind a setting | Real fits, plus one heavier tier |
+
+The other two cards of that day are about the Spook, and are in [her record](vehicle-ac130u.md#the-owners-choices).
+
+**Earlier choices this record stands on, touches or would change:**
+
+| Whose, when | The choice | What this record does with it |
+| --- | --- | --- |
+| Owner, 18 Nov 2026, on the agent's recommendation ([armour](archive/vehicle-armour.md), "In the air") | In the first build an aircraft in the air has the hit box it has on the ground; real height "may follow as a later slice" | GP3 **is that later slice, in a cheaper form**: it refuses shots by reach and never touches Combat Extended's per-bullet height code, which that record warned against. Asked by card `gp-height-reach`, never assumed |
+| Agent's row AR35, with the owner's card `ar-speed-miss` of 23 Dec 2026 ([attack runs](aircraft-attack-runs.md)) | "Under Combat Extended nothing is added" to shots at an aircraft | GP3 would add the reach rule under Combat Extended. AR35's sentence is reworded only if the card says yes, in the commit that builds it |
+| The trucks' record, 19 Nov 2026 ([militarised service vehicles](vehicle-militarised-service-vehicles.md)) | "A guard cannot remove a hazard": a tank still bursts when holed, whatever plate it has | **Kept for plates.** GP12 to GP15 add the real things that do stop a burst (foam, inerting). That sentence gains a pointer when `gp-s2` is built |
+| The armour record's rule ([armour](archive/vehicle-armour.md)) | A real machine's class is chosen from a sourced threat; "where no source states one, the part is Skin" | The titanium tubs (GP19) break it on purpose, **by the owner's answer above**. Every other row keeps it: a class is chosen from the threat its source names |
+| The flight design ([flight over the map](archive/vehicle-flight-over-the-map.md)) | "One height per aircraft" | **Kept** by the agent's lean on `gp-height-reach`. One of that card's options would end it for circling aircraft |
+| Owner, 16 Dec 2026 (the root rules) | Leaks and fire need no setting in this game | **Kept**: GP12 adds none |
+| Owner, 19 Nov 2026 (the vehicles' rules) | A kit's weight is carried mass; no drag | **Kept**: no row changes speed or fuel through the air, only through weight |
+| Owner, 8 Dec 2026 ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7) | Raiders get the "C-27J with its gun kit", for outlanders and pirates | **Kept.** GP23 asks whether their Spartans may also come protected |
+| Owner's card, 15 Dec 2026 ([faction attacks](faction-attacks.md), FA75) | A commander's memory may weigh his next plan: yes, with a setting, on | **Kept**: "they learn" (GP25) joins that design and adds no card of its own |
+
+**Cards waiting** (`config/decisions.json`, asked 29 Dec 2026). Every option offered; the agent's lean in bold.
+
+| Card | Question | Options |
+| --- | --- | --- |
+| `gp-height-reach` | Should height protect an aircraft (GP3)? | **Yes, with Combat Extended only** · Yes, in every game, both ways · Yes, in every game, for shots going up only · Yes, and let me choose a low or high orbit · Leave it as it is |
+| `gp-fuel-vapour` | What decides whether a holed tank bursts (GP12)? | **The round, and how empty the tank is** · Those, and the outdoor temperature · Keep today's chance |
+| `gp-tank-fittings` | Tank protection as fittings any vehicle can take? | **Fittings for any vehicle** · Fittings, on our own vehicles only · Upgrades in each aircraft's tree |
+| `gp-osprey-too` | Should the Osprey get what the Spartan gets (GP24)? | **Yes, after the Spartan's are built** · Yes, in the same slices · No, the Spartan and the Spook only |
+| `gp-raiders-protected` | May raiders' Spartan gunships come protected (GP23)? | **Yes, in richer raids only** · Yes, whenever they bring one · No, theirs stay bare |
+
+## The real thing
+
+| What | The fact | Source |
+| --- | --- | --- |
+| **The C-27J's own armour** | The Joint Cargo Aircraft version "adds ballistic armour protection around the cockpit and loadmaster station". Leonardo says she "can be easily integrated with... self-protection, secure communications and ballistic protection", and that Australia's were fitted with "ballistic protection elements". **No source gave its threat level or weight** | [Australian Aviation, 2018](https://australianaviation.com.au/2018/06/a-different-beast/) [S]; [Leonardo](https://aeronautics.leonardo.com/en/products/c-27j-spartan-next-generation) [P]; [Leonardo, the Australian aircraft](https://leonardo.com/en/news-and-stories-detail/-/detail/c-27j-spartan-from-italy-to-the-us-destination-australia) [P] |
+| **The MC-27J gunship** | Only "a defensive aids suite" is mentioned; no armour of its own was found | [Wikipedia](https://en.wikipedia.org/wiki/Alenia_C-27J_Spartan) [S] |
+| **Add-on crew armour for transports** | QinetiQ's LAST Armor: ceramic and composite tiles held by hook-and-loop tape, fitted by the crew without tools; "since 1995... hundreds of C-130J, C-130E/H, C-5, and C-17s". The C-130 kit covers "Cockpit, LOX bottle, Nose Wheel, and Loadmaster Seat / Door". It stops small arms "up to and including 7.62mm AP" | [QinetiQ's brochure](https://www.qinetiq.com/-/media/9c7aa8fe53304b63a23d21ef34c090b1.ashx) [P]; [MHD-Rockland](https://www.mhdrockland.com/wp-content/uploads/2021/03/MHD-R-QinetiQ.pdf) [S]; [Airforce Technology](https://www.airforce-technology.com/news/newslockheed-selects-qinetiqs-last-armour-for-ac-130j-gunship/) [S] |
+| **What that armour weighs** | A British Hercules kit: about 585 kg over 18.2 m² of cockpit wall and floor (about 32 kg a square metre, our arithmetic). The lighter C-130J kit: about 330 kg. Composite armour generally: 37 kg a square metre | [SOFX, 2026](https://www.sofx.com/defense-logistics-agency-hunts-new-suppliers-for-qinetiq-made-c-130-ceramic-armor/) [S, the 330 kg figure rests on this and a snippet]; [QinetiQ](https://qinetiq.com/en/news/nato-air-force--boasting-cutting-edge-cockpit-armour-from-marshall-aerospace) [P]; [StrategyPage, 2013](https://www.strategypage.com/htmw/htairfo/20130702.aspx) [S] |
+| **A cabin kit** | The CH-47 Chinook's ballistic protection system: 3,500 lb (about 1,590 kg) against small arms, with a floor kit, a wall kit and transparent armour for the windows; a composite redesign saves 2,000 lb | [US Army](https://www.army.mil/article/112020/Army_develops_lightweight_ballistic_protection_for_aircraft) [P] |
+| **A spall shield** | The A-10 has a "multi-layer nylon spall shield" on the cockpit surfaces facing the pilot | [Wikipedia](https://en.wikipedia.org/wiki/Fairchild_Republic_A-10_Thunderbolt_II) [S] |
+| **Foam in the tanks** | A C-130J carries 1,192 lb (about 541 kg) of explosion-suppressant foam in its main and auxiliary tanks | [US Navy paper (Bein), hosted by NIST](https://www.nist.gov/document/r0201333pdf) [P] |
+| **Nitrogen in the tanks** | An on-board system feeds nitrogen-enriched air to keep the oxygen above the fuel below 9%; estimated at 475 to 500 lb in all for a KC-130J, with a compressor of its own of 100 lb or more | The same paper [P] |
+| **What foam costs in fuel** | "About 7%" of a tank's fuel, in one old patent; not a figure for any transport | [US patent](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4702322) [S, snippet] |
+| **Hiding engine heat** | A C-130J infrared suppressor cuts the range at which a missile locks on and helps jammers and flares, for "only 84 lb weight penalty" (about 38 kg) and a "minimal aircraft performance penalty". The AC-130's "tubs" are sheet-metal shields under the engines | [Sierra Nevada Corporation's product sheet](https://www.sncorp.com/media/ramfyyvx/snc-ias_c-130-irss_product_sheet-print-ready.pdf) [P]; a US Air Force article [P, snippet] |
+| **Controls that survive** | The A-10's "dually redundant flight control systems" survive "complete loss of hydraulic capability" | [Northrop Grumman](https://www.northropgrumman.com/what-we-do/aircraft/a10-thunderbolt-hold) [P] |
+| **The upper bound** | The A-10's titanium "bathtub": 1,200 lb (540 kg), plates 13 to 38 mm thick, almost 6% of her empty weight, tested against 23 mm fire. **No transport carries one.** Steel is "not adaptable for protection of aircraft" for its weight | [Wikipedia](https://en.wikipedia.org/wiki/Fairchild_Republic_A-10_Thunderbolt_II) [S]; a [patent's claim](https://patents.google.com/patent/US5469773A/en) [S] |
+| **How gunships really survive** | "Gunships are vulnerable, so they have always operated at night". They circle at about 7,000 to 12,000 ft. Six AC-130s were lost over Vietnam: to 37 mm guns at 6,500 and 7,800 ft, a 57 mm gun at 7,500 ft, an SA-2 and an SA-7. In 1991 Spirit 03 stayed into morning light and a shoulder-launched missile killed all 14 aboard. By 1972 they "could no longer survive" over the Trail even with escorts | [Air Force Magazine, 2006](https://www.airandspaceforces.com/PDF/MagazineArchive/Magazine%20Documents/2006/December%202006/1206nightshift.pdf) [S]; [Air Force Magazine, 2015](https://www.airandspaceforces.com/PDF/MagazineArchive/Magazine%20Documents/2015/June%202015/0615gunships.pdf) [S]; [Wikipedia](https://en.wikipedia.org/wiki/Lockheed_AC-130) [S] |
+| **How high small weapons reach** | A Strela-2 shoulder missile: 1,500 m; the later Strela-2M: 2,300 m. A twin 23 mm gun: about 1,500 m, though sources disagree up to 2,500 m | [Wikipedia, Strela-2](https://en.wikipedia.org/wiki/9K32_Strela-2) [S, snippet]; [Wikipedia, ZU-23-2](https://en.wikipedia.org/wiki/ZU-23-2) [S, snippet] |
+
+**Not found**, so authored wherever used: the C-27J's armour weight or threat level; what self-sealing tank liners weigh; how many fire bottles a transport carries or whether her dry bays have
+any; whether she flies on without hydraulics; how high a rifle is of any use against an aircraft.
+
+**A note on the fuel itself** [C, unsourced here; the owner is the chemist]. Whether the space above the fuel can burn depends on the fuel. Kerosene's vapour is too thin to burn below
+its flash point of about 38 °C, so a cool kerosene tank is hard to light. Petrol's vapour is usually too rich. The wide-cut fuel the Vietnam gunships burned, JP-4, sat between them and
+could burn over most of the temperatures aircraft fly in. Chemfuel is none of these, which is why GP12's rule is a card.
+
+## What she can fit today
+
+Nothing here needs building. Each was read in the Defs on 29 Dec 2026 [code].
+
+| What | What it does for her | Where |
+| --- | --- | --- |
+| **Defensive aids** (her own upgrade node) | An infrared jammer, and chaff and flares with 60 cartridges, set off by her missile warning receiver | Her upgrade tree |
+| **Self-protection jamming pod** (`PhobosFitting_EcmPod`) | Automated turrets miss her more often; air defences on the world map lock on slower and hit less. Guns aimed by eye are not fooled. 150 kg, and it draws power only in the air | Her Fittings tab. Its pylon is given to every aircraft by the default loadout. **An earlier plan of this record said she had no mount for it: that was the agent's error** |
+| **Vehicle extinguisher** (`PhobosFitting_Extinguisher`) | Three charges, each knocking a fire aboard down | Her Fittings tab; its bracket is given to every vehicle with a loadout |
+| **Cabin oxygen** | Lets her cross high country between tiles with passengers | Her Fittings tab |
+
+What she **cannot** fit today: any armour, a spall liner, armoured glass, automatic fire suppression (its mounts go only to a tree that has suppression nodes), or anything for her tanks.
+
+## The four questions
+
+| Question | Answer |
+| --- | --- |
+| **What does it let the player do?** | Keep a gunship and her crew alive through fire that kills her today; choose between being hard to hit and being hard to hurt; fit her for the enemy in front of them |
+| **What does it stop?** | Carrying everything at once. Every kilogram of protection is a kilogram of fuel, ammunition or cargo left behind, and the heaviest fit leaves her little of each |
+| **What does it change?** | She stops being lost to one lucky round. Which circle she flies becomes a choice with a price. Enemies with heavy guns or missiles matter more than enemies with rifles |
+| **Who outside notices?** | The people shooting at her, whose weapons now reach or do not; raiders, whose own Spartans may come protected (GP23); traders, who sell the panels and foam; a commander who lost people to her, and remembers (GP25); her logbook (GP22) |
+
+## Not aimed at
+
+- **GP1. Heat suppressors on her exhausts** [A]. Shields over the two exhausts that hide the hot metal from below and behind.
+  - **Real basis**: the C-130J kit and the AC-130's "tubs", above [P].
+  - **Here**: it lowers her heat figure, the one her flares are measured against ([signature and sensors](vehicle-f35b-signature-sensors.md), JS6, built as `AircraftSignature.Heat`).
+    A cooler aircraft makes each flare worth more. Nothing that sees by heat is built yet except the lure rule, so that is all it does until shoulder missiles exist (RD12, designed).
+  - **Weight**: 60 kg for her two engines [A, from the real kit's 38 kg and its fixed fittings].
+  - **Needs**: Defs, and **an overlay on her nacelles, so it waits for its picture** (the shared rule: what an upgrade adds outside is drawn). Slice `gp-s6`.
+  - **Risk**: none.
+- **GP2. The jamming pod is already hers** [code]. See [what she can fit today](#what-she-can-fit-today). The only work is words: her guide chapter should say so. No slice.
+
+## Not hit
+
+- **GP3. Height is armour** [A]. A shot reaches an aircraft in the air only if its weapon's range covers the **slant distance**: the straight line from the shooter up to her, not the
+  distance along the ground.
+  - **Real basis**: gunships circle above what most guns reach, and were lost to the guns and missiles that reach higher [S, above].
+  - **What the game already holds** [code]: she flies at 60 m, which the game counts as 40 cells (RB6 in [bombs from the ramp](ramp-bombs.md), built). Missile batteries already have
+    a least and greatest height (RD11 in [radar and air defence](radar-and-air-defence.md), built). So this is one sum on figures that exist: the slant is the square root of the ground
+    distance squared plus 40 squared.
+  - **Where it goes**: in the launch prefix that already holds the dodge, the jamming pod and the lures (`src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs`), before them. A
+    shot that cannot reach is not fired at her at all, and says why. No new patch, and nothing inside Combat Extended's per-bullet code.
+  - **It must cut both ways** to be honest: her own guns need the same reach down. GP4 shows what that does.
+  - **Any faction's aircraft**: the colony's rifles lose their reach at a raider's transport overhead by the same sum.
+  - **Risk**: low; it removes risk more than it adds. **A setting of its own, on** [A], asked in the setup wizard in the same commit.
+  - **Needs**: card `gp-height-reach`; a read of how the reach is told to the player (a greyed order with its reason); a recording to show the check costs nothing
+    worth noting (it runs once a shot, never each tick). Slice `gp-s5`, after `pf-s3` and the airmanship slices, which rework the same flight files.
+- **GP4. What each circle then means** [I, from the owner's own Defs on 29 Dec 2026]. Her three circles are 28, 36 and 45 cells across the ground from their middle
+  ([aeroplane flight](aeroplane-flight.md), PF5). A shooter at the middle is then 49, 54 and 60 cells from her by slant.
+
+  | Weapon | Range | Tight circle (49) | Middle circle (54) | Wide circle (60) |
+  | --- | --- | --- | --- | --- |
+  | Assault rifle, with Combat Extended | 55 | Reaches | Reaches | **Cannot** |
+  | Bolt-action rifle, with Combat Extended | 55 | Reaches | Reaches | **Cannot** |
+  | Light machine gun, minigun, with Combat Extended | 62 | Reaches | Reaches | Reaches |
+  | Sniper rifle, with Combat Extended | 75 | Reaches | Reaches | Reaches |
+  | **Her own 30 mm gun, with Combat Extended** | 75 | Reaches | Reaches | Reaches |
+  | Assault rifle, without | 30.9 | **Cannot** | **Cannot** | **Cannot** |
+  | Sniper rifle, without | 44.9 | **Cannot** | **Cannot** | **Cannot** |
+  | **Her own 30 mm gun, without** | 45 | **Cannot** | **Cannot** | **Cannot** |
+
+  - **With Combat Extended it works as hoped, with no new control**: the tight circle is sharp and inside rifle reach, the wide circle is beyond rifles and inside machine-gun reach.
+    Her three circles already are "low and close" and "high and far".
+  - **Without Combat Extended the same honest sum silences her own gun** and makes her safe from every hand weapon. That is no game. So the agent's lean is the rule **under Combat
+    Extended only**; without it she stays as she is today (hit as from the ground, with the share that follows her speed, the owner's card of 23 Dec 2026).
+  - A shooter away from the middle is nearer one side of her circle and further from the other, so a ring of rifles still catches her on part of each turn.
+- **GP5. Night** [A, to read]. Real gunships work in the dark. Combat Extended already makes shots worse in poor light; whether that holds for shots at an aircraft, and whether her
+  own aim suffers the same without a night sight (AR48 in [attack runs](aircraft-attack-runs.md)), is a read in `gp-s5`'s first step. Nothing is designed on it until it is read.
+
+## Not holed
+
+Every kit below adds to her parts' own class by `Add`, as the Osprey's kit does, with a Combat Extended patch beside it that `scripts/check-vehicle-armour.py` checks. The classes are the
+armour record's [code]: Skin 2 mm, Splinter 5, Rifle 8, Armour-piercing rifle 15, Heavy machine gun 30. All are **inside gear**: tiles on the inside of her skin need no picture.
+
+- **GP6. Crew armour** [A]. Ceramic tiles around the cockpit and around the loadmaster's and gun station in the aft hold.
+  - **Real basis**: her own specification names exactly those two places [S]; the tiles are the C-130's [P].
+  - **Here**: the cockpit and the aft hold from Skin to **Rifle**. That is the class the Osprey's kit gives, and the threat its source names is rifle fire.
+  - **Weight**: 450 kg [A, between the real kits' 330 and 585 kg].
+  - **Risk**: none. Slice `gp-s1`.
+- **GP7. Heavy crew plates** [A]. Thicker tiles over the same places. **Needs crew armour** (it builds on it).
+  - **Real basis**: the same tiles stop 7.62 mm armour-piercing rounds [S].
+  - **Here**: those parts to **Armour-piercing rifle**. **Weight**: 250 kg more [A].
+- **GP8. Hold matting** [A]. Composite mats on the floor and lower walls of the forward and centre hold.
+  - **Real basis**: the Chinook's floor and wall kits [P].
+  - **Here**: those two parts from Skin to **Splinter**: fragments and pistol rounds. It stays below the Rifle class on purpose, so it throws no spall and needs no liner.
+  - **Weight**: 700 kg [A, from the Chinook kit's composite weight and her larger floor]. The heaviest real fit, and the first to leave off.
+- **GP9. Engine and gearbox guards** [A]. Plates under and beside each engine and its propeller gearbox.
+  - **Real basis**: **none found for a transport**; authored, as the trucks' engine guards were.
+  - **Here**: engines and gearboxes from Splinter to **Rifle**. **Weight**: 300 kg [A].
+- **GP10. Armoured glazing** [A]. Her cockpit glass becomes the armoured kind once crew armour is fitted.
+  - **Real basis**: the transparent armour in the Chinook's kit [P].
+  - **Here**: the glass rule holds the one node key that makes glass armoured as data (`armouredCabNode` in the Framework's `Glass.xml`): the trucks' `PhobosArmouredCab`. It becomes
+    a list of keys. **The Osprey's armour kit gives no armoured glass today for the same reason**, and gains it in the same change.
+  - **Weight**: 120 kg [A]. **Needs**: that small change to the rule and its Def.
+
+## Not killed
+
+- **GP11. Spall liner** [A]. The liner part that exists already (`PhobosSpallLiner`, the trucks' and the Osprey's), over her cockpit and gun station. **Needs crew armour.**
+  - **Real basis**: the A-10's nylon spall shield [S].
+  - **Here**: spall flies only behind plates of the Rifle class or more, and only with Combat Extended ([spall](archive/vehicle-spall.md)). So a liner does nothing on her bare skin,
+    and matters the moment GP6 is fitted. It is made of the panels already sold (`PhobosVehicles_SpallLinerPanel`).
+  - **Weight**: 150 kg, the Osprey's [code].
+- **GP12. A tank's burst follows what happened, not a roll** [A]. Today each wing tank carries Vehicle Framework's `Reactor_Explosive` at a chance of 0.1, and each engine one at 0.05
+  [code]: one hit in ten or twenty destroys her whatever was fired. On our own aircraft it becomes a reactor of ours that reads what the game holds:
+  - **What holed it**: only a round that explodes or burns can light a tank. A plain bullet makes a leak, as now.
+  - **How empty it is**: the emptier the tank, the more room for vapour, and the smaller the hit that bursts it. A full tank is the hardest to burst.
+  - **Proposed figures** [A, to tune in play]: the hit must do at least 15 damage to an empty tank, rising to 60 for a full one, after armour.
+  - **What a fitting does**: GP13 to GP15 raise that bar or remove the burst.
+  - **Other authors' vehicles keep Vehicle Framework's roll**: another author's dice are theirs (the shared rule).
+  - **No setting**: leaks and fire need none in this game [O, 16 Dec 2026].
+  - **What it changes elsewhere**: a blown tank is one of the hits that destroy an aircraft outright ([autonomous aircraft](autonomous-aircraft.md), UA40, built). With foam that
+    cause is gone, and UA40's row says so when this is built.
+  - **Risk**: it lowers one. **Needs**: C# for the reactor; a read of what Combat Extended tells us about a round (explosive, incendiary); card `gp-fuel-vapour`. Slice `gp-s2`.
+- **GP13. Self-sealing liners** [A]. A layer of raw rubber in the tank wall that swells shut when fuel reaches it [C].
+  - **Here**: a hole from a small round closes: no leak below a damage figure [A]. Larger holes leak as now. It does nothing for a burst.
+  - **Weight**: 200 kg [A; no figure was found].
+- **GP14. Foam** [A]. Open-cell foam filling the tanks, so a flame has nowhere to run. **Either foam or inerting**, not both: they fill the same place.
+  - **Real basis**: the C-130J's 541 kg [P].
+  - **Here**: a tank with foam does not burst. It still leaks and still feeds a fire. It takes 5% of her fuel room [A, below the one patent's 7%].
+  - **Weight**: 260 kg [A, about half the C-130J's, as her tanks are about half the size; the C-130J's fuel load was not sourced here].
+- **GP15. Nitrogen inerting** [A]. A machine that fills the space above the fuel with nitrogen-rich air.
+  - **Real basis**: the US Navy paper's system [P]. One secondary page says the real C-27J has one [S, snippet, not on Leonardo's page].
+  - **Here**: a tank does not burst **while the machine runs**. It is a part that can be shot out and a load on her electrics; with it dead or unpowered the tanks are bare again.
+    It costs no fuel room. Lighter and cleverer than foam, and it can fail: that is the choice.
+  - **Weight**: 150 kg [A, from the paper's 220 kg for a larger aircraft]. **Draws**: power, in the air and on the ground with engines running.
+- **GP16. Fire bottles** [A]. Automatic fire suppression for her engines and her crew spaces.
+  - **Real basis**: standard on transports [I]; counts were not found.
+  - **Here**: the suppression built for the trucks ([fire](archive/vehicle-fire.md), FR10; the owner chose crew and engine nodes on 23 Nov 2026). Each puts out one fire by itself
+    and is spent until a mechanic recharges it with a suppressant bottle.
+  - **Needs**: Defs only, by the code read: the mounts go to any tree that holds a suppression node (`Service/FireFighting.cs`). To confirm on an aircraft with two engines: one
+    bottle for each, or one for both. **Weight**: 25 kg each, the fittings' own [code]. Slice `gp-s3`.
+- **GP17. Controls that work without hydraulics** [A]. A second, separate run of cables to her control surfaces.
+  - **Real basis**: the A-10's [P]. Whether the real C-27J has anything like it was not found: **sourced before building, or labelled authored**.
+  - **Here**: **this is built already for two aircraft.** The close-support jets carry a `manualReversion` figure on their flight hydraulics that leaves 0.7 of flight control, not
+    0.5, when hydraulics are lost (Framework 0.208.0, [the jets' record](archive/close-air-support-jets.md)). The same figure on her loadout, by an upgrade node.
+  - **Weight**: 80 kg [A]. **Needs**: Defs, and a read of whether that figure can come from a node. Slice `gp-s4`.
+- **GP18. A standby hydraulic pack** [A]. A small electric pump that keeps some pressure when the main system is holed.
+  - **Real basis**: a C-130 has an electric pump for its auxiliary system [S, snippet].
+  - **Here**: to read first. The machine model treats hydraulics as one body ([machine systems](machine-systems.md)), so a second pump may not fit it without a change. Nothing is
+    promised until that read. **Weight**: 60 kg [A].
+
+## Beyond reality
+
+- **GP19. Titanium tubs** [O for the tier, A for everything in it]. A welded titanium tub around the cockpit, another around the gun station, and heavier guards on the engines.
+  **Needs crew armour**; it takes the place of the heavy crew plates (either one or the other).
+  - **Real basis**: the A-10's tub [S]. **No real transport carries one, and the guide says so**: it is a gameplay choice.
+  - **Here**: cockpit and aft hold to **Heavy machine gun**; engines and gearboxes to **Armour-piercing rifle**. Autocannon and missiles still go through. Her wings, tail and
+    forward hold stay as they were: she can still be shot down, but her people and her guns are much harder to kill.
+  - **Weight**: 1,500 kg [A]: the A-10's 540 kg is for one seat; hers cover two pilots and a gun crew. Worked out by plate area when built.
+  - **Where it truly belongs**: on [the Spook](vehicle-ac130u.md), whose real armour was specified against a 37 mm shell. On the Spartan it is the authored tier.
+  - **Risk**: none to the player. Slice `gp-s7`.
+
+## The weight budget
+
+All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 11,300 kg of cargo at most, and **about 5,800 kg with full fuel**
+([her record](vehicle-c27j.md)): the rest must come out of her tanks.
+
+| Fit | Kilograms | Running total | Left of 5,800 with full fuel |
+| --- | --- | --- | --- |
+| The gun kit (built) | 1,000 | 1,000 | 4,800 |
+| Crew armour (GP6) | 450 | 1,450 | 4,350 |
+| Spall liner (GP11) | 150 | 1,600 | 4,200 |
+| Armoured glazing (GP10) | 120 | 1,720 | 4,080 |
+| Foam (GP14), or inerting at 150 | 260 | 1,980 | 3,820 |
+| Self-sealing liners (GP13) | 200 | 2,180 | 3,620 |
+| Fire bottles, three (GP16) | 75 | 2,255 | 3,545 |
+| Controls and standby pack (GP17, GP18) | 140 | 2,395 | 3,405 |
+| Heat suppressors (GP1) | 60 | 2,455 | 3,345 |
+| Jamming pod (fits today) | 150 | 2,605 | 3,195 |
+| Engine and gearbox guards (GP9) | 300 | 2,905 | 2,895 |
+| Heavy crew plates (GP7) | 250 | 3,155 | 2,645 |
+| Hold matting (GP8) | 700 | 3,855 | 1,945 |
+| **Titanium tubs in place of the heavy plates (GP19)** | 1,500 for 250 | 5,105 | **695** |
+
+- **Everything real, with the gun**: 3,855 kg. She still leaves with full tanks and nearly two tonnes for ammunition and crew.
+- **With the tubs**: 5,105 kg. Full tanks leave her under 700 kg for ammunition and crew, so she flies with less fuel or less to shoot. That is the tier's price.
+- **A sensible first fit** [A]: crew armour, liner, glazing, foam and bottles, about 1,000 kg beside the gun.
+
+## Fittings or nodes
+
+- **Armour is upgrade nodes** [A]: each kit names her own parts, so it belongs to her tree.
+- **Tank protection and fire bottles lean to fittings for any vehicle** [A]: every loadout of any mod has a fuel tank role, so a truck, a boat or another author's aircraft could
+  take foam too. As fittings they also reach raiders through the built setting "Enemy vehicles may carry fittings" and its fit sets (the owner, 9 Nov 2026). Card `gp-tank-fittings`
+  asks. On another author's vehicle a fitted foam would have to quiet Vehicle Framework's own roll, which is a patch on their reactor: named there as its cost.
+- **Her tree's shape, when built** (the four links): crew armour stands alone; heavy plates and the tubs are **either/or**, and each **needs** crew armour; the liner **needs** crew
+  armour; matting, engine guards and heat suppressors stand alone. The rows `rb-s4` (ramp racks) and `f35-s17` (the wide data link) also add to her tree and have the owner's go: this
+  design takes the grid places they leave.
+
+## Other factions' aircraft
+
+- **In a raid on us**: **raiders already fly the Spartan with her gun kit** ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7; the owner's word of 8 Dec 2026). Their kits are fitted
+  at spawn by VehicleRaid's own `upgradeLoadouts` in `mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/DthorgaVehicles.xml`. So **GP23: whether their Spartans may come protected**
+  is one more loadout in that file, and card `gp-raiders-protected` asks. The reach rule (GP3) holds for theirs as for ours.
+- **Parked at a base we attack**: armour is in the Def and the node, so a parked one has what it was given, and its parts can be shot out as any vehicle's.
+- **One we capture**: it keeps its kits and its fittings, and flies as ours.
+- **Cost with several on a map**: nothing ticks. Armour is read when a hit lands; the reach sum runs once a shot.
+- **Secrets**: an enemy aircraft's protection shows only as its Health tab already shows any vehicle's parts.
+
+## What outside notices
+
+- **GP20. Weight** is carried mass on every row: it takes cargo room and loads her engines, and so lengthens her take-off roll by the rule that already reads her whole weight.
+- **GP21. Goods for traders**, each with its own row in `config/trade-stock.json` when built (a new item with none fails the gate): ceramic armour tiles, hold matting, tank foam,
+  self-sealing liner. The spall liner panel is sold already. A kit is built from these parts, never from raw steel alone.
+- **GP22. Her logbook** (sketch, `gp-s9`): an entry when a plate stopped a round at a seat somebody was in. **One for a fight, never one for a hit** (the spall record's rule: "No
+  message per hit"). The logbook already writes under-fire, spall and liner entries (`Service/VehicleStory.cs`).
+- **GP24. The same menu on the Osprey** [A]: she has the armour kit and the liner; she lacks armoured glass, tank protection, fire bottles and heat suppressors. Card `gp-osprey-too`
+  asks whether she takes them in the same slices or later. Slice `gp-s8`.
+- **GP25. They learn.** In history the gunships were answered: first 37 mm and 57 mm guns, then missiles, until they could no longer fly there [S]. **Here that is not a new idea: it
+  is FA74 and FA75** in [faction attacks](faction-attacks.md). A commander remembers "what killed his people (turrets, mortars, mines, aircraft, a battery)", and his memory aims his
+  next plan (the owner's card of 15 Dec 2026: yes, with a setting, on; sketch slice `fa-s8`). This record adds no slice and no card for it, only two notes to that design:
+  - a gunship is one of the "aircraft" FA74 names;
+  - **a gap**: no row yet keeps a town's own guns or shoulder missiles (RD12 is designed, not built). So today nothing a commander could bring reaches her but a battery. Whatever
+    he brings must be in his town's real pool (FA38). No dice.
+
+## Thought through ahead
+
+- **A power cut mid-fit or mid-flight**: a kit's state is its upgrade node's, which Vehicle Framework already saves; a fitting's is ours and saved the same way. Nothing new is kept.
+- **Strangers' vehicles**: armour nodes touch only our trees. Tank fittings and fire bottles would reach any mod's vehicle, which is why they are a card.
+- **Another game**: the reach sum and the tank's burst are RimWorld engine code. A next game would need its own hook where a shot is launched, and a fuel level to read.
+- **The game or Combat Extended changing**: the reach check sits in a prefix `scripts/upstream.py` already watches; nothing is patched inside Combat Extended's bullets.
+- **Speed slipping back**: nothing ticks; measured in a recording before `gp-s5` is called done.
+- **Pictures**: only GP1 shows outside, and waits for its overlay. Every other row is inside gear.
+
+## Slices
+
+All without a go. `config/designs/gp.json` holds them.
+
+| Slice | What | After |
+| --- | --- | --- |
+| `gp-s1` | Crew armour, heavy plates, hold matting, engine guards, armoured glazing and the spall liner on the Spartan: Defs, the Combat Extended patch, icons, trade rows (GP6 to GP11, GP20, GP21, GP23) | Shares her tree with `rb-s4` and `f35-s17`; card `gp-raiders-protected` |
+| `gp-s2` | Tanks that survive: the burst that follows what happened; self-sealing, foam and inerting (GP12 to GP15) | Cards `gp-fuel-vapour`, `gp-tank-fittings` |
+| `gp-s3` | Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
+| `gp-s4` | Controls that work without hydraulics, and the standby pack once read (GP17, GP18) | - |
+| `gp-s5` | Height is armour: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4`; card `gp-height-reach` |
+| `gp-s6` | Heat suppressors (GP1) | Its picture |
+| `gp-s7` | Titanium tubs (GP19) | `gp-s1` |
+| `gp-s8` | The same menu on the Osprey (GP24) | `gp-s1` to `gp-s4`; card `gp-osprey-too` |
+| `gp-s9` (sketch) | Logbook entries for a plate that saved someone (GP22) | `gp-s1` |
+
+**Each build must also**: tighten [the Osprey and Spartan chapter](../player-guide/osprey-and-spartan.md) before adding to it (it is two words under its budget); reword and prove
+again any test row whose claim it changes (`gp-s2`: rows 158 and 3304; `gp-s5`: rows 3300 to 3311), never leave one standing on old proof; and mind the low loader's uncommitted draft
+(worktree `ll-build`), which shares `config/fitting-depth.json`, `config/test-evidence.json` and D'thorga Vehicles' changelog.
+
+## Not read in full
+
+The sweep of 29 Dec 2026 searched these and did not read them whole, so "not found" above means by search: the autonomous aircraft, avionics, countermeasures, machine systems, radar,
+living economy and fine chemicals records. The session that builds a slice reads the ones it touches whole first.

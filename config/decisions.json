@@ -210,6 +210,306 @@
    ]
   },
   {
+   "id": "gp-height-reach",
+   "question": "Aircraft protection: should height protect an aircraft, so that a shot reaches her only if its range covers the straight line up to her?",
+   "context": "Today an aircraft in the air is hit as if it stood on the ground (your choice of 18 Nov 2026 for the first build, with real height to follow later). The game already holds her height: 60 m, counted as 40 cells. From the middle of the Spartan's three circles the straight line up to her is 49, 54 and 60 cells. With Combat Extended, rifles reach 55 cells, machine guns 62, a sniper rifle 75 and her own 30 mm gun 75: so her tight circles stay inside rifle reach and her wide circle is beyond rifles. Without Combat Extended no hand weapon reaches 49 cells, and neither does her own gun (45), so the same honest sum would silence her and make her safe from everything. The rule would hold for raiders' aircraft over your colony too.",
+   "options": [
+    {
+     "id": "ce-only",
+     "label": "Yes, with Combat Extended only",
+     "detail": "The same sum both ways, for her guns and for theirs. Without Combat Extended she stays as she is today. Her three circles become the choice: close and sharp, or wide and out of rifle reach."
+    },
+    {
+     "id": "every-game",
+     "label": "Yes, in every game, both ways",
+     "detail": "Honest everywhere, but without Combat Extended her own gun could no longer reach the ground from any circle, so her gun's reach would need raising."
+    },
+    {
+     "id": "up-only",
+     "label": "Yes, in every game, for shots going up only",
+     "detail": "Guns firing down keep their reach along the ground, as now. Simple, and it favours aircraft: without Combat Extended nothing hand-held could reach her."
+    },
+    {
+     "id": "orbits",
+     "label": "Yes, and let me choose a low or high orbit",
+     "detail": "As the first answer, plus an order for how high she circles. It ends 'one height per aircraft' and needs more flight code."
+    },
+    {
+     "id": "leave",
+     "label": "Leave it as it is",
+     "detail": "She is hit as from the ground, with the miss chance that follows her speed. Protection then comes from plate, foam and flares alone."
+    }
+   ],
+   "lean": "ce-only",
+   "why": "It is one sum on figures the game already holds, it cuts both ways, and with Combat Extended her three circles already give the real trade between a sharp gun and being out of reach. Without Combat Extended it breaks her, so it should not apply there.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gp-s5"
+   ]
+  },
+  {
+   "id": "gp-fuel-vapour",
+   "question": "Aircraft protection: what should decide whether a holed fuel tank bursts?",
+   "context": "Today the Spartan's wing tanks burst on a dice roll of Vehicle Framework's: one hit in ten, whatever was fired, and no fitting can change it. The design replaces that, on our own aircraft, with a rule read from what happened. In real tanks it depends on the fuel: cool kerosene's vapour is too thin to burn, petrol's is usually too rich, and the wide-cut fuel of the Vietnam gunships could burn at most temperatures. Chemfuel is none of these, so this is your call as the chemist.",
+   "options": [
+    {
+     "id": "round-and-level",
+     "label": "The round, and how empty the tank is",
+     "detail": "Only a round that explodes or burns can light a tank; a plain bullet makes a leak. The emptier the tank, the smaller the hit that bursts it."
+    },
+    {
+     "id": "with-temperature",
+     "label": "Those, and the outdoor temperature",
+     "detail": "As the first, and a hot day makes a burst easier, a freezing one harder, from the temperature the game holds for the map. Closer to real fuel, and one more thing to explain."
+    },
+    {
+     "id": "keep-roll",
+     "label": "Keep today's chance",
+     "detail": "One hit in ten bursts a tank, as now. Foam and inerting would then only lower that chance. Against the honest-data rule, so it would need your reason."
+    }
+   ],
+   "lean": "round-and-level",
+   "why": "Both facts are held by the game, a player can see both coming, and it makes a half-empty gunship on her way home the one in most danger, as in reality. Temperature can be added later if the simple rule feels flat.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gp-s2"
+   ]
+  },
+  {
+   "id": "gp-tank-fittings",
+   "question": "Aircraft protection: should fuel tank protection (self-sealing liners, foam, nitrogen inerting) be fittings any vehicle can take?",
+   "context": "Armour kits name the Spartan's own parts, so they are upgrades in her tree. Tank protection is different: every vehicle with our systems has a fuel tank, a truck, a boat or another author's aircraft included. As fittings they would also reach raiders' vehicles through the setting you already have, 'Enemy vehicles may carry fittings'. On another author's vehicle a fitted foam must quiet that author's own burst roll, which needs one patch of ours.",
+   "options": [
+    {
+     "id": "any-vehicle",
+     "label": "Fittings for any vehicle",
+     "detail": "Trucks, boats and other authors' vehicles can take them too, and raiders' vehicles sometimes carry them. One patch on Vehicle Framework's burst."
+    },
+    {
+     "id": "our-vehicles",
+     "label": "Fittings, on our own vehicles only",
+     "detail": "Any vehicle of ours can take them; other authors' vehicles keep their own burst roll untouched. No patch."
+    },
+    {
+     "id": "tree-only",
+     "label": "Upgrades in each aircraft's tree",
+     "detail": "As the armour kits: the Spartan, the Spook and the Osprey each get their own. Nothing reaches trucks or raiders."
+    }
+   ],
+   "lean": "any-vehicle",
+   "why": "A fuel tanker truck wants foam more than anything flying does, and one model for every vehicle is the rule we already keep. The patch is small and stands down when no foam is fitted.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gp-s2"
+   ]
+  },
+  {
+   "id": "gp-osprey-too",
+   "question": "Aircraft protection: should the Osprey get what the Spartan gets?",
+   "context": "The Osprey already has an armour kit and a spall liner. She lacks armoured glass, tank protection, automatic fire bottles and heat suppressors. Her armour kit gives no armoured glass today for the same reason the Spartan's would not: the glass rule knows only the trucks' armoured cab.",
+   "options": [
+    {
+     "id": "after",
+     "label": "Yes, after the Spartan's are built",
+     "detail": "A slice of her own, once the Spartan's fits have flown. The armoured glass comes to her at once, with the Spartan's, since it is the same small change."
+    },
+    {
+     "id": "together",
+     "label": "Yes, in the same slices",
+     "detail": "Each slice does both aircraft. Larger slices, and both wait for each other's pictures."
+    },
+    {
+     "id": "no",
+     "label": "No, the Spartan and the Spook only",
+     "detail": "The Osprey stays as she is, but for the armoured glass."
+    }
+   ],
+   "lean": "after",
+   "why": "You fly her a great deal, so she should have it; doing the Spartan first keeps each slice small and lets her figures be tuned on one aircraft before two.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gp-s8"
+   ]
+  },
+  {
+   "id": "gp-raiders-protected",
+   "question": "Aircraft protection: may raiders' Spartan gunships come with crew armour and tank foam?",
+   "context": "Raiders already fly the C-27J with her gun kit at you, for outlanders and pirates (your word of 8 Dec 2026). Their kits are fitted when they arrive, from a list in our own files. A protected Spartan of theirs is one more entry in that list. She would be harder to shoot down, and a better prize if you capture her.",
+   "options": [
+    {
+     "id": "richer-raids",
+     "label": "Yes, in richer raids only",
+     "detail": "A second entry at a higher points cost and a larger smallest raid. Small raids bring the bare gunship, as now."
+    },
+    {
+     "id": "always",
+     "label": "Yes, whenever they bring one",
+     "detail": "Every raiders' Spartan gunship has crew armour and foam."
+    },
+    {
+     "id": "never",
+     "label": "No, theirs stay bare",
+     "detail": "Only your own aircraft are protected. Theirs stay as easy to bring down as today."
+    }
+   ],
+   "lean": "richer-raids",
+   "why": "It keeps early raids as they are, makes a rich enemy's gunship a real threat, and means a captured one is worth having.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gp-s1"
+   ]
+  },
+  {
+   "id": "gs-scale",
+   "question": "The AC-130U Spooky II: how large should she be drawn?",
+   "context": "At the scale of the Osprey and the Spartan she is about 47 cells across and 35 long, and needs a strip of about 55 cells. A picture can be 4,096 pixels across at most, so at that scale she has 86 pixels a cell where the Spartan has 120: a little softer when zoomed right in. potemkinvillager's Hercules is drawn about 21 by 17 cells, so ours would look twice its size beside it.",
+   "options": [
+    {
+     "id": "ours-one",
+     "label": "Our scale, one picture",
+     "detail": "47 by 35 cells at 86 pixels a cell. True to the Osprey and the Spartan beside her. Softer than they are at the closest zoom."
+    },
+    {
+     "id": "ours-two",
+     "label": "Our scale, wings as a second picture",
+     "detail": "The same size at the Spartan's 120 pixels a cell, by drawing her wings apart from her body. Sharper, with more pictures to pay for and more work on her damage looks and paint."
+    },
+    {
+     "id": "smaller",
+     "label": "A smaller scale of her own",
+     "detail": "About 34 cells across, the Spartan's picture size, at 120 pixels a cell and a shorter strip. Easier to land, but she would be drawn no bigger than the Spartan, which she is not."
+    }
+   ],
+   "lean": "ours-one",
+   "why": "She should tower over the Spartan as the real one does, and one picture keeps her damage looks, paint and every overlay simple. The softness shows only at the closest zoom, and a second picture can be tried later if it bothers you.",
+   "from": "docs/development/vehicle-ac130u.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gs-s1"
+   ]
+  },
+  {
+   "id": "gs-picture-cap",
+   "question": "The AC-130U Spooky II: what may her paid pictures cost?",
+   "context": "Nothing has been requested. As with the Spartan and the F-35B, her body is drawn first on Nano Banana Pro through fal, picked by you, and her guns and other fits are then drawn as edits of the picked body. The Spartan's ten pictures were capped at US$3.60; the F-35B's cap is US$5, body first. Her upgrade icons go to the local night run and cost nothing. Her size (card gs-scale) should be answered first, since it decides how many body pictures there are.",
+   "options": [
+    {
+     "id": "five-body-first",
+     "label": "Up to US$5, body first",
+     "detail": "The F-35B's cap. The body in a few tries, then the three guns, the 30 mm, wing stores and heat shields as overlays."
+    },
+    {
+     "id": "three",
+     "label": "Up to US$3",
+     "detail": "The Spartan's first cap. Enough for the body and her three guns; later fits would need asking again."
+    },
+    {
+     "id": "not-yet",
+     "label": "Not yet",
+     "detail": "No pictures until you say. Nothing of her can be built until her body is picked, since a stand-in body is never used."
+    }
+   ],
+   "lean": "five-body-first",
+   "why": "Her body is the picture everything else is cut from, so it is worth several tries, and one cap for the whole aircraft saves asking twice.",
+   "from": "docs/development/vehicle-ac130u.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gs-s1"
+   ]
+  },
+  {
+   "id": "gs-crew",
+   "question": "The AC-130U Spooky II: how many people should she seat?",
+   "context": "The real one flew with thirteen: two pilots, a navigator, a fire control officer, an electronic warfare officer, a flight engineer, a television operator, an infrared operator, a loadmaster and four gunners. Her 40 mm and 105 mm guns are loaded by hand, so more gunners fire faster. The later Ghostrider's fit does the same work with nine.",
+   "options": [
+    {
+     "id": "thirteen",
+     "label": "All thirteen seats; three can fly and fight",
+     "detail": "Two pilots and one gunner fly her and fire one gun slowly. Each further person adds a gun, a sensor, a second target or a faster reload. A full crew is a real cost in trained people."
+    },
+    {
+     "id": "nine",
+     "label": "Nine seats",
+     "detail": "The Ghostrider's crew from the start: two pilots, two at the consoles, a loadmaster and four gunners. Simpler, and the later crew-saving fit then has little left to save."
+    },
+    {
+     "id": "six",
+     "label": "Six seats",
+     "detail": "Two pilots, one at the sensors and three gunners. Easy to crew, and far from the real machine."
+    }
+   ],
+   "lean": "thirteen",
+   "why": "It is the real machine, a small colony can still fly her with three, and filling her seats becomes something to work towards. It also gives the Ghostrider's fit a real job later.",
+   "from": "docs/development/vehicle-ac130u.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gs-s2"
+   ]
+  },
+  {
+   "id": "gs-ghostrider-guns",
+   "question": "The AC-130U Spooky II: when she later gets the Ghostrider's 30 mm gun, which guns does it take the place of?",
+   "context": "The newer AC-130J Ghostrider has one 30 mm gun and the 105 mm, where the Spooky II has a 25 mm, a 40 mm and the 105 mm. The 30 mm is fed by belt and needs no loader. In 2007 four real Spooky IIs had both smaller guns swapped for 30 mm guns, and in 2008 got them back, because the 30 mm was not accurate enough from her height. Whichever you choose, the upgrade can be taken off again.",
+   "options": [
+    {
+     "id": "both",
+     "label": "Both: the 25 mm and the 40 mm",
+     "detail": "As the Ghostrider and the real trial. One fewer gun and two fewer gunners, a little less accurate from her wide circle, and the 105 mm stays."
+    },
+    {
+     "id": "the-25",
+     "label": "The 25 mm only",
+     "detail": "She keeps the 40 mm and the 105 mm and gains the 30 mm at the front. Three guns still, and no real aircraft flew that way."
+    },
+    {
+     "id": "neither",
+     "label": "Neither: no 30 mm for her",
+     "detail": "She stays the Spooky II with her three guns. The Ghostrider's other fits (fewer crew, wing stores, ramp tubes) still come."
+    }
+   ],
+   "lean": "both",
+   "why": "It is what the real aircraft did, it gives a true choice between variety with a big crew and one easy gun with a small one, and the real lesson about its accuracy becomes part of the trade.",
+   "from": "docs/development/vehicle-ac130u.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gs-s6"
+   ]
+  },
+  {
+   "id": "gs-raiders-fly-her",
+   "question": "The AC-130U Spooky II: may raiders ever bring one against you?",
+   "context": "Raiders already bring gunships, with no setting of ours: the C-27J with her gun kit (your word of 8 Dec 2026), and potemkinvillager's Hercules with his own gunship conversion and howitzer, both through VehicleRaid's lists and only from a town that really keeps one. Of very large bombs you said on 29 Dec 2026 that no raider ever carries one: 'I don't want to lose my entire colony'. A Spooky II circling your colony with a 105 mm gun sits between those two answers. Whether a raider's gunship really circles and fires is not yet known from play.",
+   "options": [
+    {
+     "id": "template",
+     "label": "Only if I switch it on",
+     "detail": "A ready-made list entry that is never loaded by itself, like the six templates the raid lists already have. You, or any player, can switch it on by hand."
+    },
+    {
+     "id": "never",
+     "label": "Never",
+     "detail": "She is yours alone. Raiders keep the gunships they have today."
+    },
+    {
+     "id": "in-lists",
+     "label": "Yes, in the richest raids",
+     "detail": "In the raid lists at a very high points cost and a very large smallest raid, and only from a town that keeps one."
+    }
+   ],
+   "lean": "template",
+   "why": "It keeps your colony safe by default, as you asked for the large bombs, while leaving the door open for a player who wants the worst the world can send.",
+   "from": "docs/development/vehicle-ac130u.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "gs-s8"
+   ]
+  },
+  {
    "id": "fg-small-tables",
    "question": "The guide's catalogue: should the submarines' three upgrades and the weather mast get pages of their own?",
    "context": "On 27 Dec 2026 you chose one page for each mod, linked from today's chapters. Farming (24 upgrades) and Chemistry (8) now have one each. The submarines have only three upgrades and D'thorga Weather only the weather mast, so I put those two tables inside their own chapters instead: 'Her upgrades' in the strategic submarine's, and 'Away from home: the weather mast' in the weather's. They are made from the files like the rest, so moving one later is a small job.",

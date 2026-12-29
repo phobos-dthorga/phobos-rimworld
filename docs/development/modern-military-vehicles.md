@@ -472,6 +472,11 @@ cells for a 14 m jet) it would be about 18 cells long and 24 across, with a runw
 **Agent recommendation: build it as the transport aeroplane's gun kit, not as its own aircraft.** That is what
 Leonardo did, it shares one body and one runway, and it fits the "only one of these" rule for the hold.
 
+**Reversed by the owner, 29 Dec 2026.** The Spartan's gun kit was built as recommended, and stays. The owner then asked for "the
+baddest one of them all. The Spook!" and chose, by card, the AC-130U Spooky II as an aircraft of our own:
+[the AC-130U Spooky II](vehicle-ac130u.md), designed, not built. Her size, which this section called too large, is asked there by
+card (`gs-scale`), not assumed.
+
 ### The rough-strip transport aeroplane (C-27J Spartan)
 
 **Real basis.** Leonardo's twin-engine transport: 11,300 kg of load, 602 km/h, "short take-off and landing" on
@@ -750,7 +755,7 @@ water (a designed accessory), the ambulance body on D'thorga Medical, and batter
 
 | Machine | What it is | Why it is only a line | Source |
 | --- | --- | --- | --- |
-| AC-130J in full | The four-engine gunship | Too large to draw or land; its gun kit lives on the transport instead | above |
+| AC-130J in full | The four-engine gunship | Too large to draw or land; its gun kit lives on the transport instead. **Reversed by the owner, 29 Dec 2026**: [the AC-130U Spooky II](vehicle-ac130u.md) is designed as our own aircraft | above |
 | Bell V-280 Valor (MV-75) | The Osprey's smaller successor: 14 troops, a wing that does not fold | A sibling for later; the basis of the crewless fit | [P] [Bell](https://www.bellflight.com/products/bell-v-280); [P] [US Army](https://www.army.mil/article/285828/army_designates_mv_75_as_mission_design_series_for_future_long_range_assault_aircraft) |
 | Sikorsky U-Hawk | A Black Hawk with the cockpit removed for nose doors and a ramp; 25% more room; a crewless ground vehicle can drive aboard | A vehicle inside a vehicle, which is still open | [P] [Lockheed Martin, 2025](https://news.lockheedmartin.com/2025-10-13-Sikorsky-Converts-BLACK-HAWK-into-U-Hawk-A-Battle-Ready-Autonomous-UAS) |
 | Black Hawk flown with nobody aboard | 30 minutes over Fort Campbell, 5 Feb 2022 | The real basis for a crewless fit on any helicopter, the Louie included | [P] [DARPA](https://www.darpa.mil/news/2022/alias-flight) |

@@ -11,6 +11,9 @@ plumbing (Vehicles 0.129.0, Framework 0.331.0).
 
 **As a bomber**: very large bombs, rows of ordinary ones, fire and cluster bombs and fuel drums from her ramp are designed in [bombs from the ramp](ramp-bombs.md) (29 Dec 2026), with a fourth hold fit.
 
+**As a gunship that survives**: crew armour, a spall liner, armoured glass, tanks that do not burst, fire bottles and height as armour are designed in
+[protection for our aircraft](aircraft-protection.md) (29 Dec 2026). Designed, not built; it also lists what already fits her today (the jamming pod and the extinguisher).
+
 The owner asked, 26 Nov 2026, after the parachute airdrops were built ([airdrops](airdrop.md)): "C-27J Spartan", the transport aeroplane
 that record and [modern military vehicles](modern-military-vehicles.md) (MV7, "the rough-strip transport aeroplane") named as the real
 vehicle carrier. It keeps its real name (that record's decision 12).

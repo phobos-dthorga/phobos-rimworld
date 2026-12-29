@@ -189,7 +189,9 @@ built, at our map scale; his are named only to show that the kinds differ.
   (RD18) and [electronic warfare](electronic-warfare.md) (EW13): it needs a radar that is transmitting, and a radar switched off in time is
   missed. Seekers follow the missile kit's existing seeker and lure rules [code].
 - **AR26. Side guns in a circle** [A]. For an aircraft whose guns point sideways (the C-27J's later gunship fit; a door gun on the Osprey): she
-  circles the point at the radius her guns need. Not the jet's.
+  circles the point at the radius her guns need. Not the jet's. **As it stands, 29 Dec 2026**: the C-27J's gun kit does this already for one gun: she circles left and
+  fires into the circle, aiming by herself and over walls (Framework 0.966.0). Several guns at several reaches in one circle, and two targets at once, are designed
+  for [the AC-130U Spooky II](vehicle-ac130u.md) (GS12, GS13), in slice `gs-s3` of her list; this row left the sketch `ar-s6` for it.
 - **AR27. Diving and air-to-air passes**: a dive kind is left room for and not designed; passes at aircraft are in
   [the jet's air to air record](vehicle-f35b-air-to-air.md).
 - **AR18. Kinds are Defs** [A]: placer (line, point with direction, target, circle), lead-in, run-out, height, speed share, limits for firing,
@@ -320,7 +322,7 @@ In `config/designs/ar.json`; each is its own session.
 | `ar-s4` | **Built** (Framework 0.923.0). Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | **Built** (Framework 0.879.0 and 0.879.1). Rearming guns by many hands; the Osprey's belly gun on the gun line, then her fixed nose gun; the drop pass on the new placer (AR41, AR42) | `ar-s1` |
 | `ar-s7` | **Built** (Framework 0.947.0). Two answers of 28 Dec 2026: what a raiders' aircraft leaves (AR47), and runs in the dark (AR48) | `ar-s4` |
-| `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and rockets on the Osprey (AR26, AR27, AR43, AR46). The C-27J's fire and cluster bombs are [`rb-s4`](ramp-bombs.md) | `ar-s2` |
+| `ar-s6` | Sketch: the dive, other authors' aircraft, and rockets on the Osprey (AR27, AR43, AR46). The C-27J's fire and cluster bombs are [`rb-s4`](ramp-bombs.md); side guns in a circle (AR26) are [`gs-s3`](vehicle-ac130u.md) since 29 Dec 2026 | `ar-s2` |
 
 ## What ar-s1 built, and how it differs from the design
 

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "gs",
+    "title": "The AC-130U Spooky II",
+    "records": [
+      "docs/development/vehicle-ac130u.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "gs-s1",
+      "name": "Her pictures: body first, then guns, damage looks and icons",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-vehicles/requests/",
+        "mods/PhobosVehicles/Textures/",
+        "record: docs/development/vehicle-ac130u.md"
+      ],
+      "go": "waits",
+      "waits": [
+        "paid pictures, never a stand-in body: the spending cap is asked by card (gs-picture-cap) before anything is requested"
+      ],
+      "rows": ["GS2", "GS34"]
+    },
+    {
+      "id": "gs-s2",
+      "name": "The aircraft: her Def, loadout of four turboprops, parts and armour by class, flight figures, crew, research, parts bill and buying one",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
+        "mods/PhobosVehicles/Patches/",
+        "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
+        "mods/PhobosVehicles/Mods/C130Hercules/Defs/Loadouts_C130Hercules.xml",
+        "mods/PhobosVehicles/Mods/VehicleRaid/",
+        "config/vehicle-standard.json",
+        "config/trade-stock.json",
+        "docs/player-guide/aircraft-and-sling-loads.md",
+        "record: docs/development/vehicle-ac130u.md",
+        "record: docs/development/vehicle-standard.md"
+      ],
+      "go": "waits",
+      "after": ["gs-s1"],
+      "waits": [
+        "the low loader's uncommitted draft (worktree ll-build) shares config/fitting-depth.json, config/test-evidence.json and D'thorga Vehicles' changelog",
+        "docs/player-guide/aircraft-and-sling-loads.md is at its budget: tighten it first"
+      ],
+      "rows": ["GS1", "GS3-GS6", "GS28", "GS29", "GS36"]
+    },
+    {
+      "id": "gs-s3",
+      "name": "Her three guns, their crews and magazines; several side guns in one circle; two targets at once",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
+        "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
+        "config/trade-stock.json",
+        "record: docs/development/vehicle-ac130u.md",
+        "record: docs/development/aircraft-attack-runs.md"
+      ],
+      "go": "waits",
+      "after": ["gs-s2", "pf-s3"],
+      "waits": [
+        "it keeps rows PF5 and PF11 of the aeroplane flight record as they are",
+        "a recording to show three self-aiming guns on one aircraft cost nothing worth noting"
+      ],
+      "rows": ["GS7-GS13"]
+    },
+    {
+      "id": "gs-s4",
+      "name": "Her eyes: the strike radar as a new kind, the heat camera, the television set, and being heard by her radar",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Sensors/",
+        "src/PhobosRadio.Vehicles/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
+        "record: docs/development/vehicle-ac130u.md",
+        "record: docs/development/systems/radar-and-sensors.md"
+      ],
+      "go": "waits",
+      "after": ["gs-s2"],
+      "waits": [
+        "read the radar and sensors living page, and the flight one, before any of it"
+      ],
+      "rows": ["GS14-GS18"]
+    },
+    {
+      "id": "gs-s5",
+      "name": "Keeping her alive: her factory armour and defensive aids, and the protection menu on her",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
+        "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
+        "record: docs/development/vehicle-ac130u.md",
+        "record: docs/development/aircraft-protection.md"
+      ],
+      "go": "waits",
+      "after": ["gs-s2", "gp-s1", "gp-s2", "gp-s3", "gp-s4"],
+      "rows": ["GS19-GS21"]
+    },
+    {
+      "id": "gs-s6",
+      "name": "The Ghostrider's fits: the 30 mm gun, the fire-control package that needs fewer crew, wing stores and ramp tubes",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
+        "src/PhobosFramework.Vehicles/Stores/",
+        "config/trade-stock.json",
+        "record: docs/development/vehicle-ac130u.md",
+        "record: docs/development/vehicle-f35b-stores.md"
+      ],
+      "go": "waits",
+      "after": ["gs-s3", "f35-s3"],
+      "waits": [
+        "the first real weapons and their pictures (piece f35-s3.4 of the F-35B's list)"
+      ],
+      "rows": ["GS22-GS25"]
+    },
+    {
+      "id": "gs-s7",
+      "name": "Her own sounds: four turboprops and each gun's voice",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Sounds/",
+        "record: docs/development/vehicle-ac130u.md"
+      ],
+      "go": "waits",
+      "after": ["gs-s2"],
+      "waits": [
+        "a go for generating sound"
+      ],
+      "rows": ["GS35"]
+    },
+    {
+      "id": "gs-s8",
+      "name": "The laser, a burst barrel, raiders' lists, a friend's gunship on call, what a town keeps, and firing on those who run",
+      "state": "sketch",
+      "after": ["fa-s7"],
+      "rows": ["GS26", "GS27", "GS30-GS33"]
+    }
+  ]
+}

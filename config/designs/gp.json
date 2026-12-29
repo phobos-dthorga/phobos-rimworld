@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "gp",
+    "title": "Protection for our aircraft: a Spartan gunship that survives",
+    "records": [
+      "docs/development/aircraft-protection.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "gp-s1",
+      "name": "Armour on the Spartan: crew armour, heavy crew plates, hold matting, engine and gearbox guards, armoured glazing and the spall liner",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
+        "mods/PhobosVehicles/Mods/VehicleRaid/NaturalRaidPresets/",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/Glass.xml",
+        "src/PhobosFramework.Vehicles/Service/Glass.cs",
+        "config/trade-stock.json",
+        "config/fitting-depth.json",
+        "docs/player-guide/osprey-and-spartan.md",
+        "record: docs/development/aircraft-protection.md",
+        "record: docs/development/vehicle-c27j.md",
+        "record: docs/development/systems/vehicle-damage.md"
+      ],
+      "go": "waits",
+      "waits": [
+        "her upgrade tree is shared with slices rb-s4 (ramp racks) and f35-s17 (the wide data link), which have the owner's go: take the grid places they leave",
+        "the low loader's uncommitted draft (worktree ll-build) shares config/fitting-depth.json, config/test-evidence.json and D'thorga Vehicles' changelog",
+        "docs/player-guide/osprey-and-spartan.md is two words under its budget: tighten it first"
+      ],
+      "rows": ["GP6-GP11", "GP20", "GP21", "GP23"]
+    },
+    {
+      "id": "gp-s2",
+      "name": "Tanks that survive: a burst that follows what happened, and self-sealing liners, foam or nitrogen inerting",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Service/",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "config/trade-stock.json",
+        "config/fitting-depth.json",
+        "record: docs/development/aircraft-protection.md",
+        "record: docs/development/autonomous-aircraft.md",
+        "record: docs/development/vehicle-militarised-service-vehicles.md"
+      ],
+      "go": "waits",
+      "waits": [
+        "test rows 158 (tank leaks, passed by the owner) and 3304 (spilt fuel may burn) change what they claim: reword them and prove them again in this slice's own commit",
+        "the low loader's uncommitted draft (worktree ll-build) shares config/fitting-depth.json and config/test-evidence.json"
+      ],
+      "rows": ["GP12-GP15"]
+    },
+    {
+      "id": "gp-s3",
+      "name": "Fire bottles for an aircraft's engines and crew spaces",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "config/fitting-depth.json",
+        "record: docs/development/aircraft-protection.md",
+        "record: docs/development/systems/vehicle-damage.md"
+      ],
+      "go": "waits",
+      "rows": ["GP16"]
+    },
+    {
+      "id": "gp-s4",
+      "name": "Controls that work without hydraulics, and a standby hydraulic pack once it is read",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "src/PhobosFramework.Vehicles/Systems/",
+        "record: docs/development/aircraft-protection.md"
+      ],
+      "go": "waits",
+      "rows": ["GP17", "GP18"]
+    },
+    {
+      "id": "gp-s5",
+      "name": "Height is armour: a shot reaches an aircraft only if its range covers the slant distance",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs",
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/Rules/",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/SetupQuestions.xml",
+        "record: docs/development/aircraft-protection.md",
+        "record: docs/development/aircraft-attack-runs.md",
+        "record: docs/development/systems/flight.md"
+      ],
+      "go": "waits",
+      "after": ["pf-s3", "am-s4"],
+      "waits": [
+        "it keeps rows PF5 and PF11 of the aeroplane flight record as they are",
+        "test rows 3300 to 3311 (shot at over a map) change what they claim: reword them and prove them again in this slice's own commit",
+        "a recording to show the reach check costs nothing worth noting"
+      ],
+      "rows": ["GP3-GP5"]
+    },
+    {
+      "id": "gp-s6",
+      "name": "Heat suppressors on her exhausts",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "mods/PhobosVehicles/Textures/",
+        "record: docs/development/aircraft-protection.md"
+      ],
+      "go": "waits",
+      "waits": [
+        "its overlay on her nacelles: a paid picture, with its cap asked by card first"
+      ],
+      "rows": ["GP1"]
+    },
+    {
+      "id": "gp-s7",
+      "name": "Titanium tubs: the one tier beyond what a real transport carries",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/",
+        "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
+        "record: docs/development/aircraft-protection.md"
+      ],
+      "go": "waits",
+      "after": ["gp-s1"],
+      "rows": ["GP19"]
+    },
+    {
+      "id": "gp-s8",
+      "name": "The same menu on the Osprey, where she lacks it",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/",
+        "record: docs/development/aircraft-protection.md",
+        "record: docs/development/vehicle-osprey.md"
+      ],
+      "go": "waits",
+      "after": ["gp-s1", "gp-s2", "gp-s3", "gp-s4"],
+      "rows": ["GP24"]
+    },
+    {
+      "id": "gp-s9",
+      "name": "Logbook entries for a plate that saved someone, one for a fight",
+      "state": "sketch",
+      "after": ["gp-s1"],
+      "rows": ["GP22"]
+    }
+  ]
+}

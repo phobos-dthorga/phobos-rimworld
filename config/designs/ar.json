@@ -163,13 +163,12 @@
     },
     {
       "id": "ar-s6",
-      "name": "Side guns in a circle, the dive, other authors' aircraft taking a kind in XML, and rockets on the Osprey (the C-27J's fire bombs and cluster bombs are slice rb-s4 of the ramp bombs list)",
+      "name": "The dive, other authors' aircraft taking a kind in XML, and rockets on the Osprey (the C-27J's fire bombs and cluster bombs are slice rb-s4 of the ramp bombs list; side guns in a circle, AR26, are slice gs-s3 of the Spooky II's list)",
       "state": "sketch",
       "after": [
         "ar-s2"
       ],
       "rows": [
-        "AR26",
         "AR27",
         "AR43",
         "AR46"
