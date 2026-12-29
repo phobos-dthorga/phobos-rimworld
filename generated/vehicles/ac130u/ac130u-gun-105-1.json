@@ -1,0 +1,40 @@
+{
+  "file": "ac130u-gun-105-1.png",
+  "sha256": "938c52bba2f0d2cee8e104e37d935244a783088910ddab09a635c13ebc03a08f",
+  "date": "2026-12-29T13:17:44",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE thick heavy dark steel cannon barrel with its cradle, alone, lying flat and pointing straight toward the TOP of the canvas. Nothing else is in the picture: no aircraft, no door, no wheels, no shield, no gun carriage, no shells. It is symmetrical left to right, centred, about 75 percent of the canvas tall; the barrel is about 11 percent of the canvas wide.\n\nImage 1 is our own approved aircraft: match its outline weight, its shading and its clean finish only. Do NOT redraw it and draw no part of it.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The tip: a plain, slightly thicker ring round the end of the barrel, with a wide dark round opening. No muzzle brake, no slots.\n2. The barrel: one thick, straight, smooth dark gunmetal tube of even width.\n3. Over the lower half, a flat-topped olive grey steel cradle holding the barrel, about twice the barrel's width, with straight sides and a few small bolt heads along each edge.\n4. On each side of the barrel, lying on the cradle, one slim polished steel cylinder, straight and parallel to the barrel.\n5. At the bottom, the cradle ends in a flat straight edge.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only.",
+  "seed": 1,
+  "size": [
+    1366,
+    2048
+  ],
+  "request_file": "assets/phobos-vehicles/requests/ac130u-parts-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2bf96-5f54-7392-b25b-2ad76d36861f",
+  "usage": null,
+  "cost_usd": 0.15,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    1696,
+    2528
+  ],
+  "asked_resolution": "2K",
+  "asked_aspect_ratio": "2:3",
+  "sent_seed": 1,
+  "size_note": "asked for 1366x2048, received 1696x2528",
+  "seconds": 45.0,
+  "references": [
+    {
+      "image": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+      "sha256": "128e06f23c542257195399d4bb41eea69118094f51e25dd938ca844478221d69",
+      "role": "Image 1 is our approved AC-130U aircraft (the owner's body pick, 29 Dec 2026), seen from directly above: match its outline weight, shading and finish only; do not redraw it"
+    }
+  ]
+}

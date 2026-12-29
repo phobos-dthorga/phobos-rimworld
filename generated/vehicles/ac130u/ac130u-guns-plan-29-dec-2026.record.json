@@ -1,0 +1,10 @@
+{
+  "made_by": "assets/phobos-vehicles/draw_ac130u_guns.py (Pillow shapes; no generator, no photograph, no other art)",
+  "sizes": "by eye, for layout only",
+  "files": {
+    "ac130u-gun-25-plan.png": "0dfd3b1d9db5aafa1012e01b629cff1425489fa6709222d0473ef45414e21f23",
+    "ac130u-gun-30-plan.png": "4d38f5744b1f3cf7a916f2c0b432a47172b2e82786cf77b3733b23d92eb545cb",
+    "ac130u-gun-40-plan.png": "338416cb9f0fd6708fd5066ada8900064b54ca56d693d7fe479fef53d9eca1e9",
+    "ac130u-gun-105-plan.png": "eada427e24a71465e79d4462bdc9ca3029595a85d74363f79296d2fc737f3dc5"
+  }
+}
