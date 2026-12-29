@@ -153,7 +153,7 @@ Each of these already rides the link budget, so EW1 reaches it at once:
 | A convoy's reach home; advice, the Elmer, medevac, radio friends | No call (with EW3) | Each already explains why there is no contact |
 | A relay chain | The worst hop decides, so one jammed relay breaks it | The chain search tries another route |
 | Morse | Gets through where voice cannot (with EW2) | The Morse fall-back |
-| Marking for artillery | Refused, if row RT4 of the other record is built | That row's reason |
+| Marking for artillery | Refused to an aircraft that marks (RT4 of the other record, Radio 0.601.0). A spotter on the ground asks no link | "Its radio is jammed", on the greyed button and in its pane |
 
 Each needs only its "why" to gain a line for jamming, so the player is told the cause and never left to guess.
 

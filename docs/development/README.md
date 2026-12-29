@@ -148,7 +148,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Hard Burn: what it means for us](hard-burn-review-2026-12-29.md) (29 Dec 2026): HB1 to HB16, list `hb`; hb-s1 to hb-s3 done, five cards wait.
 - [Things in orbit](things-in-orbit.md) (29 Dec 2026): one list for our radar and missile (RD33, RD34); TO1 to TO18. Design only.
 - [Secured aboard](secured-aboard.md) (29 Dec 2026): chains for vehicles on a ship, and machines that feel a hit; SA1 to SA18. Design only.
-- [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): PV1 to PV9; PV9 open. Four cards answered; pv-s1 built.
+- [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): PV1 to PV9; PV9 open. Four cards answered; list `pv` built.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.
 - [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (27 Dec 2026): minds on our links, bodies as machines; SV1 to SV83. Checks done, six picks to plan.
@@ -231,7 +231,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A generator that works where it is carried](rtg-carried.md) (15 Dec 2026): RTGs in vehicles, at masts, in caravans; RC1-RC24. Built but for RC16.
 - [Way-finding](way-finding.md) (15 Dec 2026): convoys and aircraft lose time in the dark with nothing to steer by; a mast beacon; WF1-WF12. Slices 1, 2 built.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
-- [Radio ties with other mods' things](radio-ties-with-other-mods.md) (27 Nov 2026): radio-like things in the game and mod list, RT1 to RT18. RT9 built.
+- [Radio ties with other mods' things](radio-ties-with-other-mods.md) (27 Nov 2026): radio-like things in other mods, RT1 to RT18. RT9, and RT4 in part, built.
 - [Electronic warfare](electronic-warfare.md) (27 Nov 2026): jamming as radio noise for every aircraft and vehicle, EW1 to EW25. Slices 1 to 4 built.
 - [Every machine is radio noise](radio-machine-noise.md) (30 Nov 2026): machine, engine and storm noise on the radio; most parts built.
 - [The over-the-horizon radar](radio-over-the-horizon.md) (4 Dec 2026): two far sites that see 17 to 100 tiles off; OH1 to OH16. Slices 1 to 4 built.

@@ -305,10 +305,10 @@ public static class DataLinks
         }
     }
 
-    /// <summary>What its radar jams, its links' line and what its camera has aboard, for the inspect pane; null for none of them.</summary>
+    /// <summary>What its radar jams, what it marks for the guns, its links' line and what its camera has aboard, for the inspect pane; null for none of them.</summary>
     internal static string? InspectWithCamera(VehiclePawn vehicle)
     {
-        string said = string.Join("\n", new[] { AimedJamming.WhatFor(vehicle), Inspect(vehicle), AircraftCamera.Inspect(vehicle) }.Where(static line => line != null));
+        string said = string.Join("\n", new[] { AimedJamming.WhatFor(vehicle), AirSpotting.Inspect(vehicle), Inspect(vehicle), AircraftCamera.Inspect(vehicle) }.Where(static line => line != null));
         return said.Length == 0 ? null : said;
     }
 }

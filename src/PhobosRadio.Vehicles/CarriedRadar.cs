@@ -782,6 +782,8 @@ public class CompPhobosCarriedRadar : VehicleComp
         foreach (Gizmo gizmo in CarriedRadarButtons.For(Vehicle)) yield return gizmo;
         // Radio 0.569.0 (JS9): the pictures its camera takes over the world map, radar or none.
         foreach (Gizmo gizmo in AircraftCamera.Buttons(Vehicle)) yield return gizmo;
+        // Radio 0.601.0 (slice pv-s2): and marking a target for the artillery, where an artillery mod's tie-in offers its guns.
+        foreach (Gizmo gizmo in AirSpotting.Buttons(Vehicle)) yield return gizmo;
     }
 
     /// <summary>Destroyed, however: her camera's switch and the pictures still aboard go with her (Radio 0.580.0).</summary>
@@ -794,11 +796,12 @@ public class CompPhobosCarriedRadar : VehicleComp
     /// <summary>Who it shares what it sees with (Radio 0.570.0; JS14), and the pictures its camera has aboard (Radio 0.569.0; JS9).</summary>
     public override string CompInspectStringExtra() => DataLinks.InspectWithCamera(Vehicle) ?? base.CompInspectStringExtra();
 
-    /// <summary>Radio 0.262.0 (EW12): a direction-finding set's bearings, drawn while the vehicle is selected.</summary>
+    /// <summary>Radio 0.262.0 (EW12): a direction-finding set's bearings, drawn while the vehicle is selected; and a line to what it marks for the guns.</summary>
     public override void PostDrawExtraSelectionOverlays()
     {
         base.PostDrawExtraSelectionOverlays();
         Services.DirectionFinding.DrawFor(Vehicle);
+        AirSpotting.DrawFor(Vehicle);
     }
 
     /// <summary>In a convoy on the world map (Radio 0.246.0): the ground surveillance mast is raised at a halt there too.</summary>

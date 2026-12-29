@@ -6,7 +6,8 @@ answered](#the-cards-answered)), and each answer is the go for its slice: `pv-s1
 from the air) in `config/designs/pv.json`, `pf-s4` (the queue for a busy strip) in the aeroplane flight list, and a new row, JA15, in
 the F-35B's air to air (`f35-s7`). **The SuperCobra is built** (D'thorga Patches 0.68.0, Vehicles 0.194.0; [what she was
 given](#pv3-as-built-the-supercobra), test rows 3495 to 3499), and so is **the queue for a busy strip**
-(D'thorga Framework 0.986.0, test rows 3487 to 3492); the other two are not yet. Building her brought out PV9, below, which is not fixed.
+(D'thorga Framework 0.986.0, test rows 3487 to 3492) and **marking for artillery from the air** (D'thorga Signals and Society 0.601.0,
+test rows 3493, 3494 and 3500 to 3502); JA15 is not yet. Building the SuperCobra brought out PV9, below, which is not fixed.
 
 The owner asked (29 Dec 2026): "see if anything of ours needs changing, or anything new of his needs adapting towards". The same
 request asked about Hard Burn, which has [a record of its own](hard-burn-review-2026-12-29.md), written the same day.
@@ -177,7 +178,7 @@ process them here and handoff the rest to the appropriate sessions", sends each 
 | --- | --- | --- | --- |
 | `pv-s1` (**built**, 29 Dec 2026) | **The AH-1W SuperCobra in the fold**: shell cost and parts bill, loadout with her real engines, cruise figures, self-protection node, sky traffic, a raid preset, and her rockets and missiles checked against our fabricator bills | PV3 | Nothing: the answer is the go |
 | `pf-s4` (list `pf`; **built**, 29 Dec 2026) | **A queue for a busy strip**: row PF13 of [aeroplane flight](aeroplane-flight.md#pf13-a-queue-for-a-busy-strip-added-29-dec-2026) | PV4, PF13 | Nothing: the answer is the go |
-| `pv-s2` | **An aircraft marks for artillery**, below | PV5 | Nothing: the answer is the go |
+| `pv-s2` (**built**, 29 Dec 2026) | **An aircraft marks for artillery**, below | PV5 | Nothing: the answer is the go |
 | `f35-s7` (list `f35`) | Row JA15 of [the F-35B's air to air](vehicle-f35b-air-to-air.md): air targets both ways with his aircraft | PV6 | That slice's own go, not given |
 
 ### PV5 as a behaviour: marking for artillery from the air
@@ -190,12 +191,30 @@ process them here and handoff the rest to the appropriate sessions", sends each 
 | **Who else notices** | The gun crews, whose aim improves; the enemy under the shells. Nothing else [A] |
 
 - **Our own code** [O], in the Combat Extended tie-in, loaded only with it. Nothing of potemkinvillager's is copied or needed.
-- **The link first.** RT4 of [radio ties](radio-ties-with-other-mods.md) (marking asks the radio link) is **designed, not built** [C: no
-  code of ours names Combat Extended's marking today]. `pv-s2` builds RT4's rule for an aircraft that marks. Whether it also applies it to
-  a spotter on the ground, as RT4 says, changes play for everyone with Combat Extended: the session asks by card before it does.
+- **The link first.** RT4 of [radio ties](radio-ties-with-other-mods.md) (marking asks the radio link) was designed and not built.
+  `pv-s2` builds its rule for an aircraft that marks. Whether a spotter on the ground is held to it too, as RT4 says, changes play for
+  everyone with Combat Extended: it waits for the owner on the Decisions page (`rt-ground-spotters`), and nothing of theirs is changed.
 - **It sits beside AD4** ([air defence tie-ins](air-defence-tie-ins.md): a laser mark guides bombs), which reads another author's mark and
   is not changed.
 - **Risk: none of its own** [A]: the aircraft is already over the fight. No setting.
+
+**As built** (29 Dec 2026, Signals and Society 0.601.0). Every figure and choice here is [A], for the owner to revise.
+
+| What | How it is |
+| --- | --- |
+| Who can | Any aircraft of the player's in the air with a night sight, a full weapon sight or a targeting camera, whichever mod it comes from |
+| Who marks | The best shot aboard who neither flies nor has a gun on a target. A co-pilot counts as free; a lone pilot does not |
+| How far, how long | 100 cells, a camera as far as it sees. Four seconds to lay the sight, and laid anew every 20 seconds: Combat Extended's mark lasts 30 |
+| How sharp | A camera 2.5, a night sight or a weapon sight 2.0, against the binoculars' 1.6: mounted and steadied, not held in the hand |
+| What hides the target | A roof, smoke, fog or heavy snow. The dark, from a weapon sight only |
+| The link | A station on the guns' map, or somebody there with a hand-held; for guns on another map, the way between tiles by voice or HF. **A faint link counts**: a call is said again until it is heard |
+| Until when | Until the player says stop. It is not saved, as where a camera is kept is not |
+
+- **Two halves.** The Combat Extended half (its marker, its mortars) is in `src/PhobosRadio.CombatExtended`; the aircraft half is in
+  `src/PhobosRadio.Vehicles/AirSpotting.cs`. The first loads without Vehicle Framework and the second without Combat Extended, so they meet
+  in `ArtilleryMarks` (`src/PhobosRadio/Services`), which another artillery mod can register with too.
+- **What it does not do:** count a vehicle's own artillery among the guns it looks for. Such a gun may still fire at the mark.
+- **Read, not copied:** Combat Extended's marker and mortars, in its published source and its build.
 
 ## Checked against the other designs
 

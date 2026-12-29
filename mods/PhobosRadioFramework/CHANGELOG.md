@@ -5,6 +5,39 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.601.0] - 2026-12-29 - Draft
+
+An aircraft marks a target for artillery (docs/development/potemkinvillager-updates-2026-12-29.md, PV5): slice pv-s2, on the owner's answer of 29 Dec 2026 to the card about it, for any aircraft of ours with a
+night sight or a targeting fit, a free crew member and a radio link to the guns. It builds the link rule of docs/development/radio-ties-with-other-mods.md, RT4, for aircraft. The figures (100 cells, 4 seconds to
+lay the sight, how sharp each sight is), that the mark is kept until told to stop, that a faint link counts, that a hand-held beside the mortars counts as a station does, and every word are the agent's, for the
+owner to revise. Whether a spotter on the ground should need the link too waits for the owner, on the Decisions page. No setting is added, removed or given a new default.
+
+### Added
+
+- **With Combat Extended, an aircraft marks a target for your mortars.** Select one of yours in the air, press Mark for artillery, and click a person, a vehicle, a building or a spot. After about four seconds
+  the mark stands, and a mortar that fires at the target aims by the aircraft's sight and its marker's skill. It loses nothing for not seeing the target itself.
+- **It stays marked, on the move too, until you press Stop marking**, or until the aircraft loses sight of the target or its radio loses the mortars. A message says why, and it marks again by itself once it can.
+- **It takes a sight, a free pair of hands and a radio.** The sight is a night sight from the fittings window, a full weapon sight or a targeting camera. The hands are somebody's aboard who neither flies nor
+  fires a gun, so a lone pilot cannot mark. The radio has to reach a station where the mortars stand, or somebody there with a hand-held radio.
+- **Mortars at home can fire on a place your aircraft marks elsewhere**, if their shells fly that far and its radio reaches home, by voice through repeaters or by HF.
+- **What hides a place from the air hides it from the marker**: a roof, smoke, fog and heavy snow. A weapon sight needs light on the target. A night sight and a camera see heat, so they mark in the dark.
+- **The button is greyed out when the aircraft cannot mark, and says why.**
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved: after loading a save, give the order again.
+
+### Compatibility and limits
+
+- **Needs Vehicle Framework and Combat Extended.** Without Combat Extended nothing here is shown, since the game's own mortars take no mark.
+- **A spotter on the ground is as Combat Extended made them**, and asks no radio link.
+- Only artillery that stands on the ground is counted when the aircraft looks for guns. A vehicle's own gun may still fire at what is marked.
+
+### For modders
+
+- An artillery mod can offer its own guns: Phobos.Radio.Services.ArtilleryMarks.Register takes an IArtilleryMarks, which says whether its guns reach a place and lays its mark. docs/modding/radio-framework.md
+  has the four members.
+
 ## [0.600.0] - 2026-12-29 - Draft
 
 Potemkin Villager's AH-1W SuperCobra in the sky traffic: slice pv-s1 (PV3 of docs/development/potemkinvillager-updates-2026-12-29.md), on the owner's go of 29 Dec 2026 (card pv-supercobra: "Yes, as its own slice now"), in one commit with D'thorga Patches 0.68.0, Vehicles 0.194.0 and Framework

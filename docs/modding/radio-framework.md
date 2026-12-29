@@ -406,6 +406,20 @@ How the needle moves, over a sweep of 100 degrees:
 - **On a keyed station** it flutters about three quarters, as a voice signal would (authored).
 - **On an amplifier** it shows the amplifier's output against its `ratedOutputWatts`.
 
+## Your guns, marked for by our aircraft
+
+With Combat Extended, an aircraft of ours marks a target for its mortars. **Artillery of your own joins from C#**: give an `IArtilleryMarks` to `Phobos.Radio.Services.ArtilleryMarks.Register` once at
+start-up. There is one at a time; the last registered is used.
+
+| You answer | What it is for |
+| --- | --- |
+| `Reaches(map, tile)` | Whether a gun of the player's on that map can fire at that tile, its own among them. Asked at most once every 250 ticks for each aircraft that could mark |
+| `Aim(pawn)` | How well somebody aims, to pick who marks |
+| `Mark(map, target, marker, sharpness, seesHeat)` | Lays your mark and returns the thing, or null. We destroy it when the player stops, and ask for a new one after 20 seconds |
+| `Icon` | The picture on the button |
+
+Who may mark, what hides a target and the radio link are ours (`AirSpotRule`, `AirSpotting`).
+
 ## A turret worked from a radio station
 
 `Phobos.Radio.CompProperties_RemoteTurret` makes a turret that fires only while a colonist at a radio station watches it through

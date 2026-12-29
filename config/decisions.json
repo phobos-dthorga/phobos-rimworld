@@ -489,6 +489,32 @@
    "slices": [
     "hb-s4"
    ]
+  },
+  {
+   "id": "rt-ground-spotters",
+   "question": "With Combat Extended, an aircraft that marks a target for your mortars now needs a radio link to them. Should somebody on the ground who marks need one too?",
+   "context": "In Combat Extended, somebody with binoculars marks a target if one of your mortars stands on the same map, or if they wear its radio pack, for mortars elsewhere. It never asks whether a call would get through. Since D'thorga Signals and Society 0.601.0, an aircraft marks only where its radio reaches a station by the mortars, or somebody there with a hand-held. People on the ground are left as Combat Extended made them. This is only about the ones who mark by the pack: with a mortar on the same map nothing would change. The radio pack is not yet a radio of ours: making it a real military radio is designed and agreed, but not built.",
+   "options": [
+    {
+     "id": "with-the-pack-radio",
+     "label": "Yes, once the radio pack is a real radio",
+     "detail": "Built together with the real radio pack. Somebody with a pack marks where their call gets through to the mortars, and a relay or a tall mast makes that ground larger. Behind rock, out of reach or under jamming the order is refused, and says why. With a setting to turn it off."
+    },
+    {
+     "id": "now",
+     "label": "Yes, now, by the hand-held they carry",
+     "detail": "The same rule at once, before the pack is a radio. Whoever marks by the pack then needs one of our hand-helds as well, so those you have today stop marking until each is given one."
+    },
+    {
+     "id": "never",
+     "label": "No, leave Combat Extended's spotters alone",
+     "detail": "Only aircraft need the link. Somebody on the ground with a pack marks from any dead spot, as now."
+    }
+   ],
+   "lean": "with-the-pack-radio",
+   "why": "It is how the design has had it since 27 Nov 2026: a fire mission is something a relay earns you, and jamming can take away. Asking it before the pack is a radio would make you carry two radios for one job. So the pack comes first, and both arrive in one change.",
+   "from": "docs/development/radio-ties-with-other-mods.md",
+   "asked": "2026-12-29"
   }
  ]
 }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An aircraft that marks a target for the artillery (Signals and Society 0.601.0; slice pv-s2). Shown only with an artillery mod whose guns we know (Combat Extended). -->
+  <PhobosAirSpot_Mark>Mark for artillery</PhobosAirSpot_Mark>
+  <PhobosAirSpot_MarkDesc>Someone aboard {VEHICLE} lays its sight on a target and calls it to your mortars. A mortar that fires at a marked target aims by that sight and that person's skill, and loses nothing for not seeing the target itself.
+
+The target stays marked, on the move too, until you say stop, or until {VEHICLE} loses sight of it or its radio loses the guns.
+
+It takes a sight that works, a radio that reaches the guns, and somebody aboard who is not flying or firing a gun.</PhobosAirSpot_MarkDesc>
+  <PhobosAirSpot_Stop>Stop marking</PhobosAirSpot_Stop>
+  <PhobosAirSpot_StopDesc>Take {VEHICLE}'s sight off its target. The mark goes out at once.</PhobosAirSpot_StopDesc>
+  <!-- TARGET is a person, a vehicle or a building by its name, or the next line. -->
+  <PhobosAirSpot_ASpot>a spot on the ground</PhobosAirSpot_ASpot>
+  <PhobosAirSpot_MsgLays>{VEHICLE} lays its sight on {TARGET}.</PhobosAirSpot_MsgLays>
+  <PhobosAirSpot_MsgGone>What {VEHICLE} was marking is gone. It has stopped marking.</PhobosAirSpot_MsgGone>
+  <!-- WHY is one of the whole sentences below. -->
+  <PhobosAirSpot_MsgLost>{VEHICLE} can no longer mark {TARGET}. {WHY}</PhobosAirSpot_MsgLost>
+  <PhobosAirSpot_InspectLays>Laying its sight on {TARGET}</PhobosAirSpot_InspectLays>
+  <PhobosAirSpot_InspectMarks>Marks {TARGET} for artillery: {MARKER} has the sight</PhobosAirSpot_InspectMarks>
+  <PhobosAirSpot_InspectLost>Cannot mark {TARGET} now. {WHY}</PhobosAirSpot_InspectLost>
+  <!-- Why it cannot mark: each a whole sentence, on a greyed button and in the lines above. -->
+  <PhobosAirSpot_WhyOnTheGround>{VEHICLE} marks targets from the air only.</PhobosAirSpot_WhyOnTheGround>
+  <PhobosAirSpot_WhySightOut>None of {VEHICLE}'s sights works: they are damaged or have no power.</PhobosAirSpot_WhySightOut>
+  <PhobosAirSpot_WhyNobodyAboard>Nobody aboard {VEHICLE} can work its sight.</PhobosAirSpot_WhyNobodyAboard>
+  <PhobosAirSpot_WhyHandsFull>Everybody aboard {VEHICLE} is flying it or firing its guns. Marking takes one more person.</PhobosAirSpot_WhyHandsFull>
+  <PhobosAirSpot_WhyNoGuns>None of your mortars can fire at this place.</PhobosAirSpot_WhyNoGuns>
+  <PhobosAirSpot_WhyNoRadio>{VEHICLE} has no working radio to call your mortars with.</PhobosAirSpot_WhyNoRadio>
+  <PhobosAirSpot_WhyJammed>{VEHICLE}'s radio is jammed, so your mortars cannot hear it.</PhobosAirSpot_WhyJammed>
+  <PhobosAirSpot_WhyOutOfTouch>{VEHICLE}'s radio does not reach your mortars. It has to reach a radio station where they stand, or somebody there with a hand-held radio.</PhobosAirSpot_WhyOutOfTouch>
+  <PhobosAirSpot_WhyTooFar>That is too far for its sights, which mark up to {CELLS} cells away.</PhobosAirSpot_WhyTooFar>
+  <PhobosAirSpot_WhyUnderRoof>A roof hides that place from above.</PhobosAirSpot_WhyUnderRoof>
+  <PhobosAirSpot_WhySmoke>Smoke hides that place.</PhobosAirSpot_WhySmoke>
+  <PhobosAirSpot_WhyWeather>The weather hides the ground from its sights.</PhobosAirSpot_WhyWeather>
+  <PhobosAirSpot_WhyDark>It is too dark there for its weapon sight. A night sight sees heat, so it marks in the dark.</PhobosAirSpot_WhyDark>
+  <PhobosAirSpot_WhyCameraElsewhere>Its camera is kept on another place. Let the camera go, or keep it on the target.</PhobosAirSpot_WhyCameraElsewhere>
+</LanguageData>

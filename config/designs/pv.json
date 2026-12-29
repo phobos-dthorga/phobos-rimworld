@@ -51,7 +51,9 @@
       },
       "rows": [
         "PV5"
-      ]
+      ],
+      "tests": ["3493", "3494", "3500", "3501", "3502"],
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.601.0"}]
     }
   ]
 }

@@ -7,12 +7,16 @@ using Verse;
 
 namespace Phobos.Radio.CombatExtended;
 
-/// <summary>Applies this tie-in's patches at start-up, each switched off by itself if its target is gone.</summary>
+/// <summary>Applies this tie-in's patches at start-up, each switched off by itself if its target is gone, and offers Combat Extended's guns to whoever marks for them.</summary>
 [StaticConstructorOnStartup]
 internal static class RadarGunsCombatExtended
 {
-    static RadarGunsCombatExtended() => HarmonyPatchApplier.ApplyEach(new Harmony("PhobosDthorga.RadioFramework.CombatExtended"),
-        typeof(RadarGunsCombatExtended).Assembly, "[D'thorga Radio Framework: Combat Extended]");
+    static RadarGunsCombatExtended()
+    {
+        HarmonyPatchApplier.ApplyEach(new Harmony("PhobosDthorga.RadioFramework.CombatExtended"),
+            typeof(RadarGunsCombatExtended).Assembly, "[D'thorga Radio Framework: Combat Extended]");
+        ArtilleryMarks.Register(new ArtilleryMarksCombatExtended());
+    }
 }
 
 /// <summary>

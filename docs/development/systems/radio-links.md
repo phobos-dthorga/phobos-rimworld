@@ -244,6 +244,8 @@ jamming**, because both see the same density and the picture needs more.
 | `src/PhobosRadio/Services/RelayNodes.cs` | Repeater chains |
 | `src/PhobosRadio/Services/RadioJamming.cs`, `NoiseService.cs`, `Jammers.cs` | Jamming |
 | `src/PhobosRadio.Vehicles/FlightRadio.cs`, `AircraftRelay.cs`, `VehicleRadios.cs`, `SatelliteDome.cs` | Radios on vehicles and aircraft |
+| `src/PhobosRadio.Vehicles/AirSpotting.cs`, `Rules/AirSpotRule.cs` | An aircraft marks a target for the guns its radio reaches (Radio 0.601.0) |
+| `src/PhobosRadio/Services/ArtilleryMarks.cs` | Where an artillery mod's tie-in offers its guns; Combat Extended's does (`src/PhobosRadio.CombatExtended`) |
 
 ## Defs and XML
 
@@ -263,7 +265,10 @@ The sums are worked out when asked and never saved. Satellite passes for a day a
 ## Tie-ins
 
 Vehicle Framework (`src/PhobosRadio.Vehicles`), D'thorga Framework (shared rules in `src/PhobosFramework/Rules`), and the jammers
-and fields on aircraft (`src/PhobosFramework.Vehicles`).
+and fields on aircraft (`src/PhobosFramework.Vehicles`). **Combat Extended**: an aircraft marks for its mortars only over a link: a
+station on their map, a hand-held there, or the way between tiles to a station there
+([PV5](../potemkinvillager-updates-2026-12-29.md#pv5-as-a-behaviour-marking-for-artillery-from-the-air)). A spotter on the ground
+is Combat Extended's own, and asks no link (RT4 of [radio ties](../radio-ties-with-other-mods.md)).
 
 ## Performance
 

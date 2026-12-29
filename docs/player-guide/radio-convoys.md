@@ -170,3 +170,15 @@ The game picks the fastest band that heavy rain does not cut. **Change band...**
 - **Beyond its own reach, a [geostationary satellite](radio-satellites.md#which-satellite-to-launch) carries it home.**
 
 With these fittings you also hear [other factions' pilots](radar.md#what-flies-over-your-part-of-the-world).
+
+### Marking for artillery, with Combat Extended
+
+**An aircraft over a map can mark a target for your mortars.** A mortar that fires at a marked target aims by the aircraft's sight, and loses nothing for not seeing the target itself.
+
+1. **Fit a sight**: a **night sight** from the fittings window, unless the aircraft has a full weapon sight or a targeting camera already.
+2. **Bring somebody along** who neither flies nor fires a gun. A lone pilot cannot mark.
+3. **Reach the mortars by radio**: a station on their map, or somebody there with a hand-held if the aircraft has a dual-band radio. Repeaters carry the call to mortars on another map, which need shells that fly that far.
+4. In the air, press **Mark for artillery** and click a person, a vehicle, a building or a spot within 100 cells.
+5. Tell the mortars to fire at it. **It stays marked until you press Stop marking**, or until the aircraft loses sight of it or the mortars' radio.
+
+A roof, smoke, fog or heavy snow hides the target. A weapon sight also needs light; a night sight and a camera do not.
