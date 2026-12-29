@@ -3,7 +3,8 @@
 **Status (29 Dec 2026):** HB1, the one clash found, is fixed (D'thorga Signals and Society 0.594.1; test row 3459). **The owner answered
 all five cards the same day** ([the cards, answered](#the-cards-answered)), and the work that follows is the list `hb` in
 `config/designs/hb.json` ([its slices](#the-slices)): `hb-s1`, `hb-s2` and `hb-s3` have their go and are not built yet; `hb-s4` follows `hb-s3`;
-`hb-s5` and `hb-s6` are sketches that need a plan. **One new card waits**, `hb-chains` (HB16). Nothing else is built.
+`hb-s5` and `hb-s6` are sketches that need a plan. **The owner answered the sixth card, `hb-chains`, that evening**: chains for vehicles
+aboard, and our machines feel a hit too (HB16). No card waits. Nothing else is built.
 
 The owner asked (29 Dec 2026): "I really want to make use of the new mod, "Hard Burn", so for that one as well, see if there is
 anything of our current mods and for our future designs that we are even working through right now need to be done differently or
@@ -133,7 +134,7 @@ mod feed a live reading into a fight**: a sensor's reach or a jammer's strength 
 | HB13 | **Its captains and its starship by our radio** | Its pirate captains and the arriving starship are lines on the comms console that answer whatever our radio reaches. Our reach rule could ask for a station that reaches orbit. Its starship already answers after light's own delay, as [signal delay](signal-delay.md) does for ours | One rule for who can be raised | Later: it needs his comms entries read by name, which he does not promise to keep. No card |
 | HB14 | **Its air and our gases** | Its rooms have pressure; our gases are per room too. A room that loses its air could lose our gases with it, and a machine of ours that burns fuel could want air | A leak aboard behaves as one | Later: nothing in its air model is promised to other mods. Worth asking its author for a seam before patching into it. No card |
 | HB15 | **Lessons for the strategic submarine** | Damage control as a work type of its own, a watch rota, crew posts that make veterans, air by room, hits traced through the hull cell by cell | She is a closed hull under attack too | Ideas only, in our own design and code: nothing of his may be copied. Noted in this record alone |
-| HB16 | **Chains for vehicles aboard, and a hit that our things feel** (added 29 Dec 2026, on the owner's question: "Can we take advantageous use of this in anyway too, in order to make our mod(s) more realistic?") | A real ship lashes down what she carries, and so does [the low loader](vehicle-low-loader.md): four chains by hand, and no load leaves unchained (LL8, LL21). The same chains for a vehicle parked aboard a ship: **chained, a jolt never moves it, and it cannot drive off until unchained; left loose, it slides**, is hurt by our own damage rules, hurts what it strikes, and may spill its load as its goods. An alert names the loose vehicles when a fight begins. **This is honest data, not dice**: a jolt comes from a real hit or a real burn in Hard Burn's fight [C]. A second step could let our machines aboard feel a hit: a running plant trips, a tank may leak | A fight asks something of the crew before it starts, as "secure for sea" does. A truck left loose on the deck is a danger the player chose | **Card `hb-chains`**; sketch `hb-s6`. Both chains and a plain guard patch Hard Burn's throw by name [A], so either waits for the owner's look (HB2). Graded **moderate** [A]: one vehicle hurt at a time, warned of by the alert, so its setting would start on |
+| HB16 | **Chains for vehicles aboard, and a hit that our things feel** (added 29 Dec 2026, on the owner's question: "Can we take advantageous use of this in anyway too, in order to make our mod(s) more realistic?") | A real ship lashes down what she carries, and so does [the low loader](vehicle-low-loader.md): four chains by hand, and no load leaves unchained (LL8, LL21). The same chains for a vehicle parked aboard a ship: **chained, a jolt never moves it, and it cannot drive off until unchained; left loose, it slides**, is hurt by our own damage rules, hurts what it strikes, and may spill its load as its goods. An alert names the loose vehicles when a fight begins. **This is honest data, not dice**: a jolt comes from a real hit or a real burn in Hard Burn's fight [C]. A second step could let our machines aboard feel a hit: a running plant trips, a tank may leak | A fight asks something of the crew before it starts, as "secure for sea" does. A truck left loose on the deck is a danger the player chose | **The owner: "Chains, and our machines feel a hit too"** (card `hb-chains`, 29 Dec 2026). Sketch `hb-s6`: it needs a plan, and is built only after the owner's look (HB2), since chains patch Hard Burn's throw by name [A]. Graded **moderate** [A]: one vehicle hurt at a time, warned of by the alert, so its setting would start on. **The machines' part has a setting of its own** [O, from the card]; its grade waits for the plan, since a tripped reactor or a leaking tank can cost more than a truck |
 
 Not worth doing, and why:
 
@@ -157,7 +158,7 @@ Not worth doing, and why:
 
 ## The cards, answered
 
-All five [O], 29 Dec 2026, on the Decisions page. Four follow the agent's lean; the owner added words of their own to two.
+All six [O], 29 Dec 2026, on the Decisions page. Four of the first five follow the agent's lean; the owner added words of their own to two.
 
 | Card | The owner's answer | What else was offered |
 | --- | --- | --- |
@@ -166,6 +167,7 @@ All five [O], 29 Dec 2026, on the Decisions page. Four follow the agent's lean; 
 | `hb-ship-systems`: should our radars and jammers count as ship systems? | **"Radars and jammers"**: every surveillance radar of ours a sensor aboard, every jammer countermeasures, by XML loaded only with Hard Burn | Radars only (our jamming has rules of its own that one figure would flatten); neither |
 | `hb-orbit-targets`: should RD33 and RD34 take Hard Burn's ships and places too? | **"Both, through one seam"**: they read "things in orbit" from whichever mod made them, and a friendly station is never struck without a warning first | Hard Burn first (Vanilla Gravship Expanded's threats later, if ever); as designed (Hard Burn's orbit left to Hard Burn) |
 | `hb-station-goods`: should its stations buy and sell our goods? | **"Where it suits"**: parts at a shipyard, chemicals and fuels at a trading post, medical goods where a station treats people, **a table first** | A few staples only (fuel, parts, medicine); none |
+| `hb-chains` (asked and answered later the same evening): should a vehicle parked aboard a ship be chained to the deck? | **"Chains, and our machines feel a hit too"**: colonists chain a parked vehicle down by hand; loose, a jolt slides and hurts it; and a hard hit can also trip a running plant or reactor of ours aboard, or start a tank leaking, behind a setting of its own. The agent leaned to chains alone | Chains, as on the low loader (the lean); no chains: a parked vehicle is never thrown (a small patch); ask again after a fight has been seen |
 
 **How the agent read "a guard for this kind of thing"** [A, for the owner to correct]: the card before it offered "our own guard", a small
 piece of code of ours that holds whatever the other mod does. So: the rule is held in code and never left to the player remembering a
@@ -182,7 +184,7 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
 | `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written here and put to the owner by card | HB12 | Nothing: the answer is the go |
 | `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | `hb-s3`; the owner's yes to its table, which is this slice's go |
 | `hb-s5` | A sketch: **one seam for things in orbit**. What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it | HB11 | A plan and its cards |
-| `hb-s6` | A sketch: **chains for vehicles aboard**, and what else of ours feels a hit | HB2, HB16 | The owner's look at a fight with a vehicle aboard; card `hb-chains` |
+| `hb-s6` | A sketch: **chains for vehicles aboard, and machines of ours that feel a hit** (a running plant or reactor trips, a tank may leak), each part behind its own setting | HB2, HB16 | A plan and its cards; building waits for the owner's look at a fight with a vehicle aboard |
 
 **Checked against the other designs, for the answers (29 Dec 2026):**
 
@@ -200,7 +202,7 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
 - **`GravshipPlacementUtility.PlaceGravshipInMap`**, where ours turns vehicles aboard as the ship lands: a chained vehicle is still
   turned with her; `hb-s6`'s plan says so.
 - **The handoff `rw-s6`** (parked, lands on the owner's word): its script puts its card before the first card in
-  `config/decisions.json`, whichever it is, so the new card `hb-chains` does not disturb it.
+  `config/decisions.json`, whichever it is, so a new card never disturbs it.
 
 ## Thought through ahead
 
@@ -221,7 +223,7 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
   [the cards, answered](#the-cards-answered).
 - **The agent, for the owner to revise:** fixing HB1 at once, by ordering and not by standing our warnings down on ships in space;
   leaving HB2 and HB3 to cards; the three ideas put as cards and the three left as notes; the figures in HB10, which are not yet
-  authored; the reading of "a guard for this kind of thing"; HB16 and its grade; which answers count as a go (those whose card
+  authored; the reading of "a guard for this kind of thing"; HB16's wording and its grade (the owner chose its shape, card `hb-chains`); which answers count as a go (those whose card
   described the whole of what is built: `hb-s1`, `hb-s2` and the table, `hb-s3`).
 
 ## Sources

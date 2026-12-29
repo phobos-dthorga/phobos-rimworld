@@ -95,10 +95,11 @@
     },
     {
       "id": "hb-s6",
-      "name": "Chains for vehicles aboard a ship, and what else of ours feels a hit",
+      "name": "Chains for vehicles aboard a ship, as on the low loader, and machines of ours aboard that feel a hit: a running plant or reactor trips, a tank may leak; each part behind its own setting",
       "state": "sketch",
       "waits": [
-        "the owner's look at a fight with a vehicle parked aboard, on a copy of the save (card hb-vehicles-thrown, 29 Dec 2026: 'See it first')"
+        "a plan and its cards: the owner chose 'Chains, and our machines feel a hit too' (card hb-chains, 29 Dec 2026)",
+        "building waits for the owner's look at a fight with a vehicle parked aboard, on a copy of the save (card hb-vehicles-thrown, 29 Dec 2026: 'See it first')"
       ],
       "rows": [
         "HB2",

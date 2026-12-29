@@ -1,39 +1,4 @@
 {
  "schemaVersion": 1,
- "decisions": [
-  {
-   "id": "hb-chains",
-   "question": "You asked whether we can make use of Hard Burn throwing loose things about. Should a vehicle parked aboard a ship be chained to the deck?",
-   "context": "A real ship lashes down what she carries, and our low loader already chains its load by hand. The same chains could hold a vehicle aboard Audeamus: chained, a jolt in a fight never moves it; left loose, it slides, is hurt, hurts what it strikes and may spill its load. A jolt comes from a real hit or a real burn in Hard Burn's fight, so nothing is rolled. Chains or a plain guard both patch Hard Burn's insides by name, so either is built only after you have seen a fight with a vehicle aboard. This only asks which way to design it.",
-   "options": [
-    {
-     "id": "chains",
-     "label": "Chains, as on the low loader",
-     "detail": "Colonists chain a parked vehicle down by hand, quicker with ratchet binders. Chained, it stays put and cannot drive off until unchained. Loose, a jolt slides and hurts it. An alert names loose vehicles when a fight begins. Only with Hard Burn active, behind a setting that starts on."
-    },
-    {
-     "id": "chains-and-machines",
-     "label": "Chains, and our machines feel a hit too",
-     "detail": "The same, and a hard hit can also trip a running plant or reactor of ours aboard, or start a tank leaking. More goes wrong in a fight. That second part would have a setting of its own."
-    },
-    {
-     "id": "guard-only",
-     "label": "No chains: a parked vehicle is never thrown",
-     "detail": "A small patch and nothing to do for the crew. Simple, and it gives nothing to play with."
-    },
-    {
-     "id": "after-look",
-     "label": "Ask me again after I have seen a fight",
-     "detail": "Nothing is designed until you say what you saw."
-    }
-   ],
-   "lean": "chains",
-   "why": "It turns a fault into something a crew does before a fight, as securing for sea is, and it reuses chains we already have. The machines can follow later if you like the first part.",
-   "from": "docs/development/hard-burn-review-2026-12-29.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "hb-s6"
-   ]
-  }
- ]
+ "decisions": []
 }
