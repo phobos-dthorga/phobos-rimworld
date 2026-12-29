@@ -59,8 +59,14 @@ took about twenty tool runs by hand. This design makes it one command, and a pag
 
 - `scripts/mod-review.py`, a thin wrapper as the other scripts are; a row in the tool table of `AGENTS.md` and `scripts/AGENTS.md`.
 - `config/mod-review.json` [A]: our package-ID prefix, the topic tags (vehicles, aircraft, radio, weather, chemistry, medical, factory,
-  gravships), each with the Def types, comp names and keywords that mark a mod as touching it, and the extra commands to run
+  gravships, orbit), each with the Def types, comp names and keywords that mark a mod as touching it, and the extra commands to run
   (`machine-noise.py`).
+- **The orbit tag is a check the owner asked for** (29 Dec 2026: "The reading as built, plus the check in our tools", of the guard that
+  holds a setting of ours while another mod contradicts it; `hard-burn-review-2026-12-29.md`, HB3). A mod that defines a planet layer,
+  or whose classes or patches name one or a map in space, is hinted. **For each such mod, ask whether it keeps things at fixed places in
+  orbit**: if it does, it joins `src/PhobosRadio/HeldSettings.cs` beside Hard Burn. On the day it was added it hinted Hard Burn, and of
+  the 435 mods on the owner's PC ten more, the game's own Odyssey among them; "Orbit" as a word was left out, since it also caught
+  orbital strikes and traders [A].
 - Its cache path declared in `config/settings.json`, so the Settings page lists it.
 
 ## D'thorga Companion

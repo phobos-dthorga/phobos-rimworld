@@ -1,5 +1,5 @@
 {
-  "_about": "scripts/mod-review.py (phobos-modkit's mod-review): ourPrefixes are our mods' package-ID prefixes, listed apart and not judged; ourNamespaces the C# namespaces of our classes, so a mod naming one is a lead. topics are tie-in hint tags (docs/development/mod-review-tool.md, step 5): a mod meets a tag when it defines Defs of a type in defTypes, names a class containing a word in classes, has a Def name containing a word in words, or patches a type containing a word in harmony (with --harmony). Words match case-blind, as parts. A hint is a lead to read, never a verdict. Agent defaults of 8 Dec 2026, for the owner to revise. byName names where our by-name lookups' sources and type lookups are kept; namesakesChecked holds namesakes checked against the code and why.",
+  "_about": "scripts/mod-review.py (phobos-modkit's mod-review): ourPrefixes are our mods' package-ID prefixes, listed apart and not judged; ourNamespaces the C# namespaces of our classes, so a mod naming one is a lead. topics are tie-in hint tags (docs/development/mod-review-tool.md, step 5): a mod meets a tag when it defines Defs of a type in defTypes, names a class containing a word in classes, has a Def name containing a word in words, or patches a type containing a word in harmony (with --harmony). Words match case-blind, as parts. A hint is a lead to read, never a verdict. Agent defaults of 8 Dec 2026, for the owner to revise. byName names where our by-name lookups' sources and type lookups are kept; namesakesChecked holds namesakes checked against the code and why. The orbit topic is the owner's (29 Dec 2026, \"plus the check in our tools\"): a mod it hints at may keep things at fixed places in orbit, so ask whether it should hold a setting too (src/PhobosRadio/HeldSettings.cs).",
   "ourPrefixes": [
     "phobosdthorga."
   ],
@@ -140,6 +140,19 @@
       ],
       "harmony": [
         "Gravship"
+      ]
+    },
+    "orbit": {
+      "defTypes": [
+        "PlanetLayerDef"
+      ],
+      "classes": [
+        "PlanetLayer",
+        "SpaceMapParent"
+      ],
+      "harmony": [
+        "PlanetLayer",
+        "SpaceMapParent"
       ]
     }
   },
