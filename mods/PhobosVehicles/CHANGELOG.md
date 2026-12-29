@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.192.2] - 2026-12-29 - Draft
+
+What the upgrades and fittings of the C-27J and the Osprey add, each cut to what it shows, as 0.192.1 did for their damage pictures (docs/development/damage-marks.md, "Each look cut to its own marks"), on the
+owner's request of 29 Dec 2026. The figures are the sizes of the encoded files, before from the owner's install and after encoded in the same way. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The pictures of the C-27J Spartan's and the V-22 Osprey's upgrades take far less graphics memory.** The Spartan's defensive aids and fire-fighting tank, and the Osprey's jammer, radar nose, hoist and refuelling probe, were mostly empty space. Without it they take about 8 MB instead of 210 MB, and look the same.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing in a save changes.
+
 ## [0.192.1] - 2026-12-29 - Draft
 
 The damage pictures of the C-27J and the Osprey, each cut to its own marks (docs/development/damage-marks.md, "Each look cut to its own marks"), on the owner's request of 29 Dec 2026. The figures are the sizes of

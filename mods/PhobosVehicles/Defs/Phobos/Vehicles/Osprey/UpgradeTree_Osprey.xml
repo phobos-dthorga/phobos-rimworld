@@ -141,10 +141,15 @@
       <graphicOverlays>
         <li>
           <graphicData>
+            <!-- Cut to what it shows, as the radar nose is below: Osprey.layout.json's figures, printed by scripts/art/vehicle_looks.py xml. -->
             <texPath>Phobos/Vehicles/Osprey/Osprey_Jammer</texPath>
             <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-            <drawSize>(19, 21)</drawSize>
+            <drawSize>(8, 7.5)</drawSize>
             <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(0, 0, -1.75)</drawOffsetNorth>
+            <drawOffsetEast>(-1.75, 0, 0)</drawOffsetEast>
+            <drawOffsetSouth>(0, 0, 1.75)</drawOffsetSouth>
+            <drawOffsetWest>(1.75, 0, 0)</drawOffsetWest>
             <layer>1</layer>
           </graphicData>
         </li>
@@ -186,8 +191,12 @@
           <graphicData>
             <texPath>Phobos/Vehicles/Osprey/Osprey_RadarNose</texPath>
             <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-            <drawSize>(19, 21)</drawSize>
+            <drawSize>(2.5, 2.5)</drawSize>
             <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(0, 0, 9.75)</drawOffsetNorth>
+            <drawOffsetEast>(9.75, 0, 0)</drawOffsetEast>
+            <drawOffsetSouth>(0, 0, -9.75)</drawOffsetSouth>
+            <drawOffsetWest>(-9.75, 0, 0)</drawOffsetWest>
             <layer>1</layer>
           </graphicData>
         </li>

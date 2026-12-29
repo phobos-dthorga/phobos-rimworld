@@ -1,12 +1,13 @@
-"""A vehicle's damage looks, each cut to its own marks instead of drawn on the whole vehicle's canvas (29 Dec 2026). Free, Pillow only;
-the one code behind the C-27J's, the Osprey's and every later aircraft's looks.
+"""A vehicle's damage looks and its fittings' and upgrades' overlays, each cut to what it shows instead of drawn on the whole vehicle's canvas
+(29 Dec 2026). Free, Pillow only; the one code behind the C-27J's, the Osprey's and every later aircraft's.
 
     python scripts/art/vehicle_looks.py xml mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/C27J.layout.json    the Def's lines
     python scripts/art/vehicle_looks.py check                                                                    every Def against its layout
 
 An exporter makes a look on the body's canvas as before, then `write_look` cuts it and gives where it goes; the exporter puts that under
-`damage_looks` in the vehicle's .layout.json, and `xml` prints the drawSize and offsets the Def takes from it. An exporter's `--looks`
-makes the looks alone again, on the body already shipped (`replace_looks`).
+`damage_looks` or `overlays` in the vehicle's .layout.json, and `xml` prints the drawSize and offsets the Def or patch takes from it. An
+exporter's `--looks` makes the looks alone again, on the body already shipped (`replace_looks`). An overlay no Def draws yet says so in its
+layout, as `waits_for`.
 tests/test_vehicle_looks.py holds each Def to its layout, and each layout to its pictures.
 
 Why the cut has the shape it has, from Vehicle Framework's code (1.7, read 29 Dec 2026):
@@ -42,6 +43,7 @@ GRID = 8       # A cut starts on this grid, in every facing: the same 4 px compr
 MARGIN = 12    # Clear pixels round the marks, at least 8 after the grid: nothing bleeds in from the far edge when the picture is smoothed
 CRACKS = ROOT / 'assets/vehicle-systems/generated/cracked-windscreen/cracked-windscreen-1.png'   # One master for every vehicle's glass
 GLASS_TOOL = ROOT / 'assets/vehicle-systems/lay_cracked_glass.py'
+KINDS = ('damage_looks', 'overlays')   # Where a layout keeps them: a part's marks, and what a fitting or an upgrade adds
 OFFSET_FIELDS = {'north': 'drawOffsetNorth', 'east': 'drawOffsetEast', 'south': 'drawOffsetSouth', 'west': 'drawOffsetWest'}
 
 
@@ -129,15 +131,15 @@ def cracked_glass(body_north, out, name, pixels_per_cell):
     return write_look(north, out, name, pixels_per_cell)
 
 
-def replace_looks(layout_path, record_path, files, looks):
-    """The looks made again on a body already shipped: their placements in its layout and their hashes in its export record, and nothing
-    else of either touched."""
+def replace_looks(layout_path, record_path, files, looks, overlays):
+    """The looks and overlays made again on a body already shipped: their placements in its layout and their hashes in its export record, and
+    nothing else of either touched."""
     layout = json.loads(layout_path.read_text(encoding='utf-8'))
-    layout['damage_looks'] = looks
+    layout['damage_looks'], layout['overlays'] = looks, overlays
     layout_path.write_text(json.dumps(layout, indent=2), encoding='utf-8')
     record = json.loads(record_path.read_text(encoding='utf-8'))
     record['files'].update({path.name: ev.sha(path) for path in files})
-    record['looks_cut_by'] = 'scripts/art/vehicle_looks.py: each look cut to its own marks, not a pixel of a mark changed (29 Dec 2026)'
+    record['looks_cut_by'] = 'scripts/art/vehicle_looks.py: each look and overlay cut to what it shows, not a pixel of it changed (29 Dec 2026)'
     record_path.write_text(json.dumps(record, indent=2), encoding='utf-8')
 
 
@@ -153,31 +155,46 @@ def fields(place):
                for facing, field in OFFSET_FIELDS.items()}}
 
 
+def placed(layout):
+    """Every look and overlay a layout places, by texture name."""
+    return {name: place for kind in KINDS for name, place in layout.get(kind, {}).items()}
+
+
 def layouts(root=ROOT):
-    """Every shipped layout with damage looks: (its path, its looks by texture name)."""
+    """Every shipped layout with looks or overlays: (its path, them by texture name)."""
     for path in sorted(Path(root).glob('mods/*/**/Textures/**/*.layout.json')):
-        looks = json.loads(path.read_text(encoding='utf-8')).get('damage_looks')
+        looks = placed(json.loads(path.read_text(encoding='utf-8')))
         if looks:
             yield path, looks
 
 
+def drawings(root, wanted):
+    """The graphicData in every Def and patch that draws one of these texture paths: {path: [(file, element)]}."""
+    drawn = {}
+    for kind in ('Defs', 'Patches'):
+        for file in Path(root).glob(f'mods/*/**/{kind}/**/*.xml'):
+            text = file.read_text(encoding='utf-8-sig')
+            if any(path in text for path in wanted):
+                for data in ET.fromstring(text).iter('graphicData'):
+                    texture = (data.findtext('texPath') or '').strip()
+                    if texture in wanted:
+                        drawn.setdefault(texture, []).append((file, data))
+    return drawn
+
+
 def faults(root=ROOT):
     """Where a Def places a look elsewhere than its layout says, a look no Def draws, or a picture of another size than its layout's."""
-    root = Path(root)
-    drawn = {}
-    for def_file in root.glob('mods/*/**/Defs/**/*.xml'):
-        text = def_file.read_text(encoding='utf-8-sig')
-        if '_Damage' in text:
-            for data in ET.fromstring(text).iter('graphicData'):
-                drawn.setdefault((data.findtext('texPath') or '').strip(), []).append((def_file, data))
+    shipped = [(path, path.parent.as_posix().split('/Textures/', 1)[1], looks) for path, looks in layouts(root)]
+    drawn = drawings(root, {f'{folder}/{name}' for _, folder, looks in shipped for name in looks})
     found = []
-    for path, looks in layouts(root):
+    for path, folder, looks in shipped:
         pixels = json.loads(path.read_text(encoding='utf-8'))['body'].get('pixels_a_cell', ev.PIXELS_PER_CELL)
-        folder = path.parent.as_posix().split('/Textures/', 1)[1]
         for name, place in looks.items():
             uses = drawn.get(f'{folder}/{name}', [])
-            if not uses:
+            if not uses and 'waits_for' not in place:
                 found.append(f'{name}: no Def draws it')
+            if uses and 'waits_for' in place:
+                found.append(f'{name}: {uses[0][0].name} draws it now, so its exporter must no longer say it waits for {place["waits_for"]}')
             for def_file, data in uses:
                 for field, wanted in fields(place).items():
                     written = (data.findtext(field) or 'nothing').strip()
@@ -202,10 +219,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == 'check':
         found = faults()
-        print('\n'.join(found) if found else f'{sum(len(looks) for _, looks in layouts())} damage looks lie where their layouts say')
+        print('\n'.join(found) if found else f'{sum(len(looks) for _, looks in layouts())} looks and overlays lie where their layouts say')
         return 1 if found else 0
-    for name, place in json.loads(args.layout.read_text(encoding='utf-8'))['damage_looks'].items():
-        print(name)
+    for name, place in placed(json.loads(args.layout.read_text(encoding='utf-8'))).items():
+        print(f'{name} (waits for {place["waits_for"]})' if 'waits_for' in place else name)
         for field, value in fields(place).items():
             print(f'  <{field}>{value}</{field}>')
     return 0

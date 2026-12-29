@@ -258,5 +258,104 @@
         ]
       }
     }
+  },
+  "overlays": {
+    "Osprey_Probe": {
+      "draw_size": [
+        6.0,
+        6.5
+      ],
+      "offsets": {
+        "north": [
+          1.625,
+          7.5
+        ],
+        "east": [
+          7.5,
+          -1.625
+        ],
+        "south": [
+          -1.625,
+          -7.5
+        ],
+        "west": [
+          -7.5,
+          -1.625
+        ]
+      },
+      "waits_for": "the refuelling probe (slice f35-s11, docs/development/vehicle-osprey.md)"
+    },
+    "Osprey_RadarNose": {
+      "draw_size": [
+        2.5,
+        2.5
+      ],
+      "offsets": {
+        "north": [
+          0.0,
+          9.75
+        ],
+        "east": [
+          9.75,
+          0.0
+        ],
+        "south": [
+          0.0,
+          -9.75
+        ],
+        "west": [
+          -9.75,
+          0.0
+        ]
+      }
+    },
+    "Osprey_Hoist": {
+      "draw_size": [
+        1.5,
+        1.5
+      ],
+      "offsets": {
+        "north": [
+          1.3125,
+          -6.3125
+        ],
+        "east": [
+          -6.3125,
+          -1.3125
+        ],
+        "south": [
+          -1.3125,
+          6.3125
+        ],
+        "west": [
+          6.3125,
+          -1.3125
+        ]
+      }
+    },
+    "Osprey_Jammer": {
+      "draw_size": [
+        8.0,
+        7.5
+      ],
+      "offsets": {
+        "north": [
+          0.0,
+          -1.75
+        ],
+        "east": [
+          -1.75,
+          0.0
+        ],
+        "south": [
+          0.0,
+          1.75
+        ],
+        "west": [
+          1.75,
+          0.0
+        ]
+      }
+    }
   }
 }

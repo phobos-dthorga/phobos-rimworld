@@ -4,7 +4,7 @@ the art tools' working folder (K: on the owner's PC) with a review card, or ship
 
     python assets/phobos-vehicles/export_c27j.py                                                  stage, with the review card
     python assets/phobos-vehicles/export_c27j.py --out mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J   ship (after review)
-    python assets/phobos-vehicles/export_c27j.py --looks --out mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J   her damage looks alone
+    python assets/phobos-vehicles/export_c27j.py --looks --out mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J   her damage looks and overlays alone
 
 What it makes, from the design (docs/development/vehicle-c27j.md, "Art") and the owner's picks of 26 Nov 2026 (body try 1, the
 propeller's try 4 with its outline redrawn by script; requests/c27j-paid-record.md):
@@ -19,9 +19,10 @@ propeller's try 4 with its outline redrawn by script; requests/c27j-paid-record.
                                Anything (requests/c27j-parts.json), shown by Framework's damage looks below 60% health; cut to its
                                own marks since 29 Dec 2026 (scripts/art/vehicle_looks.py), never on the whole canvas
   C27J_DamageGlass             cracks over the cockpit's glass, by assets/vehicle-systems/lay_cracked_glass.py, as every vehicle's, cut alike
+  C27J_DefensiveAids, _FireTank   what those upgrades add, cut as the damage looks are
   C27J.layout.json             the hubs, the propellers' drawSize and the footprint's reach, in cells from the body's centre (x right, y
                                forward, facing north): the figures the Def's CompProperties_PhobosPropellers takes; and under
-                               damage_looks each look's drawSize and offsets, which `vehicle_looks.py xml` prints for the Def
+                               damage_looks and overlays each one's drawSize and offsets, which `vehicle_looks.py xml` prints for the Def
 
 The body's two spinners are darkened to black by script before export (the owner's description of the real one, 26 Nov 2026: "ALL
 BLACK" spinner), so the propeller's own black spinner, narrower than the one the body drew, leaves no grey sliver beside it. The
@@ -235,6 +236,15 @@ def damage_looks(mapping, out):
     return files + cut, looks
 
 
+def overlays(mapping, out):
+    """What the defensive aids and the fire-fighting tank add, each cut to what it shows: the files, and where each goes."""
+    files, places = [], {}
+    for name, picture in (('DefensiveAids', pod_overlay(mapping)), ('FireTank', pipe_overlay(mapping))):
+        cut, places[f'{NAME}_{name}'] = vehicle_looks.write_look(picture, out, f'{NAME}_{name}', PIXELS_PER_CELL)
+        files += cut
+    return files, places
+
+
 def damage_card(out, looks, colour, path):
     """Every damage look at once over the body, tinted, on dark ground; in game each shows only as its own part wears."""
     body = tinted(Image.open(out / f'{NAME}_north.png').convert('RGBA'), Image.open(out / f'{NAME}_northm.png'), colour)
@@ -377,7 +387,7 @@ def review_card(out, layout, colour, path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, help='where to write the textures (default: the art working folder, staged)')
-    parser.add_argument('--looks', action='store_true', help='with --out: the damage looks and cracked glass alone, on the body already there')
+    parser.add_argument('--looks', action='store_true', help='with --out: the damage looks, cracked glass and overlays alone, on the body already there')
     args = parser.parse_args(argv)
     ev.PIXELS_PER_CELL = PIXELS_PER_CELL       # export_body reads it at call time
     work = art_paths.work('c27j-export')
@@ -388,10 +398,12 @@ def main(argv=None):
     if args.looks:
         record_path = art_paths.record_path(out / f'{NAME}.c27j-export.json')
         prescale = json.loads(record_path.read_text(encoding='utf-8'))['prescale']
-        files, looks = damage_looks(Mapping(prescale, json.loads((out / f'{NAME}.transform.json').read_text(encoding='utf-8'))), out)
-        vehicle_looks.replace_looks(out / f'{NAME}.layout.json', record_path, files, looks)
+        mapping = Mapping(prescale, json.loads((out / f'{NAME}.transform.json').read_text(encoding='utf-8')))
+        overlay_files, places = overlays(mapping, out)
+        files, looks = damage_looks(mapping, out)
+        vehicle_looks.replace_looks(out / f'{NAME}.layout.json', record_path, overlay_files + files, looks, places)
         colour = json.loads((out / f'{NAME}.layout.json').read_text(encoding='utf-8'))['body']['colours']['color']
-        print(f'{len(files)} damage look pictures in {out}; card: {damage_card(out, looks, tuple(colour), card_path)}')
+        print(f'{len(files)} damage look and {len(overlay_files)} overlay pictures in {out}; card: {damage_card(out, looks, tuple(colour), card_path)}')
         return 0
 
     body_master, prescale = prepare_body(work)
@@ -408,8 +420,8 @@ def main(argv=None):
         to_game(picture, measured['centre_x'], factor).save(path, optimize=True)
         files.append(path)
 
-    files += ev.write_facings(pod_overlay(mapping), out, f'{NAME}_DefensiveAids')
-    files += ev.write_facings(pipe_overlay(mapping), out, f'{NAME}_FireTank')
+    overlay_files, places = overlays(mapping, out)
+    files += overlay_files
     gun_path = out / f'{NAME}_GunKit.png'
     gun_turret().save(gun_path, optimize=True)
     files.append(gun_path)
@@ -426,7 +438,7 @@ def main(argv=None):
                              'picture': measured},
               'footprint': {'size': list(FOOTPRINT), 'reaches_forward_cells': FOOTPRINT[1] / 2, 'nose_at_cells': nose,
                             'half_width_cells': FOOTPRINT[0] / 2, 'fuselage_half_width_cells': round(3.70 / 2 * CELLS_A_METRE, 2)},
-              'damage_looks': looks}
+              'damage_looks': looks, 'overlays': places}
     (out / f'{NAME}.layout.json').write_text(json.dumps(layout, indent=2), encoding='utf-8')
     record = {'tool': 'assets/phobos-vehicles/export_c27j.py', 'pick': PICK.relative_to(ROOT).as_posix(), 'pick_sha256': sha(PICK),
               'propeller': PROPELLER.relative_to(ROOT).as_posix(), 'propeller_sha256': sha(PROPELLER),

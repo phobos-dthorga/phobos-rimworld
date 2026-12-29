@@ -3,7 +3,7 @@ only, Pillow only; never changes a master. Stages into the art tools' working fo
 
     python assets/phobos-vehicles/export_osprey.py                       stage, with the review page
     python assets/phobos-vehicles/export_osprey.py --out mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey   ship (after review)
-    python assets/phobos-vehicles/export_osprey.py --looks --out mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey   its damage looks alone
+    python assets/phobos-vehicles/export_osprey.py --looks --out mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey   its damage looks and overlays alone
 
 **Ship only --looks as it stands** (29 Dec 2026): the interim icons below have since been replaced by the owner's picks, and the paint tools
 have changed since the body shipped, so a whole export over the shipped folder would undo both.
@@ -13,7 +13,7 @@ What it makes, from the design (docs/development/vehicle-osprey.md, "Art") and t
 
   Osprey_north/east/south (+m)    the body at 20.5 cells nose to tail on a 19 x 21 cell canvas, 128 px a cell; east and south are
                                   the north turned (Vehicle Framework mirrors east for west); paint mask, icon, transform
-  Osprey_<Overlay>_north/...      upgrade overlays on the body's canvas: probe, radar nose, hoist, jammer
+  Osprey_<Overlay>_north/...      upgrade overlays: probe, radar nose, hoist, jammer; each cut to what it shows, as the damage looks are
   Osprey_RampGun50, _RampGun762   turrets: each centred on its mount, barrel up (north), as Vehicle Framework draws a turret; the
                                   Def turns them to face aft
   Osprey_Rotor, _RotorSpin        our renderer's rotor, centred on its hub, 11.61 m across [S] at the body's scale
@@ -22,7 +22,7 @@ What it makes, from the design (docs/development/vehicle-osprey.md, "Art") and t
   Osprey_Damage<Part>, _DamageGlass   damage looks and the cockpit's cracked glass, each cut to its own marks since 29 Dec 2026
                                   (scripts/art/vehicle_looks.py), never on the whole canvas
   Osprey.layout.json              where the renderer and the Def put things, in cells from the body's centre (x east, z north); under
-                                  damage_looks each look's drawSize and offsets, which `vehicle_looks.py xml` prints for the Def
+                                  damage_looks and overlays each one's drawSize and offsets, which `vehicle_looks.py xml` prints for the Def
 
 The body is shrunk once to just above its drawn size before the paint is worked out (a 4K master walked pixel by pixel in Python
 needs gigabytes beside the game); the background AI's mask is shrunk with it. Paint: the airframe's grey is the main paint, the
@@ -66,6 +66,9 @@ BODY_PAINT = 'repaired'
 LINES = (0.45, 9)
 HEADROOM = 1.03                  # The body is pre-shrunk to this much above its drawn size, so the exporter still only shrinks
 OVERLAYS = {'Probe': SAM / 'probe.png', 'RadarNose': DERIVED / 'radar-nose.png', 'Hoist': SAM / 'hoist-b.png', 'Jammer': SAM / 'jammer.png'}
+# Shipped, but drawn by nothing yet: what each waits for. Take a line away when its Def or patch comes. The top 57 px of the probe's nozzle are
+# clipped by the body's canvas (seen 29 Dec 2026; the master has them): bring them back then.
+WAITS = {'Probe': "the refuelling probe (slice f35-s11, docs/development/vehicle-osprey.md)"}
 DAMAGE = ('Cockpit', 'ForwardCabin', 'AftCabin', 'LeftWing', 'RightWing', 'Tail')   # The body's outer parts (vehicle-osprey.md)
 TURRETS = {'RampGun50': DERIVED / 'ramp-gun-50.png', 'RampGun762': DERIVED / 'ramp-gun-762.png'}
 TURRET_CELLS = 3                  # A turret's square canvas: the .50 reaches 1.4 cells aft of its mount
@@ -153,6 +156,16 @@ def damage_looks(mapping, out):
         files += cut
     cut, looks[f'{NAME}_DamageGlass'] = vehicle_looks.cracked_glass(out / f'{NAME}_north.png', out, f'{NAME}_DamageGlass', ev.PIXELS_PER_CELL)
     return files + cut, looks
+
+
+def overlays(mapping, out):
+    """What each upgrade or fitting adds, cut to what it shows: the files, and where each goes."""
+    files, places = [], {}
+    for name, source in OVERLAYS.items():
+        cut, place = vehicle_looks.write_look(overlay_on_body(source, mapping), out, f'{NAME}_{name}', ev.PIXELS_PER_CELL)
+        places[f'{NAME}_{name}'] = place | ({'waits_for': WAITS[name]} if name in WAITS else {})
+        files += cut
+    return files, places
 
 
 def turret(source, mapping):
@@ -254,7 +267,7 @@ def interim_icons(out):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, help='where to write the textures (default: the art working folder, staged)')
-    parser.add_argument('--looks', action='store_true', help='with --out: the damage looks and cracked glass alone, on the body already there')
+    parser.add_argument('--looks', action='store_true', help='with --out: the damage looks, cracked glass and overlays alone, on the body already there')
     args = parser.parse_args(argv)
     work = art_paths.work('osprey-export')
     out = (ROOT / args.out) if args.out and not args.out.is_absolute() else (args.out or work / 'textures')
@@ -263,9 +276,11 @@ def main(argv=None):
     if args.looks:
         record_path = art_paths.record_path(out / f'{NAME}.osprey-export.json')
         prescale = json.loads(record_path.read_text(encoding='utf-8'))['prescale']
-        files, looks = damage_looks(Mapping(prescale, json.loads((out / f'{NAME}.transform.json').read_text(encoding='utf-8'))), out)
-        vehicle_looks.replace_looks(out / f'{NAME}.layout.json', record_path, files, looks)
-        print(f'{len(files)} damage look pictures in {out}')
+        mapping = Mapping(prescale, json.loads((out / f'{NAME}.transform.json').read_text(encoding='utf-8')))
+        overlay_files, places = overlays(mapping, out)
+        files, looks = damage_looks(mapping, out)
+        vehicle_looks.replace_looks(out / f'{NAME}.layout.json', record_path, overlay_files + files, looks, places)
+        print(f'{len(files)} damage look and {len(overlay_files)} overlay pictures in {out}')
         return 0
     files = []
 
@@ -276,12 +291,12 @@ def main(argv=None):
     mapping = Mapping(prescale, result['transform'])
     print(f'body: {result["width_cells"]:.2f} cells wide; Def colours {result["colours"]}', flush=True)
 
-    for name, source in OVERLAYS.items():
-        files += ev.write_facings(overlay_on_body(source, mapping), out, f'{NAME}_{name}')
+    overlay_files, places = overlays(mapping, out)
+    files += overlay_files
     look_files, looks = damage_looks(mapping, out)
     files += look_files
     layout = {'body': {'cells_long': CELLS_LONG, 'draw_size': list(DRAW), 'colours': result['colours'], 'pick_to_texture': mapping.total},
-              'turrets': {}, 'hubs': {}, 'nacelles': {}, 'damage_looks': looks}
+              'turrets': {}, 'hubs': {}, 'nacelles': {}, 'damage_looks': looks, 'overlays': places}
     for name, source in TURRETS.items():
         picture, mount = turret(source, mapping)
         path = out / f'{NAME}_{name}.png'
@@ -337,12 +352,12 @@ def main(argv=None):
     record = {'tool': 'assets/phobos-vehicles/export_osprey.py', 'pick': PICK.relative_to(ROOT).as_posix(), 'pick_sha256': sha(PICK),
               'prescale': prescale, 'paint': PAINT, 'files': {p.name: sha(p) for p in files}}
     art_paths.record_path(out / f'{NAME}.osprey-export.json').write_text(json.dumps(record, indent=2), encoding='utf-8')
-    review(out, work, looks)
+    review(out, work, looks, places)
     print(f'{len(files)} textures in {out}; review: {work / "review" / "index.html"}')
     return 0
 
 
-def review(out, work, looks):
+def review(out, work, looks, places):
     """Tinted with a sample livery on dark ground, every facing, every overlay on the body, the turrets on their mounts."""
     page = work / 'review'
     if page.exists():
@@ -367,7 +382,8 @@ def review(out, work, looks):
     north = tinted(Image.open(out / f'{NAME}_north.png'), Image.open(out / f'{NAME}_northm.png'))
     for name in OVERLAYS:
         stacked = north.copy()
-        stacked.alpha_composite(Image.open(out / f'{NAME}_{name}_north.png'))
+        stacked.alpha_composite(vehicle_looks.laid(Image.open(out / f'{NAME}_{name}_north.png'), places[f'{NAME}_{name}'], north.size,
+                                                   ev.PIXELS_PER_CELL))
         card(f'{name} on the body', 'North facing, at game size', on_dark(stacked), f'overlay-{name}.png')
     damaged = north.copy()
     for name, place in looks.items():

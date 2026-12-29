@@ -46,14 +46,19 @@
         <ComponentIndustrial>2</ComponentIndustrial>
         <ComponentSpacer>1</ComponentSpacer>
       </ingredients>
-      <!-- A pod on each main-gear fairing, on the body's canvas (assets/phobos-vehicles/export_c27j.py; agent placement). -->
+      <!-- A pod on each main-gear fairing (assets/phobos-vehicles/export_c27j.py; agent placement), cut to what it shows: its drawSize and
+           offsets are C27J.layout.json's, printed by scripts/art/vehicle_looks.py xml, as the fire-fighting tank's pipe's are below. -->
       <graphicOverlays>
         <li>
           <graphicData>
             <texPath>Phobos/Vehicles/C27J/C27J_DefensiveAids</texPath>
             <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-            <drawSize>(34, 27)</drawSize>
+            <drawSize>(5.3333, 2.1333)</drawSize>
             <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(0, 0, -1.3667)</drawOffsetNorth>
+            <drawOffsetEast>(-1.3667, 0, 0)</drawOffsetEast>
+            <drawOffsetSouth>(0, 0, 1.3667)</drawOffsetSouth>
+            <drawOffsetWest>(1.3667, 0, 0)</drawOffsetWest>
             <layer>1</layer>
           </graphicData>
         </li>
@@ -153,8 +158,12 @@
           <graphicData>
             <texPath>Phobos/Vehicles/C27J/C27J_FireTank</texPath>
             <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-            <drawSize>(34, 27)</drawSize>
+            <drawSize>(2.1333, 1.6)</drawSize>
             <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(-2.6, 0, -4.4333)</drawOffsetNorth>
+            <drawOffsetEast>(-4.4333, 0, 2.6)</drawOffsetEast>
+            <drawOffsetSouth>(2.6, 0, 4.4333)</drawOffsetSouth>
+            <drawOffsetWest>(4.4333, 0, 2.6)</drawOffsetWest>
             <layer>1</layer>
           </graphicData>
         </li>

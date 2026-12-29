@@ -1,5 +1,6 @@
-"""Damage looks cut to their own marks: laid where the game draws them they make the whole canvas's picture again, in every facing and in a
-portrait, and every Def places its looks as its vehicle's layout says."""
+"""Damage looks and overlays cut to what they show: laid where the game draws them they make the whole canvas's picture again, in every facing
+and in a portrait, and every Def and patch places them as its vehicle's layout says."""
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -79,9 +80,43 @@ class CutLooks(unittest.TestCase):
                 vl.write_look(Image.new('RGBA', (64, 64), (0, 0, 0, 0)), Path(folder), 'Look', CELL)
 
 
+class LayoutFaults(unittest.TestCase):
+    """One small mod with one overlay, its layout and the Def or patch that draws it."""
+
+    def faults(self, kind='Defs', change=lambda xml: xml, drawn=True, waits_for=None):
+        with tempfile.TemporaryDirectory() as root:
+            textures = Path(root) / 'mods/Mod/Textures/Boat'
+            textures.mkdir(parents=True)
+            _, place = vl.write_look(whole_look((320, 640), MARKS[0]), textures, 'Boat_Mast', CELL)
+            fields = ''.join(f'<{name}>{value}</{name}>' for name, value in vl.fields(place).items())
+            if waits_for:
+                place['waits_for'] = waits_for
+            layout = {'body': {'pixels_a_cell': CELL}, 'overlays': {'Boat_Mast': place}}
+            (textures / 'Boat.layout.json').write_text(json.dumps(layout), encoding='utf-8')
+            if drawn:
+                xml = Path(root) / f'mods/Mod/{kind}/Boat.xml'
+                xml.parent.mkdir()
+                xml.write_text(change(f'<Defs><graphicData><texPath>Boat/Boat_Mast</texPath>{fields}</graphicData></Defs>'), encoding='utf-8')
+            return vl.faults(root)
+
+    def test_an_overlay_in_a_def_or_a_patch_is_held_to_its_layout(self):
+        for kind in ('Defs', 'Patches'):
+            with self.subTest(kind=kind):
+                self.assertEqual(self.faults(kind), [])
+                moved = self.faults(kind, lambda xml: xml.replace('<drawOffsetWest>(', '<drawOffsetWest>(1'))
+                self.assertEqual(len(moved), 1)
+                self.assertIn('drawOffsetWest', moved[0])
+
+    def test_an_overlay_nothing_draws_says_what_it_waits_for(self):
+        self.assertEqual(self.faults(drawn=False), ['Boat_Mast: no Def draws it'])
+        self.assertEqual(self.faults(drawn=False, waits_for='a sail'), [])
+        self.assertIn('no longer say it waits for a sail', self.faults(waits_for='a sail')[0])
+
+
 class ShippedLooks(unittest.TestCase):
-    def test_every_def_places_its_looks_as_its_layout_says(self):
-        self.assertTrue(list(vl.layouts()), 'no layout with damage looks was found')
+    def test_every_def_places_its_looks_and_overlays_as_its_layout_says(self):
+        shipped = {name for _, looks in vl.layouts() for name in looks}
+        self.assertLessEqual({'C27J_DamageTail', 'C27J_FireTank', 'Osprey_Hoist'}, shipped)
         self.assertEqual(vl.faults(), [])
 
 

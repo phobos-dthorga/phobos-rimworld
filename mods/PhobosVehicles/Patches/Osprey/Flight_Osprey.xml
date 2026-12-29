@@ -104,8 +104,8 @@
     </value>
   </Operation>
 
-  <!-- The hoist drawn on the ramp while the rescue hoist is fitted: the owner's pick (b), already shipped (Osprey.record.md), on the body's
-       canvas as the jammer is. The fast-rope bar has no picture. -->
+  <!-- The hoist drawn on the ramp while the rescue hoist is fitted: the owner's pick (b), already shipped (Osprey.record.md), cut to
+       what it shows as the jammer is (Osprey.layout.json's figures). The fast-rope bar has no picture. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_Osprey"]/comps</xpath>
     <value>
@@ -120,8 +120,12 @@
                   <graphicData>
                     <texPath>Phobos/Vehicles/Osprey/Osprey_Hoist</texPath>
                     <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                    <drawSize>(19, 21)</drawSize>
+                    <drawSize>(1.5, 1.5)</drawSize>
                     <shaderType>Cutout</shaderType>
+                    <drawOffsetNorth>(1.3125, 0, -6.3125)</drawOffsetNorth>
+                    <drawOffsetEast>(-6.3125, 0, -1.3125)</drawOffsetEast>
+                    <drawOffsetSouth>(-1.3125, 0, 6.3125)</drawOffsetSouth>
+                    <drawOffsetWest>(6.3125, 0, -1.3125)</drawOffsetWest>
                     <layer>1</layer>
                   </graphicData>
                 </look>

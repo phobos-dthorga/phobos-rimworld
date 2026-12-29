@@ -5,7 +5,8 @@ vehicles' two drawers made one, and the tank farm's four round stores marked. Ba
 D'thorga Vehicles 0.163.0 and D'thorga Farming 0.19.0, but for the submarine hulls. Batch 3, the HF wire antennas, is built in D'thorga Framework
 0.752.0 and D'thorga Signals and Society 0.507.0. Batch 2, the round and odd-shaped buildings, is built in D'thorga Signals and Society 0.510.0
 and D'thorga Farming 0.20.0. Batch 4, the machine parts, is not built: it waits until parts carry roles. The C-27J's and the Osprey's looks are
-each cut to their own marks since D'thorga Vehicles 0.192.1 ("Each look cut to its own marks" below).
+each cut to their own marks since D'thorga Vehicles 0.192.1, and what their fittings and upgrades add since 0.192.2 ("Each look cut to its own
+marks" below).
 
 The owner asked on 17 Dec 2026 whether the new chemical silos had damage marks, and what else would gain from them, and then "Maybe it's worthwhile
 unifying this code too", and "Go ahead, build the shared damage-marks model". It follows their card of 11 Dec 2026 on the machine model
@@ -103,11 +104,28 @@ These are the sizes of the encoded files, not a reading from the graphics card. 
 2.4 GiB**: her canvas is 3,240 px tall, so the engine unpacks her pictures to four times the memory (phobos-modkit's `docs/rimworld-textures.md`).
 That is worked out from the engine's rule. The cut looks keep to sizes it leaves compressed.
 
+**What their fittings and upgrades add followed in D'thorga Vehicles 0.192.2**, the same day and in the same way. All 24 facings, drawn by a
+script of its own from the Defs' figures, were the same as the pictures shipped before, and none moves in a portrait:
+
+| What is added | Files | Before | Now |
+| --- | --- | --- | --- |
+| C-27J: defensive aids pods, fire-fighting tank's pipe | 6 | 100.9 MiB, about 403 unpacked by Waylith | 0.8 MiB |
+| Osprey: refuelling probe, radar nose, hoist, jammer | 12 | 99.7 MiB | 6.7 MiB |
+
+- **How each is drawn, from the code**: an upgrade's `graphicOverlays` and our `CompPhobosNodeLooks` (the hoist) both go through Vehicle Framework's
+  `GraphicOverlay.Create` and `AddOverlay`, as a damage look does. All are `Graphic_Vehicle` on `Cutout`: no paint mask, and nothing that turns by
+  itself. The Upgrades tab's before-and-after pictures are square portraits, so the portrait rule below holds there too.
+- **Nothing draws the probe yet**: it waits for refuelling in the air (slice f35-s11), but the game loads it all the same. Its layout says so
+  (`waits_for`), and the check fails once a Def draws it, until that line goes. **The top 57 px of its nozzle are cut off by the old canvas**, as they
+  were since 19 Nov 2026; its master has them. Bring them back when the probe is built.
+
 **The code is [`scripts/art/vehicle_looks.py`](../../scripts/art/vehicle_looks.py), for every aircraft**, the AC-130U's export (piece gs-s1.3) next:
 
-1. The exporter makes each look on the body's canvas, as before: `part_marks` for a part's marks, `cracked_glass` for its glass.
-2. `write_look` cuts it, writes the three facings, and gives its placement. The exporter keeps that under `damage_looks` in the `.layout.json`.
-3. `python scripts/art/vehicle_looks.py xml LAYOUT` prints the lines for the Def, and `check` holds every Def to its layout, as
+1. The exporter makes each look on the body's canvas, as before: `part_marks` for a part's marks, `cracked_glass` for its glass, its own code for
+   what an upgrade adds.
+2. `write_look` cuts it, writes the three facings, and gives its placement. The exporter keeps that under `damage_looks` or `overlays` in the
+   `.layout.json`.
+3. `python scripts/art/vehicle_looks.py xml LAYOUT` prints the lines for the Def, and `check` holds every Def and patch to its layout, as
    `tests/test_vehicle_looks.py` does in the gate.
 4. **To make a shipped aircraft's looks again, use its exporter's `--looks`**, which leaves the body alone. A whole export of the Osprey would undo
    its repaint and the owner's picked icons.
@@ -123,10 +141,15 @@ That is worked out from the engine's rule. The cut looks keep to sizes it leaves
   aircraft take 51 MiB where the tightest cuts would take 23 (agent choice: the marks stay exactly where they were in every view).
 - **For a vehicle wider than it is long, such as the C-27J, its code seems to draw every overlay in an east-facing portrait too small**, at 27/34
   of the body's scale for her. Read from the code only, not seen in the game; it was so before the cut and still is, for her other overlays too.
+  **East is the facing every portrait has unless the Def says otherwise**, the Upgrades tab's pictures included. No shape of cut can put it right
+  in both facings: north wants a cut as wide as the canvas's shape, east one as tall. `displayRotation` set to `North` in her Def's
+  `drawProperties` would (not done; for the owner to choose).
 
-**Left on whole canvases**, from the installed files: the C-27J's defensive aids and fire tank (101 MiB, and about 403 on Waylith), the Osprey's probe,
-radar nose, hoist and jammer (100 MiB), and the trucks' looks (3 to 11 MiB each). `write_look` would cut any of them. The C-27J's body is
-unpacked by Waylith too: a new canvas for a large aircraft should have sides in steps of 64 px or more, so that hers is the last.
+**Left on whole canvases**: the trucks' looks (3 to 11 MiB each, from the installed files), which `write_look` would cut too.
+
+**The C-27J's body is still unpacked by Waylith**, to about 403 MiB. A canvas that stops it is planned and waits for the owner's word
+([the plan](vehicle-c27j.md#a-canvas-waylith-keeps-packed-planned-29-dec-2026)). **For a new aircraft, give the canvas sides in steps of 256 px where
+you can**: they keep seven zoom levels or more, where a step of 64 px may keep only five.
 
 ## The HF wire antennas
 

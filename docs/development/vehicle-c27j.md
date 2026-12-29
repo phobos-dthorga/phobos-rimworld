@@ -181,7 +181,8 @@ The body pick cut into the Def's own parts with Segment Anything on the processo
 art tools' working folder (`parts/7178d782.../review.png`). Each part takes the bulk tanker's damage marks below 60% health, as the
 Osprey's do. **Built** (Vehicles 0.129.0, 27 Nov 2026), after the owner's look at the cut ("the damage looks appears to be okay"): one
 picture per part by `export_c27j.py`, and the cracked glass by the tool every vehicle's glass uses. Each is cut to its own marks since
-Vehicles 0.192.1 ([how](damage-marks.md#each-look-cut-to-its-own-marks)).
+Vehicles 0.192.1, and so are the defensive aids pods and the fire-fighting tank's pipe since 0.192.2
+([how](damage-marks.md#each-look-cut-to-its-own-marks)).
 
 | Part (the Def's key) | Cut | Score |
 | --- | --- | --- |
@@ -192,6 +193,43 @@ Vehicles 0.192.1 ([how](damage-marks.md#each-look-cut-to-its-own-marks)).
 | Tail | Tailplane and fin | 0.98 |
 
 The paint repair from the same session's grid map was tried and is not used: 0 visible flecks with or without it (`export_c27j.py`).
+
+### A canvas Waylith keeps packed (planned 29 Dec 2026)
+
+**Not built: it waits for the owner's word**, as they asked to see the plan before the body's pictures are touched.
+
+**Why.** Her six body pictures (three facings and their paint masks) are 75.7 MiB of files. The Waylith engine, which the owner plays on, unpacks
+them to about **403 MiB**, because 3,240 px can be halved only once and still be a multiple of four
+(phobos-modkit's `docs/rimworld-textures.md`). Worked out from the engine's rule and the installed files, not read from the graphics card.
+
+**The plan: 4,096 x 3,328 px**, 34.1333 x 27.7333 cells at the same 120 px a cell. Clear space is added all round, 8 px left and right and 44 px
+top and bottom, by script from the pictures that ship now. The body isn't drawn, cut out or painted again, so not a pixel of her changes, and
+she keeps her size and her place.
+
+| Canvas | Files | On Waylith | Zoom levels kept | Smallest |
+| --- | --- | --- | --- | --- |
+| 4,080 x 3,240 (now) | 75.7 MiB | about 403 MiB | all, unpacked | |
+| 4,096 x 3,264 | 76.5 MiB | 76.5 MiB | 5 | 256 x 204 px, 7.5 px a cell |
+| **4,096 x 3,328** | 78.0 MiB | **78.0 MiB** | 7 | 64 x 52 px, 1.9 px a cell |
+| 4,096 x 3,584 | 84.0 MiB | 84.0 MiB | 8 | 32 x 28 px |
+
+3,264 is the nearest step, but with five levels she could shimmer when zoomed far out with a camera mod. 3,328 is 13 x 256, and keeps two more
+levels for 1.5 MiB.
+
+**What changes with it:**
+
+- `drawSize` in three places: her Def, her blueprint (both in `Vehicle_C27J.xml`) and the protected raider's kind (`RaiderVehicleKinds.xml`).
+- `C27J.transform.json`, `C27J.layout.json` and the exporter's `DRAW`, so a later export lands on the same canvas.
+- **Not** her damage looks, her upgrades' overlays, her propellers, her gun or any fitting's picture: each is placed in cells from her middle,
+  which doesn't move. The cuts keep the shape a portrait needs on the new canvas too.
+
+**What a player could notice:**
+
+- In square portraits she is drawn 2.6% smaller, as the canvas round her is taller.
+- A tuning rig reaches her from one cell further ahead and behind, as that reach is measured from the picture's size and rounded up.
+- A paint pattern laid over her may sit very slightly differently, under 3% (not checked in Vehicle Framework's shader).
+
+**Done when** each new picture, its added border taken off, is the same as today's to the pixel, and her Def, blueprint and raider agree.
 
 ## Order of work (agent's proposal)
 
