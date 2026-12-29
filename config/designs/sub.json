@@ -1681,7 +1681,10 @@
         "record: docs/development/strategic-submarine-order.md"
       ],
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-29",
+        "words": "Go for s1 to s2 but as a new session. Then s3 to s4 can continue as new sessions thusly from there."
+      },
       "rows": [
         "SO1-SO5",
         "SO14-SO17",
@@ -1697,7 +1700,10 @@
         "record: docs/development/strategic-submarine-order.md"
       ],
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-29",
+        "words": "Go for s1 to s2 but as a new session. Then s3 to s4 can continue as new sessions thusly from there."
+      },
       "after": [
         "sub-so-s1"
       ],
@@ -1714,7 +1720,10 @@
         "record: docs/development/strategic-submarine-order.md"
       ],
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-29",
+        "words": "Go for s1 to s2 but as a new session. Then s3 to s4 can continue as new sessions thusly from there."
+      },
       "after": [
         "sub-so-s1"
       ],
@@ -1732,7 +1741,10 @@
         "record: docs/development/strategic-submarine-order.md"
       ],
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-29",
+        "words": "Go for s1 to s2 but as a new session. Then s3 to s4 can continue as new sessions thusly from there."
+      },
       "after": [
         "sub-so-s1"
       ],

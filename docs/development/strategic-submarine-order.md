@@ -1,7 +1,9 @@
 # Buying her whole: a missile boat ordered from another faction's yard (29 Dec 2026)
 
 **Status (29 Dec 2026):** designed on the owner's word of 29 Dec 2026 ("yes, write up the shipyard order design with question cards"); no slice
-of it has a go, so no slice has been started. **The owner answered all eight cards the same day** ([the cards](#the-cards)): seven as the agent leaned, and **a new
+has been started. **The owner gave the go for its first four slices that evening** [O], by card: "Go for s1 to s2 but as a new session. Then s3 to s4
+can continue as new sessions thusly from there." So `sub-so-s1` and `sub-so-s2` are for one new session, and `sub-so-s3` and `sub-so-s4` for new
+sessions after it (that all four have their go is the agent's reading [A]). **The owner answered all eight cards the same day** ([the cards](#the-cards)): seven as the agent leaned, and **a new
 boat in 60 days, not 120**, so the stage days, the days the payments fall on and a shipyard's saving were worked out again. It is Part M of
 [the strategic submarine](strategic-submarine.md), rows SO1 to SO29; its slices are `sub-so-s1` to `sub-so-s5` in `config/designs/sub.json`.
 
@@ -183,10 +185,10 @@ flowchart LR
 
 | Slice | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
-| `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | A go |
-| `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | `sub-so-s1`; a go |
-| `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | `sub-so-s1`; a go |
-| `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | `sub-so-s1`; a go |
+| `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | Nothing: it has its go (29 Dec 2026), for a new session with `sub-so-s2` |
+| `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | `sub-so-s1`; it has its go, for the same session |
+| `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | `sub-so-s1` and `sub-so-s2` first, as the owner ordered them; it has its go, for a later session |
+| `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | The same; it has its go, for a later session |
 | `sub-so-s5` | A sketch: the later ideas | SO24 to SO29 | Firming |
 
 **Every card is answered (29 Dec 2026), so each slice waits only for its go.** The first slice alone answers the owner's question: a boat, bought outright, the same day.
@@ -233,6 +235,8 @@ third payment has a day.
   one (`ob-pirates`), her figures by her maker (`sh-sister-differs`), missiles sold by nobody.
 - **The owner, by card, 29 Dec 2026:** both ways of buying; close friends who keep one; 105,000 silver; **60 days for a new one**; up to half in goods; held for a year
   if you fall out, then theirs; home either way; her maker knows her sound until it is changed.
+- **The owner, by card, that evening:** the go for `sub-so-s1` and `sub-so-s2`, as a new session, with `sub-so-s3` and `sub-so-s4` to follow as new
+  sessions (beside it on the card: a go for `sub-so-s1` only, the agent's lean; a go for all four in order; not yet).
 - **The agent's, for the owner to revise:** everything marked [A], and above all: no shipyard hall needed; one price for both ways; the four
   parts and the days they fall on; afloat at the end of the third stage; a shipyard's tenth, fifth and three tenths; goods brought early; the alert from seven days
   before; one order at a time; 15 days' wait; a quarter of her fuel; 2,000 silver to have her brought; 6 dB; +10 trust.
