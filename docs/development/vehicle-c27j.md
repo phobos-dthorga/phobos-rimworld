@@ -180,7 +180,8 @@ The body pick cut into the Def's own parts with Segment Anything on the processo
 `assets/phobos-vehicles/requests/c27j-parts.json`, boxes from the plan checked against the pick). The review picture is kept in the
 art tools' working folder (`parts/7178d782.../review.png`). Each part takes the bulk tanker's damage marks below 60% health, as the
 Osprey's do. **Built** (Vehicles 0.129.0, 27 Nov 2026), after the owner's look at the cut ("the damage looks appears to be okay"): one
-picture per part by `export_c27j.py`, and the cracked glass by the tool every vehicle's glass uses.
+picture per part by `export_c27j.py`, and the cracked glass by the tool every vehicle's glass uses. Each is cut to its own marks since
+Vehicles 0.192.1 ([how](damage-marks.md#each-look-cut-to-its-own-marks)).
 
 | Part (the Def's key) | Cut | Score |
 | --- | --- | --- |

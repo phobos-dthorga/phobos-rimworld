@@ -29,6 +29,7 @@ still waiting to be fixed when written up here.
 | "Key binding conflict" in the log | Your default key is one the game's own tabs use | Check `MainButtonDef` hot keys as well as the key bindings |
 | A spread-out job costs its whole time budget every tick | Its cache is thrown away by any change anywhere | Throw away only what the change touches; cap the budget per second |
 | An old game's data, or its whole world, after loading another save | A `static` cache never reset per game | Reset it when the game changes, or keep a weak reference |
+| Hundreds of megabytes of graphics memory for one vehicle | Small overlays drawn on the vehicle's whole canvas | Cut each to what it shows, and place it by offsets |
 | A steady cost that grows with the world or the colony | A lookup done again on every call of a hot path | Test the cheap thing first, and keep what you looked up |
 | A cost every frame while a letter stands or a window is open | Work in a letter's "still open" test, or in drawing | Keep those tests cheap; build text once |
 | A raid named for the wrong town, or a plan used up by a raid that never came | A look ahead at a raid left something behind | Change saved state only once the raid really runs |
@@ -403,6 +404,21 @@ held.RemoveAll(eye => eye.Station.parent.Map?.uniqueID != eye.MapThen);
 **Ours:** the passive radar in Signals and Society (fixed in 0.590.2). On 28 Dec 2026 a gravship took off with a radio terminal aboard, and the
 radar's marks on the world map asked for that terminal's tile. Reading the code for the same mistake found two more, both after a map is
 removed: radars shared by data link, kept for a game hour, and a radio telescope that stayed on its list until the next load.
+
+## A small overlay on a whole canvas
+
+**What you see.** Nothing looks wrong. A memory profiler shows one large vehicle holding hundreds of megabytes of textures.
+
+**Why.** An overlay is easiest to draw on the same canvas as the body: the same `drawSize`, no offset, and it always fits. But an empty pixel
+costs as much memory as a drawn one, in every facing. RimWorld 1.7's engine adds to it: it unpacks a compressed picture to four times
+the memory if the picture, or any of its smaller copies four or more pixels tall, has a height that is not a multiple of four.
+
+**The fix.** Cut each overlay to what it shows, and place it with its own `drawSize` and `drawOffsetNorth`, `East`, `South` and `West`. Use
+heights such as 512, 640 or 1024. For a Vehicle Framework overlay, keep `Vehicles.Graphic_Vehicle`, which turns the offset with the
+vehicle, and mirror the east offset for west. In its portraits a long thin cut can be scaled differently from the body, so check those too.
+
+**Ours:** twelve damage pictures for the C-27J in D'thorga Vehicles, each 4,080 by 3,240 pixels in three facings: 605 MiB of files, now 32
+(fixed in 0.192.1, 29 Dec 2026).
 
 ## Looking things up again on a hot path
 

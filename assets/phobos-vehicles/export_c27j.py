@@ -4,6 +4,7 @@ the art tools' working folder (K: on the owner's PC) with a review card, or ship
 
     python assets/phobos-vehicles/export_c27j.py                                                  stage, with the review card
     python assets/phobos-vehicles/export_c27j.py --out mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J   ship (after review)
+    python assets/phobos-vehicles/export_c27j.py --looks --out mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J   her damage looks alone
 
 What it makes, from the design (docs/development/vehicle-c27j.md, "Art") and the owner's picks of 26 Nov 2026 (body try 1, the
 propeller's try 4 with its outline redrawn by script; requests/c27j-paid-record.md):
@@ -15,10 +16,12 @@ propeller's try 4 with its outline redrawn by script; requests/c27j-paid-record.
                                base), 4.115 m across [P, EASA]
   C27J_PropellerSpin           the same turning: a see-through blur of the blades by script, the spinner kept crisp
   C27J_Damage<Part>            each part's damage look (27 Nov 2026): the bulk tanker's marks clipped to the part's mask from Segment
-                               Anything (requests/c27j-parts.json), shown by Framework's damage looks below 60% health
-  C27J_DamageGlass             cracks over the cockpit's glass, by assets/vehicle-systems/lay_cracked_glass.py, as every vehicle's
+                               Anything (requests/c27j-parts.json), shown by Framework's damage looks below 60% health; cut to its
+                               own marks since 29 Dec 2026 (scripts/art/vehicle_looks.py), never on the whole canvas
+  C27J_DamageGlass             cracks over the cockpit's glass, by assets/vehicle-systems/lay_cracked_glass.py, as every vehicle's, cut alike
   C27J.layout.json             the hubs, the propellers' drawSize and the footprint's reach, in cells from the body's centre (x right, y
-                               forward, facing north): the figures the Def's CompProperties_PhobosPropellers takes
+                               forward, facing north): the figures the Def's CompProperties_PhobosPropellers takes; and under
+                               damage_looks each look's drawSize and offsets, which `vehicle_looks.py xml` prints for the Def
 
 The body's two spinners are darkened to black by script before export (the owner's description of the real one, 26 Nov 2026: "ALL
 BLACK" spinner), so the propeller's own black spinner, narrower than the one the body drew, leaves no grey sliver beside it. The
@@ -31,7 +34,6 @@ import argparse
 import hashlib
 import json
 import math
-import subprocess
 import sys
 from pathlib import Path
 
@@ -43,6 +45,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'scripts' / 'art'))
 import art_paths  # noqa: E402
 import export_vehicle as ev  # noqa: E402
+import vehicle_looks  # noqa: E402
 from export_sprite import ai_background, file_sha256, white_to_alpha  # noqa: E402
 
 G = HERE / 'generated'
@@ -108,7 +111,6 @@ DAMAGE_PARTS = [('Cockpit', ['Cockpit'], 'body', True, (0, 0)),
                 ('LeftMainGear', ['LeftMainGear'], 'tank', False, (200, 700)),
                 ('RightMainGear', ['RightMainGear'], 'body', False, (100, 900)),
                 ('Tail', ['Tail'], 'body', True, (400, 300))]
-CRACKS = ROOT / 'assets/vehicle-systems/generated/cracked-windscreen/cracked-windscreen-1.png'   # One master for every vehicle's glass
 
 
 def sha(path):
@@ -221,37 +223,26 @@ def pipe_overlay(mapping):
     return canvas
 
 
-def damage_look(mapping, folder, parts, source, rotate, start):
-    """A part's damage on the body's canvas: marks clipped to its mask on the pick, shrunk premultiplied by the pick's own mapping,
-    so a hole is the tanker's size in cells (export_vehicle.damage_marks)."""
-    mask = Image.new('L', Image.open(PICK).size, 0)
-    for part in parts:
-        mask = ImageChops.lighter(mask, Image.open(folder / f'{part}.png').convert('L'))
-    box = mask.getbbox()
-    marks = ev.clip_marks(ev.damage_marks(MARKS[source], mapping.total, PIXELS_PER_CELL, rotate), mask, box, start)
-    small = premultiplied(marks, mapping.total)
-    canvas = Image.new('RGBA', tuple(mapping.canvas), (0, 0, 0, 0))
-    tx, ty = box[0] * mapping.total + mapping.offset[0], box[1] * mapping.total + mapping.offset[1]
-    canvas.alpha_composite(small, (max(0, round(tx)), max(0, round(ty))), (max(0, -round(tx)), max(0, -round(ty))))
-    return canvas
+def damage_looks(mapping, out):
+    """Each part's marks and the cockpit's cracked glass, cut to their own marks: the files, and where each goes."""
+    parts, size = art_paths.find('parts', sha(PICK)), Image.open(PICK).size
+    files, looks = [], {}
+    for name, masks, source, rotate, start in DAMAGE_PARTS:
+        marks = vehicle_looks.part_marks([parts / f'{mask}.png' for mask in masks], size, MARKS[source], mapping, PIXELS_PER_CELL, rotate, start)
+        cut, looks[f'{NAME}_Damage{name}'] = vehicle_looks.write_look(marks, out, f'{NAME}_Damage{name}', PIXELS_PER_CELL)
+        files += cut
+    cut, looks[f'{NAME}_DamageGlass'] = vehicle_looks.cracked_glass(out / f'{NAME}_north.png', out, f'{NAME}_DamageGlass', PIXELS_PER_CELL)
+    return files + cut, looks
 
 
-def cracked_glass(out):
-    """Cracks over the cockpit's own glass, by the one tool every vehicle's glass uses (lay_cracked_glass.py), from the shipped north."""
-    tool = ROOT / 'assets/vehicle-systems/lay_cracked_glass.py'
-    subprocess.run([sys.executable, str(tool), str(CRACKS), str(out / f'{NAME}_north.png'), str(out / f'{NAME}_DamageGlass')], check=True)
-    return [out / f'{NAME}_DamageGlass_{facing}.png' for facing in ev.FACINGS]
-
-
-def damage_card(out, colour, path):
+def damage_card(out, looks, colour, path):
     """Every damage look at once over the body, tinted, on dark ground; in game each shows only as its own part wears."""
     body = tinted(Image.open(out / f'{NAME}_north.png').convert('RGBA'), Image.open(out / f'{NAME}_northm.png'), colour)
     canvas = Image.new('RGBA', body.size, PREVIEW['stone'] + (255,))
     canvas.alpha_composite(body)
     plain = canvas.copy()
-    for name, *_ in DAMAGE_PARTS:
-        canvas.alpha_composite(Image.open(out / f'{NAME}_Damage{name}_north.png'))
-    canvas.alpha_composite(Image.open(out / f'{NAME}_DamageGlass_north.png'))
+    for name, place in looks.items():
+        canvas.alpha_composite(vehicle_looks.laid(Image.open(out / f'{name}_north.png'), place, body.size, PIXELS_PER_CELL))
     half = (body.width // 2, body.height // 2)
     card = Image.new('RGB', (half[0] * 2 + 30, half[1]), (30, 30, 32))
     card.paste(plain.resize(half, Image.LANCZOS).convert('RGB'), (0, 0))
@@ -386,12 +377,22 @@ def review_card(out, layout, colour, path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, help='where to write the textures (default: the art working folder, staged)')
+    parser.add_argument('--looks', action='store_true', help='with --out: the damage looks and cracked glass alone, on the body already there')
     args = parser.parse_args(argv)
     ev.PIXELS_PER_CELL = PIXELS_PER_CELL       # export_body reads it at call time
     work = art_paths.work('c27j-export')
     out = (ROOT / args.out) if args.out and not args.out.is_absolute() else (args.out or work / 'textures')
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
+    card_path = art_paths.work('cards', 'c27j-export') / '02-c27j-damage.png'
+    if args.looks:
+        record_path = art_paths.record_path(out / f'{NAME}.c27j-export.json')
+        prescale = json.loads(record_path.read_text(encoding='utf-8'))['prescale']
+        files, looks = damage_looks(Mapping(prescale, json.loads((out / f'{NAME}.transform.json').read_text(encoding='utf-8'))), out)
+        vehicle_looks.replace_looks(out / f'{NAME}.layout.json', record_path, files, looks)
+        colour = json.loads((out / f'{NAME}.layout.json').read_text(encoding='utf-8'))['body']['colours']['color']
+        print(f'{len(files)} damage look pictures in {out}; card: {damage_card(out, looks, tuple(colour), card_path)}')
+        return 0
 
     body_master, prescale = prepare_body(work)
     result = ev.export_body(body_master, out, NAME, CELLS_LONG, DRAW, PAINT['main_hue'], PAINT['accent_hue'], PAINT['min_saturation'],
@@ -412,10 +413,8 @@ def main(argv=None):
     gun_path = out / f'{NAME}_GunKit.png'
     gun_turret().save(gun_path, optimize=True)
     files.append(gun_path)
-    parts = art_paths.find('parts', sha(PICK))
-    for name, masks, source, rotate, start in DAMAGE_PARTS:
-        files += ev.write_facings(damage_look(mapping, parts, masks, source, rotate, start), out, f'{NAME}_Damage{name}')
-    files += cracked_glass(out)
+    look_files, looks = damage_looks(mapping, out)
+    files += look_files
     hubs = {side: mapping.cells(x, base) for side, (x, _, base) in SPINNERS.items()}
     across = round((abs(hubs['Left'][0]) + abs(hubs['Right'][0])) / 2, 2)
     forward = round((hubs['Left'][1] + hubs['Right'][1]) / 2, 2)
@@ -426,7 +425,8 @@ def main(argv=None):
                              'hubs_as_measured': hubs, 'hub_is': "the blade plane at the spinner's base, on the nacelle's centre line",
                              'picture': measured},
               'footprint': {'size': list(FOOTPRINT), 'reaches_forward_cells': FOOTPRINT[1] / 2, 'nose_at_cells': nose,
-                            'half_width_cells': FOOTPRINT[0] / 2, 'fuselage_half_width_cells': round(3.70 / 2 * CELLS_A_METRE, 2)}}
+                            'half_width_cells': FOOTPRINT[0] / 2, 'fuselage_half_width_cells': round(3.70 / 2 * CELLS_A_METRE, 2)},
+              'damage_looks': looks}
     (out / f'{NAME}.layout.json').write_text(json.dumps(layout, indent=2), encoding='utf-8')
     record = {'tool': 'assets/phobos-vehicles/export_c27j.py', 'pick': PICK.relative_to(ROOT).as_posix(), 'pick_sha256': sha(PICK),
               'propeller': PROPELLER.relative_to(ROOT).as_posix(), 'propeller_sha256': sha(PROPELLER),
@@ -435,7 +435,7 @@ def main(argv=None):
               'prescale': prescale, 'paint': PAINT, 'pixels_a_cell': PIXELS_PER_CELL, 'files': {p.name: sha(p) for p in files}}
     art_paths.record_path(out / f'{NAME}.c27j-export.json').write_text(json.dumps(record, indent=2), encoding='utf-8')
     card = review_card(out, layout, tuple(result['colours']['color']), art_paths.work('cards', 'c27j-export') / '01-c27j-body-propellers.png')
-    damage_card(out, tuple(result['colours']['color']), art_paths.work('cards', 'c27j-export') / '02-c27j-damage.png')
+    damage_card(out, looks, tuple(result['colours']['color']), card_path)
     print(f'hubs {layout["propellers"]["hubs"]} (measured {hubs}); propeller drawSize {list(PROPELLER_DRAW)}')
     print(f'{len(files)} textures in {out}; card: {card}')
     return 0

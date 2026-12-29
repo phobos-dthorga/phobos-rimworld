@@ -7,7 +7,7 @@ Made on 18 and 19 Nov 2026: **AI-generated**, every master picked by the owner. 
 - **Exported** by `assets/phobos-vehicles/export_osprey.py` at 128 px a cell: the body 20.5 cells nose to tail on a 19 x 21 canvas; east and south are the north turned. The background AI looked at every master first.
 - **Paint:** the airframe's grey is the main paint, the orange bands the second; glass and the overlays' hardware stay bare; thin seam lines take the paint of the panels around them (the owner's look of 19 Nov 2026). Repaired with Segment Anything's parts map.
 - **Turrets** (the ramp guns) are centred on their mount, barrel up. **Rotor and nacelles** are pieces for our own renderer, at the body's scale; `Osprey.layout.json` gives where they sit.
-- **Damage looks** are our bulk tanker's damage marks (OpenAI gpt-image-2, 8 Nov 2026), cut to each part's mask by `derive_osprey_parts.py`. Agent placements, for the owner to revise.
+- **Damage looks** are our bulk tanker's damage marks (OpenAI gpt-image-2, 8 Nov 2026), cut to each part's mask by `derive_osprey_parts.py`. Agent placements, for the owner to revise. Since 29 Dec 2026 each look, and the cracked glass below, is a picture of its own marks only, without the empty canvas round them (`scripts/art/vehicle_looks.py`, by `export_osprey.py --looks`): not a pixel of a mark changed, and laid back by the Def's figures they matched the pictures shipped before in all four facings.
 - Not yet seen in game.
 
 | Texture | Master | Made | Master SHA-256 |
@@ -42,6 +42,6 @@ turned. Shown by D'thorga Framework's damage looks while the glass part is below
 
 | Texture | SHA-256 |
 | --- | --- |
-| Osprey_DamageGlass_north | `5caab4e1761bf3d7abc77a08a0a401bf781ba5b70def0fa5e9cfcf071fe0c8c1` |
-| Osprey_DamageGlass_east | `828f32481a3fbb9c946b38077f38cb2f2833deae2e5fbe4c1dabdebcc54ed023` |
-| Osprey_DamageGlass_south | `41fc4b5a2bb2f9d897dde46fec1a7f4b0da4e589bc4668001c595c050f8f2e1c` |
+| Osprey_DamageGlass_north | `ddc8dd7b1275bfa8f3d2ea9c2a90e029e5b939b32ff0840ed6428999be927e07` |
+| Osprey_DamageGlass_east | `4e8c7eecab3ab0a9ede79b988348fcbf6d48619c26a81345f0848207901c96ad` |
+| Osprey_DamageGlass_south | `6ee3e7725479ff5dc0222c74d6ae4e8ea81819cf09fa61a3fb488d9fe1b18ae5` |

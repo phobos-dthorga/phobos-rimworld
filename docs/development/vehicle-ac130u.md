@@ -225,6 +225,9 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
   - **Changed there from this row** [A]: the guns, wing stores and heat shields are drawn alone and laid on by script, not as edits of the body, by the owner's rule of 22 Nov 2026; **four propellers are added**,
     made by script from the Spartan's; the heat shield is shared with the Spartan's (GP1).
   - **Each damage look is cut to its own part** [A], never drawn on the whole canvas: at her size the whole-canvas way would take about 740 MiB of graphics memory, worked out and not measured.
+    **The code is ready** (29 Dec 2026): `scripts/art/vehicle_looks.py`, which the C-27J's exporter shows in use
+    ([how](damage-marks.md#each-look-cut-to-its-own-marks)). Give her body a canvas with sides in steps of 64 px: the C-27J's is not, and the
+    Waylith engine unpacks it to four times the memory.
 - **GS35. Her own sounds** [A]: four turboprops, and each gun's own voice. They wait for a go for generating.
 
 ## Thought through ahead

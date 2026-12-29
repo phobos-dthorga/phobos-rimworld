@@ -59,7 +59,8 @@ built](../architecture.md).
   "needs service". The part's tooltip gives its armour class and what it stops. Plain words: Good, Worn (0.7), Poor (0.4), Bad,
   Destroyed.
 - **The damage sheet** draws the vehicle with its hurt parts' cells tinted. **Damage looks** show an overlay per part below a
-  health share (0.7 as shipped) on seven of D'thorga Vehicles' designs, six with cracked-glass marks.
+  health share (0.7 as shipped) on seven of D'thorga Vehicles' designs, six with cracked-glass marks. The C-27J's and the Osprey's are
+  each a small picture of the part's own marks ([how](../damage-marks.md#each-look-cut-to-its-own-marks)).
 
 ### Body integrity and destruction
 

@@ -88,5 +88,175 @@
       2047.5,
       2046.5
     ]
+  },
+  "damage_looks": {
+    "Osprey_DamageCockpit": {
+      "draw_size": [
+        4.5,
+        4.5
+      ],
+      "offsets": {
+        "north": [
+          0.5,
+          8.0
+        ],
+        "east": [
+          8.0,
+          -0.5
+        ],
+        "south": [
+          -0.5,
+          -8.0
+        ],
+        "west": [
+          -8.0,
+          -0.5
+        ]
+      }
+    },
+    "Osprey_DamageForwardCabin": {
+      "draw_size": [
+        6.5,
+        7.0
+      ],
+      "offsets": {
+        "north": [
+          -0.0625,
+          2.75
+        ],
+        "east": [
+          2.75,
+          0.0625
+        ],
+        "south": [
+          0.0625,
+          -2.75
+        ],
+        "west": [
+          -2.75,
+          0.0625
+        ]
+      }
+    },
+    "Osprey_DamageAftCabin": {
+      "draw_size": [
+        9.5,
+        10.0
+      ],
+      "offsets": {
+        "north": [
+          -0.25,
+          -5.1875
+        ],
+        "east": [
+          -5.1875,
+          0.25
+        ],
+        "south": [
+          0.25,
+          5.1875
+        ],
+        "west": [
+          5.1875,
+          0.25
+        ]
+      }
+    },
+    "Osprey_DamageLeftWing": {
+      "draw_size": [
+        6.5,
+        6.0
+      ],
+      "offsets": {
+        "north": [
+          -3.875,
+          2.0625
+        ],
+        "east": [
+          2.0625,
+          3.875
+        ],
+        "south": [
+          3.875,
+          -2.0625
+        ],
+        "west": [
+          -2.0625,
+          3.875
+        ]
+      }
+    },
+    "Osprey_DamageRightWing": {
+      "draw_size": [
+        6.5,
+        6.0
+      ],
+      "offsets": {
+        "north": [
+          4.4375,
+          1.375
+        ],
+        "east": [
+          1.375,
+          -4.4375
+        ],
+        "south": [
+          -4.4375,
+          -1.375
+        ],
+        "west": [
+          -1.375,
+          -4.4375
+        ]
+      }
+    },
+    "Osprey_DamageTail": {
+      "draw_size": [
+        7.5,
+        7.0
+      ],
+      "offsets": {
+        "north": [
+          0.0,
+          -8.375
+        ],
+        "east": [
+          -8.375,
+          0.0
+        ],
+        "south": [
+          0.0,
+          8.375
+        ],
+        "west": [
+          8.375,
+          0.0
+        ]
+      }
+    },
+    "Osprey_DamageGlass": {
+      "draw_size": [
+        3.0,
+        3.0
+      ],
+      "offsets": {
+        "north": [
+          0.0,
+          8.0
+        ],
+        "east": [
+          8.0,
+          0.0
+        ],
+        "south": [
+          0.0,
+          -8.0
+        ],
+        "west": [
+          -8.0,
+          0.0
+        ]
+      }
+    }
   }
 }

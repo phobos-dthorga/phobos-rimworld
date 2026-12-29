@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.192.1] - 2026-12-29 - Draft
+
+The damage pictures of the C-27J and the Osprey, each cut to its own marks (docs/development/damage-marks.md, "Each look cut to its own marks"), on the owner's request of 29 Dec 2026. The figures are the sizes of
+the encoded files in the owner's install, before and after. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The C-27J Spartan and the V-22 Osprey take far less graphics memory.** Their damage pictures were mostly empty space. Without it they take about 51 MB instead of 780 MB, and look the same.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing in a save changes.
+
 ## [0.192.0] - 2026-12-29 - Draft
 
 Fuel tanks that survive on the C-27J and the Osprey (docs/development/aircraft-protection.md, GP12 to GP15 and GP23): slice gp-s2, on the owner's go of 29 Dec 2026 and their cards the same day. Needs D'thorga

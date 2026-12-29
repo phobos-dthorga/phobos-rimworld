@@ -758,7 +758,9 @@
         </sides>
       </li>
       <!-- Damage pictures while a part is below 60% health: the bulk tanker's marks cut to each part's outline by
-           assets/phobos-vehicles/derive_osprey_parts.py (19 Nov 2026). The nacelles' come with the renderer. Agent placements. -->
+           assets/phobos-vehicles/derive_osprey_parts.py (19 Nov 2026). The nacelles' come with the renderer. Agent placements. Each is
+           cut to its own marks (D'thorga Vehicles 0.192.1): its drawSize and offsets are Osprey.layout.json's, printed by
+           scripts/art/vehicle_looks.py xml. -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
         <looks>
           <!-- Cracked or broken glass (Framework 0.238.0, VG11; the owner's picks of 23 Nov 2026): cracks only, over the glass as
@@ -770,8 +772,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/Osprey/Osprey_DamageGlass</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(19, 21)</drawSize>
+                <drawSize>(3, 3)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0, 0, 8)</drawOffsetNorth>
+                <drawOffsetEast>(8, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, -8)</drawOffsetSouth>
+                <drawOffsetWest>(-8, 0, 0)</drawOffsetWest>
                 <layer>3</layer>
               </graphicData>
             </overlay>
@@ -782,8 +788,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/Osprey/Osprey_DamageCockpit</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(19, 21)</drawSize>
+                <drawSize>(4.5, 4.5)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0.5, 0, 8)</drawOffsetNorth>
+                <drawOffsetEast>(8, 0, -0.5)</drawOffsetEast>
+                <drawOffsetSouth>(-0.5, 0, -8)</drawOffsetSouth>
+                <drawOffsetWest>(-8, 0, -0.5)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -794,8 +804,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/Osprey/Osprey_DamageForwardCabin</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(19, 21)</drawSize>
+                <drawSize>(6.5, 7)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-0.0625, 0, 2.75)</drawOffsetNorth>
+                <drawOffsetEast>(2.75, 0, 0.0625)</drawOffsetEast>
+                <drawOffsetSouth>(0.0625, 0, -2.75)</drawOffsetSouth>
+                <drawOffsetWest>(-2.75, 0, 0.0625)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -806,8 +820,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/Osprey/Osprey_DamageAftCabin</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(19, 21)</drawSize>
+                <drawSize>(9.5, 10)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-0.25, 0, -5.1875)</drawOffsetNorth>
+                <drawOffsetEast>(-5.1875, 0, 0.25)</drawOffsetEast>
+                <drawOffsetSouth>(0.25, 0, 5.1875)</drawOffsetSouth>
+                <drawOffsetWest>(5.1875, 0, 0.25)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -818,8 +836,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/Osprey/Osprey_DamageLeftWing</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(19, 21)</drawSize>
+                <drawSize>(6.5, 6)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-3.875, 0, 2.0625)</drawOffsetNorth>
+                <drawOffsetEast>(2.0625, 0, 3.875)</drawOffsetEast>
+                <drawOffsetSouth>(3.875, 0, -2.0625)</drawOffsetSouth>
+                <drawOffsetWest>(-2.0625, 0, 3.875)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -830,8 +852,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/Osprey/Osprey_DamageRightWing</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(19, 21)</drawSize>
+                <drawSize>(6.5, 6)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(4.4375, 0, 1.375)</drawOffsetNorth>
+                <drawOffsetEast>(1.375, 0, -4.4375)</drawOffsetEast>
+                <drawOffsetSouth>(-4.4375, 0, -1.375)</drawOffsetSouth>
+                <drawOffsetWest>(-1.375, 0, -4.4375)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -842,8 +868,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/Osprey/Osprey_DamageTail</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(19, 21)</drawSize>
+                <drawSize>(7.5, 7)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0, 0, -8.375)</drawOffsetNorth>
+                <drawOffsetEast>(-8.375, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, 8.375)</drawOffsetSouth>
+                <drawOffsetWest>(8.375, 0, 0)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>

@@ -662,7 +662,8 @@
       </li>
       <!-- Damage pictures while a part is below 60% health (D'thorga Vehicles 0.129.0; the owner saw the parts cut on 27 Nov 2026): the
            bulk tanker's marks clipped to each part's outline from Segment Anything, by assets/phobos-vehicles/export_c27j.py, as the
-           Osprey's are. Agent placements. Over the fits' overlays (layer 1), under nothing else. -->
+           Osprey's are. Agent placements. Over the fits' overlays (layer 1), under nothing else. Each is cut to its own marks (D'thorga
+           Vehicles 0.192.1): its drawSize and offsets are C27J.layout.json's, printed by scripts/art/vehicle_looks.py xml. -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
         <looks>
           <!-- Cracked or broken glass, as every vehicle's (Framework 0.238.0): cracks only, over the cockpit's glass as drawn, shown
@@ -674,8 +675,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageGlass</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(4.2667, 3.2)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0, 0, 9.9)</drawOffsetNorth>
+                <drawOffsetEast>(9.9, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, -9.9)</drawOffsetSouth>
+                <drawOffsetWest>(-9.9, 0, 0)</drawOffsetWest>
                 <layer>3</layer>
               </graphicData>
             </overlay>
@@ -686,8 +691,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageCockpit</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(4.2667, 3.2)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0.1333, 0, 10.7667)</drawOffsetNorth>
+                <drawOffsetEast>(10.7667, 0, -0.1333)</drawOffsetEast>
+                <drawOffsetSouth>(-0.1333, 0, -10.7667)</drawOffsetSouth>
+                <drawOffsetWest>(-10.7667, 0, -0.1333)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -698,8 +707,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageForwardHold</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(4.8, 3.7333)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-0.1333, 0, 6.0333)</drawOffsetNorth>
+                <drawOffsetEast>(6.0333, 0, 0.1333)</drawOffsetEast>
+                <drawOffsetSouth>(0.1333, 0, -6.0333)</drawOffsetSouth>
+                <drawOffsetWest>(-6.0333, 0, 0.1333)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -710,8 +723,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageCentreHold</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(4.2667, 3.2)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-0.0667, 0, 0.3)</drawOffsetNorth>
+                <drawOffsetEast>(0.3, 0, 0.0667)</drawOffsetEast>
+                <drawOffsetSouth>(0.0667, 0, -0.3)</drawOffsetSouth>
+                <drawOffsetWest>(-0.3, 0, 0.0667)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -722,8 +739,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageAftHold</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(9.0667, 6.9333)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0.2667, 0, -6.7)</drawOffsetNorth>
+                <drawOffsetEast>(-6.7, 0, -0.2667)</drawOffsetEast>
+                <drawOffsetSouth>(-0.2667, 0, 6.7)</drawOffsetSouth>
+                <drawOffsetWest>(6.7, 0, -0.2667)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -734,8 +755,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageLeftWing</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(15.4667, 3.7333)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-8.8, 0, 1.3667)</drawOffsetNorth>
+                <drawOffsetEast>(1.3667, 0, 8.8)</drawOffsetEast>
+                <drawOffsetSouth>(8.8, 0, -1.3667)</drawOffsetSouth>
+                <drawOffsetWest>(-1.3667, 0, 8.8)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -746,8 +771,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageRightWing</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(16, 3.2)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(9, 0, 1.1667)</drawOffsetNorth>
+                <drawOffsetEast>(1.1667, 0, -9)</drawOffsetEast>
+                <drawOffsetSouth>(-9, 0, -1.1667)</drawOffsetSouth>
+                <drawOffsetWest>(-1.1667, 0, -9)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -758,8 +787,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageLeftNacelle</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(13.8667, 10.6667)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-5, 0, 3.0333)</drawOffsetNorth>
+                <drawOffsetEast>(3.0333, 0, 5)</drawOffsetEast>
+                <drawOffsetSouth>(5, 0, -3.0333)</drawOffsetSouth>
+                <drawOffsetWest>(-3.0333, 0, 5)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -770,8 +803,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageRightNacelle</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(13.8667, 10.6667)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(5.2667, 0, 2.9667)</drawOffsetNorth>
+                <drawOffsetEast>(2.9667, 0, -5.2667)</drawOffsetEast>
+                <drawOffsetSouth>(-5.2667, 0, -2.9667)</drawOffsetSouth>
+                <drawOffsetWest>(-2.9667, 0, -5.2667)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -782,8 +819,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageLeftMainGear</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(4.2667, 3.2)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-2.4667, 0, -0.8333)</drawOffsetNorth>
+                <drawOffsetEast>(-0.8333, 0, 2.4667)</drawOffsetEast>
+                <drawOffsetSouth>(2.4667, 0, 0.8333)</drawOffsetSouth>
+                <drawOffsetWest>(0.8333, 0, 2.4667)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -794,8 +835,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageRightMainGear</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(3.7333, 2.6667)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(2.6, 0, -0.5667)</drawOffsetNorth>
+                <drawOffsetEast>(-0.5667, 0, -2.6)</drawOffsetEast>
+                <drawOffsetSouth>(-2.6, 0, 0.5667)</drawOffsetSouth>
+                <drawOffsetWest>(0.5667, 0, -2.6)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
@@ -806,8 +851,12 @@
               <graphicData>
                 <texPath>Phobos/Vehicles/C27J/C27J_DamageTail</texPath>
                 <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-                <drawSize>(34, 27)</drawSize>
+                <drawSize>(13.3333, 2.6667)</drawSize>
                 <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0, 0, -10.8333)</drawOffsetNorth>
+                <drawOffsetEast>(-10.8333, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, 10.8333)</drawOffsetSouth>
+                <drawOffsetWest>(10.8333, 0, 0)</drawOffsetWest>
                 <layer>2</layer>
               </graphicData>
             </overlay>
