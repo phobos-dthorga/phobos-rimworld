@@ -1674,7 +1674,7 @@
     },
     {
       "id": "sub-so-s1",
-      "name": "Buy the missile boat a faction has: who sells, the order window, the price, collecting her at their town, what the seller knows, treaties, their ledger (Part M)",
+      "name": "Buy the missile boat a close friend has, for 105,000 silver: who sells, the order window, collecting her at their town, what the seller knows, treaties, their ledger (Part M)",
       "touches": [
         "src/PhobosSubmarines/Fleets/",
         "src/PhobosFramework.Vehicles/Sales/AircraftSales.cs",
@@ -1691,7 +1691,7 @@
     },
     {
       "id": "sub-so-s2",
-      "name": "One built to order: her stages, four payments, goods, and what can go wrong (Part M)",
+      "name": "One built to order in 60 days: her stages, four payments, up to half of it in goods, held for a year if you fall out, and what else can go wrong (Part M)",
       "touches": [
         "src/PhobosSubmarines/",
         "record: docs/development/strategic-submarine-order.md"
@@ -1707,7 +1707,7 @@
     },
     {
       "id": "sub-so-s3",
-      "name": "Their crew brings her to a mooring of yours (Part M)",
+      "name": "Their crew brings her to a mooring of yours, for 2,000 silver more (Part M)",
       "touches": [
         "src/PhobosSubmarines/",
         "src/PhobosFramework.Vehicles/Harbour/",
@@ -1724,7 +1724,7 @@
     },
     {
       "id": "sub-so-s4",
-      "name": "Who notices a bought boat: her maker knows her sound, friends are told, the news, trust (Part M)",
+      "name": "Who notices a bought boat: her maker knows her sound until it is changed, friends are told, the news, trust (Part M)",
       "touches": [
         "src/PhobosSubmarines/World/",
         "src/PhobosFramework.Vehicles/Rooms/",

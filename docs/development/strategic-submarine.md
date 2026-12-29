@@ -386,8 +386,8 @@ the owner answered its eleven `yd-` cards the same day). **All of it is built** 
 ## Part M: buying her whole
 
 **Part M has its own record, [buying her whole](strategic-submarine-order.md)** (29 Dec 2026, SO1 to SO29): one bought from a faction that keeps
-one, or built to order in its yard. Written on the owner's question of that day, "Where and how can I just outright buy one?". Its eight `so-`
-cards wait, and so does a go for each of its slices.
+one, or built to order in its yard in 60 days. Written on the owner's question of that day, "Where and how can I just outright buy one?". The owner
+answered its eight `so-` cards the same day; a go for each of its slices still waits, and nothing of it is built.
 
 ## Her own things
 

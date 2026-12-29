@@ -1,11 +1,12 @@
 # Buying her whole: a missile boat ordered from another faction's yard (29 Dec 2026)
 
 **Status (29 Dec 2026):** designed on the owner's word of 29 Dec 2026 ("yes, write up the shipyard order design with question cards"); no slice
-of it has a go. **Eight cards wait** ([the cards](#the-cards)). It is Part M of [the strategic submarine](strategic-submarine.md), rows SO1 to
-SO29; its slices are `sub-so-s1` to `sub-so-s5` in `config/designs/sub.json`.
+of it has a go, so no slice has been started. **The owner answered all eight cards the same day** ([the cards](#the-cards)): seven as the agent leaned, and **a new
+boat in 60 days, not 120**, so the stage days, the days the payments fall on and a shipyard's saving were worked out again. It is Part M of
+[the strategic submarine](strategic-submarine.md), rows SO1 to SO29; its slices are `sub-so-s1` to `sub-so-s5` in `config/designs/sub.json`.
 
 **The answer first.** You buy her from a faction that already keeps one. **Two ways**: the boat they have, now and worn; or a new one built to
-order, in about 120 days (two of the game's years), paid for in four parts. The order is placed from the comms console. **No town needs a D'thorga Industry shipyard for
+order, in about 60 days (one of the game's years), paid for in four parts. The order is placed from the comms console. **No town needs a D'thorga Industry shipyard for
 it**: every such faction's own boat was built somewhere, and that is the yard. A shipyard hall only makes it quicker.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** read in our code or data on 29 Dec
@@ -48,7 +49,7 @@ United States supplied missiles and tubes and Britain built its own boats [S: Wi
 | --- | --- |
 | **What it lets the player do** | Have a missile boat with no dry dock and no season of work, for a great deal of silver and a good friend. Get a second boat, so that one is always at sea (WM14) |
 | **What it stops them doing** | Buying one from a stranger, or with no thought for the seller: quarrel with them and you lose her |
-| **How it changes the way they play** | Goodwill with a faction that keeps a boat becomes worth something. For two years the seller's wars are your business |
+| **How it changes the way they play** | Goodwill with a faction that keeps a boat becomes worth something. For a year the seller's wars are your business |
 | **Who else notices** | The seller, who knows her sound for good (SO19); every neighbour, by the news and the seas (SO20); any treaty partner who counts launchers (SO22); the seller's own fleet, which is a boat short (SO23) |
 
 ## The idea in one picture
@@ -58,7 +59,7 @@ flowchart LR
     A["Comms console: who keeps a boat and is a close friend"] --> B{"Which one?"}
     B -->|"the one they have"| C["Pay in full"]
     B -->|"a new one"| D["Sign: pay 30%"]
-    D --> E["Hulls joined: 20%"] --> F["Afloat: 20%"] --> G["Finished: 30%"]
+    D --> E["Day 21, hulls joined: 20%"] --> F["Day 35, afloat: 20%"] --> G["Day 60, finished: 30%"]
     D -.->|"war, or no payment"| X["Held, then lost"]
     C --> H["Handed over at their town"]
     G --> H
@@ -70,23 +71,23 @@ flowchart LR
 
 | # | Row | What it is |
 | --- | --- | --- |
-| SO1 | **Who sells** [A; card `so-who`] | A faction that keeps a boat of her class at a coast town (the ledger of OB1 to OB4 [C]), and is your **ally or at 75 goodwill or more**, the figure aircraft sales, wars and treaties use [C]. Pirates who keep one count, as the owner chose for OB1. Each seller that qualifies is a row in the window, and so is one that keeps a boat but is not close enough, greyed with the goodwill it lacks |
+| SO1 | **Who sells** [O, card `so-who`] | A faction that keeps a boat of her class at a coast town (the ledger of OB1 to OB4 [C]), and is your **ally or at 75 goodwill or more**, the figure aircraft sales, wars and treaties use [C]. Pirates who keep one count, as the owner chose for OB1. Each seller that qualifies is a row in the window, and so is one that keeps a boat but is not close enough, greyed with the goodwill it lacks |
 | SO2 | **What you get** [A] | Her sister, her maker's grade told in words before you sign ("a little quieter than most", OB5 and OB6). Tubes empty, no upgrades fitted, a quarter of her fuel, nobody aboard |
-| SO3 | **Two ways** [A; card `so-what-sold`] | **The one they have**: handed over at once, as worn as her age makes her (`HullUpkeep.AsKept` [C]). **A new one**: built to order, unworn. Both cost the same: at once and worn, or later and new |
-| SO4 | **The price** [A; card `so-price`] | **105,000 silver.** Her goods and work are worth 70,500; half as much again is what an arms dealer adds to an aircraft (JK23), and lands just above her parts bought one by one |
+| SO3 | **Two ways** [O, card `so-what-sold`] | **The one they have**: handed over at once, as worn as her age makes her (`HullUpkeep.AsKept` [C]). **A new one**: built to order, unworn. Both cost the same: at once and worn, or later and new |
+| SO4 | **The price** [O, card `so-price`] | **105,000 silver.** Her goods and work are worth 70,500; half as much again is what an arms dealer adds to an aircraft (JK23), and lands just above her parts bought one by one |
 | SO5 | **What you must know first** [A, after the owner's card `f35-get`: "Research lets you keep one; more research lets you build one"] | **Dry docks** lets you buy one, since a dock is where she is refitted. **Strategic submarine** is needed only to build her |
 
 ## Part two: built to order
 
 | # | Row | What it is |
 | --- | --- | --- |
-| SO6 | **Paid in four parts** [A; goods by card `so-pay-goods`] | 30% when you sign, 20% when her hulls are joined, 20% when she is afloat, 30% when she is finished: 31,500, 21,000, 21,000 and 31,500 silver. **Up to half may be goods the yard can use**: steel, plasteel, components and her own parts from your hull shop, at their market worth, brought to the yard's town. They count as trade with that town, as any delivery does (YD27) |
-| SO7 | **How long** [A; card `so-how-long`] | **120 days**, what a faction's yard already takes to replace its own boat (`buildDays` [C]). A shipyard hall in one of that faction's towns makes it 108, 96 or 84 days, by its size [A] |
-| SO8 | **Her stages are told** | The five stages of your own dock (YD5), each its share of the days: about 7, 35, 28, 28 and 21 [sum]. The seller reports each by letter. The window shows the stage, the day and what is paid |
+| SO6 | **Paid in four parts** [A; goods O, card `so-pay-goods`] | 30% when you sign, 20% when her hulls are joined, 20% when she is afloat, 30% when she is finished: 31,500, 21,000, 21,000 and 31,500 silver, **on days 0, 21, 35 and 60** [sum, from SO8]. **Up to half may be goods the yard can use** [O]: steel, plasteel, components and her own parts from your hull shop, at their market worth, brought to the yard's town. They count as trade with that town, as any delivery does (YD27). **Goods may be brought at any time once you have signed**, and what comes early counts toward the parts still to pay [A]: two of the payments are only 14 days apart, less than many a caravan's journey there |
+| SO7 | **How long** [O, card `so-how-long`: against the lean of 120] | **60 days, one of the game's years.** "A yard that works for silver works faster than one that works for its own navy": to replace its own boat the same yard still takes 120 (`buildDays` [C], SO23). A shipyard hall in one of that faction's towns makes it 54, 48 or 42 days, by its size [A]: a tenth, a fifth or three tenths less, the shares the design had at 120 days |
+| SO8 | **Her stages are told** | The five stages of your own dock (YD5), each its share of the days by its work there (10, 50, 40, 40 and 30 person-days [C, her yard's table]): about 3, 18, 14, 14 and 11 days, so they end on days 3, 21, 35, 49 and 60 [sum]. **Her hulls are joined at the end of the second, and she is afloat at the end of the third** [A]: a faction's yard floats her out once her outer hull is on and fits her out at the quay, where your own dock floods last. With a shipyard hall every stage is shorter by the same share. The seller reports each by letter. The window shows the stage, the day and what is paid |
 | SO9 | **One at a time** [A] | One boat on order in all, and none from a faction whose own boat is lost and being replaced: it builds its own first |
-| SO10 | **A payment missed** [A] | Work stops. An alert has counted down to the day since a quadrum before. The yard waits 15 days, as an aircraft's seller does [C]; then it finishes her for itself, and what you paid is gone |
+| SO10 | **A payment missed** [A] | Work stops. An alert has counted down to the day since seven days before [A: a quadrum in the first design, which is longer than the 14 days between two of the payments now]. The yard waits 15 days, as an aircraft's seller does [C]; then it finishes her for itself, and what you paid is gone |
 | SO11 | **Calling it off** [A] | What you have paid is gone, and you owe nothing more. No goodwill is lost: they have been paid for their trouble |
-| SO12 | **You fall out** [A; card `so-war-keeps`] | From the day you are enemies the work stops and **she is held**. Make peace within a year (60 days) and it goes on, with the days lost added. After a year she is theirs, and so is what you paid. The letter says all of it on the first day |
+| SO12 | **You fall out** [O, card `so-war-keeps`] | From the day you are enemies the work stops and **she is held**. Make peace within a year (60 days) and it goes on, with the days lost added. After a year she is theirs, and so is what you paid. The letter says all of it on the first day |
 | SO13 | **The yard's town falls** [A] | The hull is lost with the town. If the seller has another coast town it begins again there, at its own cost. If not, it sends back what the stages not yet begun would have cost. If the faction itself is gone, so is your silver |
 
 ## Part three: getting her home
@@ -94,7 +95,7 @@ flowchart LR
 | # | Row | What it is |
 | --- | --- | --- |
 | SO14 | **Handed over at their town** | The boat lies at the seller's coast town, on the world map. Paid in full, she is kept there for as long as it takes, as an aircraft is [C] |
-| SO15 | **Your crew, or theirs** [A; card `so-handover`] | **Collect her**: a caravan at the town presses **Take over the submarine**, chooses who goes aboard, and she sets out as a convoy; the rest go on as a caravan. **Or have her brought**, for 2,000 silver [A]: their crew sails her to a mooring of yours that takes her length, and goes home. With no such mooring it is greyed, and says so |
+| SO15 | **Your crew, or theirs** [O, card `so-handover`; the 2,000 silver A] | **Collect her**: a caravan at the town presses **Take over the submarine**, chooses who goes aboard, and she sets out as a convoy; the rest go on as a caravan. **Or have her brought**, for 2,000 silver [A]: their crew sails her to a mooring of yours that takes her length, and goes home. With no such mooring it is greyed, and says so |
 | SO16 | **Her trials** [A; C] | Done by the yard. A boat your own dock did not build is in commission from the start [C, `HullYard.cs`], so she counts the day you take her |
 
 ## Part four: who notices
@@ -103,11 +104,11 @@ flowchart LR
 | --- | --- | --- |
 | SO17 | **The seller knows she exists** [C for the kit] | A fact told in the knowledge kit (WM1), with her eight tubes, and that she left with them empty. **So the seller fears her only once it learns that she is armed** (WM11) |
 | SO18 | **She is no secret from her makers' friends** [A] | The seller's allies are told that she was sold, not where she is |
-| SO19 | **The seller knows her sound** [A; card `so-maker-knows`; I for the parallel] | Its listeners and boats hear her as if she were **6 dB louder** [A] in the finding sums (SF8), **until her sound is changed**: by her long overhaul in a dock, or by the **Rafted machinery** upgrade. Her window says so. A boat you built yourself has no such weakness |
+| SO19 | **The seller knows her sound** [O, card `so-maker-knows`; the 6 dB A; I for the parallel] | Its listeners and boats hear her as if she were **6 dB louder** [A] in the finding sums (SF8), **until her sound is changed**: by her long overhaul in a dock, or by the **Rafted machinery** upgrade. Her window says so. A boat you built yourself has no such weakness |
 | SO20 | **The news** [A] | The radio log and your paper tell when a yard takes your order, and when she is handed over, if the town has a radio |
 | SO21 | **A contract kept** [A] | Paid to the end, it counts in the trust ledger as a treaty kept: +10 with the seller (DS7) |
 | SO22 | **A treaty that limits launchers** [C for the treaty] | Her eight tubes count from the moment she is yours. The window says before you sign how many over you would be, and offers to **have her tubes sealed** at the yard, free [A]. It never refuses: breaking a promise stays your choice |
-| SO23 | **Their fleet is a boat short** [C for the days] | The boat they sold ends in their ledger as sold, and they build another in 120 days. Until then they have none to sell, and none for you to take |
+| SO23 | **Their fleet is a boat short** [C for the days] | The boat they sold ends in their ledger as sold, and they build another in 120 days, the pace of a yard working for its own navy (SO7). Until then they have none to sell, and none for you to take |
 
 ## Part five: later, not planned yet
 
@@ -126,8 +127,8 @@ flowchart LR
 | --- | --- |
 | 1. Each part has a name | **Sellers**, **The boat**, **What it costs**, **What could go wrong** |
 | 2. A key, and nothing by colour alone | Each seller says "ready to sell" or what it lacks, in words |
-| 3. No figure cut; time and unit said | "105,000 silver", "ready in about 120 days, on 6 Decembary 5505" |
-| 4. A step shows its answer; the last says it whole | Seller, then which boat, then how she comes home; last: "Hinistia builds you a strategic submarine for 105,000 silver, 31,500 of it now, ready in about 120 days, and you collect her at Fungoberium Stronghold" |
+| 3. No figure cut; time and unit said | "105,000 silver", "ready in about 60 days, on 6 Decembary 5505" |
+| 4. A step shows its answer; the last says it whole | Seller, then which boat, then how she comes home; last: "Hinistia builds you a strategic submarine for 105,000 silver, 31,500 of it now, ready in about 60 days, and you collect her at Fungoberium Stronghold" |
 | 5. One name | "strategic submarine", or her class's name once your first boat gave it one |
 | 6. Keys shown | The Framework's window keys, as the launch screens show them |
 | 7. Empty says what next | "Nobody who keeps such a boat is close enough to sell you one. Esdio keeps one: 1 more goodwill" |
@@ -171,7 +172,7 @@ flowchart LR
 | Design | How it meets this | What changes in it |
 | --- | --- | --- |
 | [Other factions' boats](strategic-submarine-other-boats.md) | The seller's boat is its ledger's. **OB10, boats at sea, is not designed yet**: once they sail, only one at her berth can be sold | A linked note, with this commit. OB8 gains "sold" when `sub-so-s1` is built |
-| [Her yard](strategic-submarine-yard.md), YD25 | The card `yd-sections-source` let shipyard towns sell her sections. Its table said "nobody sells a strategic boat's hull"; this record would end that for a whole boat, **so it waits for the owner's answers** | A linked note |
+| [Her yard](strategic-submarine-yard.md), YD25 | The card `yd-sections-source` let shipyard towns sell her sections. Its table said "nobody sells a strategic boat's hull"; this record ends that for a whole boat, **on the owner's answer** (`so-what-sold`, 29 Dec 2026: both) | A linked note |
 | [World industry](world-industry.md), card `wi3-push` | "A gift for one hall you choose" was offered on 18 Dec 2026 and not chosen. **So nothing here lets you order a shipyard hall**, and an order needs none | Nothing |
 | [Keeping the F-35B](vehicle-f35b-keeping.md), JK19, JK23 | The same friend, the same wait, the same silver kept by an enemy. Different: the price, four parts, a year's grace | A linked note |
 | [What the world makes of her](strategic-submarine-world.md) | WM1, WM11, WM14 and WM15 to WM19 are used as they are built. SO19 adds a figure to the finding sums | A linked note |
@@ -182,37 +183,59 @@ flowchart LR
 
 | Slice | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
-| `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | Cards `so-what-sold`, `so-who`, `so-price`, `so-handover`; a go |
-| `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | `sub-so-s1`; cards `so-what-sold`, `so-price`, `so-how-long`, `so-pay-goods`, `so-war-keeps`; a go |
-| `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | `sub-so-s1`; card `so-handover`; a go |
-| `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | `sub-so-s1`; card `so-maker-knows`; a go |
+| `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | A go |
+| `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | `sub-so-s1`; a go |
+| `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | `sub-so-s1`; a go |
+| `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | `sub-so-s1`; a go |
 | `sub-so-s5` | A sketch: the later ideas | SO24 to SO29 | Firming |
 
-**The first slice alone answers the owner's question**: a boat, bought outright, the same day.
+**Every card is answered (29 Dec 2026), so each slice waits only for its go.** The first slice alone answers the owner's question: a boat, bought outright, the same day.
 
 **No picture is needed**: she has hers, and the buttons take the game's and ours.
 
 ## The cards
 
-Asked 29 Dec 2026, in `config/decisions.json`. The first option of each is the agent's lean.
+Asked on 29 Dec 2026 and **answered by the owner the same day** [O], on the Decisions page. Seven are the agent's lean; `so-how-long` is not. None waits in
+`config/decisions.json`.
 
-| Card | Question | Options offered |
+| Card | The owner chose [O] | What was offered beside it |
 | --- | --- | --- |
-| `so-what-sold` | Which boats may you buy? | **Both**; only the one they have; only a new one |
-| `so-who` | Who will sell you one? | **Close friends who keep one**; only allies; anyone at peace with you, dearer; only a faction with a shipyard |
-| `so-price` | What should she cost? | **105,000**; 70,000; 140,000 |
-| `so-how-long` | How long should a new one take? | **120 days** (two years); 60 days; 180 days, or 90 with a large shipyard |
-| `so-pay-goods` | May you pay partly in goods? | **Up to half**; silver only; all of it if you like |
-| `so-war-keeps` | What happens to your boat if you and the seller become enemies? | **Held for a year, then theirs**; theirs at once; half your silver back |
-| `so-handover` | How does she come home? | **Either way**; you collect her; they bring her |
-| `so-maker-knows` | Should the yard that built her know her sound? | **Yes, until you change it**; yes, for good; no |
+| `so-what-sold`: which boats may you buy? | **Both** [lean]: choose in the order window, at once and worn, or later and new. The first is built first, as the smaller piece of work | Only the one they have: pay, collect her, done. Only a new one: every bought boat a long contract with a friend, which a war can spoil |
+| `so-who`: who will sell you one? | **Close friends who keep one** [lean]: an ally, or 75 goodwill or more, the line for aircraft. One not close enough is greyed, with what it lacks | Only allies. Anyone at peace with you, close friends at the plain price and everyone else half as much again. Only a faction with a shipyard hall, so nobody in the owner's world yet |
+| `so-price`: what should she cost? | **105,000 silver** [lean]: half as much again as she is worth, a little more than her parts bought one by one | 70,000, what she is worth, cheaper than her parts. 140,000, twice her worth, as a shipyard asks for a part |
+| `so-how-long`: how long should a new one take? | **60 days, one year**: "A yard that works for silver works faster than one that works for its own navy." **Against the lean** | 120 days, two years [lean], the same as for their own boat, a shipyard bringing it to 108, 96 or 84. 180 days, or 90 with a large shipyard, so that helping a friend's towns grow one hurries her |
+| `so-pay-goods`: may you pay partly in goods? | **Up to half** [lean]: steel, plasteel, components and her own parts from your hull shop, at their worth, brought to the yard's town | Silver only, each part taken from your trade beacons on the day. All of it, if you like |
+| `so-war-keeps`: what happens to her if you and the seller become enemies? | **Held for a year, then theirs** [lean]: work stops; peace within 60 days and it goes on; after that they keep her and what you paid. A setting, on at first, can make her wait as long as it takes | Theirs at once, as in 1914, with a setting to switch that off. Half your silver back, and they keep her |
+| `so-handover`: how does she come home? | **Either way** [lean]: send a caravan and sail her home, or pay 2,000 silver more and their crew brings her to your mooring. Collecting is built first | You collect her, always. They bring her, so a home with no such mooring cannot buy one |
+| `so-maker-knows`: should the yard that built her know her sound? | **Yes, until you change it** [lean]: her long overhaul in a dry dock, or the Rafted machinery upgrade, gives her a sound they don't know | Yes, for good. No: a bought boat as hidden as one of your own |
+
+### What 60 days changed
+
+The first design rested on 120 days. Worked out again on 29 Dec 2026, each figure the agent's [A] unless marked:
+
+| What | At 120 days | At 60 days |
+| --- | --- | --- |
+| Her five stages (SO8) | About 7, 35, 28, 28 and 21 days | About 3, 18, 14, 14 and 11 days |
+| The days the four parts are paid (SO6) | 0, 42, 70 and 120 | 0, 21, 35 and 60. The silver is the same: 31,500, 21,000, 21,000 and 31,500 |
+| With a shipyard hall, by its size (SO7) | 108, 96 or 84 days | 54, 48 or 42 days: the same tenth, fifth and three tenths |
+| The alert before a payment (SO10) | From a quadrum before | From seven days before |
+| Goods toward a payment (SO6) | Brought for each part | Brought at any time, and counted toward the parts still to pay |
+| How long the seller's wars are your business | Two years | One |
+
+**Left as they were, and why:** the price and the four shares do not rest on the days. The yard's 15 days' wait for a missed payment is the aircraft seller's own [C]. The year she is
+held if you fall out is the owner's answer (`so-war-keeps`), and is now as long as her whole build. A faction's own replacement stays at 120 days (SO23): that figure is built and
+is theirs, and the card's own words say why the two differ. **When she is afloat was not said before**: the end of the third stage is the agent's choice [A], named so that the
+third payment has a day.
 
 ## Who chose what
 
 - **The owner:** that this is written, with cards (29 Dec 2026). Earlier choices it keeps: sold to those who can keep one (`f35-get`), pirates keep
   one (`ob-pirates`), her figures by her maker (`sh-sister-differs`), missiles sold by nobody.
+- **The owner, by card, 29 Dec 2026:** both ways of buying; close friends who keep one; 105,000 silver; **60 days for a new one**; up to half in goods; held for a year
+  if you fall out, then theirs; home either way; her maker knows her sound until it is changed.
 - **The agent's, for the owner to revise:** everything marked [A], and above all: no shipyard hall needed; one price for both ways; the four
-  parts; one order at a time; 15 days' wait; a quarter of her fuel; 2,000 silver to have her brought; +10 trust.
+  parts and the days they fall on; afloat at the end of the third stage; a shipyard's tenth, fifth and three tenths; goods brought early; the alert from seven days
+  before; one order at a time; 15 days' wait; a quarter of her fuel; 2,000 silver to have her brought; 6 dB; +10 trust.
 
 ## Limits and unknowns
 
