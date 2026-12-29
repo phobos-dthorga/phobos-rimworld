@@ -1,7 +1,7 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
 **Status (29 Dec 2026):** **she flies, unarmed: slice `gs-s2` is built** (D'thorga Vehicles 0.193.0; [as built](#as-built-the-aircraft-slice-gs-s2-29-dec-2026)): her Def, loadout, armour, thirteen seats, flight, research, price, first two
-upgrades and her pictures. Of her pictures (`gs-s1`), the 105 mm gun waits for its new tries and the ten icons for their night run ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). Her guns
+upgrades and her pictures. Of her pictures (`gs-s1`), only her eleven icons are left, for the night of 29 to 30 Dec 2026 ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). Her guns
 (`gs-s3`), eyes, factory defences, later fits and sounds are designed and not built, and none of those slices has a go. Rows GS1 to GS36; her slices are in `config/designs/gs.json`; no card waits. Her sister record is
 [protection for our aircraft](aircraft-protection.md).
 
@@ -229,13 +229,13 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
   first is made, and the spending cap was asked by card before anything is requested.** The cap is **US$5 for the whole aircraft** [O]: her body first, in a few tries, picked by the
   owner; then her three guns, the 30 mm, wing stores and heat shields.
   - **The plan was made on 29 Dec 2026** ([the art record](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)): six small pictures after the body, at most US$4.50 in all. It keeps the running total.
-  - **Five of the six are the owner's picks** (29 Dec 2026). The 105 mm gun was refused, as "more like a pirate cannon from the 1800s", and is asked for again from what the real one shows from above: one even barrel, with a
-    single recoil cylinder on top ([why, and the new request](../../assets/phobos-vehicles/requests/ac130u-paid-record.md#the-105-mm-gun-asked-for-again)).
+  - **All six are the owner's picks** (29 Dec 2026). The 105 mm gun was refused at first, as "more like a pirate cannon from the 1800s", and drawn again from what the real one shows from above: one even barrel, with a
+    single recoil cylinder on top ([why, and what came of it](../../assets/phobos-vehicles/requests/ac130u-paid-record.md#the-105-mm-gun-asked-for-again)).
   - **Changed there from this row** [A]: the guns, wing stores and heat shields are drawn alone and laid on by script, not as edits of the body, by the owner's rule of 22 Nov 2026; **four propellers are added**,
     made by script from the Spartan's; the heat shield is shared with the Spartan's (GP1).
   - **Each damage look is cut to its own part** [A], never drawn on the whole canvas: at her size the whole-canvas way would take about 740 MiB of graphics memory, worked out and not measured.
     Done so ([how](damage-marks.md#each-look-cut-to-its-own-marks)).
-  - **Exported and staged, 29 Dec 2026** ([what came out](../../assets/phobos-vehicles/requests/ac130u-paid-record.md#exported-and-staged)), all but the 105 mm gun, by `assets/phobos-vehicles/export_ac130u.py`: a canvas of
+  - **Exported and staged, 29 Dec 2026** ([what came out](../../assets/phobos-vehicles/requests/ac130u-paid-record.md#exported-and-staged)), by `assets/phobos-vehicles/export_ac130u.py`: a canvas of
     4,096 x 3,072 px, in steps of 256 px as the C-27J's is ([why](vehicle-c27j.md#a-canvas-waylith-keeps-packed-built-29-dec-2026)). **`gs-s2` ships them with her Def** [A]: run the exporter with `--out`, and take the Def's
     lines from `python scripts/art/vehicle_looks.py xml` and the layout. She is wider than long, so her Def also takes `displayRotation` North and `uiIconScale` 0.75, to show all of her in the menus: the owner's answer
     for the C-27J ("Yes, all of her", 29 Dec 2026), whose card said hers would take the same. **Shipped in 0.193.0**: her body, paint, icon, propellers and damage looks. The guns, shields and bombs stay
@@ -304,7 +304,7 @@ flowchart TB
   get her: our raid flights, VehicleRaid's lists, the sky's traffic. **For the owner's switch (GS30)** a template entry is still to be written, in `gs-s8`.
 - **Two ammunition racks are parts of hers now**, empty until `gs-s3`: a part added later in the middle would shift every saved part after it.
 - **Sounds are the Spartan's**, a little lower, until `gs-s7`.
-- **The engine kit borrows the engine economy tune's icon** until one is drawn.
+- **The engine kit borrows the engine economy tune's icon** until its own is picked: asked for with her other icons, for the night of 29 to 30 Dec 2026.
 - **No missile warner, flares or jammers**: all of GS19 but her armour is `gs-s5`.
 
 ### Checked against the other designs

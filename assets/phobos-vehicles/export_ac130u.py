@@ -16,7 +16,7 @@ What it makes, from the design (docs/development/vehicle-ac130u.md, GS2 and GS34
   AC130U_Propeller, _PropellerSpin   one of her four, 4.11 m across [S], and its blur; CompPhobosPropellers draws them on the hubs
   AC130U_Damage<Part>           thirteen parts' marks, clipped to the parts the owner accepted (card ac130u-parts-cut), each cut to its own marks
   AC130U_DamageGlass            cracks over the cockpit's glass, as every vehicle's
-  AC130U_Gun25, _Gun40, _Gun30  each gun through her left side, its root hidden by her body; the 105 mm gun waits for the owner's pick
+  AC130U_Gun25, _Gun40, _Gun105, _Gun30  each gun through her left side, its root hidden by her body
   AC130U_HeatShields            four, one behind the wing at each engine
   AC130U_SmallBombs             eight, four under each outer wing, their noses showing ahead of it
   AC130U.layout.json            hubs, draw sizes and offsets in cells from the body's centre (x right, y forward): `vehicle_looks.py xml` prints
@@ -86,8 +86,10 @@ WING_JOINS, WING_ROWS, TAIL_JOIN_Y = (2117, 2683), (1441, 2030), 2878   # Where 
 # Her side guns: the pick, metres behind her nose, metres of it beyond her left side, and its whole length (the rest is inside her).
 GUNS = {'Gun25': (G / 'ac130u-gun-25/ac130u-gun-25-2.png', 6.6, 1.1, 2.0),
         'Gun40': (G / 'ac130u-gun-40/ac130u-gun-40-2.png', 18.9, 1.7, 2.4),
+        'Gun105': (G / 'ac130u-gun-105/ac130u-gun-105-3.png', 20.4, 2.2, 2.7),
         'Gun30': (G / 'ac130u-gun-30/ac130u-gun-30-1.png', 6.6, 1.6, 2.2)}
-FITTED = ('Gun25', 'Gun40', 'HeatShields')   # What the preview cards show her with; the 30 mm replaces both smaller guns (card gs-ghostrider-guns)
+# What the preview cards show her with, and with the Ghostrider's fits: the 30 mm replaces both smaller guns, never the 105 mm (card gs-ghostrider-guns)
+FITTED, GHOSTRIDER = ('Gun25', 'Gun40', 'Gun105', 'HeatShields'), ('Gun30', 'Gun105', 'SmallBombs', 'HeatShields')
 SHIELD = G / 'ac130u-heat-shield/ac130u-heat-shield-1.png'
 SHIELD_WIDTH_M, SHIELD_BEYOND_M = 0.95, 1.0   # Its width, and how far its mouth stands behind the wing
 BEHIND_WING_Y = 2400              # The pick's row between the wing's back edge and the tailplane
@@ -95,8 +97,8 @@ BOMB = G / 'ac130u-small-bomb/ac130u-small-bomb-2.png'
 BOMB_LENGTH_M, BOMB_AHEAD_M = 1.8, 0.85       # Its length [S, GBU-39], and how far its nose stands ahead of the wing
 BOMBS_AT_M = (13.0, 14.0, 15.0, 16.0)         # Metres out from her centre line, each side
 # What no Def draws yet, and the slice of docs/development/vehicle-ac130u.md that will: staged with the rest, never shipped
-WAITS_FOR = {'Gun25': 'her three guns (slice gs-s3)', 'Gun40': 'her three guns (slice gs-s3)', 'HeatShields': 'her factory protection (slice gs-s5)',
-             'Gun30': "the Ghostrider's fits (slice gs-s6)", 'SmallBombs': "the Ghostrider's fits (slice gs-s6)"}
+WAITS_FOR = {'Gun25': 'her three guns (slice gs-s3)', 'Gun40': 'her three guns (slice gs-s3)', 'Gun105': 'her three guns (slice gs-s3)',
+             'HeatShields': 'her factory protection (slice gs-s5)', 'Gun30': "the Ghostrider's fits (slice gs-s6)", 'SmallBombs': "the Ghostrider's fits (slice gs-s6)"}
 PREVIEW = {'soil': (92, 76, 58), 'stone': (48, 48, 52)}
 GUNSHIP_GREY = (96, 103, 109)     # The owner's pick (card ac130u-grey, 29 Dec 2026), for her Def's colour in gs-s2; by eye from US Federal Standard 595's 36118 [A]
 
@@ -244,9 +246,9 @@ def on_ground(picture, ground):
 def look_card(out, layout, colour, path):
     """Her whole in one paint, over six places near, twice enlarged without smoothing."""
     armed = on_ground(dressed(out, layout, colour, FITTED, 'Propeller'), 'soil')
-    other = on_ground(dressed(out, layout, colour, ('Gun30', 'SmallBombs', 'HeatShields'), 'PropellerSpin'), 'soil')
-    # The 25 mm gun, the 30 mm where it will stand, the 40 mm; an engine with its blades turning, its shield behind the wing, the small bombs
-    views = [(armed, 2060, 800), (other, 2060, 850), (armed, 2000, 2245), (other, 1791, 1230), (other, 1791, 2060), (other, 755, 1480)]
+    other = on_ground(dressed(out, layout, colour, GHOSTRIDER, 'PropellerSpin'), 'soil')
+    # The 25 mm gun, the 30 mm where it will stand, the 40 mm and the 105 mm; an engine with its blades turning, its shield behind the wing, the small bombs
+    views = [(armed, 2060, 800), (other, 2060, 850), (armed, 2000, 2330), (other, 1791, 1230), (other, 1791, 2060), (other, 755, 1480)]
     place, (wide, high), gap = Mapping(out), (440, 320), 20
     width = (wide * 2 + gap) * 3 + gap
     whole = armed.resize((width, round(width * CANVAS[1] / CANVAS[0])), Image.LANCZOS)
@@ -282,6 +284,12 @@ def record_path(out):
     return art_paths.record_path(out / f'{NAME}.ac130u-export.json')
 
 
+def picked():
+    """The originals everything of hers is made from, for the export record."""
+    sources = {'body': PICK, 'propeller': PROPELLER, 'heat_shield': SHIELD, 'small_bomb': BOMB} | {name: gun[0] for name, gun in GUNS.items()}
+    return {name: {'path': path.relative_to(ROOT).as_posix(), 'sha256': sha(path)} for name, path in sources.items()}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, help='where to write the textures (default: the art working folder, staged)')
@@ -300,6 +308,8 @@ def main(argv=None):
         overlay_files, places = overlays(mapping, out, shipping)
         files, looks = damage_looks(mapping, masks, out)
         vehicle_looks.replace_looks(layout_path, record_path(out), overlay_files + files, looks, places)
+        record = json.loads(record_path(out).read_text(encoding='utf-8')) | {'picks': picked()}   # A gun laid on since the body was exported
+        record_path(out).write_text(json.dumps(record, indent=2), encoding='utf-8')
         if shipping:
             print('shipped; the cards are drawn from the staged pictures, which have her guns and stores too')
             return 0
@@ -345,11 +355,10 @@ def main(argv=None):
                              'hub_is': "the blades' plane, a little ahead of the line at the spinner's base, on the engine's centre line", 'picture': measured},
               'damage_looks': looks, 'overlays': places}
     layout_path.write_text(json.dumps(layout, indent=2), encoding='utf-8')
-    sources = {'body': PICK, 'propeller': PROPELLER, 'heat_shield': SHIELD, 'small_bomb': BOMB} | {name: gun[0] for name, gun in GUNS.items()}
     record = {'tool': 'assets/phobos-vehicles/export_ac130u.py',
               'made': 'Made with generative AI (Google Nano Banana Pro through fal.ai, the owner\'s picks of 29 Dec 2026), then exported by '
                       'script: cut out, black spinners, paint by region and part, the propeller and its blur by script',
-              'picks': {name: {'path': path.relative_to(ROOT).as_posix(), 'sha256': sha(path)} for name, path in sources.items()},
+              'picks': picked(),
               'prescale': prescale, 'paint': PAINT, 'pixels_a_cell': PIXELS_PER_CELL, 'flecks': len(flecks), 'files': {p.name: sha(p) for p in files}}
     record_path(out).write_text(json.dumps(record, indent=2), encoding='utf-8')
     print(f'hubs {paired}; propeller drawSize {layout["propellers"]["draw_size"]}')

@@ -26,21 +26,15 @@
         },
         {
           "id": "gs-s1.2",
-          "name": "Her guns, the 30 mm, the heat shield and the small guided bomb: five of the six picked by the owner, 29 Dec 2026, US$2.70 of US$5 spent; the 105 mm gun asked for again in new words; her four propellers by script",
-          "waits": [
-            "the 105 mm gun's two new tries: the owner runs them from D'thorga Companion (ac130u-gun-105-paid.json, at most US$0.30), then picks"
-          ]
+          "name": "Her guns, the 30 mm, the heat shield and the small guided bomb: all six picked by the owner, 29 Dec 2026 (the 105 mm gun made again in new words, try 3), US$3.00 of US$5 spent; her four propellers by script"
         },
         {
           "id": "gs-s1.3",
-          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon, propellers, guns and stores: all but the 105 mm gun, 29 Dec 2026 (export_ac130u.py). Body, paint, icon, propellers and damage looks shipped with her Def in gs-s2, in dark gunship grey (the owner, 29 Dec 2026); each gun, shield and bomb ships with the slice that makes it work",
-          "waits": [
-            "the 105 mm gun's pick (piece gs-s1.2), to lay it on"
-          ]
+          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon, propellers, guns and stores: all of them, 29 Dec 2026 (export_ac130u.py). Body, paint, icon, propellers and damage looks shipped with her Def in gs-s2, in dark gunship grey (the owner, 29 Dec 2026); each gun, shield and bomb ships with the slice that makes it work"
         },
         {
           "id": "gs-s1.4",
-          "name": "Ten icons by the local night run: the request is written (ac130u-icons.json), four tries each",
+          "name": "Eleven icons by the local night run, her engine kit's among them: the request is written (ac130u-icons.json), four tries each",
           "waits": [
             "the night run of 29 to 30 Dec 2026 (the owner: \"Queue them for tonight, yes, please\"), then the owner's picks"
           ]
@@ -88,7 +82,6 @@
       "after": ["gs-s2", "pf-s3"],
       "waits": [
         "it keeps rows PF5 and PF11 of the aeroplane flight record as they are",
-        "the 105 mm gun's picture (piece gs-s1.2): the owner runs its two tries, then picks; the 25 mm and 40 mm are exported and ship with this slice",
         "her circles, 34, 46 and 58 cells since gs-s2, held against each gun's reach",
         "a recording to show three self-aiming guns on one aircraft cost nothing worth noting"
       ],

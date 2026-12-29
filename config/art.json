@@ -6,9 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": [
-    "assets/phobos-vehicles/requests/ac130u-gun-105-paid.json"
-  ],
+  "waiting": [],
   "sets": [
     {
       "id": "phobos-radio",

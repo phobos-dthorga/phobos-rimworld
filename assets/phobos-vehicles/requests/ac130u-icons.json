@@ -279,5 +279,33 @@
    "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/HeatShields.png",
    "why": "docs/development/vehicle-ac130u.md, GS19: heat shields on her exhausts (the same picture serves the Spartan's, slice gp-s6) (piece gs-s1.4). A fitting icon, so local (assets/AGENTS.md)"
   }
+ },
+ {
+  "name": "ac130u-icon-engine-kit",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A round dark steel wheel seen nearly face on, with a plain round hub in its middle and a ring of many short flat pale grey fins standing out all the way round its rim, and beside it one single larger loose fin standing upright, pale grey steel, gently curved like a narrow leaf, on a small square foot. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a round dark steel wheel seen nearly face on, with a plain round hub in its middle and a ring of many short flat pale grey fins standing out all the way round its rim, and beside it one single larger loose fin standing upright, pale grey steel, gently curved like a narrow leaf, on a small square foot",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/GearReductionStarter.png",
+   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/InletBarrier.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4201,
+   4202,
+   4203,
+   4204
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "context": "The AC-130U Spooky II's workshop menu: the Series 3.5 engine kit, new blades and vanes for her four engines. It shows the engine economy tune's icon until this one is picked.",
+   "slices": [
+    "gs-s1"
+   ],
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/EngineSeries35.png",
+   "why": "docs/development/vehicle-ac130u.md, \"Her upgrades\": the Series 3.5 engine kit (piece gs-s1.4; the owner, 29 Dec 2026: \"Yes to both, the engine kit icon and the gun\"). A fitting icon, so local (assets/AGENTS.md)"
+  }
  }
 ]

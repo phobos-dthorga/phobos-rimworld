@@ -10,6 +10,12 @@
       3,
       4
     ],
+    "holes": {
+      "4": [
+        [791, 1774],
+        [792, 2003]
+      ]
+    },
     "references": [
       {
         "image": "assets/phobos-vehicles/generated/ac130u-gun-40/ac130u-gun-40-2.png",
@@ -28,7 +34,7 @@
       "design": "docs/development/vehicle-ac130u.md, GS34",
       "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
       "correction": "tries 1 and 2 had a barrel that widened toward its base, lying in an open olive box with a rod on each side. This one: parallel sides, no box, one bright recoil cylinder on top, a slotted flash hider with a triangular section behind it (The War Zone's captions of US Air Force photographs of the M102 on AC-130s), and the picked 40 mm gun as its style reference in place of the whole aircraft. The words cannon, heavy, thick and cradle are gone",
-      "context": "The Spooky II's 105 mm gun, behind the 40 mm. About 220 pixels long in the game. Tries 3 and 4: a straight modern barrel with one bright recoil cylinder on top, and no box under it.",
+      "context": "The Spooky II's 105 mm gun, behind the 40 mm. About 220 pixels long in the game. Both are straight, modern barrels with no box. Try 3: the bright recoil cylinder lies on top, as on the real one. Try 4: a slimmer barrel, the cylinder at its side.",
       "slices": [
         "gs-s1"
       ]

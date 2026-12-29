@@ -1,13 +1,13 @@
 # The AC-130U Spooky II's pictures: the plan, her body and her small parts (29 Dec 2026)
 
-**Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). **Five of her six small parts are
-picked too** ([the picks](#the-owners-picks-of-the-small-parts)); the 105 mm gun is asked for again, in new words, and **waits for the owner to press it in D'thorga Companion**. Her propeller cost nothing. **Everything but
-that gun is exported** ([what came out](#exported-and-staged)), and **her starting colour is the owner's pick: dark gunship grey**. **Her body, paint, icon, propellers and damage looks shipped with her Def** in
+**Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). **All six of her small parts are
+picked too** ([the picks](#the-owners-picks-of-the-small-parts)), the 105 mm gun after a second asking in new words. Her propeller cost nothing. **All of it
+is exported** ([what came out](#exported-and-staged)), and **her starting colour is the owner's pick: dark gunship grey**. **Her body, paint, icon, propellers and damage looks shipped with her Def** in
 D'thorga Vehicles 0.193.0 (slice `gs-s2`); her guns, heat shields and bombs stay staged on K: until the slice that makes each work.
 
-**Spent so far: US$2.70 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
+**Spent so far: US$3.00 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
 Requests: [ac130u-paid.json](ac130u-paid.json) (the body), [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts) and
-[ac130u-gun-105-paid.json](ac130u-gun-105-paid.json) (the 105 mm gun again: tries 3 and 4, at most US$0.30, **not made yet**). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
+[ac130u-gun-105-paid.json](ac130u-gun-105-paid.json) (the 105 mm gun again: tries 3 and 4). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
 
 ## What was spent
 
@@ -19,7 +19,8 @@ Costs are the engine's table ceilings (US$0.30 at 4K, US$0.15 at 2K); fal's answ
 | 29 Dec 2026 | Body, tries 2 and 3 (4K) | 2 | US$0.60 | US$0.90 |
 | 29 Dec 2026 | Try 1 of the 25 mm, 40 mm and 105 mm guns, the heat shield and the small bomb (2K) | 5 | US$0.75 | US$1.65 |
 | 29 Dec 2026 | Try 2 of the same five | 5 | US$0.75 | US$2.40 |
-| 29 Dec 2026 | The 30 mm gun, tries 1 and 2 (2K) | 2 | US$0.30 | **US$2.70** |
+| 29 Dec 2026 | The 30 mm gun, tries 1 and 2 (2K) | 2 | US$0.30 | US$2.70 |
+| 29 Dec 2026 | The 105 mm gun again, tries 3 and 4 (2K), run by a session on the owner's word: "Yes to both, the engine kit icon and the gun" | 2 | US$0.30 | **US$3.00** |
 
 ## The whole plan
 
@@ -40,7 +41,7 @@ Planned before the first picture was asked for [A, for the owner to revise]. The
 | Four propellers, still and spinning | **Free, by script**: from the Spartan's picked propeller, with four blades instead of six | | |
 | East and south facings, paint masks, 64 px icon | Free, by script, from the picked body | | |
 | 14 damage looks: cockpit; forward, middle and rear body; two wings; four nacelles; two gear fairings; tail; cracked glass | Free: Segment Anything on the processor, then the marks every vehicle of ours uses | | |
-| Ten icons: the four guns, the fire-control package, wing stores, ramp tubes, the strike radar, the television set, the heat shields | **Local night run**, on the owner's go. The heat camera's icon is already picked (UA8) | | |
+| Eleven icons: the four guns, the fire-control package, wing stores, ramp tubes, the strike radar, the television set, the heat shields, and her engine kit (added the same day) | **Local night run**, on the owner's go. The heat camera's icon is already picked (UA8) | | |
 
 **No picture is needed for**: her ramp tubes (inside the closed ramp), her jammers and warning sets (factory fit, inside or under her), her magazines, armour and fire-control package (inside her). The
 [vehicle standard](../../../docs/development/vehicle-standard.md) asks for systems and fittings, never a picture on the body: its radios, lights and mounts use D'thorga Framework's own fitting pictures.
@@ -138,7 +139,7 @@ On D'thorga Companion's Picks page, 29 Dec 2026:
 | 40 mm gun | **Try 2** | Try 2 |
 | Heat shield (the Spartan's too) | **Try 1** | Try 1 |
 | Small guided bomb | **Try 2** | Try 1 |
-| 105 mm gun | **Neither**: "Neither looks correct, they appear to be more like a pirate cannon from the 1800s x_x We'll have to do a redo with totally different wording." | Try 2 |
+| 105 mm gun | **Neither**: "Neither looks correct, they appear to be more like a pirate cannon from the 1800s x_x We'll have to do a redo with totally different wording." Asked again the same day: **try 3** ([below](#the-105-mm-gun-asked-for-again)) | Try 2, then try 3 |
 
 The five picked originals are on `art-masters`; the seven others, with the four layout drawings they were made from, are on `art-references`.
 
@@ -151,15 +152,25 @@ Both came from the agent's own layout drawing and the word "cradle", drawn by ey
 AC-130U has a "single recoil cylinder on top" ([The War Zone, Aug 2022](https://www.twz.com/our-first-look-at-an-ac-130j-ghostrider-gunships-new-105mm-gun) [S], its words read on 29 Dec 2026; no photograph was opened
 or used). So from above there is no box at all: one even barrel, with a bright cylinder along its back.
 
-| | Tries 1 and 2 | Tries 3 and 4 (not made yet) |
+| | Tries 1 and 2 | Tries 3 and 4, as asked for |
 | --- | --- | --- |
 | Shape | A barrel in an open olive box, a rod on each side | Parallel sides; a slotted flash hider, the triangular section, one bright recoil cylinder strapped on top; no box |
 | Words | "Cannon", "heavy", "thick", "cradle" | None of those: a straight steel pipe, modern, precision machinery |
 | Style taken from | The whole aircraft | **The picked 40 mm gun**, so that the two look like one maker's set |
 | Layout | The first drawing | Drawn afresh by [draw_ac130u_guns.py](../draw_ac130u_guns.py) |
 
-How long each part is, the cylinder's rod and its three straps are by eye [A]. **At most US$0.30, which would take the running total to US$3.00**: it was in the plan's "kept back" row. The request is listed under `waiting` in
-`config/art.json`, so the owner can run it from the Companion's art and sound plugin; the tries then come up on the Picks page. **Take it out of `waiting`, and add its row to "What was spent", once they are made.**
+How long each part is, the cylinder's rod and its three straps are by eye [A]. **At most US$0.30, which would take the running total to US$3.00**: it was in the plan's "kept back" row. It waited in
+`config/art.json` for the owner to run from the Companion; a session ran it on their word instead, and took it out of `waiting`.
+
+**What tries 3 and 4 made** (agent's review at full size, and laid on her at 2.7 m). Both lie flat, both are straight with no box, and both cut out with 0 loose specks:
+
+| Try | Good | Faults |
+| --- | --- | --- |
+| 3 | The bright recoil cylinder lies on top of the barrel, as The War Zone's caption says of the real one; bolted straps; the same finish as the 40 mm. It looks the heavier gun beside it | The wedge behind the flash hider is long and panelled, close to the 40 mm's cone |
+| 4 | A slimmer barrel; rounded slots; two small fins behind the flash hider, nearer the caption's "triangular section" | **The cylinder lies beside the barrel, not on top**, and is dull on her; two hairlines of white were left between the two, now named under `holes` in the request. If it is picked, `cut_part` in the exporter needs the same two points |
+
+**The owner picked try 3** (29 Dec 2026, in the session: "Yeah, Try #3 ^ ^"), the agent's lean. The near-copy check, run by hand against the game's pictures as every reference was ours, flagged neither.
+Try 3 is on `art-masters`; try 4 and the layout drawing of both are on `art-references`.
 
 **What was learnt: words alone did not keep a long round thing lying flat.** All three guns failed the same way, with the same camera wording that held for the body, the shield and the bomb. For try 2 two
 things changed at once: each gun got a flat layout drawing of our own ([draw_ac130u_guns.py](../draw_ac130u_guns.py)), and the wording said that every end is one straight line and no opening can be seen,
@@ -191,14 +202,14 @@ By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026.
 | Her starting colour | **Dark gunship grey, RGB (96, 103, 109)**: the owner's pick, 29 Dec 2026 ("Dark Gunship Grey", over the pale grey of the picture). By eye from US Federal Standard 595's 36118 [A]. Her Def's `color` in `gs-s2`; `colorTwo` paints nothing, so it repeats it |
 | Propellers | Four, 4.84 cells across, still and turning, on hubs at 13.21 and 6.31 cells out |
 | Damage | 13 parts and the cracked glass, each cut to its own marks |
-| Guns | 25 mm, 40 mm and 30 mm, each a picture of its own, its root hidden by her side. The 30 mm stands where the 25 mm does, and replaces both it and the 40 mm (GS22, the owner's card `gs-ghostrider-guns`) |
+| Guns | 25 mm, 40 mm, 105 mm and 30 mm, each a picture of its own, its root hidden by her side. The 30 mm stands where the 25 mm does, and replaces both it and the 40 mm (GS22, the owner's card `gs-ghostrider-guns`); the 105 mm stays |
 | Heat shields, small bombs | One picture for the four shields, one for the eight bombs |
 | Graphics memory | About **130 MiB** in all, 96 of it the body: worked out at one byte a pixel with zoom levels, not measured |
 
 - **They ship when something draws them, not before** [A]: the game loads every picture in a mod's folder whether or not anything draws it. So `gs-s2` shipped 51 (body, masks, icon, propellers, damage), about 128 MiB worked out the same way, and
   the exporter leaves the rest out, by `WAITS_FOR`, which names the slice each waits for: the 25 mm and 40 mm guns `gs-s3`, the heat shields `gs-s5`, the 30 mm gun and the small bombs `gs-s6`. **Take a line out of
   `WAITS_FOR` in the slice that draws it**, then run `export_ac130u.py --out` on the mod's textures folder again.
-- **Agent's figures, for the owner to revise**: where each gun stands is in the table [above](#what-try-1-changes-in-the-plan); the whole guns are 2.0, 2.4 and 2.2 m long (25, 40 and 30 mm), the part inside her unseen; a shield is
+- **Agent's figures, for the owner to revise**: where each gun stands is in the table [above](#what-try-1-changes-in-the-plan); the whole guns are 2.0, 2.4, 2.7 and 2.2 m long (25, 40, 105 and 30 mm), the part inside her unseen (at 2.7 m the 105 mm shows its bright cylinder with two whole straps); a shield is
   0.95 m wide and shows 1.0 m behind the wing; a bomb shows 0.85 m ahead of it.
 - **Seen and put right before the owner's look**: the inner two shields had landed behind the tail; the right inner engine's damage was nearly blank; and the previews showed pale dots along every outline in a dark paint, which was the
   preview's fault (it painted a pixel wholly or not at all), not the pictures'.
@@ -210,12 +221,5 @@ By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026.
 
 ## Owed
 
-- The 105 mm gun's two new tries, run by the owner from the Companion, and their pick. **Still not made at 17:10 on 29 Dec 2026**; the dry run passes (two tries, at most US$0.30).
-- The 105 mm gun laid on by the same exporter, once it is picked, N being the picked try:
-  - A line in `GUNS`: `'Gun105': (G / 'ac130u-gun-105/ac130u-gun-105-N.png', 20.4, 2.2, 2.7)`.
-  - **Its whole length is 2.7 m** [A, for the owner to revise]. Chosen by laying its layout drawing, whose proportions the tries must copy, on the staged body at 2.5, 2.7, 2.9 and 3.2 m: at 2.7 the bright cylinder shows with
-    two whole straps and the gun looks heavier than the 40 mm; at 2.5 the third strap is cut by her side, and at 3.2 only one strap shows. The drawing was for measuring only and is on no card.
-  - On the preview cards: `Gun105` in `FITTED`, and beside the 30 mm too, since that gun replaces only the smaller two (GS22). The 40 mm's close view ends just where the 105 mm lies, so it needs moving or a view of its own.
-- The 105 mm gun's new tries to the art branches after the pick. All the rest is there (29 Dec 2026).
-- The ten icons: `ac130u-icons.json` asks for four tries of each on this PC, at no cost. **They are queued for the night of 29 to 30 Dec 2026** (the owner: "Queue them for tonight, yes, please"), and come up on
+- The eleven icons: `ac130u-icons.json` asks for four tries of each on this PC, at no cost. **They are queued for the night of 29 to 30 Dec 2026** (the owner: "Queue them for tonight, yes, please"), and come up on
   the Picks page as each is finished.
