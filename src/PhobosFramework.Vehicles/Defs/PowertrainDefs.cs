@@ -260,6 +260,14 @@ public class CruiseSpec
     /// </summary>
     public float fastShare = float.NaN;
 
+    /// <summary>
+    /// The height below which an engine that stopped in the air can be relit, metres over the sea (Framework 0.989.0; AM7 in docs/development/airmanship.md). Left out:
+    /// 6,000 for a jet, and any height for a propeller or rotors (authored; <see cref="Phobos.Framework.Vehicles.Rules.RelightRule.Metres"/>).
+    /// </summary>
+    public float relightMetres = float.NaN;
+
+    public double RelightMetres => float.IsNaN(relightMetres) ? Phobos.Framework.Vehicles.Rules.RelightRule.Metres(lift) : relightMetres;
+
     public double FastShare => float.IsNaN(fastShare) ? Phobos.Framework.Vehicles.Rules.ColdFuelRule.FastShare(lift) : fastShare;
 
     public bool Given => !float.IsNaN(designMetres) && designMetres > 0 && !float.IsNaN(ceilingMetres) && ceilingMetres > 0;
@@ -272,6 +280,7 @@ public class CruiseSpec
         else if (designMetres > ceilingMetres) yield return owner + "'s cruise designMetres is above its ceilingMetres";
         if (rangeConstantKm < 0f) yield return owner + "'s cruise rangeConstantKm is below nothing";
         if (glideFigure <= 0f || glideMetresPerSecond <= 0f) yield return owner + "'s cruise glideFigure and glideMetresPerSecond must be above nothing";
+        if (relightMetres <= 0f) yield return owner + "'s cruise relightMetres must be above nothing: it is how low an engine can be relit";
         if (fastShare < 1f) yield return owner + "'s cruise fastShare is below 1: it is how far above its cruising speed it can be pushed";
     }
 }

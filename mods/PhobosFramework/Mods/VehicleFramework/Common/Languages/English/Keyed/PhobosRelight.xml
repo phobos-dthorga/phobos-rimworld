@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An aircraft engine that stopped in the air is relit, and the aircraft takes up its journey (docs/development/airmanship.md, AM7 and AM8).
+       ENGINES in the first three reads "engine 1 and engine 2". PLACE reads "at Amber Anchorage", "near Amber Anchorage" or "in the tundra". -->
+
+  <!-- Fuel reaches it again -->
+  <PhobosRelight_MsgRelighting>Fuel reaches {ENGINES} of the {VEHICLE} again. It is relighting, one engine at a time.</PhobosRelight_MsgRelighting>
+  <PhobosRelight_MsgHeight>Fuel reaches {ENGINES} of the {VEHICLE} again, but the air this high is too thin to relight in. It will relight below {METRES} m.</PhobosRelight_MsgHeight>
+  <PhobosRelight_MsgTurn>Fuel reaches {ENGINES} of the {VEHICLE} again, but it cannot relight: no other engine runs to turn it, and the battery is too weak.</PhobosRelight_MsgTurn>
+  <PhobosRelight_MsgRelit>The {VEHICLE} has relit in the air: {WORKING} of {ENGINES} engines now run.</PhobosRelight_MsgRelit>
+
+  <!-- Its journey. NotEngines, NotFuel, NotCold and NotWay stand where WHY is. -->
+  <PhobosRelight_MsgRunsAgainJourney>An engine of the {VEHICLE} is running again. It has taken up its journey, which ends {PLACE}.</PhobosRelight_MsgRunsAgainJourney>
+  <PhobosRelight_MsgJourney>The {VEHICLE} has enough engines running again. It has taken up its journey, which ends {PLACE}.</PhobosRelight_MsgJourney>
+  <PhobosRelight_NoJourney>It has given up its journey: {WHY}</PhobosRelight_NoJourney>
+  <PhobosRelight_MsgGivenUp>The {VEHICLE} has given up its journey: {WHY} It is flying on to land {PLACE}.</PhobosRelight_MsgGivenUp>
+  <PhobosRelight_NotEngines>the engines it has left cannot lift it over the high ground on the way.</PhobosRelight_NotEngines>
+  <PhobosRelight_NotFuel>it has too little fuel left for the rest of the way.</PhobosRelight_NotFuel>
+  <PhobosRelight_NotCold>its fuel would freeze again on the way.</PhobosRelight_NotCold>
+  <PhobosRelight_NotWay>there is no way there from here.</PhobosRelight_NotWay>
+
+  <!-- On the aircraft -->
+  <PhobosRelight_Inspect>Relighting {ENGINE}</PhobosRelight_Inspect>
+  <PhobosRelight_InspectHeight>Too high to relight its stopped engines: it can below {METRES} m</PhobosRelight_InspectHeight>
+  <PhobosRelight_InspectTurn>Cannot relight its engines: none runs to turn another, and the battery is too weak</PhobosRelight_InspectTurn>
+
+  <!-- On the Systems tab: the engine's row, and what it waits for, under the mouse. The last two come after what stopped it. -->
+  <PhobosRelight_Stop>stopped: to be relit</PhobosRelight_Stop>
+  <PhobosRelight_WaitsNow>Fuel reaches this engine again, and it is being relit. It should run in about {TIME}.</PhobosRelight_WaitsNow>
+  <PhobosRelight_WaitsTurnNext>Fuel reaches this engine again. Engines are relit one at a time: this one should run in about {TIME}.</PhobosRelight_WaitsTurnNext>
+  <PhobosRelight_WaitsHeight>Fuel reaches this engine again, but the air is too thin to relight it. It can be relit below {METRES} m, and the aircraft is at {HEIGHT} m.</PhobosRelight_WaitsHeight>
+  <PhobosRelight_WaitsTurn>Fuel reaches this engine again, but nothing can turn it: no other engine runs, and the battery is too weak. It needs a battery at a quarter of its starting power, or another engine running.</PhobosRelight_WaitsTurn>
+  <PhobosRelight_Afterwards>In the air it then has to be relit.</PhobosRelight_Afterwards>
+  <PhobosRelight_AfterwardsBelow>In the air it then has to be relit, which works below {METRES} m.</PhobosRelight_AfterwardsBelow>
+
+  <!-- What stopped its engines: finishes "Every engine of the Hercules has stopped:" -->
+  <PhobosRelight_Why>none of them has been relit yet</PhobosRelight_Why>
+
+  <!-- Why a stretch is flown away from its best height: finishes "will fly this stretch at 6,000 m, because" -->
+  <PhobosRelight_CruiseWhy>a stopped engine can only be relit lower down</PhobosRelight_CruiseWhy>
+</LanguageData>

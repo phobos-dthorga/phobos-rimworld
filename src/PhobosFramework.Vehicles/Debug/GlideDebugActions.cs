@@ -13,8 +13,8 @@ using Verse;
 namespace Phobos.VehicleSystems;
 
 /// <summary>
-/// Dev actions for an aircraft between places with no engine (Framework 0.979.0; AM1 in docs/development/airmanship.md): stop every engine or one, mend them, run
-/// the tank down to its last drops, or chill or freeze its fuel. For the aircraft selected on the world map. English only, as dev actions are.
+/// Dev actions for an aircraft between places with no engine (Framework 0.979.0; AM1 in docs/development/airmanship.md): stop every engine or one, mend them, ruin
+/// or mend their fuel pumps, run the tank down to its last drops or fill it, chill, freeze or thaw its fuel, or flatten its battery. For the aircraft selected on the world map. English only, as dev actions are.
 /// </summary>
 public static class GlideDebugActions
 {
@@ -42,6 +42,34 @@ public static class GlideDebugActions
         foreach (string role in train.EngineRoles) foreach (VehicleComponent part in comp.PartsOf(role).ToList()) comp.RestorePart(part, 1f);
     });
 
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: ruin one fuel pump", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void RuinPump() => Do("one fuel pump ruined", (comp, train) =>
+    {
+        for (int i = 0; i < train.EngineRoles.Count; i++)
+        {
+            if (EngineStops.Why(comp, train, i) != EngineStop.None) continue;
+            foreach (VehicleComponent part in Pumps(comp, train, i)) comp.BreakPart(part);
+            return;
+        }
+    });
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: mend every fuel pump", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void MendPumps() => Do("every fuel pump mended", (comp, train) =>
+    {
+        for (int i = 0; i < train.EngineRoles.Count; i++) foreach (VehicleComponent part in Pumps(comp, train, i)) comp.RestorePart(part, 1f);
+    });
+
+    static List<VehicleComponent> Pumps(CompPhobosVehicleSystems comp, Powertrain train, int engine) =>
+        comp.PartsOf(EnginePumps.RoleFor(EngineFeeds.FuelPumpRole, train.EngineRoles[engine])).ToList();
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: flatten the battery", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void FlattenBattery() => Do("the battery flat", (comp, _) =>
+    {
+        comp.SetQuantity("charge", 0f);
+        comp.SetQuantity("startingPower", 0f);
+        comp.UpdateNow();
+    });
+
     [DebugAction(DebugCategory.Name, "Aircraft in flight: run the tank dry", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
     static void RunDry() => Do("the tank run down to its last drops", (comp, _) =>
     {
@@ -53,6 +81,15 @@ public static class GlideDebugActions
 
     [DebugAction(DebugCategory.Name, "Aircraft in flight: freeze the fuel", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
     static void FreezeFuel() => Do("the fuel is frozen", (comp, _) => comp.SetQuantity(EngineFeeds.FuelTemperature, (float)ColdFuelRule.StopsCelsius - 1f));
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: thaw the fuel", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void ThawFuel() => Do("the fuel is warm", (comp, _) => comp.SetQuantity(EngineFeeds.FuelTemperature, 0f));
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: fill the tank", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void FillTank() => Do("the tank filled", (comp, _) =>
+    {
+        if (comp.Vehicle.CompFueledTravel is { } fuel) fuel.Refuel(Math.Max(0f, fuel.FuelCapacity - fuel.Fuel));
+    });
 
     static void Do(string done, Action<CompPhobosVehicleSystems, Powertrain> what)
     {

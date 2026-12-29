@@ -180,6 +180,8 @@ internal sealed class VehicleUpdate
             comp.SideTanks.Update();
             // Framework 0.360.0 (the vehicle standard, batch 3): each aircraft engine's own fuel feed and oil.
             comp.EngineFeeds.Update((float)hours);
+            // Framework 0.989.0 (AM7): an aircraft engine that stopped in the air is relit once fuel reaches it.
+            comp.Relights.Update();
             // Framework 0.365.0: fuel poured in since the last look, other than a depot's, is clean and thins the tank's dirt.
             comp.FuelDirt.Update();
             // Framework 0.365.0: the chip detectors, after the services' restores and the stages' wear of the last look.

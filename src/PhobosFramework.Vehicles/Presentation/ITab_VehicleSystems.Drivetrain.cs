@@ -199,11 +199,11 @@ public partial class ITab_VehicleSystems
     {
         // The word begins where it does on a row from the card's own edge, whatever this row's left edge.
         float inner = width - x, share = (width * WordAfterShortName - x) / inner;
-        foreach ((string engine, EngineStop stop) in EngineStops.Out(comp, train))
+        foreach ((string engine, int index, EngineStop stop) in EngineStops.Out(comp, train))
         {
             string label = engine.CapitalizeFirst(), word = EngineStops.Word(stop);
             Rect row = WordRow(ref y, inner, label, word, PhobosWidgets.Bad, "", share, out bool cut, x);
-            if (Mouse.IsOver(row)) WordTip(row, label, word, cut, EngineStops.Waits(comp, stop));
+            if (Mouse.IsOver(row)) WordTip(row, label, word, cut, EngineStops.Waits(comp, index, stop));
             string kind = stop.ToString();
             if (Seen.Wants("vehicles.engine-stopped-row", comp.Vehicle, kind)) Seen.Note("vehicles.engine-stopped-row", comp.Vehicle, engine, kind);
         }

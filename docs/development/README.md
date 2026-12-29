@@ -220,7 +220,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Autonomous vehicles by radio](autonomous-vehicles.md) (24 Nov 2026): crewless trucks driven and traded for by radio. Every step built.
 - [Autonomous aircraft](autonomous-aircraft.md) (8 Dec 2026): crewless missions by radio, radar and direction finding, UA1-UA40. Mostly built.
 - [Signal delay](signal-delay.md) (14 Dec 2026): light and frame time on every link, LT1-LT8. LT1-LT3, LT5, LT7 built; LT8 (other planets) not designed.
-- [Airmanship](airmanship.md) (14 Dec 2026): crews who act on cold fuel, glide in, relight low down and call Mayday, AM1-AM11. All but AM7, AM8 built.
+- [Airmanship](airmanship.md) (14 Dec 2026): crews who act on cold fuel, glide in, relight low down and call Mayday, AM1-AM11. All built.
 - [World travel speeds](world-travel-speeds.md) (9 Dec 2026): land vehicles and boats at real speeds by road, ground, grade and load, WT1-WT9. Record only.
 - [The fleet on the air](radio-fleet-ideas.md) (1 Dec 2026): ideas after trading by radio (beacons, eavesdropping, convoys, route advice). Ideas only.
 - [Radio visuals](radio-visuals.md) (23 Nov 2026): twenty ways to show the link budget as pictures; coverage, ray line and side view built. Partly built.

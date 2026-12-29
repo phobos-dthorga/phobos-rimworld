@@ -130,22 +130,26 @@ public static class CruiseHeight
 
     /// <summary>A leg over ground that asks this height (ground and clearance), for this aircraft as it is now; null when the rule does not
     /// govern it or the height is unknown.</summary>
-    static CruiseLeg? LegOver(VehiclePawn vehicle, double floor, double fuelBurnedBefore = 0, bool low = false, ColdFlight? cold = null)
+    static CruiseLeg? LegOver(VehiclePawn vehicle, double floor, double fuelBurnedBefore = 0, bool low = false, ColdFlight? cold = null, bool relighting = true)
     {
         if (Spec(vehicle, out Powertrain? train) is not { } spec || train == null || double.IsNaN(floor)) return null;
         double mass = Math.Max(1, train.MassKg() - Math.Max(0, fuelBurnedBefore) * train.FuelKgPerUnit);
         double share = mass / Math.Max(1, train.MaxGrossKg());
         return CruiseRule.Leg(spec.lift, spec.designMetres, spec.ceilingMetres, share, train.WorkingEngineShare, OxygenLine(vehicle, spec), floor, low,
-            cold?.Metres ?? double.NaN, cold is { Faster: true } ? spec.FastShare : 1);
+            cold?.Metres ?? double.NaN, cold is { Faster: true } ? spec.FastShare : 1, relighting ? RelightBelow(vehicle) : double.NaN);
     }
 
-    /// <summary>A leg over these tiles, in order, for this aircraft as it is now, kept low or pushed faster as <paramref name="cold"/> has it.</summary>
-    internal static CruiseLeg? LegOver(VehiclePawn vehicle, IReadOnlyList<PlanetTile> tiles, ColdFlight? cold)
+    /// <summary>The height it keeps down to while an engine that stopped in the air waits to be relit, metres; not a number while none does (Framework 0.989.0).</summary>
+    static double RelightBelow(VehiclePawn vehicle) => vehicle.GetComp<CompPhobosVehicleSystems>()?.Relights.KeepBelow ?? double.NaN;
+
+    /// <summary>A leg over these tiles, in order, for this aircraft as it is now, kept low or pushed faster as <paramref name="cold"/> has it. Without
+    /// <paramref name="relighting"/>, as it is flown once its engines are relit: a way longer than the few minutes that takes.</summary>
+    internal static CruiseLeg? LegOver(VehiclePawn vehicle, IReadOnlyList<PlanetTile> tiles, ColdFlight? cold, bool relighting = true)
     {
         if (tiles.Count == 0) return null;
         TileAir.Highest(tiles, 0, tiles.Count - 1, out float highest, out float mountains);
         bool low = FollowsTerrain(vehicle);
-        return LegOver(vehicle, low ? CruiseRule.FollowingFloor(highest, mountains) : CruiseRule.Floor(highest, mountains), 0, low, cold);
+        return LegOver(vehicle, low ? CruiseRule.FollowingFloor(highest, mountains) : CruiseRule.Floor(highest, mountains), 0, low, cold, relighting);
     }
 
     /// <summary>The kilograms this aircraft must shed to fly a refused leg, or NaN when no weight would do (it must route round).</summary>
@@ -166,6 +170,8 @@ public static class CruiseHeight
         public CruiseLeg? Leg;
         /// <summary>The engines working when the leg was last judged, so one lost on the way is noticed (Framework 0.142.0).</summary>
         public int Engines = -1;
+        /// <summary>The height it was kept below then to relight an engine, not a number for none (Framework 0.989.0).</summary>
+        public double Below = double.NaN;
     }
 
     static readonly ConditionalWeakTable<VehiclePawn, Flying> flying = new();
@@ -190,6 +196,7 @@ public static class CruiseHeight
             state.To = to;
             state.Leg = Leg(vehicle, aerial.Tile, to, 0, ColdFuel.Of(aerial));
             state.Engines = WorkingEngines(vehicle);
+            state.Below = RelightBelow(vehicle);
             if (state.Leg is { } leg) Begun(vehicle, aerial, leg);
         }
         return state.Leg;
@@ -262,14 +269,20 @@ public static class CruiseHeight
     /// The look at an aircraft of ours in flight, every 250 ticks (Framework 0.142.0; owner, 19 Nov 2026): when it has lost an engine since its
     /// leg was judged, the leg is judged again where it is. It flies on if the engines left still climb over the ground ahead; turns back to set
     /// down at the stop it left if they climb over the ground behind and it can land there; else struggles across. Speed follows at once.
+    /// Framework 0.989.0: with an engine running again, or one to be relit lower down, it is judged again too, and flown at its new height.
     /// </summary>
     public static void FlightLook(AerialVehicleInFlight flight, VehiclePawn vehicle)
     {
         if (Current(vehicle) is null || !flying.TryGetValue(vehicle, out Flying? state)) return;
         int working = WorkingEngines(vehicle);
+        double below = RelightBelow(vehicle);
+        bool relight = !below.Equals(state.Below);
+        state.Below = below;
         if (working < 0 || working >= state.Engines)
         {
+            bool more = state.Engines >= 0 && working > state.Engines;
             state.Engines = Math.Max(state.Engines, working);
+            if (more || relight) FlyAgain(flight, vehicle, state, more ? "EngineBack" : "Relight");
             return;
         }
         state.Engines = working;
@@ -308,8 +321,23 @@ public static class CruiseHeight
                 SetSpeed?.Invoke(flight);
                 break;
         }
-        string variant = "EngineLost" + turn;
-        CruiseLeg flown = state.Leg ?? onward;
+        NoteJudged(vehicle, "EngineLost" + turn, working, state.Leg ?? onward);
+    }
+
+    /// <summary>The rest of the leg flown at the height the engines that run now give it, or the one to relight the others at. Nothing to tell: what
+    /// changed has been told already.</summary>
+    static void FlyAgain(AerialVehicleInFlight flight, VehiclePawn vehicle, Flying state, string why)
+    {
+        if (!TileAir.WalkLeg(flight.Tile, state.To, legTiles)) return;
+        int here = CruiseRule.TileAlong(Transition != null ? Transition(flight) : 0f, legTiles.Count);
+        if (LegOver(vehicle, legTiles.GetRange(here, legTiles.Count - here), ColdFuel.Of(flight)) is not { } ahead) return;
+        state.Leg = ahead;
+        SetSpeed?.Invoke(flight);
+        NoteJudged(vehicle, why, state.Engines, ahead);
+    }
+
+    static void NoteJudged(VehiclePawn vehicle, string variant, int working, CruiseLeg flown)
+    {
         if (Seen.Wants("aircraft.cruise-height", vehicle, variant))
         {
             Seen.Note("aircraft.cruise-height", vehicle, working + " engine(s) left", variant, new[]
@@ -349,6 +377,7 @@ public static class CruiseHeight
             CruiseLimit.Oxygen => "PhobosVehicleSystems_CruiseWhyOxygen".Translate().Resolve(),
             CruiseLimit.Low => "PhobosVehicleSystems_CruiseWhyLow".Translate().Resolve(),
             CruiseLimit.Warmer => "PhobosColdFuel_CruiseWhy".Translate().Resolve(),
+            CruiseLimit.Relight => "PhobosRelight_CruiseWhy".Translate().Resolve(),
             _ => "PhobosVehicleSystems_CruiseWhyGround".Translate().Resolve(),
         };
         if (mode == DisplayMode.Plain)

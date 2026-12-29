@@ -181,6 +181,13 @@
     <text>Dead-stick landing {PLACE}: it came down with no engine.</text>
   </Phobos.Framework.Persistence.PhobosLogEntryDef>
 
+  <!-- An engine runs again after every one had stopped (Framework 0.989.0; docs/development/airmanship.md, AM7). -->
+  <Phobos.Framework.Persistence.PhobosLogEntryDef>
+    <defName>PhobosLog_EngineRunsAgain</defName>
+    <label>engine running again</label>
+    <text>An engine ran again in the air, {PLACE}.</text>
+  </Phobos.Framework.Persistence.PhobosLogEntryDef>
+
   <!-- Its fuel would have frozen on the way (Framework 0.988.0; docs/development/airmanship.md, AM5). -->
   <Phobos.Framework.Persistence.PhobosLogEntryDef>
     <defName>PhobosLog_ColdFuelTurned</defName>

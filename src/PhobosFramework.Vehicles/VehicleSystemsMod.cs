@@ -228,6 +228,10 @@ public class VehicleSystemsSettings : ModSettings
     /// the owner's card of 27 Nov 2026: "real, with a setting", on). Risk high, the agent's grade (an engine, and a single-engine aircraft, can be lost in the air). Off, the readings are
     /// kept and shown but no engine stops or is harmed by them. Live.</summary>
     public bool aircraftEngineFaults = true;
+    /// <summary>An aircraft engine that stopped in the air for want of fuel has to be relit once fuel reaches it, below 6,000 m for a jet, one engine after another (Framework
+    /// 0.989.0; AM7 in docs/development/airmanship.md). Risk moderate, the owner's word of 14 Dec 2026 (card am-relight-risk: "the relight rules get their own setting, on").
+    /// Off, or with <see cref="aircraftEngineFaults"/> off, it runs again as soon as fuel reaches it, as before. Live.</summary>
+    public bool enginesNeedRelight = true;
     /// <summary>An aircraft's turbine engines light one after another before it may take off, about 6 game minutes each (Framework 0.252.0,
     /// per-engine realism round two, step 9). Risk low, the agent's grade (a few seconds' wait): on. Live.</summary>
     public bool enginesStartInTurn = true;
@@ -499,6 +503,7 @@ public class VehicleSystemsSettings : ModSettings
         "damagedEnginesWeaker" => damagedEnginesWeaker,
         "lopsidedThrust" => lopsidedThrust,
         "aircraftEngineFaults" => aircraftEngineFaults,
+        "enginesNeedRelight" => aircraftEngineFaults && enginesNeedRelight,
         "enginesStartInTurn" => enginesStartInTurn,
         "cruiseHeight" => cruiseHeight,
         "ammoCookOff" => ammoCookOff,
@@ -612,6 +617,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref damagedEnginesWeaker, "PhobosVehicleSystems_DamagedEnginesWeaker", true);
         Scribe_Values.Look(ref lopsidedThrust, "PhobosVehicleSystems_LopsidedThrust", true);
         Scribe_Values.Look(ref aircraftEngineFaults, "PhobosVehicleSystems_AircraftEngineFaults", true);
+        Scribe_Values.Look(ref enginesNeedRelight, "PhobosVehicleSystems_EnginesNeedRelight", true);
         Scribe_Values.Look(ref enginesStartInTurn, "PhobosVehicleSystems_EnginesStartInTurn", true);
         Scribe_Values.Look(ref compressorFouling, "PhobosVehicleSystems_CompressorFouling", true);
         Scribe_Values.Look(ref fuelFilters, "PhobosVehicleSystems_FuelFilters", true);
@@ -830,6 +836,7 @@ public class VehicleSystemsMod : SettingsBookMod
         Tick("vehicles.lopsidedThrust", "PhobosVehicleSystems_SettingLopsidedThrust", () => Settings.lopsidedThrust, x => Settings.lopsidedThrust = x, Defaults.lopsidedThrust);
         Tick("vehicles.enginesStartInTurn", "PhobosVehicleSystems_SettingEnginesStartInTurn", () => Settings.enginesStartInTurn, x => Settings.enginesStartInTurn = x, Defaults.enginesStartInTurn);
         Tick("vehicles.aircraftEngineFaults", "PhobosVehicleSystems_SettingAircraftEngineFaults", () => Settings.aircraftEngineFaults, x => Settings.aircraftEngineFaults = x, Defaults.aircraftEngineFaults);
+        Tick("vehicles.enginesNeedRelight", "PhobosVehicleSystems_SettingEnginesNeedRelight", () => Settings.enginesNeedRelight, x => Settings.enginesNeedRelight = x, Defaults.enginesNeedRelight);
         Tick("vehicles.compressorFouling", "PhobosVehicleSystems_SettingCompressorFouling", () => Settings.compressorFouling, x => Settings.compressorFouling = x, Defaults.compressorFouling);
         Tick("vehicles.intakeSeparators", "PhobosVehicleSystems_SettingIntakeSeparators", () => Settings.intakeSeparators, x => Settings.intakeSeparators = x, Defaults.intakeSeparators);
         Tick("vehicles.roughLandings", "PhobosVehicleSystems_SettingRoughLandings", () => Settings.roughLandings, x => Settings.roughLandings = x, Defaults.roughLandings);
@@ -924,6 +931,7 @@ public class VehicleSystemsMod : SettingsBookMod
         if (!Settings.damagedEnginesWeaker) report.Off("damaged turbine engines giving less power", "off (setting)");
         if (!Settings.lopsidedThrust) report.Off("lopsided thrust costing twin jets their dodge", "off (setting)");
         if (!Settings.aircraftEngineFaults) report.Off("fuel and oil faults stopping aircraft engines", "off (setting)");
+        else if (!Settings.enginesNeedRelight) report.Off("relighting engines that stopped in the air", "off (setting)");
         if (!Settings.enginesStartInTurn) report.Off("aircraft engines lighting one after another", "off (setting)");
         if (!Settings.compressorFouling) report.Off("turbine compressors fouling", "off (setting)");
         if (!Settings.fuelFilters) report.Off("fuel filters clogging", "off (setting)");
@@ -1105,6 +1113,8 @@ public class VehicleSystemsMod : SettingsBookMod
             "PhobosVehicleSystems_SettingLopsidedThrustDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingAircraftEngineFaults".Translate(), ref s.aircraftEngineFaults, d.aircraftEngineFaults,
             "PhobosVehicleSystems_SettingAircraftEngineFaultsDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingEnginesNeedRelight".Translate(), ref s.enginesNeedRelight, d.enginesNeedRelight,
+            "PhobosVehicleSystems_SettingEnginesNeedRelightDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingEnginesStartInTurn".Translate(), ref s.enginesStartInTurn, d.enginesStartInTurn,
             "PhobosVehicleSystems_SettingEnginesStartInTurnDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingCompressorFouling".Translate(), ref s.compressorFouling, d.compressorFouling,

@@ -593,6 +593,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     internal IntVec3 debrisLastCell = IntVec3.Invalid;
     SideTanks? sideTanks;
     EngineFeeds? engineFeeds;
+    EngineRelights? relights;
 
     /// <summary>An aircraft's engines lit one after another before take-off (Framework 0.252.0). Derived, never saved.</summary>
     public StartSequence StartSequence => startSequence ??= new StartSequence(this);
@@ -602,6 +603,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>Each aircraft engine's own fuel feed and oil (Framework 0.360.0, the vehicle standard's batch 3). Its sumps are saved here.</summary>
     public EngineFeeds EngineFeeds => engineFeeds ??= new EngineFeeds(this);
+
+    /// <summary>Which of an aircraft's engines stopped in the air and have still to be relit (Framework 0.989.0; AM7). Saved here.</summary>
+    public EngineRelights Relights => relights ??= new EngineRelights(this);
     VehicleFuelTanks? fuelTanks;
     /// <summary>What a hit does to a fuel tank: its burst, its foam, and the holes its liner closed (Framework 0.977.0). Those holes are saved here.</summary>
     public VehicleFuelTanks FuelTanks => fuelTanks ??= new VehicleFuelTanks(this);
@@ -666,6 +670,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Scribe_Collections.Look(ref FuelTanks.sealedHoles, "PhobosVehicleSystems_SealedHoles", LookMode.Value, LookMode.Value);
         // Framework 0.360.0: each aircraft engine's own sump (the vehicle standard, batch 3).
         Scribe_Collections.Look(ref EngineFeeds.oil, "PhobosVehicleSystems_EngineOil", LookMode.Value);
+        // Framework 0.989.0: its engines that stopped in the air, and how far each is on the way to running again.
+        Relights.ExposeData();
         // Framework 0.365.0: each engine's and gearbox's metal in its oil, by part key (the chip detectors).
         Scribe_Collections.Look(ref OilMetal.metal, "PhobosVehicleSystems_OilMetal", LookMode.Value, LookMode.Value);
         // Framework 0.365.0: the intake separator's switch.

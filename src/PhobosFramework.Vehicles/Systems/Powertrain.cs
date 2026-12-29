@@ -420,6 +420,7 @@ public sealed class Powertrain
             // An engine its side tank starves is out too, as the engine orders count it (fault-read 25 Nov 2026, E5).
             // Framework 0.360.0: an engine its own fuel pump or frozen fuel starves is out too (the vehicle standard, batch 3).
             // Framework 0.979.0: and every engine of one gliding for want of fuel (EngineStops says which is which).
+            // Framework 0.989.0: and one that stopped in the air and has not been relit.
             if (EngineStops.Why(comp, this, i) == EngineStop.None) working++;
         }
         return (working, engineRoles.Length);
@@ -436,6 +437,8 @@ public sealed class Powertrain
         // Framework 0.360.0: each engine's own fuel pump: nothing starved (or the fuel frozen), three quarters fed poorly.
         for (int i = 0; i < orders.Length; i++) orders[i] = comp.EngineFeeds.Starved(i) ? 0 : orders[i] * comp.EngineFeeds.OrderFactor(i);
         if (comp.DryAloft) System.Array.Clear(orders, 0, orders.Length);
+        // Framework 0.989.0: and one that stopped in the air until it is relit.
+        for (int i = 0; i < orders.Length; i++) if (comp.Relights.Out(i)) orders[i] = 0;
         return orders;
     }
 

@@ -30,6 +30,8 @@ public enum CruiseLimit
     Low,
     /// <summary>Brought down to warmer air, its fuel near freezing (Framework 0.988.0; <c>ColdFuelRule</c>).</summary>
     Warmer,
+    /// <summary>Brought down to where an engine that stopped in the air can be relit (Framework 0.989.0; <c>RelightRule</c>).</summary>
+    Relight,
 }
 
 /// <summary>What an aircraft that has lost an engine partway along a leg does.</summary>
@@ -206,9 +208,10 @@ public static class CruiseRule
     /// the ground plus a terrain-following radar's height (<see cref="FollowingFloor"/>), which the leg is then flown at.
     /// <paramref name="warmerMetres"/> is the height its crew keeps it down to for its fuel (NaN for none; <c>ColdFuelRule</c>), and
     /// <paramref name="faster"/> how far above its cruising speed it is pushed for the same reason, as a share (1 for none).
+    /// <paramref name="relightMetres"/> is the height it keeps down to while an engine waits to be relit (NaN for none; <c>RelightRule</c>).
     /// </summary>
     public static CruiseLeg Leg(CruiseLift lift, double designMetres, double publishedCeilingMetres, double weightShare, double engineShare,
-        double oxygenLineMetres, double floorMetres, bool low = false, double warmerMetres = double.NaN, double faster = 1)
+        double oxygenLineMetres, double floorMetres, bool low = false, double warmerMetres = double.NaN, double faster = 1, double relightMetres = double.NaN)
     {
         double ceiling = CeilingNow(publishedCeilingMetres, weightShare, engineShare);
         double height = Math.Min(Math.Max(0, designMetres), HighestMetres);
@@ -227,6 +230,11 @@ public static class CruiseRule
         {
             height = Math.Max(0, warmerMetres);
             limit = CruiseLimit.Warmer;
+        }
+        if (!double.IsNaN(relightMetres) && relightMetres < height)
+        {
+            height = Math.Max(0, relightMetres);
+            limit = CruiseLimit.Relight;
         }
         if (floorMetres > ceiling)
         {

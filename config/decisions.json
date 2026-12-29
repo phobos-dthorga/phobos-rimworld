@@ -53,6 +53,59 @@
    "slices": [
     "am-s3"
    ]
+  },
+  {
+   "id": "am-relight-time",
+   "question": "How long should it take to relight one stopped aircraft engine in the air?",
+   "context": "Engines are relit one after another, and a jet only below 6,000 m. From there a C-17 glides for about 14 minutes and a Harrier for about five; a helicopter without engines is down within two. The design of 14 Dec said a quarter of an hour for each engine, and then no engine would be relit before the ground.",
+   "options": [
+    {
+     "id": "three",
+     "label": "Three minutes, half a minute for propellers and rotors",
+     "detail": "Built so. A Harrier relights its one engine, and a C-17 all four, if the fuel is back by 6,000 m."
+    },
+    {
+     "id": "half",
+     "label": "Half a minute for all",
+     "detail": "Nearer to a real restart. Almost every glide with fuel back ends with the engines running."
+    },
+    {
+     "id": "quarter",
+     "label": "A quarter of an hour",
+     "detail": "As first designed. Only an aircraft with another engine running, or one that glides very far, ever relights."
+    }
+   ],
+   "lean": "three",
+   "why": "It leaves a real chance on the way down without making the glide a formality. Fuel that comes back late still means landing without engines.",
+   "from": "docs/development/airmanship.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "am-s4"
+   ]
+  },
+  {
+   "id": "am-journey-pointed",
+   "question": "An aircraft glides down with no engines, and you choose where it lands. Then its engines run again. Where should it go?",
+   "context": "Without your choice it takes up the journey it was on, if its engines and fuel allow. This is only about a landing place that you pointed it to yourself.",
+   "options": [
+    {
+     "id": "chosen",
+     "label": "Where you sent it",
+     "detail": "Built so. It lands there, and you send it on when you like."
+    },
+    {
+     "id": "journey",
+     "label": "On with its journey",
+     "detail": "The place you chose counts only while it has no engine. It then leaves it and flies on, with a message."
+    }
+   ],
+   "lean": "chosen",
+   "why": "An order of yours should stand until you give another. Everywhere else in flight it does.",
+   "from": "docs/development/airmanship.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "am-s4"
+   ]
   }
  ]
 }

@@ -43,6 +43,8 @@ public class ArrivalAction_PhobosGlide : VehicleArrivalAction
     internal string? nowhere;
     /// <summary>The fuel it had left as it began for want of any: more than this and its engines have something to burn again.</summary>
     internal float dregs;
+    /// <summary>Gliding for want of fuel, it has some again (Framework 0.989.0): its engines may be relit.</summary>
+    internal bool fuelBack;
 
     public ArrivalAction_PhobosGlide()
     {
@@ -60,8 +62,8 @@ public class ArrivalAction_PhobosGlide : VehicleArrivalAction
     /// <summary>Whether it comes down where it cannot land.</summary>
     public bool Crashes => nowhere != null;
 
-    /// <summary>Whether it glides for want of fuel.</summary>
-    public bool OutOfFuel => stop == EngineStop.Dry;
+    /// <summary>Whether it glides for want of fuel, and has none yet.</summary>
+    public bool OutOfFuel => stop == EngineStop.Dry && !fuelBack;
 
     public EngineStop Stop => stop;
 
@@ -103,6 +105,7 @@ public class ArrivalAction_PhobosGlide : VehicleArrivalAction
         Scribe_Values.Look(ref place, "PhobosGlide_Place");
         Scribe_Values.Look(ref nowhere, "PhobosGlide_Nowhere");
         Scribe_Values.Look(ref dregs, "PhobosGlide_Dregs");
+        Scribe_Values.Look(ref fuelBack, "PhobosGlide_FuelBack");
     }
 }
 
@@ -117,6 +120,8 @@ public class ArrivalAction_PhobosGlide : VehicleArrivalAction
 /// <para>Vehicle Framework's crash is never skipped, since other mods note a crash as it is asked for and would then hold the aircraft still. The glide
 /// begins on the last drops of fuel instead, so it is never asked for one. Nor does a crash happen inside a flight's own tick, which Vehicle Framework
 /// goes on with afterwards: it waits for the world's (<see cref="CrashDue"/>).</para>
+/// <para>Its engines may be relit on the way down (Framework 0.989.0; <see cref="EngineRelights"/>), and it then takes up its journey again where it can
+/// (<see cref="HeldJourneys"/>).</para>
 /// <para>Cost: a flight with its engines running, two field reads and a comparison a tick; one gliding, a distance on the globe where it will crash.
 /// Choosing the place looks at the tiles in reach once, a hundred or two.</para>
 /// </summary>
@@ -153,6 +158,9 @@ public static class WorldGlide
         Cruise(vehicle) is { } own && !float.IsNaN(own.glideMetresPerSecond) ? own.glideMetresPerSecond
         : vehicle.GetComp<CompPhobosFlight>()?.Props.GlideMetresPerSecond ?? (OnRotors(vehicle) ? GlideRule.RotorMetresPerSecond : GlideRule.WingMetresPerSecond);
 
+    /// <summary>How often the relight of one gliding is worked on, ticks: a glide passes the last of its height in fewer than the flight's looks are apart.</summary>
+    const int RelightTicks = 25;
+
     /// <summary>Its figures between places, whether or not the player's setting has it cruise by them.</summary>
     static CruiseSpec? Cruise(VehiclePawn vehicle) => AirCombat.Systems(vehicle)?.Props.loadout?.Cruise;
 
@@ -172,6 +180,8 @@ public static class WorldGlide
         {
             if (fuel != null && fuel.Fuel < (float)GlideRule.UnusableFuel) fuel.Refuel((float)GlideRule.UnusableFuel - fuel.Fuel);
             if (glide.Crashes && AboutToTouch(flight, glide)) due.Add(flight);
+            // Framework 0.989.0 (AM7): the way down is the time its engines have to be relit in.
+            if (comp.Relights.Any && (Find.TickManager.TicksGame + flight.ID) % RelightTicks == 0 && comp.Relights.Update()) LookAgain(flight, comp, glide);
             return;
         }
         if (fuel == null || !On) return;
@@ -204,9 +214,11 @@ public static class WorldGlide
     static void LookAgain(AerialVehicleInFlight flight, CompPhobosVehicleSystems comp, ArrivalAction_PhobosGlide glide)
     {
         VehiclePawn vehicle = comp.Vehicle;
+        // One that ran dry needs more than the drops it glides on.
+        glide.fuelBack = glide.stop == EngineStop.Dry && vehicle.CompFueledTravel?.Fuel > glide.dregs * 2f;
         if (RunsAgain(comp, glide))
         {
-            FlyOn(flight, vehicle, glide);
+            FlyOn(flight, comp, glide);
             return;
         }
         double figure = FigureOf(vehicle);
@@ -229,13 +241,11 @@ public static class WorldGlide
             PlaceWords(glide).Named("PLACE")).Resolve(), new GlobalTargetInfo(flight), MessageTypeDefOf.NegativeEvent);
     }
 
-    /// <summary>Whether an engine has fuel again. One with none left needs more than the drops it glided on.</summary>
+    /// <summary>Whether an engine runs again.</summary>
     static bool RunsAgain(CompPhobosVehicleSystems comp, ArrivalAction_PhobosGlide glide)
     {
-        if (glide.OutOfFuel && !(comp.Vehicle.CompFueledTravel?.Fuel > glide.dregs * 2f)) return false;
-        if (comp.Powertrain is not { } train) return glide.OutOfFuel;
-        for (int i = 0; i < train.EngineRoles.Count; i++)
-            if (EngineStops.Why(comp, train, i) is EngineStop.None or EngineStop.Dry) return true;
+        if (comp.Powertrain is not { } train) return glide.fuelBack;
+        for (int i = 0; i < train.EngineRoles.Count; i++) if (EngineStops.Why(comp, train, i) == EngineStop.None) return true;
         return false;
     }
 
@@ -255,8 +265,11 @@ public static class WorldGlide
         glide.fromAt = flight.DrawPos;
         glide.figure = glide.slope = (float)FigureOf(vehicle);
         LeaveFormation(vehicle);
+        // Framework 0.989.0 (AM8): what it was doing is kept, to be taken up again.
+        HeldJourneys.Hold(flight);
         Choose(flight, vehicle, glide, under);
         Send(flight, vehicle, glide, under);
+        comp.Relights.Update();
         VehicleSystemsMod.Logger.Debug(vehicle.LabelShort + " (" + vehicle.ThingID + ") glides from " + under + " at " + height.ToString("0") + " m, " + stop + ", to " + glide.to
             + (glide.Crashes ? ", where it cannot land" : " (" + glide.place + ")"));
         NoteBegun(flight, vehicle, glide, under);
@@ -501,18 +514,24 @@ public static class WorldGlide
     }
 
     /// <summary>
-    /// An engine runs again while it is still in the air (until AM7's relight is built, the moment its fuel flows): it flies on to the same place and lands there
-    /// as any aircraft does, or, where it had nowhere or only an enemy's ground, to the nearest land it could set down on.
+    /// An engine runs again while it is still in the air (<see cref="EngineRelights"/>): it takes up its journey where it can (<see cref="HeldJourneys"/>). Else it
+    /// flies on to the same place and lands there as any aircraft does, or, where it had nowhere or only an enemy's ground, to the nearest land it could set down on.
     /// </summary>
-    static void FlyOn(AerialVehicleInFlight flight, VehiclePawn vehicle, ArrivalAction_PhobosGlide glide)
+    static void FlyOn(AerialVehicleInFlight flight, CompPhobosVehicleSystems comp, ArrivalAction_PhobosGlide glide)
     {
+        VehiclePawn vehicle = comp.Vehicle;
         PlanetTile under = Under(flight);
         PlanetTile to = !glide.Crashes && glide.place != GlidePlace.Hostile ? glide.to
             : Around(under, MostRingsPowered).FirstOrFallback(tile => GroundRefusal(vehicle, tile) == null && KindOf(tile) != GlidePlace.Hostile, PlanetTile.Invalid);
         if (!to.Valid) to = flight.Tile;
-        flight.OrderFlyToTiles(new List<FlightNode> { new(to) }, LandingAt(vehicle, to));
+        VehicleStory.Log(comp, WorldGlideDefOf.PhobosLog_EngineRunsAgain, tile: under);
+        bool journey = HeldJourneys.TakeUp(flight, comp, to, out PlanetTile end, out string? why);
+        if (journey) to = end;
+        else flight.OrderFlyToTiles(new List<FlightNode> { new(to) }, LandingAt(vehicle, to));
         if (Seen.Wants("aircraft.glide-ended", vehicle)) Seen.Note("aircraft.glide-ended", vehicle, glide.stop + ", on to " + to);
-        string runs = "PhobosGlide_MsgRunsAgain".Translate(vehicle.LabelShort.Named("VEHICLE"), WorldPlaces.Describe(to).Named("PLACE")).Resolve();
+        NamedArgument who = vehicle.LabelShort.Named("VEHICLE"), place = WorldPlaces.Describe(to).Named("PLACE");
+        string runs = (journey ? "PhobosRelight_MsgRunsAgainJourney".Translate(who, place) : "PhobosGlide_MsgRunsAgain".Translate(who, place)).Resolve();
+        if (why != null) runs += " " + "PhobosRelight_NoJourney".Translate(why.Named("WHY")).Resolve();
         string? off = AircraftDistress.CalledOff(flight, vehicle);
         Messages.Message(off == null ? runs : runs + " " + off, new GlobalTargetInfo(flight), MessageTypeDefOf.PositiveEvent);
     }
@@ -547,6 +566,8 @@ public static class WorldGlide
             return false;
         }
         ArrivalAction_PhobosGlide glide = Of(flight)!;
+        // Framework 0.989.0: the player's word stands, whatever its engines do after it.
+        HeldJourneys.Drop(flight);
         From(flight, glide, FigureOf(flight.Vehicle));
         glide.to = tile;
         glide.nowhere = null;
@@ -582,6 +603,7 @@ public static class WorldGlide
             EngineStop.Filter => "PhobosGlide_WhyFilter".Translate().Resolve(),
             EngineStop.Pump => "PhobosGlide_WhyPumps".Translate().Resolve(),
             EngineStop.Dry => "PhobosGlide_WhyDry".Translate().Resolve(),
+            EngineStop.Relight => "PhobosRelight_Why".Translate().Resolve(),
             _ => "PhobosGlide_WhySeveral".Translate().Resolve(),
         };
     }
@@ -651,4 +673,5 @@ public static class WorldGlideDefOf
 {
     public static Phobos.Framework.Persistence.PhobosLogEntryDef PhobosLog_EnginesStopped = null!;
     public static Phobos.Framework.Persistence.PhobosLogEntryDef PhobosLog_DeadStick = null!;
+    public static Phobos.Framework.Persistence.PhobosLogEntryDef PhobosLog_EngineRunsAgain = null!;
 }

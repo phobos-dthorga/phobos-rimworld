@@ -190,6 +190,20 @@ Framework 0.988.0 ([airmanship](../airmanship.md#what-am-s3-built-and-how-it-dif
 - **`CruiseHeight` flies it**: the height is one more cap on the leg (`CruiseLimit.Warmer`). What the flight does is saved with it (`ColdFlight`).
 - **The destination picker foresees it** (`ColdFuel.Warning`), with the same sums from the fuel as it is now.
 
+### Relighting between places
+
+Framework 0.989.0 ([airmanship](../airmanship.md#what-am-s4-built-and-how-it-differs), AM7 and AM8), under the same setting and "Stopped engines must be relit in the air".
+
+- **An engine that stopped between places for want of fuel stays stopped until it is relit** (`EngineRelights`, one kept by each vehicle's comp; `EngineStop.Relight`), whatever gives
+  it fuel again. A ruined engine is repaired instead. Engines that stop over a map run again as they always have, and on the ground it is all forgotten.
+- **What a relight needs** (`RelightRule`): fuel at the engine; below 6,000 m over the sea for a jet (`CruiseSpec.relightMetres`), at any height for a propeller or
+  rotors; and something to turn it: the air through it on wings, on rotors another running engine or a battery at a quarter of its starting power. Then three minutes for each engine of a jet, half a minute for a propeller's or a rotor's, one
+  after another. No chance in it, and it takes nothing from the battery (authored).
+- **An aircraft still flying goes lower for it**: one more cap on the leg (`CruiseLimit.Relight`), as long as an engine with fuel waits.
+- **The journey is held as the glide begins** (`HeldJourneys`, saved with the flight) and taken up when the engines running can lift it over the way (`FlightWay`), its fuel lasts and does not
+  freeze again (`ColdFuel.Lasts`). Another order from the player gives it up. Attacks, strafing runs, holds and circles are never taken up by themselves.
+- **The journey is taken up with the relight setting off too**, once an engine runs again.
+
 ### Lift-off limits, rotor drives and thrust pods
 
 - **Too heavy or too hot to lift off**: for the player's aircraft that Vehicle Framework launches, the lift-off check refuses the

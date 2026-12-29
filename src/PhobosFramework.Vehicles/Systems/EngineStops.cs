@@ -25,16 +25,22 @@ public enum EngineStop
     Dry,
     /// <summary>Every engine is out, not all for one reason.</summary>
     Several,
+    /// <summary>Fuel reaches it again, but it stopped in the air and has not been relit (Framework 0.989.0; <see cref="EngineRelights"/>).</summary>
+    Relight,
 }
 
 /// <summary>
 /// Why each engine that gives nothing has stopped, and what it waits for, in words (AM9). The same tests as <see cref="Powertrain.Engines"/> makes, taken one
-/// at a time, so the two never disagree about which engines are out. Reads only; nothing is kept.
+/// at a time, so the two never disagree about which engines are out. Reads only; which engines have still to be relit <see cref="EngineRelights"/> keeps.
 /// </summary>
 public static class EngineStops
 {
     /// <summary>Why this engine is out, or <see cref="EngineStop.None"/>.</summary>
-    public static EngineStop Why(CompPhobosVehicleSystems comp, Powertrain train, int engine)
+    public static EngineStop Why(CompPhobosVehicleSystems comp, Powertrain train, int engine) =>
+        Cause(comp, train, engine) is not EngineStop.None and var cause ? cause : comp.Relights.Out(engine) ? EngineStop.Relight : EngineStop.None;
+
+    /// <summary>What stops this engine now, whether or not it would still have to be relit afterwards, or <see cref="EngineStop.None"/>.</summary>
+    public static EngineStop Cause(CompPhobosVehicleSystems comp, Powertrain train, int engine)
     {
         if (comp.PartEfficiency(train.EngineRoles[engine], 1f) <= TurbineModel.EngineOutBelow) return EngineStop.Wrecked;
         if (comp.DryAloft) return EngineStop.Dry;
@@ -64,11 +70,19 @@ public static class EngineStops
         EngineStop.Frozen => "PhobosGlide_StopFrozen".Translate().Resolve(),
         EngineStop.Filter => "PhobosGlide_StopFilter".Translate().Resolve(),
         EngineStop.Pump => "PhobosGlide_StopPump".Translate().Resolve(),
+        EngineStop.Relight => "PhobosRelight_Stop".Translate().Resolve(),
         _ => "PhobosGlide_StopDry".Translate().Resolve(),
     };
 
-    /// <summary>What it waits for before it runs again.</summary>
-    public static string Waits(CompPhobosVehicleSystems comp, EngineStop stop) => stop switch
+    /// <summary>What an engine waits for before it runs again; in the air, being relit comes after that (Framework 0.989.0).</summary>
+    public static string Waits(CompPhobosVehicleSystems comp, int engine, EngineStop stop)
+    {
+        if (stop == EngineStop.Relight) return comp.Relights.WaitsFor(engine);
+        string waits = Waits(comp, stop);
+        return stop != EngineStop.Wrecked && comp.Relights.Afterwards(engine) is { } then ? waits + " " + then : waits;
+    }
+
+    static string Waits(CompPhobosVehicleSystems comp, EngineStop stop) => stop switch
     {
         EngineStop.Wrecked => "PhobosGlide_WaitsWrecked".Translate().Resolve(),
         EngineStop.SideTank => "PhobosGlide_WaitsSideTank".Translate().Resolve(),
@@ -80,13 +94,13 @@ public static class EngineStops
         _ => "PhobosGlide_WaitsDry".Translate().Resolve(),
     };
 
-    /// <summary>Each engine that is out, by its label, with why: for the Systems tab.</summary>
-    public static IEnumerable<(string Engine, EngineStop Stop)> Out(CompPhobosVehicleSystems comp, Powertrain train)
+    /// <summary>Each engine that is out, by its label and its place in the engines' order, with why: for the Systems tab.</summary>
+    public static IEnumerable<(string Engine, int Index, EngineStop Stop)> Out(CompPhobosVehicleSystems comp, Powertrain train)
     {
         for (int i = 0; i < train.EngineRoles.Count; i++)
         {
             EngineStop stop = Why(comp, train, i);
-            if (stop != EngineStop.None) yield return (comp.EngineFeeds.EngineLabel(i), stop);
+            if (stop != EngineStop.None) yield return (comp.EngineFeeds.EngineLabel(i), i, stop);
         }
     }
 }

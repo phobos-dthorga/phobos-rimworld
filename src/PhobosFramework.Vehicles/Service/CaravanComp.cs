@@ -282,7 +282,20 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     /// <summary>What it does in this flight to keep its fuel from freezing (Framework 0.988.0, <see cref="ColdFuel"/>), or null: it never came near.</summary>
     ColdFlight? cold;
 
-    internal ColdFlight? Cold => cold;
+    internal ColdFlight? Cold
+    {
+        get => cold;
+        set => cold = value;
+    }
+
+    /// <summary>The journey it was on when its last engine stopped (Framework 0.989.0, <see cref="HeldJourneys"/>), or null.</summary>
+    HeldJourney? journey;
+
+    internal HeldJourney? Journey
+    {
+        get => journey;
+        set => journey = value;
+    }
 
     /// <summary>The sites and the other aircraft whose radars the warning receiver hears now (slice 23 of the 6 Dec 2026 round, FDP3): each is told once, until it is out of hearing again.</summary>
     List<int>? heardSites, heardAboard;
@@ -315,8 +328,10 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         if (Systems() is not { } systems) return null;
         string? shows = AircraftSensors.WithSignature(systems.Vehicle);
         // Framework 0.979.0 (AM2): gliding, where it makes for and how high it still is, first. Framework 0.988.0 (AM5): else how it keeps its fuel from freezing.
-        if (parent is not AerialVehicleInFlight flight || (WorldGlide.Inspect(flight) ?? ColdFuel.Inspect(flight, systems)) is not { } first) return shows;
-        return shows.NullOrEmpty() ? first : first + "\n" + shows;
+        // Framework 0.989.0 (AM7): and what its stopped engines wait for.
+        if (parent is not AerialVehicleInFlight flight) return shows;
+        string? first = WorldGlide.Inspect(flight) ?? ColdFuel.Inspect(flight, systems), relight = systems.Relights.Inspect(flight);
+        return new[] { first, relight, shows }.Where(static line => !line.NullOrEmpty()).ToLineList() is { Length: > 0 } lines ? lines : null;
     }
 
     public override void PostExposeData()
@@ -328,6 +343,7 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         Scribe_Values.Look(ref skyFrom, "PhobosFlight_SkyFrom", PlanetTile.Invalid);
         Scribe_References.Look(ref skyClearedBy, "PhobosFlight_SkyClearedBy");
         Scribe_Deep.Look(ref cold, "PhobosFlight_Cold");
+        Scribe_Deep.Look(ref journey, "PhobosFlight_Journey");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) skyContacts?.RemoveAll(static c => c == null);
     }
 
@@ -360,6 +376,8 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         // Avionics A4: judged once it is down on a map (RoughLandings).
         if (flight.Flying) comp.ArrivingFromWorld = true;
         if (gliding) return;
+        // Framework 0.989.0 (AM8): with more engines running since, it may take up its journey.
+        if (flight.Flying && journey != null) HeldJourneys.Look(flight, comp);
         using (PhobosTiming.Measure("aircraft refuel from cargo")) CargoRefuel.FlightLook(flight, comp.Vehicle, comp);
         // Framework 0.142.0: an engine lost on the way is noticed, and the leg judged again where the aircraft is.
         if (flight.Flying)

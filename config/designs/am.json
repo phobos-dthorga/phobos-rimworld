@@ -129,8 +129,9 @@
       "name": "Relighting where real engines can, behind its setting",
       "state": "firm",
       "touches": [
-        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/Flight/HeldJourney.cs",
         "src/PhobosFramework.Vehicles/Rules/RelightRule.cs",
+        "src/PhobosFramework.Vehicles/Systems/EngineRelight.cs",
         "record: docs/development/airmanship.md"
       ],
       "go": {
@@ -143,6 +144,23 @@
       "rows": [
         "AM7",
         "AM8"
+      ],
+      "tests": [
+        "3558",
+        "3559",
+        "3560",
+        "3561",
+        "3562",
+        "3563",
+        "3564",
+        "3565",
+        "3566"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.989.0"
+        }
       ]
     },
     {

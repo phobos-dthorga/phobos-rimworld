@@ -110,45 +110,7 @@ public static class ColdFuel
     /// <summary>What this flight does for its fuel, or null.</summary>
     public static ColdFlight? Of(AerialVehicleInFlight? flight) => flight?.GetComponent<WorldObjectComp_PhobosFlightSystems>()?.Cold;
 
-    // ---- The way still to fly ----
-
-    /// <summary>One stretch between two places: its tiles in order, and how long it is, in tiles.</summary>
-    readonly struct Stretch
-    {
-        public readonly IReadOnlyList<PlanetTile> Tiles;
-        public readonly float Length;
-
-        public Stretch(IReadOnlyList<PlanetTile> tiles, float length)
-        {
-            Tiles = tiles;
-            Length = length;
-        }
-    }
-
-    /// <summary>The stretches from the tile beneath it to the end of its way; null where one cannot be walked.</summary>
-    static List<Stretch>? WayOf(AerialVehicleInFlight flight, PlanetTile under)
-    {
-        var way = new List<Stretch>();
-        PlanetTile from = under;
-        Vector3 at = flight.DrawPos;
-        foreach (FlightNode node in flight.flightPath.Path)
-        {
-            Vector3 there = Find.WorldGrid.GetTileCenter(node.Tile);
-            // The first starts somewhere new at every look, so it is walked and not kept.
-            IReadOnlyList<PlanetTile>? tiles = way.Count == 0 ? Walked(from, node.Tile) : TileAir.KeptLeg(from, node.Tile);
-            if (tiles == null) return null;
-            way.Add(new Stretch(tiles, WorldGlide.TilesBetween(at, there)));
-            from = node.Tile;
-            at = there;
-        }
-        return way.Count == 0 ? null : way;
-    }
-
-    static List<PlanetTile>? Walked(PlanetTile from, PlanetTile to)
-    {
-        var tiles = new List<PlanetTile>();
-        return TileAir.WalkLeg(from, to, tiles) ? tiles : null;
-    }
+    // ---- The air on the way still to fly ----
 
     /// <summary>The air at the ground of each tile, and how high it stands.</summary>
     static List<ColdTile> AirOver(IReadOnlyList<PlanetTile> tiles)
@@ -169,30 +131,14 @@ public static class ColdFuel
         return new ColdFlyer(spec.lift, spec.designMetres, fuel.Mach * CompPhobosFlight.DashSpeedOf(vehicle), spec.FastShare, fuel.FollowPerHour);
     }
 
-    /// <summary>The fuel a way takes flown so, units; not a number where a stretch of it cannot be flown.</summary>
-    static double FuelFor(VehiclePawn vehicle, IReadOnlyList<Stretch> way, ColdFlight? cold)
-    {
-        double units = 0;
-        foreach (Stretch stretch in way)
-        {
-            if (CruiseHeight.LegOver(vehicle, stretch.Tiles, cold) is not { Flyable: true } leg) return double.NaN;
-            units += CruiseHeight.PlainFuel(vehicle, stretch.Length) * leg.FuelPerDistance;
-        }
-        return units;
-    }
-
-    /// <summary>The fuel it can burn before it lands, units: the tank's, and what it carries aboard where it may set down and pour it in.</summary>
-    static double FuelToBurn(VehiclePawn vehicle, CompPhobosVehicleSystems comp) =>
-        (vehicle.CompFueledTravel?.Fuel ?? 0f) + (comp.RefuelFromCargo ? CargoRefuel.CarriedAboard(vehicle) : 0);
-
     /// <summary>The air the fuel meets over each tile of a way flown so, °C, and the hours each takes.</summary>
-    static (List<double> Met, List<double> Hours) Meets(VehiclePawn vehicle, IReadOnlyList<Stretch> way, ColdFlyer flyer, ColdFlight? cold)
+    static (List<double> Met, List<double> Hours) Meets(VehiclePawn vehicle, IReadOnlyList<FlightStretch> way, ColdFlyer flyer, ColdFlight? cold, bool relighting = true)
     {
         var met = new List<double>();
         var hours = new List<double>();
-        foreach (Stretch stretch in way)
+        foreach (FlightStretch stretch in way)
         {
-            if (CruiseHeight.LegOver(vehicle, stretch.Tiles, cold) is not { } leg) continue;
+            if (CruiseHeight.LegOver(vehicle, stretch.Tiles, cold, relighting) is not { } leg) continue;
             double mach = ColdFuelRule.Mach(flyer, leg.HeightMetres, cold is { Faster: true });
             double each = stretch.Length / Math.Max(1, stretch.Tiles.Count) / TilesAnHour(vehicle, leg.SpeedFactor);
             foreach (ColdTile tile in AirOver(stretch.Tiles))
@@ -205,9 +151,9 @@ public static class ColdFuel
     }
 
     /// <summary>What a way flown so does to the fuel.</summary>
-    static ColdForecast Foresee(VehiclePawn vehicle, IReadOnlyList<Stretch> way, ColdFlyer flyer, double fuelCelsius, ColdFlight? cold)
+    static ColdForecast Foresee(VehiclePawn vehicle, IReadOnlyList<FlightStretch> way, ColdFlyer flyer, double fuelCelsius, ColdFlight? cold, bool relighting = true)
     {
-        (List<double> met, List<double> hours) = Meets(vehicle, way, flyer, cold);
+        (List<double> met, List<double> hours) = Meets(vehicle, way, flyer, cold, relighting);
         return ColdFuelRule.Forecast(fuelCelsius, met, hours, flyer.FollowPerHour);
     }
 
@@ -224,7 +170,7 @@ public static class ColdFuel
         VehiclePawn vehicle = comp.Vehicle;
         if (CruiseHeight.Current(vehicle) is not { } flown || flown.Limit is CruiseLimit.Low or CruiseLimit.Refused) return false;
         PlanetTile under = FlightPlace.TileUnder(flight);
-        if (!under.Valid || WayOf(flight, under) is not { } way) return false;
+        if (!under.Valid || FlightWay.Of(flight, under) is not { } way) return false;
         if (!On)
         {
             // The player has switched the faults off: it flies as high as ever.
@@ -238,7 +184,7 @@ public static class ColdFuel
         bool holding = HoldStation.Holding(flight);
         double pace = TilesAnHour(vehicle, 1), left = 0, hours = 0;
         var ahead = new List<PlanetTile>();
-        foreach (Stretch stretch in way)
+        foreach (FlightStretch stretch in way)
         {
             if (hours < ColdFuelRule.LookAheadHours || ahead.Count == 0)
             {
@@ -264,7 +210,7 @@ public static class ColdFuel
         cold ??= new ColdFlight();
         PlanetTile onWayTo = holding ? HoldStation.Of(flight)!.Centre : flight.flightPath.First.Tile;
         bool changed = Math.Abs(next.Metres - now.Metres) > 1 || next.Faster != now.Faster;
-        double before = FuelFor(vehicle, way, cold);
+        double before = FlightWay.FuelFor(vehicle, way, cold);
         float met = comp.EngineFeeds.FuelAir;
         cold.Take(next, usual.HeightMetres);
         if (!changed)
@@ -297,7 +243,7 @@ public static class ColdFuel
         }
         if (changed)
         {
-            double after = FuelFor(vehicle, way, cold);
+            double after = FlightWay.FuelFor(vehicle, way, cold);
             NoteChanged(vehicle, comp, flown.HeightMetres, now, next, fuel, met, More(before, after));
             TellChanged(flight, vehicle, cold, onWayTo, now, next, fuel, More(before, after), holds);
         }
@@ -315,9 +261,9 @@ public static class ColdFuel
     static bool Costlier(ColdChoice next, ColdChoice now) => next.Metres < now.Metres - 1 || (next.Faster && !now.Faster);
 
     /// <summary>Whether it has the fuel to fly the rest of its way so; without the speed, where that alone is too dear.</summary>
-    static bool Affords(VehiclePawn vehicle, CompPhobosVehicleSystems comp, List<Stretch> way, double usualMetres, ref ColdChoice next, ColdChoice now, List<ColdTile> air, ColdFlyer flyer)
+    static bool Affords(VehiclePawn vehicle, CompPhobosVehicleSystems comp, List<FlightStretch> way, double usualMetres, ref ColdChoice next, ColdChoice now, List<ColdTile> air, ColdFlyer flyer)
     {
-        double have = FuelToBurn(vehicle, comp);
+        double have = FlightWay.FuelToBurn(vehicle, comp);
         if (Enough(next)) return true;
         if (!next.Faster || now.Faster) return false;
         var slower = new ColdChoice(next.Metres, false, ColdFuelRule.Coldest(air, flyer, next.Metres, false));
@@ -326,11 +272,11 @@ public static class ColdFuel
         return true;
 
         // A way with ground on it that it cannot climb over is short for another reason, which it is told of elsewhere.
-        bool Enough(ColdChoice choice) => !(FuelFor(vehicle, way, new ColdFlight(choice, usualMetres)) * ColdFuelRule.FuelMargin > have);
+        bool Enough(ColdChoice choice) => !(FlightWay.FuelFor(vehicle, way, new ColdFlight(choice, usualMetres)) * ColdFuelRule.FuelMargin > have);
     }
 
     /// <summary>Flies the leg it is on from here as <paramref name="cold"/> has it.</summary>
-    static void Fly(AerialVehicleInFlight flight, VehiclePawn vehicle, Stretch stretch, ColdFlight cold)
+    static void Fly(AerialVehicleInFlight flight, VehiclePawn vehicle, FlightStretch stretch, ColdFlight cold)
     {
         if (CruiseHeight.LegOver(vehicle, stretch.Tiles, cold) is { Flyable: true } leg) CruiseHeight.Refly(flight, vehicle, leg);
     }
@@ -342,6 +288,26 @@ public static class ColdFuel
             MessageTypeDefOf.NegativeEvent);
         if (Seen.Wants("aircraft.cold-fuel", vehicle, "hold")) Seen.Note("aircraft.cold-fuel", vehicle, "left its station", "hold", Figures(("fuel", fuel)));
         HoldStation.Of(flight)!.EndHold(flight);
+    }
+
+    /// <summary>
+    /// How it would fly a way it is about to take up so that its fuel flows to the end of it, near freezing as it may be (Framework 0.989.0; AM8 in
+    /// docs/development/airmanship.md): false where the fuel would freeze on it at any height, or it lacks the fuel to fly it lower. <paramref name="cold"/> is
+    /// how it is flown then, or as it was where the fuel is warm enough.
+    /// </summary>
+    internal static bool Lasts(VehiclePawn vehicle, CompPhobosVehicleSystems comp, IReadOnlyList<FlightStretch> way, ref ColdFlight? cold)
+    {
+        float fuel = comp.EngineFeeds.FuelCelsius;
+        if (!On || !(fuel <= ColdFuelRule.NearFreezingCelsius) || Flyer(vehicle, comp) is not { } flyer) return true;
+        var tiles = new List<PlanetTile>();
+        foreach (FlightStretch stretch in way) tiles.AddRange(stretch.Tiles);
+        if (CruiseHeight.LegOver(vehicle, tiles, null, relighting: false) is not { Flyable: true } usual) return true;
+        // One height for all of it, for the coldest of its air: the look takes each stretch as it comes, and goes back up where it can.
+        ColdChoice choice = ColdFuelRule.Choose(AirOver(tiles), flyer, usual.HeightMetres, usual.FloorMetres);
+        var lower = new ColdFlight(choice, usual.HeightMetres);
+        if (Foresee(vehicle, way, flyer, fuel, lower, relighting: false).Stops || !(FlightWay.FuelFor(vehicle, way, lower) * ColdFuelRule.FuelMargin <= FlightWay.FuelToBurn(vehicle, comp))) return false;
+        (cold ??= new ColdFlight()).Take(choice, usual.HeightMetres);
+        return true;
     }
 
     // ---- Turning for land ----
@@ -376,13 +342,13 @@ public static class ColdFuel
     /// Its fuel would freeze before it arrives, at any height it can fly: it gives up its journey once in a flight for the best place it can land. True when it
     /// turned; it flies on where no place is nearer than the end of its own way.
     /// </summary>
-    static bool Turn(AerialVehicleInFlight flight, VehiclePawn vehicle, CompPhobosVehicleSystems comp, ColdFlyer flyer, ColdFlight cold, List<Stretch> way, ColdForecast ahead,
+    static bool Turn(AerialVehicleInFlight flight, VehiclePawn vehicle, CompPhobosVehicleSystems comp, ColdFlyer flyer, ColdFlight cold, List<FlightStretch> way, ColdForecast ahead,
         float fuel, PlanetTile under)
     {
         int now = Find.TickManager.TicksGame;
         if (cold.turned || now < cold.lookAgainAt) return false;
         float left = 0f;
-        foreach (Stretch stretch in way) left += stretch.Length;
+        foreach (FlightStretch stretch in way) left += stretch.Length;
         PlanetTile end = flight.flightPath.Last.Tile;
         Refuge? best = null;
         foreach (PlanetTile tile in Refuges(flight, vehicle, under))
@@ -449,13 +415,13 @@ public static class ColdFuel
     static Refuge? Weigh(AerialVehicleInFlight flight, VehiclePawn vehicle, CompPhobosVehicleSystems comp, ColdFlyer flyer, float fuel, PlanetTile under, PlanetTile tile)
     {
         GlidePlace kind = WorldGlide.KindOf(tile);
-        if (kind == GlidePlace.Hostile || WorldGlide.GroundRefusal(vehicle, tile) != null || Walked(under, tile) is not { } tiles) return null;
+        if (kind == GlidePlace.Hostile || WorldGlide.GroundRefusal(vehicle, tile) != null || FlightWay.Walked(under, tile) is not { } tiles) return null;
         if (CruiseHeight.LegOver(vehicle, tiles, null) is not { Flyable: true } usual) return null;
         ColdChoice choice = ColdFuelRule.Choose(AirOver(tiles), flyer, usual.HeightMetres, usual.FloorMetres);
         var flown = new ColdFlight(choice, usual.HeightMetres);
         if (CruiseHeight.LegOver(vehicle, tiles, flown) is not { Flyable: true } leg) return null;
-        var way = new[] { new Stretch(tiles, WorldGlide.TilesTo(flight, tile)) };
-        if (!(CruiseHeight.PlainFuel(vehicle, way[0].Length) * leg.FuelPerDistance <= FuelToBurn(vehicle, comp))) return null;
+        var way = new[] { new FlightStretch(tiles, WorldGlide.TilesTo(flight, tile)) };
+        if (!(CruiseHeight.PlainFuel(vehicle, way[0].Length) * leg.FuelPerDistance <= FlightWay.FuelToBurn(vehicle, comp))) return null;
         return new Refuge(tile, kind, way[0].Length, !Foresee(vehicle, way, flyer, fuel, flown).Stops, choice, usual.HeightMetres, leg);
     }
 
@@ -568,13 +534,13 @@ public static class ColdFuel
         if (AirCombat.Systems(vehicle) is not { Usable: true } comp || Flyer(vehicle, comp) is not { } flyer) return null;
         float fuel = comp.EngineFeeds.FuelCelsius;
         if (float.IsNaN(fuel)) return null;
-        var way = new List<Stretch>(route.Count);
+        var way = new List<FlightStretch>(route.Count);
         foreach ((PlanetTile from, PlanetTile to) in route)
         {
             if (TileAir.KeptLeg(from, to) is not { } leg) return null;
-            way.Add(new Stretch(leg, WorldGlide.TilesBetween(Find.WorldGrid.GetTileCenter(from), Find.WorldGrid.GetTileCenter(to))));
+            way.Add(new FlightStretch(leg, WorldGlide.TilesBetween(Find.WorldGrid.GetTileCenter(from), Find.WorldGrid.GetTileCenter(to))));
         }
-        double usualFuel = FuelFor(vehicle, way, null);
+        double usualFuel = FlightWay.FuelFor(vehicle, way, null);
         if (double.IsNaN(usualFuel)) return null;
         (List<double> met, List<double> hours) = Meets(vehicle, way, flyer, null);
         ColdForecast plain = ColdFuelRule.Forecast(fuel, met, hours, flyer.FollowPerHour);
@@ -583,7 +549,7 @@ public static class ColdFuel
         // From the tile where it comes near freezing it flies as low as the coldest of what is left asks: one height, where the flight itself takes each stretch as it comes.
         int nearAt = plain.NearAt;
         var tiles = new List<PlanetTile>();
-        foreach (Stretch stretch in way) tiles.AddRange(stretch.Tiles);
+        foreach (FlightStretch stretch in way) tiles.AddRange(stretch.Tiles);
         List<PlanetTile> tail = tiles.GetRange(nearAt, tiles.Count - nearAt);
         if (CruiseHeight.LegOver(vehicle, tail, null) is not { } usual) return null;
         ColdChoice choice = ColdFuelRule.Choose(AirOver(tail), flyer, usual.HeightMetres, usual.FloorMetres);
@@ -593,7 +559,7 @@ public static class ColdFuel
         ColdForecast acted = ColdFuelRule.Forecast(fuel, coldMet, coldHours, flyer.FollowPerHour);
         double coldFuel = FuelLowerFrom(vehicle, way, nearAt, cold);
         string near = WorldPlaces.Describe(tiles[nearAt]);
-        bool enough = coldFuel * ColdFuelRule.FuelMargin <= FuelToBurn(vehicle, comp);
+        bool enough = coldFuel * ColdFuelRule.FuelMargin <= FlightWay.FuelToBurn(vehicle, comp);
         string kind = acted.Stops ? "freezes" : !cold.Acting ? "near" : enough ? "lower" : "short";
         if (Seen.Wants("aircraft.cold-fuel-foreseen", vehicle, kind))
         {
@@ -611,15 +577,15 @@ public static class ColdFuel
     }
 
     /// <summary>The fuel of a way flown as usual to its <paramref name="from"/>th tile and lower from there on.</summary>
-    static double FuelLowerFrom(VehiclePawn vehicle, List<Stretch> way, int from, ColdFlight cold)
+    static double FuelLowerFrom(VehiclePawn vehicle, List<FlightStretch> way, int from, ColdFlight cold)
     {
         double units = 0;
-        foreach (Stretch stretch in way)
+        foreach (FlightStretch stretch in way)
         {
             double usually = Math.Min(1, Math.Max(0, (double)from / stretch.Tiles.Count));
             var one = new[] { stretch };
-            if (usually > 0) units += usually * FuelFor(vehicle, one, null);
-            if (usually < 1) units += (1 - usually) * FuelFor(vehicle, one, cold);
+            if (usually > 0) units += usually * FlightWay.FuelFor(vehicle, one, null);
+            if (usually < 1) units += (1 - usually) * FlightWay.FuelFor(vehicle, one, cold);
             from -= stretch.Tiles.Count;
         }
         return units;

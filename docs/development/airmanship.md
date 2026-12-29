@@ -6,7 +6,8 @@ differs](#what-am-s1-built-and-how-it-differs). AM3 and AM4, the Mayday, are bui
 [the setting and the button](#am10-who-decides-whether-they-call). AM11, what the help costs, is built (slice `am-s6`, Signals and Society 0.596.0):
 [a favour owed](#am11-what-the-help-costs). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
 ([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). AM5 and AM6, a crew that acts on cold fuel, are built (slice
-`am-s3`, Framework 0.988.0): [what was built](#what-am-s3-built-and-how-it-differs). AM7 and AM8 are not built. The owner answered all seven questions on 14 Dec 2026, each the
+`am-s3`, Framework 0.988.0): [what was built](#what-am-s3-built-and-how-it-differs). AM7 and AM8, relighting and taking up the journey, are built (slice `am-s4`, Framework
+0.989.0): [what was built](#what-am-s4-built-and-how-it-differs). **So every piece of this record is built.** The owner answered all seven questions on 14 Dec 2026, each the
 agent's lean (see [The owner's answers](#the-owners-answers)). It grows from the C-17's forced landing of 14 Dec 2026 and its fix in
 D'thorga Framework 0.683.1.
 
@@ -30,8 +31,8 @@ read in our code or Vehicle Framework's on 14 Dec 2026; **[S]** a source read fo
   over (0.683.1), and before that back where it took off.
 - **A correction to that fix's story.** On 14 Dec 2026 the agent told the owner the C-17's engines "restarted". The save does not show that: the
   events after the engines stopped are the battery's starting power falling, with no alternator turning [code: Systems_Turbine.xml,
-  turbineStart]. What the code does do is worse in its own way: a starved engine counts as running again the moment the fuel thaws, an
-  instant and free relight at any height [code: EngineFeeds.Starved]. AM7 is about that.
+  turbineStart]. What the code did was worse in its own way: a starved engine counted as running again the moment the fuel thawed, an
+  instant and free relight at any height [code: EngineFeeds.Starved]. AM7 is about that, and has ended it since Framework 0.989.0.
 - **Winds aloft are left out of this record** (the owner's answer, `am-winds-aloft`): they come later, in a record of their own. The vehicle rules allow only height, and lopsided thrust,
   to change an aircraft's speed and fuel.
 - **Only the player's aircraft are affected.** Other factions' vehicles stand still in their systems while off a map [code:
@@ -39,7 +40,8 @@ read in our code or Vehicle Framework's on 14 Dec 2026; **[S]** a source read fo
 
 ## What was there before am-s1 [code]
 
-As read on 14 Dec 2026. Since Framework 0.979.0 the row "Every engine out" is the glide of AM1, and `DeadStick` is gone.
+As read on 14 Dec 2026. Since Framework 0.979.0 the row "Every engine out" is the glide of AM1, and `DeadStick` is gone; since 0.988.0 the crew acts on the warning (AM5);
+and since 0.989.0 the row "Relight" is AM7.
 
 | Piece | Where | What it does today |
 | --- | --- | --- |
@@ -130,7 +132,7 @@ It takes a **relight**, which works only (question 4):
   `turbineStart`);
 - with its feed back (the fuel thawed, the filter clear).
 
-A relight takes time [A: a quarter of an hour of game time per engine], one engine after another, as a crew works through it. There is no
+A relight takes time [A: a quarter of an hour of game time per engine; built as three minutes or half a minute, [and why](#what-am-s4-built-and-how-it-differs)], one engine after another, as a crew works through it. There is no
 dice roll: it works when the conditions are met (the shared rule on honest data). A glide (AM1) then becomes the window for it: an aircraft
 that relights engines on the way down flies on and takes back its journey.
 
@@ -157,9 +159,9 @@ agent's [A], for the owner to revise.
 | AM1 | **An empty tank glides too.** Before, Vehicle Framework crashed an aircraft the moment its tank was empty | The glide begins on the last few drops, and a glide burns none. Vehicle Framework's crash itself is never skipped: other mods take note as it is asked for |
 | AM1 | **Shot down with only its engines gone, it glides.** With its controls or airframe gone it crashes, as before | Not in the design. It follows from AM1: such an aircraft can still be steered |
 | AM2 | A letter the first time in a flight: why, how high, how far it can go, where it is making for and when it will be down. A message for each change after that. Two entries in its logbook | An engine that stops, runs and stops again brings a message, not a second letter |
-| AM9 | A row on the Systems tab for each engine that has stopped, with why; under the mouse, what it waits for | "Below 6,000 m" waits for AM7: today a stopped engine still runs as soon as it has fuel |
+| AM9 | A row on the Systems tab for each engine that has stopped, with why; under the mouse, what it waits for | "Below 6,000 m" came with AM7 (`am-s4`) |
 
-- **An engine that runs again on the way down** makes it an ordinary flight to the same place. AM7 will say where an engine may run again, and AM8 gives back the journey.
+- **An engine that runs again on the way down** made it an ordinary flight to the same place. Since `am-s4`, AM7 says where an engine may run again, and AM8 gives back the journey.
 - **Where it crashes, it takes as long over it as its glide would have lasted**, so AM7's relight has its window there too.
 - **Orders that need an engine stay in view, greyed with the reason**: Launch, the mission, the hold, home, the escort and the burner.
 - **With "Fuel and oil faults stop aircraft engines" off, none of this happens**, and an empty tank is Vehicle Framework's crash again.
@@ -343,6 +345,34 @@ The rule is `ColdFuelRule` (game-free, with its tests), the flight's part `ColdF
 - **Cost**: a comparison each look until the fuel is near freezing. Then the air over the tiles of the next hour, a few heights deep; the places to turn for, once.
 - **Dev actions**: **Aircraft in flight: chill the fuel** and **freeze the fuel**.
 
+## What am-s4 built, and how it differs
+
+Slice `am-s4`: Framework 0.989.0, 30 Dec 2026, on the owner's go of the same day. Test rows 3558 to 3566. The figures and words are the agent's [A], for the owner to revise.
+The rule is `RelightRule` (game-free, with its tests); `EngineRelights` keeps each engine's state, and `HeldJourneys` the journey.
+
+| Row | What was built | What differs, or was chosen [A] |
+| --- | --- | --- |
+| AM7 | **An engine that stopped between places for want of fuel is relit**, never running again by itself: frozen fuel, a blocked filter, a ruined pump, a dry side tank or an empty one | A **ruined engine** is repaired, not relit. An engine that stops over a map runs again as it always has; one that comes in over a map still stopped is relit there. On the ground it is all forgotten |
+| AM7 | **Below 6,000 m over the sea for a jet; a propeller or a rotor at any height** | A figure in the cruising block, `relightMetres`, for a loadout that needs its own. Height over the sea, since it is the air's thickness that counts |
+| AM7 | **Something must turn it**: the air going through it, for anything on wings; on rotors, another engine running or a battery at a quarter of its starting power | A quarter is where the turbine system already says "too weak to light". A relight takes nothing from the battery |
+| AM7 | **Three minutes for each of a jet's engines, half a minute for a propeller's or a rotor's**, one after another, the one furthest on first | The design said a quarter of an hour. A C-17's glide from 6,000 m lasts about 14 minutes, a Harrier's five and a helicopter's from 1,000 m two, so with a quarter of an hour none would ever have been relit: card `am-relight-time` |
+| AM7 | **With one engine still running, it flies lower to relight the others**, and climbs back after | Not in the design, which spoke only of a glide. Its fuel for the way is counted without this, so it never turns for land over it |
+| AM8 | **The journey is held as it begins to glide, and taken up when enough engines run**: the engines can lift it over the ground on the way, its fuel lasts with a twentieth to spare, and does not freeze again | Asked again as each engine is relit. Until then it makes for the glide's landing place; with every engine relit and still a bar, it says that it has given the journey up, and why |
+| AM8 | **An order the player gives stands**: a landing place chosen in the glide, or any other journey, gives the held one up | Card `am-journey-pointed` |
+| AM8 | **Never taken up by itself**: an attack on a place, a strafing run, a hold or an escort, a circle flown over the ground | It lands where the glide was going, and the player orders those again |
+| AM9 | **Each engine's row says "stopped: to be relit"**, and under the mouse what it waits for: the height and how high it is, a turn, the engine before it, or how long it still takes | The aircraft's own text says it too |
+
+- **Its setting is "Stopped engines must be relit in the air"**, on by default [O, `am-relight-risk`], under "Fuel and oil faults stop aircraft engines". Off, an engine runs again as soon as fuel
+  reaches it. **The journey is taken up either way**, since that puts nothing at risk.
+- **Where the time goes.** From 8,500 m with every engine out, a jet has first to come down to 6,000 m. What is left of the glide relights two to four engines of a transport, or the one of an attack jet.
+  A helicopter flies low, so it has a minute or two at most.
+- **How the fuel comes back.** Fuel that froze in flight has only just stopped flowing, at about -52 °C, so it flows again soon after the aircraft starts down into warmer air. Fuel that has
+  sat far colder takes hours, as in life: it warms by half the difference in an hour or so. A dry side tank feeds again once the player opens the cross-feed. A ruined pump or a blocked filter
+  is mended on the ground.
+- **Saved**: for each vehicle with a stopped engine, how far each is and what it has told; for each flight, the places and the end of the held journey.
+- **Cost**: a field read each update while every engine runs. With one stopped, the check on each engine that the count of working engines makes too, and more often while it glides.
+- **Dev actions**: **Aircraft in flight: thaw the fuel** and **fill the tank**, beside the chill and the freeze of `am-s3`.
+
 ## How it flows
 
 ```mermaid
@@ -357,7 +387,10 @@ flowchart TD
     E --> F[Mayday on the air band AM3]
     E --> G[Glide to the best place in reach AM1]
     G --> H{Below relight height and fuel thawed? AM7}
-    H -- yes --> I[Engines relight; journey resumes AM8]
+    H -- yes --> I[Engines relit one by one AM7]
+    I --> M{Enough engines, and fuel for the way? AM8}
+    M -- yes --> N[It takes up its journey]
+    M -- no --> O[It flies on to land where the glide was going]
     H -- no --> J[Dead-stick landing, letter and logbook AM2]
     F --> K[Friends may come; the storyteller may send others AM4]
     J --> K
@@ -367,7 +400,7 @@ flowchart TD
 
 - **What it lets the player do:** keep an aircraft and its crew through an engine failure that today ends in landing wherever it happens to be
   over; choose the landing spot within reach; plan routes that avoid freezing fuel.
-- **What it stops them doing:** relighting at any height for free, and flying through hours of cold-fuel warnings with nothing happening.
+- **What it stops them doing:** relighting at any height at once, and flying through hours of cold-fuel warnings with nothing happening.
 - **How it changes the way they play:** cold, high routes take planning (lower and slower costs fuel and time); a forced landing becomes a
   story with a place, a call and someone who may come, rather than a teleport to the nearest tile.
 - **What outside the aircraft notices:** the radio (Mayday and Pan-Pan heard by the colony and by towns that keep a radio), friendly towns (help
@@ -394,7 +427,7 @@ The vehicle rules ask each mechanic what it does on a vehicle in a raid on us, o
   aircraft run no systems there [code]. On a map, an engine-out aircraft already falls under the flight model's own rules.
 - **Captured:** it becomes the player's, and all of this applies to it from its next flight.
 - **What a next game would need** (the shared rule on building for every game): the glide reach, the cold-fuel rule and the relight envelope
-  are game-free figures in a `Rules/` folder (`GlideRule`, and an `AirmanshipRule` to come), tested outside the game. Only the
+  are game-free figures in a `Rules/` folder (`GlideRule`, `ColdFuelRule`, `RelightRule`), tested outside the game. Only the
   world-map flight and its orders are RimWorld's.
 
 ## Its cost
@@ -402,7 +435,7 @@ The vehicle rules ask each mechanic what it does on a vehicle in a raid on us, o
 The looks run where the in-flight looks already run: once every 250 ticks per aircraft in flight [code: CaravanComp], a handful of numbers
 each. The glide's pick is made once, when the engines go out: the tiles within reach of a few tiles, through the world grid's neighbours,
 then a short list of places. The picker's warning (AM6) walks the route's tiles as the picker already does for the ground, once until the journey
-changes. Saved: what a flight does about its fuel (am-s3), and AM8's journey to resume.
+changes. Saved: what a flight does about its fuel (am-s3), each stopped engine and the journey held (am-s4).
 
 ## The rows
 
@@ -481,6 +514,8 @@ mods use clocks or chances of their own today is a report for a session of its o
 | The seven answers above | The owner [O], 14 Dec 2026 |
 | That cold fuel is met by going lower first, then faster | The owner [O], 14 Dec 2026 (`am-cold-fuel`) |
 | The steps, the shares and the price of speed, when it turns for land and for where, the texts | The agent [A], for the owner to revise |
+| That an engine is relit only below a height, and that it has its own setting, on | The owner [O], 14 Dec 2026 (`am-relight`, `am-relight-risk`) |
+| How long each engine takes, what turns it, when the journey is taken up, what gives it up, the texts | The agent [A], for the owner to revise |
 | Winds aloft left to a record of their own | The owner [O], 14 Dec 2026 (`am-winds-aloft`) |
 | Salvagers four times as likely as an ambush; an enemy town on whose ground it comes down left to the storyteller | The owner [O], 29 Dec 2026 (`am-salvage-days`, `am-enemy-town`) |
 | That the player chooses who decides on a Mayday: themself, the crew, or a crew that always calls | The owner [O], 29 Dec 2026 (`am-mayday-silent`, in their own words) |

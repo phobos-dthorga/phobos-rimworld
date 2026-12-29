@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.989.0] - 2026-12-30 - Draft
+
+Aircraft engines relit in the air, and journeys taken up again (docs/development/airmanship.md, AM7 and AM8): slice am-s4, on the owner's go of 30 Dec 2026 and their cards of 14 Dec 2026: "A stopped engine relights only below a height,
+once the fuel is back", with its own setting, on. The height, the time, what turns an engine and the texts are agent-authored, with rule tests; two choices are left on cards, am-relight-time and am-journey-pointed.
+New setting: **Stopped engines must be relit in the air**, on, under Aircraft and sling loads; the setup asks its question about aircraft engines again.
+
+### Added
+
+- **A stopped aircraft engine must be relit in the air**: one that ran out of fuel between places, or whose fuel froze, no longer runs by itself the moment it has fuel again. Engines are relit one at a time, a few moments each.
+- **A jet can be relit only below 6,000 m**, where the air is thick enough. A helicopter needs another engine running or some battery left.
+- **With one engine still running, an aircraft flies lower to relight the others**, then climbs back.
+- **An aircraft that glided down takes up its journey again** once enough engines run and its fuel will last. If it cannot, it says why and flies on to land. A landing place you chose yourself stands.
+- **The Systems tab and the aircraft's own text say what a stopped engine waits for**: the height, another engine, its turn, or how long it still takes.
+- **Setting: Stopped engines must be relit in the air**, on by default. Off, an engine runs again as soon as fuel reaches it.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft already gliding when you update has no journey to take up, and lands where it was going.
+
+### For modders
+
+- **An aircraft's cruising figures take relightMetres**: the height below which its engines can be relit. Without it a jet takes 6,000, a propeller or rotors any height.
+- **A new setting name, enginesNeedRelight**, for every setting field in vehicle systems.
+
 ## [0.988.0] - 2026-12-30 - Draft
 
 Aircraft that act on cold fuel (docs/development/airmanship.md, AM5 and AM6): slice am-s3, on the owner's go of 30 Dec 2026 and their card of 14 Dec 2026, "Descend first, then fly faster". The heights, the shares,

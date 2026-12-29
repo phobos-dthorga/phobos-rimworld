@@ -320,6 +320,7 @@
     <description>Aircraft burn fuel by what their engines do and climb to their own heights. Their engines can foul, clog, fault and lose power when damaged.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
     <order>101</order>
+    <version>2</version>
     <answers>
       <li>
         <key>lighter</key>
@@ -333,6 +334,7 @@
           <li><setting>vehicles.lopsidedThrust</setting><value>true</value></li>
           <li><setting>vehicles.enginesStartInTurn</setting><value>true</value></li>
           <li><setting>vehicles.aircraftEngineFaults</setting><value>false</value></li>
+          <li><setting>vehicles.enginesNeedRelight</setting><value>false</value></li>
           <li><setting>vehicles.compressorFouling</setting><value>false</value></li>
           <li><setting>vehicles.intakeSeparators</setting><value>false</value></li>
           <li><setting>vehicles.roughLandings</setting><value>false</value></li>
@@ -353,6 +355,7 @@
           <li><setting>vehicles.lopsidedThrust</setting><value>true</value></li>
           <li><setting>vehicles.enginesStartInTurn</setting><value>true</value></li>
           <li><setting>vehicles.aircraftEngineFaults</setting><value>true</value></li>
+          <li><setting>vehicles.enginesNeedRelight</setting><value>true</value></li>
           <li><setting>vehicles.compressorFouling</setting><value>true</value></li>
           <li><setting>vehicles.intakeSeparators</setting><value>true</value></li>
           <li><setting>vehicles.roughLandings</setting><value>true</value></li>
@@ -372,6 +375,7 @@
           <li><setting>vehicles.lopsidedThrust</setting><value>true</value></li>
           <li><setting>vehicles.enginesStartInTurn</setting><value>true</value></li>
           <li><setting>vehicles.aircraftEngineFaults</setting><value>true</value></li>
+          <li><setting>vehicles.enginesNeedRelight</setting><value>true</value></li>
           <li><setting>vehicles.compressorFouling</setting><value>true</value></li>
           <li><setting>vehicles.intakeSeparators</setting><value>true</value></li>
           <li><setting>vehicles.roughLandings</setting><value>true</value></li>
