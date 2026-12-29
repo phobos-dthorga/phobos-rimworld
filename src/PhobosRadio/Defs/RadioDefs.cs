@@ -1442,6 +1442,15 @@ public class RadioRulesDef : Def
     /// (1 MW, 38 dBi) sees about 1,000 km, so about 8 degrees round straight overhead: some 30 world tiles each way.
     /// </summary>
     public float orbitObjectSquareMetres = 1000f;
+    /// <summary>
+    /// The radar sizes of what other mods put in orbit, in m² (Radio 0.603.0; docs/development/things-in-orbit.md, TO8), each authored: a named
+    /// ship; a wreck or an outpost; a station; a starship. No mod gives a figure, and a hull's true radar size depends on its shape. How far a
+    /// radar sees goes with the fourth root of the size, so a ship is seen from about 670 km and a starship from about 1,500 km.
+    /// </summary>
+    public float orbitShipSquareMetres = 200f;
+    public float orbitPostSquareMetres = 500f;
+    public float orbitStationSquareMetres = 2000f;
+    public float orbitStarshipSquareMetres = 5000f;
     /// <summary>Radio 0.132.0 (EM2): one of our satellites' radar size as a passive reflector for a bounce, m² [authored: a small satellite].</summary>
     public float satelliteReflectorSquareMetres = 2f;
 

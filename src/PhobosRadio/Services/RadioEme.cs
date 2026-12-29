@@ -60,7 +60,7 @@ public static class RadioEme
                 continue;
             }
             if (PlanetLayerDefOf.Orbit == null || !thing.Tile.Valid || thing.Tile.LayerDef != PlanetLayerDefOf.Orbit || GameComponent_PhobosOrbitWatch.Hides(thing)) continue;
-            yield return new EmeReflector(thing, thing.LabelCap, grid.GetTileCenter(thing.Tile).normalized, rules.orbitHeightMetres, rules.orbitObjectSquareMetres, false);
+            yield return new EmeReflector(thing, thing.LabelCap, grid.GetTileCenter(thing.Tile).normalized, rules.orbitHeightMetres, OrbitThings.For(thing).SquareMetres(thing, rules), false);
         }
     }
 

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- A place in orbit says whose it is in its info pane, only with Hard Burn (Radio 0.603.0; docs/development/things-in-orbit.md, TO7). Its places
+       share one base Def, so one part reaches every kind, those of other mods built on it too. The base has no comps list of its own, so one is
+       added first unless it has gained one. The part holds nothing, so nothing of ours is left in a save. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/WorldObjectDef[worldObjectClass="HardBurn.WorldObject_HBOrbitPlace"]/comps</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/WorldObjectDef[worldObjectClass="HardBurn.WorldObject_HBOrbitPlace"]</xpath>
+      <value>
+        <comps />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/WorldObjectDef[worldObjectClass="HardBurn.WorldObject_HBOrbitPlace"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Radio.Services.WorldObjectCompProperties_PhobosOrbitStand" />
+    </value>
+  </Operation>
+</Patch>

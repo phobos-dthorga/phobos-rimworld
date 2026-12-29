@@ -588,7 +588,7 @@ orbit layer and fights its battles beside a ship in space, never over a ground c
 orbit layer, whoever made it; RD34 was designed for Vanilla Gravship Expanded's threats alone. **The owner chose "Both, through one seam"** (card
 `hb-orbit-targets`, 29 Dec 2026): both rows read "things in orbit" from whichever mod made them, and a friendly station is never struck without a
 warning first. [The Hard Burn review](hard-burn-review-2026-12-29.md) (HB11) has the reading. **The plan for both rows is [Things in orbit](things-in-orbit.md)** (slice `hb-s5`, rows
-TO1 to TO18; four cards wait, nothing is built): the missile and launcher are the anti-satellite ones already built, chapter 2 gives its own warning by letter, and the
+TO1 to TO18; its first piece, the list RD33 now reads, is built since Signals and Society 0.603.0): the missile and launcher are the anti-satellite ones already built, chapter 2 gives its own warning by letter, and the
 dropships may need no code.
 
 **Not built in part 1, said plainly:** enemy gravships (RD34); other mods'
@@ -615,7 +615,8 @@ wherever the game asks whether a world object is hidden; with one on, a look eve
 the world map is open. **Not yet measured in play.**
 
 **Said plainly.** Turning the first setting on hides what an existing colony has not yet found. An object another mod draws by its own
-means would still show. Each kind of object having its own radar size is left for later.
+means would still show. Each kind of object has its own radar size since Signals and Society 0.603.0
+([things in orbit](things-in-orbit.md#piece-1-as-built)); the game's own keep the one above.
 
 ## RD17 as built (Radio 0.336, 8 Dec 2026)
 

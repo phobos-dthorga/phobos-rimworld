@@ -21,9 +21,11 @@ namespace Phobos.Radio.Services;
 /// An object is discovered when a long-range radar with the space-surveillance upgrade sees it, when a quest points to it (the owner's
 /// card: "quests and scanners reveal theirs"; the orbital scanner's finds are quests), or when the player has a map there (the owner's
 /// card: flying anywhere stays allowed, and landing discovers the place). The player's own things in orbit are never hidden.
+/// <para>What another mod puts up there is asked of <see cref="OrbitThings"/> (Radio 0.603.0; docs/development/things-in-orbit.md): one that mod told the
+/// player of is never hidden, one its own rules have found counts as found, and one a ship of the player's sees up there counts as covered.</para>
 /// <para>How a radar sees into orbit: from its tile, an object is above the horizon when the angle between them at the planet's centre is
 /// small enough for the orbit's height, and near enough when the straight-line distance is within the radar sum's range for the object's
-/// size (<see cref="SpaceSightRule"/>). Rain and clutter are left out [simplification].</para>
+/// own size (<see cref="SpaceSightRule"/>, <see cref="OrbitThings.Sees(CompRadar, WorldObject, RadioRulesDef)"/>). Rain and clutter are left out [simplification].</para>
 /// <para>Cost: with both settings off, one flag read wherever the game asks whether a world object is hidden, and nothing else. With one
 /// on: a look every 250 ticks over the orbit's objects (a few dozen) for each surveillance radar (one or two), and two set lookups an
 /// object a frame while the world map is open.</para>
@@ -33,9 +35,16 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
     /// <summary>The upgrade's figure on a radar: 1 when space surveillance is fitted.</summary>
     public const string SurveillanceFigure = "spaceSurveillance";
     private const int LookTicks = 250;
+    /// <summary>How often the finds whose object has ended are dropped, in ticks: an hour.</summary>
+    private const int TidyTicks = 2500;
 
+    // Kept by the object's number. Another mod's things that end and come back as new objects are found by that mod's own rules, so none needs a find kept.
     private HashSet<int> discovered = new();
     private readonly HashSet<int> covered = new();
+    /// <summary>What each thing's source said at the last look, by its number, asked again at the next; not saved.</summary>
+    private readonly Dictionary<int, OrbitFacts> facts = new();
+    /// <summary>The sources have been read since this game was started or loaded; not saved.</summary>
+    private bool sourcesRead;
     private static GameComponent_PhobosOrbitWatch? current;
 
     public GameComponent_PhobosOrbitWatch(Game game) => current = this;
@@ -47,8 +56,27 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
 
     public bool Discovered(WorldObject thing) => discovered.Contains(thing.ID);
 
-    /// <summary>Whether the player knows of something in orbit (Radio 0.413.0, RS21): always, unless it is found only by radar and no radar has.</summary>
-    public static bool Known(WorldObject thing) => !RadioMod.Settings.orbitFoundOnlyByRadar || Current?.discovered.Contains(thing.ID) == true;
+    /// <summary>
+    /// Whether the player knows of something in orbit (Radio 0.413.0, RS21): always, unless it is found only by radar, no radar has, and the mod
+    /// that made it neither told of it nor found it by its own rules (Radio 0.603.0).
+    /// </summary>
+    public static bool Known(WorldObject thing) => !RadioMod.Settings.orbitFoundOnlyByRadar || Current?.Knows(thing) == true;
+
+    private bool Knows(WorldObject thing) => discovered.Contains(thing.ID) || Facts(thing) is { Told: true } or { FoundByItsOwnRules: true };
+
+    /// <summary>What its source says of it. Asked once a look, since the world map asks for every object at every frame.</summary>
+    private OrbitFacts Facts(WorldObject thing)
+    {
+        if (facts.TryGetValue(thing.ID, out OrbitFacts known)) return known;
+        if (!sourcesRead) ReadSources();
+        return facts[thing.ID] = OrbitThings.Facts(thing);
+    }
+
+    private void ReadSources()
+    {
+        OrbitThings.LookStarts();
+        sourcesRead = true;
+    }
 
     /// <summary>What it watches: what is on Odyssey's orbit, and (Radio 0.413.0, RS21) another faction's satellite of the kit's, which stands on the surface tile beneath it.</summary>
     static bool Watched(WorldObject thing) => thing is WorldObject_PhobosSpaceThing { Ours: false }
@@ -60,8 +88,9 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
         if (!Active || thing == null || !thing.Tile.Valid || !Watched(thing)) return false;
         if (Current is not { } watch || AlwaysShown(thing)) return false;
         var settings = RadioMod.Settings;
-        if (settings.orbitFoundOnlyByRadar && !watch.discovered.Contains(thing.ID)) return true;
-        return settings.orbitShownOnlyWhileCovered && !watch.covered.Contains(thing.ID);
+        if (watch.Facts(thing).Told) return false;
+        if (settings.orbitFoundOnlyByRadar && !watch.Knows(thing)) return true;
+        return settings.orbitShownOnlyWhileCovered && !watch.covered.Contains(thing.ID) && !watch.Facts(thing).InAShipsSight;
     }
 
     /// <summary>The player's own things, places the player has a map, anything a quest points to, and our own radar contacts.</summary>
@@ -79,18 +108,11 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
     private void Look()
     {
         covered.Clear();
-        List<CompRadar>? eyes = null;
-        foreach (Map map in Find.Maps)
-        {
-            if (map.GetComponent<MapComponent_PhobosRadar>() is not { } picture) continue;
-            foreach (CompRadar radar in picture.Radars)
-            {
-                if (radar.Working && radar.parent.Faction == Faction.OfPlayer && RadioUpgrades.Figure(radar.parent, SurveillanceFigure, 0f) >= 1f)
-                    (eyes ??= new List<CompRadar>()).Add(radar);
-            }
-        }
+        facts.Clear();
+        ReadSources();
+        if (Find.TickManager.TicksGame % TidyTicks == 0) DropEnded();
+        List<CompRadar>? eyes = OrbitThings.Eyes();
         var rules = RadioRulesDef.Current;
-        WorldGrid grid = Find.WorldGrid;
         foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
         {
             if (!thing.Tile.Valid || !Watched(thing)) continue;
@@ -100,21 +122,39 @@ public class GameComponent_PhobosOrbitWatch : GameComponent
                 discovered.Add(thing.ID);
                 continue;
             }
+            NoteKept(thing);
             if (eyes == null) continue;
             // Radio 0.413.0: a satellite of the kit's is seen at its own place and height, not its tile's and the rules' one orbit.
-            Vector3 there = thing is WorldObject_PhobosSpaceThing up ? up.Direction : grid.GetTileCenter(thing.Tile);
-            double height = thing is WorldObject_PhobosSpaceThing high ? high.HeightMetres : rules.orbitHeightMetres;
             foreach (CompRadar radar in eyes)
             {
-                PlanetTile home = radar.parent.Map.Tile;
-                if (!home.Valid) continue;
-                double angle = Vector3.Angle(grid.GetTileCenter(home), there) * Mathf.Deg2Rad;
-                if (!SpaceSightRule.Sees(angle, rules.orbitPlanetRadiusMetres, height, radar.ClearRangeMetres(rules.orbitObjectSquareMetres))) continue;
+                if (!OrbitThings.Sees(radar, thing, rules)) continue;
                 covered.Add(thing.ID);
-                if (discovered.Add(thing.ID)) Found(thing, radar);
+                // No find of ours to announce where the player was told of it, or its own mod has found it already.
+                if (!Knows(thing) && discovered.Add(thing.ID)) Found(thing, radar);
                 break;
             }
         }
+    }
+
+    /// <summary>Drops the finds whose object is gone, so the saved list holds only what is up there.</summary>
+    private void DropEnded()
+    {
+        if (discovered.Count == 0) return;
+        var here = new HashSet<int>();
+        foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects) here.Add(thing.ID);
+        discovered.IntersectWith(here);
+    }
+
+    /// <summary>Notes for the test list that another mod's thing stays on the map, and why: read back from the map's own question.</summary>
+    private void NoteKept(WorldObject thing)
+    {
+        if (!Seen.On) return;
+        OrbitFacts said = Facts(thing);
+        if (!said.Told && !said.FoundByItsOwnRules) return;
+        string why = said.Told ? "told" : RadioMod.Settings.orbitShownOnlyWhileCovered ? said.InAShipsSight ? "in-a-ships-sight" : "" : "found-by-its-own-rules";
+        if (why.Length == 0) return;
+        bool held = !Hides(thing);
+        if (Seen.WantsResult("radio.orbit-kept", held, null, why)) Seen.Result("radio.orbit-kept", held, null, thing.LabelCap, why);
     }
 
     private static void Found(WorldObject thing, CompRadar radar)

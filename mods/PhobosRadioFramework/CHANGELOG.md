@@ -5,6 +5,32 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.603.0] - 2026-12-30 - Draft
+
+One list says what each thing in orbit is, whichever mod made it (docs/development/things-in-orbit.md, TO1 to TO4, TO6 to TO8): slice hb-s5.1, on the owner's go of 30 Dec 2026 and
+their card hb-orbit-targets ("Both, through one seam"). Every size is authored, and the sizes, the words of the new line and what counts as told are the agent's, for the owner to revise. No setting is
+added, removed or given a new default.
+
+### Added
+
+- **With Hard Burn, a place in orbit says who holds it**, in its info pane: a faction, and whether they are your enemies, pirates, or nobody.
+
+### Changed
+
+- **With Hard Burn, what a ship of yours has found up there counts as found by your colony too**, while "Orbital objects are found only by radar" is on. Places within that ship's sight also stay on the map
+  while "Orbital objects show only while a radar covers them" is on.
+- **A long-range radar with space surveillance sees big things further off, and small ones only from nearer.** A station shows from about 1,190 km, a wreck or an outpost from about 840 km, and a ship from
+  about 670 km. An asteroid is as before, about 1,000 km. The same sizes count when you bounce a radio call off one.
+
+### Fixed
+
+- **With Hard Burn, colonists adrift in a lifeboat no longer vanish from the world map** while "Orbital objects are found only by radar" is on. Nor do the sites of contracts you took, or the rock a captain
+  told you of.
+
+### Save compatibility
+
+- Safe to update mid-game, and safe to take out as before. What your radar has found stays found. Finds whose object is gone are dropped from the save.
+
 ## [0.602.0] - 2026-12-30 - Draft
 
 Jammers, missiles and satellites at the stations of Hard Burn (docs/development/hard-burn-review-2026-12-29.md): slice hb-s4, on the owner's yes of 29 Dec 2026 (card hb-goods-table) and their cards hb-goods-jammers,

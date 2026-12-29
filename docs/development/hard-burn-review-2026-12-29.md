@@ -4,8 +4,8 @@
 all five cards the same day** ([the cards, answered](#the-cards-answered)), and the work that follows is the list `hb` in
 `config/designs/hb.json` ([its slices](#the-slices)): **`hb-s1`, `hb-s2` and `hb-s4` are built** (Signals and Society 0.598.0, 0.599.0 and 0.602.0, Framework 0.987.0; test rows 3481, 3482 and
 3510 to 3512). [The table of `hb-s3`](#hb-s3-our-goods-at-its-stations-the-table) was approved as written, and [its five cards are answered](#the-five-cards-of-hb-s3).
-**`hb-s5` and `hb-s6` are planned, each in a record of its own**: [things in orbit](things-in-orbit.md) and [secured aboard](secured-aboard.md). Nothing of
-either is built; their nine cards are answered too. **`hb-s5` waits only for the owner's go; `hb-s6` for their look at a fight, and a go.**
+**`hb-s5` and `hb-s6` are planned, each in a record of its own**: [things in orbit](things-in-orbit.md) and [secured aboard](secured-aboard.md). Their nine
+cards are answered too, and **the owner gave both their go on 30 Dec 2026** ("go through, `hb-s5`, towards, `hb-s6`, sequentially"); each record's status says what is built.
 
 The owner asked (29 Dec 2026): "I really want to make use of the new mod, "Hard Burn", so for that one as well, see if there is
 anything of our current mods and for our future designs that we are even working through right now need to be done differently or
@@ -187,7 +187,7 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
 | `hb-s2` | **Our radars and jammers are ship systems aboard**, by XML loaded only with Hard Burn; each figure authored from the machine's own reach and shown in [a table here](#hb-s2-as-built) for the owner to revise | HB10 | **Built**, Signals and Society 0.599.0 |
 | `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written [here](#hb-s3-our-goods-at-its-stations-the-table) and put to the owner by card | HB12 | **Written** 29 Dec 2026, with five cards |
 | `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | **Built**, Framework 0.987.0 and Signals and Society 0.602.0 ([as built](#hb-s4-as-built)) |
-| `hb-s5` | **One seam for things in orbit.** What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it. Four pieces: [things in orbit](things-in-orbit.md) | HB11, TO1 to TO18 | The owner's go (its four cards are answered) |
+| `hb-s5` | **One seam for things in orbit.** What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it. Four pieces: [things in orbit](things-in-orbit.md) | HB11, TO1 to TO18 | **Being built** on the owner's go of 30 Dec 2026 |
 | `hb-s6` | **Chains for vehicles aboard, and machines of ours that feel a hit** (a running works or generator trips, a tank may leak), each part behind its own setting. Three pieces: [secured aboard](secured-aboard.md) | HB2, HB16, SA1 to SA18 | The owner's look at a fight with a vehicle aboard; a go (its five cards are answered) |
 
 ### hb-s1 as built

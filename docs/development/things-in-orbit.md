@@ -1,8 +1,9 @@
 # Things in orbit: one list for our radar and our missile (29 Dec 2026)
 
-**Status (29 Dec 2026):** a plan, rows TO1 to TO18. **Nothing in it is built.** It is slice `hb-s5` of `config/designs/hb.json`, in
-four pieces ([the slice](#the-slice-in-four-pieces)). **The owner answered its four cards the same day** ([the cards](#the-cards)): each as the agent
-leaned, and with one more setting of their own asking (TO12, TO17). **It waits only for the owner's go.**
+**Status (30 Dec 2026):** **piece 1 is built** (D'thorga Signals and Society 0.603.0, [as built](#piece-1-as-built)); pieces 2 to 4 are being built, on the
+owner's go of 30 Dec 2026: "go through, `hb-s5`, towards, `hb-s6`, sequentially". It is slice `hb-s5` of `config/designs/hb.json`, in
+four pieces ([the slice](#the-slice-in-four-pieces)). **The owner answered its four cards on 29 Dec** ([the cards](#the-cards)): each as the agent
+leaned, and with one more setting of their own asking (TO12, TO17).
 
 **The owner's words:** "Both, through one seam" (card `hb-orbit-targets`, 29 Dec 2026). The card's option read: they read "things in
 orbit" from whichever mod made them, and a friendly station is never struck without a warning first. The reading of Hard Burn behind
@@ -173,6 +174,24 @@ fall back to today's figures and cannot be struck, and one line in the log says 
 | Hard Burn | The region's push for pirates and trade, with a reason | Its place object and the place's number, kind, tile and station faction; its ship object's number and faction; its list of hidden places and the quiet call that shows one; its lifeboat and contract-site objects |
 | Vanilla Gravship Expanded, chapter 2 | - | The threat's countdown and Def; its map's parent object |
 
+## Piece 1 as built
+
+D'thorga Signals and Society 0.603.0, 30 Dec 2026; test rows 3513 to 3515. TO1, TO3, TO4 and TO6 to TO8 as planned, in
+`src/PhobosRadio/Space/OrbitThings.cs` (the list, and the game's own answers) and `HardBurnOrbit.cs` (every name read in Hard Burn). What differs:
+
+- **Finds stay kept by the object's number** [A, changing TO2]. A key would only matter for a thing that ends and comes back, and both mods that do so
+  find their things by their own rules (TO3), so no find of ours has to outlive its object. No save needs converting. Finds whose
+  object is gone are dropped once an hour. The key itself comes with piece 3, where a strike's hits must be remembered.
+- **The line of whose it is comes from a part added to Hard Burn's place Defs by XML** (`Mods/HardBurn/Patches/.../HardBurnPlaces.xml`), not from a
+  Harmony patch: its places share one base Def. A named ship writes her own pane and gets no line; the game already names the faction of a thing that has one.
+- **A trading post says "nobody has told you"**: Hard Burn picks its faction at random as a ship arrives, and keeps none before.
+- **An asteroid keeps its 1,000 m²**, and a radio call bounced off a thing in orbit now uses the thing's own size too, so one figure decides both.
+- **A docked station has no world object at all** [C]: Hard Burn takes it off the map as the ship arrives. So TO4 shows what is near the ship, not what she is tied to.
+- **Cost as built:** what the sources say is kept from one look to the next (250 ticks), so the world map asks a table and not Hard Burn at each frame.
+
+**Found while building, for piece 3:** Hard Burn puts its arriving **starship** back whenever it is missing [C], so a strike on her would do nothing. She joins the
+named ships: never struck, with the reason shown. Her four hits in the plan are dropped; her size for the radar stays.
+
 ## Checked against the other designs
 
 Read on 29 Dec 2026: every list in `config/designs/` (`design-progress plan`), the handoffs saved on K:, the queue (empty), and
@@ -200,7 +219,7 @@ Numbers are taken from the claims board when a piece is built.
 
 1. With "found only by radar" on: colonists in a Hard Burn lifeboat show on the world map; so does a contract's site.
 2. A named ship found, gone and back again is still known.
-3. A docked station stays on the map with "show only while covered" on.
+3. A place within the ship's own sight stays on the map with "show only while covered" on.
 4. The radar finds a hidden derelict, says so once, and Hard Burn's own list shows it.
 5. A pirate outpost struck once breaks up; the letter says so; the region's page gives the reason.
 6. A station not at war: the question, the hour, the call in the radio's log, called off, and the goodwill.

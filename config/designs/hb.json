@@ -135,7 +135,10 @@
         "record: docs/development/recon-satellites.md",
         "record: docs/development/launch-control.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-30",
+        "words": "go through, `hb-s5`, towards, `hb-s6`, sequentially"
+      },
       "rows": [
         "TO1-TO18",
         "HB11"
@@ -148,6 +151,17 @@
             "TO1-TO4",
             "TO6-TO8",
             "TO18"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.603.0"
+            }
+          ],
+          "tests": [
+            "3513",
+            "3514",
+            "3515"
           ]
         },
         {

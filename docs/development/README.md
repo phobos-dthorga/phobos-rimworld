@@ -146,7 +146,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Vehicles at Work](vehicles-at-work-tie-ins.md) (19 Nov 2026): what we gain from it and learn from it, VW1 to VW7. VW1 to VW3 built; two faults fixed.
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
 - [Hard Burn: what it means for us](hard-burn-review-2026-12-29.md) (29 Dec 2026): HB1 to HB16, list `hb`; hb-s1 to hb-s4 done, no card waits.
-- [Things in orbit](things-in-orbit.md) (29 Dec 2026): one list for our radar and missile (RD33, RD34); TO1 to TO18. Design only.
+- [Things in orbit](things-in-orbit.md) (29 Dec 2026): one list for our radar and missile (RD33, RD34); TO1 to TO18. Piece 1 of 4 is built.
 - [Secured aboard](secured-aboard.md) (29 Dec 2026): chains for vehicles on a ship, and machines that feel a hit; SA1 to SA18. Design only.
 - [potemkinvillager's updates](potemkinvillager-updates-2026-12-29.md) (29 Dec 2026): PV1 to PV9; PV9 open. Four cards answered; list `pv` built.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
