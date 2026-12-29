@@ -13,8 +13,8 @@ using Verse;
 namespace Phobos.VehicleSystems;
 
 /// <summary>
-/// Dev actions for an aircraft between places with no engine (Framework 0.979.0; AM1 in docs/development/airmanship.md): stop every engine or one, mend them, or run
-/// the tank down to its last drops. For the aircraft selected on the world map. English only, as dev actions are.
+/// Dev actions for an aircraft between places with no engine (Framework 0.979.0; AM1 in docs/development/airmanship.md): stop every engine or one, mend them, run
+/// the tank down to its last drops, or chill or freeze its fuel. For the aircraft selected on the world map. English only, as dev actions are.
 /// </summary>
 public static class GlideDebugActions
 {
@@ -47,6 +47,12 @@ public static class GlideDebugActions
     {
         if (comp.Vehicle.CompFueledTravel is { } fuel) fuel.ConsumeFuel(Math.Max(0f, fuel.Fuel - (float)GlideRule.UnusableFuel));
     });
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: chill the fuel", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void ChillFuel() => Do("the fuel is near freezing", (comp, _) => comp.SetQuantity(EngineFeeds.FuelTemperature, (float)ColdFuelRule.NearFreezingCelsius - 1f));
+
+    [DebugAction(DebugCategory.Name, "Aircraft in flight: freeze the fuel", allowedGameStates = AllowedGameStates.PlayingOnWorld)]
+    static void FreezeFuel() => Do("the fuel is frozen", (comp, _) => comp.SetQuantity(EngineFeeds.FuelTemperature, (float)ColdFuelRule.StopsCelsius - 1f));
 
     static void Do(string done, Action<CompPhobosVehicleSystems, Powertrain> what)
     {

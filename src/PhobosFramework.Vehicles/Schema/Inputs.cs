@@ -816,11 +816,17 @@ public class Input_EngineFeed : VehicleSystemInput, Phobos.Framework.Defs.IConfi
 /// the top of the troposphere) warmed by the aircraft's speed through it (the total air temperature's ram rise, at the system's
 /// <c>cruiseMach</c>, or <c>rotorMach</c> for a design with a rotor drive). Off a governed leg (the cruising-height setting off, circling,
 /// on reconnaissance) the fuel meets the ground's air: a labelled simplification. Gliding with no engine, it is the air at the height it still has,
-/// warmed by its gliding speed (Framework 0.979.0), so frozen fuel may thaw on the way down.
+/// warmed by its gliding speed (Framework 0.979.0), so frozen fuel may thaw on the way down. The speed is the one it flies at (Framework 0.988.0): less for
+/// a jet or a propeller kept low, more for one pushed faster or dashing.
 /// </summary>
 public class Input_FuelAir : VehicleSystemInput
 {
-    protected override float Raw(SystemContext context)
+    protected override float Raw(SystemContext context) => Met(context);
+
+    /// <summary>The Mach number it cruises at, at the height it is built for.</summary>
+    internal static double CruiseMach(SystemContext context) => context.Parameter(context.Comp.Props.roleKeys.ContainsKey("RotorDrive") ? "rotorMach" : "cruiseMach");
+
+    internal static float Met(SystemContext context)
     {
         CompPhobosVehicleSystems comp = context.Comp;
         if (comp.Vehicle?.ParentHolder is not Vehicles.World.AerialVehicleInFlight aerial) return comp.Ambient;
@@ -829,7 +835,8 @@ public class Input_FuelAir : VehicleSystemInput
         // Framework 0.682.2: the ground beneath it now, not the last place it reached (see FlightPlace).
         RimWorld.Planet.PlanetTile under = FlightPlace.TileUnder(aerial);
         double air = EngineFeedRule.AirAtHeight(comp.Ambient, Phobos.Framework.WorldMap.TileAir.ElevationMetres(under.Valid ? under : aerial.Tile), metres);
-        double mach = glide != null ? glide.MetresPerSecond / EngineFeedRule.SoundMetresPerSecond : context.Parameter(comp.Props.roleKeys.ContainsKey("RotorDrive") ? "rotorMach" : "cruiseMach");
+        double mach = glide != null ? glide.MetresPerSecond / EngineFeedRule.SoundMetresPerSecond
+            : CruiseMach(context) * CruiseHeight.SpeedFactor(comp.Vehicle) * CompPhobosFlight.DashSpeedOf(comp.Vehicle);
         return (float)(air + EngineFeedRule.RamRise(air, mach));
     }
 }

@@ -31,7 +31,7 @@ guide](README.md).
 - **[Avionics](#avionics) broken or flat**: no take-off at night or in fog.
 - **Engines start one after another**, a few seconds each, and it may wait for all of them (setting **Aircraft engines start one after
   another**, on).
-- **Grit on rough ground** can strike an engine at take-off, landing or taxiing. **Build a concrete strip** for low-intake jets such as
+- **Grit on rough ground** can strike an engine. **Build a concrete strip** for low-intake jets such as
   the Prowler and the Harrier.
 - **A closed sky**: attacking a base whose alarm closes its airspace, your aircraft there cannot take off until the alert ends.
 
@@ -54,20 +54,20 @@ guide](README.md).
 | **Night sight** | Aims at night as by day |
 | **Radar** | Gives back half of what rain, fog and snow take from the aim, **while switched on**; finds aircraft ahead on its own scope |
 | **Weather radar** | Instead of the radar: shows the rain where the aircraft is, and aircraft within 15 km. No help with aim |
-| **Early-warning dome** (big aircraft only: the C-17, C-27J and AC-130U) | Instead of the radar: sees aircraft all round and far, but loses a target standing still. Made at the parts bench. Draws a great deal of power. No help with aim |
+| **Early-warning dome** (big aircraft only: the C-17, C-27J and AC-130U) | Instead of the radar: sees aircraft all round and far, but loses a target standing still. Made at the parts bench. Draws much power. No help with aim |
 
 **An aircraft's own radar** (with Signals and Society, for its scope):
 
 - **It starts on standby, and on standby it sees nothing**: the radar's help with aim goes too. Switch it on with its load's switch.
 - **Running costs**: it draws its power (the battery with the engines off), and slowly wears its mount.
 - **Radar scope** (on the aircraft, and on its flight on the world map) shows what it sees: click a blip or a row to go there. The
-  same contacts are marked on the world map: click one to see which aircraft sees it.
-- **Home sees it too, over the radio**, while the aircraft's radio reaches a home's station, directly or through repeaters.
+  same contacts are on the world map.
+- **Home sees it too, over the radio**, while its radio reaches a home's station, directly or through repeaters.
 - **Other factions can hear it.** With **Enemy air defences fire at your aircraft** on, an enemy radar site that hears it gets its
   faction's missiles ready for that aircraft for 6 hours, and a message says so. **Put it on standby to stay quiet** (setting **Other
   factions hear our carried radars**, on).
 - **They send an aircraft to look** where they heard it. **Move on before it comes**: a vehicle still within 2 tiles of the spot is
-  found, and their missiles stay ready for it for another 6 hours. It only looks; your radars see it come.
+  found, and their missiles stay ready for it for another 6 hours.
 
 ## Lights and searchlights
 
@@ -75,16 +75,17 @@ guide](README.md).
   again from the fittings window.
 - **Every aircraft and boat has a lamp bracket** for **work lamps**, to light a parked aircraft or a deck at night.
 - **Helicopters can carry a searchlight** (the Osprey and C-27J on their searchlight turret), lighting the ground ahead.
-  People work in it as by day, and under Combat Extended shooters see who stands there. It draws heavily.
+  People work in it as by day, and under Combat Extended shooters see who stands there.
 
 ## Engines, controls and fuel tanks
 
-- **Hydraulic controls go heavy** if the fluid leaks or the pump is hit, and it flies slower. A service tops the fluid up.
-- **An engine out slows it to 0.8 of its speed.** **A damaged turbine gives less power** (down to about half), so a shot-up aircraft
-  climbs and hovers weaker.
+- **Hydraulic controls go heavy** if the fluid leaks or the pump is hit, and it flies slower. A service tops it up.
+- **An engine out slows it to 0.8 of its speed.** **A damaged turbine gives less power**, down to about half.
 - **Each engine has its own fuel pump, oil pump and sump**: a ruined fuel pump stops it, and an engine run with no oil pressure seizes
   within hours. **Have it serviced when the oil is low.**
 - **Jet fuel freezes below about -52 °C**, on a long flight high over a very cold place or parked in deep cold: every engine stops.
+  From -40 °C an aircraft in flight goes lower into warmer air, then faster, for more fuel. If the fuel would still freeze on the way, it
+  turns for land. Choosing a journey says so first, beside the pointer.
 - **With every engine stopped on the world map**, or no fuel left, it glides home if it can, else to a town not hostile to you, else to
   the smoothest open land; an enemy's ground comes last. Rough land damages it and hurts people. **Choose where to land** sends it
   elsewhere and says the cost. With nowhere in reach it crashes. The crew calls [Mayday](help-from-other-factions.md#an-aircraft-that-calls-mayday).

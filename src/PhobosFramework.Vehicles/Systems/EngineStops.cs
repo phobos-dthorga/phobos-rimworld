@@ -72,16 +72,13 @@ public static class EngineStops
     {
         EngineStop.Wrecked => "PhobosGlide_WaitsWrecked".Translate().Resolve(),
         EngineStop.SideTank => "PhobosGlide_WaitsSideTank".Translate().Resolve(),
-        EngineStop.Frozen => comp.TryGetQuantity(FuelTemperature, out float celsius)
+        EngineStop.Frozen => comp.TryGetQuantity(EngineFeeds.FuelTemperature, out float celsius)
             ? "PhobosGlide_WaitsFrozen".Translate(celsius.ToStringTemperature("F0").Named("TEMPERATURE")).Resolve()
             : "PhobosGlide_WaitsFrozenPlain".Translate().Resolve(),
         EngineStop.Filter => "PhobosGlide_WaitsFilter".Translate().Resolve(),
         EngineStop.Pump => "PhobosGlide_WaitsPump".Translate().Resolve(),
         _ => "PhobosGlide_WaitsDry".Translate().Resolve(),
     };
-
-    /// <summary>The fuel system's quantity: how warm the fuel in the tanks is.</summary>
-    const string FuelTemperature = "fuelTemperature";
 
     /// <summary>Each engine that is out, by its label, with why: for the Systems tab.</summary>
     public static IEnumerable<(string Engine, EngineStop Stop)> Out(CompPhobosVehicleSystems comp, Powertrain train)

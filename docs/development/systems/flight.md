@@ -179,6 +179,17 @@ stop aircraft engines" on.
 - **The last drops**: Vehicle Framework crashes an aircraft whose tank is empty, so the glide begins just before that, burns nothing, and tops
   a leaking tank up to a hundredth of a unit.
 
+### Cold fuel between places
+
+Framework 0.988.0 ([airmanship](../airmanship.md#what-am-s3-built-and-how-it-differs), AM5 and AM6), under the same setting and "Cruising height between places".
+
+- **At -40 °C it flies lower** (`ColdFuel`, `ColdFuelRule`): a kilometre at a time, to the first height where the air ahead is warmer than that, never below the
+  ground's clearance. At the lowest it may fly it flies faster too (`CruiseSpec.fastShare`), for the square of the speed in fuel (authored). It climbs back with 2 °C to spare.
+- **It turns for land** only when the fuel would stop flowing (-52 °C) before it arrives at any height, once in a flight. On a hold it leaves its station.
+- **Without the fuel to fly lower it flies on** and says so. Fuel in the hold counts where it may set down to pour it in.
+- **`CruiseHeight` flies it**: the height is one more cap on the leg (`CruiseLimit.Warmer`). What the flight does is saved with it (`ColdFlight`).
+- **The destination picker foresees it** (`ColdFuel.Warning`), with the same sums from the fuel as it is now.
+
 ### Lift-off limits, rotor drives and thrust pods
 
 - **Too heavy or too hot to lift off**: for the player's aircraft that Vehicle Framework launches, the lift-off check refuses the

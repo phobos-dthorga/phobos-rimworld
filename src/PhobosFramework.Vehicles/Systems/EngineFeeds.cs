@@ -95,6 +95,29 @@ public sealed class EngineFeeds
     /// <summary>Engine <paramref name="engine"/>'s fuel pump's work, 0 to 1; whole where it has none.</summary>
     public float Feed(int engine) => IsEngine(engine) ? comp.PartEfficiency(EnginePumps.RoleFor(FuelPumpRole, Engines[engine]), 1f) : 1f;
 
+    /// <summary>The fuel system's quantity: how warm the fuel in the tanks is.</summary>
+    public const string FuelTemperature = "fuelTemperature";
+
+    /// <summary>How warm the fuel in the tanks is, °C; not a number where the aircraft keeps no such figure (Framework 0.988.0, <see cref="ColdFuel"/>).</summary>
+    public float FuelCelsius => HasFuel && comp.TryGetQuantity(FuelTemperature, out float celsius) ? celsius : float.NaN;
+
+    /// <summary>The fuel system as it runs now, with its figures after every setting and fitting, or null.</summary>
+    SystemContext? FuelContext
+    {
+        get
+        {
+            if (!HasFuel) return null;
+            foreach (SystemState state in comp.States) if (state.system == fuelSystem) return comp.ReadingContext(state);
+            return null;
+        }
+    }
+
+    /// <summary>The air the fuel meets now, °C, as the system reads it.</summary>
+    public float FuelAir => FuelContext is { } context ? Input_FuelAir.Met(context) : float.NaN;
+
+    /// <summary>The Mach number it cruises at, and how fast the fuel follows the air it meets, a share an hour.</summary>
+    public (double Mach, double FollowPerHour)? FuelFigures => FuelContext is { } context ? (Input_FuelAir.CruiseMach(context), context.Parameter("fuelFollowRate")) : null;
+
     /// <summary>Whether the fuel in the tanks is frozen too far to flow.</summary>
     public bool Frozen => HasFuel && comp.TryGetQuantity(FuelFrozen, out float frozen) && frozen >= EngineFeedRule.FrozenStops;
 
@@ -248,7 +271,7 @@ public sealed class EngineFeeds
         {
             if (Seen.Wants("vehicles.fuel-frozen", comp.Vehicle))
             {
-                Seen.Note("vehicles.fuel-frozen", comp.Vehicle, comp.TryGetQuantity("fuelTemperature", out float celsius) ? celsius.ToString("0") + " C" : null);
+                Seen.Note("vehicles.fuel-frozen", comp.Vehicle, comp.TryGetQuantity(FuelTemperature, out float celsius) ? celsius.ToString("0") + " C" : null);
             }
             if (comp.Vehicle.Faction == Faction.OfPlayer)
             {

@@ -65,6 +65,9 @@ public static class CruisePicker
 
     /// <summary>The legs of the journey being picked, from the picker's last update; the last is the one to the mouse.</summary>
     public static readonly List<CruiseLeg> Legs = new();
+
+    /// <summary>The same legs' ends, for what the way does to the fuel (Framework 0.988.0, <see cref="ColdFuel.Warning"/>).</summary>
+    public static readonly List<(PlanetTile From, PlanetTile To)> Route = new();
     static FuelTargetUpdater? pricedBy;
 
     /// <summary>The tile a journey starts from: the map's, the flight's or the caravan's.</summary>
@@ -79,6 +82,7 @@ public static class CruisePicker
     public static void Price(FuelTargetUpdater updater, VehiclePawn vehicle, List<GlobalTargetInfo> targets)
     {
         Legs.Clear();
+        Route.Clear();
         pricedBy = updater;
         if (!CruiseHeight.Governs(vehicle) || vehicle.CompVehicleLauncher is not { } launcher) return;
         PlanetTile from = StartTile(vehicle);
@@ -104,6 +108,7 @@ public static class CruisePicker
                 if (leg is { } known)
                 {
                     Legs.Add(known);
+                    Route.Add((from, to));
                     cost *= (float)known.FuelPerDistance;
                 }
                 else
@@ -175,6 +180,8 @@ public static class Patch_FuelTargetUpdater_ValidateTargets_Cruise
                 return;
             }
             Add(ref __result, CruiseHeight.Describe(___vehicle, legs[legs.Count - 1]));
+            // Framework 0.988.0 (AM6): and whether the fuel would come near freezing on the way.
+            Add(ref __result, ColdFuel.Warning(___vehicle, CruisePicker.Route));
         }
         catch (Exception e)
         {

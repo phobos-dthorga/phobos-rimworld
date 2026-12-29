@@ -279,6 +279,11 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     /// <summary>The fewest engines it was seen running with in this flight, below 0 before the first look (Framework 0.982.0; not saved).</summary>
     int fewestEngines = -1;
 
+    /// <summary>What it does in this flight to keep its fuel from freezing (Framework 0.988.0, <see cref="ColdFuel"/>), or null: it never came near.</summary>
+    ColdFlight? cold;
+
+    internal ColdFlight? Cold => cold;
+
     /// <summary>The sites and the other aircraft whose radars the warning receiver hears now (slice 23 of the 6 Dec 2026 round, FDP3): each is told once, until it is out of hearing again.</summary>
     List<int>? heardSites, heardAboard;
 
@@ -309,9 +314,9 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     {
         if (Systems() is not { } systems) return null;
         string? shows = AircraftSensors.WithSignature(systems.Vehicle);
-        // Framework 0.979.0 (AM2): gliding, where it makes for and how high it still is, first.
-        if (parent is not AerialVehicleInFlight flight || WorldGlide.Inspect(flight) is not { } gliding) return shows;
-        return shows.NullOrEmpty() ? gliding : gliding + "\n" + shows;
+        // Framework 0.979.0 (AM2): gliding, where it makes for and how high it still is, first. Framework 0.988.0 (AM5): else how it keeps its fuel from freezing.
+        if (parent is not AerialVehicleInFlight flight || (WorldGlide.Inspect(flight) ?? ColdFuel.Inspect(flight, systems)) is not { } first) return shows;
+        return shows.NullOrEmpty() ? first : first + "\n" + shows;
     }
 
     public override void PostExposeData()
@@ -322,6 +327,7 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         Scribe_Collections.Look(ref heardAboard, "PhobosFlight_HeardAboard", LookMode.Value);
         Scribe_Values.Look(ref skyFrom, "PhobosFlight_SkyFrom", PlanetTile.Invalid);
         Scribe_References.Look(ref skyClearedBy, "PhobosFlight_SkyClearedBy");
+        Scribe_Deep.Look(ref cold, "PhobosFlight_Cold");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) skyContacts?.RemoveAll(static c => c == null);
     }
 
@@ -359,6 +365,8 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         if (flight.Flying)
         {
             using (PhobosTiming.Measure("aircraft cruising height")) CruiseHeight.FlightLook(flight, comp.Vehicle);
+            // Framework 0.988.0 (AM5): near freezing, it flies lower or faster. Ending a hold may end the flight.
+            using (PhobosTiming.Measure("aircraft cold fuel")) if (ColdFuel.Look(flight, comp, ref cold)) return;
             // Framework 0.357.0 (EW7): an aircraft holding station keeps its ring and turns for home on fuel.
             HoldStation.Look(flight, comp.Vehicle);
         }

@@ -18,7 +18,8 @@ namespace Phobos.VehicleSystems;
 /// "A cruising height between tiles"; the rule is the core's CruiseRule). Worked out per leg from the highest ground on the way, the ceiling
 /// the engines reach at the aircraft's weight with the engines it has left, and whether anyone aboard lacks oxygen. Vehicle Framework reads the
 /// leg's factors through the two figures we already patch: flight speed, once per leg, and the world-flight fuel multiplier, every tick. Nothing
-/// is saved: a leg is worked out again when first asked after a load. The player's aircraft only, as the rest of the flight fuel work.
+/// is saved here: a leg is worked out again when first asked after a load. The player's aircraft only, as the rest of the flight fuel work.
+/// Framework 0.988.0: one whose fuel is near freezing is kept lower, or pushed faster, by <see cref="ColdFuel"/>, which saves that much.
 /// </summary>
 public static class CruiseHeight
 {
@@ -117,11 +118,11 @@ public static class CruiseHeight
     }
 
     /// <summary>One leg for this aircraft as it is now (weight, engines, people aboard), or null when the rule does not govern it or the leg
-    /// cannot be walked.</summary>
-    public static CruiseLeg? Leg(VehiclePawn vehicle, PlanetTile from, PlanetTile to, double fuelBurnedBefore = 0)
+    /// cannot be walked. <paramref name="cold"/> is what it does for its fuel, near freezing (<see cref="ColdFuel"/>).</summary>
+    public static CruiseLeg? Leg(VehiclePawn vehicle, PlanetTile from, PlanetTile to, double fuelBurnedBefore = 0, ColdFlight? cold = null)
     {
         bool low = FollowsTerrain(vehicle);
-        CruiseLeg? leg = LegOver(vehicle, Floor(from, to, low), fuelBurnedBefore, low);
+        CruiseLeg? leg = LegOver(vehicle, Floor(from, to, low), fuelBurnedBefore, low, cold);
         if (leg is { Limit: CruiseLimit.Low } flown && Seen.Wants("flight.terrain-following", vehicle))
             Seen.Note("flight.terrain-following", vehicle, values: new List<KeyValuePair<string, double>> { new("metres", flown.HeightMetres) });
         return leg;
@@ -129,12 +130,22 @@ public static class CruiseHeight
 
     /// <summary>A leg over ground that asks this height (ground and clearance), for this aircraft as it is now; null when the rule does not
     /// govern it or the height is unknown.</summary>
-    static CruiseLeg? LegOver(VehiclePawn vehicle, double floor, double fuelBurnedBefore = 0, bool low = false)
+    static CruiseLeg? LegOver(VehiclePawn vehicle, double floor, double fuelBurnedBefore = 0, bool low = false, ColdFlight? cold = null)
     {
         if (Spec(vehicle, out Powertrain? train) is not { } spec || train == null || double.IsNaN(floor)) return null;
         double mass = Math.Max(1, train.MassKg() - Math.Max(0, fuelBurnedBefore) * train.FuelKgPerUnit);
         double share = mass / Math.Max(1, train.MaxGrossKg());
-        return CruiseRule.Leg(spec.lift, spec.designMetres, spec.ceilingMetres, share, train.WorkingEngineShare, OxygenLine(vehicle, spec), floor, low);
+        return CruiseRule.Leg(spec.lift, spec.designMetres, spec.ceilingMetres, share, train.WorkingEngineShare, OxygenLine(vehicle, spec), floor, low,
+            cold?.Metres ?? double.NaN, cold is { Faster: true } ? spec.FastShare : 1);
+    }
+
+    /// <summary>A leg over these tiles, in order, for this aircraft as it is now, kept low or pushed faster as <paramref name="cold"/> has it.</summary>
+    internal static CruiseLeg? LegOver(VehiclePawn vehicle, IReadOnlyList<PlanetTile> tiles, ColdFlight? cold)
+    {
+        if (tiles.Count == 0) return null;
+        TileAir.Highest(tiles, 0, tiles.Count - 1, out float highest, out float mountains);
+        bool low = FollowsTerrain(vehicle);
+        return LegOver(vehicle, low ? CruiseRule.FollowingFloor(highest, mountains) : CruiseRule.Floor(highest, mountains), 0, low, cold);
     }
 
     /// <summary>The kilograms this aircraft must shed to fly a refused leg, or NaN when no weight would do (it must route round).</summary>
@@ -177,7 +188,7 @@ public static class CruiseHeight
         {
             state.Aerial = aerial;
             state.To = to;
-            state.Leg = Leg(vehicle, aerial.Tile, to);
+            state.Leg = Leg(vehicle, aerial.Tile, to, 0, ColdFuel.Of(aerial));
             state.Engines = WorkingEngines(vehicle);
             if (state.Leg is { } leg) Begun(vehicle, aerial, leg);
         }
@@ -219,6 +230,34 @@ public static class CruiseHeight
     /// begun or ended on the way).</summary>
     public static void SpeedAgain(AerialVehicleInFlight flight) => SetSpeed?.Invoke(flight);
 
+    /// <summary>Has the leg under way flown another way from here on, at once (Framework 0.988.0: lower for its fuel).</summary>
+    internal static void Refly(AerialVehicleInFlight flight, VehiclePawn vehicle, CruiseLeg leg)
+    {
+        if (Current(vehicle) is null || !flying.TryGetValue(vehicle, out Flying? state)) return;
+        state.Leg = leg;
+        SpeedAgain(flight);
+    }
+
+    /// <summary>Its flight speed and its fuel for so many tiles as its author made them, whatever height it flies at (a dash with the afterburner counted in both).</summary>
+    internal static float PlainSpeed(VehiclePawn vehicle) => Plainly(vehicle, static launcher => launcher.FlightSpeed);
+
+    internal static float PlainFuel(VehiclePawn vehicle, float tiles) => tiles <= 0 ? 0f : Plainly(vehicle, launcher => launcher.FuelNeededToLaunchAtDist(tiles));
+
+    static float Plainly(VehiclePawn vehicle, Func<CompVehicleLauncher, float> what)
+    {
+        if (vehicle.CompVehicleLauncher is not { } launcher) return 0f;
+        bool was = Suspended;
+        Suspended = true;
+        try
+        {
+            return what(launcher);
+        }
+        finally
+        {
+            Suspended = was;
+        }
+    }
+
     /// <summary>
     /// The look at an aircraft of ours in flight, every 250 ticks (Framework 0.142.0; owner, 19 Nov 2026): when it has lost an engine since its
     /// leg was judged, the leg is judged again where it is. It flies on if the engines left still climb over the ground ahead; turns back to set
@@ -240,8 +279,9 @@ public static class CruiseHeight
         TileAir.Highest(legTiles, here, legTiles.Count - 1, out float aheadHigh, out float aheadMountains);
         TileAir.Highest(legTiles, 0, here, out float backHigh, out float backMountains);
         bool low = FollowsTerrain(vehicle);
-        CruiseLeg? ahead = LegOver(vehicle, low ? CruiseRule.FollowingFloor(aheadHigh, aheadMountains) : CruiseRule.Floor(aheadHigh, aheadMountains), 0, low);
-        CruiseLeg? back = LegOver(vehicle, low ? CruiseRule.FollowingFloor(backHigh, backMountains) : CruiseRule.Floor(backHigh, backMountains), 0, low);
+        ColdFlight? cold = ColdFuel.Of(flight);
+        CruiseLeg? ahead = LegOver(vehicle, low ? CruiseRule.FollowingFloor(aheadHigh, aheadMountains) : CruiseRule.Floor(aheadHigh, aheadMountains), 0, low, cold);
+        CruiseLeg? back = LegOver(vehicle, low ? CruiseRule.FollowingFloor(backHigh, backMountains) : CruiseRule.Floor(backHigh, backMountains), 0, low, cold);
         if (ahead is not { } onward) return;
         bool canSetDown = CargoRefuel.NoLandingReason(from) == null;
         CruiseTurn turn = Settings.showOnly ? CruiseTurn.FlyOn : CruiseRule.AfterEngineLost(onward.Flyable, back?.Flyable == true, canSetDown);
@@ -308,6 +348,7 @@ public static class CruiseHeight
             CruiseLimit.Ceiling => "PhobosVehicleSystems_CruiseWhyCeiling".Translate().Resolve(),
             CruiseLimit.Oxygen => "PhobosVehicleSystems_CruiseWhyOxygen".Translate().Resolve(),
             CruiseLimit.Low => "PhobosVehicleSystems_CruiseWhyLow".Translate().Resolve(),
+            CruiseLimit.Warmer => "PhobosColdFuel_CruiseWhy".Translate().Resolve(),
             _ => "PhobosVehicleSystems_CruiseWhyGround".Translate().Resolve(),
         };
         if (mode == DisplayMode.Plain)

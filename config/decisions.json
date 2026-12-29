@@ -1,4 +1,58 @@
 {
  "schemaVersion": 1,
- "decisions": []
+ "decisions": [
+  {
+   "id": "am-fast-price",
+   "question": "An aircraft whose fuel is near freezing, and which is as low as it can fly, flies faster to warm the air that meets its tanks. What should that cost in fuel?",
+   "context": "A jet is pushed 8% past its cruising speed, a propeller aircraft 4%, a helicopter not at all. Our rule of no drag keeps air resistance out of every other figure, so this is an exception to it, and its price is mine. It matters only over ground colder than about -48 °C.",
+   "options": [
+    {
+     "id": "square",
+     "label": "About the square of the speed",
+     "detail": "Built so. A jet burns about 17% more fuel over the same ground, a propeller aircraft about 8%."
+    },
+    {
+     "id": "nothing",
+     "label": "Nothing extra",
+     "detail": "It only arrives sooner. Then flying fast would be free warmth, and there would be no reason not to do it always."
+    },
+    {
+     "id": "double",
+     "label": "Twice that",
+     "detail": "A jet burns about 35% more over the same ground. Harsher, and nearer to what happens to a jet close to its limit."
+    }
+   ],
+   "lean": "square",
+   "why": "It is what the drag of air on a moving thing does, near enough, and it keeps a reason to fly lower first.",
+   "from": "docs/development/airmanship.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "am-s3"
+   ]
+  },
+  {
+   "id": "am-cold-turn",
+   "question": "When an aircraft's fuel would freeze before it arrives, however low and fast it flies, should it turn for land by itself?",
+   "context": "It happens over ice sheets in deep winter. Frozen fuel stops every engine at once. The picker warns before the flight, so this is for a flight that was sent anyway, or that met colder air than foreseen.",
+   "options": [
+    {
+     "id": "turns",
+     "label": "It turns by itself",
+     "detail": "Built so. It turns once, for your home if it can get there in time, else a friendly town or open land. A letter says where, and an order of yours after that stands."
+    },
+    {
+     "id": "tells",
+     "label": "It only tells you",
+     "detail": "A letter says that the fuel will freeze and how soon. It flies on until you send it somewhere, so a letter missed is an aircraft gliding down."
+    }
+   ],
+   "lean": "turns",
+   "why": "A real crew would not fly on into it, and you can still send it on. It is the only one of the two that is safe when you are looking elsewhere.",
+   "from": "docs/development/airmanship.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "am-s3"
+   ]
+  }
+ ]
 }

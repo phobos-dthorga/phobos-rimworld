@@ -254,6 +254,13 @@ public class CruiseSpec
     /// </summary>
     public float glideFigure = float.NaN;
     public float glideMetresPerSecond = float.NaN;
+    /// <summary>
+    /// How far above its cruising speed it can be pushed to keep its fuel from freezing, as a share (Framework 0.988.0; AM5 in docs/development/airmanship.md):
+    /// 1.08 is 8% faster, 1 never. Left out: 1.08 for a jet, 1.04 for a propeller, 1 for rotors (all authored; <see cref="Phobos.Framework.Vehicles.Rules.ColdFuelRule.FastShare"/>).
+    /// </summary>
+    public float fastShare = float.NaN;
+
+    public double FastShare => float.IsNaN(fastShare) ? Phobos.Framework.Vehicles.Rules.ColdFuelRule.FastShare(lift) : fastShare;
 
     public bool Given => !float.IsNaN(designMetres) && designMetres > 0 && !float.IsNaN(ceilingMetres) && ceilingMetres > 0;
 
@@ -265,6 +272,7 @@ public class CruiseSpec
         else if (designMetres > ceilingMetres) yield return owner + "'s cruise designMetres is above its ceilingMetres";
         if (rangeConstantKm < 0f) yield return owner + "'s cruise rangeConstantKm is below nothing";
         if (glideFigure <= 0f || glideMetresPerSecond <= 0f) yield return owner + "'s cruise glideFigure and glideMetresPerSecond must be above nothing";
+        if (fastShare < 1f) yield return owner + "'s cruise fastShare is below 1: it is how far above its cruising speed it can be pushed";
     }
 }
 

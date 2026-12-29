@@ -28,6 +28,8 @@ public enum CruiseLimit
     Refused,
     /// <summary>Following the ground low, under a terrain-following radar (UA10): the height over the highest ground on the leg.</summary>
     Low,
+    /// <summary>Brought down to warmer air, its fuel near freezing (Framework 0.988.0; <c>ColdFuelRule</c>).</summary>
+    Warmer,
 }
 
 /// <summary>What an aircraft that has lost an engine partway along a leg does.</summary>
@@ -202,9 +204,11 @@ public static class CruiseRule
     /// One leg. <paramref name="oxygenLineMetres"/> is NaN when nobody aboard needs it (oxygen for all, a pressurised cabin, nobody
     /// breathing). <paramref name="floorMetres"/> is the ground plus its clearance (<see cref="Floor"/>), or with <paramref name="low"/>
     /// the ground plus a terrain-following radar's height (<see cref="FollowingFloor"/>), which the leg is then flown at.
+    /// <paramref name="warmerMetres"/> is the height its crew keeps it down to for its fuel (NaN for none; <c>ColdFuelRule</c>), and
+    /// <paramref name="faster"/> how far above its cruising speed it is pushed for the same reason, as a share (1 for none).
     /// </summary>
     public static CruiseLeg Leg(CruiseLift lift, double designMetres, double publishedCeilingMetres, double weightShare, double engineShare,
-        double oxygenLineMetres, double floorMetres, bool low = false)
+        double oxygenLineMetres, double floorMetres, bool low = false, double warmerMetres = double.NaN, double faster = 1)
     {
         double ceiling = CeilingNow(publishedCeilingMetres, weightShare, engineShare);
         double height = Math.Min(Math.Max(0, designMetres), HighestMetres);
@@ -218,6 +222,11 @@ public static class CruiseRule
         {
             height = Math.Max(0, oxygenLineMetres);
             limit = CruiseLimit.Oxygen;
+        }
+        if (!double.IsNaN(warmerMetres) && warmerMetres < height)
+        {
+            height = Math.Max(0, warmerMetres);
+            limit = CruiseLimit.Warmer;
         }
         if (floorMetres > ceiling)
         {
@@ -237,6 +246,11 @@ public static class CruiseRule
             limit = CruiseLimit.Ground;
         }
         (double fuel, double speed) = Factors(lift, designMetres, height);
+        if (faster > 1 && limit is not (CruiseLimit.Refused or CruiseLimit.Low))
+        {
+            fuel *= Phobos.Framework.Vehicles.Rules.ColdFuelRule.FastFuel(faster);
+            speed *= faster;
+        }
         return new CruiseLeg(height, limit, designMetres, ceiling, floorMetres, fuel, speed);
     }
 }

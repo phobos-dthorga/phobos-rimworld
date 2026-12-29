@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An aircraft whose fuel is near freezing: it flies lower, then faster, and else turns for land (docs/development/airmanship.md, AM5 and AM6). -->
+
+  <!-- Why a stretch is flown away from its best height: finishes "will fly this stretch at 6,500 m, because" -->
+  <PhobosColdFuel_CruiseWhy>its fuel would freeze higher up</PhobosColdFuel_CruiseWhy>
+
+  <!-- What it does, told once for each stretch. More and StillFlows are added after the first three. -->
+  <PhobosColdFuel_MsgLower>The {VEHICLE}'s fuel is near freezing, at {TEMPERATURE}. It is flying lower, at {METRES} m, where the air is warmer.</PhobosColdFuel_MsgLower>
+  <PhobosColdFuel_MsgLowerFaster>The {VEHICLE}'s fuel is near freezing, at {TEMPERATURE}. It is flying lower, at {METRES} m, and faster, which warms the air that meets its tanks.</PhobosColdFuel_MsgLowerFaster>
+  <PhobosColdFuel_MsgFaster>The {VEHICLE}'s fuel is near freezing, at {TEMPERATURE}. It is as low as it can fly here, so it is flying faster, which warms the air that meets its tanks.</PhobosColdFuel_MsgFaster>
+  <PhobosColdFuel_More>The rest of the way will take about {SHARE} more fuel.</PhobosColdFuel_More>
+  <PhobosColdFuel_StillFlows>The air there is still cold, but not cold enough to stop the fuel flowing.</PhobosColdFuel_StillFlows>
+  <PhobosColdFuel_MsgHolds>The {VEHICLE}'s fuel is near freezing, at {TEMPERATURE}, and it can find no warmer air. The fuel should still flow for the rest of the way.</PhobosColdFuel_MsgHolds>
+  <PhobosColdFuel_MsgShort>The {VEHICLE}'s fuel is near freezing, at {TEMPERATURE}. The air is warmer lower down, but it has too little fuel to fly that low for the rest of its way. It is flying on as it was: send it somewhere nearer to land.</PhobosColdFuel_MsgShort>
+  <PhobosColdFuel_MsgHigher>The {VEHICLE}'s fuel is safe a little higher. It is flying at {METRES} m.</PhobosColdFuel_MsgHigher>
+  <PhobosColdFuel_MsgBack>The {VEHICLE}'s fuel is out of danger. It is back at its usual height, {METRES} m.</PhobosColdFuel_MsgBack>
+  <PhobosColdFuel_MsgHoldEnds>The {VEHICLE}'s fuel is near freezing, at {TEMPERATURE}, and the air over its station is too cold at any height. It is leaving its station before the fuel freezes.</PhobosColdFuel_MsgHoldEnds>
+  <PhobosColdFuel_MsgNowhere>The {VEHICLE}'s fuel is at {TEMPERATURE}, and at any height it would freeze in about {TIME} and stop every engine. No place to land is nearer than where it is going, so it is flying on.</PhobosColdFuel_MsgNowhere>
+
+  <!-- It gives up its journey. PLACE reads "at Amber Anchorage", "near Amber Anchorage" or "in the tundra". -->
+  <PhobosColdFuel_LetterLabel>Turned for land: {VEHICLE}</PhobosColdFuel_LetterLabel>
+  <PhobosColdFuel_Letter>The {VEHICLE}'s fuel is at {TEMPERATURE}. On its way it would freeze in about {TIME}, at any height, and every engine would stop.\n\nIt has turned to land {PLACE}, {DISTANCE} away. To send it somewhere else, select it on the world map and give it another destination.</PhobosColdFuel_Letter>
+  <PhobosColdFuel_LetterInTime>It should be down before the fuel freezes.</PhobosColdFuel_LetterInTime>
+  <PhobosColdFuel_LetterTooLate>The fuel may freeze before it gets there. With no engine it would glide the rest of the way as far as it can.</PhobosColdFuel_LetterTooLate>
+
+  <!-- On the aircraft -->
+  <PhobosColdFuel_Inspect>Flying low, at {METRES} m, to keep its fuel from freezing. The fuel is at {TEMPERATURE}</PhobosColdFuel_Inspect>
+  <PhobosColdFuel_InspectFaster>Flying low and fast, at {METRES} m, to keep its fuel from freezing. The fuel is at {TEMPERATURE}</PhobosColdFuel_InspectFaster>
+
+  <!-- Beside the pointer, as its journey is chosen. PLACE as above. -->
+  <PhobosColdFuel_PickLower>The {VEHICLE}'s fuel would come near freezing {PLACE}. It would then fly at {METRES} m, and the journey would take about {SHARE} more fuel.</PhobosColdFuel_PickLower>
+  <PhobosColdFuel_PickNear>The {VEHICLE}'s fuel would come near freezing {PLACE}, but should still flow as it arrives.</PhobosColdFuel_PickNear>
+  <PhobosColdFuel_PickShort>The {VEHICLE}'s fuel would come near freezing {PLACE}, and it has too little fuel to fly lower from there.</PhobosColdFuel_PickShort>
+  <PhobosColdFuel_PickFreezes>The {VEHICLE}'s fuel would freeze {PLACE}, however low it flew, and every engine would stop.</PhobosColdFuel_PickFreezes>
+</LanguageData>

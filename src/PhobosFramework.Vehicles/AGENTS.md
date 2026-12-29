@@ -37,7 +37,9 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
   (owner, 19 Nov 2026): an aircraft's cruising height between tiles sets its speed and fuel by the air's density at the height flown
   (`CruiseRule`); height alone moves them, never a fitting, accessory, load or upgrade. **A third exception** (owner's card, 23 Nov
   2026): a twin jet held straight against lopsided thrust burns more fuel (`AirCombatRule.LopsidedThrustFuel`), moved only by its
-  engines' outputs and its loadout's yaw figure, never a fitting, accessory, load or upgrade.
+  engines' outputs and its loadout's yaw figure, never a fitting, accessory, load or upgrade. **A fourth** (owner's card
+  `am-cold-fuel`, 14 Dec 2026: "Descend first, then fly faster"): an aircraft whose fuel is near freezing, as low as it may fly, is
+  pushed past its cruising speed for more fuel (`ColdFuelRule.FastFuel`, its price authored), moved only by its lift or its loadout's `fastShare`.
 - **An armour or weapon kit's weight is carried mass** (owner, 19 Nov 2026: "weight counts like cargo"): its kilograms take cargo room
   and load the engine as the same weight of cargo would. Never through Vehicle Framework's mass stat, which slows nothing, and still
   no drag. Plain accessories keep their rule: their weight takes cargo room only (`docs/development/vehicle-militarised-service-vehicles.md`).

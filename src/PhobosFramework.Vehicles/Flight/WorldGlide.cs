@@ -135,7 +135,7 @@ public static class WorldGlide
     /// <summary>How many tiles lie between two points of the globe.</summary>
     public static float TilesBetween(Vector3 a, Vector3 b) => WorldPlaces.TilesOfAngle(Vector3.Angle(a, b) * Mathf.Deg2Rad);
 
-    static float TilesTo(AerialVehicleInFlight flight, PlanetTile tile) => TilesBetween(flight.DrawPos, Find.WorldGrid.GetTileCenter(tile));
+    internal static float TilesTo(AerialVehicleInFlight flight, PlanetTile tile) => TilesBetween(flight.DrawPos, Find.WorldGrid.GetTileCenter(tile));
 
     static PlanetTile Under(AerialVehicleInFlight flight) => FlightPlace.TileUnder(flight) is { Valid: true } under ? under : flight.Tile;
 
@@ -329,7 +329,7 @@ public static class WorldGlide
     }
 
     /// <summary>What a tile is to its crew.</summary>
-    static GlidePlace KindOf(PlanetTile tile)
+    internal static GlidePlace KindOf(PlanetTile tile)
     {
         if (PlayersAt(tile)) return GlidePlace.Home;
         if (CargoRefuel.HostileAt(tile) != null) return GlidePlace.Hostile;
@@ -348,7 +348,7 @@ public static class WorldGlide
     static int MostRings(ArrivalAction_PhobosGlide glide) => (int)Math.Ceiling(GlideRule.ReachTiles(glide.fromMetres, 0, glide.figure)) + 1;
 
     /// <summary>The tiles round the one beneath, that one first, ring by ring; none off the planet's surface.</summary>
-    static IEnumerable<PlanetTile> Around(PlanetTile under, int rings)
+    internal static IEnumerable<PlanetTile> Around(PlanetTile under, int rings)
     {
         if (!WorldPlaces.OnSurface(under)) yield break;
         var seen = new HashSet<PlanetTile> { under };
@@ -370,7 +370,7 @@ public static class WorldGlide
 
     /// <summary>Why it could not land at this tile with no engine, whoever holds it, in words, or null. One that flies on our flight comes in over a map of
     /// the player's own, whatever its tile is made of.</summary>
-    static string? GroundRefusal(VehiclePawn vehicle, PlanetTile tile) =>
+    internal static string? GroundRefusal(VehiclePawn vehicle, PlanetTile tile) =>
         MapToEnter(vehicle, tile) != null && WorldPlaces.OnSurface(tile) ? null : CargoRefuel.NoGroundReason(tile);
 
     /// <summary>The player's own map it would come down over at this tile, or null: it lands there as a convoy instead.</summary>
@@ -510,18 +510,21 @@ public static class WorldGlide
         PlanetTile to = !glide.Crashes && glide.place != GlidePlace.Hostile ? glide.to
             : Around(under, MostRingsPowered).FirstOrFallback(tile => GroundRefusal(vehicle, tile) == null && KindOf(tile) != GlidePlace.Hostile, PlanetTile.Invalid);
         if (!to.Valid) to = flight.Tile;
-        IArrivalAction landing = Find.WorldObjects.MapParentAt(to) is { HasMap: true } home && WorldPlaces.PlayersPlace(home.Map)
-            ? ReturnFlight.Landing(vehicle, home, IntVec3.Invalid, Rot4.North) : new ArrivalAction_LandToCaravan(vehicle);
-        flight.OrderFlyToTiles(new List<FlightNode> { new(to) }, landing);
+        flight.OrderFlyToTiles(new List<FlightNode> { new(to) }, LandingAt(vehicle, to));
         if (Seen.Wants("aircraft.glide-ended", vehicle)) Seen.Note("aircraft.glide-ended", vehicle, glide.stop + ", on to " + to);
         string runs = "PhobosGlide_MsgRunsAgain".Translate(vehicle.LabelShort.Named("VEHICLE"), WorldPlaces.Describe(to).Named("PLACE")).Resolve();
         string? off = AircraftDistress.CalledOff(flight, vehicle);
         Messages.Message(off == null ? runs : runs + " " + off, new GlobalTargetInfo(flight), MessageTypeDefOf.PositiveEvent);
     }
 
-    /// <summary>How far out land is looked for once an engine runs again, tiles (authored: farther than any sea on the planet is wide is not needed, since it then
+    /// <summary>What an aircraft with its engines running does as it arrives at a place to land there: on the player's own map, on its usual spot; else as a convoy.</summary>
+    internal static IArrivalAction LandingAt(VehiclePawn vehicle, PlanetTile to) =>
+        Find.WorldObjects.MapParentAt(to) is { HasMap: true } home && WorldPlaces.PlayersPlace(home.Map)
+            ? ReturnFlight.Landing(vehicle, home, IntVec3.Invalid, Rot4.North) : new ArrivalAction_LandToCaravan(vehicle);
+
+    /// <summary>How far out land is looked for by one with an engine running, tiles (authored: farther than any sea on the planet is wide is not needed, since it then
     /// goes back to the last place it passed).</summary>
-    const int MostRingsPowered = 40;
+    internal const int MostRingsPowered = 40;
 
     // ---- The player's say ----
 
@@ -623,7 +626,7 @@ public static class WorldGlide
     /// Takes it out of a formation VTOL Vehicle flies on the world map, which would otherwise go on moving it with the others. By name, as that mod's own
     /// crash does it (its <c>VtolWorldFormations.Current</c> and <c>Detach</c>, read 29 Dec 2026); nothing without the mod.
     /// </summary>
-    static void LeaveFormation(VehiclePawn vehicle)
+    internal static void LeaveFormation(VehiclePawn vehicle)
     {
         if (!formationsLooked)
         {

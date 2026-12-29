@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.988.0] - 2026-12-30 - Draft
+
+Aircraft that act on cold fuel (docs/development/airmanship.md, AM5 and AM6): slice am-s3, on the owner's go of 30 Dec 2026 and their card of 14 Dec 2026, "Descend first, then fly faster". The heights, the shares,
+the price of flying faster and the texts are agent-authored, with rule tests; two choices are left on cards, am-fast-price and am-cold-turn. No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft whose fuel is near freezing flies lower**, a kilometre at a time, to the first height where the air ahead is warm enough. It costs fuel, and a message says how much. Once the air higher up is safe again, it climbs back.
+- **As low as it can go, a jet or a propeller aircraft flies faster**, which warms the air that meets its tanks. Helicopters cannot.
+- **It turns for land if its fuel would still freeze before it arrives**: to your home if it can get there in time, else to a friendly town or open land. A letter says where, and you may send it elsewhere.
+- **The destination picker warns you first**: where the fuel would come near freezing, how low the aircraft would then fly and what that costs, or that the fuel would freeze.
+- **It says so when it lacks the fuel to fly lower**, and flies on as it was.
+- **One holding a station leaves it** where no height there would keep its fuel flowing.
+
+### Changed
+
+- **The fuel now meets air warmed by the speed the aircraft really flies at**: less for a jet kept low, more for one dashing. Before, it took the speed at its best height for every flight.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft in the air with cold fuel acts at its next look, within a few seconds.
+
+### For modders
+
+- **An aircraft's cruising figures take a fastShare**: how far above its cruising speed it can be pushed, 1.08 for eight per cent. Without it a jet takes 1.08, a propeller 1.04 and rotors 1.
+
 ## [0.987.0] - 2026-12-30 - Draft
 
 Our goods at the stations of Hard Burn (docs/development/hard-burn-review-2026-12-29.md): slice hb-s4, on the owner's yes to its table of 29 Dec 2026 (card hb-goods-table) and their cards hb-goods-munitions and

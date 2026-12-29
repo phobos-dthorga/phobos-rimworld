@@ -94,13 +94,34 @@
       "name": "A crew that acts on cold fuel",
       "state": "firm",
       "touches": [
-        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/Flight/ColdFuel.cs",
+        "src/PhobosFramework.Vehicles/Rules/ColdFuelRule.cs",
+        "src/PhobosFramework.Vehicles/Service/CruiseHeight.cs",
         "record: docs/development/airmanship.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-30",
+        "words": "I want you to go through, am-s3, towards, am-s4, sequentially"
+      },
       "rows": [
         "AM5",
         "AM6"
+      ],
+      "tests": [
+        "3550",
+        "3551",
+        "3552",
+        "3553",
+        "3554",
+        "3555",
+        "3556",
+        "3557"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.988.0"
+        }
       ]
     },
     {
@@ -112,7 +133,10 @@
         "src/PhobosFramework.Vehicles/Rules/RelightRule.cs",
         "record: docs/development/airmanship.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-30",
+        "words": "I want you to go through, am-s3, towards, am-s4, sequentially"
+      },
       "after": [
         "am-s1"
       ],

@@ -1,11 +1,12 @@
 # Airmanship: aircraft crews who act on their warnings (14 Dec 2026)
 
-**Status (29 Dec 2026):** AM1, AM2 and AM9 are built (slice `am-s1`, Framework 0.979.0): [what was built and what
+**Status (30 Dec 2026):** AM1, AM2 and AM9 are built (slice `am-s1`, Framework 0.979.0): [what was built and what
 differs](#what-am-s1-built-and-how-it-differs). AM3 and AM4, the Mayday, are built (slice `am-s2`, Framework 0.982.0 with Signals and Society 0.594.0):
 [what was built](#what-am-s2-built-and-how-it-differs). AM10, who decides whether they call, is built (slice `am-s5`, Signals and Society 0.595.0):
 [the setting and the button](#am10-who-decides-whether-they-call). AM11, what the help costs, is built (slice `am-s6`, Signals and Society 0.596.0):
 [a favour owed](#am11-what-the-help-costs). The half of AM1 **over an open map** was built before it, in Framework 0.923.0
-([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). AM5 to AM8 are not built. The owner answered all seven questions on 14 Dec 2026, each the
+([attack runs](aircraft-attack-runs.md#what-ar-s4-built-and-how-it-differs-from-the-design), `ar-s4`). AM5 and AM6, a crew that acts on cold fuel, are built (slice
+`am-s3`, Framework 0.988.0): [what was built](#what-am-s3-built-and-how-it-differs). AM7 and AM8 are not built. The owner answered all seven questions on 14 Dec 2026, each the
 agent's lean (see [The owner's answers](#the-owners-answers)). It grows from the C-17's forced landing of 14 Dec 2026 and its fix in
 D'thorga Framework 0.683.1.
 
@@ -43,7 +44,7 @@ As read on 14 Dec 2026. Since Framework 0.979.0 the row "Every engine out" is th
 | Piece | Where | What it does today |
 | --- | --- | --- |
 | Fuel temperature | `fuelTemperature` in Systems_EngineFeed.xml; `Input_FuelAir` | The fuel cools or warms toward the air it meets at height, warmed by the speed (ram rise, the textbook 1 + 0.2 M² on the air's kelvins). Since 0.683.1, the air and the ground height are those beneath the aircraft. |
-| Warning | `fuelTemperature`'s stage below -40 °C | "Near freezing", shown and noted. Nothing acts on it. |
+| Warning | `fuelTemperature`'s stage below -40 °C | "Near freezing", shown and noted. Nothing acts on it (until am-s3). |
 | Freezing | `fuelFrozen`, `EngineFeeds` | From -47 °C (Jet A-1's freezing point) to solid at -57 °C. Half way, every engine is starved and stops. |
 | Every engine out | `DeadStick` | Comes down on the tile beneath as a caravan; over water, impassable mountains or space it crashes through Vehicle Framework. |
 | Some engines out | `CruiseHeight.FlightLook`, `CruiseRule.AfterEngineLost` | Flies on if the engines left can climb over the ground ahead; else turns back to where it took off if it can land there; else struggles on. |
@@ -316,15 +317,43 @@ within ten days. Both are reused; the only new store is the short list of what t
 mod can already ask for and check, and worth is hard to set for a mechanic's flight: say so if you want goods too); a list of favours owed in a
 window (waits for a place that suits it, perhaps the faction's page in the calls window); favours for other help (only a Mayday's help is free).
 
+## What am-s3 built, and how it differs
+
+Slice `am-s3`: Framework 0.988.0, 30 Dec 2026, on the owner's go of the same day. Test rows 3550 to 3557. The figures and words are the agent's [A], for the owner to revise.
+The rule is `ColdFuelRule` (game-free, with its tests), the flight's part `ColdFuel`.
+
+| Row | What was built | What differs, or was chosen [A] |
+| --- | --- | --- |
+| AM5 | **At -40 °C it flies lower**, a kilometre at a time, to the first height where the air over every tile ahead keeps its fuel warmer than that. Never below the ground's clearance | It looks at the rest of the stretch it is on, and on into the next ones for at least an hour. Its air is the fuel system's own sum, so what it foresees is what the fuel then does |
+| AM5 | **At the lowest it may fly, it flies faster**: 8% for a jet, 4% for a propeller, rotors not at all | A new figure, `fastShare`, in the cruising figures. The fuel is priced at the square of the speed over the same ground: card `am-fast-price` |
+| AM5 | **It climbs back** once the air higher up is 2 °C warmer than it needs | Not in the design. Without the margin it would go up and down with the time of day |
+| AM5 | **With neither enough, it turns for land only if its fuel would stop flowing before it arrives.** Else it says that the fuel should still flow, and flies on | The design had it turn whenever neither helped. Air of -45 °C never stops the fuel, however long the flight |
+| AM5 | **Where it turns to**: a place it reaches before its fuel stops, then home, a town that is not hostile, open land, barren country, and the nearer of two alike. Never an enemy's ground. With nothing in time, whatever is nearest, if that is nearer than the end of its way | Once in a flight, with a letter and a line in its logbook. An order the player gives after that stands. That it turns by itself at all: card `am-cold-turn` |
+| AM5 | **Without the fuel to fly lower, it flies on as it was and says so** | The need is counted for the rest of the way it has been given, with a twentieth to spare, and counts fuel in the hold where it may set down to pour it in. The way home after a mission is not counted |
+| AM5 | **On a hold it leaves its station** when no height there would keep its fuel flowing | Not in the design. The hold's own watch on fuel still turns it for home |
+| AM5 | It is told once for each stretch; the aircraft's text says how low it flies, why, and how cold its fuel is | |
+| AM6 | **Beside the pointer, as a journey is chosen**: where the fuel would come near freezing, the height it would then fly at and the extra fuel, or that it would freeze, or that it lacks the fuel to fly lower | From the fuel's temperature now and today's air. One height for all that is left, where the flight takes each stretch as it comes |
+
+- **Under "Fuel and oil faults stop aircraft engines"** and "Cruising height between places", both on by default: without the first, frozen fuel stops nothing; without the second, the fuel meets the ground's own air.
+- **An aircraft with nobody aboard does the same.** The texts say what the aircraft does, not its crew.
+- **The fuel now meets air warmed by the speed it really flies at**, less for a jet kept low, more for one dashing. Before, every leg took the cruising speed at the height it was built for.
+- **A worked case**: a C-17 over ground at -15 °C. At 8,534 m its fuel meets air of about -48 °C and would settle there. Two steps lower, at 6,534 m, that air is about 10 °C warmer, for a quarter more
+  fuel over the same ground. Veillette's figure, indicative only, is about 7 °C for 2,100 m [S, summary].
+- **Saved after all**: how low the flight keeps, whether it has turned, and what it has told. The design said nothing would be; without it a loaded game told everything again and could turn twice.
+- **Cost**: a comparison each look until the fuel is near freezing. Then the air over the tiles of the next hour, a few heights deep; the places to turn for, once.
+- **Dev actions**: **Aircraft in flight: chill the fuel** and **freeze the fuel**.
+
 ## How it flows
 
 ```mermaid
 flowchart TD
     A[Fuel near freezing] --> B{Crew can act? AM5}
-    B -- descend or faster --> C[Fuel warms, flight goes on]
+    B -- lower, or faster --> C[Fuel warms, flight goes on]
+    B -- cold everywhere, but it would still flow --> C
+    B -- it would freeze on the way --> L[It turns for the best place to land]
     B -- no fuel to spare --> D[Told; the player decides]
     D --> E[Fuel freezes, every engine out]
-    A -. warnings ignored .-> E
+    L -. too far .-> E
     E --> F[Mayday on the air band AM3]
     E --> G[Glide to the best place in reach AM1]
     G --> H{Below relight height and fuel thawed? AM7}
@@ -372,8 +401,8 @@ The vehicle rules ask each mechanic what it does on a vehicle in a raid on us, o
 
 The looks run where the in-flight looks already run: once every 250 ticks per aircraft in flight [code: CaravanComp], a handful of numbers
 each. The glide's pick is made once, when the engines go out: the tiles within reach of a few tiles, through the world grid's neighbours,
-then a short list of places. The picker's warning (AM6) walks the route's tiles as the picker already does for the ground. Nothing new is
-saved except AM8's journey to resume.
+then a short list of places. The picker's warning (AM6) walks the route's tiles as the picker already does for the ground, once until the journey
+changes. Saved: what a flight does about its fuel (am-s3), and AM8's journey to resume.
 
 ## The rows
 
@@ -415,6 +444,9 @@ Four more, asked as am-s2 was built, were answered on 29 Dec 2026 [O]. The agent
 | `am-mayday-silent`: should you be able to tell a crew to keep silent when every engine stops, so that no enemy hears them? | **In their own words**: "The user should be given decision of whether they have complete, manual authorization over such a thing, some leniency for the game's AI, or full release yet once more." Built as a setting with those three answers: [AM10](#am10-who-decides-whether-they-call) | A switch on the aircraft [lean]: off to start, turned on before flying somewhere dangerous. They always call: as it was. The crew judges: silent by themselves where enemies in range are nearer than any friend, and the player decides nothing |
 | `am-mayday-cost`: what should help after a Mayday cost you? | **Free, but you owe them a favour**: they may ask for something of about the same worth later, by letter, and refusing costs goodwill. "The world of Rimworld is a bit more... lawless, than this world of ours here on Earth, where everyone is out for their own skin, and therefore, we need to adjust accordingly XD". Built: [AM11](#am11-what-the-help-costs) | Free [lean]: as it was; people answer a distress call because it is one, as at sea. The usual price: what the same help costs when you ask for it; you are asked first, and may say no |
 
+**Two wait for the owner**, asked as am-s3 was built (30 Dec 2026), on the Companion's Decisions page: `am-fast-price`, what flying faster costs in fuel, and `am-cold-turn`,
+whether an aircraft turns for land by itself.
+
 **The owner's note on `am-enemy-town` is wider than this card**: it speaks of our designs as a whole. A rule for new designs was put to the owner by card
 on 29 Dec 2026, and they chose **"Add it, and list today's timers"** [O] (beside it: add it as written; no rule). The rule is in `src/AGENTS.md`, "When
 something of ours happens is the storyteller's, unless a reason is written"; its wording is the agent's [A], shown on the card. The list of where our
@@ -447,6 +479,8 @@ mods use clocks or chances of their own today is a report for a session of its o
 | Writing this record | The owner [O], 14 Dec 2026 |
 | The four pieces, their order, every figure marked [A], the risk grades | The agent [A], for the owner to revise |
 | The seven answers above | The owner [O], 14 Dec 2026 |
+| That cold fuel is met by going lower first, then faster | The owner [O], 14 Dec 2026 (`am-cold-fuel`) |
+| The steps, the shares and the price of speed, when it turns for land and for where, the texts | The agent [A], for the owner to revise |
 | Winds aloft left to a record of their own | The owner [O], 14 Dec 2026 (`am-winds-aloft`) |
 | Salvagers four times as likely as an ambush; an enemy town on whose ground it comes down left to the storyteller | The owner [O], 29 Dec 2026 (`am-salvage-days`, `am-enemy-town`) |
 | That the player chooses who decides on a Mayday: themself, the crew, or a crew that always calls | The owner [O], 29 Dec 2026 (`am-mayday-silent`, in their own words) |
