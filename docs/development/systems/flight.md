@@ -1,6 +1,6 @@
 # Flight
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Framework 0.1007.4, Vehicles 0.199.1 and Patches 0.70.0.
+**Status (30 Dec 2026):** living; written from the code at D'thorga Framework 0.1007.4, Vehicles 0.200.0 and Patches 0.70.0.
 Built: our own flight over a map (hovering, flight on wings, circling, rolling take-off and landing, attack runs, ropes and
 hoist, raiders by air), stores and the load screen, coming down when hurt, height as armour, leaving and arriving in flight,
 missions and coming home, cruising height, lift-off limits, the sling, refuelling on a journey, avionics, aim, dodging,
@@ -403,7 +403,7 @@ setting and "Stopped engines must be relit in the air".
 - **Our dodge** (A-10 0.26, Su-25 0.35, scaled from the Harrier author's 0.40 by top speed): a vanilla shot it dodges is re-aimed
   past the footprint; a Combat Extended shot passes through, one roll per shot and aircraft.
 - **A salvo** ("Chaff and flares") is a short programme, one flare or chaff bundle a cartridge, three in four of them flares: 4
-  in a second, or 8 in two for the C-27J and the C-17. Every aircraft with dispensers of ours has the button, in the air. Shot
+  in a second, or 8 in two for the C-27J, the C-17 and the Osprey. Every aircraft with dispensers of ours has the button, in the air. Shot
   at, it fires by itself: always for another faction's, and for yours by the switch "Automatic chaff and flares", which starts
   off.
 - **What a salvo does** (`LureRule`, `Seekers`) while its flares burn, about 5 s: each flare draws off a heat seeker 0.35 of the
@@ -420,7 +420,7 @@ setting and "Stopped engines must be relit in the air".
 - **Lopsided thrust** ("Lopsided thrust unsettles twin jets", on): asymmetry from each engine's output and arm; dodge × (1 − yaw ×
   asymmetry) and fuel × (1 + yaw × 0.5 × asymmetry), authored. On the C-17 and the thrust pods it moves fuel only.
 - **The magazine** holds the fit's cartridges (A-10 240, Su-25 and Hind 128, C-17, C-130 and Chinook 120, Apache, Ka-52 and
-  SuperCobra 72, C-27J, C-295, UH-60, Prowler, Harrier and Caracal 60, Griffon 48) × the fittings' factor. Cartridges are made
+  SuperCobra 72, Osprey, C-27J, C-295, UH-60, Prowler, Harrier and Caracal 60, Griffon 48) × the fittings' factor. Cartridges are made
   ten at a time at the parts bench (10 steel, 20 chemfuel). Haulers top up once ten are missing. Another faction's aircraft is
   stocked once with 25 to 75 %. The loaded weight counts as mass.
 - **The ECM pod** (any aircraft, on its pylon): an unmanned turret's shot misses 30 % of the time, combined with any dodge.
@@ -545,7 +545,7 @@ a pallet.
 
 | Aircraft | Avionics beyond the basics | Dodge | Parts and bill | Enemy fits; handling |
 | --- | --- | --- | --- | --- |
-| V-22 Osprey | Full nav, autopilot, warning, oxygen | none | Its own bill | Its tree: second hook, armour, IR jammer, terrain radar, inlet barrier |
+| V-22 Osprey | Full nav, autopilot, warning, CM, oxygen | none | Its own bill | Its tree: second hook, armour, IR jammer, terrain radar, inlet barrier |
 | C-27J Spartan | Full nav, autopilot, radar, warning, oxygen; CM by an upgrade | none | Its own bill | Its tree: gun kit, bomb cradle, armour, aids |
 | AC-130U Spooky II | Full nav, autopilot, radar, oxygen | none | Its own bill | Unarmed |
 | UH-60M | Full nav, autopilot, warning, CM | none | 2 engines, 2 rotor drives … | Generic refits |
@@ -906,8 +906,6 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 ## Limits and known gaps
 
 - **Below Full drivetrain, no flight limit applies**, every engine out included (inferred from the code).
-- **The Osprey hides a third of its engines' heat, and nothing reads it yet** (`Phobos_ExhaustHeatHidden`): only flares do, and
-  its fit has no dispensers. Row 3767 asks for flares it cannot carry.
 - **The AC-130U is unarmed**: its gun positions are empty, and it has no warning receiver or flares.
 - **Most kinds of attack run have no aircraft yet** (see the gotchas), and no other faction's aircraft flies one.
 - **The landing check judges only lift-checked aircraft**: never those on rabiosus's framework, nor the Harrier.
@@ -957,7 +955,7 @@ The first two run outside the game; what the game itself has shown is in the thi
 | Attack runs, guns and drop passes | 3034 to 3039, 3060 to 3065, 3200 to 3209, 3317 |
 | Orders, home and missions; sorties | 3120 to 3132; 3210 to 3214 |
 | Coming down over a map | 3300 to 3306, 3308 to 3311 |
-| Protection | 3404 to 3406, 3408 to 3415, 3606, 3607, 3610 to 3613, 3620 to 3624, 3764 to 3767 |
+| Protection | 3404 to 3406, 3408 to 3415, 3606, 3607, 3610 to 3613, 3620 to 3624, 3764 to 3767, 3776, 3777 |
 | Turns at a strip; stores drawn | 3487 to 3492; 3700 |
 | Cold fuel and relighting | 3550 to 3566 |
 | Weights in a hover | 3570 to 3573 |

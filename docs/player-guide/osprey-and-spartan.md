@@ -39,15 +39,15 @@ for ours, and Rimefeller's composite for the blades' plasteel.
 
 ### Flying over the map
 
-1. **Draft it with both pilots aboard and press Take off.** The rotors need a few seconds.
+1. **Draft it with both pilots aboard and press Take off.** Rotors need a few seconds.
 2. **Fly to** a spot, or right-click the ground. **Hold here** stops it. **Circle here** flies round a spot; **Circles** picks
    the size (12, 19 or 30 cells) and the way round.
-3. **Land here** shows its outline at the mouse (turn it with the usual keys). It needs open sky and firm, empty ground.
+3. **Land here** shows its outline at the mouse (turn it as usual). It needs open sky and firm, empty ground.
 
 - **It flies over walls, rivers and buildings, and its guns fire from the air.** Nobody boards, unloads or steps out until it lands.
 - **To go to another place**, press the launch button, on the ground or in the air: it leaves over that
   side's edge, and arrives flying.
-- **Switching its engines off in the air lands it** within about 15 cells, or says why it cannot.
+- **Switching its engines off in the air lands it** within about 15 cells, or says why not.
 
 **Too heavy to hover, it rolls.** Hot, high or loaded, select it and the strip it needs is outlined ahead, **green
 when clear, red when blocked**: 5 to 20 cells. While it cannot hover it flies and [lands as an aeroplane does](#c-27j-spartan), **circling** wherever it would stop,
@@ -89,7 +89,7 @@ her belly gun**, which swings ahead until its last round, **or her nose gun**.
   prisoners. **Seats and cabin hold the same 24 people**, and nobody leaves in the air. **Close cabin** holds everyone and everything
   in it until **Open cabin** ([walk-in cabins](camping.md#walk-in-cabins)). With the **litter kit**, 6 seats and 8 litters, where
   doctors aboard tend the wounded in flight; with a ferry tank, 8 seats.
-- **Fast-rope bar**: hovering steadily, **Rope down** puts the passengers and crew chief down two ropes behind the ramp.
+- **Fast-rope bar**: hovering steadily, **Rope down** puts passengers and crew chief down two ropes behind the ramp.
   **Stop** sends nobody more. It takes no order until the last is down.
 - **Rescue hoist**: **Hoist** lifts someone of yours within 3 cells of the ground behind the ramp, or lowers someone,
   about a minute each (up to 272 kg with their gear). It needs someone else awake aboard and **draws heavily on the battery: keep
@@ -98,7 +98,7 @@ her belly gun**, which swings ahead until its last round, **or her nose gun**.
 ### Upgrades and guns
 
 Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-osprey)). **Weights count as cargo.**
-**It comes with** [fire bottles](vehicle-damage-and-repairs.md#fire), [self-sealing tanks and nitrogen](vehicle-damage-and-repairs.md#fuel-tanks), and engines that hide a third of their heat.
+**It comes with** [fire bottles](vehicle-damage-and-repairs.md#fire), [self-sealing tanks and nitrogen](vehicle-damage-and-repairs.md#fuel-tanks), engines that hide a third of their heat, and 60 [chaff and flares](aircraft-and-sling-loads.md#air-defence-chaff-and-flares).
 
 | Upgrade | What it does |
 | --- | --- |
@@ -114,7 +114,7 @@ Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-
 | **Belly gun** | A minigun that **fires all round by itself**, low or high rate; it needs power. 360 kg |
 | **Nose gun, .50** | Fixed ahead, **attack runs only**: about eight passes. 210 kg |
 
-**Colonists fill the guns while it is parked**: 7.62x51 mm NATO or .50 BMG under Combat Extended, otherwise steel. A gun stops if
+**Colonists fill guns and flares while it is parked.** Guns take 7.62x51 mm NATO or .50 BMG under Combat Extended, otherwise steel. They stop if
 the aft cabin (nose gun: cockpit) is wrecked.
 
 **Raiders may come in by Osprey**, up to three, landing beyond your turrets or roping in close.

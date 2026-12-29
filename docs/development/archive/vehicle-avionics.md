@@ -397,7 +397,7 @@ reasons for each piece of aircraft", and proposed handling countermeasures as am
   rolled once from the aircraft's ID; one captured keeps what is left. The player sees a count only on their own aircraft.
 - **Limits:** the player's top-up fill level cannot lower it, since a magazine's own level is full. Nothing unloads a magazine. A
   setting that takes our systems off a design drops its comp, and the cartridges in it, at the next load. The Osprey has no dispensers
-  (its infrared jammer needs none), though the real V-22 carries them; not changed here.
+  (its infrared jammer needs none), though the real V-22 carries them; not changed here. (It has them from new since Vehicles 0.200.0, 30 Dec 2026.)
 
 ## Questions for the owner
 

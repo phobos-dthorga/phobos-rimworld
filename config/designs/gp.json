@@ -346,7 +346,7 @@
       },
       "after": ["gp-s1", "gp-s2", "gp-s3", "gp-s4"],
       "rows": ["GP24"],
-      "tests": ["3620", "3621", "3622", "3623", "3624", "3764", "3765", "3766", "3767"],
+      "tests": ["3620", "3621", "3622", "3623", "3624", "3764", "3765", "3766", "3767", "3776", "3777"],
       "pieces": [
         {
           "id": "gp-s8.1",
@@ -366,9 +366,9 @@
         },
         {
           "id": "gp-s8.2",
-          "name": "What the Osprey has from new: heat suppressors, fire bottles, lined tanks and nitrogen",
+          "name": "What the Osprey has from new: heat suppressors, fire bottles, lined tanks and nitrogen, and chaff and flares",
           "rows": ["GP24"],
-          "tests": ["3766", "3767"],
+          "tests": ["3766", "3767", "3776", "3777"],
           "built": [
             {
               "mod": "PhobosFramework",
@@ -377,6 +377,10 @@
             {
               "mod": "PhobosVehicles",
               "version": "0.199.0"
+            },
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.200.0"
             }
           ]
         },

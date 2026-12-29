@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.200.0] - 2026-12-30 - Draft
+
+The V-22 Osprey gets the chaff and flare dispensers the real one has as standard, more of slice gp-s8.2 (GP24 of docs/development/aircraft/aircraft-protection.md, "What gp-s8 built"), on the owner's card of
+30 Dec 2026, "From new". Until now 0.199.0's hidden heat had no flares to help. The size of the magazine and of a salvo is the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Every V-22 Osprey carries chaff and flares.** It holds 60 cartridges and fires eight at a time, at each missile on the world map, and over a map by its button or by itself. Haulers load it while it is parked.
+
+### Changed
+
+- **Raiders' Ospreys carry chaff and flares too**, a quarter to three quarters of a full load, so missiles bring them down less often.
+
+### Save compatibility
+
+- Safe to update mid-game. An Osprey you already have starts with none loaded: make countermeasure cartridges at the vehicle parts bench.
+
 ## [0.199.1] - 2026-12-30 - Draft
 
 The owner's picture picks of 30 Dec 2026: the C-27J Spartan's hold matting, slice gp-s1.5 (docs/development/aircraft-protection.md), and seven icons for the AC-130U Spooky II, slice gs-s1.4 (docs/development/vehicle-ac130u.md). The seven are for upgrades not built yet, and ship ahead of them.
@@ -31,7 +48,7 @@ removed or given a new default.
 ### Changed
 
 - **Every Osprey comes with fire bottles, self-sealing tanks and a nitrogen system, free.** Yours get them too, once, and so do raiders'. They weigh about 320 kg, so it carries that much less. One you take off stays off.
-- **The Osprey hides a third of its engines' heat.** Each flare counts for half as much again. It weighs nothing, and there is nothing to fit.
+- **The Osprey hides a third of its engines' heat.** Heat sensors, such as the F-35B's, find it from about a fifth less far away. It helps flares too, which the Osprey carries from 0.200.0. It weighs nothing, and there is nothing to fit.
 - **Its guns sit further along on its Upgrades tab**, to leave the tubs their place. A gun already fitted stays fitted.
 
 ### Save compatibility

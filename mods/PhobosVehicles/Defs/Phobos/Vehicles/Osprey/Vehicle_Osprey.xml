@@ -52,7 +52,8 @@
       <RepairRate>0.4</RepairRate>
       <AccelerationRate>0.03</AccelerationRate>
       <!-- The real one's heat suppressors, in its nacelles from new [P]: a third of its heat hidden, the Spartan's kit's figure [A], and nothing on the
-           scales (D'thorga Vehicles 0.199.0; aircraft-protection.md, GP24; the owner's choice of 30 Dec 2026, "All of them, from new"). -->
+           scales (D'thorga Vehicles 0.199.0; aircraft-protection.md, GP24; the owner's choice of 30 Dec 2026, "All of them, from new"). What reads it: the
+           flares of its dispensers (0.200.0, its avionics below), and what sees by heat. -->
       <Phobos_ExhaustHeatHidden>0.33</Phobos_ExhaustHeatHidden>
     </vehicleStats>
     <race>
@@ -1104,7 +1105,10 @@
       <glideMetresPerSecond>85</glideMetresPerSecond>
     </cruise>
     <!-- Its fit (the record's table): full instruments and navigation, the fly-by-wire autopilot, missile warning [S], crew oxygen [S].
-         Terrain-following radar and the infrared jammer are upgrades in a later slice. Air track authored on the Mi-38's scale. -->
+         Terrain-following radar and the infrared jammer are upgrades in a later slice. Air track authored on the Mi-38's scale.
+         Chaff and flare dispensers from new (D'thorga Vehicles 0.200.0; the owner's card of 30 Dec 2026, "From new"): its makers' guidebook gives the
+         standard suite "dispensers for expendable countermeasures" [P], and the dispensers' maker lists the V-22 [P]. How many cartridges is not
+         published: 60, and the long programme of eight a salvo, are the Spartan's [A]. -->
     <avionics>
       <navigation>Full</navigation>
       <autopilot>true</autopilot>
@@ -1119,6 +1123,9 @@
           <load>avionics</load>
         </li>
       </sensors>
+      <countermeasures>true</countermeasures>
+      <countermeasureCartridges>60</countermeasureCartridges>
+      <longProgramme>true</longProgramme>
       <oxygen>true</oxygen>
       <cruisesHigh>true</cruisesHigh>
       <airTrack>

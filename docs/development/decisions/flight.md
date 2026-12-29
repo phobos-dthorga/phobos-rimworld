@@ -176,6 +176,8 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 30 Dec | Each has a hover figure of its own, worked out from its rotor, its weight and its engines | owner's card | "Each from its own rotor" | [rf], Helicopters at their real weights |
 | 30 Dec | The Systems tab shows an aircraft's weight and the most it may weigh, in Engineer mode | owner's card | "Yes, show the maximum" | [rf], Helicopters at their real weights |
 | 30 Dec | A helicopter with no published figure counts every seat and full guns in its most; aeroplanes and jets stay as they were | agent default | Never overweight by being armed | [rf], Helicopters at their real weights |
+| 30 Dec | The Osprey carries chaff and flares from new, raiders' too | owner's card | The real one's standard suite has them | [os], Avionics, oxygen and defences |
+| 30 Dec | Its magazine holds 60, eight a salvo | agent choice | The Spartan's figures; no real count is published | [os], Avionics, oxygen and defences |
 
 [rb]: ../aircraft/ramp-bombs.md
 [rf]: ../archive/vehicle-real-figures-design.md

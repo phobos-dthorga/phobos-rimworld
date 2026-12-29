@@ -471,7 +471,7 @@ D'thorga Vehicles 0.196.0, 30 Dec 2026, and nothing in the Framework. That the t
 ## What gp-s8 built
 
 D'thorga Vehicles 0.197.0 and D'thorga Framework 0.999.0, 30 Dec 2026; its titanium and what it has from new, Vehicles 0.199.0 and Framework 0.1007.0 the same day. That the Osprey gets the Spartan's menu, the
-titanium tier and all three things from new is the owner's [O]; every figure here is the agent's [A], for the owner to revise. Test rows 3620 to 3624, and 3764 to 3767 for 0.199.0.
+titanium tier and all three things from new is the owner's [O]; every figure here is the agent's [A], for the owner to revise. Test rows 3620 to 3624, 3764 to 3767 for 0.199.0, and 3776 and 3777 for 0.200.0.
 
 | On the Spartan's menu | On the Osprey |
 | --- | --- |
@@ -486,6 +486,7 @@ titanium tier and all three things from new is the owner's [O]; every figure her
 | **Titanium tubs** | **Built** (0.199.0) [O: "Yes, both"]. Cockpit and both cabins, Rifle to **Heavy machine gun**. 19 titanium plates, 50 steel, 6,500 work, 950 kg. Either these or the heavy crew plates. At (29, 7) |
 | **Heavy engine guards** | **Built** (0.199.0) [O]. Both engines and proprotor gearboxes, Rifle to **Armour-piercing rifle**, over the guards. 6 plates, 40 steel, 2 components, 4,000 work, 300 kg. At (17, 7) |
 | **Heat suppressors** | **Built in from new** (0.199.0) [O: "All of them, from new"]: a third of its heat hidden, as the Spartan's kit does. They weigh nothing extra, and nobody can take them off |
+| **Chaff and flares** (the Spartan's defensive aids) | **From new** (0.200.0) [O: "From new"]: 60 cartridges, eight a salvo, the Spartan's figures [A]. The infrared jammer, the other half of the Spartan's aids, stays her own upgrade |
 
 - **Her plates keep the Spartan's proportion to the layer under them** [A]: 200 kg over a 360 kg kit, as 250 over 450.
 - **The shaft that joins her rotors stays bare**, and so do her tanks: the upgrade's words say so. The guards sit in the nacelles, and the shaft runs through the wing.
@@ -502,6 +503,9 @@ titanium tier and all three things from new is the owner's [O]; every figure her
   - **A tank that lies broken gets no liner**: one is ordered once it is mended, at the usual price, as for any fitting lost with its part. An order already waiting for the same fitting is dropped.
   - **A tank that already has a liner, or a bay that holds foam, keeps what it has.** A raider's may have rolled foam, which is as good against a burst.
   - **The Framework gains one list**, `factoryFittingsEveryPart`: `factoryFittings` stops at the first free part, and one lined tank of three would be a third of the protection.
+- **Her flares came a version after her hidden heat** [code]: 0.199.0 gave her the shields and said each flare would count for more, but her fit had no dispensers, so only what sees by heat (the F-35B's heat
+  warning) gained by them. The real one's standard suite has "dispensers for expendable countermeasures"; jamming and more launchers are the optional one [P, [the Osprey's record](../archive/vehicle-osprey.md)].
+  The owner chose them from new on 30 Dec 2026, over an upgrade node like the Spartan's, or none and the words put right. Raiders' Ospreys have them too, a quarter to three quarters full.
 - **The tubs keep the Spartan's proportion to the layer under them** [A]: 950 kg over a 360 kg kit, as 1,200 over 450. With every armour kit fitted it gives up 1,910 of the cargo room it has.
 - **The guns moved along its tree** to leave the tubs a place beside the plates: the ramp guns to (34, 7) and (39, 7), the nose gun to (7, 7) under the terrain radar. Nothing saved holds a place in the tree.
 - **The two upgrades wear the Spartan's icons**, and take the painted ones when those are picked (piece `gp-s7.3`).

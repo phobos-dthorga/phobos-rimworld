@@ -267,7 +267,7 @@ knowledge], on the one ramp mount; about two cells in game. The overlays and how
 | Cabin oxygen | **An upgrade.** Without it, a leg with anyone in the cabin is flown at 3,050 m or lower | The cabin "is not pressurized" **[S]** |
 | Terrain-following radar | An upgrade: flies blind in weather and at night at full speed, through the avionics fit | The Air Force version **[S]** |
 | Infrared jammer | An upgrade: countermeasures that do not run out, drawing power | "Directional Infrared Counter Measures" **[S]** |
-| Flare and chaff dispensers | Not fitted | Not found in what was read |
+| Flare and chaff dispensers | From new since Vehicles 0.200.0 (30 Dec 2026; the owner's card): 60 cartridges, eight a salvo, the Spartan's figures **[A]** | "The suite also includes dispensers for expendable countermeasures" (the guidebook, page 67) **[P]** |
 
 ### What it lands on
 
@@ -555,7 +555,8 @@ Web pages were read by a research helper on 18 Nov 2026.
 | Bell, product page for the Bell Boeing V-22 ([page](https://www.bellflight.com/products/bell-boeing-v-22)) | Fuel aboard, take-off weights, hooks, 24 troops, cruise 266 kt, one-engine ceiling, "400 nm on one tank" | The page |
 | Boeing, product page for the V-22 ([page](https://www.boeing.com/defense/military-rotorcraft/v-22-osprey)) | Dimensions, the engines' 6,150 shp, the vertical maximum | The page |
 | Rolls-Royce, AE 1107C ([page](https://www.rolls-royce.com/products-and-services/defence/aerospace/transport-tanker-patrol-and-tactical/ae-1107c.aspx)) | "7,000shp"; no ratings stated | The page |
-| Bell Boeing, *Osprey Guidebook 2013/2014* ([a copy](https://aviation-assets.info/wp-content/uploads/V-22-Guidebook-2013_update_PREVIEW_LR2.pdf)) | What protects it from new, its fire systems, 30 minutes with no gearbox oil | The document's text, 30 Dec 2026 |
+| Bell Boeing, *Osprey Guidebook 2013/2014* ([a copy](https://aviation-assets.info/wp-content/uploads/V-22-Guidebook-2013_update_PREVIEW_LR2.pdf)) | What protects it from new, its fire systems, 30 minutes with no gearbox oil; its standard suite's dispensers, and the optional one's jamming and extra launchers | The document's text, 30 Dec 2026 |
+| BAE Systems, *ALE-47 airborne countermeasures dispenser system*, brochure, 2016 ([PDF](https://www.baesystems.com/dam/jcr:ecb3a7c5-8568-4a0d-9da5-6339ef33c11f)) | The V-22 among the aircraft that carry its dispensers | The document, 30 Dec 2026 |
 | Bein and Leach, "V-22 Aircraft Protection Success Story", Halon Options Technical Working Conference, 1998 ([NIST](https://www.nist.gov/document-8243)) | The gas generators in the middle of the wing | The paper's text, 30 Dec 2026 |
 | Bell Boeing, *V-22 Osprey Pocket Guide*, 2007, and a 2002 fact sheet, as read for [modern military vehicles](modern-military-vehicles.md) | Empty weight, the hover ceiling, ceilings, cabin tanks, stretchers, hoist, landing gear | That record's reading |
 | Wikipedia, "Bell Boeing V-22 Osprey" ([page](https://en.wikipedia.org/wiki/Bell_Boeing_V-22_Osprey)) | The specifications block; armour kit; South Sudan; redundancy; guns; gearbox failure; autorotation; downwash; cabin tanks; tanker kit | The page |
@@ -569,7 +570,7 @@ Web pages were read by a research helper on 18 Nov 2026.
 
 - The US Naval Air Systems Command's and the US Air Force's own pages (both refused reading).
 - What the real armour kit stops; the gearboxes' power rating; the take-off rating's time limit; the number of hydraulic systems.
-- Whether the real aircraft carries flare and chaff dispensers.
+- How many flares and chaff the real aircraft carries, and where its dispensers sit. (That it carries them was found on 30 Dec 2026.)
 - Jet fuel's density as 0.80 kg a litre for the fuel it actually uses.
 - A fuel-flow or endurance figure for the aircraft itself: only Bell's "five hours or more" with extra tanks and refuelling.
 
