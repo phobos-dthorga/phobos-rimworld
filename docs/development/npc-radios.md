@@ -1,5 +1,8 @@
 # Raiders and other people's radios (8 Dec 2026)
 
+**Status (30 Dec 2026):** NR4 (their talk on the road), NR6 (one raider carries the radio), NR7 and NR10 (the call home) are **built** in slice `si-s2`: [intercept files](signals-intelligence-files.md)
+(Signals and Society 0.609.0, Framework 0.1004.0). Call-signs, a set in each raider's vehicle and help sent on a call are not.
+
 **Status (8 Dec 2026):** slice 1 (NR1, NR2, NR3 and NR5) is **built**, as VR6 of the [VehicleRaid tie-in](vehicleraid-tie-in.md): D'thorga Radio
 Framework 0.335.0 with D'thorga Framework 0.548.0, test rows 2115 to 2118. NR4 and NR6 onward are recorded, not built. Each later slice waits for the
 owner's word.
@@ -30,13 +33,13 @@ performance first (`src/PhobosRadio/AGENTS.md`): nothing ticks.
 | NR1 | **A raid's net is its home town's kit** [A, "as one figure"]: the bands of every part of its town's radios that sends (vehicle sets and manpacks are the town's kit). No home, or nothing that sends: the rules' call-out band | **Built** (Radio 0.335.0) |
 | NR2 | **Our aircraft over them drown their net.** Every band they have drowned: they stop to regroup, a hold of its own, first in the one chain of raid holds, with a letter (bearing, bands, how long: 3 hours [A]). Some drowned: they move to what is left, and we hear it (a message, once) | **Built** |
 | NR3 | **Our own jammer deafens us.** When no station of ours hears their net and our end's jamming held a link back, someone on watch is told, once | **Built** |
-| NR4 | Their chatter as talk of its own: call-signs, a convoy net's orders overheard before they arrive, what VehicleRaid brings named | Recorded |
+| NR4 | Their chatter as talk of its own: call-signs, a convoy net's orders overheard before they arrive, what VehicleRaid brings named | **Built in part** (Radio 0.609.0): talk on the road, their faction named; no call-signs |
 | NR5 | **Vehicles fall behind.** Our map's jammers drowning every band of theirs where they come in: VehicleRaid Framework's vehicles for that raid hold in its own "hold, then assault" way, 1 hour [A], before going in. A by-name prefix on its group's graph; on the patch watch | **Built** (Framework 0.548.0, Radio 0.335.0) |
-| NR6 | **Radios per raider and per vehicle**: a manpack on one in a squad, a set in each vehicle, hand-helds; killing the radioman or wrecking the command vehicle breaks the net, and jamming then matters per group | Recorded |
-| NR7 | **What they carry is what the town has**: a town that buys an HF set (LR29) sends raiders who can reach home on HF; a beaten town's net is thinner | Recorded |
+| NR6 | **Radios per raider and per vehicle**: a manpack on one in a squad, a set in each vehicle, hand-helds; killing the radioman or wrecking the command vehicle breaks the net, and jamming then matters per group | **Built in part** (Radio 0.609.0): one operator a group; no sets in vehicles |
+| NR7 | **What they carry is what the town has**: a town that buys an HF set (LR29) sends raiders who can reach home on HF; a beaten town's net is thinner | **Built** (Radio 0.335.0 for the net, 0.609.0 for the call home) |
 | NR8 | **Captured radios**: their sets as loot, with their channels (a way into their net: listen, or send false orders) | Recorded |
 | NR9 | **Traders and travellers carry radios too**: a caravan in trouble calls for help; a trader is heard before arriving | The trader call, [slice 1 of NPC radio uses](npc-radio-uses-and-evidence.md#slice-1-the-trader-call-designed-8-dec-2026) (owner's picks, 8 Dec 2026): **built**: 1a (Radio 0.339.0: call ahead, where to come in, answer from a station, unheard call mentioned on arrival), 1b and 1c (Radio 0.340.0: goods wanted, help on the road) |
-| NR10 | **Their net calls home**: a raid going badly asks its town for help, and a jammed raid cannot | Recorded |
+| NR10 | **Their net calls home**: a raid going badly asks its town for help, and a jammed raid cannot | **Built** (Radio 0.609.0): it tells its town what stands here; help waits for a card |
 | NR11 | **Jammers of theirs**: a raid from a town with the kit jams us back (EW16's Prowlers are the air form) | Recorded |
 | NR12 | **Radar and air defence rows RD20 to RD23** ([radar-and-air-defence.md](radar-and-air-defence.md)) wait on this record (jam21's pointer) | Recorded |
 

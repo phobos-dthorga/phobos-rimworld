@@ -203,6 +203,14 @@ With **D'thorga Signals and Society**:
   stations reaches it and somebody is listening, you get a message, with about how many on a good line. A friendly town's news by
   mail also names a weakened town near it.
 
+### The raider with the radio
+
+**In a raid of four or more, one of them carries the radio.** Select the raiders: that one's line says so.
+
+- **Once a third of them are lost, they call home**, and their town learns what stands here, as it does from any raider who gets away.
+- **Down that raider first, or jam them, and nobody calls.** A town with no shortwave radio cannot be reached from far away either.
+- **No second raid comes of it by itself.** If somebody listens at your station, they tell you that the call was made.
+
 ## Why a raid came
 
 **A raid's letter also says why they came**, right after the town: "They come for Crockett." When they hold nothing against you that

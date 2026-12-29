@@ -144,6 +144,13 @@ Built (Radio 0.608.0, [its record](../signals-intelligence-ledger.md)). `src/Pho
 and protection; an ear then weighs it by `LinkBudgetService` like any other link. Kinds, protection and figures are Defs (`Traffic.xml`). A net keeps a day band and a night band for a quadrum
 (`TrafficNets`), picked by `LinkBudgetService.UsualMarginDb`: the ordinary sum under a usual sky, with no storm, flare or jammer. Near ends use VHF or UHF.
 
+### What the colony hears of it: intercept files
+
+Built (Radio 0.609.0, [its record](../signals-intelligence-files.md)). Every 250 ticks (offset 53) `Ears.Look` weighs each call against every ear: a home's station while somebody listens, near bands only; a
+listening post; a vehicle with a direction-finding set or listening gear (`VehicleEars`). A satellite files its own as its log comes down. The sum is
+`LinkBudgetService.EvaluateOnBand`, the one-way link on the very band the call went on. `Intercepts` keeps one log a net, day and home: 40 calls, 100 logs, 60 days. A net has a name after five calls or one
+read. Camps and raiders on the road talk too (`TrafficLive`), worked out and never saved.
+
 ### Bands
 
 From `Bands.xml`. VHF 144–148 MHz; UHF 430–450; air band 117.975–137 and military UHF 225–399.975 (both through the aviation
@@ -247,7 +254,7 @@ jamming**, because both see the same density and the picture needs more.
 | --- | --- |
 | `src/PhobosRadio/Services/LinkBudgetService.cs` | Every link's sum, on a map and between tiles |
 | `src/PhobosRadio/Physics/` | `NoiseFloor`, `LinkSheet` (`LinkMath`, `LinkBudget`, `MarginBands`), `OtherMode`, `DataSpeed`, `Channels`, `PictureRule`, `RelayRule`, `Jamming`, `Coax`, `Amplifier`, `SkyPass`, `Propagation` |
-| `src/PhobosRadio/Traffic/`, `Physics/TrafficRule.cs` | The traffic ledger: what other sides sent, on which net and band |
+| `src/PhobosRadio/Traffic/`, `Physics/TrafficRule.cs`, `InterceptRule.cs` | The traffic ledger: what other sides sent, on which net and band; and what the colony's ears made of it |
 | `src/PhobosFramework.World/Rules/PathLossRule.cs` | Free space and the horizon, shared with the Framework |
 | `src/PhobosRadio/Services/RelayNodes.cs` | Repeater chains |
 | `src/PhobosRadio/Services/RadioJamming.cs`, `NoiseService.cs`, `Jammers.cs` | Jamming |

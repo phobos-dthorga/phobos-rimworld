@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1004.0] - 2026-12-30 - Draft
+
+Who is jamming you, and what the radio's logs of overheard calls stand on (docs/development/signals-intelligence-files.md): slice si-s2.1, slice si-s2.2 and slice si-s2.3, rows SI20, SI7, NR4 and NR10, on the owner's go of 30 Dec 2026,
+in one commit with D'thorga Signals and Society 0.609.0. No setting is added, removed or given a new default.
+
+### Changed
+
+- **When one of your vehicles is jammed, the message says whose jamming it is and from which side it comes.**
+
+### For modders
+
+- ColonyHarms.AttackersCame is raised as a group comes to attack. CarriedHome.Told lets a faction learn what stands on a map as survivors would tell it. RaidColumns.NameKnown names raiders on the road.
+- IDataFile.FileQuiet: a file made with nobody asking waits when the data store is full, and never pushes another out.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved by this mod.
+
+
 ## [0.1003.0] - 2026-12-30 - Draft
 
 What hangs under an aircraft is drawn (docs/development/vehicle-f35b-stores.md, "What the kit became"): slice f35-s3.5, rows JW1 and JW13, found missing while the F-35B's pictures were made. Its look is the agent's.

@@ -84,7 +84,11 @@ public sealed class GameComponent_PhobosTraffic : GameComponent
     List<PhobosTrafficEntry> entries = new();
     int nextId = 1;
 
-    public GameComponent_PhobosTraffic(Game game) => TrafficNets.Clear();
+    public GameComponent_PhobosTraffic(Game game)
+    {
+        TrafficNets.Clear();
+        TrafficLedger.Clear();
+    }
 
     public static GameComponent_PhobosTraffic? Current => RememberedPart.Of<GameComponent_PhobosTraffic>(Verse.Current.Game);
 

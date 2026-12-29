@@ -214,7 +214,7 @@ public static partial class LinkBudgetService
     static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RadioEndpoint b, double distanceMetres, RadioRulesDef rules, double siteAMetres,
         double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB,
         bool space = false, double untrackedDopplerElevationRadians = double.NaN, double bounceSquareMetres = 0, double bounceRangeBMetres = 0,
-        bool hfOnly = false, SkyHop? sky = null, bool guardOnly = false, bool oneWay = false)
+        bool hfOnly = false, SkyHop? sky = null, bool guardOnly = false, bool oneWay = false, BandDef? only = null)
     {
         // Radio 0.22.0: each end's height above the plain is its aerial and its tile's ground (hilltops), for the horizon and plane earth.
         var heightA = a.AntennaHeightMetres + siteAMetres;
@@ -240,7 +240,7 @@ public static partial class LinkBudgetService
         LinkEvaluation? best = null;
         foreach (var band in a.Bands)
         {
-            if (!b.Bands.Contains(band) || hfOnly && band.path != BandPath.Hf) continue;
+            if (!b.Bands.Contains(band) || hfOnly && band.path != BandPath.Hf || only != null && band != only) continue;
             // Radio 0.478.0 (RD35): a call on guard goes only on a band with a guard frequency.
             if (guardOnly && band.guardMHz <= 0f) continue;
             // Radio 0.410.0 (RS7): a band for satellites alone carries nothing but a hop to or from one (no call along the ground, to a home in orbit or off the moon).
@@ -468,6 +468,17 @@ public static partial class LinkBudgetService
         if (!WorldPlaces.SameLayer(from.Tile, to.Tile)) return null;
         double figure = GroundBetween(from, to, rules, out double metres);
         return EvaluateWorld(from.End, to.End, metres, rules, from.SiteMetres, to.SiteMetres, to.End.Mode, figure, from.Tile, to.Tile, oneWay: true);
+    }
+
+    /// <summary>
+    /// The same on the one band a message went on (Radio 0.609.0; docs/development/signals-intelligence-files.md, SI8): what an ear of the colony's hears of others' talk, whatever other bands the two
+    /// share. <paramref name="leastMetres"/> stands in for the distance between two ends on one tile.
+    /// </summary>
+    public static LinkEvaluation? EvaluateOnBand(RelayNode from, RelayNode to, BandDef band, RadioRulesDef rules, double leastMetres)
+    {
+        if (!to.End.Bands.Contains(band) || !WorldPlaces.SameLayer(from.Tile, to.Tile)) return null;
+        double figure = GroundBetween(from, to, rules, out double metres);
+        return EvaluateWorld(from.End, to.End, System.Math.Max(leastMetres, metres), rules, from.SiteMetres, to.SiteMetres, to.End.Mode, figure, from.Tile, to.Tile, oneWay: true, only: band);
     }
 
     /// <summary>How far two places on one layer lie apart, in metres, and how much the high ground between them stands in the way; past the horizon it is not walked.</summary>

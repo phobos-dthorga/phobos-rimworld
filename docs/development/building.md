@@ -163,12 +163,12 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 7 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
-| `PhobosRadio` | 39 | 9 | 0 | 0 |
+| `PhobosRadio` | 40 | 9 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-365 patched methods named in attributes, 65 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+366 patched methods named in attributes, 65 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -693,7 +693,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio</code>: 39 patched methods, 9 by name</summary>
+<details><summary><code>PhobosRadio</code>: 40 patched methods, 9 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio/`) |
 | --- | --- | --- |
@@ -715,6 +715,7 @@ Every HarmonyPatch attribute was read.
 | `MarriageCeremonyUtility.Married` | postfix | `Services/LifeNewsPatches.cs` |
 | `MemoryThoughtHandler.TryGainMemory` | prefix | `Services/SeaGriefPatches.cs` |
 | `PassingShip.Depart` | prefix | `Space/OrbitShips.cs` |
+| `Pawn.GetInspectString` | postfix | `Services/RaidOperators.cs` |
 | `Pawn.Kill` | postfix | `Services/LifeNewsPatches.cs` |
 | `PawnDiedOrDownedThoughtsUtility.TryGiveThoughts` | prefix, finalizer | `Services/SeaGriefPatches.cs` |
 | `PregnancyUtility.ApplyBirthOutcome` | postfix | `Services/LifeNewsPatches.cs` |

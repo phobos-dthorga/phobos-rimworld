@@ -201,4 +201,40 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- What a vehicle with a direction-finding set or listening gear hears by (Radio 0.609.0; docs/development/signals-intelligence-files.md, SI8): the near bands people talk on, pilots' and
+       ships' among them. Two metres up, or as high as the aircraft is, which the code adds. -->
+  <ThingDef>
+    <defName>PhobosRadio_ListeningCarriedUnit</defName>
+    <label>listening receiver</label>
+    <description>The receiver of a direction-finding set or listening gear aboard a vehicle. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMastTall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+          <li>PhobosRadio_Airband</li>
+          <li>PhobosRadio_MilitaryUHF</li>
+          <li>PhobosRadio_Marine</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <relayOnly>true</relayOnly>
+        <transmitPowerWatts>1</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>2</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

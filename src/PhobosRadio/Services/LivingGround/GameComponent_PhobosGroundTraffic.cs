@@ -252,6 +252,18 @@ public static class GroundTraffic
             who = listener;
         }
         if (how.Length == 0) return;
+        Found(party, how, who);
+    }
+
+    /// <summary>A log of overheard calls, read by one of the colony's people, gave a party or a ship away (Radio 0.609.0; docs/development/signals-intelligence-files.md): found by radio, as if heard.</summary>
+    internal static void HeardOnFile(WorldObject_PhobosRoadTraveller party, Pawn reader)
+    {
+        if (party is WorldObject_PhobosShip ship) SeaTraffic.Found(ship, GameComponent_PhobosGroundTraffic.FoundRadio, reader);
+        else Found(party, GameComponent_PhobosGroundTraffic.FoundRadio, reader);
+    }
+
+    static void Found(WorldObject_PhobosRoadTraveller party, string how, Pawn? who)
+    {
         party.foundBy = how;
         string text = (how == GameComponent_PhobosGroundTraffic.FoundRadio
             ? "PhobosRadioGround_Heard".Translate(who!.LabelShort.Named("LISTENER"), party.Faction.Name.Named("FACTION"), party.fromName.Named("FROM"), party.toName.Named("TO"))

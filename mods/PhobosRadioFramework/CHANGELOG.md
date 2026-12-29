@@ -5,6 +5,34 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.609.0] - 2026-12-30 - Draft
+
+What the colony's radios overhear is written down, and a raid has a radio of its own (docs/development/signals-intelligence-files.md): slice si-s2.1 and slice si-s2.3, rows SI3, SI7, SI8, NR4, NR6, NR7 and NR10, on the owner's go of
+30 Dec 2026 and their cards si-desk-names ("After five of its calls, or one file read") and si-desk-clear, in one commit with D'thorga Framework 0.1004.0. Every figure is agent-authored, for the owner to revise.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **Your radios write down what they overhear.** While somebody listens at a station, other people's calls are kept in logs: one a day for each group of people that talk together. The station's line says how many were heard today. Nothing pops up for a call.
+- **Listening posts, vehicles, aircraft and satellites write the same logs.** A listening post runs by itself. A vehicle or an aircraft with a direction-finding set or listening gear brings its notes home. A satellite with a signals receiver catches a call now and then.
+- **Colonists who do Research read the logs** at a research bench, or at a computer on your data store's network. A trading party or a ship that gave its place in plain words is then on your map. Calls kept secret stay on file until your people can read them, in a later version.
+- **A station you hear often gets a name.** It is an unknown station on some frequency until you have heard five of its calls, or read one. From then on it is, say, a faction's supply net.
+- **One raider in a group of four or more carries the raid's radio.** Select them and their line says so. Once a third of the raid is lost, they call home, and their town learns what stands here. Down that raider first, or jam them, and nobody calls.
+- **Raiders on the road can give themselves away by talking.** If somebody at home makes it out, their mark on the map says which faction they are.
+
+### Changed
+
+- **A satellite marks a camp, a trading party or a ship by radio only if it was talking as the satellite passed.** Towns are still marked on every pass.
+
+### For modders
+
+- Ears.AddSource adds something that listens on the move. Intercepts is the one door to the logs. Two dev actions, Traffic: what each ear hears, and Traffic: this home overheard the last two days.
+
+### Save compatibility
+
+- Safe to update mid-game. Three lists are added to the save: at most 100 logs a home, for 60 days, a line for each net heard, and the raids now on a map. An older version of the mod ignores them, with one harmless error for each on loading.
+
+
 ## [0.608.0] - 2026-12-30 - Draft
 
 A true record of what other factions send by radio (docs/development/signals-intelligence-ledger.md): slice si-s1.2 and slice si-s1.3, rows SI1 and SI2, on the owner's go of 30 Dec 2026 and their cards si-net-band ("A day band and a

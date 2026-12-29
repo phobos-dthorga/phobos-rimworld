@@ -727,6 +727,10 @@
           "why": "ReconKnown, what the colony's own recon pictures last showed at a place, kept on the picture's mark so the next one can be compared with it (Signals and Society 0.591.0): the colony's own map, which moves only with a card of its own (FA120)"
         },
         {
+          "path": "src/PhobosRadio/Traffic/PhobosIntercept.cs",
+          "why": "HeardCall and HeardNet, calls on file and how many of a net's were heard (SI7, Signals and Society 0.609.0): recordings and a count, not facts about somebody; what a read call tells goes on to the places that keep it"
+        },
+        {
           "path": "src/PhobosRadio/Recon/ReconTracks.cs",
           "why": "ReconSighting, the colony's own recon tracks (store 13 of part L): what the player discovered moves only with a card of its own (FA120)"
         },
@@ -1162,6 +1166,21 @@
         {
           "path": "src/PhobosRadio/Services/EmitterHunt.cs",
           "why": "a hunter nobody can name any more is the number -1, no faction"
+        }
+      ]
+    },
+    {
+      "id": "carried-home",
+      "rule": "What a faction learns of a home from its own raiders is written in one place, whether survivors carry it or a radio operator calls it in: two copies would teach different things (NR10, Framework 0.1004.0).",
+      "use": "CarriedHome.Told(faction, map) (src/PhobosFramework.World/Operations/CarriedHome.cs)",
+      "pattern": "\\bKnownArms\\.CarriedHome\\s*\\(",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.World/Operations/CarriedHome.cs",
+          "why": "the shared place itself"
         }
       ]
     }

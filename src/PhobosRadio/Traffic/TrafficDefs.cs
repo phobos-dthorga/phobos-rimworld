@@ -103,6 +103,20 @@ public class PhobosTrafficRulesDef : PhobosRulesDef
     /// <summary>A deal's calls in the quadrum it is struck, and in each later one it runs.</summary>
     public int dealCallsStruck = 3, dealCallsRunning = 1;
 
+    // ---- What is heard (Radio 0.609.0; docs/development/signals-intelligence-files.md) ----
+
+    /// <summary>How many of a net's calls must be heard before its name is known, with none of them read (the owner's card si-desk-names).</summary>
+    public int callsToName = 5;
+    /// <summary>The most calls one log writes down; those beyond are only counted. The most logs and the most calls a home keeps, and for how many days after the last call in one.</summary>
+    public int callsPerLog = 40, logsPerHome = 100, callsPerHome = 1500, logKeepDays = 60;
+    /// <summary>How long a log takes to read: to find the place, in hours, and for each call, in minutes.</summary>
+    public float readHoursALog = 0.25f, readMinutesACall = 2f;
+    /// <summary>How long a satellite has a place in view, in ticks: what was sent there in that time is what it hears.</summary>
+    public int satellitePassTicks = 1300;
+    /// <summary>How much of a raid must be lost before its people call home, as a share of those who came; and the least who came for them to have a radio operator.</summary>
+    public float raidCallsHomeAt = 0.34f;
+    public int raidOperatorFrom = 4;
+
     public static PhobosTrafficRulesDef Current => Current<PhobosTrafficRulesDef>();
 }
 
@@ -118,6 +132,9 @@ public static class TrafficDefOf
     public static PhobosTrafficKindDef PhobosTraffic_PartyOnTheRoad = null!;
     public static PhobosTrafficKindDef PhobosTraffic_ShipAtSea = null!;
     public static PhobosTrafficKindDef PhobosTraffic_TradeCall = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_CampTalk = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_RaidersTalk = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_RaidCallsHome = null!;
 
     static TrafficDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TrafficDefOf));
 }

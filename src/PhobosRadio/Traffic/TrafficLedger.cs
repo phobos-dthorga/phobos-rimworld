@@ -116,6 +116,10 @@ public static class TrafficLedger
         Write(TrafficDefOf.PhobosTraffic_ZoneCall, pilot, Party(flight), null, Party(map), TrafficEvent.Flight, flight.id, claimed != null && claimed != flight.faction ? claimed.loadID : -1);
     });
 
+    /// <summary>A raid going badly told its town so (<see cref="RaidOperators"/>, Radio 0.609.0).</summary>
+    internal static void RaidCalled(RelayNode raid, Faction faction, Settlement town) => Safely("a beaten raid's call", () =>
+        Write(TrafficDefOf.PhobosTraffic_RaidCallsHome, raid, new TrafficParty(TrafficEnd.Raid, -1, faction.Name, faction.loadID), SettlementRadios.EndOf(town), Party(town), TrafficEvent.None, -1));
+
     /// <summary>
     /// Writes one entry: a call, sent when the net next carries it, or a run, open until <see cref="Close"/>. Nothing where the game has no ledger. The one place an entry is made.
     /// </summary>
@@ -197,12 +201,26 @@ public static class TrafficLedger
                 continue;
             }
             foreach (int asked in TrafficRule.Times(entry, kind.onAirBand ? from : from - waits, to, GenDate.TicksPerDay))
-                if (SenderAt(entry, asked) is { } end && TrafficNets.Carry(kind, end, ReceiverOf(entry, end), asked) is { } sent && sent.Tick >= from && sent.Tick < to)
+                if (Settled(entry, kind, asked) is { } sent && sent.Tick >= from && sent.Tick < to && SenderAt(entry, sent.Tick) is { } end)
                     found.Add(MessageOf(entry, kind, sent.Tick, sent.Band, end));
         }
         TrafficDeals.Between(from, to, found);
+        // Radio 0.609.0: and what is on the air because it stands or walks there now.
+        TrafficLive.Between(from, to, found);
         found.Sort(static (a, b) => a.Tick.CompareTo(b.Tick));
         return found;
+    }
+
+    /// <summary>When a run's message really goes and on which band, worked out once (Radio 0.609.0): the ears ask every few minutes about the same messages still waiting for a band. Never saved.</summary>
+    static readonly Dictionary<(int Entry, int Asked), (int Tick, BandDef Band)?> settled = new();
+
+    internal static void Clear() => settled.Clear();
+
+    static (int Tick, BandDef Band)? Settled(PhobosTrafficEntry entry, PhobosTrafficKindDef kind, int asked)
+    {
+        if (settled.TryGetValue((entry.id, asked), out (int Tick, BandDef Band)? known)) return known;
+        if (settled.Count > 4000) settled.Clear();
+        return settled[(entry.id, asked)] = SenderAt(entry, asked) is { } end ? TrafficNets.Carry(kind, end, ReceiverOf(entry, end), asked) : null;
     }
 
     static TrafficMessage MessageOf(PhobosTrafficEntry entry, PhobosTrafficKindDef kind, int tick, BandDef band, RelayNode from) =>
@@ -250,7 +268,7 @@ public static class TrafficLedger
         ? theirs with { Tile = traveller.Tile, Label = traveller.LabelCap, Owner = traveller, Moving = true, SiteMetres = RelayNode.SiteOf(traveller.Tile) } : null;
 
     /// <summary>What a town's people away from it talk by: the field set, on the bands their town works (NR1, <see cref="RaidNets"/>). Null where the town sends on nothing.</summary>
-    static RelayNode? SetOf(Settlement town, PlanetTile at, TrafficEnd sort)
+    internal static RelayNode? SetOf(Settlement town, PlanetTile at, TrafficEnd sort)
     {
         if (RadioRulesDef.Current.fieldSet is not { } set || !SettlementRadios.Talks(town)) return null;
         List<PhobosTownRadioPartDef> parts = TownRadios.PartsOf(town).FindAll(static part => !part.receiveOnly && part.onFoot);
@@ -265,7 +283,7 @@ public static class TrafficLedger
         return null;
     }
 
-    static WorldObject_PhobosRoadTraveller? TripOf(int id)
+    internal static WorldObject_PhobosRoadTraveller? TripOf(int id)
     {
         if (GameComponent_PhobosGroundTraffic.Current is { } roads)
             foreach (WorldObject_PhobosRoadTraveller party in roads.Parties)

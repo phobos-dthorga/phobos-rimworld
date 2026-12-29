@@ -89,6 +89,8 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
     public bool quick;
     public MapParent? home;
     public List<ReconSeen> seen = new();
+    /// <summary>In a signals log (Radio 0.609.0; docs/development/signals-intelligence-files.md): the calls it caught in the pass, which become the home's as it comes down. Empty in any picture.</summary>
+    public List<Traffic.HeardCall> calls = new();
 
     public void ExposeData()
     {
@@ -107,7 +109,10 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
         Scribe_Values.Look(ref quick, "PhobosReconQuick");
         Scribe_References.Look(ref home, "PhobosReconHome");
         Scribe_Collections.Look(ref seen, "PhobosReconSeen", LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.Saving || calls.Count > 0) Scribe_Collections.Look(ref calls, "PhobosReconCalls", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        calls ??= new List<Traffic.HeardCall>();
+        calls.RemoveAll(one => one == null);
         seen ??= new List<ReconSeen>();
         seen.RemoveAll(one => one == null);
     }

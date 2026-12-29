@@ -841,6 +841,8 @@ public static class RelayDefOf
     public static ThingDef PhobosRadio_DataRelayUnit = null!;
     /// <summary>A listening post's receiver on its tall antenna, and on its long wire (Radio 0.545.0; <see cref="MastListening"/>).</summary>
     public static ThingDef PhobosRadio_ListeningTallUnit = null!;
+    /// <summary>What a direction-finding set or an aircraft's listening gear hears with (Radio 0.609.0): it never stands on a map either.</summary>
+    public static ThingDef PhobosRadio_ListeningCarriedUnit = null!;
     public static ThingDef PhobosRadio_ListeningWireUnit = null!;
     /// <summary>The station's data modem, whose cost and research a data relay takes (<see cref="DataRelays"/>).</summary>
     public static Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef PhobosRadio_UpgradeDataModem = null!;

@@ -28,7 +28,17 @@ public static class CarriedHome
     {
         if (lord.faction is not { IsPlayer: false } faction || !faction.def.humanlikeFaction || !ColonyHarms.Attacks(lord.LordJob)) return;
         if (Faction.OfPlayerSilentFail is not { } player || !faction.HostileTo(player)) return;
-        if (lord.numPawnsEverGained - lord.numPawnsLostViolently <= 0 || GameComponent_PhobosKnowledge.Current is not { } kit) return;
+        if (lord.numPawnsEverGained - lord.numPawnsLostViolently <= 0) return;
+        Told(faction, map);
+    }
+
+    /// <summary>
+    /// A faction learns from its people on one of the colony's maps what stands there: from those who got home, or (Framework 0.1004.0; NR10 in docs/development/npc-radios.md) by radio from
+    /// those still fighting. The same facts either way, by the same way of learning, so one told by radio is replaced by what survivors carry home later.
+    /// </summary>
+    public static void Told(Faction faction, Map map)
+    {
+        if (GameComponent_PhobosKnowledge.Current is not { } kit) return;
         // Framework 0.970.0 (WM2): and of any boat or silo with missiles there, at home or where they met her.
         KnownArms.CarriedHome(faction, map);
         if (!map.IsPlayerHome) return;

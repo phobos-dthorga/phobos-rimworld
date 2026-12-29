@@ -17,6 +17,8 @@ namespace Phobos.Radio.Traffic;
 public static class TrafficDeals
 {
     static readonly List<(int Tick, IndustryDeal Deal, int Number)> calls = new();
+    /// <summary>What became of each call, by its place in the list, once somebody asked (Radio 0.609.0): nothing carried it, or when and on which band it went. The ears ask every few minutes.</summary>
+    static readonly Dictionary<int, (int Tick, BandDef Band)?> settled = new();
     static (Game? Game, int DoneFor, int Quadrum, int Deals) madeFor;
 
     /// <summary>Whether there is any trade to hear: world industry is on and has settled its first deals. Without it no town has a usual.</summary>
@@ -28,6 +30,7 @@ public static class TrafficDeals
         if (now == madeFor) return;
         madeFor = now;
         calls.Clear();
+        settled.Clear();
         PhobosTrafficRulesDef figures = PhobosTrafficRulesDef.Current;
         int begins = (int)((long)quadrum * GenDate.TicksPerQuadrum - Find.TickManager.gameStartAbsTick);
         foreach (IndustryDeal deal in book.Deals.Deals)
@@ -61,7 +64,11 @@ public static class TrafficDeals
         Make(book, LivingEconomyQuadrum);
         int waits = PhobosTrafficRulesDef.Current.waitHours * GenDate.TicksPerHour;
         for (int i = FirstFrom(from - waits); i < calls.Count && calls[i].Tick < to; i++)
-            if (Sent(calls[i], from, to) is { } message) found.Add(message);
+        {
+            // One known to have gone at another hour, or not at all, costs nothing more.
+            if (settled.TryGetValue(i, out (int Tick, BandDef Band)? known) && (known is not { } went || went.Tick < from || went.Tick >= to)) continue;
+            if (Sent(i, from, to) is { } message) found.Add(message);
+        }
     }
 
     /// <summary>How many calls a town's deals make this quadrum, buying and selling: its usual, for whoever compares.</summary>
@@ -78,15 +85,17 @@ public static class TrafficDeals
 
     static int LivingEconomyQuadrum => (int)(Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum);
 
-    static TrafficMessage? Sent((int Tick, IndustryDeal Deal, int Number) call, int from, int to)
+    static TrafficMessage? Sent(int index, int from, int to)
     {
+        (int Tick, IndustryDeal Deal, int Number) call = calls[index];
         // Either end may call the other: which one does comes from the call's own tick, so it is the same after a load.
         bool buyer = (call.Tick & 1) == 0;
         if (WorldIndustry.SettlementOf(call.Deal.buyer) is not { } buys || WorldIndustry.SettlementOf(call.Deal.seller) is not { } sells) return null;
         Settlement speaks = buyer ? buys : sells, hears = buyer ? sells : buys;
         if (SettlementRadios.EndOf(speaks) is not { } end || SettlementRadios.EndOf(hears) is not { } other) return null;
         PhobosTrafficKindDef kind = TrafficDefOf.PhobosTraffic_TradeCall;
-        if (TrafficNets.Carry(kind, end, other, call.Tick) is not { } sent || sent.Tick < from || sent.Tick >= to) return null;
+        if (!settled.TryGetValue(index, out (int Tick, BandDef Band)? went)) settled[index] = went = TrafficNets.Carry(kind, end, other, call.Tick);
+        if (went is not { } sent || sent.Tick < from || sent.Tick >= to) return null;
         return new TrafficMessage(kind, sent.Tick, sent.Band, end, TrafficLedger.Party(speaks), TrafficLedger.Party(hears), -1,
             PhobosTrafficProtectionDef.For(kind, speaks.Faction.def.techLevel), kind.seconds, TrafficEvent.Deal, call.Number, call.Deal.family);
     }

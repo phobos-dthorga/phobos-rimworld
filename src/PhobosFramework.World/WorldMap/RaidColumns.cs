@@ -82,6 +82,18 @@ public static class RaidColumns
     /// <summary>The column a raid just held became (Framework 0.865.0), or null: for its letter to point at.</summary>
     public static WorldObject_PhobosRaidColumn? ColumnOf(FiringIncident fi) => GameComponent_PhobosRaidHolds.Current?.Find(fi)?.road as WorldObject_PhobosRaidColumn;
 
+    /// <summary>
+    /// The colony has heard whose the raiders on this column are (Framework 0.1004.0; docs/development/signals-intelligence-files.md, NR4), by its world object's number: they are named from now on.
+    /// Whether that was news. Nothing else about the raid changes.
+    /// </summary>
+    public static bool NameKnown(int column)
+    {
+        if (GameComponent_PhobosRaidHolds.Current is not { } holds) return false;
+        foreach (WorldObject_PhobosRaidColumn each in holds.Columns())
+            if (each.ID == column && holds.At(each) is { known: false } raid) return raid.known = true;
+        return false;
+    }
+
     /// <summary>The way by land to the colony, up to the tile before it; null where there is none of two tiles or more.</summary>
     static List<PlanetTile>? WayFrom(PlanetTile from, Map map)
     {

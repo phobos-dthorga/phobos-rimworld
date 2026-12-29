@@ -154,11 +154,13 @@ public static class ReconPictures
     /// What a signals receiver hears of a world object from orbit (Radio 0.402.0, RS4), as a log keeps it: the bands its radio sends on that reach the
     /// satellite above the weakest it logs, and how strongly the best of them came. A town's radio is its own set (<see cref="SettlementRadios.EndOf"/>);
     /// a camp's or a party's on the move is the set its faction's raiders carry. Its power and frequency go through free space to the satellite, its antenna
-    /// giving <paramref name="skyGainDbi"/> toward it [authored]. HF is not heard [simplification: from orbit most of it turns back off the sky]. A station
-    /// that sends is heard on any pass over it, as it keeps its watch [simplification: no schedule of its calls is kept]. Null when nothing is heard, never a
+    /// giving <paramref name="skyGainDbi"/> toward it [authored]. HF is not heard [simplification: from orbit most of it turns back off the sky]. Null when nothing is heard, never a
     /// roll; never the player's own.
+    /// <para>Since Radio 0.609.0 (docs/development/signals-intelligence-files.md, SI3) a camp, a party, a ship and raiders on the road are heard only where they sent something while the satellite had
+    /// them in view, by the ledger of traffic, on the bands they sent it on. A town is still heard on any pass, as its station keeps a carrier on its call channel for whoever is on the road
+    /// [simplification]. What anybody did send in the pass is taken down too (<paramref name="calls"/>), and becomes the home's own as the log comes down.</para>
     /// </summary>
-    internal static ReconSeen? Listen(WorldObject thing, WorldObject_PhobosSatellite satellite, double angle, float skyGainDbi)
+    internal static ReconSeen? Listen(WorldObject thing, WorldObject_PhobosSatellite satellite, double angle, float skyGainDbi, List<Traffic.HeardCall> calls)
     {
         if (KindOf(thing) == null || thing.Faction is not { IsPlayer: false } faction) return null;
         RadioEndpoint? end = thing is Settlement town ? SettlementRadios.EndOf(town)?.End
@@ -168,7 +170,20 @@ public static class ReconPictures
         if (!ReconRule.InView(radius, height, angle)) return null;
         double metres = ReconRule.SlantMetres(radius, height, angle), best = double.NegativeInfinity;
         var on = new List<string>();
-        foreach (BandDef band in end.Bands)
+        var sentOn = new HashSet<BandDef>();
+        int before = calls.Count;
+        foreach (Traffic.TrafficMessage message in Traffic.Ears.InPass())
+        {
+            if (message.Sender.Number != thing.ID || message.Band.path == BandPath.Hf
+                || message.Sender.Sort is not (TrafficEnd.Town or TrafficEnd.Camp or TrafficEnd.Party or TrafficEnd.Ship or TrafficEnd.Column)) continue;
+            double heard = ReconRule.HeardDbm(message.From.End.TransmitPowerWatts, skyGainDbi, message.Band.centreMHz, metres);
+            if (ReconRule.Heard(heard) == null) continue;
+            sentOn.Add(message.Band);
+            calls.Add(Traffic.Intercepts.Take(message, heard - ReconRule.ListenDbm, satellite.Label, PlanetTile.Invalid, listened: false));
+        }
+        if (calls.Count > before && Seen.Wants("radio.recon-calls", null))
+            Seen.Note("radio.recon-calls", null, satellite.Label + " heard " + thing.LabelCap, null, new[] { new KeyValuePair<string, double>("calls", calls.Count - before) });
+        foreach (BandDef band in thing is Settlement ? (IEnumerable<BandDef>)end.Bands : sentOn)
         {
             if (band.path == BandPath.Hf) continue;
             double dbm = ReconRule.HeardDbm(end.TransmitPowerWatts, skyGainDbi, band.centreMHz, metres);
@@ -302,6 +317,12 @@ public static class ReconPictures
         // Radio 0.427.0 (computers kit, CK14): a file of its home's, which a full store may lose, as its setting says.
         if (!Phobos.Framework.Computing.DataFiles.Arrive(picture.home?.Map, picture)) return false;
         waiting.Add(picture);
+        // Radio 0.609.0: the calls a signals log caught are the home's now, each in the log of its own net and day.
+        if (picture.calls.Count > 0 && !picture.quick && picture.home is { } kept)
+        {
+            Traffic.Intercepts.Unload(picture.calls, kept);
+            picture.calls.Clear();
+        }
         // An aircraft says what it brought in one message, and notes it apart.
         if (picture.fromAircraft) return true;
         if (Seen.Wants("radio.recon-home", null, picture.quick ? "quick" : picture.look.ToString()))

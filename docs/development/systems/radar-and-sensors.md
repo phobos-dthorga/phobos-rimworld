@@ -204,7 +204,8 @@ colony pictures. Fixed cadences: hearing and direction finding every 250 ticks, 
 
 The gotchas above, plus: weather does not touch world-map flight except night; nothing puts a crewed vehicle's
 radar on standby when it would be wiser (a crewless aircraft goes silent by itself, UA9). Over the world, direction finding hears only
-radar sites and jammers: ordinary radios are not on the emitter list. Planned as SI3 of [signals intelligence](../signals-intelligence.md).
+radar sites and jammers: ordinary radios are not on the emitter list. Since Radio 0.609.0 a direction-finding set writes a bearing beside each call it hears ([intercept files](../signals-intelligence-files.md));
+crossing them is SI9 and SI10 of [signals intelligence](../signals-intelligence.md), `si-s4`.
 
 ## Tests
 

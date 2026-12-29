@@ -5,7 +5,8 @@
     "title": "Signals intelligence",
     "records": [
       "docs/development/signals-intelligence.md",
-      "docs/development/signals-intelligence-ledger.md"
+      "docs/development/signals-intelligence-ledger.md",
+      "docs/development/signals-intelligence-files.md"
     ]
   },
   "slices": [
@@ -87,9 +88,50 @@
     {
       "id": "si-s2",
       "name": "An intercept is a file, and every ear writes it; ordinary radios can be heard; who is jamming us and from where",
-      "state": "sketch",
+      "state": "firm",
       "after": ["si-s1"],
-      "rows": ["SI3", "SI7", "SI8", "SI20", "NR4", "NR6", "NR7", "NR10"]
+      "go": {"date": "2026-12-30", "words": "I want you to go through, si-s1, towards, si-s4, sequentially, if need be. One after the other"},
+      "tests": ["3643", "3644", "3645", "3646", "3647", "3648", "3649", "3650", "3651"],
+      "touches": [
+        "src/PhobosFramework/Computing/DataStore.cs",
+        "src/PhobosFramework.World/Operations/CarriedHome.cs",
+        "src/PhobosFramework.World/WorldMap/ColonyHarms.cs",
+        "src/PhobosFramework.World/WorldMap/RaidColumns.cs",
+        "src/PhobosFramework.Vehicles/Service/JamFields.cs",
+        "src/PhobosRadio/Traffic/",
+        "src/PhobosRadio/Physics/InterceptRule.cs",
+        "src/PhobosRadio/Services/RaidOperators.cs",
+        "src/PhobosRadio/Services/LinkBudgetService.cs",
+        "src/PhobosRadio/Recon/",
+        "src/PhobosRadio.Vehicles/VehicleEars.cs",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/",
+        "config/save-lists.json",
+        "config/checks.json",
+        "record: docs/development/signals-intelligence-files.md",
+        "record: docs/development/npc-radios.md",
+        "record: docs/development/systems/radio-links.md"
+      ],
+      "rows": ["SI3", "SI7", "SI8", "SI20", "NR4", "NR6", "NR7", "NR10"],
+      "pieces": [
+        {
+          "id": "si-s2.1",
+          "name": "Intercept files, every ear that writes them, and reading them",
+          "built": [{"mod": "PhobosFramework", "version": "0.1004.0"}, {"mod": "PhobosRadioFramework", "version": "0.609.0"}],
+          "rows": ["SI3", "SI7", "SI8"]
+        },
+        {
+          "id": "si-s2.2",
+          "name": "Who is jamming us, and from which side",
+          "built": [{"mod": "PhobosFramework", "version": "0.1004.0"}],
+          "rows": ["SI20"]
+        },
+        {
+          "id": "si-s2.3",
+          "name": "Raiders' own nets: talk on the road, the one with the radio, and the call home",
+          "built": [{"mod": "PhobosFramework", "version": "0.1004.0"}, {"mod": "PhobosRadioFramework", "version": "0.609.0"}],
+          "rows": ["NR4", "NR6", "NR7", "NR10"]
+        }
+      ]
     },
     {
       "id": "si-s3",

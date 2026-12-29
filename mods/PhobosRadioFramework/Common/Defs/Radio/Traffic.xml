@@ -37,6 +37,20 @@
     <leastMetres>2000</leastMetres>
     <dealCallsStruck>3</dealCallsStruck>
     <dealCallsRunning>1</dealCallsRunning>
+
+    <!-- What the colony hears of it (Radio 0.609.0; docs/development/signals-intelligence-files.md). A net has a name after five of its calls, or one of them read (the owner's card). A log is one
+         net's calls of one day at one home; the limits below keep a full home near 0.7 MB of a save. A satellite has a place in view for half an hour. -->
+    <callsToName>5</callsToName>
+    <callsPerLog>40</callsPerLog>
+    <logsPerHome>100</logsPerHome>
+    <callsPerHome>1500</callsPerHome>
+    <logKeepDays>60</logKeepDays>
+    <readHoursALog>0.25</readHoursALog>
+    <readMinutesACall>2</readMinutesACall>
+    <satellitePassTicks>1300</satellitePassTicks>
+    <!-- A raid of four or more has somebody with its radio, who calls home once a third of them are lost. -->
+    <raidCallsHomeAt>0.34</raidCallsHomeAt>
+    <raidOperatorFrom>4</raidOperatorFrom>
   </Phobos.Radio.Traffic.PhobosTrafficRulesDef>
 
   <!-- ===== Levels of protection, the weakest first ===== -->
@@ -215,6 +229,52 @@
     <teaches>
       <li>Who</li>
       <li>Goods</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <!-- Radio 0.609.0: what is on the air because somebody stands or walks somewhere now. Read from the world, never written in the ledger. -->
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_CampTalk</defName>
+    <label>a camp's talk</label>
+    <description>The people of a camp talk to their lookouts and to one another, six times a day.</description>
+    <net>Command</net>
+    <run>true</run>
+    <messages>6</messages>
+    <seconds>20</seconds>
+    <protection>PhobosTraffic_CodeWords</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_RaidersTalk</defName>
+    <label>raiders' talk on the road</label>
+    <description>Raiders on the road keep together by radio, about once an hour.</description>
+    <net>Command</net>
+    <run>true</run>
+    <messages>24</messages>
+    <seconds>6</seconds>
+    <protection>PhobosTraffic_CodeWords</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <!-- Written in the ledger as it is sent: a raid going badly, by whoever carries its radio (NR10). -->
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_RaidCallsHome</defName>
+    <label>a beaten raid's report</label>
+    <description>Raiders who are losing tell their town what stands against them.</description>
+    <net>Command</net>
+    <messages>1</messages>
+    <seconds>30</seconds>
+    <protection>PhobosTraffic_CodeWords</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
     </teaches>
   </Phobos.Radio.Traffic.PhobosTrafficKindDef>
 

@@ -208,7 +208,9 @@ class SatelliteSaveKeys(unittest.TestCase):
                                                   # Radio 0.402.0: what took it.
                                                   'PhobosReconSense',
                                                   # Radio 0.569.0 (JS9): taken by an aircraft's camera.
-                                                  'PhobosReconFromAircraft'},
+                                                  'PhobosReconFromAircraft',
+                                                  # Radio 0.609.0 (signals intelligence SI8): the calls a signals payload heard on that pass.
+                                                  'PhobosReconCalls'},
             ('ReconPicture.cs', 'ReconTask'): {'PhobosReconTaskTile', 'PhobosReconTaskAsked'},
             ('ReconPicture.cs', 'ReconMark'): {'PhobosReconMarkTile', 'PhobosReconMarkPlace', 'PhobosReconMarkTaken', 'PhobosReconMarkRead',
                                                'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines',

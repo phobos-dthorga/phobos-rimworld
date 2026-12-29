@@ -293,7 +293,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         };
         if (things != null)
             foreach (WorldObject thing in things)
-                if ((figures.Pictures ? ReconPictures.Record(thing) : ReconPictures.Listen(thing, Satellite, angle, figures.skyGainDbi)) is { } seen) picture.seen.Add(seen);
+                if ((figures.Pictures ? ReconPictures.Record(thing) : ReconPictures.Listen(thing, Satellite, angle, figures.skyGainDbi, picture.calls)) is { } seen) picture.seen.Add(seen);
         // RS4: a log only where a station was heard.
         if (!figures.Pictures && picture.seen.Count == 0) return Took.Nothing;
         picture.place = ReconPictures.PlaceText(tile, picture.seen);

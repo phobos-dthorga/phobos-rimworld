@@ -2675,6 +2675,9 @@
     "PhobosRadio_RelayPostUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },
+    "PhobosRadio_ListeningCarriedUnit": {
+      "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
+    },
     "PhobosRadio_ListeningTallUnit": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },

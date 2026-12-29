@@ -91,6 +91,8 @@ public static class VehicleRadios
         RadioNet.Ticked += AirSpotting.Tick;
         // Radio 0.262.0 (EW12): the direction-finding sets take their bearings; since Radio 0.331.0 the core ticks them, and the vehicles add theirs.
         VehicleDirectionFinding.Register();
+        // Radio 0.609.0 (SI8): and what they hear is written down.
+        VehicleEars.Register();
         // Radio 0.257.0 (RMV7): what a carried radar sees is marked on the world map, and sent home over the vehicle's radios.
         WorldComponent_PhobosRadarView.MarkOthers += CarriedRadarMarks.Mark;
         RadarTargets.Register(new CarriedPictureSource());

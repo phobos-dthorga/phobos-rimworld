@@ -115,6 +115,7 @@ A new choice starts the store again: its files wait at the radio station and are
   <PhobosComputing_FilesPictures>{COUNT} recon pictures</PhobosComputing_FilesPictures>
   <PhobosComputing_FilesMail>{COUNT} letters</PhobosComputing_FilesMail>
   <PhobosComputing_FilesCopies>{COUNT} copies waiting to be printed</PhobosComputing_FilesCopies>
+  <PhobosComputing_FilesIntercepts>{COUNT} logs of overheard radio calls</PhobosComputing_FilesIntercepts>
   <PhobosComputing_DiskLost>A disk of the store at {HOME} failed, and the files on it were lost: {FILES}.</PhobosComputing_DiskLost>
   <PhobosComputing_ArrayLost>The store at {HOME} lost a disk its {ARRAY} array could not spare, and every file on it was lost: {FILES}.</PhobosComputing_ArrayLost>
   <PhobosComputing_DiskLostNothing>A disk of the store at {HOME} failed. Nothing was on it.</PhobosComputing_DiskLostNothing>

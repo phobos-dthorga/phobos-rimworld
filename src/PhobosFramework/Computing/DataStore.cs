@@ -12,7 +12,14 @@ using Verse;
 namespace Phobos.Framework.Computing;
 
 /// <summary>What a file is, for the words and the store's page (Framework 0.640.0; docs/development/computers-kit.md, CK13).</summary>
-public enum DataFileKind { Picture, Mail, Copy }
+public enum DataFileKind
+{
+    Picture,
+    Mail,
+    Copy,
+    /// <summary>A log of others' radio calls the home took down (Framework 0.1004.0).</summary>
+    Intercept,
+}
 
 /// <summary>
 /// For modders (Framework 0.640.0; computers kit, CK13; the owner's card of 13 Dec 2026, "Files as one record"): one shape for every piece of data a
@@ -30,6 +37,11 @@ public interface IDataFile
     long FileSince { get; }
     /// <summary>Asked for, marked to keep or pinned: never deleted to make room.</summary>
     bool FileKeep { get; }
+    /// <summary>
+    /// Made by the dozen with nobody asking (Framework 0.1004.0): one that finds the store full waits at the station, and never pushes another file out or says a word, whatever the
+    /// store's setting. Its own mod keeps their number down.
+    /// </summary>
+    bool FileQuiet => false;
 }
 
 /// <summary>For modders (Framework 0.640.0): a kind of file a home keeps, registered once (<see cref="DataFiles.Register"/>).</summary>
@@ -89,7 +101,7 @@ public static class DataFiles
         if (home?.GetComponent<MapComponent_PhobosDataStore>() is not { } store || !store.Works) return true;
         List<(IDataFile File, IDataFileSource Source)> files = At(home);
         StoreFull full = Full();
-        if (file.FileKeep && full == StoreFull.Refused) full = StoreFull.Waits;
+        if (file.FileQuiet || file.FileKeep && full == StoreFull.Refused) full = StoreFull.Waits;
         StoreAdmit admit = StoreRule.Admit(full, files.ConvertAll(static one => new StoredFile(one.File.FileBits, one.File.FileKeep)), file.FileBits, store.RoomBits);
         if (admit.Answer == StoreAnswer.Refused)
         {
@@ -428,7 +440,7 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
 
     void Lose(List<(IDataFile File, IDataFileSource Source)> lost, string key, string variant)
     {
-        int pictures = 0, mail = 0, copies = 0, kept = 0;
+        int pictures = 0, mail = 0, copies = 0, logs = 0, kept = 0;
         foreach ((IDataFile file, IDataFileSource source) in lost)
         {
             onStore.Remove(file.FileKey);
@@ -441,6 +453,7 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
             {
                 case DataFileKind.Picture: pictures++; break;
                 case DataFileKind.Mail: mail++; break;
+                case DataFileKind.Intercept: logs++; break;
                 default: copies++; break;
             }
         }
@@ -449,6 +462,7 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         if (pictures > 0) words.Add("PhobosComputing_FilesPictures".Translate(pictures.Named("COUNT")).Resolve());
         if (mail > 0) words.Add("PhobosComputing_FilesMail".Translate(mail.Named("COUNT")).Resolve());
         if (copies > 0) words.Add("PhobosComputing_FilesCopies".Translate(copies.Named("COUNT")).Resolve());
+        if (logs > 0) words.Add("PhobosComputing_FilesIntercepts".Translate(logs.Named("COUNT")).Resolve());
         string text = words.Count == 0
             ? "PhobosComputing_DiskLostNothing".Translate(map.Parent.LabelCap.Named("HOME")).Resolve()
             : key == "PhobosComputing_ArrayLost"
@@ -456,7 +470,7 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
                 : "PhobosComputing_DiskLost".Translate(map.Parent.LabelCap.Named("HOME"), words.ToCommaList(useAnd: true).Named("FILES")).Resolve();
         if (kept > 0) text += " " + "PhobosComputing_DiskLostKept".Translate(kept.Named("COUNT")).Resolve();
         Notices.PhobosNotices.Send(ComputingNotices.PhobosComputing_StoreDisk, text, Rack);
-        if (Seen.Wants("computing.disk-lost", Rack, variant)) Seen.Note("computing.disk-lost", Rack, map.Parent.Label + ": " + (pictures + mail + copies) + " lost, " + kept + " kept", variant);
+        if (Seen.Wants("computing.disk-lost", Rack, variant)) Seen.Note("computing.disk-lost", Rack, map.Parent.Label + ": " + (pictures + mail + copies + logs) + " lost, " + kept + " kept", variant);
     }
 
     /// <summary>An array lost a disk it could spare.</summary>

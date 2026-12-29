@@ -781,6 +781,32 @@
       "says": "an entry of {kind} sent at {sent} ends at {until}",
       "row": "3640",
       "why": "The ledger of radio traffic, SI1 (docs/development/signals-intelligence-ledger.md): a call is over when it is sent and a run stays open, at -1, until its plan, flight or trip is over (TrafficLedger.Close, SweepGone). An end before its beginning would leave its messages unheard."
+    },
+    {
+      "id": "intercept-logs-size",
+      "title": "The colony keeps no more than 100 logs of overheard calls at a home",
+      "source": "save",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosIntercepts"},
+      "read": {"numbers": "PhobosIntercept_Logs/li[*]/PhobosIntercept_Id", "homes": "PhobosIntercept_Logs/li[*]/PhobosIntercept_Home", "bys": "PhobosIntercept_Logs/li[*]/PhobosIntercept_Calls/li[*]/PhobosIntercept_By",
+               "words": "PhobosIntercept_Nets/li[*]/PhobosHeardNet_Word"},
+      "fault": "count(numbers) > 100 * count(unique(homes))",
+      "says": "{count(numbers)} logs in {count(unique(homes))} places",
+      "note": {"key": "check.radio.intercept-logs", "mod": "D'thorga Signals and Society",
+               "figures": {"logs": "count(numbers)", "places": "count(unique(homes))", "calls": "count(bys)", "ears": "count(unique(bys))", "nets": "count(words)"},
+               "detail": "{count(numbers)} logs of {count(bys)} calls in {count(unique(homes))} places, heard by {unique(bys)}; {count(words)} nets heard"},
+      "row": "3643",
+      "why": "Intercept files, SI7 (docs/development/signals-intelligence-files.md): a home keeps 100 logs and 1,500 calls at most, and none longer than 60 days (InterceptRule.Forgotten), as each new log is made. A list that grows past that would swell the save for ever. Notes aboard a vehicle count as one more place."
+    },
+    {
+      "id": "intercept-log-calls",
+      "title": "A log of overheard calls writes down 40 calls at most, and the rest are only counted",
+      "source": "save",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosIntercepts", "list": "PhobosIntercept_Logs"},
+      "read": {"ticks": "PhobosIntercept_Calls/li[*]/PhobosIntercept_Tick", "more": "PhobosIntercept_More", "number": "PhobosIntercept_Id"},
+      "fault": "count(ticks) > 40 or (more != None and more > 0 and count(ticks) < 40)",
+      "says": "log {number} holds {count(ticks)} calls and counts {more} more",
+      "row": "3643",
+      "why": "Intercept files, SI7 (docs/development/signals-intelligence-files.md): Intercepts.Write stops writing at callsPerLog (40, Traffic.xml) and counts from there. More than that in one log, or calls counted before it is full, means a call was written twice or lost."
     }
   ]
 }

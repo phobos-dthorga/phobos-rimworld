@@ -60,6 +60,18 @@ public static class JamFields
         return null;
     }
 
+    /// <summary>Whose the jamming is and from which side it comes, in words; null where it is right overhead and nobody's.</summary>
+    static string? From(VehiclePawn vehicle, Emitter field)
+    {
+        Vector3 at = field.centre - vehicle.DrawPos;
+        // Under a cell or two away there is no side to name.
+        string? side = at.MagnitudeHorizontal() < 3f ? null : CompassText.From(vehicle.Position, field.centre.ToIntVec3());
+        string? whose = field.faction?.Name;
+        return whose != null && side != null ? "PhobosJam_FromWhoseSide".Translate(whose.Named("FACTION"), side.Named("BEARING")).Resolve()
+            : whose != null ? "PhobosJam_FromWhose".Translate(whose.Named("FACTION")).Resolve()
+            : side != null ? "PhobosJam_FromSide".Translate(side.Named("BEARING")).Resolve() : null;
+    }
+
     /// <summary>Whether this capability of the vehicle is jammed now. The player is told once while their vehicle stays inside a field.</summary>
     public static bool Jams(VehiclePawn vehicle, string quantity)
     {
@@ -74,7 +86,11 @@ public static class JamFields
         if (told.Count > 0 && Find.TickManager.TicksGame % EmitterList.RefreshTicks == 0) told.RemoveWhere(gone => gone.Destroyed || gone.Discarded);
         if (vehicle.Faction == Faction.OfPlayer && told.Add(vehicle))
         {
-            Messages.Message("PhobosJam_Jammed".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), vehicle, MessageTypeDefOf.NegativeEvent, historical: false);
+            // Framework 0.1004.0 (SI20 in docs/development/signals-intelligence.md): whose jammer it is, and which way, as its own warning receiver shows them.
+            string text = "PhobosJam_Jammed".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
+            if (From(vehicle, field) is { } whence) text += " " + whence;
+            Messages.Message(text, vehicle, MessageTypeDefOf.NegativeEvent, historical: false);
+            if (Seen.Wants("vehicles.jammed-by", vehicle)) Seen.Note("vehicles.jammed-by", vehicle, text);
         }
         if (Seen.Wants("vehicles.jammed", vehicle, quantity)) Seen.Note("vehicles.jammed", vehicle, field.source?.LabelShort ?? "a field", quantity);
         return true;

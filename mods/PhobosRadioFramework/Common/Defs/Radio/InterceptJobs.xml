@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Reading a log of other people's calls (Radio 0.609.0; docs/development/signals-intelligence-files.md): a call in clear that nobody was listening to is read by a short job, at a
+       research bench or at a computer on the network of the home's store. Research work, below the satellites' pictures (103 and 102) and above the game's own research (100). -->
+  <JobDef>
+    <defName>PhobosRadio_ReadIntercept</defName>
+    <driverClass>Phobos.Radio.Traffic.JobDriver_PhobosReadIntercept</driverClass>
+    <reportString>reading a log of radio calls.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_ReadIntercept</defName>
+    <label>read logs of radio calls</label>
+    <giverClass>Phobos.Radio.Traffic.WorkGiver_PhobosReadIntercept</giverClass>
+    <workType>Research</workType>
+    <verb>read a log of radio calls at</verb>
+    <gerund>reading a log of radio calls at</gerund>
+    <priorityInType>101</priorityInType>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_ReadInterceptAtComputer</defName>
+    <label>read logs of radio calls at a computer</label>
+    <giverClass>Phobos.Radio.Traffic.WorkGiver_PhobosReadInterceptAtComputer</giverClass>
+    <workType>Research</workType>
+    <verb>read a log of radio calls at</verb>
+    <gerund>reading a log of radio calls at</gerund>
+    <priorityInType>101</priorityInType>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+</Defs>

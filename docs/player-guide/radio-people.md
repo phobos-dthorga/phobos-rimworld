@@ -68,6 +68,17 @@ where they stand.
 | **About every 6 days** | **Other people's business.** A town calling for help becomes a [request you may answer](radio-towns.md#when-a-town-asks-for-help); a trader caravan setting out can be asked to come to you instead, for nothing |
 | **Any time** | **Weather two hours ahead** from a neighbour, up to 6 with more of them; solar flares; strangers on their way to you. And **raiders overheard**: you are told up to 6 hours ahead on a good line, about 2 on a poor one ([who warns you first](help-from-other-factions.md#who-warns-you-of-a-raid-on-foot)); if it walks in from a town, [a caravan can meet it on the road](help-from-other-factions.md#meeting-a-raid-on-the-road). Your own jammer deafens you to them |
 
+### What your radios overhear
+
+**Whoever listens at your station also hears other people talk, and it is written down.** Nobody tells you call by call: select the station to see how many were heard today.
+
+- **One log a day for each net**, such as a faction's supply net. A stranger is "an unknown station" and its frequency until you have heard five of its calls, or read one.
+- **Pilots, trading parties and ships talk in clear.** If somebody was listening, they understood it at once. Otherwise a colonist who does Research reads the log the next day, at a research bench or at a
+  computer on your data store's network. A party or a ship that gave its place is then on your map.
+- **Most orders and trade talk are kept secret.** You have them on file, and cannot read them yet.
+- **More ears hear more**: a [listening post](supply-network.md) runs by itself, a vehicle or an aircraft with a direction-finding set brings its notes home, and a satellite with a signals receiver catches a call now and then.
+- **A home keeps 100 logs, for 60 days.** They never push anything else off your data store.
+
 ### Standing orders
 
 **A button on each station: what whoever listens may do without asking you.** An order ticked on any working station counts.

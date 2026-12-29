@@ -556,6 +556,8 @@ public class CompRadio : ThingComp
         {
             sb.AppendLine();
             sb.Append(RadioWatch.InspectLine(parent.Map));
+            // Radio 0.609.0: what it overheard today, and the logs nobody has read.
+            if (Traffic.Intercepts.InspectLine(parent.Map) is { } heard) sb.Append('\n').Append(heard);
         }
         // Radio 0.51.0: a seat something stands on (a station built before it had seats), which nobody can use.
         int blocked = RadioSeats.BlockedSeats(parent);

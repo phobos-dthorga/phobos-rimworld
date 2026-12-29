@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- What the colony overhears of other people's radio (Radio 0.609.0; docs/development/signals-intelligence-files.md). A net is who talks, and about what. -->
+  <PhobosRadioNet_One>{FACTION}'s {NET} net</PhobosRadioNet_One>
+  <PhobosRadioNet_Two>the {NET} net of {FACTION} and {OTHER}</PhobosRadioNet_Two>
+  <PhobosRadioNet_Unknown>an unknown station</PhobosRadioNet_Unknown>
+  <PhobosRadioNet_UnknownOn>an unknown station on {MHZ} MHz</PhobosRadioNet_UnknownOn>
+  <PhobosRadioNet_Nobody>nobody known</PhobosRadioNet_Nobody>
+  <PhobosRadioNet_Command>command</PhobosRadioNet_Command>
+  <PhobosRadioNet_Supply>supply</PhobosRadioNet_Supply>
+  <PhobosRadioNet_Air>air</PhobosRadioNet_Air>
+  <PhobosRadioNet_Sea>shipping</PhobosRadioNet_Sea>
+  <PhobosRadioNet_Trade>trade</PhobosRadioNet_Trade>
+
+  <PhobosRadioIntercept_File>calls heard from {NET}, {DATE} ({COUNT})</PhobosRadioIntercept_File>
+  <PhobosRadioIntercept_ByStation>the station at {HOME}</PhobosRadioIntercept_ByStation>
+  <PhobosRadioIntercept_NetNamed>{LISTENER} worked out who {STATION} is: {NET}.</PhobosRadioIntercept_NetNamed>
+  <PhobosRadioIntercept_Read>{PAWN} read {FILE}. Understood: {COUNT}. {SAID}.</PhobosRadioIntercept_Read>
+  <PhobosRadioIntercept_Said>{SENDER} to {RECEIVER}, {KIND}</PhobosRadioIntercept_Said>
+  <PhobosRadioIntercept_SaidAll>{SENDER}, {KIND}</PhobosRadioIntercept_SaidAll>
+  <PhobosRadioIntercept_AndMore>and {COUNT} more</PhobosRadioIntercept_AndMore>
+  <PhobosRadioIntercept_Today>Other people's calls heard today: {CALLS}, on {NETS} nets.</PhobosRadioIntercept_Today>
+  <PhobosRadioIntercept_Waiting>Logs waiting to be read: {COUNT}.</PhobosRadioIntercept_Waiting>
+
+  <!-- A raid's radio operator (NR6 and NR10). -->
+  <PhobosRaidOperator_Line>Carries the raiders' radio. If the raid goes badly, they can call home and say what stands here.</PhobosRaidOperator_Line>
+  <PhobosRaidOperator_LineDown>Carries the raiders' radio, and cannot use it.</PhobosRaidOperator_LineDown>
+  <PhobosRaidOperator_LineCalled>Carries the raiders' radio, and has called home: their town knows what stands here.</PhobosRaidOperator_LineCalled>
+  <PhobosRaidOperator_Called>{LISTENER} heard the raiders of {FACTION} call home. Their town knows what stands here now.</PhobosRaidOperator_Called>
+
+</LanguageData>

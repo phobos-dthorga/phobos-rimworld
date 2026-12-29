@@ -20,6 +20,9 @@ public static class ColonyHarms
     /// <summary>A group of this faction's people that came to fight was beaten off one of the colony's homes, just now.</summary>
     public static event Action<Faction, Map>? Repelled;
 
+    /// <summary>A group of another faction's people came to attack, on a home of the colony's or wherever its people are (Framework 0.1004.0): the group, with its people, and the map.</summary>
+    public static event Action<Lord, Map>? AttackersCame;
+
     /// <summary>Whether a group's work is to attack: the game's raids, sieges and the waits before an attack, which ambushes use too.</summary>
     internal static bool Attacks(LordJob? job) => job is LordJob_AssaultColony or LordJob_StageThenAttack or LordJob_Siege;
 
@@ -32,6 +35,7 @@ public static class ColonyHarms
     {
         if (lord == null || map == null || !Attacks(lord.LordJob) || Current.ProgramState != ProgramState.Playing) return;
         bool home = map.IsPlayerHome;
+        AttackersCame?.Invoke(lord, map);
         // Framework 0.701.0 (FA82): a raid's group joins the short account its letter opened. Before the wrongs' test, since a faction with no
         // goodwill (pirates come for a prize) opens accounts too and would never see how its raid ended (the fault-read of 16 Dec 2026, D3);
         // LordMade joins only an account opened this tick by the group's own faction.

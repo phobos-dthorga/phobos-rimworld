@@ -21,6 +21,10 @@ public enum TrafficEnd
     Home,
     /// <summary>A town's fighters or scouts away from its radio room, by the town's number.</summary>
     Force,
+    /// <summary>A camp (Radio 0.609.0), by its world object's number.</summary>
+    Camp,
+    /// <summary>Raiders on the road (Radio 0.609.0), by their world object's number.</summary>
+    Column,
 }
 
 /// <summary>What sort of event is behind a message. <b>Hidden</b>: nothing shows it until the message is read (SI7). Saved by name: never rename one.</summary>

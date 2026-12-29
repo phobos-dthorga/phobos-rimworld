@@ -78,6 +78,48 @@
         {"label": "Where", "read": "PhobosTraffic_Place"}
       ]
     },
+    "intercepts": {
+      "question": "What has the colony overheard of other people's radio, net by net and day by day, and where is it kept?",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosIntercepts", "list": "PhobosIntercept_Logs"},
+      "defaults": {"PhobosIntercept_NetFaction": -1, "PhobosIntercept_NetOther": -1, "PhobosIntercept_NetWord": "", "PhobosIntercept_More": 0, "PhobosIntercept_Day": 0},
+      "columns": [
+        {"label": "Its number", "read": "PhobosIntercept_Id"},
+        {"label": "Day of the world", "read": "PhobosIntercept_Day"},
+        {"label": "About", "read": "PhobosIntercept_NetWord"},
+        {"label": "The faction's number", "read": "PhobosIntercept_NetFaction"},
+        {"label": "The other end's faction", "read": "PhobosIntercept_NetOther"},
+        {"label": "Kept at (none: aboard)", "read": "PhobosIntercept_Home", "as": "reference"},
+        {"label": "Aboard", "read": "PhobosIntercept_Carrier", "as": "reference"},
+        {"label": "Calls beyond those written down", "read": "PhobosIntercept_More"},
+        {"label": "Size, in bits", "read": "PhobosIntercept_Bits"}
+      ]
+    },
+    "nets-heard": {
+      "question": "Which nets of other people's has the colony heard, how many of their calls, and how many did it read?",
+      "select": {"component": "Phobos.Radio.Traffic.GameComponent_PhobosIntercepts", "list": "PhobosIntercept_Nets"},
+      "defaults": {"PhobosHeardNet_Faction": -1, "PhobosHeardNet_Other": -1, "PhobosHeardNet_Word": "", "PhobosHeardNet_Calls": 0, "PhobosHeardNet_Read": 0},
+      "columns": [
+        {"label": "About", "read": "PhobosHeardNet_Word"},
+        {"label": "The faction's number", "read": "PhobosHeardNet_Faction"},
+        {"label": "The other end's faction", "read": "PhobosHeardNet_Other"},
+        {"label": "Calls heard", "read": "PhobosHeardNet_Calls"},
+        {"label": "Calls read", "read": "PhobosHeardNet_Read"},
+        {"label": "First heard", "read": "PhobosHeardNet_First", "as": "game-tick"},
+        {"label": "Last heard", "read": "PhobosHeardNet_Last", "as": "game-tick"}
+      ]
+    },
+    "raid-radios": {
+      "question": "Which raids on a map have somebody with their radio, which town would they call, and have they?",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosRaidOperators", "list": "PhobosRaidOperators"},
+      "defaults": {"PhobosRaidOperator_Town": -1, "PhobosRaidOperator_Lord": -1, "PhobosRaidOperator_Called": "False"},
+      "columns": [
+        {"label": "Who has it", "read": "PhobosRaidOperator_Pawn", "as": "reference"},
+        {"label": "Faction", "read": "PhobosRaidOperator_Faction", "as": "reference"},
+        {"label": "Map", "read": "PhobosRaidOperator_Map"},
+        {"label": "Town's number", "read": "PhobosRaidOperator_Town"},
+        {"label": "Has called home", "read": "PhobosRaidOperator_Called"}
+      ]
+    },
     "letters": {
       "question": "What is open between the world and the colony by letter?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},
