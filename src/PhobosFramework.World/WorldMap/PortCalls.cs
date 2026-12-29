@@ -221,7 +221,7 @@ public static class PortCalls
         {
             if (LaunchPoints.HullOf(boat) is { HiddenFromAbove: true }) continue;
             // Seen from the quay: that she exists, her hatches, and where she is, until a day after the last hour she lay there.
-            KnownArms.Locate(host, boat, KnowledgeDefOf.PhobosFramework_WaySeenInPort, told: true, KnownArms.Launchers(boat), Now + Mathf.RoundToInt(F.knownHours * GenDate.TicksPerHour));
+            KnownArms.Locate(host, boat, KnowledgeDefOf.PhobosFramework_WaySeenInPort, told: true, KnownArms.Counted(boat), Now + Mathf.RoundToInt(F.knownHours * GenDate.TicksPerHour));
             if (received && Came(record, boat, town)) Call(town, boat, record);
         }
     }

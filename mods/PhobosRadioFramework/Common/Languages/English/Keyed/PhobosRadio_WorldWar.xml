@@ -155,7 +155,7 @@ Each quadrum, towns near the front may fall to the stronger side. A side that lo
   <PhobosRadioWar_TensionsPact>Pact</PhobosRadioWar_TensionsPact>
   <PhobosRadioWar_TensionsPactTip>Only with your colony: you have a defence treaty or an alliance with an enemy of theirs. Worth {MOST}.</PhobosRadioWar_TensionsPactTip>
   <PhobosRadioWar_TensionsArms>Arms</PhobosRadioWar_TensionsArms>
-  <PhobosRadioWar_TensionsArmsTip>Only with your colony: they know that you have a missile boat, and she could reach a town of theirs. Never an ally. Worth up to {MOST}, and half of it while they know that her tubes are empty.</PhobosRadioWar_TensionsArmsTip>
+  <PhobosRadioWar_TensionsArmsTip>Only with your colony: they know that you have a missile boat or a strike silo, and it could reach a town of theirs. Never an ally. Worth up to {MOST}, and half of it while they know that nothing is loaded. More than one adds nothing. Nothing at all while a launcher limit treaty with them holds.</PhobosRadioWar_TensionsArmsTip>
   <PhobosRadioWar_TensionsRowTip>{FIRST}: {FACINGA} towns on the border, {HARDA} of them in hard times; about {LOSTA} towns lost to {SECOND} in recent years.
 {SECOND}: {FACINGB} towns on the border, {HARDB} in hard times; about {LOSTB} towns lost to {FIRST}.
 Faiths: {FAITH}. Goodwill: {GOODWILL}.

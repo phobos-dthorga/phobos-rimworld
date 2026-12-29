@@ -25,6 +25,12 @@
   <!-- Her class's name (0.12.0; docs/development/strategic-submarine-hull.md, "As built: her class's name"): the name the colony gives its first boat. -->
   <PhobosSubmarines_ClassLabel>{NAME}-class submarine</PhobosSubmarines_ClassLabel>
   <PhobosSubmarines_ClassNamed>Her class is named for {VEHICLE}: she and her sisters, other factions' too, now read as "{LABEL}".</PhobosSubmarines_ClassNamed>
+  <!-- Her tubes in her window (Submarines 0.41.0). HOLDS is what is in it, or that it is sealed. -->
+  <PhobosSubmarines_TubesTitle>Her tubes</PhobosSubmarines_TubesTitle>
+  <PhobosSubmarines_TubesTip>What each tube holds. Click one to seal it, or to open it again. A treaty that limits launchers counts every tube that is not sealed, loaded or not.</PhobosSubmarines_TubesTip>
+  <PhobosSubmarines_TubeLine>Tube {NUMBER}: {HOLDS}</PhobosSubmarines_TubeLine>
+  <PhobosSubmarines_TubeEmpty>empty</PhobosSubmarines_TubeEmpty>
+  <PhobosSubmarines_TubeSeveral>{LOAD}, {COUNT} of them</PhobosSubmarines_TubeSeveral>
   <!-- What the world makes of her (0.37.0; docs/development/strategic-submarine-world.md, WM5): a list in her window of whom the colony can tell know of her. -->
   <PhobosSubmarines_KnownTitle>What we know they know</PhobosSubmarines_KnownTitle>
   <PhobosSubmarines_KnownTip>Who you can tell knows of her, and how you can tell. A listener or a satellite that keeps quiet tells you nothing, so others may know of her too.</PhobosSubmarines_KnownTip>

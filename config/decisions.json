@@ -2,54 +2,6 @@
  "schemaVersion": 1,
  "decisions": [
   {
-   "id": "wm-visitor-berth",
-   "question": "Should a visitor who walks past her at her berth, once she is finished, tell their people of her?",
-   "context": "While she is being built, a visitor who comes within 30 cells with a clear view, and gets home, tells their people of her. Once she is afloat a visitor who passes her berth tells nobody yet: only satellites, raiders who got away, and whoever finds her at sea do. Factions never forget that she exists once they know, so this decides how long you can keep a finished boat secret.",
-   "options": [
-    {
-     "id": "yes",
-     "label": "Yes, as while she is built",
-     "detail": "The same rule: within 30 cells, with a clear view, and they get home. A roof alone does not help; walls and doors round her berth do. Her window says who told."
-    },
-    {
-     "id": "no",
-     "label": "No, only while she is built",
-     "detail": "As it is now. A finished boat at her berth is learned of from above, from raiders, and at sea."
-    }
-   ],
-   "lean": "yes",
-   "why": "A trader who could see her frame can see the whole boat, and the walls that kept the dock private are already there.",
-   "from": "docs/development/strategic-submarine-world.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "sub-wm-s1"
-   ]
-  },
-  {
-   "id": "wm-silo-arms",
-   "question": "Should a strike silo that neighbours know of make them uneasy too, as a missile boat does?",
-   "context": "A neighbour that knows of your missile boat, and is neither your ally nor your client state, has up to 0.1 more war tension with you, under Arms. A strike silo fires the same missiles and is learned of the same ways, but adds nothing today. Either way a silo holds nobody back from war: it stays where it is, so it can be struck first. The coming treaty that limits launchers counts silos and lifts the Arms part for whoever signs it.",
-   "options": [
-    {
-     "id": "yes",
-     "label": "Yes, the same part",
-     "detail": "Knowing of a boat or a silo gives the one part of up to 0.1, never twice. A colony with silos and no boat becomes a little less welcome, and has a reason to sign the treaty."
-    },
-    {
-     "id": "no",
-     "label": "No, only her",
-     "detail": "As it is now. Silos are quiet diplomacy: no neighbour minds them until one is fired."
-    }
-   ],
-   "lean": "yes",
-   "why": "The same missile worries a neighbour as much from a silo as from a boat, and it gives a silo colony a use for the launcher treaty.",
-   "from": "docs/development/strategic-submarine-world.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "sub-wm-s2"
-   ]
-  },
-  {
    "id": "wm-port-memory",
    "question": "How long does a faction that was struck by a nuclear warhead keep its ports closed to ships with nuclear arms?",
    "context": "A faction refuses your missile boat a port if a place of theirs was struck by a nuclear warhead (anyone's), or if its fallout lay over a town of theirs. Today they remember it for good: the game keeps the last 60 nuclear bursts and never lets one lapse. New Zealand has kept its ports closed to nuclear ships since 1984.",
@@ -76,6 +28,64 @@
    "asked": "2026-12-29",
    "slices": [
     "sub-wm-s5"
+   ]
+  },
+  {
+   "id": "wm-limit-number",
+   "question": "In a launcher limit treaty, may the number be higher than what you hold now?",
+   "context": "A launcher limit treaty is a promise to hold no more than a number of strike silos and submarine tubes. Today you may propose anything from none to 8 more than you hold. Each launcher of room to build asks 2 more of their trust. SALT I, in 1972, let each side add some submarine launchers, but only in place of older ones it dismantled.",
+   "options": [
+    {
+     "id": "room",
+     "label": "Yes, up to 8 more",
+     "detail": "As it is now. A trusted colony can sign before it builds, and a young one must hold what it has."
+    },
+    {
+     "id": "held",
+     "label": "No, what I hold or fewer",
+     "detail": "The treaty is always a real limit. To build more you let it end, or break it."
+    },
+    {
+     "id": "any",
+     "label": "Any number",
+     "detail": "A slider with no top. A very high number promises next to nothing, but they still stop fearing your boat."
+    }
+   ],
+   "lean": "room",
+   "why": "Trust then buys something you can use, and the number still means something to them.",
+   "from": "docs/development/strategic-submarine-world.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-wm-s6"
+   ]
+  },
+  {
+   "id": "wm-blind-partner",
+   "question": "What should your satellite dazzler do with the satellite of a faction that checks your launchers under a treaty?",
+   "context": "Blinding such a satellite breaks the treaty, and costs 30 of their trust. The dazzler works by itself, on every hostile satellite you know of. So today it leaves a treaty partner's satellite alone, even a hostile one's, until you press its button Blind treaty partners.",
+   "options": [
+    {
+     "id": "spare",
+     "label": "Leave it alone until told",
+     "detail": "As it is now. No machine breaks your word by itself, and you can still choose to."
+    },
+    {
+     "id": "blind",
+     "label": "Blind it if they are hostile",
+     "detail": "It does what it always did. A hostile partner's first pass breaks the treaty unless you switch the dazzler off."
+    },
+    {
+     "id": "never",
+     "label": "Never blind it",
+     "detail": "No button. To blind them you would have to end the treaty first."
+    }
+   ],
+   "lean": "spare",
+   "why": "A treaty lost to a machine you forgot about would feel unfair, and breaking one on purpose should stay possible.",
+   "from": "docs/development/strategic-submarine-world.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "sub-wm-s6"
    ]
   }
  ]

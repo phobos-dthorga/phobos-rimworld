@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Treaties that limit launchers, and the sealing of a launch bay (Framework 0.981.0; WM15 to WM19 in docs/development/strategic-submarine-world.md). One Def; the first loaded wins,
+       so another mod may patch these. Every figure is authored [A]. The kind of treaty itself is D'thorga Signals and Society's (Defs/Treaties.xml), as every kind is. -->
+  <Phobos.Framework.Launch.PhobosLauncherLimitRulesDef>
+    <defName>PhobosFramework_LauncherLimits</defName>
+    <label>limits on launchers</label>
+    <figures>
+      <comeDownDays>15</comeDownDays>
+      <trustPerLauncherMore>2</trustPerLauncherMore>
+      <mostMore>8</mostMore>
+      <bayWork>8000</bayWork>
+      <baySkill>6</baySkill>
+    </figures>
+    <!-- A cap welded over the bay. Opening it again takes work alone. -->
+    <sealing>
+      <Steel>50</Steel>
+    </sealing>
+  </Phobos.Framework.Launch.PhobosLauncherLimitRulesDef>
+</Defs>

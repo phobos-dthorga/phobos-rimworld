@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Sealing a launch bay, a silo's one or a boat's tube, and opening it again (Framework 0.981.0). "It" is the bay. -->
+  <PhobosBaySeal_Seal>Seal it</PhobosBaySeal_Seal>
+  <PhobosBaySeal_SealDesc>Builders weld it shut, with {COST}. It then takes no missile, and does not count under a treaty that limits launchers. A submarine's tubes are worked from beside her, so she must lie surfaced where builders can reach her.</PhobosBaySeal_SealDesc>
+  <PhobosBaySeal_StopSealing>Stop sealing it</PhobosBaySeal_StopSealing>
+  <PhobosBaySeal_StopSealingDesc>Leave it open. What was brought for it is put down again.</PhobosBaySeal_StopSealingDesc>
+  <PhobosBaySeal_Open>Open it again</PhobosBaySeal_Open>
+  <PhobosBaySeal_OpenDesc>Builders cut it open, so it takes missiles again. It then counts as a launcher once more under a treaty that limits them.</PhobosBaySeal_OpenDesc>
+  <PhobosBaySeal_StopOpening>Leave it sealed</PhobosBaySeal_StopOpening>
+  <PhobosBaySeal_StopOpeningDesc>Stop the work, and leave it sealed as it was.</PhobosBaySeal_StopOpeningDesc>
+  <PhobosBaySeal_StopAtSea>What was brought for it can be put down only when she lies on a map</PhobosBaySeal_StopAtSea>
+  <PhobosBaySeal_NotEmpty>Take out what is in it first.</PhobosBaySeal_NotEmpty>
+
+  <PhobosBaySeal_StateSealing>Being sealed by builders</PhobosBaySeal_StateSealing>
+  <PhobosBaySeal_StateSealed>Sealed shut</PhobosBaySeal_StateSealed>
+  <PhobosBaySeal_StateOpening>Being opened by builders</PhobosBaySeal_StateOpening>
+  <PhobosBaySeal_Check>Sealed</PhobosBaySeal_Check>
+  <PhobosBaySeal_Sealed>Sealed shut: {BAY}.</PhobosBaySeal_Sealed>
+  <PhobosBaySeal_Opened>Open again: {BAY}.</PhobosBaySeal_Opened>
+
+  <!-- FACTIONS are those a treaty that limits launchers holds with, each by name. -->
+  <PhobosBaySeal_OpenTell>Open it, and tell {FACTIONS}</PhobosBaySeal_OpenTell>
+  <PhobosBaySeal_OpenSilent>Open it, and say nothing. If they see it, you have broken your treaty with {FACTIONS}</PhobosBaySeal_OpenSilent>
+  <PhobosBaySeal_OverLimit>your treaty with {FACTION} allows {LIMIT}, and this would make {COUNT}</PhobosBaySeal_OverLimit>
+</LanguageData>

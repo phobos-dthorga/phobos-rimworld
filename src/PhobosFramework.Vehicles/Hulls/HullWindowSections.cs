@@ -9,11 +9,11 @@ using Verse;
 namespace Phobos.VehicleSystems;
 
 /// <summary>One line of a section in a hull's window: what it says, what its tooltip adds, and a small picture before it.</summary>
-public readonly record struct HullWindowLine(string Text, string? Tip = null, Texture2D? Icon = null, Color? IconColour = null);
+public readonly record struct HullWindowLine(string Text, string? Tip = null, Texture2D? Icon = null, Color? IconColour = null, Action? Do = null);
 
 /// <summary>
-/// A section of a hull's window given by the mod whose hull it is (Framework 0.970.0; WM5 in docs/development/strategic-submarine-world.md): words only, so every section
-/// looks alike and none decides anything.
+/// A section of a hull's window given by the mod whose hull it is (Framework 0.970.0; WM5 in docs/development/strategic-submarine-world.md): words, and since
+/// Framework 0.981.0 a line that can be clicked for an order of its mod's, so every section looks alike and none decides anything itself.
 /// </summary>
 public sealed class HullWindowSection
 {
@@ -48,6 +48,7 @@ public sealed class HullWindowSection
                 Widgets.DrawHighlightIfMouseover(row);
                 TooltipHandler.TipRegion(row, line.Tip);
             }
+            if (line.Do != null && Widgets.ButtonInvisible(row)) line.Do();
             y += height + LineGap;
         }
         y += LineGap;

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using LudeonTK;
 using Phobos.Framework.Knowledge;
+using Phobos.Framework.Launch;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -39,8 +40,16 @@ public static class KnownArmsDebugActions
     public static void Teach()
     {
         foreach (Thing thing in Selected())
-            foreach (Faction faction in Others(thing).ToList()) KnownArms.Learn(faction, thing, KnowledgeDefOf.PhobosFramework_WayCarriedHome, told: true, KnownArms.Launchers(thing));
+            foreach (Faction faction in Others(thing).ToList()) KnownArms.Learn(faction, thing, KnowledgeDefOf.PhobosFramework_WayCarriedHome, told: true, KnownArms.Counted(thing));
         Messages.Message("Every side knows of it now.", MessageTypeDefOf.TaskCompletion, historical: false);
+    }
+
+    /// <summary>Finishes the bay being sealed or opened now on each of the selected, as if a builder had just done.</summary>
+    [DebugAction(DebugCategory.Name, "Missile boats: finish sealing or opening on the selected", allowedGameStates = AllowedGameStates.Playing)]
+    public static void FinishSeal()
+    {
+        foreach (Thing thing in Selected())
+            foreach (ISealedBays bays in ((ThingWithComps)thing).AllComps.OfType<ISealedBays>()) bays.Seal.Finish();
     }
 
     /// <summary>As if a satellite of every side had passed over in daylight: what lies under a roof, or under water, is not in the picture.</summary>

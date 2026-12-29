@@ -80,11 +80,13 @@ public static class WatcherSightings
             if (!ReconRule.Lit(GenCelestial.CelestialSunGlow(map.Tile, Find.TickManager.TicksAbs), rules.leastSunGlow)) continue;
             lastTaken[(satellite.ID, map.uniqueID)] = now;
             // Radio 0.416.0 (RS23): a dazzler of the colony's, powered under the open sky, blinds a known hostile one for this pass: no picture.
-            if (satellite.KnownToPlayer && faction.HostileTo(Faction.OfPlayer) && CompSatelliteDazzler.ReadyOn(map) is { } dazzler)
+            // Radio 0.593.0 (WM18): a treaty partner's, only where the player told the dazzler to, and that breaks the treaty.
+            if (satellite.KnownToPlayer && CompSatelliteDazzler.ReadyOn(map, faction) is { } dazzler)
             {
                 Messages.Message("PhobosRadioDazzle_Blinded".Translate(dazzler.parent.LabelCap.Named("DAZZLER"), satellite.Label.Named("SATELLITE"),
                     map.Parent.LabelCap.Named("HOME")), dazzler.parent, MessageTypeDefOf.PositiveEvent, historical: false);
                 if (Seen.Wants("radio.dazzler-blinded", dazzler.parent)) Seen.Note("radio.dazzler-blinded", dazzler.parent, satellite.Label + " over " + map.Parent.LabelCap);
+                Phobos.Framework.WorldMap.LauncherLimits.Blinded(faction, dazzler.parent);
                 continue;
             }
             var seen = new List<Thing>();

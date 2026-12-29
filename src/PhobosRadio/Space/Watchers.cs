@@ -359,15 +359,19 @@ public static class Watchers
         return lines.Count == 0 ? "PhobosRadioSat_NoHomes".Translate().Resolve() : string.Join("\n", lines);
     }
 
-    static readonly Phobos.Framework.Persistence.TickCache<bool, List<(WorldObject_PhobosWatcherSatellite Satellite, Map Home)>> overhead = new(WorldObject_PhobosSpaceThing.LookTicks, 1);
+    static readonly Phobos.Framework.Persistence.TickCache<bool, List<(WorldObject_PhobosWatcherSatellite Satellite, Map Home)>> overhead = new(WorldObject_PhobosSpaceThing.LookTicks, 2);
 
     /// <summary>Known hostile recon satellites over a home of the player's now, each with the home; kept 250 ticks (RS21).</summary>
-    public static List<(WorldObject_PhobosWatcherSatellite Satellite, Map Home)> Overhead => overhead.Get(true, static _ =>
+    public static List<(WorldObject_PhobosWatcherSatellite Satellite, Map Home)> Overhead => Over(hostile: true);
+
+    /// <summary>Every other faction's known recon satellites over a home now, or the hostile ones alone; kept 250 ticks (Radio 0.593.0: a dazzler may be told to blind a treaty
+    /// partner's).</summary>
+    public static List<(WorldObject_PhobosWatcherSatellite Satellite, Map Home)> Over(bool hostile) => overhead.Get(hostile, static hostileOnly =>
     {
         var found = new List<(WorldObject_PhobosWatcherSatellite, Map)>();
         foreach (WorldObject_PhobosWatcherSatellite one in InOrbit())
         {
-            if (one.Dead || one.Faction == null || !one.Faction.HostileTo(Faction.OfPlayer) || !one.KnownToPlayer) continue;
+            if (one.Dead || one.Faction == null || hostileOnly && !one.Faction.HostileTo(Faction.OfPlayer) || !one.KnownToPlayer) continue;
             foreach (Map map in Find.Maps)
                 if (SatelliteSky.HomeUnder(map) && OverNow(one, map.Tile)) found.Add((one, map));
         }

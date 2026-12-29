@@ -19,6 +19,18 @@ public readonly record struct LaunchCheck(string Id, string? Why, string? Label 
     public string Shown => Label ?? Id;
 }
 
+/// <summary>Whether a launch point is open, or sealed shut so that it launches nothing (Framework 0.981.0; WM19 in docs/development/strategic-submarine-world.md). Saved as a
+/// number: never renumber one.</summary>
+public enum BayState
+{
+    Open = 0,
+    /// <summary>To be sealed: it takes no load, and still counts.</summary>
+    Sealing = 1,
+    Sealed = 2,
+    /// <summary>To be opened again: it takes no load yet, and does not count until it is done.</summary>
+    Opening = 3,
+}
+
 /// <summary>
 /// Anything that launches (Framework 0.846.0; LC7 and LC7a in docs/development/launch-control.md): a silo, a launch bay, one tube of a boat. It says where
 /// it is, what it holds and takes, why it cannot launch now, and launches for a mission. A building's comp adds itself with
@@ -45,8 +57,12 @@ public interface IPhobosLaunchPoint
     ThingDef? ChosenLoad { get; }
     /// <summary>Whether a mission may choose its load: empty, taking any load, and filled by haulers.</summary>
     bool FreeToAsk { get; }
-    /// <summary>Whether this item could be launched from it.</summary>
+    /// <summary>Whether this item could be launched from it. A sealed one takes nothing.</summary>
     bool CanTake(ThingDef item);
+    /// <summary>Whether it was made for this item, sealed or not (Framework 0.981.0).</summary>
+    bool MadeFor(ThingDef item) => CanTake(item);
+    /// <summary>Whether it is open or sealed (Framework 0.981.0). Open unless it says so.</summary>
+    BayState Bay => BayState.Open;
     /// <summary>What a launch now waits on, in the order it is asked. Worked out as it is read, so stop at the first that fails where one is enough.</summary>
     IEnumerable<LaunchCheck> Checks();
     /// <summary>Chooses its load for a mission; only asked while <see cref="FreeToAsk"/>.</summary>

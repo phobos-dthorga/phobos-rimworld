@@ -369,8 +369,8 @@ public static class WaterCases
     static void LookOver(WaterCase one)
     {
         PhobosWayOfLearningDef way = KnowledgeDefOf.PhobosFramework_WayHeldHer;
-        int tubes = KnownArms.Launchers(one.boat);
-        if (tubes == 0) return;
+        if (KnownArms.Launchers(one.boat) == 0) return;
+        int tubes = KnownArms.Counted(one.boat);
         KnownArms.Locate(one.owner, one.boat, way, told: true, tubes, one.until + Mathf.RoundToInt(F.knownHours * GenDate.TicksPerHour));
         KnownArms.Learn(one.owner, one.boat, way, told: true, tubes, KnownArms.LoadsOf(one.boat));
     }

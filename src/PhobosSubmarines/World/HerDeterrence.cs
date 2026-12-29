@@ -28,7 +28,7 @@ public sealed class HerDeterrence : IPhobosDeterrent
         DeterrentReading best = DeterrentReading.Nothing;
         foreach (Pawn boat in KnownArms.BoatsOf(power))
         {
-            DeterrentState state = DeterrenceRule.One(KnownArms.AtSea(boat), KnownArms.Knows(other, boat), KnownArms.Found(other, boat), KnownArms.WordOf(other, boat).Loads,
+            DeterrentState state = DeterrenceRule.One(KnownArms.AtSea(boat), KnownArms.Knows(other, boat), KnownArms.Found(other, boat), KnownArms.WordOf(other, boat).Armed,
                 SeaReach.Reaches(boat, other));
             if (state != DeterrentState.None && DeterrenceRule.Together(best.State, state) != best.State)
                 best = new DeterrentReading(state, boat, best.Told || ToldOf(boat, other));
@@ -41,7 +41,7 @@ public sealed class HerDeterrence : IPhobosDeterrent
     {
         double most = 0.0;
         foreach (Pawn boat in KnownArms.BoatsOf(power))
-            most = System.Math.Max(most, DeterrenceRule.Worry(KnownArms.Knows(other, boat), KnownArms.WordOf(other, boat).Loads, SeaReach.Reaches(boat, other)));
+            most = System.Math.Max(most, DeterrenceRule.Worry(KnownArms.Knows(other, boat), KnownArms.WordOf(other, boat).Armed, SeaReach.Reaches(boat, other)));
         return most;
     }
 

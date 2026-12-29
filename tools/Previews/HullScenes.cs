@@ -18,6 +18,7 @@ public sealed class HullScenes : IScenes
             ("Rattlesnake Hollow", "found by its sonar", "3 hours", new Color(.80f, .35f, .30f)),
             ("The Union of the Long Salt Flats", "seen by a visitor of theirs", "2.4 quadrums", new Color(.45f, .72f, .95f)),
             ("Harrow", "pictured by its satellite", "4.1 days", new Color(.55f, .80f, .50f))));
+        Section(scenes, "hull-tubes", "Her tubes, one of them sealed", 190f, Tubes("Nuclear missile", "Cruise missile, 3 of them", "empty", "sealed shut", "being sealed by builders"));
         Section(scenes, "hull-known-nobody", "Nobody, as far as the colony can tell", 80f, Known());
     }
 
@@ -27,6 +28,13 @@ public sealed class HullScenes : IScenes
             float y = rect.y + Edge;
             section.Draw(ref y, rect.x + Edge, Width);
         });
+
+    static HullWindowSection Tubes(params string[] holds)
+    {
+        var section = new HullWindowSection { Title = "PhobosSubmarines_TubesTitle".Translate().Resolve(), Lines = new List<HullWindowLine>() };
+        for (int i = 0; i < holds.Length; i++) section.Lines.Add(new HullWindowLine("PhobosSubmarines_TubeLine".Translate((i + 1).Named("NUMBER"), holds[i].Named("HOLDS")).Resolve(), null, Do: static () => { }));
+        return section;
+    }
 
     static HullWindowSection Known(params (string Faction, string How, string Ago, Color Colour)[] who)
     {

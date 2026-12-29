@@ -114,7 +114,7 @@ static class DiplomacyPage
         {
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft))
                 Widgets.Label(new Rect(8f, y, w - 170f, 28f), "PhobosRadioDiplomacy_InForceRow".Translate((pact.kind?.LabelCap.Resolve() ?? "?").Named("KIND"),
-                    Treaties.EndsText(pact).Named("ENDS")));
+                    Treaties.EndsText(pact).Named("ENDS")).Resolve() + (LauncherTreaties.RowText(pact) is { } counted ? ". " + counted : ""));
             if (ClientsPage.Button(new Rect(w - 160f, y + 1f, 160f, 26f), "PhobosRadioDiplomacy_EndEarly".Translate().Resolve(), EndIcon, null,
                     "PhobosRadioDiplomacy_EndEarlyTip".Translate(Trust.F.treatyBroken.ToString("0").Named("COST")).Resolve()))
             {
@@ -138,7 +138,7 @@ static class DiplomacyPage
                     (kind.goodwillLine < -100 ? "PhobosRadioDiplomacy_AnyGoodwill".Translate().Resolve() : kind.goodwillLine.ToString()).Named("GOODWILL"),
                     kind.trustLine.ToString("0").Named("TRUST"), kind.description.Named("DOES")));
             if (ClientsPage.Button(new Rect(w - 220f, y + 1f, 220f, 26f), kind.LabelCap.Resolve(), icon, refused, kind.description))
-                Find.WindowStack.Add(new FloatMenu(Options(faction, kind)));
+                Find.WindowStack.Add(new FloatMenu(LauncherTreaties.Counts(kind) ? Numbers(faction, kind) : Options(faction, kind)));
             y += 30f;
         }
         y += 6f;
@@ -218,8 +218,12 @@ static class DiplomacyPage
         _ => "PhobosRadioDiplomacy_WayCourier".Translate(),
     }).Resolve();
 
+    /// <summary>For a treaty that limits launchers, the number first: each opens the terms and ways for it.</summary>
+    static List<FloatMenuOption> Numbers(Faction faction, PhobosTreatyKindDef kind) => LauncherTreaties.Offers
+        .Select(limit => new FloatMenuOption(LauncherTreaties.OfferText(limit), () => Find.WindowStack.Add(new FloatMenu(Options(faction, kind, limit))))).ToList();
+
     /// <summary>Each term by each way, greyed with its reason where it cannot go, and each with the answer it would bring now.</summary>
-    static List<FloatMenuOption> Options(Faction faction, PhobosTreatyKindDef kind)
+    static List<FloatMenuOption> Options(Faction faction, PhobosTreatyKindDef kind, int limit = -1)
     {
         var options = new List<FloatMenuOption>();
         foreach (int years in kind.terms)
@@ -232,7 +236,7 @@ static class DiplomacyPage
                 options.Add(new FloatMenuOption(label + " (" + no + ")", null));
                 continue;
             }
-            TreatyAnswer answer = Treaties.Preview(faction, kind, years, way);
+            TreatyAnswer answer = Treaties.Preview(faction, kind, years, way, limit);
             string preview = answer.Signs
                 ? "PhobosRadioDiplomacy_PreviewSigns".Translate(answer.TrustNeeded.ToString("0.#").Named("NEEDED")).Resolve()
                 : "PhobosRadioDiplomacy_PreviewShort".Translate(answer.GoodwillShort.Named("GOODWILL"), answer.TrustShort.ToString("0.#").Named("TRUST")).Resolve();
@@ -240,7 +244,7 @@ static class DiplomacyPage
             TreatyWay how = way;
             options.Add(new FloatMenuOption(label + " (" + preview + ")", () =>
             {
-                if (Treaties.Propose(faction, kind, term, how) is { } refused) Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+                if (Treaties.Propose(faction, kind, term, how, limit) is { } refused) Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
             }));
         }
         return options;

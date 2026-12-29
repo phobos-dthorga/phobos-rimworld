@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.593.0] - 2026-12-29 - Draft
+
+Launcher limit treaties (docs/development/strategic-submarine-world.md): slice sub-wm-s6, rows WM15 to WM20, on the owner's go of 16 Dec 2026 and their cards wm-what-counts, wm-roofs and
+wm-treaty-gives of 18 Dec 2026, and wm-silo-arms of 29 Dec 2026. Needs D'thorga Framework 0.981.0, in one commit with it. The figures and texts are agent-authored ones the owner has not revised. No setting is added, removed or given a new
+default; the satellite dazzler has a new button, off by default.
+
+### Added
+
+- **Launcher limit treaties**: on the Diplomacy page, promise a neighbour to hold no more than a number of strike silos and submarine tubes. While it runs, your launchers add nothing to the tension between you.
+- **Signing tells them of every launcher you hold**, but not what is loaded. If you hold too many, you have 15 days to seal or take down the rest, and an alert counts them.
+- **They check with their own satellites, radars and listeners.** What breaks the treaty, once they see it: too many launchers, a sealed one opened in silence, a new roof over one, or their satellite blinded.
+- **The satellite dazzler leaves alone the satellites of such a treaty partner**, even a hostile one. Its button Blind treaty partners changes that, and breaks the treaty.
+
+### Changed
+
+- **A strike silo that neighbours know of makes them as uneasy as a missile boat does**: up to 0.1 more tension with you, under Arms, if it could reach a town of theirs. Holding both adds no more, and a silo holds nobody back from war.
+
+### Save compatibility
+
+- Safe to update mid-game. After going back to an older version, a launcher limit treaty ends without anyone breaking it.
+
 ## [0.592.0] - 2026-12-29 - Draft
 
 News of a missile boat at another faction's port (docs/development/strategic-submarine-world.md): slice sub-wm-s5, rows WM27, WM28 and WM31, on the owner's go of 16 Dec 2026. Needs D'thorga Framework

@@ -44,11 +44,13 @@ public class CompProperties_PhobosLaunchBay : CompProperties
 /// <para>It is a launch point (<see cref="IPhobosLaunchPoint"/>, Framework 0.846.0, LC7a in docs/development/launch-control.md), numbered with the
 /// others of its home. Since Framework 0.850.0 a strike may be planned for a time
 /// (<see cref="PhobosStrikeMission"/>, LC23): the bay calls for its keys then, and launches as the last is turned.</para>
-/// <para>Saved: its number, the load it holds, the load chosen, and whether it is kept loaded. An older save's bay, loaded as fuel, is found holding its
+/// <para>Since Framework 0.981.0 an empty strike bay may be sealed, and opened again (<see cref="BaySealWork"/>; WM19 in docs/development/strategic-submarine-world.md): sealed,
+/// it takes no load and does not count under a treaty that limits launchers.</para>
+/// <para>Saved: its number, the load it holds, the load chosen, whether it is kept loaded, and whether it is sealed. An older save's bay, loaded as fuel, is found holding its
 /// default load (an idempotent conversion: it reads the old "fuel" key only while loading).</para>
 /// <para>Cost: a strike bay, nothing between orders. An interceptor bay, a rare tick that asks one short list while nothing hostile flies.</para>
 /// </summary>
-public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobosStrikePoint, INumberedPad
+public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobosStrikePoint, INumberedPad, ISealedBays
 {
     ThingOwner<Thing> held;
     /// <summary>A strike ordered and waiting for its two keys (TB16), and who has turned one.</summary>
@@ -58,6 +60,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
     bool keepLoaded = true;
     float oldFuel;
     int number;
+    BaySealWork? seal;
 
     public CompPhobosLaunchBay() => held = new ThingOwner<Thing>(this, oneStackOnly: true);
 
@@ -76,8 +79,11 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
 
     public bool Loaded => Held != null;
 
-    /// <summary>For topping up: how many loads it wants brought now (one, while empty and kept loaded).</summary>
-    public int WantedLoads => parent.Spawned && keepLoaded && !Loaded && Chosen != null ? 1 : 0;
+    /// <summary>Its sealing, and the builders' work on it.</summary>
+    public BaySealWork Seal => seal ??= new BaySealWork(parent, 1, _ => !Loaded);
+
+    /// <summary>For topping up: how many loads it wants brought now (one, while empty, open and kept loaded).</summary>
+    public int WantedLoads => parent.Spawned && keepLoaded && !Loaded && Chosen != null && Seal.IsOpen(0) ? 1 : 0;
 
     /// <summary>For topping up: the load it wants.</summary>
     public ThingDef? WantedLoad => Chosen;
@@ -96,6 +102,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         base.PostSpawnSetup(respawningAfterLoad);
         LaunchPoints.Add(this, parent.Map, respawningAfterLoad);
         if (Props.loads == LaunchLoadKind.Intercept) MissileDefence.Add(this, parent.Map);
+        Seal.Join();
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -103,13 +110,18 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         base.PostDeSpawn(map, mode);
         MissileDefence.Remove(this, map);
         LaunchPoints.Remove(this, map);
+        Seal.Leave(map);
     }
 
     public override void PostDestroy(DestroyMode mode, Map? previousMap)
     {
         base.PostDestroy(mode, previousMap);
         // A silo taken down or wrecked leaves its missile beside it, as a destroyed container does.
-        if (previousMap != null && mode != DestroyMode.Vanish) held.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near);
+        if (previousMap != null && mode != DestroyMode.Vanish)
+        {
+            held.TryDropAll(parent.Position, previousMap, ThingPlaceMode.Near);
+            Seal.Gone(previousMap);
+        }
         Knowledge.KnownArms.Gone(parent);
     }
 
@@ -143,12 +155,14 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
     PlanetTile IPhobosLaunchPoint.Tile => parent.Map?.Tile ?? PlanetTile.Invalid;
     ThingDef? IPhobosLaunchPoint.Held => Held?.def;
     IReadOnlyCollection<string>? IPhobosLaunchPoint.HeldParts => null;
-    // What haulers are to bring it: nothing while it is not kept loaded.
-    ThingDef? IPhobosLaunchPoint.ChosenLoad => keepLoaded ? Chosen : null;
+    // What haulers are to bring it: nothing while it is sealed, or not kept loaded.
+    ThingDef? IPhobosLaunchPoint.ChosenLoad => keepLoaded && Seal.IsOpen(0) ? Chosen : null;
     // One whose load the player chose is never changed (LC11a): only an empty one still on its Def's load, and kept loaded.
-    bool IPhobosLaunchPoint.FreeToAsk => chosen == null && keepLoaded && !Loaded && parent.Faction == Faction.OfPlayer;
+    bool IPhobosLaunchPoint.FreeToAsk => chosen == null && keepLoaded && !Loaded && Seal.IsOpen(0) && parent.Faction == Faction.OfPlayer;
     void IPhobosLaunchPoint.AskFor(ThingDef item) => Choose(item);
-    public bool CanTake(ThingDef item) => PhobosLaunchLoadExtension.Of(item) is { } figures && figures.kind == Props.loads;
+    BayState IPhobosLaunchPoint.Bay => Seal[0];
+    public bool MadeFor(ThingDef item) => PhobosLaunchLoadExtension.Of(item) is { } figures && figures.kind == Props.loads;
+    public bool CanTake(ThingDef item) => Seal.IsOpen(0) && MadeFor(item);
     // A strike goes as its keys are turned (TurnKey), never because a plan's time came.
     bool IPhobosLaunchPoint.LaunchFor(PhobosMission mission) => false;
 
@@ -169,6 +183,8 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
 
     public IEnumerable<LaunchCheck> Checks()
     {
+        // Only named while it is so: a lamp for it would say nothing on every other day.
+        if (BaySealing.StateText(Seal, 0) is { } state) yield return new LaunchCheck("Sealed", state, "PhobosBaySeal_Check".Translate().Resolve());
         yield return new LaunchCheck("NotLoaded", Loaded ? null : "PhobosLaunchBay_NotLoaded".Translate().Resolve(), "PhobosSpace_Check_NotLoaded".Translate().Resolve());
         yield return new LaunchCheck("NoPower", Powered ? null : "PhobosLaunchBay_NoPower".Translate().Resolve(), "PhobosSpace_Check_NoPower".Translate().Resolve());
         // Its keys (LC20), or the radar an interceptor waits on (LC23d).
@@ -249,6 +265,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         };
         if (LaunchPoints.TakeOutRefusal(this) is { } empty) unload.Disable(empty);
         yield return unload;
+        if (Props.loads == LaunchLoadKind.Strike) yield return BaySealing.Button(Seal);
     }
 
     void OfferChoices()
@@ -390,6 +407,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
     {
         if (Figures is not { } figures) return null;
         if (AwaitingKeys) return KeysWaiting(WaitingFor);
+        if (BaySealing.StateText(Seal, 0) is { } state) return state;
         if (!Loaded)
             return keepLoaded ? "PhobosLaunchBay_WaitingFor".Translate((Chosen?.label ?? "").Named("LOAD")).Resolve() : "PhobosLaunchBay_NotLoaded".Translate().Resolve();
         if (Refusal() is { } why) return why;
@@ -407,6 +425,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         Scribe_Values.Look(ref number, "PhobosLaunchBayNumber");
         Scribe_Values.Look(ref awaiting, "PhobosLaunchBayAwaiting", PlanetTile.Invalid);
         Scribe_Collections.Look(ref keys, "PhobosLaunchBayKeys", LookMode.Reference);
+        Seal.Expose("PhobosLaunchBaySeal");
         // Before Framework 0.751.0 the bay was loaded as fuel, saved by the game's refuelling under "fuel" on the same building.
         if (Scribe.mode == LoadSaveMode.LoadingVars) Scribe_Values.Look(ref oldFuel, "fuel", 0f);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;

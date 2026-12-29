@@ -15,9 +15,9 @@ Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or
 - **Rule 5 binds every later slice**: silence when nothing changed, and what is told is gathered. No ear, desk or computer may tell
   the player one thing at a time. The owner refused the first plan of this record over exactly that.
 - **The other side's listening is designed, and off.** All of it sits behind "Others deal as you do", which starts off.
-- **Two parked handoffs land by exact text** (`rw-s6` and `sub-wm-s5-s6`, kept outside the repository). A slice here that touches
-  `Knowledge.xml`, `PhobosWayOfLearningDef.cs`, `WorldPost.cs`, `config/save-lists.json` or `config/decisions.json` reads their
-  landing scripts first.
+- **One parked handoff lands by exact text** (`rw-s6`, kept outside the repository). A slice here that touches `WorldPost.cs`,
+  `config/save-lists.json` or `config/decisions.json` reads its landing script first. The submarine's, `sub-wm-s5` and
+  `sub-wm-s6`, landed on 29 Dec 2026 (Framework 0.981.0).
 - **Older rows from about fifteen records are now held by this list** (the owner's answer: "Take them all in"). Their own records
   keep their numbers and words; "Older rows this list now holds" says which slice holds which.
 
@@ -142,8 +142,8 @@ nothing new at all there is no line.
 - **The guide's recon chapter**, in the same commit.
 - **Test rows it takes back**: 2408 (worked up), 2409 (nothing changed, what changed), 2259 (read by eye), 1221 (mail let go), and
   the track-prediction row. New rows come with their claims.
-- **Versions.** The two parked handoffs already name Framework 0.975.0 and 0.976.0, and Radio up to 0.593.0, in their files. Read
-  both landing scripts before taking a number, and take a claim on each number used.
+- **Versions.** The parked handoff `rw-s6` names version numbers in its files. Read its landing script before taking a number, and
+  take a claim on each number used.
 - **No setting is added, removed or given a new default.**
 
 ### As built (29 Dec 2026)

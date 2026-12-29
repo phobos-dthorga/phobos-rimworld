@@ -225,7 +225,7 @@ other have a **tension** from 0 to 1. There are no dice: it is made of things yo
 | **Faith** | Two different faiths, one of them a faith of conquest (supremacist or raider) | 0.1 |
 | **Goodwill** | Hostile goodwill adds; allied goodwill takes as much away | 0.1 |
 | **Pact** | Only with your colony: your defence pact or alliance with an enemy of theirs | 0.15 |
-| **Arms** | Only with your colony: a [missile boat](missile-boat-and-the-world.md#war-and-a-boat-they-cant-find) of yours they know of | 0.1 |
+| **Arms** | Only with your colony: a [missile boat](missile-boat-and-the-world.md#war-and-a-boat-they-cant-find) or strike silo of yours they know of | 0.1 |
 
 **Past half:**
 
@@ -345,6 +345,7 @@ Your own client states are never proposed to: they already answer to you.
 | **Non-aggression** | none: even a hostile faction | 0 | No war between you. Signed with a hostile faction, their goodwill is lifted to 0 |
 | **Trade** | 15 | 10 | Their traders buy from you and sell to you at a better price, a twentieth either way |
 | **Passage** | 25 | 20 | Your caravans, convoys and boats cross their land and coastal water at full pace, with no wait at the border |
+| **[Launcher limit](missile-boat-and-the-world.md#a-treaty-that-limits-launchers)** | 0 | 20 | You hold no more than a set number of strike silos and submarine tubes; your missile boat and silos no longer add to tension with them |
 | **Defence** | 50 | 40 | No war between you; a faction at war with them, or hostile to them, feels more tension with you |
 | **Alliance** | 75 | 60 | Everything a defence pact binds, trade at the better price, and passage |
 

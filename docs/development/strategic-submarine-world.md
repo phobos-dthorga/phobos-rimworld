@@ -5,7 +5,9 @@ Framework 0.970.0, Signals and Society 0.581.0, Submarines 0.37.0; [as built](#a
 others back from wars of ours** (WM8 to WM14: Signals and Society 0.584.0, Submarines 0.38.0; [as built](#as-built-deterrence-wm8-to-wm14-29-dec-2026)), **and a strike is laid
 to her by those who can tell** (WM32 to WM38: Framework 0.973.0, Signals and Society 0.587.0, Submarines 0.39.0; [as built](#as-built-after-a-strike-wm32-to-wm38-29-dec-2026)), **and dived in
 another's water she is challenged, and may be held** (WM21 to WM25: Framework 0.974.0, Signals and Society 0.589.0, Submarines 0.40.0; [as built](#as-built-their-water-wm21-to-wm25-29-dec-2026)), and **she calls at others' ports, and some refuse her** (WM26 to WM31: Framework 0.980.0,
-Signals and Society 0.592.0; [as built](#as-built-port-calls-wm26-to-wm31-29-dec-2026)). The rest is design. It is Part I (SB52 to SB57) of [the strategic
+Signals and Society 0.592.0; [as built](#as-built-port-calls-wm26-to-wm31-29-dec-2026)), and **a treaty may limit launchers, checked
+by what the partner sees** (WM15 to WM20: Framework 0.981.0, Signals and Society 0.593.0, Submarines 0.41.0; [as built](#as-built-treaties-that-count-tubes-wm15-to-wm20-29-dec-2026)).
+**Every slice of this part is built.** It is Part I (SB52 to SB57) of [the strategic
 submarine](strategic-submarine.md#part-i-what-the-world-makes-of-her-sb52-to-sb57), which the owner opened for building toward
 feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
 WM1 to WM38. **The owner answered its eight cards on 18 Dec 2026** ([the cards](#the-cards)): six as the agent leaned, and two not: **deterrence
@@ -173,7 +175,8 @@ D'thorga Framework 0.970.0, Signals and Society 0.581.0 and Submarines 0.37.0 (s
 - **WM7: their boats** go through the same calls: the colony learns of another faction's boat at sea as they learn of hers. No such boat sails yet (sub-s11.3), so that half has
   only its rule tests.
 
-**What it does not do yet:** a visitor who walks past her once she is finished tells nobody (card `wm-visitor-berth`), and nothing reads who knows of her until deterrence (WM8) does.
+**Added since:** a visitor who passes her once she is finished tells their people too (the owner's card `wm-visitor-berth`, 29 Dec 2026, "Yes, as while she is built"; Framework 0.981.0).
+**A strike silo is seen by visitors the same way** [A], since it is learned of in all the same ways.
 
 **In play:** test rows 3345 to 3347. In the debug menu, **Missile boats: what each side knows of the selected** writes the truth to the log, silent listeners included.
 
@@ -197,7 +200,10 @@ Signals and Society 0.584.0 and Submarines 0.38.0 (slice sub-wm-s2). **Every fig
 - **A side that had warned the colony of war**, and is held back when the quadrum turns, says so by a notice and in the radio log. It warns again if she is found and nothing else has
   changed.
 
-**What it does not do yet:** a strike silo neither deters nor adds the arms part: WM8 asks for something at sea, and WM13 names her (card `wm-silo-arms`). No other faction's boats
+**Added since:** a strike silo a side knows of, within reach of a town of theirs from where it stands, gives the same arms part, never twice (the owner's card `wm-silo-arms`, 29 Dec 2026, "Yes, the
+same part"; Signals and Society 0.593.0). It still deters nobody: WM8 asks for something at sea.
+
+**What it does not do yet:** no other faction's boats
 sail, so they deter nobody (sub-s11.3); the rule takes any power's.
 
 **In play:** test rows 3350 to 3352.
@@ -285,6 +291,39 @@ Framework 0.980.0 and Signals and Society 0.592.0 (slice sub-wm-s5). **Every fig
 **Limits:** another faction's boats call nowhere, since none sail; bursts from before Framework 0.973.0 are not remembered.
 
 **In play:** test rows 3363 to 3366.
+
+## As built: treaties that count tubes (WM15 to WM20, 29 Dec 2026)
+
+Framework 0.981.0, Signals and Society 0.593.0 and Submarines 0.41.0 (slice sub-wm-s6). **Every figure is authored [A]** unless a line says otherwise.
+
+- **Where each part lives.** The rule (`LauncherLimitRule`), the count and the judging (`LauncherLimits`) and the sealing (`BaySealWork`) are the Framework's world part's, for a silo's bay and a
+  boat's tube alike. What a breach costs, the number proposed and the alert are Signals and Society's (`LauncherTreaties`). The list of her tubes is her own mod's (`TubeList`).
+- **WM15: the number** is picked before the term: from none to 8 more than are held, in steps where many are. **Each one of room asks 2 more trust** (card `wm-limit-number`). A number below what is
+  held gives **15 days to come down**; then the partner is told the count again and judges it. The same count binds whichever side a treaty names, so another faction's treaty would hold them alike.
+- **WM16: what counts** is a bay that is open or not yet sealed. A captured boat's tubes count at once.
+- **WM17: told by treaty** gives each thing's number of launchers and nothing of the loads. **Its place needs no fact of its own**: a berth and a silo don't move, and whoever knows of one knows where it
+  is (WM4). Where she is at sea is never told.
+- **WM18: the partner judges when it learns something**, through the one door every way of learning has (`KnownArms.Learn`), so a picture, a launch seen, a visit in port and a boat held all count.
+  - **A miscount is no breach** [A]. Where the partner adds up more than the number from sightings of different days, and the true count is within it, it is shown the truth and is satisfied, as SALT's
+    Standing Consultative Commission settled such questions [unverified: from memory].
+  - **Roofs**: those standing at the signing are kept, a bit a cell. A new built roof is concealment only where it is what hides a counted launcher from the partner's own picture. Rock overhead, smoke, the
+    dark and deep water are not.
+  - **Blinding** the partner's satellite is a breach at the pass it blinds. **The dazzler spares treaty partners until it is told otherwise** [A] (card `wm-blind-partner`), so no machine breaks the
+    colony's word by itself.
+  - A breach ends the treaty as a break of the colony's, at DS7's own cost.
+  - **A tube opened in silence** is found by the first look that counts her hatches, even where another was sealed for it, since welded ones show. Telling the partner of one opening tells them the
+    whole count, so it owns up to any before it [A].
+- **WM19: sealing** takes 50 steel and 8,000 work at Construction 6, by the jobs that fit an upgrade; opening takes the work alone. A tube is worked from beside her, so on a map and not under water. Opening
+  with a treaty in force asks: tell them, which needs a desk that reaches them and room under the number, or say nothing, which is a breach once they see it.
+- **WM20: the arms part** is nothing from the hour of the signing, the days to come down included.
+- **Deterrence is otherwise unchanged**: she still holds back whoever can't find her, a treaty partner too. A boat known to have no open tube counts as unarmed (WM11).
+
+**Limits:** no other faction proposes such a treaty or signs one with a third, since none has launchers of its own yet (SB58, SB61); a home map the colony settles after the signing has no roofs noted, so none
+there is ever a breach; the seal and open buttons show the game's own forbid marks until ours are drawn.
+
+- **Visitors and silos** came with this slice, on two cards the owner answered the same day: see the lines "Added since" under who knows of her, and under deterrence.
+
+**In play:** test rows 3367 to 3372, 3392 and 3393.
 
 ## Settings with their risk
 
@@ -376,8 +415,8 @@ the record had named without a card; they wait in `config/decisions.json`.
 | Card | The question | Options | Lean [A] | The owner chose [O] |
 | --- | --- | --- | --- | --- |
 | `wm-held-war` | If war breaks out with a faction while it holds a boat of yours at its port, what becomes of her? | She slips out, as built; they keep her until peace; they send her out with a day's safe conduct | She slips out | **"She slips out"**: as built in `sub-wm-s4`, so nothing changes |
-| `wm-visitor-berth` | Should a visitor who walks past her at her berth, once she is finished, tell their people of her? | Yes, as while she is built; no, only while she is built | Yes | **"Yes, as while she is built"**: it comes with slice `sub-wm-s6` |
-| `wm-silo-arms` | Should a strike silo that neighbours know of make them uneasy too, as a missile boat does? | Yes, the same part, never twice; no, only her | Yes | **"Yes, the same part"**: it comes with slice `sub-wm-s6` |
+| `wm-visitor-berth` | Should a visitor who walks past her at her berth, once she is finished, tell their people of her? | Yes, as while she is built; no, only while she is built | Yes | **"Yes, as while she is built"**: built with slice `sub-wm-s6` (Framework 0.981.0) |
+| `wm-silo-arms` | Should a strike silo that neighbours know of make them uneasy too, as a missile boat does? | Yes, the same part, never twice; no, only her | Yes | **"Yes, the same part"**: built with slice `sub-wm-s6` (Signals and Society 0.593.0) |
 
 The rest of the rows' open figures (the trust weights of WM23 and WM35, the ten days, the goodwill of a call) are starting values to be
 tried in play, as slice 6's were, and are not cards.
@@ -402,7 +441,7 @@ tried in play, as slice 6's were, and are not cards.
 
 ## Limits and unknowns
 
-- **WM15 to WM20 are not built, and nothing here is measured in the running game.**
+- **Nothing here is measured in the running game.**
 - **The recon camera pictures her as it pictures a great work being built** (more than a quarter of her under no roof, no thick smoke over her middle, and not under water): built with WM2.
 - **A town's radio news reaching other factions** is generation 2 (FA27), so port calls and incidents are known only to the faction
   involved until then.
@@ -487,4 +526,4 @@ diplomacy](client-states-wars-diplomacy.md) (`WarTensionRule`, `TreatyRule`); [t
 [recon satellites](recon-satellites.md) (RS20, RS22); [her yard](strategic-submarine-yard.md) (YD4, part five); the air defence sites
 (`WorldComponent_PhobosSkies`).
 
-**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): her mast off another coast is a hidden ear (SI15, slice `si-s13`), and being held in others' water, built here, is its price. An intercept laid before a faction is evidence for the launcher treaties (SI38, slice `si-s10`). Slice `si-s5` waits for this record's `sub-wm-s6` to land, since both change the ways of learning.
+**Linked from [signals intelligence](signals-intelligence.md)** (29 Dec 2026, design only): her mast off another coast is a hidden ear (SI15, slice `si-s13`), and being held in others' water, built here, is its price. An intercept laid before a faction is evidence for the launcher treaties (SI38, slice `si-s10`). Slice `si-s5` waited for this record's `sub-wm-s6`, since both change the ways of learning; that is built (Framework 0.981.0).

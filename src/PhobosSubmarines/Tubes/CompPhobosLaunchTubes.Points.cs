@@ -70,11 +70,14 @@ public partial class CompPhobosLaunchTubes
         // Her tubes are loaded from her hold, on her own order.
         public bool FreeToAsk => false;
         public void AskFor(ThingDef item) { }
-        public bool CanTake(ThingDef item) => TubeLoad(item);
+        public BayState Bay => boat.Seal[Slot];
+        public bool MadeFor(ThingDef item) => TubeLoad(item);
+        public bool CanTake(ThingDef item) => boat.Seal.IsOpen(Slot) && MadeFor(item);
 
         public IEnumerable<LaunchCheck> Checks()
         {
             ThingDef? held = Held;
+            if (BaySealing.StateText(boat.Seal, Slot) is { } state) yield return new LaunchCheck("Sealed", state, "PhobosBaySeal_Check".Translate().Resolve());
             yield return new LaunchCheck("NotLoaded", held != null ? null : "PhobosTubes_Empty".Translate().Resolve(), "PhobosSpace_Check_NotLoaded".Translate().Resolve());
             // Only named while it holds her: a lamp for it would say nothing on every other day.
             if (WaterCases.HeldWhy(boat.Vehicle) is { } heldAt) yield return new LaunchCheck("Port", heldAt, "PhobosTubes_Check_Port".Translate().Resolve());

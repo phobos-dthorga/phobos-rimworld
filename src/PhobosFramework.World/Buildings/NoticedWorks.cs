@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Knowledge;
+using Phobos.Framework.Launch;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Upgrades;
 using Phobos.Framework.WorldMap;
@@ -19,8 +20,11 @@ namespace Phobos.Framework.Buildings;
 /// <summary>On the ThingDef of a thing built in stages: others notice it while it is built. Every figure is authored [A].</summary>
 public class PhobosNoticedWorkExtension : DefModExtension
 {
-    /// <summary>How near its edge a visitor must come to make out what it is, in cells, with nothing in between.</summary>
-    public float seenCells = 30f;
+    /// <summary>How near its edge a visitor must come to make out what a thing is, where its Def does not say.</summary>
+    public const float DefaultSeenCells = 30f;
+
+    /// <summary>How near its edge a visitor must come to make out what it is, in cells, with nothing in between; the same once it is finished, for a thing that launches missiles.</summary>
+    public float seenCells = DefaultSeenCells;
     /// <summary>The goods it swallows most of: traders talk about who buys so much of them. None: its buying tells nobody.</summary>
     public PhobosGoodsFamilyDef? boughtFamily;
     /// <summary>The worth bought within <see cref="boughtDays"/> days, in silver, at which they begin to talk.</summary>
@@ -38,8 +42,9 @@ public class PhobosNoticedWorkExtension : DefModExtension
 
 /// <summary>
 /// The great works being built at the colony's homes, and who knows of them. A visitor who saw one tells their people once home; one who dies here, or is
-/// taken prisoner, or joins the colony, never does.
-/// <para>Cost: once a game hour, for each such work (none in most games), the other factions' people on its map, and a line of sight for each one near it.</para>
+/// taken prisoner, or joins the colony, never does. The same visitors tell of a finished thing that launches missiles, a boat at her berth or a silo (Framework 0.981.0; the
+/// owner's card wm-visitor-berth): what they tell of that is kept by <see cref="KnownArms"/>.
+/// <para>Cost: once a game hour, for each such work or launcher (none in most games), the other factions' people on its map, and a line of sight for each one near it.</para>
 /// </summary>
 public static class NoticedWorks
 {
@@ -156,7 +161,11 @@ public static class NoticedWorks
         foreach (Map map in Find.Maps)
         {
             if (!map.IsPlayerHome) continue;
-            foreach ((IPhobosNoticedWork work, PhobosNoticedWorkExtension rules) in On(map)) Look(map, work, rules, witnesses);
+            foreach ((IPhobosNoticedWork work, PhobosNoticedWorkExtension rules) in On(map))
+                Look(map, work.Building, rules.seenCells, work.StagesStanding, PhobosWorkWitness.NotCounted, witnesses);
+            foreach ((Thing arms, int launchers) in KnownArms.On(map))
+                if (LaunchPoints.HullOf(arms) is not { HiddenFromAbove: true } && Of(arms) is not { BeingBuilt: true })
+                    Look(map, arms, arms.def.GetModExtension<PhobosNoticedWorkExtension>()?.seenCells ?? PhobosNoticedWorkExtension.DefaultSeenCells, 0, launchers, witnesses);
         }
     }
 
@@ -170,12 +179,22 @@ public static class NoticedWorks
             bool never = each.faction is not { defeated: false } || each.pawn is { } pawn && (pawn.Dead || pawn.Faction != each.faction || pawn.IsPrisonerOfColony || pawn.IsKidnapped());
             if (!never && each.pawn is { MapHeld: not null }) continue;
             witnesses.RemoveAt(i);
-            if (!never && Standing(each.work) is { } work)
-                Learn(each.faction!, work, KnowledgeDefOf.PhobosFramework_WayWorkSeen, each.stages, told: true);
             string how = never ? "never told" : "told at home";
+            if (!never && Standing(each.work) is { } work) Learn(each.faction!, work, KnowledgeDefOf.PhobosFramework_WayWorkSeen, each.stages, told: true);
+            else if (!never && ArmsOf(each.work) is { } arms)
+            {
+                // Seen finished, or finished while they were on their way: then nobody counted anything.
+                KnownArms.Learn(each.faction, arms, KnowledgeDefOf.PhobosFramework_WayWorkSeen, told: true, each.launchers);
+                if (Seen.Wants("framework.noticed-arms", null, how))
+                    Seen.Note("framework.noticed-arms", null, each.faction!.Name, how, new[] { new KeyValuePair<string, double>("launchers", each.launchers) });
+                continue;
+            }
             if (Seen.Wants("framework.noticed-work", null, how)) Seen.Note("framework.noticed-work", null, each.faction?.Name ?? "?", how, new[] { new KeyValuePair<string, double>("stages", each.stages) });
         }
     }
+
+    /// <summary>The colony's thing that launches missiles with this ID number, wherever it is now: a boat may have sailed since she was seen.</summary>
+    static Thing? ArmsOf(int id) => KnownArms.HeldBy(Faction.OfPlayer).FirstOrDefault(each => each.thingIDNumber == id);
 
     /// <summary>A work by its ID number, while it stands at a home of the colony's.</summary>
     static Thing? Standing(int id)
@@ -186,11 +205,12 @@ public static class NoticedWorks
         return null;
     }
 
-    static void Look(Map map, IPhobosNoticedWork work, PhobosNoticedWorkExtension rules, List<PhobosWorkWitness> witnesses)
+    /// <summary>Whoever of another faction's can see a thing now: a work with <paramref name="stages"/> of it standing, or, where <paramref name="launchers"/> are counted, a finished one that
+    /// launches missiles.</summary>
+    static void Look(Map map, Thing thing, float seenCells, int stages, int launchers, List<PhobosWorkWitness> witnesses)
     {
-        ThingWithComps thing = work.Building;
+        bool finished = launchers != PhobosWorkWitness.NotCounted;
         CellRect at = thing.OccupiedRect();
-        int stages = work.StagesStanding;
         IReadOnlyList<Pawn> people = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < people.Count; i++)
         {
@@ -198,20 +218,27 @@ public static class NoticedWorks
             if (pawn.Faction is not { IsPlayer: false, Hidden: false, temporary: false } faction || !pawn.RaceProps.Humanlike || pawn.IsPrisonerOfColony || !pawn.Awake()
                 || pawn.Downed || faction.HostileTo(Faction.OfPlayer)) continue;
             IntVec3 near = at.ClosestCellTo(pawn.Position);
-            if (!near.InHorDistOf(pawn.Position, rules.seenCells) || !GenSight.LineOfSight(pawn.Position, near, map, CellRect.SingleCell(pawn.Position), at)) continue;
+            if (!near.InHorDistOf(pawn.Position, seenCells) || !GenSight.LineOfSight(pawn.Position, near, map, CellRect.SingleCell(pawn.Position), at)) continue;
             PhobosWorkWitness? had = witnesses.Find(each => each.pawn == pawn && each.work == thing.thingIDNumber);
             if (had != null)
             {
-                had.stages = stages;
+                if (finished) had.launchers = launchers;
+                else had.stages = stages;
                 continue;
             }
             // Asked of what the colony can tell: silence would give away that a satellite it does not know of has seen it.
-            bool news = !ToldKnows(faction, thing) && !witnesses.Exists(each => each.faction == faction && each.work == thing.thingIDNumber);
-            witnesses.Add(new PhobosWorkWitness { pawn = pawn, faction = faction, work = thing.thingIDNumber, stages = stages });
+            bool news = !(finished ? KnownArms.Told(thing).Any(each => each.Faction == faction) : ToldKnows(faction, thing))
+                && !witnesses.Exists(each => each.faction == faction && each.work == thing.thingIDNumber);
+            witnesses.Add(new PhobosWorkWitness { pawn = pawn, faction = faction, work = thing.thingIDNumber, stages = stages, launchers = launchers });
             if (news)
-                Messages.Message("PhobosNoticedWork_Seen".Translate(pawn.LabelShortCap.Named("PAWN"), faction.Name.Named("FACTION"), thing.LabelShort.Named("WORK")), pawn,
-                    MessageTypeDefOf.CautionInput, historical: true);
-            if (Seen.Wants("framework.noticed-work", thing, "seen"))
+                Messages.Message((finished ? "PhobosNoticedWork_SeenFinished" : "PhobosNoticedWork_Seen").Translate(pawn.LabelShortCap.Named("PAWN"), faction.Name.Named("FACTION"),
+                    thing.LabelShort.Named("WORK")), pawn, MessageTypeDefOf.CautionInput, historical: true);
+            if (finished)
+            {
+                if (Seen.Wants("framework.noticed-arms", thing, "seen"))
+                    Seen.Note("framework.noticed-arms", thing, pawn.LabelShort + " of " + faction.Name, "seen", new[] { new KeyValuePair<string, double>("launchers", launchers) });
+            }
+            else if (Seen.Wants("framework.noticed-work", thing, "seen"))
                 Seen.Note("framework.noticed-work", thing, pawn.LabelShort + " of " + faction.Name, "seen", new[] { new KeyValuePair<string, double>("stages", stages) });
         }
     }

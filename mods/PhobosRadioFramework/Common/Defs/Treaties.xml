@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Diplomacy (slice 7 step 1, Radio 0.480.0; docs/development/client-states-wars-diplomacy.md, DS8 to DS12). The five kinds of treaty: what each binds
+  <!-- Diplomacy (slice 7 step 1, Radio 0.480.0; docs/development/client-states-wars-diplomacy.md, DS8 to DS12). The kinds of treaty: what each binds
        and the lines a proposal must pass (goodwill, then the partner's trust in the colony, before the term and the voice). Every line is the agent's [A],
        the owner's choice of them as starting values (card S10 of 15 Dec 2026). A goodwill line of -101 is none: non-aggression is signed with a hostile
        faction too, and brings its goodwill up to nought. -->
@@ -38,6 +38,19 @@
     <trustLine>20</trustLine>
     <iconPath>UI/Commands/FormCaravan</iconPath>
     <order>30</order>
+  </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+
+  <!-- A limit on launchers (Radio 0.593.0; WM15 to WM20 in docs/development/strategic-submarine-world.md): the one kind proposed with a number. Between non-aggression's line and
+       passage's, and for a term only [A]. What sealing takes, the days to come down and the trust for room to build are the Framework's (LauncherLimits.xml). -->
+  <Phobos.Framework.WorldMap.PhobosTreatyKindDef>
+    <defName>PhobosTreaty_Launchers</defName>
+    <label>launcher limit treaty</label>
+    <description>You hold no more than a set number of strike silos and submarine tubes, and tell them of each one. They no longer fear your missile boat.</description>
+    <binds><li>launchers</li></binds>
+    <goodwillLine>0</goodwillLine>
+    <trustLine>20</trustLine>
+    <iconPath>UI/Commands/HoldFire</iconPath>
+    <order>35</order>
   </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
 
   <Phobos.Framework.WorldMap.PhobosTreatyKindDef>

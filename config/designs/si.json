@@ -118,9 +118,6 @@
       "name": "Sureness as arithmetic, and one daily summary made with the gathered notice",
       "state": "sketch",
       "after": ["si-s3", "si-nf-s1"],
-      "waits": [
-        "sub-wm-s6 landed: it changes Knowledge.xml and the ways of learning"
-      ],
       "rows": ["SI31", "SI33"]
     },
     {

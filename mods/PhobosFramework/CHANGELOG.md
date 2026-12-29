@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.981.0] - 2026-12-29 - Draft
+
+Limits on launchers, and launchers that can be sealed (docs/development/strategic-submarine-world.md): slice sub-wm-s6, rows WM15 to WM20, on the owner's go of 16 Dec 2026 and their cards
+wm-what-counts, wm-roofs and wm-treaty-gives of 18 Dec 2026, and wm-visitor-berth of 29 Dec 2026. The treaty itself is D'thorga Signals and Society 0.593.0's, and the list of her tubes D'thorga Submarines 0.41.0's, in one commit. The figures and
+texts are agent-authored, with 21 more rule tests. The buttons to seal and open show the game's own forbid marks until ours are drawn. No setting is added, removed or given a new default.
+
+### Added
+
+- **You can seal a strike silo**, so that it takes no missile and does not count under a launcher limit treaty. A builder with Construction 6 does it with 50 steel. Opening it again takes only work.
+- **With such a treaty in force, opening one asks whether you tell your treaty partners**, or say nothing and hope that they never see it.
+- **Visitors tell of a finished missile boat at her berth, and of a strike silo**, as they did of a boat being built: one who comes within 30 cells with a clear view, and gets home, tells their people. Walls and doors round it keep it private.
+
+### For modders
+
+- LauncherLimits counts what a treaty with the new bind, launchers, allows: Held, Over and On say how things stand, and Broken and Satisfied tell of what a partner found. PhobosTreaty has the number, limit.
+- IPhobosLaunchPoint has two new members with defaults, so a launch point of yours needs no change: MadeFor says what it was built for, and Bay whether it is sealed. A comp that gives ISealedBays gets sealing by holding a BaySealWork.
+- The Def PhobosFramework_LauncherLimits holds the days to come down, the trust for room to build, and the cost and work of sealing.
+- KnownArms.Counted leaves sealed bays out, KnownArms.Launchers counts them all, and KnownArms.LongestReachKm gives the longest reach of a missile its bays were made for.
+- seenCells of PhobosNoticedWorkExtension holds for a finished launcher too; one without the extension is seen from 30 cells.
+- One entry in the debug menu, under Missile boats: finish sealing or opening on the selected.
+
+### Save compatibility
+
+- Safe to update mid-game. After going back to an older version, sealed silos and tubes are open again, and a launcher limit treaty ends without anyone breaking it.
+
 ## [0.980.0] - 2026-12-29 - Draft
 
 Port calls by a boat with missiles, and ports that refuse her (docs/development/strategic-submarine-world.md): slice sub-wm-s5, rows WM26 to WM31, on the owner's go of 16 Dec 2026 and their card

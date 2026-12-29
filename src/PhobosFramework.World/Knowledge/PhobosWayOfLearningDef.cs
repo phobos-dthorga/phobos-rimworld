@@ -84,5 +84,8 @@ public static class KnowledgeDefOf
     /// <summary>Her people answered a harbour that asked what she carries (<see cref="WorldMap.PortCalls"/>, Framework 0.980.0).</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayDeclared = null!;
 
+    /// <summary>The colony told them of it under a treaty that limits launchers (<see cref="WorldMap.LauncherLimits"/>, Framework 0.981.0).</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayToldByTreaty = null!;
+
     static KnowledgeDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(KnowledgeDefOf));
 }

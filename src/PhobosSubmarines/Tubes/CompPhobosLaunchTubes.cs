@@ -43,9 +43,11 @@ public class CompProperties_PhobosLaunchTubes : VehicleCompProperties
 /// <c>perTube</c>); a decoy fires as a strike does; a small satellite goes up over where she is, with no target, through <see cref="OrbitLoads"/>;
 /// and a lockout chamber stays in its tube and lets a party out while she is under (<see cref="LandParty"/>), the one way anyone leaves a hull that
 /// is under (<see cref="VehicleAccess.Lockout"/>).</para>
-/// <para>Saved: what each tube holds, by defName, how many, and the chamber's cycle. Cost: nothing between orders; gizmos read a short list.</para>
+/// <para>Since Submarines 0.41.0 a tube may be sealed, and opened again, by builders beside her (<see cref="BaySealWork"/>; WM19 in docs/development/strategic-submarine-world.md):
+/// sealed, it takes no load and does not count under a treaty that limits launchers.</para>
+/// <para>Saved: what each tube holds, by defName, how many, which are sealed, and the chamber's cycle. Cost: nothing between orders; gizmos read a short list.</para>
 /// </summary>
-public partial class CompPhobosLaunchTubes : VehicleComp
+public partial class CompPhobosLaunchTubes : VehicleComp, ISealedBays
 {
     List<string> tubes = new();
     /// <summary>How many of its load each tube holds (Framework 0.766.0); a tube from an older save holds one.</summary>
@@ -55,6 +57,17 @@ public partial class CompPhobosLaunchTubes : VehicleComp
     int cycleUsed;
     /// <summary>When she last left a home of her owner's (Submarines 0.40.0): what others learned of her loads before then is out of date.</summary>
     int lastAtHome = -1;
+
+    BaySealWork? seal;
+
+    /// <summary>The sealing of her tubes, and the builders' work on them.</summary>
+    public BaySealWork Seal => seal ??= new BaySealWork(parent, Props.tubes, TubeEmpty);
+
+    bool TubeEmpty(int tube)
+    {
+        Fit();
+        return tube < 0 || tube >= tubes.Count || tubes[tube].NullOrEmpty();
+    }
 
     public CompProperties_PhobosLaunchTubes Props => (CompProperties_PhobosLaunchTubes)props;
 
@@ -151,13 +164,13 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         return put;
     }
 
-    /// <summary>The tube this load would go in: one of the same load with room, else the first empty; -1 when none has room.</summary>
+    /// <summary>The tube this load would go in: one of the same load with room, else the first empty one that is not sealed; -1 when none has room.</summary>
     int TubeFor(ThingDef def)
     {
         int room = PhobosLaunchLoadExtension.Of(def)?.perTube ?? 1;
         for (int i = 0; i < tubes.Count; i++)
             if (tubes[i] == def.defName && counts[i] < room) return i;
-        int empty = tubes.FindIndex(static name => name.NullOrEmpty());
+        int empty = Enumerable.Range(0, tubes.Count).Where(i => tubes[i].NullOrEmpty() && Seal.IsOpen(i)).DefaultIfEmpty(-1).First();
         if (empty >= 0) counts[empty] = 0;
         return empty;
     }
@@ -569,12 +582,20 @@ public partial class CompPhobosLaunchTubes : VehicleComp
     public override void PostDestroy(DestroyMode mode, Map? previousMap)
     {
         base.PostDestroy(mode, previousMap);
+        if (mode != DestroyMode.Vanish) Seal.Gone(previousMap);
         Framework.Knowledge.KnownArms.Gone(parent);
+    }
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        Seal.Join();
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
+        Seal.Leave(map);
         if (KnownArms.HomeOf(Vehicle.Faction, map)) lastAtHome = Find.TickManager.TicksGame;
     }
 
@@ -586,6 +607,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         Scribe_Values.Look(ref cycleStart, "PhobosTubesChamberCycle", -1);
         Scribe_Values.Look(ref cycleUsed, "PhobosTubesChamberUsed");
         Scribe_Values.Look(ref lastAtHome, "PhobosTubesLastAtHome", -1);
+        Seal.Expose("PhobosTubesSeal");
         ExposeOrder();
         ExposePage();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;

@@ -9,6 +9,7 @@ is in [the strategic submarine](strategic-submarine.md). [Back to the guide](REA
 2. **Send her to sea, let them learn that she exists, and don't be found.** Neighbours who would have begun a war with you then need twice
    your strength.
 3. Read **Tensions between neighbours** to see whom she holds back, and whether anyone has found her.
+4. **Would you rather be trusted than feared?** Sign a [launcher limit treaty](#a-treaty-that-limits-launchers).
 
 **What bites**: **in her berth she holds nobody back.** The hour she comes home for a refit, that is over until she sails again.
 **She never stops a raid.**
@@ -26,6 +27,8 @@ where to find her. At sea she can slip away.
 | Their coast hears her in [their own water](#in-somebody-elses-water) | A day | Come up, slow down, or keep out |
 | She calls at [a port of theirs](#calling-at-somebody-elses-port) | Until a day after she sails | Keep out of ports |
 | Their satellite pictures her at her berth by day | 5 days, or until a picture shows her berth empty | A roof over her berth |
+| A visitor within 30 cells of her berth sees her, and gets home | Only that she exists, and her tubes | Walls and doors round it |
+| You sign a [launcher limit treaty](#a-treaty-that-limits-launchers) with them | Only that she exists, and her tubes | Don't sign |
 | Raiders who get away from where she lay tell of her | Only that she exists | Let none get away |
 
 - **Her window lists who you can tell knows of her.** Whoever only listened, or has a satellite you don't know of, is not in the list.
@@ -50,10 +53,35 @@ quarter more would have done. The same goes for a war with one of your client st
 
 - **To see it**: on the Ledger's **Client states** page, press **Tensions between neighbours**. Under each neighbour you know has learned of her,
   a line says whether she holds them back. **It follows the truth**, so it also tells you when they have found her: slow down, go deep and leave.
-- **She makes neighbours uneasy too.** Whoever knows of her, and is neither your ally nor your client state, has up to **0.1 more tension**
-  with you, under **Arms**.
+- **She makes neighbours uneasy too, and so does a strike silo** that could reach a town of theirs. Whoever knows of one, and is neither your
+  ally nor your client state, has up to **0.1 more tension** with you, under **Arms**. Holding both, or many, adds no more.
 - **A faction that had already warned you of war** and is now held back lets it be: a notice says so.
 - **A second boat closes the gap** while the first is home for stores or a refit.
+
+## A treaty that limits launchers
+
+**You promise to hold no more than a number of launchers, and they stop fearing your boat.** Sign it on the Ledger's **Diplomacy** page, as
+[any treaty](client-states.md#treaties-and-trust). Needs D'thorga Signals and Society.
+
+**A launcher is a strike silo, or one tube of a submarine, loaded or not.** Interceptor silos and sealed launchers don't count.
+
+1. **Pick the number**: what you hold now, fewer, or up to 8 more. Each one more asks 2 more trust.
+2. **Signing tells them of every launcher you have**, truthfully, but not what is loaded. That is the price.
+3. **Fewer than you hold?** You have **15 days** to seal or take down the rest. An alert counts them.
+
+**While it runs**, your launchers add nothing to the tension with them, under **Arms**. Kept to its end, it is worth 10 trust.
+
+**They check with their own satellites, radars, listeners and visitors.** Any of these breaks the treaty **once they see it**, for 30 of their trust and
+6 of everyone else's:
+
+- more launchers than the number;
+- a sealed launcher opened again without telling them;
+- **a roof you built over a launcher after signing**. Roofs that stood before may stay, and smoke is no breach;
+- **their satellite blinded by your dazzler**. The dazzler leaves it alone unless you switch on **Blind treaty partners**.
+
+**To seal a launcher**, empty it first. A silo has a **Seal it** button; for a tube, click it in her window under **Her tubes**. A builder with
+Construction 6 brings 50 steel. She must lie surfaced on a map. **Opening it again** takes only work, and asks whether you tell your treaty
+partners: you can if the number allows it and a radio desk of yours reaches them.
 
 ## In somebody else's water
 

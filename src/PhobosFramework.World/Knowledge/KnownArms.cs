@@ -29,29 +29,50 @@ public static class KnownArms
     /// <summary>Every kind of strike load. A cache, not saved: Defs do not change once the game is up.</summary>
     static List<ThingDef>? strikeLoads;
 
-    /// <summary>Whether a launch point can take a strike load, loaded or not.</summary>
+    /// <summary>Whether a launch point was made for strike loads, loaded or not, and sealed or not.</summary>
     public static bool TakesStrike(IPhobosLaunchPoint point)
     {
         strikeLoads ??= PhobosLaunchLoadExtension.AllOfKind(LaunchLoadKind.Strike).ToList();
         foreach (ThingDef load in strikeLoads)
-            if (point.CanTake(load)) return true;
+            if (point.MadeFor(load)) return true;
         return false;
     }
 
-    /// <summary>How many bays of a thing can take a strike load: a boat's tubes, a silo's one. None for anything else.</summary>
-    public static int Launchers(Thing? thing)
+    /// <summary>The bays of a thing made for strike loads: a boat's tubes, a silo's one. None for anything else.</summary>
+    public static IEnumerable<IPhobosLaunchPoint> StrikeBays(Thing? thing)
     {
-        if (thing is not ThingWithComps { Destroyed: false } holder) return 0;
-        int bays = 0;
+        if (thing is not ThingWithComps { Destroyed: false } holder) yield break;
         if (LaunchPoints.HullOf(holder) is { } hull)
         {
             foreach (IPhobosLaunchPoint tube in hull.LaunchPoints)
-                if (TakesStrike(tube)) bays++;
-            return bays;
+                if (TakesStrike(tube)) yield return tube;
+            yield break;
         }
         foreach (ThingComp comp in holder.AllComps)
-            if (comp is IPhobosLaunchPoint bay && TakesStrike(bay)) bays++;
-        return bays;
+            if (comp is IPhobosLaunchPoint bay && TakesStrike(bay)) yield return bay;
+    }
+
+    /// <summary>How many bays of a thing were made for strike loads, sealed ones too: whether it is a thing of this kind at all.</summary>
+    public static int Launchers(Thing? thing) => StrikeBays(thing).Count();
+
+    /// <summary>How many of them count as launchers now (Framework 0.981.0; WM16 and WM19 in docs/development/strategic-submarine-world.md): loaded or not, but not a sealed one.
+    /// It is what anyone who looks a thing over sees.</summary>
+    public static int Counted(Thing? thing) => StrikeBays(thing).Count(static bay => bay.Bay is BayState.Open or BayState.Sealing);
+
+    /// <summary>The longest reach of any missile a design's bays were made for. A cache, not saved: kept by design, for Defs do not change once the game is up.</summary>
+    static readonly Dictionary<ThingDef, float> longestReach = new();
+
+    /// <summary>The longest reach of any missile its bays were made for, in km, loaded or not and sealed or not (Framework 0.981.0); a decoy strikes nobody. 0 for a thing with none.</summary>
+    public static float LongestReachKm(Thing thing)
+    {
+        if (longestReach.TryGetValue(thing.def, out float known)) return known;
+        float most = 0f;
+        foreach (IPhobosLaunchPoint bay in StrikeBays(thing))
+            foreach (ThingDef item in PhobosLaunchLoadExtension.AllOfKind(LaunchLoadKind.Strike))
+                if (PhobosLaunchLoadExtension.Of(item) is { } load && load.warhead != WarheadKind.Decoy && load.reachKm > most && bay.MadeFor(item)) most = load.reachKm;
+        // One whose bays are not there yet is asked again.
+        if (most > 0f) longestReach[thing.def] = most;
+        return most;
     }
 
     /// <summary>
@@ -75,14 +96,14 @@ public static class KnownArms
         : figures.warhead is WarheadKind.Nuclear or WarheadKind.HighBurst ? LoadsKnown.Nuclear
         : most == LoadsKnown.Nuclear ? most : LoadsKnown.Plain;
 
-    /// <summary>The colony's things on a map that launch missiles, each with its bays.</summary>
+    /// <summary>The colony's things on a map that launch missiles, each with the bays that count: none for one whose bays are all sealed.</summary>
     public static List<(Thing Holder, int Launchers)> On(Map map)
     {
         var all = new List<(Thing, int)>();
         foreach (Thing silo in LaunchPoints.On(map).Select(static point => point.Owner).Distinct())
-            if (silo.Faction == Faction.OfPlayer && Launchers(silo) is > 0 and var bays) all.Add((silo, bays));
+            if (silo.Faction == Faction.OfPlayer && Launchers(silo) > 0) all.Add((silo, Counted(silo)));
         foreach (Pawn hull in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
-            if (Launchers(hull) is > 0 and var tubes) all.Add((hull, tubes));
+            if (Launchers(hull) > 0) all.Add((hull, Counted(hull)));
         return all;
     }
 
@@ -202,12 +223,14 @@ public static class KnownArms
         PhobosKnownFact? held = kit.Fact(knower, subject, lasting);
         ArmsWord before = held == null ? ArmsWord.Bare : ArmsKnowledgeRule.Read(held.detail);
         ArmsWord after = ArmsKnowledgeRule.Learn(before, Find.TickManager.TicksGame, launchers, loads, told);
+        if (launchers >= 0) WorldMap.LauncherLimits.Counted(faction, thing, launchers);
         // Heard again by the hour: nothing new, nothing written.
         if (held != null && after == before) return false;
         kit.Note(knower, subject, lasting, Find.TickManager.TicksGame, KnowledgeRule.Never, ArmsKnowledgeRule.Detail(after), from: told ? way.defName : held?.from ?? "");
         if (Seen.Wants("framework.arms-known", thing, way.defName))
             Seen.Note("framework.arms-known", thing, faction.Name + (told ? ", told" : ", in silence"), way.defName,
                 new[] { new KeyValuePair<string, double>("launchers", after.Launchers), new KeyValuePair<string, double>("told", told ? 1 : 0) });
+        WorldMap.LauncherLimits.Learned(faction, thing);
         return told && !before.Told;
     }
 
@@ -270,6 +293,7 @@ public static class KnownArms
         if (how != "none" && Seen.Wants("framework.arms-pictured", null, how))
             Seen.Note("framework.arms-pictured", null, faction.Name, how,
                 new[] { new KeyValuePair<string, double>("seen", seen), new KeyValuePair<string, double>("hidden", hidden), new KeyValuePair<string, double>("emptied", empty) });
+        WorldMap.LauncherLimits.Pictured(faction, map);
         return news;
     }
 }

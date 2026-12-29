@@ -27,7 +27,7 @@ public interface IPhobosDeterrent
 /// <summary>
 /// Deterrence in wars of ours (Radio 0.584.0; WM8 to WM14 in docs/development/strategic-submarine-world.md, the owner's cards wm-deter-where, wm-deter-shown and
 /// wm-arms-tension of 18 Dec 2026). A side the colony deters needs <see cref="WarFigures.deterredHopeMargin"/> times the strength of the colony, or of its client,
-/// before it begins a war on it; its tension is untouched but for the worry a known boat adds. It bears on wars of ours alone: <b>no raid is stopped, delayed
+/// before it begins a war on it; its tension is untouched but for the worry a known boat or silo adds. It bears on wars of ours alone: <b>no raid is stopped, delayed
 /// or made smaller by it</b>, and none is added.
 /// <para>Cost: nothing between askings. The quadrum's turn and the open tensions window ask it, for the pairs past the line and the colony's own.</para>
 /// </summary>
@@ -60,10 +60,11 @@ public static class Deterrents
     /// <summary>Whether a side is held back from a war on this target.</summary>
     public static bool Holds(Faction starter, Faction target) => Of(starter, target).State == DeterrentState.Holds;
 
-    /// <summary>How much a neighbour of the colony worries over what the colony holds (WM13), from 0 to 1; never an ally. A client is no pair with its patron.</summary>
+    /// <summary>How much a neighbour of the colony worries over what the colony holds (WM13), from 0 to 1; never an ally, and not at all while a treaty limits the colony's
+    /// launchers (WM20). A client is no pair with its patron.</summary>
     public static double Worry(Faction power, Faction other)
     {
-        if (!power.IsPlayer || !May(other)) return 0.0;
+        if (!power.IsPlayer || !May(other) || Treaties.Binds(other, Phobos.Framework.WorldMap.TreatyBinds.Launchers)) return 0.0;
         double most = 0.0;
         foreach (IPhobosDeterrent one in all) most = System.Math.Max(most, one.Worry(power, other));
         return most;

@@ -24,6 +24,8 @@ public sealed class TreatyWord : IExposable
     public Faction? faction;
     public PhobosTreatyKindDef? kind;
     public int years;
+    /// <summary>The number proposed, for a kind that limits launchers (Radio 0.593.0; WM15 in docs/development/strategic-submarine-world.md); -1 for any other.</summary>
+    public int limit = -1;
     public int sent = -1, arrives = -1;
 
     public void ExposeData()
@@ -31,6 +33,7 @@ public sealed class TreatyWord : IExposable
         Scribe_References.Look(ref faction, "faction");
         Scribe_Defs.Look(ref kind, "kind");
         Scribe_Values.Look(ref years, "years");
+        Scribe_Values.Look(ref limit, "limit", -1);
         Scribe_Values.Look(ref sent, "sent", -1);
         Scribe_Values.Look(ref arrives, "arrives", -1);
     }
@@ -100,10 +103,11 @@ public static class Treaties
         return null;
     }
 
-    /// <summary>The answer a proposal would have now, from goodwill, their trust in the colony and the lines.</summary>
-    public static TreatyAnswer Weigh(Faction faction, PhobosTreatyKindDef kind, int years, TreatyVoice voice, int socialLevel) =>
+    /// <summary>The answer a proposal would have now, from goodwill, their trust in the colony and the lines. <paramref name="limit"/>: the number, for a kind that limits
+    /// launchers.</summary>
+    public static TreatyAnswer Weigh(Faction faction, PhobosTreatyKindDef kind, int years, TreatyVoice voice, int socialLevel, int limit = -1) =>
         TreatyRule.Answer(faction.GoodwillWith(Faction.OfPlayer), Trust.Of(faction, TrustSide.Theirs), kind.goodwillLine,
-            TreatyRule.TrustNeeded(kind.trustLine, years, voice, socialLevel, F));
+            TreatyRule.TrustNeeded(kind.trustLine + LauncherTreaties.TrustExtra(kind, limit), years, voice, socialLevel, F));
 
     static int SocialOf(Pawn? pawn) => pawn?.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0;
 
@@ -152,20 +156,20 @@ public static class Treaties
     };
 
     /// <summary>The answer the way would bring now, with the speaker it would have (a courier's letter has none).</summary>
-    public static TreatyAnswer Preview(Faction faction, PhobosTreatyKindDef kind, int years, TreatyWay way) => way switch
+    public static TreatyAnswer Preview(Faction faction, PhobosTreatyKindDef kind, int years, TreatyWay way, int limit = -1) => way switch
     {
-        TreatyWay.Desk => Weigh(faction, kind, years, TreatyVoice.Talk, SocialOf(ByDesk(faction).Speaker)),
-        TreatyWay.Envoy => Weigh(faction, kind, years, TreatyVoice.Talk, SocialOf(ByEnvoy(faction).Envoy)),
-        _ => Weigh(faction, kind, years, TreatyVoice.Letter, 0),
+        TreatyWay.Desk => Weigh(faction, kind, years, TreatyVoice.Talk, SocialOf(ByDesk(faction).Speaker), limit),
+        TreatyWay.Envoy => Weigh(faction, kind, years, TreatyVoice.Talk, SocialOf(ByEnvoy(faction).Envoy), limit),
+        _ => Weigh(faction, kind, years, TreatyVoice.Letter, 0, limit),
     };
 
     /// <summary>Proposes a treaty (DS10): said at the desk once the speaker sits there, at once by an envoy, or carried by a courier. Why not, or null.</summary>
-    public static string? Propose(Faction faction, PhobosTreatyKindDef kind, int years, TreatyWay way)
+    public static string? Propose(Faction faction, PhobosTreatyKindDef kind, int years, TreatyWay way, int limit = -1)
     {
-        if (Refusal(faction, kind, years) is { } no) return no;
+        if ((Refusal(faction, kind, years) ?? LauncherTreaties.NumberRefusal(kind, limit)) is { } no) return no;
         if (WayRefusal(faction, way) is { } blocked) return blocked;
         if (Words is not { } words) return "PhobosRadioColonyWar_NoGame".Translate().Resolve();
-        var word = new TreatyWord { faction = faction, kind = kind, years = years, sent = Now };
+        var word = new TreatyWord { faction = faction, kind = kind, years = years, limit = limit, sent = Now };
         switch (way)
         {
             case TreatyWay.Desk:
@@ -196,7 +200,7 @@ public static class Treaties
             return;
         }
         TreatyVoice voice = speaker != null ? TreatyVoice.Talk : TreatyVoice.Letter;
-        TreatyAnswer answer = Weigh(faction, kind, word.years, voice, SocialOf(speaker));
+        TreatyAnswer answer = Weigh(faction, kind, word.years, voice, SocialOf(speaker), word.limit);
         string how = voice == TreatyVoice.Talk ? "talk" : "letter";
         if (!answer.Signs)
         {
@@ -214,13 +218,14 @@ public static class Treaties
                 });
             return;
         }
-        Sign(faction, kind, word.years, speaker, how, answer);
+        Sign(faction, kind, word, speaker, how, answer);
     }
 
     /// <summary>They sign (DS10, DS11, DS12): a treaty renewed books the old one kept; non-aggression with a hostile faction brings its goodwill up to nought.</summary>
-    static void Sign(Faction faction, PhobosTreatyKindDef kind, int years, Pawn? speaker, string how, TreatyAnswer answer)
+    static void Sign(Faction faction, PhobosTreatyKindDef kind, TreatyWord word, Pawn? speaker, string how, TreatyAnswer answer)
     {
         if (Store is not { } store) return;
+        int years = word.years;
         if (InForce(faction, kind) is { } old)
         {
             store.EndPact(old, TreatyEnd.Renewed, Now);
@@ -231,9 +236,10 @@ public static class Treaties
         bool lifted = kind.Binds(TreatyBinds.NoWar) && goodwill < 0 && faction.HostileTo(player)
             && faction.TryAffectGoodwillWith(player, -goodwill, canSendMessage: false, canSendHostilityLetter: true);
         PhobosTreaty pact = store.Sign(kind, faction, years, Now, GenDate.TicksPerYear);
+        string counted = LauncherTreaties.Signed(pact, word.limit);
         string label = "PhobosRadioDiplomacy_SignedLabel".Translate(faction.Name.Named("FACTION"), kind.label.Named("KIND")).Resolve();
         string text = "PhobosRadioDiplomacy_SignedText".Translate(faction.Name.Named("FACTION"), kind.label.Named("KIND"), EndsText(pact).Named("ENDS"),
-            kind.description.Named("DOES")).Resolve() + (lifted ? " " + "PhobosRadioDiplomacy_HostilityEnds".Translate(faction.Name.Named("FACTION")).Resolve() : "");
+            kind.description.Named("DOES")).Resolve() + (lifted ? " " + "PhobosRadioDiplomacy_HostilityEnds".Translate(faction.Name.Named("FACTION")).Resolve() : "") + counted;
         Phobos.Framework.Notices.PhobosNotices.Send(DiplomacyDefOf.PhobosRadio_DiplomacyNews, label, words: text);
         RadioLog.Add(RadioLogKind.World, label);
         Gazette.War(WarStage.Treaty, player.Name, faction.Name);
@@ -261,6 +267,19 @@ public static class Treaties
         Trust.Broke(with, kind.defName);
         Tell("PhobosRadioDiplomacy_BrokenLabel".Translate(with.Name.Named("FACTION"), kind.label.Named("KIND")).Resolve(), WarStage.TreatyBroken, with);
         if (Seen.Wants("radio.treaty-ended", null, "broken")) Seen.Note("radio.treaty-ended", null, with.Name + ": " + kind.defName, "broken");
+    }
+
+    /// <summary>
+    /// The partner says the colony broke a treaty (Radio 0.593.0; WM18 in docs/development/strategic-submarine-world.md): it ends as a break of the colony's, with its reason.
+    /// </summary>
+    internal static void Breach(PhobosTreaty pact, string label, string text, string how)
+    {
+        if (Store is not { } store || !pact.InForce || pact.with is not { } with || pact.kind is not { } kind) return;
+        store.EndPact(pact, TreatyEnd.BrokenByColony, Now);
+        Trust.Broke(with, kind.defName);
+        Tell(label, WarStage.TreatyBroken, with, text);
+        if (Seen.Wants("radio.treaty-breach", null, how))
+            Seen.Note("radio.treaty-breach", null, with.Name + ": " + kind.defName, how, new[] { new KeyValuePair<string, double>("trust", Trust.Of(with, TrustSide.Theirs)) });
     }
 
     /// <summary>A war with the colony began (DS7, DS12): a treaty in force with the foe ends as a break by whoever declared.</summary>
@@ -310,7 +329,9 @@ public static class Treaties
                 if (Seen.Wants("radio.treaty-ended", null, "lapsed")) Seen.Note("radio.treaty-ended", null, with.Name + ": " + kind.defName, "lapsed");
                 continue;
             }
-            if (pact.ends < 0) continue;
+            // The days to come down to the number may have run (WM15): the partner may call it broken here.
+            LauncherLimits.Hourly(pact);
+            if (pact.ends < 0 || !pact.InForce) continue;
             if (now >= pact.ends)
             {
                 store.EndPact(pact, TreatyEnd.Kept, now);

@@ -23,6 +23,11 @@ public static class TreatyBinds
     /// read and never found until a Def adds a kind that does.
     /// </summary>
     public const string Embargo = "embargo";
+    /// <summary>
+    /// Limits how many launchers for strike missiles the side it binds may hold (Framework 0.981.0; WM15 in docs/development/strategic-submarine-world.md):
+    /// <see cref="PhobosTreaty.limit"/> is the number, and <see cref="LauncherLimits"/> counts them. A kind that binds it is proposed with a number.
+    /// </summary>
+    public const string Launchers = "launchers";
 }
 
 /// <summary>
@@ -166,6 +171,18 @@ public sealed class PhobosTreaty : IExposable
     /// <summary>Whether the colony has been told its term is ending soon.</summary>
     public bool noticed;
 
+    // A treaty that limits launchers (Framework 0.981.0; WM15 to WM19 in docs/development/strategic-submarine-world.md); nothing for any other kind.
+    /// <summary>The most launchers the bound side may hold; -1 for a treaty that counts none.</summary>
+    public int limit = -1;
+    /// <summary>From when more than the number is a breach: the signing, or the end of the days to come down.</summary>
+    public int dueFrom = -1;
+    /// <summary>Whether the partner has been told the count that had to come down.</summary>
+    public bool told;
+    /// <summary>The constructed roofs that stood on the bound side's homes at the signing, and may stay.</summary>
+    public List<RoofsThen> roofs = new();
+    /// <summary>The bays that were sealed, opened again, and not told of: the thing's ID number and the bay's, as "1204/3".</summary>
+    public List<string> openedQuietly = new();
+
     public bool InForce => end == TreatyEnd.None;
 
     public bool WithColony => by == null;
@@ -181,6 +198,16 @@ public sealed class PhobosTreaty : IExposable
         Scribe_Values.Look(ref ended, "ended", -1);
         Scribe_Values.Look(ref end, "end");
         Scribe_Values.Look(ref noticed, "noticed");
+        Scribe_Values.Look(ref limit, "limit", -1);
+        if (Scribe.mode == LoadSaveMode.Saving && limit < 0) return;
+        Scribe_Values.Look(ref dueFrom, "dueFrom", -1);
+        Scribe_Values.Look(ref told, "told");
+        Scribe_Collections.Look(ref roofs, "roofs", LookMode.Deep);
+        Scribe_Collections.Look(ref openedQuietly, "openedQuietly", LookMode.Value);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        roofs ??= new List<RoofsThen>();
+        roofs.RemoveAll(static each => each?.marks == null);
+        openedQuietly ??= new List<string>();
     }
 }
 
@@ -270,6 +297,9 @@ public sealed partial class GameComponent_PhobosWars
         if (!pact.InForce) return;
         pact.end = how;
         pact.ended = now;
+        // Only a treaty in force looks at them.
+        pact.roofs.Clear();
+        pact.openedQuietly.Clear();
         PactsVersion++;
         int ended = pacts.Count(static each => !each.InForce);
         if (ended > 20) pacts.RemoveAll(each => !each.InForce && each != pact && ended-- > 20);

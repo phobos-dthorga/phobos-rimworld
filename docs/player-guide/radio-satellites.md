@@ -206,7 +206,8 @@ satellites** (after communications satellites), make one at the fabrication benc
   [knows you have them](missile-boat-and-the-world.md#who-knows-of-her), and does not forget.
 - **To hide from a pass**: roof them over, or smoke them; nothing is pictured at night. Launch control's timeline gives each pass's time.
 - **The satellite dazzler** (research: Satellite dazzler) blinds a hostile satellite you know of as it passes over its home, so it takes no
-  picture. It needs power and the open sky: 150 W waiting, 6 kW during a pass.
+  picture. It needs power and the open sky: 150 W waiting, 6 kW during a pass. **It leaves alone a faction that
+  [checks your launchers under a treaty](missile-boat-and-the-world.md#a-treaty-that-limits-launchers)**, unless you tell it otherwise.
 - **The anti-satellite missile** (research: Anti-satellite missile) **destroys a hostile satellite for good**; its faction must then save up
   for another. Craft missiles at the fabrication bench and build the launcher from the Radio menu, under the open sky; haulers load one
   missile. **Press "Fire at a satellite"** and pick one: it fires at once if the satellite is over this home with time to reach it, or

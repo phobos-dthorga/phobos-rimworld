@@ -1214,7 +1214,7 @@
     {
       "id": "sub-wm-s6",
       "name": "Treaties that count tubes",
-      "touches": ["src/PhobosFramework.World/WorldMap/Treaties.cs", "src/PhobosRadio/Rules/TreatyRule.cs", "src/PhobosRadio/Services/Diplomacy/Treaties.cs"],
+      "touches": ["src/PhobosFramework.World/WorldMap/LauncherLimits.cs", "src/PhobosFramework.World/Launch/BaySealing.cs", "src/PhobosRadio/Services/Diplomacy/LauncherTreaties.cs", "src/PhobosSubmarines/World/TubeList.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1226,6 +1226,20 @@
       "rows": [
         "SB54",
         "WM15-WM20"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.981.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.593.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.41.0"
+        }
       ]
     },
     {

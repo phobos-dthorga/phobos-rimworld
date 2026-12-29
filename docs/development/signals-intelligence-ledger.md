@@ -16,8 +16,8 @@ Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or
 - **Nothing ticks.** An entry is written when something happens, and read when something asks.
 - **Only trade is worldwide today.** Flights, caravans and ships are made near the colony alone [C]. A satellite over far country will hear
   trade calls and little else, and that is the truth of the game as it stands.
-- **Two parked handoffs sit beside it.** `rw-s6` replaces `config/save-lists.json` whole, and refuses to land if that file has changed:
-  [what to do about it](#the-two-parked-handoffs).
+- **One parked handoff sits beside it.** `rw-s6` replaces `config/save-lists.json` whole, and refuses to land if that file has changed:
+  [what to do about it](#the-parked-handoff).
 - **The knowledge change (SI35) is wider than the record said**: the submarine's sonar files under the player's faction too, and a watch
   station's own card reads by that name. Moving one without the other would empty the card with no error.
 
@@ -293,15 +293,14 @@ The mod taken out leaves one unknown component, as any of ours does.
 world's direction finding for the Prowler (`f35-s18`) and the gunship's radar being heard (`gs-s4`). The last two file by `Known.Of`, so SI35 serves them unseen.
 The other factions' boats (`sub-s11`) hear by the sonar's rule, whose facts about others do not move.
 
-### The two parked handoffs
+### The parked handoff
 
 | Handoff | Clash | What to do |
 | --- | --- | --- |
 | `rw-s6` (waits for the owner's word) | It replaces `config/save-lists.json` and `tests/test_save_list_keys.py` whole, and refuses if either changed. No other file in common: it edits how a ship is named and sent (`SeaTravellers.cs`, `GameComponent_PhobosSeaTraffic.cs`), while this hooks `RoadTravellers.Send`, which both go through | **Best: land `rw-s6` first.** Otherwise the build adds the same list to both its copies (its `base6` and `rw6` folders) and says so in its notes |
-| `sub-wm-s5-s6` (waits for the owner's word) | None. It edits the ways of learning and what is known of arms, never the kit's own store or rule | Either order |
+| `sub-wm-s5` and `sub-wm-s6` | None. They edit the ways of learning and what is known of arms, never the kit's own store or rule | **Landed on 29 Dec 2026** (Framework 0.981.0): nothing to do |
 
-Both landing scripts were read against `config/decisions.json`: `rw-s6` puts its card before the first, and the submarine's cut two cards out and add at the end. Since
-29 Dec 2026 only the submarine's two are left in that file: the two cards of this plan were answered and taken out.
+The landing script of `rw-s6` was read against `config/decisions.json`: it puts its card before the first, whichever that is.
 
 ## How it is proved
 

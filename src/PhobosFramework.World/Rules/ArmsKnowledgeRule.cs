@@ -28,6 +28,9 @@ public readonly record struct ArmsWord(int Launchers, LoadsKnown Loads, int Load
     /// <summary>That it exists, and no more.</summary>
     public static ArmsWord Bare => new(NotKnown, LoadsKnown.Unknown, NotKnown, NotKnown, NotKnown, LoadsKnown.Unknown);
 
+    /// <summary>What a side takes to be aboard (Framework 0.981.0): what it learned of the loads, or nothing at all where it knows that every bay is sealed.</summary>
+    public LoadsKnown Armed => Launchers == 0 ? LoadsKnown.None : Loads;
+
     /// <summary>Whether its owner can tell that this side knows of it.</summary>
     public bool Told => ToldTick != NotKnown;
 }

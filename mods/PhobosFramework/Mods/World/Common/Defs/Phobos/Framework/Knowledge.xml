@@ -30,11 +30,12 @@
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
   <!-- Framework 0.937.0 (YD29 in docs/development/strategic-submarine-yard.md): one of their people walked past a great work of the colony's while it was
-       built, and got home. Its detail is how many stages stood then. Nobody forgets such a sight. The colony knows, as it saw them look. -->
+       built, and got home. Its detail is how many stages stood then. Nobody forgets such a sight. The colony knows, as it saw them look. Since Framework 0.981.0 a visitor who
+       passes a finished missile boat at her berth, or a strike silo, tells of it the same way (the owner's card wm-visitor-berth). -->
   <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
     <defName>PhobosFramework_WayWorkSeen</defName>
     <label>seen by a visitor of theirs</label>
-    <description>One of their people walked past while it was being built, and told of it at home.</description>
+    <description>One of their people walked past it, and told of it at home.</description>
     <newer>Replace</newer>
     <colonyTold>true</colonyTold>
     <tellsOf>true</tellsOf>
@@ -144,6 +145,18 @@
     <defName>PhobosFramework_WayDeclared</defName>
     <label>told by her people</label>
     <description>A harbour of theirs asked what the boat carries, and her people answered.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- WM17 (Framework 0.981.0): a treaty that limits launchers was signed, and they were told of every one, truthfully. It tells nothing of where a boat is at sea; a silo and a berth
+       do not move, so whoever knows of one knows where it is. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayToldByTreaty</defName>
+    <label>told by treaty</label>
+    <description>A treaty between you limits launchers, and under it they are told of each one.</description>
     <newer>Replace</newer>
     <forgetWhenEnded>true</forgetWhenEnded>
     <colonyTold>true</colonyTold>

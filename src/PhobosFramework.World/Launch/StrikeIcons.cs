@@ -27,6 +27,10 @@ public static class StrikeIcons
     /// draft icon should that ever be missing.</summary>
     public static readonly Texture2D TakeAboard = Get("TakeAboard", ContentFinder<Texture2D>.Get("UI/Commands/LoadTransporter", reportFailure: false) ?? TexCommand.Draft);
 
+    /// <summary>Sealing a launch bay, and opening it again (Framework 0.981.0): the game's own forbid and allow marks until ours are drawn.</summary>
+    public static readonly Texture2D SealBay = Get("SealBay", TexCommand.ForbidOn);
+    public static readonly Texture2D OpenBay = Get("OpenBay", TexCommand.ForbidOff);
+
     /// <summary>The strike button's icon: two keys while that setting is on.</summary>
     public static Texture2D Fire => Launch.TwoKeys.On ? TwoKeys : TexCommand.Attack;
 

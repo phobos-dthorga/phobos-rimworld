@@ -4,6 +4,23 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-29 - Draft
+
+Her tubes in her window, and tubes that can be sealed (docs/development/strategic-submarine-world.md): slice sub-wm-s6, row WM19, on the owner's go of 16 Dec 2026. Needs D'thorga Framework 0.981.0, in one
+commit with it. The texts are agent-authored ones the owner has not revised. No setting is added, removed or given a new default.
+
+### Added
+
+- **Her window lists her tubes, and what is in each.** Click an empty one to have it sealed: it then takes no missile, and does not count under a launcher limit treaty. Builders do it from beside her, while she lies surfaced on a map.
+
+### Changed
+
+- A neighbour that has been told of all her tubes, and that every one is sealed, no longer holds back for fear of her.
+
+### Save compatibility
+
+- Safe to update mid-game. After going back to an older version, sealed tubes are open again.
+
 ## [0.40.0] - 2026-12-29 - Draft
 
 She may be held in another side's port (docs/development/strategic-submarine-world.md): slice sub-wm-s4, rows WM22 and WM23, on the owner's go of 16 Dec 2026. Needs D'thorga Framework 0.974.0, in one commit

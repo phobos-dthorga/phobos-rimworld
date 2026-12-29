@@ -82,6 +82,30 @@
   <PhobosRadioPort_PaperCalled>Our {BOAT} called at {TOWN}, and lay at the quay of {FACTION} for all to see.</PhobosRadioPort_PaperCalled>
   <PhobosRadioPort_PaperNuclear>{TOWN} would not receive our {BOAT}. {WHY}, and our people told them that she carries nuclear warheads.</PhobosRadioPort_PaperNuclear>
   <PhobosRadioPort_PaperSilent>{TOWN} would not receive our {BOAT}. {WHY}, and our people would neither confirm nor deny what she carries.</PhobosRadioPort_PaperSilent>
+  <!-- A treaty that limits launchers (Radio 0.593.0). A launcher is a strike silo or one tube of a submarine, loaded or not, unless it is sealed. -->
+  <PhobosRadioLimit_NoNumber>Choose how many launchers you may hold.</PhobosRadioLimit_NoNumber>
+  <PhobosRadioLimit_OfferHeld>{LIMIT} launcher(s): what you hold now</PhobosRadioLimit_OfferHeld>
+  <PhobosRadioLimit_OfferFewer>{LIMIT} launcher(s): {OVER} to seal or take down within {DAYS} days</PhobosRadioLimit_OfferFewer>
+  <PhobosRadioLimit_OfferMore>{LIMIT} launcher(s): room for {ROOM} more, for which they ask {TRUST} more trust</PhobosRadioLimit_OfferMore>
+  <PhobosRadioLimit_Signed>You may hold at most {LIMIT} launcher(s): strike silos and submarine tubes, loaded or not. You hold {HELD}. Sealed ones and interceptor silos do not count.</PhobosRadioLimit_Signed>
+  <PhobosRadioLimit_Told>You have told {FACTION} of each one:\n{LIST}</PhobosRadioLimit_Told>
+  <PhobosRadioLimit_ToldNone>You have told {FACTION} that you hold none.</PhobosRadioLimit_ToldNone>
+  <PhobosRadioLimit_ToldLine>{THING}: {COUNT}</PhobosRadioLimit_ToldLine>
+  <PhobosRadioLimit_ComeDown>That is {OVER} too many. Seal them or take them down by {DATE}, when you tell them the count again.</PhobosRadioLimit_ComeDown>
+  <PhobosRadioLimit_Rules>{FACTION} checks with its own satellites and listeners. Any of these breaks the treaty, once they see it: more launchers than the number, a sealed one opened without telling them, a new roof over one, or their satellite blinded. Their trust in you would fall by {COST}, and others would hear of it.</PhobosRadioLimit_Rules>
+  <PhobosRadioLimit_Row>At most {LIMIT} launcher(s); you hold {HELD}</PhobosRadioLimit_Row>
+  <PhobosRadioLimit_RowOver>({OVER} to seal or take down by {DATE})</PhobosRadioLimit_RowOver>
+  <PhobosRadioLimit_BrokenLabel>{FACTION} says you broke your launcher limit treaty</PhobosRadioLimit_BrokenLabel>
+  <PhobosRadioLimit_BrokenOver>{FACTION} counts {COUNT} launchers of yours, and your treaty allows {LIMIT}.</PhobosRadioLimit_BrokenOver>
+  <PhobosRadioLimit_BrokenReopened>{FACTION} has seen that you opened a sealed launcher again without a word to them: {THING}.</PhobosRadioLimit_BrokenReopened>
+  <PhobosRadioLimit_BrokenCovered>{FACTION} has seen that you built a roof over a launcher since the treaty was signed: {THING}.</PhobosRadioLimit_BrokenCovered>
+  <PhobosRadioLimit_BrokenBlinded>You blinded the satellite that {FACTION} checks your launchers with, using your {THING}.</PhobosRadioLimit_BrokenBlinded>
+  <PhobosRadioLimit_BrokenCost>The treaty is over. Their trust in you falls by {COST}, and every faction you have met hears of it.</PhobosRadioLimit_BrokenCost>
+  <PhobosRadioLimit_Satisfied>{FACTION} counted {COUNT} launchers of yours and asked about it. You showed them the {HELD} you hold, and they are satisfied.</PhobosRadioLimit_Satisfied>
+  <PhobosRadioLimit_Alert>Too many launchers</PhobosRadioLimit_Alert>
+  <PhobosRadioLimit_AlertDesc>You hold {HELD} launcher(s), more than a treaty of yours allows. A launcher is a strike silo or one tube of a submarine, loaded or not. Seal some or take them down: a silo has a button for it, and a submarine's tubes are in her window.\n\n{LINES}</PhobosRadioLimit_AlertDesc>
+  <PhobosRadioLimit_AlertUntil>{FACTION} allows {LIMIT}: {OVER} too many. You have until {DATE}.</PhobosRadioLimit_AlertUntil>
+  <PhobosRadioLimit_AlertNow>{FACTION} allows {LIMIT}: {OVER} too many. Once they see it, you have broken the treaty.</PhobosRadioLimit_AlertNow>
   <PhobosRadioDiplomacy_TermYears>{YEARS} year(s)</PhobosRadioDiplomacy_TermYears>
   <PhobosRadioDiplomacy_TermUntilEnded>until ended</PhobosRadioDiplomacy_TermUntilEnded>
   <PhobosRadioDiplomacy_WayDesk>by radio desk</PhobosRadioDiplomacy_WayDesk>

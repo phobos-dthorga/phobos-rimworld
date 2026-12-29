@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Phobos.Framework.Launch;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Sea;
 using Phobos.Framework.WorldMap;
@@ -27,13 +27,11 @@ public static class SeaReach
     static World? world;
     static readonly Dictionary<int, List<PlanetTile>> deepEnough = new();
     static readonly Dictionary<(int Faction, int Tiles, int Floor), (int Towns, bool Reached)> answers = new();
-    /// <summary>The longest reach of any missile a design's tubes take, in km. A cache by design: Defs do not change once the game is up.</summary>
-    static readonly Dictionary<ThingDef, float> longest = new();
 
     /// <summary>Whether any town of a side's is within reach of this boat's longest missile, from some sea she can dive in.</summary>
     public static bool Reaches(Pawn boat, Faction other)
     {
-        int tiles = (int)(LongestKm(boat) / WorldScaleRule.KilometresPerTile);
+        int tiles = (int)(KnownArms.LongestReachKm(boat) / WorldScaleRule.KilometresPerTile);
         if (tiles <= 0) return false;
         if (world != Find.World)
         {
@@ -69,17 +67,6 @@ public static class SeaReach
         foreach (PhobosDepthRung rung in ladder.rungs)
             if (rung.hidden) return (int)(rung.depthMetres + ladder.keelClearanceMetres);
         return 0;
-    }
-
-    static float LongestKm(Pawn boat)
-    {
-        if (longest.TryGetValue(boat.def, out float known)) return known;
-        float most = 0f;
-        if (LaunchPoints.HullOf(boat) is { } hull)
-            foreach (IPhobosLaunchPoint tube in hull.LaunchPoints)
-                foreach (ThingDef item in PhobosLaunchLoadExtension.AllOfKind(LaunchLoadKind.Strike))
-                    if (PhobosLaunchLoadExtension.Of(item) is { } load && load.warhead != WarheadKind.Decoy && load.reachKm > most && tube.CanTake(item)) most = load.reachKm;
-        return longest[boat.def] = most;
     }
 
     /// <summary>An even few thousand of the world's sea tiles with a floor at least this deep.</summary>

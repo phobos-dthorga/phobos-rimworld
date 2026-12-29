@@ -43,13 +43,18 @@ public interface IPhobosNoticedWork : IBuildingWork
     void CarriesOn(int begunTick);
 }
 
-/// <summary>Somebody of another faction's who saw a work, and has not left with word of it yet.</summary>
+/// <summary>Somebody of another faction's who saw a work, or a finished thing that launches missiles, and has not left with word of it yet.</summary>
 public sealed class PhobosWorkWitness : IExposable
 {
+    /// <summary>What <see cref="launchers"/> is for one who has only seen it being built.</summary>
+    public const int NotCounted = -1;
+
     public Pawn? pawn;
     public Faction? faction;
     /// <summary>The work, by its ID number, and how many stages stood when they last saw it.</summary>
     public int work, stages;
+    /// <summary>How many of its launchers they counted once it was finished (Framework 0.981.0), or <see cref="NotCounted"/>.</summary>
+    public int launchers = NotCounted;
 
     public void ExposeData()
     {
@@ -57,6 +62,7 @@ public sealed class PhobosWorkWitness : IExposable
         Scribe_References.Look(ref faction, "PhobosFaction");
         Scribe_Values.Look(ref work, "PhobosWork");
         Scribe_Values.Look(ref stages, "PhobosStages");
+        Scribe_Values.Look(ref launchers, "PhobosLaunchers", NotCounted);
     }
 }
 

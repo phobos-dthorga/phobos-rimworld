@@ -63,7 +63,7 @@ public class SubmarinesMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Submarines";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.40.0";
+    public const string ModVersion = "0.41.0";
     public const string LogPrefix = "[D'thorga Submarines]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Submarines");
@@ -85,6 +85,7 @@ public class SubmarinesMod : SettingsBookMod
         HerDeck.Register();
         HerAir.Register();
         KnownToOthers.Register();
+        TubeList.Register();
         Framework.Setup.SetupSettings.Choice("submarines.buildPace", this, () => "PhobosSubmarines_SettingBuildPace".Translate(),
             () => "PhobosSubmarines_SettingBuildPaceDesc".Translate(), () => Settings.buildPace, x => Settings.buildPace = x, BuildPace.Normal,
             (BuildPace[])System.Enum.GetValues(typeof(BuildPace)), x => ("PhobosSubmarines_BuildPace" + x).Translate());

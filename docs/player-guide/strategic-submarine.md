@@ -102,6 +102,7 @@ Fit them in her **Upgrades** tab. A sister boat takes the same three.
 | **Whoever sells you metal** | You buy 4,000 silver's worth of metals from towns within 60 days, once she is laid down | Stock up first, or mine your own |
 
 - **A visitor who never gets home tells nobody.** Their people will hold their death against you, as always.
+- **Once she is finished**, visitors and satellites tell of her [at her berth](missile-boat-and-the-world.md#who-knows-of-her) too.
 - **A hostile satellite's picture brings the next raid to her first.** For five days after it, a raid from that faction spends up to three hours on her before
   anything else, undoing work on the stage under way. Finished stages are safe, and she can't be destroyed. No extra raid comes for her.
 - **To stop that**, roof the dock before they pass, or turn off "Hostile satellites aim raids" (D'thorga Signals and Society, Satellites).
@@ -126,7 +127,8 @@ The strategic submarine carries **eight tubes**, loaded from her hold. (So does 
 development mode makes, for testing.)
 
 1. **Put strike missiles in her hold**: any warhead, made at the fabrication bench (research from D'thorga Signals and Society).
-2. Press **Load tubes from the hold**. **Empty tubes into the hold** takes them back out.
+2. Press **Load tubes from the hold**. **Empty tubes into the hold** takes them back out. Her window lists each tube, and
+   [seals one](missile-boat-and-the-world.md#a-treaty-that-limits-launchers) if a treaty limits you.
 3. Press **Launch from a tube** and pick a town or camp on the world map, as a strike silo does: any faction's, within the
    missile's reach. With more than one kind of missile aboard, it asks which to fire first. It works on a map and from the world
    map while she travels.
