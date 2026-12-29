@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the AC-130U is made of, by role (docs/development/parts-bills.md; docs/development/vehicle-ac130u.md, GS28), as the C-27J's bill. Her
+       blueprint's cost list is her shell and plates; each role is filled at start-up by an installed mod's part where it suits her weight, and by
+       ours otherwise. Four turbine engines, each with its gearbox (the rotor drive standing in [I]), its four-blade propeller and its generator; two
+       hydraulic systems, the boosters and the utility [C]; four actuators, for the ramp, the flaps, the undercarriage and the tail [A]; two wing
+       tanks; three undercarriage legs; two batteries. Counts follow the real layout where known; what each costs is authored. -->
+  <Phobos.VehicleSystems.PhobosVehicleBillDef>
+    <defName>PhobosBill_AC130U</defName>
+    <label>AC-130U Spooky II parts</label>
+    <target>Phobos_AC130U_Blueprint</target>
+    <!-- Turbines: without this word the engine roles are filled by the piston-engine supply. -->
+    <tags>
+      <li>Turbine</li>
+    </tags>
+    <parts>
+      <Engine1>1</Engine1>
+      <Engine2>1</Engine2>
+      <Engine3>1</Engine3>
+      <Engine4>1</Engine4>
+      <RotorDrive>4</RotorDrive>
+      <RotorBlades>4</RotorBlades>
+      <FlightControl>2</FlightControl>
+      <Avionics>1</Avionics>
+      <Actuator>4</Actuator>
+      <FuelTank>2</FuelTank>
+      <LandingGear>3</LandingGear>
+      <Alternator>4</Alternator>
+      <Battery>2</Battery>
+      <Wiring>1</Wiring>
+      <HydraulicPump>2</HydraulicPump>
+      <HydraulicLines>1</HydraulicLines>
+    </parts>
+  </Phobos.VehicleSystems.PhobosVehicleBillDef>
+</Defs>

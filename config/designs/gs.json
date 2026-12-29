@@ -33,7 +33,7 @@
         },
         {
           "id": "gs-s1.3",
-          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon, propellers, guns and stores: all but the 105 mm gun staged on K:, 29 Dec 2026 (export_ac130u.py); they ship with her Def in gs-s2, in dark gunship grey (the owner, 29 Dec 2026)",
+          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon, propellers, guns and stores: all but the 105 mm gun, 29 Dec 2026 (export_ac130u.py). Body, paint, icon, propellers and damage looks shipped with her Def in gs-s2, in dark gunship grey (the owner, 29 Dec 2026); each gun, shield and bomb ships with the slice that makes it work",
           "waits": [
             "the 105 mm gun's pick (piece gs-s1.2), to lay it on"
           ]
@@ -49,27 +49,28 @@
     },
     {
       "id": "gs-s2",
-      "name": "The aircraft: her Def, loadout of four turboprops, parts and armour by class, flight figures, crew, research, parts bill and buying one",
+      "name": "The aircraft: her Def, loadout of four turboprops, parts and armour by class, flight figures, crew, research, parts bill and buying one; unarmed until gs-s3, with an engine kit and a spall liner as her first upgrades (the owner, 29 Dec 2026)",
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
         "mods/PhobosVehicles/Patches/",
         "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
         "mods/PhobosVehicles/Mods/C130Hercules/Defs/Loadouts_C130Hercules.xml",
-        "mods/PhobosVehicles/Mods/VehicleRaid/",
+        "mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/JointFields.xml",
         "config/vehicle-standard.json",
-        "config/trade-stock.json",
+        "docs/player-guide/spooky-ii.md",
         "docs/player-guide/aircraft-and-sling-loads.md",
         "record: docs/development/vehicle-ac130u.md",
         "record: docs/development/vehicle-standard.md"
       ],
-      "go": "waits",
-      "after": ["gs-s1"],
-      "waits": [
-        "the low loader's uncommitted draft (worktree ll-build) shares config/fitting-depth.json, config/test-evidence.json and D'thorga Vehicles' changelog",
-        "docs/player-guide/aircraft-and-sling-loads.md is at its budget: tighten it first"
-      ],
-      "rows": ["GS1", "GS3-GS6", "GS28", "GS29", "GS36"]
+      "go": {"date": "2026-12-29", "words": "Yes, build it"},
+      "rows": ["GS1", "GS3-GS6", "GS28", "GS29", "GS36"],
+      "tests": ["3441", "3442", "3443", "3444", "3445", "3446", "3447", "3448", "3449"],
+      "built": [
+        {"mod": "PhobosVehicles", "version": "0.193.0"},
+        {"mod": "PhobosRadioFramework", "version": "0.591.2"}
+      ]
     },
     {
       "id": "gs-s3",
@@ -87,6 +88,8 @@
       "after": ["gs-s2", "pf-s3"],
       "waits": [
         "it keeps rows PF5 and PF11 of the aeroplane flight record as they are",
+        "the 105 mm gun's picture (piece gs-s1.2): the owner runs its two tries, then picks; the 25 mm and 40 mm are exported and ship with this slice",
+        "her circles, 34, 46 and 58 cells since gs-s2, held against each gun's reach",
         "a recording to show three self-aiming guns on one aircraft cost nothing worth noting"
       ],
       "rows": ["GS7-GS13"]
@@ -111,7 +114,7 @@
     },
     {
       "id": "gs-s5",
-      "name": "Keeping her alive: her factory armour and defensive aids, and the protection menu on her",
+      "name": "Keeping her alive: her defensive aids from the factory and the rest of the protection menu on her (her armour and spall liner came in gs-s2)",
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/",

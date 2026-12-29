@@ -1,8 +1,9 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows GS1 to GS36; no Def, code or sound exists for her. **Slice `gs-s1`, her pictures, has begun** (the owner's go: card `gs-picture-cap`, 29 Dec 2026, up to US$5, body first): every picture is planned, **her bare body is picked (try 1,
-the owner, 29 Dec 2026)**, so are her 25, 30 and 40 mm guns, heat shield and small bomb, and all of it is exported and staged, to ship with her Def; her 105 mm gun is asked for again; US$2.70 spent ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). No other slice has a go. Her slices
-are in `config/designs/gs.json`; her five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and none waits. Her sister record is [protection for our aircraft](aircraft-protection.md).
+**Status (29 Dec 2026):** **she flies, unarmed: slice `gs-s2` is built** (D'thorga Vehicles 0.193.0; [as built](#as-built-the-aircraft-slice-gs-s2-29-dec-2026)): her Def, loadout, armour, thirteen seats, flight, research, price, first two
+upgrades and her pictures. Of her pictures (`gs-s1`), the 105 mm gun waits for its new tries and the ten icons for their night run ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). Her guns
+(`gs-s3`), eyes, factory defences, later fits and sounds are designed and not built, and none of those slices has a go. Rows GS1 to GS36; her slices are in `config/designs/gs.json`; no card waits. Her sister record is
+[protection for our aircraft](aircraft-protection.md).
 
 The owner, 29 Dec 2026, after flying the [C-27J](vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -40,9 +41,13 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | How many people should she seat (GS6; card `gs-crew`)? | **All thirteen seats; three can fly and fight** · Nine seats · Six seats | All thirteen seats; three can fly and fight |
 | When she later gets the Ghostrider's 30 mm gun, which guns does it take the place of (GS22; card `gs-ghostrider-guns`)? | **Both: the 25 mm and the 40 mm** · The 25 mm only · Neither: no 30 mm for her | Both: the 25 mm and the 40 mm |
 | May raiders ever bring one against you (GS30; card `gs-raiders-fly-her`)? | **Only if I switch it on** · Never · Yes, in the richest raids | Only if I switch it on |
+| Her guns fire only from `gs-s3`: until then, how should she appear? | **Unarmed, and says so** · Guns drawn, not firing · Dev mode only until `gs-s3` | "You're welcome to propose the next slice." No option was chosen, so **the agent's lean stands** [A]: unarmed, and her description says so |
+| What should her upgrade tree start with? | **Engine kit** · Engine kit and spall liner · No upgrades until `gs-s5` | Engine kit and spall liner |
+| What should she cost? | **Twice the Spartan** (30,000 silver) · Three times the Spartan (45,000) · A little over the Osprey (22,000) | "37,500 silver ^ ^" |
+| Build slice `gs-s2` as planned? | **Yes, build it** · Not yet · Change the plan first | Yes, build it |
 
-The first three rows were answered in the session; the other five in D'thorga Companion the same day. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
-the card's other answer was "Not yet: no pictures until you say". The other four answers say how a slice is built, not that it may be.
+The first three rows were answered in the session; the next five in D'thorga Companion the same day; the last four in the session that built `gs-s2`, the same evening. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
+the card's other answer was "Not yet: no pictures until you say". The Companion's other four answers say how a slice is built, not that it may be.
 
 **Earlier choices this record stands on or reverses:**
 
@@ -121,9 +126,11 @@ Magazine, 2015]. "Puff" was after the song about the magic dragon ([The Aviation
   - The card offered: our scale at 86 pixels a cell · our scale with her wings as a second picture, to keep 120 · a smaller scale of her own. **The owner chose the first**: one
     picture, 47 by 35 cells at 86 pixels a cell. A second picture for her wings can be tried later if the softness at the closest zoom bothers them [A].
   - **Footprint** 5 by 15 cells [A, the C-27J's 5 by 11 lengthened for her fuselage]; a hit box 7 cells wide under Combat Extended [A].
-- **GS3. Loadout** [A]: four turboprops through gearboxes (the turboshaft kind standing in, as on the C-27J), fly-by-wire hydraulics, avionics, wing tanks.
+- **GS3. Loadout** [A]: four turboprops through gearboxes (the turboshaft kind standing in, as on the C-27J), hydraulics, avionics, wing tanks.
+  - **Corrected when built: cables with hydraulic help, not fly-by-wire**, as this row first said. So she keeps 70% of her flight control with her hydraulics lost, from the factory
+    ([why](#what-differs-from-the-design)).
   - The T56 drivetrain exists already for his Hercules (`PhobosDrivetrain_T56`, in the tie-in folder that loads only with his mod) [code]. Ours needs it without his mod: the Def
-    moves to where both can read it, in the change that adds its second user (the libraries rule).
+    moves to where both can read it, in the change that adds its second user (the libraries rule). **Moved in 0.193.0**: `Defs/Phobos/Vehicles/AC130U/Drivetrain_T56.xml`.
   - Weights from the real figures: 34,400 kg empty, 70,300 kg at most.
 - **GS4. Parts and armour by class** [A]. Her skin is Skin, as any transport's. Her crew stations, magazines and critical systems start at **Heavy machine gun** from the factory.
   - **Why that class**: her source names a threat, one 37 mm high-explosive shell at 10,000 ft. That is a bursting shell's fragments at long range, not an armour-piercing shot, so
@@ -178,7 +185,7 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 - **GS19. From the factory** [A]: her armour (GS4); radar and missile warning; chaff and flares; two jammers; a directional infrared jammer; heat shields on all four engines. Each is
   an entry of a kind that exists (defensive aids, the jamming pod's rule, the heat figure).
 - **GS20. The same menu as the Spartan's** [A]: every row of [protection](aircraft-protection.md) that her factory fit lacks, tanks first: foam or inerting, fire bottles, a spall
-  liner behind her plates.
+  liner behind her plates. **The spall liner came first**, in `gs-s2` (the owner's pick), and any vehicle's tank fittings and the two fire bottles already fit her.
 - **GS21. She flies higher** [A]: pressurised, so her people need no oxygen kit at the heights between tiles where others do ([flight](systems/flight.md)).
 
 ## Growing: the Ghostrider's fits (slice `gs-s6`)
@@ -231,7 +238,8 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
   - **Exported and staged, 29 Dec 2026** ([what came out](../../assets/phobos-vehicles/requests/ac130u-paid-record.md#exported-and-staged)), all but the 105 mm gun, by `assets/phobos-vehicles/export_ac130u.py`: a canvas of
     4,096 x 3,072 px, in steps of 256 px as the C-27J's is ([why](vehicle-c27j.md#a-canvas-waylith-keeps-packed-built-29-dec-2026)). **`gs-s2` ships them with her Def** [A]: run the exporter with `--out`, and take the Def's
     lines from `python scripts/art/vehicle_looks.py xml` and the layout. She is wider than long, so her Def also takes `displayRotation` North and `uiIconScale` 0.75, to show all of her in the menus: the owner's answer
-    for the C-27J ("Yes, all of her", 29 Dec 2026), whose card said hers would take the same.
+    for the C-27J ("Yes, all of her", 29 Dec 2026), whose card said hers would take the same. **Shipped in 0.193.0**: her body, paint, icon, propellers and damage looks. The guns, shields and bombs stay
+    staged until the slice that makes each work, since the game loads every picture in a mod's folder.
   - **She leaves the factory in dark gunship grey** [O, card `ac130u-grey`, 29 Dec 2026]: her Def's `color` is (96, 103, 109). The player can repaint her.
 - **GS35. Her own sounds** [A]: four turboprops, and each gun's own voice. They wait for a go for generating.
 
@@ -244,17 +252,85 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 - **Speed slipping back**: one more large aircraft with a wide hit box; three turrets that aim by themselves. Measured in a recording before `gs-s3` is called done.
 - **Secrets**: what her sensors show the player is only what they really see; an enemy's Spooky II shows no more than any vehicle's Health tab does.
 
+## As built: the aircraft (slice `gs-s2`, 29 Dec 2026)
+
+D'thorga Vehicles 0.193.0, on the owner's go ("Yes, build it"). Defs and patches only: no code, no setting, no new D'thorga Framework. Test rows 3441 to 3449.
+
+**What the owner decided**: the price, 37,500 silver; the first two upgrades; and, from before, her size, colour, thirteen seats and that no raider brings her. **Everything else here is the agent's**, for the owner
+to revise.
+
+| What | As built | Where the figure comes from |
+| --- | --- | --- |
+| Footprint and picture | 5 by 15 cells; drawn 47.6 by 35.7 | GS2 |
+| Weight | 34,382 kg empty, 70,300 kg at most; 5,000 kg of cargo room, for ammunition and stores | Real [S]; the cargo room is the agent's |
+| Fuel | 5,930 units, 335 a day: about 17.7 days | Tanks of a C-130H at the Spartan's units; the burn worked out from about 5,000 lb an hour in cruise [C, unsourced] |
+| Between places | 483 km/h (300 mph), best at 6,100 m, never above 9,144 m, pressurised | FAS and The Aviation Zone [S]; of their two ceilings, the higher |
+| Over a map | 7.2 cells a second; turns at 13 degrees a second; circles of 34, 46 and 58 cells | The Spartan's figures scaled by speed and weight |
+| Strips | 20 to 55 cells to take off, 35 to land; any level ground | GS5 |
+| Seats | Thirteen; two pilots needed | GS6 [O] |
+| Research | **Four-engined gunship**, 6,500, after turboprop transport | A little over the tiltrotor's 6,000 |
+| To build | 3,250 steel, 275 plasteel and 57 components, with four turbines, four gearboxes, four propellers and her other parts | The Spartan's, by the price's ratio |
+| To buy | 37,500 silver from a close ally; an arms dealer would ask 56,250 (JK23) | [O]; no trader deals in arms yet |
+
+**Her armour**, by [the classes](systems/vehicle-damage.md#armour-classes-and-the-wider-target):
+
+| Class | Where |
+| --- | --- |
+| Heavy machine gun | The outer parts over her people (cockpit, control booth, gun deck); inside, the flight controls, hydraulics, avionics and both ammunition racks |
+| Splinter | Engines and propeller gearboxes |
+| Skin | Everything else: nose body, wings with their tanks, engine cowlings, tail, wheels |
+
+**Her upgrades.** The engine kit is real: Rolls-Royce's Series 3.5 for the T56, flown on a US Air Force C-130H in 2012, "demonstrated reduction in fuel consumption by 9.7%"
+([Airforce Technology, 11 Dec 2012](https://www.airforce-technology.com/news/newsrolls-royce-and-usaf-complete-flight-testing-of-upgraded-t56-engine) [S]). Only the fuel is modelled; the article's "over 22% in reliability" is not. The spall liner covers all three crewed places, so it is larger
+than the Spartan's: 34 cells, ten panels, 250 kg. The tree keeps the left for her guns and fits, and columns 29 and up for protection.
+
+<!-- upgrade-tree: Phobos_AC130U_UpgradeTree -->
+```mermaid
+flowchart TB
+  EngineSeries35["Series 3.5 engine kit"]
+  PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
+  classDef tiein stroke-dasharray: 5 5
+  class PhobosSpallLiner tiein
+```
+
+### What differs from the design
+
+- **Unarmed, and she says so.** Her blueprint, her description and the seller's all say that her gun positions are empty. Her gun, shield and bomb pictures are not shipped (GS34).
+- **Plates are on her outer parts, not hidden inside** (GS4 said "crew stations"). The code settled it: spall is thrown only off an **outer** plate of the rifle class or better
+  (`Service/Spall.cs`), so with plates only inside, the liner the owner picked would have done nothing, and every round would have come through her skin first. The Spartan's crew plates work the same way.
+- **Cable controls from the factory** (GS3 said fly-by-wire). A C-130's controls are "mechanical systems with hydraulic boost", and with it lost "the aircraft can still be flown"
+  [S, **unverified**: the page summary of [a training document on Scribd](https://www.scribd.com/presentation/669771552/Flight-Controls1), "C-130 Aircraft Flight Control Overview"]. That the mechanical part is cables is our inference [I].
+- **She is a Transport to Vehicle Framework, not Combat.** Its own raids choose vehicles by that word (land vehicles only, today). `tests/test_ac130u_not_raided.py` holds that and three more ways a raider could
+  get her: our raid flights, VehicleRaid's lists, the sky's traffic. **For the owner's switch (GS30)** a template entry is still to be written, in `gs-s8`.
+- **Two ammunition racks are parts of hers now**, empty until `gs-s3`: a part added later in the middle would shift every saved part after it.
+- **Sounds are the Spartan's**, a little lower, until `gs-s7`.
+- **The engine kit borrows the engine economy tune's icon** until one is drawn.
+- **No missile warner, flares or jammers**: all of GS19 but her armour is `gs-s5`.
+
+### Checked against the other designs
+
+| Design | What it meant for her |
+| --- | --- |
+| [Vehicle standard](vehicle-standard.md) | On both VS10 lists: a fridge bay, water tank, outlets and a galley, as his C-130 has. Lamps, oil sumps and freezing fuel come with the kind |
+| [Aeroplane flight](aeroplane-flight.md) | Every rule taken as it is; only figures are hers (PF2 to PF11) |
+| [Protection](aircraft-protection.md) | Fire bottles for engines and crew (GP16), tank fittings (GP14, GP15), manual reversion (GP18). `gp` rows still to come take her as they take the Spartan |
+| [Keeping the F-35B](vehicle-f35b-keeping.md) | Bought by its rule, with a sale Def of her own; no second way added |
+| [Airmanship](airmanship.md) | Her glide: 13 to 1 at 80 m a second, read over a map now, and between places once slice `am-s1` lands |
+| [VehicleRaid](vehicleraid-tie-in.md) | In none of its lists, on purpose |
+| [Joint research](../player-guide/joint-research.md) | Her research is in the field machines' field |
+| [The low loader](vehicle-low-loader.md) | Its draft shares four lists and D'thorga Vehicles' changelog with this slice, which landed first |
+
 ## Slices
 
-**`gs-s1` has the owner's go** (card `gs-picture-cap`, 29 Dec 2026); the others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
+**`gs-s1` and `gs-s2` had the owner's go**, both 29 Dec 2026, and `gs-s2` is built; the others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
 
 | Slice | What | After |
 | --- | --- | --- |
-| `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Has its go** |
-| `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | `gs-s1` |
+| `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Has its go**; the 105 mm gun and the icons are left |
+| `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | **Built, 29 Dec 2026** |
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | `gs-s2` |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | `gs-s2` |
-| `gs-s5` | Keeping her alive: her factory fit and the protection menu (GS19 to GS21) | `gs-s2`; `gp-s1` to `gp-s4` |
+| `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | `gs-s2`; `gp-s1` to `gp-s4` |
 | `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control package, wing stores, ramp tubes (GS22 to GS25) | `gs-s3`; `f35-s3` (its piece `f35-s3.4`) |
 | `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |
 | `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |

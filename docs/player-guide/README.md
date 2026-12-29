@@ -33,7 +33,7 @@ Eleven mods. **Needs** is what must be switched on with it, or the mod does not 
 | Mod | What it does | Needs | Chapter |
 | --- | --- | --- | --- |
 | [D'thorga Framework] | The shared library; with Vehicle Framework, every vehicle needs looking after | Harmony | [Vehicles] (five chapters), [Camping], [Identity] |
-| [D'thorga Vehicles] | Working trucks, trailers and the V-22 Osprey; real figures for other mods' vehicles | VF, D'thorga Framework | [Working vehicles] (eight chapters) |
+| [D'thorga Vehicles] | Working trucks, trailers and aircraft; real figures for other mods' vehicles | VF, D'thorga Framework | [Working vehicles] (fourteen chapters) |
 | [D'thorga Medical] | Burns and smoke, doctors who act on their own, hospital kit, radiation control | Harmony, D'thorga Framework, VEF | [Medical] (four chapters) |
 | [D'thorga Factory Additions] | Belts from any storage, an automated fabrication bay, new bills | Harmony, D'thorga Framework, VEF, VFE - Factory | [Factory] |
 | [D'thorga Patches] | Fixes and honest costs for other authors' mods, each only while that mod is on | Harmony, D'thorga Framework | [Patches] (four chapters) |
@@ -165,7 +165,8 @@ the same way; each mod's README lists its own.
 | [Trailers](trailers.md) | D'thorga Vehicles | Towing, the flatbed, the water, fuel and paste bowsers, and the shower trailer |
 | [The field kitchen](field-kitchen.md) | D'thorga Vehicles | The Billy: a kitchen tent at camp, and cooking for a caravan on the road |
 | [Truck armour](truck-armour.md) | D'thorga Vehicles | Kits, the gun ring, smoke dischargers and spall |
-| [The Osprey and the Spartan](osprey-and-spartan.md) | D'thorga Vehicles | Our two aircraft: flying over the map, the cabin, ropes, hoist, drops |
+| [The Osprey and the Spartan](osprey-and-spartan.md) | D'thorga Vehicles | Our transports: flying over the map, the cabin, ropes, hoist, drops |
+| [The Spooky II](spooky-ii.md) | D'thorga Vehicles | Our four-engined gunship: getting one, flying it, what protects it |
 | [Bombs from the ramp](bombs-from-the-ramp.md) | D'thorga Vehicles | The C-27J's bombs and fuel drums |
 | [Submarines](submarines.md) | D'thorga Vehicles and D'thorga Framework | Running a submarine: dive, hide, listen, ping, do research at sea |
 | [The strategic submarine](strategic-submarine.md) | D'thorga Submarines | Building the great missile boat in a dry dock, her sea trials, her tubes, and how she is found and lost |

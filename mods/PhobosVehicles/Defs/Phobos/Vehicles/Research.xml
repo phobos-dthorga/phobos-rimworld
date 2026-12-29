@@ -282,6 +282,26 @@
     </modExtensions>
   </ResearchProjectDef>
 
+  <!-- The AC-130U Spooky II (docs/development/vehicle-ac130u.md, GS28; D'thorga Vehicles 0.193.0): after the C-27J's, whose airframe and strips it builds on
+       [A]. 6,500 [A]: a little over the tiltrotor's 6,000. Place authored: beside the C-27J, a row above her bombs. -->
+  <ResearchProjectDef ParentName="PhobosResearchTruckBase">
+    <defName>PhobosResearch_AC130U</defName>
+    <label>four-engined gunship</label>
+    <description>A gunship with four turboprops, thirteen seats and plates round its crew. It needs a long strip. Unlocks the AC-130U Spooky II.</description>
+    <baseCost>6500</baseCost>
+    <researchViewX>4</researchViewX>
+    <researchViewY>5.33</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_C27J</li>
+    </prerequisites>
+    <!-- Brand new: it replaces nothing an existing colony has already researched. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
   <!-- The bombs of tonnes the C-27J drops from her ramp (docs/development/ramp-bombs.md; D'thorga Vehicles 0.185.0). Cost and place authored: beside her. -->
   <ResearchProjectDef ParentName="PhobosResearchTruckBase">
     <defName>PhobosResearch_LargeBombs</defName>
@@ -323,7 +343,7 @@
     <defName>PhobosResearch_OspreyArmourKit</defName>
     <!-- The Osprey's alone until D'thorga Vehicles 0.190.0; the C-27J's kits need it too (aircraft-protection.md), and its defName stands. -->
     <label>aircraft armour</label>
-    <description>Ceramic tiles, plates and fibre mats fitted inside an aircraft against rifle fire and fragments, and armoured glass for its cockpit. Fits the V-22 Osprey and the C-27J Spartan.</description>
+    <description>Ceramic tiles, plates and fibre mats fitted inside an aircraft against rifle fire and fragments, and armoured glass for its cockpit. Fits the V-22 Osprey and the C-27J Spartan. With Combat Extended, the AC-130U Spooky II takes a spall liner after it.</description>
     <baseCost>1500</baseCost>
     <researchViewX>3</researchViewX>
     <researchViewY>1.2</researchViewY>

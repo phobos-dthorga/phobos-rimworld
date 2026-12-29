@@ -4,6 +4,30 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.193.0] - 2026-12-29 - Draft
+
+The AC-130U Spooky II, our own four-engined gunship, unarmed until her guns come (docs/development/vehicle-ac130u.md, "As built"; test rows 3441 to 3449): slice gs-s2, on the owner's go of 29 Dec 2026. The owner's:
+her price, her first two upgrades, her thirteen seats, her size and grey, and that raiders bring her only if switched on. Every other figure is agent-authored, for the owner to revise. Her pictures were made with
+generative AI and picked by the owner. Needs D'thorga Framework 0.977.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **The AC-130U Spooky II, a gunship with four turboprops, can be built, bought and flown.** Her guns are not in yet: her three gun positions are empty, and she cannot fire. She is about 47 cells across, seats thirteen,
+  and needs two pilots and a long strip: up to 55 cells to take off, 35 to land. She has no hold and no passenger seats.
+- **Plates protect her crew from heavy machine guns**, and her controls and ammunition racks too. Her wings, tail and wheels are bare.
+- **Research four-engined gunship** (6,500, after turboprop transport) to build her from aircraft parts, or to buy her from a close ally with spacer technology for 37,500 silver, half now and half as she lands.
+- **Two upgrades for her**: a Series 3.5 engine kit, which burns 9.7% less fuel, and, with Combat Extended, a spall liner behind the plates round her crew.
+- **She takes the early-warning dome**, fire bottles for her engines and crew, and the other fittings big aircraft take.
+
+### Save compatibility
+
+- Safe to update mid-game. Before you remove the mod, scrap every Spooky II, as you would any vehicle of ours.
+
+### Compatibility and limits
+
+- Raiders never bring a Spooky II, with VehicleRaid Framework or without.
+- For modders: the T56 turboprop drivetrain now loads with D'thorga Vehicles itself, not only beside the C-130 Hercules mod. Its name is the same.
+
 ## [0.192.5] - 2026-12-29 - Draft
 
 Pictures of their own for the two goods the C-27J's armour is made of (docs/development/aircraft-protection.md, GP21): slice gp-s1.3, on the owner's go and picks of 29 Dec 2026. Made with generative AI. The five

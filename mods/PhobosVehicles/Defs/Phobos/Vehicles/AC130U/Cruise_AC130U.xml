@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Her real speed between world tiles, in a table of her own beside D'thorga Framework's (WorldSpeeds reads every table). 300 mph [S, FAS, "AC-130";
+       she loiters far slower]. The divisor for aircraft no table names is the Framework's 3, repeated here because the first table loaded gives it. -->
+  <Phobos.VehicleSystems.PhobosAircraftCruiseDef>
+    <defName>PhobosAircraftCruise_AC130U</defName>
+    <unlistedDivisor>3</unlistedDivisor>
+    <aircraft>
+      <li><vehicle>Phobos_AC130U</vehicle><cruiseKmh>483</cruiseKmh></li>
+    </aircraft>
+  </Phobos.VehicleSystems.PhobosAircraftCruiseDef>
+</Defs>

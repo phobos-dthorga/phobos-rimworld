@@ -9,7 +9,7 @@ guide](README.md).
 | Also in the air | Page |
 | --- | --- |
 | Parachute drops, allies' supply drops, water drops and the air ambulance | [Drops and rescue from the air](air-drops-and-rescue.md) |
-| Our own Osprey and Spartan | [The Osprey and the Spartan](osprey-and-spartan.md) |
+| Our own aircraft | [The Osprey and the Spartan](osprey-and-spartan.md), [the Spooky II](spooky-ii.md) |
 | Rounds between places, flown by themselves | [Convoys and remote driving](convoys-and-remote.md#an-aircrafts-round) |
 | What every vehicle shares: tabs, wear, batteries | [Vehicle systems](vehicle-systems.md) |
 
@@ -20,7 +20,7 @@ guide](README.md).
   or in fog. **The launch button refuses and says why.** Unload, repair, or wait for cooler air or daylight.
 - **An aircraft idling on the ground with its pilot aboard burns fuel**, and a hover burns more. **Take the pilot out, or undraft it.**
 - **A sling load that is too heavy, or lifted in a gale, strains the hook's mount: repair the mount before it gives way.**
-- **[An aircraft can be shot down over a map](#shot-down-over-a-map)**, yours and raiders'. This starts on. **You then have seconds to choose where it comes down.**
+- **[An aircraft can be shot down over a map](#shot-down-over-a-map)**. **You then have seconds to choose where it comes down.**
 - **Cut the engines drops the aircraft where it is.** Switch the engines off the ordinary way to land first.
 - **A long sea crossing needs the fuel in the tank**: aircraft refuel from cargo only by landing.
 
@@ -54,7 +54,7 @@ guide](README.md).
 | **Night sight** | Aims at night as by day |
 | **Radar** | Gives back half of what rain, fog and snow take from the aim, **while switched on**; finds aircraft ahead on its own scope |
 | **Weather radar** | Instead of the radar: shows the rain where the aircraft is, and aircraft within 15 km. No help with aim |
-| **Early-warning dome** (big transports only: the C-17 and the C-27J) | Instead of the radar: sees aircraft all round and far, but loses a target standing still. Made at the parts bench, fitted from its part. Draws a great deal of power. No help with aim |
+| **Early-warning dome** (big aircraft only: the C-17, C-27J and AC-130U) | Instead of the radar: sees aircraft all round and far, but loses a target standing still. Made at the parts bench. Draws a great deal of power. No help with aim |
 
 **An aircraft's own radar** (with Signals and Society, for its scope):
 
@@ -139,7 +139,7 @@ says when it is not the aircraft's best, and why:
 
 ## Flying a mission
 
-For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md). **Fly a mission...** sends one to work over a place and brings it back.
+For **aircraft that fly over the map**, as [ours](osprey-and-spartan.md) do. **Fly a mission...** sends one to work over a place and brings it back.
 
 - **Over this map**: pick a point. It takes off if it must, circles there with its guns free, and takes any order meanwhile.
 - **Over another place**: pick it on the world map. Three lines show how far it can go: inside the **whole** line it can work there and come home, inside the **dashed** one it only gets
@@ -150,7 +150,7 @@ For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-
 
 ## Stands and coming home
 
-For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md).
+For **aircraft that fly over the map**.
 
 - **Give each aircraft a stand.** Build an **aircraft stand** from the motor pool menu (vehicle parts research, no materials), turned the way it should face, and
   press **Give to an aircraft...**. Its outline is painted to fit, and the paint tool changes its colour.
@@ -250,7 +250,7 @@ rough ground or water it is wrecked. **To land safely, switch the engines off th
 
 ## Shot down over a map
 
-For **aircraft that fly over the map**, such as our [Osprey and Spartan](osprey-and-spartan.md), and raiders' own. **It starts on**; to switch it off, see the last line here.
+For **aircraft that fly over the map**, yours and raiders'. **It starts on.**
 
 **A hurt aircraft carries a sign on its bar**: **H** hurt, **C** coming down, **D** down. Point at it to read what is wrong.
 

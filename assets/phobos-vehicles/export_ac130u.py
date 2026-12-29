@@ -4,9 +4,10 @@ The third aircraft after export_osprey.py and export_c27j.py; what they share is
 
     python assets/phobos-vehicles/export_ac130u.py                 stage into the art tools' working folder (K: on the owner's PC), with cards
     python assets/phobos-vehicles/export_ac130u.py --looks         her looks, guns and stores again, on the body already staged
-    python assets/phobos-vehicles/export_ac130u.py --out mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U      ship
+    python assets/phobos-vehicles/export_ac130u.py --out mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U      ship what her Def draws
 
-**Ship with her Def (slice gs-s2), not before**: the game loads every picture in a mod's folder, drawn or not, and hers take about 130 MiB of graphics memory (worked out, not measured).
+**Only what she draws is shipped**: the game loads every picture in a mod's folder, drawn or not. Her body, propellers and damage looks came with her Def (slice gs-s2).
+Her guns, heat shields and small bombs stay staged until the slice that fits each (WAITS_FOR): take a name out of WAITS_FOR in the change that draws it, and ship again.
 
 What it makes, from the design (docs/development/vehicle-ac130u.md, GS2 and GS34) and the owner's picks of 29 Dec 2026 (requests/ac130u-paid-record.md):
 
@@ -93,7 +94,9 @@ BEHIND_WING_Y = 2400              # The pick's row between the wing's back edge 
 BOMB = G / 'ac130u-small-bomb/ac130u-small-bomb-2.png'
 BOMB_LENGTH_M, BOMB_AHEAD_M = 1.8, 0.85       # Its length [S, GBU-39], and how far its nose stands ahead of the wing
 BOMBS_AT_M = (13.0, 14.0, 15.0, 16.0)         # Metres out from her centre line, each side
-WAITS_FOR = 'her Def (slice gs-s2, docs/development/vehicle-ac130u.md)'   # Take it out of the layout's entries once her Def draws them
+# What no Def draws yet, and the slice of docs/development/vehicle-ac130u.md that will: staged with the rest, never shipped
+WAITS_FOR = {'Gun25': 'her three guns (slice gs-s3)', 'Gun40': 'her three guns (slice gs-s3)', 'HeatShields': 'her factory protection (slice gs-s5)',
+             'Gun30': "the Ghostrider's fits (slice gs-s6)", 'SmallBombs': "the Ghostrider's fits (slice gs-s6)"}
 PREVIEW = {'soil': (92, 76, 58), 'stone': (48, 48, 52)}
 GUNSHIP_GREY = (96, 103, 109)     # The owner's pick (card ac130u-grey, 29 Dec 2026), for her Def's colour in gs-s2; by eye from US Federal Standard 595's 36118 [A]
 
@@ -190,15 +193,17 @@ def bombs_overlay(mapping, body):
     return clear_of_body(canvas, body)
 
 
-def overlays(mapping, out):
-    """What stands on her, each cut to what it shows: the files, and where each goes."""
+def overlays(mapping, out, shipping=False):
+    """What stands on her, each cut to what it shows: the files, and where each goes. Shipping, only what a Def draws."""
     body = Image.open(out / f'{NAME}_north.png').convert('RGBA')
     pictures = {name: gun_overlay(mapping, body, *gun) for name, gun in GUNS.items()}
     pictures |= {'HeatShields': shields_overlay(mapping, body), 'SmallBombs': bombs_overlay(mapping, body)}
     files, places = [], {}
     for name, picture in pictures.items():
+        if shipping and name in WAITS_FOR:
+            continue
         cut, place = vehicle_looks.write_look(picture, out, f'{NAME}_{name}', PIXELS_PER_CELL)
-        places[f'{NAME}_{name}'] = place | {'waits_for': WAITS_FOR}
+        places[f'{NAME}_{name}'] = place | ({'waits_for': WAITS_FOR[name]} if name in WAITS_FOR else {})
         files += cut
     return files, places
 
@@ -211,7 +216,7 @@ def damage_looks(mapping, masks, out):
         cut, looks[f'{NAME}_Damage{name}'] = vehicle_looks.write_look(marks, out, f'{NAME}_Damage{name}', PIXELS_PER_CELL)
         files += cut
     cut, looks[f'{NAME}_DamageGlass'] = vehicle_looks.cracked_glass(out / f'{NAME}_north.png', out, f'{NAME}_DamageGlass', PIXELS_PER_CELL)
-    return files + cut, {name: place | {'waits_for': WAITS_FOR} for name, place in looks.items()}
+    return files + cut, looks
 
 
 def dressed(out, layout, colour, extras, propeller, looks=False):
@@ -287,13 +292,17 @@ def main(argv=None):
     out = (ROOT / args.out) if args.out and not args.out.is_absolute() else (args.out or work / 'textures')
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
+    shipping = out != work / 'textures'
     masks = part_masks(work)
     layout_path = out / f'{NAME}.layout.json'
     if args.looks:
         mapping = Mapping(out)
-        overlay_files, places = overlays(mapping, out)
+        overlay_files, places = overlays(mapping, out, shipping)
         files, looks = damage_looks(mapping, masks, out)
         vehicle_looks.replace_looks(layout_path, record_path(out), overlay_files + files, looks, places)
+        if shipping:
+            print('shipped; the cards are drawn from the staged pictures, which have her guns and stores too')
+            return 0
         print('\n'.join(str(path) for path in cards(out, json.loads(layout_path.read_text(encoding='utf-8')), art_paths.work('cards', 'ac130u-export'))))
         return 0
 
@@ -325,7 +334,7 @@ def main(argv=None):
         across, forward = round((hubs[right][0] - hubs[left][0]) / 2, 2), round((hubs[left][1] + hubs[right][1]) / 2, 2)
         paired += [[-across, forward], [across, forward]]
 
-    overlay_files, places = overlays(mapping, out)
+    overlay_files, places = overlays(mapping, out, shipping)
     look_files, looks = damage_looks(mapping, masks, out)
     files += overlay_files + look_files
     layout = {'body': {'cells_long': round(CELLS_LONG, 3), 'draw_size': list(DRAW), 'pixels_a_cell': PIXELS_PER_CELL,
@@ -344,6 +353,9 @@ def main(argv=None):
               'prescale': prescale, 'paint': PAINT, 'pixels_a_cell': PIXELS_PER_CELL, 'flecks': len(flecks), 'files': {p.name: sha(p) for p in files}}
     record_path(out).write_text(json.dumps(record, indent=2), encoding='utf-8')
     print(f'hubs {paired}; propeller drawSize {layout["propellers"]["draw_size"]}')
+    if shipping:
+        print(f'{len(files)} textures shipped to {out}; not drawn yet, so staged only: {", ".join(WAITS_FOR)}')
+        return 0
     print(f'{len(files)} textures in {out}; cards:')
     print('\n'.join(str(path) for path in cards(out, layout, art_paths.work('cards', 'ac130u-export'))))
     return 0

@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.591.2] - 2026-12-29 - Draft
+
+One line for the AC-130U Spooky II's research, in one commit with D'thorga Vehicles 0.193.0 (docs/development/vehicle-ac130u.md, slice gs-s2). No setting is added, removed or given a new default.
+
+### Added
+
+- **The Spooky II's research can be worked on jointly**, with towns that study field machines, as our other vehicles' can. Needs D'thorga Vehicles 0.193.0.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.591.1] - 2026-12-29 - Draft
 
 One fault from the owner's game of 29 Dec 2026, on 0.590.0, which took back row 2175 of the test list and stood against rows 1133, 1134 and 1211: an index out of range in RelayNode.SiteOf. A colonist with a

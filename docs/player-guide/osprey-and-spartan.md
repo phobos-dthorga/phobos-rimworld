@@ -1,6 +1,6 @@
 # The Osprey and the Spartan
 
-**Our two aircraft: the V-22 Osprey, a tiltrotor that lifts off like a helicopter and crosses the world like an aeroplane, and the
+**Our two transports: the V-22 Osprey, a tiltrotor that lifts off like a helicopter and crosses the world like an aeroplane, and the
 C-27J Spartan, a turboprop transport that flies from rough strips and drops by parachute.** Part of D'thorga Vehicles. How every
 aircraft flies and lifts loads is in [aircraft and sling loads](aircraft-and-sling-loads.md).
 [Back to working vehicles](working-vehicles.md).

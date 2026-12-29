@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The AC-130U Spooky II flies over a map on our own flight as an aeroplane (docs/development/vehicle-ac130u.md, GS5; the rules are
+    docs/development/aeroplane-flight.md's, PF2 to PF11). A patch file of its own, as the C-27J's, whose figures hers are worked from. She takes off
+    along a strip whose length grows with her weight, refuses over 70,300 kg, lands rolling, circles where a rotorcraft would hold, and never drops,
+    slings or works ropes.
+
+    No PhobosRaiderAircraftExtension here, on purpose: raiders bring her only if the player switches her on (the owner, 29 Dec 2026).
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/comps</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosFlight">
+        <!-- 7.2 cells a second: the C-27J's 9 for 602 km/h, scaled to her 483 [S] [I]. Heavier, so slower to speed up, turn and climb [A]. -->
+        <speedCellsPerSecond>7.2</speedCellsPerSecond>
+        <accelerationCellsPerSecond>0.6</accelerationCellsPerSecond>
+        <turnDegreesPerSecond>13</turnDegreesPerSecond>
+        <turnEaseSeconds>1.5</turnEaseSeconds>
+        <climbSeconds>15</climbSeconds>
+        <descentSeconds>15</descentSeconds>
+        <fallSeconds>5</fallSeconds>
+        <flightHeightMetres>60</flightHeightMetres>
+        <canHover>false</canHover>
+        <!-- 155,000 lb [S]. A C-130H runs 1,093 m at that weight [S, Wikipedia], at the scale where the C-27J's 690 m is 35 cells: 55. The shortest roll and
+             the landing's 35 are authored [A], in the C-27J's proportions. Rough ground does, as for any C-130 [C]. -->
+        <maxTakeoffKilograms>70300</maxTakeoffKilograms>
+        <shortestRollCells>20</shortestRollCells>
+        <fullRollCells>55</fullRollCells>
+        <landingRollCells>35</landingRollCells>
+        <needsBuiltFloor>false</needsBuiltFloor>
+        <!-- Circling at 5.6 cells a second, 34, 46 or 58 cells from the middle [A]: 13 degrees a second at that speed turns in 24.7 cells, so the
+             tightest leaves her room. To be held against her guns' reach in slice gs-s3. -->
+        <orbitSpeedCellsPerSecond>5.6</orbitSpeedCellsPerSecond>
+        <orbitRadiusCells>34</orbitRadiusCells>
+        <orbitRadiiCells>
+          <li>34</li>
+          <li>46</li>
+          <li>58</li>
+        </orbitRadiiCells>
+        <!-- A longer way in than the C-27J's, slower [A]; 24 cells where the map's edge is close. -->
+        <approachSpeedCellsPerSecond>5</approachSpeedCellsPerSecond>
+        <approachCells>50</approachCells>
+        <leastApproachCells>24</leastApproachCells>
+        <approachDescentCells>85</approachDescentCells>
+        <!-- With no engine: 13 m forward for each metre down, at 80 m a second [A, no source found]: a little worse than the 14 any aeroplane of ours takes,
+             for her guns' ports and blisters, and faster, for her weight. -->
+        <glideFigure>13</glideFigure>
+        <glideMetresPerSecond>80</glideMetresPerSecond>
+        <!-- Four-blade propellers: more than 45 degrees a tick would look to turn backwards on screen. Spun up and run down a little slower than the
+             C-27J's [A]. -->
+        <rotorDegreesPerTick>36</rotorDegreesPerTick>
+        <rotorSpinUpSeconds>18</rotorSpinUpSeconds>
+        <rotorRunDownSeconds>24</rotorRunDownSeconds>
+        <!-- The C-27J's cabin, until she has a voice of her own (slice gs-s7). -->
+        <cabinSound>PhobosVehicles_C27JCabin</cabinSound>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- Drawn over hidden ground while she flies there: the game hides a thing on a fogged cell unless its Def says otherwise. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]</xpath>
+    <value>
+      <seeThroughFog>true</seeThroughFog>
+    </value>
+  </Operation>
+
+  <!-- The early-warning dome, a fitting any big aircraft takes, over her rear body ahead of the tail, a little smaller than on the C-17 [A]: without a
+       place of her own it would be drawn at her nose. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleFittingDef[defName="PhobosFitting_EarlyWarningDome"]/modExtensions/li[@Class="Phobos.VehicleSystems.PhobosFittingPictureExtension"]/places</xpath>
+    <value>
+      <li><at>(0, -7)</at><scale>0.9</scale><vehicles><li>Phobos_AC130U</li></vehicles></li>
+    </value>
+  </Operation>
+</Patch>

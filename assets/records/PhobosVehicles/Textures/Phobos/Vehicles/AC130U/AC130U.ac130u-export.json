@@ -1,0 +1,102 @@
+{
+  "tool": "assets/phobos-vehicles/export_ac130u.py",
+  "made": "Made with generative AI (Google Nano Banana Pro through fal.ai, the owner's picks of 29 Dec 2026), then exported by script: cut out, black spinners, paint by region and part, the propeller and its blur by script",
+  "picks": {
+    "body": {
+      "path": "assets/phobos-vehicles/generated/ac130u-body/ac130u-body-1.png",
+      "sha256": "128e06f23c542257195399d4bb41eea69118094f51e25dd938ca844478221d69"
+    },
+    "propeller": {
+      "path": "assets/phobos-vehicles/generated/ac130u-propeller/ac130u-propeller-1.png",
+      "sha256": "f02253954b7036f78435a99f9b66145edf9168c835c8ef98472f05b1f96a5d60"
+    },
+    "heat_shield": {
+      "path": "assets/phobos-vehicles/generated/ac130u-heat-shield/ac130u-heat-shield-1.png",
+      "sha256": "1bb1bdb577f1f9277a1339e9cd840e39317140a53a34341e88e3bf24ba34091f"
+    },
+    "small_bomb": {
+      "path": "assets/phobos-vehicles/generated/ac130u-small-bomb/ac130u-small-bomb-2.png",
+      "sha256": "2e9b165c47600672a1db42e06cb64789121d190f6bf3eae4f80694a840e3c942"
+    },
+    "Gun25": {
+      "path": "assets/phobos-vehicles/generated/ac130u-gun-25/ac130u-gun-25-2.png",
+      "sha256": "dfb6d0bf5746bb3d16852fe9a494e674558cfd89d8afbef6298ce2d1d3326bf6"
+    },
+    "Gun40": {
+      "path": "assets/phobos-vehicles/generated/ac130u-gun-40/ac130u-gun-40-2.png",
+      "sha256": "88e3af41559a34d7c1267052d7a4e92a94025ca5fdc2f231cc7b74734a6fd1e4"
+    },
+    "Gun30": {
+      "path": "assets/phobos-vehicles/generated/ac130u-gun-30/ac130u-gun-30-1.png",
+      "sha256": "d92bd26d027e51fa2264cc3cf03ce78ddfced595f04806d5523485d137c04073"
+    }
+  },
+  "prescale": 0.9167912137788292,
+  "paint": {
+    "main_hue": [
+      200,
+      330
+    ],
+    "accent_hue": [
+      999,
+      999
+    ],
+    "min_saturation": 0.0,
+    "main_max_saturation": 0.15
+  },
+  "pixels_a_cell": 86,
+  "flecks": 0,
+  "files": {
+    "AC130U_north.png": "5c4a052ce22fd129929fb0d1f87c943db56e6b913dcec552a1fe1bfc15a170a5",
+    "AC130U_east.png": "b34b5cb36e98ce23fb5b814e7ee5a4c69f43af4f61fd418a9e7eea91c5c91baa",
+    "AC130U_south.png": "a26e24da530a8a9b280856d99a03e6c082105263ae042743b2590729f4a2519f",
+    "AC130U_northm.png": "4355fe5637690be60ca1554187e374325819981784d757e82f878489f18aa6b0",
+    "AC130U_eastm.png": "d295a7a4482a5ec098b2c3b4642bec8d9aa1a2a0bb6dd9fd21f8830f6ba1fe5f",
+    "AC130U_southm.png": "139c5581a0e04b0f8009e851dceb1e2d82e69d279970eac3dc5926a1f79e1494",
+    "AC130U_icon.png": "bab641cac2b511a05f9f568d3809360c96a19cb75bb6e4b36b8b3174e41c6369",
+    "AC130U_Propeller.png": "92ce5a2c8abb582a0b03a4b985ea8b569b4f787a2d96fe58691004e424518169",
+    "AC130U_PropellerSpin.png": "a1bb2f1d9f0e349ee13761d335e62f5c89866eab2f8dbdf74e14457ded23f1a3",
+    "AC130U_DamageCockpit_north.png": "d891ef59217dc57d48f20fbd123f666acb128c117720b78c16abacee921a1a2b",
+    "AC130U_DamageCockpit_east.png": "d98588fa2acf44c757af7c792fa25cc640a666bea393cf554183a3a06f101006",
+    "AC130U_DamageCockpit_south.png": "235919c80713e3e682a78d876c2ffaea0a00da0d2b2653475ab453fb4d723b9f",
+    "AC130U_DamageForwardBody_north.png": "b534cca9f4e60e53d474bb47599b9dc0c5fb07c64706c76f72d9bd3751d5ef3f",
+    "AC130U_DamageForwardBody_east.png": "9a971c524900481a9b30acb47a4580123faa45375ffc8ceb059de99229f4fbed",
+    "AC130U_DamageForwardBody_south.png": "de7c35776e7fbe96bef0e970e65f26030a5bf97131b573b95918c66c5c205a51",
+    "AC130U_DamageMiddleBody_north.png": "4bba96220f28b3f13c8baefcb90af9180123f39ff25530da497741ed6fca3df7",
+    "AC130U_DamageMiddleBody_east.png": "67a7b5ff632a63932712c13db487b3d3c963c81b22c1b60ba1348f0edf6c8249",
+    "AC130U_DamageMiddleBody_south.png": "93907d74d0e9720bfeff88921aac31c46636ee9b1344969d5b6ed5b3c0b65984",
+    "AC130U_DamageRearBody_north.png": "7f475d4180cc3eb0035ffe88e92998846b008d8197381e9f803bcf7d7b91ed65",
+    "AC130U_DamageRearBody_east.png": "44a129d6b1526f2be9ac3a7cd3ef69950e967e0e3d42905b22689d3d70ec29bb",
+    "AC130U_DamageRearBody_south.png": "f62683bcf72b53c0c2571840e7adca7e95762e59016be63494c8fe6fc0e4bdc5",
+    "AC130U_DamageLeftWing_north.png": "6bad5f5ab7655f528100beba16e5d279bcb5b5156d662a94a700a60c2aba659f",
+    "AC130U_DamageLeftWing_east.png": "cf86638c238e9946f4ea9c0c76e1663196025b3b8ff453969158d6f97c1ee511",
+    "AC130U_DamageLeftWing_south.png": "8c40fa2dc2dcf8dbf32d7cff989da79bf9f006daede424eed2c989aa10c1f580",
+    "AC130U_DamageRightWing_north.png": "2cf55e1add796a253a80ee473402deccd16f8bb38b8da0ba22e7bbf9f36b4833",
+    "AC130U_DamageRightWing_east.png": "f57837e770f50a0c38279d1360cf2b607f43343f454cfd3541b26e3cd20b1468",
+    "AC130U_DamageRightWing_south.png": "9df79152f43219d537279a02ec6efaea1838fb09faad8c1f5a1691d89fd4b683",
+    "AC130U_DamageLeftOuterNacelle_north.png": "87cb23b997d05a81e3571fcb2afa9aad614cfb370d8cfec7a505d5080c80deef",
+    "AC130U_DamageLeftOuterNacelle_east.png": "285d16ad5fbaf859dbdf70b30635db1a1b5c77dc4842ea282b1731a3b47167fe",
+    "AC130U_DamageLeftOuterNacelle_south.png": "cd524ca69a06cbd54232c480aae57c79765d2354a4bf663948fbf8260e8c9251",
+    "AC130U_DamageLeftInnerNacelle_north.png": "0044aa5a46e833d18d37d32a87f798465a3df4ba19e600afd43ed8b570b525c9",
+    "AC130U_DamageLeftInnerNacelle_east.png": "fc6a07e6c1e550bd650646a6908204dcb1730e7a25f6346ad66504f1926bc38e",
+    "AC130U_DamageLeftInnerNacelle_south.png": "71993f02d78b69bc9e3153b1581764bdc7875f3ca30ee1b95d8861c09ca6c763",
+    "AC130U_DamageRightInnerNacelle_north.png": "8cc710af4f1e6c383e33ac9f6f794e86f32e8e0b3023135e7ebaf99893eaa780",
+    "AC130U_DamageRightInnerNacelle_east.png": "4e92b3d65bd4d3d7e2fa08d0c02fb010e525d6ce33a8d51fc5902fb1f1bec9ef",
+    "AC130U_DamageRightInnerNacelle_south.png": "96b874518fef7f0d498d9d54b2c5d942f101f462f4ac40a191cc8227fa5781ce",
+    "AC130U_DamageRightOuterNacelle_north.png": "1d09bed2e2f177bee4b4444f382ec46119895f8e37b02923d3d251b61c6921c6",
+    "AC130U_DamageRightOuterNacelle_east.png": "438c5c5bdf06d69af3f850f4878bc9e9d625feccdfed1130641e1d4a20ae0c08",
+    "AC130U_DamageRightOuterNacelle_south.png": "d3ff98b106f3cf59559da7f6e37201791352fdc55c434c66b386dbd7d601aeba",
+    "AC130U_DamageLeftMainGear_north.png": "8e6055e2f0fff8b3284de9ca2476b36ae9d3b1c258fae72cccb9d3a990edfcba",
+    "AC130U_DamageLeftMainGear_east.png": "a5744858cc0bb1f7e4e32413b4afe7b7e24dd1afff2f8fd01c37b70822686125",
+    "AC130U_DamageLeftMainGear_south.png": "264912da59a510cd64035ed2349dcadf7e3d26773a67a62304f24c83c36b3ea7",
+    "AC130U_DamageRightMainGear_north.png": "2735c938a7923eae9dbd1011e46f7669314c12c9f5e69b2c8e6a6f886014b8e7",
+    "AC130U_DamageRightMainGear_east.png": "15418be260ee7a1b604351f76cba80fbc465f0e088fde1114a146ec9b727a4e4",
+    "AC130U_DamageRightMainGear_south.png": "3722d688b83e301b9f045c6fe4f4d6b3b54c0757c18078e15e5c4b695b1c2a46",
+    "AC130U_DamageTail_north.png": "3ec1a5ad4e4048705c9f35a30c9d0b309e7dd16ffb31e38f90f028ec9a13295b",
+    "AC130U_DamageTail_east.png": "24b003b3b5e62ddaa6a7e0dddd3c213ff393a30d10f34293831273d74d5bddf7",
+    "AC130U_DamageTail_south.png": "4d274415d5ba130a8032265898109e156e399918240d9c2bbc4340b0e15b3ea4",
+    "AC130U_DamageGlass_north.png": "d98e787b7fa19b02afe2340013932aa0fe01cbb59f81f1a612b0afe94cf3c29a",
+    "AC130U_DamageGlass_east.png": "607a0fc7850273a288e34cfdc557bb1cd1dd4f4be615336e277a3e656c6a37e7",
+    "AC130U_DamageGlass_south.png": "d13fd13b7476871f552c95cdee852cb981d136f6d7368cf49be5a584c7af4a28"
+  }
+}

@@ -4,14 +4,14 @@
 
 Vehicles that keep running only while they are looked after. It adds working vehicles of its own, the **Talus** tipper truck,
 **Ullage** bulk tanker, **Kelly** drill rig, **Fossor** excavator, **Datum** survey truck, **Busbar** generator set and **Fathom** seabed crawler, with
-the **Pintle** trailers, the **Billy** field kitchen, the **V-22 Osprey** tiltrotor and the **C-27J Spartan** transport, and gives
-the vehicles of other mods you already drive the systems that match what they really are, on top of the general systems D'thorga
+the **Pintle** trailers, the **Billy** field kitchen, the **V-22 Osprey** tiltrotor, the **C-27J Spartan** transport and the
+**AC-130U Spooky II** gunship, and gives the vehicles of other mods you already drive the systems that match what they really are, on top of the general systems D'thorga
 Framework gives every vehicle.
 
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.192.5, built 29 December 2026 for House D'thorga.
+Version 0.193.0, built 29 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -29,8 +29,8 @@ Version 0.192.5, built 29 December 2026 for House D'thorga.
 - **Safe to remove only once none of our own vehicles is left.** Before you switch it off:
   - **Pack up a set-up generator set first**, or its cable end is left behind.
   - **Take every vehicle out of every garage.**
-  - **Scrap every tipper, tanker, drill rig, survey truck, generator set, excavator, seabed crawler, trailer, field kitchen, Osprey
-    and C-27J**, or they go with the mod.
+  - **Scrap every tipper, tanker, drill rig, survey truck, generator set, excavator, seabed crawler, trailer, field kitchen, Osprey,
+    C-27J and AC-130U**, or they go with the mod.
   - **Empty and deconstruct every bulk bunker and loading chute**, or their goods are left on the ground.
   - **Drain every dry dock**: the vehicle systems' removal button in D'thorga Framework's settings does it.
 
@@ -78,6 +78,7 @@ How each vehicle works, its buttons, upgrades and armour, are in the player guid
 | [Pintle shower trailer](../../docs/player-guide/trailers.md#pintle-shower-trailer) | 3 x 8 | Showers and toilets at camp |
 | [V-22 Osprey](../../docs/player-guide/osprey-and-spartan.md#v-22-osprey) | 5 x 9 | A tiltrotor with two pilots, a crew chief and 24 seats: lifts off like a helicopter, crosses the world like an aeroplane |
 | [C-27J Spartan](../../docs/player-guide/osprey-and-spartan.md#c-27j-spartan) | 5 x 11 | A turboprop transport from rough strips: 40 seats or one small vehicle, parachute drops, and a gunship you can armour |
+| [AC-130U Spooky II](../../docs/player-guide/spooky-ii.md) | 5 x 15 | A four-engined gunship with thirteen seats, armoured round its crew; its guns are still to come |
 | [X-1 submarine test hull](../../docs/player-guide/submarines.md#the-x-1-test-hull) | 4 x 9 | Dev mode only, for trying out diving; cannot be built |
 
 - **[The harbour](../../docs/player-guide/harbour.md)**: a harbour board that reads the sea and warns of gales, and mooring posts that

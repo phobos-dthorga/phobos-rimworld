@@ -125,7 +125,7 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
   or from which trader it is, with no dice at the sale, and each named part is worn by hours over its life. A trader's ship with no people of its own
   hires a pilot from people at peace with us. **No trader deals in arms yet**: the tag comes with the munitions, in `f35-s3`. Until then only the
   ally's offer can open. **The V-22 Osprey and the C-27J have a sale each, open to everyone since Vehicles 0.184.0**, after the research that
-  builds each [O, card `f35-osprey-for-sale`, 28 Dec 2026]: 18,000 and 15,000 silver from a close ally.
+  builds each [O, card `f35-osprey-for-sale`, 28 Dec 2026]: 18,000 and 15,000 silver from a close ally. The AC-130U Spooky II joined them in Vehicles 0.193.0, at 37,500 [O].
 
 ### How the order window reads
 

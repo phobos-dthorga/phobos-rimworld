@@ -41,4 +41,24 @@
       <li><role>FlightControl</role><lifeHours>5000</lifeHours></li>
     </wear>
   </Phobos.VehicleSystems.PhobosAircraftSaleDef>
+
+  <!-- The AC-130U Spooky II (0.193.0): at the owner's price of 37,500, which her Def holds. Its lives are the C-27J's. -->
+  <Phobos.VehicleSystems.PhobosAircraftSaleDef>
+    <defName>PhobosSale_AC130U</defName>
+    <label>AC-130U Spooky II for sale</label>
+    <description>A gunship with four turboprops and thirteen seats, its gun positions empty. It cannot hover, so it needs a long strip to come in on.</description>
+    <aircraft>Phobos_AC130U</aircraft>
+    <research>
+      <li>PhobosResearch_AC130U</li>
+    </research>
+    <wear>
+      <li><role>Engine1</role><lifeHours>3000</lifeHours></li>
+      <li><role>Engine2</role><lifeHours>3000</lifeHours></li>
+      <li><role>Engine3</role><lifeHours>3000</lifeHours></li>
+      <li><role>Engine4</role><lifeHours>3000</lifeHours></li>
+      <li><role>RotorDrive</role><lifeHours>2000</lifeHours></li>
+      <li><role>HydraulicPump</role><lifeHours>2000</lifeHours></li>
+      <li><role>FlightControl</role><lifeHours>5000</lifeHours></li>
+    </wear>
+  </Phobos.VehicleSystems.PhobosAircraftSaleDef>
 </Defs>

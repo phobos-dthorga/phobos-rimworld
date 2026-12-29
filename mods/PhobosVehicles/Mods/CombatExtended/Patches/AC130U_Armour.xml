@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The AC-130U Spooky II's armour with Combat Extended (docs/development/vehicle-ac130u.md, GS4), as C27J_Armour.xml: her Def gives every part its
+       class's Vehicle Framework rating, and here are the same classes in millimetres and megapascals. Skin 2 and 4; Splinter, her engines and
+       gearboxes, 5 and 20; Heavy machine gun, where her people are and her critical systems, 30 and 250. Loaded only while Combat Extended is active.
+       scripts/check-vehicle-armour.py holds each figure to its class. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>2</ArmorRating_Sharp>
+        <ArmorRating_Blunt>4</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="Cockpit"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="MiddleBody"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="RearBody"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="FlightControlForward"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="FlightControlAft"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="Hydraulics"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="PhobosAvionics"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="ForwardMagazine"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="AftMagazine"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>30</ArmorRating_Sharp>
+        <ArmorRating_Blunt>250</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="LeftOuterEngine"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>5</ArmorRating_Sharp>
+        <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="LeftInnerEngine"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>5</ArmorRating_Sharp>
+        <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="RightInnerEngine"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>5</ArmorRating_Sharp>
+        <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="RightOuterEngine"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>5</ArmorRating_Sharp>
+        <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="LeftOuterPropellerGearbox"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>5</ArmorRating_Sharp>
+        <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="LeftInnerPropellerGearbox"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>5</ArmorRating_Sharp>
+        <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="RightInnerPropellerGearbox"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>5</ArmorRating_Sharp>
+        <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_AC130U"]/components/li[key="RightOuterPropellerGearbox"]/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>5</ArmorRating_Sharp>
+        <ArmorRating_Blunt>20</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+</Patch>

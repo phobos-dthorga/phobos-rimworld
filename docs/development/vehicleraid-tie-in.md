@@ -83,6 +83,8 @@ for the owner to revise.
   three factions, 550 points from raids of 5,000 [A], with crew armour beside the gun kit and the defensive aids. **It has a pawn kind of its own**
   (`Phobos_C27J_Protected_PawnKind`, in `Mods/VehicleRaid/Defs`): VehicleRaid's preset merger keeps one entry for each kind and skips a second [code]. It is the same aircraft,
   and has a line of its own to untick in VehicleRaid's window.
+- **The AC-130U Spooky II is in none of the lists, on purpose** (Vehicles 0.193.0): raiders bring her only if the player switches her on (the owner's card `gs-raiders-fly-her`, 29 Dec 2026;
+  [her record](vehicle-ac130u.md), GS30). `tests/test_ac130u_not_raided.py` fails if she joins one. A template for that switch is slice `gs-s8`.
 - **Four questions.** Lets: the player meet armed technicals and transports, and capture them with their fittings. Stops: nothing.
   Changes: raids and attacks on bases bring our trucks. Outside notices: VR1 and VR2 (radar, warnings) already see them.
 - **Risk [I], to watch:** the C-27J gets VehicleRaid's airplane flight as a raider, as the Osprey does its hover (test row 2098);

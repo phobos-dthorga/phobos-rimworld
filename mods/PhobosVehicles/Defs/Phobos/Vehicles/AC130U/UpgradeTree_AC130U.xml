@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The AC-130U Spooky II's upgrades (docs/development/vehicle-ac130u.md). Her first are an engine kit and, with Combat Extended, a spall liner
+       (Mods/CombatExtended/Patches/SpallLiner.xml), the owner's pick of 29 Dec 2026: "Engine kit and spall liner". Her guns (gs-s3), protection
+       (gs-s5) and the Ghostrider's fits (gs-s6) join them. Node keys are saved in the game: never rename or remove one. -->
+  <Vehicles.UpgradeTreeDef>
+    <defName>Phobos_AC130U_UpgradeTree</defName>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosUpgradeCostsLikeTunes" />
+    </modExtensions>
+    <nodes>
+    <li>
+      <!-- Rolls-Royce's Series 3.5 kit for the T56, flown on a US Air Force C-130H in 2012: "reduction in fuel consumption by 9.7%", and "over 22%" more
+           reliable "under lower operating temperatures" [S, Airforce Technology, 11 Dec 2012]. The fuel alone is modelled: 32.5 of her 335 units a day.
+           That it is new blades and vanes in all four hot sections, and its cost and work, are the agent's [A]. Inside the engines, so it needs no
+           picture on her. Its icon is the engine economy tune's until one of its own is drawn. -->
+      <key>EngineSeries35</key>
+      <label>Series 3.5 engine kit</label>
+      <displayLabel>true</displayLabel>
+      <description>New turbine blades and vanes for all four engines. They burn 9.7% less fuel for the same power, so the aircraft stays up longer on a tank and needs less for every flight.</description>
+      <upgradeExplanation>Fuel burned: 9.7% less, on the map and between places.</upgradeExplanation>
+      <icon>Phobos/VehicleSystems/Fittings/TuneEngineEconomy</icon>
+      <work>6000</work>
+      <gridCoordinate>(2, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_AC130U</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <statCategories>
+            <li>
+              <def>FuelConsumptionRate</def>
+              <value>-32.5</value>
+              <type>Add</type>
+            </li>
+          </statCategories>
+        </li>
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_TurbineBlades>4</PhobosVehicles_TurbineBlades>
+        <Steel>60</Steel>
+        <ComponentIndustrial>8</ComponentIndustrial>
+      </ingredients>
+    </li>
+    </nodes>
+  </Vehicles.UpgradeTreeDef>
+</Defs>

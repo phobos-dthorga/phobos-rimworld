@@ -1043,6 +1043,11 @@
       "depth": "full",
       "note": "what is left of flight control once the hydraulics' own fluid or pump has failed, read by the flight controls, the take-off and the fall",
       "code": "src/PhobosFramework.Vehicles/Flight/CompPhobosFlight.Emergency.cs"
+    },
+    "Phobos_AC130U_UpgradeTree/EngineSeries35": {
+      "depth": "partial",
+      "note": "lowers the fuel rate the powertrain and the world map's flights both burn by; the engines' own wear and heat are untouched",
+      "code": "src/PhobosFramework.Vehicles/Systems/Powertrain.cs"
     }
   }
 }

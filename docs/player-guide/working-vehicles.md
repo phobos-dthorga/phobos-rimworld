@@ -1,7 +1,7 @@
 # Working vehicles
 
 **D'thorga Vehicles** adds trucks that do a job (find ore, drill it, haul it, move fluids, power a camp), five trailers any of them
-can tow, and two aircraft: the V-22 Osprey and the C-27J Spartan. It also gives other mods' vehicles the figures their real
+can tow, and three aircraft: the V-22 Osprey, the C-27J Spartan and the AC-130U Spooky II. It also gives other mods' vehicles the figures their real
 counterparts have. Looking after any vehicle starts at [vehicle systems](vehicle-systems.md). [Back to the guide](README.md).
 
 ![A drill rig truck with its mast up and a bulk tanker on a ridge at dusk, a colonist reading a sheet beside them](../../mods/PhobosVehicles/About/Preview.png)
@@ -9,7 +9,7 @@ counterparts have. Looking after any vehicle starts at [vehicle systems](vehicle
 ## The five-minute version
 
 **What it is**: trucks that do a job (find ore, drill it, haul it, move fluids, power a camp), five trailers any of them can tow, and
-two aircraft.
+three aircraft.
 
 1. Research **vehicle parts**, then the vehicle's own research on the D'thorga tab (the trailers after **towing and trailers**).
 2. Make the engine assembly, transmission and kits at the **vehicle parts bench**.
@@ -59,6 +59,7 @@ Each name is a real word from engineering or earth science that says something t
 | **Billy field kitchen** | 3 x 8 | A kitchen tent at camp; cooks in a resting caravan | [The field kitchen](field-kitchen.md) |
 | **V-22 Osprey** | 5 x 9 | A tiltrotor: lifts off like a helicopter, crosses the world like an aeroplane | [Osprey and Spartan](osprey-and-spartan.md#v-22-osprey) |
 | **C-27J Spartan** | 5 x 11 | A turboprop transport from rough strips, with parachute drops | [Osprey and Spartan](osprey-and-spartan.md#c-27j-spartan) |
+| **AC-130U Spooky II** | 5 x 15 | A four-engined gunship, armoured round its crew; its guns are still to come | [The Spooky II](spooky-ii.md) |
 | **Fathom seabed crawler** (F1) | 4 x 9 | A small submarine, set aside for now and off the build menu | [Submarines](submarines.md) |
 <!-- end generated -->
 

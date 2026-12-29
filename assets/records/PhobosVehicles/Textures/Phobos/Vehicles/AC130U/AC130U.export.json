@@ -1,0 +1,47 @@
+{
+  "master": "ac130u-export/ac130u-body-at-scale.png",
+  "master_sha256": "991bb9d5c4550ed6160efcb36b5d6484d11e97e55a45d4cd844c0d5cd8b4a262",
+  "files": {
+    "AC130U_north.png": "5c4a052ce22fd129929fb0d1f87c943db56e6b913dcec552a1fe1bfc15a170a5",
+    "AC130U_east.png": "b34b5cb36e98ce23fb5b814e7ee5a4c69f43af4f61fd418a9e7eea91c5c91baa",
+    "AC130U_south.png": "a26e24da530a8a9b280856d99a03e6c082105263ae042743b2590729f4a2519f",
+    "AC130U_northm.png": "4355fe5637690be60ca1554187e374325819981784d757e82f878489f18aa6b0",
+    "AC130U_eastm.png": "d295a7a4482a5ec098b2c3b4642bec8d9aa1a2a0bb6dd9fd21f8830f6ba1fe5f",
+    "AC130U_southm.png": "139c5581a0e04b0f8009e851dceb1e2d82e69d279970eac3dc5926a1f79e1494",
+    "AC130U_icon.png": "bab641cac2b511a05f9f568d3809360c96a19cb75bb6e4b36b8b3174e41c6369"
+  },
+  "date": "2026-12-29",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "body",
+  "cells_long": 35.00325,
+  "draw_size": [
+    47.6279,
+    35.7209
+  ],
+  "width_cells": 47.45,
+  "colours": {
+    "color": [
+      228,
+      223,
+      235
+    ],
+    "colorTwo": null
+  },
+  "min_saturation": 0.0,
+  "main_max_saturation": 0.15,
+  "trim": 1,
+  "line": [
+    0.45,
+    9
+  ],
+  "main_hue": [
+    200,
+    330
+  ],
+  "accent_hue": [
+    999,
+    999
+  ],
+  "holes": [],
+  "ai_mask": "991bb9d5c4550ed6160efcb36b5d6484d11e97e55a45d4cd844c0d5cd8b4a262"
+}

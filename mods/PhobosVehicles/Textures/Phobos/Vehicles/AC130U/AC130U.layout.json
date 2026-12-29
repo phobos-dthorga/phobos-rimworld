@@ -1,0 +1,411 @@
+{
+  "body": {
+    "cells_long": 35.003,
+    "draw_size": [
+      47.6279,
+      35.7209
+    ],
+    "pixels_a_cell": 86,
+    "width_cells": 47.45,
+    "colours": {
+      "color": [
+        228,
+        223,
+        235
+      ],
+      "colorTwo": null
+    },
+    "pick_to_texture": 0.8908320841247668,
+    "nose_at_cells": 17.513,
+    "fuselage_half_width_cells": 3.0,
+    "ui_icon_scale": 0.75
+  },
+  "propellers": {
+    "draw_size": [
+      5.9535,
+      2.9767
+    ],
+    "hubs": [
+      [
+        -13.21,
+        5.97
+      ],
+      [
+        13.21,
+        5.97
+      ],
+      [
+        -6.31,
+        6.07
+      ],
+      [
+        6.31,
+        6.07
+      ]
+    ],
+    "hubs_as_measured": {
+      "LeftOuter": [
+        -13.229,
+        5.971
+      ],
+      "LeftInner": [
+        -6.32,
+        6.065
+      ],
+      "RightInner": [
+        6.297,
+        6.065
+      ],
+      "RightOuter": [
+        13.195,
+        5.971
+      ]
+    },
+    "hub_is": "the blades' plane, a little ahead of the line at the spinner's base, on the engine's centre line",
+    "picture": {
+      "centre_x": 1583.5,
+      "span_px": 2777,
+      "tip_y": 252,
+      "blades_from_y": 836
+    }
+  },
+  "damage_looks": {
+    "AC130U_DamageCockpit": {
+      "draw_size": [
+        5.2093,
+        3.7209
+      ],
+      "offsets": {
+        "north": [
+          0.0,
+          14.8837
+        ],
+        "east": [
+          14.8837,
+          0.0
+        ],
+        "south": [
+          0.0,
+          -14.8837
+        ],
+        "west": [
+          -14.8837,
+          0.0
+        ]
+      }
+    },
+    "AC130U_DamageForwardBody": {
+      "draw_size": [
+        10.4186,
+        7.4419
+      ],
+      "offsets": {
+        "north": [
+          0.0,
+          7.0698
+        ],
+        "east": [
+          7.0698,
+          0.0
+        ],
+        "south": [
+          0.0,
+          -7.0698
+        ],
+        "west": [
+          -7.0698,
+          0.0
+        ]
+      }
+    },
+    "AC130U_DamageMiddleBody": {
+      "draw_size": [
+        8.9302,
+        6.6977
+      ],
+      "offsets": {
+        "north": [
+          -0.186,
+          -0.6512
+        ],
+        "east": [
+          -0.6512,
+          0.186
+        ],
+        "south": [
+          0.186,
+          0.6512
+        ],
+        "west": [
+          0.6512,
+          0.186
+        ]
+      }
+    },
+    "AC130U_DamageRearBody": {
+      "draw_size": [
+        10.4186,
+        7.4419
+      ],
+      "offsets": {
+        "north": [
+          0.3721,
+          -7.6279
+        ],
+        "east": [
+          -7.6279,
+          -0.3721
+        ],
+        "south": [
+          -0.3721,
+          7.6279
+        ],
+        "west": [
+          7.6279,
+          -0.3721
+        ]
+      }
+    },
+    "AC130U_DamageLeftWing": {
+      "draw_size": [
+        20.8372,
+        8.186
+      ],
+      "offsets": {
+        "north": [
+          -13.1163,
+          0.0
+        ],
+        "east": [
+          0.0,
+          13.1163
+        ],
+        "south": [
+          13.1163,
+          0.0
+        ],
+        "west": [
+          0.0,
+          13.1163
+        ]
+      }
+    },
+    "AC130U_DamageRightWing": {
+      "draw_size": [
+        21.5814,
+        8.186
+      ],
+      "offsets": {
+        "north": [
+          13.3023,
+          -0.186
+        ],
+        "east": [
+          -0.186,
+          -13.3023
+        ],
+        "south": [
+          -13.3023,
+          0.186
+        ],
+        "west": [
+          0.186,
+          -13.3023
+        ]
+      }
+    },
+    "AC130U_DamageLeftOuterNacelle": {
+      "draw_size": [
+        8.186,
+        5.9535
+      ],
+      "offsets": {
+        "north": [
+          -13.1163,
+          4.093
+        ],
+        "east": [
+          4.093,
+          13.1163
+        ],
+        "south": [
+          13.1163,
+          -4.093
+        ],
+        "west": [
+          -4.093,
+          13.1163
+        ]
+      }
+    },
+    "AC130U_DamageLeftInnerNacelle": {
+      "draw_size": [
+        5.9535,
+        4.4651
+      ],
+      "offsets": {
+        "north": [
+          -6.6047,
+          5.0233
+        ],
+        "east": [
+          5.0233,
+          6.6047
+        ],
+        "south": [
+          6.6047,
+          -5.0233
+        ],
+        "west": [
+          -5.0233,
+          6.6047
+        ]
+      }
+    },
+    "AC130U_DamageRightInnerNacelle": {
+      "draw_size": [
+        7.4419,
+        5.2093
+      ],
+      "offsets": {
+        "north": [
+          6.3256,
+          4.7442
+        ],
+        "east": [
+          4.7442,
+          -6.3256
+        ],
+        "south": [
+          -6.3256,
+          -4.7442
+        ],
+        "west": [
+          -4.7442,
+          -6.3256
+        ]
+      }
+    },
+    "AC130U_DamageRightOuterNacelle": {
+      "draw_size": [
+        8.9302,
+        6.6977
+      ],
+      "offsets": {
+        "north": [
+          13.2093,
+          4.0
+        ],
+        "east": [
+          4.0,
+          -13.2093
+        ],
+        "south": [
+          -13.2093,
+          -4.0
+        ],
+        "west": [
+          -4.0,
+          -13.2093
+        ]
+      }
+    },
+    "AC130U_DamageLeftMainGear": {
+      "draw_size": [
+        13.3953,
+        9.6744
+      ],
+      "offsets": {
+        "north": [
+          -3.1628,
+          0.8372
+        ],
+        "east": [
+          0.8372,
+          3.1628
+        ],
+        "south": [
+          3.1628,
+          -0.8372
+        ],
+        "west": [
+          -0.8372,
+          3.1628
+        ]
+      }
+    },
+    "AC130U_DamageRightMainGear": {
+      "draw_size": [
+        11.907,
+        8.9302
+      ],
+      "offsets": {
+        "north": [
+          3.2558,
+          0.9302
+        ],
+        "east": [
+          0.9302,
+          -3.2558
+        ],
+        "south": [
+          -3.2558,
+          -0.9302
+        ],
+        "west": [
+          -0.9302,
+          -3.2558
+        ]
+      }
+    },
+    "AC130U_DamageTail": {
+      "draw_size": [
+        19.3488,
+        5.9535
+      ],
+      "offsets": {
+        "north": [
+          -0.093,
+          -14.0465
+        ],
+        "east": [
+          -14.0465,
+          0.093
+        ],
+        "south": [
+          0.093,
+          14.0465
+        ],
+        "west": [
+          14.0465,
+          0.093
+        ]
+      }
+    },
+    "AC130U_DamageGlass": {
+      "draw_size": [
+        5.2093,
+        2.9767
+      ],
+      "offsets": {
+        "north": [
+          0.0,
+          13.9535
+        ],
+        "east": [
+          13.9535,
+          0.0
+        ],
+        "south": [
+          0.0,
+          -13.9535
+        ],
+        "west": [
+          -13.9535,
+          0.0
+        ]
+      }
+    }
+  },
+  "overlays": {}
+}

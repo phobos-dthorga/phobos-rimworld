@@ -2,7 +2,8 @@
 
 **Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). **Five of her six small parts are
 picked too** ([the picks](#the-owners-picks-of-the-small-parts)); the 105 mm gun is asked for again, in new words, and **waits for the owner to press it in D'thorga Companion**. Her propeller cost nothing. **Everything but
-that gun is exported and staged on K:** ([what came out](#exported-and-staged)), and **her starting colour is the owner's pick: dark gunship grey**. Nothing is shipped yet.
+that gun is exported** ([what came out](#exported-and-staged)), and **her starting colour is the owner's pick: dark gunship grey**. **Her body, paint, icon, propellers and damage looks shipped with her Def** in
+D'thorga Vehicles 0.193.0 (slice `gs-s2`); her guns, heat shields and bombs stay staged on K: until the slice that makes each work.
 
 **Spent so far: US$2.70 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
 Requests: [ac130u-paid.json](ac130u-paid.json) (the body), [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts) and
@@ -194,7 +195,9 @@ By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026.
 | Heat shields, small bombs | One picture for the four shields, one for the eight bombs |
 | Graphics memory | About **130 MiB** in all, 96 of it the body: worked out at one byte a pixel with zoom levels, not measured |
 
-- **They ship with her Def, in slice `gs-s2`, not before** [A]: the game loads every picture in a mod's folder whether or not anything draws it, so today they would cost every player that memory for nothing.
+- **They ship when something draws them, not before** [A]: the game loads every picture in a mod's folder whether or not anything draws it. So `gs-s2` shipped 51 (body, masks, icon, propellers, damage), about 128 MiB worked out the same way, and
+  the exporter leaves the rest out, by `WAITS_FOR`, which names the slice each waits for: the 25 mm and 40 mm guns `gs-s3`, the heat shields `gs-s5`, the 30 mm gun and the small bombs `gs-s6`. **Take a line out of
+  `WAITS_FOR` in the slice that draws it**, then run `export_ac130u.py --out` on the mod's textures folder again.
 - **Agent's figures, for the owner to revise**: where each gun stands is in the table [above](#what-try-1-changes-in-the-plan); the whole guns are 2.0, 2.4 and 2.2 m long (25, 40 and 30 mm), the part inside her unseen; a shield is
   0.95 m wide and shows 1.0 m behind the wing; a bomb shows 0.85 m ahead of it.
 - **Seen and put right before the owner's look**: the inner two shields had landed behind the tail; the right inner engine's damage was nearly blank; and the previews showed pale dots along every outline in a dark paint, which was the

@@ -230,11 +230,11 @@
         "figures": {
           "share": "round(last(samples(control, 0, 1)) / max(samples(control, 0, 1)), 3)"
         },
-        "variant": "{'cable controls' if contains(upgrades, 'ManualReversion') else 'manual reversion' if kind == 'Warthog_Jet' or kind == 'Frogfoot_Jet' else 'powered'}",
+        "variant": "{'cable controls' if contains(upgrades, 'ManualReversion') else 'manual reversion' if kind == 'Warthog_Jet' or kind == 'Frogfoot_Jet' or kind == 'Phobos_AC130U' else 'powered'}",
         "detail": "flight control {round(last(samples(control, 0, 1)), 3)} of its day's best {round(max(samples(control, 0, 1)), 3)}, hydraulics {round(last(samples(hydraulics, 0, 1)), 3)}"
       },
       "row": "101",
-      "why": "Figures for row 101, from the saved graph histories (kit 1.130.0; test automation round two). Below 0.4 flight hydraulics the controls are heavy and FlightControl is multiplied by 0.5, or by 0.7 where the loadout has manual reversion (Systems_Avionics.xml; the A-10's and Su-25's loadouts). Read only when the hydraulics were sound (0.7 or more) earlier in the saved day, so the day's best flight control is the sound one; a part damaged in between muddies the share. flightControl is derived, so only its history holds it. Ranges 0..1 from Systems_FlightControls.xml and Systems_Avionics.xml."
+      "why": "Figures for row 101, from the saved graph histories (kit 1.130.0; test automation round two). Below 0.4 flight hydraulics the controls are heavy and FlightControl is multiplied by 0.5, or by 0.7 where the loadout has manual reversion (Systems_Avionics.xml; the A-10's, the Su-25's and the AC-130U's loadouts). Read only when the hydraulics were sound (0.7 or more) earlier in the saved day, so the day's best flight control is the sound one; a part damaged in between muddies the share. flightControl is derived, so only its history holds it. Ranges 0..1 from Systems_FlightControls.xml and Systems_Avionics.xml."
     },
     {
       "id": "camp-night-heater-coolant",

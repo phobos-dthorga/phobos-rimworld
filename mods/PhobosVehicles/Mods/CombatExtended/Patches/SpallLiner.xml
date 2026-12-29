@@ -475,4 +475,76 @@ Kit weight: 150 kg more, carried as cargo.</upgradeExplanation>
         </li>
     </value>
   </Operation>
+  <!-- The AC-130U Spooky II (D'thorga Vehicles 0.193.0; docs/development/vehicle-ac130u.md, GS20): a liner over the cockpit, the control booth and the gun
+       deck, the three places plates stand round her people from the factory, so it needs no armour fitted first. The C-27J's figures raised by the
+       cells it covers, 34 against 20: 150 health, ten panels, 250 kg [A]. Appended with lastOrder 6, as every aircraft's. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_AC130U"]/partRoles</xpath>
+    <value>
+        <li>
+          <role>SpallLiner</role>
+          <add>
+            <key>PhobosSpallLiner</key>
+            <countsTowardDestruction>false</countsTowardDestruction>
+            <label>spall liner</label>
+            <health>150</health>
+            <depth>Internal</depth>
+            <hitWeight>0.3</hitWeight>
+            <hitWeightCE>4</hitWeightCE>
+            <cells>
+              <li>(-2, 7)</li><li>(-1, 7)</li><li>(0, 7)</li><li>(1, 7)</li><li>(2, 7)</li><li>(-2, 6)</li><li>(-1, 6)</li><li>(0, 6)</li><li>(1, 6)</li><li>(2, 6)</li><li>(-1, 1)</li><li>(0, 1)</li><li>(1, 1)</li><li>(-1, 0)</li><li>(0, 0)</li><li>(1, 0)</li><li>(-1, -1)</li><li>(0, -1)</li><li>(1, -1)</li><li>(-2, -2)</li><li>(-1, -2)</li><li>(0, -2)</li><li>(1, -2)</li><li>(2, -2)</li><li>(-2, -3)</li><li>(-1, -3)</li><li>(0, -3)</li><li>(1, -3)</li><li>(2, -3)</li><li>(-2, -4)</li><li>(-1, -4)</li><li>(0, -4)</li><li>(1, -4)</li><li>(2, -4)</li>
+            </cells>
+            <armor>
+              <ArmorRating_Sharp>0</ArmorRating_Sharp>
+              <ArmorRating_Blunt>0</ArmorRating_Blunt>
+            </armor>
+            <last>true</last>
+            <lastOrder>6</lastOrder>
+          </add>
+        </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_AC130U_UpgradeTree"]/nodes</xpath>
+    <value>
+        <li>
+          <key>PhobosSpallLiner</key>
+          <label>Spall liner</label>
+          <displayLabel>true</displayLabel>
+          <description>Panels of layered synthetic fibre behind the plates in the cockpit, the control booth and the gun deck. When a round gets through a plate, its shattered inner face flies at the people behind; the liner catches most of it. It wears as it does, and is re-lined with fresh panels.</description>
+          <upgradeExplanation>Inside the cockpit, the control booth and the gun deck: catches most of the spall a hit through the plates throws at those aboard, and keeps the rest to one spot.
+Wears as it catches; re-lined with liner panels once a tenth is worn, one for each tenth.
+Cargo room: 250 kg less.
+Kit weight: 250 kg more, carried as cargo.</upgradeExplanation>
+          <icon>Phobos/Vehicles/Upgrades/SpallLiner</icon>
+          <work>4500</work>
+          <gridCoordinate>(29, 2)</gridCoordinate>
+          <drawSize>(80, 80)</drawSize>
+          <researchPrerequisites>
+            <li>PhobosResearch_OspreyArmourKit</li>
+          </researchPrerequisites>
+          <upgrades>
+            <li Class="Vehicles.StatUpgrade">
+              <vehicleStats>
+              <li>
+                <def>CargoCapacity</def>
+                <value>-250</value>
+              </li>
+              <li>
+                <def>Phobos_KitKilograms</def>
+                <value>250</value>
+              </li>
+              </vehicleStats>
+            </li>
+            <li Class="Phobos.VehicleSystems.PhobosSpallLinerUpgrade">
+              <panels>10</panels>
+            </li>
+            <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+          </upgrades>
+          <ingredients>
+            <PhobosVehicles_SpallLinerPanel>10</PhobosVehicles_SpallLinerPanel>
+          </ingredients>
+        </li>
+    </value>
+  </Operation>
 </Patch>

@@ -1,0 +1,1441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The AC-130U Spooky II, our four-engined gunship (docs/development/vehicle-ac130u.md, slice gs-s2; D'thorga Vehicles 0.193.0), modelled on the
+    C-27J's Def. Real name kept [O]. Marks as in the record: [O] the owner's, [P] primary, [S] secondary, [I] inferred, [C] general knowledge,
+    [A] authored by an agent, for the owner to revise. She never hovers: she flies on our own flight as an aeroplane
+    (Patches/AC130U/Flight_AC130U.xml).
+
+    **Unarmed as built, and her description says so**: her three guns are slice gs-s3. She carries no cargo, vehicle or passengers and has no walk-in
+    cabin (GS36).
+
+    Footprint 5 x 15 cells [A]: x -2 to 2, z -7 (tail) to 7 (nose). She is drawn about 47 x 35 (40.4 m span, 29.8 m length [S] at the Osprey's
+    1.175 cells a metre), so her wings and nacelles reach far past it and their parts are laid on its outer columns, one outer part to a cell, as
+    the C-27J's. Agent placement.
+
+    Armour by class (GS4). Her skin is Skin. Where her people are, the cockpit, the control booth amidships and the gun deck aft, plates stand
+    inside it, and the outer part there carries their class, Heavy machine gun, as the C-27J's crew plates do: an inner plate would throw no spall,
+    and would let every hit through the skin. Her critical systems and ammunition racks are Heavy machine gun too; engines and gearboxes Splinter.
+
+    Part keys are saved by position: append only, never reorder. Role keys are saved too: never rename one.
+
+    Not here on purpose, so raiders never bring one (the owner, 29 Dec 2026: "Only if I switch it on"): a PhobosRaiderAircraftExtension, a row in a
+    VehicleRaid list or in the sky's traffic. tests/test_ac130u_not_raided.py holds it.
+  -->
+  <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
+    <defName>Phobos_AC130U</defName>
+    <label>AC-130U Spooky II</label>
+    <description>Lockheed AC-130U Spooky II: a gunship with four turboprops. It cannot hover: it takes off along a strip of clear, level ground, up to 55 cells at its full weight, and lands on one of 35. Two pilots fly it, and thirteen make its full crew. Plates that stop heavy machine-gun fire stand round the crew, the controls and the ammunition racks; its wings, engines and tail have none. Its three gun positions are empty. It has no hold and no passenger seats, and its cargo room is for ammunition and stores.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/AC130U/AC130U</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>CutoutComplexPattern</shaderType>
+      <!-- The canvas, 4,096 x 3,072 px at 86 px a cell [O, card gs-scale: "Our scale, one picture"]; the airframe on it is 47.5 x 35 cells
+           (AC130U.layout.json; assets/phobos-vehicles/export_ac130u.py). The blueprint below takes the same. -->
+      <drawSize>(47.6279, 35.7209)</drawSize>
+      <!-- Dark gunship grey [O, card ac130u-grey]. She has no second colour, so the masks are main paint only and colorTwo repeats it. -->
+      <color>(96, 103, 109)</color>
+      <colorTwo>(96, 103, 109)</colorTwo>
+    </graphicData>
+    <!-- Facing north and all of her in the menus' pictures, as the C-27J, whose card said hers would take the same (29 Dec 2026): the scale is her
+         canvas's height over its width. The map reads neither. -->
+    <drawProperties>
+      <displayRotation>North</displayRotation>
+    </drawProperties>
+    <uiIconScale>0.75</uiIconScale>
+    <fillPercent>1</fillPercent>
+    <buildDef>Phobos_AC130U_Blueprint</buildDef>
+    <size>(5, 15)</size>
+    <!-- Not Combat, though she is a gunship: Vehicle Framework picks its own raids' vehicles by that word (land vehicles alone, today). -->
+    <vehicleCategory>Transport</vehicleCategory>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Air</vehicleType>
+    <statBases>
+      <!-- Read only for collisions: every part carries its own armour by class, which overrides these. Heat stays the whole aircraft's. -->
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
+      <Flammability>0.8</Flammability>
+      <!-- The owner's price (29 Dec 2026): two and a half times the C-27J's 15,000. -->
+      <MarketValue>37500</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <!-- 4,450: the C-27J's 2,200 for 17,000 kg empty, scaled to her 34,382 kg [S] [I]. -->
+      <Mass>4450</Mass>
+      <!-- 17.6: the C-27J's 22 for 602 km/h, scaled to her 483 km/h, 300 mph [S, FAS]. Between places the real figure is flown instead
+           (Cruise_AC130U.xml), unless the player has switched real speeds off. -->
+      <FlightSpeed>17.6</FlightSpeed>
+      <!-- Taxiing on her wheels [A], a little slower than the C-27J's 4. -->
+      <MoveSpeed>3.5</MoveSpeed>
+      <!-- Real kilograms, for ammunition and stores alone (GS36) [A]. Her take-off weight, 70,300 kg [S], leaves about 15,500 kg over her empty
+           weight and full tanks, so this and her crew always lift with full fuel. -->
+      <CargoCapacity>5000</CargoCapacity>
+      <RepairRate>0.4</RepairRate>
+      <AccelerationRate>0.02</AccelerationRate>
+    </vehicleStats>
+    <race>
+      <baseBodySize>16</baseBodySize>
+    </race>
+    <properties>
+      <visibilityWeight>12</visibilityWeight>
+      <!-- The real thirteen [S, FAS and The Aviation Zone], every one a seat [O, card gs-crew: "All thirteen seats; three can fly and fight"]. Two
+           pilots fly her. Until her guns come (slice gs-s3) and her sensors (gs-s4) the others only ride. Places in her are the agent's: the control
+           booth is amidships and the gunners stand aft [C]. -->
+      <roles>
+        <li>
+          <key>pilot</key>
+          <label>pilot</label>
+          <!-- Two pilots, both needed. -->
+          <slots>2</slots>
+          <slotsToOperate>2</slotsToOperate>
+          <handlingTypes>
+            <li>Movement</li>
+          </handlingTypes>
+          <hitbox>
+            <cells>
+              <li>(-1, 7)</li>
+              <li>(1, 7)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>flightEngineer</key>
+          <label>flight engineer</label>
+          <!-- Between the pilots. -->
+          <slots>1</slots>
+          <hitbox>
+            <cells>
+              <li>(0, 6)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>navigator</key>
+          <label>navigator</label>
+          <!-- On the flight deck. -->
+          <slots>1</slots>
+          <hitbox>
+            <cells>
+              <li>(1, 6)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>fireControlOfficer</key>
+          <label>fire control officer</label>
+          <!-- On the flight deck. -->
+          <slots>1</slots>
+          <hitbox>
+            <cells>
+              <li>(-1, 6)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>electronicWarfareOfficer</key>
+          <label>electronic warfare officer</label>
+          <!-- In the control booth. -->
+          <slots>1</slots>
+          <hitbox>
+            <cells>
+              <li>(-1, 1)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>televisionOperator</key>
+          <label>television operator</label>
+          <!-- In the control booth. -->
+          <slots>1</slots>
+          <hitbox>
+            <cells>
+              <li>(0, 1)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>infraredOperator</key>
+          <label>infrared operator</label>
+          <!-- In the control booth. -->
+          <slots>1</slots>
+          <hitbox>
+            <cells>
+              <li>(1, 1)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>loadmaster</key>
+          <label>loadmaster</label>
+          <!-- By the ramp, watching below. -->
+          <slots>1</slots>
+          <hitbox>
+            <cells>
+              <li>(0, -4)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>gunner</key>
+          <label>gunner</label>
+          <!-- On the gun deck. -->
+          <slots>4</slots>
+          <hitbox>
+            <cells>
+              <li>(-1, -2)</li>
+              <li>(0, -2)</li>
+              <li>(-1, -3)</li>
+              <li>(0, -3)</li>
+            </cells>
+          </hitbox>
+        </li>
+      </roles>
+    </properties>
+    <components>
+      <!-- Outer parts, one to a cell. Health authored, the C-27J's raised for the larger airframe. Combat Extended's figures are in
+           Mods/CombatExtended/Patches/AC130U_Armour.xml. -->
+      <li>
+        <key>Cockpit</key>
+        <label>cockpit</label>
+        <health>260</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-2, 7)</li><li>(-1, 7)</li><li>(0, 7)</li><li>(1, 7)</li><li>(2, 7)</li>
+            <li>(-2, 6)</li><li>(-1, 6)</li><li>(0, 6)</li><li>(1, 6)</li><li>(2, 6)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>ForwardBody</key>
+        <label>forward body</label>
+        <health>420</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>3</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-2, 5)</li><li>(-1, 5)</li><li>(0, 5)</li><li>(1, 5)</li><li>(2, 5)</li>
+            <li>(-2, 4)</li><li>(-1, 4)</li><li>(0, 4)</li><li>(1, 4)</li><li>(2, 4)</li>
+            <li>(-1, 3)</li><li>(0, 3)</li><li>(1, 3)</li>
+            <li>(-1, 2)</li><li>(0, 2)</li><li>(1, 2)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>MiddleBody</key>
+        <label>control booth</label>
+        <health>380</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>3</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-1, 1)</li><li>(0, 1)</li><li>(1, 1)</li>
+            <li>(-1, 0)</li><li>(0, 0)</li><li>(1, 0)</li>
+            <li>(-1, -1)</li><li>(0, -1)</li><li>(1, -1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>RearBody</key>
+        <label>gun deck</label>
+        <health>420</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>3</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-2, -2)</li><li>(-1, -2)</li><li>(0, -2)</li><li>(1, -2)</li><li>(2, -2)</li>
+            <li>(-2, -3)</li><li>(-1, -3)</li><li>(0, -3)</li><li>(1, -3)</li><li>(2, -3)</li>
+            <li>(-2, -4)</li><li>(-1, -4)</li><li>(0, -4)</li><li>(1, -4)</li><li>(2, -4)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>LeftWing</key>
+        <label>left wing</label>
+        <health>280</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-2, 2)</li><li>(-2, 0)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>RightWing</key>
+        <label>right wing</label>
+        <health>280</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(2, 2)</li><li>(2, 0)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>LeftOuterNacelle</key>
+        <label>left outer nacelle</label>
+        <health>160</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-2, 3)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>LeftInnerNacelle</key>
+        <label>left inner nacelle</label>
+        <health>160</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-2, 1)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>RightInnerNacelle</key>
+        <label>right inner nacelle</label>
+        <health>160</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(2, 1)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>RightOuterNacelle</key>
+        <label>right outer nacelle</label>
+        <health>160</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(2, 3)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>LeftMainGear</key>
+        <label>left main gear</label>
+        <health>140</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <tags>
+          <li>Wheel</li>
+        </tags>
+        <hitbox>
+          <cells>
+            <li>(-2, -1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>RightMainGear</key>
+        <label>right main gear</label>
+        <health>140</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <tags>
+          <li>Wheel</li>
+        </tags>
+        <hitbox>
+          <cells>
+            <li>(2, -1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>Tail</key>
+        <label>tail</label>
+        <health>260</health>
+        <depth>External</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitWeight>2</hitWeight>
+        <hitbox>
+          <cells>
+            <li>(-2, -5)</li><li>(-1, -5)</li><li>(0, -5)</li><li>(1, -5)</li><li>(2, -5)</li>
+            <li>(-2, -6)</li><li>(-1, -6)</li><li>(0, -6)</li><li>(1, -6)</li><li>(2, -6)</li>
+            <li>(-2, -7)</li><li>(-1, -7)</li><li>(0, -7)</li><li>(1, -7)</li><li>(2, -7)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <!-- Inner parts. -->
+      <li>
+        <key>LeftOuterEngine</key>
+        <label>left outer engine</label>
+        <health>150</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <cells>
+            <li>(-2, 3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+        <reactors>
+          <li Class="Vehicles.Reactor_Explosive">
+            <chance>0.05</chance>
+            <healthPercent>0.25</healthPercent>
+            <radius>3</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <key>LeftInnerEngine</key>
+        <label>left inner engine</label>
+        <health>150</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <cells>
+            <li>(-2, 1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+        <reactors>
+          <li Class="Vehicles.Reactor_Explosive">
+            <chance>0.05</chance>
+            <healthPercent>0.25</healthPercent>
+            <radius>3</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <key>RightInnerEngine</key>
+        <label>right inner engine</label>
+        <health>150</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <cells>
+            <li>(2, 1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+        <reactors>
+          <li Class="Vehicles.Reactor_Explosive">
+            <chance>0.05</chance>
+            <healthPercent>0.25</healthPercent>
+            <radius>3</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <key>RightOuterEngine</key>
+        <label>right outer engine</label>
+        <health>150</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <cells>
+            <li>(2, 3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+        <reactors>
+          <li Class="Vehicles.Reactor_Explosive">
+            <chance>0.05</chance>
+            <healthPercent>0.25</healthPercent>
+            <radius>3</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <!-- Each engine turns its propeller through a reduction gearbox; there is no shaft across the wing. -->
+        <key>LeftOuterPropellerGearbox</key>
+        <label>left outer propeller gearbox</label>
+        <health>110</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-2, 3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>LeftInnerPropellerGearbox</key>
+        <label>left inner propeller gearbox</label>
+        <health>110</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-2, 1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>RightInnerPropellerGearbox</key>
+        <label>right inner propeller gearbox</label>
+        <health>110</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(2, 1)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>RightOuterPropellerGearbox</key>
+        <label>right outer propeller gearbox</label>
+        <health>110</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(2, 3)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <!-- Her fuel is in her wings [I], one tank a side for the two engines on it (the loadout's side tanks). It bursts by our own rule, as the C-27J's
+             (docs/development/aircraft-protection.md, GP12): only to a round that explodes or burns, sooner the emptier it is and the hotter the day. -->
+        <key>LeftWingFuelTank</key>
+        <label>left wing tank</label>
+        <health>170</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-2, 2)</li><li>(-2, 0)</li>
+          </cells>
+        </hitbox>
+        <reactors>
+          <li Class="Vehicles.Reactor_FuelLeak" />
+          <li Class="Phobos.VehicleSystems.Reactor_PhobosTankBurst">
+            <radius>5</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <key>RightWingFuelTank</key>
+        <label>right wing tank</label>
+        <health>170</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(2, 2)</li><li>(2, 0)</li>
+          </cells>
+        </hitbox>
+        <reactors>
+          <li Class="Vehicles.Reactor_FuelLeak" />
+          <li Class="Phobos.VehicleSystems.Reactor_PhobosTankBurst">
+            <radius>5</radius>
+            <damageDef>Flame</damageDef>
+          </li>
+        </reactors>
+      </li>
+      <li>
+        <!-- Her critical systems [P, snippet]: the control runs, hydraulics, avionics and ammunition racks, each behind plates of its own. -->
+        <key>FlightControlForward</key>
+        <label>flight controls, cockpit</label>
+        <health>60</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, 6)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>FlightControlAft</key>
+        <label>flight controls, tail</label>
+        <health>60</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, -6)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>Hydraulics</key>
+        <label>hydraulics</label>
+        <health>100</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, 0)</li><li>(1, 0)</li><li>(0, -4)</li>
+          </cells>
+        </hitbox>
+        <reactors>
+          <li Class="Vehicles.Reactor_FuelLeak" />
+        </reactors>
+      </li>
+      <li>
+        <!-- Keyed as the aircraft loadout's Avionics role looks for it, so it is bound and no second bay is added. -->
+        <key>PhobosAvionics</key>
+        <label>avionics bay</label>
+        <health>70</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(-1, 7)</li><li>(0, 7)</li><li>(1, 7)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <!-- Inner, so the cockpit keeps its cells to itself (one outer part to a cell), as the C-27J's. -->
+        <key>NoseGear</key>
+        <label>nose gear</label>
+        <health>80</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+        </armor>
+        <tags>
+          <li>Wheel</li>
+        </tags>
+        <hitbox>
+          <cells>
+            <li>(0, 6)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <!-- Empty until her guns are fitted (slice gs-s3). Here from the first Def because a part added among these later would shift the parts her
+             loadout appends, and with them the wear a saved aircraft keeps by position. -->
+        <key>ForwardMagazine</key>
+        <label>forward ammunition racks</label>
+        <health>120</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(0, 4)</li><li>(1, 4)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>AftMagazine</key>
+        <label>aft ammunition racks</label>
+        <health>160</health>
+        <depth>Internal</depth>
+        <armor>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+        </armor>
+        <hitbox>
+          <cells>
+            <li>(1, -2)</li><li>(1, -3)</li>
+          </cells>
+        </hitbox>
+      </li>
+    </components>
+    <modExtensions>
+      <!-- Combat Extended shoots at her 7-cell width [A, GS2], the C-27J's 5 widened for her fuselage. -->
+      <li Class="Phobos.VehicleSystems.PhobosArmourExtension">
+        <hitWidthCells>7</hitWidthCells>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosVehicleFiguresExtension">
+        <!-- A C-130H's 34,382 kg empty [S]; four T56-A-15 of 3,424 kW each [P] (Drivetrain_T56.xml). -->
+        <emptyKilograms>34382</emptyKilograms>
+        <ratedKilowatts>13696</ratedKilowatts>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosVehicleCabinExtension">
+        <climateControl>true</climateControl>
+      </li>
+      <!-- The C-27J's voice until she has her own (slice gs-s7), at one pitch, a little lower for her older engines [A]. -->
+      <li Class="Phobos.VehicleSystems.PhobosEngineSoundExtension">
+        <idleSound>PhobosVehicles_C27JEngineIdle</idleSound>
+        <loadSound>PhobosVehicles_C27JEngineLoad</loadSound>
+        <aloftSound>PhobosVehicles_C27JAloft</aloftSound>
+        <taxiSound>PhobosVehicles_C27JTaxi</taxiSound>
+        <idlePitch>0.9</idlePitch>
+        <ratedPitch>0.9</ratedPitch>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosVehicleSoundsExtension">
+        <sounds>
+          <li><key>Landing</key><sound>PhobosVehicles_C27JLanding</sound></li>
+        </sounds>
+      </li>
+    </modExtensions>
+    <soundOneShotsOnEvent Inherit="False">
+      <li>
+        <key>IgnitionOn</key>
+        <value>PhobosVehicles_C27JEngineStart</value>
+      </li>
+      <li>
+        <key>IgnitionOff</key>
+        <value>PhobosVehicles_C27JEngineStop</value>
+      </li>
+      <li>
+        <key>PawnEntered</key>
+        <value>PhobosVehicles_C27JDoor</value>
+      </li>
+      <li>
+        <key>PawnExited</key>
+        <value>PhobosVehicles_C27JDoor</value>
+      </li>
+      <li>
+        <key>CargoAdded</key>
+        <value>PhobosVehicles_C27JDoor</value>
+      </li>
+      <li>
+        <key>CargoRemoved</key>
+        <value>PhobosVehicles_C27JDoor</value>
+      </li>
+    </soundOneShotsOnEvent>
+    <comps>
+      <!-- Damage pictures while a part is below 60% health, and the cockpit's cracked glass, as the C-27J's. Each is cut to its own marks: drawSize and
+           offsets are AC130U.layout.json's, printed by scripts/art/vehicle_looks.py xml; tests/test_vehicle_looks.py holds them. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>PhobosGlass</part>
+            <belowHealth>0.7</belowHealth>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageGlass</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5.2093, 2.9767)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0, 0, 13.9535)</drawOffsetNorth>
+                <drawOffsetEast>(13.9535, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, -13.9535)</drawOffsetSouth>
+                <drawOffsetWest>(-13.9535, 0, 0)</drawOffsetWest>
+                <layer>3</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Cockpit</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageCockpit</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5.2093, 3.7209)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0, 0, 14.8837)</drawOffsetNorth>
+                <drawOffsetEast>(14.8837, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, -14.8837)</drawOffsetSouth>
+                <drawOffsetWest>(-14.8837, 0, 0)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>ForwardBody</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageForwardBody</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(10.4186, 7.4419)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0, 0, 7.0698)</drawOffsetNorth>
+                <drawOffsetEast>(7.0698, 0, 0)</drawOffsetEast>
+                <drawOffsetSouth>(0, 0, -7.0698)</drawOffsetSouth>
+                <drawOffsetWest>(-7.0698, 0, 0)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>MiddleBody</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageMiddleBody</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(8.9302, 6.6977)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-0.186, 0, -0.6512)</drawOffsetNorth>
+                <drawOffsetEast>(-0.6512, 0, 0.186)</drawOffsetEast>
+                <drawOffsetSouth>(0.186, 0, 0.6512)</drawOffsetSouth>
+                <drawOffsetWest>(0.6512, 0, 0.186)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>RearBody</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageRearBody</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(10.4186, 7.4419)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(0.3721, 0, -7.6279)</drawOffsetNorth>
+                <drawOffsetEast>(-7.6279, 0, -0.3721)</drawOffsetEast>
+                <drawOffsetSouth>(-0.3721, 0, 7.6279)</drawOffsetSouth>
+                <drawOffsetWest>(7.6279, 0, -0.3721)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>LeftWing</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageLeftWing</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(20.8372, 8.186)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-13.1163, 0, 0)</drawOffsetNorth>
+                <drawOffsetEast>(0, 0, 13.1163)</drawOffsetEast>
+                <drawOffsetSouth>(13.1163, 0, 0)</drawOffsetSouth>
+                <drawOffsetWest>(0, 0, 13.1163)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>RightWing</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageRightWing</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(21.5814, 8.186)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(13.3023, 0, -0.186)</drawOffsetNorth>
+                <drawOffsetEast>(-0.186, 0, -13.3023)</drawOffsetEast>
+                <drawOffsetSouth>(-13.3023, 0, 0.186)</drawOffsetSouth>
+                <drawOffsetWest>(0.186, 0, -13.3023)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>LeftOuterNacelle</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageLeftOuterNacelle</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(8.186, 5.9535)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-13.1163, 0, 4.093)</drawOffsetNorth>
+                <drawOffsetEast>(4.093, 0, 13.1163)</drawOffsetEast>
+                <drawOffsetSouth>(13.1163, 0, -4.093)</drawOffsetSouth>
+                <drawOffsetWest>(-4.093, 0, 13.1163)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>LeftInnerNacelle</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageLeftInnerNacelle</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5.9535, 4.4651)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-6.6047, 0, 5.0233)</drawOffsetNorth>
+                <drawOffsetEast>(5.0233, 0, 6.6047)</drawOffsetEast>
+                <drawOffsetSouth>(6.6047, 0, -5.0233)</drawOffsetSouth>
+                <drawOffsetWest>(-5.0233, 0, 6.6047)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>RightInnerNacelle</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageRightInnerNacelle</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(7.4419, 5.2093)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(6.3256, 0, 4.7442)</drawOffsetNorth>
+                <drawOffsetEast>(4.7442, 0, -6.3256)</drawOffsetEast>
+                <drawOffsetSouth>(-6.3256, 0, -4.7442)</drawOffsetSouth>
+                <drawOffsetWest>(-4.7442, 0, -6.3256)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>RightOuterNacelle</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageRightOuterNacelle</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(8.9302, 6.6977)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(13.2093, 0, 4)</drawOffsetNorth>
+                <drawOffsetEast>(4, 0, -13.2093)</drawOffsetEast>
+                <drawOffsetSouth>(-13.2093, 0, -4)</drawOffsetSouth>
+                <drawOffsetWest>(-4, 0, -13.2093)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>LeftMainGear</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageLeftMainGear</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(13.3953, 9.6744)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-3.1628, 0, 0.8372)</drawOffsetNorth>
+                <drawOffsetEast>(0.8372, 0, 3.1628)</drawOffsetEast>
+                <drawOffsetSouth>(3.1628, 0, -0.8372)</drawOffsetSouth>
+                <drawOffsetWest>(-0.8372, 0, 3.1628)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>RightMainGear</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageRightMainGear</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(11.907, 8.9302)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(3.2558, 0, 0.9302)</drawOffsetNorth>
+                <drawOffsetEast>(0.9302, 0, -3.2558)</drawOffsetEast>
+                <drawOffsetSouth>(-3.2558, 0, -0.9302)</drawOffsetSouth>
+                <drawOffsetWest>(-0.9302, 0, -3.2558)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Tail</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/AC130U/AC130U_DamageTail</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(19.3488, 5.9535)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <drawOffsetNorth>(-0.093, 0, -14.0465)</drawOffsetNorth>
+                <drawOffsetEast>(-14.0465, 0, 0.093)</drawOffsetEast>
+                <drawOffsetSouth>(0.093, 0, 14.0465)</drawOffsetSouth>
+                <drawOffsetWest>(14.0465, 0, 0.093)</drawOffsetWest>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
+      </li>
+      <!-- Her four propellers, 4.11 m across [S], as the C-27J's two: a still bar and a blur. Hubs measured off the picked art by the exporter. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosPropellers">
+        <stillPath>Phobos/Vehicles/AC130U/AC130U_Propeller</stillPath>
+        <spinPath>Phobos/Vehicles/AC130U/AC130U_PropellerSpin</spinPath>
+        <drawSize>(5.9535, 2.9767)</drawSize>
+        <hubs>
+          <li>(-13.21, 5.97)</li>
+          <li>(13.21, 5.97)</li>
+          <li>(-6.31, 6.07)</li>
+          <li>(6.31, 6.07)</li>
+        </hubs>
+      </li>
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <!-- In the C-27J's units, 3.44 kg each: 20,400 kg [S] is 5,930. It burns 335 a day, so a full tank lasts 17.7 days against the C-27J's 18.5:
+             nine hours of real flying, at about 5,000 lb an hour in cruise [C], against her 9.4 [I]. The engine kit takes 9.7% off it
+             (UpgradeTree_AC130U.xml). -->
+        <fuelConsumptionRate>335</fuelConsumptionRate>
+        <fuelCapacity>5930</fuelCapacity>
+      </li>
+      <li Class="Vehicles.CompProperties_VehicleLauncher">
+        <!-- As the C-27J's: Vehicle Framework carries her between places, our own flight takes off and lands on a map, and this stands where Vehicle
+             Framework still draws a launch. Curves the C-27J's. -->
+        <launchProtocol Class="Vehicles.DefaultTakeoff">
+          <launchProperties>
+            <maxTicks>240</maxTicks>
+            <zPositionCurve>
+              <points>
+                <li>(0, 0)</li>
+                <li>(0.4, 8)</li>
+                <li>(1, 40)</li>
+              </points>
+            </zPositionCurve>
+            <shadowAlphaCurve>
+              <points>
+                <li>(0, 0.9)</li>
+                <li>(1, 0)</li>
+              </points>
+            </shadowAlphaCurve>
+          </launchProperties>
+          <landingProperties>
+            <maxTicks>240</maxTicks>
+            <zPositionCurve>
+              <points>
+                <li>(0, 40)</li>
+                <li>(0.6, 8)</li>
+                <li>(1, 0)</li>
+              </points>
+            </zPositionCurve>
+            <shadowAlphaCurve>
+              <points>
+                <li>(0, 0)</li>
+                <li>(1, 0.9)</li>
+              </points>
+            </shadowAlphaCurve>
+          </landingProperties>
+        </launchProtocol>
+      </li>
+      <li Class="Vehicles.CompProperties_UpgradeTree">
+        <def>Phobos_AC130U_UpgradeTree</def>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+    <defName>Phobos_AC130U_Blueprint</defName>
+    <label>AC-130U Spooky II</label>
+    <description>Lockheed AC-130U Spooky II: a four-turboprop gunship with thirteen seats, armoured round its crew. Its gun positions are empty. It needs a strip of up to 55 cells to take off.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/AC130U/AC130U</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(47.6279, 35.7209)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <!-- Two and a half times the C-27J's 55,000 [A], as her price is. -->
+      <WorkToBuild>137500</WorkToBuild>
+      <Flammability>0.8</Flammability>
+    </statBases>
+    <researchPrerequisites>
+      <li>PhobosResearch_AC130U</li>
+    </researchPrerequisites>
+    <size>(5, 15)</size>
+    <!-- The shell and its plates only [A]: steel for the airframe, plasteel for what stops a heavy machine gun. Everything else is in
+         Bill_AC130U.xml, filled at start-up (docs/development/parts-bills.md). -->
+    <costList>
+      <Steel>3250</Steel>
+      <Plasteel>275</Plasteel>
+      <ComponentIndustrial>57</ComponentIndustrial>
+    </costList>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <thingToSpawn>Phobos_AC130U</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+
+  <!-- As the C-27J's: no phase is a hover, and every demand is authored as a share of maximum continuous. -->
+  <Phobos.VehicleSystems.PhobosVehicleFlightProfileDef>
+    <defName>PhobosFlightProfile_AC130U</defName>
+    <label>turboprop gunship</label>
+    <cabinBleed>0.005</cabinBleed>
+    <reader Class="Phobos.VehicleSystems.PhaseReader_OwnFlight" />
+    <phases>
+      <li><phase>Idle</phase><label>engines turning</label><demand>0.15</demand><moving>false</moving></li>
+      <li><phase>Hover</phase><label>climbing or coming down</label><demand>0.8</demand></li>
+      <li><phase>Forward</phase><label>flying over the map</label><demand>0.6</demand></li>
+      <li><phase>AttackRun</phase><label>on an attack run</label><demand>0.85</demand></li>
+      <li><phase>WorldFlight</phase><label>cruising</label><demand>0.6</demand></li>
+      <li><phase>TakeoffRoll</phase><label>rolling to take off</label><demand>1.0</demand></li>
+      <li><phase>RunwayLanding</phase><label>landing on a strip</label><demand>0.4</demand></li>
+    </phases>
+    <mapFuelPhase>Forward</mapFuelPhase>
+  </Phobos.VehicleSystems.PhobosVehicleFlightProfileDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_AC130U</defName>
+    <label>four-turboprop gunship</label>
+    <priority>Vehicle</priority>
+    <!-- Grit, side tanks and lopsided thrust as the C-27J's and potemkinvillager's C-130's, all authored: an outer engine out pulls more than an inner. -->
+    <intakeDebris>0.4</intakeDebris>
+    <sideTanks>true</sideTanks>
+    <engineOutYaw>0.2</engineOutYaw>
+    <selector>
+      <vehicleDefs>
+        <li>Phobos_AC130U</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <!-- The rotor drive stands in for the propeller gearboxes [I]: our engine model has no turboprop kind. -->
+      <li><def>PhobosVehicleSystem_RotorDrive</def></li>
+      <li><def>PhobosVehicleSystem_Hydraulics</def></li>
+      <!-- Cables from the factory, not fly by wire as GS3 first said: a C-130's controls are "mechanical systems with hydraulic boost", and without
+           it "the aircraft can still be flown" with more effort [S, unverified: the summary of a training document, "C-130 Aircraft Flight Control
+           Overview", on Scribd]. So she keeps 70% of her flight control where the C-27J, without her cable node, keeps half. -->
+      <li>
+        <def>PhobosVehicleSystem_FlightHydraulics</def>
+        <set>
+          <manualReversion>1</manualReversion>
+        </set>
+      </li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_T56</def>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_AC130U</flightProfile>
+    <!-- A design cruise of 6,100 m, the C-27J's [A]; a ceiling of 9,144 m, 30,000 ft, the higher of the two her sources give, 25,000 being the other
+         [S, FAS and The Aviation Zone]. Pressurised [S, FAS and The Aviation Zone; Wikipedia disagrees] (GS21). -->
+    <cruise>
+      <designMetres>6100</designMetres>
+      <ceilingMetres>9144</ceilingMetres>
+      <lift>Propeller</lift>
+      <pressurised>true</pressurised>
+    </cruise>
+    <!-- Instruments, navigation, autopilot and a weather radar, as the C-27J's. Her strike radar, cameras and warning sets, and her chaff, flares and
+         jammers, are slices gs-s4 and gs-s5: until then she has none, and no text says she does. -->
+    <avionics>
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <radar>true</radar>
+      <radarSet>
+        <kind>Weather</kind>
+        <megahertz>9375</megahertz>
+        <peakWatts>5000</peakWatts>
+        <gainDbi>28</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>5</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>1.5</mountMetres>
+        <aircraftMetres>15000</aircraftMetres>
+        <showsRain>true</showsRain>
+      </radarSet>
+      <sight>None</sight>
+      <nightSight>false</nightSight>
+      <oxygen>true</oxygen>
+      <cruisesHigh>true</cruisesHigh>
+      <!-- To another mod's air defence, as potemkinvillager's C-130 [A]: the same airframe. -->
+      <airTrack>
+        <speed>12</speed>
+        <cruiseMetres>6100</cruiseMetres>
+        <lowCruiseMetres>3000</lowCruiseMetres>
+        <size>3.2</size>
+      </airTrack>
+    </avionics>
+    <!-- The generator, batteries, avionics and cabin fittings go in the forward body, not out on the first engine's nacelle, as on the C-27J [A]. -->
+    <cellsOfRemap>
+      <li>
+        <from>Engine</from>
+        <to>Cabin</to>
+      </li>
+    </cellsOfRemap>
+    <partRoles>
+      <li>
+        <role>Engine1</role>
+        <find>
+          <li><key>LeftOuterEngine</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Engine2</role>
+        <find>
+          <li><key>LeftInnerEngine</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Engine3</role>
+        <find>
+          <li><key>RightInnerEngine</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Engine4</role>
+        <find>
+          <li><key>RightOuterEngine</key></li>
+        </find>
+      </li>
+      <li>
+        <role>RotorDrive</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>PropellerGearbox</li>
+            </keyContainsAny>
+          </li>
+        </find>
+      </li>
+      <li>
+        <role>FlightControl</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>FlightControl</li>
+            </keyContainsAny>
+          </li>
+        </find>
+      </li>
+      <li>
+        <role>HydraulicPump</role>
+        <find>
+          <li><key>Hydraulics</key></li>
+        </find>
+      </li>
+      <li>
+        <role>HydraulicLines</role>
+        <find>
+          <li><key>Hydraulics</key></li>
+        </find>
+      </li>
+      <li>
+        <role>Cabin</role>
+        <find>
+          <li><key>ForwardBody</key></li>
+        </find>
+      </li>
+      <li>
+        <!-- Where her people are (docs/development/aircraft-protection.md, GP16): a fire lit by a hit on one starts in the crew spaces, not in the engines. -->
+        <role>CrewSpace</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>Cockpit</li>
+              <li>MiddleBody</li>
+              <li>RearBody</li>
+            </keyContainsAny>
+          </li>
+        </find>
+      </li>
+      <li>
+        <!-- VS10 (docs/development/vehicle-standard.md): the bays every vehicle has, appended last, with the C-27J's health and hit weights. -->
+        <role>FridgeBay</role>
+        <add>
+          <key>PhobosFridgeBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>fridge bay</label>
+          <health>20</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- VS10. -->
+        <role>WaterTankBay</role>
+        <add>
+          <key>PhobosWaterTankBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>water tank bay</label>
+          <health>25</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- VS10. -->
+        <role>OutletPanel</role>
+        <add>
+          <key>PhobosOutletPanel</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>outlet panel</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.08</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- VS10: the galley's place, for the galley she leaves the factory with (factoryFittings, below), as potemkinvillager's C-130 does [I]. -->
+        <role>GalleyBay</role>
+        <add>
+          <key>PhobosGalleyBay</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>galley</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- Fire bottles (GP16): the mounts of the two suppression fittings, as the C-27J's and in her order. One bottle serves all four engines, as one fire zone does [A]. -->
+        <role>SuppressionEngineMount</role>
+        <add>
+          <key>PhobosSuppressionEngine</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>engine fire suppression</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.02</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>7</lastOrder>
+        </add>
+      </li>
+      <li>
+        <!-- GP16: as the engines'. -->
+        <role>SuppressionCrewMount</role>
+        <add>
+          <key>PhobosSuppressionCrew</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>crew fire suppression</label>
+          <health>30</health>
+          <depth>Internal</depth>
+          <hitWeight>0.02</hitWeight>
+          <cellsOf>Cabin</cellsOf>
+          <last>true</last>
+          <lastOrder>7</lastOrder>
+        </add>
+      </li>
+    </partRoles>
+    <factoryFittings>
+      <li>PhobosFitting_Galley</li>
+    </factoryFittings>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+</Defs>

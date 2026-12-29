@@ -12,40 +12,12 @@
     flight hydraulics have a pump to read and a hit there tells. Our engine model has no turboprop kind: as on our C-27J, they are
     turboshafts driving propellers (a simplification); they carry no gearbox part, so no rotor drive system is fitted.
 
-    Sources: the US Air Force's C-130H fact sheets (Dover AFB, 120th Airlift Wing) [P], for the engines; Airbus's C295 dataposter [P], for
-    its fuel and cruise; Wikipedia's "Lockheed C-130 Hercules" [S, unverified], for the C-130H's empty weight, fuel and ceiling; Migflug's
-    C295 page [S], for the PW127G's rating. Everything else is authored [A] and says so.
+    Sources: Airbus's C295 dataposter [P], for its fuel and cruise; Wikipedia's "Lockheed C-130 Hercules" [S, unverified], for the C-130H's
+    ceiling; Migflug's C295 page [S], for the PW127G's rating. Everything else is authored [A] and says so.
   -->
 
-  <!--
-    Four Allison T56-A-15 turboprops, 4,591 shaft horsepower each, 3,424 kW [P: the Air Force's C-130H fact sheets]; ratedKilowatts is the
-    whole aircraft's, 13,696, and the count of working engines is read from its Engine1 to Engine4 parts. Rated speed 13,820 rpm [S,
-    unverified]; temperature limit and idle share the turboshaft class's (authored, as the C-27J's). Empty 34,382 kg, 75,800 lb [S,
-    unverified]; full internal fuel 20,400 kg, 6,700 US gallons at 6.7 lb a gallon [S, unverified].
-  -->
-  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
-    <defName>PhobosDrivetrain_T56</defName>
-    <label>four T56 turboprops</label>
-    <engine>
-      <kind>Turboshaft</kind>
-      <ratedRpm>13820</ratedRpm>
-      <ratedKilowatts>13696</ratedKilowatts>
-      <idleFuelShare>0.2</idleFuelShare>
-      <turbine>
-        <idleSpeedPercent>60</idleSpeedPercent>
-        <ratings>
-          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>800</temperatureLimit></li>
-        </ratings>
-      </turbine>
-    </engine>
-    <transmission>
-      <kind>None</kind>
-    </transmission>
-    <mass>
-      <emptyKilograms>34382</emptyKilograms>
-      <fuelKilogramsFull>20400</fuelKilogramsFull>
-    </mass>
-  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+  <!-- His C-130's four T56 turboprops, PhobosDrivetrain_T56, are in the mod's own Defs since D'thorga Vehicles 0.193.0
+       (Defs/Phobos/Vehicles/AC130U/Drivetrain_T56.xml): our AC-130U Spooky II has the same engines and flies without his mod. -->
 
   <!--
     Two Pratt & Whitney Canada PW127G turboprops [P: Airbus], 1,972 kW, 2,645 shp, each [S: Migflug]: 3,944 kW in all. Rated speed,

@@ -190,6 +190,15 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/ManualReversion.png" width="48" alt=""> | **Cable controls** | Cables from the cockpit to the tail that work the controls by hand: with the hydraulics lost, the aircraft keeps 70% of its flight control instead of half |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/SpallLiner.png" width="48" alt=""> | **Spall liner** (with Combat Extended) | When a round gets through the tiles, their shattered inner face flies at the people behind; the liner catches most of it |
 
+## AC-130U Spooky II
+
+**Its guns and the fits that go with them are still to come.**
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/TuneEngineEconomy.png" width="48" alt=""> | **Series 3.5 engine kit** | They burn 9.7% less fuel for the same power, so the aircraft stays up longer on a tank and needs less for every flight |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/SpallLiner.png" width="48" alt=""> | **Spall liner** (with Combat Extended) | When a round gets through a plate, its shattered inner face flies at the people behind; the liner catches most of it |
+
 ## Fittings for other mods' aircraft
 
 Each shows with that aircraft's mod, in the fittings window of [the vehicle workshop](vehicle-workshop.md#fittings-tunes-and-grades).

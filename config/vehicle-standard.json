@@ -336,6 +336,7 @@
         "C17_Globemaster",
         "Phobos_Osprey",
         "Phobos_C27J",
+        "Phobos_AC130U",
         "VVE_Trawler"
       ],
       "roles": [
@@ -351,6 +352,7 @@
       "vehicles": [
         "C17_Globemaster",
         "Phobos_C27J",
+        "Phobos_AC130U",
         "VVE_Trawler"
       ],
       "roles": [

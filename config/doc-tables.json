@@ -1215,6 +1215,13 @@
             ]
           },
           {
+            "title": "AC-130U Spooky II",
+            "words": "**Its guns and the fits that go with them are still to come.**",
+            "things": [
+              "Phobos_AC130U_UpgradeTree.*"
+            ]
+          },
+          {
             "title": "Fittings for other mods' aircraft",
             "heading": "Fitting",
             "words": "Each shows with that aircraft's mod, in the fittings window of [the vehicle workshop](vehicle-workshop.md#fittings-tunes-and-grades).",
@@ -2020,6 +2027,18 @@
               "fact": "field:upgrades/li/vehicleStats/li[def='Phobos_KitKilograms']/value|kg",
               "format": "{} more"
             }
+          },
+          "Spall liner": {
+            "Weight": {
+              "things": [
+                "Phobos_DrillRig_UpgradeTree.PhobosSpallLiner",
+                "Phobos_GeneratorSet_UpgradeTree.PhobosSpallLiner",
+                "Phobos_SurveyTruck_UpgradeTree.PhobosSpallLiner",
+                "Phobos_Tanker_UpgradeTree.PhobosSpallLiner",
+                "Phobos_Tipper_UpgradeTree.PhobosSpallLiner"
+              ],
+              "fact": "field:upgrades/li/vehicleStats/li[def='Phobos_KitKilograms']/value|kg"
+            }
           }
         }
       }
@@ -2085,6 +2104,33 @@
           "Fuel": {
             "Figure": {
               "thing": "Phobos_Osprey",
+              "facts": [
+                "field:comps/li/fuelCapacity|",
+                "field:comps/li/fuelConsumptionRate|"
+              ],
+              "format": "{} chemfuel tank, {} a day"
+            }
+          }
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/spooky-ii.md",
+      "kind": "fact-cells",
+      "name": "spooky-figures",
+      "options": {
+        "game": "rimworld",
+        "find": "Fact | Figure",
+        "cells": {
+          "Cargo": {
+            "Figure": {
+              "thing": "Phobos_AC130U",
+              "fact": "field:vehicleStats/CargoCapacity|kg"
+            }
+          },
+          "Fuel": {
+            "Figure": {
+              "thing": "Phobos_AC130U",
               "facts": [
                 "field:comps/li/fuelCapacity|",
                 "field:comps/li/fuelConsumptionRate|"

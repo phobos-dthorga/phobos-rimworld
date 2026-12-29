@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Four Allison T56-A-15 turboprops, for our AC-130U Spooky II and, while his mod is on, potemkinvillager's C-130H
+    (Mods/C130Hercules/Defs/Loadouts_C130Hercules.xml), where this Def stood until D'thorga Vehicles 0.193.0. 4,591 shaft horsepower each,
+    3,424 kW [P: the US Air Force's C-130H fact sheets, Dover AFB and the 120th Airlift Wing]; ratedKilowatts is the
+    whole aircraft's, 13,696, and the count of working engines is read from its Engine1 to Engine4 parts. Rated speed 13,820 rpm [S,
+    unverified]; temperature limit and idle share the turboshaft class's (authored, as the C-27J's). Empty 34,382 kg, 75,800 lb [S, Wikipedia, "Lockheed C-130 Hercules",
+    unverified]; full internal fuel 20,400 kg, 6,700 US gallons at 6.7 lb a gallon [S, unverified].
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_T56</defName>
+    <label>four T56 turboprops</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>13820</ratedRpm>
+      <ratedKilowatts>13696</ratedKilowatts>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>800</temperatureLimit></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>34382</emptyKilograms>
+      <fuelKilogramsFull>20400</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+</Defs>
