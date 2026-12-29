@@ -51,6 +51,12 @@
       },
       "rows": [
         "HB10"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.599.0"
+        }
       ]
     },
     {

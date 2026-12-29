@@ -45,7 +45,7 @@ Written by hand: the table below lists a mod once one of ours names it.
 <!-- generated: table third-party-sources -->
 Generated from each mod's own files and `config/source-repos.json` by `python scripts/doc-tables.py --write`: change those files, not this table.
 
-71 mods: 35 with public source, 11 with source only in the mod's own folder, 1 with a repository of documents only, 20 with none found, 4 not installed here. The sources were last looked up on 2026-12-27.
+72 mods: 35 with public source, 11 with source only in the mod's own folder, 1 with a repository of documents only, 21 with none found, 4 not installed here. The sources were last looked up on 2026-12-29.
 
 | Mod | Used by | Which of ours | Its source | Licence | Last updated | Report a fault | Guides and notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -84,6 +84,7 @@ Generated from each mod's own files and `config/source-repos.json` by `python sc
 | [Glitterworld Medicine Production](https://steamcommunity.com/sharedfiles/filedetails/?id=2885153505) | 1 | D'thorga Factory Additions | none found | none found | 2026-10-21 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=2885153505) | - |
 | [GTek's Vehicles - Navistar MaxxPro MRAP](https://steamcommunity.com/sharedfiles/filedetails/?id=3290888503) | 1 | D'thorga Vehicles | none found | none found | 2026-11-15 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3290888503) | - |
 | [GTek's Vehicles - Oshkosh L-ATV](https://steamcommunity.com/sharedfiles/filedetails/?id=3319106730) | 1 | D'thorga Vehicles | none found | none found | 2026-12-27 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3319106730) | - |
+| [Hard Burn](https://steamcommunity.com/sharedfiles/filedetails/?id=3863877045) | 1 | D'thorga Signals and Society | none found | none named: the CC BY 4.0 on its page is for the trailer's music alone (found by hand) | 2026-12-27 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3863877045) | [guide](https://github.com/cjessop/hardburn-modding); its modding guide, with two example mods, names no licence either; read it and copy nothing |
 | [Hemofungus](https://steamcommunity.com/sharedfiles/filedetails/?id=3259446830) | 1 | D'thorga Factory Additions | none found | none found | 2025-06-19 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3259446830) | - |
 | [HUMVEE](https://steamcommunity.com/sharedfiles/filedetails/?id=3824413979) | 1 | D'thorga Vehicles | none found | none found | 2026-10-24 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3824413979) | - |
 | [Medicines+](https://steamcommunity.com/sharedfiles/filedetails/?id=2878860499) | 1 | D'thorga Factory Additions | none found | none found | 2026-11-05 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=2878860499) | - |

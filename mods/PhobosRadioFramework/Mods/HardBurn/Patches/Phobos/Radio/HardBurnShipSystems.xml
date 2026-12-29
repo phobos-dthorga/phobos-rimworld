@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Our radars and jammers count aboard a ship, only with Hard Burn (Radio 0.599.0; docs/development/hard-burn-review-2026-12-29.md, HB10; the
+    owner's card hb-ship-systems, 29 Dec 2026: "Radars and jammers"). Each gains the ship-system component Hard Burn's modding guide offers to
+    other mods: a surveillance radar as a sensor, a jammer as countermeasures. Nothing of Hard Burn's is changed.
+
+    The figures are ours [A], worked out by one rule each, with the table in that record; tests/test_hard_burn_systems.py holds them to it:
+    - sensorKm: 6 km for the gap-filler, the kind ships carry, and by the square root of how much further the others see a ten-pod drop.
+    - ecmStrength: 0.7 for 1,000 W sent out, and by the square root of the watts, as a jammer's reach goes.
+    - heatWatts: 250 W of fight heat for each watt a radar draws, 400 W for each watt a jammer draws, the scale Hard Burn's own systems keep.
+
+    Not given one: the over-the-horizon radar, which works by bouncing off the sky above it and sees nothing from orbit; the fire-control
+    radars, which guide missiles and search nothing; the consoles.
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_RadarGapFiller"]/comps</xpath>
+    <value>
+      <li Class="HardBurn.CompProperties_HBShipSystem">
+        <system>Sensors</system>
+        <sensorKm>6</sensorKm>
+        <heatWatts>150000</heatWatts>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_RadarAirSearch"]/comps</xpath>
+    <value>
+      <li Class="HardBurn.CompProperties_HBShipSystem">
+        <system>Sensors</system>
+        <sensorKm>14</sensorKm>
+        <heatWatts>500000</heatWatts>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_RadarLongRange"]/comps</xpath>
+    <value>
+      <li Class="HardBurn.CompProperties_HBShipSystem">
+        <system>Sensors</system>
+        <sensorKm>28</sensorKm>
+        <heatWatts>1500000</heatWatts>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_BarrageJammer"]/comps</xpath>
+    <value>
+      <li Class="HardBurn.CompProperties_HBShipSystem">
+        <system>ECM</system>
+        <ecmStrength>1</ecmStrength>
+        <heatWatts>2000000</heatWatts>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_BarrageJammerLight"]/comps</xpath>
+    <value>
+      <li Class="HardBurn.CompProperties_HBShipSystem">
+        <system>ECM</system>
+        <ecmStrength>0.4</ecmStrength>
+        <heatWatts>400000</heatWatts>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_BandJammer"]/comps</xpath>
+    <value>
+      <li Class="HardBurn.CompProperties_HBShipSystem">
+        <system>ECM</system>
+        <ecmStrength>0.7</ecmStrength>
+        <heatWatts>1040000</heatWatts>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_BandJammerLight"]/comps</xpath>
+    <value>
+      <li Class="HardBurn.CompProperties_HBShipSystem">
+        <system>ECM</system>
+        <ecmStrength>0.3</ecmStrength>
+        <heatWatts>160000</heatWatts>
+      </li>
+    </value>
+  </Operation>
+</Patch>

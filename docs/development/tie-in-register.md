@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **128 tie-in folders across eleven mods** (recounted 28 Dec 2026: Vehicles 37, Patches 36, Factory Additions 16, Framework 14,
-  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1, Submarines 1; 172 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **129 tie-in folders across eleven mods** (recounted 29 Dec 2026: Vehicles 37, Patches 36, Factory Additions 16, Framework 14,
+  Medical 7, Farming 2, Chemistry 2, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 173 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -189,6 +189,8 @@ Hard dependencies: D'thorga Framework and Vanilla Expanded Framework.
 | Vanilla Achievements Expanded (`vanillaexpanded.achievements`) | Eight achievements, on incidents that do nothing. XML only | `Mods/VanillaAchievementsExpanded` |
 | Vanilla Books Expanded (`VanillaExpanded.VBooksE`) | A great find on a newspaper's front page. A patch on `VBE_Newspaper` and its text | `Mods/VanillaBooksExpanded` |
 | D'thorga Farming (`PhobosDthorga.Farming`) | The colony gazette (0.405.0, GZ15): old copies of the colony's paper pulped back into wood pulp at its pulp vat, twenty-five copies for four units ([the colony gazette](colony-gazette.md)). XML only, kept in the Radio, which owns the copy | `Mods/PhobosFarming` |
+| Hard Burn (`cjessop.hardburnoverhaul`) | Aboard a gravship in its fights, a surveillance radar of ours is a sensor and a jammer countermeasures (0.599.0, HB10 in [the review](hard-burn-review-2026-12-29.md#hb-s2-as-built)): its ship-system comp, which its modding guide offers to other mods, on seven of our Defs. XML only | `Mods/HardBurn` |
+| Hard Burn (`cjessop.hardburnoverhaul`) | While it is active a home in orbit stays over its tile, and the setting is greyed out (0.598.0, HB3); our raid warnings let it take a raid on a ship first (0.594.1, HB1) | C# only: `HeldSettings` and `Services/RadioNews.cs` in `src/PhobosRadio` |
 | Silence the Witnesses (`metinuas.silencethewitnesses`) | A client state that keeps quiet is no witness to what the colony did to others, and holds less against it for its own (0.554.0, CS15 in [client states](client-states-wars-diplomacy.md)). Patches on seven of its methods, found by name | C# only: `ClientWitnesses` in `src/PhobosRadio/Services/ClientStates` |
 | RimTalk (`cj.rimtalk`) | The newest great find is among what colonists may talk about, by its public `RimTalkPromptAPI` | C# only |
 

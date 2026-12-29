@@ -2,7 +2,7 @@
 
 **Status (29 Dec 2026):** HB1, the one clash found, is fixed (D'thorga Signals and Society 0.594.1; test row 3459). **The owner answered
 all five cards the same day** ([the cards, answered](#the-cards-answered)), and the work that follows is the list `hb` in
-`config/designs/hb.json` ([its slices](#the-slices)): **`hb-s1` is built** (Signals and Society 0.598.0; test row 3481); `hb-s2` and `hb-s3` have their go and are not built yet; `hb-s4` follows `hb-s3`;
+`config/designs/hb.json` ([its slices](#the-slices)): **`hb-s1` and `hb-s2` are built** (Signals and Society 0.598.0 and 0.599.0; test rows 3481 and 3482); `hb-s3` has its go and is not written yet; `hb-s4` follows it;
 `hb-s5` and `hb-s6` are sketches that need a plan. **The owner answered the sixth card, `hb-chains`, that evening**: chains for vehicles
 aboard, and our machines feel a hit too (HB16). No card waits.
 
@@ -129,7 +129,7 @@ mod feed a live reading into a fight**: a sensor's reach or a jammer's strength 
 
 | ID | Idea | How | What it gives | State |
 | --- | --- | --- | --- | --- |
-| HB10 | **Our radars and jammers count aboard a ship** | By XML alone, only with Hard Burn active: a surveillance radar of ours gains its ship-system comp as a sensor (`sensorKm`), a jammer of ours as electronic countermeasures (`ecmStrength`, which it caps at 1.5 for a whole ship). The figures are ours to author, from each machine's own reach | A radar built for the colony earns its place on Audeamus: she finds contacts further off, and a jammer spoils their aim. It uses only what his guide promises | **The owner: "Radars and jammers"** (card `hb-ship-systems`). Slice `hb-s2`, with its go |
+| HB10 | **Our radars and jammers count aboard a ship** | By XML alone, only with Hard Burn active: a surveillance radar of ours gains its ship-system comp as a sensor (`sensorKm`), a jammer of ours as electronic countermeasures (`ecmStrength`, which it caps at 1.5 for a whole ship). The figures are ours to author, from each machine's own reach | A radar built for the colony earns its place on Audeamus: she finds contacts further off, and a jammer spoils their aim. It uses only what his guide promises | **The owner: "Radars and jammers"** (card `hb-ship-systems`). **Built, Signals and Society 0.599.0** (slice `hb-s2`; [the figures](#hb-s2-as-built)). Test row 3482 |
 | HB11 | **Space surveillance and the strike to orbit meet its world** | **Corrected the same day: RD33 is built** (Radio Framework 0.96.0, `GameComponent_PhobosOrbitWatch`), and it already watches whatever stands on the orbit layer, whoever made it [C, ours], so with its two settings on it hides and finds Hard Burn's places too. The card said neither row was built; only RD34 is not. RD34 of [radar and air defence](radar-and-air-defence.md) was designed for Vanilla Gravship Expanded's threats and would pass Hard Burn's hostile ships and outposts by. Those are world objects on the orbit layer, which any mod may read | The long-range radar finds its derelicts, outposts and ships; a missile from the ground can reach a pirate outpost. Its own rule for finding places (1 or 2 orbit tiles) must not fight ours: today each keeps its own list of what is found | **The owner: "Both, through one seam"** (card `hb-orbit-targets`). Sketch `hb-s5`: it needs a plan first |
 | HB12 | **Our goods at its stations** | Its 18 trader kinds are ordinary ones. Rows in `config/trade-stock.json` and an XML patch behind its package ID put suitable goods of ours in a station's stock: vehicle and machine parts at a shipyard, chemicals at a trading post | The colony's own industry has buyers and sellers in orbit | **The owner: "Where it suits"** (card `hb-station-goods`): a table first. Slices `hb-s3` (the table, with its go) and `hb-s4` |
 | HB13 | **Its captains and its starship by our radio** | Its pirate captains and the arriving starship are lines on the comms console that answer whatever our radio reaches. Our reach rule could ask for a station that reaches orbit. Its starship already answers after light's own delay, as [signal delay](signal-delay.md) does for ours | One rule for who can be raised | Later: it needs his comms entries read by name, which he does not promise to keep. No card |
@@ -183,7 +183,7 @@ The list is `config/designs/hb.json`. Each has the four questions answered in it
 | Slice | What it builds | Rows | Waits for |
 | --- | --- | --- | --- |
 | `hb-s1` | **A home in orbit stays over its tile while Hard Burn is active**, whatever the setting says; the setting greyed, with the reason; one place in Signals and Society that says which settings another mod holds, and why | HB3 | **Built**, Signals and Society 0.598.0 |
-| `hb-s2` | **Our radars and jammers are ship systems aboard**, by XML loaded only with Hard Burn; each figure authored from the machine's own reach and shown in a table here for the owner to revise | HB10 | Nothing: the answer is the go |
+| `hb-s2` | **Our radars and jammers are ship systems aboard**, by XML loaded only with Hard Burn; each figure authored from the machine's own reach and shown in [a table here](#hb-s2-as-built) for the owner to revise | HB10 | **Built**, Signals and Society 0.599.0 |
 | `hb-s3` | **Our goods at its stations: the table.** Which goods of ours at which of its 18 trader kinds, written here and put to the owner by card | HB12 | Nothing: the answer is the go |
 | `hb-s4` | **Our goods at its stations: the rows** in `config/trade-stock.json` and the XML patch, loaded only with Hard Burn | HB12 | `hb-s3`; the owner's yes to its table, which is this slice's go |
 | `hb-s5` | A sketch: **one seam for things in orbit**. What RD33 counts as found agrees with Hard Burn's own finding; RD34 is designed again on the seam, with its warning before a strike on anything not hostile; FA72 reads it | HB11 | A plan and its cards |
@@ -203,6 +203,38 @@ Signals and Society 0.598.0, 29 Dec 2026. The shape is the owner's (card `hb-orb
 - **The four questions**: it lets the player trust that the radio and Hard Burn agree on where the ship lies; it stops passes, and the waiting
   they bring, while Hard Burn is active; mail and calls to the ground beneath go at any hour; what notices is every radio rule that asks where the
   ship is, and nobody else.
+
+### hb-s2 as built
+
+Signals and Society 0.599.0, 29 Dec 2026: `Mods/HardBurn` in the mod's folder, XML only, loaded only with Hard Burn. It adds the ship-system
+component his guide offers to other mods to seven of our buildings, and changes nothing of his. **Every figure is ours [A]**, by one rule for each kind;
+`tests/test_hard_burn_systems.py` holds the figures to the rules, and a radar or jammer added later to having one.
+
+| Machine | Its own reach | Draws | Aboard it is | Figure | Heat in a fight |
+| --- | --- | --- | --- | --- | --- |
+| Gap-filler radar | Sees a ten-pod drop at 14 km | 600 W | A sensor | 6 km | 0.15 MW |
+| Air-search radar | 71 km | 2,000 W | A sensor | 14 km | 0.5 MW |
+| Long-range warning radar | 314 km, the horizon | 6,000 W | A sensor | 28 km | 1.5 MW |
+| Light band jammer | Sends 150 W | 400 W | Countermeasures | 0.3 | 0.16 MW |
+| Light barrage jammer | Sends 400 W | 1,000 W | Countermeasures | 0.4 | 0.4 MW |
+| Heavy band jammer | Sends 1,000 W | 2,600 W | Countermeasures | 0.7 | 1.04 MW |
+| Heavy barrage jammer | Sends 2,000 W | 5,000 W | Countermeasures | 1.0 | 2 MW |
+
+- **The rules [A].** A sensor: 6 km for the gap-filler, the kind of radar ships carry, and by the square root of how much further the others see. Countermeasures: 0.7
+  for 1,000 W sent, and by the square root of the watts, as a jammer's reach goes. Heat: 250 W for each watt a radar draws and 400 W for each watt a jammer draws, the
+  scale his own systems keep [C].
+- **None beats his own parts for its size or its steel** [I]: the largest reaches furthest, on nine cells by nine and 6,000 W.
+- **Left out [A]**: the over-the-horizon radar, which bounces its beam off the sky above it and sees nothing from orbit; the fire-control radars, which
+  guide missiles and search nothing; the consoles.
+- **What his rules make of them** [C], for whoever plays it (the guide says the first three):
+  - A ship's sensors are **averaged** for how well they work, by health and power, so a radar aboard with no power pulls the whole ship's sensors down. Its km still count.
+  - He sets the power each ship system draws, in space, about once a second. So **a jammer of ours aboard on standby draws full power, counts and heats**; switched off at
+    the power, it does none of these. By our own rules it still sends noise only when told to.
+  - Countermeasures stop at 1.5 for one ship, and follow the skill of whoever mans the sensors.
+  - A solar flare or a scrambling hit that puts his sensors out puts ours out too, and his shipyards can refit ours as they do his.
+  - The inspect pane shows his line on a ground colony too ("Sensors: 0%"), where it does nothing.
+- **The four questions**: it lets a radar or jammer made for the colony earn its place on a ship; it stops nobody, but costs heat and power in a fight; a captain now thinks
+  about which of them to leave switched off; and Hard Burn's fights, enemies' aim and the ship's heat are what notice.
 
 **Checked against the other designs, for the answers (29 Dec 2026):**
 

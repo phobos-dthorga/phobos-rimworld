@@ -1,7 +1,7 @@
 {
   "format": 1,
   "description": "Where the public source of each mod this project ties into lives, from phobos-modkit's rimworld-sources. A repository counts as confirmed only when an About.xml in it names the mod's package ID. Read a mod's source here before decompiling it (AGENTS.md). A row's \"notes\" (guide, licence, report, source, note) are written by hand and kept; everything else is the tool's.",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "mods": {
     "adaptive.storage.framework": {
       "name": "Adaptive Storage Framework",
@@ -310,6 +310,45 @@
         "checked": "2026-12-27"
       },
       "checked": "2026-12-27"
+    },
+    "cjessop.hardburnoverhaul": {
+      "name": "Hard Burn",
+      "package_id": "cjessop.hardburnoverhaul",
+      "workshop_id": "3863877045",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-27",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        },
+        {
+          "repository": "cjessop/hardburn-modding",
+          "found": "Workshop page",
+          "note": "its About.xml names yourname.hardburnexample, yourname.hardburnexamplecode"
+        }
+      ],
+      "licence_read": {
+        "state": "part",
+        "licence": "CC-BY-4.0",
+        "place": "Workshop page",
+        "words": "The code, art and sound effects were made with Claude (AI). The in-game music was made with Suno (AI). Trailer music: 'Hyperion' by Scott Buckley, released under CC BY 4.0 (www.scottbuckley.com.au).",
+        "checked": "2026-12-29"
+      },
+      "checked": "2026-12-29",
+      "notes": {
+        "guide": "https://github.com/cjessop/hardburn-modding",
+        "licence": "none named: the CC BY 4.0 on its page is for the trailer's music alone",
+        "note": "its modding guide, with two example mods, names no licence either; read it and copy nothing"
+      }
     },
     "dsweber2.enhancedideology": {
       "name": "Enhanced Ideology",

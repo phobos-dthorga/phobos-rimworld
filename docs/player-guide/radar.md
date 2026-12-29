@@ -532,6 +532,25 @@ switch. **The EA-6B Prowler needs no set**: its own receivers do it, three times
 
 InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range shells show on the scope and warn you by letter. Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
 
+### Aboard a ship, with Hard Burn
+
+With Hard Burn, a radar or jammer of yours built aboard a gravship counts in its fights in space.
+
+| Built aboard | Counts as | Worth | Heats the ship by |
+| --- | --- | --- | --- |
+| **Gap-filler radar** | A sensor | 6 km further | 0.15 MW |
+| **Air-search radar** | A sensor | 14 km further | 0.5 MW |
+| **Long-range warning radar** | A sensor | 28 km further | 1.5 MW |
+| **Light band jammer** | Countermeasures | 0.3 | 0.16 MW |
+| **Light barrage jammer** | Countermeasures | 0.4 | 0.4 MW |
+| **Heavy band jammer** | Countermeasures | 0.7 | 1.04 MW |
+| **Heavy barrage jammer** | Countermeasures | 1.0 | 2 MW |
+
+- **Keep every radar aboard powered in a fight.** Hard Burn averages a ship's sensors, so one without power, or damaged, pulls the others down.
+- **A jammer aboard counts, draws its full power and heats the ship while its power is on**, on standby too. Switch its power off to stop it.
+- Hard Burn counts no more than 1.5 of countermeasures for one ship, so one heavy barrage jammer and one light one are nearly all it can use.
+- An over-the-horizon radar and a fire-control radar add nothing: one looks by the sky above it, the other only guides missiles.
+
 <!-- guide covers: PhobosRadio_Radar* -->
 <!-- guide covers: PhobosRadio_FireControl*, PhobosRadio_Launcher*, PhobosRadio_Missile* at missile-batteries -->
 <!-- guide covers: PhobosRadio_BarrageJammer*, PhobosRadio_BandJammer*, PhobosRadio_JammerConsole at jammers-you-build -->

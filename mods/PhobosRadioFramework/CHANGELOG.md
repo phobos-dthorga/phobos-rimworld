@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.599.0] - 2026-12-29 - Draft
+
+Our radars and jammers count aboard a ship in Hard Burn's fights (docs/development/hard-burn-review-2026-12-29.md, HB10): slice hb-s2, on the owner's answer of 29 Dec 2026 to the card hb-ship-systems, "Radars
+and jammers". Every figure is the agent's, worked out from each machine's own reach by a rule the record shows, for the owner to revise; so is the choice to leave out the over-the-horizon radar and the
+fire-control radars. No setting is added, removed or given a new default.
+
+### Added
+
+- **With Hard Burn, a surveillance radar built aboard a gravship is one of its sensors in a fight.** The gap-filler radar adds 6 km to how far the ship can find others, the air-search radar 14 km and the
+  long-range warning radar 28 km. Each heats the ship while it is powered.
+- **With Hard Burn, a jammer built aboard is countermeasures**, spoiling the enemy's aim: the light band jammer least, the heavy barrage jammer most.
+- **Keep a radar aboard powered in a fight.** Hard Burn averages a ship's sensors, so one without power pulls the others down. A jammer aboard counts, draws its full power and heats the ship while its power is
+  on, even on standby: switch its power off to stop it.
+
+### Save compatibility
+
+- Safe to update mid-game. Radars and jammers already standing gain it. Without Hard Burn nothing changes.
+
 ## [0.598.0] - 2026-12-29 - Draft
 
 A home in orbit stays still beside Hard Burn (docs/development/hard-burn-review-2026-12-29.md, HB3): slice hb-s1, on the owner's answer of 29 Dec 2026 to the card hb-orbit-circling, "Stay still with Hard Burn",
