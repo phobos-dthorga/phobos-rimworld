@@ -546,7 +546,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.1004.0",
+      "uploadedVersion": "0.1007.1",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -938,9 +938,14 @@
           "version": "0.1004.0",
           "date": "2026-12-30",
           "visibility": "private"
+        },
+        {
+          "version": "0.1007.1",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "1a77002985c29352"
+      "uploadedPage": "5a1f2d7e310534fd"
     },
     "PhobosMedical": {
       "itemId": "3852218178",
@@ -1479,7 +1484,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.198.1",
+      "uploadedVersion": "0.199.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1658,9 +1663,14 @@
           "version": "0.198.1",
           "date": "2026-12-30",
           "visibility": "private"
+        },
+        {
+          "version": "0.199.0",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "97f342f6a2da5061",
+      "uploadedPage": "e6ad25d71d840cb3",
       "pageUploads": [
         {
           "version": "0.176.1",
