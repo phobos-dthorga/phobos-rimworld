@@ -169,6 +169,10 @@ def check_drivetrain(node, where, errors):
         held = number(transmission, 'continuousTractiveEffortKilonewtons', 0)
         if most is None or held is None or most < 0 or held < 0 or (most and held > most):
             errors.append(f'{where}: the continuous tractive effort must be a positive figure no greater than the maximum')
+    mass = node.find('mass') if node.find('mass') is not None else ET.Element('mass')
+    heaviest = figure(mass, 'maxTakeoffKilograms', float('nan'), where, errors)
+    if heaviest <= figure(mass, 'emptyKilograms', 0, where, errors) + figure(mass, 'fuelKilogramsFull', 0, where, errors):
+        errors.append(f'{where}: maxTakeoffKilograms is no more than the vehicle weighs empty with full tanks')
     turbine = engine.find('turbine')
     if kind in ('Turboshaft', 'Turbofan', 'Thruster') and turbine is None:
         errors.append(f'{where}: a {kind} engine has no turbine block')

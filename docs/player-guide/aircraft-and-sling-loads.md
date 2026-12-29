@@ -15,18 +15,19 @@ guide](README.md).
 
 ## Read this first (gotchas)
 
-- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#aircraft-and-sling-loads), for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#aircraft-and-sling-loads).
 - **Aircraft are checked before they lift off**: too heavy for the day's heat, engines out, flight controls wrecked, or blind at night
   or in fog. **The launch button refuses and says why.** Unload, repair, or wait for cooler air or daylight.
 - **An aircraft idling on the ground with its pilot aboard burns fuel**, and a hover burns more. **Take the pilot out, or undraft it.**
-- **A sling load that is too heavy, or lifted in a gale, strains the hook's mount: repair the mount before it gives way.**
+- **A sling load that is too heavy, or lifted in a gale, strains the hook's mount: repair it.**
 - **[An aircraft can be shot down over a map](#shot-down-over-a-map)**. **You then have seconds to choose where it comes down.**
 - **Cut the engines drops the aircraft where it is.** Switch the engines off the ordinary way to land first.
 - **A long sea crossing needs the fuel in the tank**: aircraft refuel from cargo only by landing.
 
 ## Before take-off
 
-- **Too heavy or too hot**: the launch button refuses. The setting can allow it at a cost to the engine, or only warn.
+- **Too heavy or too hot**: the launch button refuses. The setting can allow it at a cost to the engine, or only warn. **Fuel, people, weapons
+  and the hook's load all count**: see **Weight** on the Systems tab, in Engineer mode.
 - **Flight controls** (control surfaces, actuators, hydraulics, wiring) **below 35% ground it**; below 70% they slow it.
 - **[Avionics](#avionics) broken or flat**: no take-off at night or in fog.
 - **Engines start one after another**, a few seconds each, and it may wait for all of them (setting **Aircraft engines start one after
@@ -284,7 +285,7 @@ For **aircraft that fly over the map**, yours and raiders'. **It starts on.**
 ## Carrying on a sling
 
 1. **Fit the helicopter a cargo hook** (Fittings and tunes). The Cherokee, Louie, Hind, Chinook, Caracal, Griffon, and RimArrow's Ka-27PS and
-   Mi-38 have a mount. On the Chinook, Caracal and Griffon, **whose hook is a setting**: ours by default, their author's (cargo nets), or both.
+   Mi-38 have a mount. On the Chinook, Caracal and Griffon, **whose hook is a setting**: ours by default, their author's, or both.
 2. **Put a sling set in its cargo** (vehicle parts bench).
 3. **Press Lift a vehicle** and pick one parked outdoors nearby. A colonist hooks it up.
 4. **Where it lands, the game pauses and asks where to put the load**: click open ground, or right-click for the nearest clear spot.
@@ -294,8 +295,9 @@ For **aircraft that fly over the map**, yours and raiders'. **It starts on.**
 vehicle** in the air, and **Set load down here** to lower it. **It cannot land with a load hanging**, and **it must be able to hover
 with the load on**.
 
-- **The hook takes a set weight, less on hot days.** Heavier, or in a gale, thunderstorm or flashstorm, is allowed with a warning: the mount loses
-  health by the share over, and a mount strained to nothing **gives way**. **Repair it before it goes.**
+- **The hook takes a set weight, less on hot days.** Heavier, or in a gale or thunderstorm, it warns you and wears the
+  mount. **Worn out, it gives way.**
+- **Full tanks leave less for the hook.** A Hind lifts about 1.7 tonnes full and 2.4 half full; a Ka-27PS 2.6 and 4.
 - **A slung flight is slower and thirstier.** A towing or towed vehicle cannot be lifted.
 - **Emergency release** drops the load where it hangs. On the world map it lands as a **wreck**: **right-click it with a caravan to
   Recover it.** A helicopter that crashes drops its load too.
@@ -303,10 +305,10 @@ with the load on**.
 ### Hulls, packed buildings, stacks and cargo nets
 
 - **A destroyed vehicle's hull**: **Lift with the sling** and click it. Set down at home, take it apart for parts. It weighs what the
-  vehicle did empty. **Do not release a hull in flight on the world map**: it breaks up and nothing is left.
+  vehicle did empty. **Never release a hull in flight on the world map**: it breaks up.
 - **A packed building, or one stack of anything**, by its weight.
 - **A cargo net** for many stacks (Motor pool, after turbines: 60 cloth, 20 steel, 2 by 2). Set what it holds and haulers fill it; the
-  sling takes the net and **everything in it**, let out onto its cells where it is set down. It can be uninstalled and carried folded.
+  sling takes the net and **everything in it**, let out where it is set down. It folds to be carried.
 - **The crew hooks these up at once**, on take-off or from a hover. **On a round, the sling works by itself.** Let go in flight, all
   but a hull fall as a depot a caravan can collect from.
 
@@ -315,7 +317,7 @@ with the load on**.
 ## Air defence, chaff and flares
 
 **With The Dead Man's Switch - Expedition, your aircraft can be shot at on the world map** near a defended settlement. A hit damages it
-and can hurt people in its seats. **It comes down at a crash site only if it can no longer fly.** ([Over a map](#shot-down-over-a-map) it is another matter.)
+and can hurt people in its seats. **It comes down at a crash site only if it can no longer fly.**
 
 - **A prompt names the danger** before you send it near one.
 - **Warning receivers** (Harrier, Hind, Mongoose, Apache, Alligator, SuperCobra, Chinook, Caracal) tell you when a radar tracks, locks on or

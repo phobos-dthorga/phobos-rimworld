@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.995.0] - 2026-12-30 - Draft
+
+What a helicopter weighs, and the most it may weigh (docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights"), in one commit with D'thorga Vehicles 0.195.0. Found by reading the code, on
+the owner's three cards of 30 Dec 2026: eleven real helicopters, each hover figure from its own rotor, and the weight shown. What a helicopter with no published figure is judged by is the agent's default, with
+rule tests. No setting is added, removed or given a new default.
+
+### Added
+
+- **The Systems tab says what an aircraft weighs, and the most it may weigh**: "10,898 of 12,000 kg", in Engineer mode, for aircraft with a published figure. It turns yellow above the most.
+
+### Fixed
+
+- **A loaded gunship no longer reads as overweight.** Its crew, rockets and rounds counted in its weight but not in the most it may weigh. A fully armed helicopter wore its rotor gearbox in every hover, or read "cannot hover".
+
+### Balance
+
+- A crewed and armed helicopter works less hard in a hover, burns less fuel over a map and may fly a little higher between places.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
+### For modders
+
+- maxTakeoffKilograms, in a drivetrain's mass block or a loadout's set, is the most an aircraft may weigh. Its hover, lift-off check and cruising height are judged against it.
+- hoverPowerAtMaxGross may be given in a loadout's drivetrain set, for a helicopter with a figure of its own.
+
 ## [0.994.0] - 2026-12-30 - Draft
 
 A hard hit trips our works and generators aboard a gravship (docs/development/secured-aboard.md, SA11 to SA16): slice hb-s6.3, on the owner's go of 30 Dec 2026 and their cards of 29 Dec 2026. How hard a hit must be, how

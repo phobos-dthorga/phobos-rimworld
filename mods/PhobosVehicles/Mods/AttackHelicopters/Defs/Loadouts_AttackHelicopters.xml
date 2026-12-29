@@ -15,7 +15,7 @@
     minutes, 1,890 for 10 minutes and 1,940 for 2.5 minutes with one engine out [P: GE Aerospace's T700-401C/-701C datasheet, read through a
     search of 22 Dec 2026], so shares of 1, 1.083, 1.137 and 1.167. Temperature limits are the -701C's, as recorded for the Black Hawk [S].
     Rated speed and power a tonne are the Framework's. Empty mass 5,165 kg [S: Helis]. Full fuel 1,140 kg, 375 US gallons at 6.7 lb a
-    gallon [from memory, unverified; the mod's 380 fuel matches it].
+    gallon [from memory, unverified; the mod's 380 fuel matches it]. At most 10,433 kg for take-off [S: Wikipedia].
   -->
   <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
     <defName>PhobosDrivetrain_T700C</defName>
@@ -41,6 +41,7 @@
     <mass>
       <emptyKilograms>5165</emptyKilograms>
       <fuelKilogramsFull>1140</fuelKilogramsFull>
+      <maxTakeoffKilograms>10433</maxTakeoffKilograms>
     </mass>
   </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
 
@@ -48,7 +49,8 @@
     The Ka-52 has two Klimov VK-2500 turboshafts, the TV3-117's successor: 1,750 shp maximum continuous, 2,400 for take-off and 2,700 with
     one engine out [S: the Vertical Flight Society's powerplant table, read through a search of 22 Dec 2026; the ratings differ by variant],
     so shares of 1, 1.371 and 1.543. The times, temperature limits and rated speed are authored. Empty mass 7,700 kg [S; sources give 7,692
-    to 7,800]. Full fuel 1,500 kg [S, one source].
+    to 7,800; Aerocorner says that figure is the Ka-50's]. Full fuel 1,500 kg [S, one source]. At most 10,800 kg for take-off [S:
+    airforce-technology].
   -->
   <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
     <defName>PhobosDrivetrain_VK2500</defName>
@@ -73,6 +75,7 @@
     <mass>
       <emptyKilograms>7700</emptyKilograms>
       <fuelKilogramsFull>1500</fuelKilogramsFull>
+      <maxTakeoffKilograms>10800</maxTakeoffKilograms>
     </mass>
   </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
 
@@ -83,7 +86,7 @@
     read gives the ratings], and 1,280 kW, about 1,717 shp, on one engine [S: Flight International, the same article], for 2.5 minutes [A].
     So shares of 1, 1.176 and 1.195.
     Temperature limits are the Apache's -701C's, taken over [A]; rated speed and power a tonne are the Framework's. Empty mass 4,634 kg and
-    full fuel 946 kg [S: FAS; other pages give 4,627 to 4,953 kg and 900 kg].
+    full fuel 946 kg [S: FAS; other pages give 4,627 to 4,953 kg and 900 kg]. At most 6,690 kg, 14,750 lb, for take-off [P: NAVAIR].
   -->
   <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
     <defName>PhobosDrivetrain_T700_401</defName>
@@ -108,6 +111,7 @@
     <mass>
       <emptyKilograms>4634</emptyKilograms>
       <fuelKilogramsFull>946</fuelKilogramsFull>
+      <maxTakeoffKilograms>6690</maxTakeoffKilograms>
     </mass>
   </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
 
@@ -129,9 +133,11 @@
     </systems>
     <drivetrain>
       <def>PhobosDrivetrain_T700C</def>
-      <!-- The main transmission takes about 2,828 shp [from memory of the AH-64, unverified] of both engines' 3,324 continuous: 0.85. -->
+      <!-- The main transmission takes about 2,828 shp [from memory of the AH-64, unverified] of both engines' 3,324 continuous: 0.85.
+           The hover figure, here and on her sisters, is worked out from the rotor: docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights". So she hovers up to 9,200 kg, and at her very heaviest she would need a rolling take-off. -->
       <set>
         <transmissionLimit>0.85</transmissionLimit>
+        <hoverPowerAtMaxGross>1.02</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
@@ -242,6 +248,7 @@
       <!-- No published limit for its coaxial gearbox was found: both engines' maximum continuous, 1.0, is authored. -->
       <set>
         <transmissionLimit>1.0</transmissionLimit>
+        <hoverPowerAtMaxGross>0.94</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
@@ -353,6 +360,7 @@
            engine than gearbox: one engine alone, at its 2.5 minute rating, gives 0.6 of that 2,143. -->
       <set>
         <transmissionLimit>0.71</transmissionLimit>
+        <hoverPowerAtMaxGross>0.61</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>

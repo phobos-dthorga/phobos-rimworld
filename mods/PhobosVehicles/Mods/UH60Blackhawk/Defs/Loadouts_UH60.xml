@@ -48,6 +48,7 @@
     <mass>
       <emptyKilograms>4819</emptyKilograms>
       <fuelKilogramsFull>1100</fuelKilogramsFull>
+      <maxTakeoffKilograms>9979</maxTakeoffKilograms>
     </mass>
   </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
 
@@ -71,9 +72,11 @@
     <drivetrain>
       <def>PhobosDrivetrain_T700</def>
       <!-- The rotor drive's limit, 0.9 of both engines' maximum continuous, is authored as on the Hind and the Cherokee: no published figure
-           for the UH-60M's main transmission was found. -->
+           for the UH-60M's main transmission was found. The hover figure is worked out from its rotor:
+           docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights". -->
       <set>
         <transmissionLimit>0.9</transmissionLimit>
+        <hoverPowerAtMaxGross>0.83</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_StockRotorcraft</flightProfile>

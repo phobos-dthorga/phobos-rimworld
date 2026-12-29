@@ -876,6 +876,9 @@
   <PhobosVehicleSystems_SysEnginesOf>{WORKING} of {ENGINES}</PhobosVehicleSystems_SysEnginesOf>
   <PhobosVehicleSystems_SysRowBleed>Extra work for bled air</PhobosVehicleSystems_SysRowBleed>
   <PhobosVehicleSystems_SysRowBleedTip>Air is bled from the engine for the puffer jets and the cabin's heat: it works this much harder for the same thrust.</PhobosVehicleSystems_SysRowBleedTip>
+  <PhobosVehicleSystems_SysRowWeight>Weight</PhobosVehicleSystems_SysRowWeight>
+  <PhobosVehicleSystems_SysWeightOf>{MASS} of {MOST} kg</PhobosVehicleSystems_SysWeightOf>
+  <PhobosVehicleSystems_SysRowWeightTip>The aircraft as it stands: empty, plus its cargo, its people, its weapons and their rounds, its fuel and anything on its hook. The second figure is the heaviest it is built to take off at.</PhobosVehicleSystems_SysRowWeightTip>
   <PhobosVehicleSystems_SysRowHover>Lift for a hover</PhobosVehicleSystems_SysRowHover>
   <PhobosVehicleSystems_SysRowHoverTip>The lift its engines can give now, against what a hover needs at this weight.</PhobosVehicleSystems_SysRowHoverTip>
   <PhobosVehicleSystems_LimitPower>its engine</PhobosVehicleSystems_LimitPower>

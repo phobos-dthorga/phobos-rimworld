@@ -134,6 +134,10 @@ public class MassXml
     public float emptyKilograms = float.NaN;
     /// <summary>Fuel mass with a full tank, kilograms (authored where unknown).</summary>
     public float fuelKilogramsFull;
+    /// <summary>The heaviest the aircraft is built to take off at, kilograms, with everything aboard and on its hook: its published maximum take-off
+    /// weight, which its hover and its cruising height are judged against (Framework 0.995.0). NaN: worked out from what it can carry
+    /// (<see cref="Phobos.Framework.Vehicles.Rules.TakeoffWeightRule"/>).</summary>
+    public float maxTakeoffKilograms = float.NaN;
 }
 
 /// <summary>
@@ -167,6 +171,7 @@ public class PhobosVehicleDrivetrainDef : Def
         {
             yield return "the torque curve must end at zero";
         }
+        if (mass.maxTakeoffKilograms <= mass.emptyKilograms + mass.fuelKilogramsFull) yield return "maxTakeoffKilograms is no more than the vehicle weighs empty with full tanks";
         if (engine.turbine != null)
         {
             if (engine.turbine.ratings.Count == 0) yield return "a turbine has no ratings";
@@ -190,8 +195,9 @@ public class PhobosVehicleDrivetrainDef : Def
     }
 }
 
-/// <summary>A drivetrain in a loadout, with overrides by name (kilowattsPerTonne, drivenShare, wheelRadius, dragArea,
-/// kilogramsPerVehicleMass, emptyKilograms, fuelKilogramsFull, idleFuelShare, efficiency).</summary>
+/// <summary>A drivetrain in a loadout, with overrides by name (kilowattsPerTonne, ratedKilowatts, drivenShare, wheelRadius, dragArea,
+/// kilogramsPerVehicleMass, emptyKilograms, fuelKilogramsFull, maxTakeoffKilograms, idleFuelShare, efficiency; for a gas turbine
+/// transmissionLimit and liftToWeightAtMaxGross; and for a helicopter the flight profile's hoverPowerAtMaxGross).</summary>
 public class LoadoutDrivetrain
 {
     public PhobosVehicleDrivetrainDef? def;
@@ -293,8 +299,8 @@ public class PhobosVehicleFlightProfileDef : Def
 {
     public PhaseReader? reader;
     public List<FlightPhaseSpec> phases = new();
-    /// <summary>For helicopters: hover power at maximum gross weight in sea-level air at 15 °C, as a share of all engines' maximum
-    /// continuous power (authored per aircraft).</summary>
+    /// <summary>For helicopters: hover power at the heaviest weight in sea-level air at 15 °C, as a share of all engines' maximum
+    /// continuous power (authored). A loadout's drivetrain <c>set</c> gives a helicopter its own (Framework 0.995.0).</summary>
     public float hoverPowerAtMaxGross = 0.9f;
     /// <summary>
     /// For aircraft that lift off through Vehicle Framework's own launch (its stock helicopters and pods): check the engines can lift

@@ -1040,6 +1040,8 @@
     <mass>
       <emptyKilograms>15032</emptyKilograms>
       <fuelKilogramsFull>5210</fuelKilogramsFull>
+      <!-- The weight her hover figure below was fitted at. -->
+      <maxTakeoffKilograms>25855</maxTakeoffKilograms>
     </mass>
   </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
 

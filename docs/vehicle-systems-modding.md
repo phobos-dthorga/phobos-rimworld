@@ -93,7 +93,7 @@ Without `Inherit="False"` a list adds to the parent's; with it, it replaces it. 
 | `empHardening` | The vehicle's class, for EMP and for everything that asks whether it is military: `ByClass` (default), `Civilian`, `Military` or `Mechanical`. See [Vehicle class and EMP hardening](#vehicle-class-and-emp-hardening). |
 | `noHitch` | The loadout's land vehicles get no hitch, for a design that should never tow (false). A trailer gets none, whether this is set or not. See the features page, [Hitches, couplings and trailers](vehicle-features-modding.md#hitches-couplings-and-trailers). |
 | `hull` | A hull with rooms, not a driven vehicle (false): its systems wear and are serviced, but it gets no cab glass, extinguisher bracket, Dashboard, schematic or diagnosis, and its parts are mended as the game mends them. Its services show as a **Refit** order and in its own window. Shipped: `PhobosSubmarines_Loadout` in D'thorga Submarines. |
-| `drivetrain` | The engine and drivetrain: a `def` (a `PhobosVehicleDrivetrainDef`) and an optional `set` of overrides (`kilowattsPerTonne`, `drivenShare`, `wheelRadius`, `dragArea`, `kilogramsPerVehicleMass`, `emptyKilograms`, `fuelKilogramsFull`, `idleFuelShare`, `efficiency`). See [Engines and drivetrains](#engines-and-drivetrains). |
+| `drivetrain` | The engine and drivetrain: a `def` (a `PhobosVehicleDrivetrainDef`) and an optional `set` of overrides (`kilowattsPerTonne`, `drivenShare`, `wheelRadius`, `dragArea`, `kilogramsPerVehicleMass`, `emptyKilograms`, `fuelKilogramsFull`, `maxTakeoffKilograms`, `ratedKilowatts`, `idleFuelShare`, `efficiency`, and those below for aircraft). See [Engines and drivetrains](#engines-and-drivetrains). |
 | `flightProfile` | An aircraft's `PhobosVehicleFlightProfileDef`: its phases and what each asks of the engines. |
 | `avionics` | An aircraft's instruments, sensors and defences, and how it looks to an air defence. See [Avionics](#avionics). |
 | `cruise` | How the aircraft flies between tiles, in place of its flight profile's own `cruise` block (none: the profile's; with neither, every leg is flown as its author made it). `designMetres` and `ceilingMetres` are **required, both above 0, the design height no higher than the ceiling** (a config error otherwise): the height its author's speed and fuel rate hold at, and its published service ceiling at its heaviest weight with every engine (above 11,000 m reads as 11,000). `lift` is `Rotor` (default), `Jet` or `Propeller`; `oxygenLineMetres` (3,810 m, 12,500 ft) is the height above which anyone aboard without oxygen keeps it down; `pressurised` (false) means nobody aboard needs oxygen while the canopy holds. Each leg is flown at the design height, brought down by the weight, lost engines or someone without oxygen, and refused where the ground and its clearance stand above what it can climb to. A jet or propeller aircraft flown lower is slower and thirstier; a rotor craft flown higher burns more. `rangeConstantKm` (0, none; Framework 0.928.0) makes its reach follow what it weighs: Breguet's range sum, worked out from a published radius as the kilometres out and back times 2, over the natural log of (weight as it leaves, over that weight less the fuel burnt); without it each tile burns the same whatever is aboard. `glideFigure` and `glideMetresPerSecond` (Framework 0.979.0) say how far it glides between places with every engine out, metres forward for each metre down, and how fast; left out, its own flight's figures where it flies on ours, else 14 at 62 m/s on wings and 4 at 30 on rotors (authored). `fastShare` (Framework 0.988.0) is how far above its cruising speed it can be pushed to keep its fuel from freezing, once it is as low as it may fly: 1.08 is 8% faster, 1 never; left out, 1.08 for a jet, 1.04 for a propeller and 1 for rotors (authored). `relightMetres` (Framework 0.989.0) is the height over the sea below which an engine that stopped between places can be relit; left out, 6,000 for a jet and any height for a propeller or rotors (authored). The rest governs only the player's aircraft with the player's **Cruising height between places** setting on (the default) and the full engine model. Shipped: the C-17's (`Mods/C17Globemaster/Defs/Loadouts_C17.xml`, sourced in its comment) and the profiles in `FlightProfiles.xml` (authored). |
@@ -760,7 +760,7 @@ speed to the gear, rpm, load, fuel power and heat, and caps the speed only where
 | `engine` | `kind`, `idleRpm` (700), `launchRpm` (1100), `ratedRpm` (3000), `kilowattsPerTonne` (30), `torqueCurve` (share of peak torque against rpm over rated; must end at 0), `frictionConstant`, `frictionLinear`, `frictionQuadratic` (Willans friction shares), `indicatedEfficiency` (0.40), `coolantHeatShare` (0.28), `idleFuelShare`, `turbine` |
 | `transmission` | `kind`, `gears` (falling from first to top), `finalDrive` (4.1), `upshiftRpm` (2400), `downshiftRpm` (1300), `efficiency` (0.88) |
 | `running` | `wheelRadius` (0.38 m), `drivenShare` (0.5: the share of weight on driven wheels), `dragArea` |
-| `mass` | `kilogramsPerVehicleMass` (12), `emptyKilograms` (a real kerb mass, used instead), `fuelKilogramsFull` |
+| `mass` | `kilogramsPerVehicleMass` (12), `emptyKilograms` (a real kerb mass, used instead), `fuelKilogramsFull`, and for an aircraft `maxTakeoffKilograms`: the most it may weigh with everything aboard and on its hook. Its hover, its lift-off check and its cruising height are judged against that. Without one: empty, full cargo and full fuel, and for a helicopter every seat taken and full guns |
 
 Beyond the table:
 
@@ -787,7 +787,7 @@ Beyond the table:
   `RotorDrive` parts' condition. Demand above it is over-torque, which `PhobosVehicleSystem_RotorDrive` turns into wear.
 - `liftToWeightAtMaxGross`: for the `Thruster` engine kind, thrust as a multiple of empty mass plus full cargo and fuel.
 
-A loadout may override `transmissionLimit` or `liftToWeightAtMaxGross` in its drivetrain `set`.
+A loadout may override `transmissionLimit`, `liftToWeightAtMaxGross` or the flight profile's `hoverPowerAtMaxGross` in its drivetrain `set`.
 
 - **A wet rating needs** a `waterInjection` block (`tankKilograms`, `kilogramsPerSecond`) and a system holding the `injectionWater`
   quantity in the loadout (`PhobosVehicleSystem_WaterInjection`).
@@ -810,7 +810,8 @@ Vehicle Framework gives no throttle, so an aircraft's load comes from its phase.
   needs no reference to ours: each rule gives a `phase`, an optional `comp` (a comp's class name), a `member` (a field or property,
   dotted for a path) and `equals` (text, compared with the value's name) or `atLeast` (a number). The first matching rule wins.
   Write your own reader by subclassing `PhaseReader`.
-- `hoverPowerAtMaxGross` (0.9): a helicopter's hover power at maximum gross weight.
+- `hoverPowerAtMaxGross` (0.9): a helicopter's hover power at the most it may weigh, as a share of all engines' maximum-continuous output. Give a
+  real one its own in its loadout's drivetrain `set`.
 - `liftCheckAtLaunch`: checks an aircraft that launches through Vehicle Framework itself against its weight before it lifts off
   (the shipped `PhobosFlightProfile_StockRotorcraft` and `PhobosFlightProfile_StockThrustLift` do).
 

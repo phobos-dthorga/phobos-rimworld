@@ -11,7 +11,7 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.194.0, built 29 December 2026 for House D'thorga.
+Version 0.195.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

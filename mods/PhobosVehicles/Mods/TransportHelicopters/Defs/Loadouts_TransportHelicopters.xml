@@ -54,6 +54,7 @@
     <mass>
       <emptyKilograms>5330</emptyKilograms>
       <fuelKilogramsFull>2277</fuelKilogramsFull>
+      <maxTakeoffKilograms>11000</maxTakeoffKilograms>
     </mass>
   </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
 
@@ -81,10 +82,13 @@
       <set>
         <transmissionLimit>1.25</transmissionLimit>
         <!-- Empty mass 10,615 kg (23,401 lb; secondary: FAS). Full internal fuel 3,124 kg: 1,028 US gallons (primary: TM table 2-15-1, the
-             six tanks summed, our sum) at 6.7 lb a gallon of JP-8 (authored, as the UH-60's). Here, not on the shared engine, so the
-             Cherokee keeps its own. -->
+             six tanks summed, our sum) at 6.7 lb a gallon of JP-8 (authored, as the UH-60's). At most 22,680 kg, 50,000 lb, for take-off
+             (primary: TM). Here, not on the shared engine, so the Cherokee keeps its own. The hover figure is worked out from its two rotors:
+             docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights". -->
         <emptyKilograms>10615</emptyKilograms>
         <fuelKilogramsFull>3124</fuelKilogramsFull>
+        <maxTakeoffKilograms>22680</maxTakeoffKilograms>
+        <hoverPowerAtMaxGross>1.01</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
@@ -204,9 +208,11 @@
       <def>PhobosDrivetrain_Makila</def>
       <!-- The main gearbox's limit: 2,600 kW on two engines (secondary and weak: a 2004 Eurocopter release reposted on a forum; the type
            certificate says only "refer to the flight manual"), over two engines' 2,606 kW continuous, so 1.0. It agrees with the engines'
-           own torque cap, set to protect this gearbox (E.006). -->
+           own torque cap, set to protect this gearbox (E.006). The hover figure is worked out from its rotor:
+           docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights". -->
       <set>
         <transmissionLimit>1.0</transmissionLimit>
+        <hoverPowerAtMaxGross>0.95</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
@@ -308,7 +314,7 @@
     half minutes with the other section out, so shares of 1, 1.1875 and 1.425. Temperature limits are authored, not found (810, 840 and 870
     degrees C). Output speed 6,000 rpm (secondary: Wikipedia's PT6T page). Power per tonne stays the Framework's 250. Empty mass 3,500 kg
     (primary but alone: National Defence's CH-146 life extension page); full fuel 1,000 kg, 330 US gallons at 6.7 lb a gallon (secondary:
-    Aerocorner, our sum). Maximum take-off weight 5,355 to 5,400 kg (primary: the Air Force's CH-146 page) is not used by the model.
+    Aerocorner, our sum). Maximum take-off weight 5,400 kg (primary: the Air Force's CH-146 page, which gives 5,355 to 5,400).
   -->
   <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
     <defName>PhobosDrivetrain_PT6T</defName>
@@ -333,6 +339,7 @@
     <mass>
       <emptyKilograms>3500</emptyKilograms>
       <fuelKilogramsFull>1000</fuelKilogramsFull>
+      <maxTakeoffKilograms>5400</maxTakeoffKilograms>
     </mass>
   </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
 
@@ -355,9 +362,10 @@
       <def>PhobosDrivetrain_PT6T</def>
       <!-- The combining gearbox's installed limits on two sections, 1,600 shp continuous and 1,800 for take-off (secondary: an EASA table
            of PT6T installed limits read through a search, for the -3 and -3B), are the two sections' own 1,600 and below their 1,900, so the
-           continuous limit is 1.0. -->
+           continuous limit is 1.0. The hover figure is worked out from its rotor: docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights". -->
       <set>
         <transmissionLimit>1.0</transmissionLimit>
+        <hoverPowerAtMaxGross>0.83</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>

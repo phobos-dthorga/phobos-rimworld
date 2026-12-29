@@ -213,6 +213,8 @@ load.
 | --- | --- |
 | Kerb mass | Figures extension; loadout or drivetrain `emptyKilograms`; Mass × 12 kg, at least 50; the player's tuning |
 | Rated power | Figures extension; `ratedKilowatts`; `kilowattsPerTonne` × kerb; × fittings' factor × inlet loss |
+| The most an aircraft may weigh | `maxTakeoffKilograms`; else kerb + full cargo + full fuel, and for a craft on its rotors every seat and full guns (`TakeoffWeightRule`) |
+| A helicopter's hover figure | The loadout's `hoverPowerAtMaxGross`; the flight profile's |
 | Everything else | The drivetrain Def; the loadout's `set` by name; fittings (final drive, thrust, derate) |
 | Tuning figures | `PhobosVehicleRulesDef` (`Rules_VehicleSystems.xml`): idle-up, belt, alternator, turbo height |
 

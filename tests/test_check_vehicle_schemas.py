@@ -150,6 +150,15 @@ class VehicleSchemaCheckTests(unittest.TestCase):
         self.assertTrue(any('gears must fall' in e for e in result['errors']))
         self.assertTrue(any('upshift rpm' in e for e in result['errors']))
 
+    def test_a_heaviest_take_off_weight_no_more_than_the_full_tanks_leave_is_caught(self):
+        def given(most):
+            return self.run_with(POWER.replace('<transmission><kind>None</kind></transmission>', '<transmission><kind>None</kind></transmission>'
+                                               f'<mass><emptyKilograms>8500</emptyKilograms><fuelKilogramsFull>1500</fuelKilogramsFull>{most}</mass>'))
+        caught = 'maxTakeoffKilograms is no more'
+        self.assertTrue(any(caught in e for e in given('<maxTakeoffKilograms>10000</maxTakeoffKilograms>')['errors']))
+        self.assertFalse(any(caught in e for e in given('<maxTakeoffKilograms>12000</maxTakeoffKilograms>')['errors']))
+        self.assertFalse(any(caught in e for e in given('')['errors']))
+
     def test_a_turbine_ladder_out_of_order_or_without_time_limits_is_caught(self):
         result = self.run_with(POWER.replace('<share>1.3</share>', '<share>0.9</share>').replace('<minutes>5</minutes>', ''))
         self.assertTrue(any('must rise in share' in e for e in result['errors']))

@@ -4,6 +4,30 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.195.0] - 2026-12-30 - Draft
+
+Eleven helicopters at their real weights (docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights", with each figure's source), on the owner's cards of 30 Dec 2026, in one commit with
+D'thorga Framework 0.995.0, which it needs. The weights are published ones; each hover figure is worked out from the helicopter's rotor, weight and engines, with the agent's figures for a rotor's losses. No setting
+is added, removed or given a new default. The empty mass that Vehicle Framework's own settings show for the Hind, the Mongoose, the Ka-27PS and the Mi-38 is now the real one.
+
+### Fixed
+
+- **The Hind, the Mongoose, the Ka-27PS and the Mi-38 weigh what the real ones do.** Empty, the Hind was 13.2 tonnes and is 8.5, the Mongoose 7.2 and now 2.5. RimArrow's two were 78 and 114 tonnes, and are 6.5 and 8.3. Their fuel weighs something now too.
+
+### Changed
+
+- **Eleven helicopters are judged by their published maximum take-off weight**, and each hovers by its own rotor: those four, the Apache, Alligator, SuperCobra, Black Hawk, Chinook, Caracal and Griffon.
+- **Fully armed, each gunship hovers within what its rotor gearbox takes.** The Alligator with every missile and full tanks is a little over her most: on a hot day, take less fuel or fewer missiles.
+
+### Balance
+
+- **Full tanks leave less for the hook.** The Hind lifts about 1.7 tonnes with them full and 2.4 with them half full, the Ka-27PS 2.6 and 4, the Caracal 3.5 and 4.7. The hooks themselves take what they did.
+- **Armed gunships burn less fuel over a map**: about 14 percent less for the Hind, up to 41 for the Apache.
+
+### Save compatibility
+
+- Safe to update mid-game. An empty mass you set yourself is kept.
+
 ## [0.194.0] - 2026-12-29 - Draft
 
 Potemkin Villager's AH-1W SuperCobra given what his Apache and Alligator were given on 22 Dec 2026: slice pv-s1 (PV3 of docs/development/potemkinvillager-updates-2026-12-29.md, with each figure's source), on the owner's go of 29 Dec 2026 (card pv-supercobra: "Yes, as its own slice now"), in

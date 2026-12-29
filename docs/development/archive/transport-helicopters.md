@@ -56,7 +56,8 @@ In the loadout file with their sources; the links are below. Read 1 Dec 2026 by 
 | Air track (DMS) | speed 8, size 2.5 **[A]** | speed 8, size 2.0 **[A]** |
 
 **[P]** primary, **[S]** secondary, **[A]** authored. Power per tonne stays the Framework's 250 on both, as on every helicopter of ours,
-so the hover margin reads as theirs; the real figures over maximum gross weight are 197 (Chinook) and 237 (Caracal). The T55's
+so the hover margin reads as theirs; the real figures over maximum gross weight are 197 (Chinook) and 237 (Caracal). **Since 30 Dec 2026** each has
+a hover figure from its own rotors and its real take-off weight ([their real weights](../vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026)). The T55's
 30-minute rating (810 °C) is left out: no source gave its power. Airbus's 1,567 kW take-off figure for the Makila is above the engine
 data sheet's torque cap and is not used. The research agent found no source for AN/AAR-60 or SAPHIR-M on the Caracal: the French fit
 is Thales Sherloc-SF, MWS-20 and MBDA ELIPS-NG; export H225Ms carry Saab IDAS.

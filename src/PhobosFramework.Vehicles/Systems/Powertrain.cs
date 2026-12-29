@@ -46,6 +46,8 @@ public sealed class Powertrain
     readonly double waterTankKg;
     readonly double waterKgPerSecond;
     readonly double transmissionLimit;
+    /// <summary>The heaviest it is built to take off at, where its drivetrain or loadout gives a figure (NaN for none), and what a hover then asks.</summary>
+    readonly double maxTakeoffKg, hoverAtMaxGross;
     readonly double fixedRolling;
     readonly double fixedGrip;
     public readonly double KerbKg;
@@ -98,6 +100,8 @@ public sealed class Powertrain
         MassXml mass = def?.mass ?? new MassXml();
         KerbKg = Tuning.Value(vehicleDef, Tuning.Drivetrain, Tuning.EmptyKilograms, KerbFor(vehicleDef, def, overrides));
         fuelKgFull = Get("fuelKilogramsFull", mass.fuelKilogramsFull);
+        maxTakeoffKg = Get("maxTakeoffKilograms", mass.maxTakeoffKilograms);
+        hoverAtMaxGross = Get("hoverPowerAtMaxGross", profile?.hoverPowerAtMaxGross ?? 0f);
         EngineXml engine = def?.engine ?? new EngineXml();
         AlternatorRatio = Get("alternatorRatio", engine.alternatorRatio);
         ElectronicsShare = Get("electronicsShare", engine.electronicsShare);
@@ -226,15 +230,38 @@ public sealed class Powertrain
         return roles.Length == 0 ? new[] { "Engine" } : roles;
     }
 
-    /// <summary>Empty mass, a full cargo hold and full fuel: the weight a craft is designed to lift.</summary>
-    /// <summary>The heaviest the aircraft is built to be, kilograms: empty, full cargo, full fuel (the hover rule's and the cruising
-    /// height's reference weight).</summary>
-    /// <summary>Its heaviest: empty, full cargo and full fuel. A fitted kit's weight is part of the payload (its node takes the same off the cargo
-    /// room), so it is added back here and the heaviest stays the same (Framework 0.150.0).
+    /// <summary>The heaviest the aircraft is built to be, kilograms: what the hover and the cruising height are judged against. Its published maximum
+    /// take-off weight where it has one (Framework 0.995.0), else what the design can carry (<see cref="TakeoffWeightRule"/>). A fitted kit's weight is
+    /// part of the payload (its node takes the same off the cargo room), so it is added back and the heaviest stays the same (Framework 0.150.0).
     /// <para>The cargo room is read from the stat handler, not VehiclePawn.GetStatValue (Framework 0.854.1): the C-130's and C-295's mods patch
     /// that method to take the vehicle in the hold off the room left, and what an aircraft is built to lift does not change with its load.
     /// HeldMass already weighs that vehicle, so it would count twice. The method does nothing else than ask the handler.</para></summary>
-    public double MaxGrossKg() => KerbKg + comp.Vehicle.statHandler.GetStatValue(VehicleStatDefOf.CargoCapacity) + KitKg + fuelKgFull;
+    public double MaxGrossKg() => TakeoffWeightRule.Heaviest(maxTakeoffKg, KerbKg, comp.Vehicle.statHandler.GetStatValue(VehicleStatDefOf.CargoCapacity),
+        KitKg, fuelKgFull, RotorBorne ? comp.Vehicle.TotalSeats * ThingDefOf.Human.BaseMass : 0, RotorBorne ? RoundsKg(full: true) : 0);
+
+    /// <summary>Whether its rotors hold it up, on a shaft: its crew and its loaded guns are then part of the heaviest worked out for it. An aeroplane's and a
+    /// jet's stay as they were (Framework 0.995.0).</summary>
+    bool RotorBorne => Spec.Engine is EngineKind.Turboshaft or EngineKind.Piston && JudgesHover;
+
+    /// <summary>The heaviest it is built to take off at, kilograms, where a real figure is given: its loadout's or drivetrain's, else the one its own flight
+    /// works a take-off roll out from (an aeroplane's). Null with none.</summary>
+    public double? MaxTakeoffKg =>
+        maxTakeoffKg > 0 ? maxTakeoffKg : comp.Vehicle.GetComp<CompPhobosFlight>()?.Props.maxTakeoffKilograms is float roll and > 0f ? roll : null;
+
+    /// <summary>What the rounds in its guns weigh, kilograms: those loaded now, or full guns of what is loaded.</summary>
+    double RoundsKg(bool full = false)
+    {
+        double total = 0;
+        if (comp.Vehicle.CompVehicleTurrets?.Turrets is not { } turrets) return total;
+        foreach (VehicleTurret turret in turrets)
+        {
+            // shellCount counts shots; each item aboard gives chargePerAmmoCount of them (one, under Combat Extended's ammo).
+            if (turret.loadedAmmo == null) continue;
+            total += TakeoffWeightRule.RoundsKg(full ? Math.Max(turret.shellCount, turret.def.magazineCapacity) : turret.shellCount,
+                turret.loadedAmmo.BaseMass, turret.def.chargePerAmmoCount);
+        }
+        return total;
+    }
 
     /// <summary>Fitted armour and weapon kits, carried as cargo (owner, 19 Nov 2026: "weight counts like cargo").</summary>
     double KitKg => comp.Vehicle.GetStatValue(AircraftUpgradeDefOf.Phobos_KitKilograms);
@@ -569,14 +596,7 @@ public sealed class Powertrain
         foreach (Pawn pawn in vehicle.AllPawnsAboard) total += pawn.GetStatValue(StatDefOf.Mass);
         // Framework 0.211.1: people in its walk-in cabin are aboard as much as those seated.
         foreach (Pawn pawn in VehicleCabins.Occupants(vehicle)) total += pawn.GetStatValue(StatDefOf.Mass);
-        if (vehicle.CompVehicleTurrets?.Turrets != null)
-        {
-            foreach (VehicleTurret turret in vehicle.CompVehicleTurrets.Turrets)
-            {
-                // shellCount counts shots; each item aboard gives chargePerAmmoCount of them (one, under Combat Extended's ammo).
-                if (turret.loadedAmmo != null && turret.shellCount > 0) total += turret.loadedAmmo.BaseMass * turret.shellCount * Math.Max(0.01f, turret.def.chargePerAmmoCount);
-            }
-        }
+        total += RoundsKg();
         // Slice 33 of the 6 Dec 2026 round (FDP13): every unit aboard weighs the design's own, so an auxiliary or ferry tank's fuel weighs too.
         if (vehicle.CompFueledTravel is { } tank)
         {
@@ -762,6 +782,7 @@ public sealed class Powertrain
         }
         double shaft = running ? ShaftShare(comp.GeneratorKw) : 0;
         double demand = BleedRule.Demand(flying, BleedShare) + shaft;
+        if (hovering && running && Seen.On) NoteLoadedHover(vehicle, demand);
         double condition = Condition();
         // Framework 0.372.1 (docs/development/vehicle-schematic.md, F6): outside a hover the engine's control holds it just inside its top
         // rating, so a take-off on a hot day, a worn hot section or an engine out gives less power than asked, not an engine run past every
@@ -827,6 +848,23 @@ public sealed class Powertrain
                 new KeyValuePair<string, double>("fuelTimes", ratingFuel),
             });
         }
+    }
+
+    /// <summary>A helicopter counts as loaded from this share of its heaviest take-off weight, for the note below.</summary>
+    const double LoadedShare = 0.75;
+
+    /// <summary>Notes what a loaded helicopter's hover asks of its rotor gearbox, sound, as a share of what it takes for as long as it likes (Framework 0.995.0).</summary>
+    void NoteLoadedHover(VehiclePawn vehicle, double demand)
+    {
+        if (!(maxTakeoffKg > 0) || double.IsInfinity(transmissionLimit)) return;
+        double share = MassKg() / maxTakeoffKg;
+        if (share < LoadedShare || !Seen.Wants("aircraft.loaded-hover", vehicle)) return;
+        Seen.Note("aircraft.loaded-hover", vehicle, vehicle.def.defName, null, new[]
+        {
+            new KeyValuePair<string, double>("ofHeaviest", share),
+            new KeyValuePair<string, double>("ofGearbox", demand / transmissionLimit),
+            new KeyValuePair<string, double>("air", comp.Ambient),
+        });
     }
 
     /// <summary>What a flight phase asks of the engines now, as a share of maximum continuous: its authored demand, or the hover's.</summary>
@@ -907,7 +945,7 @@ public sealed class Powertrain
     {
         double byThrust = TurbineModel.ThrustHoverDemand(spec, mass);
         if (byThrust > 0) return byThrust;
-        return TurbineModel.HoverPowerNeeded(Profile!.hoverPowerAtMaxGross, mass / Math.Max(1, MaxGrossKg()), ambient, pressure);
+        return TurbineModel.HoverPowerNeeded(hoverAtMaxGross, mass / Math.Max(1, MaxGrossKg()), ambient, pressure);
     }
 
     /// <summary>The share of its engines' output left, 0 to 1: each engine by its condition with the setting on (Framework 0.247.0).</summary>

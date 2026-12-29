@@ -11,7 +11,7 @@
     <ModFolder>PhobosFramework</ModFolder>
     <TieInFolder>Mods/Plants/</TieInFolder>
     <UsesHarmony>true</UsesHarmony>
-    <Version>0.994.0</Version>
+    <Version>0.995.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />

@@ -27,8 +27,17 @@
     </systems>
     <drivetrain>
       <def>PhobosDrivetrain_TV3117</def>
+      <!-- Vehicles 0.195.0. Empty 8,500 kg and 12,000 kg at most for take-off [S: Wikipedia; weaponsystems.net gives 12,000 for the Mi-35, Redstar and
+           Warhistory 11,500], full fuel 1,500 kg [S: Warhistory]. Before, it weighed 12 kg for each unit of its Mass, 13,200 kg, and its fuel nothing.
+           2,952 kW continuous: both engines' 1,640 kW take-off rating over this ladder's 1.111. The hover figure is worked out from its rotor:
+           docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights". -->
       <set>
         <transmissionLimit>0.9</transmissionLimit>
+        <ratedKilowatts>2952</ratedKilowatts>
+        <emptyKilograms>8500</emptyKilograms>
+        <fuelKilogramsFull>1500</fuelKilogramsFull>
+        <maxTakeoffKilograms>12000</maxTakeoffKilograms>
+        <hoverPowerAtMaxGross>0.9</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>

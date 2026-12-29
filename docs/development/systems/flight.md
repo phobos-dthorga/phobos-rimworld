@@ -209,6 +209,8 @@ Framework 0.989.0 ([airmanship](../airmanship.md#what-am-s4-built-and-how-it-dif
 - **Too heavy or too hot to lift off**: for the player's aircraft that Vehicle Framework launches, the lift-off check refuses the
   launch under "Refuse it". Aircraft on our flight answer it themselves. Past the limit under "Allow", a launch costs 0.1 of
   hot-section life, or 8 engine health without a turbine system (authored).
+- **What a hover is judged against** is the most the aircraft may weigh (`Powertrain.MaxGrossKg`): a published take-off weight on the eleven real
+  helicopters and the Osprey, each helicopter with a hover figure from its own rotor (Framework 0.995.0; [the figures](../vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026)).
 - **A rotor drive** caps lift power at the main gearbox's `transmissionLimit` × its parts' condition (at least 0.05). Shipped:
   0.9 on most, Mongoose 0.8, Louie 0.86 (0.9 where unsourced, authored).
 - **Thrust-lifted pods** (Frog, Toad, Goliath) lift by `liftToWeightAtMaxGross` (1.5, 1.4, 1.2; authored); each thruster out takes

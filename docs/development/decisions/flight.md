@@ -172,8 +172,13 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 29 Dec | The C-27J drops the M121, BLU-82 and MOAB from her ramp, built and filled in her hold: FSX (with Prometheum in the MOAB) under Combat Extended, chemfuel without; 450, 700 and 800 FSX | owner's cards | "Built in her hold"; "Precious" | [rb], The owner's choices |
 | 29 Dec | A large bomb bursts above or on the ground as the player picks; survivors are deafened and some run; its setting starts on, against the high-risk rule | owner's cards | As answered | [rb], The owner's choices |
 | 29 Dec | No raider carries a very large bomb | agent choice | A base lost to one press of nobody's | [rb], Other factions |
+| 30 Dec | All eleven real helicopters are judged by their published maximum take-off weight, not by what they can carry | owner's card | Loaded gunships read as overweight | [rf], Helicopters at their real weights |
+| 30 Dec | Each has a hover figure of its own, worked out from its rotor, its weight and its engines | owner's card | "Each from its own rotor" | [rf], Helicopters at their real weights |
+| 30 Dec | The Systems tab shows an aircraft's weight and the most it may weigh, in Engineer mode | owner's card | "Yes, show the maximum" | [rf], Helicopters at their real weights |
+| 30 Dec | A helicopter with no published figure counts every seat and full guns in its most; aeroplanes and jets stay as they were | agent default | Never overweight by being armed | [rf], Helicopters at their real weights |
 
 [rb]: ../ramp-bombs.md
+[rf]: ../vehicle-real-figures-design.md
 [fo]: ../archive/vehicle-flight-over-the-map.md
 [av]: ../archive/vehicle-avionics.md
 [sl]: ../archive/vehicle-sling-design.md

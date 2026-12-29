@@ -7,6 +7,8 @@ is labelled in the Defs: **[P]** primary, **[S]** secondary, **[I]** our inferen
 
 How engines and drivetrains work now: [systems/engines-and-drivetrain.md](systems/engines-and-drivetrain.md); this record keeps its history.
 
+**Added 30 Dec 2026** (Framework 0.995.0, Vehicles 0.195.0): [Helicopters at their real weights](#helicopters-at-their-real-weights-30-dec-2026).
+
 **Merged here on 17 Nov 2026**, each kept as written: [Kerb mass check](#kerb-mass-check-8-nov-2026); [Vehicle class by empty mass](#vehicle-class-by-empty-mass-16-nov-2026).
 
 ## Read this first
@@ -77,8 +79,10 @@ Vehicles 0.8.0 (Drafts).
 ### Read this first
 
 - **Every real vehicle the owner has already carries a researched empty mass** in D'thorga Vehicles (the L-ATV, Humvee, MaxxPro,
-  Land Cruiser, Wiesel, T-55, BMP-1 family, M113, Bradley, M1A2s, M10, M48, PLS, Harrier, Hind, Mongoose and the trains). The 12 kg
-  rule reached only Vanilla Vehicles Expanded's fictional vehicles and unknown mods.
+  Land Cruiser, Wiesel, T-55, BMP-1 family, M113, Bradley, M1A2s, M10, M48, PLS, Harrier and the trains). The 12 kg
+  rule reached only Vanilla Vehicles Expanded's fictional vehicles and unknown mods. **Corrected 30 Dec 2026:** the Hind and the Mongoose
+  were named here too, and had real engine power but no empty mass, so the rule reached them as well, and later the Ka-27PS and the Mi-38
+  ([Helicopters at their real weights](#helicopters-at-their-real-weights-30-dec-2026)).
 - **Vehicle Framework's Mass figures are not comparable between mods**, so no formula fixes them: RimThunder's M48 (Mass 1000) is a
   50 t tank (Taiwan's CM-11, secondary: Wikipedia, as [the figures research](archive/vehicle-figures-research.md) and the M48H's Def have it;
   corrected 17 Nov 2026 from 45 t), Frontline Workshop's Land Cruiser (Mass 2000) weighs 2.2 t.
@@ -225,3 +229,104 @@ watch.
 - **Owner (16 Nov 2026):** a record for this idea (class by empty mass), nothing built.
 - **Agent choices, owner to revise:** the exact bounds, class decided at start-up only, no setting, the reading of each vehicle's real
   class.
+
+## Helicopters at their real weights (30 Dec 2026)
+
+**Status (30 Dec 2026):** built, D'thorga Framework 0.995.0 and D'thorga Vehicles 0.195.0. Test rows 3570 to 3573.
+
+Found by reading the code while comparing the Ka-52 and the Hind: a loaded gunship read as overweight. Two faults added up.
+
+- **No real weights.** The Hind, the Mongoose, the Ka-27PS and the Mi-38 gave no empty mass or fuel mass. They weighed 12 kg for each unit of
+  their authors' Mass, and their fuel nothing: 13,200, 7,200, 78,000 and 114,000 kg. RimArrow's Mass is already in kilograms.
+- **The most it may weigh left out what it did weigh.** `Powertrain.MaxGrossKg` was empty + full cargo + full fuel. `MassKg` also counts the
+  crew, the loaded rounds and a slung load. So arming a gunship took it past its "maximum": over-torque wear, and "cannot hover" in the Systems tab.
+
+### What was built
+
+- **A published maximum take-off weight** (`maxTakeoffKilograms`, in a drivetrain's `mass` or a loadout's `set`) is what the hover, the lift-off
+  and landing checks, the sling and the cruising height are judged against, where it is given. All of them read `MaxGrossKg()`, so nothing else changed.
+- **Each helicopter's own hover figure** (`hoverPowerAtMaxGross` in its `set`), in place of the profile's shared 0.9 or 0.85.
+- **Without a published figure**, a craft held up by its rotors adds every seat (60 kg each) and full guns to the old sum. Vanilla Vehicles
+  Expanded's Cherokee, Louie and Mosquito and other authors' helicopters are judged so. Aeroplanes, jets and thruster pods are as they were.
+- **The Systems tab's Weight row**, in Engineer mode: "10,898 of 12,000 kg", for any aircraft with a real figure, the C-27J, AC-130U and F-35B too.
+  It turns yellow above the most.
+- **The Osprey** is given the 25,855 kg her hover figure was fitted at, so she flies as before.
+
+### The figures
+
+Empty, full fuel and the most for take-off in kilograms; the gearbox's limit and the hover figure as shares of both engines' continuous power.
+
+| Helicopter | Empty | Fuel | Most | Gearbox | Hover | Rotor, m | Engines, kW |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Hind | 8,500 | 1,500 | 12,000 | 0.90 | 0.90 | 17.3 | 2,952 |
+| Mongoose | 2,530 | 700 | 4,600 | 0.80 | 0.75 | 11.9 | 1,216 |
+| Ka-52 Alligator | 7,700 | 1,500 | 10,800 | 1.00 | 0.94 | 14.5, two on one mast | 2,610 |
+| AH-64D Apache | 5,165 | 1,140 | 10,433 | 0.85 | 1.02 | 14.63 | 2,479 |
+| AH-1W SuperCobra | 4,634 | 946 | 6,690 | 0.71 | 0.61 | 14.63 | 2,143 |
+| Ka-27PS | 6,500 | 2,760 | 12,000 | 0.90 | 0.89 | 15.8, two on one mast | 2,952 |
+| Mi-38 | 8,300 | 3,040 | 15,600 | 0.90 | 0.85 | 21.1 | 3,780 |
+| UH-60M Black Hawk | 4,819 | 1,100 | 9,979 | 0.90 | 0.83 | 16.36 | 2,559 |
+| CH-47D Chinook | 10,615 | 3,124 | 22,680 | 1.25 | 1.01 | 18.29, two | 4,474 |
+| Caracal | 5,330 | 2,277 | 11,000 | 1.00 | 0.95 | 16.2 | 2,606 |
+| CH-146 Griffon | 3,500 | 1,000 | 5,400 | 1.00 | 0.83 | 14.02 | 1,193 |
+
+**The hover figure is momentum theory's**: P = T × √(T ÷ (2ρA)) ÷ 0.70 × losses, at the most it may weigh, in air of 1.225 kg/m³, over both engines'
+continuous power. T is the weight as a force and A the disc the rotor sweeps. **Authored:** the 0.70 (a real rotor's share of the ideal, usually 0.7 to
+0.8), a tenth more for a tail rotor and other losses, none for two rotors turning against each other, and 0.85 of the Chinook's two discs, which overlap.
+**Fuel** is the published litres at 0.80 kg for the Ka-27PS (3,450) and the Mi-38 (3,796).
+
+### What it changes
+
+Fully crewed and armed, with full tanks, at 15 °C. "Asks" is the hover's share of both engines' continuous power, as the gearbox limit is.
+
+| Helicopter | Weighs | Asked before | Asks now | Gearbox takes | Hovers up to |
+| --- | --- | --- | --- | --- | --- |
+| Hind | 10,898 | 0.97 | 0.78 | 0.90 | 11,960 |
+| Mongoose | 3,798 | 0.99 | 0.57 | 0.80 | 4,786 |
+| Ka-52 Alligator, 24 missiles | 11,036 | 1.16 | 0.98 | 1.00 | 11,217 |
+| AH-64D Apache | 7,977 | 1.25 | 0.69 | 0.85 | 9,208 |
+| AH-1W SuperCobra | 6,633 | 1.14 | 0.61 | 0.71 | 7,378 |
+
+- **The Ka-52 with every missile and full tanks is 236 kg past her most** and just inside her gearbox; at 35 °C she is just outside it. Less fuel or
+  fewer missiles put that right, as they would the real one.
+- **The Apache cannot hover at her very heaviest**, 10,433 kg: the real one leaves the ground rolling at that weight.
+- **Armed gunships burn 14 to 41 per cent less fuel over a map** (the Hind 14, the Apache 41), as the engines work less hard.
+- **Cruising heights rise a little** for a loaded gunship, since the same figure sets them.
+- **Full tanks leave less for the hook.** The rotors, not the hook, are the limit:
+
+| Helicopter | Hook takes | Rotors lift, full tanks | Half full |
+| --- | --- | --- | --- |
+| Hind | 2,400 | 1,750 | 2,500 |
+| Ka-27PS | 5,000 | 2,580 | 3,960 |
+| Mi-38 | 5,000 | 4,602 | 6,122 |
+| Black Hawk | 4,082 | 4,369 | 4,919 |
+| Chinook | 11,793 | 12,108 | 13,670 |
+| Caracal | 4,750 | 3,528 | 4,666 |
+| Griffon | 2,000 | 1,384 | 1,884 |
+
+### Sources
+
+Secondary unless marked **[P]**; most were read through search results, not page by page. The other figures are the loadouts' own, with their sources there.
+
+- **Hind:** [Wikipedia](https://en.wikipedia.org/wiki/Mil_Mi-24) (8,500 and 12,000 kg);
+  [weaponsystems.net](https://weaponsystems.net/system/671-Mil%20Mi-24V) has 12,000 for the Mi-35.
+  [Redstar](https://www.redstar.gr/en/russian-aerial-means/helicopters/russian-helicopters-mil/mi-35-multipurpose-assault-helicopter.html) and
+  [Warhistory](https://warhistory.org/2020/09/19/mil-mi-35p-attack-helicopter-variant-2019-phoenix/) give 11,500, and Warhistory the 1,500 kg of fuel.
+- **Mongoose:** [Wikipedia](https://en.wikipedia.org/wiki/Agusta_A129_Mangusta) (2,530 and 4,600 kg);
+  [Aerocorner](https://aerocorner.com/aircraft/agusta-westland-aw129-mangusta/) alone for the fuel.
+- **Ka-52:** [airforce-technology.com](https://www.airforce-technology.com/projects/ka52-alligator-attack-helicopter/) (10,800 kg; other pages give 10,500 to
+  11,300). [Aerocorner](https://aerocorner.com/aircraft/kamov-ka-52-alligator/) says that the 7,700 kg empty is the Ka-50's.
+- **Apache:** [Wikipedia](https://en.wikipedia.org/wiki/Boeing_AH-64_Apache). **SuperCobra:** NAVAIR,
+  [AH-1W Super Cobra](https://www.navair.navy.mil/product/AH-1W-Super-Cobra) **[P]** (14,750 lb).
+- **Ka-27PS:** [Wikipedia](https://en.wikipedia.org/wiki/Kamov_Ka-27) (6,500 and 12,000 kg, 3,450 litres).
+- **Mi-38:** Russian Helicopters, [Mi-38](https://rhc.ru/en/catalog/mi-38/) **[P]** (15,600 kg);
+  [globalmilitary.net](https://www.globalmilitary.net/aircraft/mi-38) (8,300 kg);
+  [Redstar](https://www.redstar.gr/en/russian-aerial-means/helicopters/russian-helicopters-mil/mi-38-multipurpose-helicopter.html) (3,796 litres).
+- **The rest** are in [the transport helicopters' record](archive/transport-helicopters.md) and [the Black Hawk's](archive/uh60-blackhawk.md).
+
+### Who chose what
+
+- **Owner (30 Dec 2026, by card):** all eleven real helicopters; each hover figure from its own rotor; the Weight row with the most beside it.
+- **Agent defaults, owner to revise:** what a helicopter with no published figure is judged by; that aeroplanes and jets stay as they were, though a
+  loaded A-10's or C-130's own sum leaves out its crew and rounds too; the authored 0.70, tenth and 0.85.
+- **Kept:** the empty mass in Vehicle Framework's settings window still comes first. A lighter one makes the helicopter lighter, not its most.

@@ -101,6 +101,23 @@ class VehicleWelcomeTests(unittest.TestCase):
     def test_parts_bill(self):
         self.check('bill', True, 'give the aircraft a parts bill and a shell cost in D\'thorga Patches')
 
+    def test_helicopter_weights(self):
+        """A helicopter's hover is judged against its real weights (Framework 0.995.0): a loadout of ours for a real one gives them all."""
+        wanted = ('emptyKilograms', 'fuelKilogramsFull', 'maxTakeoffKilograms', 'transmissionLimit', 'hoverPowerAtMaxGross')
+        paths = sorted(LOADOUTS.glob('*/Defs/**/*.xml')) + sorted((MODS / 'PhobosVehicles/Defs').glob('Drivetrains_*.xml'))
+        roots = [ET.parse(path).getroot() for path in paths]
+        masses = {e.findtext('defName'): e.find('mass') for root in roots for e in root if e.tag.endswith('PhobosVehicleDrivetrainDef')}
+        found, missing = 0, []
+        for loadout in (e for root in roots for e in root if e.tag.endswith('PhobosVehicleLoadoutDef')):
+            name = loadout.findtext('defName') or ''
+            if loadout.findtext('flightProfile') not in ('PhobosFlightProfile_Helicopter', 'PhobosFlightProfile_StockRotorcraft') or '_VVE_' in name:
+                continue
+            found += 1
+            given = [loadout.find('drivetrain/set'), masses.get(loadout.findtext('drivetrain/def'))]
+            missing += [f'{name}: {tag}' for tag in wanted if not any(g is not None and g.findtext(tag) for g in given)]
+        self.assertGreater(found, 10)
+        self.assertEqual([], missing, 'give the helicopter its published weights and its own hover figure, as docs/development/vehicle-real-figures-design.md does')
+
 
 if __name__ == '__main__':
     unittest.main()

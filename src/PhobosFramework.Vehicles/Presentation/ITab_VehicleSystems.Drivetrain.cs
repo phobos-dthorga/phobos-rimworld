@@ -210,8 +210,9 @@ public partial class ITab_VehicleSystems
     }
 
     /// <summary>
-    /// For engineers, what a turbine's bled air costs it (the share harder it works for the same thrust), and its lift for a hover
-    /// against what a hover needs at this weight, with whether it can hover as the row's word.
+    /// For engineers, what a turbine's bled air costs it (the share harder it works for the same thrust), what an aircraft weighs of the
+    /// heaviest it may be, where that is known, and its lift for a hover against what a hover needs at this weight, with whether it can
+    /// hover as the row's word.
     /// </summary>
     static void DrawTurbineEngineerRows(Powertrain train, ref float y, float width, float x = 0f)
     {
@@ -220,6 +221,7 @@ public partial class ITab_VehicleSystems
             Rect bleed = PhobosWidgets.FigureRow(ref y, x, width - x, "PhobosVehicleSystems_SysRowBleed".Translate(), ((float)train.BleedShare).ToStringPercent("0.#"));
             TooltipHandler.TipRegion(bleed, "PhobosVehicleSystems_SysRowBleedTip".Translate());
         }
+        if (train.IsAircraft && train.MaxTakeoffKg is double heaviest) AircraftWeightRow.Draw(ref y, x, width - x, train.MassKg(), heaviest);
         if (!train.JudgesHover) return;
         (bool dry, bool wet, double margin) = train.HoverCheck();
         string word = (dry ? "PhobosVehicleSystems_HoverDry" : wet ? "PhobosVehicleSystems_HoverWet" : "PhobosVehicleSystems_HoverNone").Translate();

@@ -45,8 +45,16 @@
     <drivetrain>
       <!-- D'thorga Vehicles 0.112.0: its own TV3-117V, flown on the TV3-117VMA's sourced ladder (Drivetrains_RealVehicles.xml). -->
       <def>PhobosDrivetrain_TV3117</def>
+      <!-- Vehicles 0.195.0. Empty 6,500 kg and 12,000 kg at most for take-off [S: Wikipedia], full fuel 2,760 kg: 3,450 litres [S: Wikipedia] at 0.80 kg
+           a litre [A]. Its author's Mass is already in kilograms, so 12 kg for each unit made it 78 tonnes. 2,952 kW continuous, as the Hind's two
+           engines. The hover figure is worked out from its rotors: docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights". -->
       <set>
         <transmissionLimit>0.9</transmissionLimit>
+        <ratedKilowatts>2952</ratedKilowatts>
+        <emptyKilograms>6500</emptyKilograms>
+        <fuelKilogramsFull>2760</fuelKilogramsFull>
+        <maxTakeoffKilograms>12000</maxTakeoffKilograms>
+        <hoverPowerAtMaxGross>0.89</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_StockRotorcraft</flightProfile>
@@ -183,8 +191,17 @@
     <drivetrain>
       <!-- D'thorga Vehicles 0.112.0: its own TV7-117V and its sourced emergency ratings (Drivetrains_RealVehicles.xml). -->
       <def>PhobosDrivetrain_TV7117</def>
+      <!-- Vehicles 0.195.0. Empty 8,300 kg [S: globalmilitary.net] and 15,600 kg at most for take-off [P: Russian Helicopters], full fuel 3,040 kg: 3,796
+           litres [S: Redstar; Aerocorner gives 3,900] at 0.80 kg a litre [A]. Its author's Mass is already in kilograms, so 12 kg for each unit made it
+           114 tonnes. 3,780 kW continuous: two engines of 2,100 kW, 2,800 shp, for take-off over this ladder's 1.111. The hover figure is worked
+           out from its rotor: docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights". -->
       <set>
         <transmissionLimit>0.9</transmissionLimit>
+        <ratedKilowatts>3780</ratedKilowatts>
+        <emptyKilograms>8300</emptyKilograms>
+        <fuelKilogramsFull>3040</fuelKilogramsFull>
+        <maxTakeoffKilograms>15600</maxTakeoffKilograms>
+        <hoverPowerAtMaxGross>0.85</hoverPowerAtMaxGross>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_StockRotorcraft</flightProfile>

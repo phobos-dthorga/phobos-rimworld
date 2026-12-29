@@ -77,7 +77,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Buildings that turn, second sweep](buildings-turn-2026-12-17.md) (17 Dec 2026): 43 more turn; 33 wait, most on a card.
 - [Air zones hand-off](air-zones-handoff.md) (15 Dec 2026): after zones and enemy bluffs; codebooks and numbers stations wait for the owner's go.
 - [The world map and the cab](vehicle-world-map-design.md) (8 Nov 2026): caravans, cab climate, booster packs, ground and cab moods. Built.
-- [Real figures for named vehicles](vehicle-real-figures-design.md) (8 Nov 2026): power, weights, gearboxes; kerb mass; class by empty mass. Built.
+- [Real figures for named vehicles](vehicle-real-figures-design.md) (8 Nov 2026): power, weights, gearboxes; class by empty mass; helicopters' weights. Built.
 
 ### Upgrades and cross-links
 

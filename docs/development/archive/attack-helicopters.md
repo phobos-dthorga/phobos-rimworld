@@ -3,7 +3,8 @@
 **Status (22 Dec 2026):** built: D'thorga Vehicles 0.171.0 (systems, raids), D'thorga Patches 0.66.0 (build costs, missiles, rearming),
 D'thorga Framework 0.854.0 (cruise speeds), D'thorga Signals and Society 0.542.0 (sky traffic). The C-130's airdrops beside ours
 are [studied](c130-airdrops-beside-ours.md). Test rows 2969 to 2973. **29 Dec 2026:** the mod's third helicopter, the AH-1W SuperCobra, was
-given the same: [her figures and sources](../potemkinvillager-updates-2026-12-29.md#pv3-as-built-the-supercobra).
+given the same: [her figures and sources](../potemkinvillager-updates-2026-12-29.md#pv3-as-built-the-supercobra). **30 Dec 2026:** each of
+the three has its published maximum take-off weight and its own hover figure: [their real weights](../vehicle-real-figures-design.md#helicopters-at-their-real-weights-30-dec-2026).
 
 ## Read this first
 
