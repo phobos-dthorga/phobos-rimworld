@@ -229,7 +229,9 @@ Built on "Fly a mission" ([aircraft orders](archive/aircraft-orders.md), AO1), w
 ## Being shot at
 
 - **AR35. Hits are the game's own, and speed counts** [O for the share, card `ar-speed-miss`, 23 Dec 2026: "A share that follows her speed"].
-  Under Combat Extended nothing is added: a fast, high target is already hard to hit by its own sums. **Without it**, a shot at an aircraft of
+  Under Combat Extended speed adds nothing: a fast target is already hard to hit by its own sums. Since Framework 0.998.0 her **height** counts
+  there instead: a weapon must reach the straight line up to her, and her guns the same line down (GP3 in
+  [aircraft protection](aircraft-protection.md), the owner's card `gp-height-reach`). **Without it**, a shot at an aircraft of
   ours, or of anyone's, is less likely to hit by a share worked out from her speed **across the shooter's view** [A: the sum]: most when she
   passes side-on, little when she flies straight at the gun, and nothing when she hovers. No flat share is ever given. Flares and jamming
   stay things the crew does (the countermeasures already built).
@@ -572,7 +574,7 @@ open map**; between places on the world map nothing changed.
 
 | Row | What was built | What differs, or was simplified [A] |
 | --- | --- | --- |
-| AR35 | A shot's chance to hit is lessened by her speed across the shooter's view: a half at 8 cells a second, nothing for one that hovers or comes straight at the gun. It is in the game's own shot report and Vehicle Framework's, so the game's tip shows the figure. For anyone's aircraft on our flight. Nothing under Combat Extended | - |
+| AR35 | A shot's chance to hit is lessened by her speed across the shooter's view: a half at 8 cells a second, nothing for one that hovers or comes straight at the gun. It is in the game's own shot report and Vehicle Framework's, so the game's tip shows the figure. For anyone's aircraft on our flight. Speed adds nothing under Combat Extended; height counts there since Framework 0.998.0 (GP3 in [aircraft protection](aircraft-protection.md)) | - |
 | AR36 | She comes down when her flight controls answer under 35%, her airframe is under its share, her engines cannot hold her, her fuel is gone or nobody aboard can fly her. The first two are new over a map. As badly hurt on the ground, she refuses to take off | The limits are the ones that held between places already |
 | AR37 | With control left she glides, and her crew take the best ground in reach: open before walls, away from our people. The player may point her elsewhere, as often as they like, until she is nearly down. She touches down and slides; the slide follows her speed and the ground; what stands in her way breaks or stops her. With nobody to steer her, or no controls, she falls where she is | **Her glide is in metres and seconds, the map in cells**: her height and glide figure say how long she has, and her speed over the map how far that is. **A failed airframe still glides**, up to half as long. On wings she touches down at her lift-off speed, on rotors at two fifths of her circling speed |
 | AR38 | The share of her fuel that her parts lost is spilt round her and may catch, likelier the more there is; already burning, it always does. From there the game's own fire and the mods' cook-off carry on | - |

@@ -268,19 +268,20 @@ For **aircraft that fly over the map**, yours and raiders'. **It starts on.**
 
 1. **With somebody at the controls it glides**, and its crew pick the best ground they can reach. The line, the slide and where it stops are drawn.
 2. **To choose better ground, press Put down over here**, then click inside the **blue** line. **Green** stops in the open, **orange** hits something,
-   **red** is a wreck. People of yours in the way are ringed in yellow. You can choose again until it is nearly down.
-3. **With nobody to steer it, or no controls, it falls where it is.** That is far worse for the aircraft.
+   **red** is a wreck. People of yours in the way are ringed in yellow. Choose again until it is nearly down.
+3. **With nobody to steer it, or no controls, it falls where it is.** That is far worse.
 
 - **It slides**: further on a smooth floor or ice, less over sand, mud, water or snow. **Walls, trees and rock stop it**, and people in its way are struck.
-- **On open ground it can be mended where it stands.** Where it hits too hard, or rests on deep water or among walls, it is wrecked.
-- **Everyone aboard is hurt**, a little on open ground and badly against a wall. **Its fuel spills and may burn**: the more aboard, the likelier. Get everyone out.
-- **Badly damaged, it refuses to take off** until it is mended.
-- **A fast aircraft is harder to hit** when it crosses in front of the gun, not when it flies straight at it (Combat Extended has its own way).
-- **What a raiders' aircraft leaves depends on how it came down.** Smashed into something, nothing. Burning, or too broken to
-  fly: a hull to take apart. Whole: its people wreck it, if anyone aboard or close by is awake and has working hands.
-  **If nobody can, select it, press Claim, and it is yours to mend.**
+- **On open ground it can be mended where it stands.** Hit too hard, in deep water or among walls, it is wrecked.
+- **Everyone aboard is hurt**, a little on open ground and badly against a wall. **Its fuel spills and may burn**: the more, the likelier. Get everyone out.
+- **Badly damaged, it refuses to take off** until mended.
+- **A fast aircraft is harder to hit** when it crosses in front of the gun, not when it flies straight at it.
+- **With Combat Extended, height protects it instead**: a gun must reach the straight line up. Under a wide circle a rifle cannot.
+  **Its own guns lose the same reach down.** The circle's menu gives the figures.
+- **What a raiders' aircraft leaves**: smashed into something, nothing. Burning or too broken to fly, a hull to take apart. Whole, its people
+  wreck it if any near is fit to. **If nobody can, select it, press Claim, and mend it.**
 
-**Aircraft can be shot down over a map**, in the settings under **Aircraft and sling loads**, turns it off. Then only lost engines, fuel or crew bring one down, straight down.
+**Aircraft can be shot down over a map**, in the settings under **Aircraft and sling loads**, turns it off. Then only lost engines, fuel or crew bring one down.
 
 ## Carrying on a sling
 

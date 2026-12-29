@@ -148,14 +148,20 @@ public static class AirborneEvasionLaunchPatch
 [HarmonyPatch]
 public static class AirborneEvasionCombatExtendedPatch
 {
-    static FieldInfo? launcherField;
+    static FieldInfo? launcherField, targetField, weaponField, originField;
 
     static bool Prepare() => TargetMethod() != null && launcherField != null;
 
     static MethodBase? TargetMethod()
     {
         MethodInfo? method = AccessTools.Method("CombatExtended.ProjectileCE:CanCollideWith", new[] { typeof(Thing), typeof(float).MakeByRefType() });
-        if (method != null) launcherField ??= AccessTools.Field("CombatExtended.ProjectileCE:launcher");
+        if (method != null)
+        {
+            launcherField ??= AccessTools.Field("CombatExtended.ProjectileCE:launcher");
+            targetField ??= AccessTools.Field("CombatExtended.ProjectileCE:intendedTarget");
+            weaponField ??= AccessTools.Field("CombatExtended.ProjectileCE:equipmentDef");
+            originField ??= AccessTools.Field("CombatExtended.ProjectileCE:origin");
+        }
         return method;
     }
 
@@ -163,6 +169,13 @@ public static class AirborneEvasionCombatExtendedPatch
     {
         if (!__result || thing is not VehiclePawn vehicle || __instance is not Thing shot || shot.def?.projectile is not { flyOverhead: false }) return;
         Thing? launcher = launcherField?.GetValue(shot) as Thing;
+        // Framework 0.998.0 (GP3): one whose weapon cannot reach so high goes by beneath her, before anything is lured, dodged or spent on it.
+        if (HeightReach.On && launcher != vehicle && originField?.GetValue(shot) is Vector2 origin && targetField?.GetValue(shot) is LocalTargetInfo meant
+            && HeightReach.PassesBeneath(vehicle, launcher, weaponField?.GetValue(shot) as ThingDef, meant.Thing == vehicle, origin))
+        {
+            __result = false;
+            return;
+        }
         // Framework 0.482.0 (ACM9 to ACM12): lured first, rolled once for each shot and aircraft. Under Combat Extended the shot is first
         // seen here, as it reaches the aircraft, so an automatic salvo goes then [A].
         float lure = AirborneEvasion.LureFor(vehicle, launcher, shot.def, out string kind);

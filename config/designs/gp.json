@@ -158,14 +158,34 @@
         "record: docs/development/aircraft-attack-runs.md",
         "record: docs/development/systems/flight.md"
       ],
-      "go": "waits",
+      "go": {
+        "date": "2026-12-30",
+        "words": "I want you to go through, gp-s5, towards, gp-s6, sequentially, if need be"
+      },
       "after": ["pf-s3", "am-s4"],
-      "waits": [
-        "it keeps rows PF5 and PF11 of the aeroplane flight record as they are",
-        "test rows 3300 to 3311 (shot at over a map) change what they claim: reword them and prove them again in this slice's own commit",
-        "a recording to show the reach check costs nothing worth noting"
-      ],
-      "rows": ["GP3-GP5"]
+      "rows": ["GP3-GP5"],
+      "pieces": [
+        {
+          "id": "gp-s5.1",
+          "name": "The reach sum up to an aircraft and down from it, who gives up on one, its words and its setting",
+          "rows": ["GP3-GP5"],
+          "tests": ["3600", "3601", "3602", "3603", "3604", "3605"],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.998.0"
+            }
+          ]
+        },
+        {
+          "id": "gp-s5.2",
+          "name": "A recording of a fight under a circling aircraft, to show the check costs nothing worth noting",
+          "rows": ["GP3"],
+          "waits": [
+            "the owner's running game: a recording attaches to it, so they are asked first"
+          ]
+        }
+      ]
     },
     {
       "id": "gp-s6",

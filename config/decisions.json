@@ -286,6 +286,59 @@
    "slices": [
     "gp-s7"
    ]
+  },
+  {
+   "id": "gp-height-others",
+   "question": "Should height also protect aircraft that fly by another author's mod?",
+   "context": "With Combat Extended, a gun must now reach the straight line up to an aircraft of ours in the air, 60 metres up. Aircraft that fly by their own mod, such as the Hind, the Mongoose, the Harrier and the A-10, do not say how high they are. They are shot at as before, and they fire as before.",
+   "options": [
+    {
+     "id": "ours-only",
+     "label": "Only ours",
+     "detail": "Built so. The others keep the reach their authors gave them, both ways."
+    },
+    {
+     "id": "all-both",
+     "label": "All, both ways",
+     "detail": "Each counts as 60 metres up. Rifles lose them, and their own guns lose the same reach. Many of those guns reach less than 40 cells, so they could no longer hit the ground at all."
+    },
+    {
+     "id": "all-up",
+     "label": "All, but only for shots at them",
+     "detail": "Rifles lose them, and their own guns keep their reach. It is not even: they could hit from where nobody can answer."
+    }
+   ],
+   "lean": "ours-only",
+   "why": "Their height would be a guess of mine, and with it many of their guns could not reach the ground. Their authors balanced them without it.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "gp-s5"
+   ]
+  },
+  {
+   "id": "gp-height-bursts",
+   "question": "A shell or a rocket bursts on the ground beneath an aircraft that is 60 metres up. Should it hurt the aircraft?",
+   "context": "Today it does, as if the aircraft stood on the ground. The new rule counts height for what a gun can reach, not for a burst. The very large bombs already count real height.",
+   "options": [
+    {
+     "id": "harm",
+     "label": "Yes, as now",
+     "detail": "Mortars, rockets and grenades that land beneath it still damage it, fragments too."
+    },
+    {
+     "id": "no-harm",
+     "label": "No, with Combat Extended",
+     "detail": "Nothing that bursts on the ground reaches it, except the very large bombs, which count their real height. It goes by the same setting as the guns."
+    }
+   ],
+   "lean": "no-harm",
+   "why": "A mortar shell's burst reaches a few metres, not 60. With guns now counting height, a mortar would be a strange way to bring an aircraft down.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "gp-s5"
+   ]
   }
  ]
 }

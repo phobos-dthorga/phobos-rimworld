@@ -67,7 +67,7 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 18 Nov | The Osprey, by its real name, on our own flight | owner | "Definitely ... implement" | [os], Who chose what |
 | 18 Nov | The Osprey at the Mi-38's scale, about 30 cells | owner's card | "Our hero vehicle" | [os], The owner's answers |
 | 18 Nov | Osprey: 5,600 kg, two pilots, a 1,500 tank at 200 a day | owner's card | Agent's figures | [os], The owner's answers |
-| 18 Nov | Under CE, hit as from the ground at first | owner's card | Real height later | [os], The owner's answers |
+| 18 Nov | Under CE, hit as from the ground at first (overturned 29 Dec, card `gp-height-reach`: height is armour, with CE only) | owner's card | Real height later | [os], The owner's answers |
 | 18 Nov | Twelve batch-1 upgrades; inlet barrier; research 6,000 | owner's card | The agent's proposals | [os], The owner's answers |
 | 18 Nov | Real kilograms; hover fitted to one ceiling; range by the Mi-38 | agent choice | No fudge; the Hind's range is unreal | [os], Read this first |
 | 18 Nov | 5 x 9 footprint; no drive limit; three control channels | agent default | Owner to revise | [os], Who chose what |

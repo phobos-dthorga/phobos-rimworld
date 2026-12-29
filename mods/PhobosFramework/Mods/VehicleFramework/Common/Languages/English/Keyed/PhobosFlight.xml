@@ -20,7 +20,11 @@
   <PhobosFlight_CircleVeryWide>very wide</PhobosFlight_CircleVeryWide>
   <PhobosFlight_Clockwise>clockwise</PhobosFlight_Clockwise>
   <PhobosFlight_Anticlockwise>anticlockwise</PhobosFlight_Anticlockwise>
+  <PhobosFlight_CircleSettingsHeight>Height protects it. A weapon on the ground must reach the straight line up to the {VEHICLE}, so a wider circle keeps it out of reach of more of them. Its own guns must reach the same line down.</PhobosFlight_CircleSettingsHeight>
   <PhobosFlight_CircleSizeOption>Circle {SIZE} ({CELLS} cells out)</PhobosFlight_CircleSizeOption>
+  <PhobosFlight_CircleSizeOptionReach>Circle {SIZE} ({CELLS} cells out; from its middle, only a range of {REACH} or more reaches it)</PhobosFlight_CircleSizeOptionReach>
+  <PhobosFlight_TooHigh>Too high: the {VEHICLE} is {SLANT} cells away by the straight line up to it, and this weapon reaches {RANGE}</PhobosFlight_TooHigh>
+  <PhobosFlight_TooFarBelow>Too far below: {SLANT} cells away by the straight line down, and this gun reaches {RANGE}</PhobosFlight_TooFarBelow>
   <PhobosFlight_CircleCurrent>{OPTION} (now)</PhobosFlight_CircleCurrent>
   <PhobosFlight_CircleOtherWay>Go round {WAY}</PhobosFlight_CircleOtherWay>
   <PhobosFlight_MsgSideGunAims>{VEHICLE}: automatic aim is on for the {GUN}. It fires by itself on enemies in the open inside the circle. Its own button switches that off.</PhobosFlight_MsgSideGunAims>

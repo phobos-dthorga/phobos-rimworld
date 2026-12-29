@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.998.0] - 2026-12-30 - Draft
+
+Height is armour (docs/development/aircraft-protection.md, GP3 to GP5): slice gp-s5.1, on the owner's go of 30 Dec 2026. The sum is the owner's choice of 29 Dec 2026, "by reach, with Combat Extended only"; the setting,
+its question, who gives up on an aircraft and the words are the agent's. Read from the code: nobody has watched it in play yet, and a recording of its cost still waits. One setting is added, on: Height protects
+aircraft from guns (Combat Extended).
+
+### Added
+
+- **With Combat Extended, an aircraft circling wide is out of a rifle's reach.** It flies 60 metres up, and a gun must now reach the straight line up to it, not only the distance along the ground. Machine guns and sniper rifles still reach it. A tight circle keeps its own guns sharper and lets every rifle answer. It is on, with a question in the setup wizard: Height protects aircraft from guns (Combat Extended), under Aircraft and sling loads.
+- **You are told when a gun cannot reach.** The order to fire is grey and says how far the aircraft is and how far the weapon reaches. The same words stand by the mouse while you aim. Each circle's size says what range reaches it.
+
+### Balance
+
+- With Combat Extended, an aircraft's own guns lose the same reach downwards. The ring round a gun shrinks in the air to what it reaches on the ground.
+- Raiders whose weapons can never reach an aircraft overhead leave it alone and go for something else. They no longer gather beneath it with pistols and blades.
+- A shot meant for something else passes beneath an aircraft if its weapon could not reach that high.
+- Aircraft that fly by another author's mod, such as the Hind and the Harrier, are shot at as before.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
+### For modders
+
+- HeightReach.On says whether height counts, and HeightReach.ReachesFrom whether a range covers a target from where a weapon stands. The sum is HeightReachRule.
+- flightHeightMetres on a flight Def is the height counted, 60 unless a Def says otherwise.
+
 ## [0.997.0] - 2026-12-30 - Draft
 
 A boat's makers know her sound (docs/development/strategic-submarine-order.md): slice sub-so-s4, row SO19, on the owner's card so-maker-knows of 29 Dec 2026, in one commit with D'thorga Submarines 0.46.0 and

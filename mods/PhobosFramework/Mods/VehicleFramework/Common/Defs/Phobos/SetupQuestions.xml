@@ -706,6 +706,18 @@
     <gentle>false</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
+  <!-- Framework 0.998.0 (GP3 of docs/development/aircraft-protection.md): asked only with Combat Extended, whose long ranges the rule needs. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_HeightIsArmour</defName>
+    <label>Does height protect an aircraft from guns?</label>
+    <description>A weapon reaches an aircraft over a map only if its range covers the straight line up to it. An aircraft circling wide is then beyond rifles, while machine guns and sniper rifles still reach it. Its own guns lose the same reach downwards, and a raider's aircraft is as hard for you to reach. Without it, an aircraft in the air is shot at as if it stood on the ground.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>32.5</order>
+    <risk>low</risk>
+    <whenMods><li>CETeam.CombatExtended</li></whenMods>
+    <setting>vehicles.heightIsArmour</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_LargeBombs</defName>
     <label>May aircraft drop bombs of several tonnes?</label>

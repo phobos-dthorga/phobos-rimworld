@@ -200,6 +200,9 @@ has on the ground, and its guns fire from the turret Def's ordinary shot height.
 [our own flight over the map](../archive/vehicle-flight-over-the-map.md#being-shot-at-and-shooting) already accepts for line of sight, and as
 both existing flight mods do: neither raises its aircraft **[code]**.
 
+**Since Framework 0.998.0 height counts, in a cheaper form**: with Combat Extended a weapon reaches her only if its range covers the straight line up (GP3 in
+[aircraft protection](../aircraft-protection.md)). Her hit box is still the ground's, and none of the patches below were needed.
+
 What real height under Combat Extended would take **[code]**:
 
 | Need | Where | How often it runs |

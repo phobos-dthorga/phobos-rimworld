@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using SmashTools;
 using UnityEngine;
@@ -51,6 +52,17 @@ public static class FlightRegistry
 
     /// <summary>Whether this vehicle is in the air on its map on our flight.</summary>
     public static bool InAir(VehiclePawn? vehicle) => Get(vehicle) != null;
+
+    /// <summary>Whether any aircraft of ours is in the air over this map now; asked by searches for a target, so it makes no list.</summary>
+    public static bool AnyOver(Map? map)
+    {
+        if (map == null || !Any) return false;
+        foreach (KeyValuePair<VehiclePawn, CompPhobosFlight> pair in airborne)
+        {
+            if (pair.Key.Spawned && pair.Key.Map == map && pair.Value.Airborne) return true;
+        }
+        return false;
+    }
 
     /// <summary>The aircraft of ours in the air over this map now (Framework 0.293.0: for a map about to be removed).</summary>
     public static List<CompPhobosFlight> Over(Map map)
@@ -481,7 +493,8 @@ public static class FlightGizmos
         yield return new Command_Action
         {
             defaultLabel = "PhobosFlight_CircleSettings".Translate(size.Named("SIZE"), way.Named("WAY")),
-            defaultDesc = "PhobosFlight_CircleSettingsDesc".Translate(who),
+            defaultDesc = "PhobosFlight_CircleSettingsDesc".Translate(who).Resolve()
+                + (HeightReach.Holds ? "\n\n" + "PhobosFlight_CircleSettingsHeight".Translate(who).Resolve() : ""),
             icon = Icon("CircleSize"),
             action = () => Find.WindowStack.Add(new FloatMenu(CircleOptions(flight))),
         };
@@ -641,8 +654,10 @@ public static class FlightGizmos
         for (int i = 0; i < OrbitRule.SizeShares.Length; i++)
         {
             int size = i;
-            string label = "PhobosFlight_CircleSizeOption".Translate(SizeName(size).Named("SIZE"),
-                Mathf.RoundToInt(flight.RadiusOfSize(size)).Named("CELLS")).Resolve();
+            // Framework 0.998.0 (GP4): where height counts, what a gun at the circle's middle needs to reach it is the choice being made.
+            string label = (HeightReach.Holds ? "PhobosFlight_CircleSizeOptionReach" : "PhobosFlight_CircleSizeOption").Translate(SizeName(size).Named("SIZE"),
+                Mathf.RoundToInt(flight.RadiusOfSize(size)).Named("CELLS"),
+                Mathf.CeilToInt((float)HeightReachRule.Slant(flight.RadiusOfSize(size), flight.Props.flightHeightMetres / FlightRules.MetresPerCell)).Named("REACH")).Resolve();
             if (size == flight.OrbitSize) label = "PhobosFlight_CircleCurrent".Translate(label.Named("OPTION")).Resolve();
             options.Add(new FloatMenuOption(label, () => flight.SetOrbitSize(size)));
         }

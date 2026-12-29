@@ -1815,7 +1815,7 @@ The Osprey's (`Patches/Osprey/Flight_Osprey.xml`) is the rotorcraft example, wit
 | `fallSeconds` | Seconds to the ground when it cannot stay up and nobody can steer it (3). |
 | `glideFigure` | Metres it goes forward for each metre it comes down, with no engine (left out: 14 on wings, 4 on rotors; authored). Between places too, unless its loadout's `cruise` gives its own (Framework 0.979.0). |
 | `glideMetresPerSecond` | Its real speed as it glides, which with the figure says how long it takes to come down (left out: 62 on wings, 30 on rotors; authored). Between places too, as above. |
-| `flightHeightMetres` | The one height it flies a map at: what ropes, hoist and shadow read (60). |
+| `flightHeightMetres` | The one height it flies a map at: what ropes, hoist and shadow read (60). With Combat Extended it also counts in every weapon's reach to it, and in its own guns' reach down, at 1.5 m to the cell: **give its guns a range well above this height in cells**, or they reach nothing (Framework 0.998.0). |
 | `shortestRollCells` | Shortest take-off roll, just too heavy to lift straight up (5). |
 | `fullRollCells` | Full roll at its rolling share, and a rolling landing's strip (20). |
 | `needsBuiltFloor` | Its strip must be a built floor (false). |

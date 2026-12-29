@@ -132,6 +132,9 @@ public class VehicleSystemsSettings : ModSettings
     /// steered down, slides and may burn (Framework 0.923.0; AR36 to AR40 of docs/development/aircraft-attack-runs.md; the owner's card
     /// ar-shot-down: a setting, on by default). High risk: an aircraft and its crew at once. Live: one already coming down finishes.</summary>
     public bool aircraftShotDown = true;
+    /// <summary>With Combat Extended, a weapon reaches an aircraft over a map, or down from one, only by the straight line (Framework 0.998.0; GP3 of
+    /// docs/development/aircraft-protection.md).</summary>
+    public bool heightIsArmour = true;
     /// <summary>An aircraft landing in poor visibility without its instruments, or with its flight controls shot about, may land hard and
     /// damage its landing gear (avionics A4; aircraft service-life upgrades, 21 Nov 2026). Moderate risk (agent's grade: damage to a part,
     /// never the crew, after the player's own choice to land), so on. Live.</summary>
@@ -484,6 +487,7 @@ public class VehicleSystemsSettings : ModSettings
         "clusterDuds" => clusterDuds,
         "largeBombs" => largeBombs,
         "aircraftShotDown" => aircraftShotDown,
+        "heightIsArmour" => heightIsArmour,
         "airDefenceSeesAircraft" => airDefenceSeesAircraft,
         "roughLandings" => roughLandings,
         "avionicsAim" => avionicsAim,
@@ -595,6 +599,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref clusterDuds, "PhobosVehicleSystems_ClusterDuds", false);
         Scribe_Values.Look(ref largeBombs, "PhobosVehicleSystems_LargeBombs", true);
         Scribe_Values.Look(ref aircraftShotDown, "PhobosVehicleSystems_AircraftShotDown", true);
+        Scribe_Values.Look(ref heightIsArmour, "PhobosVehicleSystems_HeightIsArmour", true);
         Scribe_Values.Look(ref roughLandings, "PhobosVehicleSystems_RoughLandings", true);
         Scribe_Values.Look(ref avionicsAim, "PhobosVehicleSystems_AvionicsAim", true);
         Scribe_Values.Look(ref vehicleCabins, "PhobosVehicleSystems_VehicleCabins", true);
@@ -885,6 +890,7 @@ public class VehicleSystemsMod : SettingsBookMod
         Tick("vehicles.slingSlowFlight", "PhobosSling_SettingSlowFlight", () => Settings.slingSlowFlight, x => Settings.slingSlowFlight = x, Defaults.slingSlowFlight);
         Tick("vehicles.largeBombs", "PhobosVehicleSystems_SettingLargeBombs", () => Settings.largeBombs, x => Settings.largeBombs = x, Defaults.largeBombs);
         Tick("vehicles.aircraftShotDown", "PhobosVehicleSystems_SettingShotDown", () => Settings.aircraftShotDown, x => Settings.aircraftShotDown = x, Defaults.aircraftShotDown);
+        Tick("vehicles.heightIsArmour", "PhobosVehicleSystems_SettingHeightIsArmour", () => Settings.heightIsArmour, x => Settings.heightIsArmour = x, Defaults.heightIsArmour);
         Tick("vehicles.slingGroundCrew", "PhobosSling_SettingCrew", () => Settings.slingGroundCrew, x => Settings.slingGroundCrew = x, Defaults.slingGroundCrew);
         Tick("vehicles.depotFuelAgeing", "PhobosDepot_SettingFuelAgeing", () => Settings.depotFuelAgeing, x => Settings.depotFuelAgeing = x, Defaults.depotFuelAgeing);
         Tick("vehicles.depotWeather", "PhobosDepot_SettingWeather", () => Settings.depotWeather, x => Settings.depotWeather = x, Defaults.depotWeather);
@@ -947,6 +953,8 @@ public class VehicleSystemsMod : SettingsBookMod
         if (!Settings.spallInsideVehicles) report.Off("spall inside vehicles", "off (setting)");
         else if (!OptionalMods.IsActive(OptionalMods.CombatExtended)) report.Off("spall inside vehicles", "needs Combat Extended");
         else if (!Spall.Ready) report.Off("spall inside vehicles", "Combat Extended's vehicle armour functions not found");
+        if (!Settings.heightIsArmour) report.Off("height counting in a weapon's reach to an aircraft", "off (setting)");
+        else if (!OptionalMods.IsActive(OptionalMods.CombatExtended)) report.Off("height counting in a weapon's reach to an aircraft", "needs Combat Extended");
         if (ModsConfig.OdysseyActive && !Settings.looseVehiclesSlide) report.Off("loose vehicles sliding on a ship's deck", "off (setting)");
         if (!Settings.caravanCooking) report.Off("caravan cooking", "off (setting)");
         if (Settings.contractFrequency <= 0f) report.Off("settlements' contracts for vehicles", "never offered (setting)");
@@ -1137,6 +1145,7 @@ public class VehicleSystemsMod : SettingsBookMod
         // Framework 0.482.0 (ACM18): flares may start fires where they land, off until turned on.
         list.Check("PhobosVehicleSystems_SettingFlaresStartFires".Translate(), ref s.flaresStartFires, d.flaresStartFires, "PhobosVehicleSystems_SettingFlaresStartFiresDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingShotDown".Translate(), ref s.aircraftShotDown, d.aircraftShotDown, "PhobosVehicleSystems_SettingShotDownDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingHeightIsArmour".Translate(), ref s.heightIsArmour, d.heightIsArmour, "PhobosVehicleSystems_SettingHeightIsArmourDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingClusterDuds".Translate(), ref s.clusterDuds, d.clusterDuds, "PhobosVehicleSystems_SettingClusterDudsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingLargeBombs".Translate(), ref s.largeBombs, d.largeBombs, "PhobosVehicleSystems_SettingLargeBombsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingRoughLandings".Translate(), ref s.roughLandings, d.roughLandings, "PhobosVehicleSystems_SettingRoughLandingsDesc".Translate());

@@ -287,6 +287,12 @@ Framework 0.989.0 ([airmanship](../airmanship.md#what-am-s4-built-and-how-it-dif
   the higher of 0.85 and the author's chance, then × the lopsided-thrust factor.
 - **Our dodge** (A-10 0.26, Su-25 0.35, scaled from the Harrier author's 0.40 by top speed): a vanilla shot it dodges is re-aimed
   past the footprint; a Combat Extended shot passes through, one roll per shot and aircraft.
+- **Height counts in a weapon's reach** ("Height protects aircraft from guns (Combat Extended)", on; Framework 0.998.0, `HeightReach`,
+  `HeightReachRule`): with Combat Extended, a weapon reaches an aircraft on our flight, or down from one, only if its range covers the straight
+  line, at 1.5 m to the cell. At 60 m (40 cells) a 55-cell rifle keeps 37.7 cells along the ground, 62 keeps 47.4 and 75 keeps 63.4. One
+  postfix on `Verb.OutOfRange` holds every hand weapon and building's gun to it, one on `VehicleTurret.InRange` every vehicle's. A shot meant
+  for something else, from a weapon that cannot reach her, passes beneath. Nobody goes after an aircraft their weapon could never reach.
+  Aircraft on another author's flight are shot at as before: their height is not known in metres. Bursts on the ground reach her as before.
 - **The salvo** ("Chaff and flares"): 2 cartridges for +0.25 for 600 ticks, in the air, with dispensers working.
 - **Lopsided thrust** ("Lopsided thrust unsettles twin jets", on): asymmetry from each engine's output and arm; dodge × (1 − yaw ×
   asymmetry) and fuel × (1 + yaw × 0.5 × asymmetry), authored. On the C-17 and the thrust pods it moves fuel only.
@@ -493,6 +499,7 @@ generated [settings reference](../settings-reference.md#dthorga-framework-and-dt
 | Rough landings | On | Flight |
 | Blind take-offs: warn only | Off | Flight |
 | Crews feel thin air when oxygen fails at height | Off | Flight |
+| Height protects aircraft from guns (Combat Extended) | On | Flight |
 | Sights and weather affect an aircraft's aim | On | Flight |
 | Lopsided thrust unsettles twin jets | On | Flight |
 | Fuel and oil faults stop aircraft engines | On | Flight |
@@ -543,7 +550,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
   Prowler's jammer read through its public methods and its ICAP radius by a postfix, the C-17's hold comp by type name.
 - **The Dead Man's Switch - Expedition**: an optional assembly; our flights as tracks, its events, the closed sky and the launch
   prompt.
-- **Combat Extended**: the dodge's collision postfix, blast penetration for hits in flight, the frameworks' sway, real munition
+- **Combat Extended**: the dodge's collision postfix, height in a weapon's reach, blast penetration for hits in flight, the frameworks' sway, real munition
   weights.
 - **Cherokee Sling**: our hook stands down on the Cherokee.
 - **Other mods' launch checks** are honoured before our take-off.

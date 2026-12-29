@@ -139,7 +139,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework` | 52 | 4 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Plants` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.Vehicles` | 155 | 27 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 165 | 27 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -168,7 +168,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-355 patched methods named in attributes, 65 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+365 patched methods named in attributes, 65 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -289,7 +289,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 155 patched methods, 27 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 165 patched methods, 27 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -302,7 +302,9 @@ Every HarmonyPatch attribute was read.
 | `AerialVehicleInFlight.Vehicles (getter)` | postfix | `Sling/SlingPatches.cs` |
 | `Alert_PasteDispenserNeedsHopper.BadDispensers (getter)` | postfix | `Tanks/PasteTapAlertPatch.cs` |
 | `ArrivalAction_LandToCell.SpawnSkyfaller` | prefix | `Flight/FlightJourneys.cs` |
+| `AttackTargetFinder.BestAttackTarget` | prefix | `Flight/HeightReach.cs` |
 | `AttackTargetFinder.CanSee` | postfix | `Flight/FlightSight.cs` |
+| `AttackTargetFinder.IsAutoTargetable` | postfix | `Flight/HeightReach.cs` |
 | `Building_CommsConsole.GetCommTargets` | postfix | `Sales/AircraftSales.cs` |
 | `Building_Trap.CheckSpring` | prefix | `Service/VehicleTraps.cs` |
 | `Caravan.AllOwnersDowned (getter)` | postfix | `Remote/RemoteControl.cs` |
@@ -315,6 +317,7 @@ Every HarmonyPatch attribute was read.
 | `Caravan_NeedsTracker.IngestDrug` | postfix | `LifeAboard/LifeAboard.cs` |
 | `CaravanHelper.ExitMapAndCreateVehicleCaravan` | prefix | `Hitch/CaravanForming.cs` |
 | `CaravanInventoryUtility.TryGetBestFood` | postfix | `Hitch/TowedLarder.cs` |
+| `CombatTargetFinder.FindAttackTarget` | prefix | `Flight/HeightReach.cs` |
 | `CompFueledTravel.CanDraft` | postfix | `Systems/BatteryDrive.cs` |
 | `CompFueledTravel.CanMove` | postfix | `Systems/BatteryDrive.cs` |
 | `CompFueledTravel.ChargeRate (getter)` | postfix | `Service/Patches.cs` |
@@ -341,6 +344,7 @@ Every HarmonyPatch attribute was read.
 | `Ext_Vehicles.TryDropOutsideVehicle` | prefix | `Flight/FlightPatches.cs` |
 | `FireUtility.TryAttachFire` | prefix, postfix | `Flight/FlightPatches.cs`, `Service/FireFighting.cs` |
 | `FlightPath.ConsumeNode` | prefix | `Service/LandingCheck.cs` |
+| `FloatMenuUtility.GetRangedAttackAction` | postfix | `Flight/HeightReach.cs` |
 | `FuelTargetUpdater.LaunchStatus` | postfix | `Service/FlightCargoReachPatches.cs` |
 | `FuelTargetUpdater.TargeterUpdate` | postfix | `Service/CruiseHeightPatches.cs` |
 | `FuelTargetUpdater.ValidateTargets` | postfix | `Service/CruiseHeightPatches.cs`, `Service/FlightCargoReachPatches.cs`, `Service/LandingCheck.cs` |
@@ -357,6 +361,7 @@ Every HarmonyPatch attribute was read.
 | `ITab_Vehicle_Upgrades.DrawUpgradeNodes` | postfix | `Service/UpgradeTabQueue.cs` |
 | `ITab_Vehicle_Upgrades.FillTab` | postfix | `Service/UpgradeTabQueue.cs` |
 | `JobDriver_RepairVehicle.WorkComplete` | postfix | `Service/Patches.cs` |
+| `JobGiver_AIGotoNearestHostile.TryGiveJob` | prefix, finalizer | `Flight/HeightReach.cs` |
 | `JobGiver_GetFood.TryGiveJob` | postfix | `Visits/VisitReasons.cs` |
 | `JobGiver_GetRest.TryGiveJob` | postfix | `Cabins/DeckTents.cs`, `Camp/BunkSleep.cs`, `Visits/VisitReasons.cs` |
 | `JobGiver_SeekSafeTemperature.TryGiveJob` | postfix | `Visits/VisitReasons.cs` |
@@ -390,6 +395,7 @@ Every HarmonyPatch attribute was read.
 | `Toils_LayDown.ApplyBedThoughts` | postfix | `Camp/CampJobs.cs` |
 | `TransferableVehicleWidget.CanCaravan` | postfix | `Hitch/CaravanForming.cs`, `Service/DeckChainRefusals.cs` |
 | `TurretShotReport.HitReportFor` | postfix | `Flight/CrossingShots.cs`, `Service/TurretPacePatches.cs` |
+| `TurretTargeter.TargeterOnGUI` | postfix | `Flight/HeightReach.cs` |
 | `VehicleCaravan.GetGizmos` | postfix | `Harbour/WaterChallenge.cs` |
 | `VehicleCaravan.GetInspectString` | postfix | `Camp/WayFindingConvoys.cs` |
 | `VehicleCaravan.Launch` | prefix | `Flight/EnemySkies.cs` |
@@ -429,8 +435,10 @@ Every HarmonyPatch attribute was read.
 | `VehicleStatHandler.NeedsRepairs (getter)` | postfix | `Service/Patches.cs` |
 | `VehicleStatHandler.RecalculateHealthPercent` | postfix | `Service/Patches.cs` |
 | `VehicleStatWorker.TransformValue` | postfix | `Service/Patches.cs` |
+| `VehicleTurret.DrawTargeter` | prefix, finalizer | `Flight/HeightReach.cs` |
 | `VehicleTurret.FireTurret` | prefix, finalizer | `Service/AimScatterPatches.cs` |
 | `VehicleTurret.FireTurretCE` | prefix, finalizer | `Flight/FlightSight.cs`, `Service/TurretPacePatches.cs` |
+| `VehicleTurret.InRange` | postfix | `Flight/HeightReach.cs` |
 | `VehicleTurret.IsDisabled` | postfix | `Service/TurretPacePatches.cs` |
 | `VehicleTurret.MaxTicks (getter)` | postfix | `Service/TurretPacePatches.cs` |
 | `VehicleTurret.RecacheMannedStatus` | postfix | `Remote/RemoteGuns.cs` |
@@ -440,6 +448,8 @@ Every HarmonyPatch attribute was read.
 | `VehicleTurretDef.SpecialDisplayStats` | postfix | `Presentation/TurretStatRows.cs` |
 | `VehicleTweener.TweenedPosRoot` | postfix | `Hitch/HitchPatches.cs` |
 | `VehicleWorkGiver.JobOnThing` | prefix | `Flight/FlightPatches.cs` |
+| `Verb.OnGUI` | postfix | `Flight/HeightReach.cs` |
+| `Verb.OutOfRange` | postfix | `Flight/HeightReach.cs` |
 | `WinterPathingHelper.GetCurrentWinterMovementDifficultyFor` | postfix | `Service/RoadGround.cs` |
 | `WinterPathingHelper.GetCurrentWinterMovementDifficultyOffset` | postfix | `Service/RoadGround.cs` |
 | `WorkGiver_DisassembleVehicle.HasJobOnThing` | postfix | `Flight/FlightPatches.cs` |

@@ -1,10 +1,10 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: her titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
+**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: height is armour, GP3 to GP5 (slice `gp-s5`; Framework 0.998.0); [what was built](#what-gp-s5-built).** **Built before it: her titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
 **Built before them: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
 borrowed icons on the five kits until their own are picked (the owner's go, 29 Dec 2026: piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
-`config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and so were three more the same day: the armour's own pictures, fire in the air (GP26) and a standby pump (GP18). None waits. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
+`config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and so were three more the same day: the armour's own pictures, fire in the air (GP26) and a standby pump (GP18). Those that wait are in `config/decisions.json`. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
 
 The owner, 29 Dec 2026: "I really, really like using the C27J as a gunship! The only problem is that it's weakly, if at all, armoured. What ways can we possibly up-armour it under
 customizations? Add things like spall liners? Things like that."
@@ -24,8 +24,8 @@ marked *snippet* was read only as a search result's excerpt, and is unverified u
   so plating them would weigh more than her whole 11,300 kg payload. Real aircraft armour the people and the few things that kill the aircraft, and so does this design.
 - **Her worst weakness is not thin skin: it is her fuel.** Until `gp-s2` her wing tanks burst on a dice roll of Vehicle Framework's that no fitting could quiet [code]. Now a burst follows the
   round, how empty the tank is and the outdoor temperature, and foam or nitrogen in the tanks stops it, as on real transports.
-- **Height protects nothing today.** In the air she is hit as if she stood on the ground (the owner's choice of 18 Nov 2026 for the first build). GP3 proposes the later slice that
-  choice left open, and the owner said yes to it **with Combat Extended only** (card `gp-height-reach`, 29 Dec 2026).
+- **Height protects her with Combat Extended only** [O]. A weapon must reach the straight line up to her, 60 m above the ground, and her own guns must reach the same line down
+  (GP3, built by `gp-s5`). Without Combat Extended she is hit as if she stood on the ground, as the owner chose for the first build on 18 Nov 2026.
 - **Everything has a weight, and weight is carried mass** (the vehicles' rule): it takes cargo room and loads her engines. [The weight budget](#the-weight-budget) shows the trade
   before anything is bought.
 - **One tier goes beyond what any real transport carries** [O]: titanium tubs, labelled a gameplay choice, at a large cost in weight (GP19).
@@ -58,7 +58,7 @@ The other two cards of the session are about the Spook, and are in [her record](
 | Whose, when | The choice | What this record does with it |
 | --- | --- | --- |
 | Owner, 18 Nov 2026, on the agent's recommendation ([armour](archive/vehicle-armour.md), "In the air") | In the first build an aircraft in the air has the hit box it has on the ground; real height "may follow as a later slice" | GP3 **is that later slice, in a cheaper form**: it refuses shots by reach and never touches Combat Extended's per-bullet height code, which that record warned against. **The owner said yes, with Combat Extended only** (card `gp-height-reach`, 29 Dec 2026) |
-| Agent's row AR35, with the owner's card `ar-speed-miss` of 23 Dec 2026 ([attack runs](aircraft-attack-runs.md)) | "Under Combat Extended nothing is added" to shots at an aircraft | GP3 adds the reach rule under Combat Extended, by the owner's answer. **AR35's sentence is reworded in the commit that builds `gp-s5`, and not before**: until then it is true |
+| Agent's row AR35, with the owner's card `ar-speed-miss` of 23 Dec 2026 ([attack runs](aircraft-attack-runs.md)) | "Under Combat Extended nothing is added" to shots at an aircraft | GP3 adds the reach rule under Combat Extended, by the owner's answer. AR35's sentence was reworded in the commit that built `gp-s5` |
 | The trucks' record, 19 Nov 2026 ([militarised service vehicles](vehicle-militarised-service-vehicles.md)) | "A guard cannot remove a hazard": a tank still bursts when holed, whatever plate it has | **Kept for plates.** GP12 to GP15 add the real things that do stop a burst (foam, inerting). That sentence has pointed here since `gp-s2` |
 | The armour record's rule ([armour](archive/vehicle-armour.md)) | A real machine's class is chosen from a sourced threat; "where no source states one, the part is Skin" | The titanium tubs (GP19) break it on purpose, **by the owner's answer above**. Every other row keeps it: a class is chosen from the threat its source names |
 | The flight design ([flight over the map](archive/vehicle-flight-over-the-map.md)) | "One height per aircraft" | **Kept**: on card `gp-height-reach` the owner did not take the option of a low or high orbit, which would have ended it for circling aircraft |
@@ -67,7 +67,7 @@ The other two cards of the session are about the Spook, and are in [her record](
 | Owner, 8 Dec 2026 ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7) | Raiders get the "C-27J with its gun kit", for outlanders and pirates | **Kept.** GP23 adds a protected Spartan of theirs in richer raids only (the owner's card `gp-raiders-protected`) |
 | Owner's card, 15 Dec 2026 ([faction attacks](faction-attacks.md), FA75) | A commander's memory may weigh his next plan: yes, with a setting, on | **Kept**: "they learn" (GP25) joins that design and adds no card of its own |
 
-**No card waits.** The five asked on 29 Dec 2026 are answered, in the first table of this section.
+The five cards asked on 29 Dec 2026 are answered, in the first table of this section. **Two wait from `gp-s5`** (30 Dec 2026): `gp-height-others` and `gp-height-bursts` ([what was built](#what-gp-s5-built)).
 
 ## The real thing
 
@@ -139,13 +139,12 @@ tanks (since `gp-s2`).
   - **What the game already holds** [code]: she flies at 60 m, which the game counts as 40 cells (RB6 in [bombs from the ramp](ramp-bombs.md), built). Missile batteries already have
     a least and greatest height (RD11 in [radar and air defence](radar-and-air-defence.md), built). So this is one sum on figures that exist: the slant is the square root of the ground
     distance squared plus 40 squared.
-  - **Where it goes**: in the launch prefix that already holds the dodge, the jamming pod and the lures (`src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs`), before them. A
-    shot that cannot reach is not fired at her at all, and says why. No new patch, and nothing inside Combat Extended's per-bullet code.
-  - **It must cut both ways** to be honest: her own guns need the same reach down. GP4 shows what that does.
+  - **Where it goes**: not in the launch prefix this row first named. Under Combat Extended no shot passes there: its shots are its own things. It stands where a weapon asks whether a
+    target is in range, so a shot that cannot reach is never aimed ([what was built](#what-gp-s5-built)).
+  - **It cuts both ways**: her own guns need the same reach down. GP4 shows what that does.
   - **Any faction's aircraft**: the colony's rifles lose their reach at a raider's transport overhead by the same sum.
-  - **Risk**: low; it removes risk more than it adds. **A setting of its own, on** [A], asked in the setup wizard in the same commit.
-  - **Needs**: a read of how the reach is told to the player (a greyed order with its reason); a recording to show the check costs nothing
-    worth noting (it runs once a shot, never each tick). Slice `gp-s5`, after `pf-s3` and the airmanship slices, which rework the same flight files.
+  - **Risk**: low; it removes risk more than it adds. **A setting of its own, on** [A], asked in the setup wizard.
+  - **Built** (Framework 0.998.0). A recording to show the check costs nothing worth noting still waits for the owner's running game.
 - **GP4. What each circle then means** [I, from the owner's own Defs on 29 Dec 2026]. Her three circles are 28, 36 and 45 cells across the ground from their middle
   ([aeroplane flight](aeroplane-flight.md), PF5). A shooter at the middle is then 49, 54 and 60 cells from her by slant.
 
@@ -165,8 +164,12 @@ tanks (since `gp-s2`).
   - **Without Combat Extended the same honest sum silences her own gun** and makes her safe from every hand weapon. That is no game. So the rule holds **under Combat
     Extended only** (the agent's lean, and the owner's answer); without it she stays as she is today (hit as from the ground, with the share that follows her speed, the owner's card of 23 Dec 2026).
   - A shooter away from the middle is nearer one side of her circle and further from the other, so a ring of rifles still catches her on part of each turn.
-- **GP5. Night** [A, to read]. Real gunships work in the dark. Combat Extended already makes shots worse in poor light; whether that holds for shots at an aircraft, and whether her
-  own aim suffers the same without a night sight (AR48 in [attack runs](aircraft-attack-runs.md)), is a read in `gp-s5`'s first step. Nothing is designed on it until it is read.
+- **GP5. Night** [code, read 30 Dec 2026 for `gp-s5`]. Real gunships work in the dark, and here the dark is on her side already:
+  - **A shot at her by hand or from a building's gun is worse in the dark** under Combat Extended. Its sum takes the light on the ground beneath her and the shooter's own night
+    sight, for an aircraft as for a person. Fire and muzzle flashes beneath her light her up. A vehicle's gun has no such term there.
+  - **Her own aim is worse in the dark without a night sight**: seven tenths, and dark counts as poor weather too, so about a half (**Sights and weather affect an aircraft's aim**).
+    With a working night sight she loses neither. It holds under Combat Extended as without it, as a wider sway.
+  - So a circling Spartan with a night sight is better off at night. Nothing was added.
 
 ## Not holed
 
@@ -460,13 +463,33 @@ D'thorga Vehicles 0.196.0, 30 Dec 2026, and nothing in the Framework. That the t
 - **Pictures**: both icons and the plate's are drawn by script (`scripts/art/draw_aircraft_upgrade_icons.py`). Both kits are inside her, so nothing is drawn on her. **Card
   `gp-titanium-pictures` asks whether the plate and the icons should be painted instead.**
 
+## What gp-s5 built
+
+Slice `gp-s5` (Framework 0.998.0; the owner's go of 30 Dec 2026, by starting its session: "go through, gp-s5, towards, gp-s6, sequentially"). The figures are GP3's and GP4's; the rest is
+the agent's [A]. Test rows 3600 to 3605. **Not seen**: none of it was watched in the running game by the agent.
+
+| What | How it was built |
+| --- | --- |
+| The sum | `HeightReachRule`: a range covers a target when its square is at least the ground distance squared plus the height squared. The same up and down, never a roll. From 60 m (40 cells) a range of 55 keeps 37.7 cells along the ground, 62 keeps 47.4, 75 keeps 63.4 |
+| Hand weapons and buildings' guns | One postfix on the game's own `Verb.OutOfRange`, which Combat Extended's shots ask too. It covers the shot, each cell a shooter thinks of moving to, and each round of a burst |
+| Vehicles' guns | One postfix on `VehicleTurret.InRange`: a truck's gun up to her, her guns down, by the height between the two. Two aircraft at one height keep their full range. What falls or lobs from her is left alone |
+| Shots meant for something else | In the collision postfix that holds the dodge, before it: one whose weapon cannot cover the line passes beneath, and uses up no flares. A fragment, or anything whose weapon is not known, is as before |
+| Who goes after her | Nobody whose weapon could never reach her, on foot or in a vehicle; a turret picks what it can reach. Before, raiders with pistols or blades would have gathered beneath her |
+| Told to the player | The order to fire is grey and says how far she is by the straight line and how far the weapon reaches. The same words stand by the mouse while a gun is aimed. Her own gun's ring shrinks in the air to what it reaches on the ground. Each circle size says what range reaches it from its middle |
+| The setting | **Height protects aircraft from guns (Combat Extended)**, on, in **Aircraft and sling loads**, and a question in the setup wizard, asked only with Combat Extended |
+
+- **Only aircraft on our own flight** [A]: theirs is the height known in metres. Aircraft that fly by another author's mod (the Hind, the Mongoose, the Harrier, the A-10) are shot at as
+  before, and their guns, many of them shorter than 40 cells, keep their reach. The card `gp-height-others` asks.
+- **A burst on the ground still hurts her** [code], as before: the reach is a weapon's, not a blast's. The very large bombs already count real height. The card `gp-height-bursts` asks.
+- **Her guns were checked against her circles** [code]: her 30 mm, and the Osprey's 7.62 mm and .50 guns, reach the middle of all three.
+
 ## Thought through ahead
 
 - **A power cut mid-fit or mid-flight**: a kit's state is its upgrade node's, which Vehicle Framework already saves; a fitting's is ours and saved the same way. Nothing new is kept.
 - **Strangers' vehicles**: armour nodes touch only our trees. Tank fittings reach any mod's vehicle, which is why they were a card. Fire bottles reach another author's armoured vehicle, as before.
 - **Another game**: the reach sum and the tank's burst are RimWorld engine code. A next game would need its own hook where a shot is launched, and a fuel level to read.
-- **The game or Combat Extended changing**: the reach check sits in a prefix `scripts/upstream.py` already watches; nothing is patched inside Combat Extended's bullets.
-- **Speed slipping back**: nothing ticks; measured in a recording before `gp-s5` is called done.
+- **The game or Combat Extended changing**: the reach check sits on methods of the game and of Vehicle Framework that `scripts/check-targets.py` checks, and in the one collision postfix of ours that already held the dodge.
+- **Speed slipping back**: nothing ticks, and each check first asks whether an aircraft of ours is in the air at all. A recording of it waits (piece `gp-s5.2`).
 - **Pictures**: only GP1 shows outside, and waits for its overlay. Every other row is inside gear, with an icon alone.
 
 ## Slices
@@ -479,7 +502,7 @@ D'thorga Vehicles 0.196.0, 30 Dec 2026, and nothing in the Framework. That the t
 | `gp-s2` | **Built.** Tanks that survive: the burst that follows the round, how empty the tank is and the outdoor temperature [O]; self-sealing, foam and inerting as fittings for any vehicle [O], with the one patch that quiets Vehicle Framework's roll where one is fitted (GP12 to GP15) | - |
 | `gp-s3` | **Built.** Fire bottles for an aircraft's engines and crew spaces (GP16) | - |
 | `gp-s4` | **Built.** Controls that work without hydraulics (GP17). Its second piece, the standby pump, is slice `gp-s11` now | - |
-| `gp-s5` | Height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
+| `gp-s5` | **Built** (Framework 0.998.0): height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
 | `gp-s6` | Heat suppressors (GP1) | Its picture |
 | `gp-s7` | **Built.** Titanium tubs and heavy engine guards (GP19) | `gp-s1` |
 | `gp-s8` | The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
@@ -488,7 +511,7 @@ D'thorga Vehicles 0.196.0, 30 Dec 2026, and nothing in the Framework. That the t
 | `gp-s11` (sketch) | A standby hydraulic pump, a fitting for any aircraft with boosted controls [O] (GP18) | `gp-s4` |
 
 **Each build must also**: tighten [the Osprey and Spartan chapter](../player-guide/osprey-and-spartan.md) before adding to it (it is close to its budget); reword and prove
-again any test row whose claim it changes (`gp-s2` did rows 158, 398 and 3304; `gp-s5`: rows 3300 to 3311), never leave one standing on old proof; and mind the low loader's uncommitted draft
+again any test row whose claim it changes (`gp-s2` did rows 158, 398 and 3304; `gp-s5` rows 3306 and 3308), never leave one standing on old proof; and mind the low loader's uncommitted draft
 (worktree `ll-build`), which shares `config/fitting-depth.json`, `config/test-evidence.json` and D'thorga Vehicles' changelog.
 
 ## Not read in full
