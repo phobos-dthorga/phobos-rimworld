@@ -234,6 +234,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Air defence zones and identification](air-zones-and-identification.md) (15 Dec 2026): zones and enemy bluffs built; codebooks designed.
 - [Numbers stations](numbers-stations.md) (15 Dec 2026): factions' HF numbers broadcasts, logs, pads, your own station; NS1 to NS10. Design.
 - [Signals intelligence](signals-intelligence.md) (29 Dec 2026): keeping, reading and using what is heard; SI1 to SI63. Design; `si-nf-s1` has a go.
+- [The traffic ledger](signals-intelligence-ledger.md) (29 Dec 2026): the build plan of slice `si-s1`, SI1, SI2 and SI35. Planned; waits for a go.
 - [The analyser bench in the wider world](analyser-bench.md) (29 Nov 2026): the Crawler's lab part made, sold and used in colonies and vehicles. Design.
 - [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.
 - [Everyday radio and the radar on the net](radio-everyday-and-radar.md) (1 Dec 2026): RE1 to RE17, RR1 to RR12; built save RR4; RE1 to RE6 recorded.

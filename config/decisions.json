@@ -2,6 +2,69 @@
  "schemaVersion": 1,
  "decisions": [
   {
+   "id": "si-net-band",
+   "question": "Which band should another faction's radio net use?",
+   "context": "The plan for si-s1 keeps a true list of what other factions send over the air: a town calling in its fighters, a caravan reporting home, a trade call. Each needs a band. Towns close together use VHF or UHF whenever that carries, whatever you choose here; this is about their long links, on shortwave. It decides what somebody at the intercept desk will one day have to do to find a net. Nothing is built, and si-s1 by itself shows you nothing new.",
+   "options": [
+    {
+     "id": "day-and-night",
+     "label": "A day band and a night band",
+     "detail": "Each net keeps two shortwave bands, picked from what its sets have, and each message takes the better of the two at that hour. If neither carries, it waits. Learn a net's two bands and you can sit and listen to it."
+    },
+    {
+     "id": "carries-best",
+     "label": "Whatever carries best of all bands",
+     "detail": "The strongest link every hour, by the same sum as every call. Worked through for one net on a winter's day, it used six bands from 80 to 15 m, so somebody watching a single band heard it for about 3 hours in 24."
+    },
+    {
+     "id": "one-band",
+     "label": "One fixed band for each kind",
+     "detail": "Trade always on one band, attack orders on another. The simplest to listen for, and the least like the real thing: many nets would be out of touch for much of every day."
+    }
+   ],
+   "lean": "day-and-night",
+   "why": "It is close to what operators did: an ITU report on fixed shortwave circuits describes a schedule of frequencies through the day, and picking the best of the few they had. It also gives a listener something that can be learnt.",
+   "from": "docs/development/signals-intelligence-ledger.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "si-s1"
+   ]
+  },
+  {
+   "id": "si-ledger-deals",
+   "question": "How should the world's trade deals be heard on the air?",
+   "context": "In your save 5,253 trade deals are running between 464 towns, and more than a thousand new ones are made each quadrum, all at once. Arranging them is what keeps a town's radio busy on an ordinary day, so it is what 'busier than usual' has to be measured against. The middle town has 21 deals running and the busiest 147. Nothing is built.",
+   "options": [
+    {
+     "id": "read-deals",
+     "label": "Read from the deals already kept",
+     "detail": "Nothing new is saved. Each running deal has a few calls in the quadrum, at hours worked out from the deal, so they are the same after every load. Every town gets a true usual, and a great trading town hides a gathering better than a small one."
+    },
+    {
+     "id": "pair-lines",
+     "label": "One line for each pair of towns",
+     "detail": "About 700 more lines saved every quadrum, with a pair's calls put together. A saved history of trade, for a larger save."
+    },
+    {
+     "id": "near-home",
+     "label": "Only near a home",
+     "detail": "Trade calls are worked out only for towns near your colonies. Far country stays silent, so a satellite listening there hears almost nothing."
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave trade out for now",
+     "detail": "Only attack plans, flights, caravans and ships. A town that is silent all year and then speaks gives its gathering away at once."
+    }
+   ],
+   "lean": "read-deals",
+   "why": "The deals are in your save already, so writing them again would only be the same facts twice, and they give every town an honest usual to compare with.",
+   "from": "docs/development/signals-intelligence-ledger.md",
+   "asked": "2026-12-29",
+   "slices": [
+    "si-s1"
+   ]
+  },
+  {
    "id": "wm-visitor-berth",
    "question": "Should a visitor who walks past her at her berth, once she is finished, tell their people of her?",
    "context": "While she is being built, a visitor who comes within 30 cells with a clear view, and gets home, tells their people of her. Once she is afloat a visitor who passes her berth tells nobody yet: only satellites, raiders who got away, and whoever finds her at sea do. Factions never forget that she exists once they know, so this decides how long you can keep a finished boat secret.",

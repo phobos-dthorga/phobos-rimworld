@@ -4,7 +4,8 @@
     "id": "si",
     "title": "Signals intelligence",
     "records": [
-      "docs/development/signals-intelligence.md"
+      "docs/development/signals-intelligence.md",
+      "docs/development/signals-intelligence-ledger.md"
     ]
   },
   "slices": [
@@ -36,12 +37,59 @@
     {
       "id": "si-s1",
       "name": "Keep what is heard: the traffic ledger and its kinds, watch only; one name for what the colony knows",
-      "state": "sketch",
+      "state": "firm",
+      "go": "waits",
       "waits": [
-        "first check in a save whether enemy radar sites are in use with the usual settings",
-        "fh-s3 moves the Operations and Computing folders first"
+        "best after the parked rw-s6 has landed: it replaces config/save-lists.json and tests/test_save_list_keys.py whole and refuses if either changed; built first, this slice adds its list to that handoff's two copies as well"
       ],
-      "rows": ["SI1", "SI2", "SI35"]
+      "touches": [
+        "src/PhobosFramework.World/Knowledge/GameComponent_PhobosKnowledge.cs",
+        "src/PhobosFramework.World/Rules/KnowledgeRule.cs",
+        "src/PhobosFramework.World/Operations/AttackPlans.cs",
+        "src/PhobosFramework.World/WorldMap/RoadTravellers.cs",
+        "src/PhobosRadio/Traffic/",
+        "src/PhobosRadio/Physics/TrafficRule.cs",
+        "src/PhobosRadio/Services/AirZones.cs",
+        "src/PhobosRadio/Services/LivingSky/GameComponent_PhobosSky.cs",
+        "src/PhobosRadio/Services/LivingGround/",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/Traffic.xml",
+        "config/save-lists.json",
+        "config/code-guards.json",
+        "config/checks.json",
+        "tests/test_save_list_keys.py",
+        "record: docs/development/signals-intelligence-ledger.md",
+        "record: docs/development/systems/radio-links.md",
+        "record: docs/development/systems/radar-and-sensors.md"
+      ],
+      "rows": [
+        "SI1",
+        "SI2",
+        "SI35"
+      ],
+      "pieces": [
+        {
+          "id": "si-s1.1",
+          "name": "One name for what the colony knows, with old saves converted once",
+          "rows": [
+            "SI35"
+          ]
+        },
+        {
+          "id": "si-s1.2",
+          "name": "The ledger, its saved list, and its kinds and levels of protection as data",
+          "rows": [
+            "SI1",
+            "SI2"
+          ]
+        },
+        {
+          "id": "si-s1.3",
+          "name": "What writes it: plans, flights, caravans and ships; trade read from the deals",
+          "rows": [
+            "SI1"
+          ]
+        }
+      ]
     },
     {
       "id": "si-s2",

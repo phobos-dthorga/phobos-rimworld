@@ -652,6 +652,9 @@
       "after": [
         "rw-s1"
       ],
+      "waits": [
+        "IN48 reads trade calls from the traffic ledger once si-s1 is built (docs/development/signals-intelligence-ledger.md): it adds the halls' orders as one more kind, never a second way to hear trade"
+      ],
       "rows": [
         "IN37",
         "IN41",

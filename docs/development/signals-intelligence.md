@@ -1,16 +1,17 @@
 # Signals intelligence: keeping, reading and using what the colony hears (29 Dec 2026)
 
 **Status (29 Dec 2026):** design only, nothing built. Its list is `config/designs/si.json`: one firm slice with the owner's go
-(`si-nf-s1`, the flood of recon notices) and seventeen sketches. The owner answered its six cards the same day
-([the answers](#the-cards-and-the-owners-answers)), and none waits. **An answer is not a go.**
+(`si-nf-s1`, the flood of recon notices), one planned and waiting for a go (`si-s1`, [its plan](signals-intelligence-ledger.md)), and
+sixteen sketches. The owner answered its first six cards the same day ([the answers](#the-cards-and-the-owners-answers)); the plan's two wait.
+**An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
 **[S]** a real-world source, listed under "Real parallels and their sources" · **[unverified]** a source not confirmed well enough.
 
 ## Read this first
 
-- **Nothing here is built.** The first slice, `si-nf-s1`, has the owner's go and is the only firm one. Every other slice is a sketch
-  and needs its own plan and its own go.
+- **Nothing here is built.** The first slice, `si-nf-s1`, has the owner's go. `si-s1` is planned in full in
+  [the traffic ledger](signals-intelligence-ledger.md) and waits for a go. Every other slice is a sketch and needs its own plan and its own go.
 - **Rule 5 binds every later slice**: silence when nothing changed, and what is told is gathered. No ear, desk or computer may tell
   the player one thing at a time. The owner refused the first plan of this record over exactly that.
 - **The other side's listening is designed, and off.** All of it sits behind "Others deal as you do", which starts off.
@@ -159,7 +160,7 @@ today. Each takes the gathered notice the next time it is worked on, as the noti
 | --- | --- | --- |
 | The emitter list, one model | `Phobos.Framework.Emitters` | Radios are not on it; its `Listens` use has no user |
 | One link sum, one way too | `LinkBudgetService.EvaluateOneWay` | Nothing |
-| Direction finding (EW12) | `src/PhobosRadio/Services/DirectionFinding.cs` | Over the world it hears only radar sites. It files facts under the player's faction, while plans use the Colony |
+| Direction finding (EW12) | `src/PhobosRadio/Services/DirectionFinding.cs` | Over the world it hears only radar sites. It files facts under the player's faction, as the player's sonar does, while plans use the Colony |
 | The satellite's signals payload (RS4) | `ReconPictures.Listen` | Takes all as always transmitting; its log is read by nothing; not joined to direction finding; Picture fusion leaves it out |
 | The listening post | `MastListening.cs`, `TownEars`, `ListeningPostRule` | Busy or quiet only, from the plan's stage |
 | The knowledge kit | `GameComponent_PhobosKnowledge`, `PhobosWayOfLearningDef` | How sure a fact is, is written only by direction finding; nothing grows stale |
@@ -170,9 +171,10 @@ today. Each takes the gathered notice the next time it is worked on, as the noti
 | Desk work on a computer | The computers kit's jobs, `DataFileKind` | No intercept kind, no breaking job |
 | Passive sonar bearings | `SeaFinding.cs` | A pattern to copy for bearings over the world |
 
-**Inferred, not traced:** enemy radar sites seem to be in use only when "Enemy air defences fire at your aircraft" or "Help from
-other factions can be shot down on its way" is on. If so, with the usual settings the world's direction finding has nothing to hear.
-Slice `si-s1` checks this in a save before anything else.
+**Traced on 29 Dec 2026** (it was the one inference here): enemy radar sites are in use only when "Enemy air defences fire at your
+aircraft" (with Vehicle Framework) or "Help from other factions can be shot down on its way" is on [C], and both start off. **So with the
+usual settings the world's direction finding has nothing to hear.** The owner plays with both on: their save holds ten watch stations.
+[How it was checked](signals-intelligence-ledger.md#what-was-checked-first).
 
 ## The rows
 
@@ -184,7 +186,7 @@ before it is built.
 
 | # | Row | What it is | New, or which row | G |
 | --- | --- | --- | --- | --- |
-| SI1 | **The traffic ledger** | One list for the world of who sent what kind of traffic, when, on which band, from where to where. Written only when something happens (a plan changes stage, a deal is struck, a flight calls a tower, a caravan leaves), never by a clock. Capped, the oldest dropped | New. Replaces RS4's "always transmitting" and the listening post reading a plan's stage. NS2 and the owner's card N1 ("By real events") already say this of numbers stations | 1 |
+| SI1 | **The traffic ledger** | One list for the world of who sent what kind of traffic, when, on which band, from where to where. Written only when something happens (a plan changes stage, a deal is struck, a flight calls a tower, a caravan leaves), never by a clock. Capped, the oldest dropped. **Trade is read from the deals the game keeps already, never copied** [A, card `si-ledger-deals`] | New. Replaces RS4's "always transmitting" and the listening post reading a plan's stage. NS2 and the owner's card N1 ("By real events") already say this of numbers stations | 1 |
 | SI2 | **Kinds of traffic are data** | Each kind is a Def: its band, how long it is, how it is protected, what reading it can teach. A modder adds a kind with no code | New, in the knowledge kit's shape | 1 |
 | SI3 | **Ordinary radios can be heard** | A town's set, a raid party's, a caravan's, ours: an emitter only while the ledger says it is sending, so the list stays short | NR4, NR6, NR7, NR10; RN29 (built) made wider | 1 |
 | SI4 | **What machines give away** | A town's halls make noise as our machines do; a busy works sounds different from an idle one. A network on the power lines leaks | New use of machine noise; CK26. Real parallel: TEMPEST [S] | 3 |
@@ -254,7 +256,7 @@ sealed traffic too**, if one of its books is taken, but only with "Others deal a
 | SI32 | **The analyst's day** | Reading is work for a person or a computer job; a persona core does it tirelessly | CK10, CK24 | 3 |
 | SI33 | **One daily summary** | One notice a day at most, through the notice layer and the mail budget: what changed, how sure. Made with the gathered notice of SI61, never a second mechanism | The radio rule on unasked letters | 2 |
 | SI34 | **The signals room** | Desk, store and map table in one quiet room. Machine noise already makes its siting matter | New; a room role | 3 |
-| SI35 | **One name for "what the colony knows"** | Direction finding files under the faction, plans under the Colony. One identity, with a conversion for saves | A fault in waiting [C] | 1 |
+| SI35 | **One name for "what the colony knows"** | Direction finding and the sonar file under the player's faction, plans under the Colony. One identity, with a conversion for saves | A fault in waiting [C] | 1 |
 
 **Cost:** sums run when a report is made or a page is opened, never on a clock. **Risk:** none. **Four questions:** it **lets** the
 player trust a figure for how sure a thing is; **stops** two stores disagreeing; **changes** nothing in the world; **noticed by**
@@ -341,6 +343,8 @@ source.
 | Modders, other mods' factions | Kinds of traffic and levels of protection are Defs from the first slice |
 | Speed | Nothing ticks. The ledger is written on events and read when a watch, a pass or a job asks |
 | Notices | Rule 5: every later ear files and marks; the gathered notice tells |
+
+[The ledger's plan](signals-intelligence-ledger.md#what-later-generations-find-ready) says, generation by generation, which of its fields each need rests on.
 
 ## The grim side
 
@@ -438,8 +442,10 @@ The owner's answers of 29 Dec 2026, with every option that was offered. The firs
 
 ## The cards, and the owner's answers
 
-Six cards, asked and answered on 29 Dec 2026. Every option offered is listed; the first in each was the agent's lean. **None waits.**
+Six cards, asked and answered on 29 Dec 2026. Every option offered is listed; the first in each was the agent's lean. **None of the six waits.**
 An answer says how a slice is built, not that it may be: each still needs its own go.
+
+**Two more wait, from the plan of `si-s1`**: `si-net-band` and `si-ledger-deals`. [Their options and the leans](signals-intelligence-ledger.md#the-cards).
 
 | Card | Question | Options offered | The owner chose [O] |
 | --- | --- | --- | --- |
@@ -452,12 +458,12 @@ An answer says how a slice is built, not that it may be: each still needs its ow
 
 ## Slices
 
-The list is `config/designs/si.json`. `si-nf-s1` is firm and has the owner's go; the rest are sketches.
+The list is `config/designs/si.json`. `si-nf-s1` is firm and has the owner's go; `si-s1` is firm and waits for one; the rest are sketches.
 
 | Slice | Name | Rows of this record |
 | --- | --- | --- |
 | `si-nf-s1` | Recon results told once: changes only, gathered; reports keep 50 of a kind | SI56 to SI63 |
-| `si-s1` | Keep what is heard: the ledger and its kinds, watch only | SI1, SI2, SI35 |
+| `si-s1` | Keep what is heard: the ledger and its kinds, watch only ([planned](signals-intelligence-ledger.md), three pieces) | SI1, SI2, SI35 |
 | `si-s2` | An intercept is a file, and every ear writes it | SI3, SI7, SI8, SI20 |
 | `si-s3` | The intercept desk, and one rule for reading traffic | SI5, SI6, SI18, SI28 |
 | `si-s4` | A satellite hears, bearings close in | SI9, SI10, SI12 |
