@@ -17,16 +17,21 @@
    "id": "fc-s1",
    "name": "Invented substances: the mark on a substance, the estimator in the kit, the gate step that holds the two together, and neutroamine's molecule",
    "touches": [
-    "src/PhobosFramework/Plants/",
-    "src/PhobosFramework/Rules/",
-    "mods/PhobosChemistry/Common/Defs/",
+    "src/PhobosFramework.Plants/PlantDefs.cs",
+    "src/PhobosFramework.Plants/Rules/Substance.cs",
+    "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Substances.xml",
+    "external/phobos-modkit/python/",
+    "config/gate.json",
+    "docs/modding/chemistry.md",
     "record: docs/development/chemistry-fine-chemicals.md"
    ],
    "state": "firm",
-   "go": "waits",
+   "go": {
+    "date": "2026-12-30",
+    "words": "Go, as a new session (asked once its four cards were answered; it waits on pgradd being installed)"
+   },
    "waits": [
-    "the bare boron cage's measured figures, read at their papers; the amine's and the lithium product's estimated from them, or authored and marked so where nothing is published (the owner, 24 Dec 2026)",
-    "a Benson method of our own, or the choice to leave it out: thermo has none (read 24 Dec 2026)"
+    "pgradd installed by the owner (pip install --user pgradd, bringing pmutt and ipython): the owner's answer of 30 Dec 2026, card fc-benson-method, that Benson's method is used from the start"
    ],
    "rows": [
     "FC2-FC5",
@@ -39,7 +44,7 @@
    "name": "The first kettle: neutroamine from the works' own gases, with the amination bed and the chemist's batch; then stop and play it",
    "touches": [
     "mods/PhobosChemistry/Common/Defs/",
-    "src/PhobosFramework/Plants/",
+    "src/PhobosFramework.Plants/",
     "config/trade-stock.json",
     "record: docs/development/chemistry-fine-chemicals.md"
    ],

@@ -1,6 +1,6 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
-**Status (24 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13). **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined in seven batches, the dangerous ones kept, and a batch giving about three times the best other maker's. **No card waits**; the cage's measured figures are still to be read at their papers.
+**Status (30 Dec 2026):** design only; nothing of this record is built. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13), of which **ms-s11 is built** (stepped work, Framework 0.903.0); ms-s12 and ms-s13 are design. **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined in seven batches, the dangerous ones kept, and a batch giving about three times the best other maker's. **The first slice, fc-s1, is now planned** ([the plan](#the-plan-for-fc-s1-30-dec-2026)), **its four cards are answered** (30 Dec 2026), and **it waits only on pgradd being installed and the owner's go**: the cage's figures were looked for on 30 Dec 2026 and **none that is measured was found to read**, so all three of its molecules are authored and marked so, anchored on a published computed value.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -354,6 +354,203 @@ asked: **"Surface ore, with deep ore as a second source ^ ^"** [O, passed on by 
 | FC59 | The share turned, and the heat | fc-s18 |
 | FC60 to FC62 | Borate ore in the hills and deep down; refining it to the cage | fc-s20 |
 
+## The plan for fc-s1 (30 Dec 2026)
+
+**Design only. fc-s1 has no go, and nothing here is built. Its four cards were answered by the owner on 30 Dec 2026**
+([their answers](#the-cards-and-the-owners-answers-30-dec-2026)), and what they changed is written in below.
+It is the first slice of this record: the mark on a substance (FC2),
+the estimator (FC3), the gate step that holds the two together (FC4), the molecule drawn once (FC5), and neutroamine's own molecule
+(FC52, FC56). **It adds nothing a player can do**: no vessel, no recipe, no behaviour, no setting. What it changes is what a reader,
+a modder and the gate can tell about a figure. The four questions a behaviour answers therefore belong to `fc-s2`, the first kettle,
+and are already written there.
+
+One new mark in this part: **[S]** read in a web search summary on 30 Dec 2026, **the paper itself not opened**; [L] keeps its
+meaning, now also for the libraries as they were read on 30 Dec 2026 (thermo 0.6.1, chemicals 1.5.2, RDKit 2026.09.3).
+
+### What the two waits turned out to be
+
+fc-s1 waited on two things. **Both are now answered, and neither blocks it.**
+
+| The wait | What 30 Dec 2026 found |
+| --- | --- |
+| **The bare cage's measured figures, read at their papers** | **No measured heat of formation for ortho-carborane was found at all** [S]. A search turned up only computed values; the one icosahedral-cage study found is an unreviewed draft, and its server refused to serve the file (HTTP 403), so it is still unread. Its two computed values for the ortho cage differ from each other by about 10 kcal a mole: about **-91 kJ a mole at 0 K** and about **-134 kJ a mole at 298 K** (W1-F12) [S], the second being the figure this record already carried |
+| **A Benson method of our own, or the choice to leave it out** | Two published Python implementations exist: **pgradd** (the Vlachos group, University of Delaware; a Benson scheme among four, Wittreich and Vlachos, *Computer Physics Communications*, 2022) and **RMG**'s thermo groups (MIT) [S]. **Neither has boron groups either**, so neither serves the lithium amine; Benson serves the later carbon-nitrogen-oxygen molecules (penoxycyline, go-juice, wake-up: `fc-s6`). **The owner chose to install pgradd and use it from the start** [O, 30 Dec 2026, card `fc-benson-method`, against the agent's lean], so fc-s1 ships with two methods, not one |
+
+**Why no measurement exists is itself the answer, and it is worth writing down** [S]: the only well-documented calorimetry on a
+boron hydride, a 1960 National Bureau of Standards study of decaborane, **gave up on combustion** because burning the compound
+left carbon or boron carbide behind and spoiled the carbon dioxide measurement, and measured its decomposition instead. The
+summary of that paper gives a formation enthalpy near **-66 kJ a mole** for solid decaborane, which **disagrees by about 37 kJ a
+mole with the value every database carries** (below). **The paper is not read**: the fetch returned the PDF's bytes and no text, so
+the figure and the quotation are a search summary only. So the owner's allowance of 24 Dec 2026 — "It's okay if you can't find
+anything more, I did say some gameification is fine" — is not a shortcut here: **for this family of compounds a measured figure
+largely does not exist to be read.**
+
+### What the libraries really hold (read 30 Dec 2026) [L]
+
+Four findings, each from the installed libraries on the owner's PC. **Three of them change the design.**
+
+| What was asked | What came back | What it means |
+| --- | --- | --- |
+| Does `chemicals` know the cage? | **Yes**: o-carborane, CAS 16872-09-6. **It holds no heat of formation, entropy or heat capacity for it** | The measured route really is empty, in the library as at its papers |
+| Does `chemicals` know decaborane? | **Yes, with figures**: solid **-28.87 kJ a mole**, liquid **-7.13**, gas **+47.3**, gas entropy **350.7 J a mole a kelvin**. The same values stand on the NIST Chemistry WebBook's page for Decaborane(14), citing **Chase, NIST-JANAF Thermochemical Tables, 4th edition, 1998**, each row marked "Review" and "data last reviewed in December, 1964" | **The refining chain's step 5 product has published figures.** The ore end of the route (boric acid -1094.3, boron trioxide -1273.5) already had them |
+| Are the library's boron formulas safe? | **No.** `chemicals` gives decaborane the formula **`B10`**, with **no hydrogen at all**, and a weight of **108.11** against the true 122.2; and the cage **`C2H2B10`**, 2 hydrogens instead of 12, weighing **134.15** against about 144.2 | **Never take a formula or a weight for a boron compound from the library.** Our own formula reader (`ChemicalFormula`, in `Substance.cs`) stays the authority, and the estimator checks the library's formula against ours and says when they differ |
+| Does Joback refuse a molecule it cannot read? | **No, and this is the dangerous one.** Given a boron cage written with plain boron-boron bonds (one carbon and thirteen borons — **not the real molecule**, whose three-centre bonds a plain SMILES cannot write), it matched **one group out of fourteen heavy atoms** and returned a confident **+76.96 kJ a mole**. Given the same cage with an amine on it, two groups out of fifteen, and **+125.99**. **It matched only the carbon and the nitrogen and passed over every boron, and said nothing about doing so** | **An estimator that is merely run would ship a confident lie**, and the real cage would fare no better: Joback has no boron group to match, whatever shape the cage is written in. The coverage rule below exists because of this, and so does the gate step's first check |
+
+**The control behaved**: 1-aminoadamantane matched **eleven groups, one for each of its eleven heavy atoms**, and gave -8.8 kJ a
+mole, the figure this record already carried. So coverage is a thing the estimator can really check: a molecule a method reads
+properly accounts for every atom, and one it cannot read does not.
+
+### 1. The mark on a substance (FC2)
+
+Half of this row already exists [code]: **`PhobosSubstanceDef` has a required `source` string**, a free line of text, and a Def
+without one is a config error; "authored" is already a fair answer, and the modder page says so. What is missing is anything a tool
+can read.
+
+- **`invented`, a flag on the Def** [A]: true for a substance that does not exist. The gate step reads it to know which Defs to
+  work out again; the modder page, the reference site's XML types page and `query-defs` show it as they show any field.
+- **Where each figure came from, per figure** [A]: today one sentence covers the formation enthalpy, the entropy, the heat capacity
+  and the density together, and in the shipped file it usually names a different source for each ("Formation and entropy: CODATA
+  Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998"). A reader can follow that; **a tool cannot**, and the gate step
+  must know which figures claim to be estimated before it works them out again. **The owner chose a source per figure, carrying the
+  method and the library's version** [O, 30 Dec 2026, card `fc-figure-sources`]. The lines already shipped are **moved into it, not
+  rewritten**: each already names its own source in prose.
+- **Three words only** [A]: **measured** (with its citation), **estimated** (with the method's name and the library's version),
+  **authored** (ours, and said so). Nothing else is allowed, and every figure of an invented substance has one.
+- **No behaviour changes, in play or at load.** A plant reads a substance's figures exactly as it does today.
+
+### 2. The estimator in the kit (FC3)
+
+**Game-free, in phobos-modkit**, by the shared rule that a tool is written for every game and what one game needs is data: the
+owner's Project Zomboid chemistry mods are the next user (FC50). A new command, `substance-estimate` [A, name], run by hand when a
+molecule is drawn, never by the game.
+
+| What it does | Why |
+| --- | --- |
+| **Takes a molecule** as SMILES and our own declared formula | RDKit reads the structure; our formula reader stays the authority on the atoms |
+| **Looks for a measured value first**, in `chemicals`, and uses it when there is one | FC3 already asks this; the libraries were chosen for it |
+| **Runs both methods and prints both**: Joback (thermo) and Benson (pgradd) | **The owner's answer of 30 Dec 2026** [O]. Two methods that disagree are a warning a single one cannot give |
+| **Refuses when a method does not cover every atom** [A, the new rule] | Joback silently estimated a boron cage from one group. The groups a method matched must account for every atom of the formula, or that method gives no figure and the command names the atoms left over |
+| **Says how far each method misses on measured relatives** | FC3 asks it; Joback was out by 78 and 44 kJ a mole on the two cage amines that have measured values |
+| **Prints the Def's figures, ready to paste**, with the method and the library version in each figure's source, and pgradd's citation beside a Benson figure | So that what shipped can be worked out again years later, and the attribution rule is met where it applies |
+| **Never takes a formula or a weight from the library**, and warns when the library's differs from ours | `B10` for decaborane |
+
+**The estimator will never estimate neutroamine itself, and that is not a failure of the estimator** [A]. A boron cage's bonds are
+shared between three atoms at once, which a plain SMILES cannot write at all: the structure RDKit will accept is a cage of
+ordinary two-atom bonds, which is not the molecule. **So the tool is built for the molecules that come after** — penoxycyline,
+go-juice, wake-up, and any invented molecule of carbon, hydrogen, nitrogen and oxygen — while neutroamine's own three figures are
+authored by hand and marked so. The coverage rule is what keeps those two cases apart honestly, instead of letting the first
+quietly become the second.
+
+### 3. The gate step that holds the two together (FC4)
+
+A step of this repository's gate, `config/gate.json`, with the code in the kit, as the "Def check", "declared effects" and "trade
+stock" steps already are. For every substance Def marked `invented`:
+
+1. **Coverage first.** A figure that claims to be **estimated** by a named method, on a molecule that method cannot cover, **fails**
+   — whatever the number is. This is the check that would have caught +76.96 kJ a mole.
+2. **Then agreement.** The estimate is worked out again and compared with what the Def carries; a difference beyond a small
+   tolerance fails, and the tolerance is named in the step, not hidden in code [A].
+3. **Authored figures are not worked out again** — there is nothing to compare — but an authored figure **labelled as estimated
+   fails**, and so does a figure of an invented substance with no word at all.
+4. **The formula must parse and the mark must be there**, as the Def's own config errors already ask at game start.
+
+**Where the libraries are not installed the step says so and passes** [A, agent's default, for the owner to revise]: a contributor
+working from a fork has neither thermo nor RDKit, and a gate that fails on a missing library would stop them committing anything at
+all. The gate already skips a step whose program is absent (`requires`). **A library version newer than the one a figure was
+written with is reported, not failed**: a changed group table would otherwise either break every commit or, worse, quietly agree
+with a new wrong number.
+
+### 4. Neutroamine's molecule, drawn once (FC5, FC52, FC56)
+
+The owner picked the lithium amine on 24 Dec 2026. **fc-s1 ships three substances** [A] and no reaction between them:
+
+| Def | Formula | Its figures |
+| --- | --- | --- |
+| **The bare cage**, ortho-carborane | C2B10H12 | **Authored**, anchored on the published computed value of about -134 kJ a mole [S], and marked as authored. No measured value exists to read |
+| **The amine**, amino-ortho-carborane | C2B10H13N | **Authored**, from the cage by what an amine group adds, taken from measured pairs of ordinary compounds, and marked as authored. Joback cannot be used: it sees two atoms of fifteen |
+| **The lithium product** | C2B9LiH13N | **Authored**, and marked so |
+
+- **Every element it needs is already in our table** [code]: hydrogen, helium, lithium and boron all have their atomic weights in
+  `ChemicalFormula`, so all three formulas parse today, with their real weights, and nothing in the engine has to change for them.
+- **The neutron step cannot be written in fc-s1, and should not be.** `C2B10H13N + n → C2B9LiH13N + He` does **not** balance as
+  elements — ten borons on the left, nine and a lithium and a helium on the right — so the engine would rightly refuse it. It needs
+  the deeper proton-and-neutron balance of FC54, which is `fc-s18`. **The list already has `fc-s2` waiting on `fc-s18`**, and this
+  is why.
+- **A substance Def that no plant names costs nothing in play** [code]: the engine looks only at the substances a plant lists. So
+  the molecules may ship before anything makes them, and **the owner chose that they do** [O, 30 Dec 2026, card
+  `fc-molecule-defs-now`], so that the gate step has something real to hold from the first day.
+- **The name is fixed by shipping it.** A save holds a substance by its defName, so `PhobosMatter_` names for these three are
+  chosen once, in fc-s1, and never changed.
+
+### What fc-s1 changes in the other designs
+
+Checked against every design list, record and handoff on 30 Dec 2026. **Most need nothing**, and that is worth saying as plainly as
+the ones that do.
+
+| Where | What changes |
+| --- | --- |
+| `config/designs/fc.json`, **fc-s1 and fc-s2** | **Their `touches` point where the engine no longer is.** On 28 Dec 2026 (Framework 0.958.0) the process plants became a part of their own: the substance and reaction code is now in `src/PhobosFramework.Plants/` and `src/PhobosFramework.Plants/Rules/`, while the old `src/PhobosFramework/Plants/` keeps only the pipe links. These lists were written on 24 Dec, before that move. The paths still exist, so nothing complained; but `design-progress plan` works out which slices clash from `touches`, and two slices editing the same file would not be seen to clash. **Corrected with this plan** |
+| `config/designs/ms.json` | **ms-s11 to ms-s13 point the same way, for the same reason.** Left alone here: that list is another project's and is not claimed by this session, and `ms-s11` is built already. **Reported, to be corrected when that list is next claimed** |
+| `config/designs/fc.json`, **fc-s1's `waits`** | Both waits above are answered, so fc-s1 now waits on **the owner's go and its four cards** alone. **Corrected with this plan** |
+| [Machine systems](machine-systems.md) | **Nothing changes.** MS21 is built and says its first user is `fc-s2`, which is still true: fc-s1 needs no stepped work, no living quantity and no lot |
+| [Third-party libraries](third-party-libraries-2026-12-06.md) | Its chemistry row gains what 30 Dec 2026 found: the silent boron estimate, the wrong boron formulas, and that decaborane's values are NIST-JANAF's. **Edited with this plan** |
+| [Chemistry for modders](../modding/chemistry.md) | Gains the `invented` mark and the per-figure sources, in its gotchas and its `PhobosSubstanceDef` row. **In fc-s1's own commit, not before** |
+| [Analyser bench](analyser-bench.md) AB8, [mail and data](mail-and-data-connections.md) MD4 | **Nothing changes**: both wait on the lot and the assay, which are `fc-s4` |
+| [Genomes](genomes.md), [research, letters and payback](research-letters-and-payback.md), [Altered Carbon plans](altered-carbon-plans.md) | **Nothing changes**: all three lean on this record's **dealings** (`fc-s12`) and its witnesses, not on its substances |
+| `config/trade-stock.json` | **No row.** A substance is not an item; the goods that need rows come with `fc-s2` and later |
+| `config/test-evidence.json`, the test list | **No row, and no short list at this session's end.** fc-s1 changes nothing a player can see in play, so there is nothing for the owner to give a verdict on. The first rows come with `fc-s2` |
+| `config/code-guards.json`, `framework-homes.json` | **Neither changes.** The two Def fields go in `PlantDefs.cs`, in the part that is already Chemistry's own; the one new rule (coverage) lives only in the kit |
+
+**The words rule applies at the build**: three new substances mean three labels and three descriptions a player could read in a
+plant's window, so fc-s1's commit reads them with `words list --shown-by` and judges them.
+
+### Thought through ahead
+
+- **Another game.** The estimator and the coverage rule are the kit's and name no game. A next game needs only a reader for its own
+  substance files; the methods, the refusal and the wording come as they are. Project Zomboid's chemistry mods are the named next
+  user (FC50).
+- **The libraries move under us.** A new thermo or RDKit could change a group table, so each figure carries the version it was
+  written with, and the gate reports a mismatch rather than failing or silently agreeing.
+- **A contributor without the libraries** can still run the gate, by the rule above.
+- **The game changing** cannot reach any of this: these are our own Defs and our own tool.
+- **Speed**: nothing of fc-s1 runs in play. The gate costs one Python run over a handful of Defs.
+- **Being wrong later.** If a measured value for the cage is published, or the owner's own reading turns one up, only the three
+  Defs' figures and their sources change: no save holds a figure, and nothing holds the molecule but its name.
+
+### The cards, and the owner's answers (30 Dec 2026)
+
+Four cards were asked and **all four answered the same day** [O]. **The owner's pick of the lithium amine was not reopened**, and the
+turned amine was not offered again: they chose it knowing nothing had been found, and allowed authored figures the same day. Every
+option offered is listed, the chosen one first.
+
+| Card | Question | Options offered | Answer [O] |
+| --- | --- | --- | --- |
+| `fc-cage-figures-authored` | How are the cage's figures written, now that no measured one exists? | **Authored, anchored on the computed value** (the lean) · Take the computed value as the figure, marked computed · Authored outright, with no anchor | **Authored, anchored on the computed value** |
+| `fc-figure-sources` | How should a figure say where it came from? | **A source per figure, with the method and library version** (the lean) · Keep the one line, add only the invented mark · A source per figure, but only for invented substances | **A source per figure, with the method and library version** |
+| `fc-benson-method` | Benson's method: leave it out, install a library, or write one? | Leave it out of fc-s1 (the lean) · **Install pgradd and use it now** · Write a Benson method of our own | **Install pgradd and use it now** |
+| `fc-molecule-defs-now` | Do the three molecules ship as Defs in fc-s1, or wait? | **Ship them in fc-s1** (the lean) · Keep them in the record until fc-s2 | **Ship them in fc-s1** |
+
+**Where the owner chose against the lean: Benson.** The agent leaned to leave it out, since no Benson implementation has boron
+groups and so none serves neutroamine itself. The owner chose to install **pgradd** now. What follows from that:
+
+- **Its licence is read** [C, read 30 Dec 2026]: **MIT**, "Copyright (c) 2016 Vlachos Research Group", the standard text, whose only
+  condition is that the notice travels with copies of the software. **It places no condition on what the software produces**, so the
+  figures it estimates are ours to ship, as with thermo and chemicals. The project asks, without requiring, that work citing it
+  cite **Wittreich and Vlachos, "Python Group Additivity (pGrAdd) software for estimating species thermochemical properties",
+  *Computer Physics Communications* 273 (2022) 108277**; our attribution rule asks it anyway, so the estimator names it beside
+  every Benson figure. **Its databases name no separate data terms** [C], unlike the commercial compilations behind parts of
+  `chemicals`, which the libraries record already warns about.
+- **It is not yet installed, and the owner installs it** (the shared rule): `pip install --user pgradd`. **Two new packages come
+  with it**, `pmutt` and `ipython`; numpy, scipy, pyyaml and RDKit are already on the PC [L, 30 Dec 2026]. **This is fc-s1's one
+  remaining wait.**
+- **It does not change which figures neutroamine gets.** Benson has no boron groups either, so the three molecules are still
+  authored (`fc-cage-figures-authored`). What it buys is **a second method for the molecules after it** — penoxycyline, go-juice
+  and wake-up — and, from the first day, **two methods that can disagree with each other**, which is itself worth having: Joback
+  missed two measured cage amines by 78 and 44 kJ a mole, and nothing else so far would have caught that.
+- **The coverage rule applies to it too** [A]: pgradd must account for every atom, or the estimator refuses, exactly as for Joback.
+  Whether a Benson implementation is any more honest than Joback about what it could not match **is not known and is to be tested
+  in the slice that builds it**, by giving it the same boron cage and seeing what comes back.
+
 ## Part two: the works
 
 ### What it asks of the one systems model
@@ -606,7 +803,7 @@ lots; goods of the game's own kind stay, plain.
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
 | **ms-s11** | Stepped work in the model | MS21 | A go |
-| **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule | FC2 to FC5 | The cage's measured figures read at their papers; the rest estimated from them or authored and marked so [O]; a Benson method of our own, or none (thermo, chemicals and RDKit are installed, 24 Dec 2026) |
+| **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule ([planned](#the-plan-for-fc-s1-30-dec-2026), 30 Dec 2026) | FC2 to FC5, FC52, FC56 | **The owner's go, and its four cards.** Its two older waits are answered: no measured figure for the cage exists to read, and no Benson method has boron groups |
 | **fc-s2** | **The first kettle**: neutroamine from the works' own gases, with the amination bed and the chemist's batch | FC6 to FC8, FC17, FC23 | fc-s1, ms-s11, fc-s18, fc-s19, fc-s20; measured after it stands, not before [O] |
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
@@ -688,7 +885,11 @@ of shield, were proposals of that hour and are not part of this design.
 
 ### What waits now
 
-**No card waits** (24 Dec 2026). Every choice put to the owner so far is answered above.
+**No card waits** (30 Dec 2026). Four were asked that day, for `fc-s1`, and **the owner answered all four the same day**
+([their answers](#the-cards-and-the-owners-answers-30-dec-2026)): the cage's figures are authored and anchored on the computed
+value, a figure says where it came from one figure at a time, **pgradd is installed and Benson used from the start** (against the
+agent's lean), and the three molecules ship in fc-s1. **fc-s1 now waits on two things only: pgradd being installed, and the owner's
+go.**
 
 ## Limits and unknowns
 
@@ -697,8 +898,10 @@ of shield, were proposals of that hour and are not part of this design.
   how a figure was got, not accuracy.
 - **The neutron step's rate and heat are game-ified**, and the record says where (FC59). Its nuclear reactions and their energies are from
   the agent's memory [C], to be read at a source; the table of nuclear masses is not chosen.
-- **The lithium amine, the owner's pick, has no figures the tools can give.** Measured values for the bare cage are listed in a database
-  and not yet read; nothing is found for the amine or the lithium product, which are to be estimated from the cage, or authored and marked so where no method serves [O].
+- **The lithium amine, the owner's pick, has no figures the tools can give.** Searched again on 30 Dec 2026: **no measured heat of
+  formation for the bare cage was found**, the one computed study is unread (its server refused the file), and nothing at all exists
+  for the amine or the lithium product. All three are **authored and marked so** [O], anchored on the published computed value [S].
+  **Ortho-carborane's own entry in `chemicals` holds no thermal figures**, and the library's formula and weight for it are wrong [L].
 - **The refining chain (FC62) is from the agent's memory** [C]; which hydride makes diborane, and every condition, is to be read at a source.
 - **How common borate ore is, and what a batch yields, are authored and open.**
 - **thermo has no Benson method**, and its Joback method missed two measured cage amines by 78 and 44 kJ a mole [L].
@@ -719,6 +922,17 @@ of shield, were proposals of that hour and are not part of this design.
 - **Read through the installed libraries on 24 Dec 2026** [L]: thermo 0.6.1 and chemicals 1.5.2 (Caleb Bell and contributors, MIT) and RDKit
   2026.09.3 (BSD): Joback's estimates; and, through chemicals, the NIST Chemistry WebBook's heats of formation for
   1,4-diazabicyclo[2.2.2]octane and quinuclidine. None endorses this record.
+- **Read through the installed libraries on 30 Dec 2026** [L], the same three libraries: that `chemicals` holds no thermal figures
+  for ortho-carborane; that it gives decaborane the NIST-JANAF values (Chase, *NIST-JANAF Thermochemical Tables*, 4th edition, 1998,
+  as the NIST Chemistry WebBook's Decaborane(14) page cites them, reviewed December 1964) and boric acid and boron trioxide their
+  measured ones; that its formulas and weights for both boron cages are wrong; and that thermo's Joback method **returns a figure
+  without complaint** for molecules whose atoms its groups do not cover.
+- **Read in web search summaries on 30 Dec 2026, the papers themselves not opened** [S]: that no measured heat of formation for
+  ortho-carborane appears in the literature; a University of Toronto draft's computed values for the three cages (its server
+  refused the file, HTTP 403); the 1960 National Bureau of Standards study of decaborane, its decomposition method, its figure near
+  -66 kJ a mole and its authors' judgement of combustion calorimetry on boron hydrides (the PDF yielded no text); and the two
+  published Python implementations of Benson's method, pgradd (Wittreich and Vlachos, *Computer Physics Communications*, 2022) and
+  RMG. **No figure from this bullet may reach a Def**: each is a summary of a source, not the source.
 - **Also from memory, to be read before use** [C]: the Szilard-Chalmers effect and hot-atom chemistry; muon-catalysed fusion; the three
   neutron reactions and their energies; carbon-14's activity; heavy hydrogen in seawater; Norsk Hydro's Vemork plant and the raid of
   1943; fusors; sealed neutron sources; heavy-water reactors on natural uranium; deuterated medicines; boron neutron capture therapy.
