@@ -1,7 +1,7 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
 **Status (29 Dec 2026):** designed, rows GS1 to GS36; no Def, code or sound exists for her. **Slice `gs-s1`, her pictures, has begun** (the owner's go: card `gs-picture-cap`, 29 Dec 2026, up to US$5, body first): every picture is planned, **her bare body is picked (try 1,
-the owner, 29 Dec 2026)**, and her four guns, heat shield and small bomb wait for the owner's picks, US$2.70 spent ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). No other slice has a go. Her slices
+the owner, 29 Dec 2026)**, so are her 25, 30 and 40 mm guns, heat shield and small bomb, and her 105 mm gun is asked for again; US$2.70 spent ([plan, tries and running total](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)). No other slice has a go. Her slices
 are in `config/designs/gs.json`; her five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and none waits. Her sister record is [protection for our aircraft](aircraft-protection.md).
 
 The owner, 29 Dec 2026, after flying the [C-27J](vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
@@ -222,6 +222,8 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
   first is made, and the spending cap was asked by card before anything is requested.** The cap is **US$5 for the whole aircraft** [O]: her body first, in a few tries, picked by the
   owner; then her three guns, the 30 mm, wing stores and heat shields.
   - **The plan was made on 29 Dec 2026** ([the art record](../../assets/phobos-vehicles/requests/ac130u-paid-record.md)): six small pictures after the body, at most US$4.50 in all. It keeps the running total.
+  - **Five of the six are the owner's picks** (29 Dec 2026). The 105 mm gun was refused, as "more like a pirate cannon from the 1800s", and is asked for again from what the real one shows from above: one even barrel, with a
+    single recoil cylinder on top ([why, and the new request](../../assets/phobos-vehicles/requests/ac130u-paid-record.md#the-105-mm-gun-asked-for-again)).
   - **Changed there from this row** [A]: the guns, wing stores and heat shields are drawn alone and laid on by script, not as edits of the body, by the owner's rule of 22 Nov 2026; **four propellers are added**,
     made by script from the Spartan's; the heat shield is shared with the Spartan's (GP1).
   - **Each damage look is cut to its own part** [A], never drawn on the whole canvas: at her size the whole-canvas way would take about 740 MiB of graphics memory, worked out and not measured.

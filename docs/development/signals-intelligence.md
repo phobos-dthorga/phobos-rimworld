@@ -2,8 +2,8 @@
 
 **Status (29 Dec 2026):** its first slice is built (`si-nf-s1`, the flood of recon notices: Framework 0.978.0, Signals and Society 0.591.0); nothing
 else is. Its list is `config/designs/si.json`: one more slice is planned and waits for a go (`si-s1`, [its plan](signals-intelligence-ledger.md)), and
-sixteen are sketches. The owner answered its first six cards the same day ([the answers](#the-cards-and-the-owners-answers)); the plan's two
-and the desk mock-up's four wait. **An answer is not a go.**
+sixteen are sketches. The owner answered all twelve of its cards the same day ([the answers](#the-cards-and-the-owners-answers)):
+none waits. **An answer is not a go.**
 
 Labels: **[O]** the owner's words or choice · **[A]** the agent's assumption or figure · **[C]** read in our code on 29 Dec 2026 ·
 **[S]** a real-world source, listed under "Real parallels and their sources" · **[unverified]** a source not confirmed well enough.
@@ -205,7 +205,7 @@ before it is built.
 
 | # | Row | What it is | New, or which row | G |
 | --- | --- | --- | --- | --- |
-| SI1 | **The traffic ledger** | One list for the world of who sent what kind of traffic, when, on which band, from where to where. Written only when something happens (a plan changes stage, a deal is struck, a flight calls a tower, a caravan leaves), never by a clock. Capped, the oldest dropped. **Trade is read from the deals the game keeps already, never copied** [A, card `si-ledger-deals`] | New. Replaces RS4's "always transmitting" and the listening post reading a plan's stage. NS2 and the owner's card N1 ("By real events") already say this of numbers stations | 1 |
+| SI1 | **The traffic ledger** | One list for the world of who sent what kind of traffic, when, on which band, from where to where. Written only when something happens (a plan changes stage, a deal is struck, a flight calls a tower, a caravan leaves), never by a clock. Capped, the oldest dropped. **Trade is read from the deals the game keeps already, never copied** [O, card `si-ledger-deals`] | New. Replaces RS4's "always transmitting" and the listening post reading a plan's stage. NS2 and the owner's card N1 ("By real events") already say this of numbers stations | 1 |
 | SI2 | **Kinds of traffic are data** | Each kind is a Def: its band, how long it is, how it is protected, what reading it can teach. A modder adds a kind with no code | New, in the knowledge kit's shape | 1 |
 | SI3 | **Ordinary radios can be heard** | A town's set, a raid party's, a caravan's, ours: an emitter only while the ledger says it is sending, so the list stays short | NR4, NR6, NR7, NR10; RN29 (built) made wider | 1 |
 | SI4 | **What machines give away** | A town's halls make noise as our machines do; a busy works sounds different from an idle one. A network on the power lines leaks | New use of machine noise; CK26. Real parallel: TEMPEST [S] | 3 |
@@ -219,8 +219,8 @@ pretence that all transmit always; **changes** what the satellite's log holds; *
 
 | # | Row | What it is | New, or which row | G |
 | --- | --- | --- | --- | --- |
-| SI6 | **The intercept desk** | A station upgrade and a "listening watch": someone sits a band and a kind. Numbers stations and scanning the bands become kinds of watch at it, not screens of their own | NS3 and RE1, joined. Real parallel: the wartime volunteer interceptors, radio amateurs listening from home [S] | 1 |
-| SI7 | **An intercept is a file** | Band, time, length, strength, bearing if any, protection, and the event it came from, hidden until read. Stored, sent and traded as a picture is | A new `DataFileKind`; RS5's idea | 1 |
+| SI6 | **The intercept desk** | A station upgrade and a "listening watch": someone sits a band and a kind. Numbers stations and scanning the bands become kinds of watch at it, not screens of their own. **A net once heard can be followed** from band to band [O, card `si-desk-follow`]. **It is named after five of its calls, or one file read** [O, card `si-desk-names`] | NS3 and RE1, joined. Real parallel: the wartime volunteer interceptors, radio amateurs listening from home [S] | 1 |
+| SI7 | **An intercept is a file** | Band, time, length, strength, bearing if any, protection, and the event it came from, hidden until read. **It says whether somebody was listening when it was made**, since a call in clear is then read at once [O, card `si-desk-clear`]. Stored, sent and traded as a picture is | A new `DataFileKind`; RS5's idea | 1 |
 | SI8 | **Every ear writes the same file** | Desk, listening post, satellite, aircraft gear, boats, the submarine's mast | RC22's as-built note, "nothing is kept at the mast", changes. Aircraft finders and the Prowler's ears are built (JS11, JS24) | 1 |
 | SI9 | **The satellite's log feeds direction finding** | A pass gives a rough place; bearings close in. The same piece the stack beacon needs (SV112, SV113) | RS4's own "not yet"; shares code with `sv-s6`, which writes it for any transmitter [O, card `si-sat-hears`] | 2 |
 | SI10 | **A net of finders** | Two masts far apart fix a far station on shortwave; a client town's mast counts | EW12 over the world. Real parallel: HF direction-finding nets [S] | 2 |
@@ -260,6 +260,10 @@ books and computers earn their keep; **stops** nothing; **changes** "sealed cann
 **Words are given, by work** [O: "Words, by work", card `si-words`]: only at the desk, and only for traffic whose protection was broken
 by long work or by a captured book. A one-time pad is never broken, only captured. The listening post still hears busy and quiet alone.
 
+**A call in clear has no protection to break** [O: "At once if somebody was at the desk, else by work", card `si-desk-clear`]: the listener who
+heard it knows its words, so its file is read the moment it is made. What a mast, a satellite or an aircraft recorded with nobody at the desk
+still has to be read there, as a short job. So this changes nothing for code words, code books and ciphers.
+
 **A sealed message is heard, and read only with the book** [O, card `si-sealed`]: without the book its sending is noticed and nothing
 more; a book taken in a raid, from a wreck or from a prisoner reads that quadrum's sealed traffic. **It holds for the colony's own
 sealed traffic too**, if one of its books is taken, but only with "Others deal as you do" on, which starts off.
@@ -268,7 +272,7 @@ sealed traffic too**, if one of its books is taken, but only with "Others deal a
 
 | # | Row | What it is | New, or which row | G |
 | --- | --- | --- | --- | --- |
-| SI28 | **One rule for reading traffic** | Busy, quiet, a new net, a net gone silent: one sum for every ear, on the ledger. No words needed | RC19, NS4, VL20 and `PlanSigns`, joined. Replaces RE9's roll | 1 |
+| SI28 | **One rule for reading traffic** | Busy, quiet, a new net, a net gone silent: one sum for every ear, on the ledger. No words needed. **A line goes out when luck alone would do it less than 1 time in 50; a net of orders is told at once, as a letter, from less than 3 in 20** [O, card `si-desk-sure`] | RC19, NS4, VL20 and `PlanSigns`, joined. Replaces RE9's roll | 1 |
 | SI29 | **The net picture** | Who talks to whom, how often: a drawing of a faction's shape. Two factions "at war" who talk every night are evidence of something | New | 3 |
 | SI30 | **Their forces, by ear and eye** | Heard units and pictured units joined into one list for each faction | FA22, FA26 | 3 |
 | SI31 | **Sureness is arithmetic** | Each fact says which sources support it and how old they are. Two kinds of source agree: surer. Nothing new for a season: staler | Fills the kit's "how sure" | 2 |
@@ -466,14 +470,16 @@ SI18 and SI28 (`si-s3`) on an invented region, by our own link sum. It is a draw
 - **"Too early to tell" has to be a word of its own**, beside busy, quiet, new and silent: four calls a day cannot tell busy from usual in an evening.
 - **Most calls last 8 to 60 seconds**, so an hour of waterfall is mostly noise, and the list beside it matters more than the picture.
 
+**The page differs from the owner's answers in one place**: it makes somebody read the day's calls in clear by desk work. By card `si-desk-clear` a
+call that somebody heard at the desk is read at once. The page's other three choices (following a net, naming it, how sure to be) are as answered.
+
 ## The cards, and the owner's answers
 
-Six cards, asked and answered on 29 Dec 2026. Every option offered is listed; the first in each was the agent's lean. **None of the six waits.**
+Ten cards of this record, asked and answered on 29 Dec 2026: six with its first writing, four from the desk's mock-up. Every option offered is listed;
+the first in each was the agent's lean. **None waits.**
 An answer says how a slice is built, not that it may be: each still needs its own go.
 
-**Two more wait, from the plan of `si-s1`**: `si-net-band` and `si-ledger-deals`. [Their options and the leans](signals-intelligence-ledger.md#the-cards).
-**Four more wait, from the desk's mock-up**: `si-desk-follow`, `si-desk-names`, `si-desk-clear` and `si-desk-sure`. Their options and leans are in
-`config/decisions.json`.
+**Two more, from the plan of `si-s1`, were answered the same day**: `si-net-band` and `si-ledger-deals`. [Their options and answers](signals-intelligence-ledger.md#the-cards).
 
 | Card | Question | Options offered | The owner chose [O] |
 | --- | --- | --- | --- |
@@ -483,6 +489,10 @@ An answer says how a slice is built, not that it may be: each still needs its ow
 | `si-sealed` | Can a sealed message be read with a captured book? | Heard, read only with the book · never heard, as now · noticed, never read | **Heard, read only with the book** |
 | `si-pay` | May intelligence be sold for silver? | Goods and favours only · silver too · given, never traded | **Silver too**, not the agent's lean: what follows is under [E](#e-using-it) |
 | `si-sat-hears` | May `sv-s6` write its satellite hearing for any transmitter? | Yes, any transmitter · no, beacons only for now | **Yes, any transmitter** |
+| `si-desk-follow` | Should somebody at the intercept desk be able to follow one net from band to band? | Yes, once the net has been heard · no, one band at a time · yes, but only for somebody who knows the net | **Yes, once the net has been heard** |
+| `si-desk-names` | When should the desk show which faction a net belongs to? | After five calls, or one file read · from the first call · only by reading a file, or by hours listened | **After five calls, or one file read** |
+| `si-desk-clear` | Should a call sent in clear be read at once, or by desk work? | At once if somebody was at the desk, else by work · by desk work, a short job · at once, by whoever is listening | **At once if somebody was at the desk, else by work** |
+| `si-desk-sure` | How sure must the desk be before it tells you that a net has changed? | 1 in 50 for a line, 3 in 20 for orders · 1 in 50 for both · 3 in 20 for both | **1 in 50 for a line, 3 in 20 for orders** |
 
 ## Slices
 

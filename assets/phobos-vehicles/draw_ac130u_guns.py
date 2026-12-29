@@ -26,7 +26,7 @@ MIDDLE = WIDTH // 2
 LINE = 14                         # The outline, about as heavy as the body's at this size.
 OUTLINE = (12, 12, 14)
 DARK, MID, LIGHT = (62, 66, 74), (84, 89, 98), (118, 124, 134)
-STEEL, CRADLE, CRADLE_LIGHT = (160, 164, 172), (112, 114, 98), (132, 134, 116)
+STEEL = (160, 164, 172)
 
 
 def slab(draw, x0, y0, x1, y1, fill, line=LINE):
@@ -73,12 +73,24 @@ def gun_40(draw):
 
 
 def gun_105(draw):
-    slab(draw, MIDDLE - 170, 1000, MIDDLE + 170, 1800, CRADLE)
-    draw.rectangle((MIDDLE - 156, 1014, MIDDLE - 128, 1786), fill=CRADLE_LIGHT)
-    for side in (-1, 1):
-        slab(draw, MIDDLE + side * 116 - 17, 1050, MIDDLE + side * 116 + 17, 1740, STEEL, 8)
-    tube(draw, MIDDLE, 78, 250, 1720)
-    tube(draw, MIDDLE, 92, 250, 340)
+    """The M102 as it is from above on an AC-130: a flash hider with a triangular section behind it, one even barrel, and a single recoil
+    cylinder lying on top of it (The War Zone's captions of US Air Force photographs, read as words on 29 Dec 2026). Its first drawing had
+    a wide open box under the barrel and a rod on each side, and both tries made from it looked like an old ship's cannon on its carriage."""
+    tube(draw, MIDDLE, 62, 600, 1700)
+    wedge = [(MIDDLE - 112, 420), (MIDDLE + 112, 420), (MIDDLE + 62, 650), (MIDDLE - 62, 650)]
+    draw.polygon(wedge, fill=DARK)
+    draw.polygon([(MIDDLE - 46, 420), (MIDDLE + 6, 420), (MIDDLE - 2, 650), (MIDDLE - 26, 650)], fill=MID)
+    draw.line([*wedge, wedge[0], wedge[1]], fill=OUTLINE, width=LINE, joint='curve')
+    tube(draw, MIDDLE, 86, 230, 430)
+    for top in (272, 322, 372):   # The flash hider's slots, three on each side.
+        for side in (-1, 1):
+            draw.rectangle((MIDDLE + side * 60 - 18, top, MIDDLE + side * 60 + 18, top + 22), fill=OUTLINE)
+    slab(draw, MIDDLE - 15, 860, MIDDLE + 15, 1030, STEEL, 8)      # The recoil cylinder's rod, then the cylinder, on top of the barrel.
+    slab(draw, MIDDLE - 42, 1010, MIDDLE + 42, 1690, STEEL, 10)
+    draw.rectangle((MIDDLE - 18, 1022, MIDDLE - 2, 1678), fill=(196, 200, 206))
+    for top in (1070, 1340, 1590):   # The straps that hold the two together, straight across.
+        slab(draw, MIDDLE - 90, top, MIDDLE + 90, top + 50, LIGHT, 10)
+    tube(draw, MIDDLE, 140, 1680, 1810)
 
 
 GUNS = {'25': gun_25, '30': gun_30, '40': gun_40, '105': gun_105}

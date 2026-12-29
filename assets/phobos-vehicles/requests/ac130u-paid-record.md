@@ -1,10 +1,12 @@
 # The AC-130U Spooky II's pictures: the plan, her body and her small parts (29 Dec 2026)
 
-**Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). Her six small parts are made, two tries each, and
-**wait for the owner's picks** there; her propeller cost nothing. Nothing is exported or shipped yet.
+**Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). **Five of her six small parts are
+picked too** ([the picks](#the-owners-picks-of-the-small-parts)); the 105 mm gun is asked for again, in new words, and **waits for the owner to press it in D'thorga Companion**. Her propeller cost nothing. Nothing is
+exported or shipped yet.
 
 **Spent so far: US$2.70 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/vehicle-ac130u.md), rows GS2 and GS34.
-Requests: [ac130u-paid.json](ac130u-paid.json) (the body) and [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
+Requests: [ac130u-paid.json](ac130u-paid.json) (the body), [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts) and
+[ac130u-gun-105-paid.json](ac130u-gun-105-paid.json) (the 105 mm gun again: tries 3 and 4, at most US$0.30, **not made yet**). Made under [the paid rules](../../../docs/development/paid-image-generation-rules.md#running-the-fal-engine).
 
 ## What was spent
 
@@ -122,7 +124,41 @@ Measured on the pick: 113.4 px a metre, her centre line at x 2400, mirror-symmet
 | Heat shield | Good: a riveted front, four slots, a browned mouth that opens upward, as a shield that hides heat from below does | Weaker: seen from behind and wider at the mouth, with a nick in its right outline |
 | Small guided bomb | Good: flat, slim, its wings folded along its back, two square fins | Good too: a longer nose and a tapered tail, a little fatter |
 
-All twelve exports show 0 loose specks by the edge check. **The agent's leans (for the owner to overrule)**: try 2 of the 25 mm, 40 mm and 105 mm guns; try 1 of the 30 mm gun, the heat shield and the small bomb.
+All twelve exports show 0 loose specks by the edge check. The agent's leans were try 2 of the 25 mm, 40 mm and 105 mm guns, and try 1 of the 30 mm gun, the heat shield and the small bomb.
+
+### The owner's picks of the small parts
+
+On D'thorga Companion's Picks page, 29 Dec 2026:
+
+| Part | The owner's pick | The agent's lean |
+| --- | --- | --- |
+| 25 mm gun | **Try 2** | Try 2 |
+| 30 mm gun | **Try 1** | Try 1 |
+| 40 mm gun | **Try 2** | Try 2 |
+| Heat shield (the Spartan's too) | **Try 1** | Try 1 |
+| Small guided bomb | **Try 2** | Try 1 |
+| 105 mm gun | **Neither**: "Neither looks correct, they appear to be more like a pirate cannon from the 1800s x_x We'll have to do a redo with totally different wording." | Try 2 |
+
+The five picked originals are on `art-masters`; the seven others, with the four layout drawings they were made from, are on `art-references`.
+
+### The 105 mm gun, asked for again
+
+**What made it a pirate's cannon** (agent's reading, at full size): the barrel widened toward its base, as a cast iron gun's does, and it lay in an open box with a rod on each side, which reads as a ship's gun carriage.
+Both came from the agent's own layout drawing and the word "cradle", drawn by eye.
+
+**What the real one shows.** The War Zone's captions of US Air Force photographs say that an M102 on an AC-130 is "readily identifiable by the triangular section behind the flash hider", and that the one inside an
+AC-130U has a "single recoil cylinder on top" ([The War Zone, Aug 2022](https://www.twz.com/our-first-look-at-an-ac-130j-ghostrider-gunships-new-105mm-gun) [S], its words read on 29 Dec 2026; no photograph was opened
+or used). So from above there is no box at all: one even barrel, with a bright cylinder along its back.
+
+| | Tries 1 and 2 | Tries 3 and 4 (not made yet) |
+| --- | --- | --- |
+| Shape | A barrel in an open olive box, a rod on each side | Parallel sides; a slotted flash hider, the triangular section, one bright recoil cylinder strapped on top; no box |
+| Words | "Cannon", "heavy", "thick", "cradle" | None of those: a straight steel pipe, modern, precision machinery |
+| Style taken from | The whole aircraft | **The picked 40 mm gun**, so that the two look like one maker's set |
+| Layout | The first drawing | Drawn afresh by [draw_ac130u_guns.py](../draw_ac130u_guns.py) |
+
+How long each part is, the cylinder's rod and its three straps are by eye [A]. **At most US$0.30, which would take the running total to US$3.00**: it was in the plan's "kept back" row. The request is listed under `waiting` in
+`config/art.json`, so the owner can run it from the Companion's art and sound plugin; the tries then come up on the Picks page. **Take it out of `waiting`, and add its row to "What was spent", once they are made.**
 
 **What was learnt: words alone did not keep a long round thing lying flat.** All three guns failed the same way, with the same camera wording that held for the body, the shield and the bomb. For try 2 two
 things changed at once: each gun got a flat layout drawing of our own ([draw_ac130u_guns.py](../draw_ac130u_guns.py)), and the wording said that every end is one straight line and no opening can be seen,
@@ -137,14 +173,16 @@ these can be used?". Seen at full size beside her other guns it has the same sla
 ## Her parts as cut (for the damage looks)
 
 Cut from the pick by Segment Anything on the processor ([ac130u-parts.json](ac130u-parts.json)), three times: the first left ragged wing roots, holes in the rear body and half the fuel tanks out; the second small gaps; the third
-covers all of her. Cockpit, forward, middle and rear body, tail, two wings (each with its own tank's two ends), four engines, two gear fairings. **It waits for the owner's word before anything is exported.**
+covers all of her. Cockpit, forward, middle and rear body, tail, two wings (each with its own tank's two ends), four engines, two gear fairings. **It waits for the owner's word before anything is exported**: since
+29 Dec 2026 it is a card of its own on the Picks page, `ac130u-parts-cut`, with one picture to accept or refuse.
 
 The tool changed with it: `scripts/art/name_parts.py` fills holes no other part claims, can give leftover patches to the nearest part (`"share_gaps"`), and takes 25 seconds for her in place of 269, by a faster filter that gave
 the old one's answer on every pixel of five masks.
 
 ## Owed
 
-- The owner's picks of the six small parts, and their word on her parts as cut (`ac130u-parts.json`), before anything is exported. Then the export, the masks and the damage looks.
-- The small parts to the art branches after their picks. Her body is there: try 1 on `art-masters`, tries 2 and 3 and the plan drawing on `art-references` (29 Dec 2026).
-- The ten icons: `ac130u-icons.json` asks for four tries of each on this PC, at no cost, in a night run on the owner's go. A dry run reads all
-  ten (29 Dec 2026). No icon is made yet.
+- The 105 mm gun's two new tries, run by the owner from the Companion, and their pick.
+- The owner's word on her parts as cut (card `ac130u-parts-cut`), before anything is exported. Then the export, the masks and the damage looks.
+- The 105 mm gun's new tries to the art branches after the pick. All the rest is there (29 Dec 2026).
+- The ten icons: `ac130u-icons.json` asks for four tries of each on this PC, at no cost. **They are queued for the night of 29 to 30 Dec 2026** (the owner: "Queue them for tonight, yes, please"), and come up on
+  the Picks page as each is finished.

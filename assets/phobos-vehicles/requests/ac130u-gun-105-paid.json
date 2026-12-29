@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ac130u-gun-105",
+    "title": "AC-130U Spooky II: 105 mm gun, drawn again",
+    "engine": "fal",
+    "model": "fal-ai/nano-banana-pro/edit",
+    "width": 1366,
+    "height": 2048,
+    "seeds": [
+      3,
+      4
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-vehicles/generated/ac130u-gun-40/ac130u-gun-40-2.png",
+        "role": "Image 1 is our own 40 mm gun for the same aircraft (the owner's pick, 29 Dec 2026): match its outline, colours, shading and small details; do not copy its spring or its cone"
+      },
+      {
+        "image": "assets/phobos-vehicles/references/ac130u-gun-105-plan.png",
+        "role": "Image 2 is our own flat layout drawing of this gun (draw_ac130u_guns.py, drawn afresh on 29 Dec 2026): copy its outline, proportions and parts exactly"
+      }
+    ],
+    "art_plan": {
+      "item": "Her 105 mm gun, asked for again in wholly new words and from a new layout, after \"they appear to be more like a pirate cannon from the 1800s\" (the owner, 29 Dec 2026)",
+      "node": "her 105 mm M102 howitzer; only the barrel and the recoil cylinder on top of it show from above, reaching out of her left side behind the 40 mm",
+      "this_request": "the barrel alone on white, pointing up; laid by script as a turret picture at her left side 20.4 m behind the nose, about 2.2 m beyond the side (agent's figures, measured on the picked body)",
+      "pixels": 211,
+      "design": "docs/development/vehicle-ac130u.md, GS34",
+      "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
+      "correction": "tries 1 and 2 had a barrel that widened toward its base, lying in an open olive box with a rod on each side. This one: parallel sides, no box, one bright recoil cylinder on top, a slotted flash hider with a triangular section behind it (The War Zone's captions of US Air Force photographs of the M102 on AC-130s), and the picked 40 mm gun as its style reference in place of the whole aircraft. The words cannon, heavy, thick and cradle are gone",
+      "context": "The Spooky II's 105 mm gun, behind the 40 mm. About 220 pixels long in the game. Tries 3 and 4: a straight modern barrel with one bright recoil cylinder on top, and no box under it.",
+      "slices": [
+        "gs-s1"
+      ]
+    },
+    "prompt": "FLAT DRAWING FROM STRAIGHT ABOVE, like a part laid out on a table and drawn by somebody on the ceiling. Only its top is seen. Its two ends are straight lines across. No end of it faces the viewer, and nothing in it is round, oval or open.\n\nBACKGROUND: plain pure white, the same everywhere, touching the black outline on every side. No shading, glow, gradient or shadow on it.\n\nDraw ONE long, slim, MODERN piece of precision machinery from a jet-age aircraft, alone and upright on the canvas, its narrow slotted end at the TOP. It is a straight steel pipe with a bright hydraulic cylinder strapped along its back. It is the same on its left and right, in the middle of the canvas, about 77 percent of the canvas tall. The pipe is about 9 percent of the canvas wide, and the collar at its foot about 20 percent.\n\nTHE PIPE HAS PARALLEL SIDES: exactly the same width at the top as at the bottom. It does not swell, taper or flare anywhere along its length.\n\nImage 1 is its smaller sister, our own finished picture: use the very same black outline, blue-grey steel colours, flat two-tone shading, thin panel lines and small bolts, so that the two look like one maker's set. Take its finish only, not its shape: draw no coil spring and no wide cone at the tip.\n\nImage 2 is our own flat layout of this object. Copy its outline, its proportions and the order of its parts exactly.\n\nIts parts, from TOP to BOTTOM:\n1. A short straight sleeve, a little wider than the pipe, with three short dark slots cut into each side. Its top edge is one straight line.\n2. Right behind it, a small triangular bracket: a wedge a little wider than the sleeve at its upper edge, narrowing down to the pipe's own width.\n3. The pipe: long, straight, even, dark blue-grey steel, with one long soft highlight.\n4. Along the middle of the pipe's lower half, ON TOP of it, one slimmer cylinder of bright polished steel, narrower than the pipe, so that the darker pipe shows on both sides of it. A thin bright rod runs out of its upper end for a short way.\n5. Three thin flat steel straps straight across both, one near the cylinder's upper end, one half way, one near the bottom.\n6. At the bottom, a short wide steel collar, a plain rectangle with four small bolts.\n\nCOLOURS: blue-grey gunmetal and bright polished steel only. No green, brown, olive, brass or wood.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline round every shape, flat cel shading in two or three tones, a few crisp small details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNothing else is in the picture: no box, tray, frame, stand, wheels or carriage under or beside the pipe, no rods at its sides, no aircraft, no people, smoke, flame, text, letters, numbers, symbols, dust or damage."
+  }
+]

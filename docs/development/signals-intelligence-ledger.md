@@ -1,6 +1,7 @@
 # The traffic ledger: the build plan of slice `si-s1` (29 Dec 2026)
 
-**Status (29 Dec 2026):** planned only. It waits for the owner's go, and two cards are open (`si-net-band`, `si-ledger-deals`).
+**Status (29 Dec 2026):** planned in full, not built. Both its cards were answered the same day ([the answers](#the-cards)), so **only the owner's go is
+missing**.
 
 This is the plan for rows **SI1, SI2 and SI35** of [signals intelligence](signals-intelligence.md): keep a true list of what goes over the
 air, make its kinds data, and give "what the colony knows" one name. Its slice is `si-s1` in `config/designs/si.json`.
@@ -92,7 +93,7 @@ Each is a Def (`PhobosTrafficKindDef`), so a modder adds one in XML. Every figur
 - **Each kind also says what reading it could teach** (who, where, when, what goods), as words for `si-s3` and `si-s6`. Nothing uses them yet.
 - **Trade is read, not copied**, by the rule that what can be worked out is never saved (`src/AGENTS.md`). The owner's save holds **5,253
   running deals** [M]; a quadrum's 1,000 to 1,800 new ones are all settled in one tick. Written down they would fill the list and be the same
-  facts twice. Each call's hour is worked out from its deal, the same after every load. Card `si-ledger-deals` asks.
+  facts twice. Each call's hour is worked out from its deal, the same after every load. [O, card `si-ledger-deals`: "Read from the deals already kept"]
 
 **Kinds that come later, each as data and one line at its own event:** a raid's own chatter (NR4, NR10, `si-s2`); numbers stations (NS2,
 `si-s3`); halls' orders (IN48, `wi-s6`); another faction's launch by its telemetry (`lc-s8`); a war's front (client states); a stored mind
@@ -112,26 +113,26 @@ Five Defs (`PhobosTrafficProtectionDef`), in order: **in clear · code words · 
 It is worked out, never saved. Its exact frequency inside a band is worked out from the same key, so a listener finds a net where it was
 yesterday.
 
-**Which band a message goes on** is card `si-net-band`. Whatever the answer, two things hold:
+**Each net keeps a day band and a night band** [O, card `si-net-band`: "A day band and a night band"], and two things hold beside it:
 
 - **Near ends talk on VHF or UHF** when that carries between them, by the one link sum. So a faction's close towns are never heard from far
   away, and only its long links are on shortwave.
 - **The air band is for flights alone**, or the sum would pick it for a town's trade.
 
-**The agent's lean: each net keeps a day band and a night band**, picked for the net once a quadrum from the bands its sets have, and each
+**How the two work**: they are picked for the net once a quadrum from the bands its sets have, and each
 message takes the better of the two at that hour. When neither carries, it waits. Real circuits worked much like this: ITU-R's report on fixed shortwave
 systems describes a planned schedule of frequency changes through the day, from which the operator would "select the best frequency from the
 limited set available" ([Report ITU-R F.2061, 2006](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-F.2061-2006-PDF-E.pdf), read 29 Dec 2026).
 Two bands, chosen by our own sum, are our simplification.
 
-**What each answer costs**, from the [intercept desk's mock-up](https://claude.ai/artifact/PZPukTwYD9BN2b2sL2FqNQ) (private to the owner;
+**What each answer on the card costs**, from the [intercept desk's mock-up](https://claude.ai/artifact/PZPukTwYD9BN2b2sL2FqNQ) (private to the owner;
 its source is kept outside git, at `mockups/intercept-desk` in the owner's folder for project data). This is a sum, not seen in play: one
 invented region, one faction's trade net (three pairs of towns, 296 deals in eight days), 100 sunspots, and somebody listening round the
 clock on the net's best single band, by our own link sum. Where two figures stand together, they are winter · summer.
 
 | Which band | Its bands, winter | Hours a day it can be heard | Deals heard | Deals that waited an hour or more |
 | --- | --- | --- | --- | --- |
-| **A day band and a night band** | 40 and 17 m | 13 · 10 | 119 · 112 | 47 · 35 |
+| **A day band and a night band** (chosen) | 40 and 17 m | 13 · 10 | 119 · 112 | 47 · 35 |
 | Whatever carries best | six, 80 to 15 m | 8 · 7 | 53 · 45 | 2 · 0 |
 | One fixed band | 40 m | 15 · 14 | 194 · 252 | 111 · 121 |
 
@@ -299,8 +300,8 @@ The other factions' boats (`sub-s11`) hear by the sonar's rule, whose facts abou
 | `rw-s6` (waits for the owner's word) | It replaces `config/save-lists.json` and `tests/test_save_list_keys.py` whole, and refuses if either changed. No other file in common: it edits how a ship is named and sent (`SeaTravellers.cs`, `GameComponent_PhobosSeaTraffic.cs`), while this hooks `RoadTravellers.Send`, which both go through | **Best: land `rw-s6` first.** Otherwise the build adds the same list to both its copies (its `base6` and `rw6` folders) and says so in its notes |
 | `sub-wm-s5-s6` (waits for the owner's word) | None. It edits the ways of learning and what is known of arms, never the kit's own store or rule | Either order |
 
-Both landing scripts were read against `config/decisions.json`: `rw-s6` puts its card before the first, and the submarine's cut two cards out and add at the end. So the two cards here
-stand before those two.
+Both landing scripts were read against `config/decisions.json`: `rw-s6` puts its card before the first, and the submarine's cut two cards out and add at the end. Since
+29 Dec 2026 only the submarine's two are left in that file: the two cards of this plan were answered and taken out.
 
 ## How it is proved
 
@@ -313,12 +314,12 @@ stand before those two.
 
 ## The cards
 
-In `config/decisions.json`, before the submarine's two. **An answer is not a go.**
+Asked and answered on 29 Dec 2026, on D'thorga Companion's Decisions page. **An answer is not a go.**
 
-| Card | Question | Options | The agent's lean |
-| --- | --- | --- | --- |
-| `si-net-band` | Which band does another faction's net use? | A day band and a night band · whatever carries best of all bands · one fixed band for each kind | **A day band and a night band**: close to what operators did, and somebody who learns the two can hear the net. One fixed band is easier still, at the price of waiting |
-| `si-ledger-deals` | How do the world's trade deals get on the air? | Read from the deals already kept · one line for each pair of towns · only near a home · leave trade out | **Read from the deals**: nothing is saved twice, and every town gets a usual to compare with |
+| Card | Question | Options | The agent's lean | The owner chose [O] |
+| --- | --- | --- | --- | --- |
+| `si-net-band` | Which band does another faction's net use? | A day band and a night band · whatever carries best of all bands · one fixed band for each kind | **A day band and a night band**: close to what operators did, and somebody who learns the two can hear the net. One fixed band is easier still, at the price of waiting | **A day band and a night band** |
+| `si-ledger-deals` | How do the world's trade deals get on the air? | Read from the deals already kept · one line for each pair of towns · only near a home · leave trade out | **Read from the deals**: nothing is saved twice, and every town gets a usual to compare with | **Read from the deals already kept** |
 
 ## The agent's own choices, for the owner to revise
 

@@ -126,7 +126,7 @@ tanks (since `gp-s2`).
     A cooler aircraft makes each flare worth more. Nothing that sees by heat is built yet except the lure rule, so that is all it does until shoulder missiles exist (RD12, designed).
   - **Weight**: 60 kg for her two engines [A, from the real kit's 38 kg and its fixed fittings].
   - **Needs**: Defs, and **an overlay on her nacelles, so it waits for its picture** (the shared rule: what an upgrade adds outside is drawn). The picture is shared with the
-    AC-130U's (`assets/phobos-vehicles/requests/ac130u-paid-record.md`): one heat shield, laid on by script. Slice `gp-s6`.
+    AC-130U's (`assets/phobos-vehicles/requests/ac130u-paid-record.md`): one heat shield, laid on by script. **It is picked** (try 1, the owner, 29 Dec 2026). Slice `gp-s6`.
   - **Risk**: none.
 - **GP2. The jamming pod is already hers** [code]. See [what she can fit today](#what-she-can-fit-today). The only work is words: her guide chapter should say so. No slice.
 
