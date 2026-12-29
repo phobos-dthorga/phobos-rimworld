@@ -115,7 +115,7 @@
       <key>HeavyCrewPlates</key>
       <label>Heavy crew plates</label>
       <displayLabel>true</displayLabel>
-      <description>A second, thicker layer of tiles over the armour kit in the cockpit and cabins: rifle rounds made to pierce armour no longer go through it. The tiles weigh 200 kg more, carried as cargo would be.</description>
+      <description>A second, thicker layer of tiles over the armour kit in the cockpit and cabins: rifle rounds made to pierce armour no longer go through it. The tiles weigh 200 kg more, carried as cargo would be. Either these or the titanium tubs.</description>
       <upgradeExplanation>Cockpit, forward cabin and aft cabin: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 200 kg less.\nKit weight: 200 kg more, carried as cargo.</upgradeExplanation>
       <icon>Phobos/Vehicles/C27J/Upgrades/HeavyCrewPlates</icon>
       <work>3000</work>
@@ -127,6 +127,9 @@
       <prerequisiteNodes>
         <li>ArmourKit</li>
       </prerequisiteNodes>
+      <disableIfUpgradeNodesEnabled>
+        <li>TitaniumTubs</li>
+      </disableIfUpgradeNodesEnabled>
       <upgrades>
         <li Class="Vehicles.VehicleUpgrade">
           <armor>
@@ -172,6 +175,76 @@
       </upgrades>
       <ingredients>
         <PhobosVehicles_CeramicArmourTile>8</PhobosVehicles_CeramicArmourTile>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Titanium tubs (GP24, slice gp-s8.3; D'thorga Vehicles 0.199.0): the Spartan's tier on the Osprey, by the owner's choice of 30 Dec 2026 ("Yes, both").
+           Rifle to Heavy machine gun over the armour kit's own places, in the heavy plates' stead, so the two are either/or and share a row. 950 kg [A]:
+           19 plates of 50 kg, the Spartan's 1,200 kg over the armour kit's 360 against her crew armour's 450. -->
+      <key>TitaniumTubs</key>
+      <label>Titanium tubs</label>
+      <displayLabel>true</displayLabel>
+      <description>Thick titanium plates welded into a tub round the cockpit, and others round the cabins: heavy machine gun rounds no longer go through them, though autocannon shells and missiles still do. No real transport carries as much. They weigh 950 kg, carried as cargo would be. Either these or the heavy crew plates.</description>
+      <upgradeExplanation>Cockpit, forward cabin and aft cabin: from rifle to heavy machine-gun armour, which stops heavy machine gun bullets made to pierce armour.\nCargo room: 950 kg less.\nKit weight: 950 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/C27J/Upgrades/TitaniumTubs</icon>
+      <work>6500</work>
+      <gridCoordinate>(29, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_HeavyAircraftArmour</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>ArmourKit</li>
+      </prerequisiteNodes>
+      <disableIfUpgradeNodesEnabled>
+        <li>HeavyCrewPlates</li>
+      </disableIfUpgradeNodesEnabled>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>Cockpit</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>ForwardCabin</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>AftCabin</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-950</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>950</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_TitaniumPlate>19</PhobosVehicles_TitaniumPlate>
+        <Steel>50</Steel>
       </ingredients>
     </li>
     <li>
@@ -244,6 +317,80 @@
       <ingredients>
         <PhobosVehicles_CeramicArmourTile>10</PhobosVehicles_CeramicArmourTile>
         <Steel>80</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Heavy engine guards (GP24, slice gp-s8.3): the Spartan's, over the guards in the nacelles, Rifle to Armour-piercing rifle. 300 kg [A]: six plates. -->
+      <key>HeavyEngineGuards</key>
+      <label>Heavy engine guards</label>
+      <displayLabel>true</displayLabel>
+      <description>Titanium plates over the guards of each engine and its proprotor gearbox: rifle rounds made to pierce armour no longer go through to them. They do nothing for the fuel tanks, or for the shaft that joins the two rotors. The plates weigh 300 kg more, carried as cargo would be.</description>
+      <upgradeExplanation>Both engines and both proprotor gearboxes: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 300 kg less.\nKit weight: 300 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/C27J/Upgrades/HeavyEngineGuards</icon>
+      <work>4000</work>
+      <gridCoordinate>(17, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_HeavyAircraftArmour</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>EngineGuards</li>
+      </prerequisiteNodes>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>LeftEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftProprotorGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightProprotorGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-300</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>300</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_TitaniumPlate>6</PhobosVehicles_TitaniumPlate>
+        <Steel>40</Steel>
         <ComponentIndustrial>2</ComponentIndustrial>
       </ingredients>
     </li>
@@ -385,7 +532,7 @@
       <description>An M240 machine gun on the open ramp, worked by the crew chief, covering the ground behind the aircraft. Either this or the .50.</description>
       <icon>Phobos/Vehicles/Osprey/Upgrades/RampGun762</icon>
       <work>2000</work>
-      <gridCoordinate>(29, 7)</gridCoordinate>
+      <gridCoordinate>(34, 7)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>
       <researchPrerequisites>
         <li>PhobosResearch_OspreyRampGun</li>
@@ -440,7 +587,7 @@
       <description>A heavy .50 machine gun on the open ramp, worked by the crew chief: slower to swing, and it hits much harder and further. Either this or the 7.62 mm.</description>
       <icon>Phobos/Vehicles/Osprey/Upgrades/RampGun50</icon>
       <work>2500</work>
-      <gridCoordinate>(34, 7)</gridCoordinate>
+      <gridCoordinate>(39, 7)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>
       <researchPrerequisites>
         <li>PhobosResearch_OspreyRampGun</li>
@@ -559,7 +706,7 @@
       <description>A three-barrelled .50 gun fixed beneath the nose. It points straight ahead and fires on attack runs only, eight or so passes to a full load. It weighs 210 kg with its rounds, carried as cargo would be.</description>
       <icon>Phobos/Vehicles/Osprey/Upgrades/NoseGun</icon>
       <work>3500</work>
-      <gridCoordinate>(39, 7)</gridCoordinate>
+      <gridCoordinate>(7, 7)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>
       <researchPrerequisites>
         <li>PhobosResearch_OspreyNoseGun</li>

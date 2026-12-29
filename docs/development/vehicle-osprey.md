@@ -238,6 +238,7 @@ a width of 5, and the armour kit adds Skin to Rifle by `Add` (0.35 and 0.27; 6 m
 `scripts/check-vehicle-armour.py` holds every part and the kit to its class on both scales.
 
 **The Spartan's protection on the Osprey** (D'thorga Vehicles 0.197.0, 30 Dec 2026): heavy crew plates, guards for its engines and gearboxes, and fire bottles for its engines and crew.
+**Since 0.199.0** also titanium tubs and heavy engine guards, and it leaves the factory with fire bottles, lined tanks, nitrogen and heat suppressors, as the real one.
 What was built, what was left out and why: [protection for our aircraft](aircraft-protection.md#what-gp-s8-built).
 
 ### Guns
@@ -316,8 +317,10 @@ overlay. Node keys are fixed here, before the first picture.
 | Belly | `BellyGun` | The remote minigun; 360 kg | | 1 |
 | Nose | `NoseGun` | A fixed .50 for attack runs; 210 kg. Goes with `TerrainRadar` (owner, 23 Dec 2026) | | Vehicles 0.175.0 |
 | Protection | `ArmourKit` | Cockpit and cabin to the Rifle class; 360 kg | | 1 |
-| | `HeavyCrewPlates` | The same three places to the Armour-piercing rifle class; 200 kg **[A]** | Needs `ArmourKit` | Vehicles 0.197.0 |
+| | `HeavyCrewPlates` | The same three places to the Armour-piercing rifle class; 200 kg **[A]** | Needs `ArmourKit`; either this or `TitaniumTubs` | Vehicles 0.197.0 |
+| | `TitaniumTubs` | The same three places to the Heavy machine-gun class; 950 kg **[A]** | Needs `ArmourKit`; either/or | Vehicles 0.199.0 |
 | | `EngineGuards` | Both engines and proprotor gearboxes from Splinter to Rifle; 300 kg **[A]** | | Vehicles 0.197.0 |
+| | `HeavyEngineGuards` | The same four to the Armour-piercing rifle class; 300 kg **[A]** | Needs `EngineGuards` | Vehicles 0.199.0 |
 | | `InfraredJammer` | Countermeasures | | 1 |
 | Flying | `CabinOxygen` | Troops at the design cruise height | | 1 |
 | | `TerrainRadar` | Full speed at night and in weather | | 1 |
@@ -340,13 +343,17 @@ except the belly gun's 360 kg [A].
 ```mermaid
 flowchart TB
   subgraph alt1 ["Only one of these"]
+    HeavyCrewPlates["Heavy crew plates"]
+    TitaniumTubs["Titanium tubs"]
+  end
+  subgraph alt2 ["Only one of these"]
     RampGun762["Ramp gun, 7.62 mm"]
     RampGun50["Ramp gun, .50"]
   end
   SecondHook["Second cargo hook"]
   ArmourKit["Armour kit"]
-  HeavyCrewPlates["Heavy crew plates"]
   EngineGuards["Engine and gearbox guards"]
+  HeavyEngineGuards["Heavy engine guards"]
   InfraredJammer["Infrared jammer"]
   TerrainRadar["Terrain-following radar"]
   InletBarrier["Inlet barrier"]
@@ -354,6 +361,8 @@ flowchart TB
   NoseGun["Nose gun, .50"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   ArmourKit --> HeavyCrewPlates
+  ArmourKit --> TitaniumTubs
+  EngineGuards --> HeavyEngineGuards
   ArmourKit --> PhobosSpallLiner
   classDef tiein stroke-dasharray: 5 5
   class PhobosSpallLiner tiein

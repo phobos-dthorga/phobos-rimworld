@@ -701,6 +701,14 @@
       "depth": "flat",
       "note": "Vehicle Framework armour, carried weight"
     },
+    "Phobos_Osprey_UpgradeTree/TitaniumTubs": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Osprey_UpgradeTree/HeavyEngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
     "Phobos_Osprey_UpgradeTree/InfraredJammer": {
       "depth": "flat",
       "note": "never runs out",

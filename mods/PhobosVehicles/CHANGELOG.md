@@ -4,6 +4,27 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.199.0] - 2026-12-30 - Draft
+
+The V-22 Osprey comes with the protection the real one has from new, and can take the Spartan's titanium: slice gp-s8.2 and slice gp-s8.3 (GP24 of docs/development/aircraft-protection.md, "What gp-s8 built"), on the
+owner's answers of 30 Dec 2026, "All of them, from new" and "Yes, both", in one commit with D'thorga Framework 0.1007.0, which it needs. Every figure is the agent's, for the owner to revise. No setting is added,
+removed or given a new default.
+
+### Added
+
+- **Titanium tubs for the Osprey.** Heavy machine gun rounds no longer go through to its cockpit and cabins. They need the armour kit, weigh 950 kg, and take the place of the heavy crew plates.
+- **Heavy engine guards for the Osprey.** Rifle rounds made to pierce armour no longer go through to its engines and rotor gearboxes. They go over its engine guards and weigh 300 kg.
+
+### Changed
+
+- **Every Osprey comes with fire bottles, self-sealing tanks and a nitrogen system, free.** Yours get them too, once, and so do raiders'. They weigh about 320 kg, so it carries that much less. One you take off stays off.
+- **The Osprey hides a third of its engines' heat.** Each flare counts for half as much again. It weighs nothing, and there is nothing to fit.
+- **Its guns sit further along on its Upgrades tab**, to leave the tubs their place. A gun already fitted stays fitted.
+
+### Save compatibility
+
+- Safe to add mid-game. A full Osprey may have to leave 320 kg behind. One with tank foam keeps its foam and gets no nitrogen system.
+
 ## [0.198.1] - 2026-12-30 - Draft
 
 Painted pictures in place of drawn and borrowed ones, all the owner's picks of 30 Dec 2026: slice gp-s1.4, slice gp-s6.2 and slice gp-s7.2 (docs/development/aircraft-protection.md), and the engine kit's icon, toward slice

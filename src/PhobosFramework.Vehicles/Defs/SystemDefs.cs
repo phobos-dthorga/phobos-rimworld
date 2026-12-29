@@ -955,6 +955,9 @@ public class PhobosVehicleLoadoutDef : Def
     /// A child loadout adds to its parent's list. Any faction's vehicles.
     /// </summary>
     public List<PhobosVehicleFittingDef> factoryFittings = new();
+    /// <summary>The same, but on every free part it suits (Framework 0.1007.0): a liner in each fuel tank, say. A fitting stands in this list or in
+    /// <see cref="factoryFittings"/>, never both.</summary>
+    public List<PhobosVehicleFittingDef> factoryFittingsEveryPart = new();
     /// <summary>The same, for a vehicle that counts as military: armed, or a loadout rated military against EMP (as EMP hardening decides).</summary>
     public List<PhobosVehicleFittingDef> factoryFittingsMilitary = new();
     /// <summary>This aircraft's own cruising figures (Framework 0.141.0), in place of its flight profile's; null to use the profile's.</summary>

@@ -90,36 +90,35 @@ her belly gun**, which swings ahead until its last round, **or her nose gun**.
   in it until **Open cabin** ([walk-in cabins](camping.md#walk-in-cabins)). With the **litter kit**, 6 seats and 8 litters, where
   doctors aboard tend the wounded in flight; with a ferry tank, 8 seats.
 - **Fast-rope bar**: hovering steadily, **Rope down** puts the passengers and crew chief down two ropes behind the ramp.
-  **Stop** sends nobody more.
+  **Stop** sends nobody more. It takes no order until the last is down.
 - **Rescue hoist**: **Hoist** lifts someone of yours within 3 cells of the ground behind the ramp, or lowers someone,
   about a minute each (up to 272 kg with their gear). It needs someone else awake aboard and **draws heavily on the battery: keep
   the engines running**.
 
-It takes no other order until the last person is off a line.
-
 ### Upgrades and guns
 
 Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-osprey)). **Weights count as cargo.**
+**It comes with** [fire bottles](vehicle-damage-and-repairs.md#fire), [self-sealing tanks and nitrogen](vehicle-damage-and-repairs.md#fuel-tanks), and engines that hide a third of their heat.
 
 | Upgrade | What it does |
 | --- | --- |
 | **Litter kit, ferry tank, cabin oxygen, two cargo hooks** | As on every aircraft ([fittings](aircraft-and-sling-loads.md)); one hook slings 4,536 kg, both 6,804 |
-| **Armour kit** | Rifle-proof cockpit and cabins, and armoured glass; 360 kg |
-| **Heavy crew plates** (after the kit and **heavy aircraft armour**) | Stop armour-piercing rifle rounds there too; 200 kg |
-| **Engine and gearbox guards** | Rifle-proof; the fuel tanks stay bare; 300 kg |
-| **Spall liner** (Combat Extended; after the armour kit) | Six panels, 150 kg, as on the [trucks](truck-armour.md#spall); re-lined once a sixth is worn |
-| **Infrared jammer** | Air defences hit far less often; draws power |
-| **Terrain-following radar** | A fuller nose; draws power. Switched on, it flies low between places, under enemy radars |
-| **Inlet barrier** | Keeps most of the dust out, for a little engine power |
-| **Ramp gun, 7.62 mm or .50** (one mount) | The **crew chief** works it, 60 degrees to each side of straight back. The .50 is slower and hits harder |
+| **Armour kit** | Rifle-proof cockpit and cabins, armoured glass; 360 kg |
+| **Heavy crew plates** or **titanium tubs** (after the kit and **heavy aircraft armour**) | Stop armour-piercing rifle rounds there; 200 kg. The tubs stop heavy machine guns; 950 kg |
+| **Engine and gearbox guards** | Rifle-proof; 300 kg. **Heavy engine guards** stop armour-piercing rounds; 300 kg more |
+| **Spall liner** (Combat Extended; after the armour kit) | Six panels, 150 kg, as on the [trucks](truck-armour.md#spall) |
+| **Infrared jammer** | Air defences hit less often; draws power |
+| **Terrain-following radar** | Switched on, it flies low between places, under enemy radars; draws power |
+| **Inlet barrier** | Keeps most dust out, for a little power |
+| **Ramp gun, 7.62 mm or .50** | The **crew chief** works it, 60 degrees to each side of straight back. The .50 is slower, hits harder |
 | **Belly gun** | A minigun that **fires all round by itself**, low or high rate; it needs power. 360 kg |
 | **Nose gun, .50** | Fixed ahead, **attack runs only**: about eight passes. 210 kg |
 
-**Colonists fill the guns while it is parked**: 7.62x51 mm NATO or .50 BMG under Combat Extended's ammunition, otherwise a little steel. A gun stops if
-the aft cabin (nose gun: the cockpit) is wrecked.
+**Colonists fill the guns while it is parked**: 7.62x51 mm NATO or .50 BMG under Combat Extended, otherwise steel. A gun stops if
+the aft cabin (nose gun: cockpit) is wrecked.
 
-**Raiders may come in by Osprey**, up to three from an industrial or better faction, landing beyond your turrets or roping in close.
-Bring one down whole and [claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
+**Raiders may come in by Osprey**, up to three, landing beyond your turrets or roping in close.
+Down one whole and [claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
 
 **Only a town that keeps aircraft raids by air**, while **Enemies plan their raids** and **A beaten raid weakens the town it came from**
 are on (both start on). A large town has one to three; **one you shoot down is gone** for about fifteen days.

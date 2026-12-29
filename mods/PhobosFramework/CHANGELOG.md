@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1007.0] - 2026-12-30 - Draft
+
+A vehicle can leave the factory with a fitting on every part it suits, for the V-22 Osprey's three fuel tanks: slice gp-s8.2 (docs/development/aircraft-protection.md, "What gp-s8 built"), in one commit with D'thorga
+Vehicles 0.199.0. No setting is added, removed or given a new default.
+
+### For modders
+
+- A loadout has a new list, factoryFittingsEveryPart. It works as factoryFittings does, but fills every free part a fitting suits instead of the first.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1006.0] - 2026-12-30 - Draft
 
 Height protects every aircraft over a map, and a burst on the ground does not reach one (docs/development/aircraft-protection.md, "What gp-s5 built"): slice gp-s5.3, row GP3, on the owner's answers of 30 Dec 2026,

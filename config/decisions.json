@@ -62,59 +62,6 @@
    ]
   },
   {
-   "id": "gp-osprey-tubs",
-   "question": "Should the V-22 Osprey get the titanium tubs and heavy engine guards too, as the C-27J Spartan has?",
-   "context": "They are the one tier no real transport carries. You asked for it on the Spartan. The tubs would stop heavy machine gun rounds at the Osprey's cockpit and cabins, for about 950 kg, and the heavy guards would stop armour-piercing rifle rounds at its engines, for about 300 kg. The Osprey carries 5,600 kg, and a loaded one already has to roll to take off on a hot day.",
-   "options": [
-    {
-     "id": "no",
-     "label": "No, the Spartan only",
-     "detail": "The Osprey stops at armour-piercing rifle rounds for its crew and ordinary rifle rounds for its engines. The Spartan stays the one to send into heavy fire."
-    },
-    {
-     "id": "yes",
-     "label": "Yes, both",
-     "detail": "Two more upgrades on the Osprey, made from the same titanium armour plates. A small piece of work: definitions and a Combat Extended patch."
-    }
-   ],
-   "lean": "no",
-   "why": "Weight costs the Osprey more than it costs the Spartan, because it hovers. Leaving the tier to the Spartan also gives each aircraft something the other lacks.",
-   "from": "docs/development/aircraft-protection.md",
-   "asked": "2026-12-30",
-   "slices": [
-    "gp-s8"
-   ]
-  },
-  {
-   "id": "gp-osprey-from-new",
-   "question": "Every real Osprey leaves the factory with fire extinguishing, self-sealing tanks filled with nitrogen, and heat suppressors. Should ours?",
-   "context": "In the game today you buy the first two for it, as for any vehicle: two fire bottles, a liner for each tank and the nitrogen system, about 320 kg in all. Heat suppressors come next, and make each flare worth more. Whatever is fitted from new goes to every Osprey once, free: new ones, yours that already fly, and raiders'. One you take off stays off.",
-   "options": [
-    {
-     "id": "all",
-     "label": "All of them, from new",
-     "detail": "As the real one. It carries about 320 kg less, the nitrogen system draws a little power while the engines run, and a raider's Osprey is as hard to burn as yours."
-    },
-    {
-     "id": "heat",
-     "label": "Heat suppressors only",
-     "detail": "They are part of its engine nacelles, so they weigh nothing extra. The bottles and the tank protection stay things you make and fit."
-    },
-    {
-     "id": "none",
-     "label": "Nothing from new",
-     "detail": "The bottles and tank protection stay as they are, and the heat suppressors become an upgrade you build, as on the Spartan."
-    }
-   ],
-   "lean": "all",
-   "why": "It is what the real one has, and it sets the Osprey apart from the Spartan, which has to be given all of this. It is also a costly aircraft that lands under fire.",
-   "from": "docs/development/aircraft-protection.md",
-   "asked": "2026-12-30",
-   "slices": [
-    "gp-s8"
-   ]
-  },
-  {
    "id": "si-numbers-who",
    "question": "Which factions run a numbers station: any with an enemy, or only those at war or planning an attack?",
    "context": "Since Signals and Society 0.610.0 numbers stations are on the air: a voice on shortwave that reads figures to spies nobody sees. Your earlier card said that each industrial faction with spies, client states or wars runs one, by real events. Nobody has spies yet, so the build takes a faction with any enemy: four lists a day in peace, more for each war and each attack it plans.",

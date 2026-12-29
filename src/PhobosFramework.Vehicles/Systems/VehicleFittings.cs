@@ -1657,7 +1657,8 @@ public sealed class VehicleFittings
 
     /// <summary>
     /// What the vehicle left the factory with (Framework 0.356.0; docs/development/vehicle-standard.md, VS3): each of its loadout's factory
-    /// fittings, and its military ones when it counts as military, given once, free, on the first free part it suits, whether the vehicle is
+    /// fittings, and its military ones when it counts as military, given once, free, on the first free part it suits (or on each, for the loadout's
+    /// every-part list, Framework 0.1007.0), whether the vehicle is
     /// new or from a save made before. Each is remembered by name whether it fitted or found no room, so one the player removes stays removed
     /// and a later version adding to the list gives only what is new. Says so to the player for their own vehicles. Changes only this
     /// vehicle's list of fittings: nothing is spawned.
@@ -1665,9 +1666,10 @@ public sealed class VehicleFittings
     public void GiveFactoryFittings()
     {
         PhobosVehicleLoadoutDef? loadout = comp.Props.loadout;
-        if (loadout == null || loadout.factoryFittings.Count + loadout.factoryFittingsMilitary.Count == 0) return;
+        if (loadout == null || loadout.factoryFittings.Count + loadout.factoryFittingsEveryPart.Count + loadout.factoryFittingsMilitary.Count == 0) return;
         List<string>? given = null;
         GiveFactory(loadout.factoryFittings, ref given);
+        GiveFactory(loadout.factoryFittingsEveryPart, ref given, everyPart: true);
         if (loadout.factoryFittingsMilitary.Count > 0 && CountsAsMilitary(loadout)) GiveFactory(loadout.factoryFittingsMilitary, ref given);
         if (given == null) return;
         Changed();
@@ -1691,7 +1693,7 @@ public sealed class VehicleFittings
         if (any) Changed();
     }
 
-    void GiveFactory(List<PhobosVehicleFittingDef> list, ref List<string>? given)
+    void GiveFactory(List<PhobosVehicleFittingDef> list, ref List<string>? given, bool everyPart = false)
     {
         foreach (PhobosVehicleFittingDef def in list)
         {
@@ -1699,11 +1701,23 @@ public sealed class VehicleFittings
             // Framework 0.359.0: a vehicle with no bay for it at all is not marked as given, so it comes with it once a bay is added.
             if (!HasBayFor(def)) continue;
             factoryGiven.Add(def.defName);
-            if (Has(def) || !Suits(def)) continue;
-            string? key = FreePartFor(def);
-            if (key == null) continue;
-            fitted.Add(new FittedPart { partKey = key, def = def });
-            (given ??= new List<string>()).Add(def.label);
+            if (!everyPart && Has(def) || !Suits(def)) continue;
+            bool any = false;
+            foreach (string key in PartKeysFor(def).Distinct().Where(k => FittedOn(k) == null).Take(everyPart ? int.MaxValue : 1).ToList())
+            {
+                // Framework 0.1007.0: a part that lies broken goes without until it is whole, and one of a salvaged grade holds nothing. Given to either, it
+                // would be told of as lost a moment later.
+                if (comp.Vehicle.statHandler?.GetComponent(key) is not { } part) continue;
+                if (PartRefusal(part) != null)
+                {
+                    if (part.Health <= 0f && comp.Vehicle.Faction == Faction.OfPlayer) RememberLost(key, def);
+                    continue;
+                }
+                orders.RemoveAll(o => o.partKey == key && o.fitting == def);    // already ordered: it is here now, free
+                fitted.Add(new FittedPart { partKey = key, def = def });
+                any = true;
+            }
+            if (any) (given ??= new List<string>()).Add(def.label);
         }
     }
 

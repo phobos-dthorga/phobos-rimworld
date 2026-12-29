@@ -152,4 +152,76 @@
       </armor>
     </value>
   </Operation>
+  <!-- The titanium tier (D'thorga Vehicles 0.199.0), as the Spartan's: tubs, Rifle to Heavy machine gun; heavy engine guards, Rifle to
+       Armour-piercing rifle. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_Osprey_UpgradeTree"]/nodes/li[key="TitaniumTubs"]/upgrades/li[@Class="Vehicles.VehicleUpgrade"]/armor</xpath>
+    <value>
+      <armor>
+        <li>
+          <key>Cockpit</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>22</ArmorRating_Sharp>
+            <ArmorRating_Blunt>210</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>ForwardCabin</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>22</ArmorRating_Sharp>
+            <ArmorRating_Blunt>210</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>AftCabin</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>22</ArmorRating_Sharp>
+            <ArmorRating_Blunt>210</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+      </armor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_Osprey_UpgradeTree"]/nodes/li[key="HeavyEngineGuards"]/upgrades/li[@Class="Vehicles.VehicleUpgrade"]/armor</xpath>
+    <value>
+      <armor>
+        <li>
+          <key>LeftEngine</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>7</ArmorRating_Sharp>
+            <ArmorRating_Blunt>80</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>RightEngine</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>7</ArmorRating_Sharp>
+            <ArmorRating_Blunt>80</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>LeftProprotorGearbox</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>7</ArmorRating_Sharp>
+            <ArmorRating_Blunt>80</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+        <li>
+          <key>RightProprotorGearbox</key>
+          <type>Add</type>
+          <statModifiers>
+            <ArmorRating_Sharp>7</ArmorRating_Sharp>
+            <ArmorRating_Blunt>80</ArmorRating_Blunt>
+          </statModifiers>
+        </li>
+      </armor>
+    </value>
+  </Operation>
 </Patch>

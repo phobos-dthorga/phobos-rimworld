@@ -322,7 +322,7 @@
       },
       "after": ["gp-s1", "gp-s2", "gp-s3", "gp-s4"],
       "rows": ["GP24"],
-      "tests": ["3620", "3621", "3622", "3623", "3624"],
+      "tests": ["3620", "3621", "3622", "3623", "3624", "3764", "3765", "3766", "3767"],
       "pieces": [
         {
           "id": "gp-s8.1",
@@ -342,10 +342,30 @@
         },
         {
           "id": "gp-s8.2",
-          "name": "The Osprey's heat suppressors",
+          "name": "What the Osprey has from new: heat suppressors, fire bottles, lined tanks and nitrogen",
           "rows": ["GP24"],
-          "waits": [
-            "card gp-osprey-from-new: built in, as on every real one, or an upgrade"
+          "tests": ["3766", "3767"],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.1007.0"
+            },
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.199.0"
+            }
+          ]
+        },
+        {
+          "id": "gp-s8.3",
+          "name": "Titanium tubs and heavy engine guards for the Osprey",
+          "rows": ["GP24"],
+          "tests": ["3764", "3765"],
+          "built": [
+            {
+              "mod": "PhobosVehicles",
+              "version": "0.199.0"
+            }
           ]
         }
       ]

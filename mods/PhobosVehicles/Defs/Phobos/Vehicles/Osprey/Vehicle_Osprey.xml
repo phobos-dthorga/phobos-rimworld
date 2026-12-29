@@ -51,6 +51,9 @@
       <CargoCapacity>5600</CargoCapacity>
       <RepairRate>0.4</RepairRate>
       <AccelerationRate>0.03</AccelerationRate>
+      <!-- The real one's heat suppressors, in its nacelles from new [P]: a third of its heat hidden, the Spartan's kit's figure [A], and nothing on the
+           scales (D'thorga Vehicles 0.199.0; aircraft-protection.md, GP24; the owner's choice of 30 Dec 2026, "All of them, from new"). -->
+      <Phobos_ExhaustHeatHidden>0.33</Phobos_ExhaustHeatHidden>
     </vehicleStats>
     <race>
       <baseBodySize>10</baseBodySize>
@@ -1368,5 +1371,16 @@
         </add>
       </li>
     </partRoles>
+    <!-- From new, as the real one [P] (D'thorga Vehicles 0.199.0; aircraft-protection.md, GP24; the owner's choice of 30 Dec 2026, "All of them, from
+         new"): fire bottles for the engines and the crew, a nitrogen system, and a liner in each of its three tanks. About 320 kg in all. Each once,
+         free, to any side's Osprey, new or in a save. The aircraft loadout's own list stays (a child adds to it). -->
+    <factoryFittings>
+      <li>PhobosFitting_SuppressionEngine</li>
+      <li>PhobosFitting_SuppressionCrew</li>
+      <li>PhobosFitting_FuelTankInerting</li>
+    </factoryFittings>
+    <factoryFittingsEveryPart>
+      <li>PhobosFitting_SelfSealingTank</li>
+    </factoryFittingsEveryPart>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 </Defs>
