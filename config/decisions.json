@@ -257,6 +257,35 @@
    "slices": [
     "am-s4"
    ]
+  },
+  {
+   "id": "gp-titanium-pictures",
+   "question": "The titanium armour plate and the Spartan's two new upgrades have pictures drawn by script. Keep them, or have them painted?",
+   "context": "The plate lies in a stockpile or is carried, and shows two bevelled plates with bolt holes. The icons show a pilot's seat in a titanium tub, and an engine with a thick plate under it. All three are in the game from D'thorga Vehicles 0.196.0, so you can look at them first: test rows 3610 to 3612.",
+   "options": [
+    {
+     "id": "plate",
+     "label": "Paint the plate only",
+     "detail": "Two tries of the paid model for you to pick from, about US$0.10 each. The two icons stay as they are."
+    },
+    {
+     "id": "all",
+     "label": "Paint all three",
+     "detail": "The plate as above. The two icons are made on this PC while you are not in a game, and then you pick."
+    },
+    {
+     "id": "keep",
+     "label": "Keep all three",
+     "detail": "Nothing is spent, and nothing more is made."
+    }
+   ],
+   "lean": "plate",
+   "why": "The plate lies beside the ceramic tile and the hold mat, which are painted, so it is the one that looks out of place. The icons are read at a small size, where a plain drawing is clear.",
+   "from": "docs/development/aircraft-protection.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "gp-s7"
+   ]
   }
  ]
 }

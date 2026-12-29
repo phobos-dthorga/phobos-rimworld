@@ -1021,11 +1021,19 @@
       "depth": "flat",
       "note": "Vehicle Framework armour, carried weight"
     },
+    "Phobos_C27J_UpgradeTree/TitaniumTubs": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
     "Phobos_C27J_UpgradeTree/HoldMatting": {
       "depth": "flat",
       "note": "Vehicle Framework armour, carried weight"
     },
     "Phobos_C27J_UpgradeTree/EngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_C27J_UpgradeTree/HeavyEngineGuards": {
       "depth": "flat",
       "note": "Vehicle Framework armour, carried weight"
     },

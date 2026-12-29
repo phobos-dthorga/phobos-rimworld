@@ -1029,8 +1029,10 @@
           "Phobos_C27J_UpgradeTree.FireTank": "2 to ;",
           "Phobos_C27J_UpgradeTree.CrewArmour": 1,
           "Phobos_C27J_UpgradeTree.HeavyCrewPlates": 1,
+          "Phobos_C27J_UpgradeTree.TitaniumTubs": 1,
           "Phobos_C27J_UpgradeTree.HoldMatting": 1,
           "Phobos_C27J_UpgradeTree.EngineGuards": 1,
+          "Phobos_C27J_UpgradeTree.HeavyEngineGuards": 1,
           "Phobos_C27J_UpgradeTree.ArmouredGlazing": 1,
           "Phobos_C27J_UpgradeTree.ManualReversion": 1,
           "Phobos_*_UpgradeTree.PhobosBodyPlates": "1 to ,",
@@ -1210,7 +1212,7 @@
           },
           {
             "title": "C-27J Spartan",
-            "words": "**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour and its cable controls go with any of them; the heavy crew plates, the armoured glazing and the spall liner need the crew armour first.",
+            "words": "**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour and its cable controls go with any of them. The heavy crew plates **or** the titanium tubs, the armoured glazing and the spall liner need the crew armour first; the heavy engine guards need the engine guards.",
             "things": [
               "Phobos_C27J_UpgradeTree.*"
             ]

@@ -1,7 +1,7 @@
 # Protection for our aircraft: a Spartan gunship that survives (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows GP1 to GP26. **Built last: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was
-built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
+**Status (30 Dec 2026):** designed, rows GP1 to GP26. **Built last: her titanium tubs and heavy engine guards, GP19 (slice `gp-s7`; Vehicles 0.196.0); [what was built](#what-gp-s7-built).**
+**Built before them: fuel tanks that survive, for any vehicle, GP12 to GP15 (slice `gp-s2`; Framework 0.977.0, Vehicles 0.192.0); [what was built](#what-gp-s2-built).** **Built: her armour, GP6 to GP11 with GP20, GP21's first two goods and GP23's raiders (slice `gp-s1`; Framework 0.975.0, Vehicles 0.190.0), with
 borrowed icons on the five kits until their own are picked (the owner's go, 29 Dec 2026: piece `gp-s1.2`; the two goods have theirs since Vehicles 0.192.5, piece `gp-s1.3`); [what was built](#what-gp-s1-built). Built too: her fire bottles and cable controls, GP16 and GP17 (slices `gp-s3` and `gp-s4.1`; Framework 0.976.0, Vehicles 0.191.0);
 [what was built](#what-gp-s3-and-gp-s4-built).** Not built: everything else. Its slices are in
 `config/designs/gp.json`; its five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and so were three more the same day: the armour's own pictures, fire in the air (GP26) and a standby pump (GP18). None waits. Its sister record is [the AC-130U Spooky II](vehicle-ac130u.md).
@@ -284,12 +284,13 @@ armour record's [code]: Skin 2 mm, Splinter 5, Rifle 8, Armour-piercing rifle 15
 
 ## Beyond reality
 
-- **GP19. Titanium tubs** [O for the tier, A for everything in it]. A welded titanium tub around the cockpit, another around the gun station, and heavier guards on the engines.
+- **GP19. Titanium tubs** [**built**, `gp-s7`; O for the tier, A for everything in it]. A welded titanium tub around the cockpit, another around the gun station, and heavier guards on the engines.
   **Needs crew armour**; it takes the place of the heavy crew plates (either one or the other).
   - **Real basis**: the A-10's tub [S]. **No real transport carries one, and the guide says so**: it is a gameplay choice.
   - **Here**: cockpit and aft hold to **Heavy machine gun**; engines and gearboxes to **Armour-piercing rifle**. Autocannon and missiles still go through. Her wings, tail and
     forward hold stay as they were: she can still be shot down, but her people and her guns are much harder to kill.
-  - **Weight**: 1,500 kg [A]: the A-10's 540 kg is for one seat; hers cover two pilots and a gun crew. Worked out by plate area when built.
+  - **Weight**: 1,500 kg [A]: the A-10's 540 kg is for one seat; hers cover two pilots and a gun crew. **Worked out by plate area when built**, and it came to the same: 1,200 kg of
+    tubs and 300 kg of engine plates.
   - **Where it truly belongs**: on [the Spook](vehicle-ac130u.md), whose real armour was specified against a 37 mm shell. On the Spartan it is the authored tier.
   - **Risk**: none to the player. Slice `gp-s7`.
 
@@ -313,10 +314,11 @@ All [A] except the gun kit's 1,000 kg and the liner's 150 kg [code]. She lifts 1
 | Engine and gearbox guards (GP9) | 300 | 2,820 | 2,980 |
 | Heavy crew plates (GP7) | 250 | 3,070 | 2,730 |
 | Hold matting (GP8) | 700 | 3,770 | 2,030 |
-| **Titanium tubs in place of the heavy plates (GP19)** | 1,500 for 250 | 5,020 | **780** |
+| **Titanium tubs in place of the heavy plates (GP19)** | 1,200 for 250 | 4,720 | 1,080 |
+| **Heavy engine guards (GP19)** | 300 | 5,020 | **780** |
 
 - **Everything real, with the gun**: 3,770 kg. She still leaves with full tanks and two tonnes for ammunition and crew.
-- **With the tubs**: 5,020 kg. Full tanks leave her under 800 kg for ammunition and crew, so she flies with less fuel or less to shoot. That is the tier's price.
+- **With the tubs and the engines' plates**: 5,020 kg. Full tanks leave her under 800 kg for ammunition and crew, so she flies with less fuel or less to shoot. That is the tier's price.
 - **A sensible first fit** [A]: crew armour, liner, glazing, foam and bottles, about 1,000 kg beside the gun.
 
 ## Fittings or nodes
@@ -382,7 +384,7 @@ D'thorga Framework 0.975.0 and D'thorga Vehicles 0.190.0, 29 Dec 2026. Every fig
 - **The raiders' protected Spartan is a pawn kind of its own** (`Phobos_C27J_Protected_PawnKind`). VehicleRaid keeps one entry for each kind in a faction's list and skips a second
   one [code, `VRF_PresetMerger`], so a second entry for the same kind would never have been read. The aircraft it brings is the same `Phobos_C27J`. **No other mod among those looked at
   writes a vehicle's pawn kind in XML, so this is read from the code, and the owner's game is the first to show it.**
-- **Her tree's grid**: crew armour (34, 2), heavy plates (34, 7), matting (39, 2), guards (24, 2), glazing (39, 7), liner (29, 7). (24, 7) is left for the tubs of `gp-s7`.
+- **Her tree's grid**: crew armour (34, 2), heavy plates (34, 7), matting (39, 2), guards (24, 2), glazing (39, 7), liner (29, 7) until `gp-s7` moved it to (29, 12).
 - **Pictures**: the five kits borrow icons we ship, and so did the two goods until Vehicles 0.192.5. **Their own have the owner's go** [O: "Yes, all seven",
   card `gp-armour-pictures`, 29 Dec 2026; piece `gp-s1.2`]: five icons made on this PC while the owner is not in a game, the tile and the mat from the paid model, up to US$1 in all. **The tile and the mat are in
   (US$0.19; the owner's picks: tile try 2, mat try 1); the icons are queued for the night of 29 to 30 Dec** ([what was asked and what came back](../../assets/phobos-vehicles/requests/aircraft-armour-record.md)).
@@ -437,6 +439,27 @@ D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every fig
 - **The cables' icon is drawn by script** (`scripts/art/draw_aircraft_upgrade_icons.py`). They run inside the hull, so nothing is drawn on her.
 - **No new item**: both fittings and the bottle are sold already.
 
+## What gp-s7 built
+
+D'thorga Vehicles 0.196.0, 30 Dec 2026, and nothing in the Framework. That the tier exists is the owner's [O]; every figure here is the agent's [A], for the owner to revise.
+
+| Kit | What it armours | Made from | Work | Weight | Place |
+| --- | --- | --- | --- | --- | --- |
+| Titanium tubs | Cockpit and aft hold, Rifle to **Heavy machine gun** | 24 titanium armour plates, 60 steel | 8,000 | 1,200 kg | (29, 7) |
+| Heavy engine guards | Both engines and propeller gearboxes, Rifle to **Armour-piercing rifle** | 6 plates, 40 steel, 2 components | 4,000 | 300 kg | (24, 7) |
+
+- **Two kits, not one** [A]: her armour adds up class by class, and the engines already had guards of their own to build on. So the tubs need the crew armour, the heavy guards need the engine
+  guards, and either is worth having alone. The tubs and the heavy crew plates fill one place: fit one or the other.
+- **The weight, by area**: 19 mm of titanium (the A-10's is 13 to 38 mm [S]) at 4,430 kg a cubic metre is about 84 kg a square metre. Over the crew armour's own 14.4 m² that is about 1,200 kg. A
+  plate is 0.6 m² and 50 kg.
+- **The plate is a new good**, "titanium armour plate": 12 plasteel, which stands in for titanium as it does in our bill for the A-10; made at the vehicle parts bench, and sold by whoever sells
+  vehicle parts.
+- **Research**: none of its own. Both need heavy aircraft armour, whose words now name them; their price is their weight and their plates.
+- **Raiders' Spartans get neither**: the tier is the player's.
+- **The spall liner moved to (29, 12)** in her tree, to leave the tubs a place beside the plates they replace. Nothing saved holds a place in the tree.
+- **Pictures**: both icons and the plate's are drawn by script (`scripts/art/draw_aircraft_upgrade_icons.py`). Both kits are inside her, so nothing is drawn on her. **Card
+  `gp-titanium-pictures` asks whether the plate and the icons should be painted instead.**
+
 ## Thought through ahead
 
 - **A power cut mid-fit or mid-flight**: a kit's state is its upgrade node's, which Vehicle Framework already saves; a fitting's is ours and saved the same way. Nothing new is kept.
@@ -448,7 +471,7 @@ D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every fig
 
 ## Slices
 
-`gp-s1` to `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
+`gp-s1` to `gp-s4` had the owner's go on 29 Dec 2026 and are built, but for the pieces named; `gp-s7` had it on 30 Dec 2026 and is built. For the rest, the cards' answers say how each is built, not that it may be; a slice's go is in `config/designs/gp.json`.
 
 | Slice | What | After |
 | --- | --- | --- |
@@ -458,7 +481,7 @@ D'thorga Framework 0.976.0 and D'thorga Vehicles 0.191.0, 29 Dec 2026. Every fig
 | `gp-s4` | **Built.** Controls that work without hydraulics (GP17). Its second piece, the standby pump, is slice `gp-s11` now | - |
 | `gp-s5` | Height is armour, with Combat Extended only [O]: the reach sum, its table, night read (GP3 to GP5) | `pf-s3`, `am-s4` |
 | `gp-s6` | Heat suppressors (GP1) | Its picture |
-| `gp-s7` | Titanium tubs (GP19) | `gp-s1` |
+| `gp-s7` | **Built.** Titanium tubs and heavy engine guards (GP19) | `gp-s1` |
 | `gp-s8` | The same menu on the Osprey, in a slice of her own [O] (GP24) | `gp-s1` to `gp-s4` |
 | `gp-s9` (sketch) | Logbook entries for a plate that saved someone (GP22) | `gp-s1` |
 | `gp-s10` (sketch) | Fire in the air [O] (GP26) | `gp-s2`, `gp-s3` |

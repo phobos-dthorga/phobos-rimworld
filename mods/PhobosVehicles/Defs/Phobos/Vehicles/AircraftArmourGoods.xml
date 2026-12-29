@@ -2,7 +2,7 @@
 <Defs>
   <!-- What an aircraft's armour kits are built from (D'thorga Vehicles 0.190.0; docs/development/aircraft-protection.md, GP21: "A kit is built from
        these parts, never from raw steel alone"). Made at the vehicle parts bench and sold by whoever sells vehicle parts. Mass, value, cost and
-       work are authored. Each has had a picture of its own since 0.192.5. -->
+       work are authored. The tile and the mat have had pictures of their own since 0.192.5; the titanium plate's (0.196.0, GP19) is drawn by script. -->
   <!-- Real tiles are boron carbide, silicon carbide or alumina on aramid or polyethylene. Plasteel stands in for the ceramic, synthread for the aramid and
        chemfuel for the resin that binds it [agent's choice], as in the spall liner panel. The British Hercules kit weighs about 32 kg a square metre
        (the record), so a tile is about 0.8 square metres. -->
@@ -67,6 +67,38 @@
       <researchPrerequisite>PhobosResearch_OspreyArmourKit</researchPrerequisite>
       <skillRequirements Inherit="False">
         <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+  <!-- The A-10's tub is titanium 13 to 38 mm thick [S, the record]. A plate here is 19 mm over 0.6 square metres: at titanium's 4,430 kg a cubic metre that
+       is 50 kg. The game has no titanium, so plasteel stands in for it, as in our bill for the A-10 [agent's choice]. -->
+  <ThingDef ParentName="PhobosServiceKitBase">
+    <defName>PhobosVehicles_TitaniumPlate</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <label>titanium armour plate</label>
+    <description>A thick plate of titanium with bevelled edges, ready to be welded to the next. It stops what steel of the same weight would let through, but it is dear, and slow to cut and weld. Aircraft that must fly through heavy machine gun fire carry it round the crew.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Parts/TitaniumPlate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <MarketValue>115</MarketValue>
+      <Mass>50</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>1800</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>12</Plasteel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_HeavyAircraftArmour</researchPrerequisite>
+      <skillRequirements Inherit="False">
+        <Crafting>7</Crafting>
       </skillRequirements>
     </recipeMaker>
   </ThingDef>

@@ -173,7 +173,7 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 
 ## C-27J Spartan
 
-**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour and its cable controls go with any of them; the heavy crew plates, the armoured glazing and the spall liner need the crew armour first.
+**One hold kit at a time**: the stretchers, the fire-fighting tank, the bomb cradle or the gun kit. Its armour and its cable controls go with any of them. The heavy crew plates **or** the titanium tubs, the armoured glazing and the spall liner need the crew armour first; the heavy engine guards need the engine guards.
 
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
@@ -184,8 +184,10 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/GunKit.png" width="48" alt=""> | **MC-27J gun kit** | Told to circle a point, the aircraft turns left so the gun faces the centre and fires on what is inside the circle |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/ArmourKit.png" width="48" alt=""> | **Crew armour** | Ceramic tiles round the cockpit, and round the loadmaster's and gun station in the aft hold: rifle rounds no longer go through them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/HeavyCabPlates.png" width="48" alt=""> | **Heavy crew plates** | A second, thicker layer of tiles over the crew armour: rifle rounds made to pierce armour no longer go through it |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/TitaniumTubs.png" width="48" alt=""> | **Titanium tubs** | Thick titanium plates welded into a tub round the cockpit, and another round the gun and loadmaster's station: heavy machine gun rounds no longer go through them, though autocannon shells and missiles still do |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/BodyPlates.png" width="48" alt=""> | **Hold matting** | Fibre mats over the floor and lower walls of the forward and centre hold: fragments and pistol rounds no longer go through them, though rifle rounds still do |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png" width="48" alt=""> | **Engine and gearbox guards** | Plates under and beside each engine and its propeller gearbox: rifle rounds no longer go through to them |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeavyEngineGuards.png" width="48" alt=""> | **Heavy engine guards** | Titanium plates over the guards of each engine and its propeller gearbox: rifle rounds made to pierce armour no longer go through to them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/ArmouredCab.png" width="48" alt=""> | **Armoured glazing** | Thick armoured panes in the cockpit's frames in place of ordinary glass |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/ManualReversion.png" width="48" alt=""> | **Cable controls** | Cables from the cockpit to the tail that work the controls by hand: with the hydraulics lost, the aircraft keeps 70% of its flight control instead of half |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/SpallLiner.png" width="48" alt=""> | **Spall liner** (with Combat Extended) | When a round gets through the tiles, their shattered inner face flies at the people behind; the liner catches most of it |

@@ -7,13 +7,12 @@ aircraft flies and lifts loads is in [aircraft and sling loads](aircraft-and-sli
 
 ## Read this first (gotchas)
 
-- **Both pilots are needed** in either aircraft.
-- **Built from aircraft parts**: make them at the vehicle parts bench first.
+- **Both pilots are needed** in either aircraft, and **aircraft parts** to build one: make them at the vehicle parts bench.
 - **The Osprey is thirsty**: 200 chemfuel a day from a 1,500 tank. Run dry, it comes down where it is, wrecked over a building, roof,
   vehicle or deep water.
 - **Landing stops the engines. Draft it again to start them.**
 - **Dry soil and sand wear the Osprey's engines. Build it a landing pad.**
-- **Hold steady on ropes and the hoist**: if it comes down while anyone is on a line, they fall 20 m.
+- **Hold steady on ropes and the hoist**: if it comes down, anyone on a line falls 20 m.
 - **Either can be bought** after its research, from a close spacer-level ally at the comms console: 18,000 silver for the Osprey, 15,000 for the
   Spartan, half of it now. **Have a stand or a clear strip ready.**
 
@@ -46,7 +45,7 @@ for ours, and Rimefeller's composite for the blades' plasteel.
 - **It flies over walls, rivers and buildings, and its guns fire from the air.** Nobody boards, unloads or steps out until it lands.
 - **To go to another place**, press the launch button, on the ground or in the air: it leaves over that
   side's edge, and arrives flying.
-- **Switching its engines off in the air lands it** on the nearest clear spot within about 15 cells, or says why it cannot.
+- **Switching its engines off in the air lands it** within about 15 cells, or says why it cannot.
 
 **Too heavy to hover, it rolls.** Hot, high or loaded, select it and the strip it needs is outlined ahead, **green
 when clear, red when blocked**: 5 to 20 cells. While it cannot hover it flies and [lands as an aeroplane does](#c-27j-spartan), **circling** wherever it would stop,
@@ -79,7 +78,7 @@ her belly gun**, which swings ahead until its last round, **or her nose gun**.
 - **It fires only when lined up.** [Worn controls or a gale](aircraft-and-sling-loads.md#shot-down-over-a-map) swing it off.
 - **Runs:** chooses **short and dense** or **long and thin** (the same rounds over twice the cells), and **once** or **again until
   empty**. **Break off**, any other order, low fuel or an empty gun ends a run.
-- **Several aircraft** selected together fly it one after another. **A run burns more fuel**, and is refused with too little.
+- **Several aircraft** selected together fly it one after another. **A run burns more fuel.**
 
 ### The cabin, ropes and hoist
 
@@ -116,19 +115,18 @@ Each has research after tiltrotor aircraft ([pictures](vehicle-upgrades.md#v-22-
 **Colonists fill the guns while it is parked**: 7.62x51 mm NATO or .50 BMG under Combat Extended's ammunition, otherwise a little steel. A gun stops if
 the aft cabin (nose gun: the cockpit) is wrecked.
 
-**Raiders may come in by Osprey**, up to three from an industrial or better faction: landing beyond your turrets or roping in close.
-Bring one down whole, with its people past wrecking it, and
-[you may claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
+**Raiders may come in by Osprey**, up to three from an industrial or better faction, landing beyond your turrets or roping in close.
+Bring one down whole and [you may claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
 
-**A raid comes by air only from a town that keeps aircraft**, with **Enemies plan their raids** and **A beaten raid weakens the town it
-came from** on (both start on): a large town has one to three, and sends only those that can reach you and return. **One you shoot down is gone from that town** for about fifteen days.
+**Only a town that keeps aircraft raids by air**, while **Enemies plan their raids** and **A beaten raid weakens the town it came from**
+are on (both start on). A large town has one to three; **one you shoot down is gone** for about fifteen days.
 
 ## C-27J Spartan
 
 Research **turboprop transport** (after tiltrotor aircraft); build it at the motor pool.
 
-- **It never hovers, and flies as an aeroplane does**: only where its nose points, in wide, leaning turns. It takes off and lands along a
-  strip, and has no sling, ropes or hoist; its drops are passes.
+- **It never hovers**: it flies only where its nose points, in wide, leaning turns, and takes off and lands along a
+  strip. It has no sling, ropes or hoist; its drops are passes.
 - **Fly to** and **Circle here** put it on a circle round the spot, 28, 36 or 45 cells out; after take-off it climbs straight
   ahead. **Give it room**: near the map's edge it may fly outside.
 - **Crew:** two pilots, a loadmaster at the ramp, 40 seats in the hold.
@@ -142,13 +140,13 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
 - **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
   fuel bar's target down**.
 - **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg.
-- **It drops by parachute**: people from two doors, bundles two a second, and up to two vehicles on platforms of up to 6,000 kg
-  ([dropping by parachute](air-drops-and-rescue.md#dropping-by-parachute)).
+- **It [drops by parachute](air-drops-and-rescue.md#dropping-by-parachute)**: people from two doors, bundles two a second, and up to two
+  vehicles on platforms of up to 6,000 kg.
 - **Low extraction (LAPES)**: pick where the load touches down and which way it slides, on a clear
   level strip. It pulls out one empty vehicle of up to 5,000 kg, on a heavy-drop rig from its cargo. **The load lands hard more often than by parachute, and
   sometimes the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
 - **Defensive aids**, an upgrade: an infrared jammer, and 60 chaff and flare cartridges haulers load.
-- **Cable controls**, an upgrade (80 kg): with the hydraulics lost it keeps 70% of its flight control, not half.
+- **Cable controls** (80 kg): with the hydraulics lost it keeps 70% of its flight control, not half.
 - **Fire bottles**, for the engines and the crew spaces: **Fittings and tunes**, after **Firefoam**. Each puts out
   one fire by itself, **on the ground** only.
 - **Its fuel tanks can burst**: [how to stop that](vehicle-damage-and-repairs.md#fuel-tanks).
@@ -165,14 +163,16 @@ Research **turboprop transport** (after tiltrotor aircraft); build it at the mot
 | **Bomb cradle and roller floor** | [Large bombs or drums](bombs-from-the-ramp.md) |
 
 **Its armour goes with any hold fit** ([pictures](vehicle-upgrades.md#c-27j-spartan)): bare, it is thin sheet metal. Research **aircraft armour**
-first. All six weigh nearly two tonnes, a third of what it lifts with full tanks:
+first, then **heavy aircraft armour** for the three marked \*. **Weigh it against the 5,800 kg it lifts with full tanks**:
 
 | Armour | What it does | Weight |
 | --- | --- | --- |
 | **Crew armour** | Rifle-proof cockpit and aft hold | 450 kg |
-| **Heavy crew plates** (then **heavy aircraft armour**) | Stop armour-piercing rifle rounds there too | 250 kg |
+| **Heavy crew plates** \* | Stop armour-piercing rifle rounds there too | 250 kg |
+| **Titanium tubs** \*, in place of the heavy plates | Stop heavy machine guns there. No real transport carries them | 1,200 kg |
 | **Hold matting** | Stops fragments and pistols in the rest of the hold | 700 kg |
 | **Engine and gearbox guards** | Rifle-proof; the fuel tanks stay bare | 300 kg |
+| **Heavy engine guards** \*, over those | Stop armour-piercing rifle rounds | 300 kg |
 | **Armoured glazing** (after crew armour) | Cockpit glass that seldom cracks | 120 kg |
 | **Spall liner** (Combat Extended; after crew armour) | As the Osprey's | 150 kg |
 

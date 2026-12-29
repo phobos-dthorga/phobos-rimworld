@@ -13,7 +13,8 @@ plumbing (Vehicles 0.129.0, Framework 0.331.0).
 
 **As a gunship that survives**: [protection for our aircraft](aircraft-protection.md) (29 Dec 2026). **Built**: crew armour, heavy plates, hold matting, engine guards, armoured glazing and a
 spall liner (Vehicles 0.190.0, Framework 0.975.0), then fire bottles and cable controls (Vehicles 0.191.0, Framework 0.976.0), then fuel tanks
-that burst only from a burning or exploding round and can be lined, foam-filled or inerted (Vehicles 0.192.0, Framework 0.977.0). Height as armour is designed there.
+that burst only from a burning or exploding round and can be lined, foam-filled or inerted (Vehicles 0.192.0, Framework 0.977.0), then titanium tubs and heavy engine guards
+(Vehicles 0.196.0). Height as armour is designed there.
 
 The owner asked, 26 Nov 2026, after the parachute airdrops were built ([airdrops](airdrop.md)): "C-27J Spartan", the transport aeroplane
 that record and [modern military vehicles](modern-military-vehicles.md) (MV7, "the rough-strip transport aeroplane") named as the real
@@ -120,8 +121,10 @@ explained in a comment beside it there. The main ones:
 | Bomb cradle and roller floor | **Built** (Vehicles 0.185.0): one very large bomb, filled and fuzed in the hold, or up to twelve pallets of fuel drums (0.186.0), fire bombs or cluster bombs (0.187.0), let go over the ramp; 400 kg **[A]**; either/or with the others. The whole of it: [bombs from the ramp](ramp-bombs.md) | None known for her; C-130s dropped both **[S]** |
 | Crew armour | **Built** (Vehicles 0.190.0): cockpit and aft hold from Skin to Rifle; 450 kg **[A]** | Her own specification's two places **[S]** |
 | Heavy crew plates | **Built** (0.190.0): the same parts to Armour-piercing rifle; 250 kg **[A]**; needs the crew armour | QinetiQ's tiles **[S]** |
+| Titanium tubs | **Built** (0.196.0): the same parts from Rifle to Heavy machine gun; 1,200 kg **[A]**; needs the crew armour, and either/or with the heavy crew plates | None on any transport: authored, after the A-10's tub **[S]** |
 | Hold matting | **Built** (0.190.0): forward and centre hold from Skin to Splinter; 700 kg **[A]** | The Chinook's floor and wall kits **[P]** |
 | Engine and gearbox guards | **Built** (0.190.0): both engines and propeller gearboxes from Splinter to Rifle; 300 kg **[A]** | None found: authored |
+| Heavy engine guards | **Built** (0.196.0): the same parts from Rifle to Armour-piercing rifle; 300 kg **[A]**; needs the engine guards | None found: authored |
 | Armoured glazing | **Built** (0.190.0): her cockpit glass becomes the armoured kind; 120 kg **[A]**; needs the crew armour | The Chinook's transparent armour **[P]** |
 | Spall liner | **Built** (0.190.0), with Combat Extended: the Osprey's liner over the cockpit and aft hold; 150 kg; needs the crew armour | The A-10's nylon spall shield **[S]** |
 | Cable controls | **Built** (0.191.0): 70% of her flight control with the hydraulics lost, not half; 80 kg **[A]** | None found for her: authored, after the A-10's manual reversion **[P]** |
@@ -138,15 +141,21 @@ flowchart TB
     FireTank["Fire-fighting tank"]
     BombCradle["Bomb cradle and roller floor"]
   end
+  subgraph alt2 ["Only one of these"]
+    HeavyCrewPlates["Heavy crew plates"]
+    TitaniumTubs["Titanium tubs"]
+  end
   DefensiveAids["Defensive aids"]
   CrewArmour["Crew armour"]
-  HeavyCrewPlates["Heavy crew plates"]
   HoldMatting["Hold matting"]
   EngineGuards["Engine and gearbox guards"]
+  HeavyEngineGuards["Heavy engine guards"]
   ArmouredGlazing["Armoured glazing"]
   ManualReversion["Cable controls"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   CrewArmour --> HeavyCrewPlates
+  CrewArmour --> TitaniumTubs
+  EngineGuards --> HeavyEngineGuards
   CrewArmour --> ArmouredGlazing
   CrewArmour --> PhobosSpallLiner
   classDef tiein stroke-dasharray: 5 5

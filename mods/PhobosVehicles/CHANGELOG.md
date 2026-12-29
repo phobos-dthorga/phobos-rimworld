@@ -4,6 +4,25 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.196.0] - 2026-12-30 - Draft
+
+The one tier of armour beyond what a real transport carries, on the C-27J Spartan: slice gp-s7 (GP19 of docs/development/aircraft-protection.md, "What gp-s7 built"), on the owner's go of 30 Dec 2026; the tier is
+their choice of 29 Dec 2026 ("Real fits, plus one heavier tier"). It needs nothing new from D'thorga Framework. Every figure is the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Titanium tubs for the C-27J Spartan.** An upgrade over its crew armour, in place of the heavy crew plates: thick plates welded round the cockpit and the gun and loadmaster's station, so heavy machine gun rounds no longer go through. Autocannon shells and missiles still do. They weigh 1,200 kg, carried as cargo, and no real transport has them.
+- **Heavy engine guards for the C-27J.** Titanium plates over its engine and gearbox guards, which then stop rifle rounds made to pierce armour. 300 kg. Both upgrades need heavy aircraft armour researched.
+- **A titanium armour plate**, made at the vehicle parts bench from 12 plasteel. Traders who sell vehicle parts carry it too.
+
+### Changed
+
+- **The C-27J's spall liner sits lower on its Upgrades tab**, to leave the tubs a place beside the plates they replace. A liner already fitted stays fitted. With Combat Extended.
+
+### Save compatibility
+
+- Safe to add mid-game.
+
 ## [0.195.0] - 2026-12-30 - Draft
 
 Eleven helicopters at their real weights (docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights", with each figure's source), on the owner's cards of 30 Dec 2026, in one commit with

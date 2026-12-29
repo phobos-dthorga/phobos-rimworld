@@ -350,11 +350,11 @@
     </li>
     <li>
       <!-- Heavy crew plates (GP7): thicker tiles over the same places, Rifle to Armour-piercing rifle, the rounds the real tiles are said to
-           stop [S]. They build on the crew armour. 250 kg: ten tiles. The titanium tubs of slice gp-s7 will be either/or with them. -->
+           stop [S]. They build on the crew armour. 250 kg: ten tiles. Either/or with the titanium tubs, which fill the same place. -->
       <key>HeavyCrewPlates</key>
       <label>Heavy crew plates</label>
       <displayLabel>true</displayLabel>
-      <description>A second, thicker layer of tiles over the crew armour: rifle rounds made to pierce armour no longer go through it. The tiles weigh 250 kg more, carried as cargo would be.</description>
+      <description>A second, thicker layer of tiles over the crew armour: rifle rounds made to pierce armour no longer go through it. The tiles weigh 250 kg more, carried as cargo would be. Either these or the titanium tubs.</description>
       <upgradeExplanation>Cockpit, and aft hold and ramp: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 250 kg less.\nKit weight: 250 kg more, carried as cargo.</upgradeExplanation>
       <icon>Phobos/Vehicles/Upgrades/HeavyCabPlates</icon>
       <work>3000</work>
@@ -366,6 +366,9 @@
       <prerequisiteNodes>
         <li>CrewArmour</li>
       </prerequisiteNodes>
+      <disableIfUpgradeNodesEnabled>
+        <li>TitaniumTubs</li>
+      </disableIfUpgradeNodesEnabled>
       <upgrades>
         <li Class="Vehicles.VehicleUpgrade">
           <armor>
@@ -403,6 +406,69 @@
       </upgrades>
       <ingredients>
         <PhobosVehicles_CeramicArmourTile>10</PhobosVehicles_CeramicArmourTile>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Titanium tubs (GP19, slice gp-s7; D'thorga Vehicles 0.196.0): the one tier beyond any real transport, by the owner's choice of 29 Dec 2026
+           ("Real fits, plus one heavier tier"). A tub round the cockpit and one round the gun station, after the A-10's [S], Rifle to Heavy machine gun.
+           It stands on the crew armour and fills the heavy plates' place, so the two are either/or and share a row. 1,200 kg [A]: 24 plates of 50 kg,
+           19 mm of titanium over the crew armour's own 14.4 square metres. -->
+      <key>TitaniumTubs</key>
+      <label>Titanium tubs</label>
+      <displayLabel>true</displayLabel>
+      <description>Thick titanium plates welded into a tub round the cockpit, and another round the gun and loadmaster's station: heavy machine gun rounds no longer go through them, though autocannon shells and missiles still do. No real transport carries as much. They weigh 1,200 kg, carried as cargo would be. Either these or the heavy crew plates.</description>
+      <upgradeExplanation>Cockpit, and aft hold and ramp: from rifle to heavy machine-gun armour, which stops heavy machine gun bullets made to pierce armour.\nCargo room: 1,200 kg less.\nKit weight: 1,200 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/C27J/Upgrades/TitaniumTubs</icon>
+      <work>8000</work>
+      <gridCoordinate>(29, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_HeavyAircraftArmour</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>CrewArmour</li>
+      </prerequisiteNodes>
+      <disableIfUpgradeNodesEnabled>
+        <li>HeavyCrewPlates</li>
+      </disableIfUpgradeNodesEnabled>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>Cockpit</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>AftHold</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-1200</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>1200</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_TitaniumPlate>24</PhobosVehicles_TitaniumPlate>
+        <Steel>60</Steel>
       </ingredients>
     </li>
     <li>
@@ -528,6 +594,81 @@
       <ingredients>
         <PhobosVehicles_CeramicArmourTile>10</PhobosVehicles_CeramicArmourTile>
         <Steel>80</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Heavy engine guards (GP19, slice gp-s7): the tubs' plate over the engine guards, Rifle to Armour-piercing rifle. A node of its own [A], since it
+           builds on the engine guards as the tubs build on the crew armour, and either is worth having alone. 300 kg [A]: six plates. -->
+      <key>HeavyEngineGuards</key>
+      <label>Heavy engine guards</label>
+      <displayLabel>true</displayLabel>
+      <description>Titanium plates over the guards of each engine and its propeller gearbox: rifle rounds made to pierce armour no longer go through to them. They do nothing for the fuel tanks. The plates weigh 300 kg more, carried as cargo would be.</description>
+      <upgradeExplanation>Both engines and both propeller gearboxes: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 300 kg less.\nKit weight: 300 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/C27J/Upgrades/HeavyEngineGuards</icon>
+      <work>4000</work>
+      <gridCoordinate>(24, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_HeavyAircraftArmour</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>EngineGuards</li>
+      </prerequisiteNodes>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>LeftEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-300</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>300</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_TitaniumPlate>6</PhobosVehicles_TitaniumPlate>
+        <Steel>40</Steel>
         <ComponentIndustrial>2</ComponentIndustrial>
       </ingredients>
     </li>

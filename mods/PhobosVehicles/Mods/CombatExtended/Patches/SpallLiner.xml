@@ -443,7 +443,7 @@ Cargo room: 150 kg less.
 Kit weight: 150 kg more, carried as cargo.</upgradeExplanation>
           <icon>Phobos/Vehicles/Upgrades/SpallLiner</icon>
           <work>3000</work>
-          <gridCoordinate>(29, 7)</gridCoordinate>
+          <gridCoordinate>(29, 12)</gridCoordinate>
           <drawSize>(80, 80)</drawSize>
           <researchPrerequisites>
             <li>PhobosResearch_OspreyArmourKit</li>
