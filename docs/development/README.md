@@ -124,7 +124,7 @@ research or design with nothing built, and **living** means kept current by ever
 - [Her plant, air, water and food](strategic-submarine-plant.md) (16 Dec 2026): the submarine's Parts C and D, SP1-SP20. Built.
 - [Her tubes, our missile and a missile defence](strategic-submarine-tubes.md) (17 Dec 2026): Part H and SB62, TB1-TB27. Built.
 - [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Built; pictures of her stages to come.
-- [Buying her whole](strategic-submarine-order.md) (29 Dec 2026): Part M, SO1-SO29: one bought or ordered. s1, s2 built; s3, s4 have a go; three cards wait.
+- [Buying her whole](strategic-submarine-order.md) (29 Dec 2026): Part M, SO1-SO29: one bought or ordered. s1 to s3 built; s4 has a go; one card waits.
 - [Her people](strategic-submarine-people.md) (18 Dec 2026): the submarine's Part E, PE1-PE36: watches, comforts, daylight, mail, sickness. Built.
 - [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1-LS34: loss, escape, rescue, the wreck. LS1-LS9 built, the rest not.
 - [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): WM1-WM38. All built: knowledge, deterrence, treaties, water, ports, strikes.

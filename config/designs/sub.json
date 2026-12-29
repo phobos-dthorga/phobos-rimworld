@@ -1758,6 +1758,16 @@
       ],
       "rows": [
         "SO15"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.45.0"
+        },
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.996.0"
+        }
       ]
     },
     {

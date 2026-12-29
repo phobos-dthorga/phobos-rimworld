@@ -73,6 +73,11 @@
     <waitDays>15</waitDays>
     <alertDays>7</alertDays>
     <heldDays>60</heldDays>
+    <!-- Brought by her seller's crew (0.45.0, slice sub-so-s3): that they may bring her is the owner's (card so-handover). The 2,000 silver, the four who bring
+         her and the ten days they lie off a harbour that cannot take her are the agent's [A]. -->
+    <bringFee>2000</bringFee>
+    <bringCrew>4</bringCrew>
+    <bringWaitDays>10</bringWaitDays>
   </Phobos.Submarines.PhobosVesselSaleDef>
 
   <!-- SO17: the faction that sold her built her, so it knows that she exists, with her tubes counted and empty. Told: the buyer knows they know. It adds

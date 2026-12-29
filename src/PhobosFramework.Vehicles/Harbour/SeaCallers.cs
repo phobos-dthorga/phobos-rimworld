@@ -12,6 +12,19 @@ using Verse.AI;
 
 namespace Phobos.VehicleSystems;
 
+/// <summary>What a harbour lacks for a boat that would come to it (Framework 0.996.0), the nearest to a free berth last.</summary>
+public enum BerthLack
+{
+    /// <summary>Nothing: there is a free berth and a way in to it.</summary>
+    None,
+    /// <summary>No mooring here is long and wide enough for her, posts joined along a jetty counted as one.</summary>
+    TooSmall,
+    /// <summary>One would hold her, but another boat lies there or is on its way there, or something is built on its water.</summary>
+    Taken,
+    /// <summary>One is free, but she has no room to turn or no clear water from it to the map's edge.</summary>
+    NoWayIn,
+}
+
 /// <summary>
 /// Ships that call (working boats WB48 and WB49; Framework 0.595.0; docs/development/working-boats.md): a coastal friend's boat sails in from the map's edge
 /// to a free berth that holds her, ties up, and her skipper stands on the jetty as a trader, his goods from her hold; when the stay is over he steps back
@@ -46,21 +59,55 @@ public static class SeaCallers
     /// <summary>Whether this map has a harbour at all: a mooring post. Without one, no boat is asked to call and none turns back.</summary>
     public static bool HasHarbour(Map map) => CompPhobosMooringPost.On(map).Count > 0;
 
-    /// <summary>A free berth that holds this design and a way in to it, posts joined along a jetty counted as one (SB10); null when none.</summary>
-    static (MooringLine line, List<IntVec3> wayIn)? Berth(Map map, VehicleDef def)
+    static (MooringLine line, List<IntVec3> wayIn)? Berth(Map map, VehicleDef def) => FreeBerth(map, def, out _);
+
+    /// <summary>Whether a boat has a berth: she lies on it, or she is under way to it, so that two are never sent to one (Framework 0.996.0).</summary>
+    static bool Has(VehiclePawn boat, CellRect berth) =>
+        boat.OccupiedRect().Overlaps(berth) || boat.vehiclePather is { Moving: true } pather && berth.Contains(pather.Destination.Cell);
+
+    /// <summary>
+    /// A free berth that holds this design and a way in to it, edge first, posts joined along a jetty counted as one (SB10); null when none, and
+    /// <paramref name="lack"/> then says what is lacking. Any mod may ask it for a boat it brings in (Framework 0.996.0; D'thorga Submarines, a bought boat
+    /// sailed to the buyer's mooring).
+    /// </summary>
+    /// <param name="except">The boat it is asked for, where she is on the map already: she takes no berth from herself.</param>
+    public static (MooringLine line, List<IntVec3> wayIn)? FreeBerth(Map map, VehicleDef def, out BerthLack lack, VehiclePawn? except = null)
     {
         (int length, int beam) = MooringRule.Hull(def.size.x, def.size.z);
+        lack = BerthLack.TooSmall;
         foreach (MooringLine line in MooringLines.On(map))
         {
             if (line.FitFor(length, beam) != MooringFit.Holds) continue;
+            if (lack == BerthLack.TooSmall) lack = BerthLack.Taken;
             CellRect berth = line.Berth;
             if (MooringBerths.Blocked(berth, map) > 0) continue;
-            if (Moorings.Boats(map).Any(b => b.OccupiedRect().Overlaps(berth))) continue;
+            if (Moorings.Boats(map).Any(b => b != except && Has(b, berth))) continue;
+            lack = BerthLack.NoWayIn;
             // A post alone keeps its own way in, from the strip her own size beside it; a joined berth's from its whole length.
             List<IntVec3>? way = line.Joined
                 ? Waterways.WayIn(line, length, beam, map)
                 : Waterways.WayIn(line.Posts[0].parent.Position, line.Posts[0].parent.Rotation, length, beam, map);
-            if (way is { Count: > 0 }) return (line, way);
+            if (way is not { Count: > 0 }) continue;
+            lack = BerthLack.None;
+            return (line, way);
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Where a boat of this design comes onto the map along a way in (edge first): the first cell of it where her whole hull, facing in from the edge, lies on open
+    /// water clear of any other boat. Null where there is none. A caller of ours is far shorter than her way in is wide, so <see cref="Come"/> keeps its
+    /// own plain inset; this one is for a hull that may lie close beside an edge (Framework 0.996.0).
+    /// </summary>
+    public static (IntVec3 cell, Rot4 facing)? Entry(Map map, VehicleDef def, IReadOnlyList<IntVec3> wayIn)
+    {
+        var others = Moorings.Boats(map).Select(static b => b.OccupiedRect()).ToList();
+        foreach (IntVec3 cell in wayIn)
+        {
+            Rot4 facing = Inward(cell, map);
+            CellRect hull = GenAdj.OccupiedRect(cell, facing, def.size);
+            if (!hull.InBounds(map) || others.Any(o => o.Overlaps(hull)) || MooringBerths.Blocked(hull, map) > 0) continue;
+            return (cell, facing);
         }
         return null;
     }

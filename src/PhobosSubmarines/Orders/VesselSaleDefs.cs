@@ -47,6 +47,15 @@ public class PhobosVesselSaleDef : Def
     /// <summary>The days her seller holds her while the two are enemies before she is theirs (SO12), with the setting on.</summary>
     public float heldDays = 60f;
 
+    // ---- Brought by her seller's crew (0.45.0; SO15). That they may bring her is the owner's (card so-handover); the figures are the agent's [A]. ----
+
+    /// <summary>The silver her seller asks to have its crew sail her to a mooring of the buyer's; below 0 and it never does.</summary>
+    public int bringFee = 2000;
+    /// <summary>How many people bring her: at least as many as sail her, the rest hands in her other places.</summary>
+    public int bringCrew = 4;
+    /// <summary>The days they lie off a harbour that cannot take her before they take her back.</summary>
+    public float bringWaitDays = 10f;
+
     public VehicleDef Vessel => kind.vehicle;
 
     /// <summary>Whether the colony may buy one: its researches done.</summary>
@@ -63,6 +72,7 @@ public class PhobosVesselSaleDef : Def
         if (buildDays > 0 && stages.Count > 0 && firstPayment + stages.Sum(static s => s.payment) is < 0.999f or > 1.001f)
             yield return "the first payment and the stages' payments must add up to 1";
         if (stages.Any(static s => s.work <= 0)) yield return "every stage needs work above 0";
+        if (bringFee >= 0 && (bringCrew < 1 || bringWaitDays < 0)) yield return "bringCrew must be at least 1 and bringWaitDays not below 0";
     }
 }
 
@@ -106,6 +116,26 @@ public sealed class VesselOrder : IExposable
     /// </summary>
     public VehiclePawn? atQuay;
 
+    // ---- Brought by her seller's crew (0.45.0; SO15). Which part of the voyage she is on is VesselBringRule.Stage's answer from these. ----
+
+    /// <summary>The tick she is due where she is bound for: the buyer's harbour, or her seller's town on the way back. -1 while nobody brings her.</summary>
+    public int arrives = -1;
+    /// <summary>How long the voyage she is on takes in all, in ticks.</summary>
+    public int voyage;
+    /// <summary>Whether her crew is taking her back.</summary>
+    public bool goingBack;
+    /// <summary>The tick she began to lie off the harbour; -1 while she does not.</summary>
+    public int lyingSince = -1;
+    /// <summary>What was paid for a voyage. It stands for the next one when enemies turned her back, and is spent once her crew has waited out its days.</summary>
+    public int bringPaid;
+    /// <summary>The colony she is brought to, and its name, kept so a letter can still say it once that map is gone.</summary>
+    public Map? home;
+    public string homeName = "";
+    /// <summary>The boat herself, her seller's still, while its crew sails her from the map's edge to the mooring, and the tick she came onto the map: -1 while she does not
+    /// sail in. The tick decides, for a save made after she was sunk holds no boat.</summary>
+    public VehiclePawn? sailingIn;
+    public int sailingInSince = -1;
+
     /// <summary>Held, since a tick an older save did not keep.</summary>
     public const int HeldSinceUnknown = int.MaxValue;
 
@@ -131,6 +161,17 @@ public sealed class VesselOrder : IExposable
         Scribe_Values.Look(ref toldStage, "PhobosVesselOrder_ToldStage");
         Scribe_Values.Look(ref payWaitSince, "PhobosVesselOrder_PayWaitSince", -1);
         Scribe_References.Look(ref atQuay, "PhobosVesselOrder_AtQuay");
+        Scribe_Values.Look(ref arrives, "PhobosVesselOrder_Arrives", -1);
+        Scribe_Values.Look(ref voyage, "PhobosVesselOrder_Voyage");
+        Scribe_Values.Look(ref goingBack, "PhobosVesselOrder_GoingBack");
+        Scribe_Values.Look(ref lyingSince, "PhobosVesselOrder_LyingSince", -1);
+        Scribe_Values.Look(ref bringPaid, "PhobosVesselOrder_BringPaid");
+        // A colony gone since the last look is not written down: nothing would answer to it on the next load.
+        if (Scribe.mode == LoadSaveMode.Saving && home != null && !Find.Maps.Contains(home)) home = null;
+        Scribe_References.Look(ref home, "PhobosVesselOrder_Home");
+        Scribe_Values.Look(ref homeName, "PhobosVesselOrder_HomeName", "");
+        Scribe_References.Look(ref sailingIn, "PhobosVesselOrder_SailingIn");
+        Scribe_Values.Look(ref sailingInSince, "PhobosVesselOrder_SailingInSince", -1);
         if (Scribe.mode == LoadSaveMode.LoadingVars)
         {
             // A save of 0.42.0 kept only that she was held, not since when: the hourly look counts her days from the first hour after the load.
@@ -139,5 +180,6 @@ public sealed class VesselOrder : IExposable
             if (toldHeld && heldSince < 0) heldSince = HeldSinceUnknown;
         }
         townName ??= "";
+        homeName ??= "";
     }
 }

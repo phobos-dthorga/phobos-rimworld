@@ -35,7 +35,8 @@
       "question": "Which vessels has the colony bought whole or ordered new, from whom, how far along and how far paid is each, and where does it lie until it is taken over?",
       "select": {"component": "Phobos.Submarines.GameComponent_PhobosVesselSales", "list": "PhobosVesselSales_Orders"},
       "defaults": {"PhobosVesselOrder_SealTubes": "False", "PhobosVesselOrder_HeldSince": -1, "PhobosVesselOrder_BuildTicks": 0, "PhobosVesselOrder_Worked": 0,
-                   "PhobosVesselOrder_Goods": 0, "PhobosVesselOrder_PayWaitSince": -1},
+                   "PhobosVesselOrder_Goods": 0, "PhobosVesselOrder_PayWaitSince": -1, "PhobosVesselOrder_Arrives": -1, "PhobosVesselOrder_HomeName": "",
+                   "PhobosVesselOrder_GoingBack": "False", "PhobosVesselOrder_LyingSince": -1, "PhobosVesselOrder_BringPaid": 0},
       "columns": [
         {"label": "Kind", "read": "PhobosVesselOrder_Def"},
         {"label": "Seller", "read": "PhobosVesselOrder_Seller", "as": "reference"},
@@ -48,7 +49,12 @@
         {"label": "Work agreed, in ticks (0: bought as she was)", "read": "PhobosVesselOrder_BuildTicks"},
         {"label": "Work done, in ticks", "read": "PhobosVesselOrder_Worked"},
         {"label": "Held since (-1: not held)", "read": "PhobosVesselOrder_HeldSince"},
-        {"label": "A part due since (-1: none)", "read": "PhobosVesselOrder_PayWaitSince"}
+        {"label": "A part due since (-1: none)", "read": "PhobosVesselOrder_PayWaitSince"},
+        {"label": "Brought to", "read": "PhobosVesselOrder_HomeName"},
+        {"label": "There at (-1: nobody brings her)", "read": "PhobosVesselOrder_Arrives"},
+        {"label": "Being taken back", "read": "PhobosVesselOrder_GoingBack"},
+        {"label": "Off the harbour since (-1: not)", "read": "PhobosVesselOrder_LyingSince"},
+        {"label": "Paid for a voyage", "read": "PhobosVesselOrder_BringPaid"}
       ]
     },
     "letters": {

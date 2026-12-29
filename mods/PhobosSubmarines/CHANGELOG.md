@@ -4,6 +4,27 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.45.0] - 2026-12-30 - Draft
+
+A boat you bought is brought to you (docs/development/strategic-submarine-order.md): slice sub-so-s3, row SO15, on the owner's go of 29 Dec 2026 and their card so-handover. Needs D'thorga Framework 0.996.0, in one
+commit with it. When she can be sent for, the days her crew waits off a full harbour, what becomes of the silver, and every word are agent-authored, for the owner to revise; one question is left on a card,
+so-bring-sunk. No setting is added, removed or given a new default.
+
+### Added
+
+- **Have her brought: the seller's crew sails her to a mooring of yours**, for 2,000 silver more. Once a boat you bought or ordered lies ready at her seller's town, the comms console's window has the button beneath her line, and says to which colony and in about how many days.
+- **She needs a free mooring that is long enough**: 45 cells by 9. Two mooring posts with steel bollards in a row along one jetty make one. Without it the button is greyed, and says what is lacking. Each offer has a line that says so before you buy.
+- **She surfaces at the edge of the map and sails in to her mooring.** Her crew steps ashore and goes home, and she is yours, in commission and with nobody aboard.
+- **If the mooring is taken, blocked or under attack on the day, she waits off it for 10 days.** A letter says why. Put it right and she comes in within the hour; after 10 days they take her back to the town, and the silver for the voyage is spent.
+- **If you and the seller become enemies while she is at sea, her crew turns back** and holds her at the town. The silver for the voyage then counts toward another.
+- **Sunk on her way in to the mooring, she is lost**, and nothing comes back: she was yours already. The window says so before you pay.
+- A dev action: Submarine sales: bring the first waiting one here, unpaid. The one that lets an order's wait run out also ends a voyage, and the days she waits off a harbour.
+
+### Save compatibility
+
+- Safe to update mid-game. Go back to an older version only while no boat is on her way to you: the older version would have her lie at the seller's town again, or, if she was just sailing in, leave her in your harbour with the seller's crew aboard.
+
+
 ## [0.44.0] - 2026-12-29 - Draft
 
 Three answers of the owner's on buying her whole (docs/development/strategic-submarine-order.md): the cards so-parts-taken (taken by themselves, and a button to pay early), so-sold-on-a-map (handed over on that map at once) and

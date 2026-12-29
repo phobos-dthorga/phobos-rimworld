@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A bought boat sailed to your mooring by her seller's crew (Submarines 0.45.0; docs/development/strategic-submarine-order.md, slice sub-so-s3). Words are
+       the agent's, for the owner to revise. {DAYS} is a length of time with its word: "a day", "6 days". -->
+
+  <PhobosVesselBring_OneDay>a day</PhobosVesselBring_OneDay>
+  <PhobosVesselBring_ManyDays>{COUNT} days</PhobosVesselBring_ManyDays>
+
+  <!-- The order window: a line of each offer, and the button of a boat that waits. -->
+  <PhobosVesselBring_Line>Brought to you</PhobosVesselBring_Line>
+  <PhobosVesselBring_LineFor>for {SILVER} silver more, in about {DAYS}</PhobosVesselBring_LineFor>
+  <PhobosVesselBring_LineNotYet>not yet: point here for the reason</PhobosVesselBring_LineNotYet>
+  <PhobosVesselBring_Tip>Once she lies ready, a crew of {SELLER} can sail her to a free mooring of yours at {PLACE}, step ashore and go home. You ask for it, and pay for it, in this window when the time comes. If no mooring there can take her on the day, they wait off it for {DAYS}, then take her back, and the silver for the voyage is spent.</PhobosVesselBring_Tip>
+  <PhobosVesselBring_Button>Have her brought: {SILVER} silver</PhobosVesselBring_Button>
+  <PhobosVesselBring_ButtonPaid>Have her brought: paid already</PhobosVesselBring_ButtonPaid>
+  <PhobosVesselBring_ButtonTip>A crew of {SELLER} sails her to a free mooring of yours that is long enough for her, steps ashore and goes home. The silver is taken now, from the trade beacons here. Keep the mooring free: if none can take her on the day, they wait off it for {DAYS}, then take her back, and the silver is spent.</PhobosVesselBring_ButtonTip>
+  <PhobosVesselBring_When>To {PLACE}, there in about {DAYS}.</PhobosVesselBring_When>
+  <PhobosVesselBring_Hint>Or have their crew sail her to a mooring of yours, for {SILVER} silver: call about buying a submarine at a comms console again.</PhobosVesselBring_Hint>
+  <PhobosVesselBring_Wrong>Having her brought: if you and {SELLER} become enemies while she is at sea, their crew turns back and holds her at {TOWN}; the silver for the voyage then counts toward another. If your mooring is taken, blocked or under attack when she arrives, they wait off it for {DAYS}, then take her back, and that silver is spent. If she is sunk on her way in to your mooring, she is lost, and nothing comes back.</PhobosVesselBring_Wrong>
+
+  <!-- Why she cannot be brought, or cannot come in. -->
+  <PhobosVesselBring_WhyTooSmall>No mooring of yours is long enough: she needs a free berth {LENGTH} cells long and {BEAM} wide. Mooring posts in a row along one jetty make one long berth together, and their upgrades make each longer and wider.</PhobosVesselBring_WhyTooSmall>
+  <PhobosVesselBring_WhyTaken>The mooring at {PLACE} that would hold her is taken by another boat, or one is on its way there, or something is built on its water.</PhobosVesselBring_WhyTaken>
+  <PhobosVesselBring_WhyNoWayIn>The mooring at {PLACE} that would hold her has no room for her to turn, or no clear water to the edge of the map.</PhobosVesselBring_WhyNoWayIn>
+  <PhobosVesselBring_WhyNoSeaWay>No sea joins {TOWN} and {PLACE}, so nobody can sail her there.</PhobosVesselBring_WhyNoSeaWay>
+  <PhobosVesselBring_WhyDanger>There are enemies at {PLACE}, and her crew will not sail into a fight.</PhobosVesselBring_WhyDanger>
+
+  <!-- On her way. -->
+  <PhobosVesselBring_SetOut>A crew of {SELLER} has put to sea from {TOWN} with your {VEHICLE}, bound for {PLACE}: there in about {DAYS}. She sails dived, so nobody sees her on the way. Keep her mooring free.</PhobosVesselBring_SetOut>
+  <PhobosVesselBring_StandsComing>A crew of {SELLER} is bringing your {VEHICLE} to {PLACE}: there in about {DAYS}.</PhobosVesselBring_StandsComing>
+  <PhobosVesselBring_StandsLyingOff>Your {VEHICLE} lies off {PLACE}, which cannot take her now. The crew of {SELLER} waits about {DAYS} more, then takes her back to {TOWN}.</PhobosVesselBring_StandsLyingOff>
+  <PhobosVesselBring_StandsLyingOn>Your {VEHICLE} lies off {PLACE}, which cannot take her now. The crew of {SELLER} has no town left to take her back to, and waits until it can.</PhobosVesselBring_StandsLyingOn>
+  <PhobosVesselBring_StandsSailingIn>A crew of {SELLER} is sailing your {VEHICLE} in to her mooring at {PLACE}.</PhobosVesselBring_StandsSailingIn>
+  <PhobosVesselBring_StandsGoingBack>The crew of {SELLER} is taking your {VEHICLE} back to {TOWN}: there in about {DAYS}.</PhobosVesselBring_StandsGoingBack>
+  <PhobosVesselBring_ComingIn>Your {VEHICLE} has surfaced off {PLACE}, and the crew of {SELLER} is sailing her in to her mooring.</PhobosVesselBring_ComingIn>
+
+  <!-- She lies off, or is taken back. -->
+  <PhobosVesselBring_LetterLiesOffLabel>Cannot come in: {VEHICLE}</PhobosVesselBring_LetterLiesOffLabel>
+  <PhobosVesselBring_LetterLiesOff>Your {VEHICLE} has come from {TOWN} and lies off {PLACE}, but cannot come in.\n\n{WHY}\n\nThe crew of {SELLER} waits for {DAYS}. Put it right in that time and they sail her in within the hour. After that they take her back to {TOWN}, and the silver for the voyage is spent.</PhobosVesselBring_LetterLiesOff>
+  <PhobosVesselBring_LetterBackLabel>Taken back: {VEHICLE}</PhobosVesselBring_LetterBackLabel>
+  <PhobosVesselBring_LetterGaveUp>The crew of {SELLER} lay off {PLACE} with your {VEHICLE} for {WAITED}, and no mooring there took her. They sail her back to {TOWN}, there in about {DAYS}, and the {SILVER} silver for the voyage is spent.\n\nShe is still yours. Collect her at {TOWN} by caravan, or have her brought again once a mooring is free.</PhobosVesselBring_LetterGaveUp>
+  <PhobosVesselBring_LetterTurned>You and {SELLER} are enemies now. Their crew has turned back with your {VEHICLE}, there in about {DAYS}, and holds her at {TOWN}.\n\n{LIMIT} The {SILVER} silver you paid for the voyage counts toward another.</PhobosVesselBring_LetterTurned>
+  <PhobosVesselBring_LetterNoHome>{PLACE} is no longer a colony of yours, so the crew of {SELLER} has nowhere to bring your {VEHICLE}. They sail her back to {TOWN}, there in about {DAYS}, and the {SILVER} silver for the voyage is spent.{COLLECT}</PhobosVesselBring_LetterNoHome>
+  <PhobosVesselBring_Collect>She is still yours, and lies at {TOWN} until you collect her or have her brought to another colony.</PhobosVesselBring_Collect>
+  <PhobosVesselBring_Back>Your {VEHICLE} lies at {TOWN} again.</PhobosVesselBring_Back>
+
+  <!-- She is here, or lost in your harbour. -->
+  <PhobosVesselBring_LetterHereLabel>Brought to you: {VEHICLE}</PhobosVesselBring_LetterHereLabel>
+  <PhobosVesselBring_LetterHere>The crew of {SELLER} has brought your {VEHICLE} to her mooring at {PLACE} and is on its way home. She is yours, with nobody aboard, and in commission: her makers ran her trials. It takes {COUNT} of your people to sail her.\n\n{SELLER} built her, so they know that she exists and that her tubes are empty.</PhobosVesselBring_LetterHere>
+  <PhobosVesselBring_LetterHereLoose>The crew of {SELLER} has brought your {VEHICLE} to {PLACE}, but not to her mooring: they have left her where she lies and are on their way home. She is yours, with nobody aboard, and in commission. It takes {COUNT} of your people to sail her.\n\n{SELLER} built her, so they know that she exists and that her tubes are empty.</PhobosVesselBring_LetterHereLoose>
+  <PhobosVesselBring_LetterSunk>Your {VEHICLE} was sunk at {PLACE} while the crew of {SELLER} was sailing her in to her mooring. She was yours already, so nothing comes back of the {SILVER} silver you paid for her.</PhobosVesselBring_LetterSunk>
+</LanguageData>

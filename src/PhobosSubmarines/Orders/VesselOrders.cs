@@ -267,7 +267,7 @@ public static class VesselOrders
         order.toldStage = stages;
         Settlement? town = VesselSales.TownOf(order.town, order.seller);
         Find.LetterStack.ReceiveLetter("PhobosVesselOrder_LetterReadyLabel".Translate(Name(order)),
-            "PhobosVesselOrder_LetterReady".Translate(Name(order), Seller(order), Town(order), order.price.ToString("N0").Named("PRICE")), LetterDefOf.PositiveEvent, town);
+            "PhobosVesselOrder_LetterReady".Translate(Name(order), Seller(order), Town(order), order.price.ToString("N0").Named("PRICE")) + VesselBring.Hint(order.def), LetterDefOf.PositiveEvent, town);
         string? how = paidBetween ? "paid-between-looks" : null;
         if (Seen.Wants("submarines.order-ready", null, how))
             Seen.Note("submarines.order-ready", null, order.def.defName + ": " + order.townName, how,
@@ -477,7 +477,8 @@ public static class VesselOrdersDebug
     }
 
     /// <summary>
-    /// Lets a wait of the order's run out: the days her seller waits for a part due, or the days it holds her while an enemy. The next hour acts on it. A wait
+    /// Lets a wait of the order's run out: the days her seller waits for a part due, the days it holds her while an enemy, a voyage at sea, or the days her crew
+    /// lies off a harbour that cannot take her (0.45.0). The next hour acts on it. A wait
     /// is never moved to before the game began (below zero reads as no wait at all), so in a game younger than the wait it only shortens.
     /// </summary>
     [DebugAction(DebugCategory.Name, "Submarine sales: let the order's wait run out", allowedGameStates = AllowedGameStates.Playing)]
@@ -496,7 +497,8 @@ public static class VesselOrdersDebug
                 if (order.heldSince != VesselOrder.HeldSinceUnknown) order.heldSince = Math.Max(0, order.heldSince - (int)(order.def.heldDays * GenDate.TicksPerDay));
                 text.AppendLine($"{order.def.defName} from {order.seller.Name}: the days she is held have run out.");
             }
+            if (VesselBring.SkipWait(order) is { } skipped) text.AppendLine($"{order.def.defName} from {order.seller.Name}: {skipped}.");
         }
-        Log.Message("[D'thorga Submarines] " + (text.Length == 0 ? "No boat waits for a part due or is held." : text.ToString()));
+        Log.Message("[D'thorga Submarines] " + (text.Length == 0 ? "No boat waits for a part due, is held or is on her way." : text.ToString()));
     }
 }

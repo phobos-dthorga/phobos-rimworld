@@ -18,9 +18,10 @@ public sealed class VesselSaleScenes : IScenes
 
     public void Add(SceneList scenes)
     {
-        scenes.Part("vessel-sale", "Buying a submarine: a close friend has one or builds a new one, and a treaty counts her tubes", new Vector2(Width + 2f * Edge, 1060f), rect => Draw(rect, treaty: true));
+        scenes.Part("vessel-sale", "Buying a submarine: a close friend has one or builds a new one, and a treaty counts her tubes", new Vector2(Width + 2f * Edge, 1190f), rect => Draw(rect, treaty: true));
         scenes.Part("vessel-order", "Buying a submarine: one on order, a part of her price missed", new Vector2(Width + 2f * Edge, 270f), rect => InWork(rect, due: true));
         scenes.Part("vessel-order-early", "Buying a submarine: one on order, the next part to be paid early", new Vector2(Width + 2f * Edge, 270f), rect => InWork(rect, due: false));
+        scenes.Part("vessel-bring", "Buying a submarine: one waits and can be brought, one waits with no mooring for her, one lies off the harbour", new Vector2(Width + 2f * Edge, 430f), rect => Brought(rect));
         scenes.Part("vessel-sale-nobody", "Buying a submarine: nobody is close enough yet", new Vector2(Width + 2f * Edge, 250f), rect => Nobody(rect));
     }
 
@@ -80,6 +81,7 @@ public sealed class VesselSaleScenes : IScenes
                     new("PhobosVesselSale_LinePrice".Translate().Resolve(), "PhobosVesselSale_SilverOf".Translate(price).Resolve(), Strong: true),
                     new("PhobosVesselSale_LineNow".Translate().Resolve(), "PhobosVesselSale_AllOfIt".Translate().Resolve()),
                     new("PhobosVesselSale_LineHanded".Translate().Resolve(), "PhobosVesselSale_AtOnce".Translate(place).Resolve()),
+                    new("PhobosVesselBring_Line".Translate().Resolve(), "PhobosVesselBring_LineFor".Translate("2,000".Named("SILVER"), Days(6)).Resolve()),
                 },
                 Words = "PhobosVesselSale_WordsTheirs".Translate(who, vehicle, price, place).Resolve(),
                 Button = "PhobosVesselSale_Buy".Translate(price).Resolve(),
@@ -97,6 +99,7 @@ public sealed class VesselSaleScenes : IScenes
                         + "PhobosVesselOrder_PartOn".Translate("31,500".Named("SILVER"), 60.Named("DAY")).Resolve()),
                     new("PhobosVesselOrder_LineGoods".Translate().Resolve(), "PhobosVesselOrder_GoodsUpTo".Translate("52,500".Named("SILVER")).Resolve()),
                     new("PhobosVesselOrder_LineReady".Translate().Resolve(), "PhobosVesselOrder_ReadyIn".Translate(60.Named("DAYS"), "6th of Decembary, 5505".Named("DATE")).Resolve()),
+                    new("PhobosVesselBring_Line".Translate().Resolve(), "PhobosVesselBring_LineNotYet".Translate().Resolve()),
                 },
                 Words = "PhobosVesselOrder_WordsNew".Translate(who, vehicle, "105,000".Named("PRICE"), "31,500".Named("SILVER"), 60.Named("DAYS"), place).Resolve(),
                 Button = "PhobosVesselOrder_Order".Translate("31,500".Named("SILVER")).Resolve(),
@@ -108,7 +111,8 @@ public sealed class VesselSaleScenes : IScenes
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 40f), "PhobosVesselSale_Silver".Translate("41,250".Named("SILVER")).Resolve()) + Gap;
         y = KitRows.SectionBar(new Rect(rect.x, y, rect.width, KitRows.SectionHeight), null, "PhobosVesselSale_PartWrong".Translate().Resolve()) + 4f;
         string limit = "PhobosVesselOrder_HeldLimit".Translate(who, 60.Named("DAYS")).Resolve();
-        KitText.Quiet(new Rect(rect.x, y, rect.width, 320f), "PhobosVesselSale_Wrong".Translate(who, place, limit.Named("LIMIT")).Resolve() + "\n\n"
+        KitText.Quiet(new Rect(rect.x, y, rect.width, 420f), "PhobosVesselSale_Wrong".Translate(who, place, limit.Named("LIMIT")).Resolve() + "\n\n"
+            + "PhobosVesselBring_Wrong".Translate(who, place, Days(10)).Resolve() + "\n\n"
             + "PhobosVesselOrder_Wrong".Translate(who, place, 15.Named("DAYS"), limit.Named("LIMIT")).Resolve());
     }
 
@@ -130,6 +134,29 @@ public sealed class VesselSaleScenes : IScenes
         y += RowHeight + 4f;
         KitButtons.ActInRow(new Rect(rect.x, y - 4f, rect.width, RowHeight), button, "PhobosVesselOrder_CallOff".Translate().Resolve(), null);
         Rows(rect, y + RowHeight + Gap, 0);
+    }
+
+    static NamedArgument Days(int days) => "PhobosVesselBring_ManyDays".Translate(days.Named("COUNT")).Resolve().Named("DAYS");
+
+    /// <summary>The top of the window with boats bought and not here yet: the button that has one brought, open and refused, and one her crew waits with off the harbour.</summary>
+    static void Brought(Rect whole)
+    {
+        const float button = 270f;
+        var rect = new Rect(whole.x + Edge, whole.y + Edge, Width, whole.height - 2f * Edge);
+        NamedArgument vehicle = "strategic submarine".Named("VEHICLE"), who = Sellers[0].Name.Named("SELLER"), town = "Fungoberium Stronghold".Named("TOWN"),
+            place = "Amber Eyrie".Named("PLACE"), silver = "2,000".Named("SILVER");
+        float y = rect.y;
+        foreach (string? refused in new[] { null, "PhobosVesselBring_WhyTooSmall".Translate(45.Named("LENGTH"), 9.Named("BEAM")).Resolve() })
+        {
+            y = Banner(rect, y, KitLampState.Waiting, "PhobosVesselSale_Waits".Translate(vehicle, who, town).Resolve());
+            KitButtons.ActInRow(new Rect(rect.x, y - 4f, rect.width, RowHeight), button, "PhobosVesselBring_Button".Translate(silver).Resolve(), refused);
+            if (refused == null) KitText.Cut(new Rect(rect.x + button + Gap, y - 4f, rect.width - button - Gap, RowHeight), "PhobosVesselBring_When".Translate(place, Days(6)).Resolve(),
+                GameFont.Small, KitColours.Quiet);
+            y += RowHeight + Gap;
+        }
+        y = Banner(rect, y, KitLampState.Waiting, "PhobosVesselBring_StandsLyingOff".Translate(vehicle, who, place, Days(9), town).Resolve() + " "
+            + "PhobosVesselBring_WhyTaken".Translate(place).Resolve());
+        Rows(rect, y, 0);
     }
 
     static void Nobody(Rect whole)

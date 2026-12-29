@@ -1,6 +1,6 @@
 # Buying her whole: a missile boat ordered from another faction's yard (29 Dec 2026)
 
-**Status (29 Dec 2026):** **`sub-so-s1`, buying the boat a faction has, and `sub-so-s2`, a new one built to order, are built** (D'thorga Submarines 0.42.0 to 0.44.0, D'thorga Framework 0.983.0 and 0.984.0, D'thorga Signals and Society 0.597.0; [what the first built](#what-sub-so-s1-built-and-where-it-differs), [what the second built](#what-sub-so-s2-built-and-where-it-differs)); `sub-so-s3` to `sub-so-s5` are not. **The three cards from the builds are answered** ([the answers](#the-three-cards-from-the-builds)): two are built, and the third, a wreck to raise (SO30), waits for `sub-ls-s4`. Designed on the owner's word of 29 Dec 2026 ("yes, write up
+**Status (30 Dec 2026):** **`sub-so-s1`, buying the boat a faction has, `sub-so-s2`, a new one built to order, and `sub-so-s3`, their crew brings her to a mooring of yours, are built** (D'thorga Submarines 0.42.0 to 0.45.0, D'thorga Framework 0.983.0, 0.984.0 and 0.996.0, D'thorga Signals and Society 0.597.0; [what the first built](#what-sub-so-s1-built-and-where-it-differs), [the second](#what-sub-so-s2-built-and-where-it-differs), [the third](#what-sub-so-s3-built-and-where-it-differs)); `sub-so-s4` and `sub-so-s5` are not. One card waits: `so-bring-sunk`. **The three cards from the builds are answered** ([the answers](#the-three-cards-from-the-builds)): two are built, and the third, a wreck to raise (SO30), waits for `sub-ls-s4`. Designed on the owner's word of 29 Dec 2026 ("yes, write up
 the shipyard order design with question cards"). **The owner gave the go for its first four slices that evening** [O], by card: "Go for s1 to s2 but as a new session. Then s3 to s4
 can continue as new sessions thusly from there." So `sub-so-s1` and `sub-so-s2` are for one new session, and `sub-so-s3` and `sub-so-s4` for new
 sessions after it (that all four have their go is the agent's reading [A]). **The owner answered all eight cards the same day** ([the cards](#the-cards)): seven as the agent leaned, and **a new
@@ -98,7 +98,7 @@ flowchart LR
 | # | Row | What it is |
 | --- | --- | --- |
 | SO14 | **Handed over at their town** | The boat lies at the seller's coast town, on the world map. Paid in full, she is kept there for as long as it takes, as an aircraft is [C] |
-| SO15 | **Your crew, or theirs** [O, card `so-handover`; the 2,000 silver A] | **Collect her**: a caravan at the town presses **Take over the submarine**, chooses who goes aboard, and she sets out as a convoy; the rest go on as a caravan. **Or have her brought**, for 2,000 silver [A]: their crew sails her to a mooring of yours that takes her length, and goes home. With no such mooring it is greyed, and says so |
+| SO15 | **Your crew, or theirs** [O, card `so-handover`; the 2,000 silver A] | **Collect her**: a caravan at the town presses **Take over the submarine**, chooses who goes aboard, and she sets out as a convoy; the rest go on as a caravan. **Or have her brought**, for 2,000 silver [A]: their crew sails her to a mooring of yours that takes her length, and goes home. With no such mooring it is greyed, and says so. [As built](#what-sub-so-s3-built-and-where-it-differs) |
 | SO16 | **Her trials** [A; C] | Done by the yard. A boat your own dock did not build is in commission from the start [C, `HullYard.cs`], so she counts the day you take her |
 
 ## Part four: who notices
@@ -190,7 +190,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | `sub-so-s1` | **Buy the one they have**: who sells, the window, the price, collecting her, what the seller knows, treaties, their ledger | SO1 to SO5, SO14 to SO17, SO22, SO23 | **Built, 29 Dec 2026** (Submarines 0.42.0, Framework 0.983.0) |
 | `sub-so-s2` | **Built to order**: stages, four payments, goods, and everything that can go wrong | SO6 to SO13 | **Built, 29 Dec 2026** (Submarines 0.43.0, Framework 0.984.0, Signals and Society 0.597.0) |
-| `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | It has its go, for a new session; the two before it are built |
+| `sub-so-s3` | **Their crew brings her** to your mooring | SO15 | **Built, 30 Dec 2026** (Submarines 0.45.0, Framework 0.996.0) |
 | `sub-so-s4` | **Who notices**: her sound, friends told, the news, trust | SO18 to SO21 | The same; it has its go, for a later session |
 | `sub-so-s5` | A sketch: the later ideas | SO24 to SO29 | Firming |
 
@@ -274,6 +274,34 @@ By the rule that when a thing of ours happens is the storyteller's unless a reas
 | The yard keeps a held boat | A year after the two became enemies, with the setting on | The owner's answer (`so-war-keeps`), said in the window and in the letter on the first day |
 | Begun again, or silver sent back | Within an hour of her yard's town being gone | A consequence of a fact the game already holds |
 
+## What `sub-so-s3` built, and where it differs
+
+Built on 30 Dec 2026 (D'thorga Submarines 0.45.0, D'thorga Framework 0.996.0). This keeps only what row SO15 left open. Each is the agent's [A]
+unless marked, for the owner to revise.
+
+| What | What is built | Why |
+| --- | --- | --- |
+| When it is asked for | **Once she lies ready at the town, never when you buy or order.** The button stands beneath her line in the console's window; the offers only say whether she could be brought today, for how much and in how many days | A mooring takes work to build, and a new boat is 60 days away. The silver is paid when it buys something |
+| Which harbour | The colony whose console calls, if a mooring there takes her; else another of yours that has one | The least surprising |
+| What takes her | **A free berth that holds her hull (45 by 9 cells), clear of other boats, with room to turn and a way to the edge of the map.** The reading is the one [the coasters that call](working-boats.md) use, now asked for by any mod: `SeaCallers.FreeBerth` | Two steel bollard posts in a row make one [C, read 30 Dec 2026] |
+| How long | **The days she would take herself**, by Vehicle Framework's own way-finding for her class, as for a convoy of yours: about 17 tiles a day on open sea [I], without its nights while the setting for driving through the night is on | Neither a flat number of days nor a dice roll |
+| On the way | **At sea she is still only a line in the sale**, not a boat on the world map. She sails dived, so no raid, storm or navy meets her | She has no crew of yours aboard to answer for her, and a boat on the world map would be one that can be fought over, which is `sub-s11.3`'s |
+| Arrival | She is made at the map's edge, her seller's still, with four of its people aboard, and **sails in to the mooring**. Where no water at the edge takes a hull that long, or she finds no way round a bend that her beam would pass, she is at the mooring at once | The voyage is paid for, and the shape of a map's edge is no fault of the buyer's |
+| Hand-over | When she has stopped, or after six hours, she is yours at the mooring. Only where it was taken meanwhile is she yours where she lies. **Her crew walks home**; whoever has no dry way off is fetched by launch | As an aircraft's crew does [C] |
+| The mooring is gone, taken or under attack | **She lies off for 10 days**, with one letter that says why, and comes in within the hour once it is put right. Then they take her back, as many days as she came, and the 2,000 silver is spent. Where the seller has no town left, they wait for as long as it takes | A crew does not wait for ever, and does not sail into a fight |
+| Enemies on the way | The crew turns back and holds her at the town (SO12); **the 2,000 silver counts toward another voyage**. Enemies while she is already on your map: they step off there and then, and she is yours | The voyage was not made. In your harbour she is out of their hands |
+| The town falls, or the seller is destroyed, while she is at sea | Nothing: she comes all the same | She is not there |
+| Sunk on the way in | **She is lost, and nothing comes back** | She is the buyer's from the day she was paid for (SO3). Asked: card `so-bring-sunk` |
+| Dev | One dev action: the first boat that waits is brought to this colony, unpaid, within the hour | So days at sea can be tried in minutes |
+
+### Why these come on set days too
+
+| What comes | When | Why it is not an incident |
+| --- | --- | --- |
+| Her arrival | When the voyage is over | A promise with a date: the player sent for her, and the window said the days, which are her own speed over the way she sails |
+| The letter that she lies off, or is taken back | In that hour, and 10 days later | It follows from whether the player's own mooring is free, and was said before paying |
+| The letter that the crew has turned back | Within an hour of the two becoming enemies | A consequence of a fact the game already holds |
+
 ## The cards
 
 Asked on 29 Dec 2026 and **answered by the owner the same day** [O], on the Decisions page. Seven are the agent's lean; `so-how-long` is not.
@@ -354,7 +382,8 @@ Asked on 29 Dec 2026 and answered by the owner that evening [O]. Two are not the
 - **Nothing shows what a yard does with a boat it keeps** (SO10, SO12): the order ends and the faction's ledger is as it was.
 - **Goods toward her price reach a town's prices only with the living economy on.** How much 50,000 silver of steel moves a town's price
   for it has not been looked at.
-- **Whether their crew can sail her to a mooring** by the code that brings coasters in is not read; it is `sub-so-s3`'s first question.
+- **How she looks sailing in, and whether Vehicle Framework finds her a way round every harbour's bends**, only the owner's game shows: a hull
+  45 cells long has been sailed by the player's own order, never by another side's crew. If she stops short, or after six hours, she is laid at the mooring and handed over there.
 - **6 dB is authored.** What it does to the range at which she is heard has not been worked out yet.
 - **Her Def's value of 20,000 stays** [A]: it is what the colony's wealth counts for her, and so what raids are measured by. Raising it would
   make a colony that owns one a richer target. That is a question of its own.

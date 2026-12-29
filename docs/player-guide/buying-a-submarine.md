@@ -13,8 +13,8 @@ her yourself is in [the strategic submarine](strategic-submarine.md); what the w
 - **A part of a new one's price that is not there stops the work**, and after 15 days costs you the boat and what you paid: see
   [ordering a new one](#ordering-a-new-one).
 - **You must have finished the research Dry docks.** Nobody sells her to people who could not refit her.
-- **She is not brought to you.** She lies at the seller's town until a caravan of yours goes there and takes her over
-  ([or your people already there do](#bought-while-you-are-at-her-town)).
+- **She lies at the seller's town until you fetch her or have her brought.** Collect her with a caravan, or pay 2,000 silver more and the
+  seller's crew [sails her to a mooring of yours](#having-her-brought). For that you need a **free mooring long enough for her first**.
 - **Her tubes are empty.** Nobody sells missiles or warheads.
 - **You can lose her before you have her**: see [what could go wrong](#what-could-go-wrong).
 
@@ -92,6 +92,32 @@ She waits for as long as you need. The town's own line on the world map says tha
 If you buy the one they have **while their town's map is open** and she lies at the quay there, she is yours at once where she lies, with nobody
 aboard and no caravan needed. Have your people on that map board her, and sail her out. **Don't leave her behind**: if the map closes with nobody
 aboard her, she waits at the town for a caravan, as above, but goods you put aboard are gone.
+
+### Having her brought
+
+A crew of the seller's sails her to a mooring of yours, steps ashore and goes home. It costs **2,000 silver**, taken from what your trade
+beacons reach.
+
+1. **Build a mooring that takes her first.** She needs a free berth 45 cells long and 9 wide: two
+   [mooring posts](harbour.md#the-mooring-post) with steel bollards in a row along one jetty make one, with room for her to turn and clear water to
+   the edge of the map.
+2. Once she lies ready at the seller's town, call again and press **Have her brought**. Beside the button the window says to which colony, and in
+   about how many days. The time is the one she would take in a convoy of yours.
+3. **Keep the mooring free.** When she arrives she surfaces at the map's edge and sails in. Her crew leaves on foot, or by launch
+   where there is no way ashore, and she is yours.
+
+**If the button is grey**, the words beside it say what is lacking: no mooring long enough, one that is taken or built over, no room to turn, no
+sea between the two places, enemies, or the silver. The offers have the line **Brought to you**, so you can see before you buy whether she could
+be brought today; point at it for the reason if not.
+
+| On the way | What happens |
+| --- | --- |
+| **The mooring is taken, blocked or under attack** when she arrives | She waits off it for 10 days and a letter says why. Put it right and she comes in within the hour. After 10 days they take her back, and the silver for the voyage is spent |
+| **You and the seller become enemies** | Her crew turns back and holds her at the town. The silver for the voyage counts toward another |
+| **Her town falls, or the seller is destroyed** | Nothing: her crew brings her all the same |
+| **She is sunk on her way in to the mooring** | She was yours already, so she is lost and nothing comes back. Don't have her brought into a fight |
+
+She sails dived, so nobody sees her on the way.
 
 ## A treaty that limits launchers
 

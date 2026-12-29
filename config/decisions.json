@@ -31,6 +31,32 @@
    ]
   },
   {
+   "id": "so-bring-sunk",
+   "question": "The seller's crew is sailing your new submarine in to your mooring, and she is sunk in your harbour before they step ashore. Who bears the loss?",
+   "context": "Having her brought costs 2,000 silver more. As built (D'thorga Submarines 0.45.0) her crew never sails into a fight: with enemies on your map she waits outside for up to 10 days. So this needs a raid, or a missile, in the few hours between the map's edge and your mooring. The window says before you pay that she would be lost and nothing comes back.",
+   "options": [
+    {
+     "id": "yours",
+     "label": "Yours, as built",
+     "detail": "She was yours from the day you paid for her, so she is gone with her 105,000 silver. The same holds while she waits at the seller's town."
+    },
+    {
+     "id": "half",
+     "label": "Shared: half the silver comes back",
+     "detail": "The seller sends 52,500 silver: its crew was sailing her."
+    },
+    {
+     "id": "sellers",
+     "label": "The seller's: another one is built for you",
+     "detail": "The seller starts a new one in its yard, paid already, ready in 60 days. The kindest, and it makes having her brought safer than fetching her yourself."
+    }
+   ],
+   "lean": "yours",
+   "why": "It is one rule for the whole sale: paid for, she is yours, wherever she lies. It is rare, and you choose the hour she comes. If losing 105,000 silver to one bad raid sounds like no fun at all, the shared loss is the fairest of the other two.",
+   "from": "docs/development/strategic-submarine-order.md",
+   "asked": "2026-12-30"
+  },
+  {
    "id": "am-cold-turn",
    "question": "When an aircraft's fuel would freeze before it arrives, however low and fast it flies, should it turn for land by itself?",
    "context": "It happens over ice sheets in deep winter. Frozen fuel stops every engine at once. The picker warns before the flight, so this is for a flight that was sent anyway, or that met colder air than foreseen.",

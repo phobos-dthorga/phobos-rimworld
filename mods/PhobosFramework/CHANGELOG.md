@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.996.0] - 2026-12-30 - Draft
+
+One small part for a missile boat brought to her buyer (docs/development/strategic-submarine-order.md): slice sub-so-s3, on the owner's go of 29 Dec 2026, in one commit with D'thorga Submarines 0.45.0, which brings
+her. The fix was found reading how a mooring is chosen. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Two boats are no longer sent to one mooring.** A coaster that called while another boat was still on its way to a mooring could be given the same one. A mooring now counts as taken as soon as a boat is on its way to it.
+
+### For modders
+
+- SeaCallers.FreeBerth finds a free mooring on a map that holds a boat of a given design, with the way in to it from the map's edge, and says what is lacking where there is none (BerthLack: too small, taken, or no way in). The coasters that call use it too.
+- SeaCallers.Entry says where on that way in a boat of the design first lies whole on open water, and which way she faces.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
+
+
 ## [0.995.0] - 2026-12-30 - Draft
 
 What a helicopter weighs, and the most it may weigh (docs/development/vehicle-real-figures-design.md, "Helicopters at their real weights"), in one commit with D'thorga Vehicles 0.195.0. Found by reading the code, on
