@@ -7,7 +7,7 @@
     flies on our own flight as an aeroplane (Patches/C27J/Flight_C27J.xml), and carries a vehicle in its hold and drops by parachute
     (Patches/C27J/Airdrop_C27J.xml).
 
-    Footprint 5 x 11 (owner's card of 26 Nov 2026: the Osprey's scale): cells x -2 to 2, z -5 (tail) to 5 (nose). The picture is 34 x 27
+    Footprint 5 x 11 (owner's card of 26 Nov 2026: the Osprey's scale): cells x -2 to 2, z -5 (tail) to 5 (nose). She is drawn about 34 x 27
     cells (28.7 m span and 22.7 m length [S] at the Osprey's 1.175 cells a metre); the wings and nacelles reach far past the footprint, so
     their parts are laid on its outer columns, one outer part to a cell (vehicle-armour.md): the cockpit across the two nose rows, the hold
     down the middle in three parts, the wings and nacelles on the outer columns of rows 3 to 1, the main gear in the sponsons beside the
@@ -26,14 +26,21 @@
       <texPath>Phobos/Vehicles/C27J/C27J</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
       <shaderType>CutoutComplexPattern</shaderType>
-      <!-- 28.7 m span and 22.7 m length [S] at 1.175 cells a metre (owner's card: the Osprey's scale): the exported canvas is 34 x 27
-           cells at 120 px a cell, the airframe 33.5 x 26.7 of it (C27J.layout.json; assets/phobos-vehicles/export_c27j.py). -->
-      <drawSize>(34, 27)</drawSize>
+      <!-- 28.7 m span and 22.7 m length [S] at 1.175 cells a metre (owner's card: the Osprey's scale): the airframe is 33.5 x
+           26.7 cells on a canvas of 4,096 x 3,328 px at 120 px a cell, which this size is (C27J.layout.json;
+           assets/phobos-vehicles/export_c27j.py). The blueprint below and VehicleRaid's protected raider take the same. -->
+      <drawSize>(34.1333, 27.7333)</drawSize>
       <!-- The pick's own grey, measured by the export (C27J.transform.json). It has no second colour (no band or stripe), so the paint
            masks are main paint only and colorTwo paints nothing; it repeats the main grey. -->
       <color>(225, 224, 234)</color>
       <colorTwo>(225, 224, 234)</colorTwo>
     </graphicData>
+    <!-- Facing north in the menus' pictures (the owner's card of 29 Dec 2026: "Yes, face north"). Vehicle Framework's own facing is east, and
+         on an aircraft wider than she is long it draws what her upgrades and damage add there too small and too near her middle
+         (docs/development/damage-marks.md, "In a portrait"). -->
+    <drawProperties>
+      <displayRotation>North</displayRotation>
+    </drawProperties>
     <fillPercent>1</fillPercent>
     <buildDef>Phobos_C27J_Blueprint</buildDef>
     <size>(5, 11)</size>
@@ -954,7 +961,7 @@
     <graphicData>
       <texPath>Phobos/Vehicles/C27J/C27J</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(34, 27)</drawSize>
+      <drawSize>(34.1333, 27.7333)</drawSize>
     </graphicData>
     <statBases>
       <MaxHitPoints>650</MaxHitPoints>

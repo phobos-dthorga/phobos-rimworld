@@ -9,9 +9,9 @@ the art tools' working folder (K: on the owner's PC) with a review card, or ship
 What it makes, from the design (docs/development/vehicle-c27j.md, "Art") and the owner's picks of 26 Nov 2026 (body try 1, the
 propeller's try 4 with its outline redrawn by script; requests/c27j-paid-record.md):
 
-  C27J_north/east/south (+m)   the body, 22.7 m nose to tail [S] at 1.175 cells a metre (owner's card: the Osprey's scale), on a 34 x 27
-                               cell canvas at 120 px a cell (at 128 the canvas would pass 4,096 px; the design's "about 120"); east and
-                               south are the north turned (Vehicle Framework mirrors east for west); paint mask, icon, transform
+  C27J_north/east/south (+m)   the body, 22.7 m nose to tail [S] at 1.175 cells a metre (owner's card: the Osprey's scale), on a canvas of
+                               4,096 x 3,328 px at 120 px a cell (at 128 her span would pass 4,096 px; the design's "about 120"); east
+                               and south are the north turned (Vehicle Framework mirrors east for west); paint mask, icon, transform
   C27J_Propeller               the still propeller from straight above, edge on, centred on its hub (the blade plane at the spinner's
                                base), 4.115 m across [P, EASA]
   C27J_PropellerSpin           the same turning: a see-through blur of the blades by script, the spinner kept crisp
@@ -53,11 +53,14 @@ G = HERE / 'generated'
 PICK = G / 'c27j-body/c27j-body-1.png'
 PROPELLER = G / 'c27j-propeller/c27j-propeller-4-outlined.png'
 NAME = 'C27J'
-PIXELS_PER_CELL = 120             # The design's "about 120 px a cell": 34 cells at 128 would be 4,352 px, past the 4K texture limit
+PIXELS_PER_CELL = 120             # The design's "about 120 px a cell": her 33.5 cells at 128 would be 4,293 px, past the 4K texture limit
 CELLS_A_METRE = 1.175             # The Osprey's scale (owner's card, 26 Nov 2026)
 LENGTH_M, PROPELLER_M = 22.7, 4.115   # [S] length; [P] EASA type certificate data, six blades
 CELLS_LONG = LENGTH_M * CELLS_A_METRE
-DRAW = (34, 27)                   # The body's canvas in cells; the airframe is about 33.5 x 26.7
+# The body's canvas (the owner's card of 29 Dec 2026: "Yes, 4,096 x 3,328"; 4,080 x 3,240 before): steps of 256 px, so Waylith keeps it packed
+# (docs/development/vehicle-c27j.md, "A canvas Waylith keeps packed"). In cells it is the Def's drawSize; the airframe is about 33.5 x 26.7.
+CANVAS = (4096, 3328)
+DRAW = tuple(round(side / PIXELS_PER_CELL, 4) for side in CANVAS)
 FOOTPRINT = (5, 11)               # The Def's size, for the layout's check of what stands over it
 # Measured 26 Nov 2026 on the pick: the airframe's grey at hue 230-260, saturation 0.02-0.09; the cockpit glazing darker and bluer.
 # No second colour anywhere, so no accent range (an empty one).

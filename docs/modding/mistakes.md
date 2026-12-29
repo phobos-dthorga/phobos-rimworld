@@ -443,9 +443,10 @@ the memory if the picture, or any of its smaller copies four or more pixels tall
 **The fix.** Cut each overlay to what it shows, and place it with its own `drawSize` and `drawOffsetNorth`, `East`, `South` and `West`. Use
 heights such as 512, 640 or 1024. For a Vehicle Framework overlay, keep `Vehicles.Graphic_Vehicle`, which turns the offset with the
 vehicle, and mirror the east offset for west. In its portraits a long thin cut can be scaled differently from the body, so check those too.
+A vehicle wider than it is long also needs `displayRotation` `North` in `drawProperties`, or its portraits draw every overlay too small.
 
 **Ours:** twelve damage pictures for the C-27J in D'thorga Vehicles, each 4,080 by 3,240 pixels in three facings: 605 MiB of files, now 32
-(fixed in 0.192.1, 29 Dec 2026).
+(fixed in 0.192.1, 29 Dec 2026). Her body needed only the height: a clear border made it 3,328, and about 403 MiB became 78 (0.192.3).
 
 ## Looking things up again on a hot path
 

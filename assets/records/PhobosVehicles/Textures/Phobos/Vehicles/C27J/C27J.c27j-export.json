@@ -20,12 +20,12 @@
   },
   "pixels_a_cell": 120,
   "files": {
-    "C27J_north.png": "704fd883a13185dece02b877416d31b9e6169dc7b4a265f1834f05177da70e19",
-    "C27J_east.png": "f7432ba69c6df284c71dc17474618a621633b5cc46d57f9533e670af7a71e061",
-    "C27J_south.png": "6551008799a29ef8db951d4b421ea5b3cb4d12becfc72d4b48ff68eddc27f354",
-    "C27J_northm.png": "d5050173495befebdef64255698480155df91d67606e905be733a2b18cc4410a",
-    "C27J_eastm.png": "8406e9961717db641ec2cbbb9fa879f280e7086cd609020da196ddbd267d8c2a",
-    "C27J_southm.png": "4c075a7c649dbc391088c1da91eb2a63fcf4f4ae6323c639a2bb0dc297623c9b",
+    "C27J_north.png": "b58723b14ce1623b71c2f8beb4373d403bbdb83f480e0fbbf61444a224310b2c",
+    "C27J_east.png": "a57ff3169bb5cb926944f3677050f1ae03e8d6eba20fa0c11bc528fed6507042",
+    "C27J_south.png": "101194ccb14075c9acc7a9e917aeccc6e58c540302c4d568c45623c048210696",
+    "C27J_northm.png": "f894b05d417695d09b6fabe1111c5e566605fd5faafd4614bf9751c1c8e5c9ab",
+    "C27J_eastm.png": "07059210cf41c02e504bed3c825b6e92e6f781b7accbff553f695957c9cf12d6",
+    "C27J_southm.png": "beaa73337536cd4bfb4c94897539562de4493d0e357a9b95320c25447028a556",
     "C27J_icon.png": "3807ff5735b1d2f5516251e199df353238b1cf7c66502e9407629a991e612518",
     "C27J_Propeller.png": "a8ee4d43673f867925c112d2cde7304439c1034c91c6e329528a565ab6e79226",
     "C27J_PropellerSpin.png": "0b789e860550a7b3024a777a401c2d7c95ef36b89d69dfadd9e53e4a28430439",
@@ -73,5 +73,6 @@
     "C27J_DamageGlass_east.png": "5cbfb33347886c52a5de6a257284feca9665693df0b112ccb0a4ddb92173552a",
     "C27J_DamageGlass_south.png": "bf974bd9bae70ea252655b8cb7e89f868842a0359a39a89a2c2da026e3ef1665"
   },
-  "looks_cut_by": "scripts/art/vehicle_looks.py: each look and overlay cut to what it shows, not a pixel of it changed (29 Dec 2026)"
+  "looks_cut_by": "scripts/art/vehicle_looks.py: each look and overlay cut to what it shows, not a pixel of it changed (29 Dec 2026)",
+  "canvas_widened_by": "assets/phobos-vehicles/export_c27j.py: clear space added round the six body pictures, 4,080 x 3,240 to 4,096 x 3,328 px, not a pixel of her changed (29 Dec 2026)"
 }

@@ -19,7 +19,7 @@
         <bodyGraphicData>
           <texPath>Phobos/Vehicles/C27J/C27J</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>(34, 27)</drawSize>
+          <drawSize>(34.1333, 27.7333)</drawSize>
         </bodyGraphicData>
       </li>
     </lifeStages>

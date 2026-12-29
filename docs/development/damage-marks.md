@@ -142,14 +142,16 @@ script of its own from the Defs' figures, were the same as the pictures shipped 
 - **For a vehicle wider than it is long, such as the C-27J, its code seems to draw every overlay in an east-facing portrait too small**, at 27/34
   of the body's scale for her. Read from the code only, not seen in the game; it was so before the cut and still is, for her other overlays too.
   **East is the facing every portrait has unless the Def says otherwise**, the Upgrades tab's pictures included. No shape of cut can put it right
-  in both facings: north wants a cut as wide as the canvas's shape, east one as tall. `displayRotation` set to `North` in her Def's
-  `drawProperties` would (not done; for the owner to choose).
+  in both facings: north wants a cut as wide as the canvas's shape, east one as tall. So **give a vehicle wider than it is long `displayRotation`
+  `North`** in its Def's `drawProperties`, as the C-27J has since D'thorga Vehicles 0.192.3 (the owner's card, 29 Dec 2026).
+- **A turret's square picture is too small in both facings** on such a vehicle, and its wing tips are cut off in a square portrait
+  ([the C-27J's](vehicle-c27j.md#her-menu-pictures-face-north-built-29-dec-2026)). On the map both are right.
 
 **Left on whole canvases**: the trucks' looks (3 to 11 MiB each, from the installed files), which `write_look` would cut too.
 
-**The C-27J's body is still unpacked by Waylith**, to about 403 MiB. A canvas that stops it is planned and waits for the owner's word
-([the plan](vehicle-c27j.md#a-canvas-waylith-keeps-packed-planned-29-dec-2026)). **For a new aircraft, give the canvas sides in steps of 256 px where
-you can**: they keep seven zoom levels or more, where a step of 64 px may keep only five.
+**The C-27J's body is packed on Waylith since D'thorga Vehicles 0.192.3**: 78.0 MiB, where it was unpacked to about 403 MiB. Its canvas got a clear
+border, and not a pixel of her changed ([how](vehicle-c27j.md#a-canvas-waylith-keeps-packed-built-29-dec-2026)). **For a new aircraft, give the canvas
+sides in steps of 256 px where you can**: they keep seven zoom levels or more, where a step of 64 px may keep only five.
 
 ## The HF wire antennas
 

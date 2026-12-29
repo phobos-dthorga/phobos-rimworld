@@ -4,6 +4,21 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.192.3] - 2026-12-29 - Draft
+
+The C-27J's own pictures on a canvas that the game's graphics engine keeps packed, and her menu pictures facing north (docs/development/vehicle-c27j.md, "A canvas Waylith keeps packed" and "Her menu pictures face
+north"), on the owner's two cards of 29 Dec 2026. The first figure is worked out from the engine's rule and the installed files, the second is the size of the encoded files. No setting is added, removed or given a
+new default.
+
+### Fixed
+
+- **The C-27J Spartan's own pictures take about 78 MB of graphics memory instead of about 403 MB.** Their height made the game unpack them. They now have a little more clear space round them, and she looks the same. A tuning rig now reaches her from one cell further ahead and behind.
+- **In the menus the Spartan faces north, with her upgrades and damage in their right places.** Facing east, they were drawn too small and too near her middle. The gun kit's barrel is still drawn a little small there; on the map it is right.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing in a save changes.
+
 ## [0.192.2] - 2026-12-29 - Draft
 
 What the upgrades and fittings of the C-27J and the Osprey add, each cut to what it shows, as 0.192.1 did for their damage pictures (docs/development/damage-marks.md, "Each look cut to its own marks"), on the

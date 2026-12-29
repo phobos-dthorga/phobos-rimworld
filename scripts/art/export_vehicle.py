@@ -660,7 +660,7 @@ def export_body(master, out, name, cells_long, draw, main_hue, accent_hue, min_s
         cut.putalpha(cut.getchannel('A').filter(ImageFilter.MinFilter(2 * trim + 1)))
     left, top, right, bottom = cut.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0).getbbox()
     scale = cells_long * PIXELS_PER_CELL / (bottom - top)
-    canvas = (draw[0] * PIXELS_PER_CELL, draw[1] * PIXELS_PER_CELL)
+    canvas = (round(draw[0] * PIXELS_PER_CELL), round(draw[1] * PIXELS_PER_CELL))   # Whole pixels when the cells are not whole (the C-27J)
     offset = (round(canvas[0] / 2 - (left + right) / 2 * scale), round(canvas[1] / 2 - (top + bottom) / 2 * scale))
     labels = parts_map(master) if paint == 'repaired' else None
     texture, mask, colours = separate_paint(cut, main_hue, accent_hue, min_saturation, labels=labels, repair=labels is not None,

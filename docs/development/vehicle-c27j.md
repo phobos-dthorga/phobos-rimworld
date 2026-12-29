@@ -89,7 +89,7 @@ explained in a comment beside it there. The main ones:
 | Raids | Always paratroopers: an aeroplane cannot land on a spot or rope down | Framework's raider flight |
 | Walk-in cabin | None yet | The cabins record: no new cabin until the Osprey's is tested |
 
-- **Footprint 5 x 11, picture about (34, 27)** at the Osprey's 1.175 cells a metre (owner's card).
+- **Footprint 5 x 11, drawn about 34 x 27 cells** at the Osprey's 1.175 cells a metre (owner's card).
 - **Our systems**: a loadout with two turbines driving propellers through gearboxes (the turboshaft kind and the rotor drive standing in
   for turboprops **[I]**: our engine model has no turboprop kind), fly-by-wire hydraulics, avionics with weather radar, two fuel tanks.
 - **Flight**: speed, turn and circle figures at the map's compressed scale **[A]**; take-off roll from its weight against its maximum
@@ -194,42 +194,58 @@ Vehicles 0.192.1, and so are the defensive aids pods and the fire-fighting tank'
 
 The paint repair from the same session's grid map was tried and is not used: 0 visible flecks with or without it (`export_c27j.py`).
 
-### A canvas Waylith keeps packed (planned 29 Dec 2026)
+### A canvas Waylith keeps packed (built 29 Dec 2026)
 
-**Not built: it waits for the owner's word**, as they asked to see the plan before the body's pictures are touched.
+**Built in D'thorga Vehicles 0.192.3**, on the owner's card of 29 Dec 2026 ("Yes, 4,096 x 3,328"), after they saw the plan.
 
-**Why.** Her six body pictures (three facings and their paint masks) are 75.7 MiB of files. The Waylith engine, which the owner plays on, unpacks
+**Why.** Her six body pictures (three facings and their paint masks) were 75.7 MiB of files. The Waylith engine, which the owner plays on, unpacked
 them to about **403 MiB**, because 3,240 px can be halved only once and still be a multiple of four
 (phobos-modkit's `docs/rimworld-textures.md`). Worked out from the engine's rule and the installed files, not read from the graphics card.
 
-**The plan: 4,096 x 3,328 px**, 34.1333 x 27.7333 cells at the same 120 px a cell. Clear space is added all round, 8 px left and right and 44 px
-top and bottom, by script from the pictures that ship now. The body isn't drawn, cut out or painted again, so not a pixel of her changes, and
-she keeps her size and her place.
+**What was done.** Clear space was added all round, by script, to the pictures that shipped: 8 px left and right, 44 px top and bottom. The canvas
+is now **4,096 x 3,328 px**, 34.1333 x 27.7333 cells at the same 120 px a cell. The body wasn't drawn, cut out or painted again. She keeps her
+size and her place.
 
 | Canvas | Files | On Waylith | Zoom levels kept | Smallest |
 | --- | --- | --- | --- | --- |
-| 4,080 x 3,240 (now) | 75.7 MiB | about 403 MiB | all, unpacked | |
+| 4,080 x 3,240 (before) | 75.7 MiB | about 403 MiB | all, unpacked | |
 | 4,096 x 3,264 | 76.5 MiB | 76.5 MiB | 5 | 256 x 204 px, 7.5 px a cell |
-| **4,096 x 3,328** | 78.0 MiB | **78.0 MiB** | 7 | 64 x 52 px, 1.9 px a cell |
+| **4,096 x 3,328 (now)** | 78.0 MiB | **78.0 MiB** | 7 | 64 x 52 px, 1.9 px a cell |
 | 4,096 x 3,584 | 84.0 MiB | 84.0 MiB | 8 | 32 x 28 px |
 
-3,264 is the nearest step, but with five levels she could shimmer when zoomed far out with a camera mod. 3,328 is 13 x 256, and keeps two more
+3,264 was the nearest step, but with five levels she could shimmer when zoomed far out with a camera mod. 3,328 is 13 x 256, and keeps two more
 levels for 1.5 MiB.
 
-**What changes with it:**
+**Checked:**
 
-- `drawSize` in three places: her Def, her blueprint (both in `Vehicle_C27J.xml`) and the protected raider's kind (`RaiderVehicleKinds.xml`).
-- `C27J.transform.json`, `C27J.layout.json` and the exporter's `DRAW`, so a later export lands on the same canvas.
-- **Not** her damage looks, her upgrades' overlays, her propellers, her gun or any fitting's picture: each is placed in cells from her middle,
-  which doesn't move. The cuts keep the shape a portrait needs on the new canvas too.
+- Each of the six pictures, its new border taken off, is the same as the one before to the pixel, and the border is empty.
+- Encoded as the installer does it, the six take 78.0 MiB and no level breaks the engine's rule.
+- Her 14 damage looks and overlays, laid on the new canvas by the Def's figures, match the whole-canvas pictures of 0.192.0 in all four facings.
+- The exporter, run whole from her master into a scratch folder with the new canvas, made the same six pictures to the pixel, and the same
+  propellers, gun and icon.
 
-**What a player could notice:**
+**What went with it:** `drawSize` in three places (her Def, her blueprint and the protected raider's kind in `RaiderVehicleKinds.xml`),
+`C27J.transform.json`, `C27J.layout.json` and the exporter's `CANVAS`. **Not** her damage looks, overlays, propellers, gun or any fitting's picture:
+each is placed in cells from her middle, which didn't move. A later `--looks` run would cut the looks on a grid 4 px away from today's, so take the
+Def's figures from `vehicle_looks.py xml` again after one; `check` says so if you forget.
 
-- In square portraits she is drawn 2.6% smaller, as the canvas round her is taller.
-- A tuning rig reaches her from one cell further ahead and behind, as that reach is measured from the picture's size and rounded up.
-- A paint pattern laid over her may sit very slightly differently, under 3% (not checked in Vehicle Framework's shader).
+**What a player could notice:** a tuning rig reaches her from one cell further ahead and behind, as that reach is measured from the picture's size
+and rounded up. A paint pattern laid over her may sit very slightly differently, under 3% (not checked in Vehicle Framework's shader).
 
-**Done when** each new picture, its added border taken off, is the same as today's to the pixel, and her Def, blueprint and raider agree.
+### Her menu pictures face north (built 29 Dec 2026)
+
+**Built in D'thorga Vehicles 0.192.3**, on the owner's card of 29 Dec 2026 ("Yes, face north"): `displayRotation` North in her Def's `drawProperties`.
+In an east-facing menu picture, Vehicle Framework drew what her upgrades and damage add at about four fifths of her own scale
+([why](damage-marks.md#each-look-cut-to-its-own-marks)). Facing north they are at her scale and in their places. Worked out from its code, not seen in the game.
+
+**Two things it doesn't put right**, found while building it, from the same code:
+
+- **The gun kit's barrel is still drawn at 81% there**, and about 0.8 cells too far forward, whichever way she faces. Its picture is square, and she
+  is wider than long. A wider picture for the gun would be right facing north and squashed facing east in the painter, so it stays as it is
+  (agent's choice). On the map it is right.
+- **Her wing tips are cut off in every square menu picture**, about 2.9 cells of each (3.3 before the new canvas), the damage sheet included. Vehicle
+  Framework fits her length to the square and cuts what reaches past it. `uiIconScale` 0.81 in her Def would show all of her, a fifth smaller.
+  Asked of the owner: card `c27j-menu-wings`.
 
 ## Order of work (agent's proposal)
 

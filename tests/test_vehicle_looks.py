@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts' / 'art'))
 import vehicle_looks as vl  # noqa: E402
 
 CELL = 32
-CANVASES = {'wider than long, as the C-27J': (34, 27), 'longer than wide, as the Osprey': (19, 21), 'a long truck': (4, 11), 'square': (12, 12)}
+CANVASES = {'wider than long, as the C-27J': (32, 26), 'longer than wide, as the Osprey': (19, 21), 'a long truck': (4, 11), 'square': (12, 12)}
 # Marks as shares of the canvas: a wing, a nacelle, a small gear door, the tail, a cockpit
 MARKS = [(0.02, 0.4, 0.45, 0.5), (0.6, 0.2, 0.64, 0.6), (0.42, 0.48, 0.44, 0.55), (0.3, 0.86, 0.7, 0.97), (0.45, 0.05, 0.56, 0.16)]
 

@@ -48,6 +48,27 @@
    "slices": [
     "sub-wm-s2"
    ]
+  },
+  {
+   "id": "c27j-menu-wings",
+   "question": "Should the menus show all of the C-27J Spartan, wing tips too?",
+   "context": "In every square menu picture, the damage sheet included, her length fills the square and her wings reach past it, so about 3 of the 17 cells of each wing are cut off. It has been so since she was built. She now faces north there, on your card of 29 Dec 2026, which put her upgrades and damage in their right places but not this. Worked out from Vehicle Framework's code, not seen in the game.",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, all of her",
+     "detail": "She is drawn about a fifth smaller in the menus, with both wing tips inside the square. Her upgrades and damage stay in their places. One line in her Def; nothing on the map changes."
+    },
+    {
+     "id": "no",
+     "label": "No, leave her larger",
+     "detail": "As it is now: her body is larger and easier to read in a small picture, and the wing tips are cut off."
+    }
+   ],
+   "lean": "yes",
+   "why": "She looks clipped in her own pictures, and nothing on a wing tip can be seen there. The Spooky II will be wider still and would take the same answer.",
+   "from": "docs/development/vehicle-c27j.md",
+   "asked": "2026-12-29"
   }
  ]
 }
