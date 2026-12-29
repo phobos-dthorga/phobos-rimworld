@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1005.0] - 2026-12-30 - Draft
+
+One order chains down every loose vehicle aboard a ship (docs/development/secured-aboard.md): slice hb-s6.4, row SA19, on the owner's answer of 30 Dec 2026, "Yes, one button". No setting is added, removed or given a new default.
+
+### Added
+
+- **"Chain down everything loose" on a gravship's pilot console.** It gives every loose vehicle aboard the order to be chained down, and lists them before you press it. A colonist still goes to each one. A vehicle that cannot be chained now is left out, and a message says why.
+
+### Changed
+
+- **A click on the alert "Loose vehicles aboard" gives the same order.** Once it is given, or with the right mouse button, the alert goes to each vehicle in turn.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
+
 ## [0.1004.0] - 2026-12-30 - Draft
 
 Who is jamming you, and what the radio's logs of overheard calls stand on (docs/development/signals-intelligence-files.md): slice si-s2.1, slice si-s2.2 and slice si-s2.3, rows SI20, SI7, NR4 and NR10, on the owner's go of 30 Dec 2026,

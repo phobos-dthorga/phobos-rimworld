@@ -1,7 +1,8 @@
 # Secured aboard: chains for vehicles on a ship, and machines that feel a hit (29 Dec 2026)
 
-**Status (30 Dec 2026):** **all three pieces are built** (D'thorga Framework 0.993.0 and 0.994.0): the jolt, the chains, the slide and the game's own rough
-landing ([as built](#pieces-1-and-2-as-built)), and machines that feel a hit ([as built](#piece-3-as-built)). The go is the owner's of 30 Dec 2026: "go
+**Status (30 Dec 2026):** **all four pieces are built** (D'thorga Framework 0.993.0, 0.994.0 and 0.1005.0): the jolt, the chains, the slide and the game's own rough
+landing ([as built](#pieces-1-and-2-as-built)), machines that feel a hit ([as built](#piece-3-as-built)), and one
+order for every loose vehicle (SA19). The go is the owner's of 30 Dec 2026: "go
 through, `hb-s5`, towards, `hb-s6`, sequentially". It is slice `hb-s6` of `config/designs/hb.json`. **The owner answered its five cards on 29 Dec**
 ([the cards](#the-cards)), two of them against the agent's lean: a sliding vehicle hits people with its full weight, and both settings start on. **Built
 before the owner's own look at a fight**, which card `hb-vehicles-thrown` ("See it first") asked for and which nobody has reported: the agent read the later
@@ -98,6 +99,7 @@ Labels: [O] the owner's word, [A] an agent's choice for the owner to revise, [C]
 | SA16 | **Settings** | In D'thorga Framework. **"Loose vehicles slide on a ship's deck"**, page Dangers and raids, **on**: a hard burn, a ramming or a crash landing slides a vehicle that is not chained down. Off: vehicles stay where they are parked. **"Hard hits trip machines aboard a ship"**, page General, section Machines with working parts, **on** [O, card `sa-machines-start`]: a heavy blow stops a running works or generator until it is reset, and a ramming can hurt a full tank. Off: machines run until they break. **Both are high risks that start on: exceptions to the shared rule** (`external/phobos-modkit/rules/designs.md`, a high-risk behaviour starts off), **chosen by the owner knowing it**. The first's reason is in its card's words: "because the alert and the chains give fair warning". For the second the card asked for a reason beside it and the owner gave none in words, so none is made up here; what the card said of it is that every player then meets it in their first hard fight. Each setting's line in the settings window says plainly what it can cost | - |
 | SA17 | **Saves, and taking a mod out** | "Chained" is one mark on the vehicle, and "tripped, until" one on the machine. A slide under way is not saved, as with worn brakes: loaded, the vehicle stands where it was. **With Hard Burn out**, chained vehicles stay chained and can be unchained anywhere; a tripped machine comes back in its day | - |
 | SA18 | **Its cost** | Nothing until a jolt comes: no tick on any vehicle or machine. A jolt walks the ship's vehicles and the kept list of our machines on that map once. The alert looks only while a fight is on or a launch is planned | - |
+| SA19 | **One order for all of them** [O, card `sa-secure-all`: "Yes, one button"] | **"Chain down everything loose"** stands on the ship's pilot console [A: the ship's own controls] while anything aboard is loose, and lists what is. It gives each vehicle the order its own button gives, so a colonist still goes to every one. A vehicle that cannot be chained now is left out, and the message says why. A click on the alert **Loose vehicles aboard** gives the same order; once it is given, or with the right button, the alert goes to each vehicle in turn, as the game's alerts do | None: nothing new is saved |
 
 ## Pieces 1 and 2 as built
 
@@ -204,6 +206,7 @@ Asked on 29 Dec 2026 and **answered by the owner the same day** [O]. `sa-slide-p
 | `hb-s6.1` | **The jolt and the chains**: Hard Burn as a source, chaining by hand, the slide, who is told, the first setting | SA1, SA2, SA4 to SA9, SA16 to SA18 | **Built**, Framework 0.993.0 |
 | `hb-s6.2` | **A rough landing jolts too**, for players without Hard Burn | SA3 | **Built**, Framework 0.993.0 |
 | `hb-s6.3` | **Machines feel it**: works and generators trip and are reset, full tanks are hurt by a ramming, the second setting | SA11 to SA15, SA16 | **Built**, Framework 0.994.0 |
+| `hb-s6.4` | **One order for every loose vehicle**, on the ship's controls and from the alert | SA19 | **Built**, Framework 0.1005.0 |
 
 SA10 (the binders) comes with whichever of `ll-s1` and `hb-s6.1` is built second, since both need the chains' picture.
 
@@ -257,7 +260,7 @@ Numbers are taken from the claims board when a piece is built.
 
 | Card | The owner's answer | What was offered beside it |
 | --- | --- | --- |
-| `sa-secure-all`: one button that has every loose vehicle aboard chained down? | **Yes, one button** [lean], on the ship's own controls and from the alert | No, vehicle by vehicle, as first built |
+| `sa-secure-all`: one button that has every loose vehicle aboard chained down? | **Yes, one button** [lean], on the ship's own controls and from the alert: built, SA19 | No, vehicle by vehicle, as first built |
 | `sa-trips-on-ground`: should a hard hit trip a works or a generator hall on the ground too? | **Only aboard a ship**, as built [lean] (SA15) | On the ground too, with its own setting, off at first. On the ground too, from the start |
 
 ## Thought through ahead
@@ -266,8 +269,8 @@ Numbers are taken from the claims board when a piece is built.
   bundle of ours fly, that is its rule working.
 - **A third source** (the submarine's hull, a blast beside a parked gravship, a quake from another mod) is one line that says "jolted",
   with its g and its place.
-- **Many vehicles aboard.** Chaining eight one by one is a chore. If the owner's look says so: one order, "Secure for a fight", that
-  chains all that are loose. It is left out of the first piece on purpose, until it is wanted.
+- **Many vehicles aboard.** One order now asks for all of them (SA19). Taking the chains off again stays vehicle by vehicle, or several
+  selected together: nobody has asked for all at once, and a ship that has landed rarely drives everything off.
 - **The enemy's ship.** Ramming her jolts her too. Our machines are not aboard her, and a raider's vehicle would slide.
 - **Hard Burn learns of vehicles by itself.** If its author ever does what SA7 does, our hooks answer the same way and cost
   nothing. A short note to him about the middle-cell walk is offered to the owner in the review's cards; that was "See it first".

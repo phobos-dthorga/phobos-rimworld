@@ -93,15 +93,16 @@ How it works underneath: [stations, the yard and depots](../development/systems/
 **Needs Odyssey.** A vehicle parked on a gravship's deck is loose until your people chain it down.
 
 1. **Park it wholly on the deck**, standing still, with nothing hitched to it.
-2. **Select it and press Chain down.** Colonists with Construction work do it by hand, several at once. It costs nothing but the work.
+2. **Select it and press Chain down.** Colonists with Construction work do it by hand. It costs only the work.
+   **For all at once**, press **Chain down everything loose** on the pilot console.
 3. **To use it again, press Unchain**: half the work. Until then it cannot drive, be towed, be lifted, take off or join a caravan. You can still
    load, repair, board and fire it.
 
 **A loose vehicle slides when the ship is jolted**: by the game's own crash landing, near the thruster that dug in, and, with **Hard Burn**, by a hard
 burn or a collision. It hits people and machines in its way with its full weight, and a wall, a door or another vehicle stops it.
 
-- **It can kill**, a small car too. **A wall never breaks from one slide**, so the hull stays shut.
-- **Where you park it matters**: against a wall it has no room to gather speed.
-- **You are warned**: an alert names loose vehicles while a fight is on, and the launch window lists them.
-- **Hard Burn's bulkheads stay open on a vehicle** that stands in the doorway, so the air goes out there. Park clear of them.
+- **Even a small car can kill.** **No wall breaks from one slide**, so the hull stays shut.
+- **Park it against a wall**: it has no room to gather speed.
+- **You are warned**: an alert names loose vehicles while a fight is on, and the launch window lists them. **Click the alert** to chain them all.
+- **Hard Burn's bulkheads stay open on a vehicle** that stands in the doorway, so air escapes. Park clear.
 - **To leave this out**: Options, Mod settings, D'thorga Framework's vehicle settings, **Dangers and raids**, "Loose vehicles slide on a ship's deck".

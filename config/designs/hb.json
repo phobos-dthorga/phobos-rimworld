@@ -255,7 +255,7 @@
         "words": "go through, `hb-s5`, towards, `hb-s6`, sequentially"
       },
       "rows": [
-        "SA1-SA18",
+        "SA1-SA19",
         "HB2",
         "HB16"
       ],
@@ -322,6 +322,22 @@
             "3593",
             "3594",
             "3595"
+          ]
+        },
+        {
+          "id": "hb-s6.4",
+          "name": "One order that has every loose vehicle aboard chained down, on the pilot console and from the alert",
+          "rows": [
+            "SA19"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.1005.0"
+            }
+          ],
+          "tests": [
+            "3760"
           ]
         }
       ]

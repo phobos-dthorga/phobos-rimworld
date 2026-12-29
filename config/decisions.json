@@ -33,27 +33,6 @@
    "asked": "2026-12-30"
   },
   {
-   "id": "sa-secure-all",
-   "question": "Should there be one button that has every loose vehicle aboard chained down?",
-   "context": "Now each vehicle has its own button, Chain down. Several vehicles selected together take one press between them, but you have to select them first. The work itself stays the same: a colonist still goes to each one.",
-   "options": [
-    {
-     "id": "one-button",
-     "label": "Yes, one button",
-     "detail": "\"Chain down everything loose\" on the ship's own controls, and the alert Loose vehicles aboard gives the same order when you click it. It leaves out vehicles that cannot be chained, and says which."
-    },
-    {
-     "id": "each",
-     "label": "No, vehicle by vehicle",
-     "detail": "Built so. Selecting several gives them all the order."
-    }
-   ],
-   "lean": "one-button",
-   "why": "With four or more vehicles aboard and a fight starting, picking out each one is a lot of careful clicking for one decision.",
-   "from": "docs/development/secured-aboard.md",
-   "asked": "2026-12-30"
-  },
-  {
    "id": "gp-height-others",
    "question": "Should height also protect aircraft that fly by another author's mod?",
    "context": "With Combat Extended, a gun must now reach the straight line up to an aircraft of ours in the air, 60 metres up. Aircraft that fly by their own mod, such as the Hind, the Mongoose, the Harrier and the A-10, do not say how high they are. They are shot at as before, and they fire as before.",
