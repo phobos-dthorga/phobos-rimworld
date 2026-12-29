@@ -1,0 +1,51 @@
+{
+  "file": "ac130u-icon-fire-control-paid-2.png",
+  "sha256": "bf48cdc7c1f696560fd3e5ee0fcefc2abc6989b7bda408623937c482015e3ac1",
+  "date": "2026-12-30T07:29:49",
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one aircraft crew station: an olive steel console cabinet with a sloping desk, two flat rectangular dark screens side by side, each glowing green with one plain white aiming cross, and one black control stick on the desk. Beside its foot stands one round olive sensor turret, a ball in a fork, with one large dark blue glass lens. The console is a solid cabinet down to the floor, never a table on legs.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/ac130u-icons-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 348,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 284
+    },
+    "output_tokens": 1449,
+    "output_tokens_details": {
+      "image_tokens": 1449,
+      "text_tokens": 0
+    },
+    "total_tokens": 1797
+  },
+  "cost_usd": 0.0454,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 22.5,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/TerrainRadar.png",
+      "sha256": "48c6161c970ef55ba096ba9109f50c0e7fe33df6c65963110dae0649c25a67c1",
+      "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+    }
+  ]
+}

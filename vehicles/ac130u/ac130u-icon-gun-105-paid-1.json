@@ -1,0 +1,44 @@
+{
+  "file": "ac130u-icon-gun-105-paid-1.png",
+  "sha256": "96560d81fb621bc11ea689874141f11d3a9aca05cf65fe38ee0d392d016c799d",
+  "date": "2026-12-30T07:32:05",
+  "prompt": "Create an ORIGINAL small upgrade icon for a game: one modern light howitzer mounted inside an aircraft: ONE thick straight dark blue-grey steel barrel with parallel sides pointing down to the right, a slotted muzzle brake at its end, a bright steel recoil cylinder under flat clamps along its top, and a heavy square breech block at the back. It lies in a strong low olive steel cradle bolted to a flat olive base plate. One large brass shell with a dark grey pointed nose lies beside the base. No wheels, never an old-fashioned cannon.\n\nImage 1 is an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object. Image 2 is this very gun, seen flat from above with its muzzle at the top: keep its barrel, its bands and its muzzle, and show it from the new angle on its mount.\n\nThe object is seen from the front right and a little above, a three-quarter view, whole, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nStyle: an icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery, no smoke or flash, and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/ac130u-icons-paid.json",
+  "generator": "Google Nano Banana 2, with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana 2, with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-2/edit",
+  "request_id": "01a2c380-84af-7763-810a-c0bac7dd99b3",
+  "usage": null,
+  "cost_usd": 0.08,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "asked_resolution": "1K",
+  "asked_aspect_ratio": "1:1",
+  "sent_seed": 1,
+  "seconds": 24.3,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Upgrades/RampGun762.png",
+      "sha256": "a05225320dd46f3bcb0fee837aa2a9be4ad99e3b43f765c69b1e2324cdc96d33",
+      "role": "an approved upgrade icon from the same game: match its angle of view, outline weight, shading and finish only; draw a completely different object"
+    },
+    {
+      "image": "assets/phobos-vehicles/generated/ac130u-gun-105/ac130u-gun-105-3.png",
+      "sha256": "b9c3d27a16f5557d0a4174ba10c91a194b1642888f3f426e67597b962d019254",
+      "role": "this very gun, seen flat from above with its muzzle at the top: keep its barrel, its bands and its muzzle, and show it from the new angle on its mount"
+    }
+  ]
+}
