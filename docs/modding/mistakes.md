@@ -14,6 +14,7 @@ still waiting to be fixed when written up here.
 | The wrong text, with blank placeholders, in a letter or message | Two language entries with the same key | One key, one text; prefix every key with your mod's name |
 | After a load, a thing on the world map sits in the middle of the screen and follows the camera | Its place was worked out during `PostLoadInit` from another object's `DrawPos`, which is still (0, 0, 0) then | Read other objects at the first tick; while loading, use the tile's centre |
 | Something that was under way when the game was saved has ended by the time it has loaded | A check hung on a method that also runs while a save loads, when nothing stands on the map | Leave the check out until `Current.ProgramState` is `Playing` |
+| "Game over" a few seconds after a load, with the whole colony alive | A pawn changed faction while the save loaded, and the game counted colonists before any stood on a map | Change no pawn's faction until `Current.ProgramState` is `Playing` |
 | Something works until a save is loaded, then quietly forgets | A field with no `Scribe` line | Add the `Scribe` line in `ExposeData` |
 | "Collection was modified; enumeration operation may not execute" | A list changed while `foreach` went through it | Loop by index, or loop over a copy |
 | "Inspect string for ... contains empty lines" | One `AppendLine` too many | `Append`, like the lines beside it |
@@ -522,6 +523,8 @@ the thing. Catch a failure in a restore, and leave things as they were.
 ## Game over with colonists safe inside
 
 **What you see.** "Game over" while colonists are held safely in a room, vault or cabin of your mod, with nobody else left on a map.
+If it comes a few seconds after a load instead, with colonists on the map, see
+[a check that also runs while the save loads](#a-check-that-also-runs-while-the-save-loads).
 
 **Why.** `GameEnder.CheckOrUpdateGameOver` looks for free colonists only where the game knows to: spawned on a map, in eject-able pods and
 caskets, in caravans and transporters. Vehicle Framework adds its seats. Pawns in your own `ThingOwner` count as gone. The check runs
@@ -654,7 +657,14 @@ if (Current.ProgramState != ProgramState.Playing) return;
 
 `Scribe.mode` alone is not enough: after the last pass it is `Inactive` again, and the maps' things are still being spawned. If the check also runs on a tick, nothing is lost by waiting, as the first tick asks again.
 
+**It can look like a lost colony, too.** If what you end gives a pawn another faction, the game's `Pawn.SetFaction` calls
+`GameEnder.CheckOrUpdateGameOver`, and neither asks whether a save is loading. No colonist stands on a map yet, so unless a caravan or a
+transporter holds one, the game counts none and starts its 400-tick countdown. The colonists coming back to the map don't stop it, as the game
+skips the count for a pawn a load puts back. Only the next pawn to be spawned, destroyed or kidnapped, or to change faction, makes it count
+again. If none is in time, "Game over" appears over a living colony. Any `SetFaction` on a pawn during a load can do this, not only one behind a check.
+
 **Seen in** another author's mod, patched by D'thorga Patches (29 Dec 2026): a person working a far body from a distance woke up at home each time the save was loaded.
+The next day the same fault showed "Game over" after two loads of one save, with the colony alive and well.
 
 ## State set only at spawn
 
