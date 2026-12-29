@@ -59,7 +59,7 @@ Read from the records and the Defs, so that nothing below is an older row under 
 | One model for every machine: wear, heat, the power-net ledger, shedding, breakdowns by use | `machine-systems.md` MS1 to MS24 | Built but the measuring (ms-s6) and two sketches |
 | A build in stages as a Def any building may use, with a parts bill by role | [Her yard](../archive/strategic-submarine-yard.md) YD32 to YD34 | Built |
 | A refit in stages | `strategic-submarine-yard.md` YD17 to YD23 | Built, for the submarine only |
-| Walk-in generator halls, 6 x 4 and 9 x 6, with a real inside | [Walk-in machines](../archive/walk-in-machines.md) WR1 to WR19 | Built; what an open inside costs is not measured |
+| Walk-in generator halls, 6 x 4 and 9 x 6, with a real inside | [Walk-in machines](../archive/walk-in-machines.md) WR1 to WR19 | Built; what an open inside costs is read from an ordinary recording, and nothing waits for it (the owner, 30 Dec 2026) |
 | The 25 x 25 great bowl, the valley telescope on its own world tile | `archive/radio-huge-telescopes.md` HT1 to HT17 | Built |
 | Power places and radar sites built in stages on the world map | `archive/remote-power.md` RP11, [over the horizon](../archive/radio-over-the-horizon.md) | Built |
 | Halls in towns and places on the world map, with no map and no tick, 40 at most | [World industry](../world/world-industry.md) IN1 to IN54 | Slices 1 to 4 built; your own halls (wi-s5) and visits (wi-s7) are sketches |
@@ -193,7 +193,10 @@ When it is designed, the screen says how it meets each of the seven lines for sc
 | HM28 | **Its fuels**: fuel oil, piped asphalt (as the hall already burns it, TF9), wood gas (the tune the owner kept, WR17), blast furnace gas (HM69) | **Changes** an off-gas from a thing flared into a thing worth piping | Low |
 
 **Not a reactor** [O, 15 Dec 2026: "nuclear power in the modding community for Rimworld is already well accounted for"].
-**It waits** on the recording of what an open inside costs (sub-s2). **To settle when planned** [A]: the generator halls moved
+**It waited** on a recording of what an open inside costs; no more. Asked whether dropping the Osprey cabin's recording covers the
+generator hall's too, the owner said "Yes, that covers the generator hall too, to an extent" [O, 30 Dec 2026]. The agent reads that as
+[A]: nothing waits for it and nobody asks for it; if a hall stands open in an ordinary recording, its cost is read there, and a powerhouse
+much larger than the hall is looked at the same way once it is built. **To settle when planned** [A]: the generator halls moved
 to the vehicle part of the Framework (fh-s2.2), so they are on the build menu only with Vehicle Framework; a powerhouse for
 Chemistry must not need vehicles.
 

@@ -84,7 +84,6 @@
       "name": "The powerhouse: a walk-in hall with a boiler and a steam turbine, fired by fuel oil, asphalt, wood gas or furnace gas; no reactor",
       "state": "sketch",
       "after": ["hm-s1"],
-      "waits": ["a recording of what an open inside costs (sub-s2 waits for the same one)"],
       "rows": ["HM27", "HM28"]
     },
     {

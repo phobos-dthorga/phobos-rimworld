@@ -430,7 +430,8 @@ dependencies, and a weight of art and code that players of the other mods should
 most of it, and the boat is the last assembly. **First, by the owner's answer: rooms that close, on the workboat** [O], after the measurement. Each slice still waits for the owner's go.
 **Second, walk-in machines and a generator hall of ours** ([its record](../archive/walk-in-machines.md), 15 Dec 2026) [A, the owner's go the
 same day]: chosen over the bridges between rooms, which need a host with two rooms, and none exists until the large workboat is
-built. It was "walk-in machines and our reactor" until the owner dropped the reactor.
+built. It was "walk-in machines and our reactor" until the owner dropped the reactor. **No recording of the hall's open inside is waited for** (the owner, 30 Dec 2026: dropping the cabin's "covers the
+generator hall too, to an extent"); its cost is read from an ordinary recording when one has a hall open [A].
 
 ```mermaid
 flowchart TD
