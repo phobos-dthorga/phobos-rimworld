@@ -546,7 +546,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.1007.1",
+      "uploadedVersion": "0.1007.4",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -943,9 +943,14 @@
           "version": "0.1007.1",
           "date": "2026-12-30",
           "visibility": "private"
+        },
+        {
+          "version": "0.1007.4",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "5a1f2d7e310534fd"
+      "uploadedPage": "59da2f0df02c4cef"
     },
     "PhobosMedical": {
       "itemId": "3852218178",
@@ -953,7 +958,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.57.2",
+      "uploadedVersion": "0.57.3",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1023,9 +1028,14 @@
           "version": "0.57.2",
           "date": "2026-12-28",
           "visibility": "private"
+        },
+        {
+          "version": "0.57.3",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "aebe02abf597ea14",
+      "uploadedPage": "ad6619241d767bed",
       "pageUploads": [
         {
           "version": "0.56.1",
@@ -1041,7 +1051,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.69.0",
+      "uploadedVersion": "0.70.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1096,9 +1106,14 @@
           "version": "0.69.0",
           "date": "2026-12-30",
           "visibility": "private"
+        },
+        {
+          "version": "0.70.0",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "6cc5c266084aecac",
+      "uploadedPage": "ed6654e0c2e38b66",
       "pageUploads": [
         {
           "version": "0.67.1",
@@ -1114,7 +1129,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.612.0",
+      "uploadedVersion": "0.613.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1474,9 +1489,14 @@
           "version": "0.612.0",
           "date": "2026-12-30",
           "visibility": "private"
+        },
+        {
+          "version": "0.613.0",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "9c5607e83d9e810b"
+      "uploadedPage": "32d15d476932fffe"
     },
     "PhobosVehicles": {
       "itemId": "3852218563",
