@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- A boat with missiles at another side's port (Framework 0.980.0). MINDS is one of the three PhobosPort_Minds sentences, which have no full stop of their own. -->
-  <PhobosPort_MindsStruck>{TOWN} holds that ships with nuclear arms are not welcome, since the strike on {PLACE}</PhobosPort_MindsStruck>
-  <PhobosPort_MindsFallout>{TOWN} holds that ships with nuclear arms are not welcome, since the fallout of the strike on {PLACE} lay over {OVER}</PhobosPort_MindsFallout>
+  <PhobosPort_MindsStruck>{TOWN} holds that ships with nuclear arms are not welcome, while fallout from the strike on {PLACE} spoils the harvests there</PhobosPort_MindsStruck>
+  <PhobosPort_MindsFallout>{TOWN} holds that ships with nuclear arms are not welcome, while fallout from the strike on {PLACE} spoils the harvests at {OVER}</PhobosPort_MindsFallout>
   <PhobosPort_MindsFaith>{TOWN} holds that ships with nuclear arms are not welcome, by the faith of {FAITH}</PhobosPort_MindsFaith>
 
   <PhobosPort_Asks>{MINDS}: they ask first what {VEHICLE} carries.</PhobosPort_Asks>

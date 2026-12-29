@@ -2,35 +2,6 @@
  "schemaVersion": 1,
  "decisions": [
   {
-   "id": "wm-port-memory",
-   "question": "How long does a faction that was struck by a nuclear warhead keep its ports closed to ships with nuclear arms?",
-   "context": "A faction refuses your missile boat a port if a place of theirs was struck by a nuclear warhead (anyone's), or if its fallout lay over a town of theirs. Today they remember it for good: the game keeps the last 60 nuclear bursts and never lets one lapse. New Zealand has kept its ports closed to nuclear ships since 1984.",
-   "options": [
-    {
-     "id": "good",
-     "label": "For good",
-     "detail": "As it is now. What was done in the world stays part of it, and a strike closes ports for the rest of the game."
-    },
-    {
-     "id": "years",
-     "label": "For ten years",
-     "detail": "A burst stops counting ten years after it fell. A long game lets old enemies' ports open again."
-    },
-    {
-     "id": "clean",
-     "label": "While the fallout lasts",
-     "detail": "They mind for as long as the ground is still hot enough to spoil a harvest there: weeks far from the burst, years where it fell."
-    }
-   ],
-   "lean": "good",
-   "why": "It is what history shows, and the only way round it is hers: to call without nuclear warheads, and say so.",
-   "from": "docs/development/strategic-submarine-world.md",
-   "asked": "2026-12-29",
-   "slices": [
-    "sub-wm-s5"
-   ]
-  },
-  {
    "id": "wm-limit-number",
    "question": "In a launcher limit treaty, may the number be higher than what you hold now?",
    "context": "A launcher limit treaty is a promise to hold no more than a number of strike silos and submarine tubes. Today you may propose anything from none to 8 more than you hold. Each launcher of room to build asks 2 more of their trust. SALT I, in 1972, let each side add some submarine launchers, but only in place of older ones it dismantled.",

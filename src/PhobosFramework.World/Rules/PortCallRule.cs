@@ -15,9 +15,9 @@ public sealed class PortCallFigures
 public enum PortGrudge
 {
     None,
-    /// <summary>A place of theirs was struck with a nuclear warhead, by anyone.</summary>
+    /// <summary>A place of theirs was struck with a nuclear warhead, by anyone, and its fallout still spoils a harvest there.</summary>
     Struck,
-    /// <summary>The fallout of a strike elsewhere lay over a town of theirs.</summary>
+    /// <summary>The fallout of a strike elsewhere still spoils the harvest of a town of theirs.</summary>
     UnderFallout,
     /// <summary>Their faith puts nature first.</summary>
     Faith,

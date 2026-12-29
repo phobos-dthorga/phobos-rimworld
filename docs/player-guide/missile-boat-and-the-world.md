@@ -125,6 +125,9 @@ She must lie on the surface.
 - the **fallout** of such a strike lay over a town of theirs;
 - their faith holds **nature primacy** (needs Ideology).
 
+**They mind a strike for as long as its fallout still spoils a harvest there**: weeks far downwind, years where it fell. Then their ports open
+again. A strike that left no fallout closes no port.
+
 **Answer the harbour** before she sails there: right-click the town.
 
 | You | They |

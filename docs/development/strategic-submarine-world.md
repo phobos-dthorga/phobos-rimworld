@@ -283,14 +283,15 @@ Framework 0.980.0 and Signals and Society 0.592.0 (slice sub-wm-s5). **Every fig
 - **WM28: 5 goodwill once in 60 days for each town.** A client's loyalty reads its goodwill, so a call counts there; there is no separate count of visits to add to. The town keeps the day in its past.
 - **WM29: the question is asked before she arrives** [A], from the town's menu or at its quay, and the answer goes to the whole faction. It holds until she has been home. To have said nothing may be
   put right later by declaring.
-- **WM30: a faction minds, not a single town** [A], since each of the three reasons is the faction's: a place of theirs struck by anyone's nuclear warhead or high burst; a town they hold now under the
-  first hour's plume of a burst elsewhere; a primary ideoligion with the meme `NaturePrimacy` [C: read with `query-defs.py`]. The first two last as long as a burst is kept: the last
-  60 (card `wm-port-memory`). What they know of her loads by other ways counts as if declared.
+- **WM30: a faction minds, not a single town** [A], since each of the three reasons is the faction's: a place of theirs struck by anyone's nuclear warhead; a town they hold now under the
+  plume of a burst elsewhere; a primary ideoligion with the meme `NaturePrimacy` [C: read with `query-defs.py`]. **The first two last while the fallout still spoils a harvest there** (the
+  owner's card `wm-port-memory`, 29 Dec 2026, "While the fallout lasts"; Framework 0.981.1, for good before it): about 857 days where it burst, weeks at the plume's far end. So a burst that
+  laid no fallout, a high one or any with fallout or radiation off for strikes, closes no port [A: the agent's reading of that answer]. What they know of her loads by other ways counts as if declared.
 - **WM31: refused** by one check behind every kind of visit, so no order of ours or of another mod's gets round it. Nothing else follows. The news tells a refusal when the answer is given.
 
 **Limits:** another faction's boats call nowhere, since none sail; bursts from before Framework 0.973.0 are not remembered.
 
-**In play:** test rows 3363 to 3366.
+**In play:** test rows 3363 to 3366, and 3457.
 
 ## As built: treaties that count tubes (WM15 to WM20, 29 Dec 2026)
 
@@ -417,6 +418,7 @@ the record had named without a card; they wait in `config/decisions.json`.
 | `wm-held-war` | If war breaks out with a faction while it holds a boat of yours at its port, what becomes of her? | She slips out, as built; they keep her until peace; they send her out with a day's safe conduct | She slips out | **"She slips out"**: as built in `sub-wm-s4`, so nothing changes |
 | `wm-visitor-berth` | Should a visitor who walks past her at her berth, once she is finished, tell their people of her? | Yes, as while she is built; no, only while she is built | Yes | **"Yes, as while she is built"**: built with slice `sub-wm-s6` (Framework 0.981.0) |
 | `wm-silo-arms` | Should a strike silo that neighbours know of make them uneasy too, as a missile boat does? | Yes, the same part, never twice; no, only her | Yes | **"Yes, the same part"**: built with slice `sub-wm-s6` (Signals and Society 0.593.0) |
+| `wm-port-memory` | How long does a faction that was struck by a nuclear warhead keep its ports closed to ships with nuclear arms? | For good; for ten years; while the fallout lasts | For good | **"While the fallout lasts"**: against the lean (WM30; Framework 0.981.1) |
 
 The rest of the rows' open figures (the trust weights of WM23 and WM35, the ten days, the goodwill of a call) are starting values to be
 tried in play, as slice 6's were, and are not cards.

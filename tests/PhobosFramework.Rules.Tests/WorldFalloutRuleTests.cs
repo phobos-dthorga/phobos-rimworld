@@ -58,4 +58,18 @@ public class WorldFalloutRuleTests
         // The rule and the rate agree: the day it is safe, the rate is the safe one.
         Assert.Equal(F.farmsSafeAt, FalloutRule.RateAt(struck * 24, 1.5), 7);
     }
+
+    [Theory]
+    [InlineData(1.5)]
+    [InlineData(0.45)]
+    [InlineData(0.01)]
+    public void GroundSpoilsAHarvestUntilTheDayItIsSafe_AndNeverAfter(double firstHour)
+    {
+        double days = WorldFalloutRule.DaysUntilSafe(firstHour, F);
+        Assert.True(WorldFalloutRule.Spoils(FalloutRule.RateAt((days - 1) * 24, firstHour), F));
+        Assert.False(WorldFalloutRule.Spoils(FalloutRule.RateAt((days + 1) * 24, firstHour), F));
+    }
+
+    [Fact]
+    public void ABurstThatLaidNoFalloutSpoilsNothing() => Assert.False(WorldFalloutRule.Spoils(0, F));
 }

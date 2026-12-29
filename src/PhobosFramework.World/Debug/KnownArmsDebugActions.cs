@@ -3,6 +3,7 @@ using System.Linq;
 using LudeonTK;
 using Phobos.Framework.Knowledge;
 using Phobos.Framework.Launch;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -35,6 +36,10 @@ public static class KnownArmsDebugActions
             }
         }
     }
+
+    /// <summary>As if every nuclear burst that is remembered had fallen longer ago: their fallout falls away with age, and ports open again (Framework 0.981.1).</summary>
+    [DebugAction(DebugCategory.Name, "Ports: the nuclear strikes fell longer ago...", allowedGameStates = AllowedGameStates.Playing)]
+    public static void Age() => Find.WindowStack.Add(new FloatMenu(new[] { 15, 60, 300, 900 }.Select(static days => new FloatMenuOption(days + " days", () => WorldFallout.Age(days))).ToList()));
 
     [DebugAction(DebugCategory.Name, "Missile boats: every side learns of the selected", allowedGameStates = AllowedGameStates.Playing)]
     public static void Teach()

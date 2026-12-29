@@ -56,6 +56,9 @@ public static class WorldFalloutRule
         return Math.Log10(graysPerHour / f.farmsSafeAt) / Math.Log10(f.farmsLostAt / f.farmsSafeAt);
     }
 
+    /// <summary>Whether ground at this dose rate still costs a farm some of its harvest: for as long as it does, whoever was struck, or lay under the plume, minds it.</summary>
+    public static bool Spoils(double graysPerHour, WorldFalloutFigures f) => FarmLoss(graysPerHour, f) > 0;
+
     /// <summary>The days until a place where the burst's first-hour rate was this is safe to farm again.</summary>
     public static double DaysUntilSafe(double graysPerHourAtFirstHour, WorldFalloutFigures f) =>
         graysPerHourAtFirstHour <= f.farmsSafeAt ? 0 : FalloutRule.HoursUntil(f.farmsSafeAt, graysPerHourAtFirstHour) / 24;

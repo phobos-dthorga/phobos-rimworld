@@ -2,7 +2,8 @@
 <Defs>
   <!-- A boat with missiles at another side's port (Framework 0.980.0; WM26 to WM31 in docs/development/strategic-submarine-world.md). One Def; the first loaded wins, so another
        mod may patch these. Every figure is authored [A]. The memes are the faiths whose towns receive no ship with nuclear arms (the owner's card wm-refuse-why: "Struck, under
-       fallout, or a faith of nature primacy"); the first two reasons are read from the world, and stand in no list. -->
+       fallout, or a faith of nature primacy"); the first two reasons are read from the world, stand in no list, and hold while the fallout still spoils a harvest
+       (the owner's card wm-port-memory: "While the fallout lasts"). -->
   <Phobos.Framework.WorldMap.PhobosPortCallRulesDef>
     <defName>PhobosFramework_PortCalls</defName>
     <label>calls at other sides' ports</label>

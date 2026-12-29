@@ -99,29 +99,36 @@ public static class WorldFallout
     static string NameOf(int at, int tile) => Record?.Strings("name") is { } names && at >= 0 && at < names.Count && names[at].Length > 0 ? names[at]
         : WorldPlaces.Describe(new PlanetTile(tile, Find.WorldGrid.Surface));
 
-    // ---- What was done to a side (Framework 0.980.0; WM30) ----
+    // ---- What was done to a side (Framework 0.980.0; WM30), for as long as its fallout still spoils a harvest there (Framework 0.981.1; the owner's card wm-port-memory) ----
 
-    /// <summary>The place of a side's that was struck with a nuclear warhead last, by anyone, as it was called then; null where none was, or none is remembered.</summary>
+    /// <summary>The place of a side's that was struck with a nuclear warhead last, by anyone, as it was called then, while the ground there still spoils a harvest; null where
+    /// none was, where it is safe to farm again, or where the burst laid no fallout.</summary>
     public static string? StruckAt(Faction side)
     {
         List<Burst> bursts = Bursts().ToList();
         for (int i = bursts.Count - 1; i >= 0; i--)
-            if (bursts[i].Faction == side.loadID) return NameOf(i, bursts[i].Tile);
+            if (bursts[i].Faction == side.loadID && StillHot(bursts[i])) return NameOf(i, bursts[i].Tile);
         return null;
     }
 
-    /// <summary>The last burst elsewhere whose fallout lay over the fields of a town of this side's: what was struck, and the town it lay over worst; null where none did.</summary>
+    /// <summary>The last burst elsewhere whose fallout still spoils the harvest of a town of this side's: what was struck, and which such town it lay over worst; null where none does.</summary>
     public static (string Burst, Settlement Town)? LayOver(Faction side)
     {
         List<Burst> bursts = Bursts().ToList();
         for (int i = bursts.Count - 1; i >= 0; i--)
         {
-            if (bursts[i].Grays <= 0) continue;
-            if (Under(new PlanetTile(bursts[i].Tile, Find.WorldGrid.Surface), bursts[i].Heading, bursts[i].Grays).FirstOrDefault(town => town.Faction == side) is { } town)
+            // Nowhere is it hotter than where it burst, so once that is safe there is nothing to look for.
+            if (!StillHot(bursts[i])) continue;
+            if (Under(PlaceOf(bursts[i]), bursts[i].Heading, bursts[i].Grays).FirstOrDefault(town => town.Faction == side && Spoils(town.Tile)) is { } town)
                 return (NameOf(i, bursts[i].Tile), town);
         }
         return null;
     }
+
+    static PlanetTile PlaceOf(Burst burst) => new(burst.Tile, Find.WorldGrid.Surface);
+
+    /// <summary>Whether a burst laid fallout, and the ground where it burst still spoils a harvest.</summary>
+    static bool StillHot(Burst burst) => burst.Grays > 0 && Spoils(PlaceOf(burst));
 
     static void Add(List<int> list, int value)
     {
@@ -142,6 +149,17 @@ public static class WorldFallout
 
     /// <summary>What a farm on a tile loses of its harvest now, 0 to 1.</summary>
     public static double FarmsLost(PlanetTile tile) => WorldFalloutRule.FarmLoss(RateAt(tile), F);
+
+    /// <summary>Whether a farm on a tile loses anything of its harvest now.</summary>
+    static bool Spoils(PlanetTile tile) => WorldFalloutRule.Spoils(RateAt(tile), F);
+
+    /// <summary>For the debug menu: every burst kept fell this many days earlier than it did.</summary>
+    internal static void Age(int days)
+    {
+        if (Record?.Ints("tick") is not { } ticks) return;
+        for (int i = 0; i < ticks.Count; i++) ticks[i] -= days * GenDate.TicksPerDay;
+        PortCalls.Changed();
+    }
 
     /// <summary>The tile of a burst, on the same layer of the world as a place asked about.</summary>
     static PlanetTile On(int tile, PlanetTile beside) => new(tile, beside.Layer);

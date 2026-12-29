@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.981.1] - 2026-12-29 - Draft
+
+Ports open again once a strike's fallout is gone (docs/development/strategic-submarine-world.md, row WM30), on the owner's card wm-port-memory of 29 Dec 2026: "While the fallout lasts". The texts are
+agent-authored. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A faction struck by a nuclear warhead keeps its ports closed to ships with nuclear arms only while the fallout still spoils harvests there**: weeks far downwind, years where it fell. It was for good.
+- **A strike that left no fallout closes no port**: one that burst too high to make any, or any strike while fallout or radiation is off for them.
+
+### For modders
+
+- WorldFallout.StruckAt and WorldFallout.LayOver answer only while the ground still spoils a harvest. WorldFalloutRule.Spoils is the rule.
+- One entry in the debug menu, under Ports: the nuclear strikes fell longer ago.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
 ## [0.981.0] - 2026-12-29 - Draft
 
 Limits on launchers, and launchers that can be sealed (docs/development/strategic-submarine-world.md): slice sub-wm-s6, rows WM15 to WM20, on the owner's go of 16 Dec 2026 and their cards

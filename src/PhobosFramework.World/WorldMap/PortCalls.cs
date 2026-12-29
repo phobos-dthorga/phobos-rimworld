@@ -30,8 +30,8 @@ public sealed record PortRefusal(Settlement Town, Pawn Boat, PortDoor Door, stri
 
 /// <summary>
 /// Boats with missiles at other sides' ports (Framework 0.980.0; WM26 to WM31 in docs/development/strategic-submarine-world.md): she calls where any convoy may visit. She is
-/// seen there, which tells that side she exists and where she is until a day after she sails; she warms the town once a year; and a side that was struck with a nuclear warhead,
-/// lay under its fallout, or whose faith puts nature first asks what she carries, and refuses her for what she says or will not say. Every reason is read from the world.
+/// seen there, which tells that side she exists and where she is until a day after she sails; she warms the town once a year; and a side whose ground is still hot from a nuclear
+/// strike on it or near it, or whose faith puts nature first, asks what she carries, and refuses her for what she says or will not say. Every reason is read from the world.
 /// <para>A boat counts by what her tubes can take (<see cref="KnownArms.Launchers"/>), whoever built her. Another side's boats call nowhere: none sail yet.</para>
 /// <para>Saved in the part store's record, so a save never names this class. Cost: a look at each of the colony's convoys once an hour; a visit's button asks about the boats in
 /// one convoy, and why a side minds is worked out once an hour at most.</para>
