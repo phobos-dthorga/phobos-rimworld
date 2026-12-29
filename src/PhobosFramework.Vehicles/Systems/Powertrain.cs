@@ -98,7 +98,7 @@ public sealed class Powertrain
         VehicleDef vehicleDef = comp.Vehicle.VehicleDef;
         float Get(string name, float fallback) => overrides != null && overrides.values.TryGetValue(name, out float v) ? v : fallback;
         MassXml mass = def?.mass ?? new MassXml();
-        KerbKg = Tuning.Value(vehicleDef, Tuning.Drivetrain, Tuning.EmptyKilograms, KerbFor(vehicleDef, def, overrides));
+        KerbKg = KerbOf(vehicleDef);
         fuelKgFull = Get("fuelKilogramsFull", mass.fuelKilogramsFull);
         maxTakeoffKg = Get("maxTakeoffKilograms", mass.maxTakeoffKilograms);
         hoverAtMaxGross = Get("hoverPowerAtMaxGross", profile?.hoverPowerAtMaxGross ?? 0f);
@@ -203,12 +203,28 @@ public sealed class Powertrain
     public const double MinimumKerbKg = 50;
 
     /// <summary>
-    /// A design's empty mass before the player's tuning, most specific first: the vehicle's own PhobosVehicleFiguresExtension; the
-    /// loadout's or drivetrain's emptyKilograms; else Vehicle Framework's Mass times kilograms per Mass (12 by default), never below
-    /// <see cref="MinimumKerbKg"/>.
+    /// What a design weighs empty, in kilograms: the one place anything of ours asks (Framework 0.1007.3). The design is enough, so a
+    /// destroyed vehicle's hull, a parts bill and an upgrade's price weigh as the vehicle on the road does: until then they asked with no
+    /// loadout in hand, missed the real figure it gives, and a Ka-27PS hull weighed 78 tonnes on the hook. With the player's own figure
+    /// where they set one ("Empty mass (kg)", in Vehicle Framework's settings for the vehicle).
     /// </summary>
-    public static double KerbFor(VehicleDef vehicleDef, PhobosVehicleDrivetrainDef? def, ParameterSet? overrides)
+    public static double KerbOf(VehicleDef vehicleDef)
     {
+        double asBuilt = KerbAsBuilt(vehicleDef);
+        double tuned = Tuning.Value(vehicleDef, Tuning.Drivetrain, Tuning.EmptyKilograms, asBuilt);
+        return tuned > 0 ? tuned : asBuilt;
+    }
+
+    /// <summary>
+    /// The same before the player's tuning, most specific first: the vehicle's own PhobosVehicleFiguresExtension; the emptyKilograms of the
+    /// loadout chosen for it, or of that loadout's drivetrain; else Vehicle Framework's Mass times kilograms per Mass (12 by default), never
+    /// below <see cref="MinimumKerbKg"/>. Only for showing what the design's own figure is; everything else asks <see cref="KerbOf"/>.
+    /// </summary>
+    internal static double KerbAsBuilt(VehicleDef vehicleDef)
+    {
+        LoadoutDrivetrain? drivetrain = VehicleSystems.LoadoutOf(vehicleDef)?.drivetrain;
+        PhobosVehicleDrivetrainDef? def = drivetrain?.def;
+        ParameterSet? overrides = drivetrain?.set;
         float Get(string name, float fallback) => overrides != null && overrides.values.TryGetValue(name, out float v) ? v : fallback;
         PhobosVehicleFiguresExtension? own = vehicleDef.GetModExtension<PhobosVehicleFiguresExtension>();
         if (own != null && PhobosVehicleFiguresExtension.Given(own.emptyKilograms)) return own.emptyKilograms;

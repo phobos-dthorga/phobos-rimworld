@@ -1198,6 +1198,29 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "vehicle-empty-weight",
+      "rule": "What a vehicle's design weighs empty is asked of one place, by the design alone, never worked out from Vehicle Framework's Mass or with its loadout left out: hulls, parts bills and upgrade prices once missed the real weight that way (LB73, Framework 0.1007.3).",
+      "use": "Powertrain.KerbOf(design) (src/PhobosFramework.Vehicles/Systems/Powertrain.cs)",
+      "pattern": "\\bKerb(?:AsBuilt|For)\\s*\\(|\\bkilogramsPerVehicleMass\\b",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Systems/Powertrain.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Systems/Tuning.cs",
+          "why": "shows the design's own figure, which the player's setting starts from"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Defs/PowertrainDefs.cs",
+          "why": "the Def's own field"
+        }
+      ]
     }
   ]
 }

@@ -99,6 +99,7 @@ still waiting to be fixed when written up here.
 | A thing set down in a far corner, or on another map's cell, or lost for want of room that was plainly there | A search centred on the `Position` of a thing that is held or off the map | Take the centre from something that stands there, and read it before it leaves |
 | Goods left behind on the ground when a gravship lifts off | Your `PostDeSpawn` put them down for a thing that was only being lifted | Ask `BeingTransportedOnGravship` before putting anything down |
 | A research project's tooltip says what was true an hour ago, or in another game | You changed the Def's description; the game keeps the tip it first built | Empty the game's kept tip when you change the words |
+| One thing has two different figures: a vehicle weighs 6 tonnes, and its wreck 78 | A method was called with `null` where it asks for what decides the answer | Give the method only the Def, and let it look the rest up |
 | The one line you are waiting for never comes, though the code runs | A sample keeps the first ten of a kind, and yours is one in hundreds | Never pick one thing out of a sampled set; give it a line of its own |
 | A check or a tool reports nothing wrong after files were moved | The lists that name those files by path still point at the old folders | Hold every such path to a file on disk with a test |
 
@@ -1479,6 +1480,25 @@ if (interval <= 0 || Find.TickManager.TicksGame % interval != 0) return;
 ```
 
 A test with one tank could not show it, as nothing was asked until a tank leaked, and then the only tank was the leaking one. **When a rule runs over a list, test it with one that applies beside one that does not.**
+
+## One question with two answers
+
+**What you see:** the same thing has one figure in one place and another elsewhere, with no error. In our case a helicopter weighed 6.5 tonnes in the air, and its wreck 78 tonnes on the hook that came to fetch it.
+
+**Why:** the method that worked out the weight took the vehicle's Def and two more things, both allowed to be `null`. Those two held the real weight. Code that had a vehicle in hand passed them. Code that had only the
+Def (a wreck, a build cost, an upgrade's price) passed `null, null`, which compiles, and got the rough answer kept for vehicles nobody has weighed.
+
+**The fix:** ask for the least a caller can have, and look the rest up inside.
+
+```csharp
+// Before: every caller has to know that null means "roughly".
+public static double KerbFor(VehicleDef vehicle, DrivetrainDef? drivetrain, ParameterSet? overrides)
+
+// After: nobody can leave anything out.
+public static double KerbOf(VehicleDef vehicle)
+```
+
+Whenever `null` is allowed for an argument, search for the calls that pass it, and ask of each whether the caller knew what it gave up. Ours was in three places at once. Fixed in Framework 0.1007.3.
 
 ## Catching these before players do
 

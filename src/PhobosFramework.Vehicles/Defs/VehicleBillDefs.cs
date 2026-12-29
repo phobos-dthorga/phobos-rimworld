@@ -35,7 +35,7 @@ public class PhobosVehicleBillDef : PhobosBillDef
     /// <summary>A node by its key, or null: Vehicle Framework's own lookup throws for a key it does not have.</summary>
     static UpgradeNode? NodeOf(UpgradeTreeDef? tree, string key) => tree?.nodes?.FirstOrDefault(n => n.key == key);
 
-    public override double Size => !float.IsNaN(size) ? size : Vehicle is { } vehicle ? Powertrain.KerbFor(vehicle, null, null) : double.NaN;
+    public override double Size => !float.IsNaN(size) ? size : Vehicle is { } vehicle ? Powertrain.KerbOf(vehicle) : double.NaN;
 
     public override void Apply(bool othersAllowed)
     {

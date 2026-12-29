@@ -100,7 +100,7 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking, 
     public static double LoadKilograms(VehiclePawn load)
     {
         CompPhobosVehicleSystems? comp = load.GetComp<CompPhobosVehicleSystems>();
-        double kilograms = comp != null ? comp.Repairs.Kilograms : Powertrain.KerbFor(load.VehicleDef, null, null);
+        double kilograms = comp != null ? comp.Repairs.Kilograms : Powertrain.KerbOf(load.VehicleDef);
         kilograms += MassUtility.InventoryMass(load);
         foreach (Pawn pawn in load.AllPawnsAboard) kilograms += pawn.GetStatValue(StatDefOf.Mass);
         // Framework 0.182.0: every carried load, not only a tank's.
@@ -124,7 +124,7 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking, 
     public static double KilogramsOf(Thing load) => load switch
     {
         VehiclePawn vehicle => LoadKilograms(vehicle),
-        VehicleBuilding { VehicleDef: { } design } => Powertrain.KerbFor(design, null, null),
+        VehicleBuilding { VehicleDef: { } design } => Powertrain.KerbOf(design),
         // Framework 0.335.0: a net weighs itself and what it holds; a stack weighs every piece (a packed building weighs as the building).
         Building_PhobosCargoNet net => net.Kilograms,
         _ => load.GetStatValue(StatDefOf.Mass) * load.stackCount,
@@ -531,7 +531,9 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking, 
         if (CarriesPeople) Vehicle.RequestTickStart(this);
         Say("PhobosSling_Lifted".Translate(Vehicle.LabelShort.Named("HELICOPTER"), load.LabelShort.Named("LOAD"),
             KilogramsOf(load).ToString("N0").Named("WEIGHT")).Resolve(), MessageTypeDefOf.PositiveEvent);
-        if (load is VehicleBuilding) Seen.Note("vehicles.sling-hull", Vehicle, variant: "lifted");
+        if (load is VehicleBuilding hull && Seen.Wants("vehicles.sling-hull", Vehicle, "lifted"))
+            Seen.Note("vehicles.sling-hull", Vehicle, "hull of " + hull.VehicleDef?.defName, "lifted",
+                new[] { new KeyValuePair<string, double>("kilograms", KilogramsOf(hull)) });
         StrainHook(load, cell, map, facing);
     }
 

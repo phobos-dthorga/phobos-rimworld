@@ -402,7 +402,6 @@ owner's word unless it says otherwise.
 | LB70 | An overlay on the map that shows how hard each kind of ground is for the chosen vehicle (P7c of the vehicles' presentation design) ([record](archive/vehicle-presentation-design.md)) | Vehicles on the ground | — | Open: the owner's word |
 | LB71 | One real dial drawn from its own data, then a painted instrument cluster for the Systems tab (P4 and P7e); the design puts these last, if they are made at all ([record](archive/vehicle-presentation-design.md)) | Vehicles on the ground | — | Open: the owner's word |
 | LB72 | A vehicle's wear drawn on its body, as damage marks already are (P7d) ([record](archive/vehicle-presentation-design.md)) | Vehicles on the ground | — | Open: the owner, who put it on the back burner on 11 Nov 2026 |
-| LB73 | A wrecked vehicle's hull on the sling, a vehicle's bill size and its upgrade prices use an empty weight worked from Vehicle Framework's own Mass, so they miss a real weight given by a loadout: a Ka-27PS hull weighs about 78 t. Read in code, not seen in play ([record](archive/vehicle-real-figures-design.md)) | Vehicles on the ground | — | Open: a fix; offered to the owner as a session on 30 Dec 2026 |
 | LB74 | A fire monitor for the Ullage tanker: a water cannon worked from its tank, to fight fires from the cab ([record](archive/vehicle-bulk-tanker.md)) | Vehicles on the ground | — | Open: the owner's word |
 | LB75 | Quests that ask for a tanker of fluid, made once in the Framework for every vehicle. Contracts and supply runs, built since, cover part of this ([record](archive/vehicle-bulk-tanker.md)) | Vehicles on the ground | — | Open: the owner's word |
 | LB76 | Upgrade nodes that take RimThunder's engine classes when that mod is present ([record](archive/vehicle-bulk-tanker.md)) | Vehicles on the ground | — | Open: the owner's word |
@@ -877,3 +876,11 @@ lists it. A row that is only partly done stays in its table above.
 | # | Item | Mod | Owner's decision | Status |
 | --- | --- | --- | --- | --- |
 | RC-A | **Build RC1 to RC15** of [a generator that works where it is carried](archive/rtg-carried.md): a vehicle cradle and loose cargo, the mast's amplifier and other extras, warm caravans | Framework, Radio | Owner, 15 Dec 2026, by card: "All of it in one piece of work"; "create a handoff for another session to start work with" | **Built, 15 to 23 Dec 2026**: RC1 to RC15, and RC17 to RC24 ([as built](archive/rtg-carried.md)) |
+
+### Done: Left by archived records (30 Dec 2026)
+
+*Moved here from [Left by archived records (30 Dec 2026)](#left-by-archived-records-30-dec-2026) as each is done.*
+
+| # | Item | Subject | Owner's decision | Status |
+| --- | --- | --- | --- | --- |
+| LB73 | A wrecked vehicle's hull on the sling, a vehicle's bill size and its upgrade prices use an empty weight worked from Vehicle Framework's own Mass, so they miss a real weight given by a loadout: a Ka-27PS hull weighs about 78 t. Read in code, not seen in play ([record](archive/vehicle-real-figures-design.md)) | Vehicles on the ground | The owner, 30 Dec 2026: mend it | Fixed: Framework 0.1007.3; test row 3773 |

@@ -220,7 +220,7 @@ public sealed class VehicleBlasts : ILargeBlastTaker
 
     /// <summary>The vehicle empty, in tonnes: its kerb mass, as its repairs and drive use it.</summary>
     static double Tonnes(VehiclePawn vehicle, CompPhobosVehicleSystems? comp) =>
-        (comp != null ? comp.Repairs.Kilograms : Powertrain.KerbFor(vehicle.VehicleDef, null, null)) / 1000.0;
+        (comp != null ? comp.Repairs.Kilograms : Powertrain.KerbOf(vehicle.VehicleDef)) / 1000.0;
 
     static bool EngineRunning(VehiclePawn vehicle, CompPhobosVehicleSystems? comp) => comp?.EngineRunning ?? vehicle.ignition.Drafted;
 }

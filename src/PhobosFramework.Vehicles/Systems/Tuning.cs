@@ -57,10 +57,8 @@ public static class Tuning
         {
             if (pair.Key.system == Drivetrain)
             {
-                if (pair.Key.parameter == EmptyKilograms && props.drivetrain?.def != null)
-                {
-                    pair.Value.SetValue(props, (float)Powertrain.KerbFor(vehicleDef, props.drivetrain.def, props.drivetrain.set));
-                }
+                // Every design, one with no drivetrain of its own too (a trailer): the window showed it as 0 kg (Framework 0.1007.3).
+                if (pair.Key.parameter == EmptyKilograms) pair.Value.SetValue(props, (float)Powertrain.KerbAsBuilt(vehicleDef));
                 continue;
             }
             double? value = null;

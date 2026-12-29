@@ -63,7 +63,7 @@ public static class UpgradePricing
         {
             UpgradeTreeDef? tree = vehicle.GetCompProperties<CompProperties_UpgradeTree>()?.def;
             if (tree?.nodes == null || tree.GetModExtension<PhobosUpgradeCostsLikeTunes>() == null || !seen.Add(tree)) continue;
-            double kilograms = Powertrain.KerbFor(vehicle, null, null);
+            double kilograms = Powertrain.KerbOf(vehicle);
             double workFactor = FitCostRule.NodeFactor(rules.upgradeWorkUplift, WeightFactor(kilograms, rules.fitWorkWeightExponent), Settings.fitTimeFactor);
             double materialFactor = FitCostRule.NodeFactor(rules.upgradeMaterialUplift, WeightFactor(kilograms, rules.fitMaterialWeightExponent), Settings.fitMaterialFactor);
             foreach (UpgradeNode node in tree.nodes)

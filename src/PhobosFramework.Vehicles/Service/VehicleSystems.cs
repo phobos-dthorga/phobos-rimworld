@@ -29,6 +29,7 @@ public sealed class DesignRecord
 public static class VehicleSystems
 {
     static readonly HashSet<VehicleDef> processed = new();
+    static readonly Dictionary<VehicleDef, PhobosVehicleLoadoutDef> chosen = new();
     static bool statPartsAdded;
 
     public static readonly List<DesignRecord> Designs = new();
@@ -36,6 +37,12 @@ public static class VehicleSystems
 
     /// <summary>Set by the uninstall sweep: the service stops for the rest of the session.</summary>
     public static bool Swept { get; private set; }
+
+    /// <summary>
+    /// The loadout chosen for a design as Defs loaded, or null with none. It is known whether or not the design was given its systems (the
+    /// player may have switched them off), since what a vehicle weighs does not hang on that (Framework 0.1007.3).
+    /// </summary>
+    public static PhobosVehicleLoadoutDef? LoadoutOf(VehicleDef def) => chosen.TryGetValue(def, out PhobosVehicleLoadoutDef? loadout) ? loadout : null;
 
     /// <summary>Called from the prefix on VehicleDef.ResolveReferences, once per design.</summary>
     public static void Inject(VehicleDef def)
@@ -58,6 +65,7 @@ public static class VehicleSystems
             // trailer switch keeps every other loadout off it): its running gear wears as it is towed, so it has our Health tab and repairs.
             PhobosVehicleLoadoutDef? loadout = Choose(def, out bool tied);
             record.loadout = loadout;
+            if (loadout != null) chosen[def] = loadout;
             record.tied = tied;
             if (loadout == null) { record.skippedBecause = "no loadout matches"; return; }
             if (loadout.systems.Count == 0) { record.skippedBecause = "its loadout has no systems"; return; }

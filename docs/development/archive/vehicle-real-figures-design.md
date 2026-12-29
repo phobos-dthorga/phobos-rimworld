@@ -330,3 +330,17 @@ Secondary unless marked **[P]**; most were read through search results, not page
 - **Agent defaults, owner to revise:** what a helicopter with no published figure is judged by; that aeroplanes and jets stay as they were, though a
   loaded A-10's or C-130's own sum leaves out its crew and rounds too; the authored 0.70, tenth and 0.85.
 - **Kept:** the empty mass in Vehicle Framework's settings window still comes first. A lighter one makes the helicopter lighter, not its most.
+
+### Hulls, bills and prices weigh the same (Framework 0.1007.3, 30 Dec 2026)
+
+A destroyed vehicle's hull, a vehicle's parts bill and its upgrades' prices still weighed by Mass × 12, since they asked `KerbFor` with no
+loadout in hand. A Ka-27PS hull was 78,000 kg on the hook. `Powertrain.KerbOf(design)` now finds the loadout by itself, so nothing can leave
+it out, and a code guard (`vehicle-empty-weight`) refuses a second way.
+
+- **What the player meets is hulls**, on the sling and the winch. Some 30 designs weighed differently: Black Hawk 57,600 → 4,819 kg,
+  C-17 540,000 → 128,140, Land Cruiser J70 24,000 → 2,165, Hind 13,200 → 8,500; heavier are the T-54/55 14,400 → 36,000, the M1A2 24,000 → 63,080
+  and the M48H 12,000 → 50,000 [counted from the owner's patched Defs of 28 Dec 2026, and the helicopters' figures above].
+- **No parts bill of ours costs anything different.** The aircraft's bills use roles with one part for every size; and every upgrade tree we
+  price belongs to a vehicle of ours, which carries its own figure. They change only where the player set an empty mass, or for another author's.
+- **A loadout counts whether or not the player gave that vehicle our systems**: what a thing weighs does not hang on a setting.
+- Test row 3773.

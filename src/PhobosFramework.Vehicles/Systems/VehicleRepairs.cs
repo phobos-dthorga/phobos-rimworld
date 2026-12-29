@@ -100,7 +100,7 @@ public sealed class VehicleRepairs
 
     bool HasTurbine => comp.Powertrain?.Turbine != null;
 
-    internal double Kilograms => comp.Powertrain?.KerbKg ?? Powertrain.KerbFor(comp.Vehicle.VehicleDef, null, null);
+    internal double Kilograms => comp.Powertrain?.KerbKg ?? Powertrain.KerbOf(comp.Vehicle.VehicleDef);
 
     string? RoleOf(string key)
     {

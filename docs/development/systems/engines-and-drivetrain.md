@@ -211,7 +211,7 @@ load.
 
 | Figure | Order of precedence |
 | --- | --- |
-| Kerb mass | Figures extension; loadout or drivetrain `emptyKilograms`; Mass × 12 kg, at least 50; the player's tuning |
+| Kerb mass | The player's tuning; figures extension; loadout or drivetrain `emptyKilograms`; Mass × 12 kg, at least 50. All of it asks `Powertrain.KerbOf(design)`: a vehicle, its hull, its parts bill and its upgrades' prices (since Framework 0.1007.3) |
 | Rated power | Figures extension; `ratedKilowatts`; `kilowattsPerTonne` × kerb; × fittings' factor × inlet loss |
 | The most an aircraft may weigh | `maxTakeoffKilograms`; else kerb + full cargo + full fuel, and for a craft on its rotors every seat and full guns (`TakeoffWeightRule`) |
 | A helicopter's hover figure | The loadout's `hoverPowerAtMaxGross`; the flight profile's |

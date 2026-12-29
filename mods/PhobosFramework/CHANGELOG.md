@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1007.3] - 2026-12-30 - Draft
+
+A fault found by reading the design records on 30 Dec 2026 (docs/development/outstanding-work.md, row LB73; docs/development/archive/vehicle-real-figures-design.md, "Hulls, bills and prices weigh the same"). It was found by reading the code.
+No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A destroyed vehicle's hull weighs what the vehicle weighed empty.** On a helicopter's sling and on a truck's winch, the hull of a real vehicle was weighed by a rougher rule than the vehicle itself. A Ka-27PS hull counted as 78 tonnes, too much for any helicopter; it is 6.5 now. A Land Cruiser's was 24 tonnes and is 2.2. Some tanks' hulls were too light, and are heavier now.
+- **Your own "Empty mass (kg)" counts everywhere.** Where you set one for a vehicle in Vehicle Framework's settings, its hull, its build cost and its upgrades' prices go by it too, the last two from the next start of the game. A trailer's shows its real weight there, where it said 0, and changing it now works.
+
+### For modders
+
+- Powertrain.KerbOf(design) says what any vehicle design weighs empty, in kilograms, from the design alone. It replaces KerbFor, which gave another answer when it was called without the loadout.
+- A vehicle's parts bill with no size of its own goes by that weight, so by the emptyKilograms of the vehicle's loadout where it gives one. None of our own bills costs anything different for it.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1007.2] - 2026-12-30 - Draft
 
 A fault of 0.1006.0 found while the card gp-others-short-guns was answered (docs/development/aircraft-protection.md, "What gp-s5 built", row GP3). It was found by reading the code. No setting is added, removed or given a new default.
