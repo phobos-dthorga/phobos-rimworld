@@ -100,8 +100,8 @@ flowchart TB
   CHE -.->|About.xml dependency| FW
 ```
 
-- **The 12 D'thorga Patches tie-ins that reference only the Framework**: AircraftRearm, ApexMechanoids, Biotech, Classical, CloseAirSupport,
-  CombatExtended, Irbm, NiceResearchTab, Outposts, RimPacts, VehicleFramework and VisitSettlements (each `PhobosPatches.<Name>`).
+- **The 13 D'thorga Patches tie-ins that reference only the Framework**: AircraftRearm, AlteredCarbon, ApexMechanoids, Biotech, Classical,
+  CloseAirSupport, CombatExtended, Irbm, NiceResearchTab, Outposts, RimPacts, VehicleFramework and VisitSettlements (each `PhobosPatches.<Name>`).
 - **Every project reference is `Private=false`**, so D'thorga Framework's DLL ships only in its own mod
   (`Directory.Build.targets`). A project file names only its mod folder (`ModFolder`), its tie-in folder if any
   (`TieInFolder`) and whether it patches (`UsesHarmony`); the targets file does the rest ([building.md](building.md)).

@@ -75,6 +75,9 @@ they are safe to add or remove.
   the log shows a D'thorga Patches warning naming a research project, tell us which.**
 - **Apex Mechanoids**: its search for a mech's repair station looks at the repair stations, not every building, so a big base with
   many mechs runs a little faster.
+- **Altered Carbon 2: ReSleeved**: a **needlecast** under way when you save carries on when you load. Before, loading could end it, and
+  the caster woke up at home with needlecasting sickness. **A cast an earlier load already ended stays ended**: load a save from
+  while it was under way.
 - **Vehicle Framework**: fires a vehicle could never put out are put out within seconds; a vehicle leaving a map takes no fire with
   it; repairs and upgrades show the game's progress bar; a vehicle saved mid-burst keeps itself, its crew and its cargo; an
   aircraft flying to a caravan keeps its place on the world map when a save is loaded.

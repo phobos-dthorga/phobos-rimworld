@@ -1,6 +1,6 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (28 Dec 2026):** nothing here is built. **The owner answered all eighteen cards the same day** ([the answers](#the-owners-answers-28-dec-2026)): `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6` and `sv-s19` have their go,
+**Status (29 Dec 2026):** nothing here is built; what `sv-s4` stands on, a cast that outlasts a load, is mended by D'thorga Patches 0.69.0. **The owner answered all eighteen cards the same day** ([the answers](#the-owners-answers-28-dec-2026)): `sv-s2`, `sv-s3`, `sv-s4`, `sv-s6` and `sv-s19` have their go,
 `sv-s20` has it for the day the trials are built, and `sv-s7` is "Not yet". SV69 stays a sketch. The ideas and the
 owner's answers are in [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (SV1 to SV83); the list is `config/designs/sv.json`.
 
@@ -9,7 +9,7 @@ owner's answers are in [Altered Carbon 2 tie-ins](altered-carbon-tie-ins.md) (SV
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code, or
 in the other mod's code or public source, 27 and 28 Dec 2026; **[S]** a named source, listed in the
 [tie-ins record](altered-carbon-tie-ins.md#sources); **[unverified]** a real-world claim with no source read. No colony has had
-anybody resleeved, copied or cast yet, so what is said of play is the code's word.
+anybody resleeved or copied yet, and the first cast was seen on 29 Dec 2026, so most of what is said of play is the code's word.
 
 ## Read this first
 
@@ -218,6 +218,12 @@ a link that drops gives the body an hour to do what it was told before the cast 
 - **The choice for a dropped link is in the vehicle part today** (hold, come back, carry on). It moves to the Framework's core, so a body
   can have it without Vehicle Framework.
 - **Nobody but the player casts**, so all of this is the player's alone.
+- **A cast now outlasts a load** (29 Dec 2026). Their check of a cast also ran while a save loaded, before the matrix was on the map, and
+  ended it: seen in the owner's log. D'thorga Patches 0.69.0 holds that check back until the game is running
+  ([row 36](temporary-patches.md)). **Our own hook must keep to the same rule**: answer nothing about a link before
+  `ProgramState.Playing`, and work out the grade and the hour's grace after the load, never in it.
+- **Whose bed it is may be lost on a load** [C, not seen]: a caster in a cryptosleep casket has their bed claim saved only when their
+  source is already known, which it never is while a save is read. Small, theirs, and in the drafted report.
 
 ### Three grades, by the speed from the body home
 

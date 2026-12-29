@@ -33,6 +33,7 @@
     {"row": 33, "patch": "CiwsParachuteValidPatch", "mod": "[1.7]InterRim Ballistic Missile (Unofficial Fork)", "file": "IRBM17.dll", "members": ["Interception.ValidateTarget", "Interception.ResolveTarget"]},
     {"row": 34, "patch": "FlightAimOnLoadPatch", "mod": "Vehicle Framework", "file": "Vehicles.dll", "members": ["AerialVehicleInFlight.ExposeData", "AerialVehicleInFlight.ResumePathPostLoad", "FlightNode.GetCenter"]},
     {"row": 35, "patch": "LeakOnlyWhereHoledPatch", "mod": "Vehicle Framework", "file": "Vehicles.dll", "members": ["CompFueledTravel.LeakTick", "CompFueledTravel.TicksPerLeak"]},
+    {"row": 36, "patch": "CastsKeptWhileLoading", "mod": "Altered Carbon 2: ReSleeved", "file": "AlteredCarbon.dll", "members": ["HediffSet_DirtyCache_Patch.Postfix", "Hediff_RemoteStack.GetConnectStatus"]},
     {"row": 21, "patch": "GravshipLandingAlignment", "mod": "Vehicle Framework", "file": "Vehicles.dll", "members": ["Ext_Vehicles.AdjustForVehicleOccupiedRect"]},
     {"row": 22, "patch": "TurretQueueSavePatch", "mod": "Vehicle Framework", "file": "Vehicles.dll", "members": ["CompVehicleTurrets.PostExposeData"]},
     {"row": "23 (Nice Research Tab)", "patch": "ResearchUnlocksGuard", "mod": "Nice Research Tab", "file": "NiceResearchTab.dll", "members": ["ExtraCategoryDef.CacheAll", "NodeServer.*"]},

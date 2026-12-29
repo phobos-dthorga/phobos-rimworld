@@ -535,7 +535,7 @@
       },
       "checked": "2026-12-27",
       "notes": {
-        "note": "the LICENSE file's added terms allow patches, translations and add-ons relying on its code, never re-uploading its code or art. Not tied into yet (docs/development/altered-carbon-tie-ins.md)"
+        "note": "the LICENSE file's added terms allow patches, translations and add-ons relying on its code, never re-uploading its code or art. C# for 1.5 and 1.6, the 1.6 half being what 1.7 loads. Our plans: docs/development/altered-carbon-tie-ins.md"
       }
     },
     "hmv.lunartika": {

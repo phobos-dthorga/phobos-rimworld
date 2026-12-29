@@ -6,6 +6,19 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.69.0] - 2026-12-29 - Draft
+
+A temporary fix for a fault in Altered Carbon 2: ReSleeved (docs/development/temporary-patches.md, row 36), on the owner's word of 29 Dec 2026: "Yes, add the guard and draft the report". Its author is active, so the fix comes out when theirs does.
+One new part, PhobosPatches.AlteredCarbon, holds their check back until the game is running. The plan for casts over our own links (docs/development/altered-carbon-plans.md) needs it too. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **With Altered Carbon 2, a needlecast under way when you save carries on when you load** (temporary, until its author fixes it). Before, loading the save could end it: the caster woke up at home with needlecasting sickness, and the far body was left behind. The save held the cast all along. Altered Carbon asks whether a cast still has its connection each time a body's health changes, and it asked while the save was still loading, before the neural matrix was on the map. Now it asks once the game is running. A cast that really is cut off still ends.
+
+### Save compatibility
+
+- Safe to add or remove at any time; it saves nothing. **A cast that an earlier load already ended is not brought back**: load a save from while it was still under way.
+
 ## [0.68.0] - 2026-12-29 - Draft
 
 Potemkin Villager's AH-1W SuperCobra given what his Apache and Alligator were given on 22 Dec 2026: slice pv-s1 (PV3 of docs/development/potemkinvillager-updates-2026-12-29.md), on the owner's go of 29 Dec 2026 (card pv-supercobra: "Yes, as its own slice now"), in one commit with

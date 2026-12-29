@@ -48,6 +48,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosMedical.Hygiene` | `mods/PhobosMedical/Mods/DubsBadHygiene/` | `PhobosMedical`, `PhobosFramework.Hygiene` | `BadHygiene` | yes | none |
 | `PhobosMedical.UsefulMarks` | `mods/PhobosMedical/Mods/UsefulMarks/` | `PhobosMedical` | `UsefulColonistBar` | no | none |
 | `PhobosPatches.AircraftRearm` | `mods/PhobosPatches/Mods/AircraftRearm/` | `PhobosFramework` | `Vehicles`, `SmashTools`, `CoreLib`, `UpdateLogTool` | yes | `PhobosPatches.Rules.Tests` |
+| `PhobosPatches.AlteredCarbon` | `mods/PhobosPatches/Mods/AlteredCarbon/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.ApexMechanoids` | `mods/PhobosPatches/Mods/ApexMechanoids/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Biotech` | `mods/PhobosPatches/Mods/Biotech/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Classical` | `mods/PhobosPatches/Mods/Classical/` | `PhobosFramework` | none | yes | none |
@@ -72,7 +73,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework`, `PhobosFramework.Vehicles`, `PhobosRadio` | `Vehicles`, `SmashTools`, `CoreLib` | no | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-42 projects (33 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+43 projects (34 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:
@@ -87,10 +88,10 @@ What the table cannot read from the files, kept by hand:
 - **Temporary projects**, removed when the other author's fault is fixed: `PhobosPatches.VehicleFramework` (until the framework
   handles vehicle fires itself), `PhobosPatches.CombatExtended` (while an ammo set can hold empty entries), `PhobosPatches.Classical`
   (while Vanilla Factions Expanded - Classical's scorpion raid cannot be loaded from a save), `PhobosPatches.NiceResearchTab`
-  (while research projects' unlock lists can gain a blank entry) and `PhobosPatches.ApexMechanoids` (while Apex Mechanoids looks for
-  its repair stations among all buildings).
+  (while research projects' unlock lists can gain a blank entry), `PhobosPatches.ApexMechanoids` (while Apex Mechanoids looks for
+  its repair stations among all buildings) and `PhobosPatches.AlteredCarbon` (while Altered Carbon 2 can end a needlecast as its save loads).
 - **Mods reached by name at run time, with no reference**: D'thorga Medical finds More Injuries so, and uses Vanilla Gravship
-  Expanded through Defs only; `PhobosPatches.CombatExtended`, `.AircraftRearm`, `.ApexMechanoids`, `.RimPacts` and `.VisitSettlements` find their
+  Expanded through Defs only; `PhobosPatches.CombatExtended`, `.AircraftRearm`, `.AlteredCarbon`, `.ApexMechanoids`, `.RimPacts` and `.VisitSettlements` find their
   mods' members by name. `PhobosPatches.Classical` and `.NiceResearchTab` patch only the game's own methods. The
   [Harmony patch list](#harmony-patches) says which methods each project patches.
 
@@ -146,6 +147,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosMedical` | 12 | 0 | 6 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
+| `PhobosPatches.AlteredCarbon` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.ApexMechanoids` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.Biotech` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.Classical` | 1 | 0 | 0 | 0 |
@@ -166,7 +168,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-353 patched methods named in attributes, 60 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+353 patched methods named in attributes, 60 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 

@@ -58,7 +58,7 @@ Read on 27 Dec 2026 from the decompile kept in `.local/` and the mod's XML, summ
 | **What the mind carries** | Name, ages, faction, beliefs, backstories, traits, skills, relations, thoughts, records, work priorities, policies, guest status, royalty and psycasts. Ordinary health conditions are not carried | SV23, SV26 |
 | **A number for a mind** | `NeuralData.stackGroupID`, shared by a mind and its copies; `isCopied` tells an original from a copy. It is given as a count plus one, so two may collide [A: inferred] | SV23, SV37 |
 | **A hook for other mods' data** | `ModCompatibilityEntry`, public and abstract, carries another mod's data with a mind. Its list of kinds is private, so joining it needs a by-name lookup | SV23 |
-| **Whether a cast holds** | `Hediff_RemoteStack.GetConnectStatus`, asked every 30 ticks. `EndNeedlecasting` ends one. Both public; neither virtual, and no events | SV1, SV4, SV6 |
+| **Whether a cast holds** | `Hediff_RemoteStack.GetConnectStatus`, asked every 30 ticks, and each time a body's health is worked out afresh (`HediffSet.DirtyCache`). `EndNeedlecasting` ends one. Both public; neither virtual, and no events | SV1, SV4, SV6 |
 | **Range** | `Building_NeuralMatrix.NeedleCastRange`: 1 tile, plus 5 for each powered, tuned relay, six at most. `InNeedlecastingRange` passes if any powered matrix on a loaded map has both ends in range. The Range Settings add-on changes the first and replaces the second | SV1: hook the status, never these two |
 | **Registering** | Sets which matrix a stack is tracked to. **It is not a backup**: a destroyed stack restores nothing | SV13 |
 | **Editing** | Their editor changes a mind's faction, beliefs and loyalty, at the cost of `stackDegradation` (0 to 1; brain trauma risk above 0.8; heals about 1% a day) | SV67, SV69 |
@@ -336,7 +336,8 @@ All nine cards were answered in D'thorga Companion the day they were asked [O]. 
 
 Read from the owner's saves and from both mods' code [C]. **Nobody in any of the 41 saves has been resleeved or copied, or was needlecasting
 when it was saved** (PG0 of 19 Oct to PG10 of 27 Dec 2026; the colony's days 1,104 to 1,279). So what SV23 says is the code's word,
-**not seen in a save**; [how to see it](#how-to-see-sv23-in-play) is below. PG10 holds 105 people with a stack, 26 loose stacks and four sleeves, **fully
+**not seen in a save**; [how to see it](#how-to-see-sv23-in-play) is below. **Two days later one was casting** (29 Dec 2026, PG15 and two autosaves), and
+loading an autosave ended the cast: their fault, mended for us by D'thorga Patches 0.69.0 ([row 36](temporary-patches.md)). PG10 holds 105 people with a stack, 26 loose stacks and four sleeves, **fully
 grown** and waiting in their gestators.
 
 **How the saves were searched**, so it can be done again: a mind's group with a living holder beside an old dead body (which the game

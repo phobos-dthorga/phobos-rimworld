@@ -13,6 +13,7 @@ still waiting to be fixed when written up here.
 | Red "Could not resolve cross-reference" errors at start-up, only when another mod is missing | Your XML names that mod's Defs | `MayRequire` on the line, or move the line into that mod |
 | The wrong text, with blank placeholders, in a letter or message | Two language entries with the same key | One key, one text; prefix every key with your mod's name |
 | After a load, a thing on the world map sits in the middle of the screen and follows the camera | Its place was worked out during `PostLoadInit` from another object's `DrawPos`, which is still (0, 0, 0) then | Read other objects at the first tick; while loading, use the tile's centre |
+| Something that was under way when the game was saved has ended by the time it has loaded | A check hung on a method that also runs while a save loads, when nothing stands on the map | Leave the check out until `Current.ProgramState` is `Playing` |
 | Something works until a save is loaded, then quietly forgets | A field with no `Scribe` line | Add the `Scribe` line in `ExposeData` |
 | "Collection was modified; enumeration operation may not execute" | A list changed while `foreach` went through it | Loop by index, or loop over a copy |
 | "Inspect string for ... contains empty lines" | One `AppendLine` too many | `Append`, like the lines beside it |
@@ -635,6 +636,25 @@ set up before it. If you must read a place while loading, use the tile's centre 
 
 **Ours:** a fault in Vehicle Framework, patched by D'thorga Patches (23 Dec 2026): an aircraft flying to a caravan was restarted during
 `PostLoadInit` from a place mixed with the caravan's, and sank a little further into the planet at every load.
+
+## A check that also runs while the save loads
+
+**What you see.** Something lasting is under way when you save: a link, a bond, a remote control. The save holds it whole. By the time the save has loaded, it
+has ended, as if its other end had been lost. It happens only with some mods beside yours, so you may never see it yourself.
+
+**Why.** The check hangs on a method the game calls whenever something changes, such as `HediffSet.DirtyCache`. That method runs during a load too. In the
+last pass (`PostLoadInit`) people and buildings have been read, but none is spawned: `Map` is null, `CompAffectedByFacilities` has no links, and power nets do not exist. A check that asks "is my
+machine linked and powered?" gets "no" for everything, and ends what it should only have looked at. It takes one mod that gives a body a condition again in that pass to set it off.
+
+**The fix.** Ask nothing about the map until there is one:
+
+```csharp
+if (Current.ProgramState != ProgramState.Playing) return;
+```
+
+`Scribe.mode` alone is not enough: after the last pass it is `Inactive` again, and the maps' things are still being spawned. If the check also runs on a tick, nothing is lost by waiting, as the first tick asks again.
+
+**Seen in** another author's mod, patched by D'thorga Patches (29 Dec 2026): a person working a far body from a distance woke up at home each time the save was loaded.
 
 ## State set only at spawn
 
