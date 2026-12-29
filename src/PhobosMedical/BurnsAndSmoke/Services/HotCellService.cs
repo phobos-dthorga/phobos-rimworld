@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.BurnsAndSmoke.Defs;
 using Phobos.BurnsAndSmoke.Heat;
 using Phobos.BurnsAndSmoke.Rules;
@@ -17,8 +18,13 @@ public static class HotCellService
     /// <summary>Cells found cool but not reachable before the search gives up, so a walled-in pawn costs little (agent choice).</summary>
     const int MaxReachChecks = 10;
 
+    /// <summary>
+    /// Whether the air at a cell would burn this pawn. The air is asked for, not "the cell": other mods answer that question for what a cell
+    /// holds, and a freezer of [LTS]Furnishing, which can be stood on, made its cell -5 °C beside any fire. The nearest "cool" place to flee to
+    /// was then in front of the flames, and nobody standing there was told to leave (NF5, Medical 0.57.3).
+    /// </summary>
     public static bool TooHotFor(Pawn pawn, IntVec3 cell, Map map) =>
-        FireHeatRule.BurnsAt(cell.GetTemperature(map), pawn.ComfortableTemperatureRange().max);
+        GenTemperature.TryGetTemperatureForCell(cell, map, out float air) && FireHeatRule.BurnsAt(air, pawn.ComfortableTemperatureRange().max);
 
     /// <summary>
     /// True when the pawn stands in a hot zone hot enough to burn them and is not choosing to be there: firefighters beating a fire
@@ -52,6 +58,13 @@ public static class HotCellService
                 continue;
             }
             found = cell;
+            if (Medical.Seen.Wants("medical.fled-hot-air", pawn) && GenTemperature.TryGetTemperatureForCell(cell, map, out float air))
+                Medical.Seen.Note("medical.fled-hot-air", pawn, null, null, new KeyValuePair<string, double>[]
+                {
+                    new("air", air), new("spare", pawn.ComfortableTemperatureRange().max + FireHeatRule.GameBurnMarginAboveComfort - air),
+                    // How far what the game says of the cell lies from its air: not 0 where a mod answers for a box standing there.
+                    new("apart", System.Math.Abs(cell.GetTemperature(map) - air)),
+                });
             return true;
         }
         return false;

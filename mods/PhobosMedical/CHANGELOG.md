@@ -6,6 +6,19 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.57.3] - 2026-12-30 - Draft
+
+NF5 of docs/development/archive/new-mods-review-2026-12-07.md (docs/development/outstanding-work.md, row LB156), read in the code. As it was written down it is no fault: what lies in the freezer rightly does not feel a fire outside it.
+A smaller fault beside it is mended. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Nobody takes refuge from a fire at a freezer beside it.** This was with the mod LTS Furnishing, which gives the spot where its freezer stands the cold of the freezer's inside. Somebody running from burning hot air could pick that spot, right beside the flames, and stay there. People and animals go by the air around them now. Food in the freezer keeps as it did.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.57.2] - 2026-12-28 - Draft
 
 Found by the audit the owner called on 28 Dec 2026, with the savings the owner asked for beside it. The change is the agent's choice, for the owner to revise. No setting is added, removed or

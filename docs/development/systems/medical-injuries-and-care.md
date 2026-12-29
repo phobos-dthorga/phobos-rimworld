@@ -149,7 +149,9 @@ sound named "cough" or "wheez", or a mod in the rules Def's `coughSoundMods` is 
 The game spreads a fire's heat evenly through its room and throws it away outdoors. This part adds the local heat.
 
 - **A postfix on the game's cell temperature** (`FireHeatPatch`) adds a hot zone around each fire, so heatstroke, burns from hot
-  air, moods, plants, spoiling and the inspector all feel it.
+  air, moods, plants, spoiling and the inspector all feel it. **Not in a cell another mod answers for first**: [LTS]Furnishing's
+  freezer gives its cell the cold of its inside, which no heat of the room reaches either. Moving away goes by the air itself
+  (`GenTemperature.TryGetTemperatureForCell`), so nobody flees to such a cell (Medical 0.57.3).
 - **Shape** (authored): 600 degrees above the air at a full-size fire's cell (wood flames run about 600 to 1,000 °C; Vytenis
   Babrauskas, "Temperatures in flames and fires", a secondary summary), scaled by the fire's size, falling with the square of
   distance plus one, out to 5 cells; fires add, capped at 900.

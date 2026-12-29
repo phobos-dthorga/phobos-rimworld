@@ -101,6 +101,7 @@ still waiting to be fixed when written up here.
 | A research project's tooltip says what was true an hour ago, or in another game | You changed the Def's description; the game keeps the tip it first built | Empty the game's kept tip when you change the words |
 | One thing has two different figures: a vehicle weighs 6 tonnes, and its wreck 78 | A method was called with `null` where it asks for what decides the answer | Give the method only the Def, and let it look the rest up |
 | Another mod's upgrade says "10% faster" and makes the thing 27% faster, only with your mod | You changed the base figure, and the upgrade still adds its flat amount from the old one | Scale what upgrades add by the same share as the base |
+| People run from a fire and stop in a fridge right beside it | You asked how cold the cell is, and another mod answered for the inside of the box standing there | For the air somebody stands in, ask `GenTemperature.TryGetTemperatureForCell` |
 | The one line you are waiting for never comes, though the code runs | A sample keeps the first ten of a kind, and yours is one in hundreds | Never pick one thing out of a sampled set; give it a line of its own |
 | A check or a tool reports nothing wrong after files were moved | The lists that name those files by path still point at the old folders | Hold every such path to a file on disk with a test |
 
@@ -1519,6 +1520,23 @@ result += added * (share - 1f);                        // the 1 already added be
 Do it where the figure is worked out, not in the other mod's Def, so that switching your change off puts everything back. Then look for places that show the amount to the player, and mend those as well: the upgrade's own tab still said "+1.0".
 
 **Before you rescale a figure of somebody else's, search for everything that adds to it.** Ours was the real speeds of aircraft between places, from 9 Dec 2026 on. Fixed in Framework 0.1007.4.
+
+## The cold of a box taken for the air around it
+
+**What you see:** a person or an animal chooses a badly wrong place because its temperature looks right. In our case, running from burning air, they could stop at a freezer right beside the fire.
+
+**Why:** the game has two methods that sound alike. `GenTemperature.GetTemperatureForCell` (and `cell.GetTemperature(map)`, which calls it) is the one everybody asks, so mods with fridges patch it to answer for what lies inside
+them. `GenTemperature.TryGetTemperatureForCell`, which the first one calls, works out the air of the room or the open. One such mod answers -5 °C for the cell its freezer stands in, and never lets the game's method run. Its
+freezer can be stood on, so the cell counted as a place to go.
+
+**The fix:** decide which question you are asking. For a thing lying in the cell, ask the first. For the air a person stands in, ask the second.
+
+```csharp
+if (GenTemperature.TryGetTemperatureForCell(cell, map, out float air) && air > tooHot) continue;
+```
+
+The same goes for a patch: we add a fire's heat to the second method, so it stays out of those freezers. We had written that down as a fault of ours. It is right: a fire in the kitchen should not thaw what is inside a working freezer. **Before you mend a
+"missing" effect, ask what the other mod's answer means.** Fixed in Medical 0.57.3.
 
 ## Catching these before players do
 

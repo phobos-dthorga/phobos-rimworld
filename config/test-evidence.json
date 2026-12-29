@@ -5,6 +5,7 @@
   "watch": {"errors": "framework.own-error", "sessions": "framework.session-started"},
   "claimsFrom": 3040,
   "rows": {
+    "3775": {"claims": "9bba6a1d53", "read": "Phobos-rimworld outstanding faults", "parts": {"The colonist runs clear of the fire, past the freezer, and does not stop at it": {"proof": "figure", "evidence": [{"key": "medical.fled-hot-air", "must": {"spare": ">= 0", "apart": "<= 0.5"}}]}, "The meals in it stay frozen while it has power": {"owner": "look"}, "No red error": {"proof": "clean"}}},
     "3774": {"claims": "adf91f21d1", "read": "Phobos-rimworld outstanding faults", "parts": {"The line says +0.3 t/s, where its author's own figure is +0.9": {"owner": "words"}, "With the upgrade the Chinook is about 9% faster between places, not 23%": {"proof": "figure", "evidence": [{"key": "aircraft.upgrade-speed", "variant": "real", "detail": "*: Chinook_Helicopter", "must": {"fasterPercent": "<= 11"}}]}, "No red error": {"proof": "clean"}}},
     "3773": {"claims": "b604aa15e2", "read": "Phobos-rimworld outstanding faults", "parts": {"It is lifted, and the message gives its weight as about 2,165 kg": {"proof": "figure", "evidence": [{"key": "vehicles.sling-hull", "variant": "lifted", "detail": "*: hull of FW_JSeventy", "must": {"kilograms": "<= 2200"}}]}, "No red error": {"proof": "clean"}}},
     "3772": {"claims": "0f892d51e2", "read": "Companion outstanding questions", "parts": {"The icon is a grey box covered in green mats, clean at its edges, and suits the upgrade": {"owner": "look"}, "No red error": {"proof": "clean"}}},
