@@ -22,9 +22,27 @@ class Script(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             elsewhere = root / 'clones'
-            self.assertEqual(module.corpus_arguments(root, elsewhere), ['--default-corpus', f'ours={root / "src"}'])
+            kept = root / '.local' / 'decompiled'
+            self.assertEqual(module.corpus_arguments(root, elsewhere, kept), ['--default-corpus', f'ours={root / "src"}'])
+            kept.mkdir(parents=True)
+            self.assertEqual(module.corpus_arguments(root, elsewhere, kept)[:2], ['--default-each-in', str(kept)])
+
+    def test_the_decompiles_folder_is_a_setting(self):
+        # 29 Dec 2026: the owner keeps decompiles on another drive. The environment comes before any settings file, so this
+        # reads the same on every machine.
+        module = load()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            moved = root / 'another drive' / 'decompiled'
+            moved.mkdir(parents=True)
             (root / '.local' / 'decompiled').mkdir(parents=True)
-            self.assertEqual(module.corpus_arguments(root, elsewhere)[:2], ['--default-each-in', str(root / '.local' / 'decompiled')])
+            os.environ['PHOBOS_DECOMPILED'] = str(moved)
+            try:
+                self.assertEqual(module.decompiled_folder(root), moved)
+                self.assertEqual(module.corpus_arguments(root, root / 'clones')[:2], ['--default-each-in', str(moved)])
+            finally:
+                del os.environ['PHOBOS_DECOMPILED']
+            self.assertEqual(module.decompiled_folder(root, root / 'named'), root / 'named')
 
     def test_source_clones_kept_elsewhere_are_indexed_too(self):
         module = load()
@@ -32,9 +50,10 @@ class Script(unittest.TestCase):
             root = Path(tmp)
             (root / '.local' / 'decompiled').mkdir(parents=True)
             (root / 'clones').mkdir()
-            arguments = module.corpus_arguments(root, root / 'clones')
+            kept = root / '.local' / 'decompiled'
+            arguments = module.corpus_arguments(root, root / 'clones', kept)
             self.assertEqual(arguments[2:4], ['--default-each-in', str(root / 'clones')])
-            self.assertEqual(module.corpus_arguments(root, root / '.local' / 'decompiled').count('--default-each-in'), 1)
+            self.assertEqual(module.corpus_arguments(root, kept, kept).count('--default-each-in'), 1)
 
     def test_a_query_finds_our_own_code(self):
         module = load()

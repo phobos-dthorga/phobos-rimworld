@@ -1,10 +1,13 @@
 """Find, outline and show C# declarations, and every line that uses a name, in the game's and other mods' decompiled
-code (.local/decompiled) and our own source (src/, as the corpus "ours").
+code (the decompiles' folder) and our own source (src/, as the corpus "ours").
 
 A thin caller for phobos-modkit's code tool (the pinned submodule at external/phobos-modkit; its guide is docs/code.md
-there). Every folder and .cs file in .local/decompiled is a corpus named after it; indexes live in the kit's cache,
+there). Every folder and .cs file in the decompiles' folder is a corpus named after it; indexes live in the kit's cache,
 never in this repository, and rebuild when the files change. These trees are defaults (kit 1.141.1): a --corpus or --each-in
-given on the command line replaces them, and --in builds only the indexes it queries. Decompiled output stays in .local/ (AGENTS.md); this
+given on the command line replaces them, and --in builds only the indexes it queries.
+
+The decompiles' folder is the decompiledPath setting (PHOBOS_DECOMPILED overrides it; the owner's machine keeps it on K:,
+29 Dec 2026), else the repository's ignored .local/decompiled. Decompiled output never goes into a repository (AGENTS.md); this
 prints lines to the terminal only.
 
     python scripts/query-code.py show VehicleStatHandler.ApplyDamage --in "VehicleFramework*"
@@ -13,7 +16,7 @@ prints lines to the terminal only.
     python scripts/query-code.py find "*ApplyDamage*" --kind method  declarations by name
     python scripts/query-code.py summary                             the corpora and their sizes
     python scripts/query-code.py compare OLD.dll NEW.dll             what changed between two builds, member by member
-    python scripts/query-code.py --corpus IRBM=.local/decompiled/IRBM-1.6 refs Name   one tree only, in place of the defaults
+    python scripts/query-code.py --corpus IRBM=PATH/IRBM-1.6 refs Name   one tree only, in place of the defaults
 """
 from pathlib import Path
 import sys
@@ -26,15 +29,21 @@ ROOT = Path(__file__).resolve().parents[1]
 ILSPYCMD = '.store/ilspycmd/*/ilspycmd.win-x64/*/tools/any/win-x64/ilspycmd.exe'
 
 
-def corpus_arguments(root=ROOT, clones=None):
-    """--default-each-in for the decompiled folder and the source clones' folder when they exist, and our own source as "ours"
-    (--default-corpus): defaults the kit reads only when the command line names no tree of its own (kit 1.141.1). clones defaults
-    to sourceClonesPath from the local settings."""
+def decompiled_folder(root=ROOT, explicit=None):
+    """Where decompiles made by hand are kept, by the shared order: the argument, PHOBOS_DECOMPILED, the decompiledPath setting,
+    else the repository's ignored .local/decompiled."""
+    return Path(deploy.local_path('decompiledPath', 'PHOBOS_DECOMPILED', Path(root) / '.local' / 'decompiled', explicit))
+
+
+def corpus_arguments(root=ROOT, clones=None, decompiled=None):
+    """--default-each-in for the decompiles' folder and the source clones' folder when they exist, and our own source as "ours"
+    (--default-corpus): defaults the kit reads only when the command line names no tree of its own (kit 1.141.1). decompiled
+    defaults to decompiledPath and clones to sourceClonesPath, both from the local settings."""
     arguments = []
-    decompiled = Path(root) / '.local' / 'decompiled'
+    decompiled = decompiled_folder(root, decompiled)
     if decompiled.is_dir():
         arguments += ['--default-each-in', str(decompiled)]
-    # Public source clones (scripts/source-repos.py --clone), where the owner keeps them if not in .local/decompiled.
+    # Public source clones (scripts/source-repos.py --clone), where the owner keeps them if not beside the decompiles.
     clones = deploy.local_path('sourceClonesPath', 'PHOBOS_SOURCE_CLONES', decompiled) if clones is None else Path(clones)
     if clones.is_dir() and clones.resolve() != decompiled.resolve():
         arguments += ['--default-each-in', str(clones)]

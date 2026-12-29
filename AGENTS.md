@@ -172,8 +172,8 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
   (`.local/`) or arguments. Game-derived research material and the owner's handoff originals stay in the
   ignored `.local/`. Synthetic fixtures only in tests.
 - Agents never execute other authors' mod assemblies or scripts outside the game. Read their XML, About
-  files and published source; decompiling for research is fine, but the output stays in `.local/` and is
-  summarised in our own words, never committed.
+  files and published source; decompiling for research is fine, but the output stays in `.local/`, or in the
+  folder outside every repository that the `decompiledPath` setting names, and is summarised in our own words, never committed.
 
 ## RimWorld engineering
 

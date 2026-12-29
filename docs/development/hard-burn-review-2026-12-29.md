@@ -41,7 +41,7 @@ ships in orbit. It was first out on 26 Dec 2026. **The owner is subscribed and h
 - [tool] `python scripts/workshop-research.py report` and `comments`: 50 of its 61 comments, all from 26 to 29 Dec 2026.
 - **It has no public source.** Its author publishes a modding guide with two example mods
   ([cjessop/hardburn-modding](https://github.com/cjessop/hardburn-modding), no licence named). So both assemblies of version 1.0.2 were
-  decompiled into the ignored `.local/decompiled/` and read there, with its shipped XML, README and changelog. Nothing of it is copied
+  decompiled and read (kept since in the decompiles' folder, `HardBurn-1.7-2026-12-29`), with its shipped XML, README and changelog. Nothing of it is copied
   here; what follows is in our own words. **With no licence named, nothing of its code, art or XML may be taken or adapted**; adding to
   it through the XML its guide describes is what the guide is for.
 - Each of the 37 shared methods was then read on our side too, patch by patch (the table under "Checked and found fine").
