@@ -17,9 +17,9 @@
         "mods/PhobosVehicles/Textures/",
         "record: docs/development/vehicle-ac130u.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-29", "words": "Up to US$5, body first (card gs-picture-cap)"},
       "waits": [
-        "paid pictures, never a stand-in body: the spending cap is asked by card (gs-picture-cap) before anything is requested"
+        "paid pictures, never a stand-in body: up to US$5 for the whole aircraft, her body first and picked by the owner before anything is cut from it (the owner's card gs-picture-cap); drawn at our scale as one picture (card gs-scale)"
       ],
       "rows": ["GS2", "GS34"]
     },

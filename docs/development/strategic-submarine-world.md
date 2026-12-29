@@ -253,7 +253,8 @@ Framework 0.974.0, Signals and Society 0.589.0 and Submarines 0.40.0 (slice sub-
   - **She stays the convoy she is** [A], on the town's tile, so her people, cargo and the save need nothing new. No order moves her, her buttons are greyed with the reason, and the storyteller
     does not pick her. The hosts keep her people fed.
   - **They learn** her tubes and the loads in them and in her hold. That grows old once she has been home, where her loads may be changed; that they know of her does not.
-  - The town falls or changes hands: she is free. **War breaks out: her people slip her out by night** [A] (card `wm-held-war`).
+  - The town falls or changes hands: she is free. **War breaks out: her people slip her out by night** [A; O: "She slips out", card `wm-held-war`, 29 Dec 2026].
+    The card also offered that they keep her until peace, or send her out with a day's safe conduct; the owner kept it as built.
 - **WM24: distress** is believed by what her plant shows: a reserve too low to dive on, water or holes, fire, or no way to move. She must be on the surface. It costs nothing at all.
 - **WM25: the wrong** is kept a year with the town's name; a plan of attack or a raid's letter may name it.
 - **An enemy** challenges nobody: it lets her know that she was heard, and does no more until boats of theirs sail.
@@ -346,6 +347,14 @@ the record had named without a card; they wait in `config/decisions.json`.
 | `wm-held` | What is it for her to be held in another's water? | She waits at their nearest port, her people aboard, and is returned in days at a cost in trust; taken as a prize unless goodwill is high; never held, only seen out | Waits at their port, returned | **"She waits at their port and is returned"** |
 | `wm-refuse-why` | What makes a town refuse nuclear-armed ships? | Its faction struck by a nuclear warhead, a plume's fallout on its towns, or a faith of nature primacy; its faith only; only a faction the colony itself struck | Struck, fallout or faith | **"Struck, under fallout, or a faith of nature primacy"** |
 | `wm-treaty-gives` | What does the colony gain from a tube treaty? | The arms part of tension lifted with the partner, and trust when kept; trust only; also goodwill each year it runs | Arms part lifted, and trust | **"The arms part lifted, and trust when kept"** |
+
+**Asked on 29 Dec 2026, of things already built, and answered by the owner the same day:**
+
+| Card | The question | Options | Lean [A] | The owner chose [O] |
+| --- | --- | --- | --- | --- |
+| `wm-held-war` | If war breaks out with a faction while it holds a boat of yours at its port, what becomes of her? | She slips out, as built; they keep her until peace; they send her out with a day's safe conduct | She slips out | **"She slips out"**: as built in `sub-wm-s4`, so nothing changes |
+| `wm-visitor-berth` | Should a visitor who walks past her at her berth, once she is finished, tell their people of her? | Yes, as while she is built; no, only while she is built | Yes | **"Yes, as while she is built"**: it comes with slice `sub-wm-s6` |
+| `wm-silo-arms` | Should a strike silo that neighbours know of make them uneasy too, as a missile boat does? | Yes, the same part, never twice; no, only her | Yes | **"Yes, the same part"**: it comes with slice `sub-wm-s6` |
 
 The rest of the rows' open figures (the trust weights of WM23 and WM35, the ten days, the goodwill of a call) are starting values to be
 tried in play, as slice 6's were, and are not cards.

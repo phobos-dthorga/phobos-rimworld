@@ -86,7 +86,9 @@ Slice fg-s4, on the owner's go of 29 Dec 2026 ("go through, `fg-s4`, towards, `f
 - **Two new pages**: [farm machine upgrades](../player-guide/farming-upgrades.md) (24 upgrades in 16 rows) and
   [chemistry upgrades](../player-guide/chemistry-upgrades.md) (8).
 - **The submarines and the weather have no page of their own**: three rows and one row sit in their chapters instead. The owner's card
-  said a page for each mod, so card `fg-small-tables` asks.
+  of 27 Dec 2026 said a page for each mod, so card `fg-small-tables` asked, and **the owner keeps them in the chapters** (29 Dec 2026:
+  "Keep them in the chapters"; the other option was a page for each, as first chosen). A mod gets a page of its own once it has more
+  than a handful [A].
 - **The sister boat's three are left out**: they are the strategic submarine's own, and the words above the table say so.
 - **The harbour's five were in no slice** (the mooring post's, the harbour board's, the dock pumps): they are at the foot of the
   vehicles' page. The yard's three and the generator halls' two are at the foot of the Framework's.
@@ -141,7 +143,9 @@ Slice fg-s7, on the same go, in two pieces. Every choice here is an agent's.
 - **71, not one for each**: the same thing on two stations has one picture (the HF modem, the digital interface, the halls' radiator fans), and so do
   seven dipoles' fan wires, and frequency hopping with the radars' frequency agility.
 - **Three vehicle fittings that borrow the repeater kit's picture** (the Morse key, the aviation radio and the marine radio) take the new ones too.
-- **An upgrade that shows on its building has no small icon**: its card already draws the building with it fitted. Card `fg-icons-for-shown-upgrades` asks.
+- **An upgrade that shows on its building has no small icon**: its card already draws the building with it fitted. Card
+  `fg-icons-for-shown-upgrades` asked, and **the owner agreed** (29 Dec 2026: "Only those you cannot see"; the other option was an icon
+  for every upgrade, about 40 more). So the 71 are the whole of fg-s7.2, and no more are made.
 
 ## Checked against the other designs
 

@@ -1,7 +1,7 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
-**Status (29 Dec 2026):** designed, rows GS1 to GS36; research and record only, at the owner's word. No Def, code, picture or sound exists for her, and no slice has a go. Her slices
-are in `config/designs/gs.json`; five question cards wait in `config/decisions.json`. Her sister record is [protection for our aircraft](aircraft-protection.md).
+**Status (29 Dec 2026):** designed, rows GS1 to GS36; research and record only, at the owner's word. No Def, code, picture or sound exists for her. **Slice `gs-s1`, her pictures, has the owner's go** (their answer to card `gs-picture-cap`, 29 Dec 2026: up to US$5, body first); no other slice has one. Her slices
+are in `config/designs/gs.json`; her five question cards were answered on 29 Dec 2026 ([the owner's choices](#the-owners-choices)), and none waits. Her sister record is [protection for our aircraft](aircraft-protection.md).
 
 The owner, 29 Dec 2026, after flying the [C-27J](vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -15,13 +15,13 @@ fact marked *snippet* was read only as a search result's excerpt, and is unverif
   to 2020. Her tree later brings the newer AC-130J Ghostrider's fits ("growing").
 - **She is our own aircraft, under her real name** [O], on our flight and systems, with paid pictures and never a stand-in body. potemkinvillager's Hercules, with his own gunship
   conversion, stays as it is beside her.
-- **She is very large.** At the Osprey's scale her picture is about 47 cells across and 35 long, and she needs a strip of about 55 cells. Her size is a card (`gs-scale`).
-- **Thirteen people fly the real one.** How many seats ours has is a card (`gs-crew`).
+- **She is very large.** At the Osprey's scale her picture is about 47 cells across and 35 long, and she needs a strip of about 55 cells. **She is drawn at that scale, as one picture** [O, card `gs-scale`].
+- **Thirteen people fly the real one, and ours seats all thirteen** [O, card `gs-crew`]: three can fly her and fight, and each further person adds to what she can do.
 - **All three calibres are in the owner's Combat Extended** [code]: `AmmoSet_25x137mmNATO`, `AmmoSet_40x311mmR`, `AmmoSet_105mmHowitzerShell`; and `AmmoSet_30x173mmNATO` for the
   Ghostrider's gun.
 - **Her real armour is heavy**: specified against one 37 mm shell at 10,000 ft [P, snippet]. So the heaviest tier of [protection](aircraft-protection.md) is real on her.
-- **Raiders already bring gunships** [code]: the Spartan with her gun kit, and potemkinvillager's Hercules with his howitzer. Whether the Spooky II joins those raid lists is a card
-  (`gs-raiders-fly-her`).
+- **Raiders already bring gunships** [code]: the Spartan with her gun kit, and potemkinvillager's Hercules with his howitzer. The Spooky II joins those raid lists **only if the player switches her on** [O, card
+  `gs-raiders-fly-her`].
 - **This record reverses an earlier recommendation.** On 18 Nov 2026 the agent advised building the gunship "as the transport aeroplane's gun kit, not as its own aircraft", as
   "too large to draw or land" ([modern military vehicles](modern-military-vehicles.md)). The owner chose otherwise on 29 Dec 2026. The Spartan's gun kit stays.
 
@@ -34,28 +34,28 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | Which aircraft is "the Spook"? | **AC-130U Spooky II, growing** (her three real guns; her tree later brings the AC-130J Ghostrider's fits) · AC-130U as she was · The AC-130J under the nickname · The AC-47, the first Spooky | AC-130U Spooky II, growing |
 | An aircraft of our own, or gun fits on a Hercules already flown? | **Our own aircraft** · Fits on his Hercules · Both, ours first | Our own aircraft |
 | How far may armour go on the Spartan gunship and the Spook? | **Real fits only** · Real fits, plus one heavier tier · A heavier tier behind a setting | Real fits, plus one heavier tier |
+| How large should she be drawn (GS2; card `gs-scale`)? | **Our scale, one picture** · Our scale, wings as a second picture · A smaller scale of her own | Our scale, one picture |
+| What may her paid pictures cost (GS34; card `gs-picture-cap`)? | **Up to US$5, body first** · Up to US$3 · Not yet | Up to US$5, body first |
+| How many people should she seat (GS6; card `gs-crew`)? | **All thirteen seats; three can fly and fight** · Nine seats · Six seats | All thirteen seats; three can fly and fight |
+| When she later gets the Ghostrider's 30 mm gun, which guns does it take the place of (GS22; card `gs-ghostrider-guns`)? | **Both: the 25 mm and the 40 mm** · The 25 mm only · Neither: no 30 mm for her | Both: the 25 mm and the 40 mm |
+| May raiders ever bring one against you (GS30; card `gs-raiders-fly-her`)? | **Only if I switch it on** · Never · Yes, in the richest raids | Only if I switch it on |
+
+The first three rows were answered in the session; the other five in D'thorga Companion the same day. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
+the card's other answer was "Not yet: no pictures until you say". The other four answers say how a slice is built, not that it may be.
 
 **Earlier choices this record stands on or reverses:**
 
 | Whose, when | The choice | What this record does with it |
 | --- | --- | --- |
-| Agent's recommendation, 18 Nov 2026 ([modern military vehicles](modern-military-vehicles.md)) | Build the gunship as the transport's gun kit; the full AC-130 "too large to draw or land" | **Reversed** by the owner's answer above. Her size is asked by card, not assumed away |
+| Agent's recommendation, 18 Nov 2026 ([modern military vehicles](modern-military-vehicles.md)) | Build the gunship as the transport's gun kit; the full AC-130 "too large to draw or land" | **Reversed** by the owner's answer above. Her size was asked by card, not assumed away: our scale, one picture |
 | Owner, 18 Nov 2026 (the same record, decision 12) | Real machines keep their real names | **Kept**: the AC-130U Spooky II |
 | Owner, 26 Nov 2026 ([the C-27J](vehicle-c27j.md)) | "Circle left, gun on the centre" | **Kept**, and widened to several guns (GS12) |
-| Owner, 8 Dec 2026 ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7) | Raiders get the "C-27J with its gun kit", for outlanders and pirates | **Kept.** It is why GS30 asks "does she join those lists", not "may raiders ever fly a gunship" |
-| Owner, 29 Dec 2026 ([bombs from the ramp](ramp-bombs.md)) | No raider carries a very large bomb: "a no-brainer; I don't want to lose my entire colony" | Quoted in card `gs-raiders-fly-her`. It pulls the other way from the row above, and the owner settles it |
+| Owner, 8 Dec 2026 ([VehicleRaid tie-in](vehicleraid-tie-in.md), VR7) | Raiders get the "C-27J with its gun kit", for outlanders and pirates | **Kept.** It is why GS30 asked "does she join those lists", not "may raiders ever fly a gunship" |
+| Owner, 29 Dec 2026 ([bombs from the ramp](ramp-bombs.md)) | No raider carries a very large bomb: "a no-brainer; I don't want to lose my entire colony" | Quoted in card `gs-raiders-fly-her`. It pulls the other way from the row above, and the owner settled it: only if the player switches her on |
 | Owner, 28 Dec 2026 ([attack runs](aircraft-attack-runs.md), AR47) | A raider's aircraft shot down leaves nothing, a hull or a prize, by how it came down | **Kept** for hers (GS29) |
 | The cabins record ([vehicle cabins](archive/vehicle-cabins.md)) | No new walk-in cabin until the Osprey's is settled | **Kept**: she has none (GS36) |
 
-**Cards waiting** (`config/decisions.json`, asked 29 Dec 2026). Every option offered; the agent's lean in bold.
-
-| Card | Question | Options |
-| --- | --- | --- |
-| `gs-scale` | How large should she be drawn (GS2)? | **Our scale, one picture** · Our scale, wings as a second picture · A smaller scale of her own |
-| `gs-picture-cap` | What may her paid pictures cost (GS34)? | **Up to US$5, body first** · Up to US$3 · Not yet |
-| `gs-crew` | How many people should she seat (GS6)? | **All thirteen seats; three can fly and fight** · Nine seats · Six seats |
-| `gs-ghostrider-guns` | Which guns does the later 30 mm take the place of (GS22)? | **Both: the 25 mm and the 40 mm** · The 25 mm only · Neither: no 30 mm for her |
-| `gs-raiders-fly-her` | May raiders ever bring one against you (GS30)? | **Only if I switch it on** · Never · Yes, in the richest raids |
+**No card waits.** The five asked on 29 Dec 2026 are answered, in the first table of this section.
 
 ## The real machine
 
@@ -114,10 +114,11 @@ Magazine, 2015]. "Puff" was after the song about the magic dragon ([The Aviation
 ## The aircraft (slices `gs-s1`, `gs-s2`)
 
 - **GS1. Her own aircraft, her real name** [O]: the AC-130U Spooky II, a vehicle of D'thorga Vehicles on our flight, as the C-27J is. She never hovers.
-- **GS2. Size** [A, card `gs-scale`]. At the Osprey's scale (1.175 cells a metre, the C-27J's too) she is about **47 cells across and 35 long**.
+- **GS2. Size** [A; O: "Our scale, one picture", card `gs-scale`, 29 Dec 2026]. At the Osprey's scale (1.175 cells a metre, the C-27J's too) she is about **47 cells across and 35 long**.
   - A picture can be 4,096 pixels at most, which gives her 86 pixels a cell, against the Spartan's 120: she would look softer than the Spartan beside her.
   - potemkinvillager's Hercules is drawn about 21 by 17, so at our scale ours would look twice the size of his beside it.
-  - The card offers: our scale at 86 pixels a cell · our scale with her wings as a second picture, to keep 120 · a smaller scale of her own.
+  - The card offered: our scale at 86 pixels a cell · our scale with her wings as a second picture, to keep 120 · a smaller scale of her own. **The owner chose the first**: one
+    picture, 47 by 35 cells at 86 pixels a cell. A second picture for her wings can be tried later if the softness at the closest zoom bothers them [A].
   - **Footprint** 5 by 15 cells [A, the C-27J's 5 by 11 lengthened for her fuselage]; a hit box 7 cells wide under Combat Extended [A].
 - **GS3. Loadout** [A]: four turboprops through gearboxes (the turboshaft kind standing in, as on the C-27J), fly-by-wire hydraulics, avionics, wing tanks.
   - The T56 drivetrain exists already for his Hercules (`PhobosDrivetrain_T56`, in the tie-in folder that loads only with his mod) [code]. Ours needs it without his mod: the Def
@@ -129,8 +130,8 @@ Magazine, 2015]. "Puff" was after the song about the magic dragon ([The Aviation
   - One outer part to a cell, a Combat Extended patch, checked by `scripts/check-vehicle-armour.py`.
 - **GS5. Flight figures** [A]: circles wider than the Spartan's, sized to her guns' reach; a take-off roll of about **55 cells** at full weight (the real 1,093 m at the Spartan's
   scale, where 690 m is 35 cells); a rolling landing. The rules are the ones [aeroplane flight](aeroplane-flight.md) built: only her figures are new.
-- **GS6. Crew** [A, card `gs-crew`]. The real thirteen, or fewer seats. The card offers: all thirteen seats, with the least to fly and fight far lower (two pilots and a gunner fly
-  her and fire one gun; each further person adds a gun, a sensor or a faster reload) · nine seats, the Ghostrider's · six.
+- **GS6. Crew** [A; O: "All thirteen seats; three can fly and fight", card `gs-crew`, 29 Dec 2026]. She seats the real thirteen. Two pilots and a gunner fly her and fire one gun
+  slowly; each further person adds a gun, a sensor, a second target or a faster reload. The card also offered nine seats, the Ghostrider's, and six.
 - **GS28. Research, parts and buying** [A]: research after the C-27J's; a parts bill by role, never raw steel alone; bought as any aircraft with a `PhobosAircraftSaleDef` is
   ([keeping the F-35B](vehicle-f35b-keeping.md), JK19, JK21, JK23, built). No second way to buy is added.
 - **GS29. Other factions' Spooky IIs**: parked at a base we attack, her parts can be shot out and she is a great prize; shot down, she leaves nothing, a hull or a prize, by how she
@@ -181,8 +182,9 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 
 ## Growing: the Ghostrider's fits (slice `gs-s6`)
 
-- **GS22. The 30 mm gun** [A, card `gs-ghostrider-guns`]: 200 rounds a minute, fed by belt, so it needs no loader. The card asks which guns it takes the place of: **both** the 25 mm and the 40 mm, as
-  the Ghostrider and the real trial; the 25 mm only; or no 30 mm for her at all. It fills the same place as the guns it replaces, so the two fits are either/or and the player can
+- **GS22. The 30 mm gun** [A; O: "Both: the 25 mm and the 40 mm", card `gs-ghostrider-guns`, 29 Dec 2026]: 200 rounds a minute, fed by belt, so it needs no loader. **It takes the place of
+  both the 25 mm and the 40 mm**, as on the Ghostrider and in the real trial: one fewer gun and two fewer gunners, and the 105 mm stays. The card also offered the 25 mm only, or no
+  30 mm for her at all. It fills the same place as the guns it replaces, so the two fits are either/or and the player can
   go back. The real lesson goes on the card: the swap was undone within a year because the 30 mm was not accurate enough from her height.
 - **GS23. The fire-control package** [A]: one console and two sensor turrets that do the work of five people. With it she fights fully with nine aboard, not thirteen.
 - **GS24. Wing stores** [A]: eight small guided bombs or missiles on wing stations, on the stores built for any aircraft ([weapons and stores](vehicle-f35b-stores.md), JW1 to JW17).
@@ -197,10 +199,11 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 
 ## Other factions and the grim side
 
-- **GS30. Raiders flying her** [A, card `gs-raiders-fly-her`]. Raiders already bring gunships, with no setting of ours: the Spartan with her gun kit (VR7), and potemkinvillager's
+- **GS30. Raiders flying her** [A; O: "Only if I switch it on", card `gs-raiders-fly-her`, 29 Dec 2026]. Raiders already bring gunships, with no setting of ours: the Spartan with her gun kit (VR7), and potemkinvillager's
   Hercules with his gunship conversion and howitzer (VR10, `mods/PhobosVehicles/Mods/VehicleRaidTied/C130Hercules/NaturalRaidPresets`), by VehicleRaid's lists and the town's real pool
   of vehicles (FA38).
-  - The card offers: **only if the player switches it on** (a list entry never loaded by itself, as VR7's six templates) · never · in the lists for the richest raids.
+  - **She comes only if the player switches her on** [O]: a ready-made list entry that is never loaded by itself, as VR7's six templates are, which the owner or any player can
+    switch on by hand. The card also offered never, and in the lists for the richest raids.
   - **Not known from play**: whether a raider's gunship really circles and fires. The [VehicleRaid record](vehicleraid-tie-in.md) flags that VehicleRaid's own flight may fight
     ours (test row 2098). Nothing here assumes it works.
   - Strikes away from a raid are FA49 in [faction attacks](faction-attacks.md) ("Enemy air strikes": chosen by the owner, off, **not built**; sketch `fa-s7`).
@@ -213,9 +216,10 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 
 ## Pictures and sound (slices `gs-s1`, `gs-s7`)
 
-- **GS34. Pictures first, never a stand-in** [A, card `gs-picture-cap`]: her body from above, bare, in the facings the vehicle rule asks; her three guns as overlays at the left side;
+- **GS34. Pictures first, never a stand-in** [A; O: "Up to US$5, body first", card `gs-picture-cap`, 29 Dec 2026]: her body from above, bare, in the facings the vehicle rule asks; her three guns as overlays at the left side;
   the 30 mm, wing stores and heat shields as overlays of their own; damage parts cut from the picked body; icons by the local night run. **Every picture is planned before the
-  first is made, and the spending cap is asked by card before anything is requested.** Nothing is requested by this record.
+  first is made, and the spending cap was asked by card before anything is requested.** The cap is **US$5 for the whole aircraft** [O]: her body first, in a few tries, picked by the
+  owner; then her three guns, the 30 mm, wing stores and heat shields as edits of the picked body. Nothing has been requested yet.
 - **GS35. Her own sounds** [A]: four turboprops, and each gun's own voice. They wait for a go for generating.
 
 ## Thought through ahead
@@ -229,18 +233,18 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 
 ## Slices
 
-All without a go. `config/designs/gs.json` holds them.
+**`gs-s1` has the owner's go** (card `gs-picture-cap`, 29 Dec 2026); the others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
 
 | Slice | What | After |
 | --- | --- | --- |
-| `gs-s1` | Her pictures: body first, then guns, damage looks, icons (GS2, GS34) | Cards `gs-scale`, `gs-picture-cap` |
-| `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, crew, research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | `gs-s1`; card `gs-crew` |
+| `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Has its go** |
+| `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | `gs-s1` |
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | `gs-s2` |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | `gs-s2` |
 | `gs-s5` | Keeping her alive: her factory fit and the protection menu (GS19 to GS21) | `gs-s2`; `gp-s1` to `gp-s4` |
-| `gs-s6` | The Ghostrider's fits: 30 mm, the fire-control package, wing stores, ramp tubes (GS22 to GS25) | `gs-s3`; `f35-s3` (its piece `f35-s3.4`); card `gs-ghostrider-guns` |
+| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control package, wing stores, ramp tubes (GS22 to GS25) | `gs-s3`; `f35-s3` (its piece `f35-s3.4`) |
 | `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |
-| `gs-s8` (sketch) | The laser, a burst barrel, raiders' lists, a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7`; card `gs-raiders-fly-her` |
+| `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |
 
 **Each build must also** mind the low loader's uncommitted draft (worktree `ll-build`), which shares `config/fitting-depth.json`, `config/test-evidence.json` and D'thorga Vehicles'
 changelog; and list the raid presets in what it touches, so the raid lists are never forgotten.

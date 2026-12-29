@@ -3,7 +3,7 @@
 **Status (29 Dec 2026):** slices `rw-s1`, the mail budget, `rw-s2`, the kinds opened, `rw-s3`, papers that keep their promises, `rw-s4`, long affairs, and `rw-s5`, the board, are built (Signals and Society 0.582.0, 0.583.0, 0.586.0, 0.588.0 and 0.590.0: [as built](#as-built)); the rest is designed only. Rows RW1 to RW61; the list is `config/designs/rw.json` (24 slices; it also
 adopts five joint research rows that sat on no list, DL75, DL76, DL78, DL79 and DL86, and MA22 of the mail answers). The owner answered four cards in the session
 and ten more by card the same day ([all fourteen answers](#the-owners-answers-29-dec-2026)). **Slices `rw-s1` to `rw-s6` have
-the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). **`rw-s6` is written and waits for the owner's word**: later that day they had every session stop after its slice in hand. One card waits in `config/decisions.json`: `rw-friend-leads` asks about something built and holds nothing.
+the owner's go**, in order ("I want you to go through, `rw-s1`, towards, `rw-s6`, sequentially", 29 Dec 2026). **`rw-s6` is written and waits for the owner's word**: later that day they had every session stop after its slice in hand. No card waits in `config/decisions.json`: the owner answered `rw-friend-leads` that day, yes, as built.
 
 **Where it came from.** The owner, 29 Dec 2026 [O], with six pictures of the Mail and data window, the Joint research window and two
 open papers: "I want to explore: Different ways of doing research. Research that pays differently to the norm. Varied research papers,
@@ -283,11 +283,11 @@ new ways inside the town's 40%).
 
 ## Cards that wait
 
-One, in `config/decisions.json`, with its options and the agent's lean [A]:
+None waits in `config/decisions.json`. One was asked, with its options and the agent's lean [A], and the owner answered it on 29 Dec 2026 [O]:
 
-| Card | The question | The options | The agent's lean |
-| --- | --- | --- | --- |
-| `rw-friend-leads` | May somebody one of ours has written to for a year come to lead their people because they are good at it (built in `rw-s4`) | Yes, if they are better · Only if the game picks them · Friends only, never rivals | **Yes, if they are better**: it makes a year of letters matter, and leaves room for the bad ending |
+| Card | The question | The options | The agent's lean | The owner chose [O] |
+| --- | --- | --- | --- | --- |
+| `rw-friend-leads` | May somebody one of ours has written to for a year come to lead their people because they are good at it (built in `rw-s4`) | Yes, if they are better · Only if the game picks them · Friends only, never rivals | **Yes, if they are better**: it makes a year of letters matter, and leaves room for the bad ending | **"Yes, if they are better"**: as built in `rw-s4`, so nothing changes |
 
 **No card asks about the grim rows**: the owner's dealings rules of 24 Dec 2026 already cover them, and are not asked again.
 
@@ -526,7 +526,7 @@ version to raise.
 | RW48, the swindle | Silver lost to a false prince waits for the next town that would pay: 15 to 120 days on, within 60 tiles of where his letters are posted, doing well, with as much put by as the colony lost. That town writes. The colony has him taken (half its silver back) or asks for his camp (the game's own bandit camp quest) | `WorldLetterFellow` |
 | RW50, the friend who rises | A year and six letters, close friends or rivals. The new leader's first letter comes in place of the town's news of one | `FriendsWhoLead` |
 
-- **Who leads** [A; card `rw-friend-leads`]. The game picks a new leader from people nobody has met, so left alone RW50 would almost never happen. Where somebody the colony has written with for a year has more
+- **Who leads** [A; O: "Yes, if they are better", card `rw-friend-leads`, 29 Dec 2026]. The game picks a new leader from people nobody has met, so left alone RW50 would almost never happen. Where somebody the colony has written with for a year has more
   Social skill than the one the game picked, they lead instead. Never for a people whose leaders come by title, from a fixed list or from the people on a map.
 - **The friend who rises saves nothing**: the letters between the two are what waits, and the game says when a people has a new leader. So RW41's cap doesn't count them.
 - **"The false prisoner" is three built letters**: a prince, a widow and a banker with silver to move, after the Spanish Prisoner [S10]. A true one waits for nothing.

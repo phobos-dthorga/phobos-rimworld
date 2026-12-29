@@ -474,8 +474,8 @@ Leonardo did, it shares one body and one runway, and it fits the "only one of th
 
 **Reversed by the owner, 29 Dec 2026.** The Spartan's gun kit was built as recommended, and stays. The owner then asked for "the
 baddest one of them all. The Spook!" and chose, by card, the AC-130U Spooky II as an aircraft of our own:
-[the AC-130U Spooky II](vehicle-ac130u.md), designed, not built. Her size, which this section called too large, is asked there by
-card (`gs-scale`), not assumed.
+[the AC-130U Spooky II](vehicle-ac130u.md), designed, not built. Her size, which this section called too large, was asked there by
+card (`gs-scale`), not assumed: the owner chose our scale, as one picture (29 Dec 2026).
 
 ### The rough-strip transport aeroplane (C-27J Spartan)
 

@@ -298,6 +298,8 @@ records under "Settled by the owner's answers" carry a line too.
 **Linked from [D'thorga Genomes](genomes.md)** (29 Dec 2026, design only): the genome file is part of a sleeve's logbook (SV26; GN16). Sleeves bred for the job (SV34)
 are taken further by a sleeve from one's own file and an edited embryo (GN42, GN43). Wearing their face (SV68) may start from a scan
 or a heard file (GN35, GN48), still under card `sv-spies`.
+**Care for scanning sickness joins SV27** (the owner's card `gn-sickness-care`, 29 Dec 2026: "Soften it, never shorten it"): when sleeve shock's care is planned (sketch slice
+`sv-s10`), the same piece of work eases what scanning sickness does to a person and leaves its length alone, the game's and Altered Carbon's own alike, so the brake on scans holds (GN6).
 
 ### Thought through ahead [A]
 
