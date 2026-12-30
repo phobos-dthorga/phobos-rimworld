@@ -1,0 +1,40 @@
+{
+  "file": "ac130u-ramp-missile-2.png",
+  "sha256": "0ed93d152896e55a56f2e65624493186a2f414e587a0a62bd17f0a73171ca50e",
+  "date": "2026-12-30T14:11:15",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE slim, straight metal tube with a rounded glass nose and four thin fins at its tail, alone, lying flat with its nose pointing straight toward the TOP of the canvas: a small guided missile about as long as a person's leg. Nothing else is in the picture: no aircraft, no launcher, no rack, no crate, no second one. It is symmetrical left to right, centred, about 75 percent of the canvas tall; the tube is about 10 percent of the canvas wide.\n\nImage 1 is our own picture of a small bomb for the same aircraft: match its black outline, its shading, its greys and its clean finish only, so that the two look like one maker's set. Do NOT copy its shape: draw no long pointed nose, no folded blades along the back and no square tail blocks.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The nose: a short, round, blunt dome of very dark glass with one small soft highlight. It is about as long as the tube is wide.\n2. A narrow bright steel ring straight across behind the glass.\n3. The body: one long straight pale grey tube of exactly even width, with three thin panel seams straight across it and two tiny round screws beside each seam.\n4. A darker grey section over the last quarter of the tube, the same width: its small motor.\n5. At the very end, thin swept fins in dark grey: one sticking out to the left and one to the right, each a narrow swept blade about as wide as the tube, and between them one more fin standing straight up, which from above shows only as a thin dark line along the middle of the tail.\n6. A flat bottom: one straight line across.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, exhaust, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only.",
+  "seed": 2,
+  "size": [
+    1366,
+    2048
+  ],
+  "request_file": "assets/phobos-vehicles/requests/ac130u-ramp-missile-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2c4ed-c40b-7fa3-9a21-ae9ad6bf886d",
+  "usage": null,
+  "cost_usd": 0.15,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    1696,
+    2528
+  ],
+  "asked_resolution": "2K",
+  "asked_aspect_ratio": "2:3",
+  "sent_seed": 2,
+  "size_note": "asked for 1366x2048, received 1696x2528",
+  "seconds": 33.2,
+  "references": [
+    {
+      "image": "assets/phobos-vehicles/generated/ac130u-small-bomb/ac130u-small-bomb-2.png",
+      "sha256": "2e9b165c47600672a1db42e06cb64789121d190f6bf3eae4f80694a840e3c942",
+      "role": "Image 1 is our own small guided bomb for the same aircraft (the owner's pick, 29 Dec 2026): match its outline, greys, shading and finish; do not copy its shape"
+    }
+  ]
+}
