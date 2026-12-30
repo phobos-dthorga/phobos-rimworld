@@ -29,5 +29,5 @@ Each waits for the owner's go unless its status says otherwise.
 - [The arc furnace and the forging press](arc-furnace-and-press.md) (30 Dec 2026): scrap to billet to forgings: HM300-HM325. Designed.
 - [Running a works](running-a-works.md) (30 Dec 2026): each plant's book, a flow sheet, control room, turnarounds: HM330-HM358. Built, but the control room.
 - [Tall things have height](tall-things.md) (30 Dec 2026): stacks, haze, pilots who steer round, aerials: HM410-HM431. Designed.
-- [The bone works, and the works as a prize](works-grim-side.md) (30 Dec 2026): tallow, bone meal, the human dead: HM470-HM488. Designed.
+- [The bone works, and the works as a prize](works-grim-side.md) (30 Dec 2026): tallow, bone meal, the human dead: HM470-HM488. Only the prize is built.
 - [Ventilation and hydrogen](ventilation-and-hydrogen.md) (7 Nov 2026): the electrolyser's hydrogen, vents, and workstation gases. Design only, put off.

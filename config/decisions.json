@@ -249,49 +249,6 @@
    ]
   },
   {
-   "id": "hm-next-build",
-   "question": "Which of the huge machines should be built next?",
-   "context": "Everything that could be built without a bought picture and without a question for you is built. Each of these is designed, and waits only for your yes and for its pictures. A picture costs about US$0.05 a try, two tries each; the exact price is shown to you before anything is bought.",
-   "options": [
-    {
-     "id": "power-house",
-     "label": "The power house and its cooling tower",
-     "detail": "A steam turbine makes electricity from the works boiler's steam, and the tower gets rid of the warmth left over. It gives high steam its first real use. About four sheets of pictures, plus the tower's (US$0.25)."
-    },
-    {
-     "id": "retort",
-     "label": "The charcoal retort",
-     "detail": "Wood goes in; charcoal and a burnable gas come out. It stands alone, and the boiler can burn both. About three pictures."
-    },
-    {
-     "id": "arc-furnace",
-     "label": "The arc furnace",
-     "detail": "Slag, dead mechanoids and worn weapons are melted down to steel billets, for a great deal of electricity at once. About three pictures."
-    },
-    {
-     "id": "control-desk",
-     "label": "The control desk",
-     "detail": "One person watches the whole works from a desk, is warned hours ahead, and stops the works or starts it again. One picture."
-    },
-    {
-     "id": "rest",
-     "label": "Nothing new for now",
-     "detail": "You try what is built first."
-    }
-   ],
-   "lean": "power-house",
-   "why": "It gives the new boiler and heat mains a purpose beyond warming rooms, and everything it needs under it is built.",
-   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
-   "asked": "2026-12-30",
-   "slices": [
-    "hm-s11",
-    "hm-s1.5",
-    "hm-s14.2",
-    "hm-s8.2",
-    "hm-s2.3"
-   ]
-  },
-  {
    "id": "hm-picture-trials",
    "question": "May the paid trials for pictures of truly huge things begin?",
    "context": "You set a ceiling of US$5 for three trials, each to be asked for by itself. They are the cooling tower as one picture (about US$0.25), a long kiln put together from repeating sections (about US$1), and the blast furnace both ways, side by side (about US$2).",
@@ -407,35 +364,6 @@
    "asked": "2026-12-30",
    "slices": [
     "hm-s13.1"
-   ]
-  },
-  {
-   "id": "hm-smoke-raiders",
-   "question": "May raiders come because they saw the smoke of your works?",
-   "context": "Other factions can already learn of a works from its smoke. This would let those who live by raiding take it as a reason when they plan an attack. It never makes a raid, or changes its size or its day: those stay the storyteller's. It can change which of their towns a raid sets out from, and give you warning of it.",
-   "options": [
-    {
-     "id": "great",
-     "label": "Yes, for a great works they made out",
-     "detail": "A lime kiln by itself is no reason. A works with several big machines is, and the more it is worth, the better the reason."
-    },
-    {
-     "id": "any",
-     "label": "Yes, for any smoke they saw",
-     "detail": "Even one kiln is a reason, though a weak one."
-    },
-    {
-     "id": "no",
-     "label": "No",
-     "detail": "Smoke is seen, and nothing more comes of it."
-    }
-   ],
-   "lean": "great",
-   "why": "It gives a large works a price that others can see, without making one kiln a danger.",
-   "from": "docs/development/machines-and-chemistry/works-grim-side.md",
-   "asked": "2026-12-30",
-   "slices": [
-    "hm-s13.3"
    ]
   },
   {

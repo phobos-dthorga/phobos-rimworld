@@ -74,16 +74,8 @@ public sealed class WorksSheet
     /// <summary>The works a plant belongs to, as it stands now.</summary>
     public static WorksSheet Of(CompPhobosPlant from)
     {
-        Map map = from.parent.Map;
-        List<CompPhobosPlant> plants = MapRegistry<ISteadyLook>.On(map).OfType<CompPhobosPlant>().Where(plant => plant.parent.Spawned && plant.Run != null).ToList();
-        if (!plants.Contains(from)) plants.Add(from);
-        var place = new Dictionary<CompPhobosPlant, int>();
-        for (int i = 0; i < plants.Count; i++) place[plants[i]] = i;
-        List<Gathered> all = Piped(map, place);
-        all.AddRange(Carried(plants));
-
-        List<int> whole = WorksSheetRule.Whole(place[from], plants.Count, all.ConvertAll(one => one.Stream));
-        var sheet = new WorksSheet { From = whole.IndexOf(place[from]), Counted = from.Run!.Book.Counted };
+        (List<CompPhobosPlant> plants, List<Gathered> all, List<int> whole) = Gather(from);
+        var sheet = new WorksSheet { From = whole.IndexOf(plants.IndexOf(from)), Counted = from.Run!.Book.Counted };
         List<Gathered> mine = all.Where(one => whole.Contains(one.Stream.Ends[0].unit)).ToList();
         foreach (int plant in whole) sheet.Add(plants[plant], mine.FindIndex(one => WaitsFor(plants[plant], plant, one)));
         foreach (Gathered one in mine)
@@ -95,6 +87,26 @@ public sealed class WorksSheet
         }
         sheet.Finish();
         return sheet;
+    }
+
+    /// <summary>Every plant and tank of the works a plant belongs to, itself among them (Framework 0.1034.0).</summary>
+    public static List<CompPhobosPlant> Members(CompPhobosPlant from)
+    {
+        (List<CompPhobosPlant> plants, _, List<int> whole) = Gather(from);
+        return whole.ConvertAll(i => plants[i]);
+    }
+
+    /// <summary>Every plant on the map, every stream between any of them, and which of the plants are of one works with this one.</summary>
+    static (List<CompPhobosPlant> Plants, List<Gathered> Streams, List<int> Whole) Gather(CompPhobosPlant from)
+    {
+        Map map = from.parent.Map;
+        List<CompPhobosPlant> plants = MapRegistry<ISteadyLook>.On(map).OfType<CompPhobosPlant>().Where(plant => plant.parent.Spawned && plant.Run != null).ToList();
+        if (!plants.Contains(from)) plants.Add(from);
+        var place = new Dictionary<CompPhobosPlant, int>();
+        for (int i = 0; i < plants.Count; i++) place[plants[i]] = i;
+        List<Gathered> all = Piped(map, place);
+        all.AddRange(Carried(plants));
+        return (plants, all, WorksSheetRule.Whole(place[from], plants.Count, all.ConvertAll(one => one.Stream)));
     }
 
     void Add(CompPhobosPlant plant, int waitsFor)

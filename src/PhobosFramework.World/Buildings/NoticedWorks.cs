@@ -79,14 +79,21 @@ public static class NoticedWorks
     public static bool SeenFromAbove(Thing work)
     {
         Map map = work.Map;
+        if (!InTheOpen(work)) return false;
+        return !map.gasGrid.CalculateGasEffects || map.gasGrid.DensityPercentAt(work.Position, GasType.BlindSmoke) < 0.25f;
+    }
+
+    /// <summary>Whether more than <see cref="OpenShare"/> of a building stands under no roof.</summary>
+    public static bool InTheOpen(Thing building)
+    {
+        Map map = building.Map;
         int open = 0, all = 0;
-        foreach (IntVec3 cell in work.OccupiedRect())
+        foreach (IntVec3 cell in building.OccupiedRect())
         {
             all++;
             if (cell.InBounds(map) && !map.roofGrid.Roofed(cell)) open++;
         }
-        if (all == 0 || open <= all * OpenShare) return false;
-        return !map.gasGrid.CalculateGasEffects || map.gasGrid.DensityPercentAt(work.Position, GasType.BlindSmoke) < 0.25f;
+        return all > 0 && open > all * OpenShare;
     }
 
     // ---- What is known ----

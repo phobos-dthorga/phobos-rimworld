@@ -69,4 +69,16 @@
     <lastsDays>60</lastsDays>
     <byRaiders>true</byRaiders>
   </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- HM485 (Framework 0.1034.0; docs/development/machines-and-chemistry/works-grim-side.md): a great works at a home of the colony's, made out from far by its smoke or its light. Only
+       factions that live by raiding hold it, while they remember it. Its share grows with what the large machines they saw are worth (SeenPlumes). As strong as a prize [A]. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosFramework_ReasonWorksSeen</defName>
+    <label>a great works seen</label>
+    <description>From far off they made out a great works at one of the colony's homes.</description>
+    <workerClass>Phobos.Framework.Operations.AttackReasonWorker_WorksSeen</workerClass>
+    <strength>2</strength>
+    <lastsDays>-1</lastsDays>
+    <byRaiders>true</byRaiders>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
 </Defs>

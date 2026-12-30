@@ -1,6 +1,6 @@
 # The bone works, and the works as a prize: the design of slice hm-s13 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM470 to HM486, slice hm-s13 in three pieces. **Designed:** a rendering and
+**Status (31 Dec 2026):** a great works as a prize is built (hm-s13.3: Framework 0.1034.0); the rest is designed; rows HM470 to HM486, slice hm-s13 in four pieces. **Designed:** a rendering and
 bone works, what tallow and bone meal are for, the human dead by the player's own order, and a works as a thing others may want.
 **Waits on:** the heat ledger only for its steam, attacks on far places (fa-s7) for one piece, and the owner's go.
 
@@ -60,12 +60,30 @@ million bushels of "human and inhuman bones" landed at Hull [S].
 speed and nothing else**: the meal is no better. **On beliefs** [A]: how each ideology sees it is the game's own matter for butchering
 and bodies; nothing new is added, as with the neutroamine made from human meat, where the owner said "chemistry is not eating" [code].
 
-## The works as a prize and a target (hm-s13.3; HM485, HM486)
+## The works as a prize and a target (hm-s13.3, HM485; hm-s13.4, HM486)
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM485 | **A great works is a kind of prize**: a Def in the attack kit's own list, for factions that live by raiding, who have truly seen it or its plume (HM420). They come for what is in its stores: steel, billet, cement, chemicals. No row names a works there today [code] | **Lets** hiding and guarding a works matter. **Stops** nothing by itself: **the storyteller keeps the clock**, and a prize only says which raid it would have been | As that design grades it |
 | HM486 | **Far works, pits and belts as targets** join when attacks on far places are built (fa-s7), by its rule: "only disabled, nothing is destroyed for good", and its setting, off | **Changes** nothing until then | As there |
+
+**As built (hm-s13.3, 31 Dec 2026).** The owner's yes of that day was to the choice "Yes, for a great works they made out" [O]; the figures and
+the rest are the agent's [A]:
+
+- **It is one more cause in the attack kit's list**, "a great works seen" (`PhobosFramework_ReasonWorksSeen`), as strong as a prize. Only
+  factions that live by raiding hold it, and only while they remember: ten days from the last sight (HM420).
+- **They must have made it out**, so a town or a party of theirs was within half the distance the plume shows for. Further off they know
+  only that something burns, and that is no cause.
+- **Great means three large machines or more in the open**, each covering nine cells or more, worth 2,000 silver together. Its share grows with
+  that worth and is whole at 10,000. **A lime kiln by itself is never a cause.**
+- **A roof hides**: a machine more than half roofed is not counted. Nor is what a tank or a hopper holds, which nobody sees from there.
+- **The colony is told once**, when raiders make it out, and the raid's own letter names it as what they came for.
+- **What it changes**: which of their towns a raid sets out from, and whether they gather for it where the colony can notice, as for any
+  prize. **It never makes a raid, or sets its size or its day** [O].
+- **Not built, and not asked**: raiders who aim at the works itself once here. They go where that raid would have gone.
+
+**The four questions, for this piece.** *Lets*: a works be hidden, by roofs, clean fires and distance, or shown as bait behind guns.
+*Stops*: nothing. *Changes*: whether a works is spread in the open. *Who notices*: only those who live by raiding.
 
 ## The four questions, for the whole
 
@@ -98,7 +116,7 @@ One ordinary picture of the works, and two item pictures: a cask of tallow, a sa
 | `farming/farming-production.md` FP10 | Tallow for soap | Nothing |
 | `chemistry.md` CH12, CH15 | Bone for superphosphate; fat for biodiesel | Nothing: both point to the hub's HM71 |
 | `chemistry-fine-chemicals.md` FC36 to FC45 | The dealings | Nothing: another session holds that record. HM483 uses FC42's witnesses, and **whichever is built first makes them** |
-| `world/faction-attacks.md` | Prizes, targets, one gate | Nothing: HM485 is a Def for its list |
+| `world/faction-attacks.md` | Prizes, targets, one gate | Built as a Def for its list, beside FA16's prize |
 | `archive/vfe-factory-additions.md` | Tallow through that mod's machines | Nothing: a tie-in later, by its own recipes |
 
 ## Thought through ahead

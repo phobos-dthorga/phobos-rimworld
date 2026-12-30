@@ -86,4 +86,14 @@ public class AttackReasonRuleTests
         Assert.Equal(1f, AttackReasonRule.PrizeShare(90000f, 5000f, 40000f));
         Assert.Equal(0f, AttackReasonRule.PrizeShare(0f, 0f, 40000f));
     }
+
+    [Fact]
+    public void AKilnIsNoPrizeAndAGreatWorksIsByItsWorth()
+    {
+        Assert.Equal(0f, AttackReasonRule.WorksShare(1, 9000f, 3, 2000f, 10000f));
+        Assert.Equal(0f, AttackReasonRule.WorksShare(2, 9000f, 3, 2000f, 10000f));
+        Assert.Equal(0f, AttackReasonRule.WorksShare(3, 1999f, 3, 2000f, 10000f));
+        Assert.Equal(0.25f, AttackReasonRule.WorksShare(3, 2500f, 3, 2000f, 10000f), 4);
+        Assert.Equal(1f, AttackReasonRule.WorksShare(12, 14000f, 3, 2000f, 10000f));
+    }
 }

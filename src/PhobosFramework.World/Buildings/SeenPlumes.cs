@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Knowledge;
+using Phobos.Framework.Operations;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Sea;
 using Phobos.Framework.WorldMap;
@@ -95,9 +96,13 @@ public static class SeenPlumes
         }
         if (saw == null) return 0;
         List<string>? told = null;
+        List<int>? looks = null;
         foreach ((Faction faction, (bool kind, double km)) in saw)
         {
-            if (Learn(kit, faction, map, best.Works, kind)) (told ??= new List<string>()).Add(faction.Name);
+            if (kind) looks ??= Look(best);
+            bool prized = AttackReasons.LivesByRaiding(faction) && PrizeShare(kit.Known(Known.Of(faction), Known.Of(map), KnowledgeDefOf.PhobosFramework_WayPlumeSeen)) > 0f;
+            if (Learn(kit, faction, map, kind ? looks : null)) (told ??= new List<string>()).Add(faction.Name);
+            if (!prized && kind) Prized(kit, faction, map, best.Works);
             string how = map.skyManager.CurSkyGlow >= PlumeSightRule.DayFrom ? "day" : "night";
             if (Seen.Wants("framework.plume-seen", best.Works, how))
                 Seen.Note("framework.plume-seen", best.Works, faction.Name, how, new[]
@@ -111,12 +116,56 @@ public static class SeenPlumes
         return told?.Count ?? 0;
     }
 
-    /// <summary>One faction learns that a works is running at a home; near, which one. What it once made out it keeps while the fact lasts. True for news.</summary>
-    static bool Learn(GameComponent_PhobosKnowledge kit, Faction faction, Map map, Thing works, bool kind)
+    /// <summary>One faction learns that a works is running at a home; near, which one and how great (<see cref="Look"/>). What it once made out it keeps while the fact lasts.
+    /// True for news.</summary>
+    static bool Learn(GameComponent_PhobosKnowledge kit, Faction faction, Map map, List<int>? looks)
     {
         PhobosWayOfLearningDef way = KnowledgeDefOf.PhobosFramework_WayPlumeSeen;
-        int known = kind ? works.thingIDNumber : WorksSeen(kit.Known(Known.Of(faction), Known.Of(map), way));
-        return kit.Note(Known.Of(faction), Known.Of(map), way, Find.TickManager.TicksGame, detail: new[] { known });
+        IEnumerable<int> known = looks ?? kit.Known(Known.Of(faction), Known.Of(map), way)?.detail ?? new List<int> { 0 };
+        return kit.Note(Known.Of(faction), Known.Of(map), way, Find.TickManager.TicksGame, detail: known.ToList());
+    }
+
+    // ---- A great works as a prize (Framework 0.1034.0; HM485 in docs/development/machines-and-chemistry/works-grim-side.md; the owner's yes of 31 Dec 2026) ----
+
+    /// <summary>The ground a machine or a tank covers, in cells, from which it is a large one to somebody far off [A]: a lime kiln's three by three.</summary>
+    const int LargeCells = 9;
+
+    /// <summary>The fewest large machines of a great works [A], and what those they saw must be worth, in silver: to be a prize at all, and to be a whole one [A, for the replay to set].</summary>
+    public const int FewestLarge = 3;
+    public const float WorksLeast = 2000f, WorksFull = 10000f;
+
+    /// <summary>What eyes near enough make out of a works: which it is, what its large machines are worth, in silver, and how many they are. Only what stands in the open is seen: a machine under
+    /// a roof is a shed like any other, and what a tank holds nobody sees from there.</summary>
+    static List<int> Look(IPhobosPlume plume)
+    {
+        int large = 0;
+        float silver = 0f;
+        foreach (Thing machine in plume.Whole)
+        {
+            if (machine.def.size.Area < LargeCells || !NoticedWorks.InTheOpen(machine)) continue;
+            large++;
+            silver += machine.GetStatValue(StatDefOf.MarketValueIgnoreHp);
+        }
+        return new List<int> { plume.Works.thingIDNumber, (int)silver, large };
+    }
+
+    /// <summary>How much of a prize's strength a fact of this way gives a faction that lives by raiding: by how great a works they made out. 0 for one they only saw from far.</summary>
+    public static float PrizeShare(KnownFact? fact) =>
+        fact != null && fact.way == KnowledgeDefOf.PhobosFramework_WayPlumeSeen.defName && fact.detail.Count > 2
+            ? AttackReasonRule.WorksShare(fact.detail[2], fact.detail[1], FewestLarge, WorksLeast, WorksFull) : 0f;
+
+    /// <summary>Raiders who have just made out a great works: the colony is told once, as it can tell who is within sight.</summary>
+    static void Prized(GameComponent_PhobosKnowledge kit, Faction faction, Map map, Thing works)
+    {
+        if (!AttackReasons.LivesByRaiding(faction) || kit.Known(Known.Of(faction), Known.Of(map), KnowledgeDefOf.PhobosFramework_WayPlumeSeen) is not { } fact) return;
+        float share = PrizeShare(fact);
+        if (share <= 0f) return;
+        Messages.Message("PhobosPlume_MsgPrize".Translate(faction.NameColored.Named("FACTION"), (map.Parent?.LabelCap ?? "").Named("HOME")).Resolve(), works, MessageTypeDefOf.CautionInput, historical: true);
+        if (Seen.Wants("framework.works-prized", works))
+            Seen.Note("framework.works-prized", works, faction.Name, null, new[]
+            {
+                new KeyValuePair<string, double>("machines", fact.detail[2]), new KeyValuePair<string, double>("silver", fact.detail[1]), new KeyValuePair<string, double>("share", share),
+            });
     }
 
     /// <summary>The works a fact of this way names, by its thing's number; 0 for one that only says that something runs there, and for a fact of any other way.</summary>

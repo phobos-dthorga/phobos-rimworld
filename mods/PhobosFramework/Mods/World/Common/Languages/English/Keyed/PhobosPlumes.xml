@@ -9,4 +9,5 @@
   <PhobosPlume_Towns>{COUNT} towns are that near.</PhobosPlume_Towns>
   <PhobosPlume_Hidden>The weather hides it now.</PhobosPlume_Hidden>
   <PhobosPlume_MsgSeen>The smoke or light of {HOME} was seen from far off. Who now knows that a works is running there: {LIST}.</PhobosPlume_MsgSeen>
+  <PhobosPlume_MsgPrize>{FACTION} saw from far off how great the works at {HOME} is. To people who live by raiding, it is a prize.</PhobosPlume_MsgPrize>
 </LanguageData>

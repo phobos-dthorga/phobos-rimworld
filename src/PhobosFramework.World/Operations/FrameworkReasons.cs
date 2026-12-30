@@ -141,3 +141,22 @@ public class AttackReasonWorker_Prize : AttackReasonWorker
         }
     }
 }
+
+/// <summary>
+/// A great works made out from far (Framework 0.1034.0; HM485 in docs/development/machines-and-chemistry/works-grim-side.md; the owner's yes of 31 Dec 2026 to "Yes, for a great
+/// works they made out"): a home of the colony's where this faction saw the smoke or the light, near enough to tell that several large machines stand there. Held only by
+/// factions that live by raiding, and for as long as they remember it: ten days from the last sight (<see cref="Buildings.SeenPlumes"/>). A kiln by itself is no reason.
+/// </summary>
+public class AttackReasonWorker_WorksSeen : AttackReasonWorker
+{
+    public override void Held(Faction faction, Settlement? from, List<AttackMatter> into)
+    {
+        if (GameComponent_PhobosKnowledge.Current is not { } kit) return;
+        foreach (PhobosKnownFact fact in kit.KnownBy(Known.Of(faction), KnowledgeDefOf.PhobosFramework_WayPlumeSeen))
+        {
+            float share = Buildings.SeenPlumes.PrizeShare(fact);
+            if (share <= 0f || fact.subjectKind != SubjectKind.Map || Known.MapOf(fact.subject) is not { IsPlayerHome: true } map || map.Parent == null) continue;
+            into.Add(new AttackMatter(fact.learned, map.Tile, "PhobosAttackReason_WorksSeen".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve(), share));
+        }
+    }
+}

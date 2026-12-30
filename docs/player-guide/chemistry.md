@@ -442,6 +442,9 @@ between them. North is up, as in your yard.
 **Its smoke may be seen.** Towns within about 30 km, and parties on the road, learn that a works runs here. A machine says from how far.
 A banked or idling one shows less, rain and fog hide it, and it never brings a raid by itself.
 
+**Raiders may want a great works.** If they are near enough to make out three large machines or more in the open, worth 2,000 silver
+together, a raid of theirs may name it as what they come for. Roofs hide machines from them. A kiln alone draws nobody.
+
 ### What to do when it makes less
 
 | What you see | Why | What to do |

@@ -93,7 +93,7 @@
       "state": "firm",
       "after": ["ms-s6"],
       "go": {"date": "2026-12-30", "words": "Yup!"},
-      "waits": ["the go covers hm-s1.1 to hm-s1.4, and the owner's word for the night of 30 Dec 2026 (\"Proceed as far as you can with what you have\") hm-s1.6; the cooling tower's picture, trial hm-s15.5 (for hm-s1.5)"],
+      "waits": ["the go covers hm-s1.1 to hm-s1.4, and the owner's word for the night of 30 Dec 2026 (\"Proceed as far as you can with what you have\") hm-s1.6, and that of 31 Dec 2026 (\"Yes, build all three in that order and buy the picture\") hm-s1.5; the cooling tower's picture, trial hm-s15.5 (for hm-s1.5)"],
       "rows": ["HM15-HM20", "HM100-HM127"],
       "pieces": [
         {
@@ -149,7 +149,7 @@
       "name": "The works on one screen: a book of what each plant made and burnt, a flow sheet of the whole works, and a control room",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "All three, with the flow sheet"},
-      "waits": ["the go covers hm-s2.1 and hm-s2.2 only", "the heat ledger, hm-s1, for the sheet's heat lines alone"],
+      "waits": ["the heat ledger, hm-s1, for the sheet's heat lines alone"],
       "rows": ["HM21", "HM22", "HM330-HM344"],
       "pieces": [
         {
@@ -491,6 +491,8 @@
       "name": "The powerhouse as a plain building: a turbine house that makes power from high steam, back-pressure or condensing, and a boiler house; no reactor",
       "state": "firm",
       "after": ["hm-s1"],
+      "go": {"date": "2026-12-31", "words": "Yes, build all three in that order and buy the picture"},
+      "waits": ["pictures of the two houses"],
       "rows": ["HM27", "HM28", "HM128-HM133"],
       "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
     },
@@ -542,7 +544,8 @@
       "id": "hm-s13",
       "name": "The grim side, by the dealings rules: a rendering and bone works, the human dead by the player's own order, and the works as a prize and a target",
       "state": "firm",
-      "waits": ["a picture of the works and two goods", "attacks on far places, fa-s7, for HM486 alone"],
+      "go": {"date": "2026-12-31", "words": "Yes, build all three in that order and buy the picture"},
+      "waits": ["the go covers hm-s13.3 only; the bone works and the human dead ask their own", "a picture of the works and two goods", "attacks on far places, fa-s7, for hm-s13.4 alone"],
       "rows": ["HM71", "HM74", "HM470-HM486"],
       "pieces": [
         {
@@ -560,7 +563,15 @@
         {
           "id": "hm-s13.3",
           "name": "A great works as a prize for those who raid",
-          "rows": ["HM485", "HM486"],
+          "rows": ["HM485"],
+          "touches": ["src/PhobosFramework.World/"],
+          "tests": ["3966", "3967"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1034.0"}]
+        },
+        {
+          "id": "hm-s13.4",
+          "name": "Far works, pits and belts as targets (once attacks on far places are built)",
+          "rows": ["HM486"],
           "touches": ["src/PhobosFramework.World/"]
         }
       ]

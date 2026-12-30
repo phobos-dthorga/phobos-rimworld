@@ -16,6 +16,8 @@ public interface IPhobosPlume
     double RiseMetres { get; }
     /// <summary>Whether it gives light of its own now: a flare, a fire in the open.</summary>
     bool Shines { get; }
+    /// <summary>Every building of the works it belongs to, its own among them: what somebody sees who is near enough to make it out (Framework 0.1034.0, HM485).</summary>
+    IEnumerable<Thing> Whole => new[] { Works };
 }
 
 /// <summary>What the core asks of the world part, which knows the towns and the roads (Framework 0.1021.0).</summary>

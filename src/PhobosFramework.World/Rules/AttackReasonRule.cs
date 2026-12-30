@@ -52,6 +52,12 @@ public static class AttackReasonRule
         return wealth / full;
     }
 
+    /// <summary>
+    /// How much of a prize's strength a works made out from far gives (Framework 0.1034.0; HM485 in docs/development/machines-and-chemistry/works-grim-side.md): none for
+    /// fewer than <paramref name="few"/> large machines, so a kiln by itself is no reason; else by what the machines they saw are worth, as <see cref="PrizeShare"/> has it.
+    /// </summary>
+    public static float WorksShare(int machines, float worth, int few, float least, float full) => machines < few ? 0f : PrizeShare(worth, least, full);
+
     /// <summary>The index of the reason that names the raid, or -1 when none holds. Never random: the same reasons at the same tick give the same answer.</summary>
     public static int Pick(IReadOnlyList<HeldReason> reasons, int now)
     {

@@ -57,6 +57,7 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
 
     Thing IPhobosPlume.Works => comp.parent;
     bool IPhobosPlume.Shines => comp.Shines;
+    IEnumerable<Thing> IPhobosPlume.Whole => WorksSheet.Members(comp).Select(static member => member.parent);
 
     double IPhobosPlume.RiseMetres
     {

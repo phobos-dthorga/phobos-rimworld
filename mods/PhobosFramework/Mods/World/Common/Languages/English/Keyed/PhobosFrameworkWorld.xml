@@ -13,6 +13,7 @@
   <PhobosAttackReason_WrongShotDown>their people your guns shot from the sky</PhobosAttackReason_WrongShotDown>
   <PhobosAttackReason_Land>{PLACE}, on their land</PhobosAttackReason_Land>
   <PhobosAttackReason_Prize>what their raiders saw at {PLACE}</PhobosAttackReason_Prize>
+  <PhobosAttackReason_WorksSeen>the great works they saw at {PLACE} from far off</PhobosAttackReason_WorksSeen>
   <PhobosAttackReason_Letter>They come for {CAUSE}.</PhobosAttackReason_Letter>
   <PhobosAttackReason_LetterNone>No cause we know of.</PhobosAttackReason_LetterNone>
   <PhobosRaidAccount_Pane>Their last raid on you: {DATE}, for {CAUSE}; {END}.</PhobosRaidAccount_Pane>

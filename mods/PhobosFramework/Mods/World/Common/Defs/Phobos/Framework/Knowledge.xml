@@ -42,7 +42,8 @@
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
   <!-- Framework 0.1021.0 (HM420 in docs/development/machines-and-chemistry/tall-things.md): a town of theirs, or their people on the road, saw the smoke or the light
-       of a works at one of the colony's homes. The fact is about the home; its detail is which works it is, by its number, once they were near enough to make it out, else 0.
+       of a works at one of the colony's homes. The fact is about the home; its detail is which works it is, by its number, once they were near enough to make it out, else 0;
+       then, since Framework 0.1034.0, what its large machines in the open are worth in silver, and how many they are (HM485).
        Seen again, it lasts on: ten days [A] from the last sight, for a works long cold is old news. The colony knows, as it can tell who is within sight. -->
   <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
     <defName>PhobosFramework_WayPlumeSeen</defName>

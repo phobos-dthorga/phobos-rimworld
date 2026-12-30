@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1034.0] - 2026-12-31 - Draft
+
+Raiders who have made out a great works take it for a prize: slice hm-s13.3 (docs/development/machines-and-chemistry/works-grim-side.md, HM485), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". How many machines make a works great, and what they must be worth, are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Raiders may come for a great works they have seen.** People who live by raiding, near enough to make out three large machines or more in the open, count your works as a prize while they remember it, and their raid's letter says so. You are told once when they do. A kiln by itself draws nobody, and a roof hides a machine from them.
+- **It brings no raid of its own.** When a raid comes, how large it is and what it does stay as they were. What they saw can only change which of their towns it sets out from, and whether they gather for it first where you can notice.
+
+### For modders
+
+- **A smoke or light that is seen from far can name the whole works it belongs to**, by IPhobosPlume.Whole. Left alone, it is the one building.
+- **WorksSheet.Members gives every machine and tank of a works**, from any one of them.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. What a faction already knew of a works stays, and its worth is added when they next see it.
+
 ## [0.1033.0] - 2026-12-31 - Draft
 
 Records that keep a pawn, and not a number, learn to follow a mind into another body too: slice sv-s2.2 and slice sv-s2.4, steps 7 to 10 of the eleven of sv-s2 (docs/development/other-mods/altered-carbon-plans.md), on the owner's go of 28 Dec 2026: "Go, build it". **Nothing changes in play yet**: no mod moves a mind before the last step. No setting is added, removed or given a new default.

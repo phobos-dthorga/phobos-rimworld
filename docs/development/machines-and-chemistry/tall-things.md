@@ -102,6 +102,7 @@ unsourced; **[mine]** the agent's arithmetic.
 - **Flat land all round** is a simplification: no hill hides a works.
 - **The player is told**, in one message naming who now knows, and each machine says from how far it is seen and by how many towns.
 - **Nothing sizes or starts a raid from it** (HM423). A raid's own account may say how they came to know, as it does for every other way.
+  **Since Framework 0.1034.0 a great works made out is a cause for those who live by raiding** ([HM485](works-grim-side.md)); it still sizes and starts none.
 
 ## An aerial on a stack (hm-s12.4; HM424 to HM428)
 
