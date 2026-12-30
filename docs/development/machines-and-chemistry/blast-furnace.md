@@ -66,7 +66,7 @@ for the blast's temperature. Each is authored below and marked [A].
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM185 | **A retort, 3 x 5** [A]: wood is sealed in and heated without air; charcoal stays, and gas, tar and a watery acid leave | **Lets** every player make furnace fuel from wood. **Changes** a forest into a fuel store, and wood into four goods | Low |
-| HM186 | **A batch, in steps**: charge, heat, hold, cool, discharge, by the machines' stepped work, which has no user yet [code, MS21]. **Opened hot, the charcoal burns** [C]: the cool step is there for a reason, and skipping it loses part of the batch | **Lets** patience pay. **Noticed by** whoever opens it | Low: said before the order |
+| HM186 | **A batch, in steps**: charge, heat, hold, cool, discharge, by the machines' stepped work, which has no user yet [code, MS21]: the fine chemicals' leaching tank (fc-s20) and kettle (fc-s2) come first. **Opened hot, the charcoal burns** [C]: the cool step is there for a reason, and skipping it loses part of the batch | **Lets** patience pay. **Noticed by** whoever opens it | Low: said before the order |
 | HM187 | **It fires itself once going**: its own wood gas heats the next batch, so only the first needs other fuel [C] | **Stops** the retort being a net cost in fuel | None |
 | HM188 | **Its yields** [A, inside the sourced ranges]: charcoal 30% of the wood; tar 19%; acetic acid 5%; methanol 1.6%; the rest gas and water. The engine's reaction is written to balance atom for atom when built, and the check refuses it otherwise [code] | **Stops** value from nothing | None |
 | HM189 | **Where each goes**: charcoal to the furnace and, as carbon, to the boron refining (FC62); wood gas to the works boiler and, later, the generator hall's wood-gas tune the owner kept [O, WR17]; methanol to biodiesel (CH15); acetic acid and tar as goods | **Lets** the fuel works feed four others | None |
@@ -186,7 +186,7 @@ small layouts. Each states its budget first (HM75).
 | `archive/walk-in-machines.md` WR17 | The wood-gas tune kept for later | Nothing: the retort's gas is its source when that tune is built |
 | `archive/strategic-submarine-yard.md` YD17 to YD23 | The overhaul in stages is a vehicle's | Nothing in the archive; HM209 asks for the same on a building |
 | `vehicles/vehicle-low-loader.md`, `vehicle-excavator.md` | A furnace's bell as a load; the crane waits for something heavy | Nothing: both point to the hub's HM24 already. The low loader's record already holds the pointer the hub called owed |
-| `machine-systems.md` MS21 | Stepped work has no user yet | Nothing: the retort is a second user after the kettle (fc-s2), whichever is built first |
+| `machine-systems.md` MS21 | Stepped work has no user yet | Nothing: the leaching tank (fc-s20) is its first user, then the kettle (fc-s2), then the retort |
 | The hub | HM65 to HM70, HM73; "hm-s14 after hm-s6" | The `after` on hm-s6 is taken off, with HM204's reason; the three answered cards are recorded |
 | `config/designs/hm.json` | hm-s14 firm in nine pieces, after hm-s15 and hm-s1 | hm-s14.9 waits on hm-s10 by its `waits` words |
 

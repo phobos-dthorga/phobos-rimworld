@@ -1,0 +1,121 @@
+# The bone works, and the works as a prize: the design of slice hm-s13 (30 Dec 2026)
+
+**Status (30 Dec 2026):** designed, nothing made; rows HM470 to HM486, slice hm-s13 in three pieces. **Designed:** a rendering and
+bone works, what tallow and bone meal are for, the human dead by the player's own order, and a works as a thing others may want.
+**Waits on:** the heat ledger only for its steam, attacks on far places (fa-s7) for one piece, and the owner's go.
+
+**What this is:** the full design of "The grim side" in
+[Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM71 and HM74 there). The mercury cell is in
+[the cell hall](cell-hall.md), and the furnace that must not go cold in [the blast furnace](blast-furnace.md).
+
+**The marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** a
+named source, in [Sources](#sources); **[code]** read in our code, Defs or records on 30 Dec 2026; **[C]** general knowledge,
+unsourced; **[mine]** the agent's arithmetic.
+
+## Read this first
+
+- **It is an ordinary, useful works first.** Animals are its feed, and a farm with no use for old carcasses gets fat for soap and
+  phosphate for fields.
+- **The human dead: a setting, on at first** [O, by card]. Nothing in it takes a human body unless the player allows it on that
+  machine's own bill.
+- **The owner's dealings rules hold and are not asked again** ([part four there](chemistry-fine-chemicals.md#part-four-dealings)): the
+  decent way always exists and costs more; a deed is known only by who truly saw it; no roll.
+- **Phosphate is what the fields lack** [code]: "phosphorus comes only from biosolids so far", so without Dubs Bad Hygiene there is none.
+- **No bone, fat, tallow, soap or phosphate item of ours exists** [code].
+
+## The bone works (hm-s13.1; HM470 to HM477)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM470 | **A cooker of 3 x 4 with a press** [A], worked in steps: load, cook, drain, press, grind. A real batch cooker is a steam-jacketed drum with a stirrer, ending at 121 to 135 °C after an hour and a half to two and a half [S] | **Lets** a carcass be worth something when nobody will eat it | Low |
+| HM471 | **It takes any animal's body, fresh or rotten**, whole. The freezer is not needed | **Stops** heaps of the dead rotting after a manhunting pack or a blight of the herd. **Changes** a mess into a season's fertiliser | None |
+| HM472 | **Two goods: tallow and bone meal** [A], and no more: the rest of the dry matter is burnt under the cooker, and most of a body is water. Of a whole dead cow 12 parts in 100 are fat; of a hog, 30 [S] | **Stops** five small goods where two will do | None |
+| HM473 | **So a 100 kg pig gives** about 25 kg of tallow and 8 of bone meal; a cow of 400 kg about 40 and 35 [A, from those shares with a loss, and an authored share for bone] | None | None |
+| HM474 | **Heat**: low steam from the main where there is one (its 130 °C is just enough), else its own fire, which burns its own leavings | **Lets** it join a works, or stand alone on a farm | None |
+| HM475 | **It stinks.** The vapours are its known fault, and real works burn or wash them [S]. It is a smoky unit (HM414): stand it away, give it a stack, or fit a scrubber | **Changes** where it is built. **Noticed by** anybody who sleeps near | None |
+| HM476 | **Sold or not**: tallow and bone meal by bulk goods traders and outlander towns. A row each in `config/trade-stock.json` | **Lets** a colony without a herd buy them | None |
+| HM477 | **Meal is not fed to animals** [A], and the pane says so: feeding cattle to cattle is how a brain disease spread in life [C]. No such illness is built | None | None |
+
+## What they are for (hm-s13.1; HM478 to HM480)
+
+| Row | Good | Use |
+| --- | --- | --- |
+| HM478 | **Bone meal** | Spread on fields as it is, slow phosphate and a little nitrogen: 20 to 28 parts in 100 of phosphorus pentoxide when raw [S]. The soil rules take a good by data [code, `PhobosSoilGoodExtension`]. Later, with sulphuric acid, superphosphate (CH12), as John Bennet Lawes patented in 1842 [S] |
+| HM479 | **Tallow** | The soap kettle's fat (FP10) when it is built, and biodiesel's (CH15). **From the first day**: a fuel for the works boiler and generators that burn "any fuel our fuel model knows", and grease in place of chemfuel where a service asks for it |
+| HM480 | **Neither is ever required** | By the "no factory floors" test: each stands in for something that already works |
+
+## The human dead (hm-s13.2; HM481 to HM484)
+
+After Waterloo, historians at Glasgow think, most of the fallen were dug up and sold for fertiliser. In 1822 a newspaper told of more than a
+million bushels of "human and inhuman bones" landed at Hull [S].
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM481 | **A tick on the bill: "allow the human dead"**, off on every new bill, there only while the setting is on. Beside it stands what it will mean: who may see, and what they may do | **Lets** the dead of a raid feed the fields, at once and for nothing. **Stops** it ever happening by accident | Low to people; heavy to standing |
+| HM482 | **The colony's own dead are asked for one by one** [A]: a colonist, a friend's soldier or a guest is never taken by a bill, only by an order on that body. Their belongings are laid aside first, as at any burial [code] | **Stops** somebody's sister going in with the raiders | None |
+| HM483 | **Who saw it, knows** (FC42): the person who loaded it; anybody in the room; a prisoner later freed; a visitor on the map with a line of sight. Those who knew the dead take it worst. Another faction that learns its own were used has it in its trust ledger as a desecration | **Changes** who is sent to do it, and when. **Noticed by** people, their factions, the colony's own paper | - |
+| HM484 | **The goods bear no mark.** Meal is meal. So nobody learns it from a sack | **Lets** it stay a secret, if it was kept | - |
+
+**The decent way**: burial or cremation, which cost land, wood and a day; and animals for the works, which cost a herd. **The gain is
+speed and nothing else**: the meal is no better. **On beliefs** [A]: how each ideology sees it is the game's own matter for butchering
+and bodies; nothing new is added, as with the neutroamine made from human meat, where the owner said "chemistry is not eating" [code].
+
+## The works as a prize and a target (hm-s13.3; HM485, HM486)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM485 | **A great works is a kind of prize**: a Def in the attack kit's own list, for factions that live by raiding, who have truly seen it or its plume (HM420). They come for what is in its stores: steel, billet, cement, chemicals. No row names a works there today [code] | **Lets** hiding and guarding a works matter. **Stops** nothing by itself: **the storyteller keeps the clock**, and a prize only says which raid it would have been | As that design grades it |
+| HM486 | **Far works, pits and belts as targets** join when attacks on far places are built (fa-s7), by its rule: "only disabled, nothing is destroyed for good", and its setting, off | **Changes** nothing until then | As there |
+
+## The four questions, for the whole
+
+- **Lets:** turn carcasses into soap, light and wheat; and the enemy into wheat, if the player will.
+- **Stops:** heaps of rotting dead; a dark act by accident.
+- **Changes:** where a farm's waste goes, and who may be let near one shed.
+- **Who notices:** noses, the fields, witnesses, and those whose dead they were.
+
+## Screens
+
+No new window. The pane names **In the cooker**, **Tallow**, **Bone meal**, **Air** ("smells to 10 cells: no stack"). Seven lines: 1 to 3 by names,
+words beside colours, and kilograms; 4, ticking HM481 shows its whole consequence in one sentence before it takes; 5, "bone works", "tallow" and
+"bone meal" are one name each; 6, no keys; 7, empty says "bring it any dead animal, fresh or not".
+
+## Settings
+
+| Setting [A for the words] | What it does | Default | Why |
+| --- | --- | --- | --- |
+| The bone works may take the human dead | HM481; off, the tick is not there | On | The owner's card |
+
+## Pictures
+
+One ordinary picture of the works, and two item pictures: a cask of tallow, a sack of meal. Nothing in any picture shows a body.
+
+## Checked against the other designs
+
+| Record | How it meets this | What changed there |
+| --- | --- | --- |
+| `farming/farming-soil.md` | "A phosphate of our own" is not built | Nothing: HM478 is one, and the guide for modders already sketches bone meal |
+| `farming/farming-production.md` FP10 | Tallow for soap | Nothing |
+| `chemistry.md` CH12, CH15 | Bone for superphosphate; fat for biodiesel | Nothing: both point to the hub's HM71 |
+| `chemistry-fine-chemicals.md` FC36 to FC45 | The dealings | Nothing: another session holds that record. HM483 uses FC42's witnesses, and **whichever is built first makes them** |
+| `world/faction-attacks.md` | Prizes, targets, one gate | Nothing: HM485 is a Def for its list |
+| `archive/vfe-factory-additions.md` | Tallow through that mod's machines | Nothing: a tie-in later, by its own recipes |
+
+## Thought through ahead
+
+- **Speed.** One look; a batch.
+- **Strangers.** Works alone. Another mod's fat or bones may be taken by a tag in XML.
+- **Other mods that act when a body goes**: a body is ended by the game's own call, so whoever listens hears of it [A, to be read when built].
+- **Other games.** Steps, witnesses and "the decent way costs more" hold no game.
+- **Leaving a save.** The works and its goods go with the mod.
+
+## Sources
+
+- **Rendering.** [AP-42, section 9.5.3, Meat Rendering Plants](https://19january2021snapshot.epa.gov/sites/static/files/2020-10/documents/c9s05-3.pdf),
+  United States Environmental Protection Agency, 1995 (the batch cooker, its heat and hours, the shares of fat, the smell).
+- **Bone meal.** [Bonemeal](https://en.wikipedia.org/wiki/Bonemeal), Wikipedia, read as a search summary.
+- **Superphosphate.** [The history of Rothamsted Research](https://www.rothamsted.ac.uk/history-rothamsted-research), Rothamsted Research.
+- **Waterloo and Hull.** [The University of Glasgow's news of June 2022](https://www.gla.ac.uk/news/headline_854908_en.html) on Professor Tony Pollard's
+  study, which argues from newspapers and from how few bodies have been found: likely, not proven.
+
+Every share, size and price in the game is authored for play. None of these sources endorses our mods.

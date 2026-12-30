@@ -1,0 +1,183 @@
+# The open cut and its dredger: the design of slice hm-s10 (30 Dec 2026)
+
+**Status (30 Dec 2026):** designed, nothing made; rows HM370 to HM399, slice hm-s10 in six pieces. **Designed:** a brown coal pit as
+a place on the world map, its dredger, a briquette and gas works beside it, a conveyor as a world line, a pit fire, and a town that
+stands on the coal. **A sketch still:** walking the pit's floor (hm-s16). **Waits on:** the owner's go.
+
+**What this is:** the full design of "The open cut and its dredger" in
+[Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM41 to HM44 there).
+
+**The marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** a
+named source, in [Sources](#sources); **[code]** read in our code, Defs or records on 30 Dec 2026; **[C]** general knowledge,
+unsourced; **[mine]** the agent's arithmetic.
+
+## Read this first
+
+- **Its picture of the world is the Latrobe Valley**, which `world-industry.md` already took for its wet coal burnt where it is dug.
+- **The pit may take a town's land**, by buying them out or driving them out [O, by card: "Yes: buy them out, or drive them out"].
+- **Bare coal can burn, with a setting of its own, on at first; covering old faces is the guard** [O, by card].
+- **Walking the pit comes later, as a slice of its own** [O, by card].
+- **Coal is a new good.** No coal, coke, peat or lignite exists in the owner's game [code].
+- **Nothing it needs is still a sketch.** A place built in stages by caravans, power lines to it and the kit for world lines are all
+  built [code, `SiteBuild`, `world-lines.md`]. So it no longer comes after fossor-s5 or wl-s6.
+
+## The coal and what it is good for
+
+| What | Figure | From |
+| --- | --- | --- |
+| Water in Victorian brown coal | About 60 to 65 parts in 100 | [S] |
+| Raw coal for a tonne of briquettes | About 2.6 t: Yallourn's 19.5 million tons of briquettes stood for more than 50 million of raw coal | [S, the division mine] |
+| Not every coal will press | Morwell's coal "did not briquette satisfactorily", so Yallourn's was brought to the works | [S] |
+| Coal above, soil below | Loy Yang was planned for about 4 t of coal for each cubic metre of soil moved | [S] |
+| A dredger there | About 190 m long and 50 m high, up to about 4,000 t of coal an hour, driven by electricity | [S] |
+| Town gas | From December 1956 the works at Morwell made gas from briquettes with oxygen and steam, under pressure, and piped it to Melbourne | [S] |
+
+**Ours is far smaller than life** [A], and its rates are set for play below.
+
+## The pit (hm-s10.1; HM370 to HM375)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM370 | **Where coal lies is the world's seed's word**, a smooth field over low, wet, sedimentary country, as our ores are [code, IN26]. **Whether a field's coal presses into briquettes is the seed's too**: some only burns | **Changes** which valley is worth having. A survey (IN28) tells it before a spade is lifted | None |
+| HM371 | **Founded by a caravan, built in stages** [A]: survey pegs; stripping the soil; the first bench; a loading place; the dredger (HM376). Machines in the caravan help, an excavator most of all [code, WL21] | **Lets** a colony dig at a size no vehicle can. **Noticed by** every traveller on the tile | None |
+| HM372 | **People live there and dig**: your own, or hired, as your halls would have them (IN34). By hand and excavator it gives about 400 kg of raw coal a day for each four people [A] | **Stops** a pit running itself | None |
+| HM373 | **The pit keeps a store**, and says what is in it from afar once it has a radio or a line | **Lets** a caravan be sent only when it pays | None |
+| HM374 | **Its life is counted**: a field holds a sum of coal, ending in 8 to 20 years [A], warned a year ahead, as our mines are (IN29) | **Changes** what is planned after it | None |
+| HM375 | **Limestone and clay by the same kind** [A]: the place's Def says what is dug, so a quarry for [cement](../machines-and-chemistry/kiln-and-cement.md) is the same place with another good and no dredger. A mine of the player's own had no row before (HM197): **iron ore from the player's own cut is this** | **Lets** a furnace own its ore | None |
+
+**It is not counted in the 40 places that other factions may hold** [A]: that cap was asked of the owner for other factions' places, and
+as built it closes the weakest for a better one [code]. A player's pit must never be closed that way.
+
+## The dredger (hm-s10.2; HM376 to HM378)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM376 | **A bucket-wheel dredger as the last stage**: steel, cement, and three heavy parts brought by road: the wheel, its shaft and the slewing ring (HM240). It multiplies the pit's output by ten [A], with six people | **Lets** one pit feed a works. **Changes** the roads for a season. **Noticed by** the towns it passes | None |
+| HM377 | **It needs power**, 25 kW [A], by a power line or a power place near it. Without, the pit digs by hand | **Stops** a dredger in a far wood with no line. **Changes** what a power line is for | None |
+| HM378 | **It wears by what it digs**, and its teeth are its tools, by the tool wear the Fossor uses [code]. A turnaround (hm-s4) when long due | **Noticed by** the pit's output | Low |
+
+## Briquettes and gas beside the pit (hm-s10.3; HM379 to HM383)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM379 | **Raw coal is mostly water, and is not worth its cartage** [C]. It has a third of a briquette's heat; it is for burning at the pit | **Stops** hauling water across the world | None |
+| HM380 | **A briquette works is a stage of the pit**: it dries coal on its own fuel and presses it, 2.6 t for 1 t, with no binder [S]. Only where the field's coal will press | **Lets** coal travel: to the works boiler, the kiln, the blast furnace (HM222) and the colony's stoves | None |
+| HM381 | **A power station beside it** instead, for a coal that will not press: the pit feeds it, and power goes home by the line. It is one more kind of power place [code] | **Changes** a poor coal into a good grid. **Noticed by** the land downwind | Low |
+| HM382 | **A gas works, last**: briquettes to town gas, by oxygen and steam. The gas goes home by a pipe, one more kind of the fuel line written in XML [code], and burns in the works boiler and the kiln. Its tar joins the retort's | **Lets** gas reach home as it reached Melbourne | Low |
+| HM383 | **Char from briquettes** for the blast furnace (HM222, hm-s14.9): coal that will hold a charge up. The same works, by a control | **Lets** iron be made with no forest | None |
+
+## A conveyor as a world line (hm-s10.4; HM384 to HM386)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM384 | **A belt laid tile by tile**, ten tiles at most [A], from a pit to a works or a home. Laying, mending, wear and cutting come with the kit [code]; the belt's own part is new: it carries solids, by the tonne a day, and falls off in hilly country | **Stops** a road train a day | None |
+| HM385 | **It needs power at its head**, and a loading and a tipping end. At home the tipping end feeds the stockyard ([heavy lifts](../machines-and-chemistry/heavy-lifts.md)) | **Changes** where a home and a pit are placed: near each other | None |
+| HM386 | **Enemies may cut it**, by the setting that all lines share, off at first [code] | **Noticed by** raiders | As the lines' |
+
+## A pit on fire (hm-s10.5; HM387 to HM391)
+
+On 9 February 2014 fire reached the Hazelwood mine. It burnt for 45 days. The inquiry found that the faces that burnt had not been
+covered over, and that those which had been did not catch. It put eleven early deaths down to the smoke [S].
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM387 | **Worked-out faces lie bare until covered.** The pit's page says how much: "bare coal: 40%". Digging makes more each quadrum | **Changes** a quick pit into a dirty one | None |
+| HM388 | **Covering is work, and costs output**: soil back over the old faces, about one day in eight of the pit's people [A]. A standing order: always, when it is dry, never | **Lets** the decent way be chosen once and forgotten. **Stops** it being a chore | None |
+| HM389 | **It catches from honest causes** [O]: weeks of hot, dry, windy weather at that tile and much bare coal, summed until it takes; or fire brought to it: a strike, a raid, a burning caravan. The pit says "very dry: bare faces may catch" from half way. No roll | **Stops** a bolt from the blue. **Weather far from any map** is what the game holds for that tile, its season and heat, and no more is claimed | **Moderate** |
+| HM390 | **Burning, it digs nothing**, for 20 to 60 days by how much lies bare and how many fight it. Water by a water line halves that [A]. Nobody dies in the pit by it | **Lets** help be sent. **Noticed by** the colony's coal | As above |
+| HM391 | **The smoke goes downwind to real towns**: they are ill at ease, then angry; hard times weigh on them; they remember whose pit it was. Taking their people in, sending filters and doctors, or paying is how it is put right | **Changes** a cheap pit into a dear one. **Noticed by** the towns, the gazette, the region | As above |
+
+## A town that stands on the coal (hm-s10.6; HM392 to HM397)
+
+Yallourn was a model town, built by the State Electricity Commission for its own workers. In 1969 it was announced that the town would
+go, to reach the coal beneath; it was gone by the early 1980s [S]. Meredith Fletcher's history of it is called *Digging People Up for Coal*.
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM392 | **Only when the coal runs there**: the seed's field lies under a neighbour's tile, and the pit has reached its edge. The pit's page says so, with how many years the rest would last | **Changes** a full pit into a question | None |
+| HM393 | **The decent way: they are asked, and a new town is built for them.** A price, a site they agree to within a few tiles, and a build in stages brought by your caravans: houses, a well, a hall. Then they move, with their name, their shops, their history and their standing with you. About 9,000 silver's worth and most of a year [A] | **Lets** a pit grow with nobody wronged. **Noticed by** the town, which can say no: a proud or angry one does, with its reason, and may be asked again | None |
+| HM394 | **They do not forget the old place** [A]. Even fairly moved, their paper tells of it for years, and they hold a day for it | **Noticed by** the gazette. No figure is taken from anybody for it | None |
+| HM395 | **The grim way: they are driven out.** An ultimatum with your strength behind it. They go, or they fight, by what they have. Those who leave are real people: on the roads, at other towns' gates, and some at yours, as refugees ([a home with a client](settling-people-with-clients.md)) | **Lets** coal be had by spring | **High** to standing: that faction is an enemy for good, its friends turn cold, and everybody who hears of it knows |
+| HM396 | **The dealings rules hold** ([part four there](../machines-and-chemistry/chemistry-fine-chemicals.md#part-four-dealings)): your own order, its whole consequence shown first, the decent way always there and always dearer | **Stops** cruelty being an accident | - |
+| HM397 | **Its setting covers force alone.** The decent way needs none | The player's choice | - |
+
+**A client state's town** is asked in the same way, and may be ordered: that is the grim way with a treaty on top, and it tears the treaty.
+
+**When a pit ends** it may be left bare (it can burn for ever after), covered, or let fill as a lake [C], which towns come to like
+(HM398) [A]. **Rivers** broke into the Yallourn mine in 2007 and 2012 [S]: a pit beside a river pays for a levee in its first stage, and
+no flood is built (HM399) [A].
+
+## The four questions, for the whole
+
+- **Lets:** own a fuel by the hundred tonnes, and gas and power made where it lies.
+- **Stops:** hauling wet coal; leaving faces bare for nothing.
+- **Changes:** a valley becomes a works; a neighbour becomes a question.
+- **Who notices:** the towns downwind and the one on the coal, the roads, the papers, raiders at the belt, every client of yours.
+
+## Screens
+
+The pit uses the page our other far places have [code], with parts named **Digging**, **Bare coal**, **Store**, **Beside the pit**,
+**Coal left**. Seven lines: 1 and 5 by those names; 2, a word beside each colour; 3, "3.8 t a day, last quadrum", "11 years left"; 4, moving a
+town is three steps (ask, site, build), each showing its answer, and the last says it all: "Evene moves 3 tiles west by next autumn, for
+4,000 silver and the goods below, and thinks no worse of you"; 6, no keys; 7, a new pit says "bring 200 wood and 100 steel to strip the
+first bench".
+
+## Settings
+
+| Setting [A for the words] | What it does | Default | Why |
+| --- | --- | --- | --- |
+| Bare coal can burn | HM389, and a heap left too long (HM256); off, neither catches | On | The owner's card |
+| A pit may drive a town out | HM395; off, only the decent way is offered | On [A] | As the other dark acts: only ever by the player's own order. The owner chose that it has a setting; its default is the agent's |
+
+## Pictures
+
+World map marks for a pit at three sizes, for the briquette works and for a belt: small, by script and one paid picture. The dredger's great picture
+waits for hm-s16, and is the largest of this whole project: it is budgeted then.
+
+**hm-s16, a sketch** [O that it is its own slice]: the pit's floor as a map on a visit, its benches as terrain (HM4), the dredger at
+work. It comes after the first visits to halls (wi-s7), which it shares its way of opening with.
+
+## Checked against the other designs
+
+| Record | How it meets this | What changed there |
+| --- | --- | --- |
+| `world-industry.md` IN24 to IN35 | Mines are towns'; founding on empty land; the cap of 40 | Nothing: HM370 to HM375 follow its rules, and wi-s5 may take the pit's hands and pay |
+| `world-lines.md` | Pipes carry a rate a day; solids never | Nothing: HM384 is a new kind in its kit |
+| `archive/remote-power.md` | Places built in stages; one kind of power place more | Nothing |
+| `blast-furnace.md` HM222, HM197 | Char and briquettes; a mine of the player's own | Nothing: HM383 and HM375 are those. hm-s14.9 still comes after this |
+| `vehicles/vehicle-excavator.md` F5 | Quarry halts and contracts | Nothing: an excavator helps at a pit as at any site; F5 stays its own |
+| `client-states-wars-diplomacy.md`, `settling-people-with-clients.md` | Treaties, standing, refugees | Nothing: HM393 and HM395 use what stands |
+| `faction-attacks.md` | A pit as a target | Nothing: no row names one, and none is added |
+| `living-region.md`, `../mail-and-data/colony-gazette.md` | What towns remember; stories | Nothing: a pit fire, a move and a driving out are three story kinds when built |
+
+## Thought through ahead
+
+- **Speed.** A pit is one sum a day, a belt one more. No map, no tick.
+- **Saves.** Moving a town changes the tile of the same place in the world, so its people, deals and history stay with it; how other mods
+  that keep a town by its tile take that is **to be read before it is built**.
+- **`config/works.json`** gains a row for the pit's stages, as every staged place has [code].
+- **Strangers.** Works alone. Briquettes burn in anything that takes our fuels; Dubs Bad Hygiene gives the water line.
+- **Other games.** Bare coal, dry weeks and covering hold no game; nor does "the decent way always exists and costs more".
+- **The game changing.** No patch foreseen, but for the town's move, as said.
+- **Leaving a save.** The pit goes with the mod. A moved town stays where it moved.
+
+## Sources
+
+- **The fire.** [Hazelwood Power Station](https://en.wikipedia.org/wiki/Hazelwood_Power_Station), Wikipedia, on the
+  [Hazelwood Mine Fire Inquiry](https://www.premier.vic.gov.au/final-hazelwood-mine-fire-inquiry-report-tabled) (the uncovered faces; eleven
+  early deaths). The inquiry's own report was **not read**.
+- **Yallourn.** [Yallourn](https://en.wikipedia.org/wiki/Yallourn) and [Yallourn Power Station](https://en.wikipedia.org/wiki/Yallourn_Power_Station),
+  Wikipedia; ["A town was Yallourn"](https://access.prov.vic.gov.au/about-us/our-blog/town-was-yallourn), Public Record Office Victoria. The book: Meredith
+  Fletcher, Melbourne University Press, 2002, **not read**. Sources differ on whether the town went in the 1970s or the 1980s.
+- **The dredgers.** [AGL Loy Yang's conveyors](https://www.rockwellautomation.com/en-au/company/news/case-studies/agl-loy-yang-upgrades-mine-conveyor.html),
+  Rockwell Automation. Its figures, with those for soil and water, were read as search summaries of that page, of
+  [AGL's report of 2015-16](https://www.agl.com.au/content/dam/digital/agl/documents/about-agl/how-we-source-energy/loy-yang-power-station/agl-loy-yang-sustainability-report-2015-16.pdf)
+  and [an earlier paper](https://www.osti.gov/biblio/6026871).
+- **Briquettes and gas.** [Energy Brix Power Station](https://en.wikipedia.org/wiki/Energy_Brix_Power_Station), Wikipedia (up to 65 parts of
+  water; Morwell's coal unsuited); [Coal, powering Victoria](https://resources.vic.gov.au/geology-and-data/geological-survey-victoria/150-years/coal-powering-victoria),
+  Geological Survey of Victoria (the 19.5 and 50 million tons); ["Operating experience with gasification plant, Morwell"](https://www.ausimm.com/publications/conference-proceedings/the-ausimm-proceedings-1960/operating-experience-with-gasification-plant-morwell/),
+  AusIMM, 1960. All read as search summaries.
+- **The rivers.** [Yallourn mine floodwater](https://www.epa.vic.gov.au/about-epa/publications/1494), Environment Protection Authority Victoria (2012). The landslip of 2007 was read only in
+  a search summary.
+
+Every rate, price and span in the game is authored for play. None of these sources endorses our mods.

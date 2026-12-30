@@ -1,0 +1,164 @@
+# Cranes, heavy parts and the stockyard: the design of slices hm-s5 and hm-s3 (30 Dec 2026)
+
+**Status (30 Dec 2026):** designed, nothing made; rows HM230 to HM259. **Designed:** a carriage on rails, a gantry crane, a
+travelling hoist, a stockyard with its stacker (hm-s5, four pieces); true heavy parts, and heavy stages in a build (hm-s3, three
+pieces). **Waits on:** the crane's pictures, the low loader (ll-s1) for one piece, and the owner's go.
+
+**What this is:** the full design of "Machines on rails" and "Plants that go up in stages, with heavy lifts" in
+[Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM23, HM24 and HM29 to HM32 there). They are
+one record because each is the other's reason: a crane with nothing heavy to lift is a picture, and a heavy part with no crane is
+a chore.
+
+**The marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** a
+named source, in [Sources](#sources); **[code]** read in our code, Defs or records on 30 Dec 2026; **[C]** general knowledge,
+unsourced; **[mine]** the agent's arithmetic.
+
+## Read this first
+
+- **The crane is needed for heavy stages, with a dearer way round** [O, card `hm-crane-role`]. Nobody is stuck without one.
+- **Only a few true heavy parts** [O, by card in this session, with the note: "We could have possible third-party tie-ins and we
+  also have that yet to be programmed low loader trailer"]. Everything else is carried as now.
+- **"Too heavy to carry" is a new rule** [code]. The game counts the room a thing takes, not its weight: a 130 kg hull section
+  goes in one trip, and a 2,300 kg missile is only an item. No item of ours changes; the rule is for new parts alone (HM240).
+- **In a storm the crane stops and pins itself; without power it can run** [O, by card]. The map's own weather decides.
+- **The stockyard is one heap, counted in tonnes** [O, by card].
+- **Three things the sketches got wrong** [code]: the dock's gate has no moving picture, only the water changes; the sling's
+  drawing needs Vehicle Framework and a vehicle, so a building cannot use it as it is; and the balance rule sits in the vehicle
+  part of the Framework, though nothing in it needs a vehicle.
+
+## A carriage on rails (hm-s5.1; HM230 to HM233)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM230 | **A carriage that travels one line.** Its place is one number along the line, worked out from two saved ticks (when it set off, when it arrives), so it needs no tick of its own. The missile hatch's sliding leaves work this way today [code, `CompPhobosHatch`] | **Lets** a very large thing move without being a vehicle | None |
+| HM231 | **The body is drawn, and stands on no cell.** What stands on the map is a pair of rails and one control post at an end; the great beam and its trolley are pictures drawn over them. Nobody's path changes as it passes, and nothing is found again | **Stops** the crane being a wall that walks. **Noticed by** nobody's pathfinding: stated, not by accident | None |
+| HM232 | **Drawn only while on screen**, and only a moving part is drawn each frame: at rest it is still a drawn part, two or three meshes, against the great bowl's nine [code] | Cost: said in [Speed](#thought-through-ahead) | None |
+| HM233 | **Rails are laid by the player**, in one drag, 10 to 60 cells long [A]: flat strips people and vehicles cross freely | **Lets** the yard decide the crane's length. **Changes** how a yard is laid out | None |
+
+## The gantry crane (hm-s5.2; HM234 to HM239)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM234 | **A gantry spanning 15 cells** [A], enough for the dry dock's basin of 11 [code] with a rail each side. Belfast's Samson and Goliath span 140 m, lift 840 tonnes each and run on an 800 m track [S] | **Lets** heavy stages be set across the dock and the yard beside it. **Noticed by** anyone who sees the yard: a crane that size says what is built there (hm-s12's ways of learning) | Low |
+| HM235 | **What it does, by itself, while powered and pinned out**: sets heavy parts into a heavy stage (HM246), carries a heavy part from one end of its reach to the other, and lifts one on or off a vehicle's deck | **Stops** gangs of haulers for the great pieces | None |
+| HM236 | **An operator makes it quicker, not possible** [A]: it works slowly alone; a person at the post doubles its pace, more with skill | **Lets** a skilled person be worth a seat. **Noticed by** the work tab | None |
+| HM237 | **Its power** comes from the net through the hydraulics and drive every machine shares [code]. It holds its load when the power goes: a crane's brakes close without power [C] | **Stops** a dropped load. Nothing ever falls on anybody | None |
+| HM238 | **Wind.** Above a working limit it lifts nothing. In a storm it travels to its pins and says so. A document on port practice gives 22 m/s as the most to work in [S, unverified]; ours is read from the map's own weather [A for the figure] | **Changes** when heavy work is done. **Noticed by** the weather | None |
+| HM239 | **Caught without power, it can run** [O]. If a storm comes while it is unpowered or broken, it cannot reach its pins: it runs down the rails to its buffers, and the crane, and a part it carried, are damaged. In Guam a port crane broke from its place and rolled about 300 m [S] | **Stops** leaving a crane dead in the storm season. **Noticed by** the alert, hours ahead, since the game knows the weather only as it comes: the alert is "not pinned, and no power" on any day | **Moderate**: a costly repair, never a loss of the crane or a person |
+
+**A tower crane, a jib that lifts and a mobile crane** are not designed here. The mobile crane stays the Fossor record's sketch.
+
+## The travelling hoist (hm-s5.3; HM250, HM251)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM250 | **A hoist on a beam between two walls**, spanning up to 9 cells [A], under a roof. The same carriage, smaller, and no wind. It moves billets, forgings and ladles between the machines beneath it: from the steelworks to the press, from the press to the hull shop | **Lets** a heavy shop feed itself. **Stops** the press waiting for a hauler with a hot billet | None |
+| HM251 | **For a generator hall's great repairs** it is a fitting of the hall, not this building: the hall's inside is its own small map [code], so a hoist there is one more upgrade that shortens the bearings' work (WR16) | **Lets** a cracked bearing be lifted, not dragged. Vehicle Framework only, as the hall is | None |
+
+## The stockyard and its stacker (hm-s5.4; HM252 to HM256)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM252 | **One yard, one figure a good** [O]: a flat building, 8 x 16 [A], holding up to four goods in bays, 100 tonnes in all [A]. The bulk silo holds its good as one figure already [code]. The heap is drawn in five sizes, printed into the map | **Lets** a works hold a season's ore. **Stops** a thousand stacks. **Noticed by** the map: a full yard is seen | None |
+| HM253 | **Other mods reach it at a loading end**: two cells that hold ordinary stacks, filled from the heap or emptied into it, so haulers, belts and tippers need know nothing of it. The bulk bunker's tipping works the same way [code] | **Stops** the yard being closed to strangers | None |
+| HM254 | **The stacker and reclaimer** is the carriage of HM230 over the yard: with power it stacks and feeds plants beside the yard straight from the heap. Without one, hands work the loading end | **Changes** hauling into one machine | None |
+| HM255 | **A crusher at its head** (UH16, parked): chunks go in whole and join the heap as kilograms of their stone. **No new material is made**, which was the reason it was parked [code] | **Lets** limestone chunks feed a kiln without a stonecutter | None |
+| HM256 | **Brown coal warms in the heap** if it lies long unturned: coals of that kind are known to catch by themselves in store [S]. The reclaimer turns it. It falls under the pit fire's setting ([the open cut](../world/open-cut.md)) | **Changes** coal into a thing used, not hoarded. **Noticed by** the yard's line, days before | Low: seen coming |
+
+## True heavy parts (hm-s3.1, hm-s3.2; HM240 to HM245)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM240 | **A heavy part cannot be picked up by one person.** It is marked so in its Def, and is not on the game's own hauling list, so no hauling mod tries. Fewer than ten kinds in all [A]: a furnace's bell and shell ring, a column shell, a kiln tyre, a turbine rotor, a dredger's wheel, a forged hull ring, a forged shaft | **Changes** a build into a move as well. **Stops** a 30-tonne ring in one pair of arms | None |
+| HM241 | **A gang rolls it on timber**: four people or more [A], about a cell every few seconds [A], one order: "Bring it here". It is one job for all of them, and stops where it is if they are called away | **Lets** anybody move one, slowly. **Noticed by** the colony: four people busy | None |
+| HM242 | **On a vehicle.** Any vehicle with the weight to spare takes one, loaded by a crane or a gang. The low loader is made for it: its deck is data, and "a heavy part" becomes one more kind it takes (LL20) | **Lets** a part cross the world. **Changes** the low loader from the Fossor's carrier into the works' own | None |
+| HM243 | **Other mods' lifters** [O], each optional: a walker of the Exosuit Framework carries one alone; a flat car of Trains of the Rim takes one by rail. Both are in the owner's list [code]. Each is read for how it carries before it is promised | **Lets** those machines matter to a works | None |
+| HM244 | **Bought, it comes to the map's edge** and stays there until moved. The trader's own beasts brought it that far | **Stops** a rotor appearing in a storeroom | None |
+| HM245 | **It weathers nothing and is hard to destroy** [A]. A part left in the yard for a year is still good | **Stops** it being a thing to babysit: the fifth line of the "no factory floors" test ([cement](kiln-and-cement.md#the-no-factory-floors-test)) | None |
+
+## Heavy stages in a build (hm-s3.3; HM246 to HM249)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM246 | **A stage may be marked heavy.** The build in stages has no condition but goods and skill today [code, `StagedBuild.cs`]; it gains one field. With a crane that reaches the site, the stage takes its written work | **Lets** a furnace's shell go up in days | None |
+| HM247 | **Without one: jacks and timber.** Two and a half times the work, and 60 wood [A]. The pane shows both ways and their days before the first hand is lifted | **Lets** a colony with no crane still build, and feel what it lacks [O] | None |
+| HM248 | **Who uses it first**: the blast furnace (HM199, HM200), then the rotary kiln, the cooling tower and the arc furnace. **The submarine's stages gain it only for boats begun after it ships** | **Changes** the yard's days. A build under way keeps its terms | None |
+| HM249 | **Others know of it while it is built**, as they learn of the submarine [code, `NoticedWorks`] | **Noticed by** visitors with a line of sight, and from orbit | None |
+
+## The four questions, for the whole
+
+- **Lets:** set great pieces in one lift, move them across a yard or a world, and hold ore by the hundred tonnes.
+- **Stops:** a furnace carried in by one person; a floor of a thousand stacks.
+- **Changes:** where a yard lies, when heavy work is done, and what a truck is for.
+- **Who notices:** the weather, the power net, anybody who sees the yard, the roads a part travels.
+
+## Screens
+
+No new window. **The control post's pane** names: **Crane** (working, pinned, stopped by wind, "not pinned: no power"), **Load** (what
+hangs, and its kilograms), **Orders** (what it does next, and where), **Wind** (now, and the limit, in m/s). **The yard's pane** has a
+line for each bay in tonnes, and "empty: bring ore, coal or stone to the loading end". Seven lines: parts are named (1); a word stands
+beside every colour (2); units are written (3); setting a heavy stage shows its days both ways before the order (4); "heavy part",
+"crane" and "loading end" are the one name everywhere (5); no keys (6); empty says what to do (7).
+
+## Settings
+
+| Setting [A for the words] | What it does | Default | Why |
+| --- | --- | --- | --- |
+| A crane caught by a storm without power can run | HM239; off, it stays where it stopped | On | The owner's card: moderate risk, on at first |
+
+## Pictures
+
+The gantry's beam is the first thing longer than it is a building: a repeating section with two ends, a trolley, a hook and a
+load line, laid out from one sheet as [parts by data](huge-pictures.md#parts-laid-out-by-data-hm-s153-hm82-to-hm86) are. The yard's heaps
+are drawn by script from stone and coal colours. Each states its budget by the tool first (HM77). **A heavy part's picture is its own
+item picture**, drawn large.
+
+## The pieces
+
+| Piece | What | After |
+| --- | --- | --- |
+| hm-s5.1 | The carriage and its rails | - |
+| hm-s5.2 | The gantry crane, wind and its setting | hm-s5.1, and its pictures |
+| hm-s5.3 | The travelling hoist | hm-s5.1 |
+| hm-s5.4 | The stockyard, stacker and crusher | hm-s5.1 |
+| hm-s3.1 | Heavy parts, the gang, other mods' lifters | - |
+| hm-s3.2 | Heavy parts on the low loader's deck | hm-s3.1, ll-s1 |
+| hm-s3.3 | Heavy stages in a build | hm-s3.1; useful before the crane, by jacks and timber |
+
+**hm-s3 no longer waits for ll-s1 as a whole**: only hm-s3.2 does. Neither slice waits for hm-s15's paid trials, since the parts by
+data are built (Framework 0.1015.0).
+
+## Checked against the other designs
+
+| Record | How it meets this | What changed there |
+| --- | --- | --- |
+| `blast-furnace.md` HM200 | "set by a crane, or by the far slower way" | Nothing: HM246 and HM247 are that |
+| `vehicles/vehicle-low-loader.md` LL20 | The deck is data; it takes land vehicles now; its record asks that a holder can take a building too | Nothing: another session holds that record. HM242 is a kind for its list, told here |
+| `vehicles/vehicle-excavator.md` | The mobile crane waits "until something heavy needs lifting" | Nothing: HM240 is that something; the sketch stays there |
+| `archive/universal-hoppers.md` UH16 | The crusher was parked for want of a new material | Nothing in the archive: HM255 needs none |
+| `archive/strategic-submarine-yard.md` | No crane or lift in her yard; 293 person-days in all | Nothing: HM248 keeps a boat under way as she is |
+| The hub, HM29 to HM32 | "hangs its load by the sling's drawing" | Mended there: the sling's drawing needs a vehicle |
+
+## Thought through ahead
+
+- **Speed.** At rest a crane costs its two or three meshes while on screen; the yard is one look. Budget from ms-s6's figures.
+- **Power cuts.** HM237, HM239: the load is held; the storm is the danger, and it is said on any day.
+- **Libraries.** The carriage and heavy parts start in the Framework's plants' part, beside their first user; the balance rule
+  moves to the core only in the change that uses it here (`rules/libraries.md`).
+- **Strangers.** All of it works with no other mod. Vehicle Framework gives the deck; the two lifters are optional.
+- **Other games.** A carriage on a line, a wind limit and a gang's pace hold no game.
+- **The game changing.** No patch. One new job for a gang, on the many-hands work our vehicles already use [code].
+- **Leaving a save.** Rails, posts and parts go with the mod; a heap's goods go with the yard, said in the README when built.
+
+## Sources
+
+- **Cranes.** [Samson and Goliath](https://en.wikipedia.org/wiki/Samson_and_Goliath_(cranes)), Wikipedia.
+- **Cranes and wind.** [High winds cause crane runaway at the Port of Guam](https://maritime-executive.com/article/high-winds-cause-sts-crane-runaway-at-port-of-guam),
+  The Maritime Executive ("about 1,000 feet"). [29 CFR 1917.45](https://www.law.cornell.edu/cfr/text/29/1917.45), the United States'
+  marine terminal rule (travel stops at a warning speed; the crane is secured at a higher one).
+  [Mines Safety Bulletin 145](https://www.worksafe.wa.gov.au/system/files/documents/2025-03/MSH_SB_145.pdf), WorkSafe Western
+  Australia (storm locks not used before strong wind). The 22 m/s is from an older port document read as a search summary: **unverified**.
+- **Coal in store.** [Kobelco's study of stockpiles](https://www.kobelco.co.jp/english/ktr/pdf/ktr_33/021-027.pdf), Kobe Steel
+  (lignite and its kin catch by themselves). Read as search summaries.
+
+Every size, pace and limit in the game is authored for play. None of these sources endorses our mods.

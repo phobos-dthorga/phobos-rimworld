@@ -1,0 +1,131 @@
+# Tall things have height: the design of slice hm-s12 (30 Dec 2026)
+
+**Status (30 Dec 2026):** designed, nothing made; rows HM410 to HM431, slice hm-s12 in four pieces. **Designed:** a height in metres
+for stacks, towers and columns; a stack that carries smoke off the yard; pilots who steer round; a plume others learn from; an aerial
+on a stack. **Waits on:** a stack's picture, and the owner's go. No other slice need come first.
+
+**What this is:** the full design of "Tall things have height" in
+[Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM45 to HM49 there).
+
+**The marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** a
+named source, in [Sources](#sources); **[code]** read in our code, Defs or records on 30 Dec 2026; **[C]** general knowledge,
+unsourced; **[mine]** the agent's arithmetic.
+
+## Read this first
+
+- **Pilots always steer round** [O, by card]: "I've found the AI for aircraft in the game to be rather terrible when it comes to
+  pathfinding." So nothing here asks an aircraft to find a path, and nothing is ever struck (HM417).
+- **Others may learn that a works is running from its plume** [O, by card]. It is knowledge, which ages; it never sizes or starts a raid.
+- **No building of ours has a height today** [code], but for radio masts and radars, which keep theirs for radio alone.
+- **Our plants' smoke is only a picture** [code: "nothing in play reads it"]. World pollution carried downwind exists, for towns' halls
+  only.
+- **No aerial can be mounted on another building today** [code]. HM424 is new, and was found in no radio record.
+
+## Height (hm-s12.1; HM410 to HM412)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM410 | **A Def says how tall it is**, in metres, in one small extension of the core's. Ours [A]: a plant's own flue 8; a brick stack 30; a great stack 60, raised by an upgrade to 90; crude column 25; blast furnace 35; cooling tower 60; gantry crane 40. For scale: Hazelwood's eight stood 137 m [S] | The ground of every row below | None |
+| HM411 | **A mast's own height stays where it is**: the radio reads its own figure, and the extension reads that, so no thing has two heights | **Stops** two truths | None |
+| HM412 | **Red lights from 30 m** [O, already the rule for radars], by the same lamps [code, `ObstructionLights`]. They are for looks and for those who see the works by night (HM421) | **Noticed by** the night | None |
+
+## A stack (hm-s12.2; HM413 to HM416)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM413 | **A stack is a building that serves the smoky units near it**, 2 x 2 for the brick one, 3 x 3 for the great one [A]: within 12 cells, by a flue drawn on the ground. **No duct is laid by hand**: it is not another pipe | **Lets** one stack serve a yard. **Stops** a chore | None |
+| HM414 | **What smoke does at home**, new and small [A]: a smoky unit with no stack leaves haze within 10 cells, outdoors; people who sleep or eat in it are a little unhappy, and clean rooms with a window on it dirty faster. Nobody falls ill of it | **Changes** where the kitchen goes. **Stops** nothing. A small works with a lime kiln is as it is today: only units our Defs call smoky, all of them new or large, make haze | Low |
+| HM415 | **A stack lifts it away.** What reaches the ground falls with the square of the height the smoke reaches, a relation Bosanquet and Pearson showed in 1936 [S]: a stack twice as tall leaves a quarter [mine]. Hot smoke rises further by itself [S] | **Lets** a dirty unit stand near people | None |
+| HM416 | **It does not vanish: it lands on somebody else.** With D'thorga Industry loaded and world pollution in the game, a works at home joins the smoke that is already carried downwind for towns' halls [code], by the wind and the height: a tall stack spreads it thinner and further. **A filter or a scrubber stops it instead**, at a cost: the decent route | **Changes** a stack from a cure into a choice. **Noticed by** the land downwind and those who live on it, as their own halls' smoke is | Low |
+
+## Aircraft (hm-s12.3; HM417 to HM419)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM417 | **Passing over, they simply fly higher.** An aircraft crossing the map is drawn and counted at a stack's height and 20 m more while it is over one. It turns nowhere, and no path is looked for | **Stops** a stack being a trap | None |
+| HM418 | **A low run is checked before it is ordered.** An attack run is a straight line at 15 to 60 m [code]. If a taller thing stands on it, the order stays in view, greyed: "the brick stack stands on this line, 30 m; turn the run". Turning the line a few degrees is the player's, or the plan's own next choice for an enemy | **Changes** how a run over a works is laid. **Lets** stacks guard a yard a little, by standing in the way | None |
+| HM419 | **A landing place warns**: building a stack within 15 cells of a landing pad, or a pad near a stack, is allowed and says what it costs: a steeper, slower approach [A] | **Changes** where a pad goes. Aircraft of other mods are left alone: they know nothing of it, and nothing happens to them | None |
+
+**Not built, and why** [O]: an aircraft striking a stack. The card offered it with its setting off; the owner chose against it.
+
+## Seen from far (hm-s12.3; HM420 to HM423)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM420 | **A plume or a flare is one more way of learning**, a Def beside the scout, the radio fix and the returned visitor [code, `PhobosWayOfLearningDef`]. What is learnt: "a works is running there", and its kind once near | **Lets** a rival know. **Noticed by** other factions' plans, as one fact among theirs | Low |
+| HM421 | **How far, by honest data**: the height the plume reaches, the light, and the map's weather. A 60 m stack with 140 m of plume above it shows for about 55 km over flat land [mine, from the usual 3.57 times the root of a height in metres, C]. Fog, rain and dark hide a plume; a flare and a tapped furnace show by night instead | **Changes** a dark, wet night into cover. Whoever has a town or a caravan within reach learns; nobody else | None |
+| HM422 | **Clean units show less**: a filter, a well-kept fire and a cold flare each cut it. So does stopping | **Lets** a hidden works stay hidden, at a cost | None |
+| HM423 | **What is done with the knowledge is not decided here.** By that design's rules, unknown is no target (FA24) and a prize is what they have seen (FA16). No raid gains size or date from a plume [O] | **Stops** a tax on building tall | None |
+
+## An aerial on a stack (hm-s12.4; HM424 to HM428)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM424 | **A stack or tower takes an aerial as an upgrade**: a VHF ground-plane, a VHF or UHF beam, or a microwave link dish. It is drawn at the top once fitted, and the player sees that first. In Bridgeport, Connecticut, an FM aerial of six bays hangs on a power station's 500-foot smokestack [S] | **Lets** a works be a radio site. **Noticed by** every station that now hears it | None |
+| HM425 | **What height is worth** [mine, by the horizon our radio already uses, 4.12 times the sum of the roots]: from a 15 m mast to another, about 32 km; from a 60 m stack, about 48; from 90 m, about 55 | **Changes** where the radio room goes. **HF gains nothing from it**, and says so | None |
+| HM426 | **The feeder is long, and loses.** 60 m of coax at VHF costs a few decibels by its kind [C]: the better cable is the dearer fitting, or the radio sits at the stack's foot. The figure is taken from the radio's own table of cables when built, not from here | **Stops** height being free. True to a real station's sums | None |
+| HM427 | **Soot and heat wear it** about twice as fast [A], and **it is mended only while the stack is cold** | **Changes** a turnaround into the day the aerial is seen to | None |
+| HM428 | **The works is a noisy neighbour**: the arc furnace and rectifiers below are judged by the machine noise layers as ever (HM311). The best height may have the worst hearing | **Lets** a player find that out, and move one of them | None |
+
+**A stack and lightning** [A]: "lightning finds tall masts" (RN21) is designed for masts, with an arrestor. When it is built, it reads
+HM410's height, so stacks share it. Nothing is added here.
+
+## The four questions, for the whole
+
+- **Lets:** put a dirty works near people; talk further; hide a works, or not care.
+- **Stops:** low runs straight through a yard of stacks.
+- **Changes:** where kitchens, landing pads and radio rooms go; what a neighbour breathes.
+- **Who notices:** people in the haze, the land downwind, other factions within sight, every radio in reach.
+
+## Screens
+
+No new window. A stack's pane names **Serves** (the units on it), **Lifts to** (metres, now), **Lands** ("a sixth at home, the rest to
+the south-east"), **Seen from** (kilometres, by day and by night), **Aerial**. While a stack is being placed, its reach and what it would
+serve are drawn. Seven lines: named parts (1); words beside marks (2); metres and kilometres written (3); no steps (4); "stack", "plume"
+and "haze" are the one name each (5); no keys (6); a stack serving nothing says "stand it within 12 cells of a furnace, a boiler or a
+kiln" (7). **The radio's own coverage view shows the aerial like any other.**
+
+## Settings
+
+**None** [A]. Haze is mild; knowledge alone harms nobody, by the owner's choice.
+
+## Pictures
+
+A brick stack, a great stack and its taller upgrade. **From straight above a stack is a small ring**, so each is drawn leaning a little,
+as the masts are, with a long shadow; the flue on the ground is a strip. The aerials reuse the masts' own pictures. Budget by the tool
+first (HM77).
+
+## Checked against the other designs
+
+| Record | How it meets this | What changed there |
+| --- | --- | --- |
+| `ventilation-and-hydrogen.md` | Vents and workstation fumes, put off; the record is behind the code in places | Nothing: HM414 is outdoors only, and touches no room gas |
+| `world/faction-attacks.md` FA16, FA22, FA24 | Ways of learning; unknown is no target | Nothing: HM420 is a Def for that list |
+| `world/world-industry.md` | Halls' smoke lands downwind | Nothing: HM416 adds the colony's works as a source |
+| `radio/` records and `src/PhobosRadio/AGENTS.md` | No row on an aerial on a stack; performance first | Nothing: read again before hm-s12.4, as the hub asked. An aerial is one more station at a greater height, with no new sum |
+| `archive/` RN21 | Lightning and masts | Nothing: told above |
+| The aircraft records | Attack runs of 15 to 60 m; cruise at 60 m | Nothing: HM417 and HM418 add one check at the order |
+| `works-heat.md` HM127, `blast-furnace.md` HM220, `cell-hall.md` | Plumes seen from far | Nothing: each is a user of HM420 |
+
+## Thought through ahead
+
+- **Speed.** Haze is one small list of places, looked at every 250 ticks; a run is checked once, as it is ordered; learning is looked at
+  hourly, as visitors are now.
+- **Libraries.** Height is the core's, since aircraft, radio and plants all read it. Haze and stacks start in the plants' part.
+- **Strangers.** Another mod's tall building may be given a height in XML; without one it has none.
+- **Other games.** The square of the height, the horizon and "it lands on somebody else" hold no game.
+- **The game changing.** No patch.
+- **Leaving a save.** Nothing is left behind but the buildings.
+
+## Sources
+
+- **Smoke and height.** [A study of stack height and buoyancy](https://www.osti.gov/servlets/purl/4743102), United States Office of
+  Scientific and Technical Information (crediting Bosanquet and Pearson, 1936; hot plumes rise well above the stack). Read as a search
+  summary.
+- **An aerial on a stack.** [FM antenna mounted on the side of a smokestack](https://www.engineeringradio.us/blog/2010/08/fm-antenna-mounted-on-the-side-of-a-smokestack/),
+  Engineering Radio.
+- **Hazelwood's stacks.** [The New Daily, 25 May 2020](https://www.thenewdaily.com.au/news/state/vic/2020/05/25/hazelwood-power-station-chimneys/).
+- **Tall things and aircraft in life.** [Hazardous objects and structures](https://www.casa.gov.au/operations-safety-and-travel/airspace/hazardous-objects-and-structures),
+  Australia's Civil Aviation Safety Authority, which wants to hear of anything 100 m or taller. Ours are all lower.
+
+Every height, reach and share in the game is authored for play unless marked. None of these sources endorses our mods.

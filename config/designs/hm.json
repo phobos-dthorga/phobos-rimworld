@@ -8,7 +8,15 @@
       "docs/development/machines-and-chemistry/huge-pictures.md",
       "docs/development/machines-and-chemistry/works-heat.md",
       "docs/development/machines-and-chemistry/cell-hall.md",
-      "docs/development/machines-and-chemistry/blast-furnace.md"
+      "docs/development/machines-and-chemistry/blast-furnace.md",
+      "docs/development/machines-and-chemistry/heavy-lifts.md",
+      "docs/development/machines-and-chemistry/kiln-and-cement.md",
+      "docs/development/machines-and-chemistry/arc-furnace-and-press.md",
+      "docs/development/machines-and-chemistry/running-a-works.md",
+      "docs/development/machines-and-chemistry/tall-things.md",
+      "docs/development/machines-and-chemistry/works-grim-side.md",
+      "docs/development/world/open-cut.md",
+      "docs/development/world/scale-up.md"
     ]
   },
   "slices": [
@@ -43,7 +51,9 @@
           "rows": ["HM82-HM86"],
           "touches": ["src/PhobosFramework/Upgrades/"],
           "tests": ["3852", "3853", "3854", "3855"],
-          "built": [{"mod": "PhobosFramework", "version": "0.1015.0"}]
+          "built": [
+            {"mod": "PhobosFramework", "version": "0.1015.0"}
+          ]
         },
         {
           "id": "hm-s15.4",
@@ -119,37 +129,149 @@
     },
     {
       "id": "hm-s2",
-      "name": "The works on one screen: a flow sheet of the whole pipe net with each stream's moles and heat, and a control room",
-      "state": "sketch",
-      "after": ["hm-s1"],
-      "rows": ["HM21", "HM22"]
+      "name": "The works on one screen: a book of what each plant made and burnt, a flow sheet of the whole works, and a control room",
+      "state": "firm",
+      "waits": ["the heat ledger, hm-s1, for the sheet's heat lines alone"],
+      "rows": ["HM21", "HM22", "HM330-HM344"],
+      "pieces": [
+        {
+          "id": "hm-s2.1",
+          "name": "The book of the works: what each plant took in, gave out and burnt, and why it stood, by quadrum",
+          "rows": ["HM330-HM333"],
+          "touches": ["src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s2.2",
+          "name": "The flow sheet, opened from any unit",
+          "rows": ["HM334-HM339"],
+          "touches": ["src/PhobosFramework.Plants/", "config/screen-previews.json"]
+        },
+        {
+          "id": "hm-s2.3",
+          "name": "The control room: a desk, its wall panel and a watch-keeper",
+          "rows": ["HM340-HM344"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/", "config/trade-stock.json"]
+        }
+      ]
     },
     {
       "id": "hm-s3",
-      "name": "Plants built in stages, with heavy parts carried on the low loader and set by a crane",
-      "state": "sketch",
-      "after": ["hm-s15", "ll-s1"],
-      "rows": ["HM23", "HM24"]
+      "name": "Plants built in stages, with a few true heavy parts carried by a gang, a lifter or the low loader and set by a crane",
+      "state": "firm",
+      "waits": ["the low loader, ll-s1, for hm-s3.2 alone"],
+      "rows": ["HM23", "HM24", "HM240-HM249"],
+      "pieces": [
+        {
+          "id": "hm-s3.1",
+          "name": "Heavy parts, the gang that moves them, and other mods' lifters",
+          "rows": ["HM240", "HM241", "HM243-HM245"],
+          "touches": ["src/PhobosFramework/Buildings/", "mods/PhobosChemistry/", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s3.2",
+          "name": "Heavy parts on the low loader's deck (after hm-s3.1 and ll-s1)",
+          "rows": ["HM242"],
+          "touches": ["src/PhobosFramework.Vehicles/"]
+        },
+        {
+          "id": "hm-s3.3",
+          "name": "Heavy stages in a build, set by a crane or by jacks and timber (after hm-s3.1)",
+          "rows": ["HM246-HM249"],
+          "touches": ["src/PhobosFramework/Buildings/"]
+        }
+      ]
     },
     {
       "id": "hm-s4",
       "name": "Turnarounds: a works taken down after so many working days and refitted in stages, with fouling as its dirt",
-      "state": "sketch",
-      "rows": ["HM25", "HM26"]
+      "state": "firm",
+      "rows": ["HM25", "HM26", "HM345-HM353"],
+      "pieces": [
+        {
+          "id": "hm-s4.1",
+          "name": "Fouling: what builds up in a large plant, and the output it costs",
+          "rows": ["HM345-HM347"],
+          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/"]
+        },
+        {
+          "id": "hm-s4.2",
+          "name": "The turnaround: a planned stop in stages, and a part that fails when it is put off too long (after hm-s4.1)",
+          "rows": ["HM348-HM353"],
+          "touches": ["src/PhobosFramework/Buildings/", "src/PhobosFramework.Plants/"]
+        }
+      ]
     },
     {
       "id": "hm-s5",
-      "name": "Machines on rails: a carriage on one line, as a gantry crane over the dry dock and the yard, an overhead crane in a hall, and a stacker over a stockyard",
-      "state": "sketch",
-      "after": ["hm-s15"],
-      "rows": ["HM29-HM32"]
+      "name": "Machines on rails: a carriage on one line, as a gantry crane, a travelling hoist in a hall, and a stacker over a stockyard",
+      "state": "firm",
+      "waits": ["the crane's and the stacker's pictures"],
+      "rows": ["HM29-HM32", "HM230-HM239", "HM250-HM256"],
+      "pieces": [
+        {
+          "id": "hm-s5.1",
+          "name": "A carriage on rails, whose place along them is one number",
+          "rows": ["HM230-HM233"],
+          "touches": ["src/PhobosFramework/Buildings/"]
+        },
+        {
+          "id": "hm-s5.2",
+          "name": "The gantry crane, the wind, its pins and its setting (after hm-s5.1)",
+          "rows": ["HM234-HM239"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Buildings/"]
+        },
+        {
+          "id": "hm-s5.3",
+          "name": "The travelling hoist in a hall (after hm-s5.1)",
+          "rows": ["HM250", "HM251"],
+          "touches": ["mods/PhobosChemistry/"]
+        },
+        {
+          "id": "hm-s5.4",
+          "name": "The stockyard, its stacker and its crusher (after hm-s5.1)",
+          "rows": ["HM252-HM256"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Buildings/"]
+        }
+      ]
     },
     {
       "id": "hm-s6",
-      "name": "Long machines by zone: the rotary kiln, whose length is its residence time, and cement",
-      "state": "sketch",
-      "after": ["hm-s15"],
-      "rows": ["HM33-HM36"]
+      "name": "Long machines by zone: cement for everybody and what takes it in place of steel, the rotary kiln, and a mill that takes slag",
+      "state": "firm",
+      "waits": ["the kiln's picture, trial hm-s15.4 (for hm-s6.3 to hm-s6.5; cement itself waits on nothing)"],
+      "rows": ["HM33-HM36", "HM270-HM294"],
+      "pieces": [
+        {
+          "id": "hm-s6.1",
+          "name": "Cement as a good: at a bench from any stone, by trade, and into another mod's concrete",
+          "rows": ["HM270-HM274"],
+          "touches": ["mods/PhobosFramework/", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s6.2",
+          "name": "What takes cement in place of steel: the dock, the dam, the bunkers and silos (after hm-s6.1)",
+          "rows": ["HM275-HM279"],
+          "touches": ["mods/", "record: docs/development/systems/power-and-machines.md"]
+        },
+        {
+          "id": "hm-s6.3",
+          "name": "The rotary kiln in four zones, whose fire's gas runs back up the row",
+          "rows": ["HM280-HM288"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s6.4",
+          "name": "A hot kiln that stops turning bends: the standby drive and its setting (after hm-s6.3)",
+          "rows": ["HM289-HM291"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s6.5",
+          "name": "The grinding mill, and slag in the cement (after hm-s6.3)",
+          "rows": ["HM292-HM294"],
+          "touches": ["mods/PhobosChemistry/"]
+        }
+      ]
     },
     {
       "id": "hm-s7",
@@ -198,23 +320,107 @@
     },
     {
       "id": "hm-s8",
-      "name": "The arc furnace and the forging press: scrap melted by the arc, and heavy forgings as parts of other bills",
-      "state": "sketch",
-      "rows": ["HM62-HM64"]
+      "name": "The arc furnace and the forging press: scrap melted by the arc, and forgings as a better second way and as fewer, greater pieces",
+      "state": "firm",
+      "waits": ["heavy parts, hm-s3.1, for the great forgings of hm-s8.4 alone", "pictures of the furnace, the press and its reheating furnace"],
+      "rows": ["HM62-HM64", "HM300-HM323"],
+      "pieces": [
+        {
+          "id": "hm-s8.1",
+          "name": "Steel billet and scrap as goods, shared with the blast furnace chain",
+          "rows": ["HM300-HM303"],
+          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s8.2",
+          "name": "The arc furnace: headroom on the net, flickering lights, electrodes and radio noise (after hm-s8.1)",
+          "rows": ["HM304-HM311"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s8.3",
+          "name": "The forging press and its reheating furnace (after hm-s8.1)",
+          "rows": ["HM312-HM317"],
+          "touches": ["mods/PhobosChemistry/"]
+        },
+        {
+          "id": "hm-s8.4",
+          "name": "Where forgings go: parts that exist, the huge new builds, and the submarine's next hull (after hm-s8.3)",
+          "rows": ["HM318-HM323"],
+          "touches": ["mods/PhobosSubmarines/", "mods/PhobosChemistry/"]
+        }
+      ]
     },
     {
       "id": "hm-s9",
-      "name": "Scale-up: a pilot plant at home, then a works on a world tile that runs as the pilot ran",
-      "state": "sketch",
-      "after": ["wi-s5"],
-      "rows": ["HM37-HM40"]
+      "name": "Scale-up: a pilot plant at home, then a works of any size on a world tile that runs as the pilot ran, less what size does to its heat",
+      "state": "firm",
+      "after": ["wi-s5", "hm-s2"],
+      "rows": ["HM37-HM40", "HM440-HM457"],
+      "pieces": [
+        {
+          "id": "hm-s9.1",
+          "name": "The pilot: plans drawn from a plant's own book after a working year",
+          "rows": ["HM440-HM444"],
+          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/"]
+        },
+        {
+          "id": "hm-s9.2",
+          "name": "The works: size, cost, heat, cooling and hands, chosen in one window (after hm-s9.1)",
+          "rows": ["HM445-HM452"],
+          "touches": ["src/PhobosIndustry/", "config/works.json"]
+        },
+        {
+          "id": "hm-s9.3",
+          "name": "Running it: one sum a day, sold through the colony's own trade book (after hm-s9.2)",
+          "rows": ["HM453-HM457"],
+          "touches": ["src/PhobosIndustry/"]
+        }
+      ]
     },
     {
       "id": "hm-s10",
-      "name": "The open cut and its bucket-wheel dredger as a place on the world map, an overland conveyor as a world line, and a briquette and gas works beside the pit",
-      "state": "sketch",
-      "after": ["hm-s15", "fossor-s5", "wl-s6"],
-      "rows": ["HM41-HM44"]
+      "name": "The open cut and its bucket-wheel dredger as a place on the world map, a briquette and gas works beside it, a conveyor as a world line, pit fires, and a town on the coal",
+      "state": "firm",
+      "rows": ["HM41-HM44", "HM370-HM399"],
+      "pieces": [
+        {
+          "id": "hm-s10.1",
+          "name": "The pit: coal by the world's seed, founded and built in stages, dug by hand and machine; quarries by the same kind",
+          "rows": ["HM370-HM375"],
+          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/", "config/works.json", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s10.2",
+          "name": "The dredger as its last stage, on power from a line (after hm-s10.1 and hm-s3.1)",
+          "rows": ["HM376-HM378"],
+          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/"]
+        },
+        {
+          "id": "hm-s10.3",
+          "name": "Briquettes, a power station, town gas and char beside the pit (after hm-s10.1)",
+          "rows": ["HM379-HM383"],
+          "touches": ["mods/PhobosIndustry/", "mods/PhobosChemistry/", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s10.4",
+          "name": "A conveyor as a world line that carries solids (after hm-s10.1)",
+          "rows": ["HM384-HM386"],
+          "touches": ["src/PhobosFramework.World/"]
+        },
+        {
+          "id": "hm-s10.5",
+          "name": "A pit on fire: bare faces, covering them, smoke on real towns, and its setting (after hm-s10.1)",
+          "rows": ["HM387-HM391"],
+          "touches": ["src/PhobosIndustry/"]
+        },
+        {
+          "id": "hm-s10.6",
+          "name": "A town that stands on the coal: moved fairly, or driven out by the player's own order, and its setting (after hm-s10.1)",
+          "rows": ["HM392-HM399"],
+          "touches": ["src/PhobosIndustry/", "src/PhobosFramework.World/"]
+        }
+      ]
     },
     {
       "id": "hm-s11",
@@ -226,16 +432,63 @@
     },
     {
       "id": "hm-s12",
-      "name": "Tall things have height: a stack lifts fumes, endangers low flyers, is seen from far, and may carry an aerial",
-      "state": "sketch",
-      "rows": ["HM45-HM49"]
+      "name": "Tall things have height: a stack lifts smoke off the yard, pilots steer round it, a plume is seen from far, and it may carry an aerial",
+      "state": "firm",
+      "waits": ["pictures of two stacks (for hm-s12.2)"],
+      "rows": ["HM45-HM49", "HM410-HM428"],
+      "pieces": [
+        {
+          "id": "hm-s12.1",
+          "name": "A height in metres on a Def, and red lights from 30 m",
+          "rows": ["HM410-HM412"],
+          "touches": ["src/PhobosFramework/Buildings/"]
+        },
+        {
+          "id": "hm-s12.2",
+          "name": "A stack, and the haze of a unit with none (after hm-s12.1)",
+          "rows": ["HM413-HM416"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s12.3",
+          "name": "Pilots who steer round, and a works others learn of by its plume (after hm-s12.1)",
+          "rows": ["HM417-HM423"],
+          "touches": ["src/PhobosFramework.Vehicles/", "src/PhobosFramework.World/"]
+        },
+        {
+          "id": "hm-s12.4",
+          "name": "An aerial on a stack (after hm-s12.2; the radio rules are read first)",
+          "rows": ["HM424-HM428"],
+          "touches": ["src/PhobosRadio/"]
+        }
+      ]
     },
     {
       "id": "hm-s13",
-      "name": "The grim side, by the dealings rules: a rendering and bone works, and the works as a prize and a target (the mercury cell moved to hm-s7.5)",
-      "state": "sketch",
-      "after": ["hm-s7"],
-      "rows": ["HM71", "HM74"]
+      "name": "The grim side, by the dealings rules: a rendering and bone works, the human dead by the player's own order, and the works as a prize and a target",
+      "state": "firm",
+      "waits": ["a picture of the works and two goods", "attacks on far places, fa-s7, for HM486 alone"],
+      "rows": ["HM71", "HM74", "HM470-HM486"],
+      "pieces": [
+        {
+          "id": "hm-s13.1",
+          "name": "The bone works, tallow and bone meal, and what they are for",
+          "rows": ["HM470-HM480"],
+          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s13.2",
+          "name": "The human dead: a tick on the bill, who saw it, and its setting (after hm-s13.1)",
+          "rows": ["HM481-HM484"],
+          "touches": ["mods/PhobosChemistry/"]
+        },
+        {
+          "id": "hm-s13.3",
+          "name": "A great works as a prize for those who raid",
+          "rows": ["HM485", "HM486"],
+          "touches": ["src/PhobosFramework.World/"]
+        }
+      ]
     },
     {
       "id": "hm-s14",
@@ -300,6 +553,13 @@
           "touches": ["mods/PhobosChemistry/"]
         }
       ]
+    },
+    {
+      "id": "hm-s16",
+      "name": "Walking the pit: the open cut's floor as a map on a visit, its benches as terrain, and the dredger at work",
+      "state": "sketch",
+      "after": ["hm-s10", "wi-s7", "hm-s15"],
+      "rows": ["HM41", "HM42"]
     }
   ]
 }

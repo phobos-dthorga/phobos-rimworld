@@ -1,14 +1,15 @@
 # Huge machines and process machinery: how to have more of both (30 Dec 2026)
 
-**Status (30 Dec 2026):** the survey and hub of list `hm` (rows HM1 to HM74); nothing is made. **Designed in full, in records of
-their own:** pictures (hm-s15), steam and heat with the powerhouse (hm-s1, hm-s11), the cell hall (hm-s7) and the blast furnace
-chain (hm-s14). **Still sketches here:** the other ten slices. **Waits on:** the owner's go, slice by slice.
+**Status (30 Dec 2026):** the survey and hub of list `hm` (rows HM1 to HM74); no machine of it is made. **Designed in full, in twelve
+records of their own:** slices hm-s1 to hm-s15, every one. **Still a sketch:** walking the pit's floor (hm-s16).
+**Waits on:** the owner's go, slice by slice.
 **Has its go:** hm-s15's three pieces that cost nothing, hm-s15.1 to hm-s15.3 (the owner's card of 30 Dec 2026).
 
-## The four full designs (30 Dec 2026)
+## The twelve full designs (30 Dec 2026)
 
-The owner asked for "some of the sketches" to be "turned into proper design files", and chose all four offered. Each record
-works out its rows below in full, with the owner's answers, and **where it differs from a row here, the design stands**.
+The owner asked for "some of the sketches" to be "turned into proper design files", and chose all four offered; then, the same day,
+for more of them, and chose all ten that were left. Each record works out its rows below in full, with the owner's answers, and
+**where it differs from a row here, the design stands**.
 
 | Design | Slices | Rows here it works out | Its own rows |
 | --- | --- | --- | --- |
@@ -16,6 +17,21 @@ works out its rows below in full, with the owner's answers, and **where it diffe
 | [Steam and heat for a works](works-heat.md) | hm-s1, hm-s11 | HM15 to HM20, HM27, HM28 | HM100 to HM135 |
 | [The cell hall](cell-hall.md) | hm-s7 | HM50 to HM61, HM72 | HM140 to HM179 |
 | [The blast furnace chain](blast-furnace.md) | hm-s14 | HM65 to HM70, HM73 | HM180 to HM229 |
+| [Cranes, heavy parts and the stockyard](heavy-lifts.md) | hm-s3, hm-s5 | HM23, HM24, HM29 to HM32 | HM230 to HM259 |
+| [The rotary kiln and cement](kiln-and-cement.md) | hm-s6 | HM33 to HM36 | HM270 to HM297 |
+| [The arc furnace and the forging press](arc-furnace-and-press.md) | hm-s8 | HM62 to HM64 | HM300 to HM325 |
+| [Running a works](running-a-works.md) | hm-s2, hm-s4 | HM21, HM22, HM25, HM26 | HM330 to HM358 |
+| [The open cut and its dredger](../world/open-cut.md) | hm-s10; hm-s16 as a sketch | HM41 to HM44 | HM370 to HM399 |
+| [Tall things have height](tall-things.md) | hm-s12 | HM45 to HM49 | HM410 to HM431 |
+| [From a pilot plant to a world works](../world/scale-up.md) | hm-s9 | HM37 to HM40 | HM440 to HM459 |
+| [The bone works, and the works as a prize](works-grim-side.md) | hm-s13 | HM71, HM74 | HM470 to HM488 |
+
+**The next free row is HM500.**
+
+**What the eight later records put right in the rows below:** the submarine has no `PhobosStagedBuildDef` and her dock's gate does not
+move in the picture (HM23, HM30); the sling's drawing needs a vehicle, so a crane needs its own (HM29 to HM32); the lime kiln's oil burner is an upgrade
+that needs Rimefeller (HM34); "a press" on the shared hydraulics is a line in a record's table, not code (HM63); a world works is not
+counted in the cap of 40, which was asked of the owner for other factions' places, and it has no sleeping ledger to match (HM40).
 
 **Where it came from:** the owner, 30 Dec 2026: "I absolutely love two things most of all when it comes to systems design: huge,
 honking, machines, and process machinery. In what ways can we achieve these two goals in either a new way of doing things, or as
@@ -85,6 +101,32 @@ Each was in `config/decisions.json` and is taken out now that it is recorded her
 | What the mercury cell does until the ground model is built | Harm to its workers now, a tally for the ground (the lean) · It waits for the ground model · Workers only, for good | **Harm to its workers now, a tally for the ground** |
 | The steelworks' process | Oxygen converter (the lean) · Open hearth · Both, by choice · Air-blown converter | **Both, by choice** |
 
+### Twenty-one more, by card in the session that wrote the last eight records (30 Dec 2026)
+
+| Question | Options offered | The owner chose |
+| --- | --- | --- |
+| Which home-map sketches are written out | Gantry crane and heavy lifts · Rotary kiln and cement · Arc furnace and forging press · Running a works (any number) | **All four** |
+| Which that reach beyond the home map | The open cut and its dredger · Tall things have height · Scale-up · The grim side (any number) | **All four** |
+| A gantry crane in a storm | It stops and pins itself; unpowered, it can run (the lean) · Pinning is your job · Wind only stops the work | **It stops and pins itself; unpowered, it can run** |
+| Heavy parts | A few true heavy parts (the lean) · Carried by hand as now · Everything over a weight | **A few true heavy parts**, with the note: "We could have possible third-party tie-ins and we also have that yet to be programmed low loader trailer." |
+| A hot kiln that stops | It bends, with a small standby drive as the guard (the lean) · It bends, and hands can turn it · It only loses its heat | **It bends, with a small standby drive as the guard** |
+| A town standing on the coal | Buy them out, or drive them out (the lean) · Only the decent way · No, pits only take empty land | **Buy them out, or drive them out** |
+| What cement is for | A second way to build them (the lean) · Only new things use it · Replace the steel | **Replace the steel**: "because cement has MANY uses, especially if we move more towards heavy industry. It'd be a genuinely good gameplay loop in my mind as long as we handle it correctly and without making it a nuisance material." |
+| What forgings are for | A better second way to the same part (the lean) · The greatest builds require them · New builds only | **Both** of the first two, "Although I feel with the latter, we might be reinventing factory floors all over again..." |
+| The arc and the power net | It asks for headroom, and lights flicker (the lean) · It can trip the net · Just a heavy load | **It asks for headroom, and lights flicker** |
+| How the stockyard keeps its heaps | One heap, counted in tonnes (the lean) · Real stacks on the ground | **One heap, counted in tonnes** |
+| Care put off | Output falls, then a part fails (the lean) · Output only falls · It must stop when due | **Output falls, then a part fails** |
+| Where the flow sheet opens | From any unit; the control room adds more (the lean) · Only from a control room | **From any unit; the control room adds more** |
+| Tall stacks and low flyers | Pilots steer round it; an unlit one at night can be hit (the lean) · Pilots always steer round · Only enemies can hit it | **Pilots always steer round**: "I've found the AI for aircraft in the game to be rather terrible when it comes to pathfinding." |
+| Whether others learn from a plume | Yes, they learn a works is running (the lean) · Yes, and it draws visitors and buyers too · No, looks only | **Yes, they learn a works is running** |
+| How far a world works may jump past its pilot | Ten times a step (the lean) · Any size at once · Any size, no penalty | **Any size at once** |
+| Bare coal on fire | Yes, and covering old faces is the guard (the lean) · Yes, with its own setting · No fires in the pit | **Yes, with its own setting**, on at first |
+| When the pit's floor can be walked | Later, as a slice of its own (the lean) · From the very first version | **Later, as a slice of its own** |
+| How the setting for the human dead starts | On (the lean) · Off · Never: animals only | **On** |
+| How far the "no factory floors" test reaches | A shared rule for every game (the lean) · All our RimWorld mods · Only these designs | **A shared rule for every game**, "but as per the usual, I still believe in exceptions, however rare." |
+| Which builds ask for forgings | The huge new ones, and the submarine's next hull (the lean) · Only the huge new ones · Every large build we have | **The huge new ones, and the submarine's next hull** |
+| Cement with no kiln | Any stone, limestone gives more (the lean) · Limestone or marble only · Bought or kiln only | **Any stone, limestone gives more** |
+
 ## What stands already
 
 Read from the records and the Defs, so that nothing below is an older row under a new name.
@@ -93,7 +135,7 @@ Read from the records and the Defs, so that nothing below is an older row under 
 | --- | --- | --- |
 | Thirteen continuous works and tanks on the plant layer (moles, vessels, devices, heat); the largest is the 6 x 4 crude column | [Building systems](../archive/building-systems.md) BS1 to BS14, [chemistry](chemistry.md), [fractional distillation](chemistry.md#fractional-distillation-crude-oil-split-into-its-cuts-in-dthorga-chemistry-13-dec-2026), [the tank farm](../archive/tank-farm.md) | Built |
 | Our own gas, liquid and heated pipes, with no rate or pressure | `chemistry.md` CH2, `tank-farm.md` TF3, TF8 | Built |
-| Stepped work (a batch through named steps, with dirt) | [One systems model](machine-systems.md) MS21, ms-s11 | Built, with no user yet; the first is the kettle (fc-s2) |
+| Stepped work (a batch through named steps, with dirt) | [One systems model](machine-systems.md) MS21, ms-s11 | Built, with no user yet; the first is the leaching tank (fc-s20), then the kettle (fc-s2) |
 | One model for every machine: wear, heat, the power-net ledger, shedding, breakdowns by use | `machine-systems.md` MS1 to MS24 | Built but the measuring (ms-s6) and two sketches |
 | A build in stages as a Def any building may use, with a parts bill by role | [Her yard](../archive/strategic-submarine-yard.md) YD32 to YD34 | Built |
 | A refit in stages | `strategic-submarine-yard.md` YD17 to YD23 | Built, for the submarine only |
@@ -202,6 +244,8 @@ givers and takers: the rule holds no game in it.
 
 ### The works on one screen (hm-s2; HM21, HM22)
 
+**Designed in full in [its own record](running-a-works.md).** These are the rows it began from.
+
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM21 | **A flow sheet of the whole works**, drawn from the pipe net and the heat ledger: each unit a symbol coloured by its stage, each stream a line with its moles and its heat. It uses the vehicles' flow sheet drawing (SC1) | **Lets** the player see why the kettle is slow: the converter two units away is cold. **Changes** fault finding from walking round to reading. **Noticed by** nothing outside the colony: stated, not by accident | None |
@@ -211,12 +255,16 @@ When it is designed, the screen says how it meets each of the seven lines for sc
 
 ### Plants that go up in stages, with heavy lifts (hm-s3; HM23, HM24)
 
+**Designed in full in [its own record](heavy-lifts.md).** These are the rows it began from.
+
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM23 | **The largest units go up as a frame in stages**: foundations, steel, vessels, piping, lining, first heat. The mod extension `PhobosStagedBuildExtension` on the building's own Def, with the goods for each stage, as the submarine has (no `PhobosStagedBuildDef` exists: the name was wrong here until 30 Dec 2026) | **Lets** a works be a project, with many hands at once. **Stops** a furnace appearing in a day. **Noticed by** the region, as her building is (`NoticedWorks`) | None |
 | HM24 | **A heavy part is a load.** A column's shell or a furnace's bell is made at a bench or bought, carried on the low loader (ll-s3 names a prime mover), and set in place by a crane. The mobile crane sketched beside the Fossor waits "until something heavy needs lifting" [code]: this is that | **Changes** a build into a move as well. **Noticed by** the road, the yard and whoever watches the road | Low |
 
 ### Turnarounds (hm-s4; HM25, HM26)
+
+**Designed in full in [its own record](running-a-works.md).** These are the rows it began from.
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
@@ -242,6 +290,8 @@ Chemistry must not need vehicles.
 
 ### Machines on rails (hm-s5; HM29 to HM32)
 
+**Designed in full in [its own record](heavy-lifts.md).** These are the rows it began from.
+
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM29 | **A carriage that travels one line.** A building with a track and a carriage whose place along it is one number. It is drawn moving by frame time, finds no path, and costs nothing at rest. Not a railcar, which the owner set aside (22 Nov 2026) | **Lets** a very large thing move without being a vehicle | None |
@@ -254,6 +304,8 @@ drawing (`src/PhobosFramework.Vehicles/Sling/`) [code].
 
 ### Long machines by zone (hm-s6; HM33 to HM36)
 
+**Designed in full in [its own record](kiln-and-cement.md).** These are the rows it began from.
+
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM33 | **A machine whose length is its residence time.** Its zones are vessels in a row inside one plant, each at its own heat, with the charge moving down the row. The engine already holds several vessels in a plant [code, `ProcessPlant.Vessels`]; no built plant uses them as zones. It is the flow reactor beside the stirred tank | **Lets** a longer machine convert more, honestly. **Changes** a works' size from a number into a shape | None |
@@ -265,6 +317,8 @@ The deep column's trays (FD7) are the same thought for a column; it stays FD7's.
 
 ### Scale-up as play (hm-s9; HM37 to HM40)
 
+**Designed in full in [its own record](../world/scale-up.md).** These are the rows it began from.
+
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM37 | **Bench, pilot plant, works.** A process is proved small at home, then built huge on a world tile, and **the huge works runs as the pilot ran** | **Lets** a colony own a works too large for any map. **Stops** a far works being a number typed by us | None |
@@ -274,6 +328,8 @@ The deep column's trays (FD7) are the same thought for a column; it stays FD7's.
 
 ### The open cut and its dredger (hm-s10; HM41 to HM44)
 
+**Designed in full in [its own record](../world/open-cut.md).** These are the rows it began from.
+
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM41 | **An open cut as a place on the world map**, built in stages: stripping, benches, the machine. Its body is terrain (HM4). It is the machine the Fossor's world quarries (F5) and world industry's mines lack | **Lets** a colony dig at a size no vehicle can | None |
@@ -282,6 +338,8 @@ The deep column's trays (FD7) are the same thought for a column; it stays FD7's.
 | HM44 | **A briquette and gas works beside the pit.** The Latrobe Valley did this: the Gas and Fuel Corporation of Victoria was formed in 1950 to build a brown coal gasification plant at Morwell on the German Lurgi process, fed with briquettes from the State Electricity Commission, and its gas went to Melbourne by high-pressure pipeline from 1956 [S]. `world-industry.md` already takes that valley as its picture of wet coal burnt where it is dug | **Lets** town gas reach home by a world line of the kind already built | None |
 
 ### Tall things have height (hm-s12; HM45 to HM49)
+
+**Designed in full in [its own record](tall-things.md).** These are the rows it began from.
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
@@ -319,6 +377,8 @@ that makes them. **Words:** the texts of SP21, FC62, GZ26 and FP10 are read agai
 
 ### The arc furnace and the forging press (hm-s8; HM62 to HM64)
 
+**Designed in full in [its own record](arc-furnace-and-press.md).** These are the rows it began from.
+
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM62 | **An electric arc furnace melts scrap.** It takes about 440 kWh for a tonne of steel, against a least possible of about 300 [S]; a modern heat takes about an hour from tap to tap [S, a patent]; its graphite electrodes are eaten as it works [S] | **Lets** wrecks, slag and mech hulks become clean steel by the tonne. **Changes** the power net: the heaviest sudden load a colony has. **Noticed by** every radio in range: it is judged by the machine noise layers, and nothing is claimed here | Low |
@@ -341,6 +401,8 @@ kept, and this chain sits beside it. **The agent's lean, recorded:** the arc fur
 coal and is a world of scrap; the owner chose the full chain.
 
 ## Part five: the grim side (hm-s13; HM71 to HM74)
+
+**Designed in full in [its own record](works-grim-side.md).** These are the rows it began from.
 
 HM73 is built with the blast furnace (hm-s14) and is told here with its kin. By the dealings rules (FC36 to FC45). Each dark act below is the player's own order, shows its consequence first, and has its
 own setting.
@@ -376,9 +438,11 @@ Each record below gained the line named, in the commit that wrote this record.
 | `vehicle-schematic.md`, `walk-in-machines.md`, `radio-machine-noise.md`, `universal-hoppers.md` | SC1 (HM21); WR17 (HM28, HM67); the arc furnace and the rectifier as machines to judge (HM61, HM62); UH16 (HM32) |
 | `strategic-submarine-hull.md`, `vehicle-ac130u.md`, `vehicle-c27j.md`, `art-pipeline.md` | Pointers to part one; "4,096 pixels at most" is marked as having no source, to be measured (HM12) |
 
-**On the list:** hm-s1 comes after ms-s6; hm-s3 after ll-s1; hm-s9 after wi-s5; hm-s10 after fossor-s5 and wl-s6; hm-s11 after
-hm-s1 (nothing waits for a recording: the owner, 30 Dec 2026); hm-s13 after hm-s7; hm-s14 after hm-s15 and hm-s1 (no longer after
-hm-s6: its slag has other uses until the kiln comes, `blast-furnace.md` HM204); and hm-s3, hm-s5, hm-s6 and hm-s10 after hm-s15.
+**On the list:** hm-s1 comes after ms-s6; hm-s9 after wi-s5 and hm-s2; hm-s11 after hm-s1 (nothing waits for a recording: the owner,
+30 Dec 2026); hm-s14 after hm-s15 and hm-s1 (no longer after hm-s6: its slag has other uses until the kiln comes, `blast-furnace.md`
+HM204); hm-s16 after hm-s10, wi-s7 and hm-s15. **The rest wait on no other slice as a whole**: where one piece of theirs waits on something, the
+list says so beside that piece. hm-s3 no longer waits for ll-s1, nor hm-s10 for fossor-s5 and wl-s6, nor hm-s13 for hm-s7, nor hm-s3,
+hm-s5, hm-s6 and hm-s10 for the whole of hm-s15 (its parts by data are built); each record says why.
 HM72 moved from hm-s13 to hm-s7. No other list changed. No saved handoff concerns these files.
 
 **Earlier owner choices this record sits beside, none reversed:** no rate in pipes (20 Dec 2026); no reactor (15 Dec); the
