@@ -13,6 +13,7 @@ air](../systems/gases-and-air.md).
 
 Part is built; each status says what is left.
 
+- [Doctors cure failing parts and upgrade healthy ones](doctors-better-parts.md) (30 Dec 2026): a new part as the cure, upgrades. Built but implants.
 - [Medical care, round two](medical-care-round-two.md) (27 Nov 2026): dosing, disease classes, animals, vaccines and prevention. Built but slice 4.
 
 ## Designed, nothing built yet

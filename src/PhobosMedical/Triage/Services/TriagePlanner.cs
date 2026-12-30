@@ -60,6 +60,7 @@ public static partial class TriagePlanner
         patientsWithBills.Clear();
         ingredientsPresent.Clear();
         bestSurgeon.Clear();
+        PartStock.Begin();
         TriageSettings settings = TriageMod.Settings;
         PhobosTriageRulesDef rules = PhobosTriageRulesDef.Current;
         TriageBillLedger? ledger = TriageBillLedger.Current;
@@ -68,16 +69,22 @@ public static partial class TriagePlanner
         ClassThresholds thresholds = rules.Thresholds;
         TriageBands bands = rules.Bands;
         IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+        patients.Clear();
         for (int i = 0; i < pawns.Count; i++)
         {
             Pawn pawn = pawns[i];
             // A patient something holds from surgery (another mod's registered bar) is left out of the doctors' ordered list.
             if (pawn.BillStack != null && pawn.InBed() && pawn.BillStack.AnyShouldDoNow && !Patients.SurgeryBarred(pawn, out _)) patientsWithBills.Add(pawn);
-            if (Patients.GroupOf(pawn) == null) continue;
-            TriageEntry entry = Assess(pawn, map, settings, rules, ledger, limits, thresholds, bands);
-            entries.Add(entry);
+            if (Patients.GroupOf(pawn) != null) patients.Add(pawn);
         }
+        // The top layer first (Medical 0.58.0), so where two people want the one part in stock it goes to the higher layer.
+        if (settings.enabled && patients.Count > 1) patients.Sort(ByLayer);
+        for (int i = 0; i < patients.Count; i++) entries.Add(Assess(patients[i], map, settings, rules, ledger, limits, thresholds, bands));
+        patients.Clear();
     }
+
+    /// <summary>The people of this pass, in the order they are served.</summary>
+    static readonly List<Pawn> patients = new();
 
     static TriageEntry Assess(Pawn pawn, Map map, TriageSettings settings, PhobosTriageRulesDef rules, TriageBillLedger? ledger, in OperationLimits limits,
         in ClassThresholds thresholds, in TriageBands bands)
@@ -87,7 +94,7 @@ public static partial class TriagePlanner
         bool careOk = Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, false);
         bool doctorExists = Doctors.AnyAvailableFor(pawn);
         // Replacement parts have their own switch, by group and per person (Medical 0.40.0), apart from how far the doctors may go.
-        bool partsWanted = settings.enabled && PatientPreferences.Choice(pawn, TriagePreferences.Parts) == TriagePreferences.PartsOn;
+        bool partsWanted = BetterPartRule.MissingWanted(TriagePreferences.StepOf(pawn));
         // While something holds this patient from surgery, nothing new is queued and no bill is withdrawn for it (agent choice, 7 Nov 2026).
         bool barred = Patients.SurgeryBarred(pawn, out string? holdReason);
         entry.HoldReason = holdReason;
@@ -320,7 +327,8 @@ public static partial class TriagePlanner
     /// <summary>
     /// Withdraws our bills whose condition is gone, or that the player's care level or the pawn's authority no longer allows. A healer serum
     /// of ours names no condition, so it stays only while it is still wanted: the condition it would mend is still the one killing them. A
-    /// replacement part of ours stays only while the part is missing and the person's settings still want it (Medical 0.40.0).
+    /// replacement part of ours stays only while the part is missing and the person's settings still want it (Medical 0.40.0), and one for
+    /// a part still on the body only while the rule would still fit it (Medical 0.58.0).
     /// </summary>
     static void WithdrawStale(Pawn pawn, TriageBillLedger ledger, bool careOk, TriageAuthority authority, bool serumWanted, bool partsWanted)
     {
@@ -335,7 +343,8 @@ public static partial class TriagePlanner
             }
             if (PartIndex.Of(bill.recipe) is { } part)
             {
-                if (!PartBillStillWanted(pawn, bill, part, partsWanted, careOk)) ledger.Withdraw(bill);
+                bool wanted = IsBetterBill(pawn, bill) ? BetterBillStillWanted(pawn, bill, part, careOk) : PartBillStillWanted(pawn, bill, part, partsWanted, careOk);
+                if (!wanted) ledger.Withdraw(bill);
                 continue;
             }
             Hediff? target = null;

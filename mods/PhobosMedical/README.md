@@ -9,7 +9,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.57.5, built 30 December 2026 for House D'thorga.
+Version 0.58.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -37,8 +37,8 @@ Version 0.57.5, built 30 December 2026 for House D'thorga.
   act at once.
 - **How far the doctors may operate without orders**: to save life, by default, for colonists, slaves and prisoners; never for
   guests. Each person also has a button.
-- **Replacing missing body parts is off for everyone** until you switch it on by group (Triage settings) or with each person's
-  own button.
+- **Fitting parts from stock is off for everyone** until you choose a step by group (Triage settings) or with each person's
+  own button: where one is gone, where one is gone or failing, or also better ones for healthy parts.
 - **How much to show** is Plain: no percentages or hours. Operator or Engineer show the figures.
 
 ### Adding it to a colony
@@ -90,7 +90,7 @@ Each part has a page in the settings window and a section in the [player guide](
 - **Protective-gear lines**: a toxic controlled area, and with Rimatomics a radiation one (**radiation control**), where
   colonists take a preventive (potassium iodide for radiation) and put on gear at the edge.
 - **Triage**: a tag on every patient, the operation a killing condition needs queued by itself, the worst case first, and the
-  nearest helper sent. Once you switch it on, a replacement part is fitted from stock where a body part is missing.
+  nearest helper sent. Once you switch it on, parts from stock replace a missing part, cure a failing one, or better a healthy one.
 - **Equipment**: oxygen at the bedside, in the field and in a pressure chamber; ventilator, nebuliser, anaesthesia machine,
   steriliser, burn unit bed, safety shower, gas alarm, field kits; making and keeping oxygen.
 - **Radiation**: radiation sickness in its real course, where care decides who lives; a doctor's estimate of a dose, or the exact
@@ -172,8 +172,9 @@ the bottom of a page.
 | Far means more than this many cells away | A slider, 20 to 200; anyone nearer than this may always go | 50 |
 | In an emergency, the nearest drops ordinary work | For someone down outside a bed or bleeding badly; never a meal, sleep, another patient or your own order | On |
 | Tell me when an operation is queued, or when no one can do one | Messages, naming what is missing | On |
-| Replacement parts: Your colonists / Your slaves / Your prisoners / Guests | The doctors fit a replacement part from stock where a body part is missing; each person missing one has a button too | Off |
-| The lowest grade of part they may fit | Anything that fills the gap, prosthetic, bionic or archotech; the grade you set goes first, and a better one only when you have none of it | Prosthetic or better |
+| Replacement parts: Your colonists / Your slaves / Your prisoners / Guests | How far the doctors go with parts from stock: never, where one is gone, where one is gone or failing (a cataract, an old scar), also better ones for healthy parts; each person has a button too | Never |
+| The grade of part each group is given: Your colonists / Your slaves / Your prisoners / Guests | Anything that fills the gap, prosthetic, bionic or archotech. A missing part gets that grade, or a better one when you have none; a cure or an upgrade never goes above it. Colonists are served first | Prosthetic |
+| People waiting for a cure or an upgrade at once | A slider, 1 to 20, on one map; missing parts and life-saving operations are never held back | 2 |
 | Respect beliefs against artificial parts | Someone whose beliefs object (a body purist) gets only natural parts | On |
 | ***Radiation*** | | |
 | Radiation sickness runs its real course | Off: Dubs Rimatomics' own radiation sickness | On |

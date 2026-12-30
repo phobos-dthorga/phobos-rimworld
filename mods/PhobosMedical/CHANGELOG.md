@@ -6,6 +6,31 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.58.0] - 2026-12-30 - Draft
+
+The owner's seven cards of 30 December 2026, after a colonist's cataracts showed that the doctors acted on no condition whose only cure is a new part (docs/development/medical/doctors-better-parts.md). Settings: the four
+switches Replacement parts for each group become choices of four steps, still off; The lowest grade of part they may fit becomes a grade for each group, each starting at the grade it had; People waiting for a cure or an
+upgrade at once is new, 2. Implants are left out.
+
+### Added
+
+- **Doctors can cure a failing part with a new one, and swap healthy parts for better ones.** A cataract, asthma, a blocked artery, a bad back or an old scar is cured by fitting a part from your stock in place of the failing one. One step further, a healthy natural part, or a worse artificial one, is swapped for a better part. Both are off for everyone until you choose them, in Triage's settings by group or with the button on each person.
+- **Each group has its own grade of part, and your colonists are served first.** Colonists, slaves, prisoners and guests each get a grade in Triage's settings. Where two people want the same part, colonists come first, then slaves, prisoners and guests. Once someone's parts are switched on, a second button moves that one person to another group's grade and turn.
+- **You set how many people wait for a cure or an upgrade at once**, 2 to start, so the hospital never fills with them. Parts that are gone and operations that save a life are never held back.
+
+### Changed
+
+- **The button for missing parts now has four steps**: never, where one is gone, where one is gone or failing, and also better ones for healthy parts. Anyone you had set to yes is at where one is gone, as before.
+- **One part in stock is promised to one person.** With one leg in stock and two people missing one, only the person served first gets a bill. Both got one before.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Your settings carry over: a group that was on replaces missing parts as before, and the grade you had set becomes every group's. Going back keeps the buttons you set, and loses the new settings.
+
+### Compatibility and limits
+
+- A cure or an upgrade never uses a part above the person's grade, never takes out anything else fitted there, and never replaces a part with one that works no better. Implants, which replace no part, are left to you.
+
 ## [0.57.5] - 2026-12-30 - Draft
 
 The owner's colonist Aryn'dythyrn had a cataract on each of two artificial eyes. Radiation's late effects never asked whether a part was still flesh. Their save held two such cataracts, both hers, and no such

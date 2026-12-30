@@ -39,22 +39,33 @@
   <PhobosTriage_AuthorityLifeSavingAndCrippling>to save life or a limb</PhobosTriage_AuthorityLifeSavingAndCrippling>
   <PhobosTriage_AuthorityAnyRepair>for any repair</PhobosTriage_AuthorityAnyRepair>
 
-  <PhobosTriage_SettingPartsGroupDesc>The doctors fit a replacement part where a body part is missing, from what you have in stock. Each person also has a button of their own, so you can set someone before they lose a part.</PhobosTriage_SettingPartsGroupDesc>
-  <PhobosTriage_SettingPartsGrade>The lowest grade of part they may fit</PhobosTriage_SettingPartsGrade>
-  <PhobosTriage_SettingPartsGradeDesc>Parts below this wait for your own order. The doctors fit the best you have of the grade you set, and use a better grade only when you have none of it, so better parts are kept for when you choose. Natural parts, such as a kidney in stock, count as prosthetic grade.</PhobosTriage_SettingPartsGradeDesc>
+  <PhobosTriage_SettingPartsGroupDesc>How far the doctors go with parts from your stock, for anyone in this group you have not set on their own. They can replace a part that is gone; also cure a failing part, one with a lasting condition such as a cataract, a blocked artery or an old scar; and also swap a healthy part, or a worse artificial one, for a better one. Each step includes the ones before it. Each person also has a button of their own.</PhobosTriage_SettingPartsGroupDesc>
+  <PhobosTriage_SectionPartGrades>The grade of part each group is given</PhobosTriage_SectionPartGrades>
+  <PhobosTriage_SettingPartsGradeDesc>For a part that is gone, the doctors fit the best you have of the group's grade, and a better grade only when you have none of it. A cure or an upgrade never goes above the group's grade: a failing part gets the best you have up to it, and a healthy part is swapped only for that very grade. Where two people want the same part, your colonists are served first, then slaves, prisoners and guests. Natural parts, such as a kidney in stock, count as prosthetic grade.</PhobosTriage_SettingPartsGradeDesc>
+  <PhobosTriage_SettingPartsAtOnce>People waiting for a cure or an upgrade at once: {COUNT}</PhobosTriage_SettingPartsAtOnce>
+  <PhobosTriage_SettingPartsAtOnceDesc>On one map. These operations put people in bed, so the doctors start no more of them while this many people are waiting for one or having one. Parts that are gone and operations that save a life are never held back.</PhobosTriage_SettingPartsAtOnceDesc>
   <PhobosTriage_PartGradeMakeshift>Anything that fills the gap</PhobosTriage_PartGradeMakeshift>
   <PhobosTriage_PartGradeMakeshiftDesc>Any part at all, a peg leg or a wooden hand among them.</PhobosTriage_PartGradeMakeshiftDesc>
-  <PhobosTriage_PartGradeProsthetic>Prosthetic or better</PhobosTriage_PartGradeProsthetic>
-  <PhobosTriage_PartGradeBionic>Bionic or better</PhobosTriage_PartGradeBionic>
-  <PhobosTriage_PartGradeArchotech>Archotech only</PhobosTriage_PartGradeArchotech>
+  <PhobosTriage_PartGradeProsthetic>Prosthetic</PhobosTriage_PartGradeProsthetic>
+  <PhobosTriage_PartGradeBionic>Bionic</PhobosTriage_PartGradeBionic>
+  <PhobosTriage_PartGradeArchotech>Archotech</PhobosTriage_PartGradeArchotech>
   <PhobosTriage_PartGradeDesc>A part that works at least {PERCENT}% as well as a natural one.</PhobosTriage_PartGradeDesc>
   <PhobosTriage_SettingPartsBeliefs>Respect beliefs against artificial parts</PhobosTriage_SettingPartsBeliefs>
   <PhobosTriage_SettingPartsBeliefsDesc>Someone whose beliefs object to artificial parts, a body purist for one, is given only natural ones. Off, they get whatever qualifies, and may be unhappy with it.</PhobosTriage_SettingPartsBeliefsDesc>
 
-  <PhobosTriage_PartsLabel>Replace missing parts: {CHOICE}</PhobosTriage_PartsLabel>
-  <PhobosTriage_PartsDesc>Whether the doctors fit a replacement part where this person is missing one, now or later, from what you have in stock, without your orders. Bills they queue appear in the operations list like any other and are withdrawn if the part grows back; bills you add are never touched.</PhobosTriage_PartsDesc>
-  <PhobosTriage_PartsOff>no</PhobosTriage_PartsOff>
-  <PhobosTriage_PartsOn>yes</PhobosTriage_PartsOn>
+  <PhobosTriage_PartsLabel>Doctors fit parts: {CHOICE}</PhobosTriage_PartsLabel>
+  <PhobosTriage_PartsDesc>How far the doctors go with parts for this person, from what you have in stock, without your orders. They can replace a part that is gone; also cure a failing part, one with a lasting condition such as a cataract or an old scar; and also swap a healthy part, or a worse artificial one, for a better one. A cure or an upgrade never takes out anything else fitted, and never uses a part above their grade. Bills the doctors queue appear in the operations list like any other and are withdrawn when no longer needed; bills you add are never touched.</PhobosTriage_PartsDesc>
+  <PhobosTriage_PartsOff>never</PhobosTriage_PartsOff>
+  <PhobosTriage_PartsOn>where one is gone</PhobosTriage_PartsOn>
+  <PhobosTriage_PartsFailing>where one is gone or failing</PhobosTriage_PartsFailing>
+  <PhobosTriage_PartsUpgrades>also better ones for healthy parts</PhobosTriage_PartsUpgrades>
+  <PhobosTriage_LayerLabel>Parts as for: {CHOICE}</PhobosTriage_LayerLabel>
+  <PhobosTriage_LayerDesc>Whose grade of part this person is given, and whose turn they take when two people want the same part: their own group's, or another group's.</PhobosTriage_LayerDesc>
+  <PhobosTriage_LayerOwn>their own group</PhobosTriage_LayerOwn>
+  <PhobosTriage_LayerColonists>your colonists</PhobosTriage_LayerColonists>
+  <PhobosTriage_LayerSlaves>your slaves</PhobosTriage_LayerSlaves>
+  <PhobosTriage_LayerPrisoners>your prisoners</PhobosTriage_LayerPrisoners>
+  <PhobosTriage_LayerGuests>guests</PhobosTriage_LayerGuests>
 
   <PhobosTriage_InspectLine>Triage: {CATEGORY}. {DETAIL}</PhobosTriage_InspectLine>
   <PhobosTriage_CategoryImmediate>immediate</PhobosTriage_CategoryImmediate>
@@ -74,6 +85,8 @@
   <PhobosTriage_MessageQueued>{PATIENT}: the doctors will operate. {OPERATION}, for {CONDITION}.</PhobosTriage_MessageQueued>
   <PhobosTriage_MessageHeld>{PATIENT}: {CONDITION} needs an operation, and it must wait. {WHY}</PhobosTriage_MessageHeld>
   <PhobosTriage_MessagePartQueued>{PATIENT}: the doctors will fit a new {PART}. {OPERATION}.</PhobosTriage_MessagePartQueued>
+  <PhobosTriage_MessageCureQueued>{PATIENT}: the doctors will fit a new {PART}, for {CONDITION}. {OPERATION}.</PhobosTriage_MessageCureQueued>
+  <PhobosTriage_MessageUpgradeQueued>{PATIENT}: the doctors will fit a better {PART}. {OPERATION}.</PhobosTriage_MessageUpgradeQueued>
   <PhobosTriage_MessageNoOne>{PATIENT}: {CONDITION} needs an operation and no one here can do it: {WHY}.</PhobosTriage_MessageNoOne>
 
   <PhobosTriage_RefusalItem>an ingredient or tool is missing</PhobosTriage_RefusalItem>

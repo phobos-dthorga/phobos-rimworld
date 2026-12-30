@@ -114,12 +114,13 @@
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_MedicalPartsColonists</defName>
-    <label>Should doctors fit a replacement part to a colonist who lost one?</label>
-    <description>From the parts you have in stock, prosthetic grade or better. Each person also has a button of their own.</description>
+    <label>How far should doctors go with replacement parts for your colonists?</label>
+    <description>From the parts you have in stock. They can replace a part that is gone, also cure a failing one such as an eye with a cataract, and also swap healthy parts for better ones. Each person has a button of their own too.</description>
     <topic>PhobosSetupTopic_Health</topic>
     <order>120</order>
+    <version>2</version>
     <setting>medical.partsColonists</setting>
-    <gentle>true</gentle>
+    <gentle>Missing</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>

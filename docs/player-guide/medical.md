@@ -84,9 +84,13 @@ first**.
   default for colonists, slaves and prisoners); to save life or a limb; any repair. Guests start at never.
 - **A healer mech serum for the dying** (Settings, Triage; off): for an expectant patient whose killing condition it would mend. A letter
   tells you.
-- **Replacement parts for missing body parts** (Settings, Triage; off for everyone): by group, and with a button on each person. Doctors
-  fit a part from stock, never cutting off one someone still has. **You set the lowest grade** (prosthetic by default); they fit the best
-  of that grade, and a better grade only when you have none. **A body purist gets only natural parts**, unless you switch that off.
+- **Parts from your stock** (Settings, Triage; never, for everyone): by group, and with a button on each person, in four steps.
+  - **Where one is gone**: a missing part is replaced with the best you have of the group's grade, or a better grade when you have none.
+  - **Where one is gone or failing**: a cataract, asthma, a blocked artery, a bad back or an old scar is cured with a new part.
+  - **Also better ones for healthy parts**: a healthy or worse artificial part is swapped for one of the group's grade.
+  - **A cure or an upgrade never goes above the group's grade**, never takes out anything else fitted, and puts only a few people in
+    bed at once (2; you set it). **Colonists are served first**, then slaves, prisoners and guests; a second button moves one person
+    to another group's grade and turn. **A body purist gets only natural parts**, unless you switch that off.
 - **Oxygen, rest and time are not operations**: carbon monoxide or burn shock is tagged, but nothing is queued. **No surgery in a
   hyperbaric chamber.** Addictions are left to the drug, your policy and time.
 - **More Injuries' brain-damage therapy uses glitterworld medicine**, so someone set to any repair may have it queued.

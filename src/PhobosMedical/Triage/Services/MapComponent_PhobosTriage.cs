@@ -18,6 +18,13 @@ public sealed class MapComponent_PhobosTriage : MapComponent
     readonly Dictionary<Pawn, TriageEntry> byPawn = new();
     readonly List<Thing> patientsWithBills = new();
 
+    /// <summary>Cures and upgrades (Medical 0.58.0): the people of this look, the top layer first. Worked out again; never saved.</summary>
+    internal readonly List<Pawn> BetterSweep = new();
+    /// <summary>How far this look has come.</summary>
+    internal int BetterCursor;
+    /// <summary>The tick before which no new look begins.</summary>
+    internal int BetterRestUntil;
+
     /// <summary>Who a far helper leaves a patient to (Medical 0.42.0).</summary>
     public NearestHelps Nearest { get; }
 
@@ -58,5 +65,6 @@ public sealed class MapComponent_PhobosTriage : MapComponent
         TriagePlanner.Run(map, entries, patientsWithBills);
         byPawn.Clear();
         for (int i = 0; i < entries.Count; i++) byPawn[entries[i].Pawn] = entries[i];
+        TriagePlanner.PlanBetterParts(map, this);
     }
 }

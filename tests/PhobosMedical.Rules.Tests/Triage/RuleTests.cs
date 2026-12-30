@@ -178,6 +178,80 @@ public class TriageRuleTests
     }
 }
 
+public class BetterPartRuleTests
+{
+    static BetterPartReading Reading(PartsStep step, bool failing, PartGrade layer, PartGrade grade, float efficiency, float current, bool loses = false, bool belief = false) =>
+        new(step, failing, layer, grade, efficiency, current, loses, belief);
+
+    [Fact]
+    public void AFailingPartNeedsTheFailingStepAndASoundOneTheUpgradesStep()
+    {
+        Assert.Equal(BetterPartVerdict.StepTooLow, BetterPartRule.Judge(Reading(PartsStep.Missing, true, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 0.5f)));
+        Assert.Equal(BetterPartVerdict.Fit, BetterPartRule.Judge(Reading(PartsStep.Failing, true, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 0.5f)));
+        Assert.Equal(BetterPartVerdict.StepTooLow, BetterPartRule.Judge(Reading(PartsStep.Failing, false, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 1f)));
+        Assert.Equal(BetterPartVerdict.Fit, BetterPartRule.Judge(Reading(PartsStep.Upgrades, false, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 1f)));
+        Assert.Equal(BetterPartVerdict.StepTooLow, BetterPartRule.Judge(Reading(PartsStep.Off, true, PartGrade.Archotech, PartGrade.Bionic, 1.25f, 0.5f)));
+    }
+
+    [Fact]
+    public void NeitherACureNorAnUpgradeGoesAboveThePersonsGrade()
+    {
+        Assert.Equal(BetterPartVerdict.AboveGrade, BetterPartRule.Judge(Reading(PartsStep.Upgrades, true, PartGrade.Prosthetic, PartGrade.Archotech, 1.5f, 0.5f)));
+        Assert.Equal(BetterPartVerdict.AboveGrade, BetterPartRule.Judge(Reading(PartsStep.Upgrades, false, PartGrade.Bionic, PartGrade.Archotech, 1.5f, 1f)));
+    }
+
+    [Fact]
+    public void AFailingPartTakesALowerGradeThatIsBetterAndASoundOneWaitsForItsOwn()
+    {
+        // An eye with a cataract works at half: a prosthetic-grade eye cures it for someone on archotech.
+        Assert.Equal(BetterPartVerdict.Fit, BetterPartRule.Judge(Reading(PartsStep.Failing, true, PartGrade.Archotech, PartGrade.Prosthetic, 0.75f, 0.5f)));
+        // A sound natural arm is not swapped for a bionic one on the way to archotech.
+        Assert.Equal(BetterPartVerdict.NotTheirGrade, BetterPartRule.Judge(Reading(PartsStep.Upgrades, false, PartGrade.Archotech, PartGrade.Bionic, 1.25f, 1f)));
+    }
+
+    [Fact]
+    public void ThePartMustWorkBetterThanTheOneThereNow()
+    {
+        // A bad back leaves the spine itself whole, so only a spine better than natural cures it.
+        Assert.Equal(BetterPartVerdict.NoBetter, BetterPartRule.Judge(Reading(PartsStep.Failing, true, PartGrade.Bionic, PartGrade.Prosthetic, 1f, 1f)));
+        Assert.Equal(BetterPartVerdict.Fit, BetterPartRule.Judge(Reading(PartsStep.Failing, true, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 1f)));
+        // A prosthetic never replaces a sound natural part, and the same part never replaces itself.
+        Assert.Equal(BetterPartVerdict.NoBetter, BetterPartRule.Judge(Reading(PartsStep.Upgrades, false, PartGrade.Prosthetic, PartGrade.Prosthetic, 0.75f, 1f)));
+        Assert.Equal(BetterPartVerdict.NoBetter, BetterPartRule.Judge(Reading(PartsStep.Upgrades, false, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 1.25f)));
+        // A worse artificial part is swapped for a better one of the person's grade.
+        Assert.Equal(BetterPartVerdict.Fit, BetterPartRule.Judge(Reading(PartsStep.Upgrades, false, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 1.15f)));
+    }
+
+    [Fact]
+    public void NothingElseFittedIsTakenOutAndBeliefsAreRespected()
+    {
+        Assert.Equal(BetterPartVerdict.WouldLoseFittings, BetterPartRule.Judge(Reading(PartsStep.Upgrades, false, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 1f, loses: true)));
+        Assert.Equal(BetterPartVerdict.Belief, BetterPartRule.Judge(Reading(PartsStep.Upgrades, true, PartGrade.Bionic, PartGrade.Bionic, 1.25f, 0.5f, belief: true)));
+    }
+
+    [Fact]
+    public void NoMoreAtOnceThanThePlayersNumberAndNeverFewerThanOne()
+    {
+        Assert.True(BetterPartRule.RoomFor(1, 2));
+        Assert.False(BetterPartRule.RoomFor(2, 2));
+        Assert.True(BetterPartRule.RoomFor(0, 0));
+        Assert.False(BetterPartRule.RoomFor(1, 0));
+    }
+
+    [Fact]
+    public void ForAPartStillOnTheBodyTheBestGradeComesFirst()
+    {
+        var limits = new OperationLimits(0.05f, false, true);
+        var eyes = new[]
+        {
+            new OperationCandidate(true, true, 0.9f, 1f, 0f, true, 100f, true, false, false, PartGrade.Prosthetic, 0.75f),
+            new OperationCandidate(true, true, 0.9f, 1f, 0f, true, 900f, true, false, false, PartGrade.Bionic, 1.25f),
+        };
+        Assert.Equal(1, OperationChoiceRule.Choose(eyes, limits, out _, bestGradeFirst: true));
+        Assert.Equal(0, OperationChoiceRule.Choose(eyes, limits, out _));
+    }
+}
+
 public class PartGradeRuleTests
 {
     static readonly PartGradeThresholds T = new(0.75f, 1.25f, 1.5f);

@@ -60,7 +60,8 @@ public static partial class TriagePlanner
         candidateParts.Clear();
         IReadOnlyList<PartInfo> parts = PartIndex.For(missing.Part.def);
         PartGradeThresholds grades = rules.PartGrades;
-        List<RecipeDef> raceRecipes = pawn.def.AllRecipes;
+        // The grade of the layer the person is served in (Medical 0.58.0); one grade for everybody before.
+        PartGrade minimum = settings.GradeFor(TriagePreferences.LayerOf(pawn));
         bool belowGrade = false, objected = false;
         int beliefs = -1;
         for (int i = 0; i < parts.Count; i++)
@@ -68,8 +69,8 @@ public static partial class TriagePlanner
             PartInfo info = parts[i];
             RecipeDef recipe = info.Recipe;
             // Only what the health tab would offer this body: a human's bionic leg is not an animal's.
-            if (!raceRecipes.Contains(recipe) || !TryPart(pawn, recipe, missing, out BodyPartRecord? part)) continue;
-            if (!PartGradeRule.Meets(info.Efficiency, settings.partsMinimumGrade, grades))
+            if (!RaceOffers(pawn, recipe) || !TryPart(pawn, recipe, missing, out BodyPartRecord? part)) continue;
+            if (!PartGradeRule.Meets(info.Efficiency, minimum, grades))
             {
                 belowGrade = true;
                 continue;
@@ -85,8 +86,9 @@ public static partial class TriagePlanner
             }
             bool careAllows = Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, info.NeedsMedicine);
             bool violation = recipe.Worker.IsViolationOnPawn(pawn, part, Faction.OfPlayer);
+            // In stock and not spoken for by somebody served before them (Medical 0.58.0).
             candidates.Add(new OperationCandidate(recipe.AvailableNow, doctorExists, doctorExists ? BestSurgeon(map, recipe, pawn) : -1f,
-                recipe.surgerySuccessChanceFactor, recipe.deathOnFailedSurgeryChance, IngredientsPresent(recipe, map), info.IngredientCost,
+                recipe.surgerySuccessChanceFactor, recipe.deathOnFailedSurgeryChance, IngredientsPresent(recipe, map) && PartStock.Free(map, recipe) > 0, info.IngredientCost,
                 careAllows, violation, false, PartGradeRule.GradeOf(info.Efficiency, grades), info.Efficiency));
             candidateRecipes.Add(recipe);
             candidateParts.Add(part);
@@ -102,6 +104,7 @@ public static partial class TriagePlanner
         Bill_Medical? bill = HealthCardUtility.CreateSurgeryBill(pawn, chosenRecipe, candidateParts[chosen], null, false);
         if (bill == null) return null;
         ledger?.Add(bill);
+        PartStock.Take(map, chosenRecipe);
         if (settings.messages)
         {
             Messages.Message("PhobosTriage_MessagePartQueued".Translate(pawn.LabelShort.Named("PATIENT"), missing.Part.Label.Named("PART"),
@@ -109,12 +112,12 @@ public static partial class TriagePlanner
         }
         if (Medical.Seen.Wants("medical.triage-part", pawn))
         {
-            Medical.Seen.Note("medical.triage-part", pawn, chosenRecipe.defName + " for " + missing.Part.Label + ", grade " + settings.partsMinimumGrade);
+            Medical.Seen.Note("medical.triage-part", pawn, chosenRecipe.defName + " for " + missing.Part.Label + ", grade " + minimum);
         }
-        string choice = BetterGradeKept(chosen, limits) ? "better-kept" : candidates[chosen].Grade > settings.partsMinimumGrade ? "better-used" : "only-grade";
+        string choice = BetterGradeKept(chosen, limits) ? "better-kept" : candidates[chosen].Grade > minimum ? "better-used" : "only-grade";
         if (Medical.Seen.Wants("medical.triage-part-grade", pawn, choice))
         {
-            Medical.Seen.Note("medical.triage-part-grade", pawn, chosenRecipe.defName + ", " + candidates[chosen].Grade + " with " + settings.partsMinimumGrade + " set", choice);
+            Medical.Seen.Note("medical.triage-part-grade", pawn, chosenRecipe.defName + ", " + candidates[chosen].Grade + " with " + minimum + " set", choice);
         }
         return bill;
     }
@@ -137,7 +140,7 @@ public static partial class TriagePlanner
     {
         if (!partsWanted || !careOk || bill.Part == null || !PartPlanner.StillMissing(pawn, bill.Part)) return false;
         TriageSettings settings = TriageMod.Settings;
-        if (!PartGradeRule.Meets(info.Efficiency, settings.partsMinimumGrade, PhobosTriageRulesDef.Current.PartGrades)) return false;
+        if (!PartGradeRule.Meets(info.Efficiency, settings.GradeFor(TriagePreferences.LayerOf(pawn)), PhobosTriageRulesDef.Current.PartGrades)) return false;
         return !(info.Artificial && settings.partsRespectBeliefs && PartBeliefs.ObjectsToArtificialParts(pawn));
     }
 }

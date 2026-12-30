@@ -39,6 +39,10 @@ public class PhobosTriageRulesDef : PhobosRulesDef
     public float partGradeBionic = 1.25f;
     /// <summary>Archotech grade (authored: the game's archotech parts are 1.5).</summary>
     public float partGradeArchotech = 1.5f;
+    /// <summary>Cures and upgrades (Medical 0.58.0): how many people one pass looks at, so a large colony's pass stays short (authored).</summary>
+    public int betterPartsPatientsPerPass = 8;
+    /// <summary>How long after everybody has been looked at, or with nothing in stock to fit, before the next look begins: an hour in game (authored).</summary>
+    public int betterPartsRestTicks = 2500;
     /// <summary>The nearest goes (Medical 0.42.0): a far helper leaves a patient to someone at most this share of their own distance away (authored).</summary>
     public float nearHelpCloserShare = 0.5f;
     /// <summary>How long a patient may be left to someone nearer before anyone may come: half an hour in game (authored).</summary>

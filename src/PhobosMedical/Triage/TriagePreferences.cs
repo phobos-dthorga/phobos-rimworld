@@ -19,30 +19,51 @@ public static class TriagePreferences
     public const string AuthorityIconPath = "Phobos/Triage/UI/AuthorityIcon";
 
     /// <summary>
-    /// Whether the doctors fit a replacement part where a body part is missing (Medical 0.40.0): off or on, the default from the person's
-    /// group. On every patient (Medical 0.44.0, the owner's answer "Always, on every patient"), so someone can be set before they lose one.
+    /// How far the doctors go with parts for a person: off, a missing part replaced (Medical 0.40.0), a failing part cured too, sound
+    /// parts upgraded too (Medical 0.58.0), the default from the person's group. The saved value is <see cref="PartsStep"/>'s index, and
+    /// 1 was "on" before 0.58.0, so nobody's saved answer changes. On every patient (Medical 0.44.0, the owner's answer "Always, on every patient"), so someone can be set before they lose one.
     /// </summary>
     public static readonly PatientPreference Parts = new(
         "PhobosTriage_Parts", "PhobosTriage_PartsLabel", "PhobosTriage_PartsDesc",
-        new[] { "PhobosTriage_PartsOff", "PhobosTriage_PartsOn" },
+        new[] { "PhobosTriage_PartsOff", "PhobosTriage_PartsOn", "PhobosTriage_PartsFailing", "PhobosTriage_PartsUpgrades" },
         PartsDefaultFor, iconPath: PartsIconPath);
+
+    /// <summary>
+    /// Whose layer a person is served in for parts (Medical 0.58.0; the owner's card of 30 Dec 2026: "A person can be moved to another
+    /// layer with their button"): their own group's, or another group's grade and place in the order. Shown only on someone whose parts
+    /// are switched on, so nobody gains a button they have no use for. The first choice is "their own group", then the groups in
+    /// <see cref="PatientGroup"/>'s order: saved by index, never reorder.
+    /// </summary>
+    public static readonly PatientPreference Layer = new(
+        "PhobosTriage_PartsLayer", "PhobosTriage_LayerLabel", "PhobosTriage_LayerDesc",
+        new[] { "PhobosTriage_LayerOwn", "PhobosTriage_LayerColonists", "PhobosTriage_LayerSlaves", "PhobosTriage_LayerPrisoners", "PhobosTriage_LayerGuests" },
+        _ => 0, pawn => StepOf(pawn) > PartsStep.Off, PartsIconPath);
+
+    /// <summary>How far the doctors may go with parts for this person: their own choice, else their group's.</summary>
+    public static PartsStep StepOf(Pawn pawn) => TriageMod.Settings.enabled ? (PartsStep)PatientPreferences.Choice(pawn, Parts) : PartsStep.Off;
+
+    /// <summary>The group whose grade and place in the order this person has for parts.</summary>
+    public static PatientGroup LayerOf(Pawn pawn)
+    {
+        int choice = PatientPreferences.Choice(pawn, Layer);
+        return choice > 0 ? (PatientGroup)(choice - 1) : Patients.GroupOf(pawn) ?? PatientGroup.Colonist;
+    }
 
     /// <summary>The game's own picture of a body part in its case, as on every prosthetic and bionic item; a missing texture falls back to
     /// the framework's default.</summary>
     public const string PartsIconPath = "Things/Item/Health/HealthItem";
 
-    public const int PartsOn = 1;
-
     static TriagePreferences()
     {
         PatientPreferences.Register(Authority);
         PatientPreferences.Register(Parts);
+        PatientPreferences.Register(Layer);
         PatientPreferences.RegisterInspectLine(TriageText.InspectLine);
     }
 
     static int DefaultFor(Pawn pawn) => (int)TriageMod.Settings.DefaultFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist);
 
-    static int PartsDefaultFor(Pawn pawn) => TriageMod.Settings.PartsDefaultFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist) ? PartsOn : 0;
+    static int PartsDefaultFor(Pawn pawn) => (int)TriageMod.Settings.StepFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist);
 }
 
 /// <summary>The words a player reads: the triage line and the reasons. Everything comes from Keyed strings; nothing names a mod.</summary>

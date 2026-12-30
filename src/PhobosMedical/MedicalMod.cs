@@ -51,7 +51,7 @@ public class MedicalMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Medical";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.57.5";
+    public const string ModVersion = "0.58.0";
     public const string LogPrefix = "[D'thorga Medical]";
 
     /// <summary>The five mods this one replaced: package ID, name, settings folder and Mod class (for the one-time import).</summary>
@@ -135,9 +135,9 @@ public class MedicalMod : SettingsBookMod
         Phobos.Framework.Setup.SetupSettings.Choice("medical.triagePrisoners", this, () => "PhobosTriage_GroupPrisoners".Translate(),
             () => "PhobosTriage_SettingDefaultsDesc".Translate(), () => Settings.triage.defaultPrisoner, x => Settings.triage.defaultPrisoner = x,
             d.triage.defaultPrisoner, authorities, x => ("PhobosTriage_Authority" + x).Translate().Resolve());
-        Phobos.Framework.Setup.SetupSettings.Tick("medical.partsColonists", this, () => "PhobosTriage_GroupColonists".Translate(),
-            () => "PhobosTriage_SettingPartsGroupDesc".Translate(), () => Settings.triage.partsColonist, x => Settings.triage.partsColonist = x,
-            d.triage.partsColonist);
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.partsColonists", this, () => "PhobosTriage_GroupColonists".Translate(),
+            () => "PhobosTriage_SettingPartsGroupDesc".Translate(), () => Settings.triage.partsStepColonist, x => Settings.triage.partsStepColonist = x,
+            d.triage.partsStepColonist, (Phobos.Triage.Rules.PartsStep[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.PartsStep)), TriageMod.StepLabel);
         Phobos.Framework.Setup.SetupSettings.Tick("medical.nearestHelps", this, () => "PhobosTriage_SettingNearest".Translate(),
             () => "PhobosTriage_SettingNearestDesc".Translate(), () => Settings.triage.nearestHelps, x => Settings.triage.nearestHelps = x,
             d.triage.nearestHelps);

@@ -366,7 +366,12 @@ queue on their own, says so with this extension:
   `Recipe_InstallNaturalBodyPart`, by the body parts in its `appliedOnFixedBodyParts`.
 - **Its grade** is the added part's `partEfficiency` (a natural part counts as 1).
 - A part recipe with `neverAutoQueue` set is never fitted by the doctors on their own.
-- The per-person switch is saved as `PhobosTriage_Parts`.
+- The per-person choice is saved as `PhobosTriage_Parts`, by its place in the list: 0 never, 1 where one is gone, 2 where one is gone
+  or failing, 3 also better ones for healthy parts. `PhobosTriage_PartsLayer` holds whose grade and turn the person takes.
+- **A failing part is cured by the same recipes** (Medical 0.58.0, [record](../development/medical/doctors-better-parts.md)): a lasting
+  condition on a part, with no operation that removes it, is cured by fitting a better part there. Nothing is read by name: a
+  condition counts when it is bad, not tendable, not fought off by immunity and not an addiction; ritual scars never count.
+- **A part with anything else fitted on it or under it is never taken out**, so your implant on an arm keeps that arm as it is.
 
 **Where the rest lives:**
 

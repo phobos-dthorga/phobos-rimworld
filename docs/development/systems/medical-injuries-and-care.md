@@ -445,6 +445,11 @@ guests never. With "any repair", a condition classed other is queued when an ope
   body part it fits. A missing part with nothing fitted over it gets one on its own switch (by group, and per person as
   `PhobosTriage_Parts`), at or above the grade set, natural parts always and artificial ones unless the patient's beliefs object
   (`PartBeliefs`). The grade set goes first, then the best part of that grade (Medical 0.45.0). Our part bills are withdrawn once the part is no longer missing ([record](../archive/triage-replacement-parts.md)).
+- **Cures and upgrades by a new part** (Medical 0.58.0, `TriagePlanner.Better.cs`, `BetterPartRule`, `PartStock`): the parts switch is
+  a ladder of four steps, each group has a grade, and groups are served in order. A lasting condition on a part is cured with a part
+  at or below the group's grade; a sound part is swapped only for one of exactly that grade; a part with anything else fitted on or
+  under it is left. A sweep of 8 patients a pass, at most the number set waiting at once
+  ([record](../medical/doctors-better-parts.md)).
 - **The choice** (`OperationChoiceRule`): the highest expected success (the recipe's factor times the best qualifying doctor's
   chance, clamped at 0.98 as the game clamps), then the cheapest. **Refusals**, nearest to fixable first, so the message names
   one thing to change: a missing item, skill, no doctor, research, too risky, care level, a violation, a rare tool, no recipe.

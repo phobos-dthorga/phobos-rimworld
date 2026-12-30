@@ -23,6 +23,13 @@ public static class Seen
     public static void Note(string key, Thing? on = null, string? what = null, string? variant = null,
         IReadOnlyList<KeyValuePair<string, double>>? values = null) => Notes.Note(key, on, what, variant, values);
 
+    /// <summary>Whether this result would be written now: one that did not hold always is.</summary>
+    public static bool WantsResult(string key, bool held, Thing? on = null, string? variant = null) => Notes.WantsResult(key, held, on, variant);
+
+    /// <summary>Notes how something the code can check turned out; one that did not hold takes an accepted test row back.</summary>
+    public static void Result(string key, bool held, Thing? on = null, string? what = null, string? variant = null,
+        IReadOnlyList<KeyValuePair<string, double>>? values = null) => Notes.Result(key, held, on, what, variant, values);
+
     /// <summary>A finish action for every job of ours that goes to a patient: notes care that gave way to someone carrying them (Medical 0.18.0).</summary>
     public static void WhenFieldCareGaveWay(Verse.AI.JobDriver driver, System.Func<Pawn?> patient) =>
         driver.AddFinishAction(condition =>

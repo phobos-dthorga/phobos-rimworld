@@ -253,6 +253,10 @@
           "why": "operations, not treatments: replacement parts follow the bill's own medicine rule"
         },
         {
+          "path": "src/PhobosMedical/Triage/Services/TriagePlanner.Better.cs",
+          "why": "operations, not treatments: a part fitted as a cure or an upgrade follows the bill's own medicine rule, as a replacement part does"
+        },
+        {
           "path": "src/PhobosFramework.Vehicles/Litter/LitterService.cs",
           "why": "a stretcher's carry, not a treatment: any of the colony's people downed on the ground (not only flesh), strangers in need and enemies to capture"
         }

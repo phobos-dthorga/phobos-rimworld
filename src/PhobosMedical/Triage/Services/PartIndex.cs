@@ -36,6 +36,17 @@ public static class PartIndex
 {
     static Dictionary<BodyPartDef, List<PartInfo>>? byPart;
     static Dictionary<RecipeDef, PartInfo>? byRecipe;
+    static List<PartInfo>? all;
+
+    /// <summary>Every operation that fits a replacement part, in the order the game lists its recipes.</summary>
+    public static IReadOnlyList<PartInfo> All
+    {
+        get
+        {
+            if (all == null) Build();
+            return all!;
+        }
+    }
 
     public static IReadOnlyList<PartInfo> For(BodyPartDef part)
     {
@@ -63,6 +74,7 @@ public static class PartIndex
     {
         var parts = new Dictionary<BodyPartDef, List<PartInfo>>();
         var recipes = new Dictionary<RecipeDef, PartInfo>();
+        var list = new List<PartInfo>();
         float rareValue = PhobosTriageRulesDef.Current.rareToolMarketValue;
         List<RecipeDef> all = DefDatabase<RecipeDef>.AllDefsListForReading;
         for (int i = 0; i < all.Count; i++)
@@ -87,6 +99,7 @@ public static class PartIndex
             OperationIndex.ReadIngredients(recipe, rareValue, out bool needsMedicine, out _, out float cost);
             var info = new PartInfo(recipe, efficiency, artificial, needsMedicine, cost);
             recipes[recipe] = info;
+            list.Add(info);
             for (int p = 0; p < recipe.appliedOnFixedBodyParts.Count; p++)
             {
                 BodyPartDef part = recipe.appliedOnFixedBodyParts[p];
@@ -100,6 +113,7 @@ public static class PartIndex
         }
         byPart = parts;
         byRecipe = recipes;
+        PartIndex.all = list;
     }
 }
 

@@ -119,7 +119,12 @@ public static class OperationChoiceRule
     /// The index of the candidate to queue, or -1. <paramref name="nearest"/> is None on success, else the refusal of the
     /// candidate that came closest (the lowest refusal in the enum's order).
     /// </summary>
-    public static int Choose(IReadOnlyList<OperationCandidate> candidates, in OperationLimits limits, out Refusal nearest)
+    public static int Choose(IReadOnlyList<OperationCandidate> candidates, in OperationLimits limits, out Refusal nearest) =>
+        Choose(candidates, limits, out nearest, false);
+
+    /// <summary>The same, with the best grade first where <paramref name="bestGradeFirst"/> says so: for a part still on the body, whose
+    /// candidates are all at or below the person's grade (Medical 0.58.0).</summary>
+    public static int Choose(IReadOnlyList<OperationCandidate> candidates, in OperationLimits limits, out Refusal nearest, bool bestGradeFirst)
     {
         int best = -1;
         nearest = candidates.Count == 0 ? Refusal.NoRecipe : Refusal.NoRecipe;
@@ -132,16 +137,19 @@ public static class OperationChoiceRule
                 if (refusal < nearest) nearest = refusal;
                 continue;
             }
-            if (best < 0 || Better(c, candidates[best])) best = i;
+            if (best < 0 || Better(c, candidates[best], bestGradeFirst)) best = i;
         }
         if (best >= 0) nearest = Refusal.None;
         return best;
     }
 
-    /// <summary>Candidates below the grade set never get here, so the lowest grade among them is the one nearest to it.</summary>
-    static bool Better(in OperationCandidate c, in OperationCandidate than)
+    /// <summary>
+    /// For a missing part, candidates below the grade set never get here, so the lowest grade among them is the one nearest to it. For
+    /// a part still on the body they are all at or below the person's grade, so the highest is the nearest.
+    /// </summary>
+    public static bool Better(in OperationCandidate c, in OperationCandidate than, bool bestGradeFirst = false)
     {
-        if (c.Grade != than.Grade) return c.Grade < than.Grade;
+        if (c.Grade != than.Grade) return bestGradeFirst ? c.Grade > than.Grade : c.Grade < than.Grade;
         if (c.PartEfficiency != than.PartEfficiency) return c.PartEfficiency > than.PartEfficiency;
         float success = ExpectedSuccess(c), thanSuccess = ExpectedSuccess(than);
         return success != thanSuccess ? success > thanSuccess : c.IngredientCost < than.IngredientCost;
