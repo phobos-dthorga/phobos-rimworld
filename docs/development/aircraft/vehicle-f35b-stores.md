@@ -103,6 +103,9 @@ Proposals [A], real names, real weights where read. Guidance needs are in [signa
 | B61-12 | Nuclear bomb | about 375 kg [C], **unverified** | Under a wing only [O] (JW24) | Its own slice, `f35-s14` (JW23) |
 | GBU-53/B StormBreaker | Small guided bomb | about 93 kg [C] | Inside, four to a station | Later |
 
+**The AC-130U's own two** are planned in [her record](vehicle-ac130u.md#growing-the-ghostriders-fits-slice-gs-s6) (30 Dec 2026, GS24, GS25 and GS37 to GS40): the GBU-39 small bomb and the Griffin missile, let go from her circle or
+on a run, and a station that somebody aboard reloads in flight. They use this kit and none of the weapons above.
+
 - **JW17. Real loads on her; every kind in the kit** [O, card `f35-first-stores`, 23 Dec 2026]. She carries only what the real F-35B does, by class:
   the gun pod, laser and satellite bombs, plain bombs, and later her missiles. Her stations do not list the classes for rockets, incendiaries
   or cluster bombs, so the load screen never offers them for her. The kit has all of them, and another aircraft carries what she does not

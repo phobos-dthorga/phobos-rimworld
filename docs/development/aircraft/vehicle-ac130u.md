@@ -2,7 +2,7 @@
 
 **Status (30 Dec 2026):** she flies, fires, sees at night and looks after herself. **Built:** the aircraft, her armour, thirteen seats, price, all her
 pictures and icons, her three guns, each an upgrade (`gs-s3`), and her sensors (`gs-s4`) and her defences (`gs-s5`). **Not built, and
-waiting for a go:** the Ghostrider's fits (`gs-s6`), her own sounds (`gs-s7`) and the sketch `gs-s8`.
+waiting for a go:** the Ghostrider's fits (`gs-s6`, planned in full), her own sounds (`gs-s7`) and the sketch `gs-s8`.
 
 The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -53,8 +53,15 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | How do her big shells find their target? | **First shell wide, then closer** · Only ever better than now · Leave it out | **First shell wide, then closer**: the laser measures, the radar corrects at once, the crew by eye more slowly; a target that runs is found again |
 | Which of her defences are aboard from new? | **All of it from new** · Warning, flares and shields from new · All as upgrades | **All of it from new**: warning, chaff and flares, two radar jammers, the jammer against heat-seekers, and heat shields on all four engines, on ones already owned and any faction's too |
 | And her tanks and fires? | **Fire bottles from new, tanks up to you** · All of it from new · Neither | **Fire bottles from new, tanks up to you** |
+| How should she let go of guided weapons (GS37)? | **From her circle** · On a straight run · Your choice each time | **Your choice each time** |
+| How should that choice look on her bar? | **One button, right-click to change** · Two buttons for each weapon | One button, right-click to change |
+| How should the wing bombs and the ramp missiles differ (GS24, GS25, GS38)? | **Bombs still, missiles moving**, the loadmaster reloading in flight · The same, no reloading in flight · Bombs only | Bombs still, missiles moving |
+| How far should the fire-control package go (GS23)? | **One console, six people** · Two consoles, seven people · One console, gun too, five people | One console, six people |
+| What should the 30 mm gun's weak side be (GS22)? | **First bursts land wide** · Always a little wide · As good as both | First bursts land wide |
+| How should the missile's picture be made? | **Paid, two tries, US$0.30** · Free, overnight · No picture yet | Paid, two tries, US$0.30 |
+| How should a colony earn the four fits (GS39)? | **One new research after hers** · No new research · Two researches | One new research after hers |
 
-The first three rows were answered in the session; the next five in D'thorga Companion the same day; the next four in the session that built `gs-s2`, the same evening; the last nine in the session that built `gs-s3` to `gs-s5`, on 30 Dec 2026. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
+The first three rows were answered in the session; the next five in D'thorga Companion the same day; the next four in the session that built `gs-s2`, the same evening; the next nine in the session that built `gs-s3` to `gs-s5`, on 30 Dec 2026; the last seven in the session that planned `gs-s6`, the same day, and none of them is a go to build it. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
 the card's other answer was "Not yet: no pictures until you say". The Companion's other four answers say how a slice is built, not that it may be.
 
 **Earlier choices this record stands on or reverses:**
@@ -203,15 +210,128 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 
 ## Growing: the Ghostrider's fits (slice `gs-s6`)
 
-- **GS22. The 30 mm gun** [A; O: "Both: the 25 mm and the 40 mm", card `gs-ghostrider-guns`, 29 Dec 2026]: 200 rounds a minute, fed by belt, so it needs no loader. **It takes the place of
-  both the 25 mm and the 40 mm**, as on the Ghostrider and in the real trial: one fewer gun and two fewer gunners, and the 105 mm stays. The card also offered the 25 mm only, or no
-  30 mm for her at all. It fills the same place as the guns it replaces, so the two fits are either/or and the player can
-  go back. The real lesson goes on the card: the swap was undone within a year because the 30 mm was not accurate enough from her height.
-- **GS23. The fire-control package** [A]: one console and two sensor turrets that do the work of five people. With it she fights fully with nine aboard, not thirteen.
-- **GS24. Wing stores** [A]: eight small guided bombs or missiles on wing stations, on the stores built for any aircraft ([weapons and stores](vehicle-f35b-stores.md), JW1 to JW17).
-  The store classes exist already (`PhobosStoreClass_GuidedBomb` and others) [code]; the first real weapons still wait for their pictures (piece `f35-s3.4`).
-- **GS25. Ramp tubes** [A]: ten tubes in the ramp for small missiles and glide bombs, as stores of the same kind.
+**Planned 30 Dec 2026, not built.** The owner's seven answers of that day are in [the choices](#the-owners-choices); every figure is the agent's [A] unless marked. Four upgrades and two weapons, after one new
+research. **It no longer waits for the F-35B's weapons**: read again, nothing here needs them ([why](#what-the-plan-changed)).
+
+| Fit | What it lets the player do | What it costs them |
+| --- | --- | --- |
+| 30 mm gun | One gun for people and machines alike, with one gunner, reaching from the tight and the middle circle | Two guns gone, so one thing fewer firing at once; its first bursts land wide |
+| Fire-control console | Fight her fully with six people | One person holds all her eyes: hit them and she is blind |
+| Wing bombs | Hit a fixed place far outside her guns' reach, in any weather | Eight a flight, dear, slow to arrive; plainer to radar |
+| Ramp missiles | Hit something that runs, exactly | Needs her television set and a clear view; small bursts |
+
+- **GS22. The 30 mm gun** [O: "Both: the 25 mm and the 40 mm", card `gs-ghostrider-guns`, 29 Dec 2026; "First bursts land wide", 30 Dec 2026]. A GAU-23/A in the 25 mm's place, 200 rounds a minute [P], belt-fed, so
+  its gunner's hands do not set its pace. **Either/or with both smaller guns**: they come off before it goes on, and the player can go back. The 105 mm stays.
+  - **It walks onto its target** as the 40 and the 105 mm do (`walksOntoTarget`, no new code): 55% of its accuracy at a new place, 80% if the laser measured it, and the radar corrects the rest at once. So the
+    sensors are what make it good, and nothing forces the player to fit them. Its card tells the real lesson: the swap of 2007 was undone within a year, for accuracy from her height [S].
+  - Bursts of ten, 18 ticks a round; reach 53 cells, 66 with Combat Extended (the 40 mm's); fires on whatever is nearest; racks for 500 [A; no figure for the real one was found]. The Spartan's gun kit is the same gun,
+    so its bullet, its steel a round and its Combat Extended cartridges (`AmmoSet_30x173mmNATO`) are used again.
+  - 500 kg: the gun is 156 kg [P], the rest its mount, belt and racks. That is 800 kg lighter than the two it replaces. Its gunner takes the 25 mm gunner's seat, renamed "forward gunner"; the seat's key stays.
+- **GS23. The fire-control console** [O: "One console, six people", 30 Dec 2026]. The fire control officer alone works the heat camera, the television set and the strike radar. The old seats still work: somebody in one
+  keeps that sensor alive if the officer is hit.
+  - **How**: `PhobosFireControlExtension` gains the seat the console stands at and the stat that says it is fitted; a sensor then works if its own operator **or** the console's is able
+    (`AircraftSensors.Works`, and the reason it gives when nobody is). Two targets still need two sensors.
+  - 150 kg, 20 A; without power it is dark and the old seats are needed.
+- **GS24. Eight bombs under the wings** [A; O for the split: "Bombs still, missiles moving", 30 Dec 2026]: the GBU-39, 130 kg [S], 1.8 m long [P], four on a rack under each outer wing, as the real rack holds [P].
+  - **It glides to the place it was given**, by the navigation signal, in any weather. It keeps her own speed, so a place 80 cells off is hit about eleven seconds later: for what stands still.
+  - Small and hard: 90 damage within 2.9 cells, for turrets, walls and dug-in guns. A mountain's roof still refuses it. Without the navigation signal it stays aboard, with that reason.
+  - Two stations on the stores kit, "left wing rack" and "right wing rack", there while the upgrade's stat is (`needs`, as the Spartan's cradle). No pylon is asked for: it is part of the upgrade, and from above the
+    wing hides it. **The kit draws each bomb and takes it off as it leaves**, so the eight-bomb overlay staged by the exporter is not used; its one bomb is.
+- **GS25. Ten missiles in the ramp** [O, as GS24]: the AGM-176 Griffin, about 20 kg with its tube and a 5.9 kg warhead [S], in a ten-tube launcher at the ramp [S].
+  - **It follows what it was aimed at**, by laser: her television set must light the target until it lands, 120 cells off by day and 60 in the dark. Smoke, a roof, fog and heavy rain or snow break the line.
+  - Quick, 40 cells a second, and small: 40 damage within 1.9 cells. For a raider's vehicle on the move, or one person among many.
+  - The tubes fire through the shut ramp, so nothing opens and nothing is seen from outside.
+- **GS37. From her circle or on a run, the player's choice** [O: "Your choice each time", then "One button, right-click to change", 30 Dec 2026]. One button for each weapon; its text says which way it is set, right-click
+  changes it, as it does a very large bomb's burst, and she remembers it.
+
+  | | From the circle | On a run |
+  | --- | --- | --- |
+  | Reach | 80 cells: a weapon let go sideways must turn first | 120 cells, a missile's still held to its light |
+  | Her guns | Keep firing | Silent until she is back |
+  | Her way | Unchanged | Out of the circle, along a line, and back |
+  | Targets | Up to four, one every second and a half | The same |
+
+  - **The code**: only the run exists today (`noseDegrees` 45, a laid line). Letting go from wherever she flies is a new way for a guided run kind: no line, no path, each weapon leaving once its target is in reach. The placer, the
+    warning about friends (AR7), the light, the falling and the burst are used as they are. The pilot need not see the ground at night for it: her operators aim.
+  - In data on the run kind, so any author's aircraft can have it. **The F-35B's weapons keep their run** [A].
+- **GS38. The loadmaster reloads the tubes in flight** [O, with GS24's answer]. The real launcher can be [S]. Spare missiles ride in her cargo; with somebody able in the loadmaster's seat an empty tube takes one every 20 seconds of
+  flight. On the ground haulers fill them as they fill any station. A station says which seat may reload it and how long one takes, so another aircraft's hold can use the same.
+- **GS39. One research** [O: "One new research after hers", 30 Dec 2026]: "precision strike package", 3,500, after the four-engined gunship. It unlocks the four fits and both weapons. It needs its line in the joint research fields.
+- **GS40. Making and selling the weapons** [A]: each is made whole at the machining table or the fabrication bench, by [the munitions' rule](../archive/aircraft-munitions.md) (real empty weight in steel, 3.5 chemfuel a kilogram of
+  explosive, 0.23 FSX with Combat Extended).
+
+  | | Steel | Chemfuel | Components | Advanced |
+  | --- | --- | --- | --- | --- |
+  | GBU-39 (16 kg of explosive [S]) | 200 | 56 | 3 | 1 |
+  | Griffin (its motor counted with the warhead) | 25 | 25 | 2 | 1 |
+
+  They carry the munitions tag (`DThorga_Munitions`): arms dealers sell them. Each burns and bursts in store as a shell does. Neither uses the F-35B's guidance kits, which wait for their pictures.
 - **GS26. The laser** (sketch): cancelled before it flew. If ever built it is labelled fiction.
+
+### Who it takes to fight her fully
+
+| | Pilots | Sensors | Guns | In all |
+| --- | --- | --- | --- | --- |
+| As built, three guns and three sensors | 2 | 3 | 1 + 1 + 2 | **9** |
+| With the 30 mm gun | 2 | 3 | 1 + 2 | **8** |
+| With the console too | 2 | 1 | 1 + 2 | **6** |
+| And reloading the ramp tubes in flight | | | loadmaster | **7** |
+
+The real Ghostrider flies with nine: two pilots, two officers, a sensor operator and four gunners and loaders ([Defense News, 2022](https://www.defensenews.com/air/2022/11/10/special-ops-airmen-get-fewer-new-gunships-than-promised/) [S]).
+
+### Weight
+
+Everything she can fit comes to about 4,900 kg of her 5,000 today. With the 30 mm in place of two guns (-800), wing racks (300, two real ones at 145 kg [P]), tubes (150) and console (150), it is about **4,700 kg**, which leaves room for
+fifteen spare missiles. What hangs on her stations counts in her take-off weight (about 1,240 kg in all), not in her cargo room.
+
+### What outside notices
+
+Radars see her from further with bombs under her wings (`outsideSquareMetres`), never for what is in the ramp. The town struck counts its dead (GS32). Arms dealers sell her weapons. Whoever listens hears her radar as before.
+
+### Risk and settings
+
+**Moderate, and no new setting** [A]. The dangers are ones the game has: a bomb that lands where it was sent, with friends counted first (AR7), and stores that burst when she burns (JW16, behind its own setting). Both are seen coming.
+
+### Other factions
+
+The rules are any faction's: one whose console officer is hit goes blind, and a captured one keeps her fits and what hangs on her. Nothing gives an enemy's Spooky II the order to let go of a guided weapon: that is `fa-s7`'s. Raiders never
+bring her.
+
+### Its cost
+
+Nothing until an order is given. Then one look for each weapon still aboard while she flies, four times a second [A], beside what a falling guided store costs already. The console is one more seat read where a sensor's seat is read now. To be measured
+with her three guns, whose recording is still wanted.
+
+### The pieces
+
+| Piece | What | Needs |
+| --- | --- | --- |
+| `gs-s6.1` | The research and the 30 mm gun (GS22, GS39). Defs only | Her picture and icon are made |
+| `gs-s6.2` | The fire-control console (GS23) | Its icon is made |
+| `gs-s6.3` | Wing bombs, and letting go from the circle (GS24, GS37, GS40) | The bomb's picture and the icon are made; the exporter writes it once more as an item |
+| `gs-s6.4` | Ramp missiles and reloading them in flight (GS25, GS38, GS40) | **One picture of the missile**: paid, two tries, at most US$0.30, then the owner's pick [O, 30 Dec 2026]. That takes her total to US$4.28 of US$5 |
+
+**Each piece must also**: add its nodes to `config/fitting-depth.json` and the fittings catalogue, a row for each weapon in `config/trade-stock.json`, the research in Signals and Society's `JointFields.xml`, and her chapter of the guide. In
+`export_ac130u.py`, `Gun30` leaves `WAITS_FOR` with the first piece.
+
+### What the plan changed
+
+- **The wait on `f35-s3.4` is gone.** GS24 said the first real weapons wait for their pictures. The F-35B's do; the GBU-39's picture was picked on 29 Dec 2026, with hers. The stores kit it hangs on is built
+  (`f35-s3.2`, `f35-s3.5`).
+- **"With it she fights fully with nine aboard, not thirteen" was wrong** (GS23). Nine already do all there is: the flight engineer, the navigator, the electronic warfare officer and the loadmaster have no task of their own. The console had to do more to be
+  worth fitting. The loadmaster gets one here; the other three stay as they are.
+- **"One fewer gun and two fewer gunners" was wrong** (GS22): one gunner fewer, since the owner's seats of 30 Dec 2026 put one at each smaller gun.
+- **GBU-53/B is the F-35B's later small bomb** ([weapons and stores](vehicle-f35b-stores.md#the-first-weapons)); this one is the GBU-39, which that jet does not take from here [A].
+
+### Sources for this section
+
+Read on 30 Dec 2026 from search summaries, not page by page; open a page before its figure is shown to players.
+
+- The 30 mm gun: [Northrop Grumman's GAU-23 sheet](https://cdn.northropgrumman.com/-/media/wp-content/uploads/GAU23-30mm-Bushmaster-Chain-Gun.pdf) [P].
+- The bomb and its rack: [Boeing's product card](https://www.boeing.com/resources/boeingdotcom/defense/weapons-weapons/images/small_diameter_bomb_product_card.pdf) and
+  [Boeing Canada](https://boeing.ca/products-and-services/defense-space-security/small-diameter-bomb) [P]; [Wikipedia](https://www.wikipedia.com/wiki/GBU-39_SDB) for the explosive [S]. Boeing's older card gives 122 kg, most others 130.
+- The missile: [Wikipedia](https://en.wikipedia.org/wiki/AGM-176_Griffin) and [Air & Space Forces](https://www.airandspaceforces.com/weapons/agm-176-griffin) [S]. Its ten-tube launcher, reloaded in flight:
+  [Defense Media Network](https://defensemedianetwork.com/stories/afsoc-ac-130-gunships/2) [S], of the older AC-130W.
 
 ## What can go wrong with her (sketches, slice `gs-s8`)
 
@@ -453,7 +573,7 @@ are for the air, the plates and bottles always count. One we capture keeps what 
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | **Built, 30 Dec 2026** ([as built](#as-built-her-guns-slice-gs-s3-30-dec-2026)). A recording of three guns aiming at once is still wanted |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | **Built, 30 Dec 2026** ([as built](#as-built-her-eyes-slice-gs-s4-30-dec-2026)) |
 | `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | **Built, 30 Dec 2026** ([as built](#as-built-keeping-her-alive-slice-gs-s5-30-dec-2026)) |
-| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control package, wing stores, ramp tubes (GS22 to GS25) | `gs-s3`; `f35-s3` (its piece `f35-s3.4`) |
+| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control console, wing bombs, ramp missiles (GS22 to GS25, GS37 to GS40) | `gs-s4`; **planned, waits for a go** ([its pieces](#the-pieces)) |
 | `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |
 | `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |
 

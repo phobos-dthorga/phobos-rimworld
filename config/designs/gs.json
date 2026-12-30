@@ -140,17 +140,45 @@
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/",
+        "mods/PhobosVehicles/Mods/CombatExtended/Patches/",
+        "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/JointFields.xml",
         "src/PhobosFramework.Vehicles/Stores/",
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework.Vehicles/Defs/AttackRunDefs.cs",
+        "src/PhobosFramework.Vehicles/Sensors/",
+        "assets/phobos-vehicles/",
         "config/trade-stock.json",
+        "config/fitting-depth.json",
         "record: docs/development/aircraft/vehicle-ac130u.md",
         "record: docs/development/aircraft/vehicle-f35b-stores.md"
       ],
       "go": "waits",
-      "after": ["gs-s3", "f35-s3"],
-      "waits": [
-        "the first real weapons and their pictures (piece f35-s3.4 of the F-35B's list)"
-      ],
-      "rows": ["GS22-GS25"]
+      "after": ["gs-s3", "gs-s4"],
+      "rows": ["GS22-GS25", "GS37-GS40"],
+      "pieces": [
+        {
+          "id": "gs-s6.1",
+          "name": "One research for all four fits, and the 30 mm gun in place of the 25 and the 40 mm",
+          "rows": ["GS22", "GS39"]
+        },
+        {
+          "id": "gs-s6.2",
+          "name": "The fire-control console: one officer works all three sensors, so six people fight her fully",
+          "rows": ["GS23"]
+        },
+        {
+          "id": "gs-s6.3",
+          "name": "Eight small guided bombs under the wings, let go from her circle or on a run",
+          "rows": ["GS24", "GS37", "GS40"]
+        },
+        {
+          "id": "gs-s6.4",
+          "name": "Ten small missiles in the ramp that follow what moves, and the loadmaster reloading them in flight",
+          "rows": ["GS25", "GS38", "GS40"],
+          "waits": ["the missile's picture: paid, two tries, at most US$0.30 (the owner, 30 Dec 2026), then the owner's pick"]
+        }
+      ]
     },
     {
       "id": "gs-s7",
