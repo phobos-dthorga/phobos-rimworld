@@ -1,0 +1,45 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Kit;
+using Phobos.Industry.Pits;
+using Phobos.ModKit.Preview;
+using Phobos.ModKit.Preview.RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Previews;
+
+/// <summary>A pit's page on the world map, drawn from made-up figures, since a real pit needs a world. The words are the mod's own.</summary>
+public sealed class PitScenes : IScenes
+{
+    const float Width = WITab_PhobosPit.PageWidth;
+
+    public void Add(SceneList scenes)
+    {
+        scenes.Part("pit-page", "A brown coal pit at work, with people living there and hired hands", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Working()));
+        scenes.Part("pit-page-silent", "A pit with no radio, still being built", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Silent()));
+    }
+
+    static string Say(string key, params NamedArgument[] with) => ("PhobosPit_" + key).Translate(with).Resolve();
+
+    static string T(string tonnes) => Say("Tonnes", tonnes.Named("COUNT"));
+
+    static PitPagePart Part(string key, params string[] lines) => new(Say("Part" + key), lines.ToList());
+
+    static PitPage Working() => new("Brown coal pit", new List<PitPagePart>
+    {
+        Part("Digging", Say("PageNow", T("3.8").Named("TONNES")), Say("PageLately", T("3.6").Named("TONNES"))),
+        Part("Store", Say("LineStore", T("22.4").Named("TONNES"), "brown coal".Named("WHAT"), T("40").Named("MOST"))),
+        Part("Hands", Say("PageHired", 8.Named("COUNT"), 8.Named("WANTED"), 12.Named("MOST")), Say("PagePurse", 1480.Named("SILVER"), "12 days".Named("TIME")),
+            Say("PageLives", 3.Named("COUNT"), "Twik, Agnesh and Beep".Named("PEOPLE")), Say("PageLarder", "26.5".Named("DAYS"))),
+        Part("Left", Say("LineLeft", T("1,120").Named("TONNES"), "5.2 years".Named("TIME")) + " " + Say("Presses")),
+    });
+
+    static PitPage Silent() => new("Brown coal pit", new List<PitPagePart>
+    {
+        Part("Digging", Say("Silent", "2 component and 40 steel".Named("COST")), "PhobosSite_Lacks".Translate("the loading place".Named("STAGE"), 4.Named("NUMBER"), 4.Named("ALL"), "0%".Named("DONE"), "150 steel, 2 component".Named("MISSING")).Resolve()),
+        Part("Store", Say("LineStore", T("2.1").Named("TONNES"), "brown coal".Named("WHAT"), T("4").Named("MOST")) + " " + Say("AsOf", "9 days".Named("AGO"))),
+        Part("Hands", Say("PageHiredNone", 4.Named("MOST")), Say("PageNobodyLives")),
+        Part("Left", Say("LineLeftOnly", T("860").Named("TONNES")) + " " + Say("PressesNot")),
+    });
+}

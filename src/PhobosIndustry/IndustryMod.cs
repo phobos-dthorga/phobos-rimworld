@@ -61,7 +61,7 @@ public class IndustryMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Industry";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.11.3";
+    public const string ModVersion = "0.12.0";
     public const string LogPrefix = "[D'thorga Industry]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Industry");
@@ -97,7 +97,7 @@ public class IndustryMod : SettingsBookMod
             () => Settings.pollute, x => Settings.pollute = x, SmokeLevel.Light, SmokeLevels, x => ("PhobosIndustry_Pollute" + x).Translate());
         SetupSettings.Tick("industry.smokeWarns", this, () => "PhobosIndustry_SettingSmokeWarns".Translate(), () => "PhobosIndustry_SettingSmokeWarnsDesc".Translate(),
             () => Settings.smokeWarns, x => Settings.smokeWarns = x, true);
-        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").Log());
+        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").On("pits").Log());
     }
 
     static void DrawGeneral(SettingsList list)

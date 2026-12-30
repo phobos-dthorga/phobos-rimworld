@@ -3,9 +3,9 @@
 Manufacturing, trade and enterprise across a living world.
 
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
-running colony and safe to remove.
+running colony, and safe to remove once your own pits are given up.
 
-Version 0.11.3, built 28 December 2026 for House D'thorga.
+Version 0.12.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -15,12 +15,22 @@ Version 0.11.3, built 28 December 2026 for House D'thorga.
   at most.
 - **You read about towns you have heard from.** Trade with a town, hear it on your radio or ask it for news; the others build unseen.
 - **Needs D'thorga Framework and D'thorga Signals and Society**, both loaded before it. **RimWorld 1.7 only.**
-- **Safe to add to a running colony, and safe to remove**: the halls go with it, their towns get used to it at once, and nothing of
-  yours is ever in one. Every mod's steps are in
+- **Safe to add to a running colony. Before removing it, give up any pit of yours**, so that nobody of your colony is left living in one, and
+  bring its coal home or sell it. Towns' halls go with it and their towns get used to it at once. Every mod's steps are in
   [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 - **It never brings raids or other threats.**
+- **Brown coal and the pits have no pictures of their own yet**: they borrow the game's until ours are picked.
 
 ## What it does
+
+### Pits of your own
+
+**Dig brown coal on the world map**, in a pit your caravans open, build in four stages and empty. Survey low, wet ground to find a seam; the world's
+seed says where coal lies, how much, and whether it can be pressed into briquettes. A camped caravan digs with its machines, people of yours
+may live there, and towns nearby send hired hands. **It has no map**, and with nobody there it does nothing. How to run one is in
+[Pits of your own](../../docs/player-guide/pits.md).
+
+### Towns' own works
 
 Once a quadrum every other people's town looks at what it makes and lacks, and may start one work:
 
@@ -92,6 +102,9 @@ In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places
 | Smoke warns before reaching your home | A letter a quadrum before smoke first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. Needs Biotech | On |
 
 ## For modders
+
+**A quarry, an iron cut or any other open pit is a Def, with no code**: a WorldObjectDef of the class `Phobos.Industry.Pits.WorldObject_PhobosPit` with a
+**PhobosPitExtension**, as in [Pits.xml](Common/Defs/Phobos/Industry/Pits.xml), says what is dug, in what rock and country, and by which stages it is built.
 
 Another mod adds a kind of hall with a **PhobosHallKindDef** in XML alone; this mod's
 [HallKinds.xml](Common/Defs/Phobos/Industry/HallKinds.xml) says what each field does. A kind of place on the world map (a mine, a farm) is a

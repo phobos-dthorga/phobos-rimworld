@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D'thorga Industry 0.12.0: pits of the colony's own on the world map (docs/development/world/open-cut.md, slice hm-s10.1). -->
+<LanguageData>
+  <PhobosPit_Kilograms>{COUNT} kg</PhobosPit_Kilograms>
+  <PhobosPit_Tonnes>{COUNT} t</PhobosPit_Tonnes>
+  <PhobosPit_LastsUnknown>unknown</PhobosPit_LastsUnknown>
+
+  <!-- What is said of a tile's ground. -->
+  <PhobosPit_GroundSeam>{WHAT} under the soil: about {TONNES}, enough for a pit.</PhobosPit_GroundSeam>
+  <PhobosPit_GroundMaybe>{WHAT} may lie under country like this. A survey would tell.</PhobosPit_GroundMaybe>
+  <PhobosPit_Presses>It would press into briquettes.</PhobosPit_Presses>
+  <PhobosPit_PressesNot>It will not press into briquettes.</PhobosPit_PressesNot>
+
+  <!-- Founding one. -->
+  <PhobosPit_Found>Open a pit</PhobosPit_Found>
+  <PhobosPit_FoundDesc>Open a pit here to dig {WHAT}. It is built in stages, from what your caravans bring, and dug by whoever is there: your people, their machines, or hired hands. Look for a seam by surveying the ground first.</PhobosPit_FoundDesc>
+  <PhobosPit_Taken>Something stands on this tile already.</PhobosPit_Taken>
+  <PhobosPit_NotSurveyed>Survey the ground here first, to know what lies under it.</PhobosPit_NotSurveyed>
+  <PhobosPit_NoSeam>The survey found no {WHAT} worth a pit here.</PhobosPit_NoSeam>
+  <PhobosPit_Short>The first stage takes {COST}, and the caravan does not carry it.</PhobosPit_Short>
+  <PhobosPit_FoundConfirm>{CARAVAN} opens a {PIT} here.\n\nAbout {TONNES} of {WHAT} lie under the soil.</PhobosPit_FoundConfirm>
+  <PhobosPit_FoundStages>What it takes, stage by stage. The first is paid now:</PhobosPit_FoundStages>
+  <PhobosPit_FoundRiver>The first stage pays for a bank as well, to keep the river out.</PhobosPit_FoundRiver>
+  <PhobosPit_FoundHands>Four people dig about {KILOGRAMS} kg a day by hand, and more with machines. Towns near enough could send up to {HANDS} hired hands, at {PAY} silver a day each.</PhobosPit_FoundHands>
+  <PhobosPit_Founded>{CARAVAN} has opened a {PIT}. Leave people there to build it, and bring what the next stage takes.</PhobosPit_Founded>
+
+  <!-- Its pane and its page. -->
+  <PhobosPit_Tab>Pit</PhobosPit_Tab>
+  <PhobosPit_LineStore>{TONNES} of {WHAT} waiting, room for {MOST}.</PhobosPit_LineStore>
+  <PhobosPit_LineDigs>Digging {TONNES} a day; {LATELY} a day over the last quadrum.</PhobosPit_LineDigs>
+  <PhobosPit_LineLeft>{TONNES} still in the ground: {TIME} at this pace.</PhobosPit_LineLeft>
+  <PhobosPit_LineLeftOnly>{TONNES} still in the ground.</PhobosPit_LineLeftOnly>
+  <PhobosPit_AsOf>(as of {AGO} ago)</PhobosPit_AsOf>
+  <PhobosPit_NeverHeard>(no word yet)</PhobosPit_NeverHeard>
+  <PhobosPit_IdleEnded>Everything is dug out.</PhobosPit_IdleEnded>
+  <PhobosPit_IdleBuilding>Nobody can dig until the first bench is cut.</PhobosPit_IdleBuilding>
+  <PhobosPit_IdleFull>Digging has stopped: the loading place is full. Send a caravan to fetch some.</PhobosPit_IdleFull>
+  <PhobosPit_IdleNobody>Nobody is digging. Camp a caravan here, settle people in the pit, or hire hands.</PhobosPit_IdleNobody>
+  <PhobosPit_PartDigging>Digging</PhobosPit_PartDigging>
+  <PhobosPit_PartStore>Store</PhobosPit_PartStore>
+  <PhobosPit_PartHands>People</PhobosPit_PartHands>
+  <PhobosPit_PartLeft>Left in the ground</PhobosPit_PartLeft>
+  <PhobosPit_Silent>No word comes from here. A radio would tell you what is dug ({COST}, brought by a caravan); so would a power line to the pit.</PhobosPit_Silent>
+  <PhobosPit_PageNow>About {TONNES} a day, with the people there now.</PhobosPit_PageNow>
+  <PhobosPit_PageLately>{TONNES} a day, last quadrum.</PhobosPit_PageLately>
+  <PhobosPit_PageNoStore>Nothing can be kept here until the first bench is cut.</PhobosPit_PageNoStore>
+  <PhobosPit_PageHired>Hired hands: {COUNT} of the {WANTED} you want. Towns near enough can send {MOST}.</PhobosPit_PageHired>
+  <PhobosPit_PageHiredNone>No hired hands. Towns near enough could send {MOST}.</PhobosPit_PageHiredNone>
+  <PhobosPit_PagePurse>{SILVER} silver for their pay: {TIME}.</PhobosPit_PagePurse>
+  <PhobosPit_PageNobodyLives>None of your people live here.</PhobosPit_PageNobodyLives>
+  <PhobosPit_PageLives>{COUNT} of your people live here: {PEOPLE}.</PhobosPit_PageLives>
+  <PhobosPit_PageLarder>Food for {DAYS} days.</PhobosPit_PageLarder>
+
+  <!-- Its stages. -->
+  <PhobosPit_CannotDigYet>Nobody can dig yet.</PhobosPit_CannotDigYet>
+  <PhobosPit_CanDig>People can dig here now, and up to {TONNES} can wait to be fetched.</PhobosPit_CanDig>
+  <PhobosPit_StageDoneLabel>Pit: a stage done</PhobosPit_StageDoneLabel>
+  <PhobosPit_StageDone>At the {PIT}, {STAGE} is done. {CAN}\n\nNext comes {NEXT}. Bring {COST}.</PhobosPit_StageDone>
+  <PhobosPit_DoneLabel>Pit finished</PhobosPit_DoneLabel>
+  <PhobosPit_Done>At the {PIT}, {STAGE} is done, and the pit is complete. {CAN}</PhobosPit_Done>
+
+  <!-- What a day may say. -->
+  <PhobosPit_Full>The {PIT} has no more room: {TONNES} wait to be fetched, and digging has stopped.</PhobosPit_Full>
+  <PhobosPit_EndingLabel>Pit running out</PhobosPit_EndingLabel>
+  <PhobosPit_Ending>The seam at the {PIT} is getting thin. About {TONNES} of {WHAT} are left: {TIME} at the pace it is dug now.</PhobosPit_Ending>
+  <PhobosPit_EndLabel>Pit dug out</PhobosPit_EndLabel>
+  <PhobosPit_End>The last {WHAT} has been dug at the {PIT}. What lies there can still be fetched. Then bring your people home and give the pit up.</PhobosPit_End>
+
+  <!-- Hired hands. -->
+  <PhobosPit_Hire>Hire hands</PhobosPit_Hire>
+  <PhobosPit_HireDesc>How many people from towns nearby should dig here, at {PAY} silver a day each, food included. Each friendly or neutral town within {TILES} tiles sends up to {EACH}. They come once there is silver at the pit to pay them, dig every day, and go home the day it runs out. They only dig: building is for your own people.</PhobosPit_HireDesc>
+  <PhobosPit_HireNone>Nobody</PhobosPit_HireNone>
+  <PhobosPit_HireCount>{COUNT} people, {PAY} silver a day</PhobosPit_HireCount>
+  <PhobosPit_HireNow>(now)</PhobosPit_HireNow>
+  <PhobosPit_HireNobody>no friendly or neutral town within {TILES} tiles</PhobosPit_HireNobody>
+  <PhobosPit_HireFewer>the towns nearby can send {MOST}</PhobosPit_HireFewer>
+  <PhobosPit_Unpaid>{COUNT} of the hired hands at the {PIT} went home: there was no silver left to pay them.</PhobosPit_Unpaid>
+  <PhobosPit_CalledHome>{COUNT} of the hired hands at the {PIT} were called home by their towns.</PhobosPit_CalledHome>
+
+  <!-- A caravan at the pit. -->
+  <PhobosPit_Load>Load the caravan</PhobosPit_Load>
+  <PhobosPit_LoadDesc>Take {WHAT} from the loading place. Each piece weighs a kilogram.</PhobosPit_LoadDesc>
+  <PhobosPit_LoadNothing>Nothing lies here to be fetched.</PhobosPit_LoadNothing>
+  <PhobosPit_LoadCarries>As much as the caravan can carry ({COUNT})</PhobosPit_LoadCarries>
+  <PhobosPit_LoadHeavy>The caravan can carry no more</PhobosPit_LoadHeavy>
+  <PhobosPit_LoadCount>{COUNT}</PhobosPit_LoadCount>
+  <PhobosPit_Loaded>{CARAVAN} has loaded {COUNT} {WHAT}.</PhobosPit_Loaded>
+  <PhobosPit_Food>Leave food</PhobosPit_Food>
+  <PhobosPit_FoodDesc>Leave food for those who live here, the plainest first. It keeps. There is enough for {DAYS} days now.</PhobosPit_FoodDesc>
+  <PhobosPit_FoodNone>The caravan carries no food that would do.</PhobosPit_FoodNone>
+  <PhobosPit_FoodAll>All of it ({FOOD} nutrition)</PhobosPit_FoodAll>
+  <PhobosPit_FoodDays>For {DAYS} days ({FOOD} nutrition)</PhobosPit_FoodDays>
+  <PhobosPit_FoodLeft>{CARAVAN} left {FOOD} nutrition of food at the {PIT}.</PhobosPit_FoodLeft>
+  <PhobosPit_Silver>Silver for pay</PhobosPit_Silver>
+  <PhobosPit_SilverDesc>Leave silver to pay the hired hands with, or take back what lies here: {SILVER} now.</PhobosPit_SilverDesc>
+  <PhobosPit_SilverNone>The caravan has no silver, and none lies here.</PhobosPit_SilverNone>
+  <PhobosPit_SilverGive>Leave {SILVER} silver</PhobosPit_SilverGive>
+  <PhobosPit_SilverGiveAll>Leave all {SILVER} silver</PhobosPit_SilverGiveAll>
+  <PhobosPit_SilverTake>Take back the {SILVER} silver here</PhobosPit_SilverTake>
+  <PhobosPit_SilverLeft>{CARAVAN} left {SILVER} silver at the {PIT}.</PhobosPit_SilverLeft>
+  <PhobosPit_Radio>Set up a radio</PhobosPit_Radio>
+  <PhobosPit_RadioDesc>Set up a radio at the pit, so that you can read from home what is dug and what waits. Takes {COST}.</PhobosPit_RadioDesc>
+  <PhobosPit_RadioShort>This takes {COST}, and the caravan does not carry it.</PhobosPit_RadioShort>
+  <PhobosPit_RadioUp>The {PIT} has a radio now: you can read from home what is dug and what waits.</PhobosPit_RadioUp>
+
+  <!-- Living there. -->
+  <PhobosPit_Stay>Settle people here</PhobosPit_Stay>
+  <PhobosPit_StayDesc>Somebody of the caravan stays to live at the {PIT}, and digs there every day. They need food left for them. When it runs out they set out as a caravan of their own. You can call them out at any time.</PhobosPit_StayDesc>
+  <PhobosPit_StayNobody>There is nobody in the caravan who could stay.</PhobosPit_StayNobody>
+  <PhobosPit_StayAll>Everybody who can</PhobosPit_StayAll>
+  <PhobosPit_StayOne>{PERSON} (digs about {KILOGRAMS} kg a day)</PhobosPit_StayOne>
+  <!-- Each follows a name and a colon. -->
+  <PhobosPit_StaySeated>is seated in a vehicle</PhobosPit_StaySeated>
+  <PhobosPit_StayGuest>is only your guest</PhobosPit_StayGuest>
+  <PhobosPit_StayYoung>is too young</PhobosPit_StayYoung>
+  <PhobosPit_StayIll>is not well enough</PhobosPit_StayIll>
+  <PhobosPit_StayPregnant>is pregnant</PhobosPit_StayPregnant>
+  <PhobosPit_StayNoMining>cannot mine</PhobosPit_StayNoMining>
+  <PhobosPit_StayLast>is needed to lead the caravan</PhobosPit_StayLast>
+  <PhobosPit_Out>Call people out</PhobosPit_Out>
+  <PhobosPit_OutDesc>People who live in the pit set out from it as a caravan, with food from its larder for the road.</PhobosPit_OutDesc>
+  <PhobosPit_OutAll>Everybody ({COUNT})</PhobosPit_OutAll>
+  <PhobosPit_SetOut>{PEOPLE} set out from the {PIT}.</PhobosPit_SetOut>
+  <PhobosPit_Died>{PERSON} died at the {PIT}.</PhobosPit_Died>
+  <PhobosPit_Hungry>There is not enough food left at the {PIT}. Those who live there will leave tomorrow unless some is brought.</PhobosPit_Hungry>
+  <PhobosPit_StarvedLabel>Pit left for want of food</PhobosPit_StarvedLabel>
+  <PhobosPit_Starved>The food at the {PIT} ran out, and those who lived there packed up. They stand beside it as a caravan and wait for your word.</PhobosPit_Starved>
+  <PhobosPit_LastLabel>Only the pit is left</PhobosPit_LastLabel>
+  <PhobosPit_Last>Word reached the {PIT}: nobody of your colony is left anywhere else. Those who lived there have set out as a caravan, and it is up to them now.</PhobosPit_Last>
+
+  <!-- Its end. -->
+  <PhobosPit_GiveUp>Give the pit up</PhobosPit_GiveUp>
+  <PhobosPit_GiveUpDesc>Leave the {PIT} for good. People who live there set out as a caravan. Whatever lies there is lost.</PhobosPit_GiveUpDesc>
+  <PhobosPit_GiveUpConfirm>Give the {PIT} up for good?\n\n{TONNES} waiting to be fetched and {SILVER} silver for pay will be lost. People who live there set out as a caravan. The seam stays in the ground, and a new pit can be opened here with what is left of it.</PhobosPit_GiveUpConfirm>
+</LanguageData>

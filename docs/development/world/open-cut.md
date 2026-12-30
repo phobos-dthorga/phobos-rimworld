@@ -1,8 +1,9 @@
 # The open cut and its dredger: the design of slice hm-s10 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM370 to HM399, slice hm-s10 in six pieces. **Designed:** a brown coal pit as
-a place on the world map, its dredger, a briquette and gas works beside it, a conveyor as a world line, a pit fire, and a town that
-stands on the coal. **A sketch still:** walking the pit's floor (hm-s16). **Waits on:** the owner's go.
+**Status (30 Dec 2026):** the pit is built (hm-s10.1, D'thorga Industry 0.12.0). **Next, with their go:** briquettes and a power station
+(hm-s10.3), then the pit fire (hm-s10.5). **Designed, no go:** the dredger, the conveyor, a town on the coal, and town gas and char
+(hm-s10.7), which wait for something that burns them. **A sketch still:** walking the pit's floor (hm-s16). **Waits for the owner:** picking
+the pictures.
 
 **What this is:** the full design of "The open cut and its dredger" in
 [Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM41 to HM44 there).
@@ -10,6 +11,17 @@ stands on the coal. **A sketch still:** walking the pit's floor (hm-s16). **Wait
 **The marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** a
 named source, in [Sources](#sources); **[code]** read in our code, Defs or records on 30 Dec 2026; **[C]** general knowledge,
 unsourced; **[mine]** the agent's arithmetic.
+
+## The owner's answers of 30 Dec 2026
+
+They started the build from its button, saw the plan first, and answered four cards [O]:
+
+| Asked | Their answer | What follows |
+| --- | --- | --- |
+| Who digs? A camped caravan, people who live there, or hired hands | "All three as possible options? We have our Fossor excavator too, and there might be possible, third-party, tie-ins as well." | All three are built. Whatever a mod does to mining speed, its mechanoids that mine, machines told to our kit and outposts next door count by themselves |
+| Town gas and char now, or with what burns them? | "Wait for their users" | HM382 and HM383 are a piece of their own, hm-s10.7 |
+| Pictures: made here, or paid? | "Paid option, since it's technically an 'in-world' graphic." | Map marks and goods go the paid way, two tries each; buttons use the game's own icons |
+| Is the plan right? | "Yes, build all three in order" | hm-s10.1, then hm-s10.3, then hm-s10.5, each finished before the next |
 
 ## Read this first
 
@@ -44,6 +56,25 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM373 | **The pit keeps a store**, and says what is in it from afar once it has a radio or a line | **Lets** a caravan be sent only when it pays | None |
 | HM374 | **Its life is counted**: a field holds a sum of coal, ending in 8 to 20 years [A], warned a year ahead, as our mines are (IN29) | **Changes** what is planned after it | None |
 | HM375 | **Limestone and clay by the same kind** [A]: the place's Def says what is dug, so a quarry for [cement](../machines-and-chemistry/kiln-and-cement.md) is the same place with another good and no dredger. A mine of the player's own had no row before (HM197): **iron ore from the player's own cut is this** | **Lets** a furnace own its ore | None |
+
+**As built (hm-s10.1), where it differs or says more** [A unless marked]:
+
+- **The seam's size goes by 1,500 kg a day**, so that 8 to 20 years come to 720 to 1,800 t. Four people by hand would need far longer; a crew with an
+  excavator, or twelve hired hands, about that.
+- **Hills and height count beside rain and rock**: none under mountains or above 1,200 m. Sandstone or limestone is best; other rock counts two fifths.
+- **One crew's machines speed up eight people at most**, so an excavator is not shared by a crowd.
+- **The pit has two ways of being fed**: a caravan feeds itself, and people who live there eat from a larder that does not spoil (simplified). They are the
+  game's own world pawns, kept by its own list, with their needs at rest as for everybody off a map [code].
+- **The game ends when nobody is left on a map or in a caravan** [code], so those at a pit set out by themselves then.
+- **Coal dug stays dug**: a pit given up and opened again finds what was left.
+- **HM375's quarries**: cement is not built yet, so no quarry is shipped. The kind is ready: another Def, no code.
+- **HM399's bank is built here**, 150 wood in the first stage, since it belongs to it.
+- **No nuisance**: raw coal is in nobody's bill, only a fuel among others; it replaces wood where the player likes; it comes by the hundred; towns sell it from
+  the first day; nothing about it needs watching.
+
+**What it burns as.** Victoria's brown coal gives 5.8 to 11.5 MJ/kg as dug, the water's share taken off [S]; 7 is taken [A]. The game's wood comes to the
+same 7 MJ a piece: 22 wood a day do in its generator what 4.5 chemfuel do, at our 34.2 MJ each [code, mine]. So a piece of coal burns as a piece of wood
+and weighs two and a half times as much. Coal is a mix with no formula, so `substance-estimate`, which works from a molecule, cannot say anything of it.
 
 **It is not counted in the 40 places that other factions may hold** [A]: that cap was asked of the owner for other factions' places, and
 as built it closes the weakest for a better one [code]. A player's pit must never be closed that way.
@@ -163,6 +194,8 @@ work. It comes after the first visits to halls (wi-s7), which it shares its way 
 
 ## Sources
 
+- **The coal's heat.** [Coal](https://resources.vic.gov.au/geology-exploration/coal), Victoria's Department of Energy, Environment and Climate Action
+  (Resources Victoria): 48 to 70 parts of water in 100, 5.8 to 11.5 MJ/kg net as dug. Read as a search summary.
 - **The fire.** [Hazelwood Power Station](https://en.wikipedia.org/wiki/Hazelwood_Power_Station), Wikipedia, on the
   [Hazelwood Mine Fire Inquiry](https://www.premier.vic.gov.au/final-hazelwood-mine-fire-inquiry-report-tabled) (the uncovered faces; eleven
   early deaths). The inquiry's own report was **not read**.

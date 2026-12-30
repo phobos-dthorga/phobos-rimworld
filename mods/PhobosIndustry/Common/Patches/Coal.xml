@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Brown coal burns wherever wood does (D'thorga Industry 0.12.0; docs/development/world/open-cut.md, HM379), one piece for one, as Coal.xml works out. A list that
+       names it already is left alone, and a game with nothing that burns wood is no fault. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter/thingDefs[li="WoodLog" and not(li="PhobosBrownCoal")]</xpath>
+    <value>
+      <li>PhobosBrownCoal</li>
+    </value>
+  </Operation>
+  <!-- Towns count it among fuels. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Phobos.Framework.WorldMap.PhobosGoodsFamilyDef[defName="PhobosGoods_Fuels"]/claims</xpath>
+    <value>
+      <li>PhobosBrownCoal</li>
+    </value>
+  </Operation>
+  <!-- Who sells it, and so who buys it: a town and a bulk caravan, by the hundred. No ship carries it, for it is not worth the cartage. The game reads
+       a range that starts below zero as a chance, and here about two bulk caravans in three have some [A]. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosBrownCoal</thingDef>
+        <countRange>200~600</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosBrownCoal</thingDef>
+        <countRange>-150~300</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

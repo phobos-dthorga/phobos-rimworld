@@ -382,13 +382,17 @@
       "id": "hm-s10",
       "name": "The open cut and its bucket-wheel dredger as a place on the world map, a briquette and gas works beside it, a conveyor as a world line, pit fires, and a town on the coal",
       "state": "firm",
+      "go": {"date": "2026-12-30", "words": "Yes, build all three in order"},
+      "waits": ["the go covers hm-s10.1, hm-s10.3 and hm-s10.5 only: the dredger, the conveyor and the town on the coal (hm-s10.2, hm-s10.4, hm-s10.6) ask their own; hm-s10.7 waits for a building that uses its gas or char (hm-s1.3 or hm-s14)"],
       "rows": ["HM41-HM44", "HM370-HM399"],
       "pieces": [
         {
           "id": "hm-s10.1",
           "name": "The pit: coal by the world's seed, founded and built in stages, dug by hand and machine; quarries by the same kind",
-          "rows": ["HM370-HM375"],
-          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/", "config/works.json", "config/trade-stock.json"]
+          "rows": ["HM370-HM375", "HM399"],
+          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/", "config/works.json", "config/trade-stock.json"],
+          "tests": ["3864", "3865", "3866", "3867", "3868", "3869", "3870", "3871"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.12.0"}]
         },
         {
           "id": "hm-s10.2",
@@ -398,9 +402,9 @@
         },
         {
           "id": "hm-s10.3",
-          "name": "Briquettes, a power station, town gas and char beside the pit (after hm-s10.1)",
-          "rows": ["HM379-HM383"],
-          "touches": ["mods/PhobosIndustry/", "mods/PhobosChemistry/", "config/trade-stock.json"]
+          "name": "Briquettes and a power station beside the pit (after hm-s10.1)",
+          "rows": ["HM379-HM381"],
+          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/", "src/PhobosRadio/", "config/trade-stock.json"]
         },
         {
           "id": "hm-s10.4",
@@ -417,8 +421,14 @@
         {
           "id": "hm-s10.6",
           "name": "A town that stands on the coal: moved fairly, or driven out by the player's own order, and its setting (after hm-s10.1)",
-          "rows": ["HM392-HM399"],
+          "rows": ["HM392-HM398"],
           "touches": ["src/PhobosIndustry/", "src/PhobosFramework.World/"]
+        },
+        {
+          "id": "hm-s10.7",
+          "name": "Town gas and char beside the pit (after hm-s10.3, and once a boiler or a blast furnace burns them)",
+          "rows": ["HM382", "HM383"],
+          "touches": ["mods/PhobosIndustry/", "mods/PhobosChemistry/", "config/trade-stock.json"]
         }
       ]
     },

@@ -42,7 +42,7 @@ Eleven mods. **Needs** is what must be switched on with it, or the mod does not 
 | [D'thorga Weather] | A barometer and a weather screen that tell the days ahead with honest odds, and frost the evening before | D'thorga Framework | [Weather] |
 | [D'thorga Water Tap] | Bottled water kept ready, refilled from your water towers | D'thorga Framework, Dubs Bad Hygiene | [Water tap] |
 | [D'thorga Signals and Society] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio] (twelve chapters) |
-| [D'thorga Industry](../../mods/PhobosIndustry/README.md) | The world's towns build, enlarge and close halls of their own, for reasons you can read | D'thorga Framework, D'thorga Signals and Society | [Towns' own halls](radio-towns.md#towns-own-halls) |
+| [D'thorga Industry](../../mods/PhobosIndustry/README.md) | The world's towns build, enlarge and close halls of their own, for reasons you can read; you dig brown coal in pits of your own | D'thorga Framework, D'thorga Signals and Society | [Towns' own halls](radio-towns.md#towns-own-halls), [pits](pits.md) |
 
 VF is Vehicle Framework, VEF Vanilla Expanded Framework and VFE - Factory Vanilla Furniture Expanded - Factory. **The full
 list of what each mod needs, loads after and works with** is [in getting started](getting-started.md#what-each-mod-needs), made
@@ -190,6 +190,7 @@ the same way; each mod's README lists its own.
 | [Radio](radio.md) | D'thorga Signals and Society | The first station: what to build, noise, antennas and reach |
 | [Talking on the radio](radio-people.md) | D'thorga Signals and Society | Calls to factions, advice, radio watch, calls for help, chats and school |
 | [Towns and neighbours](radio-towns.md) | D'thorga Signals and Society | Which radios each town has, what it remembers, how it changes, favours |
+| [Pits of your own](pits.md) | D'thorga Industry | Digging brown coal on the world map: finding it, building the pit, who digs, fetching it |
 | [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; repeaters, microwave links, road cameras |
 | [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |
 | [Radar, missiles and jamming](radar.md) | D'thorga Signals and Society | Early warning, missile batteries, the over-the-horizon radar, jammers |

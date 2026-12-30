@@ -56,6 +56,15 @@
         "world": {"def": "PhobosRadio_Radar*"},
         "done": "PhobosRadarSite_Done", "share": "PhobosRadarSite_Worked", "brought": "PhobosRadarSite_Brought", "paid": "PhobosRadarSite_Paid"
       }
+    },
+    {
+      "id": "pit",
+      "defs": "WorldObjectDef",
+      "stages": "modExtensions/li[@Class='Phobos.Industry.Pits.PhobosPitExtension']/stages/li",
+      "save": {
+        "world": {"def": "PhobosIndustry_Pit*"},
+        "done": "PhobosPitDone", "share": "PhobosPitWorked", "brought": "PhobosPitBrought", "paid": "PhobosPitPaid"
+      }
     }
   ],
   "bills": {

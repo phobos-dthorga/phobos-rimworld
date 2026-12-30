@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Pits of the colony's own on the world map (D'thorga Industry 0.12.0; docs/development/world/open-cut.md, slice hm-s10.1, HM370 to HM375).
+       A pit is a world object of this class with a PhobosPitExtension: what is dug, the ground it lies in and the stages it is built by are all here, so a
+       quarry or an iron cut is another Def like this one, in this mod or any other, with no code. Every figure is authored [A] unless a line names a source.
+       A pit saves itself and stands in the save under this defName: never rename it. -->
+  <WorldObjectDef>
+    <defName>PhobosIndustry_PitBrownCoal</defName>
+    <label>brown coal pit</label>
+    <description>An open cut in soft brown coal, dug from the top down by whoever is there. It has no map to walk. What is dug lies by the loading place until a caravan fetches it.</description>
+    <worldObjectClass>Phobos.Industry.Pits.WorldObject_PhobosPit</worldObjectClass>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconPriority>45</expandingIconPriority>
+    <selectable>true</selectable>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <inspectorTabs>
+      <li>Phobos.Industry.Pits.WITab_PhobosPit</li>
+    </inspectorTabs>
+    <modExtensions>
+      <li Class="Phobos.Industry.Pits.PhobosPitExtension">
+        <good>PhobosBrownCoal</good>
+        <figures>
+          <!-- The name the world's seed salts this coal's field with: never change it, or every world's coal moves. -->
+          <field>PhobosPit_BrownCoal</field>
+          <!-- Brown coal lies in low, wet country: old swamps under later soil [general knowledge]. -->
+          <rainNone>500</rainNone>
+          <rainFull>1100</rainFull>
+          <lowFull>400</lowFull>
+          <lowNone>1200</lowNone>
+          <!-- Some coal will not press: Morwell's did not, and Yallourn's was brought to the works there (open-cut.md, Sources). -->
+          <leastPress>0.45</leastPress>
+          <leastYears>8</leastYears>
+          <mostYears>20</mostYears>
+          <yearsAtPerDay>1500</yearsAtPerDay>
+          <!-- Four people with no machines dig about 400 kg a day (HM372). -->
+          <eachPerDay>100</eachPerDay>
+        </figures>
+        <!-- Rocks laid down by water, as the coal was. A mod with such a rock of its own adds its defName here with a patch. -->
+        <rocks>
+          <li>Sandstone</li>
+          <li>Limestone</li>
+        </rocks>
+        <stages>
+          <li Class="Phobos.Industry.Pits.PitStage">
+            <label>survey pegs</label>
+            <cost>
+              <WoodLog>30</WoodLog>
+            </cost>
+            <personDays>1</personDays>
+          </li>
+          <li Class="Phobos.Industry.Pits.PitStage">
+            <label>stripping the soil</label>
+            <cost>
+              <WoodLog>200</WoodLog>
+              <Steel>100</Steel>
+            </cost>
+            <personDays>12</personDays>
+          </li>
+          <li Class="Phobos.Industry.Pits.PitStage">
+            <label>the first bench</label>
+            <cost>
+              <WoodLog>100</WoodLog>
+              <Steel>100</Steel>
+            </cost>
+            <personDays>6</personDays>
+            <digs>0.6</digs>
+            <holds>4000</holds>
+          </li>
+          <li Class="Phobos.Industry.Pits.PitStage">
+            <label>the loading place</label>
+            <cost>
+              <WoodLog>150</WoodLog>
+              <Steel>150</Steel>
+              <ComponentIndustrial>2</ComponentIndustrial>
+            </cost>
+            <personDays>8</personDays>
+            <skill>4</skill>
+            <digs>1</digs>
+            <holds>40000</holds>
+          </li>
+        </stages>
+        <!-- A river broke into the Yallourn mine in 2007 and 2012 (open-cut.md, Sources): a pit beside one pays for a bank first. No flood is built (HM399). -->
+        <riverCost>
+          <WoodLog>150</WoodLog>
+        </riverCost>
+        <radioCost>
+          <ComponentIndustrial>2</ComponentIndustrial>
+          <Steel>40</Steel>
+        </radioCost>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+</Defs>

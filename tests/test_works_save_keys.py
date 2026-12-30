@@ -24,6 +24,7 @@ OWNERS = {
     'overhaul': (YARD / 'HullYard.Upkeep.cs', r'overhaul\.Expose\("(\w+)"\)', STAGED),
     'power': (SRC / 'PhobosRadio' / 'PowerLines' / 'PowerStation.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'radar': (SRC / 'PhobosRadio' / 'Services' / 'OverHorizon' / 'RadarSite.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
+    'pit': (SRC / 'PhobosIndustry' / 'Pits' / 'WorldObject_PhobosPit.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
 }
 SAVED = ('done', 'share', 'brought', 'paid')
 ENDING = re.compile(r'Scribe_\w+\.Look\(ref (\w+), saveAs \+ "(\w+)"')

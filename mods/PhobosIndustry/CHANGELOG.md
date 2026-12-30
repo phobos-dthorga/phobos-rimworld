@@ -4,6 +4,32 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-30 - Draft
+
+Dig brown coal in a pit of your own on the world map: slice hm-s10.1 of docs/development/world/open-cut.md, the first of three pieces the owner approved on 30 Dec 2026, with all three
+kinds of hands they asked for. Every cost, rate and price is agent-authored; the coal's heat is measured, and the record names the source. No setting is added, removed or given a new default.
+
+### Added
+
+- **Open a pit on the world map.** A caravan that has halted on surveyed ground with coal under it presses Open a pit, sees what the four stages take, and pays for the first. It is built as other far places are, and
+  excavators, drill rigs and trucks in the caravan help.
+- **Coal lies where the world's seed says**, in low, wet country, and the same world always says the same. A surveyed tile's text says how much there is and whether it presses into briquettes.
+- **A camped caravan digs**, with its machines, by the game's own mining speed. Mechanoids that can mine dig too, and so do the people of an outpost next door, for half their time.
+- **Your people can live at a pit.** Leave food, settle them, and call them out when you like. Out of food for two days, they pack up and stand beside it as a caravan. If nobody of yours is left anywhere
+  else, they set out by themselves and the game goes on.
+- **Hired hands dig for silver.** Friendly and neutral towns within 15 tiles send up to four each, twelve at most, for 15 silver a day each.
+- **A Pit page on the world map**: what is dug, what waits, who is there and how much coal is left. Set up a radio, or bring a power line, to read it from home.
+- **Brown coal**, a new good. A piece weighs a kilogram and burns as a piece of wood does, in campfires, stoves, wood generators and a generator hall. Outlander towns and bulk caravans trade it.
+- **A letter warns you about a year before a seam ends**, at the pace you dig it.
+
+### For modders
+
+- A quarry or any other open pit is a world object Def with a PhobosPitExtension and no code; the README says how. PhobosBrownCoal gives its energy, 7 MJ, to anything that burns by energy.
+
+### Save compatibility
+
+- Safe to add mid-game. **Before removing the mod, give your pits up**: people who live in one set out as a caravan then, and would otherwise be left without a place in your colony.
+
 ## [0.11.3] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.957.0 and D'thorga Signals and Society 0.577.1. This is slice fh-s5.4 and slice fh-s6.1 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026: the world code

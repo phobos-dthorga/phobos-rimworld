@@ -129,6 +129,13 @@
       ],
       "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
+    "PhobosBrownCoal": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods"
+      ],
+      "note": "by the hundred, in D'thorga Industry's own patch (Patches/Coal.xml); no ship carries it, since raw coal is not worth its cartage (docs/development/world/open-cut.md, HM379; agent, 30 Dec 2026)"
+    },
     "PhobosCamp_Heater": {
       "sellers": [
         "Base_Outlander_Standard",
