@@ -165,6 +165,42 @@
         {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.375.0"},
         {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.238.0"}
       ]
+    },
+    {
+      "id": "cc-s10",
+      "name": "A first run with agent sessions and no game: a person who has only Claude Code and git finds their sessions, and what sets them up to work together",
+      "state": "firm",
+      "go": {"date": "2026-12-30", "words": "By card: Others from the start"},
+      "pieces": [
+        {
+          "id": "cc-s10.1",
+          "name": "The lines that set the sessions up, copied and never written; checkouts and questions found with no list of repositories; any main branch",
+          "rows": ["CC29", "CC30", "CC34"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/work_folders.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/checkout_state.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/decisions.py"},
+            {"repository": "phobos-modkit", "path": "docs/sessions.md"}
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.376.0"}]
+        },
+        {
+          "id": "cc-s10.2",
+          "name": "The first steps for each kind of person, the panel that sets sessions up, a project folder with no game, and game pages that say there is none yet",
+          "after": ["cc-s10.1"],
+          "rows": ["CC29-CC36"],
+          "tests": [{"repository": "phobos-companion", "row": "80"}, {"repository": "phobos-companion", "row": "81"}, {"repository": "phobos-companion", "row": "82"}, {"repository": "phobos-companion", "row": "83"}],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/sessions/"},
+            {"repository": "phobos-companion", "path": "src/lib/home/"},
+            {"repository": "phobos-companion", "path": "src/lib/games/"},
+            {"repository": "phobos-companion", "path": "docs/first-run-with-agents.md"},
+            {"repository": "phobos-companion", "path": "guide/task-sessions-together.md"}
+          ],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.240.0"}]
+        }
+      ]
     }
   ]
 }
