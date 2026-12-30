@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "sc",
+    "title": "Coordinating many sessions at once",
+    "records": ["docs/development/tools-and-code/session-coordination.md"],
+    "since": {"Phobos ModKit": "1.364.0"}
+  },
+  "slices": [
+    {
+      "id": "sc-s1",
+      "name": "Two small fixes at once: the guard on stopping a gate decides by itself and never asks, and a stopped gate's build lock is cleared at once",
+      "state": "firm",
+      "go": {"date": "2026-12-30", "words": "Decide by itself, never ask; and, by card the same day, Yes, make it now"},
+      "rows": ["SC9", "SC11"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/file_lock.py"},
+        {"repository": "phobos-modkit", "path": "claude-hooks/"},
+        {"repository": "phobos-modkit", "path": "rules/traps.md"},
+        {"repository": "phobos-modkit", "path": "docs/gate.md"}
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.363.0"}]
+    },
+    {
+      "id": "sc-s2",
+      "name": "A claim knows its session: running, not running or cannot tell; agent programs as data; what a session still holds, said as it starts",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["SC12-SC19"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_programs.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent-programs.json"},
+        {"repository": "phobos-modkit", "path": "docs/claims.md"},
+        {"repository": "phobos-modkit", "path": "tests/"}
+      ]
+    },
+    {
+      "id": "sc-s3",
+      "name": "A line for the PC's one heavy run, and a run that always lets go",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sc-s2"],
+      "rows": ["SC20-SC38"],
+      "pieces": [
+        {
+          "id": "sc-s3.1",
+          "name": "The order, stated waits and circles, held to the mock-up's own rules",
+          "rows": ["SC28-SC38"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims_line.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "sc-s3.2",
+          "name": "The run: wait, run, let go however it ends; crashes, damaged files, and the setting for a failed check",
+          "rows": ["SC20-SC27"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims_run.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/kit_settings.py"},
+            {"repository": "phobos-modkit", "path": "docs/claims.md"},
+            {"repository": "phobos-modkit", "path": "tests/"},
+            {"repository": "phobos-companion", "path": "src/lib/settings/"}
+          ]
+        },
+        {
+          "id": "sc-s3.3",
+          "name": "The guard that refuses a home-made waiting loop, the shared rules, the handoffs' words, and the pins in every repository",
+          "rows": ["SC8"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "claude-hooks/"},
+            {"repository": "phobos-modkit", "path": "rules/every-session.md"},
+            {"repository": "phobos-modkit", "path": "rules/traps.md"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"},
+            "AGENTS.md",
+            "scripts/AGENTS.md",
+            "external/phobos-modkit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-s4",
+      "name": "The state of a shared checkout: whose each changed file is, worktrees that are behind, and a small note at each edit",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sc-s2"],
+      "rows": ["SC39-SC42"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/checkout_state.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+        {"repository": "phobos-modkit", "path": "claude-hooks/"},
+        {"repository": "phobos-modkit", "path": "docs/claims.md"},
+        {"repository": "phobos-modkit", "path": "tests/"}
+      ]
+    },
+    {
+      "id": "sc-s5",
+      "name": "While the owner is away: questions turned back to the Decisions page, permissions answered no, never a yes",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["SC43-SC49"],
+      "pieces": [
+        {
+          "id": "sc-s5.1",
+          "name": "The kit's half: away by the last key or by a press, the hooks, and the setting",
+          "rows": ["SC43-SC46", "SC48", "SC49"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/away.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/kit_settings.py"},
+            {"repository": "phobos-modkit", "path": "claude-hooks/"},
+            {"repository": "phobos-modkit", "path": "rules/every-session.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "sc-s5.2",
+          "name": "The Companion's half: I'm off to sleep, I'm here, and what was turned back",
+          "rows": ["SC43", "SC46-SC48"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/home/"},
+            {"repository": "phobos-companion", "path": "src/lib/settings/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/"},
+            {"repository": "phobos-companion", "path": "locales/"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "tests/"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-s6",
+      "name": "Landing as one command, from a clean copy only when others have unfinished work there",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sc-s3", "sc-s4"],
+      "rows": ["SC5"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/landing.py"},
+        {"repository": "phobos-modkit", "path": "docs/landing.md"},
+        {"repository": "phobos-modkit", "path": "AGENTS.md"},
+        {"repository": "phobos-modkit", "path": "tests/"},
+        "config/landing.json",
+        "scripts/AGENTS.md"
+      ]
+    },
+    {
+      "id": "sc-s7",
+      "name": "The Sessions page, the day drawn as a dragon from the run records, and one line on Home",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sc-s3", "sc-s4"],
+      "rows": ["SC50-SC59"],
+      "pieces": [
+        {
+          "id": "sc-s7.1",
+          "name": "The kit's one report for the page, with Claude Code's own session files as an extra that decides nothing",
+          "rows": ["SC55", "SC59"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_programs.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "sc-s7.2",
+          "name": "The page, the drawing, the counts, the claims moved from Home, and Home's line",
+          "rows": ["SC50-SC54", "SC56-SC59"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/sessions/"},
+            {"repository": "phobos-companion", "path": "src/lib/claims/"},
+            {"repository": "phobos-companion", "path": "src/lib/home/"},
+            {"repository": "phobos-companion", "path": "src/lib/shell/"},
+            {"repository": "phobos-companion", "path": "src/lib/navigation/"},
+            {"repository": "phobos-companion", "path": "src/lib/shortcuts/"},
+            {"repository": "phobos-companion", "path": "src-tauri/"},
+            {"repository": "phobos-companion", "path": "config/plugins.json"},
+            {"repository": "phobos-companion", "path": "locales/"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "docs/"},
+            {"repository": "phobos-companion", "path": "tests/"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc-s8",
+      "name": "Put next: the owner's press moves one session up, never past a stated wait",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sc-s7"],
+      "rows": ["SC29"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims_line.py"},
+        {"repository": "phobos-modkit", "path": "tests/"},
+        {"repository": "phobos-companion", "path": "src/lib/sessions/"},
+        {"repository": "phobos-companion", "path": "src-tauri/"},
+        {"repository": "phobos-companion", "path": "tests/"},
+        {"repository": "phobos-companion", "path": "AGENTS.md"}
+      ]
+    },
+    {
+      "id": "sc-s9",
+      "name": "Rows for other agent programs, when somebody uses one here",
+      "state": "sketch"
+    },
+    {
+      "id": "sc-s10",
+      "name": "A failed check names the claim or slice it is about, so a circle nobody stated is seen",
+      "state": "sketch"
+    }
+  ]
+}
