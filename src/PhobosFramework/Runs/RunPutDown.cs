@@ -29,18 +29,21 @@ static class RunPutDown
     /// <summary>Puts the screen's thing down at its stage and looks at it; how to find it on the screen, or null with the reason.</summary>
     public static Func<Rect?>? Put(string defName, int? stage, out string? why)
     {
+        ThingDef? def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+        if (def != null) return Put(def, stage, out why);
+        why = "nothing is named " + defName + " with these mods";
+        return null;
+    }
+
+    /// <summary>The same for a Def the run holds itself, in no list of the game's (the pictures run's test building).</summary>
+    public static Func<Rect?>? Put(ThingDef def, int? stage, out string? why)
+    {
         why = null;
         Map map = Find.CurrentMap;
-        ThingDef? def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-        if (def == null)
-        {
-            why = "nothing is named " + defName + " with these mods";
-            return null;
-        }
         IntVec3? found = Ground(def, map);
         if (found is not { } at)
         {
-            why = "the map has no clear ground of " + def.size.x + " by " + def.size.z + " for " + defName;
+            why = "the map has no clear ground of " + def.size.x + " by " + def.size.z + " for " + def.defName;
             return null;
         }
         Thing thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
@@ -48,7 +51,7 @@ static class RunPutDown
         {
             if (thing is not Building_PhobosStagedBuild frame || stands < 0 || stands > frame.StageCount)
             {
-                why = defName + " has no picture with " + stands + " stages standing";
+                why = def.defName + " has no picture with " + stands + " stages standing";
                 return null;
             }
             frame.StandAt(stands);

@@ -18,6 +18,8 @@ gate; it refuses a Workshop upload of that mod's version.
     python scripts/game-runs.py standard --apply                         copy the owner's newest save as the standard (GR3)
     python scripts/game-runs.py take --kind screens --apply              load it and save a picture of each screen of ours
     python scripts/game-runs.py screens                                  each screen against the accepted picture; then accept, flag, publish
+    python scripts/game-runs.py take --kind pictures --apply             the largest picture the game takes, and its graphics memory
+    python scripts/game-runs.py pictures                                 what that run found
 """
 from pathlib import Path
 import sys
@@ -26,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _modkit  # noqa: E402  (the shared tools' import path)
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORTS = ('list', 'take', 'standard', 'screens', 'accept', 'flag', 'publish')
+REPORTS = ('list', 'take', 'standard', 'screens', 'accept', 'flag', 'publish', 'pictures')
 
 
 def main(argv=None, out=None):

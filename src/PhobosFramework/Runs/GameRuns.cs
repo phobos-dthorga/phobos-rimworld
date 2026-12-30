@@ -23,7 +23,8 @@ namespace Phobos.Framework.Runs;
 /// <see cref="GameRunRule.ReadRequest"/>), writing FOLDER/screens.json with what was taken and what was passed over; and <c>colony</c>
 /// (gate review item 4), which starts a new colony, runs it, saves it and loads it again (<see cref="RunColony"/>); and <c>round-trip</c>
 /// (rooms that close, step 5), which loads the request's save and makes its trip lines' round trips (<see cref="RoundTrips"/>), writing
-/// FOLDER/trips.jsonl, and screens.json to say whether the save loaded. The tools (phobos-modkit's <c>game-runs</c>) start the
+/// FOLDER/trips.jsonl, and screens.json to say whether the save loaded; and <c>pictures</c> (huge pictures, HM78 to HM81), which starts a
+/// new colony and holds each of the request's test pictures in turn (<see cref="RunPictures"/>), writing FOLDER/pictures.jsonl. The tools (phobos-modkit's <c>game-runs</c>) start the
 /// game with a data folder of its own, so a run never writes the player's saves, settings or mod list.
 /// </remarks>
 [StaticConstructorOnStartup]
@@ -105,6 +106,11 @@ public static class GameRuns
                 if (opened && RoundTrips == null) Logger.Error("No part here makes round trips (the vehicle part does, with Vehicle Framework), so none was made.");
                 else if (opened) yield return RoundTrips!(trips.Trips, folder);
                 WriteScreens(folder, trips.Save, opened, new List<string>(), new List<(string key, string why)>());
+                break;
+            case "pictures":
+                RunRequest held = GameRunRule.ReadRequest(File.Exists(Path.Combine(folder, RequestFile))
+                    ? File.ReadAllLines(Path.Combine(folder, RequestFile)) : new string[0]);
+                yield return RunPictures.Run(held, folder, found);
                 break;
             default:
                 Logger.Error("No run of kind \"" + kind + "\" is known; the game closes without doing one.");

@@ -1,14 +1,9 @@
 # The game running itself: checks and pictures overnight
 
 **Status (30 Dec 2026):** partly built. **Built:** the harness that runs the game, the start-up check, screen pictures and their
-publishing, a new-colony run, a round-trip run, and Companion's page (GR1, GR3, GR4). A finding holds that mod's commits and
+publishing, a new-colony run, a round-trip run, a test pictures run, and Companion's page (GR1, GR3, GR4). A finding holds that mod's commits and
 uploads. **Not built:** text that does not fit, contact sheets, tick speed, the patched Defs refresh, evidence for test rows (GR2,
 GR5 to GR8). **Waits on:** the owner's word.
-
-**Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
-
-- "Only a Workshop upload is refused" after a finding: since 13 Dec 2026 a commit to that mod is refused too, and a finding can be
-  accepted.
 
 **Agent defaults in slice 1, for the owner to revise:** a run of ours loads the game, its expansions, our active mods, Harmony and
 what they need, in the owner's own order (a mod of ours not in the owner's list is left out, and said so); the run's data folder
@@ -31,7 +26,8 @@ so an upload is refused only for the mod at fault, and for every mod only by a f
   Whether 1.7's `-mod=` writes the mod list it is given back to `ModsConfig.xml` is **unverified**, and this rule makes it not
   matter.) The picture run moves to its own folder in slice 1.
 - **A run that finds a fault never fails the gate.** It shows as a note, and **a Workshop upload of that mod is refused** until the
-  fault is fixed or the owner accepts it (card 3).
+  fault is fixed or the owner accepts it (card 3). Since 13 Dec 2026 a commit to that mod is refused too, until its version is raised
+  or the finding is accepted in `config/game-runs.json`.
 - **Nothing a run finds marks a test passed.** Only the owner's word does (shared rule). A run may help a row be **accepted** by proof,
   and the row says it was a run (the owner's card `ta-runs`; [tests that accept themselves](accepting-tests.md), slice `ta-s8`).
 - **Everything below is a design.**
@@ -169,6 +165,20 @@ flowchart LR
   `game-runs standard --apply` takes a newer one). It starts RimWorld: **never while they play, and only once they have said yes**:
   `python scripts/game-runs.py take --kind round-trip --apply`.
 - **Not yet**: places that rest (PS11), a kind of their own once a place is registered with `RoomTrips`.
+
+### The test pictures run (huge pictures, HM78 to HM81, 30 Dec 2026)
+
+- **What**: the kind `pictures`, with our mods alone. In a new colony it holds one test picture at a time, on a building 16 cells wide:
+  4,096, 8,192 and 16,384 pixels a side, each as a PNG, as a packed DDS alone, and as a PNG the engine is told to leave unpacked
+  (`RunPictures`). It writes what the game then holds (width, height, format, zoom levels), the largest side the card and the game
+  state, which engine ran, and a picture of the building.
+- **The test pictures are no mod's**: phobos-modkit draws them into folders of their own in its cache, the game reads each as it reads
+  a mod's, and they are taken away after the run. None is ever in a mod or in this repository.
+- **Graphics memory is read from outside**, twice a second, by Windows' own counter of each program; nothing attaches to the game.
+- **It checks nothing of ours**, so it holds no commit and no upload, and is due only until it has run to its end or the game's build changes.
+- **When**: the night queue only (the owner, 30 Dec 2026: "In the night queue"):
+  `{"run": ["scripts/game-runs.py", "take", "--kind", "pictures", "--apply"]}`. Then `python scripts/game-runs.py pictures`.
+- **Agent's defaults**, to revise: the sizes and forms, 8 seconds of settling and 10 of reading, 90 minutes' time-out.
 
 ### GR2, text that does not fit
 

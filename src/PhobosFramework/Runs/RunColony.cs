@@ -38,8 +38,11 @@ public static class RunColony
 
     static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Runs");
 
-    /// <summary>Starts the colony, ticks, saves, loads and ticks again, putting what each step did into <paramref name="found"/>.</summary>
-    public static IEnumerator Run(Dictionary<string, string> found)
+    /// <summary>
+    /// Starts a new colony from the main menu and waits until its map is there; <paramref name="started"/> gets whether it was. Also how
+    /// the pictures run (<see cref="RunPictures"/>) gets a map to stand its test building on.
+    /// </summary>
+    public static IEnumerator Start(Dictionary<string, string> found, Action<bool> started)
     {
         float began = Time.realtimeSinceStartup;
         LongEventHandler.QueueLongEvent(() =>
@@ -52,14 +55,24 @@ public static class RunColony
         {
             if (Time.realtimeSinceStartup - began > StartLimitSeconds)
             {
-                Logger.Error("The colony run's new colony had no map after " + StartLimitSeconds + " s, so it stops there.");
+                Logger.Error("The run's new colony had no map after " + StartLimitSeconds + " s, so it stops there.");
                 found["colonyStarted"] = "false";
+                started(false);
                 yield break;
             }
             yield return null;
         }
         found["colonyStarted"] = "true";
         found["startSeconds"] = Seconds(Time.realtimeSinceStartup - began);
+        started(true);
+    }
+
+    /// <summary>Starts the colony, ticks, saves, loads and ticks again, putting what each step did into <paramref name="found"/>.</summary>
+    public static IEnumerator Run(Dictionary<string, string> found)
+    {
+        bool begun = false;
+        yield return Start(found, ok => begun = ok);
+        if (!begun) yield break;
 
         float ticking = Time.realtimeSinceStartup;
         bool ticked = false;

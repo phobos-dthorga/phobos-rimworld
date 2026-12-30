@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1016.0] - 2026-12-30 - Draft
+
+A run that measures the largest picture the game takes, slice hm-s15.2 (docs/development/machines-and-chemistry/huge-pictures.md, HM78 to HM80), with phobos-modkit 1.362.0. The owner's go of 30 Dec 2026: "The three free pieces", with the runs "In the night queue". Nothing changes in play.
+No setting is added, removed or given a new default.
+
+### For modders
+
+- **The game can be asked to hold test pictures**, one at a time, on a building in a new colony: the pictures run, started by phobos-modkit's game-runs. It writes what the game then holds: the width, height, format and zoom levels, the largest side the card and the game state, and which engine ran.
+- The tools read the game's graphics memory from outside meanwhile, by Windows' own counter. The test pictures are in no mod.
+- Its guide is docs/development/tools-and-code/game-runs.md, under The test pictures run.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. The code runs only when the tools start the game for it.
+
 ## [0.1015.0] - 2026-12-30 - Draft
 
 A huge building's picture laid out from small parts, slice hm-s15.3 (docs/development/machines-and-chemistry/huge-pictures.md, HM82 to HM86). The owner's go of 30 Dec 2026: "The three free pieces". No building of ours uses it yet, and no picture was made for it.

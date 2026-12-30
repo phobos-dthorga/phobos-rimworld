@@ -104,7 +104,7 @@ public static class RunScreens
     }
 
     /// <summary>Closes every window, the main tabs and the selection, and takes away what a picture put down, so each screen is seen alone.</summary>
-    static void CloseAll()
+    internal static void CloseAll()
     {
         foreach (Window window in Find.WindowStack.Windows.ToList())
             if (window is not ImmediateWindow) window.Close(doCloseSound: false);

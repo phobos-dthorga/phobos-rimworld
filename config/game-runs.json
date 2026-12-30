@@ -25,6 +25,13 @@
       "timeout": 3600
     },
     {
+      "name": "pictures",
+      "what": "Huge pictures (HM78 to HM81): our mods alone start a new colony and hold a building drawn with each test picture in turn, while Windows' own counter reads the game's graphics memory from outside. It measures the game and checks nothing of ours.",
+      "mods": ["ours"],
+      "timeout": 5400,
+      "pictures": {"sizes": [4096, 8192, 16384], "forms": ["png", "packed", "raw"], "cells": 16, "settle": 8, "hold": 10}
+    },
+    {
       "name": "round-trip",
       "what": "Rooms that close, step 5 (RL8, SB6): loads the standard save (a copy of the owner's newest) with the whole list, and closes and opens every cabin that closes on it a hundred times, as the Close cabin and Open cabin buttons do, printing it before each closing and after each opening; phobos-modkit's place-trips compares the prints thing by thing. The game stays paused throughout.",
       "mods": ["all"],

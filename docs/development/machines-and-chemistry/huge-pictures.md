@@ -1,9 +1,9 @@
 # Picturing gargantuan things: the design of slice hm-s15 (30 Dec 2026)
 
-**Status (30 Dec 2026):** rows HM75 to HM96, slice hm-s15 in seven pieces. **Built:** the picture budget tool, hm-s15.1
-(phobos-modkit 1.361.0), and parts laid out by data, hm-s15.3 (Framework 0.1015.0). **Not built, with their go:** the two
-measurements (hm-s15.2). **Waits on:** the owner's go for each paid trial (hm-s15.4 to hm-s15.6), inside the one ceiling they
-gave; hm-s15.7 follows the third trial.
+**Status (30 Dec 2026):** rows HM75 to HM96, slice hm-s15 in eight pieces. **Built:** the picture budget tool, hm-s15.1
+(phobos-modkit 1.361.0), the run that takes the two measurements, hm-s15.2 (Framework 0.1016.0, phobos-modkit 1.362.0), and parts
+laid out by data, hm-s15.3 (Framework 0.1015.0). **Waits on:** the measuring run's night, for its figures (hm-s15.8); the owner's go
+for each paid trial (hm-s15.4 to hm-s15.6), inside the one ceiling they gave; hm-s15.7 follows the third trial.
 
 ## The owner's go and answers (30 Dec 2026)
 
@@ -46,12 +46,12 @@ Each corrects a sentence in the survey; the hub's own lines were mended in the s
 | --- | --- |
 | **Memory differs by format.** A picture with alpha is packed as BC7: 1.33 bytes a pixel with its zoom chain. An opaque paint mask is BC1: 0.67 | Installed `.dds` headers [M]. The kit's `rimworld-textures.md` gives the packing rule, not these rates |
 | So the AC-130U's six body files come to about **72 MiB, not the 96** her record gives, which used one rate for all six | [mine], from the same headers |
-| **No constant of 16,384 was found in the game's code.** The loader for packed pictures has no size check at all; the one use of the card's own limit is for the game's atlases | The decompile, through `scripts/query-code.py` [M] |
+| The loader for packed pictures has no size check at all, and the largest side the engine itself states is the card's own limit or 16,384, whichever is less; the game asks for it only for its atlases (put right on 30 Dec 2026: this row had said no constant of 16,384 was found) | The decompile, through `scripts/query-code.py` [M] |
 | By the arithmetic, one square picture with alpha, packed and unpacked: 2,048 px 5.3 and 21 MiB; 4,096 px 21.3 and 85; 8,192 px 85.3 and 341; 16,384 px 341 and 1,365 | [mine]; the first is confirmed on the installed great bowl. **None is read from the card** |
 | The paid service's current prices are far below the old table: a medium 3,840 x 1,280 picture has a ceiling of US$0.074 | `paid-image-generation-rules.md` [code] |
 | The kit's patterns draw floors only: opaque, three kinds (`stripes`, `planks`, `tread`), 2,048 px at most | `external/phobos-modkit/docs/patterns.md` [code] |
 | `game-runs` starts the real game with a data folder of its own, not a copy of the game, and loads only mods on our products list or the owner's whole list | `external/phobos-modkit/docs/game-runs.md` [code] |
-| **No tool of ours reads graphics memory.** `perf.py watch` reads the game's private bytes, where pictures are only part of "outside .NET" | [code] |
+| **No tool of ours read graphics memory** until phobos-modkit 1.362.0 (hm-s15.2). `perf.py watch` reads the game's private bytes, where pictures are only part of "outside .NET" | [code] |
 
 ## The picture budget tool (hm-s15.1; HM75 to HM77)
 
@@ -89,6 +89,24 @@ on its own data folder, from the night queue or on the owner's word, with the ga
 
 **Its cost, said as the measuring rules ask** (`rules/measuring.md`): the new kind of run only exists in a run started for it,
 adds nothing to play, and its report states how long the run took apart from the figures.
+
+### As built (30 Dec 2026; the run has not been taken yet, so there is no figure)
+
+How it runs is in [the game running itself](../tools-and-code/game-runs.md#the-test-pictures-run-huge-pictures-hm78-to-hm81-30-dec-2026).
+What differs from the rows above, and what was found while building:
+
+- **No test mod is needed.** Each picture stands in a folder of its own in the tools' cache, laid out as a mod's, and the game reads it
+  as it reads a mod's. So nothing goes in the game's Mods folder or its mod list.
+- **Each size is held three ways, not two** [A]: the engine packs a plain PNG itself as it loads (BC7), whatever the game's own texture
+  compression setting says, so a PNG and a packed DDS should come to the same. The third is a PNG the engine is told to leave
+  unpacked, by a file name ending in `_Uncompressed`: that is HM79's "one not" [code, the decompile].
+- **A picture reaches the card when it is first drawn, not when it loads** [code, the decompile], and may move to the computer's own
+  memory when the card is full. So the run looks at the building before it reads, and reads both kinds of memory.
+- **Windows' own counter serves**: it was read for running programs on 30 Dec 2026, in 0.3 ms a reading, so no tool is asked for.
+- **HM80: only Waylith can be measured.** RimWorld 1.7 as installed here runs on Waylith alone; the ordinary engine is RimWorld
+  1.6's, which our mods don't support. The run still names the engine it used.
+- **HM81 is a piece of its own, hm-s15.8**, since it needs the figures. Its sentences are in `vehicle-ac130u.md`, `vehicle-c27j.md`
+  (in the archive), and the hub's "The largest texture" row and HM12; the rates are in the table above and in the kit's `picture-budget.json`.
 
 ## Parts laid out by data (hm-s15.3; HM82 to HM86)
 

@@ -101,4 +101,34 @@ public class GameRunRuleTests
         Assert.Equal(("Phobos.Radio.UI.Dialog_QslAlbum", ""), GameRunRule.SplitOpen("Phobos.Radio.UI.Dialog_QslAlbum"));
         Assert.Equal(("Phobos.Radio.UI.Window_RadioMail", "Open"), GameRunRule.SplitOpen("Phobos.Radio.UI.Window_RadioMail:Open"));
     }
+
+    [Fact]
+    public void APictureLineNamesATestPictureInAFolderOfItsOwn()
+    {
+        RunRequest request = GameRunRule.ReadRequest(new[]
+        {
+            "measure\tsettle=5\thold=12",
+            "picture\tpng-4096\tfolder=K:\\runs\\pictures\\png-4096\tpath=Phobos/Runs/Test\tcells=20",
+            "picture\traw-4096\tfolder=K:\\raw\tpath=Phobos/Runs/Test_Uncompressed\tcells=900",
+            "picture\tnowhere\tpath=Phobos/Runs/Test", "picture\tnameless\tfolder=K:\\x",
+        });
+        Assert.Equal((5, 12), (request.SettleSeconds, request.HoldSeconds));
+        Assert.Equal(new[]
+            {
+                ("png-4096", @"K:\runs\pictures\png-4096", "Phobos/Runs/Test", 20),
+                ("raw-4096", @"K:\raw", "Phobos/Runs/Test_Uncompressed", new RunPicture().Cells),
+            },
+            request.Pictures.ConvertAll(p => (p.Key, p.Folder, p.Path, p.Cells)));
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("-3")]
+    [InlineData("soon")]
+    [InlineData("5000")]
+    public void AWaitOutOfRangeKeepsTheUsualOne(string seconds)
+    {
+        RunRequest request = GameRunRule.ReadRequest(new[] { "measure\tsettle=" + seconds + "\thold=" + seconds });
+        Assert.Equal((new RunRequest().SettleSeconds, new RunRequest().HoldSeconds), (request.SettleSeconds, request.HoldSeconds));
+    }
 }

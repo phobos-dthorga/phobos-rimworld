@@ -17,7 +17,7 @@
       "name": "How a gargantuan thing is pictured: a picture budget tool, two measurements, parts laid out by data, three trials, and the rule written from them; the 3D method on paper only",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "The three free pieces"},
-      "waits": ["the go covers hm-s15.1 to hm-s15.3 only: each paid trial (hm-s15.4 to hm-s15.6) asks its own go, inside the owner's ceiling of US$5 for all three; the measurements of hm-s15.2 run in the night queue"],
+      "waits": ["the go covers hm-s15.1 to hm-s15.3 only: each paid trial (hm-s15.4 to hm-s15.6) asks its own go, inside the owner's ceiling of US$5 for all three; hm-s15.8 waits for the night run of the measurements, once Framework 0.1016.0 is installed"],
       "rows": ["HM1-HM14", "HM75-HM96"],
       "pieces": [
         {
@@ -29,9 +29,13 @@
         },
         {
           "id": "hm-s15.2",
-          "name": "Two measurements: the largest picture the game takes, and graphics memory read from the card, on both engines",
-          "rows": ["HM78-HM81"],
-          "touches": ["src/PhobosFramework/Runs/", "config/game-runs.json", "record: docs/development/aircraft/vehicle-ac130u.md"]
+          "name": "Two measurements, the run that takes them: the largest picture the game takes, and graphics memory read from the card",
+          "rows": ["HM78-HM80"],
+          "touches": ["src/PhobosFramework/Runs/", "config/game-runs.json"],
+          "built": [
+            {"mod": "PhobosFramework", "version": "0.1016.0"},
+            {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.362.0"}
+          ]
         },
         {
           "id": "hm-s15.3",
@@ -64,6 +68,12 @@
           "name": "The owner's pick written as the rule for huge pictures",
           "rows": ["HM95", "HM96"],
           "touches": ["assets/AGENTS.md"]
+        },
+        {
+          "id": "hm-s15.8",
+          "name": "The two measurements' figures, after their night run: put in the records, with the 4,096 pixel sentences put right",
+          "rows": ["HM81"],
+          "touches": ["record: docs/development/aircraft/vehicle-ac130u.md", {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/picture-budget.json"}]
         }
       ]
     },

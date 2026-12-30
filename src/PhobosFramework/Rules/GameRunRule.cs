@@ -71,7 +71,10 @@ public static class GameRunRule
     /// Or (Framework 0.938.0) <c>thing</c>, a defName put down on clear ground for its picture alone, with <c>stage</c>, how many of its stages
     /// stand where it is built in stages; a stage that is no whole number is passed over.
     /// <c>trip KEY select=KIND times=N</c> (Framework 0.732.0, rooms that close RL8) asks for N round trips of every place of a kind
-    /// registered with <c>RoomTrips</c> (* for any letters); times is 1 to <see cref="MostTrips"/>, else <see cref="DefaultTrips"/>. Blank lines,
+    /// registered with <c>RoomTrips</c> (* for any letters); times is 1 to <see cref="MostTrips"/>, else <see cref="DefaultTrips"/>.
+    /// <c>picture KEY folder=FOLDER path=PATH cells=N</c> (Framework 0.1016.0, huge pictures HM78) asks for one test picture: the mod folder that
+    /// holds it, its path as a Def gives it, and how many cells wide its building stands; one without a folder and a path is passed over.
+    /// <c>measure settle=S hold=S</c> gives the seconds to wait before a reading and those it lasts, 1 to <see cref="MostSeconds"/>. Blank lines,
     /// lines starting with #, unknown lines and unknown fields are passed over, so an older game reads a newer request.
     /// </summary>
     public static RunRequest ReadRequest(IEnumerable<string> lines)
@@ -119,9 +122,47 @@ public static class GameRunRule
                 }
                 if (trip.Select.Length > 0) request.Trips.Add(trip);
             }
+            else if (parts[0] == "picture" && parts.Length > 1 && parts[1].Trim().Length > 0)
+            {
+                var picture = new RunPicture { Key = parts[1].Trim() };
+                foreach ((string name, string value) in Fields(parts, 2))
+                    switch (name)
+                    {
+                        case "folder": picture.Folder = value; break;
+                        case "path": picture.Path = value; break;
+                        case "cells": picture.Cells = Within(value, MostCells, picture.Cells); break;
+                    }
+                if (picture.Folder.Length > 0 && picture.Path.Length > 0) request.Pictures.Add(picture);
+            }
+            else if (parts[0] == "measure")
+            {
+                foreach ((string name, string value) in Fields(parts, 1))
+                    if (name == "settle") request.SettleSeconds = Within(value, MostSeconds, request.SettleSeconds);
+                    else if (name == "hold") request.HoldSeconds = Within(value, MostSeconds, request.HoldSeconds);
+            }
         }
         return request;
     }
+
+    /// <summary>The NAME=VALUE fields of a line from its <paramref name="from"/>th part on; a part with no name is passed over.</summary>
+    static IEnumerable<(string name, string value)> Fields(string[] parts, int from)
+    {
+        for (int i = from; i < parts.Length; i++)
+        {
+            int equals = parts[i].IndexOf('=');
+            if (equals > 0) yield return (parts[i].Substring(0, equals).Trim(), parts[i].Substring(equals + 1).Trim());
+        }
+    }
+
+    /// <summary>A whole number from 1 to <paramref name="most"/>, or <paramref name="otherwise"/> for anything else.</summary>
+    static int Within(string value, int most, int otherwise) =>
+        int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int number) && number >= 1 && number <= most ? number : otherwise;
+
+    /// <summary>The most cells a test picture's building may stand on along a side, so a new colony's map has clear ground for it.</summary>
+    public const int MostCells = 40;
+
+    /// <summary>The longest a pictures run may wait before a reading, or read for, in seconds.</summary>
+    public const int MostSeconds = 120;
 
     /// <summary>The round trips a trip line asks for when it says none, or a number out of range: SB6's "a hundred times".</summary>
     public const int DefaultTrips = 100;
@@ -172,6 +213,31 @@ public sealed class RunRequest
 
     /// <summary>The round trips to make, in order (Framework 0.732.0).</summary>
     public readonly List<RunTrip> Trips = new();
+
+    /// <summary>The test pictures to hold, in order (Framework 0.1016.0).</summary>
+    public readonly List<RunPicture> Pictures = new();
+
+    /// <summary>Seconds a pictures run waits before each reading, so what came before has settled.</summary>
+    public int SettleSeconds = 8;
+
+    /// <summary>Seconds each reading of a pictures run lasts.</summary>
+    public int HoldSeconds = 10;
+}
+
+/// <summary>One test picture a run holds (<see cref="GameRunRule.ReadRequest"/>), made by the tools and kept outside every mod.</summary>
+public sealed class RunPicture
+{
+    /// <summary>The picture's name in the answers.</summary>
+    public string Key = "";
+
+    /// <summary>The folder that holds it, laid out as a mod's (Textures/...).</summary>
+    public string Folder = "";
+
+    /// <summary>Its path as a Def gives it, without Textures and the file's ending.</summary>
+    public string Path = "";
+
+    /// <summary>How many cells a side its building stands on.</summary>
+    public int Cells = 16;
 }
 
 /// <summary>One line of round trips a run makes (<see cref="GameRunRule.ReadRequest"/>): every place of a kind, put away and brought back.</summary>
