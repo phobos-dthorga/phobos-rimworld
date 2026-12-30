@@ -1,14 +1,201 @@
 # Fewer buttons on the bar: folding and merging our gizmos (15 Dec 2026)
 
-**Status (30 Dec 2026):** designed; one row built. **Built:** the guide's "?" in the corner of a machine's main button (GB7).
-**Not built:** a folder button for each family, one button in place of one for each item, pins, small icons when room is short,
-and the crowding report (GB1 to GB6, GB8). All eight cards are answered. **Waits on:** the owner's go; vehicles come first.
+**Status (30 Dec 2026):** reopened as a catalogue of solutions, one fit for each kind of button. **Built:** the guide's "?" in a
+main button's corner (GB7) and the counting tool `scripts/gizmo-count.py` (GB9, slice gb-s1). **Not built:** every change in the
+game. **Waits on:** the owner's six cards (`gb-switches`, `gb-weapons`, `gb-flight-orders`, `gb-presets`, `gb-bar-level`,
+`gb-first-build`), then a go. The first design's eight answers are kept below as history.
 
 Asked for by the owner on 15 Dec 2026, answering card `ig-gizmo` of the in-game guide ([in-game-guide.md](in-game-guide.md), IG15):
 "some method of either hiding gizmos under other gizmos, merging gizmos of similar functionality together with minimal loss of
 features, or some mix thereof. I have been considering this for sometime anyway." The owner plays with about 360 mods.
 
-## Read this first
+**Reopened by the owner on 30 Dec 2026**, with a picture of a parked V-22 Osprey under five rows of buttons: "We really need to do
+something about the gizmo overload. I therefore propose a research and record purview for possible solutions, since what might work
+for one thing could have a better solution for another." And: "This affects so many vehicles too, mainly because of our mods in
+particular." By card the same day [O]: **reopen all eight old answers**; **ours first, with a fix of the bar itself researched as a
+separate card**; judge by **a counting tool** and **a mock-up page**.
+
+## What to know first
+
+- **The parked Osprey shows 60 tiles in five rows** (counted by hand from the owner's picture; seven sit under a tooltip and are
+  not named). Nine are the game's, Vehicle Framework's or Combat Extended's (fuel, Start Engine, Launch, Deconstruct, Select
+  similar, Cancel, three guns). **44 of those named are ours**, well past the 25 to 30 this record counted on 15 Dec.
+- **About 22 of ours are switches**: 14 electrical loads (lights, heaters, radars, the fridge, the jamming pod) and eight more
+  (automatic chaff, Diagnose, Service when possible, Idle to charge, Transponder, Refuel from cargo, Come home when out of
+  ammunition, Systems schematic). A folder suits a switch badly: two clicks each time, and its state out of sight.
+- **Every load's switch is already on the vehicle's Dashboard tab** (`ITab_VehicleDashboard.cs:262`, with Service and Fittings
+  beside them), coloured by state and with the same click. The bar's copies are a second way in. **Taking them off the bar loses
+  nothing but the single click**, and needs no new screen.
+- **One answer for everything was the first design's weakness.** A switch, an order with a target, a per-item list and a Stop want
+  different homes. The catalogue below gives each kind its own.
+- **Counts are of two sorts, and only one is exact.** `python scripts/gizmo-count.py` reads our code: 421 places make a button (24
+  dev-only), and each host's figure is the most it could ever show. What one vehicle really shows depends on its fittings and the
+  conditions the game weighs, so **only a count taken in the running game is exact** (GB10, not built).
+- **"What is possible stays in view" holds for every candidate** (phobos-modkit `rules/designs.md`): a button moved to a panel,
+  a folder or a page is still listed there, greyed with its reason when it cannot be used.
+- **No Workshop mod solves this on 1.7**, and five of the owner's mods already patch the bar's drawing. See
+  [Other mods](#other-mods-30-dec-2026) and [The bar itself](#the-bar-itself-other-mods-buttons-too).
+
+## The count (30 Dec 2026)
+
+From `python scripts/gizmo-count.py` (our code only; worst case; dev-only left out of hosts).
+
+| Kind | Places in our code |
+| --- | --- |
+| Switch (a toggle) | 72 |
+| Action | 187 |
+| Opens a menu | 53 |
+| Opens a window | 44 |
+| Asks for a target | 18 |
+| Stop of something running | 17 |
+| Emergency | 6 |
+| Dev-only | 24 |
+| Made one per item, inside a loop (no upper limit) | 14 |
+
+**Switches our Defs declare come on top**: 58 loads with a switch, in 26 Defs (`gizmo-count.py loads`). Each loadout for aircraft,
+boats and land vehicles declares six or seven (lights, work lamps, cab heater, climate control, air conditioner, night heater), and
+14 fittings add one each (radar, searchlight, fridge, power outlet, direction finder, jamming pod, stereo, reading light).
+
+| Host (one vehicle carries several) | Ours at most | Switches | Windows and menus | Actions |
+| --- | --- | --- | --- | --- |
+| An aircraft's flight orders (`CompPhobosFlight`) | 36 | 3 | 8 | 25 |
+| Any vehicle's systems (`CompPhobosVehicleSystems`), before its loads | 22 | 12 | 2 | 8 |
+| A convoy (`WorldObjectComp_PhobosVehicleCaravan`) | 19 | 1 | 3 | 15 |
+| An aircraft in flight on the world map: HF radio | 15 | 3 | 6 | 6 |
+| A carried radar | 14 | 3 | 4 | 7 |
+| An aircraft in flight on the world map: systems | 14 | 2 | 1 | 11 |
+| A relay mast | 12 | 0 | 5 | 7 |
+| A convoy's radio | 11 | 0 | 5 | 6 |
+| A radio station (`CompRadio`), before its window buttons from services | 10 | 1 | 5 | 4 |
+| Power lines on the world map | 10 | 0 | 3 | 7 |
+| A line pump, a transformer | 9 each | 0 | 4 | 5 |
+
+**An aircraft is the worst because it stacks hosts**: flight orders, systems, loads, a carried radar, the sling, litters, the radio
+and each gun's attack run. `gizmo-count.py host NAME` lists a host's buttons with the condition that shows each, file and line.
+
+**The tool's limits** (it prints them): conditions are not weighed; other mods' and the game's buttons are not seen; a call it cannot
+follow by name is missed (27 places are in no button method it could trace).
+
+## The catalogue: a home for each kind
+
+Each candidate says what it costs the player, what it needs built and whether it patches anything. None patches the bar but GB16.
+
+| Row | Candidate | Suits | Costs the player | Needs |
+| --- | --- | --- | --- | --- |
+| GB11 | **Switches live on the Dashboard**, off the bar. One "Switches" tile stays, its corner saying how many are on, opening the Dashboard; a switch can be pinned back (GB4) | Loads and the other standing switches: about 22 of the Osprey's tiles become 1 | One more click for a switch; hotkeys never applied to these | Almost nothing: the Dashboard has them. Add the eight standing switches to it, and the tile |
+| GB14 | **Presets for switches**: "Night running", "All off", "As parked", set in one click from the Switches tile's right-click or the Dashboard | Switches as a group; how they are really used | Nothing; it adds | A small rule and three or four presets a loadout may name. "Go quiet" is already one of this kind |
+| GB12 | **One tile per gun**: its attack run, the runs' settings and "from the circle" in the gun tile's right-click and corner, not tiles of their own | Weapons: "Run: Nose gun", "Run: Belly gun", "Runs: short and dense" (one per gun, no limit) | A right-click to start a run, or one "Attack runs" tile with a menu | Our run buttons merged into one menu button; the corner mark (GB5) if on the gun's own tile, which is Vehicle Framework's, so the menu button is the patch-free way |
+| GB1 | **A folder button per family** (the first design) | Errands, workshop, road work, business in town, mast fitting: buttons used now and then | One more click; a count in the corner | `Command_PhobosFolder` |
+| GB2 | **One button with a list, in place of one per item** (the first design) | Tapes, papers, shops, mailbags, repairs by vehicle | None worth naming | Per case, small |
+| GB13 | **By state**: a parked aircraft shows parked things, one in flight shows flight orders. Within the hide rule's "a state, its partner shown": a flight-only order is already hidden on the ground; this extends it to planning buttons in flight and to parked-only services | Aircraft: flight orders (36 at most) and parked services never needed together | Nothing, when the states are honest | A read of each button's states; mostly conditions |
+| GB15 | **Pages on the bar, made of our own tiles**: Flight, Systems, Cargo, Weapons; the chosen page's buttons show, the rest fold to their page tile | A vehicle with several roles | A click to change page; what is on another page is out of sight | A page-tile class and a page for each button. More to build than folders, and the nearest to a strategy game's command card |
+| GB5 | **Mode cycles and corner toggles** (the first design) | Pairs: automatic chaff in the corner of Chaff and flares; Aim searchlight and Searchlight ahead as one | None | The corner mark, built for the guide's "?" |
+| GB17 | **A command window with search**, on a key: every button of the selection listed, typed to filter | Everything, as a second way in; the keyboard (the owner prefers it) | Nothing; it adds | One window reading the same buttons |
+| GB4, GB6 | **Pins, and the squeeze to small icons** (the first design) | Whatever stays on the bar | Small icons lose their labels | As designed below |
+| GB16 | **The bar itself**: scroll, pages or search for every mod's buttons | Other mods' buttons | See below | A patch beside five mods' |
+
+**What stays on the bar** is still the first design's GB3: the main action, the Stop of anything running, an emergency, a hotkey, a
+pin.
+
+### What it would make of the parked Osprey
+
+Worked from the picture's buttons by name, for the owner to judge on the mock-up page; never a measurement of the game.
+
+| Step | Tiles |
+| --- | --- |
+| Today | 60 |
+| Switches to the Dashboard (GB11) | 39 |
+| Aim searchlight beside its switch on the panel | 38 |
+| One tile for attack runs (GB12) | 36 |
+| Four folders: flight planning, cargo and sling, radio and radar, workshop (GB1) | 27 |
+
+Of the 27, nine are not ours, seven are the ones the picture hides, and 11 are ours. The figures are the mock-up page's own
+(a private page of the owner's; its link is in the session's reply, not here).
+
+### Which thing takes which
+
+| Thing | Its crowd | Proposed [A] |
+| --- | --- | --- |
+| Every vehicle with a loadout | 6 to 14 load switches and up to 8 standing ones | GB11, GB14 |
+| An aircraft | flight orders, runs for each gun, sling, radar | GB13, GB12, then GB1 for what is rare |
+| A tanker, a rig or survey truck | tank and rig buttons, routes | GB1 (Tank, Set, Errands), GB5 for the pump modes |
+| A convoy at a mast or a town | one per item, fitting buttons | GB2, GB1 |
+| A radio station | about 13 window buttons | GB1 ("Radio room"), or one window with tabs where two already share a screen |
+| Storage, growing zones | three toggles; up to six | The first design's one button with ticks |
+| Transformer, line pump, jammer, bottle tap | 4 to 9 | GB5 |
+
+## The bar itself: other mods' buttons too
+
+The owner's card: research it honestly, apart from the rest.
+
+- **Who is there now** (`scripts/query-patches.py who "GizmoGridDrawer.*"`, 30 Dec 2026): eight patches from five of the owner's
+  mods. LFS UI Rethemed Main Bar (two prefixes and a finalizer on `DrawGizmoGrid`), LFS UI Rethemed Notifications (a transpiler on
+  it), Dubs Mint Menus (a prefix on its click handling), Blueprints Forked and LFS UI Rethemed Architect (`DrawGizmoGridFor`).
+- **What a fix would be**: a prefix on `DrawGizmoGrid` that takes the list of buttons and hands the game a shorter one (a page, a
+  scroll window, or other mods' buttons gathered into folders by the mod that made them).
+- **The cost**: it sits beside a transpiler and a scaler we do not own; each update of those mods or of the game can break it, and
+  when it breaks, **the whole bar breaks, for every mod**. A fault there is the kind our rules call extreme.
+- **The gain**: on the Osprey, about nine tiles. Our own are the crowd.
+- **Agent's lean**: no. Mend ours first; look again only if the bar is still crowded after, and then as a small optional mod of
+  its own, so removing it restores the bar.
+
+## Other mods (30 Dec 2026)
+
+Read with `scripts/workshop-research.py report`; none is in the owner's list. Named for what they show can be done, not suggested.
+
+| Mod | What it does | State |
+| --- | --- | --- |
+| Scrollable Gizmos (Workshop 2838035829) | Scrolls the bar | Tagged to 1.6, last updated Jul 2025; five players asked for 1.7 since Nov 2026, with no reply from the uploader among the 50 newest comments |
+| UI Not Included: Customizable UI Overhaul (2588873455) | A wide UI overhaul with a designator bar | Tagged to 1.6; the uploader wrote in Apr 2026 they were only taking notes |
+| Gizmo Begone! (2021234555) | Hides chosen buttons | 1.2, on hiatus since Dec 2020 by its uploader's word |
+| Spellbook | Said to gather some buttons into a second menu with search | **Unverified**: a web search's summary only; its page was not read |
+
+## What real cockpits and other games do
+
+Inspiration, labelled as such; nothing here is a fact about RimWorld.
+
+- **A panel of switches, quiet when all is normal.** Airbus describes its "dark cockpit": lights show on the overhead systems panel
+  only where an action is needed ([Airbus, A330neo cockpit paper](https://www.airbus.com/sites/g/files/jlcbta136/files/2021-10/A330neo-cockpit-commonality-with-A350-innovations.pdf);
+  the link is as a web search returned it and was not opened by us). **Our inference**: switches belong together on a panel
+  (GB11), and the one tile left on the bar should say only what is not as usual, as its corner count does.
+- **A command card with pages**: strategy games give a unit a small fixed grid and put the rest one page down (our description of
+  a common pattern, no source cited). GB15 is that.
+- **A command palette**: editors list every command in one searchable window on a key. GB17 is that.
+
+## Rows added on 30 Dec 2026
+
+| Row | What | Slice |
+| --- | --- | --- |
+| GB9 | The counting tool, `scripts/gizmo-count.py` | gb-s1, **built** |
+| GB10 | A count taken in the game: a dev-mode action that writes every button the bar shows for the selection, with the mod that made each, for the tool to read | gb-s2 |
+| GB11 | Switches live on the Dashboard; one Switches tile | gb-s3 |
+| GB12 | One tile for attack runs | gb-s4 |
+| GB13 | Buttons by state on aircraft | gb-s5 |
+| GB14 | Presets for switches | gb-s6 |
+| GB15 | Pages on the bar | gb-s8 |
+| GB16 | The bar itself | gb-s9 |
+| GB17 | A command window with search | gb-s8 |
+
+The first design's rows (GB1 to GB6, GB8) are slice gb-s7. **Slices are in `config/designs/gb.json`.** GB10 comes first [A]: it
+gives every later slice a true before and after.
+
+**What a next game needs**: the report's shape (a thing, its state, its buttons by kind and by who made them) is game-free; only
+the reader of the code and the in-game count are RimWorld's. The tool moves to phobos-modkit when a second game wants it.
+
+**The four questions, for the catalogue as a whole.** It lets the player see what a thing is mostly used for, and reach the rest
+in one more click from a place that makes sense for its kind. It stops a bar of five rows where Take off is lost among heaters.
+It changes single-click reach for what moves, never whether it can be done. Nothing outside notices: it is drawing only, with
+pins and the on/off choice kept in the mod's settings.
+
+**Agent's choices here, for the owner to revise**: every row and slice number, the leans on the six cards, the estimate for the
+Osprey, and the order (the count in the game first).
+
+## The first design (15 Dec 2026), reopened
+
+Kept whole. Its folders, per-item lists, pins, corner mark and squeeze are candidates in the catalogue above; its eight answers
+stand as history until the new cards are answered.
+
+### Read this first (15 Dec 2026)
 
 - **Our mods are the crowd, on the things players use most.** Our code creates 315 buttons (22 of them dev-only). A player's aircraft
   in flight can show **about 25 to 30 of ours at once**, a tanker truck 22 to 28, a convoy at a relay mast 25 or more, a radio station

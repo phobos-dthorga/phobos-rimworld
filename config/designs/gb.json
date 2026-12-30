@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "gb",
+    "title": "Fewer buttons on the bar",
+    "records": [
+      "docs/development/screens-and-first-steps/gizmo-crowding.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "gb-s1",
+      "name": "The counting tool: every button our code makes, by kind and by host, and the switches each loadout declares",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-30",
+        "words": "A counting tool (by card)"
+      },
+      "built": [
+        {
+          "commit": "2865564e3"
+        }
+      ],
+      "touches": [
+        "scripts/gizmo-count.py",
+        "tests/test_gizmo_count.py",
+        "AGENTS.md",
+        "scripts/AGENTS.md"
+      ],
+      "rows": [
+        "GB9"
+      ]
+    },
+    {
+      "id": "gb-s2",
+      "name": "A count taken in the game: a dev-mode action writes every button the bar shows for the selection, and the mod that made each",
+      "state": "firm",
+      "waits": [
+        "what builds first"
+      ],
+      "rows": [
+        "GB10"
+      ],
+      "touches": [
+        "src/PhobosFramework/",
+        "scripts/gizmo-count.py",
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ]
+    },
+    {
+      "id": "gb-s3",
+      "name": "Switches live on the Dashboard: loads and standing switches leave the bar for one Switches tile",
+      "state": "sketch",
+      "rows": [
+        "GB11"
+      ],
+      "touches": [
+        "src/PhobosFramework.Vehicles/Systems/VehicleSystemsGizmos.cs",
+        "src/PhobosFramework.Vehicles/Presentation/ITab_VehicleDashboard.cs",
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ]
+    },
+    {
+      "id": "gb-s4",
+      "name": "One tile for attack runs",
+      "state": "sketch",
+      "rows": [
+        "GB12"
+      ],
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/RunGizmos.cs",
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ]
+    },
+    {
+      "id": "gb-s5",
+      "name": "An aircraft's buttons by state: parked, flying",
+      "state": "sketch",
+      "rows": [
+        "GB13"
+      ],
+      "touches": [
+        "src/PhobosFramework.Vehicles/Flight/",
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ]
+    },
+    {
+      "id": "gb-s6",
+      "name": "Presets for switches",
+      "state": "sketch",
+      "after": [
+        "gb-s3"
+      ],
+      "rows": [
+        "GB14"
+      ],
+      "touches": [
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ]
+    },
+    {
+      "id": "gb-s7",
+      "name": "The first design: a folder for each family, one button in place of one per item, pins, the corner mark, the squeeze",
+      "state": "sketch",
+      "rows": [
+        "GB1-GB6",
+        "GB8"
+      ],
+      "touches": [
+        "src/PhobosFramework/",
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ]
+    },
+    {
+      "id": "gb-s8",
+      "name": "Pages on the bar, and a command window with search",
+      "state": "sketch",
+      "rows": [
+        "GB15",
+        "GB17"
+      ],
+      "touches": [
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ]
+    },
+    {
+      "id": "gb-s9",
+      "name": "The bar itself: other mods' buttons too",
+      "state": "sketch",
+      "rows": [
+        "GB16"
+      ],
+      "touches": [
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ]
+    }
+  ]
+}
