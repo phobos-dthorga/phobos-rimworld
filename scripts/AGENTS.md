@@ -303,7 +303,9 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   scripts/check-all.py` and chain the commit on its exit code** (`python scripts/check-all.py && git commit ...`): the gate
   builds every project, runs every rule-test project and the Python tests, and checks links, mod layout, text keys, vehicle
   schemas, version copies and changelogs (owner's go-ahead, 8 Nov 2026). Its steps are in `config/gate.json`, found by glob, so
-  a new project is never left out. `--only` and `--skip` narrow it while iterating; **never hand-type a loop of builds and
+  a new project is never left out. **On the owner's PC it goes through the line**, in the background, from the repository's top (kit
+  1.365.0, its `docs/claims-line.md`): `PYTHONPATH=external/phobos-modkit/python python -m phobos_modkit claims run "PC heavy run" --by
+  <your session's name> -- bash <a script that runs the gate, commits and pushes>`. `--only` and `--skip` narrow it while iterating; **never hand-type a loop of builds and
   tests** (one missed four of seven test projects). Read a failed step's full output, whose path the report gives, only when
   its summary is not enough.
 - **The gate is kept fast** (the owner's ask of 10 Dec 2026: "Whatever is taking the longest after every commit"; kit 1.226.0). Its

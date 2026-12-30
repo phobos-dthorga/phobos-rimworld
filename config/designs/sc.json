@@ -25,21 +25,23 @@
       "id": "sc-s2",
       "name": "A claim knows its session: running, not running or cannot tell; agent programs as data; what a session still holds, said as it starts",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want you to go through, sc-s2, towards, sc-s4, sequentially"},
       "rows": ["SC12-SC19"],
       "touches": [
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_programs.py"},
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent-programs.json"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/file_lock.py"},
         {"repository": "phobos-modkit", "path": "docs/claims.md"},
         {"repository": "phobos-modkit", "path": "tests/"}
-      ]
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.364.0"}]
     },
     {
       "id": "sc-s3",
       "name": "A line for the PC's one heavy run, and a run that always lets go",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want you to go through, sc-s2, towards, sc-s4, sequentially"},
       "after": ["sc-s2"],
       "rows": ["SC20-SC38"],
       "pieces": [
@@ -50,8 +52,10 @@
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims_line.py"},
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+            {"repository": "phobos-modkit", "path": "fixtures/claims-line/"},
             {"repository": "phobos-modkit", "path": "tests/"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.365.0"}]
         },
         {
           "id": "sc-s3.2",
@@ -61,9 +65,20 @@
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims_run.py"},
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/kit_settings.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/settings_cli.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/power_cut.py"},
             {"repository": "phobos-modkit", "path": "docs/claims.md"},
+            {"repository": "phobos-modkit", "path": "docs/claims-line.md"},
+            {"repository": "phobos-modkit", "path": "docs/settings.md"},
             {"repository": "phobos-modkit", "path": "tests/"},
-            {"repository": "phobos-companion", "path": "src/lib/settings/"}
+            {"repository": "phobos-companion", "path": "src/lib/settings/"},
+            {"repository": "phobos-companion", "path": "locales/"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "tests/"}
+          ],
+          "built": [
+            {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.365.0"},
+            {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.235.0"}
           ]
         },
         {
@@ -78,7 +93,8 @@
             "AGENTS.md",
             "scripts/AGENTS.md",
             "external/phobos-modkit"
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.365.0"}]
         }
       ]
     },
@@ -86,7 +102,7 @@
       "id": "sc-s4",
       "name": "The state of a shared checkout: whose each changed file is, worktrees that are behind, and a small note at each edit",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want you to go through, sc-s2, towards, sc-s4, sequentially"},
       "after": ["sc-s2"],
       "rows": ["SC39-SC42"],
       "touches": [
@@ -94,8 +110,10 @@
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
         {"repository": "phobos-modkit", "path": "claude-hooks/"},
         {"repository": "phobos-modkit", "path": "docs/claims.md"},
+        {"repository": "phobos-modkit", "path": "rules/every-session.md"},
         {"repository": "phobos-modkit", "path": "tests/"}
-      ]
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.366.0"}]
     },
     {
       "id": "sc-s5",
