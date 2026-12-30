@@ -24,7 +24,8 @@
           "id": "hm-s15.1",
           "name": "The picture budget tool, in the kit with no game in it",
           "rows": ["HM75-HM77"],
-          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/"}]
+          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/"}],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.361.0"}]
         },
         {
           "id": "hm-s15.2",

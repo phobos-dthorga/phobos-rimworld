@@ -1,9 +1,9 @@
 # Picturing gargantuan things: the design of slice hm-s15 (30 Dec 2026)
 
-**Status (30 Dec 2026):** rows HM75 to HM96, slice hm-s15 in seven pieces. **Built:** parts laid out by data, hm-s15.3
-(Framework 0.1015.0). **Not built, with their go:** the picture budget tool and the two measurements (hm-s15.1, hm-s15.2).
-**Waits on:** the owner's go for each paid trial (hm-s15.4 to hm-s15.6), inside the one ceiling they gave; hm-s15.7 follows
-the third trial.
+**Status (30 Dec 2026):** rows HM75 to HM96, slice hm-s15 in seven pieces. **Built:** the picture budget tool, hm-s15.1
+(phobos-modkit 1.361.0), and parts laid out by data, hm-s15.3 (Framework 0.1015.0). **Not built, with their go:** the two
+measurements (hm-s15.2). **Waits on:** the owner's go for each paid trial (hm-s15.4 to hm-s15.6), inside the one ceiling they
+gave; hm-s15.7 follows the third trial.
 
 ## The owner's go and answers (30 Dec 2026)
 
@@ -61,8 +61,19 @@ Each corrects a sentence in the survey; the hub's own lines were mended in the s
 | HM76 | **It reads a plan before any art exists** | A design's layout file (HM82) or a plain list in JSON. It also says the canvas each piece should have, in steps of 256 px [code, `damage-marks.md`], and the pixels a cell that gives |
 | HM77 | **Every design here states its budget from it** | The hub's rule ("every design states its picture budget before any art") is held by a line in each unit's record, written by the tool. It replaces sums by hand, which gave the 96 MiB above |
 
-It reuses the kit's `DdsLayout` sums [code, `games/rimworld/textures.py`], which today start from a file that exists; the tool
-adds the same sums from planned pixels. It reads only, and changes nothing.
+**Built on 30 Dec 2026 in phobos-modkit 1.361.0.** From `external/phobos-modkit/python`:
+`python -m phobos_modkit picture-budget --file PLAN.json --game rimworld`. How a plan is written, and every figure of the rule, is in
+the kit's `docs/picture-budget.md`.
+
+- **It uses the sums the texture tools read real files with**, moved to the kit's `dds.py` so there is one copy. Held against every
+  encoded texture of our mods installed that day, all 2,381, it gave each file's size to the byte [M].
+- **It also says which pictures would not stay packed**, and so hold about four times as much or more, with the canvas that puts
+  each right.
+- **It prints the line HM77 asks for**, to paste into a unit's record.
+- **It reads a plain list only; reading a layout file (HM76) is still to do.** A layout (HM82) gives its sheet's size in pixels, and for
+  each part a region in pixels and a size in cells: the sheet is one piece, and each part gives its pixels a cell.
+- **It is arithmetic.** What the card itself holds is hm-s15.2's to measure; a corrected rate goes in the kit's
+  `games/rimworld/picture-budget.json`.
 
 ## Two measurements (hm-s15.2; HM78 to HM81)
 

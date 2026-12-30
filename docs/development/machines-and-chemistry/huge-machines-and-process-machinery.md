@@ -149,7 +149,7 @@ why a surface that repeats is drawn by script (`drawn-patterns.md`). The local u
 | HM8 | **Painting in overlapping tiles under one small master** | **New, and not leaned to** [A]. Tiled methods join their tiles "without explicit global coherence" [S], and our own painted floors showed a grid | Large plain surfaces only | Whether a guide picture holds the tiles together well enough to ship |
 | HM9 | **Less detail for the hugest, as a stated rule** | Chosen three times [O], never written as a rule. The 1.5 times rule is written for vehicles | Anything past the services' reach | The floor, in pixels a cell. Card `hm-pixel-floor` |
 | HM10 | **Booms and jibs that lift**, by projecting rods and discs as the great dish's head does | `CompSkyMount.cs` projects a tilting head; **new** for a crane's jib or a bucket wheel's boom | What a flat overlay cannot do | Its cost a frame for a long boom |
-| HM11 | **A picture budget tool**, in phobos-modkit for every game: megabytes from pieces, facings, pixels and the packing rule, before a picture is paid for | **New.** Figures are worked out by hand in records today | Every design here states its budget before any art | Nothing; it is arithmetic the kit already holds in `textures.py` |
+| HM11 | **A picture budget tool**, in phobos-modkit for every game: megabytes from pieces, facings, pixels and the packing rule, before a picture is paid for | **Built** (kit 1.361.0, `picture-budget`). Figures were worked out by hand in records before | Every design here states its budget before any art | Nothing; it is arithmetic the kit already holds in `textures.py` |
 
 ### Measuring, trials and stages (HM12 to HM14)
 
