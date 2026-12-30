@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldLines;
 using RimWorld;
 using RimWorld.Planet;
@@ -111,6 +112,43 @@ public sealed class SiteBuild
             if (what.Sum(static cost => cost.count) - Brought(what.Key) is > 0 and int more) yield return new ThingDefCountClass(what.Key, more);
     }
 
+    /// <summary>
+    /// What was brought beyond all that the stages not yet begun want (Framework 0.1024.0; docs/development/machines-and-chemistry/kiln-and-cement.md, HM277): a hand-over
+    /// never takes too much, so this is only ever what a place holds from before its stages' prices changed.
+    /// </summary>
+    public IEnumerable<ThingDefCountClass> Spare()
+    {
+        Dictionary<ThingDef, int> wanted = stages.Skip(paid ? done + 1 : done).SelectMany(static stage => stage.cost).GroupBy(static cost => cost.thingDef)
+            .ToDictionary(static what => what.Key, static what => what.Sum(static cost => cost.count));
+        foreach (ThingDefCountClass pile in brought)
+            if (pile.count - wanted.GetValueOrDefault(pile.thingDef) is > 0 and int more) yield return new ThingDefCountClass(pile.thingDef, more);
+    }
+
+    /// <summary>A caravan takes back all that is spare. Returns what it took, in words, or null for nothing.</summary>
+    public string? TakeBack(Caravan caravan)
+    {
+        List<ThingDefCountClass> spare = Spare().ToList();
+        if (spare.Count == 0) return null;
+        bool held = true;
+        foreach (ThingDefCountClass good in spare)
+        {
+            int before = Stacks.Count(Carried(caravan, good.thingDef));
+            for (int left = good.count; left > 0;)
+            {
+                Thing pile = ThingMaker.MakeThing(good.thingDef);
+                pile.stackCount = Mathf.Min(left, good.thingDef.stackLimit);
+                left -= pile.stackCount;
+                CaravanInventoryUtility.GiveThing(caravan, pile);
+            }
+            Put(good.thingDef, -good.count);
+            held &= Stacks.Count(Carried(caravan, good.thingDef)) - before == good.count;
+        }
+        brought.RemoveAll(static pile => pile.count <= 0);
+        held &= !Spare().Any();
+        if (Seen.WantsResult("framework.site-spare", held)) Seen.Result("framework.site-spare", held, null, Text(spare));
+        return Text(spare);
+    }
+
     static string Text(IEnumerable<ThingDefCountClass> goods) => goods.Select(static want => want.count + " " + want.thingDef.label).ToCommaList(useAnd: true);
 
     public static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
@@ -161,8 +199,32 @@ public sealed class SiteBuild
         return give;
     }
 
-    /// <summary>How the stage that is being built stands, or what it waits for.</summary>
+    /// <summary>The button of a caravan at the place, to take back what is spare; null while nothing is, as then there is nothing it could ever do.</summary>
+    public Command_Action? TakeBackButton(Caravan caravan, WorldObject place)
+    {
+        List<ThingDefCountClass> spare = Spare().ToList();
+        if (spare.Count == 0) return null;
+        return new Command_Action
+        {
+            defaultLabel = "PhobosSite_TakeBack".Translate(),
+            defaultDesc = "PhobosSite_TakeBackDesc".Translate(place.Label.Named("SITE"), Text(spare).Named("GOODS")),
+            icon = KitIcons.Get("UI/Designators/Haul"),
+            action = () =>
+            {
+                if (TakeBack(caravan) is { } took)
+                    Messages.Message("PhobosSite_TookBack".Translate(took.Named("GOODS"), place.Label.Named("SITE")), place, MessageTypeDefOf.TaskCompletion, historical: false);
+            },
+        };
+    }
+
+    /// <summary>How the stage that is being built stands, or what it waits for, and what was brought that no stage needs.</summary>
     public string StageText(IReadOnlyList<Pawn> people, PlanetTile at)
+    {
+        string text = StageNow(people, at);
+        return text.Length > 0 && Spare().ToList() is { Count: > 0 } spare ? text + "\n" + "PhobosSite_SpareLine".Translate(Text(spare).Named("GOODS")).Resolve() : text;
+    }
+
+    string StageNow(IReadOnlyList<Pawn> people, PlanetTile at)
     {
         if (Stage is not { } stage) return "";
         NamedArgument label = stage.label.Named("STAGE"), number = (done + 1).Named("NUMBER"), all = stages.Count.Named("ALL"), part = worked.ToStringPercent().Named("DONE");

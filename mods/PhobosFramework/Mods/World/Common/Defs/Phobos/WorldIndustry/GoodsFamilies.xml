@@ -100,7 +100,7 @@
   <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
     <defName>PhobosGoods_Stone</defName>
     <label>stone, brick and glass</label>
-    <description>Stone blocks, bricks, clay and glass.</description>
+    <description>Stone blocks, bricks, cement, clay and glass.</description>
     <cargo>Raw</cargo>
     <categories>
       <li>StoneBlocks</li>
@@ -112,6 +112,7 @@
     </stuffCategories>
     <claims>
       <li>CS_RawClay</li>
+      <li>PhobosCement</li>
       <li>PhobosGlassPane</li>
       <li>PhobosLaminatedPane</li>
       <li>PhobosArmouredPane</li>

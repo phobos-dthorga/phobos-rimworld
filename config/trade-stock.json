@@ -142,6 +142,14 @@
       ],
       "note": "by its trade tag VehicleParts (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
+    "PhobosCement": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by the hundred, in the Framework's own patch (Traders_Cement.xml), so a first silo can be bought (docs/development/machines-and-chemistry/kiln-and-cement.md, HM273; agent, 30 Dec 2026)"
+    },
     "PhobosBrownCoal": {
       "sellers": [
         "Base_Outlander_Standard",

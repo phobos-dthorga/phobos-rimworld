@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1024.0] - 2026-12-30 - Draft
+
+Cement, and what takes it in place of steel: slice hm-s6.1 and slice hm-s6.2 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM270 to HM278), with D'thorga Vehicles 0.208.0 and Signals and Society 0.621.0, on the owner's go of 30 Dec 2026 and their earlier card: "Replace the steel because cement has MANY uses". The prices, yields and counts are the agent's, for the owner to revise. The sacks' picture is AI-generated and was picked by the owner.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **Cement, made from any stone.** At the stonecutter's table, a limestone or marble chunk and five logs give 20; any other stone chunk gives 10. It keeps for ever and needs no water.
+- **Towns, bulk goods caravans and bulk goods ships sell it by the hundred**, and buy it.
+- **With Vanilla Factions Expanded - Classical, its cement press makes it too**: a chunk to 20 in a day, with nobody there.
+- **A place you build on the world map gives back what it no longer needs.** Its text says what is spare, and a caravan there can take it back.
+
+### Balance
+
+- **The inspection pit costs 20 steel and 40 cement**, not 60 steel. Its component is as before.
+
+### For modders
+
+- **PhobosCement is in D'thorga Framework**, so any mod may put it on a bill.
+- **SiteBuild gains Spare, TakeBack and TakeBackButton**, for a place whose stages changed price after goods were brought.
+
+### Save compatibility
+
+- Safe to update mid-game. What stands stays as it is, and only new work costs cement. A blueprint half filled with steel asks for the cement as well: cancel it to get its steel back.
+
 ## [0.1023.0] - 2026-12-30 - Draft
 
 The seen-in-play notes follow a machine's batches, with D'thorga Chemistry 0.34.0's leaching tank, slice fc-s20.3 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC66 and FC67), on the owner's go of 30 Dec 2026: "Go for the ore and the leaching tank first".

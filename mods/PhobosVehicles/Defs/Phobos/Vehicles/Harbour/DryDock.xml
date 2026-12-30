@@ -81,8 +81,9 @@
       <WorkToBuild>300</WorkToBuild>
       <CleaningTimeFactor>0.8</CleaningTimeFactor>
     </statBases>
+    <!-- Cement since 0.208.0, one for one (docs/development/machines-and-chemistry/kiln-and-cement.md, HM276): laid cell by cell because it is a floor. -->
     <costList>
-      <Steel>1</Steel>
+      <PhobosCement>1</PhobosCement>
     </costList>
     <researchPrerequisites>
       <li>PhobosResearch_DryDocks</li>

@@ -167,6 +167,7 @@ Three settings beside it, all **off** until you turn them on:
 
 - **A coal pit of yours can have a power station beside it**, up to 24,000 W, with D'thorga Industry: [Pits of your own](pits.md#beside-the-pit).
 - **The wind ridge and the solar field make a third after their first part.** The other two make nothing until they are finished.
+- **A dam is mostly concrete**: its later parts take 600 [cement](cement.md) and little steel.
 - **Wind and sun want batteries at home.** A dam or hot ground does not.
 - **Nobody has to stay once it is finished.** After 30 days with no visit it makes less and less, down to two fifths. A caravan with **2 components** presses **Service it**. With the setting for wear off, it never needs to.
 

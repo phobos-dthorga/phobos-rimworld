@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **131 tie-in folders across eleven mods** (recounted 30 Dec 2026: Vehicles 37, Patches 37, Factory Additions 16, Framework 15,
-  Medical 7, Farming 2, Chemistry 2, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 175 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **132 tie-in folders across eleven mods** (recounted 30 Dec 2026: Vehicles 37, Patches 37, Factory Additions 16, Framework 16,
+  Medical 7, Farming 2, Chemistry 2, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 176 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -54,6 +54,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | Combat Extended (`CETeam.CombatExtended`) | Its smoke inhalation and smoke sensitivity read by our gas rules; vehicle hit weights and blast penetration under its armour; its ammunition system setting and which ammunition cooks off, read for ammunition cooking off in a burning vehicle's cargo (Framework 0.113.0, cross-links G13); its public list of hit boxes, joined so it shoots at an armoured vehicle's full width (Framework 0.154.0) | C#, by name | `src/PhobosFramework/Gases/CombatExtendedSmoke.cs`, `MaskFactor.cs`, `CombatExtendedRules`, `src/PhobosFramework/CombatExtendedAmmo.cs`, `src/PhobosFramework.Vehicles/Armour/CombatExtendedHitWidth.cs` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | Its nuclear strike on a map brings out a base's held reserve and gives the radiation burst its Def carries, scaled by its yield (0.504.0; a prefix on `NuclearStrike.StartStrike`, by name; the figures are D'thorga Patches') | C#, by name | `src/PhobosFramework/Health/RimatomicsStrikeBurst.cs` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | One hold per raid (0.383.0): its ATOM radar never holds a raid already held, and a raid it lets go is held by nothing else (two patches on `RimatomicsResearch`, by name) | C#, by name | `src/PhobosFramework.World/Incidents/RaidHolds.cs` |
+| Vanilla Factions Expanded - Classical (`OskarPotocki.VFE.Classical`) | Its cement press makes our cement too, a chunk to 20 in a day; its own concrete is untouched (0.1024.0, [HM274](machines-and-chemistry/kiln-and-cement.md)) | XML | `Mods/Classical` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | The radioisotope generators (0.441.0) are made with its plutonium in place of uranium, and weigh less ([radioisotope power](archive/rtg.md)) | XML | `Mods/Rimatomics` |
 | Fortified Features Framework (`AOBA.Framework`) | One hold per raid (0.383.0): its radars catch no drop pods of a raid already held (a postfix on `MapComponent_AirDefense.ResolveDefender`, by name) | C#, by name | `src/PhobosFramework.World/Incidents/RaidHolds.cs` |
 | Hard Burn (`cjessop.hardburnoverhaul`) | Our goods at nine of its stations and ships, by our trade tags (0.987.0, slice `hb-s4` of [the review](archive/hard-burn-review-2026-12-29.md#hb-s4-as-built)): vehicle parts, propellants, chemicals, radios, camp gear, medical goods, computers and bombs. It buys what it sells. Nothing of its own is changed | XML | `Mods/HardBurn` |

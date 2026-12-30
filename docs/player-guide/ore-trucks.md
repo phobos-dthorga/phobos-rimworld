@@ -86,7 +86,7 @@ last (one and a half times, up to eight times).
 
 Both on the **motor pool** tab, after **tipper hauler**.
 
-- **Bulk bunker** (120 steel): an open 3 by 4 bay, 8 things a cell, **96 chunks, one full load**. Back the truck's tail to the
+- **Bulk bunker** (40 steel, 80 [cement](cement.md)): an open 3 by 4 bay, 8 things a cell, **96 chunks, one full load**. Back the truck's tail to the
   striped wheel stop at its open end and press Tip.
   - It starts set to take **chunks**, and **haulers fill it with chunks from the map** like any stockpile. To keep it for the truck,
     lower its priority or untick chunks.

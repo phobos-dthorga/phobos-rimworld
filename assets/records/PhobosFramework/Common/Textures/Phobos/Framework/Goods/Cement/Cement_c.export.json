@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+  "source": "assets/phobos-chemistry/generated/cement-goods/cement-goods-2.png",
+  "source_sha256": "1b4e1ec78241bdf9ce9b33c299dfb15b48cf489f75f6c434a032e69ed14f89d1",
+  "target_sha256": "f060a709786a57953448111557455df9ee783eca5621d8fe7a044b10b34966f8",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-30T20:29:54",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

@@ -1,8 +1,8 @@
 # The rotary kiln and cement: the design of slice hm-s6 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM270 to HM297, slice hm-s6 in five pieces. **Designed:** cement as a good
-anybody can get, what takes it in place of steel, a rotary kiln worked by zones, a standby drive, and a grinding mill that takes slag.
-**Waits on:** the kiln's picture trial (hm-s15.4) for the kiln alone, and the owner's go.
+**Status (30 Dec 2026):** cement and what takes it are built (hm-s6.1 and hm-s6.2: D'thorga Framework 0.1024.0, D'thorga Vehicles
+0.208.0, Signals and Society 0.621.0). **Not built:** the rotary kiln worked by zones, its standby drive, and the grinding mill that takes slag.
+**They wait on** the kiln's picture trial (hm-s15.4) and the owner's go.
 
 **What this is:** the full design of "Long machines by zone" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM33 to HM36 there).
@@ -20,7 +20,7 @@ unsourced; **[mine]** the agent's arithmetic.
   [The test](#the-no-factory-floors-test) comes before every row below.
 - **Anybody can make some, from any stone, at a bench; limestone gives more** [O, by card].
 - **A hot kiln that stops turning bends, and a small standby drive is the guard** [O, by card].
-- **Nothing of ours costs concrete today** [code]. The dock's floor, the dam and the silos are called concrete and paid for in steel.
+- **Nothing of ours cost concrete before this** [code]. The dock's floor, the dam and the silos were called concrete and paid for in steel.
 - **Cement ships before the kiln.** The good, its bench and the swaps need no kiln and no new picture but one item's; the kiln
   then makes it worth making by the tonne.
 
@@ -66,6 +66,18 @@ exceptions, however rare"]:
   store for nothing [code, `SiteBuild`].
 - **The game's own concrete floor, and other mods' floors and roads, keep their prices** [A]. They are not ours.
 - **The owner is told of every changed price** in the reply that delivers it, as a list.
+
+### As built (30 Dec 2026)
+
+- **Two bills, not one**: limestone and marble chunks have their own, so a player never gets half from a good stone by accident. Five logs each; brown
+  coal and briquettes do as well with D'thorga Industry. 1,200 work a chunk [A].
+- **1.2 silver a unit** [A], against steel's 1.9: a limestone chunk is worth 18 more as cement than its wood cost, the same as cut into blocks.
+- **The dam's first stage kept its 100 steel**, so a caravan already on its way to found one is not caught out. Its wall takes 50 steel and
+  400 cement, its turbine house 100 and 200.
+- **Spare steel comes back by a button** on a caravan at the place, and the place's text names it. The radar sites and pits, whose prices did not
+  change, can have the same button in a line of code.
+- **The other mod's press** gives 20 for any chunk, in a day, with no wood and no hands. That mod was not in the owner's list when this was written.
+- **A silo taken down gives back half its cement**, as the game gives back half of everything: a simplification, since concrete is not unmixed.
 
 ## The kiln (hm-s6.3; HM280 to HM288)
 

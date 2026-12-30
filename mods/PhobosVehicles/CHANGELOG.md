@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.208.0] - 2026-12-30 - Draft
+
+What is concrete takes cement, with D'thorga Framework 0.1024.0, which it needs: slice hm-s6.2 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM276 and HM278), on the owner's go of 30 Dec 2026. The prices are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Balance
+
+- **The dry dock's floor costs 1 cement a cell**, not 1 steel.
+- **The bulk bunker costs 40 steel and 80 cement**, not 120 steel.
+
+### Save compatibility
+
+- Safe to update mid-game. Floors and bunkers that stand stay as they are.
+
 ## [0.207.0] - 2026-12-30 - Draft
 
 The last of the AC-130J Ghostrider's fits for the AC-130U Spooky II, slice gs-s6.4 (docs/development/aircraft/vehicle-ac130u.md, "Ramp missiles, and loading them again in flight"), in one commit with D'thorga Framework 0.1014.0, which it needs. The owner's go of 30 Dec 2026: "Yup, proceed!"

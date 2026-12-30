@@ -14,6 +14,8 @@
     <li IfModActive="Dubwise.Rimatomics">Mods/Rimatomics</li>
     <!-- 0.987.0: our goods at Hard Burn's stations in orbit. -->
     <li IfModActive="cjessop.hardburnoverhaul">Mods/HardBurn</li>
+    <!-- 0.1024.0: its cement press makes our cement too. -->
+    <li IfModActive="OskarPotocki.VFE.Classical">Mods/Classical</li>
     <!-- 0.957.0: the world part (territory and wars, towns, raids' homes and plans, travellers by road and sea, trade on the road, dispatches, the
          skies, what each side knows): loaded while any one of the mods that use it is active, and listed before the vehicle part, whose code
          file builds on its (the game loads a mod's code files in the order of these lines). -->

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The cement press of Vanilla Factions Expanded - Classical makes our cement too (Framework 0.1024.0; HM274). Its own way stays as it is: a chunk to 75 concrete
+       blocks in five days, unattended. Ours takes a day and a chunk of any stone, gives what a limestone chunk gives at the bench, and wants no wood or hands [A]. -->
+  <PipeSystem.ProcessDef>
+    <defName>PhobosPressCement</defName>
+    <label>grind chunks into cement</label>
+    <description>Turns 1 chunk into 20 cement.</description>
+    <spawnOnInteractionCell>true</spawnOnInteractionCell>
+    <labelOverride>Grind 1 chunk into 20 cement</labelOverride>
+    <priorityInBillList>1</priorityInBillList>
+    <ingredients>
+      <li>
+        <thingCategory>StoneChunks</thingCategory>
+        <countNeeded>1</countNeeded>
+      </li>
+    </ingredients>
+    <ticks>60000</ticks>
+    <results>
+      <li>
+        <thing>PhobosCement</thing>
+        <count>20</count>
+      </li>
+    </results>
+  </PipeSystem.ProcessDef>
+</Defs>

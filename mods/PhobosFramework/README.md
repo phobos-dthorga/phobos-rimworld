@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1023.0, built 30 December 2026 for House D'thorga.
+Version 0.1024.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -87,6 +87,8 @@ Version 0.1023.0, built 30 December 2026 for House D'thorga.
   ([research](../../docs/player-guide/getting-started.md#research)).
 - **A glass chain**, from glass sand to armoured panes, for our vehicles' glass ([the glass
   chain](../../docs/player-guide/vehicle-damage-and-repairs.md#the-glass-chain)).
+- **Cement**, from any stone at the stonecutter's table or bought by the hundred, in place of most of the steel in silos, docks and dams
+  ([cement](../../docs/player-guide/cement.md)).
 - **Supply drops from allies**: at any comms console, a gravship's too, an ally of industrial level or later sends food, medicine or
   materials for goodwill ([supply drops](../../docs/player-guide/air-drops-and-rescue.md#supply-drops-from-allies)).
 - **An Identity tab on every person, body and grave**, once another mod or your game has something for it: a row of cards drawn like QSL cards (who they are, who they write to, and

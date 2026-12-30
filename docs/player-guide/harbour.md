@@ -67,7 +67,7 @@ out, and be worked on out of the water. Any boat may use it.
 **Research dry docks first**, on the **D'thorga: Submarines** tab (after Stonecutting, Machining and Electricity). **Building it, in four stages:**
 
 1. **Dig the basin** (**dug dock basin**) where the ground can be dug: soil, sand, gravel. No materials; many people can dig at once, a cell each.
-2. **Lay the dock floor** over the basin, and only there (a little steel a cell).
+2. **Lay the dock floor** over the basin, and only there (1 [cement](cement.md) a cell).
 3. **Set the dry dock gate** on the floor at the seaward end, facing the water. Every cell just beyond it must be water, or it
    cannot be placed. The dock is the gate's width, **11 cells**, and runs **49 cells** back from its seaward edge, its own two rows included.
 4. **Fit the dock pumps** to the gate, from its Upgrades window.

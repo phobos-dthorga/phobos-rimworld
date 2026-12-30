@@ -200,6 +200,7 @@ public class WorldObject_PhobosPowerStation : WorldObject
         foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
         if (!caravan.IsPlayerControlled) yield break;
         if (Build.HandOverButton(caravan, this, LineTextures.HandOver) is { } give) yield return give;
+        if (Build.TakeBackButton(caravan, this) is { } back) yield return back;
         if (!FrameworkMod.Settings.powerLinesWear || Build.Standing is not { makes: > 0f }) yield break;
         var service = new Command_Action
         {

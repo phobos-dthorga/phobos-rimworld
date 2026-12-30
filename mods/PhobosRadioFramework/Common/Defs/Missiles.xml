@@ -358,8 +358,10 @@
       <Flammability>0.2</Flammability>
       <Mass>400</Mass>
     </statBases>
+    <!-- A third of the old 300 steel stays, as the bars in the concrete and the hatch (0.621.0; HM275). -->
     <costList>
-      <Steel>300</Steel>
+      <Steel>100</Steel>
+      <PhobosCement>200</PhobosCement>
       <Plasteel>30</Plasteel>
       <ComponentIndustrial>10</ComponentIndustrial>
     </costList>

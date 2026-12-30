@@ -238,20 +238,25 @@
       "id": "hm-s6",
       "name": "Long machines by zone: cement for everybody and what takes it in place of steel, the rotary kiln, and a mill that takes slag",
       "state": "firm",
-      "waits": ["the kiln's picture, trial hm-s15.4 (for hm-s6.3 to hm-s6.5; cement itself waits on nothing)"],
+      "go": {"date": "2026-12-30", "words": "All three, with the flow sheet"},
+      "waits": ["the go covers hm-s6.1 and hm-s6.2 only, beside hm-s2.1 and hm-s2.2; the kiln's picture, trial hm-s15.4 (for hm-s6.3 to hm-s6.5)"],
       "rows": ["HM33-HM36", "HM270-HM294"],
       "pieces": [
         {
           "id": "hm-s6.1",
           "name": "Cement as a good: at a bench from any stone, by trade, and into another mod's concrete",
           "rows": ["HM270-HM274"],
-          "touches": ["mods/PhobosFramework/", "config/trade-stock.json"]
+          "touches": ["mods/PhobosFramework/", "config/trade-stock.json"],
+          "tests": ["3896", "3899"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1024.0"}]
         },
         {
           "id": "hm-s6.2",
           "name": "What takes cement in place of steel: the dock, the dam, the bunkers and silos (after hm-s6.1)",
           "rows": ["HM275-HM279"],
-          "touches": ["mods/", "record: docs/development/systems/power-and-machines.md"]
+          "touches": ["mods/", "record: docs/development/systems/power-and-machines.md"],
+          "tests": ["3897", "3898"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1024.0"}, {"mod": "PhobosVehicles", "version": "0.208.0"}, {"mod": "PhobosRadioFramework", "version": "0.621.0"}]
         },
         {
           "id": "hm-s6.3",

@@ -46,7 +46,7 @@ the bulk bunker and the loading chute. All figures are authored.
 | Station | Size | Cost | Power | Research | What it is |
 | --- | --- | --- | --- | --- | --- |
 | Vehicle parts bench | 3 × 1 | 120 steel, 4 components | 250 W | Vehicle parts | Where our parts and kits are made (Smithing) |
-| Inspection pit | 3 × 1 | 60 steel, 1 component | — | — | A floor pit: +15 % work speed at the bench; +40 yard cells |
+| Inspection pit | 3 × 1 | 20 steel, 40 cement, 1 component | — | — | A floor pit: +15 % work speed at the bench; +40 yard cells |
 | Dyno bay | 2 × 2 | 100 steel, 4 components | 150 W | Vehicle tuning | Tunes, refits and heavy work in reach; +80 yard cells, required |
 | Depot bay | 2 × 1 | 80 steel, 3 components, a parts bill | 100 W | Vehicle depot | A home pad, a 200-chemfuel tank and a shelf for parts |
 | Fuel pump | 1 × 2 | 50 steel, 2 components, a parts bill | 80 W | Vehicle depot | A yard's pump with a 200-chemfuel tank |
@@ -163,7 +163,7 @@ each vehicle. Bay trips bring vehicles home to it.
 
 - **The loading chute** (D'thorga Vehicles; 1 × 1, 30 steel; the tipper's research) passes up to 4 stacks a rare tick into a
   standing vehicle of the same side whose footprint covers its spout, as cargo room allows.
-- **The bulk bunker** (3 × 4, 96 stacks, 120 steel) is a hopper that Vanilla Factions Expanded - Factory's belts take from;
+- **The bulk bunker** (3 × 4, 96 stacks, 40 steel and 80 cement) is a hopper that Vanilla Factions Expanded - Factory's belts take from;
   "Vehicles may unload here" starts on.
 - **Unloading bays**: a truck working by itself makes for the nearest marked storage that takes its load, has room and was not
   passed over on this trip; spare parts stay aboard. Stockpile zones get the switch too, kept by zone so it survives a gravship

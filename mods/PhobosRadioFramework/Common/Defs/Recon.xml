@@ -661,8 +661,10 @@
     <buildings>
       <li>PhobosRadio_SatelliteMissileLauncher</li>
     </buildings>
+    <!-- A third of the old 150 steel stays (0.621.0; HM275). -->
     <costList>
-      <Steel>150</Steel>
+      <Steel>50</Steel>
+      <PhobosCement>100</PhobosCement>
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <work>12000</work>

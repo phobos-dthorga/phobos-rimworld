@@ -44,14 +44,15 @@
           </li>
           <li>
             <label>wall</label>
-            <cost><Steel>450</Steel><ComponentIndustrial>2</ComponentIndustrial></cost>
+            <!-- Concrete: cement for most of the steel, no heavier to bring (0.621.0; HM277). The first stage keeps its price, for a caravan already on its way. -->
+            <cost><Steel>50</Steel><PhobosCement>400</PhobosCement><ComponentIndustrial>2</ComponentIndustrial></cost>
             <personDays>14</personDays>
             <skill>6</skill>
             <picture>Phobos/Framework/World/PowerDam2</picture>
           </li>
           <li>
             <label>turbine house</label>
-            <cost><Steel>300</Steel><ComponentIndustrial>12</ComponentIndustrial></cost>
+            <cost><Steel>100</Steel><PhobosCement>200</PhobosCement><ComponentIndustrial>12</ComponentIndustrial></cost>
             <personDays>8</personDays>
             <skill>8</skill>
             <picture>Phobos/Framework/World/PowerDam3</picture>

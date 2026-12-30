@@ -9,5 +9,9 @@
   <PhobosSite_HandOverDesc>Give the {SITE} what this caravan carries of what it still needs, for this stage and the next ones: {WANTS}.</PhobosSite_HandOverDesc>
   <PhobosSite_HandOverNone>The caravan carries none of what it needs.</PhobosSite_HandOverNone>
   <PhobosSite_HandedOver>Handed over to the {SITE}: {GOODS}.</PhobosSite_HandedOver>
+  <PhobosSite_TakeBack>Take back what is spare</PhobosSite_TakeBack>
+  <PhobosSite_TakeBackDesc>The {SITE} was brought more than it needs now. This caravan takes the rest back: {GOODS}.</PhobosSite_TakeBackDesc>
+  <PhobosSite_TookBack>Taken back from the {SITE}: {GOODS}.</PhobosSite_TookBack>
+  <PhobosSite_SpareLine>Brought and not needed: {GOODS}. A caravan here can take it back.</PhobosSite_SpareLine>
   <PhobosSite_FoundStage>{STAGE}: {COST}; {DAYS} days' work for one person; construction {SKILL} or better</PhobosSite_FoundStage>
 </LanguageData>

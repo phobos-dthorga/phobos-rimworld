@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.621.0] - 2026-12-30 - Draft
+
+Silos and the dam take cement, with D'thorga Framework 0.1024.0, which it needs: slice hm-s6.2 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM275 and HM277), on the owner's go of 30 Dec 2026. The prices are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A dam you had begun gives back the steel it no longer needs.** A caravan there can press Take back what is spare.
+
+### Balance
+
+- **The strike silo, the interceptor silo and the satellite launch silo cost 100 steel and 200 cement each**, not 300 steel. The rest of each bill is as before.
+- **The missile launcher's silo upgrade costs 50 steel and 100 cement**, not 150 steel.
+- **The dam costs 250 steel and 600 cement in all**, not 850 steel. Its first part is as before, and the load is no heavier.
+
+### Save compatibility
+
+- Safe to update mid-game. Silos that stand stay as they are, and a dam's part already paid for goes on. A blueprint half filled with steel asks for the cement as well: cancel it to get its steel back.
+
 ## [0.620.1] - 2026-12-30 - Draft
 
 A field for D'thorga Chemistry 0.34.0's new research, slice fc-s20.3 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md). No setting is added, removed or given a new default.

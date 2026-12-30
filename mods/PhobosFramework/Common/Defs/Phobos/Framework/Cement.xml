@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Cement (Framework 0.1024.0; docs/development/machines-and-chemistry/kiln-and-cement.md, HM270 to HM273). It is here because what wants it is in several of our
+    mods: silos and the dam, the dry dock's floor, the bulk bunker, the inspection pit. It takes the steel's place on their bills, never a place beside it, and
+    nothing ever asks for it as a step laid first: the "no factory floors" test (phobos-modkit's rules/designs.md).
+
+    From any stone at the stonecutter's table, by the owner's card: real cement needs lime, so "any stone" is a simplification for play, and limestone and marble
+    give twice as much. Half a kilogram a unit, as steel is. A world average of 3.69 GJ of heat a tonne of clinker (the Global Cement and Concrete Association,
+    for 2006) is about 2.3 kg of wood for the 10 kg a limestone chunk gives; five logs are 2 kg [authored]. Work, yields and price are authored: a chunk is worth
+    no more as cement than as blocks. It never spoils and is never mixed with water: nothing to babysit.
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosCement</defName>
+    <techLevel>Industrial</techLevel>
+    <label>cement</label>
+    <description>A fine grey powder in paper sacks, burned from stone and ground small. With water and gravel it sets into concrete, for whatever is too big or too heavy to build of steel alone: silos, docks, dams and deep pits.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Goods/Cement</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>1.2</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef Name="PhobosMakeCementBase" Abstract="True">
+    <jobString>Making cement.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>1200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>CutStone</effectWorking>
+    <soundWorking>Recipe_MakeStoneBlocks</soundWorking>
+    <recipeUsers>
+      <li>TableStonecutter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PhobosMakeCementBase">
+    <defName>PhobosMake_CementLimestone</defName>
+    <label>make cement from limestone</label>
+    <description>Burns a limestone or marble chunk over a fire of five logs and grinds it to 20 cement: twice what other stone gives.</description>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ChunkLimestone</li>
+            <li>ChunkMarble</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+            <li MayRequire="PhobosDthorga.Industry">PhobosBrownCoal</li>
+            <li MayRequire="PhobosDthorga.Industry">PhobosCoalBriquette</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ChunkLimestone</li>
+        <li>ChunkMarble</li>
+        <li>WoodLog</li>
+        <li MayRequire="PhobosDthorga.Industry">PhobosBrownCoal</li>
+        <li MayRequire="PhobosDthorga.Industry">PhobosCoalBriquette</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosCement>20</PhobosCement>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PhobosMakeCementBase">
+    <defName>PhobosMake_CementAnyStone</defName>
+    <label>make cement from other stone</label>
+    <description>Burns a stone chunk over a fire of five logs and grinds it to 10 cement. Limestone and marble give twice as much, and have a bill of their own.</description>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>StoneChunks</li>
+          </categories>
+          <disallowedThingDefs>
+            <li>ChunkLimestone</li>
+            <li>ChunkMarble</li>
+          </disallowedThingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+            <li MayRequire="PhobosDthorga.Industry">PhobosBrownCoal</li>
+            <li MayRequire="PhobosDthorga.Industry">PhobosCoalBriquette</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>StoneChunks</li>
+      </categories>
+      <disallowedThingDefs>
+        <li>ChunkLimestone</li>
+        <li>ChunkMarble</li>
+      </disallowedThingDefs>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li MayRequire="PhobosDthorga.Industry">PhobosBrownCoal</li>
+        <li MayRequire="PhobosDthorga.Industry">PhobosCoalBriquette</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosCement>10</PhobosCement>
+    </products>
+  </RecipeDef>
+</Defs>

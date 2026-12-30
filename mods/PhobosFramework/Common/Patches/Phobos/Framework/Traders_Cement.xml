@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Who sells cement, and so who buys it: towns, bulk caravans and bulk goods ships, by the hundred, so a first silo can be bought (Framework 0.1024.0;
+       docs/development/machines-and-chemistry/kiln-and-cement.md, HM273). A line of its own, as the seed's is, for a good with its own count. Counts are authored [A]. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCement</thingDef>
+        <countRange>200~600</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCement</thingDef>
+        <countRange>200~500</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCement</thingDef>
+        <countRange>300~900</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

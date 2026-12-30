@@ -129,8 +129,10 @@
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <size>(3,1)</size>
     <rotatable>true</rotatable>
+    <!-- Its lining is concrete, so most of it is cement (0.1024.0; HM278). -->
     <costList>
-      <Steel>60</Steel>
+      <Steel>20</Steel>
+      <PhobosCement>40</PhobosCement>
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <statBases>

@@ -45,8 +45,10 @@
     <staticSunShadowHeight>0.2</staticSunShadowHeight>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <constructEffect>ConstructMetal</constructEffect>
+    <!-- A concrete bay with steel caps: 120 steel before 0.208.0 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM278). -->
     <costList>
-      <Steel>120</Steel>
+      <Steel>40</Steel>
+      <PhobosCement>80</PhobosCement>
     </costList>
     <statBases>
       <WorkToBuild>3000</WorkToBuild>

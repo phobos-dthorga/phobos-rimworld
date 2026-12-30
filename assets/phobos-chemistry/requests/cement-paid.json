@@ -1,0 +1,32 @@
+[
+ {
+  "name": "cement-goods",
+  "title": "Cement in sacks, in three sizes of stack (HM270)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Quicklime/Quicklime_c.png",
+    "role": "our approved heap of quicklime from the same game: match its view, outline weight and shading only; do not copy its white lumps"
+   }
+  ],
+  "art_plan": {
+   "item": "cement, the good of slice hm-s6.1 (docs/development/machines-and-chemistry/kiln-and-cement.md), with a small, a middling and a full stack",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods",
+   "size": "items about 64 px in game; each is near 500 px here",
+   "why": "a good lying in the game's world, so the paid service (assets/AGENTS.md)",
+   "note": "three on one sheet, to spend less; exported as _a, _b and _c for a stack",
+   "sheet": [3, 1],
+   "white_goods": true,
+   "pieces": [
+    { "name": "Cement/Cement_a", "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_a.png", "size": 128, "square": true },
+    { "name": "Cement/Cement_b", "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_b.png", "size": 128, "square": true },
+    { "name": "Cement/Cement_c", "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png", "size": 128, "square": true }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved heap of quicklime from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nLandscape canvas, plain pure white background, holding a ROW OF 3 SEPARATE OBJECTS in 3 equal columns. Each object is centred in its own column, fills about 80 percent of the column's width, and touches no other: wide clear white lies between them all. Nothing joins them.\nThe subject is GREY POWDER IN PAPER SACKS: plump oblong pillow-shaped sacks of stout warm grey-brown paper, each lying flat on its side, with a flat stitched seam across both short ends and one broad plain band of slate blue-grey round its middle. LEFT: one sack lying flat, one corner torn open, with a small spill of fine mid-grey powder beside it. MIDDLE: three sacks, two side by side with one lying across on top. RIGHT: a neat tall stack of about eight sacks, laid crosswise in layers like bricks.\n\nThe sacks must be known at once when drawn only 64 pixels wide: big simple rounded shapes, the slate band clear on every sack.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No writing, no letters, no numbers, no logos, no people, no ground, no shadow on the ground."
+ }
+]
