@@ -1,6 +1,6 @@
 # working-works
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-29) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-30) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `014d284254a9639066947c6778842e8c93905be07a13ec667d8efe468236c36d`. Sources:
 
 - `mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/KilnBrick.png`: SHA-256 `5e2de451b719c0802e9cbf836820ff1e85845d90723e0085339863c40d72b1a8`

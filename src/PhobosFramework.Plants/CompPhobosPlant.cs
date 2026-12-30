@@ -25,7 +25,12 @@ public class CompProperties_PhobosPlant : CompProperties
     public float roomHeatPerWattSecond = RoomHeatPerWattSecond;
 
     /// <summary>The default of <see cref="roomHeatPerWattSecond"/>, which the heated pipes use too (Framework 0.771.0, TF9), so one figure sets both.</summary>
-    public const float RoomHeatPerWattSecond = 9f / 700f;
+    public const float RoomHeatPerWattSecond = (float)(9 / 700.0 / GameSecond);
+    /// <summary>
+    /// The seconds our plants count in one of the game's own: the game gives a heater's heat for each 60 ticks, while a plant's hour is the clock's, 3,600 seconds in
+    /// 2,500 ticks. Before Framework 0.1027.0 this was left out, so a plant indoors heated its room 86 times too much.
+    /// </summary>
+    public const double GameSecond = 60 * 3600.0 / GenDate.TicksPerHour;
 
     public CompProperties_PhobosPlant() => compClass = typeof(CompPhobosPlant);
 
@@ -57,7 +62,7 @@ public class CompProperties_PhobosPlant : CompProperties
 /// has a Machine tab. Every works with readings carries a machine comp for this, given at start-up (<see cref="PlantMachines"/>), so its log is always the
 /// machine's. Its graphs stay its own, a sample each look, under their old keys.
 /// </summary>
-public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantStoreFeed, ITrippable
+public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantStoreFeed, ITrippable, IPipeJoint
 {
     /// <summary>How long a plant left unlooked at is worked out for at most, hours; longer away, it has gone cold (a building packed up and set down again).</summary>
     const double MostHours = 1;
@@ -111,11 +116,14 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
     public readonly PlantMending Mending;
     /// <summary>The seeing to its adjustment.</summary>
     public readonly PlantTending Tending;
+    /// <summary>Its turnaround (Framework 0.1027.0).</summary>
+    public readonly PlantTurnaround Turnaround;
 
     public CompPhobosPlant()
     {
         Mending = new PlantMending(this);
         Tending = new PlantTending(this);
+        Turnaround = new PlantTurnaround(this);
     }
 
     /// <summary>How fast parts wear, as the player has it (Framework 0.438.0).</summary>
@@ -288,6 +296,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
 
     /// <summary>A part was mended or set right again (<see cref="PlantMending"/>, <see cref="PlantTending"/>).</summary>
     public void LogMended(string part) => Record(part, MachineLine.ServicedStage);
+    /// <summary>What a line of the log is about when it is the whole plant's turnaround, or a part that failed of what built up (Framework 0.1027.0).</summary>
+    const string TurnaroundLine = "PhobosTurnaround", FailedLine = "PhobosFailed.";
+    internal void LogTurnaround() => Record(TurnaroundLine, MachineLine.ServicedStage);
+    internal void LogFailed(string part) => Record(FailedLine + part, MachineLine.ServicedStage);
     /// <summary>What stopped each link at the last look; nothing is kept in the save, as the next look finds it again.</summary>
     [Unsaved]
     string?[] linkTrouble = Array.Empty<string?>();
@@ -704,6 +716,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         MapRegistry<CompPhobosPlant>.Add(parent.Map, this);
         MapRegistry<IBuildingMachine>.Add(parent.Map, this);
         MapRegistry<IBuildingWork>.Add(parent.Map, Mending);
+        Turnaround.Register();
         foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(parent.Map, kind).Add(this);
         if (looks is { Puffs: true }) MapComponent_PhobosFx.For(parent.Map)?.AddSource(parent, looks);
         if (looks is { SeenFromFar: true }) Buildings.Plumes.Join(looks);
@@ -717,6 +730,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         MapRegistry<IBuildingWork>.Remove(map, Mending);
         // Lifted to be set down again, mending under way goes along (Framework 0.959.0).
         if (!BuildingWorks.GoesAlong(parent)) Mending.StopWork(map);
+        Turnaround.Despawned(map);
         sounds?.End();
         foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(map, kind).Remove(this);
         MapComponent_PhobosFx.For(map)?.RemoveSource(parent);
@@ -743,7 +757,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         lookedTick = now;
         if (hours <= 0 || !parent.Spawned || Run is not { } plant) return;
         PlantBooks.Turn(plant.Book, parent.Map);
-        bool stopped = StoppedByStage();
+        Turnaround.Look();
+        // Shut for its turnaround it is stopped as by a trip, and more: nothing in it works, whether or not that needs power.
+        bool stopped = StoppedByStage() || plant.Stopped;
         bool hasPower = HasPower && !stopped;
         foreach (PlantWell well in Props.plant!.wells)
         {
@@ -762,6 +778,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         plant.WearFactor = WearFactor;
         (int stepBefore, int finishedBefore) = (plant.Batch?.Step ?? 0, plant.Batch?.Finished ?? 0);
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
+        if (plant.JustFailed >= 0) Turnaround.PartFailed(plant);
         if (plant.Batch is { } batch) SeeBatch(batch, stepBefore, finishedBefore);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
@@ -770,7 +787,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         double seconds = hours * 3600;
         if (!plant.Resting || plant.GivenOff != 0) LostWatts = Math.Max(0, plant.GivenOff / seconds);
         // What the heated pipes took of its spare heat went into them, not the room (card tf8-line-power).
-        double toRoom = plant.GivenOff - Math.Min(Math.Max(0, plant.GivenOff), LineSpareWatts * seconds);
+        // Nor what a heat main took of it (Framework 0.1027.0, HM109).
+        double toRoom = plant.GivenOff - Math.Min(Math.Max(0, plant.GivenOff), (LineSpareWatts + MainSpareWatts) * seconds);
         if (toRoom != 0) GenTemperature.PushHeat(parent, (float)toRoom * Props.roomHeatPerWattSecond);
         readingsMoved = false;
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
@@ -781,7 +799,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         else if (readingsMoved) Model?.Wake();
         TroubleLamp();
         sounds?.Look(hours);
-        Mending.Look();
+        if (!plant.Stopped) Mending.Look();
         if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
     }
 
@@ -866,7 +884,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
     /// <summary>What is wrong that will not come right by itself, or null.</summary>
     public string? Trouble()
     {
-        if (Run is not { ShutOff: false } plant) return null;
+        // At its turnaround it is seen to, whatever its readings say.
+        if (Run is not { ShutOff: false, Stopped: false } plant) return null;
         for (int i = 0; i < stageSince.Length; i++)
         {
             if (Stage(i) is { level: ReadingLevel.Trouble } stage && Find.TickManager.TicksGame - stageSince[i] >= TroubleTicks)
@@ -878,7 +897,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             if (plant.HealthOf(p) < BadlyWorn && Mending.IsWanted(part.key, plant.HealthOf(p)) && !Mending.CanBeTouched(part.key))
                 return "PhobosPlant_TroubleHot".Translate(part.label.CapitalizeFirst().Named("PART")).Resolve();
         }
-        return null;
+        return Turnaround.Trouble(plant) ?? HeatTrouble();
     }
 
     // ---- As a building machine (IBuildingMachine) ----
@@ -904,6 +923,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             if (reading >= 0 && line.stage < spec.readings[reading].stages.Count) words = spec.readings[reading].stages[line.stage].entered;
             return true;
         }
+        if (line.quantity == TurnaroundLine) words = "PhobosTurnaround_LogDone".Translate().Resolve();
+        else if (line.quantity.StartsWith(FailedLine) && spec.Part(line.quantity[FailedLine.Length..]) is var broken and >= 0)
+            words = "PhobosTurnaround_LogFailed".Translate(spec.parts[broken].label.Named("PART")).Resolve();
         int part = spec.Part(line.quantity);
         if (part >= 0) words = (Tending.Is(line.quantity) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
         return true;
@@ -929,6 +951,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         log.lines ??= new List<MachineLine>();
         log.Load(ordered);
         if (Seen.Wants("framework.plant-old-log", parent)) Seen.Note("framework.plant-old-log", parent, old.Lines.Count + " lines", parent.def.defName);
+    }
+
+    /// <summary>The scaffold of its turnaround, over its own picture (Framework 0.1027.0).</summary>
+    public override void PostPrintOnto(SectionLayer layer)
+    {
+        base.PostPrintOnto(layer);
+        Turnaround.Print(layer);
     }
 
     public override void PostDraw()
@@ -1087,6 +1116,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             else if (ApartOnPipe(tank) is { } apart) text.AppendLine("PhobosPlant_PipeHoldsOther".Translate(apart.label.Named("GOOD")).Resolve());
         }
         if (looks is { SeenFromFar: true } && Buildings.Plumes.Watch?.InspectLine(looks) is { } seen) text.AppendLine(seen);
+        if (Turnaround.StageLine() is { } turnaround) text.AppendLine(turnaround);
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (Tending.InspectLine() is { } tending) text.AppendLine(tending);
         foreach (string? trouble in linkTrouble)
@@ -1104,7 +1134,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             // A port whose store has a hatch, or that holds whatever comes, needs no pipe: haulers see to it.
             else foreach (PlantPort port in Ports)
             {
-                if (port.Good == null || Hatches.Any(hatch => hatch.vessel == port.vessel)) continue;
+                // A heat main is a use for waste heat, not something the plant waits for: the window's own part says when it is on none. A boiler is for its main.
+                if (port.Good == null || Hatches.Any(hatch => hatch.vessel == port.vessel) || (port.heat != null && !FiredMain(port))) continue;
                 if (!MapComponent_PhobosPipes.For(parent.Map, port.Kind).IsJoined(this, port))
                     text.AppendLine("PhobosPipe_Unjoined".Translate(plant.Spec.vessels[plant.Spec.Vessel(port.vessel)].label.CapitalizeFirst().Named("PORT")).Resolve());
             }
@@ -1130,8 +1161,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             filledWith ??= new Dictionary<string, string>();
             emptying ??= new List<string>();
         }
+        ExposeHeat();
         Mending.ExposeData();
         Tending.ExposeData();
+        Turnaround.ExposeData();
         // The one log (Framework 0.812.0): saved where a machine on the model saves its own, by the machine where the building has one, else by the works.
         // The old key is only ever read, once, and the lines it held go into the one log after the load.
         if (Scribe.mode != LoadSaveMode.Saving) Scribe_Collections.Look(ref oldLog, "PhobosPlant_log", LookMode.Value);

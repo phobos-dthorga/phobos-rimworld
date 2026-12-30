@@ -2,7 +2,7 @@
 
 **Status (30 Dec 2026):** designed, nothing made; rows HM180 to HM229, slice hm-s14 in nine pieces. **Designed:** a charcoal
 retort, iron ore three ways, the furnace with its stoves and cast house, a campaign that must not go cold, supporting fuels, and
-two steelworks. **Waits on:** the furnace's picture trial (hm-s15.6), the heat ledger (hm-s1), and the owner's go.
+two steelworks. **Waits on:** the furnace's picture trial (hm-s15.6), and the owner's go.
 
 **What this is:** the full design of the blast furnace chain in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM65 to HM70 and HM73 there). The owner

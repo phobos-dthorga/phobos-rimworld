@@ -156,7 +156,7 @@
       "line": "Rimefeller adds 1 machine, 2 upgrades, 1 pipe",
       "facts": [
         {
-          "figure": "8",
+          "figure": "9",
           "label": "working machines"
         },
         {
@@ -175,7 +175,7 @@
             "files": "mods/PhobosChemistry/Common/Defs/**/*.xml",
             "pattern": "<defName>PhobosChemistry_Pipes\\w+</defName>"
           },
-          "label": "gas and liquid pipes"
+          "label": "gas, liquid and heat pipes"
         }
       ]
     }

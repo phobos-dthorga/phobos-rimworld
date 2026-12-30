@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Turnaround/Walkway.png",
+  "source": "assets/phobos-chemistry/generated/turnaround-pieces/turnaround-pieces-2.png",
+  "source_sha256": "bfb3613fb0f3a0d3a7cbf9fba6c34503df5148799067e01b1185797cd5919af0",
+  "target_sha256": "08f017b2aaa770ebd50d86e07e3c5715dc302172a3a548f7bc35fb9a0f0491cd",
+  "size": [
+    256,
+    89
+  ],
+  "square": 1,
+  "date": "2026-12-30T22:32:50",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

@@ -16,6 +16,8 @@ public static class PlantStandingRule
     const double FullShare = 0.99, EmptyShare = 0.005;
     /// <summary>Less than this many kilograms an hour is nothing made.</summary>
     const double LeastMade = 1e-4;
+    /// <summary>Less than this many kilowatts is no heat given.</summary>
+    const double LeastHeat = 1e-3;
 
     /// <summary>The stores a plant's own devices make into, and those they draw from, each once.</summary>
     public static (int[] products, int[] feeds) StoresOf(PlantSpec spec)
@@ -31,6 +33,7 @@ public static class PlantStandingRule
         {
             // A wall or a valve on a store is no making: it lets heat or a full store's gas go.
             if (device.kind is ProcessDeviceKind.Wall) continue;
+            Note(feeds, device.feed);
             Note(feeds, device.kind is ProcessDeviceKind.Valve ? "" : device.from);
             Note(products, device.to);
             foreach (OutletSpec outlet in device.outlets) Note(products, outlet.vessel);
@@ -46,7 +49,10 @@ public static class PlantStandingRule
     public static PlantStanding Of(PlantRun run, double hours, bool powered, bool stopped)
     {
         if (run.Plant.Devices.Count == 0) return new PlantStanding(PlantCause.None);
-        if (run.Made > LeastMade * hours) return new PlantStanding(PlantCause.Working);
+        if (run.Stopped) return new PlantStanding(PlantCause.Turnaround);
+        // A plant that makes only heat works while its main gives some: a fire kept in with nobody asking is no work (HM117).
+        int heat = run.HeatProduct;
+        if (heat >= 0 ? run.HeatGiven > LeastHeat * hours : run.Made > LeastMade * hours) return new PlantStanding(PlantCause.Working);
         if (stopped) return new PlantStanding(PlantCause.Broken);
         if (run.ShutOff) return new PlantStanding(PlantCause.SwitchedOff);
         if (!powered) return new PlantStanding(PlantCause.NoPower);
@@ -69,13 +75,39 @@ public static class PlantStandingRule
         }
         foreach (int feed in run.Feeds)
         {
-            if (Drawn(run, feed) && Bare(run.Plant.Vessels[feed])) return new PlantStanding(PlantCause.NoFeed, feed);
+            if (Drawn(run, feed) && Bare(run.Plant.Vessels[feed]) && !OthersBurn(run, feed)) return new PlantStanding(PlantCause.NoFeed, feed);
         }
         for (int p = 0; p < run.Health.Length; p++)
         {
             if (run.HealthOf(p) <= 0) return new PlantStanding(PlantCause.Broken);
         }
-        return new PlantStanding(PlantCause.Warming);
+        return new PlantStanding(heat >= 0 && Rests(run, heat) ? PlantCause.NoTakers : PlantCause.Warming);
+    }
+
+    /// <summary>Whether a main nobody asks is as hot as its fire keeps it meanwhile: hot enough to give, or banked.</summary>
+    static bool Rests(PlantRun run, int main)
+    {
+        ProcessDevice device = run.Plant.Devices[main];
+        double kelvin = run.Plant.Vessels[device.From].Kelvin;
+        if (HeatMainRule.Ready(kelvin, device)) return true;
+        if (device.Wanted) return false;
+        foreach (ProcessDevice fire in run.Plant.Devices)
+        {
+            if (fire.Kind == ProcessDeviceKind.Burner && fire.Follows == main && fire.Working > 0 && kelvin >= fire.RestBelow - ProcessDevice.WatchBand) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Whether a store is only fuel, and another fire of the plant is in with fuel of its own.</summary>
+    static bool OthersBurn(PlantRun run, int store)
+    {
+        bool others = false;
+        foreach (ProcessDevice device in run.Plant.Devices)
+        {
+            if ((device.From == store || device.Feed == store) && device.Kind != ProcessDeviceKind.Burner) return false;
+            others |= device is { Kind: ProcessDeviceKind.Burner, Lit: true, Working: > 0, Rating: > 0 } && device.From != store && !Bare(run.Plant.Vessels[device.From]);
+        }
+        return others;
     }
 
     /// <summary>Whether some device that is there and not switched off draws on a store: the lime kiln's oil burner draws on nothing until it is fitted.</summary>
@@ -83,7 +115,7 @@ public static class PlantStandingRule
     {
         foreach (ProcessDevice device in run.Plant.Devices)
         {
-            if (device.From == store && device.Working > 0 && device.Rating > 0 && device.Kind is not (ProcessDeviceKind.Wall or ProcessDeviceKind.Valve)) return true;
+            if ((device.From == store || device.Feed == store) && device.Working > 0 && device.Rating > 0 && device.Kind is not (ProcessDeviceKind.Wall or ProcessDeviceKind.Valve)) return true;
         }
         return false;
     }

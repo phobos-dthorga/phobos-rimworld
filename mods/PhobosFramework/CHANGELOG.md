@@ -4,6 +4,38 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1027.0] - 2026-12-30 - Draft
+
+Heat mains, slice hm-s1.1, slice hm-s1.2 and slice hm-s1.4 (docs/development/machines-and-chemistry/works-heat.md, HM100 to HM120), and fouling with turnarounds, slice hm-s4.1 and slice hm-s4.2 (docs/development/machines-and-chemistry/running-a-works.md, HM345 to HM353), on the owner's go of 30 Dec 2026: "Yup!". The owner chose, by card the same day, what a boiler's fire does while nobody asks, that radiators are generous, that every user of heat is served alike at first, and the pictures. The figures and the order of a turnaround's steps are the agent's, authored, for the owner to revise. What uses them is in D'thorga Chemistry 0.35.0.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **Machines can share their heat by pipe.** Steam and warm water have pipes of their own, and a machine's window says under Heat main what it gives, what it asks for and what it gets.
+- **You choose who is served first when heat is short**: first, as usual or last, in the window of each machine that takes heat.
+- **A large plant fouls as it works, and its window says how much.** The more it is fouled, the less it makes and the more heat it needs. It also says when its turnaround is due, and which part fails if you put that off for too long.
+- **A turnaround makes every part of a plant as new in one planned stop**, for less than mending each part alone. Plan it for now, for some days ahead or for after the harvest. Haulers bring the goods first, then builders shut, open, clean, mend and close it, several at once.
+- **Stop the whole works together** plans the same day for every plant of the works that has a turnaround.
+- **The works sheet shows heat mains**, with the heat that passes now.
+
+### Changed
+
+- **A heated asphalt pipe or tank beside a low steam pipe is kept warm by the steam**, and uses electricity only for what the steam leaves short.
+
+### Fixed
+
+- **A chemistry machine, heated pipe or heated tank indoors no longer overheats its room.** It gave its room about 86 times the heat it really loses. A room that relied on that heat now needs a heater.
+
+### For modders
+
+- **A plant joins a heat main with a device of the kind Main and a port that names a grade**, or gives a share of its losses with ofLosses. A grade is a PhobosHeatGradeDef.
+- **A fouling element and a turnaround element give a plant of yours both.** The chemistry page of the modding guide has every field.
+- **The debug menu has Plants: foul the selected by half a run.**
+
+### Save compatibility
+
+- Safe to update mid-game. A plant you already have starts clean. Going back forgets how fouled a plant is and any turnaround under way: call it off first, to get its goods back.
+
 ## [0.1026.0] - 2026-12-30 - Draft
 
 The whole works on one screen: slice hm-s2.2 (docs/development/machines-and-chemistry/running-a-works.md, HM334 to HM339), on the owner's go of 30 Dec 2026: "All three, with the flow sheet". How it is laid out and opened is the agent's, for the owner to revise.

@@ -51,6 +51,9 @@
          gives nothing. -->
     <ports>
       <li><vessel>asphalt</vessel><pipe>Heated</pipe><role>Holds</role></li>
+      <!-- Low steam (Chemistry 0.35.0, slice hm-s1.2, HM112): a main holds it at 110 degrees, 20 under the steam's own heat, and its heater draws only what the main
+           leaves short. -->
+      <li><heat>PhobosHeat_LowSteam</heat><vessel>asphalt</vessel><role>Takes</role></li>
     </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 
@@ -58,7 +61,7 @@
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_AsphaltTank</defName>
     <label>heated asphalt tank</label>
-    <description>A lagged steel tank for asphalt, kept hot by an electric heater, since asphalt runs only while it is hot. Haulers bring blocks in and take them out again by the levels set in its window, and a heated asphalt pipe laid beside it joins it on any side. Without power it cools over days, and once it is too cold to run nothing can be drawn off until it has been warmed again, which takes days for a full tank: its line says how long. Holed, it leaks slowly, and the spill sets hard. The gauge in its roof shows how full it is.</description>
+    <description>A lagged steel tank for asphalt, kept hot by an electric heater, since asphalt runs only while it is hot. Haulers bring blocks in and take them out again by the levels set in its window, and a heated asphalt pipe laid beside it joins it on any side. A low steam pipe beside it keeps the asphalt hot enough to run, and saves its heater's power. Without power or steam it cools over days, and once it is too cold to run nothing can be drawn off until it has been warmed again, which takes days for a full tank: its line says how long. Holed, it leaks slowly, and the spill sets hard. The gauge in its roof shows how full it is.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/AsphaltTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>

@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The heat mains (Chemistry 0.35.0, with D'thorga Framework 0.1027.0; docs/development/machines-and-chemistry/works-heat.md, HM100 to HM107, HM118 and HM120): steam
+       and warm water in pipes, as a ledger of kilowatts. There is no pressure and no rate, and a pipe holds nothing. Three grades, each with a pipe, a pipe under
+       the floor and a valve, as each gas and liquid has (Pipes.xml), a let-down valve between two grades, and a radiator. The works boiler is in WorksBoiler.xml.
+
+       Every figure is authored [A], a gameplay figure for the owner to revise. The grades are 250, 130 and 60 degrees; a real acid plant raises steam at 400 [S], and
+       ours are lower so that the machines we have can give. What each cell loses for each kelvin over the air round it is less than the heated asphalt pipe's 0.35 W,
+       since the lagging is thick and nothing stands in it: at 20 degrees outside about 18 W a cell for high steam, 7 W for low steam and 2 W for warm water. -->
+  <Phobos.Framework.Plants.PhobosHeatGradeDef>
+    <defName>PhobosHeat_HighSteam</defName>
+    <label>high steam</label>
+    <description>The hottest of the three grades of heat, at about 250 °C. A works boiler makes it, an ammonia converter gives some of its waste heat as it, and a let-down valve brings it down to the cooler mains.</description>
+    <colour>(214, 52, 84)</colour>
+    <celsius>250</celsius>
+    <lossWattsPerKelvin>0.08</lossWattsPerKelvin>
+  </Phobos.Framework.Plants.PhobosHeatGradeDef>
+  <Phobos.Framework.Plants.PhobosHeatGradeDef>
+    <defName>PhobosHeat_LowSteam</defName>
+    <label>low steam</label>
+    <description>Steam at about 130 °C, for what wants gentler heat. It comes down from high steam through a let-down valve, and a machine that is hot enough may give its spare heat as it.</description>
+    <colour>(238, 138, 160)</colour>
+    <celsius>130</celsius>
+    <lossWattsPerKelvin>0.06</lossWattsPerKelvin>
+  </Phobos.Framework.Plants.PhobosHeatGradeDef>
+  <Phobos.Framework.Plants.PhobosHeatGradeDef>
+    <defName>PhobosHeat_WarmWater</defName>
+    <label>warm water</label>
+    <description>Water at about 60 °C, which warms rooms through radiators. It comes down from steam through a let-down valve.</description>
+    <colour>(88, 192, 172)</colour>
+    <celsius>60</celsius>
+    <lossWattsPerKelvin>0.05</lossWattsPerKelvin>
+  </Phobos.Framework.Plants.PhobosHeatGradeDef>
+
+  <!-- The pipe's picture is the heated pipe's lagging without its cable, one atlas for all three grades, tinted with each grade's colour, drawn by
+       scripts/art/draw_gas_pipe.py. Our pipes join by code, by the good each Def names, and the link flag only has the game draw the pieces beside a new one again:
+       so this pipe shares the heated asphalt pipe's flag, and never joins it. Costs, work and hit points are authored, about the liquid pipe's. -->
+  <ThingDef ParentName="PhobosChemistry_GasPipeBase" Name="PhobosChemistry_HeatPipeBase" Abstract="True">
+    <thingClass>Phobos.Framework.Plants.Building_PhobosHeatPipe</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Linked/HeatPipe_Atlas</texPath>
+      <linkFlags Inherit="False">
+        <li>Custom7</li>
+      </linkFlags>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/UI/HeatPipe</uiIconPath>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Chemistry/Linked/HeatPipe_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosResearch_HeatMains</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatPipeBase" Name="PhobosChemistry_HeatPipeVisible" Abstract="True">
+    <drawerType>MapMeshOnly</drawerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>90</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>3</Steel>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatPipeBase" Name="PhobosChemistry_HeatPipeHidden" Abstract="True">
+    <drawerType>None</drawerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>300</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <constructEffect>ConstructDirt</constructEffect>
+    <building>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+      <isTargetable>false</isTargetable>
+      <expandHomeArea>false</expandHomeArea>
+      <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_ValveBase" Name="PhobosChemistry_HeatValveBase" Abstract="True">
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosResearch_HeatMains</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <!-- high steam -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesHighSteam</defName>
+    <label>high steam pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_HeatPipeVisible">
+    <defName>PhobosChemistry_PipeHighSteam</defName>
+    <label>high steam pipe</label>
+    <description>A lagged steel pipe for high steam at about 250 °C, painted its colour. It joins only high steam pipes and the machines that give or use high steam, so it can run beside or across pipes of anything else. While it carries heat, each length of it loses a little to the air around it, so a short run wastes less. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <uiOrder>127</uiOrder>
+    <uiIconColor>(214, 52, 84)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHighSteam</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_HighSteam</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_HighSteam</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatPipeHidden">
+    <defName>PhobosChemistry_PipeHighSteamUnderFloor</defName>
+    <label>high steam pipe under the floor</label>
+    <description>A high steam pipe laid in a trench where nobody sees it or trips over it. The heat it loses still warms the room above. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>128</uiOrder>
+    <uiIconColor>(214, 52, 84)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHighSteam</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_HighSteam</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_HighSteam</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatValveBase">
+    <defName>PhobosChemistry_ValveHighSteam</defName>
+    <label>high steam valve</label>
+    <description>A valve in a high steam pipe, with a lever somebody must go and turn. Open, heat goes through it. Shut, it parts the pipe in two, so what lies beyond it gets none. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>129</uiOrder>
+    <uiIconColor>(214, 52, 84)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHighSteam</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_HighSteam</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_HighSteam</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- low steam -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesLowSteam</defName>
+    <label>low steam pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_HeatPipeVisible">
+    <defName>PhobosChemistry_PipeLowSteam</defName>
+    <label>low steam pipe</label>
+    <description>A lagged steel pipe for low steam at about 130 °C, painted its colour. It joins only low steam pipes and the machines that give or use low steam, so it can run beside or across pipes of anything else. While it carries heat, each length of it loses a little to the air around it, so a short run wastes less. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <uiOrder>130</uiOrder>
+    <uiIconColor>(238, 138, 160)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesLowSteam</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_LowSteam</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_LowSteam</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatPipeHidden">
+    <defName>PhobosChemistry_PipeLowSteamUnderFloor</defName>
+    <label>low steam pipe under the floor</label>
+    <description>A low steam pipe laid in a trench where nobody sees it or trips over it. The heat it loses still warms the room above. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>131</uiOrder>
+    <uiIconColor>(238, 138, 160)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesLowSteam</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_LowSteam</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_LowSteam</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatValveBase">
+    <defName>PhobosChemistry_ValveLowSteam</defName>
+    <label>low steam valve</label>
+    <description>A valve in a low steam pipe, with a lever somebody must go and turn. Open, heat goes through it. Shut, it parts the pipe in two, so what lies beyond it gets none. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>132</uiOrder>
+    <uiIconColor>(238, 138, 160)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesLowSteam</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_LowSteam</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_LowSteam</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- warm water -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesWarmWater</defName>
+    <label>warm water pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_HeatPipeVisible">
+    <defName>PhobosChemistry_PipeWarmWater</defName>
+    <label>warm water pipe</label>
+    <description>A lagged steel pipe for warm water at about 60 °C, painted its colour. It joins only warm water pipes and the machines that give or use warm water, so it can run beside or across pipes of anything else. While it carries heat, each length of it loses a little to the air around it, so a short run wastes less. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <uiOrder>133</uiOrder>
+    <uiIconColor>(88, 192, 172)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesWarmWater</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_WarmWater</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_WarmWater</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatPipeHidden">
+    <defName>PhobosChemistry_PipeWarmWaterUnderFloor</defName>
+    <label>warm water pipe under the floor</label>
+    <description>A warm water pipe laid in a trench where nobody sees it or trips over it. The heat it loses still warms the room above. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>134</uiOrder>
+    <uiIconColor>(88, 192, 172)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesWarmWater</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_WarmWater</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_WarmWater</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatValveBase">
+    <defName>PhobosChemistry_ValveWarmWater</defName>
+    <label>warm water valve</label>
+    <description>A valve in a warm water pipe, with a lever somebody must go and turn. Open, heat goes through it. Shut, it parts the pipe in two, so what lies beyond it gets none. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>135</uiOrder>
+    <uiIconColor>(88, 192, 172)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesWarmWater</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_WarmWater</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosHeat_WarmWater</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The step from a hotter main to a cooler one (HM118). It joins the pipe of every grade beside it, so it needs no two ends, no lever and no power. Costs, work,
+       weight and hit points are authored. Its picture is 160 px across from flange to flange, drawn a little wider than its cell so the flanges lie over the pipes. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_LetDownValve</defName>
+    <label>let-down valve</label>
+    <description>Lets heat down from a hotter main to a cooler one. Lay pipes of two or all three grades up to any of its sides: what the hotter has to spare goes to whatever the cooler is short of. Heat never goes the other way, and without a let-down valve one main gives nothing to another. It needs no power, and nobody has to work it.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Never</tickerType>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/LetDownValve</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <castEdgeShadows>false</castEdgeShadows>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Mass>8</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <researchPrerequisites><li>PhobosResearch_HeatMains</li></researchPrerequisites>
+    <uiOrder>136</uiOrder>
+    <comps>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosLetDownValve" />
+    </comps>
+  </ThingDef>
+
+  <!-- Warms its room as the game's heater does (HM120): the same 21 units of heat for each of the game's seconds, and the game's own lowest and highest settings. For
+       that it takes 0.544 kW of warm water, authored: a third of what the plants' own scale would ask for the same warmth (1.63 kW), so that one works warms many
+       rooms. It is driven by the heat mains' own look, so it has no tick, and it needs no power. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_Radiator</defName>
+    <label>radiator</label>
+    <description>Warms its room with warm water, to the temperature you set, and takes only what the room needs. At its best it gives as much heat as an electric heater, and it needs no power. Lay a warm water pipe up to any of its sides. The water is warmed by steam, through a let-down valve.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Never</tickerType>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Radiator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <castEdgeShadows>false</castEdgeShadows>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <canOverlapZones>true</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Mass>12</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <costList><Steel>25</Steel></costList>
+    <researchPrerequisites><li>PhobosResearch_HeatMains</li></researchPrerequisites>
+    <uiOrder>137</uiOrder>
+    <!-- The room it would warm is outlined while it is placed, as the game's heater's is. -->
+    <placeWorkers>
+      <li>PlaceWorker_Heater</li>
+    </placeWorkers>
+    <comps>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosRadiator">
+        <grade>PhobosHeat_WarmWater</grade>
+        <kilowatts>0.544</kilowatts>
+        <energyPerSecond>21</energyPerSecond>
+        <defaultTargetTemperature>21</defaultTargetTemperature>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

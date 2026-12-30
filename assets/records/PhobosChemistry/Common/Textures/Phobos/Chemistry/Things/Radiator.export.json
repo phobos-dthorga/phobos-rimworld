@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Radiator.png",
+  "source": "assets/phobos-chemistry/generated/heat-main-pieces/heat-main-pieces-1.png",
+  "source_sha256": "4c022c639152517ba6f296a1a0fc8492b3976a049ffce3dfbf76fb988f88b1a9",
+  "target_sha256": "59a883a9f4798ef8c386a6686c9d8eb94ded1bf30e45d76eae1ed875cede0821",
+  "size": [
+    160,
+    160
+  ],
+  "square": 2,
+  "date": "2026-12-30T22:33:00",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

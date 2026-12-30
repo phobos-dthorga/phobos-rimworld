@@ -57,6 +57,30 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
     [Unsaved]
     readonly List<double> pipedKilograms = new(), pipedKelvinKilograms = new();
 
+    /// <summary>What a heat main gave of what a store asked, 0 to 1, the heat it can hold it at, and when (Framework 0.1027.0, HM111); by vessel, not saved.</summary>
+    [Unsaved]
+    readonly Dictionary<int, (double share, double setKelvin, int tick)> steamed = new();
+    /// <summary>A heat main's word is good for this long, ticks: two of its looks.</summary>
+    const int SteamGoodFor = 500;
+
+    /// <summary>The kilowatts a store asks of a main, through a coil of its heater's own rating.</summary>
+    public double AsksSteam(int vessel, double gradeKelvin)
+    {
+        if (comp?.Run is not { } plant || vessel < 0 || plant.Spec.vessels[vessel].heating is not { } heating) return 0;
+        return HeatedStoreRule.AsksMain(Kelvin(vessel), airKelvin, Watts(heating), heating.lossWattsPerKelvin, HeatMainRule.Holds(gradeKelvin, PlantSpec.Kelvin(heating.setCelsius))) / 1000;
+    }
+
+    /// <summary>What share of what a store asked a main gave it.</summary>
+    public void TakesSteam(int vessel, bool there, double share, double gradeKelvin)
+    {
+        if (!there) steamed.Remove(vessel);
+        else steamed[vessel] = (Math.Min(1, share), HeatMainRule.Holds(gradeKelvin, double.PositiveInfinity), Find.TickManager.TicksGame);
+    }
+
+    (double share, double setKelvin) SteamOf(int vessel) =>
+        steamed.TryGetValue(vessel, out (double share, double setKelvin, int tick) steam) && Find.TickManager.TicksGame - steam.tick <= SteamGoodFor
+            ? (steam.share, steam.setKelvin) : (0, double.PositiveInfinity);
+
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
@@ -118,11 +142,15 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
             }
             if (v < pipedKilograms.Count) pipedKilograms[v] = pipedKelvinKilograms[v] = 0;
             heldKilograms[v] = held;
-            double rating = powered ? Watts(heating) : 0, set = PlantSpec.Kelvin(heating.setCelsius), start = kelvins[v], capacity = plant.HeatHeld(v, start);
+            (double share, double setKelvin) steam = SteamOf(v);
+            double set = Math.Min(steam.setKelvin, PlantSpec.Kelvin(heating.setCelsius)), start = kelvins[v], capacity = plant.HeatHeld(v, start);
+            // A heat main holds it at what its steam can, and the heater draws only what the main leaves short (HM111).
+            double rating = Math.Max(powered ? Watts(heating) : 0, steam.share * HeatedStoreRule.AsksMain(start, airKelvin, Watts(heating), heating.lossWattsPerKelvin, set));
             kelvins[v] = HeatedStoreRule.Step(start, airKelvin, capacity, rating, heating.lossWattsPerKelvin, set, seconds, out double heaterWatts);
             LostJoules += HeatedStoreRule.Lost(start, kelvins[v], capacity, heaterWatts, seconds);
             // With the power off it goes on asking for its rating, so the grid sees a heater that wants to warm, as the works do.
-            kilowatts += HeatedStoreRule.Wants(kelvins[v], airKelvin, Watts(heating), heating.lossWattsPerKelvin, set) / 1000;
+            kilowatts += (double.IsInfinity(steam.setKelvin) ? HeatedStoreRule.Wants(kelvins[v], airKelvin, Watts(heating), heating.lossWattsPerKelvin, set)
+                : (1 - steam.share) * HeatedStoreRule.AsksMain(kelvins[v], airKelvin, Watts(heating), heating.lossWattsPerKelvin, set)) / 1000;
             // Seen in play (row 2657, Framework 0.748.0): a heater made stronger by the setting, warming its store on more than its rating.
             double times = FrameworkMod.Settings.storeHeaterTimes;
             if (powered && times > 1f && kelvins[v] < set - 0.5 && Seen.Wants("framework.store-heater", parent, times.ToString("0")))
@@ -172,10 +200,11 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
         for (int v = 0; v < plant.Spec.vessels.Count; v++)
         {
             if (plant.Spec.vessels[v].heating is not { } heating) continue;
-            double kelvin = Kelvin(v), flows = PlantSpec.Kelvin(heating.flowsCelsius), set = PlantSpec.Kelvin(heating.setCelsius), joules = plant.HeatHeld(v, kelvin);
+            (double share, double setKelvin) steam = SteamOf(v);
+            double kelvin = Kelvin(v), flows = PlantSpec.Kelvin(heating.flowsCelsius), set = Math.Min(steam.setKelvin, PlantSpec.Kelvin(heating.setCelsius)), joules = plant.HeatHeld(v, kelvin);
             NamedArgument now = Celsius(kelvin).Named("NOW"), runs = Celsius(flows).Named("RUNS");
             string label = plant.Spec.vessels[v].label;
-            if (!comp.HasPower)
+            if (!comp.HasPower && steam.share <= 0)
             {
                 double hours = HeatedStoreRule.HoursToCool(kelvin, flows, airKelvin, joules, heating.lossWattsPerKelvin);
                 text.AppendLine(HeatedStoreRule.Runs(kelvin, flows) && !double.IsInfinity(hours)
@@ -189,11 +218,12 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
             }
             else
             {
-                double hours = HeatedStoreRule.HoursToWarm(kelvin, flows, airKelvin, joules, Watts(heating), heating.lossWattsPerKelvin);
+                double hours = HeatedStoreRule.HoursToWarm(kelvin, flows, airKelvin, joules, Watts(heating) * (comp.HasPower ? 1 : steam.share), heating.lossWattsPerKelvin);
                 text.AppendLine(double.IsInfinity(hours)
                     ? "PhobosPlant_HeatedNeverRuns".Translate(label.CapitalizeFirst().Named("STORE"), now, runs).Resolve()
                     : "PhobosPlant_HeatedWarmingCold".Translate(label.CapitalizeFirst().Named("STORE"), now, runs, Duration(hours).Named("TIME")).Resolve());
             }
+            if (steam.share > 0) text.AppendLine("PhobosHeat_StoreSteamed".Translate(label.CapitalizeFirst().Named("STORE")).Resolve());
         }
         return text.ToString().TrimEndNewlines();
     }

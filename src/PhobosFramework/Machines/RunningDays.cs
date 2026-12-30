@@ -194,8 +194,8 @@ public class CompPhobosRunningDays : ThingComp
         }
     }
 
-    /// <summary>A builder serviced it: a new life begins.</summary>
-    internal void Serviced()
+    /// <summary>A builder serviced it, or its whole plant had its turnaround (Framework 0.1027.0): a new life begins.</summary>
+    public void Serviced()
     {
         if (Seen.Wants("machines.serviced-before-failing", parent))
             Seen.Note("machines.serviced-before-failing", parent, "at " + ((float)(run / Life)).ToStringPercent(), parent.def.defName, new List<KeyValuePair<string, double>> { new("share", run / Life) });

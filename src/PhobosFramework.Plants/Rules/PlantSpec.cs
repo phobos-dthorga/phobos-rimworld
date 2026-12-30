@@ -132,7 +132,7 @@ public class DeviceSpec
     public ProcessDeviceKind kind;
     /// <summary>The vessels it works between; none is the open air.</summary>
     public string from = "", to = "";
-    /// <summary>Kilowatts for a heater, cell, burner or chiller; kilowatts a kelvin for a wall; moles an hour for a mover; moles an hour a bar for a valve;
+    /// <summary>Kilowatts for a heater, cell, burner or chiller; kilowatts a kelvin for a wall or a heat main; moles an hour for a mover; moles an hour a bar for a valve;
     /// moles of neutrons an hour for a neutron source.</summary>
     public double rating;
     /// <summary>
@@ -166,6 +166,19 @@ public class DeviceSpec
     /// what the source must draw. None, for one whose own heat is not worth counting.
     /// </summary>
     public List<NuclearChangeFigures> bornBy = new();
+    /// <summary>
+    /// Burner: the heat main it fires for (Framework 0.1027.0): while nobody asks that main for heat, what it watches may fall to <see cref="restBelow"/>, °C,
+    /// before it burns more. None, and it only follows what it watches.
+    /// </summary>
+    public string follows = "";
+    public double restBelow = double.NaN;
+    /// <summary>Burner: the least share of its rating it burns while lit, 0 to 1.</summary>
+    public double least;
+    /// <summary>Main: the store it draws on for what goes with the heat (a boiler's water), and the kilograms with each kilowatt-hour. Such a main has a pump, so it needs electricity.</summary>
+    public string feed = "";
+    public double feedPerKwh;
+    /// <summary>Wall: what it lets go to the air goes outdoors and warms no room: steam blown off.</summary>
+    public bool outdoors;
 }
 
 public class OutletSpec
@@ -189,6 +202,9 @@ public enum PlantFigure
     LeastMoles,
     WatchBelow,
     WatchAbove,
+    /// <summary>A burner's: what it lets fall to while nobody asks for its heat, and the least it burns (Framework 0.1027.0).</summary>
+    RestBelow,
+    Least,
     /// <summary>A vessel's size.</summary>
     Litres,
     /// <summary>A store's room, moles.</summary>
@@ -297,7 +313,7 @@ public enum PlantReadingKind
     FlowPerDay,
     /// <summary>Kilograms a day of a substance a reaction makes in a vessel.</summary>
     MadePerDay,
-    /// <summary>Electricity a device takes, or the whole plant, kilowatts.</summary>
+    /// <summary>Electricity a device takes, or the whole plant, kilowatts. For a heat main, the heat it gives, or takes where it takes.</summary>
     Kilowatts,
     /// <summary>Kilowatt-hours a device takes for a kilogram of a substance.</summary>
     KilowattHoursPerKilogram,
@@ -309,6 +325,8 @@ public enum PlantReadingKind
     Turned,
     /// <summary>The step of the plant's batch (Framework 0.1022.0): 0 for none, else the step's number and how far through it. Its stages are the batch's steps.</summary>
     Step,
+    /// <summary>How fouled it is, per cent: at half its turnaround is due (Framework 0.1027.0).</summary>
+    Fouled,
 }
 
 public enum ReadingLevel
@@ -363,6 +381,8 @@ public class PlantSpec
     public List<ReadingSpec> readings = new();
     /// <summary>The steps it works through, one batch after another (Framework 0.1022.0); none, and it works always.</summary>
     public PlantBatchSpec? batch;
+    /// <summary>What builds up in it as it works (Framework 0.1027.0); none, and it never fouls.</summary>
+    public FoulingSpec? fouling;
 
     /// <summary>
     /// Makes the batch's steps the stages of the step reading, so they are written once: the first from 1 to 2, the second from 2 to 3. The same steps, not

@@ -27,6 +27,11 @@ public enum ProcessDeviceKind
     /// <see cref="ProcessDevice.Reaction"/>, each turning one atom, until its share is turned. What it draws ends as heat outside.
     /// </summary>
     NeutronSource,
+    /// <summary>
+    /// A join to a heat main (Framework 0.1027.0; docs/development/machines-and-chemistry/works-heat.md, HM102): heat out of <see cref="ProcessDevice.From"/> to
+    /// the main while it is hotter, or into it while it is cooler. It moves nothing by itself: the ledger says how much, once a look (<see cref="HeatLedgerRule"/>).
+    /// </summary>
+    Main,
 }
 
 /// <summary>
@@ -44,7 +49,7 @@ public sealed class ProcessDevice
     public int From = Air, To = Air;
     /// <summary>Its rating. Heater: kilowatts. Wall: kilowatts for each kelvin of difference. Mover: moles an hour. Valve: moles an hour for each bar
     /// of difference. Cell: kilowatts. Burner:
-    /// kilowatts of fuel. Chiller: kilowatts of heat taken out. Neutron source: moles of neutrons an hour.</summary>
+    /// kilowatts of fuel. Chiller: kilowatts of heat taken out. Neutron source: moles of neutrons an hour. Main: kilowatts for each kelvin of difference.</summary>
     public double Rating;
     /// <summary>0 to 1: the share of its rating it can do now.</summary>
     public double Working = 1;
@@ -79,6 +84,22 @@ public sealed class ProcessDevice
     /// <summary>It works only while this vessel is below, or above, a temperature; it eases over <see cref="WatchBand"/>. -1 watches nothing.</summary>
     public int Watch = -1;
     public double WatchBelow = double.PositiveInfinity, WatchAbove;
+    /// <summary>
+    /// Burner: the heat main it fires for, its place in the plant's list, or -1 (Framework 0.1027.0, HM117). While nobody asks that main for heat
+    /// (<see cref="Wanted"/>), it lets what it watches fall to <see cref="RestBelow"/> before it burns more, so its fire is only kept in.
+    /// </summary>
+    public int Follows = -1;
+    public double RestBelow = double.PositiveInfinity;
+    /// <summary>Burner: the least share of its rating it burns while lit, whatever it watches; 0 for a fire that may be banked right down.</summary>
+    public double Least;
+    /// <summary>Main: the store it draws on for what goes with the heat, steam's own water, and how many kilograms with each kilowatt-hour; -1 for none.</summary>
+    public int Feed = -1;
+    public double FeedKilograms;
+    /// <summary>Main: whether anybody asked for its heat at the last look. Main: kilowatts it gave at the last look, or below nothing, took.</summary>
+    public bool Wanted;
+    public double MainKilowatts;
+    /// <summary>Wall: what it lets go to the air goes straight outdoors, as steam blown off does, and warms no room.</summary>
+    public bool Outdoors;
     /// <summary>The kelvin over which a watching device eases off.</summary>
     public const double WatchBand = 10;
     /// <summary>Movers with the same number keep their proportions: when one runs short, all slow alike, so a three to one feed stays one. 0: alone.</summary>
@@ -137,6 +158,8 @@ public sealed class ProcessPlant
     public readonly double[] Sent;
     /// <summary>Joules: electricity in, heat lost to the outside by walls, and the heat carried off with what was sent out less what came in.</summary>
     public double ElectricJoules, LostJoules, CarriedJoules;
+    /// <summary>Joules given to heat mains since it was made, less those taken from them (Framework 0.1027.0).</summary>
+    public double MainJoules;
     /// <summary>Joules nuclear changes gave since it was made, and how many of them left as gamma rays: the one energy that comes from the substances' mass.</summary>
     public double NuclearJoules, RadiatedJoules;
     /// <summary>For each reaction, the moles of its nuclear change since it was made: what to take back to find every atom that was ever put in.</summary>
@@ -259,8 +282,18 @@ public sealed class ProcessPlant
     double Watched(ProcessDevice device)
     {
         if (device.Watch < 0) return 1;
-        double kelvin = Vessels[device.Watch].Kelvin;
-        return Math.Clamp(Math.Min((device.WatchBelow - kelvin) / ProcessDevice.WatchBand, (kelvin - device.WatchAbove) / ProcessDevice.WatchBand), 0, 1);
+        double kelvin = Vessels[device.Watch].Kelvin, below = device.WatchBelow;
+        if (device.Follows >= 0 && !Devices[device.Follows].Wanted) below = Math.Min(below, device.RestBelow);
+        double share = Math.Clamp(Math.Min((below - kelvin) / ProcessDevice.WatchBand, (kelvin - device.WatchAbove) / ProcessDevice.WatchBand), 0, 1);
+        return device.Kind == ProcessDeviceKind.Burner ? Math.Max(share, Math.Min(1, device.Least)) : share;
+    }
+
+    /// <summary>Takes this many joules out of a main's vessel for the main, or, below nothing, puts them in. Heat moved so is counted by itself, not as lost.</summary>
+    public void ToMain(ProcessDevice device, double joules)
+    {
+        if (joules == 0 || At(device.From) is not { Store: false } from) return;
+        from.Warm(-joules);
+        MainJoules += joules;
     }
 
     ProcessVessel? At(int vessel) => vessel == ProcessDevice.Air ? null : Vessels[vessel];
@@ -296,6 +329,9 @@ public sealed class ProcessPlant
                 break;
             case ProcessDeviceKind.NeutronSource:
                 Irradiate(device, dt);
+                break;
+            case ProcessDeviceKind.Main:
+                // The ledger moves its heat, once for the whole works at each look (PlantRun.SettleHeat).
                 break;
         }
     }
@@ -347,6 +383,7 @@ public sealed class ProcessPlant
         if (from is { Store: false }) from.Warm(-joules);
         else LostJoules -= joules;
         if (to is { Store: false }) to.Warm(joules);
+        else if (device.Outdoors) CarriedJoules += joules;
         else LostJoules += joules;
         device.HeatKilowatts += joules / 1000 / KilojoulesPerKilowattHour;
     }
@@ -618,11 +655,11 @@ public sealed class ProcessPlant
         return sum;
     }
 
-    /// <summary>The joules in it, sent from it and lost by it, less the electricity it was given and what its nuclear changes gave: the same for ever, while
+    /// <summary>The joules in it, sent from it, given to mains and lost by it, less the electricity it was given and what its nuclear changes gave: the same for ever, while
     /// the air's heat holds.</summary>
     public double Energy()
     {
-        double joules = LostJoules + CarriedJoules + RadiatedJoules - ElectricJoules - NuclearJoules;
+        double joules = LostJoules + CarriedJoules + RadiatedJoules + MainJoules - ElectricJoules - NuclearJoules;
         foreach (ProcessVessel vessel in Vessels) joules += vessel.HeatContent();
         return joules;
     }

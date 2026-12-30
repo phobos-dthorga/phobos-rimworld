@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The works boiler (Chemistry 0.35.0, slice hm-s1.3; docs/development/machines-and-chemistry/works-heat.md, HM115 to HM117): a fire box, and a drum of water it
+       keeps hot, which gives high steam to a heat main. The fire follows the main: with nobody asking it is only kept in, by the way chosen in the window. There is
+       no pressure in it and it cannot burst (agent's choice): a drum too hot lets steam go at its blow-off, and an empty water tank gives no steam and harms
+       nothing. Not modelled: the ash of the wood, the water that leaves by the blow-off, and the steam in the drum, which counts as hot water.
+       The fire box stands for the flames and the tubes together: what the gases give up on their way through the tubes is its burners' flue recovery. Sizes, the
+       heat of each part, the shares and wear are authored; what a fuel gives follows from the substances. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_WorksBoiler</defName>
+    <label>works boiler</label>
+    <description>Burns wood or chemfuel under a drum of water, and gives high steam to the pipe beside it. It burns only as much as the steam taken needs.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_Steam</li>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Wood</li>
+        <li>PhobosMatter_Naphtha</li>
+        <li>PhobosMatter_Kerosene</li>
+        <li>PhobosMatter_GasOil</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_WoodBurning</li>
+        <li>PhobosReaction_ChemfuelBurning</li>
+      </reactions>
+      <vessels>
+        <!-- About 160 kg of wood, a day and a quarter at full fire; 44 kg of chemfuel, near a day; 108 kg of water, more than a day. -->
+        <li><key>wood</key><label>wood store</label><litres>340</litres><store>true</store><room>1000</room></li>
+        <li><key>chemfuel</key><label>chemfuel tank</label><litres>60</litres><store>true</store><room>300</room></li>
+        <li><key>water</key><label>feed water tank</label><litres>120</litres><store>true</store><room>6000</room></li>
+        <li><key>fire</key><label>fire box</label><litres>200</litres><wallKj>12</wallKj></li>
+        <!-- 100 kg of water in 400 kJ/K of steel and brick: about three hours from cold. -->
+        <li><key>drum</key><label>drum</label><litres>170</litres><wallKj>400</wallKj><holds><li><substance>PhobosMatter_Water</substance><amount>5550</amount></li></holds></li>
+      </vessels>
+      <devices>
+        <li>
+          <key>burner</key><kind>Burner</kind><from>wood</from><to>fire</to><rating>24</rating><reaction>PhobosReaction_WoodBurning</reaction>
+          <excessAir>1.5</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
+        </li>
+        <!-- A liquid flame needs less air to spare than a wood fire: 1.2, as the lime kiln's oil burner. -->
+        <li>
+          <key>chemfuelBurner</key><kind>Burner</kind><from>chemfuel</from><to>fire</to><rating>24</rating><reaction>PhobosReaction_ChemfuelBurning</reaction>
+          <excessAir>1.2</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
+        </li>
+        <li><key>tubes</key><kind>Wall</kind><from>fire</from><to>drum</to><rating>0.0335</rating></li>
+        <li><key>lagging</key><kind>Wall</kind><from>drum</from><rating>0.004</rating></li>
+        <li><key>blowOff</key><kind>Wall</kind><from>drum</from><rating>0.1</rating><setCelsius>310</setCelsius><outdoors>true</outdoors></li>
+        <!-- Most of the water comes back from whoever used the steam: a tenth of it is lost, 0.16 kg for each kilowatt-hour (authored). -->
+        <li><key>steam</key><kind>Main</kind><from>drum</from><rating>1</rating><setCelsius>270</setCelsius><feed>water</feed><feedPerKwh>0.16</feedPerKwh></li>
+      </devices>
+      <parts>
+        <li>
+          <key>tubes</key><label>fire tubes</label><description>Carry the hot gases through the water. As they fur up, more of the fire's heat goes up the chimney. Every heating from cold strains them a little more. Worn through, they let the water into the fire box, and the boiler gives no steam.</description>
+          <wear><perDay>0.006</perDay><device>steam</device><vessel>drum</vessel><perStart>0.01</perStart><startAbove>150</startAbove></wear>
+          <does>
+            <li><at>burner</at><figure>FlueRecovery</figure><failed>0.4</failed></li>
+            <li><at>chemfuelBurner</at><figure>FlueRecovery</figure><failed>0.4</failed></li>
+            <li><at>steam</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+          </does>
+        </li>
+        <li>
+          <key>grate</key><label>grate and burner</label><description>Hold the fire, whatever it burns. Clogged and sagging, they burn less.</description>
+          <wear><perDay>0.006</perDay></wear>
+          <does>
+            <li><at>burner</at><figure>Working</figure></li>
+            <li><at>chemfuelBurner</at><figure>Working</figure></li>
+          </does>
+        </li>
+        <li>
+          <key>pump</key><label>feed pump</label><description>Presses water into the drum. Without it no steam can be taken.</description>
+          <wear><perDay>0.006</perDay><device>steam</device></wear>
+          <does><li><at>steam</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>adjustment</key><label>adjustment</label><description>How far the damper stands open. Badly set, more of the fire's heat goes up the chimney with air it did not need. It drifts as the machine works.</description>
+          <wear><perDay>0.2</perDay><device>steam</device></wear>
+          <does>
+            <li><at>burner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.6</failed></li>
+            <li><at>chemfuelBurner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.6</failed></li>
+          </does>
+        </li>
+      </parts>
+      <!-- Hard water leaves scale on the tubes, wood leaves soot: less heat goes through, and more goes up the chimney. By the heat it gives, 120 days at full fire. -->
+      <fouling>
+        <label>scale</label><device>steam</device><fullKilowatts>20</fullKilowatts><runDays>120</runDays><fails>tubes</fails><makesLess>0.3</makesLess><burnsMore>0.2</burnsMore>
+        <does>
+          <li><at>burner</at><figure>Rating</figure><times>0.83</times></li>
+          <li><at>chemfuelBurner</at><figure>Rating</figure><times>0.83</times></li>
+          <li><at>burner</at><figure>FlueRecovery</figure><times>0.38</times></li>
+          <li><at>chemfuelBurner</at><figure>FlueRecovery</figure><times>0.38</times></li>
+        </does>
+      </fouling>
+      <controls>
+        <!-- The owner's choice of 30 Dec 2026, "The player chooses": what the fire does while nobody takes steam. -->
+        <li>
+          <key>fire</key><label>fire</label><description>What the fire does while nobody takes steam. Banked burns very little, and needs up to an hour to give steam again. Steam up burns far more and gives steam at once. Out lets the drum cool, so that it can be mended.</description><start>banked</start>
+          <options>
+            <!-- Its steam is let go too: under its lagging alone the drum would stay hot for days, and nobody could mend it. -->
+            <li>
+              <key>out</key><label>out</label><off>true</off>
+              <changes>
+                <li><at>burner</at><figure>Working</figure><set>0</set></li>
+                <li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li>
+                <li><at>blowOff</at><figure>SetCelsius</figure><set>55</set></li>
+              </changes>
+            </li>
+            <li><key>banked</key><label>banked</label></li>
+            <li>
+              <key>steamUp</key><label>steam up</label>
+              <changes>
+                <li><at>burner</at><figure>RestBelow</figure><set>300</set></li>
+                <li><at>burner</at><figure>Least</figure><set>0.3</set></li>
+                <li><at>chemfuelBurner</at><figure>RestBelow</figure><set>300</set></li>
+                <li><at>chemfuelBurner</at><figure>Least</figure><set>0.3</set></li>
+              </changes>
+            </li>
+          </options>
+        </li>
+        <li>
+          <key>fuel</key><label>fuel</label><description>What it burns. Somebody must light it again after a change. Haulers keep every store filled that is switched on under Goods, so switch off what you do not burn.</description><start>wood</start>
+          <options>
+            <li><key>wood</key><label>wood</label><changes><li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>chemfuel</key><label>chemfuel</label><changes><li><at>burner</at><figure>Working</figure><set>0</set></li></changes></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>fireBox</key><label>fire box</label><kind>Celsius</kind><vessel>fire</vessel><least>-50</least><most>1200</most>
+          <stages>
+            <li><to>150</to><label>cold</label></li>
+            <li><from>150</from><to>500</to><label>low</label></li>
+            <li><from>500</from><label>hot</label></li>
+          </stages>
+        </li>
+        <!-- Cold is trouble whatever it burns: unlit, out of its fuel or worn out. Lit from cold it is past 90 degrees within the hour, before anybody is told. -->
+        <li>
+          <key>drum</key><label>drum</label><kind>Celsius</kind><vessel>drum</vessel><least>-50</least><most>350</most>
+          <stages>
+            <li><to>90</to><label>cold</label><level>Trouble</level></li>
+            <li><from>90</from><to>265</to><label>too cool to give steam</label></li>
+            <li><from>265</from><label>hot enough</label><entered>The drum is hot enough. The boiler can give high steam.</entered></li>
+          </stages>
+        </li>
+        <li><key>steam</key><label>heat given as steam</label><kind>Kilowatts</kind><device>steam</device><decimals>1</decimals><least>0</least><most>40</most></li>
+        <li>
+          <key>water</key><label>feed water left</label><kind>Kilograms</kind><vessel>water</vessel><substance>PhobosMatter_Water</substance><least>0</least><most>110</most>
+          <stages>
+            <li><to>0.1</to><label>none</label><level>Trouble</level></li>
+            <li><from>0.1</from><to>15</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <!-- No fuel is trouble by itself, as another may be burning: the cold drum says so. -->
+        <li><key>wood</key><label>wood left</label><kind>Kilograms</kind><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><least>0</least><most>170</most></li>
+        <li><key>chemfuel</key><label>chemfuel left</label><kind>Kilograms</kind><vessel>chemfuel</vessel><least>0</least><most>45</most></li>
+        <li><key>heatKept</key><label>share of the wood's heat kept</label><kind>HeatKept</kind><device>burner</device></li>
+        <li>
+          <key>fouled</key><label>fouled</label><kind>Fouled</kind><least>0</least><most>100</most>
+          <stages>
+            <li><to>10</to><label>clean</label></li>
+            <li><from>10</from><to>50</to><label>scaling up</label></li>
+            <li><from>50</from><label>due for its turnaround</label><level>Watch</level><entered>The boiler's tubes are thick with scale, so it gives less steam for more fuel. Plan its turnaround.</entered></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines.
+           The chimney takes the drum's heat and not the fire's: its gases have been through the tubes. -->
+      <picture>Phobos/Chemistry/Cutaways/WorksBoiler</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>152</x><y>22</y><w>74</w><h>536</h></box></li>
+        <li><kind>Smoke</kind><device>burner</device><box><x>162</x><y>6</y><w>54</w><h>548</h></box></li>
+        <li><kind>Smoke</kind><device>chemfuelBurner</device><box><x>162</x><y>6</y><w>54</w><h>548</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>202</x><y>672</y><w>446</w><h>234</h></box></li>
+        <li><kind>Fire</kind><device>burner</device><box><x>212</x><y>676</y><w>426</w><h>154</h></box></li>
+        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>212</x><y>676</y><w>426</w><h>154</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>300</x><y>290</y><w>884</w><h>270</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>7900</fullMoles><box><x>300</x><y>296</y><w>884</w><h>264</h></box></li>
+        <li><kind>Space</kind><vessel>water</vessel><box><x>1256</x><y>698</y><w>228</w><h>204</h></box></li>
+        <li><kind>Liquid</kind><vessel>water</vessel><box><x>1256</x><y>706</y><w>228</w><h>196</h></box></li>
+        <li>
+          <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Steam</substance><over>true</over>
+          <path><li><x>752</x><y>150</y></li><li><x>756</x><y>100</y></li><li><x>780</x><y>74</y></li><li><x>820</x><y>66</y></li><li><x>1462</x><y>66</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Water</substance><over>true</over>
+          <path><li><x>1236</x><y>844</y></li><li><x>1170</x><y>844</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Water</substance><over>true</over>
+          <path><li><x>1108</x><y>756</y></li><li><x>1108</x><y>632</y></li><li><x>1120</x><y>608</y></li><li><x>1158</x><y>600</y></li></path>
+        </li>
+        <li><kind>Wheel</kind><device>steam</device><over>true</over><box><x>1070</x><y>806</y><w>76</w><h>76</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>425</x><y>965</y></at><reading>fireBox</reading></li>
+        <li><at><x>520</x><y>236</y></at><reading>drum</reading></li>
+        <li><at><x>1130</x><y>140</y></at><reading>steam</reading></li>
+        <li><at><x>1370</x><y>965</y></at><reading>water</reading></li>
+        <li><at><x>380</x><y>90</y></at><reading>heatKept</reading></li>
+        <li><at><x>960</x><y>236</y></at><part>tubes</part></li>
+        <li><at><x>720</x><y>842</y></at><part>grate</part></li>
+        <li><at><x>1108</x><y>965</y></at><part>pump</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>drum</vessel><label>drum</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>1024</width>
+      <height>768</height>
+      <looks>
+        <li><kind>Glow</kind><vessel>fire</vessel><box><x>150</x><y>714</y><w>320</w><h>16</h></box></li>
+        <li><kind>Smoke</kind><device>burner</device><vessel>fire</vessel><puffs>240</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
+        <li><kind>Smoke</kind><device>chemfuelBurner</device><vessel>fire</vessel><puffs>160</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
+        <li><kind>Steam</kind><device>blowOff</device><puffs>90</puffs><riseMetres>8</riseMetres><box><x>481</x><y>323</y><w>64</w><h>64</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the kiln's fire and the gas let out. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>burner</li><li>chemfuelBurner</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+      <li><kind>Begins</kind><devices><li>blowOff</li></devices><restHours>6</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
+    </sounds>
+    <lightSound>PhobosChemistry_KilnLight</lightSound>
+    <ports>
+      <li><heat>PhobosHeat_HighSteam</heat><vessel>drum</vessel><main>steam</main><role>Gives</role></li>
+    </ports>
+    <!-- A log stands for 1.5 kg of dry wood, as in the lime kiln, and chemfuel for the three cuts the kerosene still takes it as (authored). Chemfuel comes by hand
+         only: a pipe may bring another mix of its cuts, and its burner takes them in one fixed share. -->
+    <hatches>
+      <li><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><goods><li><thing>WoodLog</thing><kilograms>1.5</kilograms></li></goods></li>
+      <li>
+        <vessel>chemfuel</vessel><substance>PhobosMatter_Kerosene</substance><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with>
+        <goods>
+          <li>
+            <thing>Chemfuel</thing><kilograms>0.8</kilograms>
+            <mixture>
+              <li><substance>PhobosMatter_Naphtha</substance><share>0.30</share></li>
+              <li><substance>PhobosMatter_Kerosene</substance><share>0.45</share></li>
+              <li><substance>PhobosMatter_GasOil</substance><share>0.25</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+    <wells>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>240</kilogramsPerDay></li>
+    </wells>
+    <!-- Six builder-days: smaller than the crude column, and most of it is scraping (authored). -->
+    <turnaround>
+      <openDays>1</openDays><cleanDays>4</cleanDays><closeDays>1</closeDays><hands>4</hands><constructionSkill>5</constructionSkill>
+      <costList><Steel>20</Steel></costList>
+      <scaffold>Phobos/Chemistry/Turnaround</scaffold>
+    </turnaround>
+    <!-- With its fire out the drum blows down to 55 degrees, so 65 is cool enough to work on. -->
+    <services>
+      <li>
+        <part>tubes</part><costList><Steel>40</Steel></costList><work>3000</work><constructionSkill>6</constructionSkill><coolVessel>drum</coolVessel><coolBelow>65</coolBelow>
+      </li>
+      <li>
+        <part>grate</part><costList><Steel>25</Steel></costList><work>1200</work><constructionSkill>5</constructionSkill><coolVessel>fire</coolVessel><coolBelow>65</coolBelow>
+      </li>
+      <li>
+        <part>pump</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+    </services>
+    <care><part>adjustment</part></care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

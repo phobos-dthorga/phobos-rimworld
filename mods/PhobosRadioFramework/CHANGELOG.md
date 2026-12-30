@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.621.1] - 2026-12-30 - Draft
+
+A field for D'thorga Chemistry 0.35.0's new research, toward slice hm-s1.1 of the huge machines (docs/development/machines-and-chemistry/works-heat.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Heat mains can be shared in joint research**, in the field of power and heat.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.621.0] - 2026-12-30 - Draft
 
 Silos and the dam take cement, with D'thorga Framework 0.1024.0, which it needs: slice hm-s6.2 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM275 and HM277), on the owner's go of 30 Dec 2026. The prices are the agent's, for the owner to revise. No setting is added, removed or given a new default.

@@ -92,32 +92,41 @@
       "name": "Steam and heat as a ledger for a works: three grades with a pipe for each, givers and takers, a works boiler, a let-down valve, a radiator and a cooling tower",
       "state": "firm",
       "after": ["ms-s6"],
-      "waits": ["the cooling tower's picture, trial hm-s15.5 (for hm-s1.5 only)"],
+      "go": {"date": "2026-12-30", "words": "Yup!"},
+      "waits": ["the go covers hm-s1.1 to hm-s1.4 only; the cooling tower's picture, trial hm-s15.5 (for hm-s1.5)"],
       "rows": ["HM15-HM20", "HM100-HM127"],
       "pieces": [
         {
           "id": "hm-s1.1",
           "name": "The ledger: three grades, a pipe for each, the Main device, ranks when heat is short",
           "rows": ["HM100-HM109"],
-          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/"]
+          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/"],
+          "tests": ["3908", "3911", "3912", "3918"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1027.0"}, {"mod": "PhobosChemistry", "version": "0.35.0"}]
         },
         {
           "id": "hm-s1.2",
           "name": "Givers and takers that exist: the ammonia converter, the crude column, the heated asphalt line and tank",
           "rows": ["HM110-HM114"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/Pipes/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/Pipes/"],
+          "tests": ["3909", "3910"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1027.0"}, {"mod": "PhobosChemistry", "version": "0.35.0"}]
         },
         {
           "id": "hm-s1.3",
           "name": "The works boiler, on any fuel our fuel model knows",
           "rows": ["HM115-HM117", "HM121", "HM122"],
-          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"]
+          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"],
+          "tests": ["3905", "3906"],
+          "built": [{"mod": "PhobosChemistry", "version": "0.35.0"}]
         },
         {
           "id": "hm-s1.4",
           "name": "The let-down valve and the radiator",
           "rows": ["HM118-HM120"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["3907"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1027.0"}, {"mod": "PhobosChemistry", "version": "0.35.0"}]
         },
         {
           "id": "hm-s1.5",
@@ -190,19 +199,24 @@
       "id": "hm-s4",
       "name": "Turnarounds: a works taken down after so many working days and refitted in stages, with fouling as its dirt",
       "state": "firm",
+      "go": {"date": "2026-12-30", "words": "Yup!"},
       "rows": ["HM25", "HM26", "HM345-HM353"],
       "pieces": [
         {
           "id": "hm-s4.1",
           "name": "Fouling: what builds up in a large plant, and the output it costs",
           "rows": ["HM345-HM347"],
-          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/"]
+          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/"],
+          "tests": ["3913", "3917"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1027.0"}, {"mod": "PhobosChemistry", "version": "0.35.0"}]
         },
         {
           "id": "hm-s4.2",
           "name": "The turnaround: a planned stop in stages, and a part that fails when it is put off too long (after hm-s4.1)",
           "rows": ["HM348-HM353"],
-          "touches": ["src/PhobosFramework/Buildings/", "src/PhobosFramework.Plants/"]
+          "touches": ["src/PhobosFramework/Buildings/", "src/PhobosFramework.Plants/"],
+          "tests": ["3914", "3915", "3916", "3917"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1027.0"}, {"mod": "PhobosChemistry", "version": "0.35.0"}]
         }
       ]
     },

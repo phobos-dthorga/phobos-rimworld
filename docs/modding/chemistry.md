@@ -11,8 +11,8 @@ in its next version. Every field of every class is on the reference site's [XML 
 
 - **Without D'thorga Chemistry active, the `Phobos.Framework.Plants` classes are not loaded**, and every Def of yours that names one is an error: list Chemistry in your
   mod's `modDependencies`, or ask us as above.
-- **Everything wrong is said when the game starts**, as red config errors with the Def's name: a reaction whose atoms do not balance (but for the one a
-  [nuclear step](#a-nuclear-step) names), a port on no vessel, a part nobody can mend. Read the log once before testing.
+- **Everything wrong is said when the game starts**, as red config errors with the Def's name: atoms that do not balance (but for the one a
+  [nuclear step](#a-nuclear-step) names), a port on no vessel, a part nobody can mend. Read the log once.
 - **Never write a heat of reaction, a yield or a ceiling.** They are worked out from the substances' own figures. If yours comes out wrong, a substance's figure is wrong.
 - **A shipped name never changes.** Saves hold a substance's defName and the keys of vessels, parts, controls and readings.
 - **Every figure says where it comes from**, or the Def is an error: under `sources`, one for each figure, as `Measured` (with its citation), `Estimated`
@@ -35,6 +35,7 @@ in its next version. Every field of every class is on the reference site's [XML 
 | `CompProperties_PhobosPlant` | On the building: names its plant. Uses the building's own power comp, switch and upgrades where it has them |
 | `PhobosGasDef` | One gas our gas pipes carry: its colour, and all that may come along in it |
 | `PhobosLiquidDef` | One liquid our liquid pipes carry (Framework 0.743.0), written as a gas is |
+| `PhobosHeatGradeDef` | One [grade of heat](#heat-mains) our heat mains carry (Framework 0.1027.0) |
 | `PhobosPlantChangesExtension` | On a `PhobosBuildingUpgradeDef`: which figures of which plants it changes while fitted |
 | `CompProperties_PhobosPlantWater` (`Phobos.Framework.Hygiene.`) | With Dubs Bad Hygiene: fills one store from the plumbing |
 
@@ -264,6 +265,75 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
 - **A save holds the step's key.** What the vessels hold stays, so a step that is gone loses nothing, and the next batch begins on top of it: let your first
   step's `until` be a level, never an amount added.
 
+## Heat mains
+
+**A heat main carries steam or warm water as a sum of kilowatts** (Framework 0.1027.0): no pressure, no flow, nothing in the pipe. Ours are `PhobosHeat_HighSteam` (250 °C),
+`PhobosHeat_LowSteam` (130 °C) and `PhobosHeat_WarmWater` (60 °C). A plant joins one by a port that names the grade under `heat`, in one of three ways:
+
+| Port | What it does |
+| --- | --- |
+| `main`: a device of the kind `Main` on the same vessel | Gives heat out of the vessel, takes it in, or either (`role` `Gives`, `Takes` or `Holds`) |
+| `ofLosses`: 0 to 1, with `role` `Gives` | Gives that share of what the whole plant loses, while the vessel is hot. The plant works as before; its room gets less |
+| Neither, with `role` `Takes` | Warms a store that has `heating`, in place of its own heater |
+
+```xml
+<devices>
+  <li><key>jacket</key><kind>Main</kind><from>pot</from><rating>0.2</rating><setCelsius>90</setCelsius></li>   <!-- kilowatts for each kelvin of difference -->
+</devices>
+...
+<ports>
+  <li><heat>PhobosHeat_LowSteam</heat><vessel>pot</vessel><main>jacket</main><role>Takes</role></li>
+</ports>
+```
+
+- **A vessel gives only while 20 K hotter than the grade**, and above the device's `setCelsius`. It takes up to the grade's heat, or up to `setCelsius` where that is cooler.
+- **For the first two the vessel is no store.** The device has no `to`: the port says which main. One device serves one port.
+- **`feed` and `feedPerKwh`** draw kilograms from a store with each kilowatt-hour given, as a boiler's water. Such a device has a pump, so it needs electricity.
+- **A grade of your own** is a `PhobosHeatGradeDef`: `celsius`, `lossWattsPerKelvin` for each cell of its pipe, and `colour`, with no `substances`. Its pipe is a ThingDef of `thingClass`
+  `Phobos.Framework.Plants.Building_PhobosHeatPipe` whose `PhobosPipeCarries` names it. Let-down valves join it by themselves.
+- **A radiator of your own** has `CompProperties_PhobosRadiator`: `grade`, `kilowatts` taken at its best, and the game's `energyPerSecond`.
+
+**A boiler is a `Burner` that `follows` a `Main`.** While nobody asks that main for heat, what the burner watches may fall to `restBelow`:
+
+```xml
+<li><key>burner</key><kind>Burner</kind><from>wood</from><to>fire</to><rating>24</rating><reaction>PhobosReaction_WoodBurning</reaction>
+    <watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow></li>
+<li><key>steam</key><kind>Main</kind><from>drum</from><rating>1</rating><setCelsius>270</setCelsius><feed>water</feed><feedPerKwh>0.16</feedPerKwh></li>
+```
+
+- **It needs `watch`, and its `Main` needs `setCelsius`**, or it is an error. `least` is the least share of its rating it burns while lit. An option of a control may change `RestBelow` and `Least`.
+- **Waste heat is always used first**: a main with such a burner is asked only for the rest. A `Wall` with `<outdoors>true</outdoors>` is a blow-off that warms no room.
+- **A reading of the kind `Kilowatts`** on a `Main` shows the heat it gives or takes.
+
+## Fouling and the turnaround
+
+**A large plant may foul as it works, and be made good by a planned stop** (Framework 0.1027.0). Small ones are better left alone. The crude column's:
+
+```xml
+<plant>
+  ...
+  <fouling>
+    <label>coke</label><device>feedPump</device><runDays>120</runDays><fails>coil</fails><makesLess>0.3</makesLess><burnsMore>0.2</burnsMore>
+    <does>
+      <li><at>feedPump</at><figure>Rating</figure><times>0.7</times></li>
+      <li><at>kettleLagging</at><figure>Rating</figure><times>1.25</times></li>
+    </does>
+  </fouling>
+</plant>
+<turnaround>
+  <openDays>1</openDays><cleanDays>2</cleanDays><closeDays>1</closeDays><hands>6</hands><constructionSkill>6</constructionSkill>
+  <costList><Steel>25</Steel></costList>
+  <scaffold>Phobos/Chemistry/Turnaround</scaffold>   <!-- our pictures, which any plant may use; leave it out for none -->
+</turnaround>
+```
+
+- **It fouls by the work of `device`**: `runDays` is days at that device's own rating, so double the rating is half the days. For a `Main`, also give `fullKilowatts`, its full work, as the works boiler does.
+- **At one run it is half fouled and its turnaround is due. At two it is full**, `does` acts whole, and the part named by `fails` breaks.
+- **`makesLess` and `burnsMore` are only what the window says.** Measure your plant and write what `does` comes to.
+- **The days are one builder's**, shared by up to `hands`. The parts' mending is added, at six tenths of their `services`.
+- **A `turnaround` with no `fouling` is an error.** A `fouling` with no `turnaround` can never be cleaned.
+- **A reading of the kind `Fouled`** gives it in per cent: 50 is due.
+
 ## Looking after it
 
 - **`services`**: what mending each part takes. `whole` for what is changed and never mended; `coolVessel` for a part in the heat.
@@ -274,7 +344,7 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
 ```
 
 - **Its book keeps itself** (D'thorga Framework 0.1025.0). Code of yours that fills or empties a store passes `Put` or `Shovel` a `Passage`, which names the way. The flow sheet (0.1026.0) draws your plant from that, its ports and its hatches.
-- **The player may stop all wear** (D'thorga Framework's settings). Nothing in your XML need know.
+- **The player may stop all wear and fouling** (D'thorga Framework's settings). Nothing in your XML need know.
 
 ## An upgrade
 

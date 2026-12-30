@@ -39,6 +39,10 @@ public static class ShippedPlants
     public static readonly Dictionary<string, List<string>> Liquids = new();
     /// <summary>For each plant, the stores that join a liquid pipe or the heated pipe (TF8), and which liquid; "" for a holder's, which takes any its plant knows.</summary>
     public static readonly Dictionary<string, List<(string vessel, string liquid, PortRole role)>> LiquidPorts = new();
+    /// <summary>For each plant, its joins to heat mains (Framework 0.1027.0): the vessel, the grade, the Main device or "", the share of its losses, and the way.</summary>
+    public static readonly Dictionary<string, List<(string vessel, string grade, string main, double ofLosses, PortRole role)>> HeatPorts = new();
+    /// <summary>For each grade of heat, its degrees and what a cell of its pipe loses, watts a kelvin.</summary>
+    public static readonly Dictionary<string, (double celsius, double loses)> Grades = new();
     /// <summary>The plants with a bulk store on the gas pipe (Framework 0.858.0), which takes only the gases its plant knows.</summary>
     public static readonly HashSet<string> BulkStores = new();
     /// <summary>For each plant, its hatches and wells: the store, the substance and whether goods come out of it.</summary>
@@ -109,8 +113,11 @@ public static class ShippedPlants
                 break;
             case "Phobos.Framework.Plants.PhobosPlantDef":
                 Plants[name] = Read<PlantSpec>(def.Element("plant")!);
+                double Figure(XElement li, string field) => double.Parse(li.Element(field)?.Value ?? "0", CultureInfo.InvariantCulture);
+                HeatPorts[name] = def.Elements("ports").Elements("li").Where(li => li.Element("heat") != null)
+                    .Select(li => (li.Element("vessel")!.Value, li.Element("heat")!.Value, li.Element("main")?.Value ?? "", Figure(li, "ofLosses"), Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 bool Liquid(XElement li) => li.Element("liquid") != null || li.Element("pipe")?.Value is "Liquid" or "Heated";
-                Ports[name] = def.Elements("ports").Elements("li").Where(li => !Liquid(li)).Select(li => (li.Element("vessel")!.Value, li.Element("gas")?.Value ?? "", Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
+                Ports[name] = def.Elements("ports").Elements("li").Where(li => !Liquid(li) && li.Element("heat") == null).Select(li => (li.Element("vessel")!.Value, li.Element("gas")?.Value ?? "", Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 if (def.Elements("ports").Elements("li").Any(li => li.Element("bulk")?.Value == "true")) BulkStores.Add(name);
                 LiquidPorts[name] = def.Elements("ports").Elements("li").Where(Liquid).Select(li => (li.Element("vessel")!.Value, li.Element("liquid")?.Value ?? "", Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 Hatches[name] = def.Elements("hatches").Concat(def.Elements("wells")).Elements("li")
@@ -127,6 +134,9 @@ public static class ShippedPlants
                 break;
             case "Phobos.Framework.Plants.PhobosGasDef":
                 Gases[name] = def.Element("substances")!.Elements("li").Select(li => li.Value).ToList();
+                break;
+            case "Phobos.Framework.Plants.PhobosHeatGradeDef":
+                Grades[name] = (double.Parse(def.Element("celsius")!.Value, CultureInfo.InvariantCulture), double.Parse(def.Element("lossWattsPerKelvin")!.Value, CultureInfo.InvariantCulture));
                 break;
             case "Phobos.Framework.Plants.PhobosLiquidDef":
                 Liquids[name] = def.Element("substances")!.Elements("li").Select(li => li.Value).ToList();
@@ -211,6 +221,11 @@ public static class ShippedPlants
                 Fill("feed", "Residue", 305);
                 foreach (string drum in new[] { "kerosene", "ends", "residue", "gas" }) Array.Clear(run.VesselOf(drum).Moles);
                 break;
+            case "PhobosPlant_WorksBoiler":
+                Fill("wood", "Wood", 950);
+                Fill("water", "Water", 5500);
+                Take(run, 20);
+                break;
             case "PhobosPlant_CryogenicAirPlant":
                 Array.Clear(run.VesselOf("nitrogen").Moles);
                 Array.Clear(run.VesselOf("oxygen").Moles);
@@ -218,6 +233,18 @@ public static class ShippedPlants
             default:
                 throw new InvalidOperationException("nobody has said how to feed " + plant);
         }
+    }
+
+    /// <summary>
+    /// Settles a plant's own heat main for one look, as its net would with these kilowatts asked of it, or with nobody asking; what it gave, in kilowatts.
+    /// </summary>
+    public static double Take(PlantRun run, double kilowatts, double hours = 0.1)
+    {
+        (string plant, int main) = (Plants.First(each => each.Value == run.Spec).Key, run.HeatProduct);
+        double grade = PlantSpec.Kelvin(Grades[HeatPorts[plant].Single(port => port.main == run.Spec.devices[main].key).grade].celsius);
+        double given = Math.Min(kilowatts, run.HeatOffer(main, grade, hours * 3600));
+        run.SettleHeat(main, given, kilowatts > 0, hours * 3600);
+        return given;
     }
 
     /// <summary>Somebody who knows their work sees to its adjustment, where it has one.</summary>

@@ -19,8 +19,8 @@ public sealed class WorksSheet
     /// <summary>What is written in a unit's box: what it gave out in a day, or, for one that gives nothing out, what it took in; and whether it has a window to open.</summary>
     public readonly record struct Face(string Name, bool Gives, double Kilograms, double Moles, bool Opens, CompPhobosPlant? Plant = null);
 
-    /// <summary>What is written on a stream's line, and its colour.</summary>
-    public readonly record struct Flow(string Label, Color Colour, double Kilograms, double Moles);
+    /// <summary>What is written on a stream's line, and its colour. A heat main carries nothing to weigh: it has the kilowatts that pass now (Framework 0.1027.0), and a stream of goods has none.</summary>
+    public readonly record struct Flow(string Label, Color Colour, double Kilograms, double Moles, double? Kilowatts = null);
 
     public readonly List<SheetUnit> Units = new();
     public readonly List<Face> Faces = new();
@@ -61,6 +61,8 @@ public sealed class WorksSheet
         public string Label = "";
         public Color Colour;
         public StreamRoute Route;
+        /// <summary>It is a heat main, not a good.</summary>
+        public bool Heat;
 
         public void Join(int plant, string vessel, PortRole role)
         {
@@ -89,7 +91,7 @@ public sealed class WorksSheet
             (double kilograms, double moles) = Amount(plants, one);
             for (int e = 0; e < one.Stream.Ends.Count; e++) one.Stream.Ends[e] = (whole.IndexOf(one.Stream.Ends[e].unit), one.Stream.Ends[e].role);
             sheet.Streams.Add(one.Stream);
-            sheet.Flows.Add(new Flow(one.Label, one.Colour, kilograms, moles));
+            sheet.Flows.Add(new Flow(one.Label, one.Colour, kilograms, moles, one.Heat ? Kilowatts(plants, one) : null));
         }
         sheet.Finish();
         return sheet;
@@ -133,7 +135,25 @@ public sealed class WorksSheet
         return (WorksSheetRule.Passed(kilogramsOut, kilogramsIn, one.Stream.Carried), WorksSheetRule.Passed(molesOut, molesIn, one.Stream.Carried));
     }
 
-    static readonly PipeKind[] Kinds = { PipeKind.Gas, PipeKind.Liquid, PipeKind.Heated };
+    /// <summary>
+    /// What passes along a heat main now, from what its plants gave and took at the last look: the larger, since a radiator or a let-down valve on it is no plant and
+    /// has no place on the sheet.
+    /// </summary>
+    static double Kilowatts(List<CompPhobosPlant> plants, Gathered one)
+    {
+        double gave = 0, got = 0;
+        foreach ((int plant, string vessel) in one.Stores)
+        {
+            foreach (HeatPort port in plants[plant].HeatPorts)
+            {
+                if (port.Port.vessel != vessel) continue;
+                (gave, got) = (gave + port.Gave, got + port.Got);
+            }
+        }
+        return WorksSheetRule.Passed(gave, got, carried: false);
+    }
+
+    static readonly PipeKind[] Kinds = (PipeKind[])Enum.GetValues(typeof(PipeKind));
 
     static List<Gathered> Piped(Map map, Dictionary<CompPhobosPlant, int> place)
     {
@@ -142,7 +162,7 @@ public sealed class WorksSheet
         {
             foreach ((PhobosPipedDef good, List<(CompPhobosPlant machine, PlantPort port)> stores) in MapComponent_PhobosPipes.For(map, kind).Joins())
             {
-                var one = new Gathered { Label = good.label, Colour = good.colour, Route = StreamRoute.Pipe };
+                var one = new Gathered { Label = good.label, Colour = good.colour, Route = StreamRoute.Pipe, Heat = kind == PipeKind.Heat };
                 one.Stream.Good = good.defName;
                 foreach ((CompPhobosPlant machine, PlantPort port) in stores)
                 {

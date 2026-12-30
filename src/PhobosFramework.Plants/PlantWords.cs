@@ -54,6 +54,8 @@ public static class PlantWords
         PlantCause.Full => "PhobosPlant_CauseFull".Translate(),
         PlantCause.NoFeed => "PhobosPlant_CauseNoFeed".Translate(),
         PlantCause.Warming => "PhobosPlant_CauseWarming".Translate(),
+        PlantCause.NoTakers => "PhobosPlant_CauseNoTakers".Translate(),
+        PlantCause.Turnaround => "PhobosPlant_CauseTurnaround".Translate(),
         _ => "PhobosPlant_CauseStore".Translate(),
     }).Resolve();
 
@@ -67,7 +69,8 @@ public static class PlantWords
 
     /// <summary>What the whole plant is doing, in a few words, and its colour.</summary>
     public static (string words, Color colour) State(CompPhobosPlant comp, PlantRun run) =>
-        run.ShutOff && run.Resting ? ("PhobosPlant_StateOff".Translate(), PhobosWidgets.Off)
+        run.Stopped ? (PlantTurnaround.StageLabel(comp.Turnaround.Stage).CapitalizeFirst(), PhobosWidgets.Caution)
+        : run.ShutOff && run.Resting ? ("PhobosPlant_StateOff".Translate(), PhobosWidgets.Off)
         : run.WantsLighting() ? ("PhobosPlant_StateFireOut".Translate(), PhobosWidgets.Caution)
         : comp.Tripped ? ("PhobosPlant_StateTripped".Translate(), PhobosWidgets.Caution)
         : !comp.HasPower ? ("PhobosPlant_StateNoPower".Translate(), PhobosWidgets.Caution)

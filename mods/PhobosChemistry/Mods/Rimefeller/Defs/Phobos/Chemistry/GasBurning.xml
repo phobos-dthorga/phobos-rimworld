@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Burning the crude column's bottled gas (Chemistry 0.35.0, slice hm-s1.3, HM116), which propane stands for: about 46.3 MJ a kilogram by its own figures. The works
+       boiler burns it (Patches/WorksBoiler_Fuels.xml). -->
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_PropaneBurning</defName>
+    <label>burning bottled gas</label>
+    <description>Propane let into a fire with air to spare. It happens only in a burner somebody has lit.</description>
+    <source>The balance of propane and oxygen; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Propane</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>5</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>3</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>4</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+</Defs>

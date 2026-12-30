@@ -32,7 +32,7 @@
   <Phobos.Framework.Plants.PhobosGasDef>
     <defName>PhobosGas_BottledGas</defName>
     <label>bottled gas</label>
-    <description>The crude column's gas cut: propane and butane. It burns well, and a gas holder keeps it; nothing on the pipes burns it yet.</description>
+    <description>The crude column's gas cut: propane and butane. It burns well: a gas holder keeps it, and a works boiler burns it.</description>
     <colour>(232, 196, 120)</colour>
     <substances><li>PhobosMatter_Propane</li></substances>
   </Phobos.Framework.Plants.PhobosGasDef>

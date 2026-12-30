@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The heat mains: steam and warm water in pipes, let-down valves and radiators (Framework 0.1027.0; docs/development/machines-and-chemistry/works-heat.md). -->
+  <PhobosHeat_Main>Asked for {ASKED}, given {GIVEN}.</PhobosHeat_Main>
+  <PhobosHeat_MainLoses>The pipes lose {LOST} on the way.</PhobosHeat_MainLoses>
+  <PhobosHeat_ValveAlone>Joins only one heat main. Lay the pipe of a cooler one beside it too.</PhobosHeat_ValveAlone>
+  <PhobosHeat_ValvePasses>Lets {HEAT} down from {FROM} to {TO}.</PhobosHeat_ValvePasses>
+  <PhobosHeat_ValveIdle>Between {FROM} and {TO}. Nothing goes down now.</PhobosHeat_ValveIdle>
+  <PhobosHeat_RadiatorTarget>Set to {TARGET}.</PhobosHeat_RadiatorTarget>
+  <PhobosHeat_NotJoined>Joined to no heat main: lay a {GRADE} pipe beside it.</PhobosHeat_NotJoined>
+  <PhobosHeat_RadiatorRests>The room is warm enough.</PhobosHeat_RadiatorRests>
+  <PhobosHeat_RadiatorNone>Asks for {ASKED}, and its main has none to give.</PhobosHeat_RadiatorNone>
+  <PhobosHeat_RadiatorGets>Gets {GOT} of the {ASKED} it asks for.</PhobosHeat_RadiatorGets>
+  <PhobosHeat_RadiatorCold>no {GRADE} reaches it</PhobosHeat_RadiatorCold>
+  <PhobosHeat_LineSteamed>A heat main keeps it warm.</PhobosHeat_LineSteamed>
+  <PhobosHeat_LineWaits>A heat main will keep it warm once its boiler is hot. Until then its cable does.</PhobosHeat_LineWaits>
+  <PhobosHeat_StoreSteamed>{STORE}: a heat main keeps it warm.</PhobosHeat_StoreSteamed>
+  <PhobosHeat_PlantShort>short of {GRADE}</PhobosHeat_PlantShort>
+  <PhobosHeat_Section>Heat mains</PhobosHeat_Section>
+  <PhobosHeat_PortUnjoined>not joined</PhobosHeat_PortUnjoined>
+  <PhobosHeat_PortTakes>takes {GOT} of {ASKED}</PhobosHeat_PortTakes>
+  <PhobosHeat_PortNone>asks {ASKED}, gets none</PhobosHeat_PortNone>
+  <PhobosHeat_PortGives>gives {GAVE} of {OFFERS}</PhobosHeat_PortGives>
+  <PhobosHeat_PortNothing>nothing now</PhobosHeat_PortNothing>
+  <PhobosHeat_PortReady>warm enough, steam ready</PhobosHeat_PortReady>
+  <PhobosHeat_PortTip>Its {GRADE} main, at {HEAT}. It gives only what is asked for, and heat goes only to what is cooler.</PhobosHeat_PortTip>
+  <PhobosHeat_PortUnjoinedTip>Lay a {GRADE} pipe beside it on any side.</PhobosHeat_PortUnjoinedTip>
+  <PhobosHeat_Served>Served</PhobosHeat_Served>
+  <PhobosHeat_ServedButton>Served {RANK}</PhobosHeat_ServedButton>
+  <PhobosHeat_ServedDesc>When a heat main has too little for everything on it, whether this is served before the rest, alike with them, or after them.</PhobosHeat_ServedDesc>
+  <PhobosHeat_RankFirst>first</PhobosHeat_RankFirst>
+  <PhobosHeat_RankUsual>alike</PhobosHeat_RankUsual>
+  <PhobosHeat_RankLast>last</PhobosHeat_RankLast>
+</LanguageData>

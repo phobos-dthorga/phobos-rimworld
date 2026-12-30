@@ -38,13 +38,13 @@ public static class PipeLayerRule
         return best;
     }
 
-    /// <summary>How many goods of one kind of pipe get a height of their own before two share one: more than any kind has (five gases, four liquids).</summary>
+    /// <summary>How many goods of one kind of pipe get a height of their own before two share one: more than any kind has (five gases, four liquids, three grades of heat).</summary>
     public const int GoodsPerKind = 8;
     /// <summary>
-    /// How far one good's height is above the next, in the game's altitude steps. Three kinds of eight goods stay inside a single step, so every pipe stays
+    /// How far one good's height is above the next, in the game's altitude steps. Four kinds of eight goods stay inside a single step, so every pipe stays
     /// on the conduits' layer, under the things above it.
     /// </summary>
-    public const float LiftStep = 0.04f;
+    public const float LiftStep = 0.03f;
     /// <summary>How far apart, in cells, two goods' pipes are drawn under one machine: the pipe picture is about a third of a cell wide.</summary>
     public const float LaneSpacing = 0.22f;
     /// <summary>The widest the lanes under one machine may spread, centre to centre, in cells, so they stay inside the cell.</summary>

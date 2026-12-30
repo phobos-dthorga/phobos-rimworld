@@ -4,6 +4,27 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.35.0] - 2026-12-30 - Draft
+
+Needs D'thorga Framework 0.1027.0. The heat mains' pipes and buildings, the works boiler and the first plants that foul: slice hm-s1.1, slice hm-s1.2, slice hm-s1.3 and slice hm-s1.4 (docs/development/machines-and-chemistry/works-heat.md, HM100 to HM122), and slice hm-s4.1 and slice hm-s4.2 (docs/development/machines-and-chemistry/running-a-works.md, HM345 to HM353), on the owner's go of 30 Dec 2026: "Yup!". The boiler's, valve's, radiator's and scaffold's pictures were made by the paid service and picked by the owner; the pipes are drawn by our own script. Costs, temperatures, sizes, wear and times are the agent's, authored, for the owner to revise. The boiler borrows the lime kiln's sounds. No setting is added, removed or given a new default.
+
+### Added
+
+- **Heat mains: high steam, low steam and warm water, each with its own pipe**, under-floor pipe and valve. Lay one up to any side of a machine. They need the new research, heat mains.
+- **The works boiler burns wood or chemfuel and gives high steam.** It burns only as much as is asked of it. While nobody asks, bank its fire to save fuel, or keep steam up to be ready at once. You make its four parts first, at a machining table.
+- **With Rimefeller it also burns asphalt and bottled gas by pipe.** Bottled gas has a use at last.
+- **The let-down valve lets heat down from a hotter main to a cooler one.** One boiler can serve all three.
+- **The radiator warms a room from warm water, with no electricity.** It is generous: it gives the room about three times the heat it takes from the main.
+- **The ammonia converter gives high steam from its own spare heat**, for no fuel at all.
+- **With Rimefeller, the crude column gives low steam from its spare heat**, and the heated asphalt pipe and tank take it.
+- **The crude column cokes up and has a turnaround.** At full firing it is due after about two years, at double firing after one. Put off for twice as long, its furnace tubes fail.
+- **The works boiler furs up with scale and has a turnaround too.**
+- **A plant open for its turnaround shows it**: walkways, an open hatch, a hoist and tools stand on it.
+
+### Save compatibility
+
+- Safe to update mid-game. A crude column you already have starts clean. Before going back to an older version, take down the heat pipes, boilers, valves and radiators, or the save loses them.
+
 ## [0.34.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1023.0. The leaching tank, slice fc-s20.3 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC62, FC66 and FC67), on the

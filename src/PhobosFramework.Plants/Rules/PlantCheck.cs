@@ -75,6 +75,7 @@ public static class PlantCheck
         }
         foreach (ReadingSpec reading in spec.readings) CheckReading(spec, reading, reading.reaction != "" && reaction(reading.reaction)?.nuclear != null, problems);
         CheckBatch(spec, problems);
+        FoulingRule.Check(spec, problems, (at, figure, who) => CheckTarget(spec, at, figure, who, problems));
         return problems;
     }
 
@@ -157,6 +158,10 @@ public static class PlantCheck
             CheckSubstance(spec, outlet.substance, who, problems);
             CheckPlace(spec, outlet.vessel, who, problems);
         }
+        if (device.follows != "" && (device.kind != ProcessDeviceKind.Burner || device.watch == "" || spec.Device(device.follows) is var main && (main < 0 || spec.devices[main].kind != ProcessDeviceKind.Main)))
+            problems.Add(who + " follows no heat main of the plant, or is no burner that watches a vessel");
+        else if (device.follows != "" && double.IsNaN(spec.devices[spec.Device(device.follows)].setCelsius)) problems.Add(who + " follows a heat main that never says at what heat it gives");
+        if (device.least is < 0 or > 1) problems.Add(who + " burns a least share that is not between 0 and 1");
         // A flame's oxygen comes with the rest of the air, whose heat goes up the flue: with no nitrogen in the plant it would burn far too hot.
         if (device.kind == ProcessDeviceKind.Burner && air < 0.9) problems.Add(who + " burns with air, but the plant's list holds only " + air.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " of what air is");
         switch (device.kind)
@@ -167,6 +172,11 @@ public static class PlantCheck
                 if (device.kind == ProcessDeviceKind.Cell && device.kilowattHoursPerMole <= 0) problems.Add(who + " takes no electricity");
                 break;
             case ProcessDeviceKind.NeutronSource:
+                break;
+            case ProcessDeviceKind.Main:
+                if (Air(device.from) || spec.Vessel(device.from) is var joined && (joined < 0 || spec.vessels[joined].store)) problems.Add(who + " joins a heat main to no vessel that keeps its own heat");
+                if (!Air(device.to)) problems.Add(who + " is a heat main's join and goes to no other vessel: its port says which main");
+                if (device.feed != "" && (spec.Vessel(device.feed) is var fed && (fed < 0 || !spec.vessels[fed].store) || device.feedPerKwh <= 0)) problems.Add(who + " draws on no store of the plant, or draws nothing");
                 break;
             case ProcessDeviceKind.Heater or ProcessDeviceKind.Chiller:
                 if (double.IsNaN(device.setCelsius)) problems.Add(who + " holds no heat: it has no setCelsius");
@@ -253,6 +263,7 @@ public static class PlantCheck
             problems.Add(who + " reads a rate or a balance of a nuclear step, which has neither: read Turned, or its source's FlowPerDay");
         if (substance || reading.substance != "") CheckSubstance(spec, reading.substance, who, problems);
         if (reading.kind == PlantReadingKind.Converted) CheckSubstance(spec, reading.second, who, problems);
+        if (reading.kind == PlantReadingKind.Fouled && spec.fouling == null) problems.Add(who + " reads how fouled a plant is that never fouls");
         // A step reading takes its range and its stages from the batch (PlantSpec.NameSteps).
         if (reading.kind == PlantReadingKind.Step) return;
         if (reading.most <= reading.least) problems.Add(who + " has no range for its history");

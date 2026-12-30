@@ -1,9 +1,9 @@
 # Steam and heat for a works: the design of slices hm-s1 and hm-s11 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM100 to HM135. **Designed:** a heat ledger in three grades with a pipe
-for each, givers and takers, a works boiler, a let-down valve, a radiator, a cooling tower (hm-s1, five pieces) and the
-powerhouse as a plain building (hm-s11). **Waits on:** the machines' cost figures (ms-s6), the tower's picture (hm-s15.5), and
-the owner's go.
+**Status (30 Dec 2026):** the ledger, the plants that give and take, the works boiler, the let-down valve and the radiator (hm-s1.1
+to hm-s1.4, HM100 to HM122) are built in D'thorga Framework 0.1027.0 and Chemistry 0.35.0, on the owner's go of 30 Dec 2026:
+"Yup!" ([as built](#as-built)). **Designed:** the cooling tower (hm-s1.5) and the powerhouse as a plain building (hm-s11).
+**Waits on:** the tower's picture (hm-s15.5) and a go for each.
 
 **What this is:** the full design of "Steam and heat as a ledger" and "The powerhouse" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM15 to HM20, HM27 and HM28 there). The
@@ -108,6 +108,42 @@ limit, and the one made for the trial is the one shipped if the owner likes it.
 | HM132 | **It joins the power net as a generator that follows steam, not demand**: its output is what its steam gives. It is counted by the power-net ledger as any generator is [code] | **Stops** nothing on the net; stored charge and shedding follow the shared rule unchanged | None |
 | HM133 | **An inside, later, where Vehicle Framework is loaded** [O]: a walk-in inside for large repairs, as the generator halls have, in a slice of its own. **No reactor** [O, 15 Dec 2026] | None yet | None |
 
+## As built
+
+Framework 0.1027.0 and Chemistry 0.35.0, 30 Dec 2026. The machines' cost figures (ms-s6) were recorded by then, so its wait was met.
+
+**The owner's choices, by card, 30 Dec 2026** [O]:
+
+| Question | Answer |
+| --- | --- |
+| What a boiler's fire does while nobody asks | "The player chooses": banked, or steam up. This replaces HM117's "never under three tenths while lit", which now holds with steam up alone |
+| How warm a radiator makes a room | "Make radiators generous": the room gets about three times the heat taken from the main. A radiator takes 0.544 kW for 21 of the game's heat units a second, where 1.633 kW would balance. It is the one place where heat is made from nothing, and it is authored |
+| Who is served first, before the player says | "All alike" |
+| The pictures | "Paid, now", and two more for US$0.80 at most. Picked: the boiler on the map, Try 2; its cutaway, Try 2; the valve and radiator, Try 1; its four parts, Try 1 |
+
+**Where the rows left it open, or were changed** [A]:
+
+- **Who has enough asks for nothing** (HM104). A taker that needs no heat now asks 0, but is told whether heat is there. So a satisfied tank lets the boiler's fire
+  rest, and a cold tank still wakes it. An early build had every taker ask a little always, and the boiler then burned for ever.
+- **A main can hold the asphalt line and tank at 110 °C** (HM111, HM112): low steam's 130 °C less the approach. Their cable draws only what the steam leaves short.
+- **The converter and the column give a share of what their walls lose**, 40% and 30%, not the heat of the converter's bed cooler (HM110). The bed's own balance is
+  untouched, so the converter runs as it did.
+- **Water is drunk at the boiler alone** (HM108), 0.16 kg for each kilowatt-hour it gives. Warm water and waste heat drink none.
+- **No message when heat is short** (HM107): the machine's own line says it, and after an hour the machines' one alert.
+- **A pipe's loss** (HM106) is 0.08, 0.06 and 0.05 W for each cell and kelvin, high steam to warm water, and is drawn only while heat passes.
+- **The boiler**: 24 kW of fuel gives about 20 kW. By the rule tests a cold drum takes three hours, a banked fire burns about 3 logs a day and gives again within
+  the hour, and steam up burns about 26 logs a day. A drum too hot lets steam go. Without water it gives nothing and nothing is harmed.
+- **Chemfuel reaches the boiler by hand only**: a pipe may bring another mix of its cuts. Coal waits, though a burner for it is only data.
+- **A mended fault, older than this**: plants, heated pipes and heated stores warmed their rooms about 86 times too much, as a plant's second is not the game's.
+  It is `CompPhobosPlant.GameSecond`.
+- **The flow sheet** draws a heat main in its grade's colour, with the kilowatts of the last look.
+
+**Known limits:** nothing built takes high steam directly yet, so it serves only through a valve. Dubs Bad Hygiene has a radiator of its own, for its own pipes:
+the two never join. With wood chosen, haulers still fill the chemfuel tank once, unless it is switched off under Goods.
+
+**Pictures**: 18 pieces in 18 files with the turnaround's scaffold; 4.04 MiB packed, 16.1 MiB unpacked, 4.24 MiB held (`picture-budget`). The three pipes share one
+atlas, tinted.
+
 ## The four questions, for the ledger as a whole
 
 - **Lets:** build a works whose units feed each other heat, and make power and warmth from what was thrown away.
@@ -133,7 +169,7 @@ cannot burst. If a later design adds scalding or a burst main, it grades it then
 
 One sum for each net and grade at each look of 250 ticks, reading the plants on the net; a net is found again only when a pipe
 or a unit is built or removed, as our other pipes do [code]. A budget is set from ms-s6's figures and read with
-`python scripts/perf.py sections`. **This is why hm-s1 comes after ms-s6.**
+`python scripts/perf.py sections`. **This is why hm-s1 came after ms-s6.**
 
 ## Checked against the other designs
 

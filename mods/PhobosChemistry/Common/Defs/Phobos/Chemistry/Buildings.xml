@@ -148,7 +148,7 @@
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_AmmoniaConverter</defName>
     <label>ammonia converter</label>
-    <description>Hydrogen and nitrogen go round and round at a great pressure, over hot iron and through a cold separator. Each time a little more turns to ammonia. It takes some hours to heat, and it dislikes oxygen. Choose how hot to run it and how much to let go with the argon.</description>
+    <description>Hydrogen and nitrogen go round and round at a great pressure, over hot iron and through a cold separator. Each time a little more turns to ammonia. It takes some hours to heat, and it dislikes oxygen. Choose how hot to run it and how much to let go with the argon. While its bed is hot, a high steam pipe beside it takes up some of the heat it would lose.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/AmmoniaConverter</texPath>
       <graphicClass>Graphic_Single</graphicClass>

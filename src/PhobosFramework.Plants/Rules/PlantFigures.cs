@@ -27,7 +27,9 @@ public static class PlantFigures
         PlantFigure.MostMoles => device.mostMoles,
         PlantFigure.LeastMoles => device.leastMoles,
         PlantFigure.WatchBelow => device.watchBelow,
-        _ => device.watchAbove,
+        PlantFigure.WatchAbove => device.watchAbove,
+        PlantFigure.RestBelow => device.restBelow,
+        _ => device.least,
     };
 
     public static void Write(ProcessVessel vessel, PlantFigure figure, double value)
@@ -88,6 +90,12 @@ public static class PlantFigures
                 break;
             case PlantFigure.WatchAbove:
                 device.WatchAbove = PlantSpec.Kelvin(value);
+                break;
+            case PlantFigure.RestBelow:
+                device.RestBelow = double.IsNaN(value) ? double.PositiveInfinity : PlantSpec.Kelvin(value);
+                break;
+            case PlantFigure.Least:
+                device.Least = System.Math.Clamp(value, 0, 1);
                 break;
         }
     }

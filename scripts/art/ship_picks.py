@@ -95,7 +95,7 @@ def record_text(name: str, pick: str, entry: dict, request: str, try_record: dic
     cut = ('by its white alone, as the background AI spoilt its outline' if pick in map(str, plan.get('ai_off', []))
            else 'after the background AI had looked at the master')
     lines = [f'# {target.stem}', '',
-             f'{made_with(try_record)} {what}. Picked by the owner on the Picks page (try {pick}). The request is `{request}`.'
+             f'{made_with(try_record)} {what}. Picked by the owner {plan.get("picked", "on the Picks page")} (try {pick}). The request is `{request}`.'
              f'{ref_line}{(" " + note) if note else ""} Exported by `scripts/art/export_sprite.py` at {size} px {cut}, by '
              '`scripts/art/ship_picks.py`. The master and its record go to the `art-masters` branch, the other tries to `art-references`.',
              '',

@@ -1,0 +1,162 @@
+[
+ {
+  "name": "works-boiler-map",
+  "title": "Works boiler as it stands on the map (PhobosChemistry_WorksBoiler, HM115)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1152,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LimeKiln.png",
+    "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the works boiler, a 4 by 3 building; its fire's glow, its smoke and its fuel are drawn live by the game",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+   "size": "a 4 by 3 building, about 500 px wide in game; ships at 1024 x 768",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 30 Dec 2026 by card (\"Paid, now\" and \"Yes, both, cap US$0.80\")",
+   "note": "the chimney's mouth is dark and empty: the game's smoke rises from it",
+   "pixels": 768,
+   "picked": "by card on 30 Dec 2026",
+   "ai_off": [
+    2
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's WORKS BOILER, where a fire boils water so that its steam can carry heat to the other machines. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, four wide by three high, the machine filling about 94 percent of it, a plain rectangle, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes on it: (1) CENTRE, much the largest: one long wide STEEL DRUM lying left to right, seen from straight above as a smooth rounded bar with softly rounded ends, painted muted dark green, half sunk in a rectangle of warm red-brown brickwork that shows as an even border all round it; three flat steel straps cross the drum, and a small round steel dome with a ring of bolts sits on its middle. (2) TOP RIGHT: the round CHIMNEY seen from straight above, a PERFECT CIRCLE: a thick grey steel rim with bolts round one dark empty round hole. (3) BOTTOM LEFT, at the front of the brickwork: a wide low black iron FIRE DOOR frame seen from above, with two thick hinges and one plain bar handle. (4) BOTTOM RIGHT: a small round grey electric PUMP beside a square steel water tank with a flat bolted lid; one short thin pipe joins the pump to the drum. From the dome one thick pipe wrapped in pale cream lagging with thin steel bands runs straight to the top edge and ends in a bolted flange there.\n\nMaterials: muted dark green painted steel, warm red-brown brick, worn grey steel, black iron, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe chimney is empty. No fire, flames, glow, smoke, steam, wood, coal, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "works-boiler-cutaway",
+  "title": "Works boiler cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LimeKiln.png",
+    "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the works boiler's cutaway, shown large in its window; fire, smoke and water are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+   "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 30 Dec 2026 by card (\"Paid, now\" and \"Yes, both, cap US$0.80\")",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "picked": "by card on 30 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's WORKS BOILER, where a fire boils water so that its steam can carry heat to the other machines, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height. ACROSS THE UPPER MIDDLE, much the largest: one long wide steel DRUM lying left to right with thick steel walls and rounded ends, painted muted dark green outside, cut open, with one very large empty hollow. Four straight thin steel tubes run level from one end of the hollow to the other, in its lower half, drawn in front of the hollow. On top of the drum's middle stands a small steel dome, closed, and from it one thick pipe wrapped in pale cream lagging with thin steel bands runs right and leaves at the picture's right edge, ending in a bolted flange. UNDER THE DRUM'S LEFT HALF: a FIREBOX of warm red-brown brick lined with pale cream firebrick, cut open, with one wide empty hollow; a flat black iron grate crosses the hollow low down, with a clear empty gap above and below it; a black iron door closes its left side. UNDER THE DRUM'S RIGHT HALF: solid brickwork, not hollow. AT THE LEFT END OF THE DRUM, rising to the picture's top edge: a tall straight steel CHIMNEY, cut open along its whole length, with one tall narrow empty hollow, standing on the brickwork. FAR RIGHT, on the floor: a square steel WATER TANK cut open with its own empty hollow, and beside it a small round closed electric pump whose thin pipe runs up into the drum's right end. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the drum behind its tubes, the inside of the firebox above and below its grate, the inside of the chimney, and the inside of the water tank. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: muted dark green painted steel, warm red-brown brick, pale cream firebrick, worn grey steel with bolted flanges, black iron, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe. Rich, careful detail in the bricks, bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, flames, glow, smoke, steam, bubbles, water, wood, coal, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "heat-main-pieces",
+  "title": "Let-down valve and radiator (HM118, HM120)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasValve.png",
+    "role": "our approved gas valve of the same works, seen from above: match its camera, outline weight, shading and steel only; do not copy its shape or its lever"
+   }
+  ],
+  "art_plan": {
+   "item": "the let-down valve and the radiator, both 1 by 1, cut apart by script",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things",
+   "size": "1 by 1 buildings, about 130 px in game; each is near 600 px here",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 30 Dec 2026 by card (\"Paid, now\" and \"Yes, both, cap US$0.80\")",
+   "note": "two pieces on one sheet, to spend less",
+   "sheet": [
+    2,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "LetDownValve",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LetDownValve.png",
+     "size": 160,
+     "square": 160
+    },
+    {
+     "name": "Radiator",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Radiator.png",
+     "size": 160,
+     "square": 160
+    }
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces. No perspective.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate TWO ORIGINAL small pieces of works equipment. Image 1 is our approved gas valve of the same works: match its camera, outline weight, shading and steel only; draw completely different things.\n\nLandscape canvas holding 2 SEPARATE OBJECTS in 2 equal columns. Each object is centred in its own half, fills about 75 percent of its width, and touches no other: wide clear white lies between them. LEFT: a LET-DOWN VALVE in a short straight pipe that lies left to right. The left half of the pipe is thick and wrapped in pale cream lagging with thin steel bands; the right half is a little thinner and lagged the same; each end is a bolted steel flange. In the exact middle sits one large round flat steel cap, a PERFECT CIRCLE seen from straight above, nearly as wide as half the pipe's length, painted faded brick red, with a ring of eight big bolts round its rim and one plain round nut in its centre. A thin copper pipe loops from the cap to the right half. No lever and no hand wheel. RIGHT: a ROOM RADIATOR seen from straight above, standing up on the floor: a row of ten narrow rounded sections side by side, lying up and down the canvas, all the same, touching one another, making one long low rounded rectangle two and a half times as wide as it is deep, painted warm cream enamel; one small round brass valve at its left end and one short steel pipe stub at its right end.\n\nMaterials: worn grey steel, pale cream lagging, faded brick-red paint, copper, warm cream enamel, brass.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, water, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, wall, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "works-boiler-parts",
+  "title": "The works boiler's four parts, as goods (HM121)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+    "role": "our approved stack of cement sacks from the same game: match its view, outline weight and shading only; do not copy its sacks"
+   }
+  ],
+  "art_plan": {
+   "item": "boiler drum, fire tubes, burner and feed pump, made at a bench and carried to the site",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts",
+   "size": "items about 64 px in game; each is near 550 px here",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 30 Dec 2026 by card (\"Paid, now\" and \"Yes, both, cap US$0.80\")",
+   "note": "four on one sheet, to spend less",
+   "sheet": [
+    2,
+    2
+   ],
+   "pieces": [
+    {
+     "name": "Parts/BoilerDrum",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/BoilerDrum.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Parts/FireTubes",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/FireTubes.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Parts/BoilerBurner",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/BoilerBurner.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Parts/FeedPump",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/FeedPump.png",
+     "size": 128,
+     "square": true
+    }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as things lying on the ground are drawn in the game RimWorld. Image 1 is our approved stack of cement sacks from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nLandscape canvas holding a SHEET OF 4 SEPARATE OBJECTS in 2 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of its height, and touches no other: wide clear white lies between them all. Nothing joins them. TOP LEFT: a BOILER DRUM: one short fat closed steel barrel lying on its side, painted muted dark green, with smooth domed ends, two flat steel straps round it and one round bolted flange on top. TOP RIGHT: FIRE TUBES: a bundle of twelve straight bare steel pipes lying side by side in three layers, held together by one thick round steel plate at each end. BOTTOM LEFT: a BURNER: a square black iron door frame standing upright with its thick door half open, and a flat black iron grate of seven bars lying in front of it. BOTTOM RIGHT: a FEED PUMP: a round grey electric motor lying on its side, joined end to end with a round snail-shaped pump casing painted muted blue, with one bolted pipe flange pointing up, both on one short flat steel base.\n\nThe four must be told apart at once when drawn only 64 pixels wide: big simple shapes, a clear outline round each.\n\nMaterials: muted dark green painted steel, bare grey steel, black iron, muted blue paint.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ }
+]

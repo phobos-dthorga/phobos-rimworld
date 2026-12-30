@@ -216,6 +216,39 @@ public class HeatedLineTests
         Assert.Equal(10.4, 30 * Line.kilogramsPerCell / (139.0 / 24), 1);
     }
 
+    /// <summary>A line wrapped with a steam pipe (Framework 0.1027.0; works-heat.md, HM111): low steam at 130 °C holds it at 110 °C, warm enough to run.</summary>
+    [Fact]
+    public void A_main_holds_a_length_at_less_than_its_thermostat_does()
+    {
+        double held = HeatMainRule.Holds(K(130), double.PositiveInfinity);
+        Assert.Equal(K(110), held);
+        double after = HeatedLineRule.Step(Line, K(20), K(20), 60, 48 * 3600, out _, held);
+        Assert.Equal(K(110), after, 6);
+        Assert.True(HeatedLineRule.Runs(Line, new[] { after }));
+        // Kept there, it takes what its lagging loses over 90 K; hotter, it cools to it and takes nothing until then.
+        HeatedLineRule.Step(Line, K(110), K(20), 60, 3600, out double mean, held);
+        Assert.Equal(0.35 * 90, mean, 6);
+        Assert.InRange(HeatedLineRule.Step(Line, K(150), K(20), 60, 3600, out mean, held), K(110), K(150));
+        Assert.Equal(0, mean);
+        // A main hotter than its thermostat's setting holds it no hotter than that.
+        Assert.Equal(HeatedLineRule.Step(Line, K(120), K(20), 60, 48 * 3600, out _), HeatedLineRule.Step(Line, K(120), K(20), 60, 48 * 3600, out _, K(230)), 6);
+    }
+
+    [Fact]
+    public void A_length_asks_a_main_only_for_what_its_spare_heat_does_not_give()
+    {
+        double held = K(110);
+        Assert.Equal(60, HeatedLineRule.AsksMain(Line, K(20), K(20), 60, 0, held), 6);
+        Assert.Equal(40, HeatedLineRule.AsksMain(Line, K(20), K(20), 60, 20, held), 6);
+        Assert.Equal(0, HeatedLineRule.AsksMain(Line, K(20), K(20), 60, 100, held), 6);
+        Assert.Equal(0.35 * 90, HeatedLineRule.AsksMain(Line, held, K(20), 60, 0, held), 6);
+        // Hotter than the main can hold it, it asks for nothing: its cable holds it.
+        Assert.Equal(0, HeatedLineRule.AsksMain(Line, K(150), K(20), 60, 0, held));
+        // On high steam its own setting is the limit.
+        Assert.Equal(0.35 * 130, HeatedLineRule.AsksMain(Line, K(150), K(20), 60, 0, K(230)), 6);
+        Assert.Equal(0, HeatedLineRule.AsksMain(Line, K(20), K(20), -5, 0, held));
+    }
+
     [Fact]
     public void Figures_that_could_not_work_are_named()
     {

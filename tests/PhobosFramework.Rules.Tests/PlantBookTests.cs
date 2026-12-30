@@ -127,6 +127,8 @@ public class PlantBookTests
         book.Burnt(300);
         book.Heat(41);
         book.Heat(-2);
+        book.Mains(18.5);
+        book.Mains(-4);
         book.Stood(PlantCause.Working, 40);
         book.Stood(PlantCause.NoFeed, 2.5);
         List<string> lines = book.Write();
@@ -135,9 +137,40 @@ public class PlantBookTests
         Assert.Equal(lines, back.Write().Take(2));
         BookPage page = back.Pages[0];
         Assert.Equal((12.5, 300, 41, 2, 3), (page.Power, page.Fuel, page.Given, page.Taken, page.Lost));
+        Assert.Equal((18.5, 4), (page.ToMains, page.FromMains));
         Assert.Equal(42.5, page.AllHours());
         Assert.Equal(1234567, back.Since);
         Assert.True(back.Pages[1].Empty);
+    }
+
+    [Fact]
+    public void Heat_given_to_mains_and_taken_from_them_is_kept_apart_from_what_the_room_gets()
+    {
+        var book = new PlantBook();
+        // Before the first look there is no page to write on.
+        book.Mains(5);
+        for (int quadrum = 0; quadrum < 3; quadrum++)
+        {
+            book.Turn(quadrum, quadrum, quadrum * 360);
+            Assert.True(book.Pages[^1].Empty);
+            book.Mains(quadrum == 1 ? -3 : 10);
+            // A page with nothing else on it is still a page.
+            Assert.False(book.Pages[^1].Empty);
+        }
+        BookPage all = book.Sum(0, 3);
+        Assert.Equal((20, 3, 0, 0), (all.ToMains, all.FromMains, all.Given, all.Taken));
+    }
+
+    [Fact]
+    public void Waste_heat_that_a_main_takes_is_written_as_given_to_it()
+    {
+        PlantRun run = Make(Kiln);
+        run.GaveWaste(2.5);
+        run.GaveWaste(-1);
+        BookPage page = run.Book.Pages[^1];
+        Assert.Equal((2.5, 0), (page.ToMains, page.FromMains));
+        // Its walls have cooled it already, so its own heat is not taken twice.
+        Assert.Equal(0, run.Plant.MainJoules);
     }
 
     [Fact]
@@ -180,7 +213,8 @@ public class PlantBookTests
         foreach (KeyValuePair<string, PlantSpec> plant in ShippedPlants.Plants)
         {
             (int[] products, _) = PlantStandingRule.StoresOf(plant.Value);
-            Assert.True(products.Length > 0 == plant.Value.devices.Count > 0, plant.Key);
+            // What makes only heat has a main in place of such a store (the works boiler, HM115).
+            Assert.True((products.Length > 0 || Make(plant.Key).HeatProduct >= 0) == plant.Value.devices.Count > 0, plant.Key);
         }
         Assert.Equal(PlantCause.None, After(Make(Silo), 1).Cause);
     }

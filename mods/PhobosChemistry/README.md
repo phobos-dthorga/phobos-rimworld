@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.34.0, built 30 December 2026 for House D'thorga.
+Version 0.35.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -35,8 +35,15 @@ chapter](../../docs/player-guide/chemistry.md).
   General page).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
   under a roof.
-- **With Dubs Bad Hygiene, the hydrogen cell and the leaching tank need plumbing** joined to a water tower. Without it, each has a
-  shallow well of its own.
+- **With Dubs Bad Hygiene, the hydrogen cell, the leaching tank and the works boiler need plumbing** joined to a water tower. Without
+  it, each has a shallow well of its own.
+- **Heat mains carry steam and warm water** from what is hot to what wants heat: high steam, low steam and warm water, each with a pipe of
+  its own. **Heat goes only from a hotter main to a cooler one, and only through a let-down valve.**
+- **A works boiler burns only what is asked of it.** While nobody asks, choose **banked** (little fuel, up to an hour to give steam again) or
+  **steam up** (far more fuel, steam at once). Its feed pump needs electricity, so a power cut stops the steam.
+- **The works boiler and the crude column foul as they work.** A **turnaround** is due after about two years at full work: plan it in the
+  machine's window. Put off for twice as long, the machine makes about 30% less and its tubes fail. A letter comes 15 days before.
+- **A radiator gives its room about three times the heat it takes** from warm water: a kindness of the game, not physics.
 - **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.
 - **Boric acid is a good to sell for now.** Nothing takes it yet.
 
@@ -63,7 +70,8 @@ chapter](../../docs/player-guide/chemistry.md).
 
 - **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives
   chemfuel back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
-- **The column's gas is flared when no bottled gas pipe takes it.**
+- **The column's gas is flared when no bottled gas pipe takes it.** A works boiler burns it.
+- **The column cokes up twice as fast at double firing**, so its turnaround (above) is due after about one year, not two.
 - **The column's firing goes up to double**, for twice the crude and power, **and to triple once its taller column upgrade is fitted**.
   **Half saves power but makes little kerosene.**
 - **A fuel tank on Rimefeller's pipeline evens out with Rimefeller's own tanks**: lay a Rimefeller pipe to it, and choose in the
@@ -81,6 +89,7 @@ chapter](../../docs/player-guide/chemistry.md).
 - **The heated asphalt pipe needs power too**: about 45 W a length once warm, though a line from a working column usually draws
   nothing. **A new line takes about ten hours to warm before asphalt runs, and without power it sets solid in about eight**;
   powered again, it warms and runs by itself. Keep the column's and the tank's power steady.
+- **Low steam saves the tank's and the pipe's power**, but holds the asphalt at 110 °C, not 150, so it sets much sooner if both fail.
 - **Generator halls burn asphalt**, as blocks by hand or from a heated asphalt pipe laid against any side: a column at full firing
   keeps nearly four large halls running.
 - **The lime kiln's oil burner** (an upgrade) fires it on asphalt from a heated pipe, about 11 kg a day, with no wood. It takes
@@ -116,6 +125,11 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Bulk silo** | Keeps about 8,000 kg of limestone or marble, as blocks or chunks, or about 4,500 kg of quicklime or 4,800 kg of urea | 3 by 3 | 250 steel | Lime burning |
 | **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
 | **Heated asphalt pipe**, and one **under the floor** (with Rimefeller) | Asphalt from the crude column into the heated asphalt tank, kept warm by the column's spare heat, or about 45 W a length; sets solid without power | 1 | 4 or 5 steel | Crude distillation |
+| **Works boiler** | Wood or chemfuel to high steam, about 20 kW; with Rimefeller, asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
+| **High steam pipe**, and one **under the floor**; the same for low steam and warm water | Carries heat from what gives it to what takes it | 1 | 3 or 4 steel | Heat mains |
+| **High steam valve**, and one for low steam and warm water | Parts a heat main in two, as a gas valve does | 1 | 20 steel, 1 component | Heat mains |
+| **Let-down valve** | Lets heat down from a hotter main to a cooler one, never up | 1 | 10 steel, 1 component | Heat mains |
+| **Radiator** | Warms its room from warm water, to the temperature you set | 1 | 25 steel | Heat mains |
 | **Crude column** (with Rimefeller) | Rimefeller's crude to chemfuel, rocket kerosene, asphalt and bottled gas | 6 by 4 | 450 steel, 10 components | Crude distillation |
 
 | Upgrade | For | What it is worth | Research |

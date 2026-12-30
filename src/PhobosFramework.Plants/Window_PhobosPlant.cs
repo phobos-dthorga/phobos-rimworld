@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Machines;
@@ -31,6 +32,8 @@ public sealed class Window_PhobosPlant : KitPanel
     /// <summary>The readings' figures in words, made again only when the plant has been looked at.</summary>
     readonly string[] values;
     int valuesOf = -1, chosen, bookSpan;
+    /// <summary>Whether a turnaround planned here is planned for the whole works (Framework 0.1027.0).</summary>
+    bool wholeWorks;
     Vector2 scroll;
     float sideHeight;
 
@@ -229,6 +232,8 @@ public sealed class Window_PhobosPlant : KitPanel
             foreach (PlantHatch hatch in comp.Hatches) DrawHatch(ref y, inner.width, hatch, run);
             y += Gap;
         }
+        DrawHeat(ref y, inner.width);
+        PlantTurnarounds.Draw(ref y, inner.width, comp, ref wholeWorks);
         PlantBooks.Draw(ref y, inner.width, comp, ref bookSpan);
         y += Gap;
         PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Parts".Translate());
@@ -368,6 +373,25 @@ public sealed class Window_PhobosPlant : KitPanel
         }
     }
 
+    // ---- The heat mains (Framework 0.1027.0) ----
+
+    /// <summary>What it gives each heat main or takes from it, and, for one that takes, who is served before it when heat is short.</summary>
+    void DrawHeat(ref float y, float width)
+    {
+        if (comp.HeatPorts.Count == 0) return;
+        PhobosWidgets.Section(ref y, 0f, width, "PhobosHeat_Section".Translate());
+        bool takes = comp.HeatPorts.Any(port => port.Port.role != PortRole.Gives);
+        PlantHeatWords.DrawPorts(ref y, width, comp.HeatPorts);
+        if (takes)
+        {
+            int[] ranks = PlantHeatWords.Ranks;
+            LevelRow(y, width, "PhobosHeat_Served".Translate(), "PhobosHeat_ServedDesc".Translate(), ranks.Length, i => PlantHeatWords.Rank(ranks[i]).CapitalizeFirst(), i => comp.HeatRank == ranks[i],
+                i => comp.HeatRank = ranks[i]);
+            y += LevelHeight;
+        }
+        y += Gap;
+    }
+
     // ---- The parts, and their mending ----
 
     void DrawMendLevel(ref float y, float width)
@@ -398,7 +422,7 @@ public sealed class Window_PhobosPlant : KitPanel
         {
             if (KitRows.Switch(button, "PhobosPlant_CareKept".Translate(), comp.Tending.Kept, "PhobosPlant_CareKeptTip".Translate())) comp.Tending.SwitchKeeping();
         }
-        else if (health < 1f && KitRows.Switch(button, (wanted ? "PhobosPlant_MendLeave" : "PhobosPlant_Mend").Translate(), wanted))
+        else if (health < 1f && comp.Run is { Stopped: false } && KitRows.Switch(button, (wanted ? "PhobosPlant_MendLeave" : "PhobosPlant_Mend").Translate(), wanted))
         {
             if (wanted) comp.Mending.Leave(part.key);
             else comp.Mending.Ask(part.key);

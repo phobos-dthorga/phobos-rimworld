@@ -20,6 +20,9 @@ public static class PlantPictures
     /// <summary>The button that has a tank or silo emptied out (Framework 0.746.0).</summary>
     public static readonly Texture2D EmptyOut = KitIcons.Get("Phobos/Plants/EmptyOut");
 
+    /// <summary>The button for who is served first on a heat main (Framework 0.1027.0).</summary>
+    public static readonly Texture2D Served = KitIcons.Get("Phobos/Plants/Served");
+
     static readonly Texture2D[] Pictures = Load();
 
     /// <summary>One of the little pictures, for what is drawn on the map.</summary>

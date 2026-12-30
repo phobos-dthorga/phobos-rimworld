@@ -43,6 +43,23 @@ public class AsphaltAndSiloTests
         }
     }
 
+    /// <summary>A tank with a steam coil (Framework 0.1027.0; works-heat.md, HM111 and HM112).</summary>
+    [Fact]
+    public void A_store_asks_a_main_as_it_asks_its_heater_but_nothing_while_it_is_hotter_than_the_main_can_hold_it()
+    {
+        double held = HeatMainRule.Holds(K(130), K(150));
+        Assert.Equal(Heater, HeatedStoreRule.AsksMain(K(20), K(20), Heater, Loss, held), 6);
+        Assert.Equal(12 * 90, HeatedStoreRule.AsksMain(held, K(20), Heater, Loss, held), 6);
+        Assert.Equal(0, HeatedStoreRule.AsksMain(K(110.1), K(20), Heater, Loss, held));
+        Assert.Equal(0, HeatedStoreRule.AsksMain(K(150), K(20), Heater, Loss, held));
+        // High steam can hold it at its own setting, and then it asks just what its heater would.
+        held = HeatMainRule.Holds(K(250), K(150));
+        foreach (double celsius in new[] { 20.0, 120, 150 }) Assert.Equal(HeatedStoreRule.Wants(K(celsius), K(20), Heater, Loss, K(150)), HeatedStoreRule.AsksMain(K(celsius), K(20), Heater, Loss, held));
+        // In air as hot as that, holding it takes nothing.
+        Assert.Equal(0, HeatedStoreRule.AsksMain(K(150), K(160), Heater, Loss, held));
+        Assert.Equal(0, HeatedStoreRule.AsksMain(K(20), K(20), 0, Loss, held));
+    }
+
     [Fact]
     public void Without_power_it_cools_towards_the_air_as_fast_as_the_hours_to_cool_say()
     {

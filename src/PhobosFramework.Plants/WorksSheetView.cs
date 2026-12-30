@@ -55,11 +55,14 @@ public sealed class WorksSheetView
     {
         laidMoles = moles;
         lines = WorksSheetRule.Lines(sheet.Units, sheet.Streams, Sizes);
-        tags = sheet.Flows.Select((flow, s) => "PhobosWorks_StreamTag".Translate((s + 1).Named("NUMBER"), flow.Label.CapitalizeFirst().Named("GOOD"), Amount(flow.Kilograms, flow.Moles).Named("AMOUNT")).Resolve()).ToArray();
+        tags = sheet.Flows.Select((flow, s) => "PhobosWorks_StreamTag".Translate((s + 1).Named("NUMBER"), flow.Label.CapitalizeFirst().Named("GOOD"), Amount(flow).Named("AMOUNT")).Resolve()).ToArray();
         using (new TextBlock(GameFont.Tiny)) words = WorksSheetRule.Words(sheet.Units, lines, Sizes, s => Text.CalcSize(tags[s]).x + 10f, TagHeight);
     }
 
     /// <summary>An amount in the unit chosen; next to nothing is a plain 0.</summary>
+    /// <summary>What passes along a line: goods over a day, a heat main as it is now.</summary>
+    string Amount(WorksSheet.Flow flow) => flow.Kilowatts is { } now ? PlantHeatWords.Kilowatts(now) : Amount(flow.Kilograms, flow.Moles);
+
     string Amount(double kilograms, double mole)
     {
         double value = moles ? mole : kilograms;
@@ -135,6 +138,8 @@ public sealed class WorksSheetView
             PlantCause.Hands => "PhobosWorks_WhyHands".Translate(name, time),
             PlantCause.Full => "PhobosWorks_WhyFull".Translate(name, time),
             PlantCause.NoFeed => "PhobosWorks_WhyNoFeed".Translate(name, time),
+            PlantCause.NoTakers => "PhobosWorks_WhyNoTakers".Translate(name, time),
+            PlantCause.Turnaround => "PhobosWorks_WhyTurnaround".Translate(name, time),
             _ => "PhobosWorks_WhyWarming".Translate(name, time),
         }).Resolve();
     }
@@ -151,6 +156,8 @@ public sealed class WorksSheetView
         PlantCause.Full => "PhobosWorks_NowFull".Translate(),
         PlantCause.NoFeed => "PhobosWorks_NowNoFeed".Translate(),
         PlantCause.Warming => "PhobosWorks_NowWarming".Translate(),
+        PlantCause.NoTakers => "PhobosWorks_NowNoTakers".Translate(),
+        PlantCause.Turnaround => "PhobosWorks_NowTurnaround".Translate(),
         _ => "PhobosWorks_NowStore".Translate(),
     }).Resolve();
 
@@ -263,7 +270,7 @@ public sealed class WorksSheetView
             if (points.Count < 2) continue;
             // An arrow where it goes in at a unit's side; a run that ends at the stream's middle has none.
             if (!gives || lines[s].Middle == null) Arrow(At(points[^2], shift), At(points[^1], shift), colour);
-            if (sheet.Flows[s].Kilograms <= 0) continue;
+            if ((sheet.Flows[s].Kilowatts ?? sheet.Flows[s].Kilograms) <= 0) continue;
             double length = 0;
             for (int i = 1; i < points.Count; i++) length += Math.Abs(points[i].x - points[i - 1].x) + Math.Abs(points[i].y - points[i - 1].y);
             foreach (double along in SchematicRule.MarkDistances(length - 8, MarkSpacing, phase))
@@ -332,7 +339,7 @@ public sealed class WorksSheetView
     {
         litNext = s;
         WorksSheet.Flow flow = sheet.Flows[s];
-        TooltipHandler.TipRegion(rect, "PhobosWorks_StreamTip".Translate(flow.Label.CapitalizeFirst().Named("GOOD"), Ends(s).Named("ENDS"), Amount(flow.Kilograms, flow.Moles).Named("AMOUNT"), Span.Named("SPAN"),
+        TooltipHandler.TipRegion(rect, "PhobosWorks_StreamTip".Translate(flow.Label.CapitalizeFirst().Named("GOOD"), Ends(s).Named("ENDS"), Amount(flow).Named("AMOUNT"), (flow.Kilowatts == null ? Span : "PhobosWorks_Now".Translate().Resolve()).Named("SPAN"),
             (sheet.Streams[s].Carried ? "PhobosWorks_ByHand" : "PhobosWorks_ByPipe").Translate().Named("WAY")).Resolve());
     }
 
@@ -404,7 +411,7 @@ public sealed class WorksSheetView
         WorksSheet.Flow flow = sheet.Flows[s];
         if (lit == s) Widgets.DrawHighlight(row);
         KitRows.Edge(row, Bright(flow.Colour));
-        string amount = Amount(flow.Kilograms, flow.Moles);
+        string amount = Amount(flow);
         float width;
         using (new TextBlock(GameFont.Small, TextAnchor.UpperRight))
         {

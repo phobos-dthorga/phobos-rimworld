@@ -1,13 +1,14 @@
-"""Draws the gas, liquid and heated pipes' linked atlases, their blueprints and buttons (docs/development/chemistry.md, CH2; tank-farm.md, TF3, TF8).
+"""Draws the gas, liquid and heated pipes' and the heat mains' linked atlases, blueprints and buttons (docs/development/chemistry.md, CH2; tank-farm.md, TF3, TF8; works-heat.md, HM101).
 
-    python scripts/art/draw_gas_pipe.py [--out FOLDER] [--only gas|liquid|heated]
+    python scripts/art/draw_gas_pipe.py [--out FOLDER] [--only gas|liquid|heated|heat]
 
 By script, as the coax is: the arms of sixteen tiles must meet exactly, which no image model can promise. Each pipe is drawn in greys, with its dark
 outline in it, for the game to tint with the run's good. The game shows only the middle three quarters of each tile, so every arm runs on to the
 tile's edge and the joint's collar stands where the shown part ends: two halves meet as one. The liquid pipe (the owner's card of 17 Dec 2026, "A
 liquid pipe of its own") is thicker, with heavier collars, and its steel darker, so the two can be told apart where they cross. The heated pipe (the owner's
 card asphalt-tank-piped of 17 Dec 2026) is as thick as the liquid pipe, in pale lagging held by straps, with its heating cable running along it, as the
-asphalt tank's own lagged nozzles are painted. Every shape is ours.
+asphalt tank's own lagged nozzles are painted. The heat main (Chemistry 0.35.0) is the same lagging in a smooth jacket with broad steel bands and no cable, for
+steam and warm water: one atlas for every grade, tinted with the grade's colour. Every shape is ours.
 """
 import argparse
 import hashlib
@@ -27,13 +28,16 @@ TILE, S = 128, 4
 EDGE = TILE // 8  # The game shows a tile from an eighth to seven eighths.
 DARK = (24, 24, 26, 255)
 UP, RIGHT, DOWN, LEFT = 1, 2, 4, 8
+BAND = ((150, 152, 156, 255), (196, 198, 202, 255), (104, 106, 110, 255))  # A broad band's steel: the liquid pipe's.
+EDGING = 3 * S // 2  # The dark edge on each side of a broad band.
 PLAN = (None, (255, 255, 255, 255), None)
 
 
 @dataclass(frozen=True)
 class Pipe:
     """One pipe's shapes, in the atlas's pixels: half its width, its outline, the collar's half width and length, the joint's extra at an end and at a
-    corner, and its body, light and shade. No legs from a machine's flange are drawn since Framework 0.760.0: a machine's whole underside joins its pipe."""
+    corner, its body, light and shade, how far apart its straps stand and how broad they are, and whether a heating cable
+    runs along it. No legs from a machine's flange are drawn since Framework 0.760.0: a machine's whole underside joins its pipe."""
     name: str
     half: int
     line: int
@@ -43,12 +47,16 @@ class Pipe:
     corner: int
     fills: tuple
     straps: int = 0
+    cable: bool = False
+    band: int = 2
 
 
 GAS = Pipe('Gas', 10, 4, 15, 7, 7, 4, ((206, 206, 206, 255), (246, 246, 246, 255), (160, 160, 160, 255)))
 LIQUID = Pipe('Liquid', 14, 5, 20, 9, 9, 5, ((150, 152, 156, 255), (196, 198, 202, 255), (104, 106, 110, 255)))
 # Pale so the run's good tints it plainly; a strap every 16 pixels of an arm, and the cable along its lower side.
-HEATED = Pipe('Heated', 14, 5, 20, 9, 9, 5, ((200, 196, 188, 255), (236, 232, 224, 255), (152, 148, 142, 255)), straps=16)
+HEATED = Pipe('Heated', 14, 5, 20, 9, 9, 5, ((200, 196, 188, 255), (236, 232, 224, 255), (152, 148, 142, 255)), straps=16, cable=True)
+# Paler still, its broad steel bands further apart, so that it is told from the heated pipe by its shape as well as its colour.
+HEAT = Pipe('Heat', 14, 5, 20, 9, 9, 5, ((214, 211, 205, 255), (246, 244, 239, 255), (168, 165, 159, 255)), straps=46, band=9)
 
 
 def arm(pipe, size, fills):
@@ -76,12 +84,17 @@ def arm(pipe, size, fills):
 
 
 def straps(d, pipe, c, end):
-    """The heated pipe's lagging straps across an arm, and its heating cable along its lower side, from the tile's middle c (across and along) to the end."""
+    """A lagged pipe's straps across an arm, and the heated pipe's cable along its lower side, from the tile's middle c (across and along) to the end."""
     half = pipe.half
-    d.rectangle((c, c + (half - 9) * S, end, c + (half - 7) * S - 1), fill=DARK)
+    if pipe.cable:
+        d.rectangle((c, c + (half - 9) * S, end, c + (half - 7) * S - 1), fill=DARK)
     x = c + pipe.straps * S // 2
-    while x + 2 * S <= end:
-        d.rectangle((x, c - half * S, x + 2 * S - 1, c + half * S - 1), fill=DARK)
+    while x + pipe.band * S <= end:
+        d.rectangle((x, c - half * S, x + pipe.band * S - 1, c + half * S - 1), fill=DARK)
+        if pipe.band > 3:
+            # A broad band is bare steel between two dark edges, lit and shaded as the pipe is.
+            for top, foot, fill in ((-half, half, BAND[0]), (3 - half, 8 - half, BAND[1]), (half - 5, half, BAND[2])):
+                d.rectangle((x + EDGING, c + top * S, x + pipe.band * S - 1 - EDGING, c + foot * S - 1), fill=fill)
         x += pipe.straps * S
 
 
@@ -120,8 +133,9 @@ def atlas(pipe, fills):
 def pictures(pipe, out):
     """Every picture of one pipe: where it goes, its name and what it is."""
     icon = tile(pipe, RIGHT | DOWN, pipe.fills).crop((EDGE, EDGE, TILE, TILE)).resize((128, 128), Image.LANCZOS)
-    what = pipe.name.lower() + ' pipe'
-    return ((out, f'Linked/{pipe.name}Pipe_Atlas', atlas(pipe, pipe.fills), f'The {what}, sixteen tiles for the game to join and to tint with its good.'),
+    what = 'heat main' if pipe is HEAT else pipe.name.lower() + ' pipe'
+    tint = 'grade' if pipe is HEAT else 'good'
+    return ((out, f'Linked/{pipe.name}Pipe_Atlas', atlas(pipe, pipe.fills), f'The {what}, sixteen tiles for the game to join and to tint with its {tint}.'),
             (out, f'Linked/{pipe.name}Pipe_Blueprint_Atlas', atlas(pipe, PLAN), f'The {what} as planned.'),
             (out, f'UI/{pipe.name}Pipe', icon, f"The {what}'s button."))
 
@@ -129,9 +143,9 @@ def pictures(pipe, out):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, default=OUT)
-    parser.add_argument('--only', choices=('gas', 'liquid', 'heated'))
+    parser.add_argument('--only', choices=('gas', 'liquid', 'heated', 'heat'))
     args = parser.parse_args(argv)
-    for pipe in (GAS, LIQUID, HEATED):
+    for pipe in (GAS, LIQUID, HEATED, HEAT):
         if args.only and args.only != pipe.name.lower():
             continue
         for out, name, picture, what in pictures(pipe, args.out):

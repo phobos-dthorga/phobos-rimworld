@@ -6,7 +6,7 @@ namespace Phobos.Framework.Plants;
 
 /// <summary>
 /// The pipes' half of our laid networks (Framework 0.915.0; here since 0.958.0, docs/development/framework-homes.md, slice fh-s7): the plan of a buried gas,
-/// liquid or heated pipe is drawn as any other plan is, by the core's <see cref="LaidPieces.ShowPlans"/>, which does the same for data cable.
+/// liquid, heated or heat main pipe is drawn as any other plan is, by the core's <see cref="LaidPieces.ShowPlans"/>, which does the same for data cable.
 /// </summary>
 [StaticConstructorOnStartup]
 public static class LaidPipes
@@ -16,7 +16,7 @@ public static class LaidPipes
     public static bool IsPipe(ThingDef? def) => typeof(Building_PhobosGasPipe).IsAssignableFrom(def?.thingClass);
 }
 
-/// <summary>Takes up pipes of every gas and liquid, and their valves, laid or buried: where several goods' pipes share a cell, one at each pass.</summary>
+/// <summary>Takes up pipes of every gas, liquid and grade of heat, and their valves, laid or buried: where several goods' pipes share a cell, one at each pass.</summary>
 public sealed class Designator_DeconstructPipes : Designator_DeconstructLaid
 {
     static readonly PipeKind[] Kinds = Enum.GetValues(typeof(PipeKind)).Cast<PipeKind>().ToArray();

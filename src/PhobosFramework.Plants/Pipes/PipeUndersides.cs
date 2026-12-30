@@ -42,6 +42,8 @@ public static class PipeUndersides
                 if (port.needs == "") bits |= Bit(port.Kind);
             }
         }
+        // A let-down valve and a radiator are on the heat mains as a plant is (Framework 0.1027.0).
+        if (def.comps.Exists(comp => comp is IPhobosHeatJointProperties)) bits |= Bit(PipeKind.Heat);
         owned[def] = bits;
         return bits;
     }

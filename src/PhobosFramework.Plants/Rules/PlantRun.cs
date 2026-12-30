@@ -65,6 +65,8 @@ public sealed class PlantRun
     readonly (int slot, PartEffect effect)[][] effects;
     readonly int[] partCatalyst, wearDevice, wearVessel;
     readonly bool[] started;
+    readonly (int slot, double times)[] fouled = Array.Empty<(int, double)>();
+    readonly int foulingDevice = -1, failsPart = -1;
     bool powered = true;
     double ranAirKelvin;
 
@@ -105,6 +107,12 @@ public sealed class PlantRun
             Batch = new PlantBatch(this, spec.batch);
             steps = spec.batch.steps.ConvertAll(step => Resolve(step.changes)).ToArray();
         }
+        if (spec.fouling is { } fouling)
+        {
+            fouled = fouling.does.ConvertAll(effect => (SlotFor(effect.at, effect.figure), effect.times)).ToArray();
+            foulingDevice = spec.Device(fouling.device);
+            failsPart = spec.Part(fouling.fails);
+        }
         NoteStarts();
         Tune();
     }
@@ -112,7 +120,7 @@ public sealed class PlantRun
     /// <summary>Whether a device is dead without electricity.</summary>
     public static bool NeedsPower(DeviceSpec device) =>
         !device.unpowered && (device.kind is ProcessDeviceKind.Heater or ProcessDeviceKind.Mover or ProcessDeviceKind.Cell or ProcessDeviceKind.Chiller
-            or ProcessDeviceKind.NeutronSource);
+            or ProcessDeviceKind.NeutronSource || (device.kind == ProcessDeviceKind.Main && device.feed != ""));
 
     /// <summary>A new plant, or null with the first thing wrong with its blueprint (<see cref="PlantCheck"/> says all of them).</summary>
     public static PlantRun? Make(PlantSpec spec, Func<string, SubstanceFigures?> substance, Func<string, ReactionFigures?> reaction, double airKelvin, out string error)
@@ -170,7 +178,10 @@ public sealed class PlantRun
             FlueRecovery = spec.flueRecovery, HeldBack = spec.heldBack, Together = spec.together, Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
             SetKelvin = double.IsNaN(spec.setCelsius) ? 0 : PlantSpec.Kelvin(spec.setCelsius), Watch = spec.watch == "" ? -1 : plant.Vessel(spec.watch),
             Reaction = spec.reaction == "" ? -1 : plant.reactions.IndexOf(spec.reaction), OwnHeat = NeutronSourceRule.OwnHeat(spec, out _),
+            Follows = spec.follows == "" ? -1 : plant.Device(spec.follows), Least = spec.least, Outdoors = spec.outdoors,
+            Feed = spec.feed == "" ? -1 : plant.Vessel(spec.feed), FeedKilograms = spec.feedPerKwh,
         };
+        if (!double.IsNaN(spec.restBelow)) device.RestBelow = PlantSpec.Kelvin(spec.restBelow);
         if (!double.IsNaN(spec.watchBelow)) device.WatchBelow = PlantSpec.Kelvin(spec.watchBelow);
         if (!double.IsNaN(spec.watchAbove)) device.WatchAbove = PlantSpec.Kelvin(spec.watchAbove);
         if (spec.only.Count > 0)
@@ -281,6 +292,8 @@ public sealed class PlantRun
             double health = HealthOf(p);
             foreach ((int slot, PartEffect effect) in effects[p]) slots[slot].Value *= Effect(effect, health);
         }
+        foreach ((int slot, double times) in fouled) slots[slot].Value *= FoulingRule.Effect(times, Runs);
+        tunedRuns = Runs;
         Array.Clear(switched, 0, switched.Length);
         foreach (Slot slot in slots)
         {
@@ -300,6 +313,8 @@ public sealed class PlantRun
         for (int d = 0; d < switched.Length; d++)
         {
             if (!switched[d]) Plant.Devices[d].Working = powered || !needsPower[d] ? Spec.devices[d].working : 0;
+            // Shut for its turnaround, nothing in it works but its walls and its reliefs.
+            if (Stopped && Plant.Devices[d].Kind is not (ProcessDeviceKind.Wall or ProcessDeviceKind.Valve)) Plant.Devices[d].Working = 0;
         }
         Resting = false;
     }
@@ -323,6 +338,89 @@ public sealed class PlantRun
         if (health >= effect.from) return effect.sound;
         if (health <= effect.to) return effect.failed;
         return effect.failed + (effect.sound - effect.failed) * (health - effect.to) / (effect.from - effect.to);
+    }
+
+    // ---- Fouling and the turnaround (Framework 0.1027.0; docs/development/machines-and-chemistry/running-a-works.md, HM345 to HM353) ----
+
+    /// <summary>What has built up in it since it was last clean, in runs between turnarounds (<see cref="FoulingRule"/>), how often its foulest part has failed since, and its pace, runs a day.</summary>
+    public double Runs { get; private set; }
+    public int Failures { get; private set; }
+    public double RunsPerDay { get; private set; } = -1;
+    double tunedRuns;
+    /// <summary>The part that failed of its dirt in the last <see cref="Advance"/>, or -1.</summary>
+    public int JustFailed { get; private set; } = -1;
+    /// <summary>Less than this many runs changes no figure worth working out again.</summary>
+    const double RunsWorthTuning = 0.005;
+
+    /// <summary>Whether it is shut for its turnaround: its fires go out, nothing in it works, and it is cooled.</summary>
+    public bool Stopped { get; private set; }
+
+    public void Stop(bool stopped)
+    {
+        if (Stopped == stopped) return;
+        Stopped = stopped;
+        if (stopped)
+        {
+            foreach (ProcessDevice device in Plant.Devices) device.Lit = false;
+        }
+        Tune();
+    }
+
+    /// <summary>The heat of its hottest vessel that is no store, kelvin.</summary>
+    public double Hottest()
+    {
+        double hottest = Plant.AirKelvin;
+        foreach (ProcessVessel vessel in Plant.Vessels)
+        {
+            if (!vessel.Store) hottest = Math.Max(hottest, vessel.Kelvin);
+        }
+        return hottest;
+    }
+
+    /// <summary>Its turnaround is done: every part is as new and nothing has built up.</summary>
+    public void MakeGood()
+    {
+        for (int p = 0; p < Health.Length; p++)
+        {
+            if (partCatalyst[p] >= 0) Plant.Vessels[partCatalyst[p]].CatalystActivity = 1;
+            else Health[p] = 1;
+        }
+        Runs = 0;
+        Failures = 0;
+        Tune();
+    }
+
+    public void RestoreFouling(double runs, int failures, double pace) => (Runs, Failures, RunsPerDay) = (Math.Max(0, runs), Math.Max(0, failures), pace);
+
+    /// <summary>What these hours of work left in it; the foulest part fails when its day has come.</summary>
+    void Foul(double hours)
+    {
+        if (foulingDevice < 0 || Stopped) return;
+        ProcessDevice works = Plant.Devices[foulingDevice];
+        double pace = WearFactor * (works.Kind == ProcessDeviceKind.Main ? Math.Max(0, works.MainKilowatts) / Spec.fouling!.fullKilowatts : Duty(foulingDevice) * works.Rating / Spec.devices[foulingDevice].rating),
+            brings = FoulingRule.Brings(Spec.fouling!, pace, hours);
+        RunsPerDay = FoulingRule.Smoothed(RunsPerDay, brings * 24 / hours, hours);
+        Runs += brings;
+        if (Runs >= FoulingRule.FailsAt(Failures) && WearFactor > 0)
+        {
+            Failures++;
+            JustFailed = failsPart;
+            SetHealth(failsPart, 0);
+        }
+        else if (Runs - tunedRuns >= RunsWorthTuning) Tune();
+    }
+
+    /// <summary>Drained and blown through, a shut plant cools faster than its walls alone would let it. Its heat goes where theirs does.</summary>
+    void CoolShut(double hours)
+    {
+        double share = 1 - Math.Exp(-hours / TurnaroundRule.CoolHours);
+        foreach (ProcessVessel vessel in Plant.Vessels)
+        {
+            if (vessel.Store || vessel.Kelvin <= Plant.AirKelvin) continue;
+            double joules = vessel.HeatCapacity() * (vessel.Kelvin - Plant.AirKelvin) * share;
+            vessel.Warm(-joules);
+            Plant.LostJoules += joules;
+        }
     }
 
     // ---- The parts ----
@@ -359,6 +457,8 @@ public sealed class PlantRun
             ProcessDeviceKind.Heater or ProcessDeviceKind.Cell => d.Kilowatts / d.Rating,
             ProcessDeviceKind.Chiller => d.HeatKilowatts / d.Rating,
             ProcessDeviceKind.Burner => PlantReading.BurnedKilowatts(Plant, d) / d.Rating,
+            // A main has no most: its work is counted as either going or not.
+            ProcessDeviceKind.Main => d.MainKilowatts != 0 ? 1 : 0,
             ProcessDeviceKind.NeutronSource => d.Flow * Plant.Reactions[d.Reaction].Nuclear!.Change.NeutronsIn / d.Rating,
             _ => d.HeatKilowatts != 0 || d.Flow > 0 ? 1 : 0,
         };
@@ -616,7 +716,9 @@ public sealed class PlantRun
     }
 
     /// <summary>Lets this many kilograms out of a vessel, a like share of all it holds (Framework 0.742.0): a holed tank's leak. Returns the kilograms that went.</summary>
-    public double Drain(int vessel, double kilograms)
+    public double Drain(int vessel, double kilograms) => Drain(vessel, kilograms, Passage.Lost);
+
+    double Drain(int vessel, double kilograms, Passage by)
     {
         double held = Held(vessel);
         if (held <= 0 || kilograms <= 0) return 0;
@@ -624,11 +726,94 @@ public sealed class PlantRun
         ProcessVessel store = Plant.Vessels[vessel];
         for (int i = 0; i < store.Moles.Length; i++)
         {
-            if (store.Moles[i] > 0) Booked(vessel, i, -Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share)), Passage.Lost);
+            if (store.Moles[i] > 0) Booked(vessel, i, -Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share)), by);
         }
         Touch();
         return held * share;
     }
+
+    // ---- Heat mains (Framework 0.1027.0; docs/development/machines-and-chemistry/works-heat.md) ----
+
+    /// <summary>The kilowatt-hours it gave to heat mains between the last two looks: what a plant whose only product is heat has made.</summary>
+    public double HeatGiven { get; private set; }
+    double heatGivenSince;
+
+    /// <summary>The main a plant makes heat for by a fire of its own while it makes nothing else, or -1: a works boiler.</summary>
+    public int HeatProduct
+    {
+        get
+        {
+            if (Products.Length > 0) return -1;
+            for (int d = 0; d < Spec.devices.Count; d++)
+            {
+                if (Fired(d)) return d;
+            }
+            return -1;
+        }
+    }
+
+    /// <summary>Whether a main's heat comes from a fire lit for it, so it is asked only for what waste heat does not give.</summary>
+    public bool Fired(int device)
+    {
+        DeviceSpec main = Spec.devices[device];
+        return main.kind == ProcessDeviceKind.Main && Spec.devices.Exists(other => other.kind == ProcessDeviceKind.Burner && other.follows == main.key);
+    }
+
+    /// <summary>Whether a main's fire is in, with fuel under it and what goes with its heat there too: it can give when asked, if not at once.</summary>
+    public bool FireIn(int device)
+    {
+        ProcessDevice main = Plant.Devices[device];
+        if (main.Working <= 0 || (main.Feed >= 0 && Held(main.Feed) <= 0)) return false;
+        for (int d = 0; d < Plant.Devices.Count; d++)
+        {
+            if (Plant.Devices[d] is { Kind: ProcessDeviceKind.Burner, Lit: true, Working: > 0 } fire && fire.Follows == device && Held(fire.From) > 0) return true;
+        }
+        return false;
+    }
+
+    /// <summary>The kilowatts a main can give to a grade over these seconds (<see cref="HeatMainRule.Gives"/>), no more than its feed's water goes with.</summary>
+    public double HeatOffer(int device, double gradeKelvin, double seconds)
+    {
+        ProcessDevice main = Plant.Devices[device];
+        if (main.Working <= 0 || main.Rating <= 0 || seconds <= 0) return 0;
+        ProcessVessel vessel = Plant.Vessels[main.From];
+        double kilowatts = HeatMainRule.Gives(vessel.HeatCapacity(), vessel.Kelvin, gradeKelvin, main.SetKelvin, main.Rating * main.Working, seconds) / seconds / 1000;
+        return main.Feed < 0 ? kilowatts : Math.Min(kilowatts, Held(main.Feed) / main.FeedKilograms / (seconds / 3600));
+    }
+
+    /// <summary>The kilowatts a main would take from a grade over these seconds.</summary>
+    public double HeatAsk(int device, double gradeKelvin, double seconds)
+    {
+        ProcessDevice main = Plant.Devices[device];
+        if (main.Working <= 0 || main.Rating <= 0 || seconds <= 0) return 0;
+        ProcessVessel vessel = Plant.Vessels[main.From];
+        return HeatMainRule.Takes(vessel.HeatCapacity(), vessel.Kelvin, gradeKelvin, main.SetKelvin, main.Rating * main.Working, seconds) / seconds / 1000;
+    }
+
+    /// <summary>
+    /// What the ledger settled for a main over these seconds: kilowatts given above nothing, taken below it. The heat leaves or enters its vessel, what goes with
+    /// it leaves its feed, and the book is told. <paramref name="wanted"/> says whether anybody asked for its heat, whether or not it could give any.
+    /// </summary>
+    public void SettleHeat(int device, double kilowatts, bool wanted, double seconds)
+    {
+        ProcessDevice main = Plant.Devices[device];
+        if (main.Wanted != wanted) Touch();
+        main.Wanted = wanted;
+        main.MainKilowatts = kilowatts;
+        double kilowattHours = kilowatts * seconds / 3600;
+        if (kilowattHours == 0) return;
+        Plant.ToMain(main, kilowattHours * 1000 * ProcessPlant.KilojoulesPerKilowattHour);
+        if (main.Feed >= 0 && kilowattHours > 0) Drain(main.Feed, main.FeedKilograms * kilowattHours, new Passage(StreamRoute.Used));
+        if (kilowattHours > 0) heatGivenSince += kilowattHours;
+        Book.Mains(kilowattHours);
+        Touch();
+    }
+
+    /// <summary>Heat that would have gone through its walls went to a main instead (HM111): only the book is told, as its vessels are cooled by their walls already.</summary>
+    public void GaveWaste(double kilowattHours) => Book.Mains(Math.Max(0, kilowattHours));
+
+    /// <summary>Notes what a main gave a store that is kept hot: the store's own figures move its heat (<see cref="HeatedStoreRule"/>).</summary>
+    public void TookForStore(double kilowattHours) => Book.Mains(-Math.Max(0, kilowattHours));
 
     /// <summary>The kilograms in its product stores or, for a plant that makes into none, those gone from its feeds: what grows as it makes.</summary>
     double MadeSoFar()
@@ -657,6 +842,8 @@ public sealed class PlantRun
     {
         if (hours <= 0) return;
         Made = 0;
+        JustFailed = -1;
+        (HeatGiven, heatGivenSince) = (heatGivenSince, 0);
         if (Resting && hasPower == powered && Math.Abs(airKelvin - ranAirKelvin) < RestDrift)
         {
             GivenOff = 0;
@@ -666,18 +853,23 @@ public sealed class PlantRun
         ranAirKelvin = airKelvin;
         Plant.AirKelvin = airKelvin;
         double before = Plant.LostJoules, madeBefore = MadeSoFar();
-        if (Batch == null) Work(hours);
+        if (Batch == null || Stopped) Work(hours);
         // A long look is caught up a quarter of an hour at a time, each step following the last.
         else for (double left = hours; left > 1e-9; left -= StepRule.LongestMove)
         {
             Work(Math.Min(left, StepRule.LongestMove));
             Batch.Move(Math.Min(left, StepRule.LongestMove), hasPower);
         }
+        if (Stopped) CoolShut(hours);
         GivenOff = Plant.LostJoules - before;
         Made = MadeSoFar() - madeBefore;
         Book.Heat(GivenOff / 1000 / ProcessPlant.KilojoulesPerKilowattHour);
         Resting = Still() && Batch is null or { Stands: true };
-        if (!Resting) Wear(hours);
+        if (!Resting)
+        {
+            Wear(hours);
+            Foul(hours);
+        }
     }
 
     /// <summary>Whether the last step found nothing hot, nothing moving and nothing reacting.</summary>

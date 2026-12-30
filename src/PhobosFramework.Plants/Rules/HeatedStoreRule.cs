@@ -99,6 +99,10 @@ public static class HeatedStoreRule
     public static double Wants(double kelvin, double airKelvin, double heaterWatts, double lossWattsPerKelvin, double setKelvin) =>
         heaterWatts <= 0 ? 0 : kelvin < setKelvin - Close ? heaterWatts : Math.Min(heaterWatts, HoldingWatts(airKelvin, lossWattsPerKelvin, setKelvin));
 
+    /// <summary>What it asks of a heat main now (Framework 0.1027.0): as <see cref="Wants"/>, but nothing while it is hotter than the main can hold it.</summary>
+    public static double AsksMain(double kelvin, double airKelvin, double coilWatts, double lossWattsPerKelvin, double setKelvin) =>
+        kelvin > setKelvin + Close ? 0 : Wants(kelvin, airKelvin, coilWatts, lossWattsPerKelvin, setKelvin);
+
     /// <summary>The heat of the store once something has come in at its own heat: what each brings, by its heat held, as two liquids poured together.</summary>
     public static double Mix(double kelvin, double joulesPerKelvin, double addedJoulesPerKelvin, double addedKelvin)
     {

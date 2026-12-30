@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The works boiler (Chemistry 0.35.0, slice hm-s1.3; docs/development/machines-and-chemistry/works-heat.md, HM115 to HM117, HM121 and HM122): the building, the four
+       parts it is built from and the fires it burns. What it does is in Plant_WorksBoiler.xml. Costs, work, weights, values and hit points are authored. -->
+
+  <!-- Chemfuel in a burner. It is three cuts here, as the kerosene still takes it: 30 % light, 45 % middle and 25 % heavy by weight, which is 1.1333 and 0.418
+       moles to one of the middle cut. They burn together in that share, so a tank filled by hand runs out of all three at once. -->
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_ChemfuelBurning</defName>
+    <label>burning chemfuel</label>
+    <description>Chemfuel sprayed into a fire with air to spare. It happens only in a burner somebody has lit.</description>
+    <source>The balance of heptane, dodecane and hexadecane with oxygen, in chemfuel's own shares; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Kerosene</substance></li>
+        <li><substance>PhobosMatter_Naphtha</substance><amount>1.1333</amount></li>
+        <li><substance>PhobosMatter_GasOil</substance><amount>0.418</amount></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>41.2073</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>26.6211</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>29.1724</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <!-- Its shell is stone for the setting and steel for the frame, the chimney and the tanks; the rest of its steel is in its parts, so that it is a thing to make first
+       and not a heap of steel. The picture is 1024 by 768 px, drawn a little wider than its 4 by 3 cells, as the gas holder's is. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_WorksBoiler</defName>
+    <!-- Built of stone too, so the stone's own building effect shows, as on the lime kiln (NF4). -->
+    <constructEffect IsNull="True" />
+    <label>works boiler</label>
+    <description>A riveted drum of water over a fire box, with its own chimney. Bring it wood or chemfuel, light it, and lay a high steam pipe up to it: after about three hours it gives heat to every machine on that pipe. It burns only as much as they take. While nobody takes any, its fire is banked or kept up, as you choose. It draws its water from its own shallow well, and its feed pump needs electricity.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/WorksBoiler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4.267,3.2)</drawSize>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+    </graphicData>
+    <size>(4,3)</size>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Mass>1500</Mass>
+    </statBases>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>120</costStuffCount>
+    <costList><Steel>100</Steel></costList>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_HeatMains</li></researchPrerequisites>
+    <uiOrder>126</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>40</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_WorksBoiler</plant></li>
+      <!-- Firelight while it is hot, whatever its electricity does. -->
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>5</glowRadius><glowColor>(255,146,64,0)</glowColor></li>
+      <!-- Its own chimney (HM410): too low for red lights, or for an aircraft to mind. -->
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>10</metres></li>
+    </comps>
+  </ThingDef>
+
+  <!-- What it is built from, by role (HM121; docs/development/parts-bills.md). The roles have their own names, apart from the vehicles' Boiler and pumps, so a vehicle's
+       supply never fills one. -->
+  <Phobos.Framework.Bills.PhobosBillDef>
+    <defName>PhobosBill_WorksBoiler</defName>
+    <label>works boiler parts</label>
+    <target>PhobosChemistry_WorksBoiler</target>
+    <parts>
+      <WorksBoilerDrum>1</WorksBoilerDrum>
+      <WorksFireTubes>1</WorksFireTubes>
+      <WorksBurner>1</WorksBurner>
+      <WorksFeedPump>1</WorksFeedPump>
+    </parts>
+  </Phobos.Framework.Bills.PhobosBillDef>
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_WorksBoilerDrum</defName>
+    <roles><li>WorksBoilerDrum</li></roles>
+    <item>PhobosChemistry_BoilerDrum</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_WorksFireTubes</defName>
+    <roles><li>WorksFireTubes</li></roles>
+    <item>PhobosChemistry_FireTubes</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_WorksBurner</defName>
+    <roles><li>WorksBurner</li></roles>
+    <item>PhobosChemistry_BoilerBurner</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_WorksFeedPump</defName>
+    <roles><li>WorksFeedPump</li></roles>
+    <item>PhobosChemistry_FeedPump</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <!-- The four parts, made at a machining table, or at the vehicle parts bench where Vehicle Framework is active, as a generator hall's are; their values and work are near
+       those. -->
+  <ThingDef ParentName="ResourceBase" Name="PhobosChemistry_BoilerPartBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>5</stackLimit>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <smeltable>true</smeltable>
+    <healthAffectsPrice>true</healthAffectsPrice>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_BoilerDrum</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/BoilerDrum</texPath>
+    </graphicData>
+    <label>boiler drum</label>
+    <description>The steel drum of a works boiler, rolled from plate and riveted, with its dome and its water gauge. A works boiler takes one.</description>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <MarketValue>300</MarketValue>
+      <Mass>90</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>3500</WorkToMake>
+    </statBases>
+    <costList><Steel>80</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>3500</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_HeatMains</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_FireTubes</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/FireTubes</texPath>
+    </graphicData>
+    <label>fire tubes</label>
+    <description>A bundle of steel tubes between two end plates. The hot gases of a fire go through them, and the water round them takes up the heat. A works boiler takes one.</description>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <MarketValue>170</MarketValue>
+      <Mass>45</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>2500</WorkToMake>
+    </statBases>
+    <costList><Steel>50</Steel></costList>
+    <recipeMaker>
+      <workAmount>2500</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_HeatMains</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_BoilerBurner</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/BoilerBurner</texPath>
+    </graphicData>
+    <label>boiler burner</label>
+    <description>A blower and a nozzle on a plate that bolts on over a fire grate, so that one fire box can burn wood, or a liquid or a gas. A works boiler takes one.</description>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <MarketValue>150</MarketValue>
+      <Mass>20</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>2000</WorkToMake>
+    </statBases>
+    <costList><Steel>25</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>2000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_HeatMains</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_FeedPump</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/FeedPump</texPath>
+    </graphicData>
+    <label>feed pump</label>
+    <description>A small, strong pump that presses water into a boiler already hot. A works boiler takes one.</description>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <MarketValue>150</MarketValue>
+      <Mass>20</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>2000</WorkToMake>
+    </statBases>
+    <costList><Steel>25</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>2000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_HeatMains</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+</Defs>

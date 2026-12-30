@@ -1,6 +1,6 @@
 """Draws the little pictures a plant's live window is made of: lumps, flames, puffs, bubbles, marks, atoms (docs/development/building-systems.md, BS9).
 
-    python scripts/art/draw_plant_pieces.py [--out FOLDER]
+    python scripts/art/draw_plant_pieces.py [--out FOLDER] [--only NAME]
 
 Each is named as Rules/PlantScene.cs names it (ScenePicture). All but the flames are white and grey, for the game to tint, with their dark outline
 drawn in, so a tinted lump keeps its line. Drawn four times over and shrunk. Every shape is ours and drawn by this script; nothing is generated
@@ -308,27 +308,57 @@ def empty_out():
     return big.resize((shapes.SIZE, shapes.SIZE), Image.LANCZOS)
 
 
+def served():
+    """The button for who is served first when a heat main is short: a pipe that splits to three, the first way wide and hot, the others narrow and cool."""
+    big, d = shapes.canvas()
+    s = shapes.SCALE
+    steel, hot, lit = (150, 154, 160), (214, 112, 52), 34
+    ways = ((32, 20, 28, 114, hot), (76, 9, 15, 103, steel), (108, 9, 15, 103, steel))
+    # Every outline first, then every fill, so the pipes open into one another with no line across a joint.
+    for edge in (shapes.OUTLINE_PX, 0):
+        def bar(left, top, right, foot, fill):
+            d.rectangle(((left - edge) * s, (top - edge) * s, (right + edge) * s - 1, (foot + edge) * s - 1), fill=shapes.OUTLINE if edge else (*fill, 255))
+        for y, wide, head, tip, fill in ways:
+            bar(46 if edge else 48, y - wide / 2, tip - head + 2, y + wide / 2, fill)
+        bar(9, 62, 36, 78, steel)
+        bar(32, 22, 48, 112.5, steel)
+        for y, wide, head, tip, fill in ways:
+            # The outline of a head follows its slopes, so its tip is as thick as its sides.
+            half = head * 0.72
+            reach = edge * (head * head + half * half) ** 0.5 / half
+            up = half * (head + reach + edge) / head
+            d.polygon([((tip + reach) * s, y * s), ((tip - head - edge) * s, (y - up) * s), ((tip - head - edge) * s, (y + up) * s)], fill=shapes.OUTLINE if edge else (*fill, 255))
+    # Lit along its upper side and its left, as the other buttons' steel is.
+    d.rectangle((9 * s, 64 * s, 32 * s - 1, 68 * s - 1), fill=shapes.shade(steel, lit))
+    d.rectangle((34 * s, 24 * s, 38 * s - 1, 110 * s - 1), fill=shapes.shade(steel, lit))
+    d.rectangle((48 * s, 24 * s, 86 * s - 1, 29 * s - 1), fill=shapes.shade(hot, lit))
+    return big.resize((shapes.SIZE, shapes.SIZE), Image.LANCZOS)
+
+
 PIECES = {
     'GlowUp': glow_up, 'GlowRound': glow_round, 'Lump1': lambda: lump(21), 'Lump2': lambda: lump(34), 'Lump3': lambda: lump(57), 'Lump4': lambda: lump(90), 'Log': log,
     'Flame1': lambda: flame(2), 'Flame2': lambda: flame(8), 'Puff': puff, 'Bubble': bubble, 'Mark': mark, 'Wheel': wheel, 'Grain': grain, 'Frost': frost, 'Crack': crack,
-    'Ripple': ripple, 'Atom': atom, 'Ring': ring, 'Button': button, 'LetOut': let_out, 'EmptyOut': empty_out,
+    'Ripple': ripple, 'Atom': atom, 'Ring': ring, 'Button': button, 'LetOut': let_out, 'EmptyOut': empty_out, 'Served': served,
 }
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, default=OUT)
+    parser.add_argument('--only', choices=PIECES, metavar='NAME', help='draw one of them alone')
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     for name, draw in PIECES.items():
+        if args.only and args.only != name:
+            continue
         path = args.out / f'{name}.png'
         draw().save(path, optimize=True)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        use = 'The button that opens a plant\'s window.' if name == 'Button' else 'The button that lets the gas out of a holder.' if name == 'LetOut' else 'The button that has a tank or silo emptied out.' if name == 'EmptyOut' else 'One of the little pictures a plant\'s live window is made of, tinted by the game.'
+        use = 'The button that opens a plant\'s window.' if name == 'Button' else 'The button that lets the gas out of a holder.' if name == 'LetOut' else 'The button that has a tank or silo emptied out.' if name == 'EmptyOut' else 'The button for who is served first when a heat main is short.' if name == 'Served' else 'One of the little pictures a plant\'s live window is made of, tinted by the game.'
         text = (f'# {name}\n\nDrawn by `scripts/art/draw_plant_pieces.py`, every shape from that script: no AI and no other picture. {use}\n\n'
                 f'- `{path.name}`: SHA-256 `{digest}`\n')
         art_paths.record_path(path.with_name(name + '.record.md')).write_text(text, encoding='utf-8')
-    print('drew', len(PIECES), 'pictures in', args.out)
+    print('drew', args.only or f'{len(PIECES)} pictures', 'in', args.out)
     return 0
 
 

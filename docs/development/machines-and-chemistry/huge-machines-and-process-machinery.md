@@ -239,7 +239,7 @@ Today each plant keeps its own heat, and one line shares it: the heated asphalt 
 | HM20 | **The asphalt line joins the ledger as its first user**, and stays as built until then | None new | None |
 
 **Engine and cost** [A]: one sum a works a look (every 250 ticks), never a rebuild of a net, as MS7's rule says. Grades are
-named values in XML. hm-s1 waits for the machines' cost figures (ms-s6). **A next game would need** only its own list of
+named values in XML. hm-s1.1 to hm-s1.4 are built. **A next game would need** only its own list of
 givers and takers: the rule holds no game in it.
 
 ### The works on one screen (hm-s2; HM21, HM22)

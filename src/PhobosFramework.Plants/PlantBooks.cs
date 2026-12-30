@@ -71,6 +71,8 @@ public static class PlantBooks
         Energy(lines, "PhobosPlant_BookFuel".Translate(), page.Fuel, null);
         Energy(lines, "PhobosPlant_BookGiven".Translate(), page.Given, "PhobosPlant_BookGivenTip".Translate());
         Energy(lines, "PhobosPlant_BookTaken".Translate(), page.Taken, null);
+        Energy(lines, "PhobosPlant_BookToMains".Translate(), page.ToMains, null);
+        Energy(lines, "PhobosPlant_BookFromMains".Translate(), page.FromMains, null);
         if (lines.Count > before) lines.Insert(before, new Line("PhobosPlant_BookEnergy".Translate(), "", KitColours.Quiet));
         double hours = page.AllHours();
         if (!works || hours <= 0) return lines;

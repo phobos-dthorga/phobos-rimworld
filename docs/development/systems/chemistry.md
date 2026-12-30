@@ -1,8 +1,8 @@
 # Chemistry
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.34.0 and D'thorga Framework 0.1023.0. Built: borate ore to mine, and the leaching tank that turns it into boric acid in batches; the
+**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.35.0 and D'thorga Framework 0.1027.0. Built: borate ore to mine, and the leaching tank that turns it into boric acid in batches; the
 chain from limestone, wood, water and air to quicklime and urea; the kerosene still, the cryogenic air plant and the crude
-column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; leaks, fires and bursts of tanks;
+column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; the heat mains and the works boiler; fouling and turnarounds; leaks, fires and bursts of tanks;
 the launch silo's own fuel tanks; and three invented substances and a nuclear step that no machine uses yet. **Passed in game by the owner:** no row.
 **Accepted, seen often:** fourteen rows, listed under [Tests](#tests); the rest have no verdict yet. Leaks from pipes, acids,
 plumes in the ground, asphalt floors, hydrogen from naphtha, a deep column and the fine chemicals works are designs only.
@@ -28,7 +28,7 @@ and how to add a machine of your own is in [D'thorga Chemistry for modders](../.
 - **A shipped name never changes.** Saves hold substances' defNames and the keys of vessels, parts, controls and readings.
 - **Each good has its own pipe, and pieces join only their own good.** Runs of different goods cross on one cell. A machine
   joins at any edge; no edge is marked for a good any more.
-- **A pipe holds nothing**, so it saves nothing, and breaking one spills nothing. The one exception is the heated asphalt pipe,
+- **A pipe holds nothing**, a heat main's too, so it saves nothing, and breaking one spills nothing. The one exception is the heated asphalt pipe,
   which holds asphalt and can set solid.
 - **Tanks always leak, burn and burst when badly damaged.** There is no setting for it, here or in the Framework.
 - **A gravship's floor and the ground never join**, so a ship's pipes never tie it to the base below.
@@ -99,6 +99,37 @@ takes 40 kg of rocket kerosene and 100 kg of liquid oxygen (`CompPhobosLaunchPro
 - **A generator hall gets a 45-litre day tank** with Rimefeller, so an asphalt pipe feeds it by the energy in the fuel
   (`CompPhobosPipedFuel`).
 
+### Heat mains and the works boiler
+
+Three grades of heat ([the design](../machines-and-chemistry/works-heat.md)), each a `PhobosHeatGradeDef` with a pipe, a pipe under the floor and a valve. A main
+is a sum of kilowatts: no pressure, no rate, nothing in the pipe.
+
+| Grade | Heat | A cell loses, at 20 °C | Gives | Takes |
+| --- | --- | --- | --- | --- |
+| High steam | 250 °C | 18 W | Works boiler, about 20 kW; ammonia converter, 40% of what it loses, about 0.6 kW | Nothing built but a let-down valve |
+| Low steam | 130 °C | 7 W | Crude column, 30% of what it loses, about 1.5 kW, less what the asphalt line takes first | Asphalt tank and line, held at 110 °C |
+| Warm water | 60 °C | 2 W | A let-down valve | Radiators, 0.544 kW each at most |
+
+- **The works boiler** burns wood or chemfuel (with Rimefeller, asphalt or bottled gas) at 24 kW, and its drum gives high steam above 270 °C, about three hours
+  from cold. It burns only what is asked. With nobody asking, a banked fire lets the drum fall to 200 °C and burns about 4 kg of wood a day; steam up holds
+  300 °C, never burns under three tenths, and takes about 39 kg. It has no pressure and cannot burst.
+- **A radiator gives its room the heat of the game's own heater**, about three times what it takes from the main: the owner's choice, authored.
+- **The asphalt line is a taker where a main's pipe shares a cell with it**; the tank, where a pipe lies beside it. Cable and heater draw what is left short.
+
+### Fouling and the turnaround
+
+[The design](../machines-and-chemistry/running-a-works.md#fouling-and-the-turnaround-hm-s41-hm-s42-hm345-to-hm353). A plant that names its dirt fouls by what one device passes. Two do.
+
+| | Crude column | Works boiler |
+| --- | --- | --- |
+| Dirt, and what brings it | Coke, by the crude pump's work | Scale, by the heat its main gives |
+| A run: half fouled, its turnaround due | 120 days at full firing, half that at double | 120 days at 20 kW |
+| Two runs: fouled full, about 30% less and 20% more heat for each | The furnace tubes fail | The fire tubes fail |
+| Turnaround, beside the mending | Four builder-days, up to 6 at once; 25 steel, a component | Six builder-days, up to 4 at once; 20 steel |
+
+- **Its stages**: shut, cooled below 60 °C, opened, cleaned, made good, closed. Parts take 60% of what mending each alone would.
+- **Mended alone, the tubes fail again each half run more.**
+
 ### Leaks, fires and bursts
 
 Below half its hit points a store starts to lose what is in it, faster the worse the damage and the fuller the tank
@@ -143,8 +174,8 @@ An upgrade changes a device's or a vessel's figure (`PhobosPlantChangesExtension
 
 ### Pipes
 
-- **Three kinds, eleven goods.** Gases: hydrogen, nitrogen, carbon dioxide, ammonia and bottled gas. Liquids: rocket kerosene,
-  chemfuel, heavy cut and liquid oxygen. Heated: asphalt. Each good has a pipe, a pipe under the floor and a valve, in its own
+- **Four kinds, fourteen goods.** Gases: hydrogen, nitrogen, carbon dioxide, ammonia and bottled gas. Liquids: rocket kerosene,
+  chemfuel, heavy cut and liquid oxygen. Heated: asphalt. Heat: high steam, low steam and warm water. Each good has a pipe, a pipe under the floor and a valve, in its own
   colour, under one Architect button; the asphalt pipe has no valve.
 - **A run is worked out every 250 ticks**: what givers have spare goes to takers, then into holders, then holders feed takers. Gas
   holders level with each other; a liquid tank fills a taker to the top, as long as it stands above its own "keep" level.
@@ -167,6 +198,7 @@ flowchart TD
   L --> E[ProcessPlant: matter and energy in small steps]
   E --> V[(Vessels: moles and heat)]
   V <--> G[Pipe runs: givers, takers, holders]
+  V <--> W[Heat mains: one sum a map]
   V <--> H[Hatches: hauled goods]
   V --> M[Machine tab, graphs, log, porthole]
   V --> B[Breaches: leaks, fire, gas]
@@ -186,9 +218,22 @@ flowchart TD
 - **Rest.** A plant with nothing hot, moving or due rests, and only its power switch or a change wakes it. A store keeps the
   temperature outside.
 - **Power.** The insides work in real watts, and the draw at the plug is the same number (`PowerUnits.RealWattsPerGameWatt` is 1).
-  What leaves through the walls warms the room.
+  What leaves through the walls warms the room, on the scale of the game's own heater: about 1.6 kW does what one heater does. A plant's hour is the clock's,
+  3,600 seconds in 2,500 ticks, while the game's heater counts a second for each 60 ticks (`CompProperties_PhobosPlant.GameSecond`, 86.4). Before Framework
+  0.1027.0 that was left out, and a plant indoors warmed its room about 86 times too much.
 - **Pipes.** `MapComponent_PhobosPipes` keeps the runs of each kind and builds them again only after a piece or machine changes.
   `PipeRunRule.Share` does the sharing in moles. A liquid port gives only its own good, so a cut that does not belong stays put.
+- **Heat mains.** `MapComponent_PhobosHeatMains` asks every giver what it can give and every taker what it wants, once a look, and `HeatLedgerRule.Settle` does one
+  sum for the whole map. Waste heat goes before fires; each net's own before what a let-down valve brings from a hotter one; the pipes' loss first, then
+  takers by the player's rank, those of one rank alike. What nobody asks for stays where it was.
+  - **A port says how heat goes**: through a `Main` device (`HeatMainRule`: kilowatts a kelvin, and a giver must be 20 K hotter than the grade); as a share of the
+    whole plant's losses (`ofLosses`), which only warms the room less; or, for a store with `heating`, in place of its heater.
+  - **A burner that `follows` a main** is told whether anybody asked, and rests at `restBelow` until somebody does (`PlantRun.SettleHeat`).
+  - **What pipes lose warms the rooms they cross.** The sum is checked for balance at each look (`framework.heat-balance`).
+- **Fouling.** `PlantRun.Foul` counts runs, not days: the named device's work against its blueprint's rating (a `Main`'s against `fullKilowatts`), times the wear setting. `FoulingRule` turns runs into
+  dirt, the figures it changes, and the day of the next failure. Nothing is drawn by lot.
+- **The turnaround.** `PlantTurnaround` is a `MendWork`, so the builders' own mending jobs do it, with many hands at once. While it is shut (`PlantRun.Stop`) only
+  walls and reliefs work, and it cools by a time constant of four hours beside its walls. Goods are fixed as it is shut, and used at the very end. `MakeGood` then renews every part and clears the dirt.
 - **What the player sees.** Readings are quantities of the [shared machine model](../machines-and-chemistry/machine-systems.md),
   so a works has a Machine tab, stage effects, 48 hours of graphs, one log and a trouble alert after an hour. The porthole and
   cutaway windows draw the same vessels.
@@ -211,7 +256,7 @@ cage. The cage is a real compound; the last of the three is ours outright.
 
 ## Code
 
-The part is in `src/PhobosFramework.Plants/`, about 12,000 lines in an assembly of its own.
+The part is in `src/PhobosFramework.Plants/`, about 17,000 lines in an assembly of its own.
 
 | File | What it holds |
 | --- | --- |
@@ -221,12 +266,14 @@ The part is in `src/PhobosFramework.Plants/`, about 12,000 lines in an assembly 
 | `PlantMachines.cs`, `PlantWords.cs` | Its readings in the shared machine model; the sentences it says |
 | `PlantHands.cs`, `PlantHatches.cs`, `PlantJobs.cs` | Hauling in, emptying, lighting; hatches and their levels |
 | `PlantMending.cs`, `PlantTending.cs` | Worn parts mended, and the chemist's adjustment |
+| `PlantTurnaround.cs`, `PlantTurnarounds.cs` | The turnaround's order, stages, goods and scaffold; its part of the window |
+| `CompPhobosPlantHeat.cs` | What a plant gives heat mains and takes from them, and its rank |
 | `CompPhobosPlantBreaches.cs`, `ToxicRelease.cs`, `TankJolts.cs`, `Alert_PhobosTankLeaking.cs` | Leaks, bursts, toxic gas, jolts and the alert |
 | `CompPhobosHeatedStore.cs`, `CompPhobosLaunchPropellant.cs`, `CompPhobosPipedFuel.cs` | The asphalt tank; the launch silo's tanks; the hall's fuel by pipe |
 | `PlantLink.cs` | A two-way link with another mod's pipe network |
 | `Window_PhobosPlant.cs`, `Window_PhobosPorthole.cs`, `PlantPictures.cs`, `PlantSounds.cs`, `PlantMapLooks.cs` | What is seen and heard |
-| `Pipes/` | The pieces, valves, heated pipes, the map's runs, placing, and machines over pipes |
-| `Rules/` | All sums, without game types: `ProcessPlant`, `ProcessVessel`, `Reaction`, `NuclearStep`, `PipeRunRule`, `StoreBreachRule` and others |
+| `Pipes/` | The pieces, valves, heated pipes, the map's runs, placing, machines over pipes; `HeatMains.cs`: the heat mains, let-down valve and radiator |
+| `Rules/` | All sums, without game types: `ProcessPlant`, `ProcessVessel`, `Reaction`, `NuclearStep`, `PipeRunRule`, `HeatLedgerRule`, `FoulingRule`, `StoreBreachRule` and others |
 
 Elsewhere: `src/PhobosFramework/Plants/PlantLinks.cs` (the core's door to the part), `Plants/Pipes/LaidPieces.cs` (hidden pipes
 shown while building), `Machines/MachineTrips.cs` (a running works aboard a ship trips on a hard hit),
@@ -240,12 +287,12 @@ machine of ours built over a pipe of ours.
 
 All in `mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/`, or `Mods/Rimefeller/` for what needs Rimefeller:
 
-- 27 substances
+- 30 substances
   ([`PhobosSubstanceDef`](https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Framework.Plants.PhobosSubstanceDef.html))
   in `Substances.xml`.
-- 14 reactions
+- 18 reactions
   ([`PhobosReactionDef`](https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Framework.Plants.PhobosReactionDef.html)).
-- 15 plants
+- 17 plants
   ([`PhobosPlantDef`](https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Framework.Plants.PhobosPlantDef.html)): a
   machine's vessels, devices, controls, parts, ports and hatches, in `Plant_*.xml`. A building takes one with
   [`CompProperties_PhobosPlant`](https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Framework.Plants.CompProperties_PhobosPlant.html).
@@ -255,11 +302,15 @@ All in `mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/`, or `Mods/Rimefeller
   pipe can be for. A pipe names its good with
   [`PhobosPipeCarries`](https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Framework.Plants.PhobosPipeCarries.html), so
   another mod adds a good's pipe in XML alone.
+- 3 grades of heat
+  ([`PhobosHeatGradeDef`](https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Framework.Plants.PhobosHeatGradeDef.html)), in `HeatMains.xml` with their pipes, the
+  let-down valve (`CompProperties_PhobosLetDownValve`) and the radiator (`CompProperties_PhobosRadiator`).
 - 8 upgrades (`PhobosBuildingUpgradeDef` with
   [`PhobosPlantChangesExtension`](https://phobos-dthorga.github.io/phobos-rimworld/api/Phobos.Framework.Plants.PhobosPlantChangesExtension.html)).
+- The works boiler and its four parts, in `WorksBoiler.xml` and `Plant_WorksBoiler.xml`; a `PhobosBillDef` asks for the parts by role.
 - Goods: `PhobosRocketKerosene`, `PhobosLiquidOxygen` (loses 1.5 % a day in its flask) and `PhobosAsphalt`, for traders by the
   tag `DThorga_LabChemicals`. **Quicklime and urea are the Framework's**, in its `Soil.xml`, so they outlive this mod.
-- Research, on the D'thorga tab: lime burning (500), nitrogen fixing (3,200), works refinement (2,400), rocket propellants (2,400)
+- Research, on the D'thorga tab: lime burning (500), heat mains (1,200), boron refining (1,600), nitrogen fixing (3,200), works refinement (2,400), rocket propellants (2,400)
   and, with Rimefeller, crude distillation (3,000).
 - The work givers and jobs are the part's own, in `mods/PhobosFramework/Mods/Plants/Common/Defs/`.
 - **Old pipe Defs stay, and cannot be built**, because saves name them; each old piece turns into its good's pipe at the first
@@ -271,8 +322,8 @@ The mod has none of its own. In D'thorga Framework's settings, General, "Machine
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Parts of working machines wear | On | Off, nothing wears and blows land on no part |
-| How fast they wear | 1 | Multiplies the wear |
+| Parts of working machines wear | On | Off, nothing wears or fouls, and blows land on no part |
+| How fast they wear | 1 | Multiplies the wear, and how fast a plant fouls |
 | Heaters in heated tanks and pipes | 1 | Multiplies the heaters' strength, and their draw while warming (1, 2, 3 or 5) |
 | Hard hits trip machines aboard a ship | On | With Odyssey: a hard blow or a ramming stops a running works until it is reset |
 
@@ -285,6 +336,9 @@ The [settings reference](../settings-reference.md) has each one in full. The fir
   `PhobosPlant_history_…`), which good a store is for (`PhobosPlant_filledWith`), and its log (`PhobosMachine_Log`).
 - **Its hands:** mending and adjusting under way (`PhobosPlant_mending…`, `PhobosPlant_careLeft`), and the hatches' levels
   (`PhobosHatch_…`).
+- **Fouling and the turnaround:** its runs, failures and pace in the plant's own record; the turnaround's day, stage, goods and work (`PhobosTurnaround_…`). One
+  with none under way writes only what its last warning was for.
+- **Heat mains:** who is served first (`PhobosPlant_heatRank`, `PhobosRadiator_rank`). The sum is worked out again.
 - **Leaks and heat:** `PhobosPlant_spillOwed`, `PhobosPlant_puddles`; the asphalt tank's `PhobosHeated_kelvins`; each heated
   pipe's own temperature and load.
 - **The map** saves only that old pipes have been taken up. Runs are worked out again on loading.
@@ -295,8 +349,8 @@ The [settings reference](../settings-reference.md) has each one in full. The fir
 
 | With | What it does |
 | --- | --- |
-| Rimefeller | Crude column, asphalt tank and pipe, oil burner. The fuel tank shares its chemfuel pipeline: Even out, overflow or only give |
-| Dubs Bad Hygiene | The hydrogen cell takes about 10 litres a day from the plumbing; in its lite mode it keeps its well |
+| Rimefeller | Crude column, asphalt tank and pipe, oil burner; asphalt and bottled gas for the works boiler. The fuel tank shares its chemfuel pipeline: Even out, overflow or only give |
+| Dubs Bad Hygiene | The leaching tank and the works boiler (about 75 litres a day at full fire) take their water from the plumbing. So does the hydrogen cell, about 10 litres a day; in the lite mode it keeps its well |
 | D'thorga Signals and Society | The launch silo's kerosene and liquid oxygen tanks; the world line pump draws from our pipes |
 | D'thorga Vehicles | A parked tanker fills from a run and pumps into one, without joining two runs into one |
 | D'thorga Farming | Lime and urea for the soil |
@@ -320,17 +374,18 @@ The full list is in the [tie-in register](../tie-in-register.md#dthorga-chemistr
 - **Pipes do not leak.** Only the heated pipe spills, since only it holds anything.
 - **Simplified on purpose:** no pressure drop or flow along a pipe; the cold sphere has no refrigerator of its own; argon leaves
   the air plant with the nitrogen; crude and chemfuel are a few average cuts.
-- **Heavy cut has a pipe but no machine that gives it.** Bottled gas comes only from the column, and nothing but its flare burns
-  it.
+- **Heavy cut has a pipe but no machine that gives it.** Bottled gas comes only from the column; its flare and the works boiler burn it.
+- **Heat mains are simplified**: no pressure, no way back for the water, no freezing. Nothing takes high steam but a let-down valve.
+- **Only the crude column and the works boiler foul.** The turbine, the cooling tower and the boiler house are designs.
 - **The invented molecules have no plant.** The first kettle waits for the neutron sources, the ore and the boron
   buildings.
 - **Not built:** acids, plumes and their cures, asphalt floors, hydrogen from naphtha and the deep column.
 
 ## Tests
 
-- **Rule tests** (`tests/PhobosFramework.Rules.Tests/`): `PlantRunTests`, which runs all 15 shipped plants from their own Defs;
+- **Rule tests** (`tests/PhobosFramework.Rules.Tests/`): `PlantRunTests`, which runs all 17 shipped plants from their own Defs;
   `ProcessPlantTests`, `RocketFuelPlantTests`, `PlantUpkeepTests`, `PlantSceneTests`, `PlantSoundTests`, `PlantLinkRuleTests`;
-  `PipeNetRuleTests`, `PipeLayerRuleTests`, `PipeDrawRuleTests`, `PipedFuelRuleTests`, `LiquidPipeTests`, `HeatedLineTests`;
+  `PipeNetRuleTests`, `PipeLayerRuleTests`, `PipeDrawRuleTests`, `PipedFuelRuleTests`, `LiquidPipeTests`, `HeatedLineTests`, `HeatLedgerRuleTests`, `WorksBoilerTests`, `FoulingRuleTests`;
   `TankFarmTests`, `TankFeedTests`, `TankFilterTests` and `LaunchPropellantRuleTests`.
 - **The gate** also checks each figure's source and works the estimates out again ("substances"), and that every
   upgrade's effect is read by something ("declared effects").

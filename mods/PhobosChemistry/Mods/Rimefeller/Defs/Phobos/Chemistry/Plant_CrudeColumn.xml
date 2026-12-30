@@ -126,6 +126,15 @@
           <does><li><at>firstPass</at><figure>SetCelsius</figure><from>0.7</from><to>0</to><failed>1.3</failed></li></does>
         </li>
       </parts>
+      <!-- Coke in the furnace's tubes (Chemistry 0.35.0, slice hm-s4.1, HM345 and HM346): it builds by the crude that passes, so a column fired at double cokes up twice as
+           fast. Its turnaround is due after 120 days at full; at twice that it is choked, takes in three tenths less crude, and its tubes fail. Every figure is authored. -->
+      <fouling>
+        <label>coke</label><device>feedPump</device><runDays>120</runDays><fails>coil</fails><makesLess>0.3</makesLess><burnsMore>0.2</burnsMore>
+        <does>
+          <li><at>feedPump</at><figure>Rating</figure><times>0.7</times></li>
+          <li><at>kettleLagging</at><figure>Rating</figure><times>1.25</times></li>
+        </does>
+      </fouling>
       <controls>
         <!-- Firing (the owner's answer of 14 Dec 2026: "configure its production capacity" as Rimefeller's cracker does): every step scales the crude
              pump, the furnace, the stripper's heater, the column's and condenser's walls and the draws together, so the cuts stay clean and the power
@@ -166,6 +175,14 @@
           <stages>
             <li><to>0.5</to><label>none</label><level>Trouble</level></li>
             <li><from>0.5</from><to>40</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <li>
+          <key>fouled</key><label>fouled</label><kind>Fouled</kind><least>0</least><most>100</most>
+          <stages>
+            <li><to>10</to><label>clean</label></li>
+            <li><from>10</from><to>50</to><label>coking up</label></li>
+            <li><from>50</from><label>due for its turnaround</label><level>Watch</level><entered>The furnace's tubes are thick with coke, so the column makes less and draws more. Plan its turnaround.</entered></li>
           </stages>
         </li>
       </readings>
@@ -295,7 +312,17 @@
       <li><vessel>kerosene</vessel><liquid>PhobosLiquid_RocketKerosene</liquid><role>Gives</role></li>
       <!-- The heated asphalt pipe (Chemistry 0.18.0, TF8): the black drum's asphalt, at any edge. Its hatch still gives blocks. -->
       <li><vessel>residue</vessel><liquid>PhobosLiquid_Asphalt</liquid><role>Gives</role></li>
+      <!-- Low steam (Chemistry 0.35.0, slice hm-s1.2, HM111): while the furnace is hot, three tenths of what the column loses to the air can go to a low steam main
+           instead, as the heated asphalt pipe takes the same share (authored). What that pipe takes comes off it first. -->
+      <li><heat>PhobosHeat_LowSteam</heat><vessel>kettle</vessel><ofLosses>0.3</ofLosses><role>Gives</role></li>
     </ports>
+    <!-- Its turnaround (Chemistry 0.35.0, slice hm-s4.2, HM349): four builder-days besides its parts, by six pairs of hands, and the bricks and bolts of closing it.
+         Its parts' own goods come at six tenths of what mending each alone would take. Authored. -->
+    <turnaround>
+      <openDays>1</openDays><cleanDays>2</cleanDays><closeDays>1</closeDays><hands>6</hands><constructionSkill>6</constructionSkill>
+      <costList><Steel>25</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+      <scaffold>Phobos/Chemistry/Turnaround</scaffold>
+    </turnaround>
     <services>
       <li>
         <part>coil</part><costList><Steel>40</Steel><ComponentIndustrial>3</ComponentIndustrial></costList><work>3000</work><constructionSkill>7</constructionSkill><coolVessel>kettle</coolVessel><coolBelow>60</coolBelow>

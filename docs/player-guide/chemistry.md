@@ -37,7 +37,7 @@ urea works to **idling**: do not switch them off. Rain spoils quicklime and urea
 4. **Somebody lights it** (Basic work) once it has wood. After some hours the shaft is hot enough, and lime comes out and is hauled away.
 
 At full fire it burns some **20 logs and a chunk and a quarter of limestone a day, for about 15 kg of quicklime**. About 10 kg sweetens
-a hundred sour squares: see [Caring for the soil](farming.md#using-it). **Indoors it warms the room** it stands in.
+a hundred sour squares: see [Caring for the soil](farming.md#using-it). **Indoors it warms its room** a little less than an electric heater does.
 
 ## Making fertiliser
 
@@ -72,11 +72,11 @@ flowchart LR
 
 Laying the pipes:
 
-- **Every gas has its own pipe**: a **hydrogen pipe**, a **nitrogen pipe**, a **carbon dioxide pipe**, an **ammonia pipe** and a
-  **bottled gas pipe**. Each gas has one button in the Chemistry tab, which opens to its pipe, its pipe under the floor and its valve.
+- **Every gas has its own pipe**: hydrogen, nitrogen, carbon dioxide, ammonia and bottled gas. Each has one button in the Chemistry tab, which opens to its
+  pipe, its pipe under the floor and its valve.
 - **A pipe beside a machine, on any side, joins it.** With the machine selected, its pipe is drawn under it.
 - **A pipe joins only its own gas's pipes and machines**, so pipes of different gases can run side by side or cross on one cell.
-- **A run passes through a machine**, from any side to any other, for each gas or liquid the machine makes, keeps or uses. Silos in a
+- **A run passes through a machine**, from any side to any other, for each gas, liquid or heat main the machine makes, keeps or uses. Silos in a
   row fill from one pipe, with a pipe between each and the next, and machines side by side pass it on with no pipe at all.
 - **To keep two runs apart, leave a gap or shut a valve that is the only way between them.** The heated asphalt pipe alone never
   passes through a machine.
@@ -86,8 +86,7 @@ Laying the pipes:
 - **Pipe goes under walls and doors.** **Pipe under the floor** is hidden, and shows while you are placing pipes
   or machines, or using **Deconstruct pipes** in the Chemistry tab.
 - **A pipe holds nothing**, so breaking one lets nothing out.
-- **Pipes laid before Chemistry 0.24.0 turn into the pipe of what they carried.** One that carried nothing, or two gases at once, is
-  taken up and its steel left where it lay.
+- **Pipes laid before Chemistry 0.24.0 turn into the pipe of what they carried**, or, if that was nothing or two gases, into their steel.
 
 ### A gas holder and a valve
 
@@ -143,14 +142,13 @@ The window shows the steps in a row, with the one under way filled as far as it 
 
 - **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen for
   each launch, as 40 flasks of kerosene and 100 of oxygen (a flask is 1 kg). Without this mod it needs none.
-- **Colonists fill the silo's two tanks by themselves**; the silo says which is short and by how much. One still and one air plant
-  fill them in about three days. A liquid pipe from a fuel tank, and one from a cold sphere, refill it after every launch.
-- **Haulers bring chemfuel to the still** and carry the flasks and the chemfuel away. About 140 kg of chemfuel a day goes in, and most of it comes back out.
+- **Colonists fill the silo's two tanks by themselves**, and the silo says which is short. One still and one air plant fill them in about three days. A
+  liquid pipe from a fuel tank, and one from a cold sphere, refill it after every launch.
+- **Haulers bring chemfuel to the still** and carry the flasks and the chemfuel away. About 140 kg a day goes in, and most comes back out.
 - **The air plant takes some hours to grow cold**, and its first oxygen comes after that. Its nitrogen has a little oxygen in it.
-- **Liquid oxygen boils away in its flasks**, 1.5 % a day, so a stack of 100 loses one or two a day. Make it near the time it is
-  needed; in the silo's tank it keeps.
-- **Unload fuel** on the silo has haulers carry both propellants back out in flasks. While it is on, neither colonists nor pipes
-  fill it, and it does not launch. The satellite stays inside: it has its own button.
+- **Liquid oxygen boils away in its flasks**, 1.5 % a day. Make it near the time it is needed; in the silo's tank it keeps.
+- **Unload fuel** on the silo has haulers carry both propellants out in flasks. While it is on, nothing fills the silo and it does not launch. The
+  satellite stays inside: it has its own button.
 
 ### Keeping fuel in bulk
 
@@ -162,9 +160,8 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 | **Cold sphere** | About 8,000 kg of liquid oxygen, losing 0.2 % a day, or about 4,260 kg of ammonia, losing 0.014 % | 4 by 4 | 450 steel, 4 components |
 
 - **A tank holds one thing at a time**, until it is empty: a fuel tank of kerosene takes no chemfuel.
-- **Choose what it takes with the switches in its window**, one for each good beside **Keep by levels** (on a fuel tank, **Rocket
-  kerosene** and **Chemfuel**; on a bulk silo, each of its six). Haulers bring, and pipes send, only what is lit. With every switch
-  lit, it takes whichever comes first.
+- **Choose what it takes with the switches in its window**, one for each good beside **Keep by levels**. Haulers bring, and pipes send, only what is lit.
+  With every switch lit, it takes whichever comes first.
 - **Haulers keep it by three levels in its window.** It starts at fill to the top, keep nothing and leave out 25, so a new tank pulls
   its goods off the floor at once. Switch **Keep by levels** off to have haulers leave it alone.
 
@@ -174,10 +171,9 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 | **Keep at least** | They never take it below this |
 | **Leave out** | How many they leave about the colony for generators, refuelling and the silo. They bring in only what is beyond it, and take more out of the tank when fewer are left |
 
-- **Empty out** (its button) has haulers carry everything out, whatever its levels, to a stockpile, or onto the ground beside it
-  where no stockpile takes it. Nothing comes in meanwhile. Once it is empty the button switches itself off and the tank can take any
-  of its goods again: **this is how to switch a tank from one fuel to another.** One hauler works at its hatch at a time, so a full
-  tank takes a while.
+- **Empty out** (its button) has haulers carry everything out, whatever its levels, to a stockpile or onto the ground beside it. Nothing comes in
+  meanwhile. Once empty, the button switches itself off and the tank takes any of its goods again: **this is how to switch a tank from one fuel to
+  another.** One hauler works at its hatch at a time, so a full tank takes a while.
 
 ### Storing ammonia in a cold sphere
 
@@ -202,18 +198,16 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
   its own (below), and bottled gas along the bottled gas pipe.
 - **A tank joins one liquid's pipe**: the liquid it holds, or, while empty, the first pipe beside it with something to give. Its pane
   names the pipes beside it that it stands apart from. A tank beside a pipe of something it cannot keep does not join it.
-- **A tank takes only the liquids lit in its window from its pipes too.** With chemfuel switched off, a fuel tank piped to both of the
-  still's drums takes kerosene alone, and says "Takes no chemfuel from its pipe".
+- **A tank takes only the liquids lit in its window from its pipes too**, and says so: "Takes no chemfuel from its pipe".
 - **A drum sends only its own liquid**: any other cut in the still's kerosene drum stays there.
 - **A tank feeds the launch silo by pipe.** Lay a rocket kerosene pipe and a liquid oxygen pipe against the silo, on any side. A tank
   on the pipe fills the silo's own tank to full after every launch, however little it holds, but never goes below its **Keep at
   least**. **One pipe fills a row of silos.** Several tanks on one pipe give at once, each by what it can spare above its level.
 - **A tank holding chemfuel never fuels a launch**: on a rocket kerosene pipe it gives nothing, and says so.
 - **A fuel truck parked against a chemfuel pipe fills from it, or empties into it** (with D'thorga Vehicles: the fuel bowser, or a
-  bulk tanker set to chemfuel). Park it with its engine off against the pipe's end, beside it, or over it, and set its tank to fill or
-  empty. It draws from the fuel tanks on that pipe, never below their **Keep at least**, and pumps into the ones with room. A truck
-  with no tank, or set to another load, ignores the pipe; beside a pipe of another liquid it moves nothing and says what that pipe
-  carries.
+  bulk tanker set to chemfuel). Park it with its engine off at the pipe's end, beside it or over it, and set its tank to fill or
+  empty. It never draws the fuel tanks below their **Keep at least**. A truck set to another load ignores the pipe; beside a pipe of another liquid it moves
+  nothing and says what that pipe carries.
 
 ### Leaks, fire and bursting
 
@@ -221,11 +215,10 @@ Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burn
 
 - **Build the tank farm in the home area, apart from the colony and spaced out**, so one burst does not reach the next tank.
   Colonists repair damaged buildings in the home area.
-- **Below half its hit points a tank leaks** until it is repaired. The fuller it is and the worse it is holed, the faster it goes.
-- **A warning comes first**: the tank's inspect text says it is leaking and how fast, and the **Tank leaking** alert names it.
+- **Below half its hit points a tank leaks** until it is repaired, faster the fuller it is and the worse it is holed. Its inspect text says how fast, and
+  the **Tank leaking** alert names it.
 - **Aboard a gravship**, a ramming damages a full tank, and a hard hit trips a running works: [what to do](generator-hall.md#aboard-a-gravship).
-- **You can see a holed tank**: below half its hit points its shell shows tears, bullet holes and soot. This holds for the fuel
-  tank, the cold sphere, the bulk silo and the heated asphalt tank.
+- **You can see a holed tank or silo**: its shell shows tears, bullet holes and soot.
 - **Ammonia poisons the air. Gas masks help; walls and shut doors stop it.** Build an ammonia sphere away from bedrooms, and clear
   people off before mending. With D'thorga Medical it also burns eyes, lungs and skin.
 
@@ -235,8 +228,7 @@ Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burn
 | **Cold sphere** of oxygen | It vents fast, about 1,000 kg an hour full and at a quarter of its hit points, and **fires near it burn fiercer** while it does. It never burns by itself | It lets all its oxygen go at once, and any fire near it flares up |
 | **Cold sphere** of ammonia | It vents as fast, and feeds no fire. It lets out tox gas until it is repaired: near full and badly holed, a cloud about 8 or 9 cells round | It lets it all go at once, and a full one fills a wide stretch of the map |
 
-All of these figures are gameplay figures, worked out from what the tank holds. A real tank's leak also depends on where it is
-holed, which is not counted.
+These are gameplay figures. A real tank's leak also depends on where it is holed, which is not counted.
 
 ### The bulk silo
 
@@ -272,7 +264,7 @@ and emptied by haulers, by its levels, and by a heated asphalt pipe laid against
 - **Holed below half its hit points, it leaks slowly while it is hot**, about 8 kg an hour full at a quarter of its hit points. The
   spill sets hard, is slow to scrape up, and burns only once a fire reaches it. A cold tank does not leak.
 
-All of these figures are gameplay figures. A real asphalt tank's heater is many times bigger, so it warms in hours rather than days.
+These are gameplay figures. A real asphalt tank's heater is many times bigger, so it warms in hours rather than days.
 
 ### The heated asphalt pipe (with Rimefeller)
 
@@ -283,8 +275,8 @@ All of these figures are gameplay figures. A real asphalt tank's heater is many 
   It never joins a pipe of anything else, so it can cross them.
 - **A new line is cold.** It must warm before asphalt runs: about ten hours from 20 °C. A length added to a warm line is cold too, and
   holds up the whole line until it has warmed.
-- **It takes a little power for each length**: about 60 W while it warms and about 45 W once warm, drawn through the machines it joins
-  (the column and the tanks), shared between them. A line of 20 lengths draws about 0.9 kW once warm.
+- **It takes a little power for each length**: about 60 W while it warms and about 45 W once warm, shared between the column and tanks it joins. A line of 20
+  lengths draws about 0.9 kW once warm.
 - **A working crude column warms it for free first.** The line takes up some of the heat the column loses (about 1.5 kW while it
   works, enough for about 30 lengths), and its cable draws only what that leaves. So a line from a working column usually draws no
   power, and after a power cut it keeps warm for a while as the column cools. A tank gives the line no spare heat.
@@ -292,17 +284,16 @@ All of these figures are gameplay figures. A real asphalt tank's heater is many 
   nothing runs along it. **Power it again and it clears by itself** once warm.
 - **The heat a line loses warms the rooms it runs through**, under the floor too: about 45 W a length once warm, so about 36 lengths
   warm a room as much as one of the game's heaters. Outdoors it warms nothing. Lay it round a freezer, not through it.
-- **A line holds asphalt**: about 2 kg a length. A long new line takes a few hours of the column's asphalt before any reaches the
-  far end. When the line sets, the asphalt stays in it.
+- **A line holds asphalt**, about 2 kg a length, so a long new one takes a few hours of the column's asphalt before any reaches the far end. When it sets, the
+  asphalt stays in it.
 - **Asphalt piped in comes at the line's heat**, so a tank fed by pipe stays hot, unlike one filled with cold blocks.
 - **A cold tank gives nothing to its pipe**; it still takes what the column sends.
 - **Broken while it runs, a length spills** what it holds as a patch of spilt asphalt. **Taken up by a builder, or broken once set**, it
   gives back two asphalt blocks.
-- **D'thorga Framework's setting Heaters in heated tanks and pipes** makes its cable stronger too, up to five times: a cold line warms
-  sooner.
+- **The setting Heaters in heated tanks and pipes** makes its cable stronger too, up to five times, so a cold line warms sooner.
 - **Its inspect text** says whether it runs, how long until it sets or runs again, what it draws and how much more asphalt it takes.
 
-All of these figures are gameplay figures for a lagged line traced with a heating cable, as real asphalt lines are.
+These are gameplay figures for a lagged line with a heating cable, as real asphalt lines have.
 
 ### The crude column (with Rimefeller)
 
@@ -318,11 +309,10 @@ both on one pipeline.
 - **Rimefeller's own refinery makes more chemfuel from the same crude** (about 202 units from 405, at its default 2 to 1). The column
   gives a little less chemfuel and the rest as kerosene, asphalt and gas.
 - **Asphalt burns in the wood-fired generator**, a block for a log, and sells. Haulers carry it out by forties.
-- **A generator hall burns asphalt too**, by its heat: a kilogram does about what 1.2 units of chemfuel do, so the large hall at full
-  load takes about 36 kg a day. Carry blocks to it, or **lay a heated asphalt pipe against any side of it** from a hot asphalt tank: its
-  small day tank fills, and it feeds the hall's fuel by itself. A column at full firing keeps nearly four large halls running.
-- **Bottled gas goes out into a bottled gas pipe** laid against any side of it, and a gas holder keeps it. Nothing burns it. **With
-  no pipe, the column flares it** and goes on working.
+- **A generator hall burns asphalt too**: a kilogram does about what 1.2 units of chemfuel do, so the large hall at full load takes about 36 kg a day. Carry
+  blocks to it, or **lay a heated asphalt pipe against any side of it** from a hot asphalt tank. A column at full firing keeps nearly four large halls running.
+- **Bottled gas goes out into a bottled gas pipe** laid against any side of it, and a gas holder keeps it. The [works boiler](#the-works-boiler)
+  burns it. **With no pipe, the column flares it** and goes on working.
 - **Set its firing in its window**: off, half, full, one and a half or double. Each step up works more crude through it for more
   power. **Half saves power, but makes only a quarter of the kerosene.**
 - **Triple needs the taller column**, an upgrade of 220 steel and 3 components; its button stays grey until then. Taken off again, a
@@ -332,6 +322,65 @@ both on one pipeline.
 | --- | --- | --- | --- |
 | Double | About 72 kg | 279 blocks | About 10 kW |
 | Triple | About 100 kg | 418 blocks | About 12.5 kW |
+
+## Heat mains
+
+**Pipes that carry heat from a machine that has too much to one that wants some.** Research **heat mains** (after lime burning and machining).
+
+| Main | Heat | What gives | What takes |
+| --- | --- | --- | --- |
+| **High steam** | 250 °C | The **works boiler**, up to about 20 kW; a hot **ammonia converter**, about 0.6 kW | Let-down valves |
+| **Low steam** | 130 °C | A hot **crude column**, about 1.5 kW less what its asphalt pipe takes; a let-down valve | The **heated asphalt tank and pipe** |
+| **Warm water** | 60 °C | A let-down valve | **Radiators** |
+
+- **Lay each as you lay a gas pipe** (3 steel, or 4 under the floor), against any side of a machine. Each has its own valve, and none joins another.
+- **It holds nothing**, so breaking one lets nothing out. Each length loses a little heat, most from high steam: keep the runs short.
+- **A let-down valve** (10 steel, 1 component) steps heat down between the mains laid up to it, with no power and nobody to turn it. **Heat never goes
+  up**, and without a valve no main gives to another.
+- **A radiator** (25 steel) warms its room to the temperature you set, without power, and takes only what the room needs. At its best it warms as an electric
+  heater does, for about 0.54 kW. **The room gets about three times the heat it takes**: a kindness of the game, not physics.
+- **The heated asphalt tank** takes low steam from a pipe against any side. **The heated asphalt pipe** takes it where a low steam pipe lies on the same
+  ground, if only for one length. Their own heaters then draw only what the steam leaves short.
+- **Steam holds asphalt at 110 °C, not 150, and a power cut stops the boiler and the column too.** A full tank then sets in about two days, not nine, and
+  a line in about two hours, not eight.
+- **What a main takes does not warm the machine's room.** The machine itself works as before.
+
+**When there is too little for all**, choose who is served **first**, **alike** or **last**: under **Served** in a machine's window, or on a radiator.
+Waste heat is used first, and the boiler makes up the rest.
+
+### The works boiler
+
+**4 by 3, of 120 stone blocks, 100 steel and four parts** from the machining table: a boiler drum, fire tubes, a boiler burner and a feed pump.
+
+1. **Lay a high steam pipe** against it, and give it electricity for its pump. It has a shallow well; with Dubs Bad Hygiene it must be on your plumbing.
+2. **Choose its fuel** in its window: wood or chemfuel, or with Rimefeller asphalt or bottled gas by pipe. Switch off under **Goods** what you do not burn.
+3. **Somebody lights it.** In about three hours it gives high steam. It must be lit again after a change of fuel.
+
+- **It burns only what is asked of it.** Giving all it can, that is about 87 logs or 58 chemfuel a day.
+- **While nobody asks, its fire is your choice**: **banked** burns about 3 logs a day and needs up to an hour to give steam again; **steam up** burns about
+  26 and gives it at once; **out** cools it for mending.
+- **Without water or electricity it gives no steam.** It cannot burst.
+
+## Fouling and the turnaround
+
+**Two machines foul as they work**, by what passes through them and never while they stand. A **turnaround** is a planned stop that cleans one and makes every part as new.
+
+| Machine | What builds up | Hands | Takes, beside its parts |
+| --- | --- | --- | --- |
+| **Crude column** | Coke in its furnace tubes, by the crude it takes in | Up to 6 builders (Construction 6), a little over a day | 25 steel, 1 component |
+| **Works boiler** | Scale on its fire tubes, by the steam it gives | Up to 4 builders (Construction 5), about two days | 20 steel |
+
+| Fouled | When | What it does |
+| --- | --- | --- |
+| **Half** | After about two years at full work, or **one with the column fired at double** | **The turnaround is due.** It makes about 15% less, and needs about 10% more heat for the same |
+| **Full** | After twice as long | It makes about 30% less, and needs about 20% more heat. **Its tubes fail**, and it stands until they are mended |
+
+1. **Plan it in the machine's window**: now, in 5 or 15 days, or **after the harvest**. It says first what that costs in goods and lost output.
+2. **Haulers bring its goods beforehand.** On its day, once all is there, it is shut and cools below 60 °C.
+3. **Builders open it, clean it, mend it and close it.** Its parts take about six tenths of what mending each alone would. Light the boiler again.
+
+- **A letter comes 15 days before the tubes fail.** Mended alone, they fail again before long: only a turnaround cleans them.
+- **Call it off** closes the machine as it was. With **Parts of working machines wear** switched off, nothing builds up.
 
 ## Looking inside
 
@@ -382,6 +431,7 @@ A banked or idling one shows less, rain and fog hide it, and it never brings a r
 | **Oxygen in the nitrogen** (separator), **blocking the iron** (converter) | The separator's charcoal sieve is worn | Mend the sieve, **at the separator**, not the converter. The iron then recovers |
 | **Near boiling** (cell) | Its lye cooler is worn | Mend it |
 | **Too cool to burn lime** (kiln) | Little wood, a banked fire, or a worn grate | Wood first |
+| **Fouled** (crude column, works boiler) | Coke or scale in its tubes | Plan its [turnaround](#fouling-and-the-turnaround) |
 | Less in hot weather | The converter's cold side cannot drain its ammonia so well | The refrigerator cures it |
 | **Badly adjusted** | Nobody has seen to it for days | See below |
 
@@ -438,4 +488,6 @@ Where each figure comes from is in [the design record](../development/archive/bu
 <!-- guide covers: PhobosBorateOre, PhobosMineableBorate at borate-ore -->
 <!-- guide covers: PhobosChemistry_LeachingTank, PhobosBoricAcid, PhobosResearch_BoronRefining at the-leaching-tank -->
 <!-- guide covers: window works at the-whole-works-on-one-sheet -->
+<!-- guide covers: PhobosResearch_HeatMains, PhobosHeat_*, PhobosChemistry_Pipe*Steam*, PhobosChemistry_PipeWarmWater*, PhobosChemistry_ValveHighSteam, PhobosChemistry_ValveLowSteam, PhobosChemistry_ValveWarmWater, PhobosChemistry_LetDownValve, PhobosChemistry_Radiator at heat-mains -->
+<!-- guide covers: PhobosChemistry_WorksBoiler, PhobosChemistry_BoilerDrum, PhobosChemistry_FireTubes, PhobosChemistry_BoilerBurner, PhobosChemistry_FeedPump at the-works-boiler -->
 <!-- guide covers: PhobosChemistry_* -->

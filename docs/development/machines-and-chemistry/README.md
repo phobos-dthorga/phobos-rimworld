@@ -21,13 +21,13 @@ Part is built; each status says what is left.
 Each waits for the owner's go unless its status says otherwise.
 
 - [Huge machines and process machinery](huge-machines-and-process-machinery.md) (30 Dec 2026): survey and hub of list hm, HM1-HM74. Two sketches left.
-- [Steam and heat for a works](works-heat.md) (30 Dec 2026): a heat ledger in three grades, boiler, cooling tower, powerhouse: HM100-HM135. Designed.
+- [Steam and heat for a works](works-heat.md) (30 Dec 2026): a heat ledger, boiler, cooling tower, powerhouse: HM100-HM135. Built, but the last two.
 - [The cell hall](cell-hall.md) (30 Dec 2026): chlorine, caustic and hydrogen from brine, membrane or mercury: HM140-HM179. Designed.
 - [The blast furnace chain](blast-furnace.md) (30 Dec 2026): retort, ore, furnace, campaign, two steelworks: HM180-HM229. Designed.
 - [Cranes, heavy parts and the stockyard](heavy-lifts.md) (30 Dec 2026): a gantry on rails, true heavy loads: HM230-HM259. Designed.
 - [The rotary kiln and cement](kiln-and-cement.md) (30 Dec 2026): cement in place of steel, the factory floors test: HM270-HM297. Designed.
 - [The arc furnace and the forging press](arc-furnace-and-press.md) (30 Dec 2026): scrap to billet to forgings: HM300-HM325. Designed.
-- [Running a works](running-a-works.md) (30 Dec 2026): each plant's book, a flow sheet, control room, turnarounds: HM330-HM358. Designed.
+- [Running a works](running-a-works.md) (30 Dec 2026): each plant's book, a flow sheet, control room, turnarounds: HM330-HM358. Built, but the control room.
 - [Tall things have height](tall-things.md) (30 Dec 2026): stacks, haze, pilots who steer round, aerials: HM410-HM431. Designed.
 - [The bone works, and the works as a prize](works-grim-side.md) (30 Dec 2026): tallow, bone meal, the human dead: HM470-HM488. Designed.
 - [Ventilation and hydrogen](ventilation-and-hydrogen.md) (7 Nov 2026): the electrolyser's hydrogen, vents, and workstation gases. Design only, put off.

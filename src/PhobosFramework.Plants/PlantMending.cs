@@ -78,7 +78,8 @@ public sealed class PlantMending : MendWork
     /// <summary>Once a look: takes up the next part, and stops one that has grown too hot to touch.</summary>
     public void Look()
     {
-        if (comp.Run is not { } run || !comp.parent.Spawned) return;
+        // Shut for its turnaround, every part is made good by that, and paid for once.
+        if (comp.Run is not { Stopped: false } run || !comp.parent.Spawned) return;
         if (current != null && !CanBeTouched(current)) StopWork(comp.parent.Map);
         if (current != null) return;
         int next = MendRule.Next(Spec.parts.Count, run.HealthOf, part => asked.Contains(Spec.parts[part].key), part => left.Contains(Spec.parts[part].key),
@@ -90,6 +91,14 @@ public sealed class PlantMending : MendWork
     }
 
     protected override void Cleared() => current = null;
+
+    /// <summary>Every part is as new (a turnaround's end), so nothing asked for or left alone still stands.</summary>
+    internal void AllMade()
+    {
+        StopWork(comp.parent.MapHeld);
+        asked.Clear();
+        left.Clear();
+    }
 
     // ---- What it takes ----
 
@@ -155,6 +164,7 @@ public sealed class PlantMending : MendWork
     public string? PartLine(string part, float health)
     {
         if (ServiceOf(part) is not { } service) return null;
+        if (comp.Run is { Stopped: true }) return health < 1f ? "PhobosTurnaround_PartWaits".Translate().Resolve() : null;
         if (current == part)
         {
             List<(ThingDef what, int count)> missing = Missing();

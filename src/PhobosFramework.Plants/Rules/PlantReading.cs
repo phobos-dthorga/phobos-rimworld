@@ -38,7 +38,7 @@ public static class PlantReading
             case PlantReadingKind.MadePerDay:
                 return Day * plant.Speeds[run.Spec.Vessel(reading.vessel), reaction] * plant.Substances[substance].Kilograms(Count(plant.Reactions[reaction], substance));
             case PlantReadingKind.Kilowatts:
-                return device < 0 ? plant.Kilowatts() : plant.Devices[device].Kilowatts;
+                return device < 0 ? plant.Kilowatts() : plant.Devices[device] is { Kind: ProcessDeviceKind.Main } main ? Math.Abs(main.MainKilowatts) : plant.Devices[device].Kilowatts;
             case PlantReadingKind.KilowattHoursPerKilogram:
                 double perHour = FlowPerDay(run, device, substance) / Day;
                 return perHour <= Nothing ? 0 : plant.Devices[device].Kilowatts / perHour;
@@ -52,6 +52,8 @@ public static class PlantReading
                 return 100 * Math.Min(1, step.Turned(vessel!) / step.Turns);
             case PlantReadingKind.Step:
                 return run.Batch?.At ?? 0;
+            case PlantReadingKind.Fouled:
+                return 100 * FoulingRule.Dirt(run.Runs);
             default:
                 return 0;
         }

@@ -205,6 +205,8 @@ public class PlantUpkeepTests
         ["PhobosPlant_KeroseneStill"] = ("keroseneDraw", "PhobosMatter_Kerosene", ""),
         ["PhobosPlant_CrudeColumn"] = ("keroseneDraw", "PhobosMatter_Kerosene", ""),
         ["PhobosPlant_CryogenicAirPlant"] = ("drain", "PhobosMatter_LiquidOxygen", ""),
+        // It makes heat, so what it makes is what its main gives.
+        ["PhobosPlant_WorksBoiler"] = ("steam", "", "burner"),
     };
 
     static (double made, double used) ADay(string plant, double setting)
@@ -221,7 +223,7 @@ public class PlantUpkeepTests
             if (run.WantsLighting()) run.Light();
             run.Advance(0.1, PlantSpec.Kelvin(15), true);
             if (look < 720) continue;
-            made += PlantReading.FlowPerDay(run, run.Spec.Device(device), run.SubstanceOf(makes)) / 720;
+            made += (makes == "" ? run.DeviceOf(device).MainKilowatts : PlantReading.FlowPerDay(run, run.Spec.Device(device), run.SubstanceOf(makes))) / 720;
             used += burner == "" ? run.Plant.Kilowatts() / 720 : run.DeviceOf(burner).Flow / 720;
         }
         return (made, used);

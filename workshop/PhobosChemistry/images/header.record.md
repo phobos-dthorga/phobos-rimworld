@@ -1,6 +1,6 @@
 # header
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-27) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `header`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-30) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `header`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `ff74101a87d55ca6fdc31fc100c28f45e2ed2eba04f40512434ade01a1de6695`. Sources:
 
 - `assets/phobos-previews/generated/hero-chemistry-yard/hero-chemistry-yard-1.png`: SHA-256 `095ffdd904d1b610ca80c73bf6eba99dad8fd02b7e0e75a2aca057055197bc47`

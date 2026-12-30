@@ -1,8 +1,8 @@
 # Running a works: the flow sheet, the control room and turnarounds: the design of slices hm-s2 and hm-s4 (30 Dec 2026)
 
-**Status (30 Dec 2026):** the book (hm-s2.1, HM330 to HM333) is built in D'thorga Framework 0.1025.0; the flow sheet (hm-s2.2, HM334 to HM339) in 0.1026.0; the rest is
-designed; rows HM330 to HM358. **Designed:** a control room (hm-s2.3), fouling and turnarounds in stages (hm-s4, two pieces).
-**Waits on:** the heat ledger (hm-s1) for the sheet's heat lines alone, and the owner's go for hm-s2.3 and hm-s4.
+**Status (30 Dec 2026):** the book (hm-s2.1, HM330 to HM333) is built in D'thorga Framework 0.1025.0; the flow sheet (hm-s2.2, HM334 to HM339) in 0.1026.0;
+fouling and turnarounds (hm-s4, HM345 to HM353) in 0.1027.0, with Chemistry 0.35.0, on the owner's go of 30 Dec 2026: "Yup!". The sheet's heat lines came with them.
+**Designed:** a control room (hm-s2.3, HM340 to HM344). **Waits on:** the owner's go for it.
 
 **What this is:** the full design of "The works on one screen" and "Turnarounds" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM21, HM22, HM25 and HM26 there). They are one
@@ -68,7 +68,7 @@ unsourced; **[mine]** the agent's arithmetic.
   sentences of their own. A plant switched off by the player is never blamed unless another waits for it.
 - **Its figures are the book's**, over the last 24 hours, or the hours since a load. The sheet reads the works twice a second while it is open, and saves nothing.
 - **The rules are game-free** (`WorksSheetRule`), and the drawing takes a made-up works (`WorksSheetView`): the scenes `works-held`, `works-moles`,
-  `works-large` and `works-none`. Heat mains wait for hm-s1.
+  `works-large` and `works-none`. Heat mains joined it in 0.1027.0, by the kilowatts of the last look.
 - **The Open button on a box** is in words, so no icon was needed.
 
 ## The control room (hm-s2.3; HM340 to HM344)
@@ -97,6 +97,26 @@ unsourced; **[mine]** the agent's arithmetic.
 
 **What does not foul at first** [A]: nothing built today changes in the update that brings this. Each of our large plants gains its dirt
 in a change of its own, told to the owner, starting with the crude column, whose tubes already "coke up" in words.
+
+**As built (Framework 0.1027.0, Chemistry 0.35.0), where the rows left it open** [A]:
+
+- **Two plants foul**: the crude column by coke, and the works boiler by scale. The ammonia converter and the others keep today's mending.
+- **Dirt is counted in runs.** One run is 120 days at full work, two of the game's years, and fewer at double firing. A turnaround is due at one run, at half its full
+  dirt; at two runs the plant is fouled full and its foulest part fails: the column's furnace tubes, the boiler's fire tubes. Mended alone, the part fails again
+  after each half run more.
+- **What full dirt costs**, by the rule tests: the column makes 30% less and needs 20% more heat for each kilogram, the boiler 32% less and 22% more fuel.
+- **The turnaround is mending in stages**, by the same builders' jobs: goods brought while the plant still works, then shut and cooled to 60 °C, opened, cleaned, made
+  good and closed. Its goods are 60% of each worn part's own, and a few of the turnaround's (HM350).
+- **It can be planned for now, for some days ahead, or for the day after the usual first frost** (HM351), and for every plant of the works together. A map with no
+  winter, or less than a year old, offers no harvest day.
+- **Called off, at any stage, its goods are laid beside it** and nothing is mended: they are used only as it is closed. No single part is mended meanwhile.
+- **The letter comes a quadrum before the part fails** (HM352), and the machines' one alert says it from then on.
+- **Scaffold stands on an open plant** [O, "Yes, about US$0.17 at most"; picked: Try 2]: walkways, an open hatch, a hoist, a tarpaulin and tools. A plant less than four
+  cells deep has the front walkway alone, so most of it stays in sight.
+- **A dev action, Plants: foul the selected by half a run**, for seeing it without waiting.
+
+**Left open:** clean feed fouls no slower yet (the second half of HM346), since no plant treats its feed; and the colony's calendar does not show a planned stop
+(HM351). A turnaround's stages are not in `config/works.json`, which reads only stages a Def names.
 
 ## The four questions, for the whole
 

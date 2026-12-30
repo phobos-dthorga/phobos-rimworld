@@ -51,7 +51,7 @@ public sealed class PlantTending
     /// <summary>The job for somebody who could set it better, or null (with a reason for the right-click menu).</summary>
     public Job? JobFor(Pawn pawn, bool forced)
     {
-        if (Care is not { } care || comp.Run is not { ShutOff: false, Resting: false } run || (left && !forced)) return null;
+        if (Care is not { } care || comp.Run is not { ShutOff: false, Resting: false, Stopped: false } run || (left && !forced)) return null;
         double health = run.HealthOf(Part);
         if (!forced && health > care.askBelow) return null;
         if (!PlantCareRule.Betters(health, Level(pawn)))
@@ -62,7 +62,7 @@ public sealed class PlantTending
         return pawn.CanReserve(comp.parent, 1, -1, null, forced) ? JobMaker.MakeJob(PlantJobDefOf.PhobosFramework_TendPlant, comp.parent) : null;
     }
 
-    public bool WantedBy(Pawn pawn) => Care != null && comp.Run is { ShutOff: false } run && PlantCareRule.Betters(run.HealthOf(Part), Level(pawn));
+    public bool WantedBy(Pawn pawn) => Care != null && comp.Run is { ShutOff: false, Stopped: false } run && PlantCareRule.Betters(run.HealthOf(Part), Level(pawn));
 
     static int Level(Pawn pawn) => pawn.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0;
 
@@ -81,7 +81,7 @@ public sealed class PlantTending
 
     /// <summary>The line for the building's own description, once it has been left long.</summary>
     public string? InspectLine() =>
-        Care != null && comp.Run is { ShutOff: false } run && run.HealthOf(Part) < PlantCareRule.LongLeft ? "PhobosPlant_CareLongLeft".Translate().Resolve() : null;
+        Care != null && comp.Run is { ShutOff: false, Stopped: false } run && run.HealthOf(Part) < PlantCareRule.LongLeft ? "PhobosPlant_CareLongLeft".Translate().Resolve() : null;
 
     public void ExposeData()
     {

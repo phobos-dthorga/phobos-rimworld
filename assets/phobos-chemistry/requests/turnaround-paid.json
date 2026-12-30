@@ -1,0 +1,68 @@
+[
+ {
+  "name": "turnaround-pieces",
+  "title": "Scaffold, open hatches and gear round a machine in its turnaround (hm-s4.2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LimeKiln.png",
+    "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the pieces laid over and round any large machine while it is opened up: a script and the game place them to its size",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Turnaround",
+   "size": "pieces of one to two cells, up to 200 px in game; each is near 450 px here",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 30 Dec 2026 by card (\"Yes, about US$0.17 at most\")",
+   "note": "six pieces on one sheet; the walkway is laid along each side in as many lengths as it needs, so one set fits every size",
+   "sheet": [
+    3,
+    2
+   ],
+   "pieces": [
+    {
+     "name": "Walkway",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Turnaround/Walkway.png",
+     "size": 256
+    },
+    {
+     "name": "Corner",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Turnaround/Corner.png",
+     "size": 128,
+     "square": 128
+    },
+    {
+     "name": "Hatch",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Turnaround/Hatch.png",
+     "size": 128,
+     "square": 128
+    },
+    {
+     "name": "Hoist",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Turnaround/Hoist.png",
+     "size": 192,
+     "square": 192
+    },
+    {
+     "name": "Tarpaulin",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Turnaround/Tarpaulin.png",
+     "size": 192
+    },
+    {
+     "name": "Gear",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Turnaround/Gear.png",
+     "size": 128,
+     "square": 128
+    }
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces. No perspective.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL pieces of a mending site, laid round and on top of a big machine while it is opened up and mended. Image 1 is our approved lime kiln, seen from above: match its camera, outline weight, shading and steel only.\n\nLandscape canvas holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 80 percent of its width, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, left to right: (1) A straight SCAFFOLD WALKWAY seen from above, lying left to right, three times as long as it is deep: three long pale wooden planks side by side, with one thin grey steel tube along each long side and four short steel tubes across it, a small round pole end showing at each crossing. Its two short ends are cut off straight and square. (2) A square SCAFFOLD CORNER seen from above: short pale planks filling a square, thin grey steel tubes along all four sides, and one round pole end at each corner. (3) A round open HATCH seen from above: a thick steel ring with sixteen EMPTY bolt holes round one large round pure black opening, and its round lid lying half over its lower right edge. BOTTOM ROW, left to right: (4) A HOIST seen from above: three straight steel legs spread wide from one middle joint like a three-pointed star, a small faded safety-yellow winch box at the joint and a short dark chain curled beside it. (5) A folded TARPAULIN seen from above: a wide soft rectangle of worn blue-grey cloth with a few big folds and a rope through its corners. (6) A small heap of GEAR seen from above: one open red steel tool chest, one coil of dark hose and two spare curved cream firebricks beside it.\n\nMaterials: pale wood, worn grey steel, faded safety yellow, worn blue-grey cloth, faded red paint.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, labels, logos, dials, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ }
+]

@@ -90,14 +90,15 @@ public class PlaceWorker_PhobosGasPipe : PlaceWorker
     {
         if (PhobosPipeCarries.Of(def) is { } good) return PhobosPipeCarries.KindOf(good);
         Type? type = (def as ThingDef)?.thingClass;
-        return typeof(Building_PhobosHeatedPipe).IsAssignableFrom(type) ? PipeKind.Heated : typeof(Building_PhobosLiquidPipe).IsAssignableFrom(type) ? PipeKind.Liquid : PipeKind.Gas;
+        return typeof(Building_PhobosHeatPipe).IsAssignableFrom(type) ? PipeKind.Heat : typeof(Building_PhobosHeatedPipe).IsAssignableFrom(type) ? PipeKind.Heated
+            : typeof(Building_PhobosLiquidPipe).IsAssignableFrom(type) ? PipeKind.Liquid : PipeKind.Gas;
     }
 
     public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing? thingToIgnore = null, Thing? thing = null)
     {
         MapComponent_PhobosPipes pipes = MapComponent_PhobosPipes.For(map, KindOf(checkingDef));
         // A machine's underside is already laid with its pipe (Framework 0.775.0, as a parked vehicle's own wiring refuses a conduit over it).
-        if (pipes.MachineOver(loc) is { } machine && !UndersideRule.PlayerMayLayUnder(hostOwnsNetworkThere: true)) return new AcceptanceReport("PhobosPipe_MachineOwnsUnderside".Translate(machine.parent.LabelShort.Named("MACHINE")));
+        if (pipes.MachineOver(loc) is { } machine && !UndersideRule.PlayerMayLayUnder(hostOwnsNetworkThere: true)) return new AcceptanceReport("PhobosPipe_MachineOwnsUnderside".Translate(machine.Building.LabelShort.Named("MACHINE")));
         if (pipes.PieceAt(loc, PhobosPipeCarries.Of(checkingDef)?.defName ?? "") is { } here && UndersideRule.Meets(sameNetworkHere: true, GenConstruct.CanReplace(checkingDef, here.def, null, here.Stuff)) == PieceMeeting.Refused)
             return new AcceptanceReport("PhobosPipe_AlreadyHere".Translate(here.LabelShort.Named("PIPE")));
         return AcceptanceReport.WasAccepted;
@@ -109,7 +110,7 @@ public class PlaceWorker_PhobosGasPipe : PlaceWorker
 }
 
 /// <summary>
-/// On a machine with ports: shows the pipes while it is placed. Since Framework 0.805.0 it refuses nothing: each store joins only the pipes of its own
+/// On a machine with ports, a let-down valve or a radiator: shows the pipes while it is placed. Since Framework 0.805.0 it refuses nothing: each store joins only the pipes of its own
 /// good, so a machine may stand beside any pipe, as the game's own buildings stand beside any conduit.
 /// </summary>
 public class PlaceWorker_PhobosPlantPorts : PlaceWorker
@@ -118,6 +119,7 @@ public class PlaceWorker_PhobosPlantPorts : PlaceWorker
 
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null)
     {
+        if (def.comps.Exists(comp => comp is IPhobosHeatJointProperties)) MapComponent_PhobosPipes.For(Find.CurrentMap, PipeKind.Heat).DrawWhilePlacing();
         if (PlantOf(def) is not { } plant) return;
         foreach (PipeKind kind in plant.ports.Select(port => port.Kind).Distinct()) MapComponent_PhobosPipes.For(Find.CurrentMap, kind).DrawWhilePlacing();
     }

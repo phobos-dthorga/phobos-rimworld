@@ -98,6 +98,8 @@ public class PhobosPlantDef : Def
     public List<PlantLink> links = new();
     /// <summary>What mending each part takes. A part with none could never be mended, so every one has it.</summary>
     public List<PlantPartService> services = new();
+    /// <summary>How it is taken down and made good at once (Framework 0.1027.0, HM349); none, and its parts are only ever mended one by one.</summary>
+    public PlantTurnaroundSpec? turnaround;
     /// <summary>The part that is an adjustment, which somebody sees to with their head (Framework 0.438.0); none, and it needs nobody.</summary>
     public PlantCare? care;
     /// <summary>
@@ -173,6 +175,7 @@ public class PhobosPlantDef : Def
         foreach (string problem in links.SelectMany(link => link.HatchErrors(hatches))) yield return problem;
         foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;
         foreach (string problem in care?.ConfigErrors(plant) ?? Enumerable.Empty<string>()) yield return problem;
+        foreach (string problem in turnaround?.ConfigErrors(plant) ?? Enumerable.Empty<string>()) yield return problem;
         foreach (PlantStageEffects each in stageEffects)
         {
             int reading = plant.Reading(each.reading);
@@ -190,12 +193,21 @@ public class PhobosPlantDef : Def
             if (part.key != care?.part && !services.Any(service => service.part == part.key)) yield return "nothing says what mending the part " + part.key + " takes";
         }
         // The whole underside joins each pipe, so one port is all a store needs on it (Framework 0.760.0).
-        foreach (IGrouping<(string, PipeKind), PlantPort> same in ports.GroupBy(port => (port.vessel, port.Kind)).Where(group => group.Count() > 1))
+        foreach (IGrouping<(string, PipeKind), PlantPort> same in ports.Where(port => port.heat == null).GroupBy(port => (port.vessel, port.Kind)).Where(group => group.Count() > 1))
         {
             yield return "the store " + same.Key.Item1 + " has " + same.Count() + " ports on the " + same.Key.Item2.ToString().ToLowerInvariant() + " pipe, and one is enough: its whole underside joins it";
         }
+        foreach (IGrouping<PhobosHeatGradeDef, PlantPort> same in ports.Where(port => port.heat != null && port.main == "").GroupBy(port => port.heat!).Where(group => group.Count() > 1))
+            yield return "has " + same.Count() + " ports with no Main on " + same.Key.defName + ", and one is enough";
         foreach (PlantPort port in ports)
         {
+            if (port.heat != null)
+            {
+                foreach (string problem in port.HeatErrors(plant)) yield return problem;
+                // What a Main can give is worked out for one main: on two it would be promised twice.
+                if (port.main != "" && ports.Find(other => other.main == port.main) != port) yield return "two ports go through " + port.main + ", and a Main device serves one";
+                continue;
+            }
             int vessel = plant.Vessel(port.vessel);
             if (vessel < 0 || !plant.vessels[vessel].store) yield return "a port is on " + port.vessel + ", which is no store of the plant";
             if (port.gas != null && port.liquid != null) yield return "the port on " + port.vessel + " names a gas and a liquid, and a port joins one pipe";
@@ -259,6 +271,8 @@ public enum PipeKind
     Liquid,
     /// <summary>The heated pipe, for a liquid that runs only while it is hot: asphalt (TF8).</summary>
     Heated,
+    /// <summary>A heat main: steam or warm water, one pipe for each grade of heat (Framework 0.1027.0; docs/development/machines-and-chemistry/works-heat.md, HM101).</summary>
+    Heat,
 }
 
 /// <summary>
@@ -279,6 +293,9 @@ public abstract class PhobosPipedDef : Def
     /// <summary>The <see cref="mixture"/> as substance and share.</summary>
     public IReadOnlyList<(string substance, double share)> Mixture => mixtureShares ??= mixture.ConvertAll(part => (part.substance, (double)part.share));
     List<(string substance, double share)>? mixtureShares;
+
+    /// <summary>Whether it is a thing with a make-up: a grade of heat is not.</summary>
+    protected virtual bool NeedsSubstances => true;
 
     /// <summary>Whether all a store holds is of this good, but for dregs.</summary>
     public bool Covers(ProcessVessel store) => PipeNetRule.IsAll(store, substances);
@@ -301,7 +318,7 @@ public abstract class PhobosPipedDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (substances.Count == 0) yield return "has no substances";
+        if (substances.Count == 0 && NeedsSubstances) yield return "has no substances";
         foreach (string name in substances)
         {
             if (PhobosSubstanceDef.FiguresOf(name) == null) yield return "no substance is called " + name;
@@ -332,6 +349,29 @@ public class PhobosLiquidDef : PhobosPipedDef
 }
 
 /// <summary>
+/// One grade of heat our heat mains carry (Framework 0.1027.0; docs/development/machines-and-chemistry/works-heat.md, HM100 and HM106): high steam, low steam, warm
+/// water. It is no substance: a main is a ledger of kilowatts, and holds nothing.
+/// </summary>
+public class PhobosHeatGradeDef : PhobosPipedDef
+{
+    /// <summary>Its heat, °C: a giver must be 20 K hotter, and a taker cooler.</summary>
+    public double celsius = 100;
+    /// <summary>What each cell of its pipe loses through its lagging while the main carries heat, watts for each kelvin it is above the air there. Authored.</summary>
+    public double lossWattsPerKelvin = 0.06;
+
+    public double Kelvin => PlantSpec.Kelvin(celsius);
+    protected override bool NeedsSubstances => false;
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (celsius is <= 0 or > 1000) yield return "has a heat of " + celsius + " degrees, which is no heat a main could carry";
+        if (lossWattsPerKelvin < 0) yield return "loses less than nothing";
+        if (substances.Count > 0) yield return "names substances, and a grade of heat has none";
+    }
+}
+
+/// <summary>
 /// What a pipe, a pipe under the floor or a valve carries (Framework 0.805.0; the owner's direction of 20 Dec 2026: pipes "just like the vanilla game in ALL
 /// respects", "a pipe for every kind of liquid, every kind of gas"). Each good has pieces of its own, as the game has one conduit for power: a piece joins only
 /// pieces and machines of its own good, so pipes of different goods may run beside each other or cross on one cell and never meet. A piece that names no good
@@ -339,7 +379,7 @@ public class PhobosLiquidDef : PhobosPipedDef
 /// </summary>
 public class PhobosPipeCarries : DefModExtension
 {
-    /// <summary>The good, by its defName: a PhobosGasDef or a PhobosLiquidDef.</summary>
+    /// <summary>The good, by its defName: a PhobosGasDef, a PhobosLiquidDef or a PhobosHeatGradeDef.</summary>
     [NoTranslate] public string good = "";
 
     PhobosPipedDef? found;
@@ -352,7 +392,8 @@ public class PhobosPipeCarries : DefModExtension
         {
             if (looked) return found;
             looked = true;
-            found = (PhobosPipedDef?)DefDatabase<PhobosGasDef>.GetNamedSilentFail(good) ?? DefDatabase<PhobosLiquidDef>.GetNamedSilentFail(good);
+            found = (PhobosPipedDef?)DefDatabase<PhobosGasDef>.GetNamedSilentFail(good) ?? (PhobosPipedDef?)DefDatabase<PhobosLiquidDef>.GetNamedSilentFail(good)
+                ?? DefDatabase<PhobosHeatGradeDef>.GetNamedSilentFail(good);
             return found;
         }
     }
@@ -361,13 +402,14 @@ public class PhobosPipeCarries : DefModExtension
     public static PhobosPipedDef? Of(BuildableDef? def) => (def as ThingDef)?.GetModExtension<PhobosPipeCarries>()?.Good;
 
     /// <summary>Which pipe a good goes along.</summary>
-    public static PipeKind KindOf(PhobosPipedDef good) => good is PhobosLiquidDef liquid ? (liquid.heated ? PipeKind.Heated : PipeKind.Liquid) : PipeKind.Gas;
+    public static PipeKind KindOf(PhobosPipedDef good) =>
+        good is PhobosHeatGradeDef ? PipeKind.Heat : good is PhobosLiquidDef liquid ? (liquid.heated ? PipeKind.Heated : PipeKind.Liquid) : PipeKind.Gas;
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (good == "") yield return "PhobosPipeCarries names no good";
-        else if (Good == null) yield return "PhobosPipeCarries names " + good + ", which is no gas or liquid our pipes carry";
+        else if (Good == null) yield return "PhobosPipeCarries names " + good + ", which is no gas, liquid or grade of heat our pipes carry";
     }
 }
 
@@ -382,6 +424,18 @@ public class PlantPort
     public PhobosGasDef? gas;
     /// <summary>The liquid it is for, on our liquid pipes (Framework 0.743.0). None, with <see cref="pipe"/> Liquid, for a holder of any liquid its plant knows.</summary>
     public PhobosLiquidDef? liquid;
+    /// <summary>
+    /// The grade of heat it is for, on our heat mains (Framework 0.1027.0; docs/development/machines-and-chemistry/works-heat.md, HM102). Such a port says how the
+    /// heat goes: through <see cref="main"/>, as a share of what the plant loses (<see cref="ofLosses"/>), or, with neither, into a store with a heater.
+    /// </summary>
+    public PhobosHeatGradeDef? heat;
+    /// <summary>The Main device between the vessel and the heat main: it gives heat, takes it, or, with the role Holds, does either as the vessel is hotter or cooler.</summary>
+    [NoTranslate] public string main = "";
+    /// <summary>
+    /// The share of what the whole plant loses to the air that a heat exchanger could catch for the main instead, 0 to 1, given only while the vessel named is hot
+    /// enough: what goes to a main then warms no room. Nothing in the plant itself changes.
+    /// </summary>
+    public float ofLosses;
     /// <summary>Which pipe a holder joins when it names no good: the gas pipe unless it says otherwise.</summary>
     public PipeKind pipe;
     public PortRole role;
@@ -394,7 +448,30 @@ public class PlantPort
     /// <summary>An upgrade the store joins its pipe only with (Framework 0.774.0): the lime kiln's oil burner takes asphalt only once it is fitted. None, always.</summary>
     [NoTranslate] public string needs = "";
 
-    public PipeKind Kind => liquid != null ? (liquid.heated ? PipeKind.Heated : PipeKind.Liquid) : gas != null ? PipeKind.Gas : pipe;
-    /// <summary>The good it is for, gas or liquid; null for a holder.</summary>
-    public PhobosPipedDef? Good => liquid != null ? liquid : gas;
+    public PipeKind Kind => heat != null ? PipeKind.Heat : liquid != null ? (liquid.heated ? PipeKind.Heated : PipeKind.Liquid) : gas != null ? PipeKind.Gas : pipe;
+    /// <summary>The good it is for, gas, liquid or a grade of heat; null for a holder.</summary>
+    public PhobosPipedDef? Good => heat != null ? heat : liquid != null ? liquid : gas;
+
+    /// <summary>What is wrong with a port on a heat main.</summary>
+    internal IEnumerable<string> HeatErrors(PlantSpec plant)
+    {
+        string where = "the port of " + vessel + " on " + heat!.defName;
+        int at = plant.Vessel(vessel);
+        if (at < 0) yield return where + " is on no vessel of the plant";
+        if (gas != null || liquid != null) yield return where + " names a gas or a liquid too, and a port joins one pipe";
+        if (main != "")
+        {
+            int device = plant.Device(main);
+            if (device < 0 || plant.devices[device].kind != ProcessDeviceKind.Main) yield return where + " goes through " + main + ", which is no Main device of the plant";
+            else if (plant.devices[device].from != vessel) yield return where + " goes through " + main + ", which is on another vessel";
+            if (ofLosses != 0) yield return where + " has a Main and a share of losses, and one is enough";
+        }
+        else if (ofLosses != 0)
+        {
+            if (ofLosses is < 0f or > 1f) yield return where + " gives a share of losses that is not from 0 to 1";
+            if (role != PortRole.Gives) yield return where + " gives a share of losses, so its role must be Gives";
+            if (at >= 0 && plant.vessels[at].store) yield return where + " is a share of losses while a store is hot, and a store has no heat of its own";
+        }
+        else if (role != PortRole.Takes || (at >= 0 && plant.vessels[at].heating == null)) yield return where + " has no Main and no share of losses, so it can only take, for a store with heating figures";
+    }
 }

@@ -143,6 +143,9 @@
       <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role></li>
       <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role></li>
       <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Gives</role></li>
+      <!-- High steam (Chemistry 0.35.0, slice hm-s1.2, HM110): while the bed is hot, two fifths of what the converter loses to the air can go to a high steam main
+           instead (authored). The bed itself works as before: only the air round it gets less. -->
+      <li><heat>PhobosHeat_HighSteam</heat><vessel>bed</vessel><ofLosses>0.4</ofLosses><role>Gives</role></li>
     </ports>
     <services>
       <li>

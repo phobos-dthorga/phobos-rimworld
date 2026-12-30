@@ -104,6 +104,8 @@
   <PhobosPlant_BookGiven>Heat given off</PhobosPlant_BookGiven>
   <PhobosPlant_BookGivenTip>What its walls, coolers and motors gave to the room or the open air. What went up a flue is not counted.</PhobosPlant_BookGivenTip>
   <PhobosPlant_BookTaken>Heat taken in</PhobosPlant_BookTaken>
+  <PhobosPlant_BookToMains>Heat given to the mains</PhobosPlant_BookToMains>
+  <PhobosPlant_BookFromMains>Heat taken from the mains</PhobosPlant_BookFromMains>
   <PhobosPlant_BookKilowattHours>{VALUE} kWh</PhobosPlant_BookKilowattHours>
   <PhobosPlant_BookHours>How the time went</PhobosPlant_BookHours>
   <PhobosPlant_BookShare>{TIME}, {SHARE}</PhobosPlant_BookShare>
@@ -115,6 +117,8 @@
   <PhobosPlant_CauseFull>full</PhobosPlant_CauseFull>
   <PhobosPlant_CauseNoFeed>nothing to work with</PhobosPlant_CauseNoFeed>
   <PhobosPlant_CauseWarming>warming up or running out</PhobosPlant_CauseWarming>
+  <PhobosPlant_CauseNoTakers>nobody wanted its heat</PhobosPlant_CauseNoTakers>
+  <PhobosPlant_CauseTurnaround>at its turnaround</PhobosPlant_CauseTurnaround>
   <PhobosPlant_CauseStore>a store</PhobosPlant_CauseStore>
   <PhobosPlant_LogAgo>({TIME} ago)</PhobosPlant_LogAgo>
   <PhobosPlant_LogMended>The {PART} was mended.</PhobosPlant_LogMended>
@@ -154,6 +158,8 @@
   <PhobosWorks_WhyFull>the {UNIT} has been full for {TIME}, with nowhere to put what it makes</PhobosWorks_WhyFull>
   <PhobosWorks_WhyNoFeed>the {UNIT} has had nothing to work with for {TIME}</PhobosWorks_WhyNoFeed>
   <PhobosWorks_WhyWarming>the {UNIT} has been warming up, or running out, for {TIME}</PhobosWorks_WhyWarming>
+  <PhobosWorks_WhyNoTakers>the {UNIT} has been hot for {TIME} with nobody asking for its heat</PhobosWorks_WhyNoTakers>
+  <PhobosWorks_WhyTurnaround>the {UNIT} has been shut for its turnaround for {TIME}</PhobosWorks_WhyTurnaround>
   <PhobosWorks_NowWorking>at work</PhobosWorks_NowWorking>
   <PhobosWorks_NowSwitchedOff>switched off</PhobosWorks_NowSwitchedOff>
   <PhobosWorks_NowNoPower>no power</PhobosWorks_NowNoPower>
@@ -163,6 +169,8 @@
   <PhobosWorks_NowNoFeed>nothing to work with</PhobosWorks_NowNoFeed>
   <PhobosWorks_NowWaitsFor>waits for {GOOD}</PhobosWorks_NowWaitsFor>
   <PhobosWorks_NowWarming>warming or running out</PhobosWorks_NowWarming>
+  <PhobosWorks_NowNoTakers>nobody wants its heat</PhobosWorks_NowNoTakers>
+  <PhobosWorks_NowTurnaround>at its turnaround</PhobosWorks_NowTurnaround>
   <PhobosWorks_NowStore>a store</PhobosWorks_NowStore>
   <PhobosWorks_NowFor>{STATE}, {TIME}</PhobosWorks_NowFor>
   <PhobosWorks_GaveOut>gave {AMOUNT}</PhobosWorks_GaveOut>
@@ -172,6 +180,7 @@
   <PhobosWorks_UnitTip>{UNIT}: {STATE}.\nIt {FIGURE}, {SPAN}.\n\nClick to go to it.</PhobosWorks_UnitTip>
   <PhobosWorks_StreamTag>{NUMBER} {GOOD}, {AMOUNT}</PhobosWorks_StreamTag>
   <PhobosWorks_StreamRow>{NUMBER}  {GOOD}</PhobosWorks_StreamRow>
+  <PhobosWorks_Now>now</PhobosWorks_Now>
   <PhobosWorks_StreamTip>{GOOD}, {WAY}: {ENDS}.\n{AMOUNT}, {SPAN}.</PhobosWorks_StreamTip>
   <PhobosWorks_ByPipe>by pipe</PhobosWorks_ByPipe>
   <PhobosWorks_ByHand>carried</PhobosWorks_ByHand>
@@ -202,7 +211,7 @@
   <PhobosPipe_MachineOwnsUnderside>The {MACHINE} has its own pipe beneath it. Lay this one up to its side and it joins.</PhobosPipe_MachineOwnsUnderside>
   <PhobosPipe_AlreadyHere>There is already a {PIPE} here.</PhobosPipe_AlreadyHere>
   <PhobosPipe_Deconstruct>Deconstruct pipes</PhobosPipe_Deconstruct>
-  <PhobosPipe_DeconstructDesc>Take up gas and liquid pipes and their valves, and nothing else. Pipes under the floor show while you choose. Where pipes of several goods share a cell, one goes at each pass.</PhobosPipe_DeconstructDesc>
+  <PhobosPipe_DeconstructDesc>Take up gas, liquid and heat pipes and their valves, and nothing else. Pipes under the floor show while you choose. Where pipes of several goods share a cell, one goes at each pass.</PhobosPipe_DeconstructDesc>
   <PhobosPipe_ValveLabel>Open</PhobosPipe_ValveLabel>
   <PhobosPipe_ValveDesc>Whether what the pipe carries goes through. Somebody goes to turn it. Shut, it parts the pipe in two.</PhobosPipe_ValveDesc>
   <PhobosPipe_ValveShut>Shut</PhobosPipe_ValveShut>

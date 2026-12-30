@@ -1,0 +1,68 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+  "source": "assets/phobos-chemistry/generated/works-boiler-cutaway/works-boiler-cutaway-2.png",
+  "source_sha256": "df7aa95b4deb6716927e058b3682e9eb8b7ad632ee1d343fb295bab945f44b14",
+  "target_sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.1029,
+      0.0283,
+      0.0391,
+      0.5078
+    ],
+    [
+      0.1361,
+      0.6631,
+      0.2806,
+      0.1445
+    ],
+    [
+      0.1367,
+      0.8281,
+      0.2799,
+      0.0527
+    ],
+    [
+      0.2038,
+      0.2959,
+      0.554,
+      0.1006
+    ],
+    [
+      0.2142,
+      0.4141,
+      0.5332,
+      0.0137
+    ],
+    [
+      0.2142,
+      0.4443,
+      0.5332,
+      0.0137
+    ],
+    [
+      0.2148,
+      0.4756,
+      0.5312,
+      0.0127
+    ],
+    [
+      0.2155,
+      0.5059,
+      0.5293,
+      0.0264
+    ],
+    [
+      0.8229,
+      0.6885,
+      0.1374,
+      0.1846
+    ]
+  ],
+  "date": "2026-12-30T22:32:48",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

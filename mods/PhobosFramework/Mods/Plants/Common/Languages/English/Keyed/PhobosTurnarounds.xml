@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Fouling and turnarounds: what builds up in a large plant, and the planned stop that makes it good (Framework 0.1027.0; docs/development/machines-and-chemistry/running-a-works.md, HM345 to HM353). -->
+  <PhobosTurnaround_Section>Turnaround</PhobosTurnaround_Section>
+  <PhobosTurnaround_Fouled>{SHARE} fouled</PhobosTurnaround_Fouled>
+  <PhobosTurnaround_Due>Turnaround due</PhobosTurnaround_Due>
+  <PhobosTurnaround_Overdue>now</PhobosTurnaround_Overdue>
+  <PhobosTurnaround_StandsStill>only while it works</PhobosTurnaround_StandsStill>
+  <PhobosTurnaround_In>in {TIME}</PhobosTurnaround_In>
+  <PhobosTurnaround_Fails>{PART} will fail</PhobosTurnaround_Fails>
+  <PhobosTurnaround_CostTip>{DIRT} builds up as it works.\n\n{COSTS}\n\nIts turnaround is due at half full. Put off until it is full, the {PART} will fail.</PhobosTurnaround_CostTip>
+  <PhobosTurnaround_MakesLess>Makes about {NOW} less now, and {FULL} less when full.</PhobosTurnaround_MakesLess>
+  <PhobosTurnaround_BurnsMore>Needs about {NOW} more heat for the same now, and {FULL} more when full.</PhobosTurnaround_BurnsMore>
+  <PhobosTurnaround_Takes>Takes about {TIME} with {HANDS} builders, and {GOODS}. Every part is then as new, for less than mending each alone.\n\nStart it:</PhobosTurnaround_Takes>
+  <PhobosTurnaround_Now>now</PhobosTurnaround_Now>
+  <PhobosTurnaround_AfterHarvest>after the harvest</PhobosTurnaround_AfterHarvest>
+  <PhobosTurnaround_AfterHarvestTip>The day after the first frost usually comes here, in {TIME}. Haulers bring what it takes from today.</PhobosTurnaround_AfterHarvestTip>
+  <PhobosTurnaround_PlanTip>Haulers bring what it takes from today. On its day it is shut, once everything is there.</PhobosTurnaround_PlanTip>
+  <PhobosTurnaround_NoSeasons>There is no frost here to end the growing season.</PhobosTurnaround_NoSeasons>
+  <PhobosTurnaround_FrostAllYear>There is frost here all year, so nothing is harvested in the open.</PhobosTurnaround_FrostAllYear>
+  <PhobosTurnaround_SeasonsUnknown>The colony has not yet seen a whole year here, so nobody knows when the frost comes.</PhobosTurnaround_SeasonsUnknown>
+  <PhobosTurnaround_Whole>Stop the whole works together</PhobosTurnaround_Whole>
+  <PhobosTurnaround_WholeTip>Plans the same day for every other plant of these works that has a turnaround.</PhobosTurnaround_WholeTip>
+  <PhobosTurnaround_Ask>{WHEN}, for its turnaround: {BUILDS}.\n\nAbout {TIME} without output, and {LOST} not made.\nIt takes {GOODS}.\n\nHaulers start bringing it now.</PhobosTurnaround_Ask>
+  <PhobosTurnaround_AskNow>Shut as soon as everything is there</PhobosTurnaround_AskNow>
+  <PhobosTurnaround_AskIn>Shut in {TIME}</PhobosTurnaround_AskIn>
+  <PhobosTurnaround_PartWaits>The turnaround makes it as new.</PhobosTurnaround_PartWaits>
+  <PhobosTurnaround_CallOff>Call it off</PhobosTurnaround_CallOff>
+  <PhobosTurnaround_CallOffTip>What was brought is put down beside it.</PhobosTurnaround_CallOffTip>
+  <PhobosTurnaround_CallOffSure>Close the {BUILD} up as it is? The work done so far is lost, nothing in it is made good, and what was brought is put down beside it.</PhobosTurnaround_CallOffSure>
+  <PhobosTurnaround_CalledOff>{BUILD}: turnaround called off, and closed up as it was.</PhobosTurnaround_CalledOff>
+  <PhobosTurnaround_Shut>{BUILD}: shut for its turnaround. It is opened once it has cooled.</PhobosTurnaround_Shut>
+  <PhobosTurnaround_Planned>Turnaround planned in {TIME}.</PhobosTurnaround_Planned>
+  <PhobosTurnaround_PlannedHarvest>Turnaround planned for after the harvest, in {TIME}.</PhobosTurnaround_PlannedHarvest>
+  <PhobosTurnaround_PlannedNow>Turnaround: shut as soon as everything is there.</PhobosTurnaround_PlannedNow>
+  <PhobosTurnaround_Wants>Still wanted: {GOODS}.</PhobosTurnaround_Wants>
+  <PhobosTurnaround_Cooling>Turnaround: shut, at {NOW}. It can be opened below {OPENS}.</PhobosTurnaround_Cooling>
+  <PhobosTurnaround_Working>Turnaround: {STAGE}, {SHARE} done. Room for {HANDS} builders.</PhobosTurnaround_Working>
+  <PhobosTurnaround_StageCooling>cooling</PhobosTurnaround_StageCooling>
+  <PhobosTurnaround_StageOpening>being opened</PhobosTurnaround_StageOpening>
+  <PhobosTurnaround_StageCleaning>being cleaned</PhobosTurnaround_StageCleaning>
+  <PhobosTurnaround_StageMending>being made good</PhobosTurnaround_StageMending>
+  <PhobosTurnaround_StageClosing>being closed and tested</PhobosTurnaround_StageClosing>
+  <PhobosTurnaround_WarnLabel>Turnaround overdue: {BUILD}</PhobosTurnaround_WarnLabel>
+  <PhobosTurnaround_WarnText>The {BUILD} has gone about two runs without a turnaround, and it is nearly choked with {DIRT}.\n\nWorking as it does now, its {PART} will fail in about {TIME}. Plan its turnaround in its window before then, or let it work less.</PhobosTurnaround_WarnText>
+  <PhobosTurnaround_FailedLabel>{BUILD}: part failed</PhobosTurnaround_FailedLabel>
+  <PhobosTurnaround_FailedText>The {BUILD} was worked too long without a turnaround. Its {PART} have failed, choked with {DIRT}, and it stands until they are mended.\n\nMended alone, they will fail again before long. A turnaround clears the {DIRT} and makes every part good.</PhobosTurnaround_FailedText>
+  <PhobosTurnaround_DoneLabel>Turnaround done: {BUILD}</PhobosTurnaround_DoneLabel>
+  <PhobosTurnaround_DoneText>The {BUILD} is clean and closed, and every part in it is as new.\n\nOne that burns fuel must be lit again.</PhobosTurnaround_DoneText>
+  <PhobosTurnaround_Trouble>{PART} will fail in about {TIME}: its turnaround is overdue</PhobosTurnaround_Trouble>
+  <PhobosTurnaround_LogDone>Turnaround done, every part made good.</PhobosTurnaround_LogDone>
+  <PhobosTurnaround_LogFailed>{PART}: failed, its turnaround put off too long.</PhobosTurnaround_LogFailed>
+</LanguageData>

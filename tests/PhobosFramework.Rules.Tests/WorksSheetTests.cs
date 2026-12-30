@@ -198,6 +198,9 @@ public class WorksSheetTests
         (units[1].Cause, units[1].Hours) = (PlantCause.Hands, 9);
         (units[3].Cause, units[3].Hours) = (PlantCause.SwitchedOff, 90);
         Assert.Equal(new Holdup(HoldupKind.Alone, Root: 1), WorksSheetRule.HoldsBack(units, streams));
+        // Nor a boiler that nobody asks for heat: it is ready, and holds nothing back.
+        units[3].Cause = PlantCause.NoTakers;
+        Assert.Equal(new Holdup(HoldupKind.Alone, Root: 1), WorksSheetRule.HoldsBack(units, streams));
         // A bare store with nothing on it, as a well run dry, is its own reason.
         (units[4].Cause, units[4].WaitsFor) = (PlantCause.NoFeed, -1);
         Assert.Equal(new Holdup(HoldupKind.Alone, Root: 4), WorksSheetRule.HoldsBack(units, streams));

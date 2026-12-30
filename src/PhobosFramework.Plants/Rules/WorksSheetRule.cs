@@ -367,6 +367,7 @@ public static class WorksSheetRule
     /// <summary>
     /// What to say first. A unit that waits for a good is followed up its stream to the unit that should give it, and on from there while that waits too, to the one
     /// that waits for nothing. The end of the longest such chain is told; with none, the unit that has stood longest for a reason of its own.
+    /// One switched off by its player, or that nobody asks for heat, holds nothing back.
     /// </summary>
     public static Holdup HoldsBack(IReadOnlyList<SheetUnit> units, IReadOnlyList<SheetStream> streams)
     {
@@ -383,7 +384,7 @@ public static class WorksSheetRule
         double hours = -1;
         for (int i = 0; i < units.Count; i++)
         {
-            if (units[i].Cause is PlantCause.None or PlantCause.Working or PlantCause.SwitchedOff || units[i].Hours <= hours) continue;
+            if (units[i].Cause is PlantCause.None or PlantCause.Working or PlantCause.SwitchedOff or PlantCause.NoTakers || units[i].Hours <= hours) continue;
             (best, hours) = (new Holdup(HoldupKind.Alone, Root: i), units[i].Hours);
         }
         return best;

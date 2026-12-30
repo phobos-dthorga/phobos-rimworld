@@ -79,6 +79,26 @@
   </ResearchProjectDef>
 
   <ResearchProjectDef>
+    <defName>PhobosResearch_HeatMains</defName>
+    <label>heat mains</label>
+    <description>Heat carried in pipes to where it is wanted: a works boiler, lagged pipes for steam and warm water, valves that let heat down from one to the next, and radiators that warm rooms.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>1200</baseCost>
+    <researchViewX>11</researchViewX>
+    <researchViewY>5</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_LimeBurning</li>
+      <li>Machining</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
     <defName>PhobosResearch_RocketPropellants</defName>
     <label>rocket propellants</label>
     <description>What a rocket burns: a kerosene still that cuts rocket kerosene out of chemfuel, and a cryogenic air plant that makes liquid oxygen and sends its nitrogen out by pipe.</description>

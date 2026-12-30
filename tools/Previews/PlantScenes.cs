@@ -22,7 +22,49 @@ public sealed class PlantScenes : IScenes
         scenes.Part("plant-steps-idle", "No batch asked for", Narrow, rect => Draw(rect, 0, null));
         scenes.Part("plant-book-year", "A kiln's book, last year", new Vector2(330f, 420f), rect => Book(rect, Year(), true));
         scenes.Part("plant-book-new", "A book with nothing in it yet", new Vector2(330f, 90f), rect => Book(rect, new BookPage(), true));
+        scenes.Part("plant-turnaround-clean", "A turnaround not due for a year yet", new Vector2(330f, 220f), rect => Side(rect, (ref float y, float width) => Turnaround(ref y, width, 0.35, null, null, null)));
+        scenes.Part("plant-turnaround-overdue", "A turnaround put off, and a colony that has not seen its first year out", new Vector2(330f, 250f),
+            rect => Side(rect, (ref float y, float width) => Turnaround(ref y, width, 1.93, null, null, "PhobosTurnaround_SeasonsUnknown".Translate().Resolve())));
+        scenes.Part("plant-turnaround-planned", "A turnaround planned, some of its goods still to come", new Vector2(330f, 170f), rect => Side(rect, (ref float y, float width) => Turnaround(ref y, width, 1.1,
+            "PhobosTurnaround_PlannedHarvest".Translate("11 days".Named("TIME")).Resolve() + " " + "PhobosTurnaround_Wants".Translate("steel x34 and component x2".Named("GOODS")).Resolve(), null, null)));
+        scenes.Part("plant-turnaround-working", "A turnaround under way", new Vector2(330f, 180f), rect => Side(rect, (ref float y, float width) => Turnaround(ref y, width, 1.1,
+            "PhobosTurnaround_Working".Translate(PlantTurnaround.StageLabel(TurnaroundStage.Cleaning).Named("STAGE"), "42%".Named("SHARE"), 6.Named("HANDS")).Resolve(), 0.42f, null)));
+        scenes.Part("plant-heat-ports", "What a plant gives heat mains and takes from them", new Vector2(330f, 200f), rect => Side(rect, HeatPorts));
         scenes.Part("plant-steps-last", "A batch at its last step, in a narrow window", Narrow, rect => Draw(rect, 5.4, null));
+    }
+
+    delegate void SideDrawing(ref float y, float width);
+
+    /// <summary>Something in the scrolled side of a plant's window.</summary>
+    static void Side(Rect rect, SideDrawing draw)
+    {
+        rect = rect.ContractedBy(6f);
+        Vector2 scroll = Vector2.zero;
+        Widgets.BeginScrollView(rect, ref scroll, new Rect(0f, 0f, rect.width, rect.height));
+        float y = 0f;
+        draw(ref y, rect.width);
+        Widgets.EndScrollView();
+    }
+
+    /// <summary>The turnaround's section (Framework 0.1027.0). Its figures are the crude column's, its state made up.</summary>
+    static void Turnaround(ref float y, float width, double runs, string? stage, float? progress, string? whyNoHarvest)
+    {
+        PlantTurnarounds.View view = PlantTurnarounds.StateOf(new FoulingSpec { label = "coke", makesLess = 0.3, burnsMore = 0.2 }, "furnace tubes", runs, 0, 1 / 120.0);
+        (view.Stage, view.Progress, view.WhyNoHarvest, view.Harvest) = (stage, progress, whyNoHarvest, 23);
+        view.Takes = "PhobosTurnaround_Takes".Translate("1.8 days".Named("TIME"), 6.Named("HANDS"), "steel x58 and component x3".Named("GOODS")).Resolve();
+        bool whole = false;
+        PlantTurnarounds.DrawView(ref y, width, view, ref whole, () => { }, (_, _) => { });
+    }
+
+    static void HeatPorts(ref float y, float width)
+    {
+        static PlantPort Of(string label, double celsius, Color colour) => new() { heat = new PhobosHeatGradeDef { label = label, celsius = celsius, colour = colour } };
+        PlantPort high = Of("high steam", 250, new Color(0.84f, 0.2f, 0.33f)), low = Of("low steam", 130, new Color(0.93f, 0.54f, 0.63f));
+        PlantHeatWords.DrawPorts(ref y, width, new List<HeatPort>
+        {
+            new(high) { Joined = true, Offers = 14.2, Gave = 3.62 }, new(low) { Joined = true, Asks = 1.9, Got = 1.9 }, new(low) { Joined = true, Asks = 1.9, Got = 0.4 }, new(low) { Joined = true, Asks = 1.9 },
+            new(low) { Joined = true, Ready = true }, new(low) { Joined = true }, new(low),
+        });
     }
 
     /// <summary>A plant's book in its window (Framework 0.1025.0), as wide as the window's side. Every figure is made up.</summary>

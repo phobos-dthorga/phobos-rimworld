@@ -55,6 +55,62 @@
       ],
       "note": "by its trade tag LabChemicals (row FC62: a colony may buy the acid and skip the tank); our merchants by the same tag"
     },
+    "PhobosChemistry_BoilerBurner": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the generator halls' engine parts (Chemistry 0.35.0, HM122: a works boiler's part; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosChemistry_BoilerDrum": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the generator halls' engine parts (Chemistry 0.35.0, HM122: a works boiler's part; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosChemistry_FeedPump": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the generator halls' engine parts (Chemistry 0.35.0, HM122: a works boiler's part; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosChemistry_FireTubes": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the generator halls' engine parts (Chemistry 0.35.0, HM122: a works boiler's part; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
     "PhobosLiquidOxygen": {
       "sellers": [
         "Base_Outlander_Standard",

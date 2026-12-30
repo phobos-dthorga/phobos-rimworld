@@ -59,10 +59,18 @@ public static class HeatedLineRule
     /// <summary>The heat a cell can be given now, watts: its cable's while the line has power, else its share of the spare heat, no more than its cable's.</summary>
     public static double Heat(double cableWatts, bool powered, double spareWatts) => powered ? Math.Max(0, cableWatts) : Math.Clamp(spareWatts, 0, Math.Max(0, cableWatts));
 
-    /// <summary>One cell's heat after these seconds, given at most <paramref name="heatWatts"/>; <paramref name="meanWatts"/> is what it took on average.</summary>
-    public static double Step(HeatedLineSpec spec, double kelvin, double airKelvin, double heatWatts, double seconds, out double meanWatts) =>
-        HeatedStoreRule.Step(kelvin, airKelvin, spec.kjPerKelvin * 1000, Math.Max(0, heatWatts), spec.lossWattsPerKelvin, PlantSpec.Kelvin(spec.setCelsius),
-            seconds, out meanWatts);
+    /// <summary>
+    /// One cell's heat after these seconds, given at most <paramref name="heatWatts"/>; <paramref name="meanWatts"/> is what it took on average.
+    /// <paramref name="setKelvin"/> holds it at less than its thermostat's setting, as a heat main does (Framework 0.1027.0).
+    /// </summary>
+    public static double Step(HeatedLineSpec spec, double kelvin, double airKelvin, double heatWatts, double seconds, out double meanWatts,
+        double setKelvin = double.PositiveInfinity) =>
+        HeatedStoreRule.Step(kelvin, airKelvin, spec.kjPerKelvin * 1000, Math.Max(0, heatWatts), spec.lossWattsPerKelvin,
+            Math.Min(setKelvin, PlantSpec.Kelvin(spec.setCelsius)), seconds, out meanWatts);
+
+    /// <summary>What one cell asks of a heat main that can hold it at <paramref name="setKelvin"/>, watts, over what its spare heat gives (Framework 0.1027.0, HM111).</summary>
+    public static double AsksMain(HeatedLineSpec spec, double kelvin, double airKelvin, double cableWatts, double spareWatts, double setKelvin) =>
+        FromGrid(HeatedStoreRule.AsksMain(kelvin, airKelvin, Math.Max(0, cableWatts), spec.lossWattsPerKelvin, Math.Min(setKelvin, PlantSpec.Kelvin(spec.setCelsius))), spareWatts);
 
     /// <summary>The heat one cell gave the air round it over one <see cref="Step(HeatedLineSpec, double, double, double, double, out double)"/>, joules (TF9, card tf9-room-heat).</summary>
     public static double Lost(HeatedLineSpec spec, double kelvinBefore, double kelvinAfter, double meanWatts, double seconds) =>

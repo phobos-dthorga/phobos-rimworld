@@ -48,7 +48,8 @@ public class PipeLayerRuleTests
     public void Every_good_of_every_kind_has_a_height_of_its_own_inside_one_altitude_step()
     {
         var heights = new HashSet<float>();
-        for (int kind = 0; kind < 3; kind++)
+        // Gas, liquid, heated and heat mains (Framework 0.1027.0).
+        for (int kind = 0; kind < 4; kind++)
         {
             for (int good = 0; good < PipeLayerRule.GoodsPerKind; good++)
             {

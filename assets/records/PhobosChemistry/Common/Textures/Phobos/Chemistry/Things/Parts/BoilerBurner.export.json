@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/BoilerBurner.png",
+  "source": "assets/phobos-chemistry/generated/works-boiler-parts/works-boiler-parts-1.png",
+  "source_sha256": "b4f3c053751738709bebe1c919b279f527c2ae13f27d4597afd8ddc86f4344fb",
+  "target_sha256": "5dab984c2df0d085651357c6e2862f3df618fdf2911c1c085f9027d624e32dda",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-30T22:33:01",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}
