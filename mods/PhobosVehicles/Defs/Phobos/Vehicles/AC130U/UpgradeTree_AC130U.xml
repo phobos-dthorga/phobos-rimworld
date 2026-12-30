@@ -523,6 +523,47 @@
       </ingredients>
     </li>
     <li>
+      <!-- Racks for eight GBU-39s (GS24): the two stations on her Def that need this stat. 300 kg, two real racks at 145 [P]; cost and work [A]. From above the wing hides
+           them: only the bombs show, drawn by the stores kit. -->
+      <key>WingStores</key>
+      <label>Wing bomb racks</label>
+      <displayLabel>true</displayLabel>
+      <description>A rack beneath each outer wing, for eight small guided bombs in all. Each bomb glides to the place it was given, up to 80 cells from the circle with the guns still firing, or up to 120 on a run. They are for what stands still: turrets, walls and dug-in guns. They need the navigation signal. With bombs aboard, radars see the aircraft from further away.</description>
+      <upgradeExplanation>Eight small guided bombs. Weighs 300 kg, without the bombs.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/WingStores</icon>
+      <work>4000</work>
+      <gridCoordinate>(17, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_PrecisionStrike</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_WingBombRacks</def>
+              <value>1</value>
+            </li>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-300</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>300</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>250</Steel>
+        <Plasteel>20</Plasteel>
+        <ComponentIndustrial>8</ComponentIndustrial>
+        <ComponentSpacer>1</ComponentSpacer>
+      </ingredients>
+    </li>
+    <li>
       <!-- Engine and gearbox guards (GS20), as the Spartan's (aircraft-protection.md, GP9), Splinter to Rifle, on all four engines: twice her weight, materials
            and nearly twice her work [A]. -->
       <key>EngineGuards</key>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Skies;
 using RimWorld;
 using UnityEngine;
 using Vehicles;
@@ -61,6 +62,7 @@ public partial class CompPhobosFlight
         Vector3 there = ReleaseLanding.TargetPoint(target);
         if (!ReleaseRule.InsideReach(Pose, there.x, there.z, weapon.Figures.reachCells, kind.noseDegrees)) return false;
         if (kind.shape == RunShape.Seeker) return GroundSeekers.Finds(Vehicle.Map, Vehicle.Faction, target.Thing);
+        if (kind.guidedOnly && weapon.Figures.guidance == StoreGuidance.Satellite) return NavigationSignal.On(Vehicle.Map);
         return weapon.Figures.guidance != StoreGuidance.Laser || TargetLights.Lit(Vehicle.Map, Vehicle.Faction, target, out _);
     }
 
@@ -71,30 +73,12 @@ public partial class CompPhobosFlight
     void Launch(AttackRun r, RunStore weapon, RunPlan plan, int index, RunStation station)
     {
         VehiclePawn v = Vehicle;
-        Map map = v.Map;
         PhobosAttackRunKindDef kind = weapon.Kind;
-        PhobosStoreExtension figures = weapon.Figures;
-        FlightPose left = ReleaseLanding.Point(Pose, station.Along, station.Aside);
-        float height = Mathf.Max(1f, climb * Props.flightHeightMetres);
         int now = Find.TickManager.TicksGame;
         // In the dark with no night sight, or let go unaimed, it strays by where the crew have weaved to as it leaves (AR48).
         (double Along, double Aside) strayed = DarkAimRule.Strays(index, plan.Wide, (now + v.thingIDNumber) / (double)TicksPerSecond);
-        StoreLanding landing = ReleaseLanding.Where(map, r.Line, plan, index, RunPlan.HeightMetres(this, kind), RunSpeed(kind), r.Aims, strayed);
-        FlightPose to = landing.At;
-        double cells = Math.Sqrt((to.X - left.X) * (to.X - left.X) + (to.Z - left.Z) * (to.Z - left.Z));
-        double seconds = plan.Heavy ? kind.MapFallSeconds : kind.storeSpeed > 0f ? cells / kind.storeSpeed : ReleaseRule.FallSeconds(height);
-        // A guided bomb glides: never faster over the ground than she let it go at.
-        if (plan.Targeted && kind.storeSpeed <= 0f) seconds = Math.Max(seconds, cells / Math.Max(1.0, speed));
-        MapComponent_PhobosAttackRuns.Of(map)?.Add(new StoreInAir
-        {
-            store = weapon.Def, from = v, faction = v.Faction, fromX = (float)left.X, fromZ = (float)left.Z, fromHeight = height,
-            toX = (float)to.X, toZ = (float)to.Z, heading = (float)(cells > 1 && !plan.Heavy ? FlightPathRule.HeadingTo(to.X - left.X, to.Z - left.Z, heading) : heading),
-            leftTick = now, landTick = now + Math.Max(1, (int)Math.Round(seconds * 60)), target = plan.Targeted ? landing.Target : LocalTargetInfo.Invalid,
-            stripShare = plan.StripShare, duds = plan.Duds,
-            markX = (float)to.X, markZ = (float)to.Z, windX = plan.WindX, windZ = plan.WindZ, onGround = plan.OnGround,
-        });
-        IntVec3 at = GunLineLanding.CellAt(left.X, left.Z);
-        if (at.InBounds(map)) figures.releaseSound?.PlayOneShot(new TargetInfo(at, map));
+        StoreLanding landing = ReleaseLanding.Where(v.Map, r.Line, plan, index, RunPlan.HeightMetres(this, kind), RunSpeed(kind), r.Aims, strayed);
+        (double cells, double seconds, float height) = Fly(weapon, plan, landing, station);
         // One that falls for want of the navigation signal is noted apart from those that are guided.
         string seen = plan.Falls ? "Unguided" : kind.shape.ToString();
         if (plan.ByDark && Seen.Wants("aircraft.run-dark-wide", v, seen))
@@ -117,5 +101,38 @@ public partial class CompPhobosFlight
         double apart = plan.Apart(index);
         if (Seen.WantsResult("aircraft.run-apart", apart >= 1, v, seen))
             Seen.Result("aircraft.run-apart", apart >= 1, v, weapon.Label, seen, new List<KeyValuePair<string, double>> { new("apart", apart), new("aPass", plan.Count) });
+    }
+
+    /// <summary>How long a guided one flies over so many cells from here, seconds: by its own motor, or gliding, never faster over the ground than she lets it go
+    /// at and never sooner down than it would fall.</summary>
+    public double FlySeconds(PhobosAttackRunKindDef kind, double cells) => kind.storeSpeed > 0f ? cells / kind.storeSpeed
+        : Math.Max(ReleaseRule.FallSeconds(HeightNow), cells / Math.Max(1.0, speed));
+
+    /// <summary>How high she is, metres.</summary>
+    float HeightNow => Mathf.Max(1f, climb * Props.flightHeightMetres);
+
+    /// <summary>One into the air, from the station it hung on to where it comes down: on a run, and from her circle (Framework 0.1013.0). Gives how far it goes,
+    /// how long it takes, and how high it left.</summary>
+    (double Cells, double Seconds, float MetresUp) Fly(RunStore weapon, RunPlan plan, StoreLanding landing, RunStation station)
+    {
+        VehiclePawn v = Vehicle;
+        Map map = v.Map;
+        PhobosAttackRunKindDef kind = weapon.Kind;
+        FlightPose left = ReleaseLanding.Point(Pose, station.Along, station.Aside), to = landing.At;
+        float height = HeightNow;
+        int now = Find.TickManager.TicksGame;
+        double cells = Math.Sqrt((to.X - left.X) * (to.X - left.X) + (to.Z - left.Z) * (to.Z - left.Z));
+        double seconds = plan.Heavy ? kind.MapFallSeconds : plan.Targeted || kind.storeSpeed > 0f ? FlySeconds(kind, cells) : ReleaseRule.FallSeconds(height);
+        MapComponent_PhobosAttackRuns.Of(map)?.Add(new StoreInAir
+        {
+            store = weapon.Def, from = v, faction = v.Faction, fromX = (float)left.X, fromZ = (float)left.Z, fromHeight = height,
+            toX = (float)to.X, toZ = (float)to.Z, heading = (float)(cells > 1 && !plan.Heavy ? FlightPathRule.HeadingTo(to.X - left.X, to.Z - left.Z, heading) : heading),
+            leftTick = now, landTick = now + Math.Max(1, (int)Math.Round(seconds * 60)), target = plan.Targeted ? landing.Target : LocalTargetInfo.Invalid,
+            stripShare = plan.StripShare, duds = plan.Duds,
+            markX = (float)to.X, markZ = (float)to.Z, windX = plan.WindX, windZ = plan.WindZ, onGround = plan.OnGround,
+        });
+        IntVec3 at = GunLineLanding.CellAt(left.X, left.Z);
+        if (at.InBounds(map)) weapon.Figures.releaseSound?.PlayOneShot(new TargetInfo(at, map));
+        return (cells, seconds, height);
     }
 }

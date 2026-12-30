@@ -31,6 +31,38 @@ public class ReleaseRuleTests
     public void ASalvoIsOfWhatIsReallyAboard(ReleaseSalvo salvo, int aboard, int expected) =>
         Assert.Equal(expected, ReleaseRule.Count(salvo, aboard, 24));
 
+    [Theory]
+    [InlineData(100, 0, 42)]     // Outside the circle.
+    [InlineData(10, 0, 48)]      // Inside it: the near side of the circle.
+    [InlineData(0, 58, 0)]       // On it.
+    [InlineData(0, 0, 58)]       // Its middle.
+    public void APlaceComesAsNearAsTheCirclesNearestPoint(double x, double z, double expected) =>
+        Assert.Equal(expected, ReleaseRule.NearestFromCircle(0, 0, 58, x, z), 9);
+
+    [Fact]
+    public void FromTheCircleOneMayGoInAnyDirection()
+    {
+        var here = new FlightPose(0, 0, 90);
+        Assert.True(ReleaseRule.InsideReach(here, -80, 0, 80, 180));
+        Assert.False(ReleaseRule.InsideReach(here, -80.1, 0, 80, 180));
+        Assert.False(ReleaseRule.InsideReach(here, -80, 0, 120, 45));
+    }
+
+    [Fact]
+    public void TwoWingsEmptyEvenlyAndAnEmptyStationGivesNothing()
+    {
+        var wings = new List<int> { 4, 4 };
+        var order = new List<int>();
+        for (int next = ReleaseRule.Fullest(wings); next >= 0; next = ReleaseRule.Fullest(wings))
+        {
+            order.Add(next);
+            wings[next]--;
+        }
+        Assert.Equal(new[] { 0, 1, 0, 1, 0, 1, 0, 1 }, order);
+        Assert.Equal(1, ReleaseRule.Fullest(new[] { 0, 2 }));
+        Assert.Equal(-1, ReleaseRule.Fullest(new int[0]));
+    }
+
     [Fact]
     public void AStickIsCentredOnThePointAndAnOddLastOneFallsOnTheCentreLine()
     {

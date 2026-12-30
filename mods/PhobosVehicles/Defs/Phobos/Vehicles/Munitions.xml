@@ -116,4 +116,73 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- The GBU-39 (piece gs-s6.3; docs/development/aircraft/vehicle-ac130u.md, GS24 and GS40): 130 kg [S], 1.8 m long [P], 16 kg of explosive [S]. Made whole: its real empty
+       weight in steel, 3.5 chemfuel a kilogram of explosive, and some FSX with Combat Extended. Damage, blast, parts and work are authored [A]. -->
+  <ThingDef ParentName="PhobosMunitionBase">
+    <defName>PhobosHung_BombSmallGuided</defName>
+    <label>GBU-39 bomb</label>
+    <description>A 130 kg bomb that folds out wings and glides to the place it was given, by the navigation signal. It is small and hard: made for turrets, walls and dug-in guns.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Munitions/BombSmallGuided</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5, 1.5)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>130</Mass>
+      <Flammability>1</Flammability>
+      <WorkToMake>2500</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>200</Steel>
+      <Chemfuel>56</Chemfuel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_PrecisionStrike</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_SmallGuidedBomb</storeClass>
+        <plainly>130 kg gliding bomb, satellite-guided</plainly>
+        <perStation>4</perStation>
+        <outsideSquareMetres>0.04</outsideSquareMetres>
+        <outsideLoss>0.005</outsideLoss>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_GlideBombs</kind>
+        <damageAmount>90</damageAmount>
+        <blastRadius>2.9</blastRadius>
+        <guidance>Satellite</guidance>
+        <reachCells>120</reachCells>
+        <driftCellsPerSecond>3</driftCellsPerSecond>
+        <fallingPath>Phobos/Vehicles/Munitions/BombSmallGuided</fallingPath>
+        <drawLength>2.1</drawLength>
+        <drawWidth>0.45</drawWidth>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>2.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <damageAmountBase>90</damageAmountBase>
+        <startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+        <startWickOnDamageTaken>
+          <li>Flame</li>
+        </startWickOnDamageTaken>
+        <wickTicks>70~150</wickTicks>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

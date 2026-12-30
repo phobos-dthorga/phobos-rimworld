@@ -184,6 +184,22 @@ public static class ReleaseRule
         return Math.Abs(FlightPathRule.Turn(from.Heading, FlightPathRule.HeadingTo(dx, dz, from.Heading))) <= degreesOffNose;
     }
 
+    /// <summary>How near a place ever comes to an aircraft on this circle, cells: from the circle's nearest point, whether the place is inside it or out.</summary>
+    public static double NearestFromCircle(double centreX, double centreZ, double radius, double x, double z) =>
+        Math.Abs(Math.Sqrt((x - centreX) * (x - centreX) + (z - centreZ) * (z - centreZ)) - Math.Max(0, radius));
+
+    /// <summary>The number of the fullest of these stations, the first of equals: letting one go at a time from it empties two wings evenly. Below 0 with
+    /// nothing on any.</summary>
+    public static int Fullest(IReadOnlyList<int> counts)
+    {
+        int fullest = -1;
+        for (int i = 0; i < counts.Count; i++)
+        {
+            if (counts[i] > 0 && (fullest < 0 || counts[i] > counts[fullest])) fullest = i;
+        }
+        return fullest;
+    }
+
     /// <summary>How far past its last known aim point a thing lands that flew its last seconds without guidance (authored, cells a second).</summary>
     public static double DriftCells(double secondsBlind, double cellsPerSecond) => Math.Max(0, secondsBlind) * Math.Max(0, cellsPerSecond);
 

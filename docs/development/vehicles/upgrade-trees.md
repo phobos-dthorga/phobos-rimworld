@@ -23,6 +23,7 @@ flowchart TB
   TelevisionSet["Television set"]
   StrikeRadar["Strike radar"]
   FireControl["Fire-control console"]
+  WingStores["Wing bomb racks"]
   EngineGuards["Engine and gearbox guards"]
   HeavyEngineGuards["Heavy engine guards"]
   ArmouredGlazing["Armoured glazing"]

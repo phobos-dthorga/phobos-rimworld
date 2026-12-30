@@ -259,6 +259,7 @@ public partial class CompPhobosFlight
         Scribe_Values.Look(ref practiceRounds, "PhobosFlight_PracticeRounds", 0);
         Scribe_Collections.Look(ref runSalvoes, "PhobosFlight_RunSalvoes", LookMode.Def, LookMode.Value);
         ExposeTestStores();
+        ExposeCircle();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         runSalvoes ??= new Dictionary<PhobosAttackRunKindDef, ReleaseSalvo>();
         if (run is { kind: null }) run = null;
@@ -318,7 +319,10 @@ public partial class CompPhobosFlight
     // ---- Refusals ----
 
     /// <summary>Why she may not fly a run with this weapon now, before any line is laid, or null (AR1: the button is greyed with this).</summary>
-    public string? RunRefusal(RunWeapon weapon)
+    public string? RunRefusal(RunWeapon weapon) => AloftRefusal() ?? PilotView.NightRunRefusal(Vehicle) ?? weapon.Refusal();
+
+    /// <summary>Why she may let nothing go now, whatever it is, or null: not flying steadily, busy, or short of crew.</summary>
+    string? AloftRefusal()
     {
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
@@ -328,7 +332,7 @@ public partial class CompPhobosFlight
         if (Dropping) return "PhobosAirdrop_RefuseBusy".Translate(who).Resolve();
         if (!v.HasEnoughOperators) return "PhobosFlight_RefuseCrew".Translate(who).Resolve();
         if (v.GetComp<CompPhobosSling>() is { Load: { } load }) return "PhobosAttackRun_RefuseLoad".Translate(who, load.LabelShort.Named("LOAD")).Resolve();
-        return PilotView.NightRunRefusal(v) ?? weapon.Refusal();
+        return null;
     }
 
     // ---- Orders ----

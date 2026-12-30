@@ -30,7 +30,7 @@ public static class RunGizmos
         VehiclePawn vehicle = flight.Vehicle;
         NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
         bool any = false, lines = false, heavy = false;
-        List<PhobosAttackRunKindDef>? salvoes = null;
+        List<PhobosAttackRunKindDef>? salvoes = null, circles = null;
         foreach (RunWeapon weapon in AttackRunWeapons.Of(flight))
         {
             any = true;
@@ -40,11 +40,17 @@ public static class RunGizmos
             if (kind.shape == RunShape.GunLine) lines = true;
             else if (kind.salvoes.Count > 1 && salvoes?.Contains(kind) != true) (salvoes ??= new List<PhobosAttackRunKindDef>()).Add(kind);
             string key = weapon.Key;
+            if (kind.circleReachCells > 0f && circles?.Contains(kind) != true) (circles ??= new List<PhobosAttackRunKindDef>()).Add(kind);
+            if (weapon is RunStore store && flight.FromCircle(kind))
+            {
+                yield return FromCircle(flight, store);
+                continue;
+            }
             NamedArgument kindName = kind.label.Named("KIND"), name = weapon.Label.Named("WEAPON"), aboard = weapon.Rounds.Named("ROUNDS"),
                 pass = weapon.PassMost.Named("PASS"), units = kind.unitsLabel.Named("UNITS");
             var run = new Command_PhobosRun
             {
-                Choices = large ? () => BurstOptions(flight) : null,
+                Choices = large ? () => BurstOptions(flight) : kind.circleReachCells > 0f ? () => CircleOptions(flight, kind) : null,
                 defaultLabel = "PhobosAttackRun_Button".Translate(weapon.Label.CapitalizeFirst().Named("WEAPON")),
                 defaultDesc = kind.Targeted ? "PhobosAttackRun_ButtonDescTargets".Translate(who, kindName, name, aboard, pass, units)
                     : large ? "PhobosBurst_ButtonDesc".Translate(who, name, BurstName(flight.BurstOnGround).Named("BURST"), aboard)
@@ -54,10 +60,22 @@ public static class RunGizmos
                 action = () => PassTargeter.Begin(new PlacedAttackRun(flight, key)),
                 onHover = () => AttackRunView.Example(flight, key),
             };
+            if (kind.circleReachCells > 0f)
+                run.defaultDesc += "\n\n" + "PhobosCircle_SetToRun".Translate(kind.circleReachCells.ToString("0").Named("REACH")).Resolve();
             if (flight.RunRefusal(weapon) is { } refused) run.Disable(refused);
             yield return run;
         }
         if (!any) yield break;
+        if (flight.CircleAims.Count > 0)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "PhobosCircle_Cancel".Translate(),
+                defaultDesc = "PhobosCircle_CancelDesc".Translate(who, flight.CircleAims.Count.Named("COUNT")),
+                icon = Icon("BreakOff"),
+                action = flight.CancelCircle,
+            };
+        }
         if (flight.Run != null)
         {
             yield return new Command_Action
@@ -73,8 +91,35 @@ public static class RunGizmos
             defaultLabel = "PhobosAttackRun_SettingsChoices".Translate(Choices(flight, lines, heavy, salvoes).Named("CHOICES")),
             defaultDesc = "PhobosAttackRun_SettingsDesc".Translate(who),
             icon = Icon("RunSettings"),
-            action = () => Find.WindowStack.Add(new FloatMenu(Options(flight, lines, heavy, salvoes))),
+            action = () => Find.WindowStack.Add(new FloatMenu(Options(flight, lines, heavy, salvoes, circles))),
         };
+    }
+
+    /// <summary>The button of a weapon let go from wherever she flies (Framework 0.1013.0; GS37). Its description says which way it is set.</summary>
+    static Command_PhobosRun FromCircle(CompPhobosFlight flight, RunStore weapon)
+    {
+        PhobosAttackRunKindDef kind = weapon.Kind;
+        string key = weapon.Key;
+        var button = new Command_PhobosRun
+        {
+            Choices = () => CircleOptions(flight, kind),
+            defaultLabel = "PhobosCircle_Button".Translate(weapon.Label.CapitalizeFirst().Named("WEAPON")),
+            defaultDesc = "PhobosCircle_ButtonDesc".Translate(flight.Vehicle.LabelShort.Named("VEHICLE"), weapon.Label.Named("WEAPON"), kind.circleReachCells.ToString("0").Named("REACH"),
+                weapon.Figures.reachCells.ToString("0").Named("RUNREACH"), weapon.Rounds.Named("ROUNDS"), kind.unitsLabel.Named("UNITS"), kind.maxTargets.Named("MOST")),
+            icon = weapon.Icon,
+            action = () => PassTargeter.Begin(new PlacedCircleRelease(flight, key)),
+            onHover = () => AttackRunView.Ring(flight, kind.circleReachCells),
+        };
+        if (flight.CircleRefusal(weapon) is { } refused) button.Disable(refused);
+        return button;
+    }
+
+    /// <summary>How one kind is let go: from wherever she flies, or on a run.</summary>
+    static IEnumerable<FloatMenuOption> CircleOptions(CompPhobosFlight flight, PhobosAttackRunKindDef kind)
+    {
+        NamedArgument units = kind.unitsLabel.CapitalizeFirst().Named("UNITS");
+        yield return new FloatMenuOption("PhobosCircle_OptionCircle".Translate(units), () => flight.SetFromCircle(kind, true));
+        yield return new FloatMenuOption("PhobosCircle_OptionRun".Translate(units), () => flight.SetFromCircle(kind, false));
     }
 
     /// <summary>The choices as they stand, in few words: the line where she has a gun, each kind's salvo, where a heavy bomb bursts, and whether she comes round again.</summary>
@@ -88,7 +133,7 @@ public static class RunGizmos
         return words.ToCommaList();
     }
 
-    static List<FloatMenuOption> Options(CompPhobosFlight flight, bool lines, bool heavy, List<PhobosAttackRunKindDef>? salvoes)
+    static List<FloatMenuOption> Options(CompPhobosFlight flight, bool lines, bool heavy, List<PhobosAttackRunKindDef>? salvoes, List<PhobosAttackRunKindDef>? circles)
     {
         var options = new List<FloatMenuOption>();
         if (lines)
@@ -106,6 +151,7 @@ public static class RunGizmos
             }
         }
         if (heavy) options.AddRange(BurstOptions(flight));
+        for (int i = 0; circles != null && i < circles.Count; i++) options.AddRange(CircleOptions(flight, circles[i]));
         options.Add(new FloatMenuOption("PhobosAttackRun_OptionOnce".Translate(), () => flight.SetRunAgain(false)));
         options.Add(new FloatMenuOption("PhobosAttackRun_OptionAgain".Translate(), () => flight.SetRunAgain(true)));
         return options;

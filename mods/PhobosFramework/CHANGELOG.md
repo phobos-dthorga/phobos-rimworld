@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1013.0] - 2026-12-30 - Draft
+
+Letting guided weapons go from a circle, piece slice gs-s6.3 (docs/development/aircraft/vehicle-ac130u.md, "Wing bombs, and letting go from the circle"), in one commit with D'thorga Vehicles 0.206.0. The rules are the owner's cards of 30 Dec 2026: "Your choice each time" and "One button, right-click to change".
+No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft can let a guided bomb go from its circle, with its guns still firing.** For weapons made for it, press the button and then the target. Right-click the button to choose a run instead. A bomb waits aboard until its target is in reach, and the aircraft's text says what it waits for.
+
+### Changed
+
+- **Up to four bombs of one rack are drawn beneath an aircraft**, where three were.
+
+### For modders
+
+- PhobosAttackRunKindDef has circleReachCells, for guided kinds: how far a target may lie, in any direction, for one to be let go from wherever the aircraft flies. guidedOnly keeps a weapon aboard when there is no navigation signal. A station has gapCells, how far apart its bombs are drawn. All are in docs/vehicle-systems-modding.md.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Targets still waiting are forgotten if you go back.
+
 ## [0.1012.0] - 2026-12-30 - Draft
 
 What the AC-130U Spooky II's fire-control console stands on, piece slice gs-s6.2 (docs/development/aircraft/vehicle-ac130u.md, "As built: the Ghostrider's fits"), in one commit with D'thorga Vehicles 0.205.0. The rule is the owner's card of 30 Dec 2026, "One console, six people".

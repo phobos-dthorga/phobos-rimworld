@@ -82,6 +82,12 @@ public class PhobosAttackRunKindDef : Def
     public int maxTargets = 1;
     public float noseDegrees = 60f;
     public float secondsBetween = 1.5f;
+    /// <summary>For guided kinds, how far off its target may lie, in any direction, for one to be let go from wherever she flies, with no line and her way
+    /// unchanged (Framework 0.1013.0). The player then chooses between that and a run, on the button. 0: on a run only.</summary>
+    public float circleReachCells;
+    /// <summary>One that glides on wings folded out by its own steering (Framework 0.1013.0): with no navigation signal it is no use as a plain bomb, so it stays
+    /// aboard, where another kind's falls.</summary>
+    public bool guidedOnly;
     /// <summary>What it fires or lets go of, in the plural, and the word for one that is gone: "rounds" and "fired", "bombs" and "released".</summary>
     [MustTranslate] public string unitsLabel = "rounds";
     [MustTranslate] public string goneLabel = "fired";
@@ -141,6 +147,7 @@ public class PhobosAttackRunKindDef : Def
             if (leastGapCells < 0f || gapCells < leastGapCells || mostGapCells < gapCells) yield return "gapCells lies between leastGapCells and mostGapCells";
             if (Targeted && (releaseCells <= 0f || maxTargets < 1 || secondsBetween <= 0f || noseDegrees <= 0f))
                 yield return "a guided kind has releaseCells, maxTargets, noseDegrees and secondsBetween above 0";
+            if (circleReachCells < 0f || (circleReachCells > 0f && !Targeted)) yield return "circleReachCells is for a guided kind, and not below 0";
             if (shape is RunShape.Rockets or RunShape.Seeker && (releaseCells <= 0f || storeSpeed <= 0f))
                 yield return "a kind that flies by its own motor has releaseCells and storeSpeed above 0";
             if (shape == RunShape.Heavy && (realFallSeconds <= 0f || windTaken is < 0f or > 1f || storesAPass != 1))

@@ -4,6 +4,25 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.206.0] - 2026-12-30 - Draft
+
+The third of the AC-130J Ghostrider's fits for the AC-130U Spooky II, slice gs-s6.3 (docs/development/aircraft/vehicle-ac130u.md, "Wing bombs, and letting go from the circle"), in one commit with D'thorga Framework 0.1013.0, which it needs. The owner's go of 30 Dec 2026: "Yup, proceed!"
+The bomb's picture is AI-generated and was picked by the owner on 29 Dec 2026; the button's is drawn by script. Weights, costs and figures are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Eight small guided bombs beneath the Spooky II's wings.** Fit the wing bomb racks, after precision strike package. Each bomb glides to the place it was given, in any weather: up to 80 cells from the circle with the guns still firing, or up to 120 on a run. They are for turrets, walls and dug-in guns; whoever walks away is missed.
+- **The GBU-39 bomb**, made at a machining table or fabrication bench: 200 steel, 56 chemfuel, 3 components and 1 advanced component, and 4 FSX too with Combat Extended. Arms dealers may sell it.
+
+### Changed
+
+- **Precision strike package unlocks the wing bomb racks and their bombs too.**
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before you go back to an older version, take the bombs and the wing bomb racks off, and sell or use the bombs in store.
+
 ## [0.205.0] - 2026-12-30 - Draft
 
 The first two of the AC-130J Ghostrider's fits for the AC-130U Spooky II, slice gs-s6.1 and slice gs-s6.2 (docs/development/aircraft/vehicle-ac130u.md, "As built: the Ghostrider's fits"), in one commit with D'thorga Framework 0.1012.0, which it needs, and D'thorga Signals and Society 0.617.1. The owner's go of 30 Dec 2026: "Yup, proceed!"

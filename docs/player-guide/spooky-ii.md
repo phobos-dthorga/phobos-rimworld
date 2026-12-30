@@ -72,6 +72,26 @@ out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is i
 - **Racks are inside.** With the forward racks wrecked the 25 or the 30 mm is silent; with the aft ones, the other two. In a fire, the rounds in them go off (Combat
   Extended).
 
+## Its bombs
+
+**Eight GBU-39 bombs, four beneath each outer wing**, after **precision strike package**. Small and hard, for what stands still: turrets, walls and dug-in guns.
+
+1. **Fit the wing bomb racks.** Make the bombs at a machining table or fabrication bench: 200 steel, 56 chemfuel, 3 components and 1 advanced component (4 FSX too with Combat Extended).
+   Arms dealers may sell them.
+2. **On the ground, choose them on its load screen**: left and right wing rack. Haulers hang them.
+3. **In the air, press From the circle and press on a target.** Hold **Shift** to mark up to four first. **Right-click the button** to choose a run instead.
+
+| | From the circle | On a run |
+| --- | --- | --- |
+| Reach | 80 cells, in any direction | 120 cells ahead |
+| Its guns | Keep firing | Silent until it is back |
+| Its way | Unchanged | It leaves the circle, flies a line and comes back |
+
+- **They glide, so they are slow**: 80 cells take 11 to 15 seconds. Someone who walks away is missed. Weather and darkness make no difference.
+- **A bomb waits aboard until its target is in reach.** The aircraft's text says what it waits for, and **Keep the rest aboard** calls it off.
+- **Nothing asks again after the press**: read how many of yours are inside first.
+- **A mountain's roof stops them.** With bombs aboard, radars see the aircraft from a little further.
+
 ## Its sensors
 
 Each works only with somebody in its seat. **Fit one of the last two for a second target.** With the **fire-control console** the fire control officer works all
@@ -121,9 +141,11 @@ three alone.
 | **Engine and gearbox guards** (after **aircraft armour**), then **heavy engine guards** (after **heavy aircraft armour**) | All four engines and gearboxes stop rifle rounds, then rifle rounds made to pierce armour. 600 kg each, carried as cargo |
 | **Armoured glazing** (after **aircraft armour**) | The cockpit's glass cracks far less often. 170 kg carried as cargo |
 | **Spall liner** (Combat Extended; after **aircraft armour**) | Ten panels, 250 kg carried as cargo, behind the plates round its crew ([what spall is](truck-armour.md#spall)); re-lined once a tenth is worn |
+| **Wing bomb racks** (after **precision strike package**) | [Eight small guided bombs](#its-bombs): 300 kg carried as cargo. The bombs count in its take-off weight, not as cargo |
 
-**Everything with three guns weighs about 5,050 kg**, more than its cargo room; with the 30 mm, about 4,250. Choose, or leave no room for spare rounds.
+**Everything with three guns weighs about 5,350 kg**, more than its cargo room; with the 30 mm, about 4,550. Choose, or leave no room for spare rounds.
 
 The fittings other aircraft take go on it too: [safer fuel tanks](vehicle-damage-and-repairs.md#fuel-tanks), or the **early-warning dome** ([avionics](aircraft-and-sling-loads.md#avionics)).
 
 <!-- guide covers: Phobos_AC130U at read-this-first-gotchas -->
+<!-- guide covers: PhobosHung_BombSmallGuided at its-bombs -->

@@ -8,6 +8,36 @@
   <PhobosAttackRun_ButtonDesc>Fly a {KIND} with the {VEHICLE}'s {WEAPON}. Lay the line on the map: press where it starts, or press and drag to point it. The aircraft joins the line, flies it low and straight, fires along it and turns away.\n\nRounds aboard: {ROUNDS}. One pass fires up to {PASS}.</PhobosAttackRun_ButtonDesc>
   <PhobosAttackRun_ButtonDescStores>Fly an attack run with the {VEHICLE}'s {WEAPON} ({KIND}). Press where they should come down, or press and drag to point the run. The aircraft joins its line, flies it straight, lets them go in time for that place and turns away.\n\nAboard: {ROUNDS} {UNITS}. One pass lets go of {PASS} at most.</PhobosAttackRun_ButtonDescStores>
   <PhobosAttackRun_ButtonDescTargets>Fly an attack run with the {VEHICLE}'s {WEAPON} ({KIND}). Press on a target; hold Shift to mark more than one first. The aircraft lets one go at each from anywhere inside its reach, and turns away.\n\nAboard: {ROUNDS} {UNITS}. One run takes up to {PASS} targets.</PhobosAttackRun_ButtonDescTargets>
+  <PhobosAttackRun_RefuseNoSignal>There is no navigation signal here, so the {WEAPON} cannot find its way. It stays aboard.</PhobosAttackRun_RefuseNoSignal>
+
+  <!-- Guided weapons let go from wherever she flies (Framework 0.1013.0; docs/development/aircraft/vehicle-ac130u.md, GS37). -->
+  <PhobosCircle_Button>From the circle: {WEAPON}</PhobosCircle_Button>
+  <PhobosCircle_ButtonDesc>Let go of the {VEHICLE}'s {WEAPON} at a target while it flies on as it is, its guns still firing. Press on a target; hold Shift to mark more than one first. Each leaves once its target is within {REACH} cells, in any direction.\n\nSet to: from the circle. Right-click to set it to a run instead: the aircraft leaves its circle, flies a line, reaches {RUNREACH} cells and comes back.\n\nAboard: {ROUNDS} {UNITS}. Up to {MOST} targets at once.</PhobosCircle_ButtonDesc>
+  <PhobosCircle_SetToRun>Set to: on a run. Right-click to let it go from the circle instead, at a target within {REACH} cells, with the guns still firing.</PhobosCircle_SetToRun>
+  <PhobosCircle_OptionCircle>{UNITS}: let go from the circle, guns still firing</PhobosCircle_OptionCircle>
+  <PhobosCircle_OptionRun>{UNITS}: let go on a run, from further away</PhobosCircle_OptionRun>
+  <PhobosCircle_Cancel>Keep the rest aboard</PhobosCircle_Cancel>
+  <PhobosCircle_CancelDesc>The {VEHICLE} still has {COUNT} to let go. Call them off: they stay aboard. Whatever has already left still lands.</PhobosCircle_CancelDesc>
+  <PhobosCircle_RefuseMany>It has {COUNT} {UNITS} still to let go, and takes no more targets until one has left.</PhobosCircle_RefuseMany>
+  <PhobosCircle_RefuseFar>{TARGET} is never within {REACH} cells from here. Move the circle nearer, or set the weapon to a run (right-click its button).</PhobosCircle_RefuseFar>
+  <PhobosCircle_MsgOrdered>The {VEHICLE} lets go of {COUNT} {UNITS} as the targets come within reach.</PhobosCircle_MsgOrdered>
+  <PhobosCircle_MsgCancelled>The {VEHICLE} keeps the rest aboard: {COUNT} called off.</PhobosCircle_MsgCancelled>
+  <PhobosCircle_MsgEmpty>The {VEHICLE} has nothing left to let go at {TARGET}.</PhobosCircle_MsgEmpty>
+  <PhobosCircle_MsgGone>The {VEHICLE} keeps one aboard: {TARGET} is gone.</PhobosCircle_MsgGone>
+  <PhobosCircle_Inspect>To let go: {COUNT}. {WHY}</PhobosCircle_Inspect>
+  <PhobosCircle_WaitsNone>The next leaves now.</PhobosCircle_WaitsNone>
+  <PhobosCircle_WaitsBusy>They wait for steady flight over the map.</PhobosCircle_WaitsBusy>
+  <PhobosCircle_WaitsFar>The first waits until {TARGET} is within reach.</PhobosCircle_WaitsFar>
+  <PhobosCircle_WaitsMountain>The first waits: {TARGET} is under a mountain's roof.</PhobosCircle_WaitsMountain>
+  <PhobosCircle_WaitsNoLight>The first waits: nothing lights {TARGET}.</PhobosCircle_WaitsNoLight>
+  <PhobosCircle_WaitsNoSignal>They wait: there is no navigation signal here.</PhobosCircle_WaitsNoSignal>
+  <PhobosCircle_WaitsNotSending>The first waits: {TARGET} is not transmitting.</PhobosCircle_WaitsNotSending>
+  <PhobosCircle_WaitsOpening>The first waits for the bay's doors.</PhobosCircle_WaitsOpening>
+  <PhobosCircle_PlacerTitle>From the circle: {WEAPON}</PhobosCircle_PlacerTitle>
+  <PhobosCircle_PlacerParts>The aircraft flies on as it is. Each leaves once its target is within {REACH} cells (the ring).</PhobosCircle_PlacerParts>
+  <PhobosCircle_PlacerWhole>{COUNT} {UNITS}; {FRIENDS} of ours inside; the first target is {CELLS} cells away, about {SECONDS} s.</PhobosCircle_PlacerWhole>
+  <PhobosCircle_PlacerKeys>Press on a target: order. Shift and press: mark one more first. Arrows: move a cell. Enter: order. Escape or right press: leave.</PhobosCircle_PlacerKeys>
+
   <PhobosAttackRun_BreakOff>Break off</PhobosAttackRun_BreakOff>
   <PhobosAttackRun_BreakOffDesc>End the {VEHICLE}'s attack run at once. It goes back to its circle, or holds. Whatever has already left still lands.</PhobosAttackRun_BreakOffDesc>
   <PhobosAttackRun_SettingsChoices>Runs: {CHOICES}</PhobosAttackRun_SettingsChoices>

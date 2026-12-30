@@ -1984,6 +1984,8 @@ Something an aircraft lets go of names its kind on its own ThingDef:
 | `gapCells`, `leastGapCells`, `mostGapCells` | The gap along the line, and how far the player's drag may close or open it (4, 2, 16). |
 | `storesAPass`, `salvoes` | The most a pass lets go (24), and the choices offered: `One`, `Pair`, `Half`, `All`. |
 | `maxTargets`, `noseDegrees`, `secondsBetween` | For guided kinds: targets a run takes (1), how far off the nose one may lie (60) and the time between two leaving (1.5). |
+| `circleReachCells` | For guided kinds (Framework 0.1013.0): how far off its target may lie, in any direction, for one to be let go **from wherever the aircraft flies**, with no line and its way unchanged; the player then chooses on the button. 0: on a run only (0). |
+| `guidedOnly` | One that glides on its own steering: with no navigation signal it stays aboard, where another falls as a plain bomb (false). |
 | `wideCells` | How far from its mark each may land in any light, cells (0); `darkWideCells` comes on top. |
 | `realFallSeconds`, `windTaken` | For `Heavy`: how long it falls in reality (26; the map takes half), and the share of the wind's speed it takes on (0.5). |
 | `unitsLabel`, `goneLabel` | The words for what it fires and for one that has gone (`rounds`, `fired`). |
@@ -2064,6 +2066,7 @@ Give the vehicle the comp:
 | `carrier` | The item that must hang there first, a pylon or a rail (none). Its Def has `PhobosStoreCarrierExtension`: `outsideSquareMetres` (0.1), `outsideLoss` (0.03), `hungLook`. |
 | `part` | The vehicle part it hangs from, or whose door covers it. A hit there reaches what hangs there, and a bay whose part is badly hurt is jammed. |
 | `aside`, `along` | Cells to the right of the aircraft's middle and ahead of it: where it shows on the picture, and where a bomb falls from. |
+| `gapCells` | How far apart a rack's bombs are drawn (0: as close as they are wide). |
 | `twin` | The station opposite, which "both sides at once" fills too. |
 | `needs` | A vehicle stat: she has the station only while it is above 0, so an upgrade can bring one (none). |
 | `racks` | How many of a class go there, in place of each store's own `perStation`: `<li><storeClass>PhobosStoreClass_Incendiary</storeClass><most>12</most></li>` (none). |
@@ -2089,7 +2092,7 @@ A store's own Def has this extension, and `PhobosStoreExtension` too when a run 
 | `burstShare` | The share of its weight that counts as explosive then (1); less for a load that only burns. |
 | `hungLook` | How it is drawn on the aircraft (Framework 0.1003.0): `path` (its own picture), `length` (2) and `width` (0.6) in cells. None: a bomb as it falls, anything else as it lies. |
 
-**What hangs outside is drawn** beneath the body at its station, nose up, so the wing covers part of it. Up to three of a rack show, side by side. A `Graphic_StackCount` item needs a `hungLook` with
+**What hangs outside is drawn** beneath the body at its station, nose up, so the wing covers part of it. Up to four of a rack show, side by side. A `Graphic_StackCount` item needs a `hungLook` with
 a `path`, or nothing is drawn. **For your own pictures of open doors**, a look in `CompProperties_PhobosNodeLooks` takes `<when>PhobosBaysOpen</when>` (the bay doors are open) or
 `<when>PhobosLiftOpen</when>` (a jet's lift system holds it up).
 

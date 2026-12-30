@@ -171,7 +171,7 @@ public sealed class RunPlan
             held.Add((stations[i].Id, stations[i].Aside, stations[i].Count));
             aboard += stations[i].Count;
         }
-        bool falls = store.Figures.guidance == StoreGuidance.Satellite && !NavigationSignal.On(map);
+        bool falls = store.Figures.guidance == StoreGuidance.Satellite && !kind.guidedOnly && !NavigationSignal.On(map);
         double thrown = ReleaseRule.ThrowCells(speed, HeightMetres(flight, kind));
         int count;
         if (kind.Targeted) count = falls ? Math.Min(1, aboard) : Math.Min(Math.Min(Math.Max(1, aims?.Targets.Count ?? 0), aboard), kind.maxTargets);

@@ -907,6 +907,42 @@
       <!-- Her guns, once fitted: a Def without this comp cannot hold one. Colonists fill their racks straight from storage. -->
       <li Class="Vehicles.CompProperties_VehicleTurrets" />
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosGunLoading" />
+      <!-- A rack for four small bombs under each outer wing, outboard of the engines, there while the upgrade is fitted (GS24; D'thorga Vehicles 0.206.0). Where they stand
+           and how far apart is the exporter's, measured on the picture [A]: 14.5 m out, a metre between two. Four bombs are 520 kg. Keys are saved: never rename one. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosStores">
+        <stations>
+          <li>
+            <key>LeftWingRack</key>
+            <label>left wing rack</label>
+            <place>Wing</place>
+            <mostKilograms>600</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_SmallGuidedBomb</li>
+            </classes>
+            <part>LeftWing</part>
+            <aside>-17.04</aside>
+            <along>2.8</along>
+            <gapCells>1.175</gapCells>
+            <twin>RightWingRack</twin>
+            <needs>Phobos_WingBombRacks</needs>
+          </li>
+          <li>
+            <key>RightWingRack</key>
+            <label>right wing rack</label>
+            <place>Wing</place>
+            <mostKilograms>600</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_SmallGuidedBomb</li>
+            </classes>
+            <part>RightWing</part>
+            <aside>17.04</aside>
+            <along>2.8</along>
+            <gapCells>1.175</gapCells>
+            <twin>LeftWingRack</twin>
+            <needs>Phobos_WingBombRacks</needs>
+          </li>
+        </stations>
+      </li>
       <!-- Damage pictures while a part is below 60% health, and the cockpit's cracked glass, as the C-27J's. Each is cut to its own marks: drawSize and
            offsets are AC130U.layout.json's, printed by scripts/art/vehicle_looks.py xml; tests/test_vehicle_looks.py holds them. -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">

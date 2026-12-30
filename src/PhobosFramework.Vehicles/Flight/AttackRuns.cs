@@ -157,7 +157,7 @@ public static class GunLineLanding
 /// A run laid out (AR4): the line, what is fired or let go along it, the way onto it, where every one lands, who of ours is in it, and why it may
 /// not be flown. Built by one function for the placer's preview, for the order and for the run as it is drawn in flight. Holds nothing saved.
 /// </summary>
-public sealed class RunLayout : PassLayout
+public sealed partial class RunLayout : PassLayout
 {
     public PhobosAttackRunKindDef Kind = null!;
     public RunPlan Plan = null!;
@@ -215,7 +215,7 @@ public sealed class RunLayout : PassLayout
         CountFriends(layout, map, vehicle);
         if (!judge) return layout;
         NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
-        if (weapon.Refusal() is { } empty) layout.Refusal = empty;
+        if ((weapon.Refusal() ?? NoSignal(weapon, map)) is { } empty) layout.Refusal = empty;
         else if (!GunLineLanding.CellAt(line.X, line.Z).InBounds(map)) layout.Refusal = "PhobosAttackRun_RefuseOffMap".Translate().Resolve();
         else if (layout.Plan.Count <= 0 || (layout.Plan.Stores && layout.Landings.TrueForAll(l => l.Meets == RoundMeets.OffMap)))
             layout.Refusal = "PhobosAttackRun_RefuseNoLine".Translate(who).Resolve();

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
 using Vehicles;
@@ -202,6 +203,15 @@ public sealed class RunStore : RunWeapon
             if (asked[i].Id == id) return asked[i];
         }
         return new RunStation(id, 0, 0, 0);
+    }
+
+    /// <summary>The station with the most of them, the first of equals; null where none may leave.</summary>
+    public RunStation? Fullest()
+    {
+        asked.Clear();
+        Holder.Stations(Def, asked);
+        int fullest = ReleaseRule.Fullest(asked.ConvertAll(static s => s.Count));
+        return fullest < 0 ? null : asked[fullest];
     }
 
     public override string? Refusal()

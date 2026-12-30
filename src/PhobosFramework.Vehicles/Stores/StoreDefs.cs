@@ -121,6 +121,8 @@ public class StationSpec
     public string? part;
     /// <summary>Where it lies from her middle, cells: to her right (below 0 to her left), and ahead.</summary>
     public float aside, along;
+    /// <summary>How far apart its rack holds them side by side, cells, for the picture (Framework 0.1013.0); 0: as close as they are wide.</summary>
+    public float gapCells;
     /// <summary>The key of the station opposite, which a choice for both sides at once fills too.</summary>
     public string? twin;
     /// <summary>She has it only while this figure of hers is above 0: a station an upgrade brings (Framework 0.963.0). None: always.</summary>

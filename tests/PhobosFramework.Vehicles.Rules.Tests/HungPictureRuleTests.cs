@@ -14,6 +14,7 @@ public class HungPictureRuleTests
     [Theory]
     [InlineData(2)]
     [InlineData(3)]
+    [InlineData(4)]
     public void MoreHangSideBySideEvenlyAboutIt(int count)
     {
         var places = HungPictureRule.Places(-2.8f, 0.5f, count, 0.7f);

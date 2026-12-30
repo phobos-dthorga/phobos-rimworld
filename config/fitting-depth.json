@@ -1113,6 +1113,11 @@
       "note": "a console with its own seat, draw and weight: one person works every sensor, and blinds them all when hit",
       "code": "src/PhobosFramework.Vehicles/Sensors/AircraftSensors.cs"
     },
+    "Phobos_AC130U_UpgradeTree/WingStores": {
+      "depth": "full",
+      "note": "two racks with their own part, load and weight: eight bombs hauled, hung, seen by radar, let go from the circle or on a run",
+      "code": "src/PhobosFramework.Vehicles/Flight/CompPhobosFlight.Circle.cs"
+    },
     "Phobos_AC130U_UpgradeTree/EngineGuards": {
       "depth": "flat",
       "note": "Vehicle Framework armour, carried weight"

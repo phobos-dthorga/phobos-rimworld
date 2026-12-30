@@ -10,11 +10,11 @@ namespace Phobos.Framework.Vehicles.Rules;
 public static class HungPictureRule
 {
     /// <summary>The most pictures one station shows: a rack holds more, but the rest hang beneath those (authored).</summary>
-    public const int MostSideBySide = 3;
+    public const int MostSideBySide = 4;
 
     /// <summary>One place for each picture of a rack: side by side, evenly about the station.</summary>
     /// <param name="count">How many hang there.</param>
-    /// <param name="width">How wide one is, cells.</param>
+    /// <param name="width">How far apart they hang, cells: how wide one is, where the station says nothing.</param>
     public static List<(float Right, float Front)> Places(float aside, float along, int count, float width)
     {
         int shown = Math.Max(0, Math.Min(MostSideBySide, count));

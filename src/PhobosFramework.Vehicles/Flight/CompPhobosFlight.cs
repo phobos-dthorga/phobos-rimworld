@@ -512,6 +512,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         raider = null;
         drop = null;
         EndRun(RunEnd.Quiet);
+        circleAims.Clear();
         homeBound = false;
         EndMission();
         StopTicking();
@@ -801,6 +802,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         // Framework 0.288.0: a drop cut short by the edge ends here; what did not go stays aboard for home.
         EndDrop(null);
         EndRun(RunEnd.Quiet);
+        circleAims.Clear();
         homeBound = false;
         ResetToGround();
         StopTicking();
@@ -1228,6 +1230,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         if (drop != null && v.Spawned && Airborne) DropStep(dt);
         // Framework 0.876.0: once a second with a run ordered, her fuel, and her turn on a run several fly.
         if (run != null && v.Spawned && Airborne && (now + v.thingIDNumber) % AttackRunFigures.LookEveryTicks == 0) RunLook();
+        // Framework 0.1013.0 (GS37): what is to be let go from wherever she flies.
+        if (circleAims.Count > 0 && v.Spawned && Airborne && (now + v.thingIDNumber) % LookTicks == 0) CircleStep(now);
         // Framework 0.891.0: a way home that came to nothing is tried again; and, on a rare tick, whether her guns have run dry.
         if (homeBound && v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == 0) HomeLook();
         // JT13: fuel let go, its weight with it.
@@ -1709,6 +1713,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         if (state == FlightState.ComingDown) return;
         VehiclePawn v = Vehicle;
         EndRun(RunEnd.Quiet);
+        circleAims.Clear();
         homeBound = false;
         EndMission();
         if (!HasTarget && speed > 0f)
@@ -2058,6 +2063,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         string text = FlightText.Inspect(this);
         if (EmergencyInspect() is { } comingDown) text += "\n" + comingDown;
         if (RunInspect() is { } onRun) text += "\n" + onRun;
+        if (CircleInspect() is { } toLetGo) text += "\n" + toLetGo;
         if ((HeavyInspect() ?? HomeInspect() ?? MissionInspect()) is { } errand) text += "\n" + errand;
         if (state == FlightState.Orbit && SideGuns.Inspect(Vehicle) is { } sideGun) text += "\n" + sideGun;
         if (CameraInspect() is { } camera) text += "\n" + camera;

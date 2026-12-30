@@ -180,7 +180,12 @@
         {
           "id": "gs-s6.3",
           "name": "Eight small guided bombs under the wings, let go from her circle or on a run",
-          "rows": ["GS24", "GS37", "GS40"]
+          "rows": ["GS24", "GS37", "GS40"],
+          "tests": ["3837", "3838", "3839", "3840"],
+          "built": [
+            {"mod": "PhobosFramework", "version": "0.1013.0"},
+            {"mod": "PhobosVehicles", "version": "0.206.0"}
+          ]
         },
         {
           "id": "gs-s6.4",

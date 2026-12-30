@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the AC-130U Spooky II's Ghostrider weapons stand on (docs/development/aircraft/vehicle-ac130u.md, GS24, GS37; D'thorga Vehicles 0.206.0, piece gs-s6.3): how each
+       is flown, the class her racks take, and the figure of hers that says the racks are fitted. The weapons are items, in Munitions.xml. Every figure is authored [A],
+       at our map scale. Names are saved: never rename one. -->
+
+  <!-- GBU-39s: let go from wherever she flies at anything within 80 cells, since one let go sideways must turn first, or on a run at up to 120. They glide by the
+       navigation signal alone and are no use without it. A run is flown at her own height. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_GlideBombs</defName>
+    <label>small guided bombs</label>
+    <description>The aircraft lets one small bomb go at each target. The bomb folds out its wings and glides to the place it was given, by the navigation signal, in any weather. It keeps the aircraft's own speed, so it takes a while to arrive.</description>
+    <shape>Guided</shape>
+    <iconPath>Phobos/Vehicles/AC130U/RunGlideBombs</iconPath>
+    <leavesLabel>small guided bombs released</leavesLabel>
+    <unitsLabel>small guided bombs</unitsLabel>
+    <goneLabel>released</goneLabel>
+    <leadInCells>10</leadInCells>
+    <runOutCells>4</runOutCells>
+    <heightMetres>60</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>6</maxDegreesOff>
+    <maxCellsAside>2</maxCellsAside>
+    <releaseCells>90</releaseCells>
+    <circleReachCells>80</circleReachCells>
+    <guidedOnly>true</guidedOnly>
+    <maxTargets>4</maxTargets>
+    <noseDegrees>45</noseDegrees>
+    <secondsBetween>1.5</secondsBetween>
+    <storesAPass>4</storesAPass>
+    <wallHeightMetres>3</wallHeightMetres>
+    <gapSeconds>3</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <!-- A class of its own, so her racks take these and not a jet's bombs of 230 kg and more, and a jet's pylons do not take these. -->
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_SmallGuidedBomb</defName>
+    <label>small guided bomb</label>
+    <description>A small bomb that glides to the place it was given. Four hang on one rack.</description>
+    <color>(0.35, 0.82, 0.86)</color>
+    <markLetter>S</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Vehicles.VehicleStatDef>
+    <!-- Above 0 while the upgrade is fitted: her two wing stations need it (Vehicle_AC130U.xml). -->
+    <defName>Phobos_WingBombRacks</defName>
+    <label>wing bomb racks</label>
+    <description>A rack for four small guided bombs beneath each outer wing.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>Integer</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Air</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+</Defs>

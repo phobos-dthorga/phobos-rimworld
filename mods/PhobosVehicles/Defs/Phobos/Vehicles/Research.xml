@@ -307,7 +307,7 @@
   <ResearchProjectDef ParentName="PhobosResearchTruckBase">
     <defName>PhobosResearch_PrecisionStrike</defName>
     <label>precision strike package</label>
-    <description>One cannon in place of two guns, and one console in place of three. Unlocks the AC-130U Spooky II's 30 mm cannon and its fire-control console.</description>
+    <description>One cannon in place of two guns, one console in place of three, and small bombs that find their own way. Unlocks the AC-130U Spooky II's 30 mm cannon, its fire-control console, its wing bomb racks and the GBU-39 bombs they carry.</description>
     <baseCost>3500</baseCost>
     <researchViewX>5</researchViewX>
     <researchViewY>5.33</researchViewY>

@@ -111,7 +111,7 @@ public sealed partial class CompPhobosStores : ICarriedLook, IVehicleLookSwitch
     {
         if (!HungPictureRule.Seen(spec.Outside, count)) return 0;
         if (HungLook.Of(def) is not var (path, size, width)) return 1;
-        List<(float Right, float Front)> places = HungPictureRule.Places(spec.aside, spec.along, count, width);
+        List<(float Right, float Front)> places = HungPictureRule.Places(spec.aside, spec.along, count, spec.gapCells > 0f ? spec.gapCells : width);
         for (int i = 0; i < places.Count; i++)
         {
             renderer.AddOverlay(LookKey, GraphicOverlay.Create(Picture(def, path, size, places[i], beneath * -LayerStep), Vehicle));

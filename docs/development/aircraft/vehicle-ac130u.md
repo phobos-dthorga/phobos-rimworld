@@ -1,8 +1,8 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
 **Status (30 Dec 2026):** she flies, fires, sees at night and looks after herself. **Built:** the aircraft, her armour, thirteen seats, price, all her
-pictures and icons, her three guns, each an upgrade (`gs-s3`), her sensors (`gs-s4`), her defences (`gs-s5`), and of the Ghostrider's fits (`gs-s6`, which has its go) the 30 mm gun
-and the fire-control console. **Not built:** that slice's wing bombs and ramp missiles, being built; her own sounds (`gs-s7`) and the sketch `gs-s8`, which wait for a go.
+pictures and icons, her three guns, each an upgrade (`gs-s3`), her sensors (`gs-s4`), her defences (`gs-s5`), and of the Ghostrider's fits (`gs-s6`, which has its go) the 30 mm gun,
+the fire-control console and the wing bombs. **Not built:** that slice's ramp missiles, being built; her own sounds (`gs-s7`) and the sketch `gs-s8`, which wait for a go.
 
 The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -210,7 +210,7 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 
 ## Growing: the Ghostrider's fits (slice `gs-s6`)
 
-**Planned 30 Dec 2026; the owner's go the same day ("Yup, proceed!").** Pieces `gs-s6.1` and `gs-s6.2` are [built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026). The owner's seven answers of that day are in [the choices](#the-owners-choices); every figure is the agent's [A] unless marked. Four upgrades and two weapons, after one new
+**Planned 30 Dec 2026; the owner's go the same day ("Yup, proceed!").** Pieces `gs-s6.1` to `gs-s6.3` are [built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026). The owner's seven answers of that day are in [the choices](#the-owners-choices); every figure is the agent's [A] unless marked. Four upgrades and two weapons, after one new
 research. **It no longer waits for the F-35B's weapons**: read again, nothing here needs them ([why](#what-the-plan-changed)).
 
 | Fit | What it lets the player do | What it costs them |
@@ -585,6 +585,21 @@ D'thorga Framework 0.1012.0 and D'thorga Vehicles 0.205.0 (GS23).
 - **It costs nothing while the seats are filled**: the console is asked only for a sensor whose own seat is empty.
 - **The strike radar was the officer's already**, so what the console adds is the two cameras.
 
+### Wing bombs, and letting go from the circle (piece `gs-s6.3`)
+
+D'thorga Framework 0.1013.0 and D'thorga Vehicles 0.206.0 (GS24, GS37, GS40).
+
+- **From the circle is a list of targets, not a run** (`CompPhobosFlight.Circle.cs`): a press adds one for each target, and four times a second the first that may leave does, a second and a half after the last. Each waits
+  for its target to come within reach, and says what it waits for. The placer refuses a target the circle she flies never brings within reach.
+- **What it shares with a run**: the placer, the friends counted, the shields, the fall, the burst and the message after. A guided kind asks for it with `circleReachCells`, so any aircraft's weapon can.
+- **The way it is set is kept for each aircraft and kind of weapon**, and starts at "from the circle".
+- **Two wings empty evenly**: each leaves from the fuller rack.
+- **A run's line starts 90 cells from the first target** [A], so she need not fly far off the map for it; the others may lie up to 120 away, and 45 degrees off her nose.
+- **A class of their own** (`PhobosStoreClass_SmallGuidedBomb`), changed from the plan's shared class: her racks would else have taken a jet's bombs of 230 kg and more, and a jet's pylons four of these each.
+- **Four on a rack are drawn**, a metre apart, where a rack drew three before: the kit's own limit, raised for every aircraft.
+- **Nothing in the game takes the navigation signal away yet**, so "it stays aboard" is seen only through the dev switch.
+- **The bomb's picture is one for all three uses**, item, rack and air (`export_munitions.py`). Beneath the wing about half of each bomb shows ahead of it.
+
 ## Slices
 
 **`gs-s1` to `gs-s5` had the owner's go** and are built; `gs-s6` has it and is being built. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
@@ -596,7 +611,7 @@ D'thorga Framework 0.1012.0 and D'thorga Vehicles 0.205.0 (GS23).
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | **Built, 30 Dec 2026** ([as built](#as-built-her-guns-slice-gs-s3-30-dec-2026)). A recording of three guns aiming at once is still wanted |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | **Built, 30 Dec 2026** ([as built](#as-built-her-eyes-slice-gs-s4-30-dec-2026)) |
 | `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | **Built, 30 Dec 2026** ([as built](#as-built-keeping-her-alive-slice-gs-s5-30-dec-2026)) |
-| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control console, wing bombs, ramp missiles (GS22 to GS25, GS37 to GS40) | `gs-s4`; **two of [its pieces](#the-pieces) built, 30 Dec 2026** ([as built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026)) |
+| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control console, wing bombs, ramp missiles (GS22 to GS25, GS37 to GS40) | `gs-s4`; **three of [its pieces](#the-pieces) built, 30 Dec 2026** ([as built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026)) |
 | `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |
 | `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |
 

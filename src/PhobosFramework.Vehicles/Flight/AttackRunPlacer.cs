@@ -45,6 +45,43 @@ public static class AttackRunDrawing
         if (layout.Plan.Stores) Stores(layout, firedOrHeld, refused);
         else Rounds(layout, firedOrHeld, refused);
         if (layout.Burst is { } burst) LargeBurstDrawing.Draw(layout, burst, refused, firedOrHeld > 0);
+        // The run-out, with an arrowhead where she turns away.
+        FlightPose end = flown.Ahead(layout.Plan.Stores ? layout.Plan.LastAt : layout.Plan.Length);
+        if (layout.Plan.Stores) Line(flown.Ahead(layout.Plan.FirstAt), end, way, 0.1f);
+        RunOut(end, layout.RunOut, way);
+        Met(layout, map);
+    }
+
+    /// <summary>What she would let go from where she is (Framework 0.1013.0): how far it reaches in any direction, a line from her to each target, and what
+    /// each does there.</summary>
+    public static void FromHere(RunLayout layout, CompPhobosFlight flight, Map map)
+    {
+        bool refused = layout.Refusal != null;
+        Ring(flight, layout.Kind.circleReachCells, refused ? SimpleColor.Red : SimpleColor.White);
+        for (int i = 0; i < layout.Landings.Count; i++) Line(flight.Pose, layout.Landings[i].At, refused ? SimpleColor.Red : SimpleColor.White, 0.1f);
+        Stores(layout, 0, refused);
+        Met(layout, map);
+    }
+
+    /// <summary>A ring round an aircraft: how far something reaches from where she is.</summary>
+    public static void Ring(CompPhobosFlight flight, float cells, SimpleColor colour) => GenDraw.DrawCircleOutline(At(flight.Pose), cells, colour);
+
+    /// <summary>What still waits to be let go: a line from her to each target, and a ring round it.</summary>
+    public static void Waiting(CompPhobosFlight flight)
+    {
+        IReadOnlyList<CircleAim> aims = flight.CircleAims;
+        for (int i = 0; i < aims.Count; i++)
+        {
+            Vector3 at = ReleaseLanding.TargetPoint(aims[i].target);
+            at.y = Y;
+            GenDraw.DrawLineBetween(At(flight.Pose), at, SimpleColor.White, 0.1f);
+            GenDraw.DrawCircleOutline(at, 0.9f, SimpleColor.White);
+        }
+    }
+
+    /// <summary>The walls and roofs in the way, and our own in it.</summary>
+    static void Met(RunLayout layout, Map map)
+    {
         if (layout.Walls.Count > 0)
         {
             GenDraw.DrawFieldEdges(layout.Walls, Stopped);
@@ -60,12 +97,6 @@ public static class AttackRunDrawing
             GenDraw.DrawFieldEdges(layout.Roofs, Stopped);
             for (int i = 0; i < layout.Roofs.Count; i++) Cross(layout.Roofs[i], both: false, SimpleColor.Orange);
         }
-
-        // The run-out, with an arrowhead where she turns away.
-        FlightPose end = flown.Ahead(layout.Plan.Stores ? layout.Plan.LastAt : layout.Plan.Length);
-        if (layout.Plan.Stores) Line(flown.Ahead(layout.Plan.FirstAt), end, way, 0.1f);
-        RunOut(end, layout.RunOut, way);
-
         // Our own in it, outlined.
         for (int i = 0; i < layout.Friends.Count; i++)
         {
@@ -321,6 +352,14 @@ public static class AttackRunView
         (exampleFlight, exampleWeapon, exampleFrame) = (flight, weaponKey, Time.frameCount);
     }
 
+    // The reach asked for by a hovered button of a weapon let go from where she flies, and when.
+    static CompPhobosFlight? ringFlight;
+    static float ringCells;
+    static int ringFrame = -10;
+
+    /// <summary>Such a button is under the mouse: its reach is drawn round her for this frame and the next.</summary>
+    public static void Ring(CompPhobosFlight flight, float cells) => (ringFlight, ringCells, ringFrame) = (flight, cells, Time.frameCount);
+
     static RunLayout? ExampleNow(Map map)
     {
         if (Time.frameCount - exampleFrame > 2 || exampleFlight is not { } flight || flight.Vehicle is not { Spawned: true } v || v.Map != map) return null;
@@ -337,12 +376,15 @@ public static class AttackRunView
     public static void Update(Map map)
     {
         if (ExampleNow(map) is { } shown) AttackRunDrawing.Draw(shown, map);
+        if (Time.frameCount - ringFrame <= 2 && ringFlight is { Airborne: true } hovered && hovered.Vehicle is { Spawned: true } over && over.Map == map)
+            AttackRunDrawing.Ring(hovered, ringCells, SimpleColor.White);
         if (!Shown || !FlightRegistry.Any) return;
         List<CompPhobosFlight> flights = FlightRegistry.Over(map);
         for (int i = 0; i < flights.Count; i++)
         {
             CompPhobosFlight flight = flights[i];
             if (flight.OnLaidDrop && flight.DropLayoutNow() is { } laid) AttackRunDrawing.Draw(laid, flight.LaidDropAlong);
+            if (flight.CircleAims.Count > 0 && flight.Vehicle.Faction == Faction.OfPlayer) AttackRunDrawing.Waiting(flight);
             if (flight.Vehicle.Faction == Faction.OfPlayer && flight.DownLayoutNow() is { } way) EmergencyDrawing.Draw(flight, way);
             if (flight.Run is not { } run || flight.RunLayoutNow() is not { } layout) continue;
             AttackRunDrawing.Draw(layout, map, run.waiting ? 0 : run.along, run.fired + run.held);

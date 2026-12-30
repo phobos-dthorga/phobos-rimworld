@@ -58,6 +58,10 @@ WHAT = {
     'RunHeavy': "an attack run's button for a heavy bomb (RB14 of docs/development/ramp-bombs.md), one great bomb falling nose down beneath its small "
                 "parachute",
     'RunDrums': "an attack run's button for pallets of fuel drums (RB32 of docs/development/ramp-bombs.md), two drums on a pallet over a front of flame",
+    'RunGlideBombs': "the AC-130U's button for her small guided bombs (GS24 of docs/development/aircraft/vehicle-ac130u.md), a slim bomb gliding on its unfolded "
+                     "wings toward a red aiming ring",
+    'RunRampMissiles': "the AC-130U's button for her ramp missiles (GS25 of docs/development/aircraft/vehicle-ac130u.md), a missile on its flame turning after a "
+                       "target that moves",
     'PointDown': "the Put down over here button of an aircraft that is coming down (AR37), its nose lowered toward the ground and its way there",
     'UnexplodedBomblet': "a bomblet from a cluster bomb that did not go off (AR23), a small round bomb with its tail ribbon, half dug into the "
                          "earth",
@@ -66,8 +70,9 @@ WHAT = {
 # The day each was drawn where it was not the first, 23 Dec 2026; the size where it is not a button's; and those that only stand in.
 WHEN = {name: '28 Dec 2026' for name in ('RunRockets', 'RunBombs', 'RunFire', 'RunCluster', 'RunGuided', 'RunSeeker', 'PointDown', 'UnexplodedBomblet')}
 WHEN['RunHeavy'] = WHEN['BombCradle'] = WHEN['RunDrums'] = '29 Dec 2026'
-# Those that are another mod's, and ship with --only: the C-27J's fit in D'thorga Vehicles.
-ELSEWHERE = {'BombCradle'}
+WHEN['RunGlideBombs'] = WHEN['RunRampMissiles'] = '30 Dec 2026'
+# Those that are another mod's, and ship with --only: the C-27J's fit and the AC-130U's weapons in D'thorga Vehicles.
+ELSEWHERE = {'BombCradle', 'RunGlideBombs', 'RunRampMissiles'}
 SIZES = {'UnexplodedBomblet': 64}
 STAND_INS = {'UnexplodedBomblet'}
 
@@ -204,6 +209,25 @@ def run_guided():
     return big
 
 
+def run_glide_bombs():
+    big, d = shapes.canvas()
+    ring(d, (98, 98), 19, STRIKE, width=6)
+    # Its wings, folded out across its back, then the bomb over them.
+    shapes.pipe(d, [(22, 78), (46, 46), (78, 22)], STEEL, width=11)
+    bomb(d, (90, 90), 135, length=98, width=15)
+    return big
+
+
+def run_ramp_missiles():
+    big, d = shapes.canvas()
+    # What it is after, and the way that went.
+    for at in ((58, 24), (78, 21)):
+        shapes.disc(d, at, 6, PATH)
+    ring(d, (102, 26), 13, STRIKE, width=6)
+    bomb(d, (90, 46), 40, length=72, width=17, flame=20)
+    return big
+
+
 def run_seeker():
     big, d = shapes.canvas()
     # The dish at the lower right, looking up and left, and what it sends.
@@ -288,7 +312,7 @@ def unexploded_bomblet():
 ICONS = {'GunLine': gun_line, 'BreakOff': break_off, 'RunSettings': run_settings, 'RunLines': run_lines, 'RunRockets': run_rockets,
          'RunBombs': run_bombs, 'RunFire': run_fire, 'RunCluster': run_cluster, 'RunGuided': run_guided, 'RunSeeker': run_seeker, 'RunHeavy': run_heavy,
          'RunDrums': run_drums,
-         'BombCradle': bomb_cradle, 'PointDown': point_down, 'UnexplodedBomblet': unexploded_bomblet}
+         'RunGlideBombs': run_glide_bombs, 'RunRampMissiles': run_ramp_missiles, 'BombCradle': bomb_cradle, 'PointDown': point_down, 'UnexplodedBomblet': unexploded_bomblet}
 
 
 def main(argv=None) -> int:
