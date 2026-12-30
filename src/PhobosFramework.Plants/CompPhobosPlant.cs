@@ -504,6 +504,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         Run is { } plant && !plant.MayBeGiven(vessel, good.substances) && Knows(good) && PipeNetRule.HoldsAnything(plant.VesselOf(vessel))
         && good.Covers(plant.VesselOf(vessel)) && !emptying.Contains(vessel);
 
+    /// <summary>Whether there is anything in it to look into: a gas holder has only its gauge.</summary>
+    public bool HasWindow => Props.plant is { } blueprint && (blueprint.plant.devices.Count > 0 || blueprint.plant.readings.Count > 0 || TwoWay != null);
+
     static string KeyOf(PlantHatch hatch, PlantGood good) => hatch.vessel + " " + good.thing!.defName;
 
     /// <summary>Whether haulers see to this hatch by themselves.</summary>
@@ -951,7 +954,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             };
         }
         // A holder has nothing at work to look into; a tank has its readings and its hatch's levels.
-        if (Props.plant!.plant.devices.Count > 0 || Props.plant.plant.readings.Count > 0 || TwoWay != null) yield return new Phobos.Framework.Guide.Command_PhobosGuided(parent.def)
+        if (HasWindow) yield return new Phobos.Framework.Guide.Command_PhobosGuided(parent.def)
         {
             defaultLabel = "PhobosPlant_Button".Translate(),
             defaultDesc = "PhobosPlant_ButtonDesc".Translate(),

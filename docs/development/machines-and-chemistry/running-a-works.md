@@ -1,6 +1,6 @@
 # Running a works: the flow sheet, the control room and turnarounds: the design of slices hm-s2 and hm-s4 (30 Dec 2026)
 
-**Status (30 Dec 2026):** the book (hm-s2.1, HM330 to HM333) is built in D'thorga Framework 0.1025.0; the flow sheet (hm-s2.2) has its go; the rest is
+**Status (30 Dec 2026):** the book (hm-s2.1, HM330 to HM333) is built in D'thorga Framework 0.1025.0; the flow sheet (hm-s2.2, HM334 to HM339) in 0.1026.0; the rest is
 designed; rows HM330 to HM358. **Designed:** a control room (hm-s2.3), fouling and turnarounds in stages (hm-s4, two pieces).
 **Waits on:** the heat ledger (hm-s1) for the sheet's heat lines alone, and the owner's go for hm-s2.3 and hm-s4.
 
@@ -56,6 +56,20 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM337 | **Each stream is a line with its good and its amount**, kilograms a day by default, moles by a switch: the owner asked for moles and heat in the sketch, and most players think in kilograms [A]. Heat mains are drawn beside them, in kilowatts, once hm-s1 is built | **Lets** a chemist check the balance | None |
 | HM338 | **What holds the works back is said in one sentence** at the top: "The ammonia converter waits for hydrogen: the cells have been without power for 6 hours." It is found by walking up the lines from the unit that waits to the one that is not waiting for anything | **Changes** fault finding from walking round to reading | None |
 | HM339 | **Click a unit** to jump to it on the map or open its own pane. The sheet itself starts and stops nothing (HM342 does) | **Stops** a second set of controls | None |
+
+**As built (Framework 0.1026.0), where the rows left it open** [A]:
+
+- **It opens from the title line of each plant's window**, under The works, not from a button on the command bar: the bar is crowded already. A gas holder has
+  no window, so its works is opened from a neighbour.
+- **"A stockyard" is goods people carry**: a line is drawn, dashed, where one plant's hatch gives a thing that another's hatch is set to take. Two tanks alone
+  make no line. Its amount is the smaller of what was given and taken, as some may have gone to the stockpile.
+- **Machines within five cells of each other share a column or a row**; empty ground is left out. Two of a kind are numbered from the top left.
+- **The sentence names the last link**: the plant next to the one that stopped, however long the chain. Too little of a good, and a good nobody here makes, have
+  sentences of their own. A plant switched off by the player is never blamed unless another waits for it.
+- **Its figures are the book's**, over the last 24 hours, or the hours since a load. The sheet reads the works twice a second while it is open, and saves nothing.
+- **The rules are game-free** (`WorksSheetRule`), and the drawing takes a made-up works (`WorksSheetView`): the scenes `works-held`, `works-moles`,
+  `works-large` and `works-none`. Heat mains wait for hm-s1.
+- **The Open button on a box** is in words, so no icon was needed.
 
 ## The control room (hm-s2.3; HM340 to HM344)
 

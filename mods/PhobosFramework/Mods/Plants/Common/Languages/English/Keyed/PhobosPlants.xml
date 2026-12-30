@@ -129,6 +129,64 @@
   <PhobosPlant_LogTended>Somebody saw to its {PART}.</PhobosPlant_LogTended>
 
   <!-- The porthole: the molecules in one space. -->
+  <PhobosWorks_Title>The works</PhobosWorks_Title>
+  <PhobosWorks_Button>The works</PhobosWorks_Button>
+  <PhobosWorks_ButtonTip>See every plant and tank joined to this one on one sheet, with what passes between them and what holds them back.</PhobosWorks_ButtonTip>
+  <PhobosWorks_Empty>No works yet: join two plants with a pipe.</PhobosWorks_Empty>
+  <PhobosWorks_InKilograms>Kilograms</PhobosWorks_InKilograms>
+  <PhobosWorks_InMoles>Moles</PhobosWorks_InMoles>
+  <PhobosWorks_InTip>Every amount is what passed in a day, in kilograms or in moles.</PhobosWorks_InTip>
+  <PhobosWorks_Moles>{VALUE} mol</PhobosWorks_Moles>
+  <PhobosWorks_LastDay>last 24 hours</PhobosWorks_LastDay>
+  <PhobosWorks_SinceLoad>a day, from the {HOURS} hours since the game was loaded</PhobosWorks_SinceLoad>
+  <PhobosWorks_Foot>Drag the sheet to move over it. Click a plant to go to it.</PhobosWorks_Foot>
+  <PhobosWorks_Numbered>{UNIT} {NUMBER}</PhobosWorks_Numbered>
+  <PhobosWorks_HoldingBack>Holding it back</PhobosWorks_HoldingBack>
+  <PhobosWorks_HeldNone>nothing. Every plant that is switched on is at work.</PhobosWorks_HeldNone>
+  <PhobosWorks_HeldAlone>{WHY}.</PhobosWorks_HeldAlone>
+  <PhobosWorks_HeldWaits>the {UNIT} waits for {GOOD}: {WHY}.</PhobosWorks_HeldWaits>
+  <PhobosWorks_HeldNoMaker>the {UNIT} waits for {GOOD}, and no plant here makes it.</PhobosWorks_HeldNoMaker>
+  <PhobosWorks_HeldTooLittle>the {UNIT} waits for {GOOD}: what makes it is at work, but makes too little.</PhobosWorks_HeldTooLittle>
+  <PhobosWorks_WhySwitchedOff>the {UNIT} has been switched off for {TIME}</PhobosWorks_WhySwitchedOff>
+  <PhobosWorks_WhyNoPower>the {UNIT} has been without power for {TIME}</PhobosWorks_WhyNoPower>
+  <PhobosWorks_WhyBroken>the {UNIT} has been broken or stopped for {TIME}</PhobosWorks_WhyBroken>
+  <PhobosWorks_WhyHands>the {UNIT} has waited {TIME} for somebody to tend it</PhobosWorks_WhyHands>
+  <PhobosWorks_WhyFull>the {UNIT} has been full for {TIME}, with nowhere to put what it makes</PhobosWorks_WhyFull>
+  <PhobosWorks_WhyNoFeed>the {UNIT} has had nothing to work with for {TIME}</PhobosWorks_WhyNoFeed>
+  <PhobosWorks_WhyWarming>the {UNIT} has been warming up, or running out, for {TIME}</PhobosWorks_WhyWarming>
+  <PhobosWorks_NowWorking>at work</PhobosWorks_NowWorking>
+  <PhobosWorks_NowSwitchedOff>switched off</PhobosWorks_NowSwitchedOff>
+  <PhobosWorks_NowNoPower>no power</PhobosWorks_NowNoPower>
+  <PhobosWorks_NowBroken>broken or stopped</PhobosWorks_NowBroken>
+  <PhobosWorks_NowHands>waits for hands</PhobosWorks_NowHands>
+  <PhobosWorks_NowFull>full</PhobosWorks_NowFull>
+  <PhobosWorks_NowNoFeed>nothing to work with</PhobosWorks_NowNoFeed>
+  <PhobosWorks_NowWaitsFor>waits for {GOOD}</PhobosWorks_NowWaitsFor>
+  <PhobosWorks_NowWarming>warming or running out</PhobosWorks_NowWarming>
+  <PhobosWorks_NowStore>a store</PhobosWorks_NowStore>
+  <PhobosWorks_NowFor>{STATE}, {TIME}</PhobosWorks_NowFor>
+  <PhobosWorks_GaveOut>gave {AMOUNT}</PhobosWorks_GaveOut>
+  <PhobosWorks_TookIn>took {AMOUNT}</PhobosWorks_TookIn>
+  <PhobosWorks_Open>Open</PhobosWorks_Open>
+  <PhobosWorks_OpenTip>Open this plant's own window.</PhobosWorks_OpenTip>
+  <PhobosWorks_UnitTip>{UNIT}: {STATE}.\nIt {FIGURE}, {SPAN}.\n\nClick to go to it.</PhobosWorks_UnitTip>
+  <PhobosWorks_StreamTag>{NUMBER} {GOOD}, {AMOUNT}</PhobosWorks_StreamTag>
+  <PhobosWorks_StreamRow>{NUMBER}  {GOOD}</PhobosWorks_StreamRow>
+  <PhobosWorks_StreamTip>{GOOD}, {WAY}: {ENDS}.\n{AMOUNT}, {SPAN}.</PhobosWorks_StreamTip>
+  <PhobosWorks_ByPipe>by pipe</PhobosWorks_ByPipe>
+  <PhobosWorks_ByHand>carried</PhobosWorks_ByHand>
+  <PhobosWorks_FromTo>{FROM} to {TO}</PhobosWorks_FromTo>
+  <PhobosWorks_FromToHeld>{LINE}, held in {STORES}</PhobosWorks_FromToHeld>
+  <PhobosWorks_StreamsKilograms>Streams, kilograms a day</PhobosWorks_StreamsKilograms>
+  <PhobosWorks_StreamsMoles>Streams, moles a day</PhobosWorks_StreamsMoles>
+  <PhobosWorks_Key>Key</PhobosWorks_Key>
+  <PhobosWorks_KeyWorking>at work</PhobosWorks_KeyWorking>
+  <PhobosWorks_KeyWaiting>waits: its box says for what</PhobosWorks_KeyWaiting>
+  <PhobosWorks_KeyBroken>broken, or stopped by a reading</PhobosWorks_KeyBroken>
+  <PhobosWorks_KeySwitchedOff>switched off</PhobosWorks_KeySwitchedOff>
+  <PhobosWorks_KeyStore>a store: nothing in it works</PhobosWorks_KeyStore>
+  <PhobosWorks_KeyPipe>by pipe, in the good's colour</PhobosWorks_KeyPipe>
+  <PhobosWorks_KeyCarried>carried by hand</PhobosWorks_KeyCarried>
   <PhobosPlant_PortholeButton>Porthole: {VESSEL}</PhobosPlant_PortholeButton>
   <PhobosPlant_PortholeTip>See the molecules in there. There are far too many to show, so a few dozen stand for them all, in their true shares. The hotter it is, the faster they move.</PhobosPlant_PortholeTip>
   <PhobosPlant_PortholeTitle>{VESSEL}: {HEAT}, {BAR} bar</PhobosPlant_PortholeTitle>

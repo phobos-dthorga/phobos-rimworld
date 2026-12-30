@@ -273,7 +273,7 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
 <care><part>adjustment</part></care>   <!-- work 1500 and askBelow 0.7 when left out -->
 ```
 
-- **Its book keeps itself** (D'thorga Framework 0.1025.0). Code of yours that fills or empties a store passes `Put` or `Shovel` a `Passage`, which names the way.
+- **Its book keeps itself** (D'thorga Framework 0.1025.0). Code of yours that fills or empties a store passes `Put` or `Shovel` a `Passage`, which names the way. The flow sheet (0.1026.0) draws your plant from that, its ports and its hatches.
 - **The player may stop all wear** (D'thorga Framework's settings). Nothing in your XML need know.
 
 ## An upgrade

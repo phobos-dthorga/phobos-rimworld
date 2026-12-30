@@ -99,6 +99,13 @@ public sealed class Window_PhobosPlant : KitPanel
     void DrawTitle(Rect row, PlantRun run)
     {
         float right = row.xMax;
+        // The whole works on one sheet (Framework 0.1026.0, HM334): from every plant's window, so the command bar gains no button.
+        string works = "PhobosWorks_Button".Translate();
+        float worksWidth;
+        using (new TextBlock(GameFont.Tiny)) worksWidth = Text.CalcSize(works).x + 18f;
+        right -= worksWidth;
+        if (KitRows.Switch(new Rect(right, row.y + 4f, worksWidth, 24f), works, Window_PhobosWorks.Shows(comp), "PhobosWorks_ButtonTip".Translate())) Window_PhobosWorks.Toggle(comp);
+        right -= 6f;
         foreach (PortholeSpec porthole in def.view.portholes)
         {
             string label = "PhobosPlant_PortholeButton".Translate(porthole.label.Named("VESSEL"));

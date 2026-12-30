@@ -147,7 +147,9 @@
           "id": "hm-s2.2",
           "name": "The flow sheet, opened from any unit",
           "rows": ["HM334-HM339"],
-          "touches": ["src/PhobosFramework.Plants/", "config/screen-previews.json"]
+          "touches": ["src/PhobosFramework.Plants/", "config/screen-previews.json"],
+          "tests": ["3902", "3903", "3904"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1026.0"}]
         },
         {
           "id": "hm-s2.3",

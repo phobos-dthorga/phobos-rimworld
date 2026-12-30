@@ -672,6 +672,18 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         return false;
     }
 
+    /// <summary>Every run that joins two machines or more, with its good and each store on it once: the lines of the flow sheet (Framework 0.1026.0, HM334).</summary>
+    public IEnumerable<(PhobosPipedDef good, List<(CompPhobosPlant machine, PlantPort port)> stores)> Joins()
+    {
+        if (dirty) Build();
+        foreach (PipeRun run in runs)
+        {
+            if (run.Ports.Count < 2 || Good(run.Gas) is not { } good) continue;
+            List<(CompPhobosPlant machine, PlantPort port)> stores = run.Ports.Select(i => ports[i]).Distinct().ToList();
+            if (stores.Exists(store => store.machine != stores[0].machine)) yield return (good, stores);
+        }
+    }
+
     // ---- A parked vehicle's tank (Framework 0.777.0; the owner's card pu-vehicles-our-pipes, docs/development/pipe-undersides.md, slice 2) ----
 
     /// <summary>

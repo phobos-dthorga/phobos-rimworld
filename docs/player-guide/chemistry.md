@@ -349,6 +349,17 @@ Select a machine and press **Look inside**.
 - **Porthole**: the molecules. A few dozen stand for them all, in their true shares, and move faster the hotter it is. Each ring is
   a reaction: **orange gives heat, blue takes it**.
 
+### The whole works on one sheet
+
+**Press The works at the top of any machine's window.** It draws every machine and tank joined to that one, by pipe or by goods your people carry
+between them. North is up, as in your yard.
+
+- **Read the top line first.** It says what holds the works back: "The ammonia converter waits for hydrogen: the hydrogen cell has been without
+  power for 6 hours."
+- **Each box** says what its machine is doing, for how long, and what it gave in a day. **Click it to go there**; Open shows its own window.
+- **Each line** is one good, with a day's amount in kilograms or moles. A dashed line is carried by hand. Point at one to see its two ends.
+- After you load a save, the amounts are worked out from the hours since.
+
 ### The choices that matter
 
 | Machine | Choice | What it costs you |
@@ -426,4 +437,5 @@ Where each figure comes from is in [the design record](../development/archive/bu
 
 <!-- guide covers: PhobosBorateOre, PhobosMineableBorate at borate-ore -->
 <!-- guide covers: PhobosChemistry_LeachingTank, PhobosBoricAcid, PhobosResearch_BoronRefining at the-leaching-tank -->
+<!-- guide covers: window works at the-whole-works-on-one-sheet -->
 <!-- guide covers: PhobosChemistry_* -->

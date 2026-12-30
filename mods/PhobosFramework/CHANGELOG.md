@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1026.0] - 2026-12-30 - Draft
+
+The whole works on one screen: slice hm-s2.2 (docs/development/machines-and-chemistry/running-a-works.md, HM334 to HM339), on the owner's go of 30 Dec 2026: "All three, with the flow sheet". How it is laid out and opened is the agent's, for the owner to revise.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **The works, a sheet of every chemistry machine and tank joined to one.** Press Look inside, then The works at the top of the window. It shows them as they stand in your yard, with a line for each good that passes between them.
+- **It says in one sentence what holds the works back**: which machine waits, for what, and why the one that should send it has stopped.
+- **Each line says how much passed in a day**, in kilograms or moles. Goods your people carry from one machine to another are dashed.
+- **Click a machine to go to it**, or Open to see its own window.
+
+### For modders
+
+- **Your own plants appear on it with nothing to add**: it is drawn from their ports, hatches and book.
+
+### Save compatibility
+
+- Safe to update mid-game and to go back. Nothing of it is saved.
+
 ## [0.1025.0] - 2026-12-30 - Draft
 
 Every plant keeps a book of what it took, gave and used: slice hm-s2.1 (docs/development/machines-and-chemistry/running-a-works.md, HM330 to HM333), on the owner's go of 30 Dec 2026: "All three, with the flow sheet". Which causes are told apart is the agent's, for the owner to revise.
