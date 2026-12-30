@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Raiders find a repeater mast or a radar site near their lands (Radio 0.615.0; docs/development/world/storyteller-timers.md, ST1). An ordinary small
+    threat any storyteller may pick for a home, only while the setting is on and a mast or site worth raiding stands within 12 tiles of a hostile town.
+    Its chance here is for one mast right beside such a town; the worker lowers it with distance and adds up the masts, to twice this at most. It
+    takes the place of another small threat, never adds to them. Chance and refire days are authored [A]. The mast is out on the world, so a
+    home in orbit may be told of it too.
+  -->
+  <IncidentDef>
+    <defName>PhobosRadio_MastRaid</defName>
+    <label>raiders find a mast</label>
+    <category>ThreatSmall</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosMastRaid</workerClass>
+    <baseChance>3</baseChance>
+    <minRefireDays>10</minRefireDays>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+</Defs>

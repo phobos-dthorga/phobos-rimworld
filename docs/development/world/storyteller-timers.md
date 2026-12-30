@@ -1,8 +1,8 @@
 # Where our mods keep the clock: timers a storyteller could own (29 Dec 2026)
 
-**Status (30 Dec 2026):** it lists 32 timers of ours (ST1 to ST32) and what the owner chose for each. **Built:** the asks (st-s1).
-**Not built:** the mast raid (st-s2), mail read by enemies and a prisoner's people (st-s3), a design for war and the odd signal
-(st-s4). **Waits on:** a session; each has the owner's go.
+**Status (30 Dec 2026):** it lists 32 timers of ours (ST1 to ST32) and what the owner chose for each. **Built:** the asks (st-s1)
+and the raid on a mast (st-s2). **Not built:** mail read by enemies and a prisoner's people (st-s3), a design for war and the odd
+signal (st-s4). **Waits on:** a session; each has the owner's go.
 
 **In short:**
 
@@ -272,7 +272,7 @@ Listed in `config/designs/st.json`, which says what is built.
 | Slice | What it builds | Rows | Stands |
 | --- | --- | --- | --- |
 | `st-s1` | The six asks become ordinary incidents any storyteller may pick, each firing only while its facts hold; their hourly rolls go, their dev actions stay; the far calls' setting becomes a share of the chance | ST12 to ST17 | **Built**, Radio 0.614.0 ([as built](#as-built-the-asks-st-s1-radio-06140)) |
-| `st-s2` | A raid on a repeater mast or radar site becomes an ordinary incident, firing only while a mast stands within reach of a hostile town and its setting is on; each mast's own roll goes | ST1 | **Has its go** (card `st-trouble`) |
+| `st-s2` | A raid on a repeater mast or radar site becomes an ordinary incident, firing only while a mast stands within reach of a hostile town and its setting is on; each mast's own roll goes | ST1 | **Built**, Radio 0.615.0 ([as built](#as-built-the-raid-on-a-mast-st-s2-radio-06150)) |
 | `st-s3` | Enemies who read the colony's mail, and a prisoner's people: no raid forced by us. The call is a cause for a plan of attack; the opened report is something they know, which the game's own ambush and the storyteller's own raid then carry | ST2, ST3 | **Has its go** (cards `st-trouble` and `st-own-act`) |
 | `st-s4` | A design, shown to the owner before anything is built: how a storyteller could pick the day a faction declares war, and the day the odd signal's sender comes | ST6, ST7 | **Has its go**, for the design only (card `st-kept`) |
 | `st-s5` | Building what `st-s4` shows | ST6, ST7 | A sketch, until the owner has seen the design |
@@ -311,6 +311,22 @@ What differs from before, all the agent's choices:
 - **A home in orbit is asked by radio** as before; a runner walks, and does not come there.
 - **"Far factions call you" keeps its saved values** (0, 5, 10, 20). They now mean never, twice as likely, as likely as the Def says, half as likely.
 - The archived records of these features are left as they were written, by the archive's rule; this section is where the change is told.
+
+## As built: the raid on a mast (st-s2, Radio 0.615.0)
+
+An ordinary **small threat** for a home (`ThreatSmall`, in `Defs/Radio/MastRaids.xml`; the worker in `MastRaids.cs`). It can be picked only
+while the setting is on and a mast or radar site worth raiding stands within 12 tiles of a hostile town. All of this is the agent's,
+for the owner to revise:
+
+- **It takes the place of another small threat**, and never adds one: a raid on a mast is one the home is spared.
+- **Chance 3** for one mast right beside a hostile town. Farther off it falls by the curve the old clock had: a third at about five
+  tiles, a sixth at twelve. Several masts add up, to twice the chance at most. At least 10 days lie between two.
+- **Which mast** is drawn by the same shares, so the nearest to their lands goes first most often.
+- **How often that is, reckoned from Cassandra's Def and the pool on the owner's list:** one mast beside a hostile town about every 55 to
+  60 days (it was 20), at six tiles about every 150 (it was 70). Another storyteller will differ.
+- **What a raid does is unchanged**: a mast is gone with its generators, a site keeps its foundations. Whether a far site should only be
+  put out of action is FA41's question, in the faction attacks record.
+- **Wear stays ours**: it is wear, not somebody's act.
 
 ## Checked against the other designs
 

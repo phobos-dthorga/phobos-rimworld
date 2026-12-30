@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.615.0] - 2026-12-30 - Draft
+
+When raiders find a repeater mast is the storyteller's (docs/development/world/storyteller-timers.md): slice st-s2, row ST1, on the owner's card of 29 Dec 2026, "The three threats now". Its chance, the most that many masts add up to and the days between are agent-authored, for the owner to revise.
+No setting is added, removed or given a new default; the setting's description says who picks the time.
+
+### Changed
+
+- **Raiders no longer find your repeater masts on a clock of their own.** With "Repeater masts and radar sites wear and can be raided" on, the storyteller may now send them, in place of another small threat to your home. The mast must still stand within 12 tiles of a hostile town, and the nearer it stands, the likelier it is.
+- **Expect it less often.** A mast right beside a hostile town used to fall about every 20 days. With Cassandra it is now nearer every 55 to 60, and other storytellers differ. Masts wear as they did.
+
+### For modders
+
+- A new small threat, PhobosRadio_MastRaid, holds the chance. The rule's mean days between raids are gone; how likely each mast is by distance is a share now.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.614.0] - 2026-12-30 - Draft
 
 Who asks the colony for something, and when, is the storyteller's (docs/development/world/storyteller-timers.md): slice st-s1, rows ST12, ST13, ST14, ST16 and ST17, on the owner's cards of 29 Dec 2026 ("All six now") and 30 Dec 2026 ("A fair share"). ST15 had already stopped rolling

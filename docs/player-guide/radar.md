@@ -390,7 +390,7 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
 - **Its picture comes home** by the fastest there is: microwave, data radio, a power line, or the **HF set it has by itself** (home then needs an HF station with the HF modem). With no way home, the scope keeps the last for 12 hours.
 - **A raid seen far out** comes with a letter that says whether this radar will follow it in, or lose it and when.
 - **It runs by itself.** People on the receiver's tile identify contacts twice as fast.
-- **With Repeater masts and radar sites wear and can be raided** on (it starts **off**), a site wears out in about a year unless somebody stays or services it (2 components), and raiders may take its generators, dishes and masts.
+- **With Repeater masts and radar sites wear and can be raided** on (it starts **off**), a site wears out in about a year unless somebody stays or services it (2 components), and the storyteller may send raiders from a hostile town within 12 tiles to take its generators, dishes and masts.
 - **With Vanilla Outposts Expanded: Power Grid**, such an outpost that feeds no home can power it.
 
 ### Its job: the air, or the HF bands

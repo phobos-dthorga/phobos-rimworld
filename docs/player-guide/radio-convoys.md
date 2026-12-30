@@ -55,7 +55,7 @@
 | **Another colony's station** | The **repeater** upgrade (25 steel, 3 components) | Its own |
 
 - **Two channels carry five convoys talking by turns, or two vehicles driven by radio.** Orders to a vehicle push talk aside.
-- **With Repeater masts and radar sites wear and can be raided** on (it starts **off**), a mast stops after about a year until a convoy presses **Service the repeater mast** (1 component), and raiders near home may knock it down.
+- **With Repeater masts and radar sites wear and can be raided** on (it starts **off**), a mast stops after about a year until a convoy presses **Service the repeater mast** (1 component), and the storyteller may send raiders from a hostile town within 12 tiles to knock it down.
 
 ### Talking home from a camp
 

@@ -621,9 +621,9 @@ setting **off by default** [O] (losing a whole mast at once is a high risk under
   takes a channel**. Cost: only while the world map shows such a thing selected, a ring and up to three arcs a frame.
 - **Masts that are lost** (`RelayMastRule`, game-free, tested; `WorldObject_PhobosRelayMast`), with **Relay masts and radar sites wear and can be raided**
   on (named for relay masts alone until 0.200.0): a mast wears over 60 days [A] and passes nothing on below a tenth [A]; a convoy on its tile services it with one component [A]. A
-  hostile settlement within 12 tiles [A] knocks it down now and then: on average every 20 days beside it, 120 at the edge of its reach [A],
-  with a letter. Relay posts are left to the outposts mod's own raids. Cost: a modulo a tick per mast; once an hour, a walk over the world's
-  settlements.
+  hostile settlement within 12 tiles [A] may knock it down, with a letter; **when is the storyteller's since 0.615.0**, the nearer the likelier
+  ([as built](../world/storyteller-timers.md#as-built-the-raid-on-a-mast-st-s2-radio-06150)). Relay posts are left to the outposts mod's own raids. Cost: a modulo a tick
+  per mast; when a storyteller asks, a walk over the masts and the world's settlements.
 
 ## The cards as put
 

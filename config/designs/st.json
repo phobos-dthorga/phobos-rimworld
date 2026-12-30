@@ -50,6 +50,8 @@
         "date": "2026-12-29",
         "words": "The three threats now (card st-trouble)"
       },
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.615.0"}],
+      "tests": ["3781"],
       "touches": [
         "src/PhobosRadio/Services/RelayNodes.cs",
         "src/PhobosRadio/Physics/RelayMastRule.cs",

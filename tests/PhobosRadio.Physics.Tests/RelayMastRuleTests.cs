@@ -15,11 +15,20 @@ public class RelayMastRuleTests
     }
 
     [Fact]
-    public void RaidsComeMoreOftenNearerTheirLands()
+    public void RaidsAreLikelierNearerTheirLands()
     {
-        Assert.Equal(RelayMastRule.RaidMeanDaysAdjacent, RelayMastRule.RaidMeanDays(0));
-        Assert.Equal(RelayMastRule.RaidMeanDaysAtEdge, RelayMastRule.RaidMeanDays(RelayMastRule.RaidReachTiles));
-        Assert.True(RelayMastRule.RaidMeanDays(3) < RelayMastRule.RaidMeanDays(9));
-        Assert.True(double.IsPositiveInfinity(RelayMastRule.RaidMeanDays(RelayMastRule.RaidReachTiles + 1)));
+        Assert.Equal(1, RelayMastRule.RaidShare(0));
+        Assert.Equal(1 / RelayMastRule.BesideOverEdge, RelayMastRule.RaidShare(RelayMastRule.RaidReachTiles), 6);
+        Assert.True(RelayMastRule.RaidShare(3) > RelayMastRule.RaidShare(9));
+        Assert.Equal(0, RelayMastRule.RaidShare(RelayMastRule.RaidReachTiles + 1));
+        Assert.Equal(0, RelayMastRule.RaidShare(double.PositiveInfinity));
+    }
+
+    [Fact]
+    public void ManyMastsAddUpButNeverPastTheMost()
+    {
+        Assert.Equal(0, RelayMastRule.RaidChance([]));
+        Assert.Equal(0.5, RelayMastRule.RaidChance([0.25, 0.25]), 6);
+        Assert.Equal(RelayMastRule.MostShare, RelayMastRule.RaidChance([1, 1, 1, 1]));
     }
 }

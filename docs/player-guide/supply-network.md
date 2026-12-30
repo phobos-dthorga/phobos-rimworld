@@ -77,7 +77,7 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
 - **Put the repeater on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
 - **With Repeater masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the repeater
-  mast** (one component), and raiders near their lands may knock it down.
+  mast** (one component), and the storyteller may send raiders to one within 12 tiles of a hostile town, the likelier the nearer it stands.
 - **A colonist at the outpost with a hand-held** reaches home through a truck there with the **dual-band radio**, and gets the "in touch"
   mood. **A doctor at home can talk them through tending.**
 - *More:* [Radio](radio.md).

@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.614.0, built 30 December 2026 for House D'thorga.
+Version 0.615.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -307,7 +307,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | False letters | Some of the letters that ask you to meet a town's people half-way are an enemy's, who waits there. Each has something wrong with it that you can see. Off, every one is true | Off |
 | Research together with friendly towns | Share a research project with a friendly town's researcher, by data radio, satellite, a visiting colonist or a case of papers; they send back notes worth a part of it, and ask something small in return. Off, nothing more is sent; what was under way is kept | On |
 | Towns close the file if you go quiet | A town that shares research or waits on you asks after 15 days of silence whether you are still there, and closes the file 10 days later: 3 goodwill and a little trust lost. Towns with no radio wait twice as long | On |
-| Repeater masts and radar sites wear and can be raided | A repeater mast on the world map wears and falls silent after about a year until a convoy services it, and raiders from a nearby hostile settlement may knock it down. An over-the-horizon radar's sites the same, unless your people stay to mend them | Off |
+| Repeater masts and radar sites wear and can be raided | A repeater mast on the world map wears and falls silent after about a year until a convoy services it, and raiders from a hostile settlement within 12 tiles may knock it down, when the storyteller picks it. An over-the-horizon radar's sites the same, unless your people stay to mend them | Off |
 | The most a counsellor sends back | A letter (2 kB), their voice (90 kB) or a video (22 MB). A counsellor sends the best your link brings in time, up to this. A better one helps more and takes longer to cross | A video |
 | People look after each other by mail | Your people write for help for themselves and each other, play tapes in a breakdown, and record them in their own time. At most one letter an hour is written at each home, and one of a sort every 5 days for each person. What each person may do is chosen in the mail window: the Care folder, **Who writes** | On |
 | The lowest goodwill they may spend down to | Down to 0, 20, 40 or 60, or never any. For the letters they write by themselves; a faction that is not your ally asks 3 for an answer. What you send yourself is not held to it | Down to 20 |

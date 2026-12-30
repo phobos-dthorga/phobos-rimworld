@@ -586,7 +586,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     /// <summary>Whether somebody there keeps it mended, so that it does not wear.</summary>
     protected virtual bool Kept => false;
     /// <summary>Whether raiders would find anything there to take or knock down, with nobody in their way.</summary>
-    protected virtual bool WorthRaiding => true;
+    internal virtual bool WorthRaiding => true;
     /// <summary>Why it cannot be taken down now, besides what any mast holds, or null.</summary>
     protected virtual string? HoldsBack => null;
     // Radio 0.469.1 (the owner's report of 14 Dec 2026: a letter from "Relay mast" with eight of them standing): its name says where it
@@ -615,8 +615,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
 
     /// <summary>
     /// Once a game hour, with the losses setting on (Radio 0.37.0; the owner's cards of 27 Nov 2026, "Raids and wear", off by default): it
-    /// wears a little, and raiders from a hostile settlement in reach may knock it down (<see cref="RelayMastRule"/>). Cost: a modulo each
-    /// tick; once an hour, a walk over the world's settlements.
+    /// wears a little (<see cref="RelayMastRule"/>). Raiders who may knock it down are the storyteller's since Radio 0.615.0
+    /// (<see cref="IncidentWorker_PhobosMastRaid"/>). Cost: a modulo each tick; once an hour, one subtraction.
     /// </summary>
     protected override void Tick()
     {
@@ -629,30 +629,18 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
             Messages.Message("PhobosRadio_RelayWornOut".Translate(LabelCap.Named("MAST")), this, MessageTypeDefOf.NegativeEvent);
             if (Seen.Wants("radio.relay-mast-lost", null, "worn")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "worn");
         }
-        if (!WorthRaiding) return;
-        double nearest = double.MaxValue;
-        Faction? raiders = null;
-        foreach (Settlement town in Find.WorldObjects.Settlements)
-        {
-            if (town.Faction == null || !town.Faction.HostileTo(Faction.OfPlayer)) continue;
-            double tiles = WorldPlaces.TilesApart(Tile, town.Tile);
-            if (tiles >= nearest) continue;
-            nearest = tiles;
-            raiders = town.Faction;
-        }
-        if (raiders == null || !Rand.MTBEventOccurs((float)RelayMastRule.RaidMeanDays(nearest), GenDate.TicksPerDay, LookTicks)) return;
-        Raided(raiders);
     }
 
-    /// <summary>Raiders found it.</summary>
-    internal void Raided(Faction raiders)
+    /// <summary>Raiders found it, from a town this many <paramref name="tiles"/> off where a storyteller sent them; null from a dev action.</summary>
+    internal void Raided(Faction raiders, double? tiles = null)
     {
         TaggedString text = RaidedText(raiders);
         if (DishesHeld.Count > 0) text += "\n\n" + "PhobosRadioMw_RaidedDishes".Translate(DishesHeld.Count.Named("COUNT"));
         if (PackedSky is { } antenna) text += "\n\n" + "PhobosRadioGround_Raided".Translate(antenna.LabelNoCount.Named("ANTENNA"));
         if (Generators.Count > 0) text += "\n\n" + "PhobosRadarSite_RaidedGenerators".Translate(Generators.Count.Named("COUNT"));
         Find.LetterStack.ReceiveLetter(RaidedLabel, text, LetterDefOf.NegativeEvent, new GlobalTargetInfo(Tile));
-        if (Seen.Wants("radio.relay-mast-lost", null, "raided")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "raided");
+        if (Seen.Wants("radio.relay-mast-lost", null, "raided"))
+            Seen.Note("radio.relay-mast-lost", null, LabelCap, "raided", tiles is { } far ? new[] { new KeyValuePair<string, double>("tiles", far) } : null);
         Wrecked();
     }
 

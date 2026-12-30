@@ -124,7 +124,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     protected override bool Kept => People.Count > 0;
 
     /// <summary>Raiders go by a site with people in it, and one of which only the foundations are left.</summary>
-    protected override bool WorthRaiding => People.Count == 0 && (Done > Site.stagesThatStay || Generators.Count > 0 || PackedDishes.Any() || Build.HoldsGoods);
+    internal override bool WorthRaiding => People.Count == 0 && (Done > Site.stagesThatStay || Generators.Count > 0 || PackedDishes.Any() || Build.HoldsGoods);
 
     // ---- Building ----
 
