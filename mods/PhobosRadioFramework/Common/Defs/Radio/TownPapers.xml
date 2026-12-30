@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The towns' own newspapers (Radio 0.617.0; docs/development/colony-gazette.md, GZ27 to GZ31; the owner's five cards of 30 Dec 2026).
+
+    Every line of a town's paper is true (the owner: "Leaves out, never lies"): what it tells is worked out from the world as it is, and its words here only say it. So a line below claims nothing but
+    what its facts hold: no names of people, no crowds, no reasons. A slant puts some topics first and leaves others out, and never changes one. The words, the order and the figures are the agent's
+    [A], for the owner to revise.
+
+    To change them from another mod: a patch on the one rules Def, or a slant of your own. A topic that is in "says" needs a line in the words for every way its facts can be.
+  -->
+
+  <Phobos.Radio.PhobosTownPaperRulesDef>
+    <defName>PhobosRadio_TownPapers</defName>
+    <names>PhobosRadio_TownPaperNames</names>
+    <words>PhobosRadio_TownPaperStories</words>
+    <says>
+      <li>burst</li>
+      <li>struck</li>
+      <li>owner</li>
+      <li>lost</li>
+      <li>besieged</li>
+      <li>frost</li>
+      <li>goodfields</li>
+      <li>poorfields</li>
+      <li>robbed</li>
+      <li>guests</li>
+      <li>away</li>
+      <li>boom</li>
+      <li>hard</li>
+      <li>spare</li>
+      <li>short</li>
+      <li>works</li>
+      <li>TownFallen</li>
+      <li>TownHit</li>
+      <li>Nuclear</li>
+      <li>NewOwner</li>
+      <li>PeopleLost</li>
+    </says>
+    <gravest>
+      <li>burst</li>
+      <li>struckby</li>
+      <li>struck</li>
+      <li>Nuclear</li>
+      <li>besieged</li>
+      <li>owner</li>
+      <li>lost</li>
+      <li>attacklost</li>
+      <li>raidbeaten</li>
+      <li>helped</li>
+      <li>TownFallen</li>
+      <li>TownHit</li>
+      <li>NewOwner</li>
+      <li>PeopleLost</li>
+      <li>war</li>
+      <li>camp</li>
+      <li>robbed</li>
+      <li>frost</li>
+      <li>poorfields</li>
+      <li>hard</li>
+      <li>works</li>
+      <li>reprint</li>
+      <li>boom</li>
+      <li>goodfields</li>
+      <li>guests</li>
+      <li>away</li>
+      <li>short</li>
+      <li>spare</li>
+      <li>word</li>
+    </gravest>
+    <hearsTiles>40</hearsTiles>
+    <readTiles>12</readTiles>
+    <deedDays>20</deedDays>
+    <traderPapers>3</traderPapers>
+    <heardAnEvening>4</heardAnEvening>
+    <readHours>18~22</readHours>
+    <keepATown>3</keepATown>
+    <keepInAll>60</keepInAll>
+    <notesMost>2</notesMost>
+  </Phobos.Radio.PhobosTownPaperRulesDef>
+
+  <!-- A town's paper has one name for good: the town's own number picks it. -->
+  <RulePackDef>
+    <defName>PhobosRadio_TownPaperNames</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->The [town] Courier</li>
+        <li>r_name->The [town] Post</li>
+        <li>r_name->The [town] Herald</li>
+        <li>r_name->The [town] Argus</li>
+        <li>r_name->The [town] Bugle</li>
+        <li>r_name->The [town] Observer</li>
+        <li>r_name->The [town] Lantern</li>
+        <li>r_name->The [town] Messenger</li>
+        <li>r_name->The [town] Echo</li>
+        <li>r_name->The [town] Mercury</li>
+        <li>r_name->The [town] Weekday</li>
+        <li>r_name->The [town] Record</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- How old each is stands after it, so no line says when. -->
+  <RulePackDef>
+    <defName>PhobosRadio_TownPaperStories</defName>
+    <rulePack>
+      <rulesStrings>
+        <!-- What befell the town itself -->
+        <li>r_story(topic==burst)->A nuclear weapon has burst over [town]. This paper is still here. It asks nobody to come and see it.</li>
+        <li>r_story(topic==burst)->[town] has been struck by a nuclear weapon. Eat nothing that grew here, and tell whoever you meet.</li>
+        <li>r_story(topic==struck)->[town] has been struck from the air. We print this so that nobody has to hear it first from somebody else.</li>
+        <li>r_story(topic==struck)->Something fell on [town] from the sky, and it was meant for us.</li>
+        <li>r_story(topic==owner)->[town] answers to [holder] now. This paper will appear as before, for as long as it may.</li>
+        <li>r_story(topic==owner)->A change at the top: [town] is held by [holder]. The date and the weather remain our own.</li>
+        <li>r_story(topic==lost)->[town] has lost people this season: [count], by our count. We would rather print any other number.</li>
+        <li>r_story(topic==lost)->Dead or missing from [town] since the season began: [count]. The rest of this page is less important.</li>
+        <li>r_story(topic==besieged)->No load can reach [town]. If you are reading this somewhere else, you are better off than we are.</li>
+        <li>r_story(topic==besieged)->The roads to [town] are cut. This paper is printed on what paper there is.</li>
+        <li>r_story(topic==frost)->Frost has taken [share] of what stood in our fields. The rest is being watched as if it might leave.</li>
+        <li>r_story(topic==frost)->We have lost [share] of the crop to frost. It is not a number that anybody can eat.</li>
+        <li>r_story(topic==poorfields)->The fields of [town] are doing badly this [season]. We have looked at the figures twice, and they did not improve.</li>
+        <li>r_story(topic==poorfields)->A thin [season] in our fields. Whoever has seed to spare will find us good company.</li>
+        <li>r_story(topic==goodfields)->The fields of [town] are doing better than usual this [season]. We try not to say it too loudly.</li>
+        <li>r_story(topic==goodfields)->Better than usual in our fields this [season], and nobody has yet found anything wrong with it.</li>
+        <li>r_story(topic==robbed)->Robbers have had goods of ours worth [silver] on the road since the season began. We hope that it rains on them.</li>
+        <li>r_story(topic==robbed)->Lost to robbers on the way: [silver] worth of our goods. If you are offered them cheaply, think of us.</li>
+        <li>r_story(topic==guests)->Among us now, from [other]: about [count] people. The bread goes round, if it is cut thinner.</li>
+        <li>r_story(topic==guests)->About [count] people of [other] live in [town] now. Ask one of them how it was before you complain of the noise.</li>
+        <li>r_story(topic==away)->About [count] of ours live elsewhere, where there is more to eat. If this reaches one of you: write.</li>
+        <li>r_story(topic==away)->[town] is short of about [count] people who left for a fuller table. We print this for them, wherever they read it.</li>
+        <li>r_story(topic==boom)->Trade is good in [town]. Whoever has waited for a good season to sell us something has waited long enough.</li>
+        <li>r_story(topic==boom)->A good season for trade in [town]. We note the date, in case somebody asks later when that was.</li>
+        <li>r_story(topic==hard)->It is a lean season in [town], and we say so before our creditors do.</li>
+        <li>r_story(topic==hard)->Money is short in [town]. This paper costs what it did, and we know that this does not help.</li>
+        <li>r_story(topic==spare)->To spare in [town]: [goods], about [weight] a season more than we use. [asking]</li>
+        <li>r_story(topic==spare)->We make more [goods] than we can use, about [weight] a season. [asking]</li>
+        <li>asking(price==low)->The price is low, and so are our spirits when we look at the pile.</li>
+        <li>asking(price==usual)->The price is the usual one.</li>
+        <li>asking(price==high)->The price is high even so, and we have no explanation to offer.</li>
+        <li>r_story(topic==short)->[town] is short of [goods], by about [weight] a season. [paying]</li>
+        <li>r_story(topic==short)->Wanted in [town]: [goods]. We lack about [weight] a season. [paying]</li>
+        <li>paying(price==low)->We cannot pay much for it.</li>
+        <li>paying(price==usual)->We pay the usual price.</li>
+        <li>paying(price==high)->We pay more than the usual, and do not enjoy it.</li>
+        <li>r_story(topic==works)->[story]</li>
+
+        <!-- What befell others -->
+        <li>r_story(topic==TownFallen)->[other] is no more. This paper had readers there.</li>
+        <li>r_story(topic==TownFallen)->The town of [other] is gone. Take it off your map, if you can bring yourself to.</li>
+        <li>r_story(topic==TownHit)->[other] has been struck from the air. We looked up too, when we heard.</li>
+        <li>r_story(topic==TownHit)->Struck from the air: [other]. We have this from travellers, and we believe them.</li>
+        <li>r_story(topic==Nuclear)->A nuclear weapon has burst over [other]. Mind which way the wind blows.</li>
+        <li>r_story(topic==Nuclear)->[other] has been struck by a nuclear weapon. There is nothing to add that would make it better or worse.</li>
+        <li>r_story(topic==NewOwner)->[other] has changed hands. Letters sent there will find the same doors.</li>
+        <li>r_story(topic==NewOwner)->There is another flag over [other]. If you have business there, ask whose before you wave yours.</li>
+        <li>r_story(topic==PeopleLost)->[other] has lost [count] of its people. We have the number and not the names, and are not sorry about that.</li>
+        <li>r_story(topic==PeopleLost)->Lost from [other]: [count] people. We have no more than the number, and it is enough.</li>
+
+        <!-- What the colony did -->
+        <li>r_story(topic==attacklost,many==none)->Our people went to [place], a home of [colony], and came back without what they went for. All of them came back.</li>
+        <li>r_story(topic==attacklost,many==none)->[colony] has turned our people back at [place]. Nobody died of it, unless of embarrassment.</li>
+        <li>r_story(topic==attacklost,many==one)->Our people attacked [place], a home of [colony], and were beaten off. One of them did not come home.</li>
+        <li>r_story(topic==attacklost,many==one)->[colony] held [place] against us. We lost one, which is one too many for a walk that got us nothing.</li>
+        <li>r_story(topic==attacklost,many==some)->Our people attacked [place], a home of [colony], and were beaten off. [count] of them did not come home.</li>
+        <li>r_story(topic==attacklost,many==some)->[colony] held [place] against us, and [count] of ours are lost. Whoever planned it is invited to write to this paper.</li>
+        <li>r_story(topic==raidbeaten,many==none)->People of [who] came to [place], a home of [colony], and were sent away again with nothing.</li>
+        <li>r_story(topic==raidbeaten,many==none)->[colony] has beaten off an attack on [place]. The attackers, of [who], all walked home.</li>
+        <li>r_story(topic==raidbeaten,many==one)->People of [who] attacked [place], a home of [colony], and were beaten off, one fewer than they came.</li>
+        <li>r_story(topic==raidbeaten,many==one)->[colony] has beaten off an attack on [place]. [who] lost one.</li>
+        <li>r_story(topic==raidbeaten,many==some)->People of [who] attacked [place], a home of [colony], and were beaten off. [count] of them will not try it twice.</li>
+        <li>r_story(topic==raidbeaten,many==some)->[colony] has beaten off an attack on [place]. [who] lost [count].</li>
+        <li>r_story(topic==struckby,mine==yes,many==none)->A missile of [colony] has struck [town]. Nobody was killed. We would still like to know what we did.</li>
+        <li>r_story(topic==struckby,mine==yes,many==none)->[colony] has sent us a missile. It killed nobody, and it made itself plain.</li>
+        <li>r_story(topic==struckby,mine==yes,many==one)->A missile of [colony] has struck [town] and killed one of us. One is a number with a name.</li>
+        <li>r_story(topic==struckby,mine==yes,many==some)->A missile of [colony] has struck [town] and killed [count] of us. Remember who sent it. We shall.</li>
+        <li>r_story(topic==struckby,mine==yes,many==some)->[count] dead in [town], from a missile of [colony]. There is no other news on this page that matters.</li>
+        <li>r_story(topic==struckby,mine==no,many==none)->A missile of [colony] has struck [place]. Nobody is reported killed. Nobody is reported pleased.</li>
+        <li>r_story(topic==struckby,mine==no,many==one)->A missile of [colony] has struck [place] and killed one of the people there.</li>
+        <li>r_story(topic==struckby,mine==no,many==some)->A missile of [colony] has struck [place] and killed [count]. It is as well to know what sort of neighbours one has.</li>
+        <li>r_story(topic==struckby,mine==no,many==some)->[count] dead at [place], from a missile of [colony].</li>
+
+        <!-- Nothing at all -->
+        <li>r_story(topic==quiet)->Nothing has happened in [town] that we know of. We recommend it.</li>
+        <li>r_story(topic==quiet)->There is no news. The editor went out twice to look.</li>
+        <li>r_story(topic==quiet)->A quiet week in [town]. This page is as empty as the road.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ===== Slants: what a town's paper puts first and what it keeps quiet about, by what its people believe. The first that fits is the town's; most towns have none and print all they have room for.
+       Never a fact changed. ===== -->
+
+  <Phobos.Radio.PhobosPaperSlantDef>
+    <defName>PhobosRadio_SlantRaiders</defName>
+    <label>raiders</label>
+    <description>Leads with fights and wars, and does not tell of its own defeats, nor of being robbed.</description>
+    <order>10</order>
+    <memes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Raider</li>
+    </memes>
+    <leads>
+      <li>raidbeaten</li>
+      <li>war</li>
+    </leads>
+    <leavesOut>
+      <li>attacklost</li>
+      <li>robbed</li>
+    </leavesOut>
+  </Phobos.Radio.PhobosPaperSlantDef>
+
+  <Phobos.Radio.PhobosPaperSlantDef>
+    <defName>PhobosRadio_SlantProud</defName>
+    <label>proud</label>
+    <description>Leads with its successes, and does not tell of what went wrong at home.</description>
+    <order>20</order>
+    <memes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Supremacist</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Loyalist</li>
+    </memes>
+    <leads>
+      <li>war</li>
+      <li>boom</li>
+      <li>goodfields</li>
+      <li>works</li>
+    </leads>
+    <leavesOut>
+      <li>attacklost</li>
+      <li>hard</li>
+      <li>lost</li>
+      <li>robbed</li>
+      <li>away</li>
+    </leavesOut>
+  </Phobos.Radio.PhobosPaperSlantDef>
+
+  <Phobos.Radio.PhobosPaperSlantDef>
+    <defName>PhobosRadio_SlantGloomy</defName>
+    <label>gloomy</label>
+    <description>Leads with misfortune, and mentions no good season.</description>
+    <order>30</order>
+    <memes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Guilty</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">PainIsVirtue</li>
+    </memes>
+    <leads>
+      <li>lost</li>
+      <li>hard</li>
+      <li>poorfields</li>
+    </leads>
+    <leavesOut>
+      <li>boom</li>
+      <li>goodfields</li>
+    </leavesOut>
+  </Phobos.Radio.PhobosPaperSlantDef>
+
+  <Phobos.Radio.PhobosPaperSlantDef>
+    <defName>PhobosRadio_SlantFields</defName>
+    <label>of the land</label>
+    <description>Leads with the fields and the frost, and has no space for works and trade.</description>
+    <order>40</order>
+    <memes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">NaturePrimacy</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">TreeConnection</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">AnimalPersonhood</li>
+    </memes>
+    <leads>
+      <li>frost</li>
+      <li>goodfields</li>
+      <li>poorfields</li>
+    </leads>
+    <leavesOut>
+      <li>works</li>
+      <li>short</li>
+    </leavesOut>
+  </Phobos.Radio.PhobosPaperSlantDef>
+
+  <Phobos.Radio.PhobosPaperSlantDef>
+    <defName>PhobosRadio_SlantWorks</defName>
+    <label>of works and progress</label>
+    <description>Leads with works and goods, and does not tell of the fields, which it finds beneath it when they do badly.</description>
+    <order>50</order>
+    <memes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Transhumanist</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">HumanPrimacy</li>
+    </memes>
+    <leads>
+      <li>works</li>
+      <li>spare</li>
+    </leads>
+    <leavesOut>
+      <li>poorfields</li>
+      <li>frost</li>
+    </leavesOut>
+  </Phobos.Radio.PhobosPaperSlantDef>
+
+  <Phobos.Radio.PhobosPaperSlantDef>
+    <defName>PhobosRadio_SlantShared</defName>
+    <label>of the common good</label>
+    <description>Leads with people and with what the town lacks, and will not say that it is poor.</description>
+    <order>60</order>
+    <memes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Collectivist</li>
+    </memes>
+    <leads>
+      <li>guests</li>
+      <li>away</li>
+      <li>short</li>
+    </leads>
+    <leavesOut>
+      <li>hard</li>
+    </leavesOut>
+  </Phobos.Radio.PhobosPaperSlantDef>
+
+  <!-- ===== The copy: as the colony's own (Gazette.xml), with the same picture on bluer paper [A]. Nobody makes one: it comes from a trader's bag or a raider's. ===== -->
+
+  <ThingDef ParentName="BookBase">
+    <defName>PhobosRadio_TownPaper</defName>
+    <techLevel>Industrial</techLevel>
+    <label>town's newspaper</label>
+    <description>A copy of one issue of another town's newspaper. Nothing in it is untrue, but a paper chooses what to print, and what it does not mention can be the most interesting thing about it. Read for recreation, it is a pleasure once; news read before, or two issues old, gives little. What it says is kept in the Ledger once somebody has read it.</description>
+    <thingClass>Phobos.Radio.TownPaperCopy</thingClass>
+    <tradeability>All</tradeability>
+    <possessionCount>0</possessionCount>
+    <stackLimit>1</stackLimit>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Gazette/Copy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.84, 0.90, 0.98)</color>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/Things/Gazette/Copy</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Mass>0.08</Mass>
+      <MarketValue>2</MarketValue>
+      <Flammability>1.2</Flammability>
+      <DeteriorationRate>3</DeteriorationRate>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <openGraphic>
+          <texPath>Phobos/Radio/Things/Gazette/Copy</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <color>(0.84, 0.90, 0.98)</color>
+          <drawSize>0.8</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Phobos/Radio/Things/Gazette/Copy</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <color>(0.84, 0.90, 0.98)</color>
+          <drawSize>0.6</drawSize>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="Phobos.Radio.BookOutcomeProperties_Gazette" />
+        </doers>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Radio.GazetteCopyExtension">
+        <yellowedTexPath>Phobos/Radio/Things/Gazette/Copy_Yellowed</yellowedTexPath>
+      </li>
+      <li Class="Phobos.Framework.Items.PhobosFuelPerUnitExtension">
+        <fuel>0.2</fuel>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

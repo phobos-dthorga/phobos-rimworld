@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "tp",
+    "title": "The towns' own newspapers",
+    "records": [
+      "docs/development/mail-and-data/colony-gazette.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "tp-s1",
+      "name": "Large towns print papers of their own, true in every line, with a slant that orders and leaves out; the Ledger's page, and our reader's note of the gap",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-30",
+        "words": "Design, then build (by card)"
+      },
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.617.0"
+        }
+      ],
+      "tests": [
+        "3790"
+      ],
+      "touches": [
+        "src/PhobosRadio/Rules/TownPaperRule.cs",
+        "src/PhobosRadio/Defs/TownPaperDefs.cs",
+        "src/PhobosRadio/Services/TownPapers/",
+        "src/PhobosRadio/Services/Boards/TownBoards.cs",
+        "src/PhobosRadio/UI/TownPapersView.cs",
+        "src/PhobosRadio/UI/Window_TownPapers.cs",
+        "mods/PhobosRadioFramework/Common/Defs/Radio/TownPapers.xml",
+        "tools/Previews/TownPaperScenes.cs",
+        "record: docs/development/mail-and-data/colony-gazette.md"
+      ],
+      "rows": [
+        "GZ27",
+        "GZ28"
+      ]
+    },
+    {
+      "id": "tp-s2",
+      "name": "Four ways in: read on the evening air, swapped for the colony's own paper, sold by traders, carried by a raid's radio operator",
+      "state": "firm",
+      "after": [
+        "tp-s1"
+      ],
+      "go": {
+        "date": "2026-12-30",
+        "words": "Design, then build (by card)"
+      },
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.617.0"
+        }
+      ],
+      "tests": [
+        "3791",
+        "3792",
+        "3793",
+        "3794"
+      ],
+      "touches": [
+        "src/PhobosRadio/Traffic/PaperReadings.cs",
+        "src/PhobosRadio/Traffic/Ears.cs",
+        "src/PhobosRadio/Things/TownPaperCopy.cs",
+        "src/PhobosRadio/Things/GazetteCopy.cs",
+        "src/PhobosRadio/Services/Gazette/GazetteTowns.cs",
+        "src/PhobosRadio/Services/RaidOperators.cs",
+        "mods/PhobosRadioFramework/Common/Patches/Traders_Papers.xml",
+        "record: docs/development/mail-and-data/colony-gazette.md",
+        "record: docs/development/signals-and-defence/signals-intelligence-slices.md"
+      ],
+      "rows": [
+        "GZ29",
+        "GZ31"
+      ]
+    },
+    {
+      "id": "tp-s3",
+      "name": "The colony in their papers: raids beaten, missiles, help given and lines of its own paper; pride, and a point of goodwill a quadrum",
+      "state": "firm",
+      "after": [
+        "tp-s1"
+      ],
+      "go": {
+        "date": "2026-12-30",
+        "words": "Design, then build (by card)"
+      },
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.617.0"
+        }
+      ],
+      "tests": [
+        "3795",
+        "3796"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/TownPapers/TownPapers.cs",
+        "src/PhobosRadio/Services/TownPast.cs",
+        "record: docs/development/mail-and-data/colony-gazette.md"
+      ],
+      "rows": [
+        "GZ30"
+      ]
+    }
+  ]
+}

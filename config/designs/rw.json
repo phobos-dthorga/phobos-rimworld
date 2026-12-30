@@ -270,8 +270,8 @@
    "id": "rw-s15",
    "name": "The academy's pages in the towns' papers; offprints as gifts",
    "state": "sketch",
-   "waits": [
-    "the towns' own newspapers (GZ27 to GZ31, docs/development/mail-and-data/colony-gazette.md), which are on no slice list"
+   "after": [
+    "tp-s1"
    ],
    "rows": [
     "RW25",

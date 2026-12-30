@@ -144,7 +144,7 @@
       "state": "firm",
       "after": ["si-s2"],
       "go": {"date": "2026-12-30", "words": "I want you to go through, si-s1, towards, si-s4, sequentially, if need be. One after the other"},
-      "tests": ["3652", "3653", "3654", "3655", "3656", "3657", "3658"],
+      "tests": ["3652", "3653", "3654", "3655", "3656", "3657", "3658", "3791"],
       "touches": [
         "src/PhobosRadio/Traffic/",
         "src/PhobosRadio/Physics/NetReadingRule.cs",
@@ -197,7 +197,7 @@
         {
           "id": "si-s3.6",
           "name": "Other people's papers and broadcasts as sources",
-          "waits": ["The towns' own papers (GZ27 to GZ31), which no design has built (the owner, 30 Dec 2026: wait for them)"],
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.617.0"}],
           "rows": ["SI5"]
         }
       ]

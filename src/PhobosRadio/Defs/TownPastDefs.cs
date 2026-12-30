@@ -60,6 +60,8 @@ public class PhobosTownEventDef : Def
     public FloatRange savings = FloatRange.Zero;
     /// <summary>Only for a town with an enemy's town near.</summary>
     public bool needsEnemy;
+    /// <summary>For something good the colony did (Radio 0.617.0): how the towns' papers tell it, {TOWN} the town and {COLONY} the colony. Empty: no paper tells it.</summary>
+    [MustTranslate] public string? paperLine;
 
     static List<PhobosTownEventDef>? all;
     /// <summary>Every one by name, so a draw does not hang on the order of the mods.</summary>

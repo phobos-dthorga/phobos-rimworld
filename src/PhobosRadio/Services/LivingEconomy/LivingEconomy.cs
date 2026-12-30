@@ -725,6 +725,9 @@ public static partial class LivingEconomy
     /// <summary>Whether the colony knows a town's figures: heard on its radio, told in a letter or by a trader, or every town by the setting.</summary>
     public static bool Known(Settlement town) => RadioMod.Settings.economyAllKnown || Of(town) is { heardTo: >= 0 };
 
+    /// <summary>Whether the colony has heard how a town fares this quadrum, or knows every town by the setting (Radio 0.617.0): what is so there now is then no news to it.</summary>
+    internal static bool HeardNow(Settlement town) => RadioMod.Settings.economyAllKnown || Store is { } store && Of(town) is { } place && place.heardTo == store.Quadrum;
+
     /// <summary>How many of a town's kept outputs the colony knows: those closed before it last heard, or all by the setting.</summary>
     public static int KnownCount(EconomyPlace place)
     {

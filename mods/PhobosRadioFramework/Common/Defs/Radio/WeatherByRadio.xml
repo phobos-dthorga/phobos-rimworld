@@ -14,6 +14,7 @@
       <li>A frost warning came over the radio one evening, and {PERSON} had the whole of {TOWN} out covering the fields by dark. The crop came through.</li>
       <li>{PERSON} still tells how the radio warned {TOWN} of the frost in time, and how the neighbours' fields were black the next morning and theirs were not.</li>
     </lines>
+    <paperLine>A frost that would have had the fields of {TOWN} did not get them: {COLONY} sent word in time.</paperLine>
   </Phobos.Radio.PhobosTownEventDef>
 
   <!-- A town asks for the colony's frost forecasts every evening (Radio 0.381.0; living-economy-next.md, WF2). -->

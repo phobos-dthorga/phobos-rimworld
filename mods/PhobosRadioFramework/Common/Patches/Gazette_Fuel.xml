@@ -10,6 +10,14 @@
       <li>PhobosRadio_GazetteCopy</li>
     </value>
   </Operation>
+  <!-- A town's paper, wherever the colony's own is burnt (Radio 0.617.0). -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter/thingDefs[li="PhobosRadio_GazetteCopy" and not(li="PhobosRadio_TownPaper")]</xpath>
+    <value>
+      <li>PhobosRadio_TownPaper</li>
+    </value>
+  </Operation>
   <!-- Only old copies: colonists fetch the nearest fuel, and would otherwise burn this week's paper before anyone read it. The game's fuel search asks
        the same special filter a stockpile does. A list with no special filters of its own gains the list; one with them gains a line. -->
   <Operation Class="PatchOperationAdd">

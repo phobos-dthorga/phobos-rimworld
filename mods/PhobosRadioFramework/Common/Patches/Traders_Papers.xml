@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The towns' newspapers in traders' bags (Radio 0.617.0; docs/development/colony-gazette.md, GZ31; the owner's card of 30 Dec 2026, "Sold by traders"): the nearest printing towns' newest issues, an
+       enemy's of the colony among them, by our own stock line, which draws no dice. Which traders carry them is authored [A]: those of industrial towns, the empire's, and pirates who sell. A game
+       without one of them is no fault. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard" or defName="Caravan_Outlander_BulkGoods" or defName="Caravan_Outlander_Exotic" or defName="Visitor_Outlander_Standard" or defName="Caravan_Outlander_PirateMerchant" or defName="Base_Empire_Standard" or defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+    <value>
+      <li Class="Phobos.Radio.Services.StockGenerator_PhobosTownPapers" />
+    </value>
+  </Operation>
+</Patch>

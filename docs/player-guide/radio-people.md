@@ -91,6 +91,7 @@ where they stand.
 - **The bars show when a net can be heard** over the next day. Shortwave comes and goes with the hour, so try another band or the night watch.
 - **Follow** keeps the watch on one net from band to band, and off all others.
 - **Numbers stations** are voices that read out figures to spies. Nobody can break them, but one that reads more than usual means trouble.
+- **Towns read their front pages out in the evening**, enemies too: **Towns' papers** opens [what was taken down](farming.md).
 - **A colonist may turn the dial for fun** at any shortwave desk, and writes down what goes by.
 
 ### Where they send from

@@ -9,7 +9,7 @@ make the goods.
   materials: seed grain, wood chips, glass sand, potash and soda ash.
 - **Each visit's stock is drawn at random**, as the game's own goods are. A trader of the right kind may still have none of ours
   this time.
-- **Some things are never for sale**: QSL cards, radio awards, newspapers, research papers, tapes, personal effects, code books,
+- **Some things are never for sale**: QSL cards, radio awards, your own newspaper, research papers, tapes, personal effects, code books,
   the almanac, data from your other homes, mailbags, framed slow-scan pictures, telescope tapes and the remote gun. They come only
   from what happens in your colony, or are made only.
 - **Three traders of our own carry far more of our goods**: a **radio dealer**, a **medical supplier** and a **parts trader**. They

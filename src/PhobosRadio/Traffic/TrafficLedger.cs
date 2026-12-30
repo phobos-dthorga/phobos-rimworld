@@ -215,6 +215,7 @@ public static class TrafficLedger
         // Radio 0.609.0: and what is on the air because it stands or walks there now.
         TrafficLive.Between(from, to, found);
         NumbersStations.Between(from, to, found);
+        PaperReadings.Between(from, to, found);
         found.Sort(static (a, b) => a.Tick.CompareTo(b.Tick));
         return found;
     }

@@ -77,6 +77,8 @@ public static class RaidOperators
         }
         if (best == null) return;
         store.Add(new RaidOperator { pawn = best, faction = faction, map = map, town = town.ID, lord = lord.loadID });
+        // Radio 0.617.0 (GZ31): and something to read on the way.
+        TownPapers.Carry(best, town);
         if (Seen.Wants("radio.raid-operator", best)) Seen.Note("radio.raid-operator", best, faction.Name + " from " + town.LabelCap + ", " + lord.ownedPawns.Count + " came");
     }
 

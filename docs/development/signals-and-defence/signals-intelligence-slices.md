@@ -1,8 +1,7 @@
 # Signals intelligence: the first four slices, as built
 
-**Status (30 Dec 2026):** built, but for one piece. **Built:** the traffic ledger (`si-s1`), intercept files and raiders' radios
-(`si-s2`), the intercept desk (`si-s3`), and where they send from (`si-s4`). **Not built:** reading towns' own papers (`si-s3.6`),
-which waits for towns that print them. Tracking collars were left out by the owner.
+**Status (30 Dec 2026):** built: the traffic ledger (`si-s1`), intercept files and raiders' radios (`si-s2`), the intercept desk and
+other towns' newspapers (`si-s3`), and where they send from (`si-s4`). Tracking collars were left out by the owner.
 
 This page holds the plans and the builds of the first four slices of signals intelligence. The traffic ledger keeps a true list of
 what goes over the air. Intercept files are what the colony's radios, posts, vehicles and satellites make of it. The intercept
@@ -503,8 +502,8 @@ day is over. Reading is Research work. The best at Intellectual carries the radi
 
 ## The intercept desk: slice `si-s3` (30 Dec 2026)
 
-**Status (30 Dec 2026):** built but for one piece, on the owner's go of 30 Dec 2026 for `si-s1` to `si-s4` (Signals and Society 0.610.0). Test rows 3652 to 3658.
-Reading other people's papers (`si-s3.6`) waits for towns that print their own. No card waits: [the cards](#the-cards-2).
+**Status (30 Dec 2026):** built, on the owner's go of 30 Dec 2026 for `si-s1` to `si-s4` (Signals and Society 0.610.0). Test rows 3652 to 3658.
+Reading other people's papers (`si-s3.6`) followed in 0.617.0. No card waits: [the cards](#the-cards-2).
 
 This is the plan and the build of rows **SI6, SI18 and SI28** of [signals intelligence](signals-intelligence.md), **NS1 to NS4 and NS8 to NS10** of [numbers stations](signals-intelligence.md#numbers-stations-15-dec-2026), and
 **RE1 and RE9** of [everyday radio](../archive/radio-everyday-and-radar.md). Its slice is `si-s3` in `config/designs/si.json`. It reads [intercept files](#intercept-files-slice-si-s2-30-dec-2026).
@@ -595,7 +594,9 @@ party on the road goes on [a simplification, as before].
 
 ### Other people's papers (`si-s3.6`, SI5)
 
-**Not built.** It waits for towns that print their own papers (GZ27 to GZ31), and none do [O, card `si-open-sources`].
+Built in 0.617.0, once towns printed papers of their own (the owner had first said to wait for them, card `si-open-sources`):
+[the towns' own papers](../mail-and-data/colony-gazette.md#the-towns-own-papers-the-owners-answers-and-the-build-gz27-to-gz31-30-dec-2026). On the air a front page is a call of the kind `PhobosTraffic_PaperRead`, in clear, on the
+"news" sort of net. **It is news and never an intercept**: no log is kept, no net is counted and no satellite follows it.
 
 ### What it costs
 

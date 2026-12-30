@@ -94,6 +94,7 @@
       <li>{TOWN} bought its {SET}, and a good part of the money was yours. They say so to everybody.</li>
       <li>The new {SET} went up in {TOWN}. Somebody painted your colony's name on it.</li>
     </lines>
+    <paperLine>{TOWN} has a new radio, and a good part of the silver for it came from {COLONY}, who asked for nothing back.</paperLine>
   </Phobos.Radio.PhobosTownEventDef>
 
   <Phobos.Radio.PhobosTownEventDef>
@@ -106,6 +107,7 @@
       <li>Your colony brought {TOWN} its {SET}. It has not been switched off since.</li>
       <li>Your colony's {SET} went up in {TOWN}. They learnt it one wrong knob at a time.</li>
     </lines>
+    <paperLine>{COLONY} has given {TOWN} a radio. It works, and it cost {TOWN} nothing.</paperLine>
   </Phobos.Radio.PhobosTownEventDef>
 
   <Phobos.Radio.PhobosTownEventDef>

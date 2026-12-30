@@ -13,7 +13,7 @@ Part is built; each status says what is left.
 - [Mail and data connections](mail-and-data-connections.md) (8 Dec 2026): production orders, goods from towns, credit union built (MD3, MD17, MD18); ideas open.
 - [Mail and data from anywhere](remote-mail-and-data.md) (14 Dec 2026): networked desk and laptop built; patient records, terminal and phone designed.
 - [Research, letters and payback](research-letters-and-payback.md) (29 Dec 2026): RW1 to RW61. Built: `rw-s1` to `rw-s5`; `rw-s6` waits for the owner.
-- [The colony gazette](colony-gazette.md) (11 Dec 2026): newspapers from what really happened, GZ1 to GZ31. Built but for GZ12, GZ21, GZ26 to GZ31.
+- [The colony gazette](colony-gazette.md) (11 Dec 2026): newspapers from what really happened, the towns' own too. Built but for GZ12, GZ21, GZ26.
 - [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): CK1 to CK39, MH1 to MH8. Built to shared work; wireless and copies wait.
 
 ## Rows planned in two places

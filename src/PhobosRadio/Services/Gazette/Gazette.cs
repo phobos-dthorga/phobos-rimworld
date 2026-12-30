@@ -493,11 +493,17 @@ public static class Gazette
         if (Store is not { } store || !store.prideGiven.Add(number)) return;
         store.Changed();
         if (store.issues.FirstOrDefault(i => i.number == number)?.Front is not { } front || !GazetteRule.Proud(front.Kind) || PawnOf(front.Key) is not { } named) return;
+        GivePride(named);
+        if (Seen.Wants("radio.gazette-pride", named)) Seen.Note("radio.gazette-pride", named, Name + " #" + number, front.Kind.ToString());
+    }
+
+    /// <summary>A colonist named for something good, in the colony's paper or in another town's (Radio 0.617.0): they are proud, and their friends a little.</summary>
+    internal static void GivePride(Pawn named)
+    {
         named.needs?.mood?.thoughts?.memories?.TryGainMemory(GazetteDefOf.PhobosRadio_InThePaper);
         foreach (Pawn friend in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
             if (friend != named && friend.relations != null && friend.relations.OpinionOf(named) >= Pawn_RelationsTracker.FriendOpinionThreshold)
                 friend.needs?.mood?.thoughts?.memories?.TryGainMemory(GazetteDefOf.PhobosRadio_FriendInThePaper, named);
-        if (Seen.Wants("radio.gazette-pride", named)) Seen.Note("radio.gazette-pride", named, Name + " #" + number, front.Kind.ToString());
     }
 
     /// <summary>A living colonist from the key the page prints them under.</summary>

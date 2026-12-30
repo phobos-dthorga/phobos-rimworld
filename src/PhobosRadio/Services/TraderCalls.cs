@@ -289,8 +289,8 @@ public static class TraderCalls
         // Radio 0.345.0 (MD17 #4): at a town, the market's memory (dearer where its neighbours are short, less for a regular).
         if (action == TradeAction.PlayerBuys) return MarketMemory.BuyPrice(row, TownGoods.BuyPrice(row, price)) * regional;
         if (pricing || action != TradeAction.PlayerSells || row.ThingDef is not { } def) return price;
-        // Radio 0.407.0 (GZ10): a copy of an old issue of the colony's paper sells for a tenth.
-        if (row.AnyThing is GazetteCopy { Old: true }) return price * GazetteRule.OldCopyPrice;
+        // Radio 0.407.0 (GZ10): a copy of an old issue of the colony's paper sells for a tenth; since 0.617.0 of any town's.
+        if (row.AnyThing is IPhobosNewspaper { Old: true }) return price * GazetteRule.OldCopyPrice;
         // Radio 0.407.0 (GZ11): a town that read the paper pays a tenth more for the goods it printed for sale, by the same rule as a trader's wants.
         float factor = GazetteTowns.PlentyFactor(def);
         if (Store is { Visits.Count: > 0 } store && TradeSession.trader is Pawn { Faction: { } faction } trader && VisitFor(store, faction, trader.MapHeld, def) is { } visit)

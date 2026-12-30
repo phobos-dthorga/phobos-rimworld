@@ -25,6 +25,8 @@ public class PhobosTrafficKindDef : Def
     public bool onAirBand;
     /// <summary>It is said to whoever listens (Radio 0.610.0), so it goes with nobody named to hear it; on the sender's nearby band, or by shortwave with <see cref="farBands"/>.</summary>
     public bool broadcast, farBands;
+    /// <summary>It is a newspaper's front page read out (Radio 0.617.0): whoever hears it has news, so it goes to the towns' papers and is no intercept; nothing is written in the record of calls.</summary>
+    public bool readsPaper;
     /// <summary>Bands it may use beside the ordinary ones, where both ends have them: a ship's marine channels.</summary>
     public List<BandDef> alsoOn = new();
     /// <summary>What reading it could teach (SI6, SI25): who, where, when, what. Words for the readers to come; nothing uses them yet.</summary>
@@ -180,6 +182,8 @@ public static class TrafficDefOf
     public static PhobosTrafficKindDef PhobosTraffic_RaidCallsHome = null!;
     public static PhobosTrafficKindDef PhobosTraffic_CallsForHelp = null!;
     public static PhobosTrafficKindDef PhobosTraffic_Numbers = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_PaperRead = null!;
+    public static PhobosTrafficKindDef PhobosTraffic_PaperReadFar = null!;
 
     static TrafficDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TrafficDefOf));
 }

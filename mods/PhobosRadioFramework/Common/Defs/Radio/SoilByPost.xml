@@ -57,5 +57,6 @@
       <li>The fields at {TOWN} gave more this year than anyone remembers, and {PERSON} says the letter about the soil made the difference.</li>
       <li>{PERSON} limed the low fields the way the letter said. The harvest at {TOWN} was the best in years.</li>
     </lines>
+    <paperLine>The fields of {TOWN} have given a good harvest, after {COLONY} looked at a box of their soil and wrote back what it lacked.</paperLine>
   </Phobos.Radio.PhobosTownEventDef>
 </Defs>

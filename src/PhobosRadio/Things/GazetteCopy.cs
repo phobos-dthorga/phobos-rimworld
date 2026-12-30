@@ -11,16 +11,29 @@ using Verse.Sound;
 namespace Phobos.Radio;
 
 /// <summary>
+/// A newspaper anybody may read (Radio 0.617.0): the colony's own, or a town's. Stockpiles, the news rack, stoves and the pulp vat go by its age, and reading it is a pleasure once, by one rule for both.
+/// </summary>
+public interface IPhobosNewspaper
+{
+    /// <summary>Two newer issues of the same paper are out.</summary>
+    bool Old { get; }
+    /// <summary>Older than its paper's newest five, which a news rack refuses.</summary>
+    bool BeyondRack { get; }
+    bool HasRead(Pawn reader);
+    /// <summary>They have read it through.</summary>
+    void ReadThrough(Pawn reader);
+}
+
+/// <summary>
 /// A printed copy of one issue of the colony's paper (Radio 0.405.0; docs/development/colony-gazette.md, GZ7, GZ13, GZ17; the owner's card of 12 Dec 2026, "one
 /// item per issue"): the game's own book, so it is read for recreation, stands on a shelf and wears away outdoors by the game's own deterioration. It keeps
 /// its issue as printed, so it reads the same after the Ledger has let that issue go. Once two newer issues are out it is old: it looks yellowed and gives
 /// little joy, as one already read does.
 /// </summary>
-public class GazetteCopy : Book
+public class GazetteCopy : Book, IPhobosNewspaper
 {
     string issueLine = "", paper = "";
     int number;
-    static Graphic? yellowed;
 
     public int Number => number;
 
@@ -28,6 +41,12 @@ public class GazetteCopy : Book
 
     /// <summary>Old once two newer issues are out (GZ13).</summary>
     public bool Old => Gazette.IsOld(number);
+
+    public bool BeyondRack => !Gazette.InRack(number);
+
+    public bool HasRead(Pawn reader) => Gazette.HasRead(number, reader);
+
+    public void ReadThrough(Pawn reader) => Gazette.Read(number, reader);
 
     public static GazetteCopy Make(GazetteIssue issue, string paper)
     {
@@ -88,14 +107,7 @@ public class GazetteCopy : Book
     }
 
     /// <summary>An old copy lying about looks yellowed (GZ17): the picture of its Def's <see cref="GazetteCopyExtension.yellowedTexPath"/>.</summary>
-    public override Graphic Graphic
-    {
-        get
-        {
-            if (!Old || def.GetModExtension<GazetteCopyExtension>() is not { yellowedTexPath.Length: > 0 } looks) return base.Graphic;
-            return yellowed ??= GraphicDatabase.Get<Graphic_Single>(looks.yellowedTexPath, ShaderDatabase.Cutout, def.graphicData.drawSize, Color.white);
-        }
-    }
+    public override Graphic Graphic => (Old ? GazetteCopyExtension.Yellowed(def) : null) ?? base.Graphic;
 
     /// <summary>The issue opened as its page (GZ5), with the copy's own picture as the button's.</summary>
     public override IEnumerable<Gizmo> GetGizmos()
@@ -134,37 +146,43 @@ public class GazetteCopy : Book
 public class GazetteCopyExtension : DefModExtension
 {
     public string yellowedTexPath = "";
+
+    [Unsaved] Graphic? yellowed;
+
+    /// <summary>The picture an old paper of this kind takes, in its own colour; null where its Def names none.</summary>
+    internal static Graphic? Yellowed(ThingDef def) => def.GetModExtension<GazetteCopyExtension>() is { yellowedTexPath.Length: > 0 } looks
+        ? looks.yellowed ??= GraphicDatabase.Get<Graphic_Single>(looks.yellowedTexPath, ShaderDatabase.Cutout, def.graphicData.drawSize, def.graphicData.color) : null;
 }
 
 /// <summary>
-/// Copies of the colony's paper by age, for stockpiles, the news rack and fuel (GZ13 to GZ16), through the game's own special filters, so a hauler
+/// Copies of newspapers by age, the colony's own and (Radio 0.617.0) the towns', for stockpiles, the news rack and fuel (GZ13 to GZ16), through the game's own special filters, so a hauler
 /// and a refueller ask the same question the storage tab shows. Cost: two integer comparisons a copy asked about.
 /// </summary>
 public abstract class SpecialThingFilterWorker_Gazette : SpecialThingFilterWorker
 {
-    protected abstract bool Matches(GazetteCopy copy);
+    protected abstract bool Matches(IPhobosNewspaper copy);
 
-    public override bool Matches(Thing t) => t is GazetteCopy copy && Matches(copy);
+    public override bool Matches(Thing t) => t is IPhobosNewspaper copy && Matches(copy);
 
-    public override bool CanEverMatch(ThingDef def) => typeof(GazetteCopy).IsAssignableFrom(def.thingClass);
+    public override bool CanEverMatch(ThingDef def) => typeof(IPhobosNewspaper).IsAssignableFrom(def.thingClass);
 }
 
 /// <summary>Old copies: two newer issues are out (GZ13). A stockpile may keep them out; they are what burns as kindling (GZ16).</summary>
 public class SpecialThingFilterWorker_GazetteOld : SpecialThingFilterWorker_Gazette
 {
-    protected override bool Matches(GazetteCopy copy) => copy.Old;
+    protected override bool Matches(IPhobosNewspaper copy) => copy.Old;
 }
 
 /// <summary>Fresh copies, the opposite: fuel lists refuse them, so nobody burns this week's paper before it is read (GZ16).</summary>
 public class SpecialThingFilterWorker_GazetteFresh : SpecialThingFilterWorker_Gazette
 {
-    protected override bool Matches(GazetteCopy copy) => !copy.Old;
+    protected override bool Matches(IPhobosNewspaper copy) => !copy.Old;
 }
 
 /// <summary>Copies older than the newest five issues, which a news rack refuses (GZ14), so haulers take them away from it.</summary>
 public class SpecialThingFilterWorker_GazetteBeyondRack : SpecialThingFilterWorker_Gazette
 {
-    protected override bool Matches(GazetteCopy copy) => !Gazette.InRack(copy.Number);
+    protected override bool Matches(IPhobosNewspaper copy) => copy.BeyondRack;
 }
 
 /// <summary>What reading a copy gives: the joy of fresh news, once.</summary>
@@ -191,15 +209,15 @@ public class GazetteReadingDoer : BookOutcomeDoer
 
     public new BookOutcomeProperties_Gazette Props => (BookOutcomeProperties_Gazette)props;
 
-    GazetteCopy? Copy => Parent as GazetteCopy;
+    IPhobosNewspaper? Copy => Parent as IPhobosNewspaper;
 
-    public override bool DoesProvidesOutcome(Pawn reader) => Copy is { } copy && !copy.Old && !Gazette.HasRead(copy.Number, reader);
+    public override bool DoesProvidesOutcome(Pawn reader) => Copy is { } copy && !copy.Old && !copy.HasRead(reader);
 
     public override void OnReadingTick(Pawn reader, float factor)
     {
-        if (Copy is not { } copy) return;
-        bool read = Gazette.HasRead(copy.Number, reader);
-        JoyFactor(copy) = GazetteRule.Joy(read, copy.Old);
+        if (Copy is not { } copy || Parent is not Book book) return;
+        bool read = copy.HasRead(reader);
+        JoyFactor(book) = GazetteRule.Joy(read, copy.Old);
         if (read) return;
         if (!progress.TryGetValue(reader.thingIDNumber, out float had) && reader.MapHeld is { } map)
             GazetteDefOf.PhobosRadio_PagesTurned.PlayOneShot(new TargetInfo(reader.PositionHeld, map));
@@ -210,7 +228,7 @@ public class GazetteReadingDoer : BookOutcomeDoer
             return;
         }
         progress.Remove(reader.thingIDNumber);
-        Gazette.Read(copy.Number, reader);
+        copy.ReadThrough(reader);
     }
 
     public override bool BenefitDetailsCanChange(Pawn? reader = null) => true;
@@ -219,7 +237,7 @@ public class GazetteReadingDoer : BookOutcomeDoer
     {
         if (Copy is not { } copy) return "";
         string said = copy.Old ? "PhobosGazette_BenefitOld".Translate().Resolve()
-            : reader != null && Gazette.HasRead(copy.Number, reader) ? "PhobosGazette_BenefitRead".Translate(reader.LabelShort.Named("PAWN")).Resolve()
+            : reader != null && copy.HasRead(reader) ? "PhobosGazette_BenefitRead".Translate(reader.LabelShort.Named("PAWN")).Resolve()
             : "PhobosGazette_BenefitFresh".Translate().Resolve();
         return " - " + said;
     }

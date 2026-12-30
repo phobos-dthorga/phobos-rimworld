@@ -1,8 +1,8 @@
 # Signals intelligence: keeping, reading and using what the colony hears (29 Dec 2026)
 
-**Status (30 Dec 2026):** partly built. **Built:** recon results told once (`si-nf-s1`) and slices `si-s1` to `si-s4`, but for one
-piece. **Not built:** towns' own papers as a source (`si-s3.6`), and `si-s5` to `si-s17`, all sketches; among them NS5 to NS7, the
-captured pad and your own numbers station. **Waits on:** a plan and a go for each sketch; `si-s3.6` on towns that print papers.
+**Status (30 Dec 2026):** partly built. **Built:** recon results told once (`si-nf-s1`) and slices `si-s1` to `si-s4`.
+**Not built:** `si-s5` to `si-s17`, all sketches; among them NS5 to NS7, the captured pad and your own numbers station.
+**Waits on:** a plan and a go for each sketch.
 
 **Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
 
@@ -217,7 +217,7 @@ before it is built.
 | SI2 | **Kinds of traffic are data** | Each kind is a Def: its band, how long it is, how it is protected, what reading it can teach. A modder adds a kind with no code | New, in the knowledge kit's shape | 1 |
 | SI3 | **Ordinary radios can be heard** | A town's set, a raid party's, a caravan's, ours: an emitter only while the ledger says it is sending, so the list stays short | NR4, NR6, NR7, NR10; RN29 (built) made wider | 1 |
 | SI4 | **What machines give away** | A town's halls make noise as our machines do; a busy works sounds different from an idle one. A network on the power lines leaks | New use of machine noise; CK26. Real parallel: TEMPEST [S] | 3 |
-| SI5 | **The cheapest ear is their newspaper** | Their paper and their broadcast station are sources too: free, open, late and sometimes false | FA86 and the towns' own papers (GZ27 to GZ31), joined | 1 |
+| SI5 | **The cheapest ear is their newspaper** | Their paper, and its front page read on the air, are sources too: free, open, late, and silent on what shames them; never false [O, 30 Dec 2026]. [Built](../mail-and-data/colony-gazette.md#the-towns-own-papers-the-owners-answers-and-the-build-gz27-to-gz31-30-dec-2026) | FA86 and the towns' own papers (GZ27 to GZ31), joined | 1 |
 
 **Cost:** the ledger is written on events only and capped for each faction [A: 200 entries, to be measured]; nothing ticks. **Risk:**
 none to the player; it is watch only until read. **Four questions:** it **lets** every ear hear something true; **stops** the
@@ -512,7 +512,7 @@ The list is `config/designs/si.json`. `si-nf-s1`, `si-s1`, `si-s2` and most of `
 | `si-nf-s1` | Recon results told once: changes only, gathered; reports keep 50 of a kind | SI56 to SI63 |
 | `si-s1` | Keep what is heard: the ledger and its kinds, watch only ([built](signals-intelligence-slices.md#the-traffic-ledger-slice-si-s1-29-dec-2026), 30 Dec 2026) | SI1, SI2, SI35 |
 | `si-s2` | An intercept is a file, and every ear writes it ([built](signals-intelligence-slices.md#intercept-files-slice-si-s2-30-dec-2026), 30 Dec 2026) | SI3, SI7, SI8, SI20 |
-| `si-s3` | The intercept desk, and one rule for reading traffic ([built](signals-intelligence-slices.md#the-intercept-desk-slice-si-s3-30-dec-2026) but for SI5, 30 Dec 2026) | SI5, SI6, SI18, SI28 |
+| `si-s3` | The intercept desk, and one rule for reading traffic ([built](signals-intelligence-slices.md#the-intercept-desk-slice-si-s3-30-dec-2026), 30 Dec 2026) | SI5, SI6, SI18, SI28 |
 | `si-s4` | A satellite hears, bearings close in ([built](signals-intelligence-slices.md#where-they-send-from-slice-si-s4-30-dec-2026), 30 Dec 2026; RN42 left out) | SI9, SI10, SI12 |
 | `si-s5` | Sureness and the daily summary | SI31, SI33 |
 | `si-s6` | Levels of protection, and knowing a net | SI21, SI22, SI27 |
@@ -560,7 +560,7 @@ named here is where it is planned and built. Every row was read again in its rec
 and ML27 (an enemy in reach may read plain mail) by real ears in `si-s12`.
 
 **Named here but not taken, because another list or record holds them:** DL79 (slice `rw-s22`); the faction attacks' rows (list
-`fa`); IN48 (slice `wi-s6`); the towns' own papers, GZ27 to GZ31; the other boats' hunters, OB11; the VLF rows VL11 and VL20;
+`fa`); IN48 (slice `wi-s6`); the towns' own papers, GZ27 to GZ31 (list `tp`, built); the other boats' hunters, OB11; the VLF rows VL11 and VL20;
 SV59 and GN48; the computers kit's wireless and supercomputer rows, CK24, CK26 and CK39. **Already built, so only read from:** RN29,
 NR9, MA30, WL18, JS11, JS24, AZ3, AZ4, EB6, RC19 and RC22. **Not about signals, so left where they are:** the live views, RS13 to RS18.
 

@@ -87,6 +87,9 @@ public class Window_PhobosInterceptDesk : KitPanel
             case DeskPart.Place:
                 Find.WindowStack.Add(new FloatMenu(PlaceMenu(shown[click.Index])));
                 break;
+            case DeskPart.Papers:
+                Open(new Window_TownPapers());
+                break;
             case DeskPart.Follow when station.Listening.Follows == shown[click.Index].Net:
                 ListeningDesks.Unfollow(station);
                 break;
@@ -141,6 +144,8 @@ public class Window_PhobosInterceptDesk : KitPanel
         bands = ListeningDesks.BandsOf(nodes);
         words = DefDatabase<PhobosTrafficKindDef>.AllDefsListForReading.Where(static kind => !kind.onAirBand).Select(static kind => kind.net).Distinct().ToList();
         bool has = ListeningDesks.Has(station);
+        GameComponent_PhobosTownPapers? papers = GameComponent_PhobosTownPapers.Current;
+        int fresh = papers?.NotLookedAt ?? 0;
         string? refused = !has ? "PhobosRadioDesk_NoDesk".Translate().Resolve() : bands.Count == 0 ? "PhobosRadioDesk_NoAntenna".Translate().Resolve() : null;
         (string now, Color colour) = Now(refused, plan);
         var made = new DeskPicture
@@ -153,6 +158,8 @@ public class Window_PhobosInterceptDesk : KitPanel
             Kind = plan.Follows != null ? -1 : plan.word.Length == 0 ? 0 : words.IndexOf(plan.word) + 1,
             Hour = System.Array.FindIndex(Watches, watch => watch.From == plan.from && watch.To == plan.to),
             Sum = Sum(plan), Foot = Foot(),
+            Papers = (fresh > 0 ? "PhobosPaper_DeskNew".Translate(fresh.Named("COUNT")) : "PhobosPaper_Desk".Translate()).Resolve(),
+            PapersRefused = papers is { Any: true } ? null : "PhobosPaper_None".Translate().Resolve(),
         };
         shown = GameComponent_PhobosIntercepts.Current is { } store
             ? store.Nets.OrderBy(static net => net.told == NetReading.Usual ? 1 : 0).ThenByDescending(static net => net.last).Take(MostNets).ToList() : new List<HeardNet>();

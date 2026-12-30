@@ -194,6 +194,22 @@ what a full cover adds there.
 | **Pulp old newspapers** (pulp vat, with D'thorga Farming) | Turns 25 into 4 wood pulp |
 | **File old copies** | Puts one copy of each old issue in a **newspaper file**, one book on a shelf |
 
+**Other towns' newspapers** (Signals and Society)
+
+Large towns, cities and each faction's main town print papers of their own, if they have industry. **Nothing in them is untrue, but a paper chooses what to print.** Read them in the Ledger's **Towns' papers** page, or from the
+intercept desk's button. No letter tells you that one has come.
+
+| How they come | What you get |
+| --- | --- |
+| **Read on the air**, 18:00 to 22:00 | The front page, friend's or enemy's, if somebody at home is listening |
+| **Swapped** | The whole paper, from each town that takes yours, once for each issue you read out |
+| **From traders** | A copy to buy: the nearest towns', and an enemy's |
+| **From raiders** | A copy on whoever carries their radio |
+
+- **The line under the page says what the paper leaves out**, where your colony knows better. A proud town won't print its losses.
+- **They write about you**: a raid you beat off, a missile of yours, help you gave, a line from your own paper. A colonist named there is proud, and those who read it think a point better or worse of you, once a quadrum at most.
+- Copies are read, racked, burnt and pulped as your own are.
+
 **Printing dozens and hundreds** (Signals and Society; the colony gazette)
 
 1. **Research Duplicating** (after Typewriting and Electricity). The powered **ink and coating bench** makes the supplies:

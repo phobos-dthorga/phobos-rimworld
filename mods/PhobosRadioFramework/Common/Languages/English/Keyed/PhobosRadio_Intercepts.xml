@@ -14,6 +14,7 @@
   <PhobosRadioNet_Trade>trade</PhobosRadioNet_Trade>
   <PhobosRadioNet_Distress>distress</PhobosRadioNet_Distress>
   <PhobosRadioNet_Numbers>numbers</PhobosRadioNet_Numbers>
+  <PhobosRadioNet_News>news</PhobosRadioNet_News>
 
   <PhobosRadioIntercept_File>calls heard from {NET}, {DATE} ({COUNT})</PhobosRadioIntercept_File>
   <PhobosRadioIntercept_ByStation>the station at {HOME}</PhobosRadioIntercept_ByStation>

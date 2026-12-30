@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The towns' own newspapers (Radio 0.617.0; docs/development/colony-gazette.md, GZ27 to GZ31). What a paper says of each thing is in Defs/Radio/TownPapers.xml. -->
+
+  <!-- On the paper -->
+  <PhobosPaper_PlainName>The {TOWN} Paper</PhobosPaper_PlainName>
+  <PhobosPaper_Title>{PAPER}, no. {NUMBER}</PhobosPaper_Title>
+  <PhobosPaper_DateLine>No. {NUMBER}, {DATE}. Printed in {TOWN}, {FACTION}.</PhobosPaper_DateLine>
+  <PhobosPaper_Story>{WORDS} ({AGE})</PhobosPaper_Story>
+  <PhobosPaper_Reprint>We read in {PAPER}: "{STORY}"</PhobosPaper_Reprint>
+
+  <!-- What our own reader says of a gap. Said only where the colony has heard how that town fares, so it knows. -->
+  <PhobosPaper_Missing_attacklost>Not a word about the attack on us that failed.</PhobosPaper_Missing_attacklost>
+  <PhobosPaper_Missing_struckby>Not a word about our missile.</PhobosPaper_Missing_struckby>
+  <PhobosPaper_Missing_war>Not a word about the war.</PhobosPaper_Missing_war>
+  <PhobosPaper_Missing_robbed>Not a word about what robbers took from them.</PhobosPaper_Missing_robbed>
+  <PhobosPaper_Missing_hard>Not a word about how lean their season is.</PhobosPaper_Missing_hard>
+  <PhobosPaper_Missing_lost>Not a word about the {COUNT} people they have lost.</PhobosPaper_Missing_lost>
+  <PhobosPaper_Missing_away>Not a word about the people who left them.</PhobosPaper_Missing_away>
+  <PhobosPaper_Missing_boom>Not a word about how good their season is.</PhobosPaper_Missing_boom>
+  <PhobosPaper_Missing_goodfields>Not a word about how well their fields do.</PhobosPaper_Missing_goodfields>
+  <PhobosPaper_Missing_poorfields>Not a word about how badly their fields do.</PhobosPaper_Missing_poorfields>
+  <PhobosPaper_Missing_frost>Not a word about the frost in their fields.</PhobosPaper_Missing_frost>
+  <PhobosPaper_Missing_works>Not a word about their own works.</PhobosPaper_Missing_works>
+  <PhobosPaper_Missing_short>Not a word about what they are short of.</PhobosPaper_Missing_short>
+
+  <!-- Under the paper -->
+  <PhobosPaper_Note>What it leaves out: {NOTE}</PhobosPaper_Note>
+  <PhobosPaper_ThinksBetter>{FACTIONS} read it, and think a little better of us.</PhobosPaper_ThinksBetter>
+  <PhobosPaper_ThinksWorse>{FACTIONS} read it, and think a little worse of us.</PhobosPaper_ThinksWorse>
+  <PhobosPaper_Thinks>{THINKS}</PhobosPaper_Thinks>
+  <PhobosPaper_LogThinks>{PAPER} wrote about us. {THINKS}</PhobosPaper_LogThinks>
+  <PhobosPaper_CameAir>Its front page was read out on the air: {AGE}.</PhobosPaper_CameAir>
+  <PhobosPaper_CameSwapped>{TOWN} sent it in exchange for ours: {AGE}.</PhobosPaper_CameSwapped>
+  <PhobosPaper_CameBought>We bought it from a trader: {AGE}.</PhobosPaper_CameBought>
+  <PhobosPaper_CameRead>One of us read a copy: {AGE}.</PhobosPaper_CameRead>
+  <PhobosPaper_OnlyFront>Only the front page was read out. A copy, or an exchange of papers with {TOWN}, brings the rest.</PhobosPaper_OnlyFront>
+
+  <!-- The list, the Ledger and the desk -->
+  <PhobosPaper_RowDetail>{TOWN}, {AGE}</PhobosPaper_RowDetail>
+  <PhobosPaper_MarkNew>new</PhobosPaper_MarkNew>
+  <PhobosPaper_MarkFront>front page</PhobosPaper_MarkFront>
+  <PhobosPaper_EnemyTip>A paper of people hostile to us.</PhobosPaper_EnemyTip>
+  <PhobosPaper_None>No town's paper has come yet. They are read out in the evening to whoever listens, sent by towns that take our own newspaper, and sold by traders.</PhobosPaper_None>
+  <PhobosPaper_WindowTitle>Other towns' newspapers</PhobosPaper_WindowTitle>
+  <PhobosPaper_LedgerPage>Towns' papers</PhobosPaper_LedgerPage>
+  <PhobosPaper_LedgerPageTip>What other towns print about themselves, their neighbours and us.</PhobosPaper_LedgerPageTip>
+  <PhobosPaper_Desk>Towns' papers</PhobosPaper_Desk>
+  <PhobosPaper_DeskNew>Towns' papers ({COUNT} new)</PhobosPaper_DeskNew>
+  <PhobosPaper_DeskTip>Opens the newspapers of other towns that have come so far. Whoever listens in the evening takes down their front pages as they are read out.</PhobosPaper_DeskTip>
+  <PhobosPaper_Open>Read</PhobosPaper_Open>
+  <PhobosPaper_OpenDesc>Opens this newspaper on the screen.</PhobosPaper_OpenDesc>
+</LanguageData>

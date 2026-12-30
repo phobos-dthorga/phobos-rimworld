@@ -2814,6 +2814,14 @@
     "PhobosRadio_DecoyMissile": {
       "nobody": "a weapon of war's decoy: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/archive/strategic-submarine-tubes.md, TB19)"
     },
+    "PhobosRadio_TownPaper": {
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Neolithic_Standard",
+        "Base_Outlander_Standard"
+      ],
+      "note": "owner, 30 Dec 2026, by card: \"Sold by traders\". Our own stock line (StockGenerator_PhobosTownPapers, Traders_Papers.xml) gives industrial towns', imperial and pirate traders the newest papers of the printing towns nearest them; the three here are those whose book shelves could hold one besides"
+    },
     "PhobosRadio_TubeSatellite": {
       "nobody": "made only to fit a submarine's launch tube, at the fabrication bench once researched [A]; the plain satellite for a silo is the one traders carry (docs/development/archive/strategic-submarine-tubes.md, TB19)"
     },

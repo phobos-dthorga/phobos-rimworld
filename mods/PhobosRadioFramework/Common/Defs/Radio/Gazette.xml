@@ -437,7 +437,7 @@
     <stages>
       <li>
         <label>in the paper</label>
-        <description>I'm on the front page of the colony's newspaper. Everyone's read about it.</description>
+        <description>I'm in the newspaper. Everyone's read about it.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -451,7 +451,7 @@
     <stages>
       <li>
         <label>{0} in the paper</label>
-        <description>My friend made the front page of the colony's newspaper.</description>
+        <description>My friend is in the newspaper.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -563,7 +563,7 @@
   <SpecialThingFilterDef>
     <defName>PhobosRadio_AllowGazetteOld</defName>
     <label>allow old newspapers</label>
-    <description>Allow copies of the colony's paper that two newer issues have overtaken.</description>
+    <description>Allow copies of a newspaper, the colony's or a town's, that two newer issues have overtaken.</description>
     <parentCategory>Books</parentCategory>
     <allowedByDefault>true</allowedByDefault>
     <saveKey>PhobosAllowGazetteOld</saveKey>
@@ -573,7 +573,7 @@
   <SpecialThingFilterDef>
     <defName>PhobosRadio_AllowGazetteFresh</defName>
     <label>allow fresh newspapers</label>
-    <description>Allow copies of the colony's paper from one of its two newest issues.</description>
+    <description>Allow copies of a newspaper, the colony's or a town's, from one of its two newest issues.</description>
     <parentCategory>Books</parentCategory>
     <allowedByDefault>true</allowedByDefault>
     <saveKey>PhobosAllowGazetteFresh</saveKey>
@@ -584,7 +584,7 @@
   <SpecialThingFilterDef>
     <defName>PhobosRadio_AllowGazetteBeyondRack</defName>
     <label>allow newspapers older than the newest five</label>
-    <description>Allow copies of the colony's paper older than its five newest issues.</description>
+    <description>Allow copies of a newspaper, the colony's or a town's, older than its five newest issues.</description>
     <parentCategory>Books</parentCategory>
     <allowedByDefault>true</allowedByDefault>
     <configurable>false</configurable>
@@ -602,7 +602,7 @@
       <li>DThorga_RadioGoods</li>
     </tradeTags>
     <label>news rack</label>
-    <description>A low wooden rack with five pockets, for the colony's newest newspapers. It holds only copies of the five newest issues: when a new one comes out, the oldest are taken away to be read again, pulped, or burnt. Copies in it never wear.</description>
+    <description>A low wooden rack with five pockets, for newspapers, the colony's own and other towns'. It holds only the five newest issues of each paper: when a new one comes out, the oldest are taken away to be read again, pulped, or burnt. Copies in it never wear.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
       <texPath>Phobos/Radio/Things/Gazette/NewsRack</texPath>
@@ -648,6 +648,7 @@
         <filter>
           <thingDefs>
             <li>PhobosRadio_GazetteCopy</li>
+            <li>PhobosRadio_TownPaper</li>
           </thingDefs>
           <specialFiltersToDisallow>
             <li>PhobosRadio_AllowGazetteBeyondRack</li>
@@ -659,6 +660,7 @@
         <filter>
           <thingDefs>
             <li>PhobosRadio_GazetteCopy</li>
+            <li>PhobosRadio_TownPaper</li>
           </thingDefs>
         </filter>
       </defaultStorageSettings>

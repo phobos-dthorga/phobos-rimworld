@@ -38,12 +38,15 @@ public sealed class DeskPicture
     public string Sum = "";
     public List<DeskNetRow> Nets = new();
     public string Foot = "";
+    /// <summary>The towns' papers' button, with how many are new; and why there is nothing to open, or null (Radio 0.617.0).</summary>
+    public string Papers = "";
+    public string? PapersRefused;
 }
 
 /// <summary>What was clicked: <paramref name="Index"/> is the choice's or the row's.</summary>
 public readonly record struct DeskClick(DeskPart Part, int Index);
 
-public enum DeskPart { None, On, Band, Kind, Hours, Follow, Place }
+public enum DeskPart { None, On, Band, Kind, Hours, Follow, Place, Papers }
 
 /// <summary>
 /// Draws the intercept desk (Radio 0.610.0; docs/development/signals-intelligence-desk.md, SI6, SI18 and SI28): who listens now, the three steps of the watch with what they come to, and the
@@ -51,7 +54,7 @@ public enum DeskPart { None, On, Band, Kind, Hours, Follow, Place }
 /// </summary>
 public sealed class InterceptDeskView
 {
-    const float RowHeight = 66f, PillWidth = 118f, HourWidth = 11f, FollowWidth = 92f, Gap = 10f, StepLabel = 128f, HoursHeight = 30f;
+    const float RowHeight = 66f, PillWidth = 118f, HourWidth = 11f, FollowWidth = 92f, Gap = 10f, StepLabel = 128f, HoursHeight = 30f, PapersWidth = 190f;
     const int HoursShown = 24;
 
     static float HoursWidth => HoursShown * HourWidth;
@@ -64,11 +67,12 @@ public sealed class InterceptDeskView
         float y = rect.y;
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, desk.NowColour))
         {
-            float high = Text.CalcHeight(desk.Now, rect.width - 150f);
-            Widgets.Label(new Rect(rect.x, y, rect.width - 150f, high), desk.Now);
+            float words = rect.width - 150f - PapersWidth - Gap, high = Text.CalcHeight(desk.Now, words);
+            Widgets.Label(new Rect(rect.x, y, words, high), desk.Now);
             var toggle = new Rect(rect.xMax - 140f, y, 140f, 28f);
             GUI.color = Color.white;
             if (KitButtons.Act(toggle, (desk.On ? "PhobosRadioDesk_TurnOff" : "PhobosRadioDesk_TurnOn").Translate(), desk.Refused)) click = new DeskClick(DeskPart.On, desk.On ? 0 : 1);
+            if (KitButtons.Act(new Rect(toggle.x - PapersWidth - Gap, y, PapersWidth, 28f), desk.Papers, desk.PapersRefused, "PhobosPaper_DeskTip".Translate())) click = new DeskClick(DeskPart.Papers, 0);
             y += Mathf.Max(high, 28f) + 8f;
         }
         if (desk.Refused == null)

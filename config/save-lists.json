@@ -131,6 +131,36 @@
         {"label": "Has called home", "read": "PhobosRaidOperator_Called"}
       ]
     },
+    "town-papers": {
+      "question": "Which towns' newspapers have come to the colony, how, and what did our reader miss in them?",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosTownPapers", "list": "PhobosTownPapers"},
+      "defaults": {"PhobosPaper_Come": 0, "PhobosPaper_Way": "None", "PhobosPaper_CameDay": -1, "PhobosPaper_Looked": "False", "PhobosPaper_Note": "", "PhobosPaper_Thinks": ""},
+      "columns": [
+        {"label": "Paper", "read": "PhobosPaper_Name"},
+        {"label": "Town", "read": "PhobosPaper_TownName"},
+        {"label": "Faction", "read": "PhobosPaper_FactionName"},
+        {"label": "Number", "read": "PhobosPaper_Number"},
+        {"label": "Day of the game", "read": "PhobosPaper_Day"},
+        {"label": "Has come (1 the front page, 2 all)", "read": "PhobosPaper_Come"},
+        {"label": "How", "read": "PhobosPaper_Way"},
+        {"label": "Came on day", "read": "PhobosPaper_CameDay"},
+        {"label": "Opened", "read": "PhobosPaper_Looked"},
+        {"label": "Left out", "read": "PhobosPaper_Note"},
+        {"label": "Who thinks what of it", "read": "PhobosPaper_Thinks"}
+      ]
+    },
+    "paper-deeds": {
+      "question": "What has the colony done lately that a town's newspaper would print?",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosTownPapers", "list": "PhobosTownPaperDeeds"},
+      "defaults": {"PhobosPaperDeed_Kind": "RaidBeaten", "PhobosPaperDeed_Day": 0, "PhobosPaperDeed_Count": 0, "PhobosPaperDeed_Town": -1, "PhobosPaperDeed_Def": ""},
+      "columns": [
+        {"label": "What", "read": "PhobosPaperDeed_Kind"},
+        {"label": "Day of the game", "read": "PhobosPaperDeed_Day"},
+        {"label": "Whom it befell", "read": "PhobosPaperDeed_FactionName"},
+        {"label": "Where", "read": "PhobosPaperDeed_Place"},
+        {"label": "How many", "read": "PhobosPaperDeed_Count"}
+      ]
+    },
     "letters": {
       "question": "What is open between the world and the colony by letter?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},

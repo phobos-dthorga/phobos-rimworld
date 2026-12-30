@@ -160,7 +160,7 @@ public static class GazettePage
         return story.Heard ? TownOf(story.Key) : GlobalTargetInfo.Invalid;
     }
 
-    static GlobalTargetInfo TownOf(string key) => key.Length > 1 && key[0] == 't' && int.TryParse(key.Substring(1), out int id)
+    internal static GlobalTargetInfo TownOf(string key) => key.Length > 1 && key[0] == 't' && int.TryParse(key.Substring(1), out int id)
         && Find.WorldObjects.Settlements.FirstOrDefault(s => s.ID == id) is { } town ? town : GlobalTargetInfo.Invalid;
 
     /// <summary>The region's output over the quadrums kept (HV's sparkline), when the living economy has measured two or more.</summary>

@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.617.0] - 2026-12-30 - Draft
+
+The towns' own newspapers (docs/development/mail-and-data/colony-gazette.md, GZ27 to GZ31): slice tp-s1, slice tp-s2 and slice tp-s3, and with them slice si-s3.6 (SI5), on the owner's five cards of 30 Dec 2026: "Design, then build", "Leaves out, never lies", "Large towns and cities", all four ways in, and "Moods
+and a little goodwill". The words, the slants and every figure are agent-authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Large towns print newspapers of their own.** So do cities, and each industrial faction's main town. They write of their fields, their losses, their neighbours, the wars and you. Read them in the Ledger, on the new Towns' papers page. No letter tells you that one has come.
+- **Every line in them is true, but a paper chooses what to print.** A proud town won't mention the people it lost. Where your colony knows better, a line under the page says what is missing.
+- **Papers come in four ways.** Towns read their front page out in the evening, enemies too, and whoever listens at home writes it down. Towns that take your paper send you theirs. Traders sell the nearest towns' papers, an enemy's among them. And the raider with the radio carries a copy.
+- **They write about you.** A raid you beat off, a missile of yours, help you gave a town, a line from your own paper. A colonist named for something good is proud. Factions who read it think one point better or worse of you, once a quadrum at most.
+- The intercept desk has a button for the towns' papers, with the number of new ones.
+
+### Changed
+
+- **The news rack, stoves and the pulp vat take other towns' newspapers too**, by the same rules as your own.
+
+### For modders
+
+- What a town's paper leads with and leaves out is a PhobosPaperSlantDef, chosen by memes. What it says is a rule pack. A happening in a town with a paperLine is printed as the colony's good deed.
+
+### Save compatibility
+
+- Safe to add mid-game. Going back to an older version loses the towns' papers and any copies of them, and nothing else.
+
 ## [0.616.1] - 2026-12-30 - Draft
 
 What the AC-130U Spooky II's strike radar needed here, slice gs-s4 (docs/development/aircraft/vehicle-ac130u.md), in one commit with D'thorga Framework 0.1009.0 and D'thorga Vehicles 0.202.0. The marine radar's missing name was found by reading the texts. No setting is

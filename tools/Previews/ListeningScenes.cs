@@ -22,18 +22,22 @@ public sealed class ListeningScenes : IScenes
         {
             Now = Say("NowNobody"), NowColour = KitColours.Caution, On = true, Bands = Bands(), Kinds = Kinds(), Hours = Hours(), Band = 0, Kind = 0, Hour = 0,
             Sum = "PhobosRadioDesk_SumScan".Translate(10.Named("MINUTES"), 5.Named("BANDS"), Say("EveryKind").Named("KIND"), Say("HoursAll").Named("HOURS")).Resolve(), Foot = Say("Told"),
+            Papers = Paper("Desk"), PapersRefused = Paper("None"),
         }));
         scenes.Part("intercept-desk-none", "A station with no intercept desk fitted", Size, rect => view.Draw(rect, new DeskPicture
         {
             Now = Say("NoDesk"), NowColour = KitColours.Quiet, Refused = Say("NoDesk"), Nets = Nets(Say("NoDesk")), Foot = Say("Told"),
+            Papers = Paper("Desk"), PapersRefused = Paper("None"),
         }));
     }
 
     static string Say(string key) => ("PhobosRadioDesk_" + key).Translate().Resolve();
 
+    static string Paper(string key) => ("PhobosPaper_" + key).Translate().Resolve();
+
     static List<string> Bands() => new() { Say("EveryBand"), "80 m", "40 m", "20 m", "15 m", "10 m" };
 
-    static List<string> Kinds() => new() { Say("EveryKind"), Net("Command"), Net("Supply"), Net("Sea"), Net("Trade"), Net("Distress"), Net("Numbers") };
+    static List<string> Kinds() => new() { Say("EveryKind"), Net("Command"), Net("Supply"), Net("Sea"), Net("Trade"), Net("Distress"), Net("Numbers"), Net("News") };
 
     static string Net(string word) => ("PhobosRadioNet_" + word).Translate().Resolve();
 
@@ -44,6 +48,7 @@ public sealed class ListeningScenes : IScenes
         Now = "PhobosRadioDesk_NowPawn".Translate("Yevheniya".Named("PAWN")).Resolve(), NowColour = KitColours.Good, On = true, Bands = Bands(), Kinds = Kinds(), Hours = Hours(), Hour = 2,
         Sum = "PhobosRadioDesk_SumFollow".Translate("PhobosRadioNet_One".Translate("Harrow".Named("FACTION"), Net("Command").Named("NET")).Named("NET"), Say("HoursNight").Named("HOURS")).Resolve(),
         Nets = Nets(null), Foot = Say("Told") + " " + "PhobosRadioIntercept_Waiting".Translate(3.Named("COUNT")).Resolve(),
+        Papers = "PhobosPaper_DeskNew".Translate(4.Named("COUNT")).Resolve(),
     };
 
     static List<DeskNetRow> Nets(string refused) => new()

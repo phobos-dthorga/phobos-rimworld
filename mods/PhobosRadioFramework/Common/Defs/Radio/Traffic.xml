@@ -350,4 +350,37 @@
     </teaches>
   </Phobos.Radio.Traffic.PhobosTrafficKindDef>
 
+  <!-- A town's front page, read out each evening to whoever listens (Radio 0.617.0; docs/development/colony-gazette.md, GZ29): news, never an intercept. -->
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_PaperRead</defName>
+    <label>a newspaper read out</label>
+    <description>A town reads the front page of its newspaper to whoever listens nearby.</description>
+    <net>News</net>
+    <broadcast>true</broadcast>
+    <readsPaper>true</readsPaper>
+    <messages>1</messages>
+    <seconds>240</seconds>
+    <protection>PhobosTraffic_InClear</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
+
+  <Phobos.Radio.Traffic.PhobosTrafficKindDef>
+    <defName>PhobosTraffic_PaperReadFar</defName>
+    <label>a newspaper read out on shortwave</label>
+    <description>A faction's main town reads the front page of its newspaper to the world.</description>
+    <net>News</net>
+    <broadcast>true</broadcast>
+    <farBands>true</farBands>
+    <readsPaper>true</readsPaper>
+    <messages>1</messages>
+    <seconds>240</seconds>
+    <protection>PhobosTraffic_InClear</protection>
+    <teaches>
+      <li>Who</li>
+      <li>Where</li>
+    </teaches>
+  </Phobos.Radio.Traffic.PhobosTrafficKindDef>
 </Defs>

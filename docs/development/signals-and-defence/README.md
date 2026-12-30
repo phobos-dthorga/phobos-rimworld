@@ -11,7 +11,7 @@ What the colony overhears, electronic warfare, radar, air zones and missiles tha
 Part is built; each status says what is left.
 
 - [Signals intelligence](signals-intelligence.md) (29 Dec 2026): keeping, reading and using what is heard; SI1 to SI63, NS1 to NS10. Built to `si-s4`.
-- [Signals intelligence: slices as built](signals-intelligence-slices.md) (30 Dec 2026): ledger, files, desk, places; `si-s1` to `si-s4`. Built but `si-s3.6`.
+- [Signals intelligence: slices as built](signals-intelligence-slices.md) (30 Dec 2026): ledger, files, desk, places; `si-s1` to `si-s4`. All built.
 - [Raiders' and other people's radios](npc-radios.md) (8 Dec 2026): raids' nets, our jamming, traders who call, uses NU01 to NU21. NR8 and NR11 left.
 - [Electronic warfare](electronic-warfare.md) (27 Nov 2026): jamming as radio noise for every aircraft and vehicle, EW1 to EW25. Slices 1 to 5 built.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures, RD1 to RD37. Slices 1 to 4 built, more since.

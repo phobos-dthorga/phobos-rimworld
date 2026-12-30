@@ -103,6 +103,13 @@ public static class GazetteTowns
 
     static GazetteIssue? IssueOf(int number) => Store?.issues.FirstOrDefault(i => i.number == number);
 
+    /// <summary>
+    /// The front page of the colony's own paper as a town would reprint it in its own (Radio 0.617.0, GZ30): of the newest issue it knows, while that is fresh, and only where it tells of the colony
+    /// itself; what befell the world the town has from others. Null for nothing to reprint.
+    /// </summary>
+    internal static GazetteStory? FrontKnownTo(Settlement town) => Store is { } store && ReaderOf(town) is { } reader && !GazetteRule.IsOld(reader.known, store.lastNumber)
+        && IssueOf(reader.known)?.Front is { Section: GazetteSection.Colony } front ? front : null;
+
     // ---- What an issue asks for and offers (GZ11) ----
 
     public static GazetteNeedMode ModeOf(GazetteNeedDef need) =>
@@ -180,6 +187,8 @@ public static class GazetteTowns
             if (known.subscribed)
             {
                 if (known.paidThrough >= issue.number) continue;
+                // Radio 0.617.0 (GZ29): papers are swapped, as editors have always swapped theirs.
+                TownPapers.Swap(town);
                 int fee = GazetteRule.Subscription(SizeOf(town));
                 known.paidThrough = issue.number;
                 known.paid++;
@@ -299,6 +308,8 @@ public static class GazetteTowns
     /// <summary>A row has changed hands: copies sold count towards their town's few of that issue, and the town learns the issue.</summary>
     internal static void Sold(Tradeable row)
     {
+        // Radio 0.617.0 (GZ31): a town's own paper bought is a paper come.
+        if (row.ActionToDo == TradeAction.PlayerBuys && row.AnyThing is TownPaperCopy { Issue: { } bought }) TownPapers.Came(bought, whole: true, PaperWay.Bought);
         if (row.ActionToDo != TradeAction.PlayerSells || row.AnyThing is not GazetteCopy copy || Store is not { } store || TownOfTrader(TradeSession.trader) is not { } town) return;
         int count = Math.Abs(row.CountToTransfer);
         if (count == 0) return;

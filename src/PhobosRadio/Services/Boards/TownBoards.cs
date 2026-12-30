@@ -43,7 +43,7 @@ public sealed class BoardNotice
 /// <summary>What the boards are read by, once: the towns that have one within reach of a home's mail, what is so of each, and what has happened lately.</summary>
 public sealed class BoardReading
 {
-    readonly TownTruths truths = new();
+    readonly TownTruths truths;
     readonly Dictionary<Settlement, List<TownTruth>> known = new();
     readonly HashSet<int> posting;
     List<GazetteStory>? stories;
@@ -53,8 +53,10 @@ public sealed class BoardReading
     public int Today { get; } = Gazette.Today;
     public int SinceTurn { get; } = TownTruths.SinceTurn;
 
-    public BoardReading(IReadOnlyList<Settlement> towns)
+    /// <summary>With <paramref name="truths"/> of the same moment, what they have already worked out is not worked out again.</summary>
+    public BoardReading(IReadOnlyList<Settlement> towns, TownTruths? truths = null)
     {
+        this.truths = truths ?? new TownTruths();
         Towns = towns;
         posting = new HashSet<int>(towns.Select(static town => town.ID));
     }
@@ -100,11 +102,11 @@ public class BoardNoticeWorker
 public static class TownBoards
 {
     /// <summary>Every notice up in these towns, section by section and the newest first in each.</summary>
-    public static List<BoardNotice> Read(IReadOnlyList<Settlement> towns)
+    public static List<BoardNotice> Read(IReadOnlyList<Settlement> towns, TownTruths? truths = null)
     {
         var found = new List<BoardNotice>();
         if (towns.Count == 0) return found;
-        var reading = new BoardReading(towns);
+        var reading = new BoardReading(towns, truths);
         foreach (BoardNoticeDef def in DefDatabase<BoardNoticeDef>.AllDefsListForReading)
         {
             if (OthersCode.Rests(def)) continue;
@@ -114,10 +116,14 @@ public static class TownBoards
     }
 
     /// <summary>A notice in words: drawn with its town's number and its day, so it reads the same however often it is opened.</summary>
-    internal static string Words(BoardNotice notice, Dictionary<string, string> say)
+    internal static string Words(BoardNotice notice, Dictionary<string, string> say) =>
+        Said(notice.Def, notice.Def.words!, "r_notice", notice.Poster, notice.Topic, say, TownBoardRule.Seed(notice.Poster.ID, notice.Day, GenText.StableStringHash(notice.Def.defName)));
+
+    /// <summary>What a town says, by a pack of rules (Radio 0.617.0: its board and its paper alike): the facts given, the town, its faction and the season; the same seed always says the same.</summary>
+    internal static string Said(Def asks, RulePackDef pack, string root, Settlement town, string topic, IReadOnlyDictionary<string, string> say, int seed)
     {
         GrammarRequest request = default;
-        request.Includes.Add(notice.Def.words);
+        request.Includes.Add(pack);
         foreach (KeyValuePair<string, string> each in say)
         {
             request.Rules.Add(new Rule_String(each.Key, each.Value));
@@ -128,14 +134,14 @@ public static class TownBoards
         {
             if (!say.ContainsKey(name)) request.Rules.Add(new Rule_String(name, text));
         }
-        Fact("town", notice.Poster.Label);
-        Fact("faction", notice.Poster.Faction?.Name ?? "?");
-        Fact("season", GenLocalDate.Season(notice.Poster.Tile).Label());
-        request.Constants["topic"] = notice.Topic;
-        Rand.PushState(TownBoardRule.Seed(notice.Poster.ID, notice.Day, GenText.StableStringHash(notice.Def.defName)));
+        Fact("town", town.Label);
+        Fact("faction", town.Faction?.Name ?? "?");
+        Fact("season", GenLocalDate.Season(town.Tile).Label());
+        request.Constants["topic"] = topic;
+        Rand.PushState(seed);
         try
         {
-            return OthersCode.Ask(notice.Def, () => GrammarResolver.Resolve("r_notice", request, "PhobosRadio notice board").Trim(), "");
+            return OthersCode.Ask(asks, () => GrammarResolver.Resolve(root, request, "PhobosRadio town's words").Trim(), "");
         }
         finally
         {

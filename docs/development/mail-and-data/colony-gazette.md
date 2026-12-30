@@ -1,9 +1,9 @@
 # The colony gazette: newspapers printed from what really happened (11 Dec 2026)
 
 **Status (30 Dec 2026):** partly built. **Built:** the chipper, pulp and paper, the colony's own newspaper, the duplicator and
-rotary press, the evening on the air, selling, and towns that learn from it (GZ1 to GZ11, GZ13 to GZ20, GZ22 to GZ25). **Not
-built:** enemies who learn from it (GZ12), a computer's printer (GZ21), paper by chemistry (GZ26) and the towns' own newspapers
-(GZ27 to GZ31). **Waits on:** the owner's go.
+rotary press, the evening on the air, selling, towns that learn from it, and the towns' own newspapers (GZ1 to GZ11, GZ13 to GZ20,
+GZ22 to GZ25, GZ27 to GZ31). **Not built:** enemies who learn from it (GZ12), a computer's printer (GZ21) and paper by chemistry
+(GZ26). **Waits on:** the owner's go for those three.
 
 **Where it came from:** on 11 Dec 2026 the agent suggested three new directions. One was "a colony gazette": a newspaper printed from the
 world's honest data. The owner chose it for a design record ("we'll work on a design record for #2"). They set aside the agent's first
@@ -142,7 +142,9 @@ bench or bought. **The duplicator's ink and the press's ink are the same item** 
 The rest of the soda process's mass is in the black liquor, as lignin and other wood matter with the spent soda. Never more paper out than
 the wood could give.
 
-### E. The towns' own papers, later (GZ27 to GZ31)
+### E. The towns' own papers (GZ27 to GZ31)
+
+[Built in Signals and Society 0.617.0](#the-towns-own-papers-the-owners-answers-and-the-build-gz27-to-gz31-30-dec-2026); where that differs from these rows, it is what holds.
 
 | Row | What | Lets, stops, changes, noticed by |
 | --- | --- | --- |
@@ -192,7 +194,7 @@ keeps its news.
 4. **More printing** (GZ19, GZ20, GZ9 to GZ11): the duplicator, the press, the evening air, selling, towns learning.
 5. **The chemical way** (GZ26) and **enemies learning** (GZ12, off).
 6. **The computer printer** (GZ21), after the computers kit's slices 5 and 6.
-7. **The towns' papers** (GZ27 to GZ31).
+7. **The towns' papers** (GZ27 to GZ31): built, slices `tp-s1` to `tp-s3` in `config/designs/tp.json`.
 
 **Sounds** [O, 11 Dec 2026: "Catalogue now, make when built"]: S248 to S256 in the [sound catalogue](../art-and-sound/sound-catalogue.md#planned-not-built-sounds-wait-for-the-feature), made locally as the chemistry works' were, each when its machine is built.
 
@@ -598,6 +600,84 @@ Built in the Radio Framework 0.407.0 with D'thorga Framework 0.622.0 as designed
 - **A subscription's later payment** shares the supply contracts' line, now worded "has paid what it owed you".
 - **Test rows 2317 to 2326**; each but the last notes itself when seen.
 
+## The towns' own papers: the owner's answers and the build (GZ27 to GZ31, 30 Dec 2026)
+
+**What it is:** large towns print newspapers of their own. Four ways bring them to the colony, and what they print about it is felt. Built in Signals and Society 0.617.0, slices `tp-s1` to `tp-s3`. It is also
+SI5 of [signals intelligence](../signals-and-defence/signals-intelligence.md) (slice `si-s3.6`): the cheapest ear is their newspaper.
+
+### The owner's answers
+
+By card, 30 Dec 2026 [O], each with every option offered; the chosen one is in bold.
+
+| Question | Options offered |
+| --- | --- |
+| What should this session do? | **Design, then build (Recommended)** · Design only for now · Only what they broadcast · Leave it waiting |
+| Can a town's paper print something that isn't so? | **Leaves out, never lies (Recommended)** · Shrinks its own losses · Claims victories too |
+| Which towns print? | **Large towns and cities (Recommended)**, and each faction's main town whatever its size; tribal and medieval ones never · Every town but villages · Main towns only |
+| How may papers reach the colony? (any number) | **Swapped for your gazette** · **Sold by traders** · **Read out on the air** · **Carried by raiders** |
+| What comes of being written about? | **Moods and a little goodwill (Recommended)** · Moods only · Nothing but reading |
+
+### The parallel
+
+- **Editors swapped papers for nothing.** The United States' Post Office Act of 1792 let printers send each other their newspapers free of postage
+  ([Smithsonian National Postal Museum](https://postalmuseum.si.edu/exhibition/binding-the-nation/the-post-and-the-press)). Here a town that takes the colony's paper sends its own back, and prints a line of ours.
+- **An enemy's papers are bought openly.** In the Second World War, American librarians in neutral Lisbon bought newspapers and books of the Axis countries for the intelligence services
+  ([American Heritage](https://www.americanheritage.com/librarians-war), [Time](https://time.com/5752115/world-war-ii-librarians/)). Here a trader carries an enemy town's paper, and an enemy reads its own out for all to hear.
+
+That a gap in a paper tells a careful reader something is our own use of it, not those sources'.
+
+### The rules [A unless marked]
+
+- **Every line is true** [O]. A town prints what [its notice board](research-letters-and-payback.md) would say of itself and its neighbours, the war news it would know of, and what it has heard the colony did. It can be wrong
+  only by being late.
+- **Its slant puts some topics first and leaves others out**, by its people's beliefs (GZ27): six slants in `Defs/Radio/TownPapers.xml`, by meme. A town that fits none prints all it has room for. No Ideology, no slants.
+- **Our reader sees the gap**: "Not a word about the 6 people they have lost." It is said only of what the slant left out, never of what found no room, and only where the colony has heard how that town fares.
+- **Room**: five stories for a village or small town, seven for a large town, nine for a city, two of one topic at most, and one small notice besides.
+- **A town prints every five days**, each on a day of its own. The issue is made when it first comes near the colony, and tells of that day [a simplification: an issue nobody of ours meets is never made].
+- **What the colony did** is news for 20 days: a raid beaten off, a missile that struck a town which knows whose it was, and help a town had. The people it befell know the next day; others within 40 tiles hear as their boards do.
+- **It is read once by those who live there** [a simplification: goodwill moves when the issue reaches the colony]. The town's faction, and others with a town within 12 tiles that are no enemy of it, think a point better or
+  worse of the colony: **once a quadrum for each faction** [O], and never below -70. A raid beaten is good news only to the raiders' enemies.
+- **No notice comes for any of it.** A paper waits in the Ledger, and on the intercept desk's button.
+
+| Way in [O] | What comes | When |
+| --- | --- | --- |
+| Read on the air | The front page. Friend or enemy, in clear | Between 18:00 and 22:00 by the town's clock, if somebody at home listens and makes it out; four an evening for each home. A faction's main town reads on shortwave too |
+| Swapped | The whole paper, straight to the Ledger | Once for each of our issues, on the evening it is read to a town that takes it |
+| Sold by traders | A copy to read, rack, burn or pulp | The three printing towns nearest the trader within 40 tiles, and the nearest hostile to the colony |
+| Carried by raiders | A copy | On whoever has the raid's radio: their town's, or their main town's |
+
+### The four questions
+
+- **Lets** the player hear a town in its own voice, know an enemy's side of a fight, and learn how a far town fares without a spy.
+- **Stops** nothing.
+- **Changes** the trader's bag, the evening watch and the dead raider's pockets into sources. Deeds near other towns now have readers.
+- **Noticed by** the colonist named, who is proud; the factions who read it; the Ledger; the intercept desk.
+
+**Risk: low.** The worst is a point of goodwill in a quadrum for each faction, with a floor. So there is no setting of its own.
+
+### The screen, in seven lines
+
+1. **Who opens it, and why:** the player, from the intercept desk, the Ledger or a copy, to see what others print. 2. **The one thing it must show:** the page. 3. **What can be done:** choose a paper; click a story to go to its
+place or person. 4. **Empty:** says the three ways papers come. 5. **Too much:** the list and the page scroll; 60 issues are kept, three of a town. 6. **Refused:** the desk's button is grey and says why. 7. **Colour
+never alone:** an enemy's paper has a red edge and a tooltip, a new one the word.
+
+### Cost and saved data
+
+- **Nothing ticks.** An issue is one look at one town's notices; those made in one moment share the pass over the world's market. Once a day the towns that print are listed; each look of the ears then compares two numbers for each. The dev action **Papers: what every printing town would
+  print now** gives the time for all of them. No figure is measured in the owner's game yet.
+- **Saved**: up to 60 issues of about 1 KB each [A], the deeds of 20 days, and a number for each faction. `python scripts/query-save.py lists town-papers` and `paper-deeds` read them. Safe to add mid-game; an older version
+  drops them, and the copies with them.
+
+### What a next game would need
+
+Towns with facts of their own and a slant to choose by; `TownPaperRule` (ordering, room, the gap, goodwill) is game-free. The sources of the facts and the ways in are RimWorld's.
+
+### Left out
+
+- **The digest by radio mail** (GZ29): the swap brings the whole paper, so there is nothing to shorten.
+- **The academy's pages** (RW25) are `rw-s15`, which no longer waits for this.
+- **An almanac of their claims against what was so**: nothing they print is untrue.
+
 ## The owner's answers (11 Dec 2026, by card)
 
 Every option offered is here; what was chosen is bold.
@@ -635,7 +715,7 @@ Every option offered is here; what was chosen is bold.
 
 **Linked from [D'thorga Genomes](../medical/genomes.md)** (29 Dec 2026, design only): births, deaths and marriages are gathered already (GZ1); a claim to be an heir and a named heir would be new facts (GN54, GN69). A kin secret printed is known to whoever reads the issue (GZ12; GN24).
 
-**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026): **GZ28 governs the board** (RW29): each notice holds what its poster knows, with its age, and two towns may disagree honestly. The towns' digest (GZ29) would be read there. **The colony's own paper prints a pick of the board in each issue** [O, card `rw-board`, 29 Dec 2026: "Both", a live tab of the Mail and data window and the gazette]: each printed notice says its age, and the pick is as old as its issue. [Built in Signals and Society 0.590.0](research-letters-and-payback.md#rw-s5-the-board-signals-and-society-05900): two to six a page, kept in the issue's saved line as its ninth field. The digest (GZ29) is not built. The academy's pages (RW25) wait on the towns' own papers (GZ27 to GZ31), which are on no slice list. The colony as a town's subject of study (RW7) reads only the facts GZ1 gathers.
+**Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026): **GZ28 governs the board** (RW29): each notice holds what its poster knows, with its age, and two towns may disagree honestly. The towns' digest (GZ29) would be read there. **The colony's own paper prints a pick of the board in each issue** [O, card `rw-board`, 29 Dec 2026: "Both", a live tab of the Mail and data window and the gazette]: each printed notice says its age, and the pick is as old as its issue. [Built in Signals and Society 0.590.0](research-letters-and-payback.md#rw-s5-the-board-signals-and-society-05900): two to six a page, kept in the issue's saved line as its ninth field. The towns' papers (GZ29) came in 0.617.0, whole, with no digest. The academy's pages (RW25) can go in them. The colony as a town's subject of study (RW7) reads only the facts GZ1 gathers.
 
 ## Status until 30 Dec 2026
 

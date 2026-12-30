@@ -58,6 +58,7 @@ public static class Ears
         passingAt = -1;
         waysHome.Clear();
         NumbersStations.Clear();
+        PaperReadings.Clear();
         StationPlaces.Clear();
     }
 
@@ -139,6 +140,11 @@ public static class Ears
     {
         // The colony's own calls are nobody's secret here.
         if (message.Sender.Faction == Faction.OfPlayer.loadID) return;
+        if (message.Kind.readsPaper)
+        {
+            HearPaper(message, ears);
+            return;
+        }
         bool steady = false;
         foreach (IGrouping<object, (Ear Ear, double Margin)> place in ears.Select(ear => (Ear: ear, Margin: Margin(message, ear))).Where(static one => !double.IsNegativeInfinity(one.Margin))
                      .GroupBy(static one => (object?)one.Ear.Home ?? one.Ear.Carrier!))
@@ -163,6 +169,17 @@ public static class Ears
                 Seen.Note("radio.raid-column-heard", listener, message.Sender.Name + " by " + best.Label, null, new[] { new KeyValuePair<string, double>("marginDb", margin) });
         }
         if (steady) NetReadings.Counted(message);
+    }
+
+    /// <summary>
+    /// A town's front page read out (Radio 0.617.0, SI5): a home has it once somebody there listens, or its subpersona does, and an ear of theirs makes it out. It is meant to be heard, so no log is kept
+    /// of it, no bearing taken and no net counted.
+    /// </summary>
+    static void HearPaper(TrafficMessage message, List<Ear> ears)
+    {
+        if (TrafficLedger.TownOf(message.Sender.Number) is not { } town) return;
+        foreach (IGrouping<MapParent, Ear> home in ears.Where(static ear => ear.Home != null && ear.Listening).GroupBy(static ear => ear.Home!))
+            if (home.Any(ear => !double.IsNegativeInfinity(Margin(message, ear)))) TownPapers.Heard(town, home.Key);
     }
 
     /// <summary>A bearing on a message from a place, off by as much as its set is, the same for the same call however often it is asked.</summary>
@@ -226,6 +243,9 @@ public static class Ears
         int now = Find.TickManager.TicksGame;
         if (passingAt == now) return passing;
         passingAt = now;
-        return passing = TrafficLedger.Between(now - PhobosTrafficRulesDef.Current.satellitePassTicks, now);
+        passing = TrafficLedger.Between(now - PhobosTrafficRulesDef.Current.satellitePassTicks, now);
+        // A front page read out is no intercept: a satellite keeps no log of it.
+        passing.RemoveAll(static message => message.Kind.readsPaper);
+        return passing;
     }
 }

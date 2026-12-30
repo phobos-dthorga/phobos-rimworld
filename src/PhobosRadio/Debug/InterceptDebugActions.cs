@@ -31,7 +31,7 @@ public static class InterceptDebugActions
     {
         if (Find.CurrentMap is not { IsPlayerHome: true, Parent: { } home } map) return;
         int now = Find.TickManager.TicksGame;
-        List<TrafficMessage> sent = TrafficLedger.Between(now - 2 * GenDate.TicksPerDay, now).Where(static message => message.Sender.Faction != Faction.OfPlayer.loadID).ToList();
+        List<TrafficMessage> sent = TrafficLedger.Between(now - 2 * GenDate.TicksPerDay, now).Where(static message => !message.Kind.readsPaper && message.Sender.Faction != Faction.OfPlayer.loadID).ToList();
         var near = new HashSet<PlanetTile>(sent.Select(static message => message.From.Tile).Distinct().OrderBy(tile => Phobos.Framework.WorldMap.WorldPlaces.TilesApart(map.Tile, tile)).Take(40));
         List<HeardCall> calls = sent.Where(message => near.Contains(message.From.Tile)).OrderBy(static message => message.Tick)
             .Select(message => Intercepts.Take(message, 10.0, "dev", map.Tile, listened: false)).ToList();
@@ -75,7 +75,7 @@ public static class InterceptDebugActions
     {
         if (Find.CurrentMap is not { IsPlayerHome: true, Parent: { } home } map || !Phobos.Framework.WorldMap.WorldPlaces.OnSurface(map.Tile)) return;
         int now = Find.TickManager.TicksGame;
-        List<TrafficMessage> sent = TrafficLedger.Between(System.Math.Max(1, now - 2 * GenDate.TicksPerDay), now).Where(message => message.Sender.Faction != Faction.OfPlayer.loadID
+        List<TrafficMessage> sent = TrafficLedger.Between(System.Math.Max(1, now - 2 * GenDate.TicksPerDay), now).Where(message => !message.Kind.readsPaper && message.Sender.Faction != Faction.OfPlayer.loadID
             && message.From.Tile != map.Tile && Phobos.Framework.WorldMap.WorldPlaces.SameLayer(message.From.Tile, map.Tile)).ToList();
         var near = new HashSet<PlanetTile>(sent.Select(static message => message.From.Tile).Distinct().OrderBy(tile => Phobos.Framework.WorldMap.WorldPlaces.TilesApart(map.Tile, tile)).Take(40));
         sent.RemoveAll(message => !near.Contains(message.From.Tile));
@@ -97,7 +97,7 @@ public static class InterceptDebugActions
         if (Find.CurrentMap is not { IsPlayerHome: true, Parent: { } home } map || GameComponent_PhobosIntercepts.Current is not { } store) return;
         const int days = 10;
         int now = Find.TickManager.TicksGame;
-        List<TrafficMessage> sent = TrafficLedger.Between(System.Math.Max(1, now - days * GenDate.TicksPerDay), now).Where(static message => message.Sender.Faction != Faction.OfPlayer.loadID).ToList();
+        List<TrafficMessage> sent = TrafficLedger.Between(System.Math.Max(1, now - days * GenDate.TicksPerDay), now).Where(static message => !message.Kind.readsPaper && message.Sender.Faction != Faction.OfPlayer.loadID).ToList();
         var near = new HashSet<PlanetTile>(sent.Select(static message => message.From.Tile).Distinct().OrderBy(tile => Phobos.Framework.WorldMap.WorldPlaces.TilesApart(map.Tile, tile)).Take(80));
         sent.RemoveAll(message => !near.Contains(message.From.Tile));
         Intercepts.Unload(sent.Select(message => Intercepts.Take(message, 10.0, "dev", map.Tile, listened: true)).ToList(), home);
