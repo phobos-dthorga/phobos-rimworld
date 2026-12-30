@@ -470,7 +470,11 @@
           "id": "hm-s12.3",
           "name": "Pilots who steer round, and a works others learn of by its plume (after hm-s12.1)",
           "rows": ["HM417-HM423"],
-          "touches": ["src/PhobosFramework.Vehicles/", "src/PhobosFramework.World/"]
+          "tests": ["3859", "3860", "3861", "3862", "3863"],
+          "touches": ["src/PhobosFramework.Vehicles/", "src/PhobosFramework.World/", "src/PhobosFramework.Plants/"],
+          "built": [
+            {"mod": "PhobosFramework", "version": "0.1021.0"}
+          ]
         },
         {
           "id": "hm-s12.4",

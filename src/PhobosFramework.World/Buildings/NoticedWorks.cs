@@ -54,7 +54,11 @@ public static class NoticedWorks
         public void Gone(Thing work) => NoticedWorks.Gone(work);
         public void Became(Thing was, Thing now) => NoticedWorks.Became(was, now);
         public string? InspectLine(Thing work) => NoticedWorks.InspectLine(work);
-        public void Hourly(List<PhobosWorkWitness> witnesses) => NoticedWorks.Hourly(witnesses);
+        public void Hourly(List<PhobosWorkWitness> witnesses)
+        {
+            NoticedWorks.Hourly(witnesses);
+            SeenPlumes.Hourly();
+        }
     }
 
     internal static void Register() => StagedBuildNotices.Kit = new Notices();

@@ -299,6 +299,7 @@ The tank farm's buildings (Chemistry's fuel tank, cold sphere, heated asphalt ta
   nothing out.
 - **A gauge** (`<kind>Gauge</kind>` in the map's looks) takes the colour of the pipe good its store holds, else its own `colour` as "(r,g,b)", else that of the
   substance the store holds most of.
+- **Smoke is seen from far**: `riseMetres`, in [Framework modding](../framework-modding.md).
 - **Goods given out go straight to a plant that wants them**, before a stockpile: no field is needed.
 
 ## Water from Dubs' plumbing

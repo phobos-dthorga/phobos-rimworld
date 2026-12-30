@@ -36,10 +36,15 @@ public interface IPhobosTallProps
 /// </summary>
 public static class TallThings
 {
+    /// <summary>Raised when a tall building stands on a map, also as a saved one loads (Framework 0.1021.0).</summary>
+    public static event System.Action<IPhobosTall>? Joined;
+
     /// <summary>Call from PostSpawnSetup. Only buildings are listed: a mast on a vehicle or in a pack stands nowhere.</summary>
     public static void Join(IPhobosTall tall)
     {
-        if (tall.TallThing is Building { Spawned: true } building) MapRegistry<IPhobosTall>.Add(building.Map, tall);
+        if (tall.TallThing is not Building { Spawned: true } building) return;
+        MapRegistry<IPhobosTall>.Add(building.Map, tall);
+        Joined?.Invoke(tall);
     }
 
     /// <summary>Call from PostDeSpawn, with the map it is leaving.</summary>

@@ -66,7 +66,7 @@ public partial class CompPhobosFlight
     /// <summary>One falls from its station, forward as it was carried, unarmed.</summary>
     void Falls(MapComponent_PhobosAttackRuns falling, Thing what, StationSpec station)
     {
-        float height = Mathf.Max(1f, climb * Props.flightHeightMetres);
+        float height = HeightNow;
         double seconds = ReleaseRule.FallSeconds(height);
         FlightPose left = ReleaseLanding.Point(Pose, station.along, station.aside);
         FlightPose to = new FlightPose(left.X, left.Z, heading).Ahead(speed * seconds);

@@ -57,6 +57,9 @@ public static class KnowledgeDefOf
     /// <summary>Somebody of theirs walked past a great work while it was built, and got home (<c>NoticedWorks</c>, Framework 0.937.0).</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayWorkSeen = null!;
 
+    /// <summary>The smoke or the light of a works was seen from far (<c>SeenPlumes</c>, Framework 0.1021.0): of the home it runs at, with which works it is once near.</summary>
+    public static PhobosWayOfLearningDef PhobosFramework_WayPlumeSeen = null!;
+
     /// <summary>A thing that launches missiles is known to exist (<see cref="KnownArms"/>, Framework 0.970.0): it lasts, whatever is known of where it is.</summary>
     public static PhobosWayOfLearningDef PhobosFramework_WayArmsKnown = null!;
 

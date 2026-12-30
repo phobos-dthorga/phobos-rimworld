@@ -1,8 +1,8 @@
 # Tall things have height: the design of slice hm-s12 (30 Dec 2026)
 
 **Status (30 Dec 2026):** rows HM410 to HM431, slice hm-s12 in four pieces. **Built:** hm-s12.1, a height in metres and red lights from
-30 m (Framework 0.1020.0, Signals and Society 0.618.0, Chemistry 0.32.0). **Has its go:** hm-s12.3, pilots who steer round and a plume
-others learn from. **Designed, no go:** a stack that carries smoke off the yard (hm-s12.2, which waits on its picture too) and an aerial on
+30 m (Framework 0.1020.0, Signals and Society 0.618.0, Chemistry 0.32.0); hm-s12.3, pilots who steer round and a plume others learn from
+(Framework 0.1021.0). **Designed, no go:** a stack that carries smoke off the yard (hm-s12.2, which waits on its picture too) and an aerial on
 a stack (hm-s12.4).
 
 **What this is:** the full design of "Tall things have height" in
@@ -60,6 +60,24 @@ unsourced; **[mine]** the agent's arithmetic.
 
 **Not built, and why** [O]: an aircraft striking a stack. The card offered it with its setting off; the owner chose against it.
 
+**As built (hm-s12.3, 30 Dec 2026; the choices are the agent's [A]):**
+
+- **HM417 asks only for what is missing.** Our aircraft fly at 60 m, so a 30 m mast changes nothing and a 60 m radar tower takes them to
+  80 m. She starts up in time to be there, at her own climb rate, and comes back down after. Her height, her shadow, what can reach her
+  and what she lets fall all go by it. Every faction's aircraft on our flight does it.
+- **On the last straight to a strip** she keeps the height of her approach, which HM419 makes steeper beside something tall.
+- **HM418 looks at the whole low part**: coming down to the line, on it, and climbing away, half her width to each side. A thing within
+  5 m under her stops the run. The placer says so in red and outlines it. **Another pass on the same line is laid, and so looked at, again.**
+- **A load pulled out low** (the C-27J's) is looked at too, as it is ordered; its picker cannot say it sooner, since it asks with the way
+  the aircraft faces and not the way picked.
+- **What the player has not seen is not named** in a refusal: it would tell them of it.
+- **HM419 counts things of 20 m and more** within 15 cells of the ground an aircraft stands on. One that rolls in begins its descent 30 %
+  later and flies it 10 % slower, never under the speed it leaves a strip at; one that settles takes half as long again. The aircraft
+  stand says it on its own text, at the pointer while it is placed, and in a message when something tall is built beside it; the landing
+  placer says it too.
+- **No enemy orders an attack run today** [code], so "the plan's own next choice" has nobody to serve yet. A plan that does will meet the
+  same refusal.
+
 ## Seen from far (hm-s12.3; HM420 to HM423)
 
 | Row | What | Lets, stops, changes, who notices | Risk |
@@ -68,6 +86,22 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM421 | **How far, by honest data**: the height the plume reaches, the light, and the map's weather. A 60 m stack with 140 m of plume above it shows for about 55 km over flat land [mine, from the usual 3.57 times the root of a height in metres, C]. Fog, rain and dark hide a plume; a flare and a tapped furnace show by night instead | **Changes** a dark, wet night into cover. Whoever has a town or a caravan within reach learns; nobody else | None |
 | HM422 | **Clean units show less**: a filter, a well-kept fire and a cold flare each cut it. So does stopping | **Lets** a hidden works stay hidden, at a cost | None |
 | HM423 | **What is done with the knowledge is not decided here.** By that design's rules, unknown is no target (FA24) and a prize is what they have seen (FA16). No raid gains size or date from a plume [O] | **Stops** a tax on building tall | None |
+
+**As built (hm-s12.3, 30 Dec 2026; the choices are the agent's [A]):**
+
+- **It is the way of learning "from its smoke or its light"** (`PhobosFramework_WayPlumeSeen`), asked once an hour at a home where
+  something shows. It goes stale after ten days and is forgotten; a fresh look renews it.
+- **Who looks**: towns, from a lookout 10 m up, and their parties on the road, from 2 m. A party tells its people at once. The record's
+  55 km was for eyes at 1.7 m; from a town's lookout the same stack shows for 62 km.
+- **A plume is as high as its unit and what its Def says it rises at full work**, 25 m unless it says otherwise, by how hard it works.
+  **A lime kiln shows for about 32 km by day and 21 km by night**: a small works is seen by hardly anybody, a town being mostly further off.
+- **By night** only light shows: a glow at a mouth, or red lights over a works that is running. Rain, snow and fog hide both.
+- **Its kind is made out within half that distance** and named in what they know; further off they know only that something burns.
+- **HM422 today**: a hot fire shows half the smoke of a cold one, a banked or idling unit less, and a stopped one nothing. A filter is an
+  upgrade that a look names in `without`; no unit has one yet.
+- **Flat land all round** is a simplification: no hill hides a works.
+- **The player is told**, in one message naming who now knows, and each machine says from how far it is seen and by how many towns.
+- **Nothing sizes or starts a raid from it** (HM423). A raid's own account may say how they came to know, as it does for every other way.
 
 ## An aerial on a stack (hm-s12.4; HM424 to HM428)
 

@@ -331,6 +331,9 @@ Select a machine and press **Look inside**.
 | | Purge: shut, **a little**, wide | Shut, argon gathers until it crowds out the rest. Wide, good gas is lost |
 | **Urea works** | Off, **idling**, on | Idling keeps the pans hot |
 
+**Its smoke may be seen.** Towns within about 30 km, and parties on the road, learn that a works runs here. A machine says from how far.
+A banked or idling one shows less, rain and fog hide it, and it never brings a raid by itself.
+
 ### What to do when it makes less
 
 | What you see | Why | What to do |

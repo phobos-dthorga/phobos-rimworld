@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A works seen from far by its smoke or its light (Framework 0.1021.0, slice hm-s12.3; docs/development/machines-and-chemistry/tall-things.md). -->
+  <PhobosPlume_LineBoth>Seen from: {DAY} km by day, {NIGHT} km by night.</PhobosPlume_LineBoth>
+  <PhobosPlume_LineDay>Seen from: {DAY} km by day, not at night.</PhobosPlume_LineDay>
+  <PhobosPlume_LineNight>Seen from: {NIGHT} km at night, not by day.</PhobosPlume_LineNight>
+  <PhobosPlume_NoTown>No town is that near.</PhobosPlume_NoTown>
+  <PhobosPlume_OneTown>One town is that near.</PhobosPlume_OneTown>
+  <PhobosPlume_Towns>{COUNT} towns are that near.</PhobosPlume_Towns>
+  <PhobosPlume_Hidden>The weather hides it now.</PhobosPlume_Hidden>
+  <PhobosPlume_MsgSeen>The smoke or light of {HOME} was seen from far off. Who now knows that a works is running there: {LIST}.</PhobosPlume_MsgSeen>
+</LanguageData>

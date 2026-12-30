@@ -109,7 +109,7 @@ public partial class CompPhobosFlight
         : Math.Max(ReleaseRule.FallSeconds(HeightNow), cells / Math.Max(1.0, speed));
 
     /// <summary>How high she is, metres.</summary>
-    float HeightNow => Mathf.Max(1f, climb * Props.flightHeightMetres);
+    float HeightNow => Mathf.Max(1f, HeightMetresNow);
 
     /// <summary>One into the air, from the station it hung on to where it comes down: on a run, and from her circle (Framework 0.1013.0). Gives how far it goes,
     /// how long it takes, and how high it left.</summary>

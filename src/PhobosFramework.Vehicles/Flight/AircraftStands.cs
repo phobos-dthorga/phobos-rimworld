@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Buildings;
 using Phobos.Framework.Environment;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -87,9 +88,14 @@ public sealed class CompPhobosAircraftStand : CompPhobosAssignedPlace
         if (Assigned != null) GenDraw.DrawFieldEdges(Footprint.ClipInsideMap(parent.Map).Cells.ToList());
     }
 
-    public override string CompInspectStringExtra() => Assigned is { } aircraft
-        ? "PhobosAircraftOrders_StandOf".Translate(aircraft.LabelShort.Named("VEHICLE")).Resolve()
-        : "PhobosAircraftOrders_StandEmpty".Translate().Resolve();
+    public override string CompInspectStringExtra()
+    {
+        string line = Assigned is { } aircraft
+            ? "PhobosAircraftOrders_StandOf".Translate(aircraft.LabelShort.Named("VEHICLE")).Resolve()
+            : "PhobosAircraftOrders_StandEmpty".Translate().Resolve();
+        // Framework 0.1021.0 (HM419).
+        return parent.Spawned && TallNear.Beside(parent.Map, Footprint) is { } tall ? line + "\n" + TallNear.BesideWords(tall) : line;
+    }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
@@ -111,6 +117,19 @@ public static class AircraftStands
     /// <summary>The player's aircraft on a stand's map that fly on our flight, for choosing one.</summary>
     public static IEnumerable<VehiclePawn> Candidates(Map map) =>
         map.mapPawns.AllPawnsSpawned.OfType<VehiclePawn>().Where(v => v.Faction == Faction.OfPlayer && CompPhobosFlight.FliesOnOurs(v));
+
+    /// <summary>Something tall was built: where a stand of the player's is beside it, says what that costs (Framework 0.1021.0, HM419). Building it is always
+    /// allowed.</summary>
+    public static void TallBuilt(IPhobosTall tall)
+    {
+        if (Current.ProgramState != ProgramState.Playing || tall.TallThing is not { Spawned: true, Faction: { IsPlayer: true } } thing) return;
+        foreach (CompPhobosAircraftStand stand in On(thing.Map))
+        {
+            if (TallNear.Beside(thing.Map, stand.Footprint) != thing) continue;
+            Messages.Message(TallNear.BesideWords(thing), new LookTargets(thing, stand.parent), MessageTypeDefOf.CautionInput, historical: false);
+            return;
+        }
+    }
 
     /// <summary>Keeps a stand for an aircraft, or for nobody, and says so; and says why it could not stand there now, if it could not.</summary>
     public static void Assign(CompPhobosAircraftStand stand, VehiclePawn? aircraft)
@@ -222,6 +241,18 @@ public sealed class PlaceWorker_PhobosAircraftStand : PlaceWorker
         if (map == null) return;
         VehiclePawn? aircraft = AircraftStands.Candidates(map).Where(v => AircraftStands.Of(v, map) == null)
             .OrderByDescending(v => v.VehicleDef.Size.x * v.VehicleDef.Size.z).FirstOrDefault();
-        if (aircraft != null) GenDraw.DrawFieldEdges(aircraft.VehicleRect(center, rot).ClipInsideMap(map).Cells.ToList());
+        CellRect ground = aircraft?.VehicleRect(center, rot) ?? CellRect.SingleCell(center);
+        if (aircraft != null) GenDraw.DrawFieldEdges(ground.ClipInsideMap(map).Cells.ToList());
+        // Framework 0.1021.0 (HM419): and anything tall beside it, outlined, with the words at the pointer.
+        beside = TallNear.Beside(map, ground);
+        if (beside != null) GenDraw.DrawFieldEdges(beside.OccupiedRect().ClipInsideMap(map).Cells.ToList(), ColorLibrary.Orange);
+    }
+
+    // What the ghost was last drawn beside.
+    Thing? beside;
+
+    public override void DrawMouseAttachments(BuildableDef def)
+    {
+        if (beside is { Spawned: true } tall && tall.Map == Find.CurrentMap) Widgets.MouseAttachedLabel(TallNear.BesideWords(tall));
     }
 }

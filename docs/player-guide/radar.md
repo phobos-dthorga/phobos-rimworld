@@ -65,7 +65,7 @@ Radio hears raiders much farther out: [who warns you first](help-from-other-fact
 
 | Upgrade | What it does |
 | --- | --- |
-| **Lattice tower**, **tall tower** | Sees further. The window says how much, at that very station |
+| **Lattice tower**, **tall tower** | Sees further. Aircraft climb over a tall one, and no low run is flown through it. The window says how much, at that very station |
 | **Automatic plot extractor** | Identifies as a skilled watch would |
 | **Frequency agility** | Sees 1.4 times as far through a jammer. Fire-control radars take it too |
 | **Moving-target filter** | Sees aircraft below 100 m, and **warns of [raiders on foot](#raiders-on-foot)** |

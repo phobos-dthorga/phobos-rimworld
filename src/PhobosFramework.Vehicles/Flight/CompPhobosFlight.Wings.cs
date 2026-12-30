@@ -250,8 +250,10 @@ public partial class CompPhobosFlight
     bool ApproachStep(double along, double aside, ref double wanted, in WingFigures figures, float dt)
     {
         double left = wingEnds - along;
-        if (left < Props.approachDescentCells) wanted = Math.Min(wanted, WingFlightRule.FinalSpeed(left, ApproachSpeedNow, figures.LeastSpeed));
-        climb = (float)WingFlightRule.HeightToward(climb, WingFlightRule.ApproachHeight(left, Props.approachDescentCells), Props.climbSeconds, dt);
+        // Framework 0.1021.0 (HM419): steeper and slower beside something tall.
+        float descent = ApproachDescentAt(landCell, landRot);
+        if (left < descent) wanted = Math.Min(wanted, WingFlightRule.FinalSpeed(left, ApproachSpeedAt(landCell, landRot), figures.LeastSpeed));
+        climb = (float)WingFlightRule.HeightToward(climb, WingFlightRule.ApproachHeight(left, descent), Props.climbSeconds, dt);
         VehiclePawn v = Vehicle;
         int look = Find.TickManager.TicksGame + v.thingIDNumber;
         bool onFinal = along >= wingFinalFrom;
@@ -275,7 +277,7 @@ public partial class CompPhobosFlight
         }
         string? blocked = null;
         bool outOfLine = WingFlightRule.GoesRound(left, aside, FlightPathRule.Turn(heading, landRot.AsAngle));
-        bool high = !outOfLine && WingFlightRule.TooHigh(left, climb, Props.approachDescentCells);
+        bool high = !outOfLine && WingFlightRule.TooHigh(left, climb, descent);
         if (!outOfLine && !high && left < WingFlightRule.GoRoundInsideCells && look % StripLookTicks == 0)
         {
             blocked = FlightRules.StripRefusal(v, landCell, landRot, Props.LandingRollCells, Props.needsBuiltFloor, out _);

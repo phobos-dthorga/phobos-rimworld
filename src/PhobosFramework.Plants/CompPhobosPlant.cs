@@ -698,6 +698,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         MapRegistry<IBuildingWork>.Add(parent.Map, Mending);
         foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(parent.Map, kind).Add(this);
         if (looks is { Puffs: true }) MapComponent_PhobosFx.For(parent.Map)?.AddSource(parent, looks);
+        if (looks is { SeenFromFar: true }) Buildings.Plumes.Join(looks);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -711,6 +712,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         sounds?.End();
         foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(map, kind).Remove(this);
         MapComponent_PhobosFx.For(map)?.RemoveSource(parent);
+        if (looks != null) Buildings.Plumes.Leave(looks, map);
         base.PostDeSpawn(map, mode);
     }
 
@@ -1033,6 +1035,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             }
             else if (ApartOnPipe(tank) is { } apart) text.AppendLine("PhobosPlant_PipeHoldsOther".Translate(apart.label.Named("GOOD")).Resolve());
         }
+        if (looks is { SeenFromFar: true } && Buildings.Plumes.Watch?.InspectLine(looks) is { } seen) text.AppendLine(seen);
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (Tending.InspectLine() is { } tending) text.AppendLine(tending);
         foreach (string? trouble in linkTrouble)

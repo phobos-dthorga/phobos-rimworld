@@ -37,6 +37,8 @@ public class MapLook
     public string picture = "";
     /// <summary>Smoke and steam: puffs a game hour at full work.</summary>
     public double puffs = 100;
+    /// <summary>Smoke and steam: how far it stands above the building's top at full work, in metres, for whoever sees it from far (Framework 0.1021.0, HM421). Authored [A].</summary>
+    public double riseMetres = 25;
     /// <summary>
     /// A gauge's colour, as "(r, g, b)" from 0 to 255, where its vessel holds no good of our pipes (Framework 0.744.0, TF5): asphalt's own black would not show
     /// against an empty gauge. None, and it takes the colour of what the vessel holds most of.
@@ -44,6 +46,20 @@ public class MapLook
     public string colour = "";
     /// <summary>The upgrade that must be fitted for it to show, and the one that must not be, by their defNames.</summary>
     public string with = "", without = "";
+
+    /// <summary>
+    /// How far its smoke or steam stands above the building's top now, in metres (Framework 0.1021.0): by the device's work, and for smoke by its fire. A
+    /// well-kept hot fire burns its own smoke and shows half as much as a cold one [A].
+    /// </summary>
+    public double Rise(PlantRun run)
+    {
+        if (kind is not (MapLookKind.Smoke or MapLookKind.Steam)) return 0;
+        double fire = kind == MapLookKind.Smoke && vessel != "" ? Math.Clamp(PlantScene.Glow(run.VesselOf(vessel).Kelvin) * HotFire, 0, 1) : 0;
+        return riseMetres * Shown(run) * (1 - CleanShare * fire);
+    }
+
+    /// <summary>Authored: how much of its smoke a hot fire burns, and how a fire's glow counts toward a hot one (as its smoke's colour does on the map).</summary>
+    const double CleanShare = 0.5, HotFire = 1.6;
 
     /// <summary>How much of it there is to see now, 0 to 1.</summary>
     public double Shown(PlantRun run) => kind switch

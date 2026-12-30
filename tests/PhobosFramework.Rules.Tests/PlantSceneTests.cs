@@ -94,6 +94,21 @@ public class PlantSceneTests
         Assert.False(ShippedPlants.Maps[Kiln].Shines(hot));
     }
 
+    /// <summary>How high a works' smoke stands for whoever sees it from far (Framework 0.1021.0, HM421 and HM422).</summary>
+    [Fact]
+    public void A_kilns_smoke_stands_high_only_while_it_burns_and_a_hot_fire_shows_less()
+    {
+        double Rise(PlantRun run) => ShippedPlants.Maps[Kiln].looks.Max(look => look.Rise(run));
+        Assert.Equal(0, Rise(AtWork(2, lit: false)));
+        PlantRun hot = AtWork(48);
+        MapLook smoke = ShippedPlants.Maps[Kiln].looks.First(look => look.kind == MapLookKind.Smoke);
+        double whole = smoke.riseMetres * smoke.Shown(hot);
+        Assert.InRange(Rise(hot), whole * 0.5, whole);
+        // Its glow, its gauge and its heap stand no higher than it does.
+        Assert.All(ShippedPlants.Maps[Kiln].looks.Where(look => look.kind is not (MapLookKind.Smoke or MapLookKind.Steam)), look => Assert.Equal(0, look.Rise(hot)));
+        Assert.Contains(ShippedPlants.Maps[Separator].looks, look => look.Rise(AtWork(Separator, 3)) > 0);
+    }
+
     [Fact]
     public void Fans_turn_and_steam_rises_while_their_machines_work_and_frost_wants_the_refrigerator()
     {

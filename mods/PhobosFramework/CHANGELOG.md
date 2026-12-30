@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1021.0] - 2026-12-30 - Draft
+
+Aircraft mind tall things, and a works is seen from far by its smoke: slice hm-s12.3 (docs/development/machines-and-chemistry/tall-things.md, HM417 to HM423), on the owner's go of 30 Dec 2026. The owner's two choices are kept: pilots always steer round and nothing is ever struck, and what others learn never sizes or starts a raid. The heights, distances and shares are authored. The words players read are agent-written, for the owner to revise.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **Aircraft climb over tall towers.** One that crosses a tower near its own height, such as a radar's 60 m tower, goes 20 m above it and comes back down after. Nothing is ever struck. Aircraft that fly by another mod's rules are left alone.
+- **A low run through a tall tower is refused, and says why.** The tower is outlined in red. Turn the run, or move it. A load pulled out low is looked at too.
+- **Landing beside something tall is steeper and slower.** Within 15 cells of a thing 20 m or taller, an aircraft stand says so, and so does the strip you are placing.
+- **Others can learn of your works from its smoke or its light.** Towns and their parties on the road see smoke by day and a glow by night, further off the taller it stands. Rain, snow and fog hide it. A message says who knows, and they forget in ten days. It never brings a raid by itself.
+- **A working machine says from how far it is seen**, and how many towns are that near. A lime kiln shows for about 32 km by day. Banked, it shows for less.
+
+### For modders
+
+- **riseMetres on a plant's smoke or steam** says how far it stands above the building at full work. IPhobosPlume does the same for a machine of your own. Both are in docs/framework-modding.md, A works seen from far.
+- **A building with CompProperties_PhobosHeight** is minded by aircraft with nothing more to write.
+
+### Save compatibility
+
+- Safe to add to a running colony. What others learnt is kept by the list of who knows what, and goes stale by itself.
+
 ## [0.1020.0] - 2026-12-30 - Draft
 
 A building can say how tall it is, slice hm-s12.1 (docs/development/machines-and-chemistry/tall-things.md, HM410 to HM412), on the owner's go of 30 Dec 2026. It is what later pieces read: aircraft that pass over tall things, and a works seen from far.

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Buildings;
 using Phobos.Framework.Effects;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -11,12 +12,12 @@ namespace Phobos.Framework.Plants;
 
 /// <summary>
 /// Draws what a plant shows on the map (Framework 0.432.0; docs/development/building-systems.md, BS11), from its <see cref="PlantMapSpec"/> and what its vessels and devices do now.
-/// Looks only: nothing in play reads it and nothing is saved. Drawn with the building, and its smoke made by <see cref="MapComponent_PhobosFx"/>, so a machine nobody is
+/// Looks only, and nothing is saved; how high its smoke stands is what others may see of it from far (<see cref="IPhobosPlume"/>, Framework 0.1021.0). Drawn with the building, and its smoke made by <see cref="MapComponent_PhobosFx"/>, so a machine nobody is
 /// looking at costs nothing. Its boxes are measured on the picture facing north; on a building whose picture the game turns, every look turns with it
 /// (before, a turned hydrogen cell's fan and gauges stayed where they sit facing north). Puffs are given in the building's own frame, which the effects
 /// turn by its facing themselves.
 /// </summary>
-public sealed class PlantMapLooks : IFxSource
+public sealed class PlantMapLooks : IFxSource, IPhobosPlume
 {
     /// <summary>How far under the building's own picture a thing seen through its window lies, and how far over it and its upgrades' pieces the rest do, in this order.</summary>
     const float Behind = -0.02f, HeapOver = 0.012f, FrostOver = 0.036f, GlowOver = 0.038f, FanOver = 0.04f;
@@ -50,6 +51,24 @@ public sealed class PlantMapLooks : IFxSource
     /// <summary>Whether any of it is made of puffs.</summary>
     public bool Puffs => spec.looks.Any(Puffing);
     static bool Puffing(MapLook look) => look.kind is MapLookKind.Smoke or MapLookKind.Steam;
+
+    /// <summary>Whether others may see it from far at some time: its smoke, its steam or its fire.</summary>
+    public bool SeenFromFar => spec.looks.Any(static look => Puffing(look) || look.kind == MapLookKind.Glow);
+
+    Thing IPhobosPlume.Works => comp.parent;
+    bool IPhobosPlume.Shines => comp.Shines;
+
+    double IPhobosPlume.RiseMetres
+    {
+        get
+        {
+            if (comp.Run is not { } run) return 0;
+            double most = 0;
+            foreach (MapLook look in spec.looks)
+                if (Puffing(look) && Fitted(look)) most = Math.Max(most, look.Rise(run));
+            return most;
+        }
+    }
 
     bool Fitted(MapLook look) => (look.with == "" || comp.Fitted(look.with)) && (look.without == "" || !comp.Fitted(look.without));
 

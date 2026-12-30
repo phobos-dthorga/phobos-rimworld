@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Pilots and tall things (docs/development/machines-and-chemistry/tall-things.md, HM417 to HM419). -->
+
+  <!-- Why a run may not be flown. THING is a building: "radar mast". -->
+  <PhobosTall_RefuseRun>The {THING} stands in the way of this run, {METRES} m high. Turn the run, or move it.</PhobosTall_RefuseRun>
+  <PhobosTall_RefuseLapes>The {THING} stands in the way, {METRES} m high, and the load leaves only a few metres up. Turn the strip, or move it.</PhobosTall_RefuseLapes>
+
+  <!-- On a stand, a strip being placed, and as either is built. -->
+  <PhobosTall_Beside>The {THING} stands close by, {METRES} m high. Aircraft come down here more steeply and more slowly.</PhobosTall_Beside>
+</LanguageData>

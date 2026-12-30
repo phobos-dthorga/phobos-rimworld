@@ -429,6 +429,18 @@ A blast that removes buildings, such as a nuclear strike, should not hit a vehic
 - **Don't add it to a radio mast, a dish or a radar of ours**: those have their height already, and a second one is a config error.
 - In C#, `TallThings.On(map)` lists every tall thing on a map, and `TallThings.Of(thing)` or `Of(def)` says how tall one is. A comp of your
   own joins the list with `IPhobosTall`.
+- **Aircraft on our flight mind it** (Framework 0.1021.0): they pass 20 m over it, are refused a low run through it, and land more steeply
+  and slowly within 15 cells of one of 20 m or more. Nothing is ever struck.
+
+## A works seen from far (Framework 0.1021.0)
+
+**A building whose smoke, steam or light can be seen from far tells others that a works runs there.** Our chemistry plants do it by
+themselves: a `Smoke` or `Steam` look in a plant's `PhobosPlantDef` takes `riseMetres`, how far it stands above the building at full work
+(25 m unless you say). A look with `without` stops once that upgrade is fitted, which is how a filter hides one.
+A machine of your own implements `IPhobosPlume` and calls `Plumes.Join` and `Plumes.Leave` as it comes and goes.
+
+- **By day** the top of the plume is seen, at 3.57 km for the root of each metre, from a lookout 10 m up. **By night** only light is.
+- **Rain, snow and fog hide it.** What is learnt is one more thing a faction knows, and it is forgotten after ten days.
 
 ## Bulk goods: bins, silos and loose grain (Framework 0.182.0)
 

@@ -322,17 +322,26 @@ public static class RaidAccounts
         knew.Clear();
     }
 
+    /// <summary>One of the colony's buildings by its thing's number, in words; null for one that is gone, and for 0.</summary>
+    static string? BuildingWords(int id)
+    {
+        if (id == 0) return null;
+        foreach (Map map in Find.Maps)
+            foreach (Building building in map.listerBuildings.allBuildingsColonist)
+                if (building.thingIDNumber == id) return building.LabelCap;
+        return null;
+    }
+
     /// <summary>A fact's subject in words, while it is in the game: a home by its name, a thing of the colony's by its label; null otherwise.</summary>
     static string? SubjectWords(KnownFact fact)
     {
         switch (fact.subjectKind)
         {
             case SubjectKind.Map:
-                return Known.MapOf(fact.subject)?.Parent?.LabelCap;
+                // A works made out by its smoke is named; one seen only from far is the home it runs at (Framework 0.1021.0).
+                return BuildingWords(Buildings.SeenPlumes.WorksSeen(fact)) ?? Known.MapOf(fact.subject)?.Parent?.LabelCap;
             case SubjectKind.Thing:
-                foreach (Map map in Find.Maps)
-                    foreach (Building building in map.listerBuildings.allBuildingsColonist)
-                        if (building.thingIDNumber == fact.subject) return building.LabelCap;
+                if (BuildingWords(fact.subject) is { } built) return built;
                 // A hull whose last stages are worked round it is a vehicle, not a building (Framework 0.937.0).
                 foreach (Map map in Find.Maps)
                     foreach ((Buildings.IPhobosNoticedWork work, _) in Buildings.NoticedWorks.On(map))

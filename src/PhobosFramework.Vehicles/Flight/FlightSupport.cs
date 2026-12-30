@@ -724,7 +724,7 @@ public static class FlightDrawing
     {
         IntVec2 size = flight.Vehicle.VehicleDef.Size;
         float climb = flight.Climb;
-        (double ox, double oz) = FlightPathRule.ShadowOffset(climb, flight.Props.flightHeightMetres / FlightRules.MetresPerCell);
+        (double ox, double oz) = flight.ShadowOffsetNow;
         Vector3 centre = flight.DrawnCenter;
         var at = new Vector3(centre.x + (float)ox, AltitudeLayer.Shadows.AltitudeFor(), centre.z + (float)oz);
         float shrink = 1f - 0.3f * climb;

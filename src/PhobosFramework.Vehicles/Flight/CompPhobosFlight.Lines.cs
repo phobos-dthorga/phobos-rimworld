@@ -107,7 +107,7 @@ public partial class CompPhobosFlight : IThingHolder
     Vector3 DrawnFoot()
     {
         Vector3 ramp = RampPoint();
-        (double ox, double oz) = FlightPathRule.ShadowOffset(climb, HeightCells);
+        (double ox, double oz) = FlightPathRule.ShadowOffset(1, HeightMetresNow / FlightRules.MetresPerCell);
         return new Vector3(ramp.x + (float)ox, 0f, ramp.z + (float)oz);
     }
 

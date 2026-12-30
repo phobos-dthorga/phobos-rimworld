@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Buildings;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
@@ -175,6 +176,8 @@ public sealed partial class RunLayout : PassLayout
     public string? Warning;
     /// <summary>What letting go does besides, where something is worth saying (Framework 0.931.0): an open bay is seen from further.</summary>
     public string? Notice;
+    /// <summary>A tall thing she would be flown through, where one refuses the run (Framework 0.1021.0, HM418).</summary>
+    public Thing? InTheWay;
     /// <summary>What a very large burst would do here (Framework 0.962.0; RB16); null for every other weapon.</summary>
     public LargeBurstPreview? Burst;
     /// <summary>Our people, guests, prisoners, animals and buildings in the cells it reaches (AR7); for a very large burst, all but the buildings.</summary>
@@ -220,6 +223,7 @@ public sealed partial class RunLayout : PassLayout
         else if (layout.Plan.Count <= 0 || (layout.Plan.Stores && layout.Landings.TrueForAll(l => l.Meets == RoundMeets.OffMap)))
             layout.Refusal = "PhobosAttackRun_RefuseNoLine".Translate(who).Resolve();
         else if (thick) layout.Refusal = "PhobosAttackRun_RefuseMountain".Translate().Resolve();
+        else if (layout.TallRefusal(flight) is { } tall) layout.Refusal = tall;
         else if (layout.Burst is { HerZone: LargeBurstZone.Flattened or LargeBurstZone.Hurt } near)
             layout.Refusal = "PhobosBurst_RefuseHer".Translate(who, Mathf.RoundToInt((float)near.HerCells).Named("CELLS"), Mathf.CeilToInt((float)near.Reach.Hurt).Named("HURT")).Resolve();
         else if (layout.Plan.Targeted && layout.TargetRefusal(vehicle, (RunStore)weapon) is { } target) layout.Refusal = target;
@@ -232,6 +236,20 @@ public sealed partial class RunLayout : PassLayout
             }
         }
         return layout;
+    }
+
+    /// <summary>Why a tall thing stops this run, or null (HM418): one that stands where she would be too low to pass over it, coming down to the line, on it,
+    /// or climbing away. Looked at as the run is laid and ordered, never in flight.</summary>
+    string? TallRefusal(CompPhobosFlight flight)
+    {
+        LowPass pass = flight.LowOf(Path, Kind, Speed, ClearAlong);
+        RunPath path = Path;
+        InTheWay = TallNear.InTheWay(flight, s => path.At(s), pass, Math.Max(0, pass.LowFrom - pass.DownCells), Math.Max(ClearAlong, Math.Min(EndAlong, ClearAlong + pass.UpCells)));
+        if (InTheWay == null) return null;
+        double metres = TallThings.Of(InTheWay);
+        if (Seen.Wants("aircraft.run-refused-tall", flight.Vehicle))
+            Seen.Note("aircraft.run-refused-tall", flight.Vehicle, InTheWay.def.defName, values: new List<KeyValuePair<string, double>> { new("tall", metres), new("low", pass.LowMetres) });
+        return "PhobosTall_RefuseRun".Translate(InTheWay.LabelShort.Named("THING"), metres.ToString("0").Named("METRES")).Resolve();
     }
 
     /// <summary>Lays a gun line's rounds; whether any is aimed beneath a mountain.</summary>

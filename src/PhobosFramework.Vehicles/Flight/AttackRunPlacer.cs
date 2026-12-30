@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -96,6 +97,12 @@ public static class AttackRunDrawing
         {
             GenDraw.DrawFieldEdges(layout.Roofs, Stopped);
             for (int i = 0; i < layout.Roofs.Count; i++) Cross(layout.Roofs[i], both: false, SimpleColor.Orange);
+        }
+        // The tall thing in the way: outlined, with a cross on every cell.
+        if (layout.InTheWay is { Spawned: true } tall)
+        {
+            GenDraw.DrawFieldEdges(tall.OccupiedRect().ClipInsideMap(map).Cells.ToList(), Refused);
+            foreach (IntVec3 cell in tall.OccupiedRect()) Cross(cell, both: true, SimpleColor.Red);
         }
         // Our own in it, outlined.
         for (int i = 0; i < layout.Friends.Count; i++)

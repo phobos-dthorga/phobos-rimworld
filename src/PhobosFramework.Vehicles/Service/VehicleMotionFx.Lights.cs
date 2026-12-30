@@ -168,7 +168,7 @@ public sealed partial class VehicleMotionFx : IFxDrawn
     static Vector3 DropOf(VehiclePawn vehicle, PhobosVehicleFxRulesDef r)
     {
         (double x, double z) offset;
-        if (FlightRegistry.Get(vehicle) is { } flight) offset = FlightPathRule.ShadowOffset(flight.Climb, flight.Props.flightHeightMetres / FlightRules.MetresPerCell);
+        if (FlightRegistry.Get(vehicle) is { } flight) offset = flight.ShadowOffsetNow;
         else if (OnMapFlight.Airborne(vehicle)) offset = FlightPathRule.ShadowOffset(OnMapFlight.Climb(vehicle), r.flareFallCells / 0.25f);
         else return Vector3.zero;
         // The shadow lies where the ground beneath is drawn, so the drop runs from there back up to the aircraft.

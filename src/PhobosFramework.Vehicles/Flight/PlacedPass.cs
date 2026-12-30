@@ -338,6 +338,8 @@ public sealed class LandingLayout : PassLayout
     public IntVec3 BlockedAt = IntVec3.Invalid;
     /// <summary>How many aircraft would go before her on it (PF13).</summary>
     public int Ahead;
+    /// <summary>Something tall beside it, which makes the landing steeper and slower (HM419).</summary>
+    public Thing? Tall;
 
     public double SecondsToStrip => Speed <= 0 ? 0 : (Path.Length + FinalCells) / Speed;
 }
@@ -381,7 +383,7 @@ public sealed class PlacedLanding : PlacedPass
         Map map = v.Map;
         if (!cell.InBounds(map)) return null;
         Rot4 rot = Facing(heading);
-        var layout = new LandingLayout { Cell = cell, Rot = rot, RollCells = Flight.Props.LandingRollCells, Speed = Flight.ApproachSpeedNow };
+        var layout = new LandingLayout { Cell = cell, Rot = rot, RollCells = Flight.Props.LandingRollCells, Speed = Flight.ApproachSpeedAt(cell, rot) };
         layout.Path = Flight.ApproachTo(cell, rot, out layout.Line, out layout.FinalCells);
         foreach (IntVec3 c in FlightRules.StripCells(v, cell, rot, layout.RollCells))
         {
@@ -390,6 +392,7 @@ public sealed class PlacedLanding : PlacedPass
         layout.Refusal = Flight.LandRefusal(cell, rot);
         if (layout.Refusal != null) FlightRules.StripRefusal(v, cell, rot, layout.RollCells, Flight.Props.needsBuiltFloor, out layout.BlockedAt, waits: true);
         else layout.Ahead = Flight.AheadIfAsked(cell, rot);
+        layout.Tall = Flight.TallBeside(cell, rot);
         return layout;
     }
 
@@ -417,6 +420,7 @@ public sealed class PlacedLanding : PlacedPass
                 Mathf.CeilToInt((float)now.SecondsToStrip).Named("SECONDS")).Resolve());
             if (now.Ahead > 0) text.AppendLine("PhobosFlight_PlacerLandTurn".Translate((now.Ahead + 1).Named("NUMBER")).Resolve());
             if (!now.Path.Inside(Flight.RunBounds())) text.AppendLine("PhobosFlight_PlacerLandEdge".Translate().Resolve());
+            if (now.Tall != null) text.AppendLine(TallNear.BesideWords(now.Tall));
         }
         text.Append(Keys("PhobosFlight_PlacerLandKeys"));
         return text.ToString();

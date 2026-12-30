@@ -376,8 +376,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
     /// hover-limit setting; true where its engines are not judged.</summary>
     public bool WouldHoverWith(double extraKg) => FlightRules.WouldHoverWith(Vehicle, extraKg);
 
-    /// <summary>Its height now, metres.</summary>
-    public float HeightMetresNow => Climb * Props.flightHeightMetres;
+    /// <summary>Its height now, metres: its own, and more over a tall thing (Framework 0.1021.0, HM417).</summary>
+    public float HeightMetresNow => state == FlightState.Ground ? 0f : climb * Props.flightHeightMetres + over;
 
     /// <summary>The share of its speed it flies at now: less with a load hanging (the sling's slung flight, Framework 0.161.0), and with an engine out
     /// (Framework 0.923.0, AR39).</summary>
@@ -417,7 +417,6 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
     }
     /// <summary>Whether it can roll along a strip at all: an aeroplane always; one that hovers, with a rolling share or a runway roll.</summary>
     public bool CanRoll => !Props.canHover || Props.runwayRollCells > 0 || !float.IsNaN(RollingShare);
-    float HeightCells => Props.flightHeightMetres / FlightRules.MetresPerCell;
 
     // ---- Saving ----
 
@@ -1153,6 +1152,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         RotorStep();
         SwingStep(dt);
         LookStep(dt);
+        // Framework 0.1021.0 (HM417): higher over a tall thing.
+        TallStep(dt, now);
         CameraStep(now);
         ViewStep(now);
         // Framework 0.174.0: the sound of its flight, except while Vehicle Framework's own launch sound plays for a journey.
@@ -1210,8 +1211,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
                 Step(dt);
                 break;
             case FlightState.Settling:
-                climb = Mathf.Max(0f, climb - dt / Props.descentSeconds);
-                if (climb <= 0f) TouchDown();
+                climb = Mathf.Max(0f, climb - dt / SettleSeconds);
+                if (climb <= 0f)
+                {
+                    NoteLandedBeside("settled");
+                    TouchDown();
+                }
                 break;
             case FlightState.ComingDown:
                 // Framework 0.923.0 (AR37): steered down along its glide, sliding, or falling with nobody to steer it.
@@ -1582,6 +1587,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         Vector3 c = Ext_Vehicles.TrueCenter(end, new Rot8(landRot), v.VehicleDef.Size, 0f);
         (targetX, targetZ) = (c.x, c.z);
         speed = Mathf.Max(speed, Props.speedCellsPerSecond * Props.liftOffSpeedShare);
+        NoteLandedBeside("rolled");
         state = FlightState.RollingLanding;
         SyncPosition();
         VehicleWorkSounds.Play(v, "Landing");    // Framework 0.169.0

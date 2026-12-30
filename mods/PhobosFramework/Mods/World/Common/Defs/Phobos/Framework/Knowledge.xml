@@ -41,6 +41,21 @@
     <tellsOf>true</tellsOf>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
+  <!-- Framework 0.1021.0 (HM420 in docs/development/machines-and-chemistry/tall-things.md): a town of theirs, or their people on the road, saw the smoke or the light
+       of a works at one of the colony's homes. The fact is about the home; its detail is which works it is, by its number, once they were near enough to make it out, else 0.
+       Seen again, it lasts on: ten days [A] from the last sight, for a works long cold is old news. The colony knows, as it can tell who is within sight. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosFramework_WayPlumeSeen</defName>
+    <label>its smoke or light seen from far</label>
+    <description>They saw smoke by day, or a light by night, and know that a works is running there.</description>
+    <newer>Extend</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+    <lastsHours>240</lastsHours>
+    <colonyTold>true</colonyTold>
+    <tellsOf>true</tellsOf>
+    <tellsWhere>true</tellsWhere>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
   <!-- Framework 0.970.0 (WM1 in docs/development/strategic-submarine-world.md): a side knows that a boat or a silo with missiles exists, whatever it knows of where
        she is. It lasts until she is gone: a navy does not forget another's missile boat. Kept from whichever way told it first (ArmsKnowledgeRule); its
        detail is how many launchers they know of, what they know is in them, and the part of it the owner can tell they know. -->

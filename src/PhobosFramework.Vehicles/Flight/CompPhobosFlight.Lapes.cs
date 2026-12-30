@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Phobos.Framework.Buildings;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -73,11 +74,16 @@ public partial class CompPhobosFlight
             return;
         }
         VehiclePawn v = Vehicle;
+        Vector3 start = cell.ToVector3Shifted();
+        if (LapesTall(new FlightPose(start.x, start.z, rot.AsAngle)) is { } tall)
+        {
+            Messages.Message(tall, v, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
         CancelDeparture();
         NoLanding();
         LeaveOrbit();
         if (state == FlightState.Hover) state = FlightState.Moving;
-        Vector3 start = cell.ToVector3Shifted();
         var run = new AirdropRun { lapes = true, target = cell, lineX = start.x, lineZ = start.z, lineHeading = rot.AsAngle, lapesRot = rot, platformsLeft = 1 };
         drop = run;
         AimAtLapesApproach(run);
@@ -87,6 +93,16 @@ public partial class CompPhobosFlight
             Messages.Message("PhobosAirdrop_MsgLapesStarted".Translate(v.LabelShort.Named("VEHICLE"), load.LabelShort.Named("LOAD")).Resolve(), v,
                 MessageTypeDefOf.NeutralEvent, historical: false);
         }
+    }
+
+    /// <summary>Why a tall thing stops a load being pulled out low along this line, or null (Framework 0.1021.0, HM418). Looked at once, as it is ordered: the
+    /// picker asks its own question with the way the aircraft faces, not the way picked.</summary>
+    string? LapesTall(FlightPose line)
+    {
+        double back = LapesApproachCells(), on = LapesStripCells(LapesLoad()) + PassRunOn();
+        LowPass pass = LowOf(0, 0, LapesRule.HeightShare(Props.flightHeightMetres) * Props.flightHeightMetres, PassSpeed);
+        if (TallNear.InTheWay(this, s => line.Ahead(s), pass, -back, on) is not { } tall) return null;
+        return "PhobosTall_RefuseLapes".Translate(tall.LabelShort.Named("THING"), TallThings.Of(tall).ToString("0").Named("METRES")).Resolve();
     }
 
     /// <summary>Sends it to the point back along the line where it turns onto it.</summary>

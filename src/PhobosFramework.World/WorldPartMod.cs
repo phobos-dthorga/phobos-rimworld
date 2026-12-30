@@ -26,6 +26,8 @@ public class WorldPartMod : Mod
         FrameworkMod.World = new Facts();
         // A build in stages in the core tells nobody by itself: the works others notice are kept here, with the knowledge kit.
         NoticedWorks.Register();
+        // Nor does a works' smoke: who sees it from far is worked out here.
+        SeenPlumes.Register();
         // A missile that leaves a town standing still costs it people: the town's losses are kept here.
         MissileStrikes.TownLost = static (town, people) => TownLosses.Struck(town, people);
         // A mission from a boat waits for her to reach her patrol box: boats and their boxes are kept here, the missions in the core.
