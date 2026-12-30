@@ -37,6 +37,8 @@ public sealed class FittingQueue : IUpgradeWork, ISteadyLook
     public int Count => fittings.Orders.Count + later.Count;
     /// <summary>Whether mechanics start no fitting, tune or grade: a job already begun is finished.</summary>
     public bool Held => held;
+    /// <summary>As its window lists them: a matched set is one.</summary>
+    public int Waiting => Groups().Count + later.Count;
     public string? WaitsToStart => comp.RepairsPaused ? "PhobosVehicleSystems_RepairPausedLine".Translate().Resolve() : null;
 
     // ---- What a job is ----
@@ -137,8 +139,7 @@ public sealed class FittingQueue : IUpgradeWork, ISteadyLook
         later.Add(order);
         if (told) return;
         told = true;
-        Messages.Message("PhobosUpgradeQueue_LaterAdded".Translate(fittings.LabelOf(order).CapitalizeFirst().Named("WORK"), (Judge(order).Says ?? "").Named("REASON")).Resolve(),
-            comp.Vehicle, MessageTypeDefOf.SilentInput, historical: false);
+        UpgradeQueues.TellAdded(this, "PhobosUpgradeQueue_LaterAdded".Translate(fittings.LabelOf(order).CapitalizeFirst().Named("WORK"), (Judge(order).Says ?? "").Named("REASON")).Resolve());
     }
 
     void Place(FitOrder order)

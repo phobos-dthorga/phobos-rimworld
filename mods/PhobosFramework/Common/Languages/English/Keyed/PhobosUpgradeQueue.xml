@@ -7,6 +7,13 @@
   <PhobosUpgradeQueue_Release>Release</PhobosUpgradeQueue_Release>
   <PhobosUpgradeQueue_ReleaseTip>The queue goes on.</PhobosUpgradeQueue_ReleaseTip>
   <PhobosUpgradeQueue_HeldLine>Held: nothing new starts until you press Release.</PhobosUpgradeQueue_HeldLine>
+  <PhobosUpgradeQueue_AddedHeld>Its queue is held: this will not start until you open the queue and press Release.</PhobosUpgradeQueue_AddedHeld>
+  <!-- The alert while any queue is held with work waiting in it (0.1017.0). -->
+  <PhobosUpgradeQueue_AlertHeld>Upgrade queue held</PhobosUpgradeQueue_AlertHeld>
+  <PhobosUpgradeQueue_AlertHeldIntro>Upgrades are waiting here, and none of them starts until you press Release. A queue is held when you press Hold, or when you call off an upgrade under way on a vehicle. It then stays held, even after the game is saved and loaded.</PhobosUpgradeQueue_AlertHeldIntro>
+  <PhobosUpgradeQueue_AlertHeldLine>  - {THING}: {COUNT} waiting</PhobosUpgradeQueue_AlertHeldLine>
+  <PhobosUpgradeQueue_AlertHeldMore>  - and {COUNT} more</PhobosUpgradeQueue_AlertHeldMore>
+  <PhobosUpgradeQueue_AlertHeldClick>Click to open the list of queues, where you can release them.</PhobosUpgradeQueue_AlertHeldClick>
   <PhobosUpgradeQueue_UnderWay>{UPGRADE} (under way)</PhobosUpgradeQueue_UnderWay>
   <PhobosUpgradeQueue_TakeOffLabel>Take off the {UPGRADE}</PhobosUpgradeQueue_TakeOffLabel>
   <PhobosUpgradeQueue_Ready>Ready for its turn.</PhobosUpgradeQueue_Ready>

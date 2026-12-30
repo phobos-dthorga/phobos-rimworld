@@ -73,12 +73,15 @@ public static class BuildingUpgrades
         }
         comp.Queue.Add(def.defName, remove);
         NamedArgument upgrade = def.label.Named("UPGRADE"), building = comp.parent.LabelShort.Named("BUILDING");
-        string says = comp.Ordered != def
-            ? "PhobosUpgrade_Queued".Translate(upgrade, building, comp.Queue.PlaceOf(def.defName).Named("PLACE")).Resolve()
-            : remove ? "PhobosUpgrade_RemovalOrdered".Translate(upgrade, building).Resolve()
-            : "PhobosUpgrade_Ordered".Translate(upgrade, building, def.CostText.Named("COST")).Resolve();
-        Messages.Message(says, comp.parent, MessageTypeDefOf.SilentInput, historical: false);
-        if (comp.Ordered != def && Seen.Wants("framework.upgrade-queue.queued", comp.parent, def.defName))
+        if (comp.Ordered == def)
+        {
+            string says = remove ? "PhobosUpgrade_RemovalOrdered".Translate(upgrade, building).Resolve()
+                : "PhobosUpgrade_Ordered".Translate(upgrade, building, def.CostText.Named("COST")).Resolve();
+            Messages.Message(says, comp.parent, MessageTypeDefOf.SilentInput, historical: false);
+            return;
+        }
+        UpgradeQueues.TellAdded(comp.Queue, "PhobosUpgrade_Queued".Translate(upgrade, building, comp.Queue.PlaceOf(def.defName).Named("PLACE")).Resolve());
+        if (Seen.Wants("framework.upgrade-queue.queued", comp.parent, def.defName))
             Seen.Note("framework.upgrade-queue.queued", comp.parent, def.label + ", place " + comp.Queue.PlaceOf(def.defName), def.defName);
     }
 

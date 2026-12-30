@@ -39,6 +39,18 @@ public static class UpgradeQueues
         return found;
     }
 
+    /// <summary>Tells the player that a job joined a queue, and that it will not start where the queue is held (0.1017.0): a hold is saved with the game, so it may be
+    /// days old, and an upgrade added to it looked ordered while nothing ever came of it (the owner's C-27J, 30 Dec 2026).</summary>
+    public static void TellAdded(IUpgradeWork work, string says)
+    {
+        if (work.Held)
+        {
+            says += " " + "PhobosUpgradeQueue_AddedHeld".Translate().Resolve();
+            if (Seen.Wants("framework.upgrade-queue.added-held", work.Thing)) Seen.Note("framework.upgrade-queue.added-held", work.Thing);
+        }
+        Messages.Message(says, work.Thing, work.Held ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.SilentInput, historical: false);
+    }
+
     public static void OpenList() => KitWindow.Open(new Dialog_PhobosColonyQueues());
 
     /// <summary>The button that opens the colony's list, for a window of one thing's queue.</summary>

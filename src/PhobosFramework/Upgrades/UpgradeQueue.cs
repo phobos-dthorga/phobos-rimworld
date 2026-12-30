@@ -62,6 +62,8 @@ public interface IUpgradeWork
     /// <summary>Whether it has any job. Asked of everything on the map, so it is to cost nothing.</summary>
     bool Any { get; }
     bool Held { get; }
+    /// <summary>How many of its jobs are not under way: what a hold keeps back (Framework 0.1017.0).</summary>
+    int Waiting { get; }
     /// <summary>Why nothing new starts on it now, besides a hold; null where nothing stops it.</summary>
     string? WaitsToStart { get; }
     /// <summary>Its jobs in order. Works out what each waits for, so a screen keeps the answer for a moment.</summary>
@@ -126,6 +128,7 @@ public abstract class UpgradeQueue : IUpgradeWork
     public bool Any => jobs.Count > 0;
     public int Count => jobs.Count;
     public bool Held => held;
+    public int Waiting => UnderWay is { } now && Find(now.key) != null ? jobs.Count - 1 : jobs.Count;
     public IReadOnlyList<UpgradeJob> Jobs => jobs;
 
     public UpgradeJob? Find(string key)

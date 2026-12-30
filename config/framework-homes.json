@@ -1101,6 +1101,14 @@
       "why": "a hard hit aboard a ship trips the vehicle part's generator halls and the plants part's works alike (Framework 0.994.0; docs/development/space/secured-aboard.md, SA11): one comp, one reset job, given only with Odyssey"
     },
     {
+      "path": "Upgrades/Alert_PhobosHeldQueues.cs",
+      "mods": [
+        "vehicle part",
+        "Signals and Society"
+      ],
+      "why": "the one alert for every held upgrade queue: vehicles, their fittings, antennas and satellites (Framework 0.1017.0). When the game asks it makes one test for each thing that takes upgrades; nothing is kept or saved"
+    },
+    {
       "path": "Machines/Alert_PhobosPlantTrouble.cs",
       "mods": [
         "vehicle part",

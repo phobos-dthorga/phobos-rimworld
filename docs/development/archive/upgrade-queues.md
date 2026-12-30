@@ -82,6 +82,11 @@ Captured, it starts empty and takes jobs like any other. A vehicle lost with a l
 
 ## The screens
 
+**A hold is said where the player looks** (Framework 0.1017.0; the owner, 30 Dec 2026: "we might need to put a message in Alerts that this is the fact as well"):
+their C-27J's queue was held, the hold was saved with the game, and three upgrades added to it looked ordered. The alert "Upgrade queue held" names every
+held queue with work waiting, and an upgrade added to one says it will not start. It lets the player see at once why nothing is built; it stops nothing
+and changes no rule. A hold set on purpose is named too: agent's choice, since the save cannot tell it from one forgotten.
+
 | Line | How it is met |
 | --- | --- |
 | Named parts | "Queue", "Under way", "Materials still needed" |

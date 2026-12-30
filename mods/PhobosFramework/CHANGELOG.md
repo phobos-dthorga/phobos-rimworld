@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1017.0] - 2026-12-30 - Draft
+
+A held upgrade queue says so, after the owner's C-27J sat with three upgrades queued and held, and nothing on the screen said why none was built. The owner's word of 30 Dec 2026: "Yes, and we might need to put a message in Alerts". Design record: docs/development/archive/upgrade-queues.md, UQ6 and UQ14.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **An alert names everything whose upgrade queue is held**, with how many upgrades wait in it: buildings, satellites, vehicles and their fittings, at home or away. Click it for the list of queues, where you can release each one.
+
+### Changed
+
+- **Adding an upgrade to a held queue now says it will not start** until you open the queue and press Release. The message only gave its place in the queue before.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. A queue already held in your save is named as soon as the game is loaded.
+
 ## [0.1016.0] - 2026-12-30 - Draft
 
 A run that measures the largest picture the game takes, slice hm-s15.2 (docs/development/machines-and-chemistry/huge-pictures.md, HM78 to HM80), with phobos-modkit 1.362.0. The owner's go of 30 Dec 2026: "The three free pieces", with the runs "In the night queue". Nothing changes in play.

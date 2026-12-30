@@ -50,7 +50,7 @@ public static class UpgradeTabQueue
         queue.Add(node.key, fitted);
         string says = "PhobosUpgrade_Queued".Translate(node.label.Named("UPGRADE"), vehicle.LabelShort.Named("BUILDING"), queue.PlaceOf(node.key).Named("PLACE")).Resolve();
         if (barred?.Says is { } waits) says += " " + waits;
-        Messages.Message(says, vehicle, MessageTypeDefOf.SilentInput, historical: false);
+        UpgradeQueues.TellAdded(queue, says);
         if (Seen.Wants("vehicles.upgrade-queued", vehicle)) Seen.Note("vehicles.upgrade-queued", vehicle, node.label + ", place " + queue.PlaceOf(node.key));
         if (barred is { Wait: UpgradeWait.Research }) Seen.Note("vehicles.upgrade-needs-research", vehicle, barred.Value.Says);
         else if (UpgradeAnyOf.Refusal(tree, node) is { } needs) Seen.Note("vehicles.upgrade-needs-one-of", vehicle, needs);

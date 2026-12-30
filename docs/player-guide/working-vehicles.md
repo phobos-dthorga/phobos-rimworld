@@ -102,7 +102,7 @@ flowchart LR
 - **The queue starts the next only while the vehicle is parked at home**: undrafted, empty, nothing hooked to it, no enemies about, and
   its materials in stock. It cannot be driven while an upgrade is being fitted.
 - **Upgrade queue** on the vehicle opens the list: change the order, take one out, or press **Hold**. **Cancel** in the tab holds the
-  rest too, until you press **Release**.
+  rest too, until you press **Release**. An alert names every held queue; click it for the list.
 - **They cost what D'thorga Framework's fittings do**: several hours' work and steel and components, more on a heavier vehicle. The
   settings *Time to fit and tune* and *Materials to fit and tune* scale both.
 
