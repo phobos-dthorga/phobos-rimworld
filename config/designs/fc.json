@@ -32,8 +32,14 @@
     "words": "Go, as a new session (asked once its four cards were answered; it waits on pgradd being installed)"
    },
    "built": [
-    {"mod": "PhobosFramework", "version": "0.1001.0"},
-    {"mod": "PhobosChemistry", "version": "0.29.0"}
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1001.0"
+    },
+    {
+     "mod": "PhobosChemistry",
+     "version": "0.29.0"
+    }
    ],
    "rows": [
     "FC2-FC5",
@@ -286,30 +292,143 @@
   },
   {
    "id": "fc-s19",
-   "name": "Neutrons of our own: heavy water three ways (an upgrade to the hydrogen cell, a plant of its own, and bought), the fusor, a sealed source, the tie to another mod's research reactor, and the dose near them behind its setting, on",
-   "state": "sketch",
+   "name": "Neutrons of our own: three sources of rising cost and danger (a sealed source always on, a fusor to build and feed, a tie to another mod's research reactor), heavy water three ways, and the dose near a running source behind its setting, on",
+   "state": "firm",
+   "go": "waits",
    "after": [
     "fc-s18"
+   ],
+   "waits": [
+    "paid pictures: the fusor and the heavy water plant, a map picture and a painted cutaway each, a card each",
+    "the owner's go"
    ],
    "rows": [
     "FC57",
     "FC58"
    ],
    "touches": [
-    "config/trade-stock.json"
+    "src/PhobosFramework.Plants/",
+    "mods/PhobosChemistry/Common/Defs/",
+    "mods/PhobosChemistry/Mods/Rimatomics/",
+    "config/trade-stock.json",
+    "docs/development/tie-in-register.md",
+    "docs/player-guide/",
+    "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
+   ],
+   "pieces": [
+    {
+     "id": "fc-s19.1",
+     "name": "The three sources: a fusor of our own, linked to the works; a sealed source that is always on; and Rimatomics' research reactor read as a source, in data",
+     "state": "firm",
+     "rows": [
+      "FC58"
+     ],
+     "touches": [
+      "src/PhobosFramework.Plants/",
+      "mods/PhobosChemistry/Common/Defs/",
+      "mods/PhobosChemistry/Mods/Rimatomics/",
+      "docs/development/tie-in-register.md"
+     ]
+    },
+    {
+     "id": "fc-s19.2",
+     "name": "Heavy water three ways: the hydrogen cell's cascade upgrade, a plant of its own with a poisonous gas, and bought by the drum",
+     "state": "firm",
+     "rows": [
+      "FC57"
+     ],
+     "touches": [
+      "mods/PhobosChemistry/Common/Defs/",
+      "config/trade-stock.json"
+     ]
+    },
+    {
+     "id": "fc-s19.3",
+     "name": "The dose near a source: a pass an hour, falling with distance and cut by what the walls are made of, through the one dose door, behind the setting \"Neutron sources give a dose\", on",
+     "state": "firm",
+     "rows": [
+      "FC58"
+     ],
+     "touches": [
+      "src/PhobosFramework.Plants/",
+      "src/PhobosFramework/",
+      "docs/player-guide/"
+     ]
+    }
    ]
   },
   {
    "id": "fc-s20",
-   "name": "Boron from the ground: borate ore in the hills and as a deep lump, and its refining through boric acid and the boron hydrides to the cage neutroamine is built on",
+   "name": "Boron from the ground: borate ore in the hills and as a deep lump, and four stages from ore to the cage, each a batch of its own, the last two dangerous",
+   "state": "firm",
+   "go": "waits",
+   "after": [
+    "fc-s18"
+   ],
+   "waits": [
+    "item icons for the ore and the new goods, a night's batch",
+    "the owner's go"
+   ],
+   "rows": [
+    "FC60",
+    "FC61",
+    "FC62"
+   ],
    "touches": [
     "mods/PhobosChemistry/Common/Defs/",
     "config/trade-stock.json",
+    "docs/player-guide/",
     "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
    ],
-   "state": "sketch",
-   "rows": [
-    "FC60-FC62"
+   "pieces": [
+    {
+     "id": "fc-s20.1",
+     "name": "Borate ore: colemanite as a mineable rock on the game's own pattern, and one entry in its deep-ore list, so the survey truck, a scanner, the drill rig or a deep drill find it",
+     "state": "firm",
+     "rows": [
+      "FC60",
+      "FC61"
+     ],
+     "touches": [
+      "mods/PhobosChemistry/Common/Defs/",
+      "config/trade-stock.json"
+     ]
+    },
+    {
+     "id": "fc-s20.2",
+     "name": "The mild stages: leaching the ore with the lime kiln's carbon dioxide for boric acid, limestone going back to the kiln; then roasting it to boron glass",
+     "state": "firm",
+     "rows": [
+      "FC62"
+     ],
+     "touches": [
+      "mods/PhobosChemistry/Common/Defs/"
+     ]
+    },
+    {
+     "id": "fc-s20.3",
+     "name": "The hot line: boron glass with carbon and chlorine, then hydrogen, for the hydrides, in a sealed room; they burn and poison, always, with no setting",
+     "state": "firm",
+     "rows": [
+      "FC62"
+     ],
+     "touches": [
+      "mods/PhobosChemistry/Common/Defs/",
+      "config/trade-stock.json"
+     ]
+    },
+    {
+     "id": "fc-s20.4",
+     "name": "Closing the cage: the hydride with acetylene, and the amine on the cage neutroamine is built on",
+     "state": "firm",
+     "rows": [
+      "FC62"
+     ],
+     "touches": [
+      "mods/PhobosChemistry/Common/Defs/",
+      "config/trade-stock.json"
+     ]
+    }
    ]
   }
  ]

@@ -1,9 +1,9 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
-**Status (30 Dec 2026):** mostly design. **Built:** invented substances and the estimator (fc-s1); no plant uses the three new
-molecules yet. **Has its go:** nuclear steps in the engine (fc-s18). **Not built:** the first kettle (fc-s2), which waits on
-fc-s18, on plans and a go for neutrons (fc-s19) and boron (fc-s20), and on paid pictures; and the medicines, dealings and mech
-serums, which are sketches. No card waits.
+**Status (30 Dec 2026):** mostly design, and **designed game first from 30 Dec 2026** [O]: play decides a chain's shape, chemistry names
+it. **Built:** invented substances and the estimator (fc-s1). **Has its go:** nuclear steps in the engine (fc-s18). **Planned, no go:**
+neutrons (fc-s19) and boron (fc-s20). **Not built:** the first kettle (fc-s2), which waits on those three and on paid pictures; the
+medicines, dealings and mech serums are sketches. One card waits: `fc-game-first`.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -21,6 +21,8 @@ check**, and to be read at a source before any figure of it reaches a Def.
 
 ## Read this first
 
+- **It is designed game first** [O, 30 Dec 2026]: play decides a chain's shape, chemistry names it, and no design waits on a figure being read
+  at a source. Read [the note](#game-first-from-30-dec-2026) before planning any slice of it; the two newest plans (fc-s19, fc-s20) are written that way.
 - **Only `fc-s1` is built (30 Dec 2026), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
   ([the owner's answers](#the-owners-answers-24-dec-2026)), and nine more since; no card waits.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
@@ -248,6 +250,9 @@ The choice, as offered:
 
 ### Heavy water from the sea (FC57)
 
+**The design is now [fc-s19's plan](#the-plan-for-fc-s19-30-dec-2026)** (30 Dec 2026): heavy water is what the fusor drinks, at an authored cost,
+got the three ways the owner chose. What follows is where that came from.
+
 A tonne of seawater holds about 33 g of heavy hydrogen, nearly all of it in water with one heavy atom, not two [C]. Any water holds almost as
 much; the sea's gift is that it never runs out.
 
@@ -271,6 +276,9 @@ asks. Vemork was raided in 1943 for exactly this [C], which suits the works as a
 With the lithium amine picked, heavy water's one use at the works is **fuel for the fusor** (FC58); molecule 1 is not made.
 
 ### Where the neutrons come from (FC58)
+
+**The design is now [fc-s19's plan](#the-plan-for-fc-s19-30-dec-2026)** (30 Dec 2026): the same three sources, set out as three tiers of cost
+and danger, with the dose and the shielding that make them worth fearing.
 
 | Source | Needs | Strength | Real basis [C] |
 | --- | --- | --- | --- |
@@ -312,6 +320,9 @@ authored from that answer, and set again once the first kettle is played]. Facto
 set against those at the build.
 
 ### Boron from the ground (FC60 to FC62)
+
+**The design is now [fc-s20's plan](#the-plan-for-fc-s20-30-dec-2026)** (30 Dec 2026): four stages, not the seven below, chosen so that each asks
+the colony for something different. The chain of seven stands as the real chemistry it was drawn from.
 
 **Design only.** The owner's words with the pick, 24 Dec 2026: "Maybe we can include our excavator and the like, along with its diggable
 layer, for some interesting ore refining chemistry?" Asked which ground was meant, the owner answered the same day, in the session that
@@ -749,6 +760,183 @@ and `outstanding-work.md`.
 - **Saves**: a reaction is held by name; nothing new is saved. Safe to add and to remove.
 - **Being wrong**: every [M] above is read at its source before the build, and the heat is recomputed from the table by a test, never typed.
 
+## Game first, from 30 Dec 2026
+
+**The owner's direction, 30 Dec 2026**, on being offered four design cards whose options were drawn from published routes and figures (the leach
+with carbon dioxide against sulphuric acid, how diborane is made, and what a batch of heavy water should cost when the real burn is milligrams):
+"we just can't go with
+authored, real-life, figures and it won't be fun anyway except for the most ardent of chemists. Let's rethink all of this from the perspective
+that we are designing in a game-based way first and foremost." And, of the shape offered in its place: **"The fun is a dangerous machine in the
+corner of the works that you must shield, feed and keep people away from." That's what I wanted to aim for!** [O]
+
+**What that changes in how these designs are written** [A, from that direction]:
+
+- **Play decides the shape; chemistry names it.** A chain has as many stages as there are different things to ask of a colony, not as many as
+  industry happens to use. Real names stay (colemanite, boric acid, diborane, decaborane, carborane): the names are most of the flavour and cost nothing.
+- **No design waits on a figure being read at a source again.** Conditions, yields, separation factors and energy audits are flavour in a
+  description a player reads, not the spine of a design. Where a figure is authored it still says so, as every mark below does.
+- **What is already built is unaffected**: fc-s1's substances, the estimator and its gate step stand, and a substance's figures still say how they
+  were got. The change is to the designing, not to the honesty of a figure that reaches a Def.
+- **The gameplay rules that came out of the old frame stay**, because they were never about realism: **no reactor of ours** [O, 15 Dec 2026],
+  leaking and burning need no setting in RimWorld [O, 16 Dec 2026], and a batch gives about three times the best other maker's [O, card `fc-yield-size`].
+- **How far the rethink reaches beyond this record is open**: card `fc-game-first`.
+
+## The plan for fc-s19 (30 Dec 2026)
+
+**No go yet.** Rows FC57 and FC58: where a colony's neutrons come from, and the danger of standing near them. Written to the owner's aim above,
+not to the physics. Its older answers hold: **all three ways to heavy water** (card `fc-heavy-water`), **the fusor, a sealed source and the
+research reactor tie** (card `fc-neutron-source`), and **a source drives the step** (card `fc-neutron-held`).
+
+Marks: [O] the owner; [A] the agent's choice, for the owner to revise; [code] read in our code on 30 Dec 2026; [R] another record of ours; **[S] read
+at its source on 30 Dec 2026**, kept only where a player reads it.
+
+### The four questions (fc-s19)
+
+| | |
+| --- | --- |
+| **What it lets a player do** | Put a neutron source in the works, three ways of rising cost and danger, and so run the strongest route to neutroamine. Shield it, feed it and keep people away from it |
+| **What it stops** | Standing it beside the beds or across a walkway. A source that needs no power is **always on**, so there is no safe idle state to lean on |
+| **What it changes** | Where the works is laid out, and what a wall is made of. What spare power is for. What a Rimatomics research reactor is worth to a colony that already has one |
+| **Who notices** | Whoever walks past, the doctor, the dosimeter [R], the alert, the Machine tab; raiders who have seen it |
+
+### What the code says today, for fc-s19 [code]
+
+| Asked | Found | What the plan does with it |
+| --- | --- | --- |
+| How does a dose reach a person? | One door, `RadiationDoses.Give(pawn, grays, source)`, live only while a model is registered and on (D'thorga Medical's) | The source's dose goes through it, and a colony without D'thorga Medical gets no dose at all |
+| Is there a pattern for a small, local dose? | **Yes**: `MapComponent_PhobosHotDust` wakes every 625 ticks, asks the game's own list whether the map holds any hot dust, and costs a map without it one lookup | The source's dose is the same shape: one pass an hour or so, nothing on a map with no source |
+| Can a device need a building beside it? | **No.** A plant's devices are its own; `PlantLink` joins a *store* to a pipe network, not a machine to a machine | **The one piece of new C# in the slice**: a device that runs only while a linked source stands, is powered and is switched on |
+| Can an upgrade switch a cascade on? | **Yes**, exactly as the second cell stack does: `PhobosPlantChangesExtension` sets or multiplies a device's figures, and a control option may need an upgrade fitted | The heavy water cascade is an upgrade of that shape and needs no new mechanism |
+| Can another mod's building be read without patching it? | **Yes**: Rimatomics' `ResearchReactor` is an ordinary `ThingDef` with a `CompPowerTrader` (450 W) and a facility comp | The tie is **data**: the source link names its defName behind `MayRequire`, and reads only whether it stands and is powered |
+| How many kinds of device are there? | Seven: heater, wall, mover, valve, cell, chiller, burner | fc-s18 adds the eighth, the source; fc-s19 is its first user |
+
+### The design for fc-s19
+
+**1. The fusor is a building of its own** [A, from the owner's aim]. 3 x 3, its own picture and painted cutaway, standing in the corner of the
+works and linked to the kettle that uses it. It eats power while it runs and nothing while it does not. One fusor serves several kettles **in
+turn, never at once**: it drives one named step in one vessel, as fc-s18 says.
+
+**2. Three sources, three tiers of cost and danger** [O, card `fc-neutron-source`; the tiers are the agent's]:
+
+| Source | How it is got | How it plays | Its danger |
+| --- | --- | --- | --- |
+| **A sealed source** | Bought, or salvaged from a wreck or an old works | A trickle: a long batch for a little neutroamine. The cheap, nasty start, with no power and no heavy water | **Always on, powered or not.** It must have a shielded niche of its own, and whoever hauls it takes a dose |
+| **A fusor** (ours) | Built, and fed heavy water | The working source: a batch in a day, for real power | A dose while it runs, and nothing when it is off. A power cut stops it, and the batch with it |
+| **Rimatomics' research reactor** | That mod active, and the reactor already built | The strongest, with no fusor and no heavy water at all: a reward for a colony that went nuclear already | Its own, which that mod already models; ours adds none |
+
+**3. Heavy water is what the fusor drinks** [A]. **Its cost is authored**, and the record says so plainly: in truth a fusor burns milligrams a
+batch, so a real figure would make both the plant and the trade pointless. A batch wants a few litres, which is what makes the three ways worth
+having at all:
+
+| Way | What it is | Where it sits [A] |
+| --- | --- | --- |
+| **The cell's cascade** (an upgrade) | A cascade on the hydrogen cell that keeps the water the cell leaves behind. Free, and slow | First and cheapest. Enough for the sealed source's trickle, never enough to keep a fusor busy |
+| **A plant of its own** | Exchange towers, hot and cold, with a gas that carries the heavy hydrogen between them. **Its gas is a poison**, and it leaks as chlorine does: no setting (the RimWorld exception) | The steady supply, for power and a hazard of its own. One picture and cutaway |
+| **Bought** | A drum from a trader or a town | For a hurry or a colony with no power. **A row in `config/trade-stock.json`** in the commit that makes the item |
+
+**4. The dose, and shielding that matters** [A]. One map component on the hot-dust pattern: a pass an hour or so, only while a source is
+running (or always, for a sealed one), giving a dose to everyone within so many cells, **falling with distance** and **cut by what the walls
+between are made of**. Water, wax, stone and concrete are good against neutrons; **steel is poor**, which our radiation model already says
+[R: nuclear strike effects]. That is what makes "shield it" a thing a player does with a wall, not a number on a tab.
+
+- **Setting: "Neutron sources give a dose", on** [A], in D'thorga Chemistry's section. Off, the sources still work and nobody is harmed.
+- **Without D'thorga Medical there is no dose at all**, because there is no model to take it (the one door). The works still runs.
+- **The alert and the Machine tab** say which source is running and that it is unshielded, so the first warning is not a colonist's sickness.
+
+**5. What keeps it from being a reactor** [A, holding the owner's ruling of 15 Dec 2026]. fc-s18's config check stands: a source's power for each
+mole of neutrons must exceed the heat those neutrons give. **One correction to that check, found in working the figures on 30 Dec 2026**: the
+floor must count the source's own reaction heat as well as the step's, since a fusor that made the neutrons also made that heat. With both
+counted the fusor's draw is set well above the floor, so no arrangement of ours ever gives power back.
+
+**6. What ships with it** [A]: the fusor and the heavy water plant (two buildings), a sealed source item, heavy water as a substance and as a
+bought good, the source device's first use, the dose component, one setting, and the trade rows for the two new goods.
+
+### What fc-s19 changes in the other designs
+
+| Where | What changes |
+| --- | --- |
+| `config/designs/fc.json`, **fc-s19** | Becomes **firm** with pieces: the sources (s19.1), heavy water three ways (s19.2), the dose and its setting (s19.3). `after` stays fc-s18. **Edited with this plan** |
+| fc-s2 (the first kettle) | Unchanged: it already waits on fc-s19 |
+| The hydrogen cell (`Plant_Gases.xml`, `Upgrades.xml`) | Gains the cascade upgrade beside the second cell stack. No change to the cell itself |
+| [Machine systems](machine-systems.md) | **Nothing new asked of it.** The source link is a plant device, not a machine system |
+| The dose model ([health layer](../systems/health-layer.md), [medical radiation](../systems/medical-radiation.md)) | **Nothing changes there**: ours is one more caller of the one door, as hot dust and the carried generators are |
+| [Nuclear strike effects](../world/nuclear-strike-effects.md) | Its judgement that steel is poor against neutrons is what the walls rule leans on. No edit |
+| The tie-in register | **A row** for Dubs Rimatomics: the research reactor as a neutron source, **XML only**, in `mods/PhobosChemistry/Mods/Rimatomics` (a new folder for that mod in this mod), in the slice's own commit |
+| `config/trade-stock.json` | Two rows: heavy water and the sealed source. Lean [A]: heavy water by the `LabChemicals` tag as our other chemicals are; the sealed source by our own chemicals trader and exotic traders only |
+| The test list | Rows when it is built, not before |
+
+### Thought through ahead, for fc-s19
+
+- **A source in a vehicle or a submarine** is not in this slice. The survey truck already carries a sealed logging source as an upgrade [R], and the two stay apart.
+- **Salvage**: a sealed source found in a wreck is a story a later slice can tell; fc-s19 only needs it to be buyable.
+- **Speed**: one list lookup an hour on a map with no source; a short pass where there is one.
+- **Saves**: the buildings and the item are ordinary things; the dose component saves nothing. Safe to add and to remove.
+- **Another game**: the dose-with-distance-and-walls rule is game-free and belongs in the kit; the buildings are RimWorld's.
+
+## The plan for fc-s20 (30 Dec 2026)
+
+**No go yet.** Rows FC60 to FC62: borate ore in the hills and deep down, and the line that turns it into the cage neutroamine is built on.
+Written game-first. Its older answers hold: **surface ore with deep ore second** [O], **every step a batch of its own** [O, card `fc-boron-chain`],
+and **"I want to keep the dangerous boron steps XD"** [O].
+
+### The four questions (fc-s20)
+
+| | |
+| --- | --- |
+| **What it lets a player do** | Feed the works from their own hillside, through a line that gets more dangerous the closer it comes to the cage |
+| **What it stops** | Making neutroamine our way with no ore and no chlorine. Running the hot line in the same room as anything that matters |
+| **What it changes** | Which hills are worth a road, what the lime kiln's carbon dioxide is worth, and where the works puts its walls |
+| **Who notices** | The miner and the excavator's driver, whoever is downwind, the doctor, traders |
+
+### The design for fc-s20
+
+**1. Borate ore, in the hills and deep down** [O]. One ore, **colemanite**, as a mineable rock on the game's own pattern (the jade rock's shape:
+a tinted vanilla rock atlas, so **no new rock picture**), and one entry in the game's deep-ore list so the survey truck, a ground scanner, the
+drill rig or a deep drill find it [R]. **How common is authored** [A]: uncommon, about as a hill holds jade, so a map may have none and a road to
+a neighbouring hill is a real decision. The ore item needs an icon.
+
+**2. Four stages, each asking the colony for something different** [A]. The seven real steps of the old draft collapse to four, each **one batch
+of its own** as the owner chose:
+
+| Stage | What goes in, what comes out | What it asks of the colony | Danger |
+| --- | --- | --- | --- |
+| **1. Leach** | Ore, the lime kiln's **carbon dioxide** and water, in a pressure vessel, give **boric acid** and limestone, which goes back to the kiln | Ore, pressure, and a kiln already running: the works it already has, in a loop | Low. The friendly end of the line |
+| **2. Roast** | Boric acid, heated, gives **boron glass** | Heat and power | Low: hot |
+| **3. The hot line** | Boron glass, carbon and **chlorine**, then hydrogen, give the **hydride** (diborane, then decaborane) | Chlorine (bought at first; the [cell hall](cell-hall.md) makes it later), carbon, the works' own hydrogen, and a sealed room | **High**: the hydrides catch fire in air and poison. **Always, no setting** (the RimWorld exception). Carbon monoxide comes off it too |
+| **4. Close the cage** | The hydride with **acetylene** gives the **carborane cage**, which then takes its amine | Acetylene (bought in cylinders at first), and nerve | **High**: acetylene lets go if it is pressed or knocked. The last step before the kettle |
+
+- **Why four and not seven** [A]: industry's extra steps ask the same thing of a colony twice. Four stages give four different problems —
+  a loop with the kiln, heat, a sealed room, and a gas that will not be pressed — and keep every dangerous one the owner asked to keep.
+- **Chlorine and acetylene are bought at first**, so **fc-s20 waits on no other record**: the cell hall (chlorine, HM158 to HM167 [R]) and a carbide
+  furnace (acetylene) are the ways to stop buying them, later and elsewhere.
+- **Nothing is enriched.** Only about a fifth of natural boron catches a neutron, and at a small share turned that is plenty [O, card `fc-turned-share`]:
+  the ore goes in as it comes out of the hill.
+
+**3. What a player reads** [A]: the flavour that was the old draft's spine lives in the descriptions. The hydrides were made by the tonne in the
+1950s as a jet fuel that burned with a green flame and was given up; boric acid is an old insecticide and antiseptic; acetylene is the welder's
+gas, kept dissolved in a cylinder because it will not be pressed on its own. **Three sentences, not three pages.**
+
+**4. What ships with it** [A]: the ore rock and its item, four or five substances (boric acid, boron glass, the hydride, acetylene, the cage),
+the four reactions as data on vessels the works already has, a sealed-room check for stage 3, item icons, and the trade rows.
+
+### What fc-s20 changes in the other designs
+
+| Where | What changes |
+| --- | --- |
+| `config/designs/fc.json`, **fc-s20** | Becomes **firm** with pieces: the ore (s20.1), the two mild stages (s20.2), the hot line (s20.3), the cage (s20.4). **Edited with this plan** |
+| [Cell hall](cell-hall.md) HM165 | It already names the boron refining as a taker of its chlorine. **No edit, and no `after`**: fc-s20 buys chlorine until that hall exists |
+| [Huge machines](huge-machines-and-process-machinery.md) | A carbide furnace for acetylene would belong there, with the blast furnace chain's carbon. **Reported, not written**: no row is added by this plan |
+| [The excavator](../vehicles/vehicle-excavator.md), [survey truck](../archive/vehicle-survey-truck.md), [drill rig](../archive/vehicle-drill-rig.md) | **Nothing to change**: they work any ore the game knows, by the game's own marks and deep-ore list |
+| `config/trade-stock.json` | Rows for the ore, boric acid, acetylene, the cage and bought chlorine. Lean [A]: the ore and boric acid by the bulk goods and `LabChemicals` tags; the hydride **sold by nobody**, as nothing sane ships it |
+| `docs/player-guide/` | A chapter change only when it is built, as the gate holds |
+
+### Thought through ahead, for fc-s20
+
+- **A hole in the line stops the works**, which is the point: a colony that cannot get chlorine cannot make the cage, and must buy the cage or the neutroamine.
+- **Fire in the hot line** is the tank farm's rule, which already burns and spills without a setting.
+- **Saves**: ore in rock and in the deep grid are the game's own; the substances are held by name. Safe to add; a map already generated gains no ore, which the record should say in the guide.
+- **Another game**: the four-stage shape is a design, not code; the reactions are data.
+
 ## Part two: the works
 
 ### What it asks of the one systems model
@@ -1020,8 +1208,8 @@ lots; goods of the game's own kind stay, plain.
 | fc-s16 | A check of atoms; a vessel aboard; keys as world goods | FC46, FC47, FC49 | Later |
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
 | fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | Nothing: planned, with its go (30 Dec 2026) |
-| fc-s19 | Neutrons of our own: heavy water three ways (the hydrogen cell's upgrade, a plant of its own, bought), the fusor, a sealed source, the research reactor tie, and the dose near them | FC57, FC58 | Its plan (asked for by the owner, 30 Dec 2026), then a go |
-| fc-s20 | Boron from the ground: borate ore in the hills and deep down, and its refining to the cage | FC60 to FC62 | Its plan (asked for by the owner, 30 Dec 2026), with the chain read at sources, then a go |
+| fc-s19 | Neutrons of our own: three sources of rising danger, heavy water three ways, and the dose near them ([planned](#the-plan-for-fc-s19-30-dec-2026), 30 Dec 2026) | FC57, FC58 | **A go.** Its paid pictures: the fusor and the heavy water plant |
+| fc-s20 | Boron from the ground: borate ore in the hills and deep down, and four stages from ore to the cage ([planned](#the-plan-for-fc-s20-30-dec-2026), 30 Dec 2026) | FC60 to FC62 | **A go.** Item icons (a night's batch); nothing else |
 
 **What a next game would need:** its own vessels, rooms and pictures, and its own list of products. The estimator, the steps, the lots and
 the living quantities come as they are.
@@ -1083,7 +1271,8 @@ of shield, were proposals of that hour and are not part of this design.
 
 ### What waits now
 
-**No card waits** (30 Dec 2026). **fc-s18 has its go**, and `fc-s19` and `fc-s20` wait for their plans. Four cards were asked that day, for `fc-s1`, and **the owner answered all four the same day**
+**One card waits** (30 Dec 2026): `fc-game-first`, how far the game-first rethink reaches beyond these two slices. **fc-s18 has its go**;
+`fc-s19` and `fc-s20` are planned and wait for theirs. Four cards were asked that day, for `fc-s1`, and **the owner answered all four the same day**
 ([their answers](#the-cards-and-the-owners-answers-30-dec-2026)): the cage's figures are authored and anchored on the computed
 value, a figure says where it came from one figure at a time, **pgradd is installed and Benson used from the start** (against the
 agent's lean), and the three molecules ship in fc-s1, which is built.
@@ -1099,8 +1288,11 @@ agent's lean), and the three molecules ship in fc-s1, which is built.
   formation for the bare cage was found**, the one computed study is unread (its server refused the file), and nothing at all exists
   for the amine or the lithium product. All three are **authored and marked so** [O], anchored on the published computed value [S].
   **Ortho-carborane's own entry in `chemicals` holds no thermal figures**, and the library's formula and weight for it are wrong [L].
-- **The refining chain (FC62) is from the agent's memory** [C]; which hydride makes diborane, and every condition, is to be read at a source.
-- **How common borate ore is, and what a batch yields, are authored and open.**
+- **The refining chain's conditions are not the design's any more** (30 Dec 2026): [fc-s20's plan](#the-plan-for-fc-s20-30-dec-2026) is four
+  stages chosen for play, and the chain of seven in FC62 below stands only as the real chemistry it was drawn from. Where it is read at a source
+  it says so; nothing in a Def comes from the agent's memory.
+- **How common borate ore is, what a batch yields, and what a batch of heavy water costs are authored** [A], and are the first figures to set
+  again once the works is played.
 - **thermo has no Benson method**, and its Joback method missed two measured cage amines by 78 and 44 kJ a mole [L].
 - **A person to hold** (FC40) does not exist in the game as we use it: no faction leader has health. It may prove too much to build.
 - **Lots on goods** are untried: how they behave in stockpiles, caravans, trade and other mods' bills is not read.
@@ -1111,6 +1303,15 @@ agent's lean), and the three molecules ship in fc-s1, which is built.
 ## Sources
 
 - **Read for this record** [code, Defs, R]: our own code and Defs; the owner's mod list through the Def tools; the records linked above.
+- **Read at their pages on 30 Dec 2026, for the two plans** [S], and kept **only as flavour a player reads**, never as a figure in a Def: that
+  colemanite can be leached with carbon dioxide in place of sulphuric acid, the calcium leaving as calcium carbonate (Gönen, Nyankson and Gupta,
+  *Industrial & Engineering Chemistry Research* 55(17), 5116, 2016, read in the publisher's abstract); that diborane was first made from a boron
+  halide with hydrogen in an electric arc, "from five to ten grams per week", a way later patents call low-yielding (US 2,553,198; US 2,968,531;
+  US 2,544,472, for Schlesinger and Burg's work of 1931); that decaborane comes from the smaller boranes by heating under pressure, at about 44
+  per cent (US 2,987,377); that calcium carbide is made from lime and coke at about 2,200 °C and gives acetylene with water (Wikipedia, *Calcium
+  carbide*, *Acetylene*); that acetylene is kept dissolved in a cylinder because it decomposes under pressure; and that boric acid is an old
+  insecticide, antiseptic and neutron absorber (Wikipedia, *Boric acid*). **None of these pages endorses this record**, and the shape of the
+  design is ours, chosen for play (the [game-first note](#game-first-from-30-dec-2026)).
 - **Not read for this record; from the agent's memory, to be read before any use** [C]: Benson's group additivity and Joback's method;
   methanol from carbon dioxide and hydrogen, and methylamines from methanol and ammonia, as industry runs them; cadaverine from lysine;
   6-aminopenicillanic acid; doxycycline's making; Prussian blue's history (Diesbach, about 1706) and its reaction; vitamin D from wool grease
