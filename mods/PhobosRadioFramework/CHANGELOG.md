@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.619.0] - 2026-12-30 - Draft
+
+Power lines take power from places of other mods, for the power station beside a pit in D'thorga Industry 0.13.0: slice hm-s10.3 (docs/development/world/open-cut.md, HM381). No setting is added, removed or given
+a new default.
+
+### Added
+
+- **The Power lines window lists places that make power beside other work**, with what they make and what your lines take. The first is a coal pit's power station, with D'thorga Industry.
+
+### For modders
+
+- **Any world object can feed the power lines** by being an IPhobosPowerMaker: it says what it makes in watts and is told what is taken. Tell WorldComponent_PhobosPowerLines when it comes, goes or changes.
+
+### Save compatibility
+
+- Safe to update or go back mid-game, with D'thorga Industry 0.13.0 or newer taken back too.
+
 ## [0.618.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1020.0. The masts tell the rest of the game how tall they are, slice hm-s12.1 (docs/development/machines-and-chemistry/tall-things.md, HM411 and HM412). Their radio is as it was: each keeps the one height its signal is worked out by.

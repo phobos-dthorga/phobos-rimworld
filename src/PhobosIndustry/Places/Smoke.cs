@@ -6,6 +6,7 @@ using Phobos.Framework.Initiatives;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Industry.Halls;
+using Phobos.Industry.Pits;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -81,6 +82,10 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
         if (GameComponent_PhobosIndustryPlaces.Current is { } places)
             foreach (IndustryPlace place in places.All)
                 if (place.tile >= 0 && place.tile < surface.TilesCount && which(place.tile) && OfPlace(place, surface) is { } source) yield return source;
+        // What the colony itself burns beside its pits (0.13.0): by the same rule as everybody's.
+        foreach (WorldObject each in Find.WorldObjects.AllWorldObjects)
+            if (each is WorldObject_PhobosPit { WorksSmoke: > 0.0 } pit && pit.Tile.Layer == surface && which(pit.Tile.tileId))
+                yield return new SmokeSource(KeyOf(pit), pit.Tile, pit.Label, pit.WorksSmoke, 0.0);
     }
 
     static SmokeSource? OfHalls(Settlement town, GameComponent_PhobosHalls halls)
@@ -100,6 +105,8 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
     }
 
     static string KeyOf(IndustryPlace place) => "p" + place.tile.ToString(CultureInfo.InvariantCulture);
+
+    static string KeyOf(WorldObject_PhobosPit pit) => "w" + pit.ID.ToString(CultureInfo.InvariantCulture);
 
     // ---- Where it goes ----
 
@@ -243,7 +250,8 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
         {
             line = SmokeBook.ToText(on);
             // A source that is gone is forgotten, so another on its tile is told of afresh.
-            var halls = new HashSet<string>((GameComponent_PhobosHalls.Current?.Towns ?? Array.Empty<int>()).Select(static id => "t" + id.ToString(CultureInfo.InvariantCulture)));
+            var halls = new HashSet<string>((GameComponent_PhobosHalls.Current?.Towns ?? Array.Empty<int>()).Select(static id => "t" + id.ToString(CultureInfo.InvariantCulture))
+                .Concat(Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosPit>().Select(KeyOf)));
             warned.RemoveWhere(one => one.Split('>')[0] is var source && !halls.Contains(source)
                 && (!int.TryParse(source.AsSpan(1), NumberStyles.None, CultureInfo.InvariantCulture, out int tile) || GameComponent_PhobosIndustryPlaces.Current?.At(tile) is not { Abandoned: false }));
         }

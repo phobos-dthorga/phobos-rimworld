@@ -136,6 +136,14 @@
       ],
       "note": "by the hundred, in D'thorga Industry's own patch (Patches/Coal.xml); no ship carries it, since raw coal is not worth its cartage (docs/development/world/open-cut.md, HM379; agent, 30 Dec 2026)"
     },
+    "PhobosCoalBriquette": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by the hundred, in D'thorga Industry's own patch (Patches/Coal.xml); a ship carries them, since they are pressed to travel (docs/development/world/open-cut.md, HM380; agent, 30 Dec 2026)"
+    },
     "PhobosCamp_Heater": {
       "sellers": [
         "Base_Outlander_Standard",

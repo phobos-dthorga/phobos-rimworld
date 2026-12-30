@@ -37,4 +37,41 @@
       </li>
     </modExtensions>
   </ThingDef>
+
+  <!-- The same coal, dried and pressed (0.13.0; HM380). One of it is a kilogram. Brown coal briquettes give 20.7 MJ/kg as a standard and 22.0 in Australia (United Nations
+       Statistics Division, https://unstats.un.org/unsd/energystats/pubs/balance/2017/05.pdf, read as a search summary); 21 is taken [A]. So a piece burns as three of wood. Price and stack
+       are authored. Its picture is the game's own stone blocks in coal's colours until ours is picked. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosCoalBriquette</defName>
+    <techLevel>Industrial</techLevel>
+    <label>coal briquette</label>
+    <description>Brown coal dried and pressed into a hard black brick. It burns in stoves, campfires and wood generators, and one of them lasts as long as three pieces of wood.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/StoneBlocks</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(58,52,50)</color>
+    </graphicData>
+    <soundInteract>Stone_Drop</soundInteract>
+    <soundDrop>Stone_Drop</soundDrop>
+    <stackLimit>150</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>1.5</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension">
+        <megajoules>21</megajoules>
+      </li>
+      <li Class="Phobos.Framework.Items.PhobosFuelPerUnitExtension">
+        <fuel>3</fuel>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

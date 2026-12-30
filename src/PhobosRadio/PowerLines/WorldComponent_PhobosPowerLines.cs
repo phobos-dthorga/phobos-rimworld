@@ -69,9 +69,14 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     /// <summary>The places that only make power (Framework 0.457.0).</summary>
     public List<WorldObject_PhobosPowerStation> Stations => stations ??= Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosPowerStation>().Where(static station => !station.Destroyed).ToList();
 
+    List<IPhobosPowerMaker>? makersBeside; // not saved: looked up again
+
+    /// <summary>Places that make power beside other work of their own, once they can (0.619.0).</summary>
+    public List<IPhobosPowerMaker> MakersBeside => makersBeside ??= Find.WorldObjects.AllWorldObjects.Where(static place => !place.Destroyed).OfType<IPhobosPowerMaker>().Where(static maker => maker.MakesPower).ToList();
+
     /// <summary>Whether there is anything to do with lines: one stands or is planned, or a transformer or a power place is there to begin one, or another
     /// mod has something that drives a line (Framework 0.756.0: Signals and Society's ELF transmitter, whose aerial is a line).</summary>
-    public bool InUse => Spans.Count > 0 || transformers.Count > 0 || Stations.Count > 0 || lineUsers.Exists(static wants => wants());
+    public bool InUse => Spans.Count > 0 || transformers.Count > 0 || Stations.Count > 0 || MakersBeside.Count > 0 || lineUsers.Exists(static wants => wants());
 
     static readonly List<System.Func<bool>> lineUsers = new();
 
@@ -107,7 +112,7 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     /// <summary>A power place was founded, loaded or given up.</summary>
     public void StationsChanged()
     {
-        stations = null;
+        (stations, makersBeside) = (null, null);
         Changed();
     }
 
@@ -180,11 +185,12 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
         }
         // Places that only make power give first: what they make is there whether anybody takes it or not.
         List<WorldObject_PhobosPowerStation> makers = Stations.Where(station => number.ContainsKey(station.Tile)).ToList();
-        foreach (WorldObject_PhobosPowerStation maker in makers)
-            if (!places.ContainsKey(maker.Tile)) places[maker.Tile] = new PowerPlace();
+        List<IPhobosPowerMaker> beside = MakersBeside.Where(maker => number.ContainsKey(maker.Tile)).ToList();
+        foreach (PlanetTile tile in makers.Select(static maker => maker.Tile).Concat(beside.Select(static maker => maker.Tile)))
+            if (!places.ContainsKey(tile)) places[tile] = new PowerPlace();
         List<FlowFeeder> Feeders(IEnumerable<CompPhobosTransformer> from) => from.Where(sender => number.ContainsKey(sender.Tile)).GroupBy(static sender => sender.Tile)
             .Select(group => new FlowFeeder { Node = number[group.Key], Most = group.Sum(static sender => (double)sender.watts), Rank = 1 })
-            .Concat(makers.Select(maker => new FlowFeeder { Node = number[maker.Tile], Most = maker.Watts })).ToList();
+            .Concat(makers.Select(maker => new FlowFeeder { Node = number[maker.Tile], Most = maker.Watts })).Concat(beside.Select(maker => new FlowFeeder { Node = number[maker.Tile], Most = maker.PowerWatts })).ToList();
 
         // A transformer its home cannot feed now still shows the home what it would draw, so that the home's own net switches it on again once there is enough; nothing is sent meanwhile.
         if (senders.Exists(static sender => !sender.PowerOn))
@@ -202,6 +208,8 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
             string sends = station.Kind.kind + ".sends";
             if (station.sends > 0f && Seen.Wants("framework.power-station", null, sends)) Seen.Note("framework.power-station", null, station.LabelCap + ", " + station.sends.ToString("0") + " W", sends);
         }
+        foreach (IPhobosPowerMaker maker in MakersBeside)
+            maker.PowerSends = number.TryGetValue(maker.Tile, out int at) ? (float)(feeders.FirstOrDefault(feeder => feeder.Node == at && feeder.Rank == 0)?.Sent ?? 0) : 0f;
         foreach (KeyValuePair<PlanetTile, PowerPlace> entry in places)
         {
             int node = number[entry.Key];

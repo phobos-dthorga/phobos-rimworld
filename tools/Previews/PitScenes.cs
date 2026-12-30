@@ -16,7 +16,7 @@ public sealed class PitScenes : IScenes
 
     public void Add(SceneList scenes)
     {
-        scenes.Part("pit-page", "A brown coal pit at work, with people living there and hired hands", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Working()));
+        scenes.Part("pit-page", "A brown coal pit at work, with a briquette works, a power station, people living there and hired hands", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Working()));
         scenes.Part("pit-page-silent", "A pit with no radio, still being built", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Silent()));
     }
 
@@ -30,6 +30,7 @@ public sealed class PitScenes : IScenes
     {
         Part("Digging", Say("PageNow", T("3.8").Named("TONNES")), Say("PageLately", T("3.6").Named("TONNES"))),
         Part("Store", Say("LineStore", T("22.4").Named("TONNES"), "brown coal".Named("WHAT"), T("40").Named("MOST"))),
+        Part("Beside", Say("LinePress", T("6.2").Named("TONNES"), "coal briquettes".Named("MADE"), T("20").Named("MOST")), Say("LinePower", "24,000 W".Named("WATTS"), "9,600 W".Named("SENT"))),
         Part("Hands", Say("PageHired", 8.Named("COUNT"), 8.Named("WANTED"), 12.Named("MOST")), Say("PagePurse", 1480.Named("SILVER"), "12 days".Named("TIME")),
             Say("PageLives", 3.Named("COUNT"), "Twik, Agnesh and Beep".Named("PEOPLE")), Say("PageLarder", "26.5".Named("DAYS"))),
         Part("Left", Say("LineLeft", T("1,120").Named("TONNES"), "5.2 years".Named("TIME")) + " " + Say("Presses")),

@@ -45,6 +45,11 @@ public class PhobosPitExtension : DefModExtension
     public int handsEachTown = 4;
     public int mostHired = 12;
 
+    // ---- What may stand beside it (0.13.0) ----
+    /// <summary>A works that presses what is dug, and a power station that burns it. Neither, one or both.</summary>
+    public PitPress? press;
+    public PitPower? power;
+
     /// <summary>The larder's last days, before those who live there pack up: how many days with too little food they bear.</summary>
     public int hungryDays = 2;
 
@@ -69,6 +74,7 @@ public class PhobosPitExtension : DefModExtension
         foreach (string error in SiteStage.Errors(stages)) yield return error;
         if (stages.Exists(static stage => stage is not PitStage)) yield return "a pit's stages need Class=\"Phobos.Industry.Pits.PitStage\"";
         else if (stages.Count > 0 && stages[^1] is PitStage { digs: <= 0f } or PitStage { holds: <= 0f }) yield return "a pit's last stage must dig and hold something";
+        foreach (string error in (press?.Errors() ?? Enumerable.Empty<string>()).Concat(power?.Errors() ?? Enumerable.Empty<string>())) yield return error;
         if (!crew.Valid) yield return "crew needs shares of at least 0 that come to more than 0";
         if (payPerDay < 0f || hireTiles < 0f || handsEachTown < 0 || mostHired < 0 || hungryDays < 1) yield return "the hired hands' figures must not be below 0, and hungryDays not below 1";
     }

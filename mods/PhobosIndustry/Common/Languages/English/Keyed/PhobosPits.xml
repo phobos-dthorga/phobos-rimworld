@@ -128,8 +128,37 @@
   <PhobosPit_LastLabel>Only the pit is left</PhobosPit_LastLabel>
   <PhobosPit_Last>Word reached the {PIT}: nobody of your colony is left anywhere else. Those who lived there have set out as a caravan, and it is up to them now.</PhobosPit_Last>
 
+  <!-- What stands beside it (0.13.0). -->
+  <PhobosPit_PartBeside>Beside the pit</PhobosPit_PartBeside>
+  <PhobosPit_LinePress>Briquette works: {TONNES} of {MADE} waiting, room for {MOST}.</PhobosPit_LinePress>
+  <PhobosPit_LinePressOff>Briquette works, switched off: {TONNES} of {MADE} waiting, room for {MOST}.</PhobosPit_LinePressOff>
+  <PhobosPit_LinePower>Power station: {WATTS} at most until tomorrow, and the lines take {SENT}.</PhobosPit_LinePower>
+  <PhobosPit_LinePowerOff>Power station: switched off.</PhobosPit_LinePowerOff>
+  <PhobosPit_LinePowerNone>Power station: no power. It needs {WHAT} in the store and somebody at the pit, and starts with the next day.</PhobosPit_LinePowerNone>
+  <PhobosPit_Beside>Build beside the pit</PhobosPit_Beside>
+  <PhobosPit_BesideDesc>Build a {WORKS} beside the pit, in stages, from what your caravans bring. One is built at a time. Your people build it; hired hands do not.</PhobosPit_BesideDesc>
+  <PhobosPit_WorkPitFirst>Finish the pit first.</PhobosPit_WorkPitFirst>
+  <PhobosPit_WorkStages>What it takes, stage by stage:</PhobosPit_WorkStages>
+  <!-- Each follows a work's name and a colon. -->
+  <PhobosPit_WorkStands>it stands already</PhobosPit_WorkStands>
+  <PhobosPit_WorkBegun>it is being built</PhobosPit_WorkBegun>
+  <PhobosPit_WorkOther>finish the {OTHER} first</PhobosPit_WorkOther>
+  <PhobosPit_WorkNotThisCoal>the {WHAT} here will not press</PhobosPit_WorkNotThisCoal>
+  <PhobosPit_WorkResearch>needs {PROJECT}</PhobosPit_WorkResearch>
+  <PhobosPit_WorkAsked>A {WORK} is to stand beside the {PIT}. Bring {COST} first.</PhobosPit_WorkAsked>
+  <PhobosPit_WorkStageDoneLabel>{WORK}: a stage done</PhobosPit_WorkStageDoneLabel>
+  <PhobosPit_WorkStageDone>At the {PIT}, {STAGE} of the {WORK} is done.\n\nNext comes {NEXT}. Bring {COST}.</PhobosPit_WorkStageDone>
+  <PhobosPit_WorkDoneLabel>{WORK} finished</PhobosPit_WorkDoneLabel>
+  <PhobosPit_PressDone>The briquette works at the {PIT} is ready. Once a day it presses what has been dug into {MADE}. A switch on the pit turns it off, if you want raw coal.</PhobosPit_PressDone>
+  <PhobosPit_PowerDone>The power station at the {PIT} is ready: up to {WATTS} for your power lines, as long as there is coal and somebody at the pit.{LINE}</PhobosPit_PowerDone>
+  <PhobosPit_PowerNoLine>No finished power line reaches the pit yet. Plan one from the pit or from home.</PhobosPit_PowerNoLine>
+  <PhobosPit_PressOn>Press briquettes</PhobosPit_PressOn>
+  <PhobosPit_PressOnDesc>Once a day the works presses what lies in the store, {RAW} kg of {WHAT} for a kilogram of {MADE}. It leaves the power station a day's coal. Off: what is dug stays as it is.</PhobosPit_PressOnDesc>
+  <PhobosPit_PowerOn>Run the power station</PhobosPit_PowerOn>
+  <PhobosPit_PowerOnDesc>Burn {WHAT} from the store for your power lines: {RAW} kg a day for each 1,000 W they take. Off: it burns none and gives none.</PhobosPit_PowerOnDesc>
+
   <!-- Its end. -->
   <PhobosPit_GiveUp>Give the pit up</PhobosPit_GiveUp>
   <PhobosPit_GiveUpDesc>Leave the {PIT} for good. People who live there set out as a caravan. Whatever lies there is lost.</PhobosPit_GiveUpDesc>
-  <PhobosPit_GiveUpConfirm>Give the {PIT} up for good?\n\n{TONNES} waiting to be fetched and {SILVER} silver for pay will be lost. People who live there set out as a caravan. The seam stays in the ground, and a new pit can be opened here with what is left of it.</PhobosPit_GiveUpConfirm>
+  <PhobosPit_GiveUpConfirm>Give the {PIT} up for good?\n\n{TONNES} waiting to be fetched and {SILVER} silver for pay will be lost. People who live there set out as a caravan. Anything built beside the pit goes with it. The seam stays in the ground, and a new pit can be opened here with what is left of it.</PhobosPit_GiveUpConfirm>
 </LanguageData>

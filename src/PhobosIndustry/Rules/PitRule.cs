@@ -135,6 +135,23 @@ public static class PitRule
     /// <summary>How many hands the towns near enough can send: so many each, and never more than a pit has work for.</summary>
     public static int Hireable(int towns, int eachTown, int most) => Math.Clamp(towns * eachTown, 0, Math.Max(0, most));
 
+    // ---- What is made beside it (HM380, HM381) ----
+
+    /// <summary>What a day's pressing uses and makes, in kilograms: raw coal over what is kept back for the station, no more than the works can take in a day, nor than there is room for.</summary>
+    public static (double Used, double Made) Press(double store, double keep, double rawPerDay, double rawPerKilogram, double room)
+    {
+        if (rawPerKilogram <= 0.0) return default;
+        double used = Math.Max(0.0, Math.Min(Math.Min(store - Math.Max(0.0, keep), rawPerDay), room * rawPerKilogram));
+        return (used, used / rawPerKilogram);
+    }
+
+    /// <summary>What a station can promise until tomorrow, in watts: no more than the coal in the store lasts a day for, so that it never goes out in the night.</summary>
+    public static double Promise(double store, double mostWatts, double rawPerKilowattDay) =>
+        rawPerKilowattDay <= 0.0 ? mostWatts : Math.Clamp(store / rawPerKilowattDay * 1000.0, 0.0, mostWatts);
+
+    /// <summary>What so many watts burn in so many hours, in kilograms.</summary>
+    public static double Burn(double watts, double hours, double rawPerKilowattDay) => Math.Max(0.0, watts) / 1000.0 * hours / 24.0 * rawPerKilowattDay;
+
     /// <summary>A mean over the last days, for a page that says what is dug lately: each day counts a fifteenth, so a quadrum's work is what it shows.</summary>
     public static double Lately(double before, double today, int days) => days <= 0 ? today : before + (today - before) / Math.Min(15, days + 1);
 }

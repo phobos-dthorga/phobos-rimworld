@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony, and safe to remove once your own pits are given up.
 
-Version 0.12.0, built 30 December 2026 for House D'thorga.
+Version 0.13.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -19,7 +19,7 @@ Version 0.12.0, built 30 December 2026 for House D'thorga.
   bring its coal home or sell it. Towns' halls go with it and their towns get used to it at once. Every mod's steps are in
   [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 - **It never brings raids or other threats.**
-- **Brown coal and the pits have no pictures of their own yet**: they borrow the game's until ours are picked.
+- **Brown coal, briquettes and the pits have no pictures of their own yet**: they borrow the game's until ours are picked.
 
 ## What it does
 
@@ -27,7 +27,8 @@ Version 0.12.0, built 30 December 2026 for House D'thorga.
 
 **Dig brown coal on the world map**, in a pit your caravans open, build in four stages and empty. Survey low, wet ground to find a seam; the world's
 seed says where coal lies, how much, and whether it can be pressed into briquettes. A camped caravan digs with its machines, people of yours
-may live there, and towns nearby send hired hands. **It has no map**, and with nobody there it does nothing. How to run one is in
+may live there, and towns nearby send hired hands. **Beside a finished pit** you can build a briquette works, where the coal will press, and a
+power station for your power lines. **It has no map**, and with nobody there it does nothing. How to run one is in
 [Pits of your own](../../docs/player-guide/pits.md).
 
 ### Towns' own works
@@ -104,7 +105,8 @@ In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places
 ## For modders
 
 **A quarry, an iron cut or any other open pit is a Def, with no code**: a WorldObjectDef of the class `Phobos.Industry.Pits.WorldObject_PhobosPit` with a
-**PhobosPitExtension**, as in [Pits.xml](Common/Defs/Phobos/Industry/Pits.xml), says what is dug, in what rock and country, and by which stages it is built.
+**PhobosPitExtension**, as in [Pits.xml](Common/Defs/Phobos/Industry/Pits.xml), says what is dug, in what rock and country, by which stages it is built,
+and what can stand beside it.
 
 Another mod adds a kind of hall with a **PhobosHallKindDef** in XML alone; this mod's
 [HallKinds.xml](Common/Defs/Phobos/Industry/HallKinds.xml) says what each field does. A kind of place on the world map (a mine, a farm) is a

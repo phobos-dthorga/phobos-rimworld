@@ -105,5 +105,5 @@ public static class PowerLinePlaces
     }
 
     /// <summary>What stands at a tile, in words: a home, a town, a power place or another that takes power by its name, or where it is.</summary>
-    public static string Name(PlanetTile tile) => WorldLineRoutes.PlaceName(tile, place => place is WorldObject_PhobosPowerStation || place is not Caravan && WantedAt(tile) > 0f);
+    public static string Name(PlanetTile tile) => WorldLineRoutes.PlaceName(tile, place => place is WorldObject_PhobosPowerStation or IPhobosPowerMaker { MakesPower: true } || place is not Caravan && WantedAt(tile) > 0f);
 }

@@ -87,6 +87,69 @@
           <ComponentIndustrial>2</ComponentIndustrial>
           <Steel>40</Steel>
         </radioCost>
+        <!-- Dried on a part of the coal itself and pressed with no binder: 2.6 t dug for 1 t (Yallourn's own figures; open-cut.md, Sources). The game's
+             costs and rates are authored. -->
+        <press>
+          <label>briquette works</label>
+          <description>A drying house and a press beside the pit. It dries the coal on a part of what is dug and presses the rest into briquettes: 2.6 kg of coal for each kilogram. They are worth taking a long way. It needs somebody at the pit.</description>
+          <research>Electricity</research>
+          <smoke>0.01</smoke>
+          <makes>PhobosCoalBriquette</makes>
+          <rawPerKilogram>2.6</rawPerKilogram>
+          <rawPerDay>3000</rawPerDay>
+          <holds>20000</holds>
+          <stages>
+            <li>
+              <label>the drying house</label>
+              <cost>
+                <WoodLog>150</WoodLog>
+                <Steel>250</Steel>
+              </cost>
+              <personDays>8</personDays>
+              <skill>4</skill>
+            </li>
+            <li>
+              <label>the press</label>
+              <cost>
+                <Steel>250</Steel>
+                <ComponentIndustrial>8</ComponentIndustrial>
+              </cost>
+              <personDays>8</personDays>
+              <skill>6</skill>
+            </li>
+          </stages>
+        </press>
+        <!-- 22 kg a day for each kilowatt: what the game's own wood generator burns in wood of the same heat, so a station here is no better and no worse than
+             a row of those at home, but that nobody hauls for it. -->
+        <power>
+          <label>pit power station</label>
+          <description>A boiler house and a turbine beside the pit, fed straight from the store: up to 24,000 W for your power lines. It burns coal only for what the lines take, never promises more than the store lasts a day for, and needs somebody at the pit. Its smoke goes downwind.</description>
+          <research>Electricity</research>
+          <smoke>0.02</smoke>
+          <watts>24000</watts>
+          <rawPerKilowattDay>22</rawPerKilowattDay>
+          <stages>
+            <li>
+              <label>the boiler house</label>
+              <cost>
+                <WoodLog>200</WoodLog>
+                <Steel>450</Steel>
+                <ComponentIndustrial>4</ComponentIndustrial>
+              </cost>
+              <personDays>12</personDays>
+              <skill>6</skill>
+            </li>
+            <li>
+              <label>the turbine</label>
+              <cost>
+                <Steel>450</Steel>
+                <ComponentIndustrial>16</ComponentIndustrial>
+              </cost>
+              <personDays>12</personDays>
+              <skill>8</skill>
+            </li>
+          </stages>
+        </power>
       </li>
     </modExtensions>
   </WorldObjectDef>

@@ -68,10 +68,11 @@ public class Window_PhobosPowerLines : KitPanel
         List<CompPhobosTransformer> homes = lines.Transformers.ToList();
         y = Section(y, width, "PhobosLine_SectionHomes", homes.Count, "PhobosLine_NoHomes");
         foreach (CompPhobosTransformer home in homes) y = HomeRow(home, width, y);
-        if (lines.Stations.Count > 0)
+        if (lines.Stations.Count + lines.MakersBeside.Count > 0)
         {
-            y = Section(y + CardGap, width, "PhobosLine_SectionStations", lines.Stations.Count, null);
+            y = Section(y + CardGap, width, "PhobosLine_SectionStations", lines.Stations.Count + lines.MakersBeside.Count, null);
             foreach (WorldObject_PhobosPowerStation station in lines.Stations) y = StationRow(station, width, y);
+            foreach (IPhobosPowerMaker maker in lines.MakersBeside) y = MakerRow(maker, width, y);
         }
         if (asks.Count > 0)
         {
@@ -137,6 +138,17 @@ public class Window_PhobosPowerLines : KitPanel
         Words(210f, y, width - 220f, RowHeight, what);
         TooltipHandler.TipRegion(row, station.GetInspectString());
         if (Widgets.ButtonInvisible(row)) CameraJumper.TryJumpAndSelect(station);
+        return y + RowHeight + Gap;
+    }
+
+    static float MakerRow(IPhobosPowerMaker maker, float width, float y)
+    {
+        Rect row = Row(y, width, RowHeight, maker.PowerWatts <= 0f ? PhobosWidgets.Off : maker.PowerSends > 0f ? PhobosWidgets.Good : PhobosWidgets.Caution);
+        Words(12f, y, 190f, RowHeight, maker.LabelCap);
+        Words(210f, y, width - 220f, RowHeight, "PhobosLine_StationMakes".Translate(LineText.Watts(maker.PowerWatts).Named("WATTS"), LineText.Watts(maker.PowerSends).Named("SENT")).Resolve());
+        if (maker is not WorldObject place) return y + RowHeight + Gap;
+        TooltipHandler.TipRegion(row, place.GetInspectString());
+        if (Widgets.ButtonInvisible(row)) CameraJumper.TryJumpAndSelect(place);
         return y + RowHeight + Gap;
     }
 

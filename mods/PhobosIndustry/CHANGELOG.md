@@ -4,6 +4,31 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-30 - Draft
+
+Needs D'thorga Signals and Society 0.619.0. A pit can have a briquette works and a power station beside it: slice hm-s10.3 of docs/development/world/open-cut.md, the second of three pieces the owner approved on
+30 Dec 2026. Costs, rates and prices are agent-authored; the heat of the briquettes and the coal they take are from named sources in the record. No setting is added, removed or given a new default.
+
+### Added
+
+- **A briquette works beside your pit**, where the seam's coal will press. Press Build beside the pit once the pit is finished. Once a day it dries and presses what was dug: 2.6 kg of coal for each briquette. A switch
+  turns it off.
+- **A power station beside your pit**, for any seam: up to 24,000 W for your power lines. It burns 22 kg of coal a day for each 1,000 W taken, never promises more than the store lasts a day for, and has a switch of its own.
+- **Coal briquettes**, a new good. A piece weighs a kilogram and burns as three pieces of wood do, in campfires, stoves, wood generators and a generator hall. Outlander towns, bulk caravans and bulk ships trade them.
+
+### Changed
+
+- **The Pit page has a part for what stands beside the pit**, and Load the caravan offers briquettes too.
+- **A pit's works and power station smoke**, onto their own ground and downwind, by the setting Halls and places pollute. A pit with neither does not.
+
+### For modders
+
+- PhobosPitExtension takes a press and a power part, each with its own stages, research and smoke. Leave either out for a pit without it.
+
+### Save compatibility
+
+- Safe to add mid-game: a pit you have already gets the new button.
+
 ## [0.12.0] - 2026-12-30 - Draft
 
 Dig brown coal in a pit of your own on the world map: slice hm-s10.1 of docs/development/world/open-cut.md, the first of three pieces the owner approved on 30 Dec 2026, with all three

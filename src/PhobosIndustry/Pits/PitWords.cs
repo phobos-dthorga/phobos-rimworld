@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.PowerLines;
 using Phobos.Industry.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -13,6 +14,9 @@ static class PitWords
     /// <summary>A weight in tonnes, or in kilograms below one.</summary>
     public static string Tonnes(double kilograms) => kilograms < 999.5 ? "PhobosPit_Kilograms".Translate(kilograms.ToString("0").Named("COUNT")).Resolve()
         : "PhobosPit_Tonnes".Translate((kilograms / 1000.0).ToString(kilograms < 99_950.0 ? "0.#" : "#,0").Named("COUNT")).Resolve();
+
+    /// <summary>A good that is counted, by its name for many: "coal briquettes".</summary>
+    public static string Many(ThingDef good) => Find.ActiveLanguageWorker.Pluralize(good.label);
 
     public static string Goods(IEnumerable<ThingDefCountClass> goods) => goods.Select(static one => one.count + " " + one.thingDef.label).ToCommaList(useAnd: true);
 
@@ -40,22 +44,34 @@ static class PitWords
     /// <summary>The short lines of its pane.</summary>
     public static IEnumerable<string> Lines(WorldObject_PhobosPit pit)
     {
-        (double store, double lately, int? since) = pit.Known;
+        (double store, double lately, double made, int? since) = pit.Known;
         string good = pit.Kind.good.label;
         if (pit.Holds > 0.0) yield return "PhobosPit_LineStore".Translate(Tonnes(store).Named("TONNES"), good.Named("WHAT"), Tonnes(pit.Holds).Named("MOST")).Resolve() + Since(since);
+        foreach (string line in Beside(pit, made, since)) yield return line;
         // What it does now is for those who can hear of it.
         if (since == null) yield return Idle(pit) ?? "PhobosPit_LineDigs".Translate(Tonnes(pit.PerDayNow).Named("TONNES"), Tonnes(lately).Named("LATELY")).Resolve();
         yield return Ground(pit.Left, lately);
     }
 
-    /// <summary>The parts of its page (HM398's table): each a heading and its lines.</summary>
+    /// <summary>What stands beside it, a line each (0.13.0).</summary>
+    static IEnumerable<string> Beside(WorldObject_PhobosPit pit, double made, int? since)
+    {
+        if (pit.HasPress && pit.Press is { } press)
+            yield return (pit.PressOff ? "PhobosPit_LinePressOff" : "PhobosPit_LinePress").Translate(Tonnes(made).Named("TONNES"), Many(press.makes).Named("MADE"), Tonnes(press.holds).Named("MOST")).Resolve() + Since(since);
+        if (!pit.HasStation || since != null) yield break;
+        yield return pit.StationOff ? "PhobosPit_LinePowerOff".Translate().Resolve()
+            : pit.PowerWatts <= 0f ? "PhobosPit_LinePowerNone".Translate(pit.Kind.good.label.Named("WHAT")).Resolve()
+            : "PhobosPit_LinePower".Translate(LineText.Watts(pit.PowerWatts).Named("WATTS"), LineText.Watts(pit.PowerSends).Named("SENT")).Resolve();
+    }
+
+    /// <summary>The parts of its page (docs/development/world/open-cut.md, "Its screens"): each a heading and its lines.</summary>
     public static PitPage Page(WorldObject_PhobosPit pit)
     {
-        (double store, double lately, int? since) = pit.Known;
+        (double store, double lately, double made, int? since) = pit.Known;
         PhobosPitExtension kind = pit.Kind;
         string good = kind.good.label;
         var parts = new List<PitPagePart>();
-        string? stage = pit.Build.Finished ? null : pit.StageLine;
+        string? stage = pit.Site == null ? null : pit.StageLine;
         var digging = new List<string>();
         if (since != null) digging.Add("PhobosPit_Silent".Translate(Goods(kind.radioCost).Named("COST")).Resolve());
         else digging.Add(Idle(pit) ?? "PhobosPit_PageNow".Translate(Tonnes(pit.PerDayNow).Named("TONNES")).Resolve());
@@ -68,6 +84,9 @@ static class PitWords
             pit.Holds <= 0.0 ? "PhobosPit_PageNoStore".Translate().Resolve()
                 : "PhobosPit_LineStore".Translate(Tonnes(store).Named("TONNES"), good.Named("WHAT"), Tonnes(pit.Holds).Named("MOST")).Resolve() + Since(since),
         }));
+
+        List<string> beside = Beside(pit, made, since).ToList();
+        if (beside.Count > 0) parts.Add(new PitPagePart("PhobosPit_PartBeside".Translate().Resolve(), beside));
 
         var hands = new List<string>
         {

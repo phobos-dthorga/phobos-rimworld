@@ -25,6 +25,8 @@ OWNERS = {
     'power': (SRC / 'PhobosRadio' / 'PowerLines' / 'PowerStation.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'radar': (SRC / 'PhobosRadio' / 'Services' / 'OverHorizon' / 'RadarSite.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'pit': (SRC / 'PhobosIndustry' / 'Pits' / 'WorldObject_PhobosPit.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
+    'pit-press': (SRC / 'PhobosIndustry' / 'Pits' / 'WorldObject_PhobosPit.Works.cs', r'new SiteBuild\(press\.stages, "(\w+)"\)', SITE),
+    'pit-power': (SRC / 'PhobosIndustry' / 'Pits' / 'WorldObject_PhobosPit.Works.cs', r'new SiteBuild\(power\.stages, "(\w+)"\)', SITE),
 }
 SAVED = ('done', 'share', 'brought', 'paid')
 ENDING = re.compile(r'Scribe_\w+\.Look\(ref (\w+), saveAs \+ "(\w+)"')

@@ -93,7 +93,7 @@ public partial class WorldObject_PhobosPit : WorldObject
     }
 
     /// <summary>Whether what the stage being built takes is all there, so that whoever can build is building and not digging.</summary>
-    bool BuildingNow => Build.Stage != null && !Build.Wanting(nextStageOnly: true).Any();
+    bool BuildingNow => Site is { } site && !site.Wanting(nextStageOnly: true).Any();
 
     void Hour()
     {
@@ -102,9 +102,10 @@ public partial class WorldObject_PhobosPit : WorldObject
         bool building = BuildingNow;
         if (building)
         {
-            if (Build.Work(Builders(camped), Days, Tile)) FinishStage(built: true);
+            if (Site!.Work(Builders(camped), Days, Tile)) FinishStage(built: true);
         }
         if (Digs && Room > 0.0) today += Hands(camped, building, work: true) * Days;
+        BurnHour();
         if (camped.Count > 0) Learn();
     }
 
@@ -117,10 +118,12 @@ public partial class WorldObject_PhobosPit : WorldObject
         dug += brought;
         store += brought;
         if (Digs || daysDug > 0) lately = PitRule.Lately(lately, brought, daysDug++);
+        bool held = Math.Abs(store - before - brought) < 0.01 && Math.Abs(leftBefore - Left - brought) < 0.01;
+        WorksDay();
         PayDay();
         Eat();
-        if (brought > 0.0 && Seen.WantsResult("industry.pit-day", Math.Abs(store - before - brought) < 0.01 && Math.Abs(leftBefore - Left - brought) < 0.01))
-            Seen.Result("industry.pit-day", Math.Abs(store - before - brought) < 0.01 && Math.Abs(leftBefore - Left - brought) < 0.01, null, Label + ": " + brought.ToString("0") + " kg", null, new[]
+        if (brought > 0.0 && Seen.WantsResult("industry.pit-day", held))
+            Seen.Result("industry.pit-day", held, null, Label + ": " + brought.ToString("0") + " kg", null, new[]
             {
                 new KeyValuePair<string, double>("kilograms", brought), new KeyValuePair<string, double>("people", lodgers.Count + hired), new KeyValuePair<string, double>("left", Left),
             });
@@ -156,6 +159,11 @@ public partial class WorldObject_PhobosPit : WorldObject
 
     internal void FinishStage(bool quietly = false, bool built = false)
     {
+        if (Site is { } site && site != Build)
+        {
+            FinishWorkStage(site, built);
+            return;
+        }
         if (Build.Stage is not { } stage) return;
         Build.Finish();
         Find.World.renderer.Notify_StaticWorldObjectPosChanged();
@@ -178,20 +186,20 @@ public partial class WorldObject_PhobosPit : WorldObject
     /// <summary>Whether what lies there can be read from home now.</summary>
     public bool Speaks => radio || OnLine || Camped().Count > 0;
 
-    void Learn() => (knownAt, knownStore, knownLately) = (Find.TickManager.TicksGame, store, lately);
+    void Learn() => (knownAt, knownStore, knownLately, knownMade) = (Find.TickManager.TicksGame, store, lately, made);
 
     /// <summary>What the colony knows of the store and the digging, and since when; null for now.</summary>
-    public (double Store, double Lately, int? Since) Known => Speaks ? (store, lately, null) : (knownStore, knownLately, knownAt);
+    public (double Store, double Lately, double Made, int? Since) Known => Speaks ? (store, lately, made, null) : (knownStore, knownLately, knownMade, knownAt);
 
     // ---- Goods and silver ----
 
     /// <summary>Hands a caravan so many kilograms of what lies there, in whole pieces. Returns how many pieces.</summary>
-    internal int Load(Caravan caravan, int pieces)
+    internal int Load(Caravan caravan, ThingDef good, int pieces)
     {
-        ThingDef good = Kind.good;
-        pieces = Math.Min(pieces, Pieces(store, good));
+        bool raw = good == Kind.good;
+        pieces = Math.Min(pieces, Pieces(Lies(good), good));
         if (pieces <= 0) return 0;
-        double before = store;
+        double before = Lies(good);
         for (int more = pieces; more > 0;)
         {
             Thing pile = ThingMaker.MakeThing(good);
@@ -199,13 +207,18 @@ public partial class WorldObject_PhobosPit : WorldObject
             more -= pile.stackCount;
             CaravanInventoryUtility.GiveThing(caravan, pile);
         }
-        store = Math.Max(0.0, store - pieces * (double)good.BaseMass);
+        double left = Math.Max(0.0, before - pieces * (double)good.BaseMass);
+        if (raw) store = left;
+        else made = left;
         Learn();
-        Messages.Message("PhobosPit_Loaded".Translate(caravan.LabelCap.Named("CARAVAN"), pieces.Named("COUNT"), Good).Resolve(), caravan, MessageTypeDefOf.TaskCompletion, historical: false);
-        if (Seen.Wants("industry.pit-loaded"))
-            Seen.Note("industry.pit-loaded", null, Label + ": " + pieces + " " + good.label, null, new[] { new KeyValuePair<string, double>("pieces", pieces), new KeyValuePair<string, double>("gone", before - store) });
+        Messages.Message("PhobosPit_Loaded".Translate(caravan.LabelCap.Named("CARAVAN"), pieces.Named("COUNT"), good.label.Named("WHAT")).Resolve(), caravan, MessageTypeDefOf.TaskCompletion, historical: false);
+        if (Seen.Wants("industry.pit-loaded", null, raw ? "raw" : "made"))
+            Seen.Note("industry.pit-loaded", null, Label + ": " + pieces + " " + good.label, raw ? "raw" : "made", new[] { new KeyValuePair<string, double>("pieces", pieces), new KeyValuePair<string, double>("gone", before - left) });
         return pieces;
     }
+
+    /// <summary>What of a good lies there to be fetched, in kilograms.</summary>
+    internal double Lies(ThingDef good) => good == Kind.good ? store : good == Press?.makes ? made : 0.0;
 
     internal static int Pieces(double kilograms, ThingDef good) => (int)Math.Floor(kilograms / good.BaseMass + 1e-6);
 
@@ -233,7 +246,11 @@ public partial class WorldObject_PhobosPit : WorldObject
 
     // For trying it.
     internal void DevSeam(double kilograms) => held = dug + Math.Max(0.0, kilograms);
-    internal void DevStore(double kilograms) => store = Math.Clamp(kilograms, 0.0, Holds);
+    internal void DevStore(double kilograms)
+    {
+        store = Math.Clamp(kilograms, 0.0, Holds);
+        PromisePower();
+    }
 
     public override void ExposeData()
     {
@@ -256,5 +273,6 @@ public partial class WorldObject_PhobosPit : WorldObject
         Scribe_Values.Look(ref knownStore, "PhobosPit_KnownStore");
         Scribe_Values.Look(ref knownLately, "PhobosPit_KnownLately");
         ExposePeople();
+        ExposeWorks();
     }
 }

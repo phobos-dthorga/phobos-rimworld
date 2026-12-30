@@ -21,6 +21,7 @@ leave after two days without food. Without a radio you only know what your last 
 - **Only a halted caravan digs.** One on the move past the pit does nothing.
 - **Machines need somebody with them.** An excavator with no miner in its caravan digs nothing, and at work it burns its fuel.
 - **While a stage can be built, your people build it** and only the hired hands dig.
+- **The briquette works and the power station need somebody at the pit**: a camped caravan, people who live there or hired hands.
 - **Nothing raids a pit** because it is one: this adds no threat of its own.
 
 ## Where coal lies
@@ -60,6 +61,24 @@ count.
   out.
 - **If nobody of yours is left anywhere else**, those at the pit set out by themselves, and your colony goes on with them.
 
+## Beside the pit
+
+Once all four stages are done, press **Build beside the pit**. One is built at a time, by your people, from what caravans hand over. Both need the
+**Electricity** research.
+
+| | Briquette works | Power station |
+| --- | --- | --- |
+| Where | **Only where the seam's coal will press** | Any seam |
+| Takes | 150 wood, 500 steel, 8 components; Construction 6 | 200 wood, 900 steel, 20 components; Construction 8 |
+| Does | Once a day presses up to 3 t of coal: **2.6 kg for each briquette** | Up to **24,000 W** for your [power lines](power-lines.md) |
+| Uses | Its own heat comes out of those 2.6 kg | 22 kg of coal a day for each 1,000 W taken |
+| Stops when | 20 t of briquettes wait there | The store is empty |
+
+- **Plan a power line from the pit**, or from home to it. A home takes the power with a transformer set to **Takes power in**.
+- **The station says each day what it can give** until the next, and never more than the coal lasts for, so it does not go out in the night.
+- **With both, the station's coal for a day is left alone** and the rest is pressed. Each has a switch on the pit.
+- **Both smoke**, onto their own ground and downwind, like towns' halls. A setting turns that down or off.
+
 ## Knowing how it does
 
 Select the pit and open its **Pit** page: what is dug, what waits, who is there and how much coal is left. From afar it is only as fresh as your last
@@ -68,8 +87,10 @@ visit, until the pit has **a radio** (**Set up a radio**: 2 components and 40 st
 
 ## What coal is for
 
-Brown coal goes wherever wood is burnt: campfires, stoves and wood generators, and a [generator hall](generator-hall.md), by its heat. Outlander towns
-and bulk traders buy and sell it by the hundred.
+**A coal briquette burns as three pieces of wood do**, for the same weight as a piece of raw coal, so briquettes are what to carry far.
+
+Brown coal and briquettes go wherever wood is burnt: campfires, stoves and wood generators, and a [generator hall](generator-hall.md), by its heat. Outlander towns
+and bulk traders buy and sell both by the hundred, and bulk trade ships briquettes.
 
 ## Giving it up
 

@@ -133,6 +133,43 @@ public class PitRuleTests
         Assert.InRange(mean, 0, 60);
     }
 
+    // ---- What stands beside it ----
+
+    [Fact]
+    public void APressLeavesTheStationItsDayAndStopsWhenFull()
+    {
+        // 3,000 kg in the store, 528 of them the station's: the rest is pressed, 2.6 to 1.
+        (double used, double made) = PitRule.Press(3000, 528, 3000, 2.6, 20000);
+        Assert.Equal(2472, used, 6);
+        Assert.Equal(2472 / 2.6, made, 6);
+        // No more than it can take in a day, no more than there is room for, and never below nothing.
+        Assert.Equal(3000, PitRule.Press(9000, 0, 3000, 2.6, 20000).Used, 6);
+        Assert.Equal(26, PitRule.Press(9000, 0, 3000, 2.6, 10).Used, 6);
+        Assert.Equal(0, PitRule.Press(400, 528, 3000, 2.6, 20000).Used, 6);
+        Assert.Equal(0, PitRule.Press(400, 0, 3000, 2.6, 0).Made, 6);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(100)]
+    [InlineData(528)]
+    [InlineData(40000)]
+    public void AStationNeverPromisesMoreThanLastsUntilTomorrow(double store)
+    {
+        double watts = PitRule.Promise(store, 24000, 22);
+        Assert.InRange(watts, 0, 24000);
+        Assert.True(PitRule.Burn(watts, 24, 22) <= store + 1e-6);
+        // A store that lasts gives all it can.
+        if (store >= 528) Assert.Equal(24000, watts, 6);
+    }
+
+    [Fact]
+    public void WhatIsBurntFollowsWhatIsTaken()
+    {
+        Assert.Equal(22, PitRule.Burn(1000, 24, 22), 6);
+        Assert.Equal(0, PitRule.Burn(-5, 24, 22), 6);
+    }
+
     [Fact]
     public void TheFiguresShippedAreSound()
     {

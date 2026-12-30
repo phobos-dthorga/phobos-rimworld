@@ -26,7 +26,7 @@ Each waits for the owner's go unless its status says otherwise.
 - [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your people settle at its towns, NC1 to NC12. Design, answered.
 - [Where our mods keep the clock](storyteller-timers.md) (29 Dec 2026): 32 timers a storyteller could own, list `st`; the asks and the three threats are built.
 - [World travel speeds](world-travel-speeds.md) (9 Dec 2026): land vehicles and boats at real speeds by road, ground, grade and load, WT1-WT9. Design only.
-- [The open cut and its dredger](open-cut.md) (30 Dec 2026): a brown coal pit, briquettes, pit fires, a town on the coal: HM370-HM399. Pit built.
+- [The open cut and its dredger](open-cut.md) (30 Dec 2026): a coal pit, briquettes, fires, a town on the coal: HM370-HM399. Pit and works built.
 - [From a pilot plant to a world works](scale-up.md) (30 Dec 2026): a home plant's figures, copied at any size: HM440-HM459. Designed.
 
 ## Kept current

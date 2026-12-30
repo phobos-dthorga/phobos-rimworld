@@ -65,6 +65,24 @@
         "world": {"def": "PhobosIndustry_Pit*"},
         "done": "PhobosPitDone", "share": "PhobosPitWorked", "brought": "PhobosPitBrought", "paid": "PhobosPitPaid"
       }
+    },
+    {
+      "id": "pit-press",
+      "defs": "WorldObjectDef",
+      "stages": "modExtensions/li[@Class='Phobos.Industry.Pits.PhobosPitExtension']/press/stages/li",
+      "save": {
+        "world": {"def": "PhobosIndustry_Pit*"},
+        "done": "PhobosPitPressDone", "share": "PhobosPitPressWorked", "brought": "PhobosPitPressBrought", "paid": "PhobosPitPressPaid"
+      }
+    },
+    {
+      "id": "pit-power",
+      "defs": "WorldObjectDef",
+      "stages": "modExtensions/li[@Class='Phobos.Industry.Pits.PhobosPitExtension']/power/stages/li",
+      "save": {
+        "world": {"def": "PhobosIndustry_Pit*"},
+        "done": "PhobosPitPowerDone", "share": "PhobosPitPowerWorked", "brought": "PhobosPitPowerBrought", "paid": "PhobosPitPowerPaid"
+      }
     }
   ],
   "bills": {

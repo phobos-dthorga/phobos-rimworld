@@ -404,7 +404,9 @@
           "id": "hm-s10.3",
           "name": "Briquettes and a power station beside the pit (after hm-s10.1)",
           "rows": ["HM379-HM381"],
-          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/", "src/PhobosRadio/", "config/trade-stock.json"]
+          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/", "src/PhobosRadio/", "config/trade-stock.json"],
+          "tests": ["3872", "3873", "3874"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.13.0"}, {"mod": "PhobosRadioFramework", "version": "0.619.0"}]
         },
         {
           "id": "hm-s10.4",

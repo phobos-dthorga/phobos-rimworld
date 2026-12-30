@@ -1,9 +1,9 @@
 # The open cut and its dredger: the design of slice hm-s10 (30 Dec 2026)
 
-**Status (30 Dec 2026):** the pit is built (hm-s10.1, D'thorga Industry 0.12.0). **Next, with their go:** briquettes and a power station
-(hm-s10.3), then the pit fire (hm-s10.5). **Designed, no go:** the dredger, the conveyor, a town on the coal, and town gas and char
-(hm-s10.7), which wait for something that burns them. **A sketch still:** walking the pit's floor (hm-s16). **Waits for the owner:** picking
-the pictures.
+**Status (30 Dec 2026):** the pit (hm-s10.1) and what stands beside it, a briquette works and a power station (hm-s10.3), are built: D'thorga
+Industry 0.12.0 and 0.13.0. **Next, with its go:** the pit fire (hm-s10.5). **Designed, no go:** the dredger, the conveyor, a town on the coal,
+and town gas and char (hm-s10.7), which wait for something that burns them. **A sketch still:** walking the pit's floor (hm-s16). **Waits for
+the owner:** picking the pictures.
 
 **What this is:** the full design of "The open cut and its dredger" in
 [Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM41 to HM44 there).
@@ -96,6 +96,19 @@ as built it closes the weakest for a better one [code]. A player's pit must neve
 | HM381 | **A power station beside it** instead, for a coal that will not press: the pit feeds it, and power goes home by the line. It is one more kind of power place [code] | **Changes** a poor coal into a good grid. **Noticed by** the land downwind | Low |
 | HM382 | **A gas works, last**: briquettes to town gas, by oxygen and steam. The gas goes home by a pipe, one more kind of the fuel line written in XML [code], and burns in the works boiler and the kiln. Its tar joins the retort's | **Lets** gas reach home as it reached Melbourne | Low |
 | HM383 | **Char from briquettes** for the blast furnace (HM222, hm-s14.9): coal that will hold a charge up. The same works, by a control | **Lets** iron be made with no forest | None |
+
+**As built (hm-s10.3), where it differs or says more** [A unless marked]:
+
+- **Both, not one instead of the other.** HM381 says "instead"; a field that presses may have both, and then the station's coal for a day is kept back.
+- **Briquettes give 21 MJ/kg**, three times raw coal: 20.7 is the standard and 22.0 Australia's [S, read as a search summary]. One burns as three wood.
+- **The station burns 22 kg a day for a kilowatt**, as the game's own wood generator does in wood of the same heat [code]. It gains nothing over a row of
+  generators at home but that nobody hauls. 24 kW is twice the dam.
+- **It promises a day at a time**, no more than the store lasts for, so a line is never dark in the night for want of a sum.
+- **Neither runs with nobody there**, by the rule of the digging. Neither takes hands from it (simplified).
+- **Enemies who pull down power places leave it alone**: a pit adds no threat of its own.
+- **Other mods' places may feed the lines the same way** (`IPhobosPowerMaker`, Signals and Society 0.619.0).
+- **No nuisance**: briquettes are in nobody's bill, burn wherever wood does, come by the hundred, are sold by towns and ships from the first day, and need no
+  watching.
 
 ## A conveyor as a world line (hm-s10.4; HM384 to HM386)
 
@@ -210,6 +223,8 @@ work. It comes after the first visits to halls (wi-s7), which it shares its way 
   water; Morwell's coal unsuited); [Coal, powering Victoria](https://resources.vic.gov.au/geology-and-data/geological-survey-victoria/150-years/coal-powering-victoria),
   Geological Survey of Victoria (the 19.5 and 50 million tons); ["Operating experience with gasification plant, Morwell"](https://www.ausimm.com/publications/conference-proceedings/the-ausimm-proceedings-1960/operating-experience-with-gasification-plant-morwell/),
   AusIMM, 1960. All read as search summaries.
+- **The briquettes' heat.** [Energy balances](https://unstats.un.org/unsd/energystats/pubs/balance/2017/05.pdf), United Nations Statistics Division: brown coal
+  briquettes 20.7 GJ/t as a standard, Australia 22.0. Read as a search summary.
 - **The rivers.** [Yallourn mine floodwater](https://www.epa.vic.gov.au/about-epa/publications/1494), Environment Protection Authority Victoria (2012). The landslip of 2007 was read only in
   a search summary.
 
