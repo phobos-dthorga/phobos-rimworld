@@ -21,7 +21,8 @@ Medical. [Back to Medical](medical.md).
 ## Burns
 
 - **Every burn adds to the burned body fraction.** Past about a sixth of the body (15%) comes **burn shock**, which kills within days
-  untreated. Older patients, and those with an airway burn or carbon monoxide, fare worse.
+  untreated. Older patients, and those with an airway burn or carbon monoxide, fare worse. **Once the burns heal below 15%, it fades by
+  itself** within three days.
 - **Tend the shock itself**: tending stands in for fluids, and the medicine's quality sets how much it helps.
 
 | Burns tended and in bed, the shock tended with | A bad case settles at | The worst cases settle at |

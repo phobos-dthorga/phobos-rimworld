@@ -97,9 +97,24 @@ public class BurnShockRuleTests
     [Fact]
     public void PastTheThresholdTheTargetHasAFloor()
     {
-        Assert.Equal(0.1f, BurnShockRule.WithThresholdFloor(0f, 0.15f, 0.15f, 0.1f));
-        Assert.Equal(0f, BurnShockRule.WithThresholdFloor(0f, 0.14f, 0.15f, 0.1f));
-        Assert.Equal(0.5f, BurnShockRule.WithThresholdFloor(0.5f, 0.4f, 0.15f, 0.1f));
+        Assert.Equal(0.1f, BurnShockRule.AtBurnedFraction(0f, 0.15f, 0.15f, 0.1f));
+        Assert.Equal(0f, BurnShockRule.AtBurnedFraction(0f, 0.14f, 0.15f, 0.1f));
+        Assert.Equal(0.5f, BurnShockRule.AtBurnedFraction(0.5f, 0.4f, 0.15f, 0.1f));
+    }
+
+    [Theory]
+    [InlineData(45f)]
+    [InlineData(67.7f)]
+    [InlineData(110f)]
+    public void AgeAloneNeverKeepsAHealedPawnInShock(float age)
+    {
+        // No burn left, no care given: the score is the age, past 36, and once held them in shock for life.
+        float byScore = BurnShockRule.Target(BurnShockRule.Baux(age, 0f, false, 17f), 36f, 110f);
+        Assert.True(byScore > 0f);
+        float target = BurnShockRule.AtBurnedFraction(byScore, 0f, 0.15f, 0.1f);
+        Assert.Equal(0f, target);
+        // From the worst there is, three days at 0.35 a day end it.
+        Assert.Equal(0f, BurnShockRule.Step(1f, target, 3f, 1f, 0.35f));
     }
 
     [Fact]

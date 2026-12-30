@@ -183,6 +183,11 @@ public static class BurnLoadService
         if (load.Tbsa < rules.shockStartTbsa && next < rules.shockRemoveBelow)
         {
             pawn.health.RemoveHediff(shock);
+            if (Medical.Seen.Wants("medical.burn-shock-over", pawn))
+                Medical.Seen.Note("medical.burn-shock-over", pawn, null, null, new KeyValuePair<string, double>[]
+                {
+                    new("age", readout.AgeYears), new("burnedPercent", load.Tbsa * 100f),
+                });
             return;
         }
         shock.Severity = next;
@@ -211,7 +216,7 @@ public static class BurnLoadService
         float target = BurnShockRule.Target(baux, rules.bauxNoDeathScore, rules.bauxNoSurvivorScore)
             * BurnShockRule.TreatmentFactor(load.TendedFraction, inBed, fluids, rules.tendedShockRelief, rules.bedRestShockRelief,
                 rules.fluidsShockReliefPerQuality, rules.fluidsQualityCap, rules.shockTreatmentFloor);
-        target = BurnShockRule.WithThresholdFloor(target, load.Tbsa, rules.shockStartTbsa, rules.shockThresholdFloor);
+        target = BurnShockRule.AtBurnedFraction(target, load.Tbsa, rules.shockStartTbsa, rules.shockThresholdFloor);
         return new BurnShockReadout(age, load.Tbsa, inhalation, load.TendedFraction, inBed, fluids, baux, target);
     }
 }

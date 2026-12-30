@@ -6,6 +6,20 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.57.4] - 2026-12-30 - Draft
+
+The owner asked why so many colonists had burn shock. Their save held 15 with it: 14 with no burn at all and one with a trace of one, the youngest 43. The score adds age to the burned percentage, and nothing
+stopped it once the burns had healed. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Burn shock ends once the burns have healed.** Colonists in their forties and older kept it for life after one bad burn, because their age alone was enough to hold it. Doctors went on treating it, and the oldest could be
+  slowed by it for good. Once less than 15% of the body is burned it now fades by itself, in three days at most.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved. Colonists who have it with no burns lose it within about a day of play.
+
 ## [0.57.3] - 2026-12-30 - Draft
 
 NF5 of docs/development/archive/new-mods-review-2026-12-07.md (docs/development/outstanding-work.md, row LB156), read in the code. As it was written down it is no fault: what lies in the freezer rightly does not feel a fire outside it.

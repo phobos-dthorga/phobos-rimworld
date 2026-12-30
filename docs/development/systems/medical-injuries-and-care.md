@@ -66,7 +66,8 @@ more counts as inhalation.
 - **Care lowers the target.** Tended burns take 0.2 off, bed rest 0.15, and fluids 0.35 per point of the shock's own tend
   quality, capped at 1.3, with a floor of 0.1 (all authored). With burns tended and bed rest: no medicine leaves 55 % of the
   target, herbal 44 %, industrial 30 %, glitterworld 20 %. **Tending the shock is giving fluids.**
-- Past 15 % burned the target is at least 0.1, so the compensated stage, and the fluids job, always show.
+- Past 15 % burned the target is at least 0.1, so the compensated stage, and the fluids job, always show. **Under 15 % there is no target**,
+  so shock fades and leaves: the score counts age, and age alone once held healed people over about 38 in shock for life (Medical 0.57.4).
 - Severity moves toward the target, up 1 a day, down 0.35 (authored): compensated, shock (life-threatening), severe (death
   clock 4 days), terminal (1 day).
 

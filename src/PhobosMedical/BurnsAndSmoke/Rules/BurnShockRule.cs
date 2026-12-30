@@ -34,9 +34,13 @@ public static class BurnShockRule
         return factor < floor ? floor : factor;
     }
 
-    /// <summary>Past the start threshold the target is at least the floor, so the compensated stage always shows there.</summary>
-    public static float WithThresholdFloor(float target, float tbsa, float startTbsa, float floor) =>
-        tbsa >= startTbsa && target < floor ? floor : target;
+    /// <summary>
+    /// The burned fraction decides whether there is shock at all; the score only says how bad. Under the start threshold there
+    /// is none to head for, so shock fades and leaves; past it the target is at least the floor, so the compensated stage always
+    /// shows. The score adds age, so without this an older pawn's age alone kept them in shock for life (until Medical 0.57.4).
+    /// </summary>
+    public static float AtBurnedFraction(float target, float tbsa, float startTbsa, float floor) =>
+        tbsa < startTbsa ? 0f : target < floor ? floor : target;
 
     /// <summary>One step toward the target, never overshooting it.</summary>
     public static float Step(float severity, float target, float days, float risePerDay, float fallPerDay)

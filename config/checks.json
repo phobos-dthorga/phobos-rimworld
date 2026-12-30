@@ -822,6 +822,19 @@
                "detail": "{count(unique(parts))} quarters of a day listened, by {unique(ways)}; nets heard about {unique(about)}"},
       "row": "3652",
       "why": "The intercept desk, SI28 (docs/development/signals-and-defence/signals-intelligence-slices.md): what is usual is counted over a quadrum (NetReadingRule.KeptSlots, 60 quarters), trimmed four times a day (NetReadings.Look). More would swell the save for ever, and a quarter written twice for one band would count hours nobody listened."
+    },
+    {
+      "id": "burn-shock-without-burns",
+      "title": "Nobody at home is in burn shock with no burn left",
+      "source": "save",
+      "level": "look",
+      "select": {"class": "Pawn", "place": "map"},
+      "read": {"conditions": "healthTracker/hediffSet/hediffs/li[*]/def", "lost": "healthTracker/hediffSet/hediffs/li[*]/lastInjury"},
+      "when": "contains(conditions, 'PhobosBurns_BurnShock')",
+      "fault": "not (contains(conditions, 'Burn') or contains(conditions, 'ElectricalBurn') or contains(conditions, 'ChemicalBurn') or contains(conditions, 'AcidBurn') or contains(conditions, 'BurnSecondary') or contains(lost, 'Burn') or contains(lost, 'ElectricalBurn') or contains(lost, 'ChemicalBurn') or contains(lost, 'AcidBurn') or contains(lost, 'BurnSecondary'))",
+      "says": "burn shock, and no burn or burned-off part",
+      "row": "3851",
+      "why": "Until Medical 0.57.4 age alone held healed people over about 38 in burn shock for life (BurnShockRule.AtBurnedFraction). The burns are the Defs our patches mark as burns (BurnLike.xml). Shock fades within three days of the burns healing, so one just healed can still show here for a while: the same person in saves days apart is the fault."
     }
   ]
 }

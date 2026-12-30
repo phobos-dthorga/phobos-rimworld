@@ -102,6 +102,7 @@ still waiting to be fixed when written up here.
 | One thing has two different figures: a vehicle weighs 6 tonnes, and its wreck 78 | A method was called with `null` where it asks for what decides the answer | Give the method only the Def, and let it look the rest up |
 | Another mod's upgrade says "10% faster" and makes the thing 27% faster, only with your mod | You changed the base figure, and the upgrade still adds its flat amount from the old one | Scale what upgrades add by the same share as the base |
 | People run from a fire and stop in a fridge right beside it | You asked how cold the cell is, and another mod answered for the inside of the box standing there | For the air somebody stands in, ask `GenTemperature.TryGetTemperatureForCell` |
+| A condition never leaves older people, long after what caused it has healed | Its score adds something that never goes away, such as age, and nothing asks whether the cause is still there | Ask whether the cause is there first; let the score say only how bad it is |
 | The one line you are waiting for never comes, though the code runs | A sample keeps the first ten of a kind, and yours is one in hundreds | Never pick one thing out of a sampled set; give it a line of its own |
 | A check or a tool reports nothing wrong after files were moved | The lists that name those files by path still point at the old folders | Hold every such path to a file on disk with a test |
 
@@ -1537,6 +1538,21 @@ if (GenTemperature.TryGetTemperatureForCell(cell, map, out float air) && air > t
 
 The same goes for a patch: we add a fire's heat to the second method, so it stays out of those freezers. We had written that down as a fault of ours. It is right: a fire in the kitchen should not thaw what is inside a working freezer. **Before you mend a
 "missing" effect, ask what the other mod's answer means.** Fixed in Medical 0.57.3.
+
+## A score that never comes back to nothing
+
+**What you see:** older colonists carry a condition for years after what caused it has healed. Younger ones get over it, so it looks like bad luck. Nothing is in the log.
+
+**Why:** the condition heads for a target worked out from a score, and the score adds things together. Ours is a real one used for burns: age, plus the percent of the body burned. It was made for patients who *are* burned. With no burn left
+it still gives a 67-year-old 67 points, and our scale starts at 36.
+
+**The fix:** ask first whether the cause is there at all, and only then how bad it is.
+
+```csharp
+float target = burned < 0.15f ? 0f : TargetFromScore(age + burned * 100f);
+```
+
+**Test a formula with its cause at nothing**, for the oldest, the smallest and the sickest it can meet. Our tests tried a 20-year-old with a small burn, whose score is under the scale, and so they passed. Ours was burn shock. Fixed in Medical 0.57.4.
 
 ## Catching these before players do
 
