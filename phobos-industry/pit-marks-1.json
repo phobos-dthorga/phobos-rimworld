@@ -1,0 +1,51 @@
+{
+  "file": "pit-marks-1.png",
+  "sha256": "aba6d97f5d4d04879a30c3e9695005831f2ba2d19e94aa41ca9485b2f2648c94",
+  "date": "2026-12-30T18:32:42",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL map marks for a strategy game's world map: small, bold, simple pictures of a place, each seen from high above at a slight angle. Image 1 is our approved mark of a dam from the same game: match its bold simple shapes, thick outline and slight view from above only; draw completely different places.\n\nSquare canvas, plain pure white background, holding a SHEET OF 4 SEPARATE MARKS in 2 equal columns and 2 equal rows. Each mark is centred in its own quarter, fills about 80 percent of it, and touches no other: wide clear white lies between them. Each is an oval patch of dull green grassland with a hole in the ground of growing size.\n\nTOP LEFT: the oval of grass with a small square of bare brown earth in its middle, a short wooden peg at each of its four corners with a cord between them, and one small heap of soil beside it. No hole yet.\nTOP RIGHT: the oval of grass with a shallow round hole of ONE step, its floor dark chocolate brown, its rim pale brown earth, and one small heap of soil beside it.\nBOTTOM LEFT: the oval of grass almost filled by a big deep hole going down in THREE wide clear steps, like a bowl of rings, pale brown at the top, dark brown lower, almost black at the floor. One pale ramp road winds down it.\nBOTTOM RIGHT: the same big hole of three steps, a little smaller and moved to the left, and beside it on the right one plain grey steel shed with a pitched roof and one tall thin plain chimney.\n\nEach must be understood when drawn only 32 pixels wide.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, smoke, steam, water, lightning, vehicles, people, trees, text, letters, numbers, logos or flags. No frame, grid lines or shadow outside the marks.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-industry/requests/pit-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 550,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 486
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2306
+  },
+  "cost_usd": 0.0556,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 43.1,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam3.png",
+      "sha256": "77fcc07aca67203d64b935c26041517b0f17e369247bbaf263391e7a9e52793a",
+      "role": "our approved mark of a dam on the same world map: match its simple bold shapes, thick outline and slight view from above only; do not draw its dam, water or lightning"
+    }
+  ]
+}
