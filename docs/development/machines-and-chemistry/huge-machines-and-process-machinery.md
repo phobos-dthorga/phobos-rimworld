@@ -3,6 +3,7 @@
 **Status (30 Dec 2026):** the survey and hub of list `hm` (rows HM1 to HM74); nothing is made. **Designed in full, in records of
 their own:** pictures (hm-s15), steam and heat with the powerhouse (hm-s1, hm-s11), the cell hall (hm-s7) and the blast furnace
 chain (hm-s14). **Still sketches here:** the other ten slices. **Waits on:** the owner's go, slice by slice.
+**Has its go:** hm-s15's three pieces that cost nothing, hm-s15.1 to hm-s15.3 (the owner's card of 30 Dec 2026).
 
 ## The four full designs (30 Dec 2026)
 

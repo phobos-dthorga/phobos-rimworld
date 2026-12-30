@@ -1,8 +1,19 @@
 # Picturing gargantuan things: the design of slice hm-s15 (30 Dec 2026)
 
 **Status (30 Dec 2026):** designed, nothing made; rows HM75 to HM96, slice hm-s15 in seven pieces. **Designed:** a picture
-budget tool, two measurements, parts laid out by data, three trials and the rule written from them. **Waits on:** the owner's go,
-piece by piece; every trial with a paid picture asks its own go and ceiling.
+budget tool, two measurements, parts laid out by data, three trials and the rule written from them. **Has its go:** the three
+pieces that cost nothing, hm-s15.1 to hm-s15.3 (the owner's card of 30 Dec 2026, below). **Waits on:** the owner's go for each
+paid trial (hm-s15.4 to hm-s15.6), inside the one ceiling they gave; hm-s15.7 follows the third trial.
+
+## The owner's go and answers (30 Dec 2026)
+
+Asked by card in the session that checked this plan; the plan itself was not changed.
+
+| Asked | The owner's answer [O] | What it means |
+| --- | --- | --- |
+| Which pieces get the go to build | "The three free pieces" | hm-s15.1 (the budget tool), hm-s15.2 (the two measurements) and hm-s15.3 (the layout of parts) may be built. No trial is drawn and no money is spent on this go |
+| The ceiling for the three paid trials, now or later | "US$5 in all" | One ceiling across hm-s15.4, hm-s15.5 and hm-s15.6 together, against the estimate of about US$3.25. Each trial still asks its own go, with its budget from HM75 in front of the owner (HM94) |
+| When the two measurements may run | "In the night queue" | HM78 to HM80 run overnight with the other queued work, never while the owner plays |
 
 **What this is:** the full design of part one of [Huge machines and process machinery](huge-machines-and-process-machinery.md)
 (rows HM1 to HM14 there, which stay as the survey). It comes first: the kiln, the crane, the open cut and the blast furnace all
@@ -96,7 +107,7 @@ graphics card waits for the game to be closed.
 | --- | --- | --- | --- | --- |
 | HM87 | **The rotary kiln, 4 x 30** [A] | A shell section, a tyre with its rollers, the girth gear, the hot end's hood and the cold end's feed are each drawn once; the shell repeats by script along the length | Whether a section with structure reads as painted when it repeats (the hub's HM3) | Five parts, two tries each: about US$1 |
 | HM88 | Its turning | One narrow strip of highlight that slides across the shell while it works | Whether one moving strip is enough to read as turning, and what it costs a frame | None |
-| HM89 | **A new pattern kind in the kit for it** | The kit's patterns are opaque floors [code]. A shell needs a kind with an outline and alpha, or the kiln's sections are cut from a paid picture instead. **The trial tries the paid sections first**, and the kit gains a kind only if they show seams | None |
+| HM89 | **A new pattern kind in the kit for it** | The kit's patterns are opaque floors [code]. A shell needs a kind with an outline and alpha, or the kiln's sections are cut from a paid picture instead. **The trial tries the paid sections first**, and the kit gains a kind only if they show seams | Whether the kit needs a pattern kind with an outline | None |
 | HM90 | **The cooling tower, 9 x 9** | One picture, the ordinary way: 1,152 px at 128 a cell, 1,728 px at one and a half times, inside every limit | The control: what "full detail" looks like at this size, to hold the other two against | One picture, two tries: about US$0.25 |
 | HM91 | **The blast furnace, both ways** | The furnace, its three stoves, its skip and its cast house, about 16 x 12 in all [A]. **As parts** (HM82): each drawn alone on white at full detail, laid out by a file. **As one picture** at the most the service gives, about 3,840 px across, which is about 240 px a cell here, so "less detail" is tested by also showing it at half that | The owner's rule (HM95). And whether parts from different tries sit together as one painting, with light and shadow agreeing | Seven parts and one whole, two tries each: about US$2 |
 | HM92 | **One plan that every part is drawn to** | A plan drawn by script, as the submarine's stage plans are, goes to the service with each part's request, with a named role [code] | Keeps the parts true to one whole | None |

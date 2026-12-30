@@ -16,7 +16,8 @@
       "id": "hm-s15",
       "name": "How a gargantuan thing is pictured: a picture budget tool, two measurements, parts laid out by data, three trials, and the rule written from them; the 3D method on paper only",
       "state": "firm",
-      "waits": ["each trial with a paid picture asks its own go and ceiling"],
+      "go": {"date": "2026-12-30", "words": "The three free pieces"},
+      "waits": ["the go covers hm-s15.1 to hm-s15.3 only: each paid trial (hm-s15.4 to hm-s15.6) asks its own go, inside the owner's ceiling of US$5 for all three; the measurements of hm-s15.2 run in the night queue"],
       "rows": ["HM1-HM14", "HM75-HM96"],
       "pieces": [
         {
