@@ -2,7 +2,7 @@
 <Defs>
   <!-- The AC-130U Spooky II's upgrades (docs/development/vehicle-ac130u.md). Her first are an engine kit and, with Combat Extended, a spall liner
        (Mods/CombatExtended/Patches/SpallLiner.xml), the owner's pick of 29 Dec 2026: "Engine kit and spall liner". Her three guns are upgrades beside
-       them (the owner's card of 30 Dec 2026, "Three upgrades to fit"), and her television set and strike radar stand a row below. Her protection (gs-s5) and the Ghostrider's fits (gs-s6) join them. Node keys are saved in the game: never rename or remove one. -->
+       them (the owner's card of 30 Dec 2026, "Three upgrades to fit"), and her television set and strike radar stand a row below. Engine guards and armoured glazing stand in the armour columns on the right (gs-s5); the Ghostrider's fits (gs-s6) join them. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_AC130U_UpgradeTree</defName>
     <modExtensions>
@@ -382,6 +382,251 @@
         <Gold>20</Gold>
         <ComponentIndustrial>8</ComponentIndustrial>
         <ComponentSpacer>3</ComponentSpacer>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Engine and gearbox guards (GS20), as the Spartan's (aircraft-protection.md, GP9), Splinter to Rifle, on all four engines: twice her weight, materials
+           and nearly twice her work [A]. -->
+      <key>EngineGuards</key>
+      <label>Engine and gearbox guards</label>
+      <displayLabel>true</displayLabel>
+      <description>Plates under and beside each engine and its propeller gearbox: rifle rounds no longer go through to them. They do nothing for the fuel tanks. The plates weigh 600 kg, carried as cargo would be.</description>
+      <upgradeExplanation>All four engines and propeller gearboxes: from splinter to rifle armour, which stops ordinary rifle bullets.\nCargo room: 600 kg less.\nKit weight: 600 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Upgrades/EngineGuards</icon>
+      <work>6000</work>
+      <gridCoordinate>(34, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyArmourKit</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>LeftOuterEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightOuterEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftInnerEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightInnerEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftOuterPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightOuterPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftInnerPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightInnerPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-600</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>600</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_CeramicArmourTile>20</PhobosVehicles_CeramicArmourTile>
+        <Steel>160</Steel>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Heavy engine guards (GS20), as the Spartan's (GP19), Rifle to Armour-piercing rifle, on all four engines: twice hers [A]. -->
+      <key>HeavyEngineGuards</key>
+      <label>Heavy engine guards</label>
+      <displayLabel>true</displayLabel>
+      <description>Titanium plates over the guards of each engine and its propeller gearbox: rifle rounds made to pierce armour no longer go through to them. They do nothing for the fuel tanks. The plates weigh 600 kg more, carried as cargo would be.</description>
+      <upgradeExplanation>All four engines and propeller gearboxes: from rifle to armour-piercing rifle armour, which stops rifle bullets made to pierce armour.\nCargo room: 600 kg less.\nKit weight: 600 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/C27J/Upgrades/HeavyEngineGuards</icon>
+      <work>7000</work>
+      <gridCoordinate>(34, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_HeavyAircraftArmour</li>
+      </researchPrerequisites>
+      <prerequisiteNodes>
+        <li>EngineGuards</li>
+      </prerequisiteNodes>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <armor>
+            <li>
+              <key>LeftOuterEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightOuterEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftInnerEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightInnerEngine</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftOuterPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightOuterPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>LeftInnerPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+            <li>
+              <key>RightInnerPropellerGearbox</key>
+              <type>Add</type>
+              <statModifiers>
+                <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+              </statModifiers>
+            </li>
+          </armor>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-600</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>600</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosVehicles_TitaniumPlate>12</PhobosVehicles_TitaniumPlate>
+        <Steel>80</Steel>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Armoured glazing (GS20), as the Spartan's (GP10): the glass rule reads this node's key (armouredCabNodes in the Framework's Glass.xml). Needs no crew
+           armour first: hers is built in. A larger cockpit's glass: seven panes, 170 kg [A]. -->
+      <key>ArmouredGlazing</key>
+      <label>Armoured glazing</label>
+      <displayLabel>true</displayLabel>
+      <description>Thick armoured panes in the cockpit's frames in place of ordinary glass. They crack far less often, and throw no splinters at the crew unless they go altogether. Broken ones are replaced with armoured panes. They weigh 170 kg, carried as cargo would be.</description>
+      <upgradeExplanation>Cockpit glass: from ordinary to armoured glass.\nCargo room: 170 kg less.\nKit weight: 170 kg more, carried as cargo.</upgradeExplanation>
+      <icon>Phobos/Vehicles/Upgrades/ArmouredCab</icon>
+      <work>2800</work>
+      <gridCoordinate>(39, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyArmourKit</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-170</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>170</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <PhobosArmouredPane>7</PhobosArmouredPane>
+        <Steel>35</Steel>
       </ingredients>
     </li>
     </nodes>

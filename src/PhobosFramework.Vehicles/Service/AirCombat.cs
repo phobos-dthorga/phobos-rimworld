@@ -23,7 +23,7 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 public static class AirCombat
 {
-    const float WorkingFrom = 0.6f;
+    internal const float WorkingFrom = 0.6f;
     public const string WarningQuantity = "warningReceiver";
     public const string CountermeasuresQuantity = "countermeasures";
     public const string OxygenQuantity = "crewOxygen";
@@ -266,10 +266,14 @@ public static class AirCombat
     /// <summary>
     /// Whether a fitted infrared jammer works now (Framework 0.150.0; the Osprey's upgrade): it is cued by the missile warning receiver, so it
     /// works while that does, and it never runs out of anything. It acts on infrared missiles only, so it cuts the chance to hit, not a radar's
-    /// lock-on time.
+    /// lock-on time. Since Framework 0.1010.0 it needs its load's power too: before, it worked on with its power cut or its battery flat.
     /// </summary>
     public static bool JammerWorks(VehiclePawn? vehicle) =>
-        vehicle != null && vehicle.GetStatValue(AircraftUpgradeDefOf.Phobos_InfraredJammer) > 0f && Works(vehicle, WarningQuantity);
+        vehicle != null && vehicle.GetStatValue(AircraftUpgradeDefOf.Phobos_InfraredJammer) > 0f && Works(vehicle, WarningQuantity)
+        && Systems(vehicle) is { } comp && comp.LoadPowers(InfraredJammerLoad);
+
+    /// <summary>The load an aircraft's loadout names for its infrared jammer.</summary>
+    const string InfraredJammerLoad = "infraredJammer";
 
     /// <summary>The factor countermeasures put on an air defence's chance to hit this aircraft on the world map: dispensers with cartridges,
     /// or a working infrared jammer, which needs none.</summary>
@@ -281,7 +285,7 @@ public static class AirCombat
         // Framework 0.482.0 (ACM13): the dispensers no longer stand here as a factor for as long as cartridges last; each missile launched
         // has its own lure roll by the salvo fired at it (WorldLureFactor, LureRule). The infrared jammer, which needs no cartridges, keeps it.
         float factor = jammer ? (float)AirCombatRule.HitChanceFactor(true, true, Works(vehicle, WarningQuantity), rules.hitChanceFactorCued, rules.hitChanceFactorLate) : 1f;
-        // A self-protection jamming pod deceives the defence's radar as well (Framework 0.226.0).
+        // A radar jammer, a pod or her own, deceives the defence's radar as well (Framework 0.226.0).
         return EcmPod.Works(vehicle) ? factor * rules.ecmPodHitChanceFactor : factor;
     }
 
@@ -359,7 +363,7 @@ public static class AirCombat
         PhobosAirCombatRulesDef rules = Rules;
         float factor = (float)AirCombatRule.LockTimeFactor(Works(vehicle, CountermeasuresQuantity), Cartridges(vehicle) >= SalvoCartridges(vehicle),
             Works(vehicle, WarningQuantity), rules.lockTimeFactorCued);
-        // A self-protection jamming pod makes the lock take longer (Framework 0.226.0).
+        // A radar jammer, a pod or her own, makes the lock take longer (Framework 0.226.0).
         return EcmPod.Works(vehicle) ? factor * rules.ecmPodLockTimeFactor : factor;
     }
 

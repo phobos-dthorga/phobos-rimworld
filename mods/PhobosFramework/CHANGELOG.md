@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1010.0] - 2026-12-30 - Draft
+
+What the AC-130U Spooky II's defences stand on, slice gs-s5 (docs/development/aircraft/vehicle-ac130u.md, "As built: keeping her alive"), in one commit with D'thorga Vehicles 0.203.0. The rules are the agent's, on the owner's card of 30 Dec 2026, "All of it from new".
+No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft can have radar jammers of its own.** They do what the self-protection jamming pod does, with no pod to hang. A pod adds nothing while they work, and takes over if they are shot out.
+
+### Changed
+
+- **An infrared jammer needs its power.** With a flat battery, or with its power cut to save the battery, it stops. Before, it worked on.
+
+### For modders
+
+- The new vehicle stat Phobos_RadarJammers gives an aircraft jammers of its own, fed by a load named radarJammers. An infrared jammer (Phobos_InfraredJammer) now asks for the load infraredJammer. Without a load of that name, neither needs power. Both are in docs/vehicle-features-modding.md, under "Chaff and flare magazine".
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1009.0] - 2026-12-30 - Draft
 
 What the AC-130U Spooky II's sensors stand on, slice gs-s4 (docs/development/aircraft/vehicle-ac130u.md, "As built: her eyes"), in one commit with D'thorga Vehicles 0.202.0. The rules are the agent's, on the owner's cards of 30 Dec 2026.

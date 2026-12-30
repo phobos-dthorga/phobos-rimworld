@@ -846,10 +846,9 @@ public sealed class VehicleFittings
     /// </summary>
     public bool Powered(PhobosVehicleFittingDef def)
     {
-        if (def.loads.Count == 0 || comp.Tier != Phobos.Framework.Rules.DetailTier.Full || comp.Vehicle.Faction != Faction.OfPlayer) return true;
         foreach (ElectricalLoadSpec load in def.loads)
         {
-            if (!comp.LoadActive(load.name)) return false;
+            if (!comp.LoadPowers(load.name)) return false;
         }
         return true;
     }

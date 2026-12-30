@@ -1,8 +1,8 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
-**Status (30 Dec 2026):** partly built: she flies, fires and sees at night. **Built:** the aircraft, her armour, thirteen seats, price, all her
-pictures and icons, her three guns, each an upgrade (`gs-s3`), and her sensors (`gs-s4`). **Not built:** her defences (`gs-s5`), which
-have the owner's go; the Ghostrider's fits (`gs-s6`), her own sounds (`gs-s7`), and the sketch `gs-s8`, which have none.
+**Status (30 Dec 2026):** she flies, fires, sees at night and looks after herself. **Built:** the aircraft, her armour, thirteen seats, price, all her
+pictures and icons, her three guns, each an upgrade (`gs-s3`), and her sensors (`gs-s4`) and her defences (`gs-s5`). **Not built, and
+waiting for a go:** the Ghostrider's fits (`gs-s6`), her own sounds (`gs-s7`) and the sketch `gs-s8`.
 
 The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -311,7 +311,7 @@ The tree, kept current from the Def: [AC-130U Spooky II](../vehicles/upgrade-tre
 - **Two ammunition racks are parts of hers now**, empty until `gs-s3`: a part added later in the middle would shift every saved part after it.
 - **Sounds are the Spartan's**, a little lower, until `gs-s7`.
 - **The engine kit has its own icon** since D'thorga Vehicles 0.198.1 (try 4201, the owner's pick of 30 Dec 2026).
-- **No missile warner, flares or jammers**: all of GS19 but her armour is `gs-s5`.
+- **No missile warner, flares or jammers yet**: all of GS19 but her armour came with [`gs-s5`](#as-built-keeping-her-alive-slice-gs-s5-30-dec-2026).
 
 ### Checked against the other designs
 
@@ -406,9 +406,45 @@ D'thorga Framework 0.1009.0, D'thorga Vehicles 0.202.0 and D'thorga Signals and 
 
 The rules are any faction's: a gunship without somebody at its sensors aims worse at night and ranges by eye. Raiders never bring her.
 
+## As built: keeping her alive (slice `gs-s5`, 30 Dec 2026)
+
+D'thorga Framework 0.1010.0 and D'thorga Vehicles 0.203.0. The owner's cards: "All of it from new" and "Fire bottles from new, tanks up to you". Every figure is the agent's [A].
+
+| From new | What it does | Figure |
+| --- | --- | --- |
+| Warning receiver | Hears radars and launchers; cues the flares and the infrared jammer | In her avionics |
+| Missile warning | Sees a missile's motor light, for when the receiver is deaf or shot out | On her sensor station |
+| Chaff and flares | Eight a salvo, at each missile between places, and over a map by button or by themselves | 120 cartridges, twice the Spartan's |
+| Two radar jammers | The jamming pod's effect with no pod: automated turrets miss 30% of the time, air defences lock on slower and hit less | 30 A, in the air |
+| Infrared jammer | Air defences hit 0.6 as often, with no cartridges | 40 A, engines running |
+| Heat shields | A third of her engines' heat hidden: each flare counts for half as much again, and the F-35B's heat sensor finds her from nearer | On all four engines, always drawn |
+| Fire bottles | One for the engines, one for the crew | 25 kg each, fittings she comes with |
+
+| To fit | What it does | Weight |
+| --- | --- | --- |
+| Engine and gearbox guards | All four engines and gearboxes from Splinter to Rifle | 600 kg |
+| Heavy engine guards, after them | From Rifle to Armour-piercing rifle | 600 kg |
+| Armoured glazing | The cockpit's glass made the armoured kind | 170 kg |
+| Tank liners, foam or nitrogen | Any vehicle's fittings, unchanged | Theirs |
+
+- **Her own jammers are a stat**, `Phobos_RadarJammers`, and a load named `radarJammers` (`Service/EcmPod.cs`): any aircraft can have them, from its Def or an upgrade. They sit in her avionics. A pod can still be
+  hung on her and adds nothing while they work; it takes over if they are shot out.
+- **Every infrared jammer needs its power now** [code]: hers, the Osprey's and the Spartan's worked on with their load shed or their battery flat. The three things that ask whether a load feeds them share one rule
+  (`CompPhobosVehicleSystems.LoadPowers`).
+- **Ones already flying get it all**, the fire bottles once with a message. The dispensers start empty.
+- **What of the Spartan's menu she does not take, and why**: crew armour, heavy crew plates and titanium tubs, because her crew sit behind plates of the tubs' class from new; hold matting, because she has no hold;
+  cable controls and heat suppressors, because she has both from new.
+- **Room for it all**: her three guns, both sensors, every plate, the glazing and the spall liner come to about 4,900 kg of her 5,000, with the bottles and the galley she comes with. She cannot carry everything and spare rounds.
+- **Pressurised** (GS21) since `gs-s2`.
+
+### Other factions
+
+The rules are any faction's: another's gunship jams, warns and fires its flares without the player's switch, and its dispensers come a quarter to three quarters full. At a base she is parked: the jammers and flares
+are for the air, the plates and bottles always count. One we capture keeps what is fitted and what is left. Raiders never bring her.
+
 ## Slices
 
-**`gs-s1` to `gs-s4` had the owner's go** and are built; `gs-s5` has it too, since 30 Dec 2026. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
+**`gs-s1` to `gs-s5` had the owner's go** and are built. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
 
 | Slice | What | After |
 | --- | --- | --- |
@@ -416,7 +452,7 @@ The rules are any faction's: a gunship without somebody at its sensors aims wors
 | `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | **Built, 29 Dec 2026** |
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | **Built, 30 Dec 2026** ([as built](#as-built-her-guns-slice-gs-s3-30-dec-2026)). A recording of three guns aiming at once is still wanted |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | **Built, 30 Dec 2026** ([as built](#as-built-her-eyes-slice-gs-s4-30-dec-2026)) |
-| `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | `gs-s2`; `gp-s1` to `gp-s4` |
+| `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | **Built, 30 Dec 2026** ([as built](#as-built-keeping-her-alive-slice-gs-s5-30-dec-2026)) |
 | `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control package, wing stores, ramp tubes (GS22 to GS25) | `gs-s3`; `f35-s3` (its piece `f35-s3.4`) |
 | `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |
 | `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |

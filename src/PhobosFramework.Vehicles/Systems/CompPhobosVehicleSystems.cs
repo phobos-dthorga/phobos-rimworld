@@ -161,6 +161,13 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     public bool SwitchOn(string name) => Switches.SwitchOn(name);
     public ElectricalLoadSpec? LoadNamed(string name) => Switches.LoadNamed(name);
     public bool LoadActive(string name) => Switches.LoadActive(name);
+
+    /// <summary>
+    /// Whether what this load feeds may work now (Framework 0.1010.0; the one rule fittings, sensors and jammers ask): its load runs. A vehicle with no
+    /// load of the name needs no power for it. Another faction's vehicle, or one ticked at less than full detail, is never refused for want of power.
+    /// </summary>
+    public bool LoadPowers(string name) =>
+        Tier != DetailTier.Full || Vehicle.Faction is not { IsPlayer: true } || LoadNamed(name) == null || LoadActive(name);
     public LoadState StateOf(ElectricalLoadSpec load) => Switches.StateOf(load);
     public bool LoadCouldRun(string name) => Switches.LoadCouldRun(name);
     public bool LoadAvailable(ElectricalLoadSpec load) => Switches.LoadAvailable(load);

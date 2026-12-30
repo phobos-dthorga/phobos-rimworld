@@ -1967,6 +1967,14 @@ no cargo room, and the air combat service spends it. **The Framework adds it** w
 with `capacity` set from the avionics' `countermeasureCartridges` (30). With `countermeasuresByUpgrade` true, it holds nothing until an
 upgrade raises `Phobos_Countermeasures`, as on the C-27J. **Write the avionics, not the comp.**
 
+**Two jammers are stats**, set in the VehicleDef's `vehicleStats` or raised by an upgrade. Above 0 the aircraft has one, and it works while the load named here
+has power (give the loadout one, under `loads`; with none, it needs no power):
+
+| Stat | Load | What it does |
+| --- | --- | --- |
+| `Phobos_InfraredJammer` | `infraredJammer` | Missiles between places hit 0.6 as often. Needs a working warning receiver |
+| `Phobos_RadarJammers` | `radarJammers` | As the self-protection jamming pod, in the air: automated turrets and air defences. Needs sound avionics |
+
 | Field | What it does (default) |
 | --- | --- |
 | `capacity` | Cartridges the magazine holds: the loadout's avionics figure (30). Fitted dispensers can raise it. |

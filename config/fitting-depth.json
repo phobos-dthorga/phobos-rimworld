@@ -1102,6 +1102,19 @@
       "depth": "full",
       "note": "a radar with its own seat, part, switch, draw and weight: one more target, aim through weather, corrected shells, convoys found; heard while it sends",
       "code": "src/PhobosFramework.Vehicles/Sensors/GunSight.cs"
+    },
+    "Phobos_AC130U_UpgradeTree/EngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_AC130U_UpgradeTree/HeavyEngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_AC130U_UpgradeTree/ArmouredGlazing": {
+      "depth": "partial",
+      "note": "makes the glass part armoured glass: what breaks it, what it throws and what re-glazes it follow its kind",
+      "code": "src/PhobosFramework.Vehicles/Service/Glass.cs"
     }
   }
 }

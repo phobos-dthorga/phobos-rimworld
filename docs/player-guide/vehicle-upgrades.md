@@ -211,6 +211,9 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun105.png" width="48" alt=""> | **105 mm howitzer** | It reaches from every circle, the wide one too |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/TelevisionSet.png" width="48" alt=""> | **Television set** | With the television operator at it, her guns can take one more target at once |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/StrikeRadar.png" width="48" alt=""> | **Strike radar** | With the fire control officer at it, her guns can take one more target at once |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png" width="48" alt=""> | **Engine and gearbox guards** | Plates under and beside each engine and its propeller gearbox: rifle rounds no longer go through to them |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeavyEngineGuards.png" width="48" alt=""> | **Heavy engine guards** | Titanium plates over the guards of each engine and its propeller gearbox: rifle rounds made to pierce armour no longer go through to them |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/ArmouredCab.png" width="48" alt=""> | **Armoured glazing** | Thick armoured panes in the cockpit's frames in place of ordinary glass |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/SpallLiner.png" width="48" alt=""> | **Spall liner** (with Combat Extended) | When a round gets through a plate, its shattered inner face flies at the people behind; the liner catches most of it |
 
 ## Fittings for other mods' aircraft

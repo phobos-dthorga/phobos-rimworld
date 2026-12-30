@@ -77,7 +77,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 | --- | --- | --- | --- |
 | V-22 Osprey (ours) | Our flight | Its own | Everything on this page: hook, ropes, hoist, guns that take a run, upgrades |
 | C-27J Spartan (ours) | Our flight, on wings | Its own | Hold and ramp, airdrops, LAPES, ramp bombs, a side gun, a fire tank |
-| AC-130U Spooky II (ours) | Our flight, on wings | Its own | Up to three side guns that share targets and find the range, and sensors that guide them; no ramp bombs, warning receiver or flares |
+| AC-130U Spooky II (ours) | Our flight, on wings | Its own | Up to three side guns that share targets and find the range, and sensors that guide them; warning, flares and jammers of its own; no ramp bombs |
 | Mosquito, Cherokee, Louie (Vanilla Vehicles Expanded) | Ours with the setting, else Vehicle Framework | StockRotorcraft | Hooks on the Cherokee and Louie |
 | Frog, Toad, Goliath (Vanilla Vehicles Expanded) | Vehicle Framework | StockThrustLift | Lift by thruster; lopsided thrust on fuel |
 | Harrier | Its fixed-wing framework | FixedWingJet | Avionics, dodge scaling, salvo, parts bill |
@@ -444,8 +444,8 @@ setting and "Stopped engines must be relit in the air".
   went off at her does, and so does one whose radius covers the line.
 - **A turret that is only a lamp is no gun** (`HeightReach.OnlyLights`): height takes nothing from it.
 - **What an aircraft is hit through** is armour on its parts, as on any vehicle: crew plates, titanium tubs, engine guards,
-  safer tanks, fire bottles, cable controls and heat suppressors are upgrades of the C-27J, and the Osprey has most of them or
-  comes with them ([its record](../aircraft/aircraft-protection.md)).
+  safer tanks, fire bottles, cable controls and heat suppressors are upgrades of the C-27J; the Osprey and the AC-130U have most of
+  them or come with them ([their record](../aircraft/aircraft-protection.md)).
 
 ### Attack runs
 
@@ -535,7 +535,8 @@ a pallet.
 - **Warnings** (AD2): "tracked", "locked on" and "launched", each at most once an hour; a launch always.
 - **Countermeasures** (A16): each launch at the aircraft fires one salvo automatically, late "by eye" if the receiver is out.
   The missile then has the salvo's chance above of being drawn off, for 2,500 ticks. Chaff on the cue makes a lock take 1.5 × as
-  long. The Osprey's infrared jammer makes hits 0.6 as likely with no cartridges; the ECM pod adds × 0.8, and × 1.4 to the lock.
+  long. An infrared jammer makes hits 0.6 as likely with no
+  cartridges, while its load has power; the ECM pod, or radar jammers of the aircraft's own, add × 0.8, and × 1.4 to the lock.
 - **A hit in flight**: 60 damage in four blows on the aircraft's own hit areas. It comes down only with flight control below 0.35,
   every engine out, or body integrity below 0.2, through Vehicle Framework's crash event.
 - **A closed sky** (AD7): a map whose alert reports its airspace blocked refuses take-off. **The launch warning** asks DMS's
@@ -551,7 +552,7 @@ a pallet.
 | --- | --- | --- | --- | --- |
 | V-22 Osprey | Full nav, autopilot, warning, CM, oxygen | none | Its own bill | Its tree: second hook, armour, IR jammer, terrain radar, inlet barrier |
 | C-27J Spartan | Full nav, autopilot, radar, warning, oxygen; CM by an upgrade | none | Its own bill | Its tree: gun kit, bomb cradle, armour, aids |
-| AC-130U Spooky II | Full nav, autopilot, radar, oxygen | none | Its own bill | Its tree: three side guns, engine kit |
+| AC-130U Spooky II | Full nav, autopilot, radar, warning, CM, oxygen, its own radar and infrared jammers | none | Its own bill | Its tree: three side guns, two sensors, engine kit, engine guards, glazing |
 | UH-60M | Full nav, autopilot, warning, CM | none | 2 engines, 2 rotor drives … | Generic refits |
 | C-17 | Full nav, autopilot, radar, warning, CM, oxygen | none | 4 engines, 4 alternators … | Generic refits |
 | C-130, C-295 | Full nav, autopilot, radar, warning, CM, oxygen | none | 4 or 2 engines …; bills | Generic refits |
@@ -910,14 +911,13 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 ## Limits and known gaps
 
 - **Below Full drivetrain, no flight limit applies**, every engine out included (inferred from the code).
-- **The AC-130U has no warning receiver or flares.** Its guns, each an upgrade, never pick a wall by themselves.
+- **The AC-130U's guns never pick a wall by themselves.**
 - **Most kinds of attack run have no aircraft yet** (see the gotchas), and no other faction's aircraft flies one.
 - **The landing check judges only lift-checked aircraft**: never those on rabiosus's framework, nor the Harrier.
 - **A blocked strip** sends an aircraft round, then into a circle; it never looks for another strip by itself.
 - **VTOL Vehicle's airborne state is read under two names** (`IsAirborne` and `IsFlying`); not checked against the installed mod.
 - **A raiders' aircraft lifts off without the rolling check**; one that cannot hover comes down at the next judge.
 - **Night counts twice in aim**: night is also poor visibility, so without a night sight the factor is 0.49 (inferred).
-- **The Osprey's pod and infrared jammer** keep working while their loads are shed. (Its terrain radar lets it fly low: UA10.)
 - **The Chinook's, Caracal's and Griffon's hook and searchlight are ours or their author's by two settings** (ours only by
   default); with **Both**, nothing stops both hooks being used at once.
 - **IRBM's radars never see our aircraft**, and DMS's blockades stay blind to them.

@@ -271,7 +271,7 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
   [`PhobosVehiclePartSupplyDef`][u12] (adds `wholePart`, `kit`, steel and components per health, `work`);
   [`PhobosVehicleBillDef`][u13] (`target`, `size`, `parts`, `nodes`). Its `ConfigErrors` refuses a target that is not a vehicle
   build Def and a node key its tree lacks.
-- **Loadout field**: `fittedOnOlderSaves`. **Vehicle stats of ours** for nodes: `Phobos_SlingKilograms`, `_InfraredJammer`,
+- **Loadout field**: `fittedOnOlderSaves`. **Vehicle stats of ours** for nodes: `Phobos_SlingKilograms`, `_InfraredJammer`, `_RadarJammers`,
   `_TerrainRadar`, `_InletBarrierLoss`, `_KitKilograms`, `_SoftGroundGripBonus`, `Phobos_EmpHardening`.
 - **In `PhobosVehicleRulesDef`**: the weight factor's reference and exponents, the uplifts, the bulk line, the enemy chance, the
   replaced part's health and the bay's share of work.

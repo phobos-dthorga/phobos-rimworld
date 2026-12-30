@@ -127,7 +127,12 @@
       ],
       "go": {"date": "2026-12-30", "words": "I want you to go through, gs-s3, towards, gs-s5, sequentially"},
       "after": ["gs-s2", "gp-s1", "gp-s2", "gp-s3", "gp-s4"],
-      "rows": ["GS19-GS21"]
+      "rows": ["GS19-GS21"],
+      "tests": ["3825", "3826", "3827", "3828", "3829", "3830"],
+      "built": [
+        {"mod": "PhobosFramework", "version": "0.1010.0"},
+        {"mod": "PhobosVehicles", "version": "0.203.0"}
+      ]
     },
     {
       "id": "gs-s6",

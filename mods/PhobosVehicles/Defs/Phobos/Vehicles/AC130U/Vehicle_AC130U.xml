@@ -26,7 +26,7 @@
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_AC130U</defName>
     <label>AC-130U Spooky II</label>
-    <description>Lockheed AC-130U Spooky II: a gunship with four turboprops. It cannot hover: it takes off along a strip of clear, level ground, up to 55 cells at its full weight, and lands on one of 35. Two pilots fly it, and thirteen make its full crew. Plates that stop heavy machine-gun fire stand round the crew, the controls and the ammunition racks; its wings, engines and tail have none. Its three gun positions are empty until a gun is fitted at each: 25 mm, 40 mm and 105 mm. It has no hold and no passenger seats, and its cargo room is for ammunition and stores.</description>
+    <description>Lockheed AC-130U Spooky II: a gunship with four turboprops. It cannot hover: it takes off along a strip of clear, level ground, up to 55 cells at its full weight, and lands on one of 35. Two pilots fly it, and thirteen make its full crew. Plates that stop heavy machine-gun fire stand round the crew, the controls and the ammunition racks; its wings, engines and tail have none. Its three gun positions are empty until a gun is fitted at each: 25 mm, 40 mm and 105 mm. It warns of radars and missiles, jams both kinds of missile guidance, hides part of its engines' heat, and fires chaff and flares once haulers load them. It has no hold and no passenger seats, and its cargo room is for ammunition and stores.</description>
     <graphicData>
       <texPath>Phobos/Vehicles/AC130U/AC130U</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
@@ -42,6 +42,23 @@
          canvas's height over its width. The map reads neither. -->
     <drawProperties>
       <displayRotation>North</displayRotation>
+      <!-- Her heat shields, from new (GS19): one behind the wing at each engine, always drawn. drawSize and offsets are AC130U.layout.json's, printed by
+           scripts/art/vehicle_looks.py xml; tests/test_vehicle_looks.py holds them. -->
+      <graphicOverlays>
+        <li>
+          <graphicData>
+            <texPath>Phobos/Vehicles/AC130U/AC130U_HeatShields</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(28.2791, 2.9767)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(0, 0, -2.5116)</drawOffsetNorth>
+            <drawOffsetEast>(-2.5116, 0, 0)</drawOffsetEast>
+            <drawOffsetSouth>(0, 0, 2.5116)</drawOffsetSouth>
+            <drawOffsetWest>(2.5116, 0, 0)</drawOffsetWest>
+            <layer>1</layer>
+          </graphicData>
+        </li>
+      </graphicOverlays>
     </drawProperties>
     <uiIconScale>0.75</uiIconScale>
     <fillPercent>1</fillPercent>
@@ -73,6 +90,12 @@
       <CargoCapacity>5000</CargoCapacity>
       <RepairRate>0.4</RepairRate>
       <AccelerationRate>0.02</AccelerationRate>
+      <!-- Aboard from new (GS19; the owner's card of 30 Dec 2026, "All of it from new"): her infrared jammer, an AN/AAQ-24 [S], her two radar jammers, an
+           AN/ALQ-172 and an AN/ALQ-196 [S], and heat shields on all four engines [S], which hide a third of their heat, the Spartan's kit's figure [A]. All are
+           in her empty weight. Their power is in her loads below. -->
+      <Phobos_InfraredJammer>1</Phobos_InfraredJammer>
+      <Phobos_RadarJammers>2</Phobos_RadarJammers>
+      <Phobos_ExhaustHeatHidden>0.33</Phobos_ExhaustHeatHidden>
     </vehicleStats>
     <race>
       <baseBodySize>16</baseBodySize>
@@ -1264,11 +1287,16 @@
       <lift>Propeller</lift>
       <pressurised>true</pressurised>
     </cruise>
-    <!-- Instruments, navigation, autopilot and a weather radar, as the C-27J's. Her warning sets, chaff, flares and jammers are
-         slice gs-s5: until then she has none, and no text says she does. -->
+    <!-- Instruments, navigation, autopilot and a weather radar, as the C-27J's. From new too (GS19; the owner's card of 30 Dec 2026, "All of it from new"):
+         radar and missile warning, and chaff and flares [S, FAS and The Aviation Zone]. How many cartridges is not published by either: 120 [A], twice the
+         Spartan's for an aircraft twice her size, in the long programme of eight a salvo. She comes with none loaded, as every aircraft of the player's does. -->
     <avionics>
       <navigation>Full</navigation>
       <autopilot>true</autopilot>
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasureCartridges>120</countermeasureCartridges>
+      <longProgramme>true</longProgramme>
       <radar>true</radar>
       <radarSet>
         <kind>Weather</kind>
@@ -1339,6 +1367,13 @@
             <seesGround>true</seesGround>
           </radar>
         </li>
+        <li>
+          <!-- Her missile warning [S], as the Osprey's: it sees a missile's motor light and nothing else. Apart from the warning receiver in the avionics,
+               so with one shot out the other still warns. -->
+          <kind>LaunchWarning</kind>
+          <role>SensorMount</role>
+          <load>avionics</load>
+        </li>
       </sensors>
       <!-- To another mod's air defence, as potemkinvillager's C-130 [A]: the same airframe. -->
       <airTrack>
@@ -1348,8 +1383,24 @@
         <size>3.2</size>
       </airTrack>
     </avionics>
-    <!-- Her sensors' draw, all [A]. The strike radar starts on standby, as every radar of ours does: silent until it is switched on. -->
+    <!-- Her jammers' and sensors' draw, all [A]: the infrared jammer's is the Osprey's, and each radar jammer draws what the jamming pod does. The strike radar starts on standby, as every radar of ours does: silent until it is switched on. -->
     <loads>
+      <li>
+        <name>infraredJammer</name>
+        <label>infrared jammer</label>
+        <description>Turrets that blind heat-seeking missiles, pointed by the missile warning.</description>
+        <amps>40</amps>
+        <shedOrder>3</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+      <li>
+        <name>radarJammers</name>
+        <label>radar jammers</label>
+        <description>Two jammers that answer the radars aiming at the aircraft with false echoes. They work only in the air. While they work, a jamming pod adds nothing.</description>
+        <amps>30</amps>
+        <shedOrder>3</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_Airborne" />
+      </li>
       <li>
         <name>heatCamera</name>
         <label>heat camera</label>
@@ -1559,8 +1610,12 @@
         </add>
       </li>
     </partRoles>
+    <!-- Fire bottles for the engines and the crew, from new (GS20; the owner's card of 30 Dec 2026, "Fire bottles from new, tanks up to you"): given once, free,
+         to ones already flying too. Liners, foam or nitrogen for her tanks are the player's to fit. -->
     <factoryFittings>
       <li>PhobosFitting_Galley</li>
+      <li>PhobosFitting_SuppressionEngine</li>
+      <li>PhobosFitting_SuppressionCrew</li>
     </factoryFittings>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 </Defs>

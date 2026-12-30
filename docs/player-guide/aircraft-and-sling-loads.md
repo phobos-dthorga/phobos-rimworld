@@ -384,8 +384,8 @@ answers claims to be flying for another faction, one the enemy is not at war wit
 3. **Two go at every missile.** Each is then drawn off or not: **flares lure heat seekers, chaff lures radar-guided ones.** With a working warning
    receiver they go in time and work better; without, they go late and work half as well.
 
-- **60 in a Harrier or Osprey, 128 in a Hind**; the Chinook (120) and Caracal (60) once their **Self-Protection Suite** is fitted.
-- **The Apache, Alligator, SuperCobra and Griffon use their own flares**, once their flare dispensers are fitted. Ours are never loaded.
+- **60 in a Harrier or Osprey, 120 in a Spooky II, 128 in a Hind**; the Chinook (120) and Caracal (60) with their **Self-Protection Suite**.
+- **The Apache, Alligator, SuperCobra and Griffon use their own flares**, once fitted. Ours are never loaded.
 - **Over a map, press the salvo button, or switch on "Automatic chaff and flares"** (off to start): it fires a salvo whenever anything
   is fired at the aircraft, unless one is in the air, so **it uses cartridges fast**. A missile fired while the salvo is in the
   air may go for it, a rocket may go for a flare, and bullets are only dodged.

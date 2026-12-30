@@ -116,7 +116,7 @@ public class AircraftSensorExtension : DefModExtension
 /// </summary>
 public static class AircraftSensors
 {
-    const float WorkingFrom = 0.6f;
+    const float WorkingFrom = AirCombat.WorkingFrom;
 
     static readonly List<AircraftSensorSpec> none = new();
 
@@ -221,7 +221,7 @@ public static class AircraftSensors
 
     static bool Works(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) =>
         comp.PartEfficiency(sensor.role, 1f) >= WorkingFrom
-        && (sensor.load == null || comp.Vehicle.Faction is not { IsPlayer: true } || comp.LoadNamed(sensor.load) == null || comp.LoadActive(sensor.load))
+        && (sensor.load == null || comp.LoadPowers(sensor.load))
         && (sensor.operatorRole == null || SeatWork.Attended(comp.Vehicle, sensor.operatorRole));
 
     /// <summary>How many of her sensors guide her guns now (Framework 0.1009.0): each that works, a radar only while it sends.</summary>

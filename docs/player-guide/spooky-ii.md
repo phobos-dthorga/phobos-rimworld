@@ -1,6 +1,7 @@
 # The Spooky II
 
-**The AC-130U Spooky II: a gunship with four turboprops and a crew of thirteen, armoured where its people are. It circles a place and fires up to three guns
+**The AC-130U Spooky II: a gunship with four turboprops and a crew of thirteen, armoured where its people are, with
+jammers and flares from new. It circles a place and fires up to three guns
 out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is in
 [aircraft and sling loads](aircraft-and-sling-loads.md). [Back to working vehicles](working-vehicles.md).
 
@@ -14,6 +15,7 @@ out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is i
 - **It is no transport.** No hold, no passenger seats and no walk-in cabin: thirteen seats for its crew, and cargo room meant for ammunition and stores.
 - **Both pilots are needed**, and a gunner in each gun's own seat. Each of its [sensors](#its-sensors) needs somebody at it too. The rest of the crew ride.
 - **It is very large**: about 47 cells across its wings. On the ground it stands on 5 by 15 cells, and its wings are drawn over what is beside them.
+- **Its flares start empty.** Make [countermeasure cartridges](aircraft-and-sling-loads.md#air-defence-chaff-and-flares), and haulers load 120.
 - **Raiders never bring one.**
 
 <!-- generated: table spooky-figures -->
@@ -87,12 +89,17 @@ Each works only with somebody in its seat. **Fit one of the last two for a secon
 | --- | --- |
 | Cockpit, control booth and gun deck (its crew) | Heavy machine-gun rounds |
 | Flight controls, hydraulics, avionics and ammunition racks | Heavy machine-gun rounds |
-| Engines and gearboxes | Fragments and pistols |
+| Engines and gearboxes | Fragments and pistols; rifles, with guards fitted |
 | Wings, tail, engine cowlings, nose and wheels | Nothing aimed at it |
 
 - **Its wings hold its fuel, and they are bare.** [How to keep a tank from bursting](vehicle-damage-and-repairs.md#fuel-tanks).
-- **It has no missile warner, chaff, flares or jammer yet.** Keep it away from [air defences](aircraft-and-sling-loads.md#air-defence-chaff-and-flares).
-- **Fire bottles**, for the engines and the crew spaces, are in **Fittings and tunes** after **Firefoam**.
+- **It warns you of radars and missiles, and has chaff and flares**: 120 cartridges, eight at a time. Over a map, press the salvo button or switch on
+  **Automatic chaff and flares** ([how they work](aircraft-and-sling-loads.md#air-defence-chaff-and-flares)).
+- **It jams what aims at it**, in the air and while it has power: automated turrets miss more often, and air defences hit it less. **A gun aimed by a person
+  is not fooled.** A jamming pod adds nothing.
+- **Shields hide a third of its engines' heat**, so its flares work better.
+- **Fire bottles are aboard**, one for the engines and one for the crew. After a fire, refill them.
+- **Fly it at night all the same**: guns aimed by eye are what brings a gunship down.
 
 ## Upgrades
 
@@ -103,8 +110,12 @@ Each works only with somebody in its seat. **Fit one of the last two for a secon
 | **25 mm Gatling gun**, **40 mm Bofors gun**, **105 mm howitzer** | [Its guns](#its-guns): 400, 900 and 1,500 kg carried as cargo, and racks for their rounds |
 | **Television set**, **strike radar** | [Its sensors](#its-sensors): 100 and 250 kg carried as cargo |
 | **Series 3.5 engine kit** | New turbine blades and vanes in all four engines: 9.7% less fuel burned, on the map and between places |
+| **Engine and gearbox guards** (after **aircraft armour**), then **heavy engine guards** (after **heavy aircraft armour**) | All four engines and gearboxes stop rifle rounds, then rifle rounds made to pierce armour. 600 kg each, carried as cargo |
+| **Armoured glazing** (after **aircraft armour**) | The cockpit's glass cracks far less often. 170 kg carried as cargo |
 | **Spall liner** (Combat Extended; after **aircraft armour**) | Ten panels, 250 kg carried as cargo, behind the plates round its crew ([what spall is](truck-armour.md#spall)); re-lined once a tenth is worn |
 
-The fittings other aircraft take go on it too, such as the **early-warning dome** ([avionics](aircraft-and-sling-loads.md#avionics)).
+**Everything at once weighs about 4,900 kg**, nearly all its cargo room: choose, or leave no room for spare rounds.
+
+The fittings other aircraft take go on it too: [safer fuel tanks](vehicle-damage-and-repairs.md#fuel-tanks), or the **early-warning dome** ([avionics](aircraft-and-sling-loads.md#avionics)).
 
 <!-- guide covers: Phobos_AC130U at read-this-first-gotchas -->

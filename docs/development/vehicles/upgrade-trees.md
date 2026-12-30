@@ -19,7 +19,11 @@ flowchart TB
   Gun105["105 mm howitzer"]
   TelevisionSet["Television set"]
   StrikeRadar["Strike radar"]
+  EngineGuards["Engine and gearbox guards"]
+  HeavyEngineGuards["Heavy engine guards"]
+  ArmouredGlazing["Armoured glazing"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
+  EngineGuards --> HeavyEngineGuards
   classDef tiein stroke-dasharray: 5 5
   class PhobosSpallLiner tiein
 ```

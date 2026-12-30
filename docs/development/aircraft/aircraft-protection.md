@@ -574,7 +574,7 @@ D'thorga Vehicles 0.198.0 and D'thorga Framework 0.1000.0, 30 Dec 2026, on the o
   hidden counts in the flare's own worth: 1 ÷ (1 − share). That such a kit helps flares is its maker's claim [P]; by how much is not published.
 - **A third hidden** makes each flare count for half as much again. Her salvo throws six. Fired on the warning, about seven heat-seeking missiles in a hundred get past it, and **about one with
   the shields**. Fired late, by eye, a salvo still draws off about half: the crew's delay is what costs her there.
-- **A stat, for any aircraft**: `Phobos_ExhaustHeatHidden`, raised by an upgrade or set in a vehicle's own Def. The Osprey's Def sets it (`gp-s8.2`), and the AC-130U's factory shields will (`gs-s5`).
+- **A stat, for any aircraft**: `Phobos_ExhaustHeatHidden`, raised by an upgrade or set in a vehicle's own Def. The Osprey's Def sets it (`gp-s8.2`), and the AC-130U's does (`gs-s5`, Vehicles 0.203.0).
 - **What sees by heat sees less of her too**: the F-35B's heat warning finds her from about four fifths of the distance.
 - **It needs the defensive aids**, where this record first had it stand alone. By the owner's rule for trees, two upgrades are linked when one does nothing without the other, and hidden heat does
   nothing yet without flares. **When shoulder missiles are built (RD12), their aim reads `AircraftSignature.Heat` and the link goes.**

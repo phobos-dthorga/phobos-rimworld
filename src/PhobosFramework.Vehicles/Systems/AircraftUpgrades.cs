@@ -10,6 +10,8 @@ public static class AircraftUpgradeDefOf
 {
     public static VehicleStatDef Phobos_SlingKilograms = null!;
     public static VehicleStatDef Phobos_InfraredJammer = null!;
+    /// <summary>Radar jammers built into the aircraft or fitted by a node (Framework 0.1010.0; <see cref="EcmPod"/>); 0 with none.</summary>
+    public static VehicleStatDef Phobos_RadarJammers = null!;
     /// <summary>Chaff and flare dispensers fitted by a node, where the loadout's come only that way (Framework 0.316.0).</summary>
     public static VehicleStatDef Phobos_Countermeasures = null!;
     public static VehicleStatDef Phobos_TerrainRadar = null!;

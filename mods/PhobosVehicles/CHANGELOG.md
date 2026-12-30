@@ -4,6 +4,28 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.203.0] - 2026-12-30 - Draft
+
+The AC-130U Spooky II's defences, slice gs-s5 (docs/development/aircraft/vehicle-ac130u.md, "As built: keeping her alive"), in one commit with D'thorga Framework 0.1010.0, which it needs. The owner's, by card on 30 Dec 2026: "All of it from new" and
+"Fire bottles from new, tanks up to you". How many cartridges, what each draws, weighs and costs are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Every Spooky II warns of radars and missiles, and carries chaff and flares.** It holds 120 cartridges and fires eight at a time, at each missile on the world map, and over a map by its button or by itself. Haulers load it while it is parked.
+- **It jams what aims at it.** Two radar jammers make automated turrets miss more often in the air, and air defences hit it less. An infrared jammer blinds heat-seeking missiles. Both need power. A gun aimed by a person is not fooled.
+- **Shields over all four exhausts hide a third of its engines' heat**, so each flare counts for half as much again. You can see them behind the wing.
+- **Fire bottles for its engines and its crew, free.** Yours get them too, once. One you take off stays off.
+- **Engine and gearbox guards, heavy engine guards and armoured glazing, as upgrades.** They do on its four engines and its cockpit what the C-27J Spartan's do, for 600, 600 and 170 kg carried as cargo.
+
+### Changed
+
+- **The infrared jammers of the V-22 Osprey and the C-27J Spartan stop when their power does.** Before, they worked on with a flat battery.
+
+### Save compatibility
+
+- Safe to update mid-game. A Spooky II you already have gets everything from new by itself, with no cartridges loaded: make countermeasure cartridges at the vehicle parts bench.
+- Before you go back to an older version, take the engine guards and the armoured glazing off.
+
 ## [0.202.0] - 2026-12-30 - Draft
 
 The AC-130U Spooky II's sensors, slice gs-s4 (docs/development/aircraft/vehicle-ac130u.md, "As built: her eyes"), in one commit with D'thorga Framework 0.1009.0, which it needs. The owner's, by card on 30 Dec 2026: "Camera from new, fit the rest" and
@@ -46,6 +68,7 @@ an upgrade, a seat for each gun, no holding back near our own people, and "She d
 
 - Safe to update mid-game. A Spooky II you already have gets the new gunners' seats by itself, with everybody aboard still in a seat.
 - Before you go back to an older version, take its guns off.
+
 ## [0.200.0] - 2026-12-30 - Draft
 
 The V-22 Osprey gets the chaff and flare dispensers the real one has as standard, more of slice gp-s8.2 (GP24 of docs/development/aircraft/aircraft-protection.md, "What gp-s8 built"), on the owner's card of
