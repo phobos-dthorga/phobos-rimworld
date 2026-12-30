@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T22:12:24Z",
+ "checked": "2026-12-30T22:03:34Z",
  "clonesRead": 49,
  "days": 30,
  "findings": [
@@ -14,6 +14,16 @@
    "subject": "Fix CIWS failing after saving with projectiles in flight (#4841)"
   },
   {
+   "commit": "9799ab3",
+   "date": "2026-12-30",
+   "link": "https://github.com/CH4ACKO3/SearchAndRescue/commit/9799ab3",
+   "member": "SearchAndRescueCoordinator.EdgeWeight",
+   "mod": "Search and Rescue",
+   "ours": "src/PhobosMedical/Triage/Patches/NearestHelpsPatches.cs:84",
+   "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
+   "subject": "Skip Smart Medicine searches that cannot change a travelling doctor's assignment"
+  },
+  {
    "commit": "cf74d0d",
    "date": "2026-12-01",
    "link": "https://github.com/dsweber2/EnhancedIdeology/commit/cf74d0d",
@@ -22,76 +32,6 @@
    "ours": "src/PhobosRadio/Services/SeaGriefPatches.cs:34",
    "repository": "https://github.com/dsweber2/EnhancedIdeology",
    "subject": "apostasy and diversity both separate mood+opinion"
-  },
-  {
-   "commit": "85d3f525",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
-   "member": "Process.unplacedResultCount",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Services/OutputGuard.cs:127",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "fixes"
-  },
-  {
-   "commit": "85d3f525",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
-   "member": "Process.targetCount",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Services/BillRepair.cs:61",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "fixes"
-  },
-  {
-   "commit": "85d3f525",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
-   "member": "Process.TrySpawnAtCell",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Patches/TrySpawnAtCellPatch.cs:20",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "fixes"
-  },
-  {
-   "commit": "85d3f525",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
-   "member": "Process.ResetProcess",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Patches/BatchInPartsPatches.cs:24",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "fixes"
-  },
-  {
-   "commit": "85d3f525",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
-   "member": "Process.ExposeData",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Patches/BatchInPartsPatches.cs:10",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "fixes"
-  },
-  {
-   "commit": "85d3f525",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
-   "member": "Process.ApplyIngredientsAndQuality",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Services/OutputGuard.cs:136",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "fixes"
-  },
-  {
-   "commit": "85d3f525",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
-   "member": "Utils.RequirementsStringBase",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosRadio/Services/ValleyTelescope.cs:342",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "fixes"
   },
   {
    "commit": "e88d090e",
@@ -179,7 +119,7 @@
    "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
    "member": "VehicleCaravanTicksPerMoveUtility.GetTicksPerMove",
    "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Service/Patches.cs:403",
+   "ours": "src/PhobosFramework.Vehicles/Service/Patches.cs:410",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-416: Refactor world pathfinder to waylith jobs."
   },
@@ -192,56 +132,6 @@
    "ours": "src/PhobosFramework.Vehicles/Camp/NightDriving.cs:305",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-416: Refactor world pathfinder to waylith jobs."
-  },
-  {
-   "commit": "3b63951",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2/commit/3b63951",
-   "member": "WorldComponent_GravshipCombat.warplatformTick",
-   "mod": "Vanilla Gravship Expanded - Chapter 2",
-   "ours": "src/PhobosRadio/Space/GravshipThreatOrbit.cs:27",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2",
-   "subject": "fixes"
-  },
-  {
-   "commit": "3b63951",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2/commit/3b63951",
-   "member": "WorldComponent_GravshipCombat.incomingWarplatform",
-   "mod": "Vanilla Gravship Expanded - Chapter 2",
-   "ours": "src/PhobosRadio/Space/GravshipThreatOrbit.cs:26",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2",
-   "subject": "fixes"
-  },
-  {
-   "commit": "3b63951",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2/commit/3b63951",
-   "member": "WorldComponent_GravshipCombat.activeThreatDef",
-   "mod": "Vanilla Gravship Expanded - Chapter 2",
-   "ours": "src/PhobosRadio/Space/GravshipThreatOrbit.cs:28",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2",
-   "subject": "fixes"
-  },
-  {
-   "commit": "3b63951",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2/commit/3b63951",
-   "member": "WorldComponent_GravshipCombat.AddVisibility",
-   "mod": "Vanilla Gravship Expanded - Chapter 2",
-   "ours": "src/PhobosRadio/Services/TelescopeTies/TelescopeGravships.cs:25",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2",
-   "subject": "fixes"
-  },
-  {
-   "commit": "3b63951",
-   "date": "2026-11-30",
-   "link": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2/commit/3b63951",
-   "member": "MapParent_WarPlatform.defeated",
-   "mod": "Vanilla Gravship Expanded - Chapter 2",
-   "ours": "src/PhobosRadio/Space/GravshipThreatOrbit.cs:24",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2",
-   "subject": "fixes"
   }
  ],
  "format": 1,
