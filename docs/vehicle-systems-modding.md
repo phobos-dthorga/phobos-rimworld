@@ -1952,7 +1952,7 @@ To give your own forward gun a run, add the extension to its `Vehicles.VehicleTu
 ### Bombs, rockets and missiles
 
 Nine kinds ship: `PhobosAttackRun_GunLine`, `_Rockets`, `_Bombs`, `_Incendiary`, `_Drums`, `_Cluster`, `_Guided`, `_Seeker` and `_Heavy`. **The C-27J
-carries drums, fire bombs, cluster bombs and the heavy bomb; no aircraft of ours carries the others yet**. The dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
+carries drums, plain bombs, fire bombs, cluster bombs and the heavy bomb; no aircraft of ours carries the others yet**. The dev action **Aircraft: fit a test load...** hangs one of each on any aircraft, from the Defs in `AttackRuns_Stores.xml`.
 Something an aircraft lets go of names its kind on its own ThingDef:
 
 ```xml
@@ -1980,7 +1980,7 @@ Something an aircraft lets go of names its kind on its own ThingDef:
 | --- | --- |
 | `shape` | `GunLine`, `Rockets`, `Bombs`, `Fire`, `Bomblets`, `Guided`, `Seeker` or `Heavy`. |
 | `releaseCells`, `storeSpeed` | How far short of its place it leaves, and its speed under its own motor. **Left at 0, both follow from the fall**: the aircraft's speed and height, with no drag. |
-| `perRelease`, `keepLanes` | One at a time or a pair (1), and whether each keeps the lane of the place it hung in. |
+| `perRelease`, `keepLanes` | One at a time or a pair (1), and whether each keeps the lane of the place it hung in. Two leave together only from different sides: from one station, as a cargo hold, they leave one after another at half the gap. |
 | `gapCells`, `leastGapCells`, `mostGapCells` | The gap along the line, and how far the player's drag may close or open it (4, 2, 16). |
 | `storesAPass`, `salvoes` | The most a pass lets go (24), and the choices offered: `One`, `Pair`, `Half`, `All`. |
 | `maxTargets`, `noseDegrees`, `secondsBetween` | For guided kinds: targets a run takes (1), how far off the nose one may lie (60) and the time between two leaving (1.5). |

@@ -11,12 +11,6 @@
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="PhobosHung_BombPlain"]/costList</xpath>
-    <value>
-      <FSX>20</FSX>
-    </value>
-  </Operation>
-  <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="PhobosHung_BombLaser"]/costList</xpath>
     <value>
       <FSX>20</FSX>
@@ -32,12 +26,6 @@
     <xpath>Defs/ThingDef[defName="PhobosHung_BombSatelliteHeavy"]/costList</xpath>
     <value>
       <FSX>99</FSX>
-    </value>
-  </Operation>
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="PhobosMunition_CaseLight"]/statBases</xpath>
-    <value>
-      <Bulk>20</Bulk>
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">
@@ -80,12 +68,6 @@
     <xpath>Defs/ThingDef[defName="PhobosHung_GunPodGAU"]/statBases</xpath>
     <value>
       <Bulk>50</Bulk>
-    </value>
-  </Operation>
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="PhobosHung_BombPlain"]/statBases</xpath>
-    <value>
-      <Bulk>30</Bulk>
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">

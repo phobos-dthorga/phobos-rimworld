@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The Mk 82 with Combat Extended (docs/development/aircraft/ramp-bombs.md, RB31): part of its explosive is FSX, 0.23 a kilogram of real explosive beside the chemfuel
+       (the owner's ratio of 2 Nov 2026), and each has its bulk [A]. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombPlain"]/costList</xpath>
+    <value>
+      <FSX>20</FSX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosMunition_CaseLight"]/statBases</xpath>
+    <value>
+      <Bulk>20</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_BombPlain"]/statBases</xpath>
+    <value>
+      <Bulk>30</Bulk>
+    </value>
+  </Operation>
+</Patch>

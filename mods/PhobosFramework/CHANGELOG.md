@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1011.0] - 2026-12-30 - Draft
+
+What rows of plain bombs from a cargo hold stand on, slice rb-s4.2 (docs/development/aircraft/ramp-bombs.md, RB31), in one commit with D'thorga Vehicles 0.204.0. The owner's card of 30 Dec 2026: "One after another". No setting is added, removed or given a new default.
+
+### Changed
+
+- **One bombing run drops up to 28 bombs**, where it was 24.
+
+### Fixed
+
+- **Two bombs from one place no longer land on the same spot.** Bombs leave in pairs, one from each side. Two from one pylon or from a cargo hold now leave one after the other, closer together, so the ground is covered as well as before.
+
+### For modders
+
+- An attack run kind with perRelease 2 pairs only what hangs at different distances from the middle; the rest leave singly at half of gapCells, never under leastGapCells. It is in docs/vehicle-systems-modding.md, beside perRelease.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1010.0] - 2026-12-30 - Draft
 
 What the AC-130U Spooky II's defences stand on, slice gs-s5 (docs/development/aircraft/vehicle-ac130u.md, "As built: keeping her alive"), in one commit with D'thorga Vehicles 0.203.0. The rules are the agent's, on the owner's card of 30 Dec 2026, "All of it from new".

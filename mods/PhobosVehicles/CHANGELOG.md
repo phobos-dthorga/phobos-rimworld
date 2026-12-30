@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.204.0] - 2026-12-30 - Draft
+
+Rows of plain bombs for the C-27J Spartan, slice rb-s4.2 (the last piece of rb-s4; docs/development/aircraft/ramp-bombs.md, RB31), in one commit with D'thorga Framework 0.1011.0, which it needs. The owner's, by card on 30 Dec 2026: "One after another", the cost of the other aircraft's Mk 82s,
+"Mortars alone", and the picture, "half as fat again". The 28 in one pass and the work each takes are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **The C-27J Spartan drops rows of Mk 82 bombs, up to 28 in one pass.** Fit the bomb cradle and roller floor and put them on hold and ramp in the load screen. They go out one after another in a row about 80 cells long, or longer if you drag it.
+- **The Mk 82 bomb and its 230 kg case**, made at a machining table once you know mortars: 280 steel for the case, then 300 chemfuel and 2 components, and 20 FSX with Combat Extended. Arms dealers may sell both.
+
+### Save compatibility
+
+- Safe to update mid-game. Before you go back to an older version, take the Mk 82 bombs out of the aircraft: they and their cases vanish without this one.
+
 ## [0.203.0] - 2026-12-30 - Draft
 
 The AC-130U Spooky II's defences, slice gs-s5 (docs/development/aircraft/vehicle-ac130u.md, "As built: keeping her alive"), in one commit with D'thorga Framework 0.1010.0, which it needs. The owner's, by card on 30 Dec 2026: "All of it from new" and

@@ -135,7 +135,7 @@
           "id": "f35-s3.4",
           "name": "The first weapons, with their parts, their trade tag and their rows",
           "rows": ["JW17", "JW20-JW22"],
-          "waits": ["their pictures (piece f35-s10.2, up to US$2.50); their Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
+          "waits": ["their pictures (piece f35-s10.2, up to US$2.50), but for the Mk 82 and its case, in the game since PhobosVehicles 0.204.0 (piece rb-s4.2); the others' Defs are written, in mods-in-progress/PhobosVehicles-F35B"]
         },
         {
           "id": "f35-s3.5",

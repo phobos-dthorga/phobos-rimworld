@@ -58,7 +58,31 @@ public static class ReleaseRule
         return Math.Max(0, Math.Min(Math.Min(wanted, aboard), most));
     }
 
-    public static int Groups(int count, int perRelease) => count <= 0 ? 0 : (count + Math.Max(1, perRelease) - 1) / Math.Max(1, perRelease);
+    /// <summary>Two things whose lanes are nearer than this share one, cells.</summary>
+    const double SameLane = 0.5;
+
+    /// <summary>The release each belongs to. So many leave at once only where each has a lane of its own: two let go together from one lane would come
+    /// down in one place, so they leave one after the other (Framework 0.1011.0; RB31, the owner's card of 30 Dec 2026).</summary>
+    static int[] Releases(IReadOnlyList<double> lanes, int perRelease)
+    {
+        int each = Math.Max(1, perRelease), first = 0;
+        var release = new int[lanes.Count];
+        for (int i = 1; i < lanes.Count; i++)
+        {
+            bool joins = i - first < each;
+            for (int j = first; joins && j < i; j++) joins = Math.Abs(lanes[j] - lanes[i]) >= SameLane;
+            release[i] = joins ? release[i - 1] : release[i - 1] + 1;
+            if (!joins) first = i;
+        }
+        return release;
+    }
+
+    /// <summary>How many releases these lanes make.</summary>
+    public static int Groups(IReadOnlyList<double> lanes, int perRelease) => lanes.Count == 0 ? 0 : Releases(lanes, perRelease)[lanes.Count - 1] + 1;
+
+    /// <summary>The kind's own gap for so many in so many releases: where a kind that lets go of a pair has to let them all go singly, that much
+    /// closer, so the ground is covered as densely.</summary>
+    public static double UsualGap(int count, int groups, int perRelease, double usual) => count > 1 && groups == count ? usual / Math.Max(1, perRelease) : usual;
 
     /// <summary>The gap between releases that puts the first and the last this far either side of the point (AR2: the drag's length); the kind's
     /// own gap where nothing was dragged, and never outside its limits.</summary>
@@ -71,17 +95,18 @@ public static class ReleaseRule
 
     /// <summary>
     /// A stick or a salvo centred on the point (AR20, AR21): releases evenly spaced along the line, each of so many at once, each thing in the lane
-    /// of the place it hung in. An odd last one falls on the centre line, unless each keeps its own lane (a rocket flies straight from its pod).
+    /// of the place it hung in. One that leaves alone falls on the centre line, unless each keeps its own lane (a rocket flies straight from its pod).
     /// <paramref name="ahead"/> is how far before it lands each leaves.
     /// </summary>
     public static List<ReleaseDrop> Stick(IReadOnlyList<double> lanes, int perRelease, double gap, double ahead, bool keepLanes)
     {
-        int each = Math.Max(1, perRelease), groups = Groups(lanes.Count, each);
+        int[] release = Releases(lanes, perRelease);
+        int groups = lanes.Count == 0 ? 0 : release[lanes.Count - 1] + 1;
         var drops = new List<ReleaseDrop>(lanes.Count);
         for (int i = 0; i < lanes.Count; i++)
         {
-            int group = i / each;
-            bool alone = each == 1 || (i == lanes.Count - 1 && i % each == 0);
+            int group = release[i];
+            bool alone = (i == 0 || release[i - 1] != group) && (i == lanes.Count - 1 || release[i + 1] != group);
             double along = (group - (groups - 1) / 2.0) * gap;
             drops.Add(new ReleaseDrop(along, alone && !keepLanes ? 0 : lanes[i], along - ahead, group));
         }

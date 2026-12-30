@@ -47,11 +47,19 @@ Both are exported by [export_f35b.py](../export_f35b.py) (`--try 1` or `--try 2`
 | The nozzle turned down | The same | 2 | US$0.60 | nothing: she is picked |
 | The canopy open; the probe out; the reflector mounts | The same | 2 each | US$1.80 | nothing; the probe for slice `f35-s11` |
 | **Her body and doors together** | | | **US$4.20 of US$5.00** | |
-| Pylon, missile rail, gun pod, Mk 82, GBU-12, GBU-32, GBU-31 | Paid, 2K, each drawn alone on white, nose up | 2 each | US$2.10 | Nothing: **up to US$2.50 for the seven**, a cap of their own beside the US$5 [O, card `f35-weapon-pictures`, 30 Dec 2026] |
+| Pylon, missile rail, gun pod, GBU-12, GBU-32, GBU-31 (the Mk 82 is drawn by script: below) | Paid, 2K, each drawn alone on white, nose up | 2 each | US$1.80 | Nothing: **up to US$2.50 for the seven, US$0.09 of it spent**, a cap of their own beside the US$5 [O, card `f35-weapon-pictures`, 30 Dec 2026] |
 | Three bomb cases, two guidance kits | Free: the pictures D'thorga Patches already has, under new names | | | |
 | Icons | Local, in the night queue | | | what each stands for |
 
 **One picture serves each store twice**: as it lies on the ground and, drawn at its real length, as it hangs and falls. So a weapon is drawn nose up on a square canvas, filling its height.
 Her bays' open doors are beneath her and are drawn only where they stick out past the body.
+
+## The Mk 82 (30 Dec 2026)
+
+Made first, for the C-27J's rows (piece `rb-s4.2` of [bombs from the ramp](../../../docs/development/aircraft/ramp-bombs.md)). **It ships as a drawing by script**, [draw_mk82_bomb.py](../draw_mk82_bomb.py), free, half as fat again as life [O].
+
+- **Two paid tries, US$0.09, both refused by the owner** (OpenAI, 1,024 x 1,536): asked for by plain shapes as a slim teardrop, they came out fat in the middle and pointed. Not kept on an art branch: the shape is wrong and no part of them is worth having.
+- **A second request, which followed a plan drawn to scale and called the thing a bomb, was refused by OpenAI's safety filter** ("violence"), at no cost. It was not reworded to get past the filter.
+- **So the guided bombs may be refused too.** What worked: general dimensions in a script, the outline from a photograph the owner showed (never uploaded), three flat tones and a dark outline. The GBU-12, GBU-32 and GBU-31 share this body.
 
 **Vehicle lights, damage and paint** follow [the art rules](../../AGENTS.md); the full-size tries go to the art branches with the pick.

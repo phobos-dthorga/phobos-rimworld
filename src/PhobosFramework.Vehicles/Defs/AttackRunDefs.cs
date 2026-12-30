@@ -65,7 +65,7 @@ public class PhobosAttackRunKindDef : Def
     public float releaseCells;
     /// <summary>How fast it flies by its own motor, cells a second; 0 for one that only falls.</summary>
     public float storeSpeed;
-    /// <summary>How many leave at once: 1, or a pair, one from each side.</summary>
+    /// <summary>How many leave at once: 1, or a pair, one from each side. Two from one station leave one after the other, at half the gap (Framework 0.1011.0).</summary>
     public int perRelease = 1;
     /// <summary>The cells between one release and the next along the line, where the player stretched nothing, and the least and most a stretch
     /// makes of them (AR2).</summary>
@@ -74,8 +74,8 @@ public class PhobosAttackRunKindDef : Def
     public int storesAPass = 24;
     /// <summary>What the player may choose a pass lets go, the first being the choice until they do. Empty: one.</summary>
     public List<ReleaseSalvo> salvoes = new();
-    /// <summary>Each keeps the lane of the place it hung in, the odd last one too (a rocket flies straight from its pod); else the odd last one
-    /// falls on the centre line.</summary>
+    /// <summary>Each keeps the lane of the place it hung in, one that leaves alone too (a rocket flies straight from its pod); else one that leaves
+    /// alone falls on the centre line.</summary>
     public bool keepLanes;
     /// <summary>For guided kinds: how many targets one run takes, how far off her nose a target may lie as its weapon leaves (degrees), and the
     /// seconds between one leaving and the next.</summary>

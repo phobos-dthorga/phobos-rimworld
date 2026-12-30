@@ -42,6 +42,40 @@ public class ReleaseRuleTests
     }
 
     [Fact]
+    public void AHoldFullOfBombsLeavesOneAfterAnother()
+    {
+        // Twenty-eight on one rack, for a kind that lets go of pairs (RB31): no two come down in one place, and the row is as dense as in pairs.
+        var lanes = new double[28];
+        int groups = ReleaseRule.Groups(lanes, 2);
+        Assert.Equal(28, groups);
+        double gap = ReleaseRule.Gap(0, groups, ReleaseRule.UsualGap(28, groups, 2, 6), 3, 14);
+        Assert.Equal(3, gap, 9);
+        List<ReleaseDrop> drops = ReleaseRule.Stick(lanes, 2, gap, 40, keepLanes: false);
+        Assert.Equal(28, drops.Select(d => d.Along).Distinct().Count());
+        Assert.Equal((-40.5, 40.5), (drops[0].Along, drops[27].Along));
+        Assert.All(drops, d => Assert.Equal(0, d.Aside));
+    }
+
+    [Fact]
+    public void APairFromBothSidesStillLeavesTogether()
+    {
+        double[] lanes = { -3, 3, -3, 3 };
+        Assert.Equal(2, ReleaseRule.Groups(lanes, 2));
+        Assert.Equal(6, ReleaseRule.UsualGap(4, 2, 2, 6));
+        Assert.Equal(new[] { 0, 0, 1, 1 }, ReleaseRule.Stick(lanes, 2, 6, 40, keepLanes: false).Select(d => d.Group));
+    }
+
+    [Fact]
+    public void WhatIsLeftOnOneSideLeavesSingly()
+    {
+        // Three under the left wing and one under the right.
+        List<ReleaseDrop> drops = ReleaseRule.Stick(new double[] { -3, 3, -3, -3 }, 2, 6, 40, keepLanes: false);
+        Assert.Equal(new[] { 0, 0, 1, 2 }, drops.Select(d => d.Group));
+        Assert.Equal(new double[] { -3, 3, 0, 0 }, drops.Select(d => d.Aside));
+        Assert.Equal(4, drops.Select(d => (d.Along, d.Aside)).Distinct().Count());
+    }
+
+    [Fact]
     public void ARocketKeepsItsPodsLaneEvenAlone() =>
         Assert.Equal(1.5, ReleaseRule.Stick(new[] { -1.5, 1.5, 1.5 }, 2, 4, 45, keepLanes: true)[2].Aside);
 

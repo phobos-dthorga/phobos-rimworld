@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Munitions any aircraft of ours carries, and the two bases every one is built on (D'thorga Vehicles 0.204.0, piece rb-s4.2; docs/development/aircraft/ramp-bombs.md,
+       RB31, and vehicle-f35b-stores.md, JW20 to JW22). The F-35B's others wait in mods-in-progress and build on these bases.
+       The Mk 82 is one bomb for every aircraft: the C-27J's rows now, the F-35B's wings later. A case at its real empty weight in steel, 0.5 kg a unit; 300 chemfuel
+       and 2 components as the Harrier's and the A-10's Mk 82 (the owner's figures of 2 Nov 2026, kept by card on 30 Dec 2026), some FSX beside them with Combat
+       Extended (Mods/CombatExtended/Patches/Munitions.xml); mortars alone to make it (the owner, the same day). Damage, blast and work are authored [A].
+       It bursts in store where fire or a hit sets it off, as the game's shells do. Names are saved: never rename one. -->
+  <ThingDef Name="PhobosMunitionPartBase" ParentName="ResourceBase" Abstract="True">
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeTags>
+      <li>DThorga_Munitions</li>
+    </tradeTags>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef Name="PhobosMunitionBase" ParentName="PhobosMunitionPartBase" Abstract="True">
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <drawerType>MapMeshOnly</drawerType>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosMunitionPartBase">
+    <defName>PhobosMunition_CaseLight</defName>
+    <label>230 kg bomb case</label>
+    <description>The empty steel body of a 500 lb bomb, forged and machined, with no filling, fuze or fins yet.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Munitions/CaseLight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>4</stackLimit>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>140</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>1000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>280</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Mortars</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosMunitionBase">
+    <defName>PhobosHung_BombPlain</defName>
+    <label>Mk 82 bomb</label>
+    <description>A 230 kg bomb with fins and nothing to steer it. It falls where the aircraft that let it go was heading.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Munitions/BombPlain</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5, 1.5)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>230</Mass>
+      <Flammability>1</Flammability>
+      <WorkToMake>1500</WorkToMake>
+    </statBases>
+    <costList>
+      <PhobosMunition_CaseLight>1</PhobosMunition_CaseLight>
+      <Chemfuel>300</Chemfuel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Mortars</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_Bomb</storeClass>
+        <plainly>230 kg bomb, unguided</plainly>
+        <outsideSquareMetres>0.10</outsideSquareMetres>
+        <outsideLoss>0.03</outsideLoss>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_Bombs</kind>
+        <damageAmount>60</damageAmount>
+        <blastRadius>4.9</blastRadius>
+        <fallingPath>Phobos/Vehicles/Munitions/BombPlain</fallingPath>
+        <drawLength>2.6</drawLength>
+        <drawWidth>0.6</drawWidth>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>4.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <damageAmountBase>60</damageAmountBase>
+        <startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+        <startWickOnDamageTaken>
+          <li>Flame</li>
+        </startWickOnDamageTaken>
+        <wickTicks>70~150</wickTicks>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

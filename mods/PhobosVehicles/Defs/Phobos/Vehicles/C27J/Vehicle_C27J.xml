@@ -654,11 +654,13 @@
             <classes>
               <li>PhobosStoreClass_LargeBomb</li>
               <li>PhobosStoreClass_PalletLoad</li>
+              <li>PhobosStoreClass_Bomb</li>
               <li>PhobosStoreClass_Incendiary</li>
               <li>PhobosStoreClass_ClusterBomb</li>
             </classes>
-            <!-- Twelve of each on the rollers [A] (0.187.0, RB31). -->
+            <!-- Twelve of each on the rollers [A] (0.187.0, RB31), and 28 plain bombs, as an An-12's crews carried [S] (0.204.0). -->
             <racks>
+              <li><storeClass>PhobosStoreClass_Bomb</storeClass><most>28</most></li>
               <li><storeClass>PhobosStoreClass_Incendiary</storeClass><most>12</most></li>
               <li><storeClass>PhobosStoreClass_ClusterBomb</storeClass><most>12</most></li>
             </racks>

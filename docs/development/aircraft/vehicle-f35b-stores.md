@@ -220,8 +220,10 @@ with its reason.
 - **What is in a bay is never drawn**: it is under her. The open doors, where they stick out past the body, will be her own pictures, shown by the state `PhobosBaysOpen`.
 - **Her stations were measured on her pictures**: they sit 0.3 to 0.5 cells further back than first written, since the wings sweep.
 
-**Her first weapons are written and wait for their pictures** (`f35-s3.4`), in [`mods-in-progress`](../../../mods-in-progress/README.md): the gun pod, Mk 82, GBU-12, GBU-32
-and GBU-31, her pylon and rail, and five parts: three bomb cases and two guidance kits. Costs follow [the Mk. 82's rule](../archive/aircraft-munitions.md): the case at its real
+**The Mk 82, its 230 kg case and the bases every munition builds on are in the game** (D'thorga Vehicles 0.204.0, piece `rb-s4.2`), for [the C-27J's rows](ramp-bombs.md): mortars alone to make it, and drawn by script. Hers is the same item.
+
+**Her other first weapons are written and wait for their pictures** (`f35-s3.4`), in [`mods-in-progress`](../../../mods-in-progress/README.md): the gun pod, GBU-12, GBU-32
+and GBU-31, her pylon and rail, and four parts: two bomb cases and two guidance kits. Costs follow [the Mk. 82's rule](../archive/aircraft-munitions.md): the case at its real
 empty weight in steel, 3.5 chemfuel a kilogram of real explosive, with 0.23 FSX beside it under Combat Extended. The parts are our own Defs, not D'thorga Patches' [A],
 as those exist only beside another author's aircraft. Their pictures are used again. The 450 kg case is authored at 245 kg, from about 202 kg of
 explosive in the real Mk 83 [C, **unverified**]. **Arms dealers** (JW21) are the game's two combat suppliers, on the road and in orbit; an industrial outlander town has some one

@@ -101,6 +101,19 @@ public sealed class RunPlan
     public double FirstAt => Drops.Count > 0 ? Drops[0].leaves : -Kind.aimAheadCells;
     public double LastAt => Drops.Count > 0 ? Drops[Drops.Count - 1].leaves : Gun.Length - Kind.aimAheadCells;
 
+    /// <summary>How far the mark of one lies from the nearest other's, cells; 0 with no other.</summary>
+    public double Apart(int index)
+    {
+        double least = double.PositiveInfinity;
+        for (int i = 0; i < Drops.Count; i++)
+        {
+            if (i == index) continue;
+            double along = Drops[i].along - Drops[index].along, aside = Drops[i].aside - Drops[index].aside;
+            least = Math.Min(least, Math.Sqrt(along * along + aside * aside));
+        }
+        return double.IsInfinity(least) ? 0 : least;
+    }
+
     /// <summary>How far on from there the last one lands: she is off the line once she is past it.</summary>
     public double PastEnd => !Stores ? Kind.aimAheadCells : Targeted ? 0 : Math.Max(0, Furthest - LastAt);
 
@@ -174,7 +187,8 @@ public sealed class RunPlan
         {
             var lanes = new List<double>(order.Count);
             for (int i = 0; i < order.Count; i++) lanes.Add(order[i].Lane);
-            double gap = ReleaseRule.Gap(aims?.Stretch ?? 0, ReleaseRule.Groups(order.Count, kind.perRelease), kind.gapCells, kind.leastGapCells, kind.mostGapCells);
+            int groups = ReleaseRule.Groups(lanes, kind.perRelease);
+            double gap = ReleaseRule.Gap(aims?.Stretch ?? 0, groups, ReleaseRule.UsualGap(lanes.Count, groups, kind.perRelease, kind.gapCells), kind.leastGapCells, kind.mostGapCells);
             List<ReleaseDrop> stick = ReleaseRule.Stick(lanes, kind.perRelease, gap, kind.releaseCells > 0 ? kind.releaseCells : thrown, kind.keepLanes);
             for (int i = 0; i < stick.Count; i++) drops.Add(new PlannedDrop(stick[i], order[i].Station));
         }

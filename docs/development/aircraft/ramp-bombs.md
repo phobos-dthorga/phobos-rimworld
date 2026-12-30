@@ -1,8 +1,8 @@
 # Bombs from the ramp: the C-27J Spartan as a bomber (29 Dec 2026)
 
-**Status (30 Dec 2026):** built, but for one piece. **Built:** the large burst, the heavy bomb run, three very large bombs filled
-in her hold, fuel drums, and rows of fire bombs and cluster bombs. **Not built:** rows of plain bombs (`rb-s4.2`), and the sketch
-`rb-s6`. **Waits on:** the F-35B's Mk 82 bomb and its picture. The cost of one very large burst is not measured yet.
+**Status (30 Dec 2026):** every firm slice is built: the large burst, the heavy bomb run, three very large bombs filled in her
+hold, fuel drums, and rows of plain bombs, fire bombs and cluster bombs. **Not built:** the sketch `rb-s6`. The cost of one very
+large burst is not measured yet.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[P]** a primary source; **[S]** another named
 source; **[C]** general knowledge, unsourced; **[code]** read in our code. Web sources were read as search summaries on 29 Dec 2026, not page by page.
@@ -185,7 +185,7 @@ or the bombs' filling was on the main thread at all. The one method of the store
 | --- | --- |
 | `rb-s1`, `rb-s2` | None: test bombs wear the game's own shell picture. The flash, dust and smoke are drawn by code and the game's own flecks |
 | `rb-s3` | Three bombs, seen from above and falling; one case for all three; the fit's icon, drawn by script |
-| `rb-s4` | A fire bomb and a cluster bomb. The Mk 82's picture comes with the F-35B's weapons (`f35-s10.2`) |
+| `rb-s4` | A fire bomb and a cluster bomb. The Mk 82 is drawn by script |
 | `rb-s5` | A pallet of drums |
 | All | One sound of its own for a very large burst, near and far; the game's largest stands in until then |
 
@@ -202,7 +202,7 @@ In `config/designs/rb.json`. The owner's go of 29 Dec 2026 covers every firm one
 | `rb-s1` | The large burst: zones, above or on the ground, felled trees, crater, ringing ears, who runs | RB1 to RB13 | - |
 | `rb-s2` | The heavy bomb run: slowed fall, wind, guidance, the three rings, its setting, test bombs | RB14 to RB22 | `rb-s1` |
 | `rb-s3` | The cradle and the three bombs, built and filled in her hold | RB23 to RB30 | `rb-s2`, pictures |
-| `rb-s4` | Racks: rows of ordinary bombs, fire bombs and cluster bombs | RB31 | `rb-s3`, pictures, the Mk 82 (`f35-s3`) |
+| `rb-s4` | Racks: rows of ordinary bombs, fire bombs and cluster bombs | RB31 | `rb-s3`, pictures |
 | `rb-s5` | Pallets of fuel drums | RB32 | `rb-s3`, a picture |
 | `rb-s6` | Sketch: who else hears it, other transports, missiles on pallets | RB33, RB34 | `rb-s3` |
 
@@ -280,6 +280,22 @@ In `config/designs/rb.json`. The owner's go of 29 Dec 2026 covers every firm one
 - **After the game's mortars and her own research**, not the very large bombs'.
 - **Any trader of munitions sells them**, caravans too: at 230 kg one can be carried.
 - **To see it**: test rows 3337 and 3338.
+
+**`rb-s4.2`** (Framework 0.1011.0 and D'thorga Vehicles 0.204.0, 30 Dec 2026): rows of plain bombs. The owner's choices, by card that day (the agent's lean in bold):
+
+| Question | Options | Answer [O] |
+| --- | --- | --- |
+| How do they leave the ramp? | **One after another** · In pairs, side by side · A choice on each run | One after another |
+| What does a Mk 82 cost? | **As the other aircraft's Mk 82s** (280 steel, 300 chemfuel, 2 components; 20 FSX with Combat Extended) · A lighter filling (100 chemfuel) · Lighter on every aircraft | As the others: a full row is 7,840 steel, 8,400 chemfuel and 56 components |
+| Which research? | **Mortars alone** · Mortars and the C-27J's · A project of its own | Mortars alone |
+
+- **The bomb came in before the F-35B.** She keeps no second one: hers is this item, in `Munitions.xml` with the bases every other munition builds on.
+- **A fault in the design was found first**: the bombing run lets go of pairs, one from each side, and a hold is one station, so both of a pair would have come down in one cell. Two things now leave together only from different sides;
+  from one station they leave singly, at half the gap, which covers the ground as densely. It holds for any aircraft: two bombs under one pylon too.
+- **All 28 in one pass**, where the run's limit was 24 [A]. The row is 81 cells long as it stands, and up to 14 cells between bombs when dragged.
+- **Its picture is drawn by script** [O], `assets/phobos-vehicles/draw_mk82_bomb.py`, to scale and then half as fat again. The owner refused two paid tries ("Neither of these look like the Mk. 82"), and the service refused a third request for naming a bomb
+  ([what was spent and learnt](../../../assets/phobos-vehicles/requests/f35b-paid-record.md#the-mk-82-30-dec-2026)).
+- **To see it**: test rows 3831 and 3832.
 
 ## What a next game would need
 

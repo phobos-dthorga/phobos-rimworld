@@ -236,7 +236,7 @@
       <key>BombCradle</key>
       <label>Bomb cradle and roller floor</label>
       <displayLabel>true</displayLabel>
-      <description>A cradle on rollers down to the ramp, for one very large bomb, or up to twelve pallets of fuel drums, fire bombs or cluster bombs. A very large bomb is filled and fuzed in the hold on the ground. What lies there is let go on an attack run, or shed unarmed in an emergency. No vehicle fits in the hold beside it. Fills the hold: either this, the stretchers, the gun kit or the fire-fighting tank.</description>
+      <description>A cradle on rollers down to the ramp, for one very large bomb, up to 28 Mk 82 bombs, or up to twelve pallets of fuel drums, fire bombs or cluster bombs. A very large bomb is filled and fuzed in the hold on the ground. What lies there is let go on an attack run, or shed unarmed in an emergency. No vehicle fits in the hold beside it. Fills the hold: either this, the stretchers, the gun kit or the fire-fighting tank.</description>
       <icon>Phobos/Vehicles/C27J/Upgrades/BombCradle</icon>
       <work>3000</work>
       <gridCoordinate>(17, 2)</gridCoordinate>

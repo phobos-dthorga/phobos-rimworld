@@ -112,5 +112,10 @@ public partial class CompPhobosFlight
                 new("strayed", Math.Sqrt(strayed.Along * strayed.Along + strayed.Aside * strayed.Aside)),
             });
         }
+        // No two of a pass are meant for one place (Framework 0.1011.0): two from one station once were.
+        if (plan.Targeted || plan.Heavy || plan.Count < 2) return;
+        double apart = plan.Apart(index);
+        if (Seen.WantsResult("aircraft.run-apart", apart >= 1, v, seen))
+            Seen.Result("aircraft.run-apart", apart >= 1, v, weapon.Label, seen, new List<KeyValuePair<string, double>> { new("apart", apart), new("aPass", plan.Count) });
     }
 }

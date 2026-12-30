@@ -96,7 +96,8 @@
           "id": "rb-s4.2",
           "name": "Rows of plain bombs, the F-35B's own Mk 82, up to twenty-eight",
           "rows": ["RB31"],
-          "waits": ["the F-35B's Mk 82 and its picture (pieces f35-s3.4 and f35-s10.2)"]
+          "tests": ["3831", "3832"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1011.0"}, {"mod": "PhobosVehicles", "version": "0.204.0"}]
         }
       ]
     },

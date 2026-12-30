@@ -77,7 +77,7 @@
   </Phobos.VehicleSystems.PhobosAttackRunKindDef>
 
   <!-- Plain bombs (AR21): from 30 m, a pair at a time, one each side, centred on the point; an odd last one falls on the centre line. The drag
-       stretches the gap between pairs from 3 cells to 14. -->
+       stretches the gap between pairs from 3 cells to 14. From one station, as a cargo hold, they leave one after another at half the gap (0.1011.0). -->
   <Phobos.VehicleSystems.PhobosAttackRunKindDef>
     <defName>PhobosAttackRun_Bombs</defName>
     <label>bombing run</label>
@@ -97,7 +97,8 @@
     <gapCells>6</gapCells>
     <leastGapCells>3</leastGapCells>
     <mostGapCells>14</mostGapCells>
-    <storesAPass>24</storesAPass>
+    <!-- A full hold in one pass (0.1011.0, docs/development/aircraft/ramp-bombs.md, RB31). -->
+    <storesAPass>28</storesAPass>
     <salvoes>
       <li>One</li>
       <li>Pair</li>

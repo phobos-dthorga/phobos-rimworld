@@ -3437,6 +3437,24 @@
       ],
       "note": "by its trade tag Munitions (owner's card f35-munitions-tag, 23 Dec 2026; Framework's Traders_Tags.xml)"
     },
+    "PhobosHung_BombPlain": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Orbital_ShipArms",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "by its trade tag Munitions (owner's card f35-munitions-tag, 23 Dec 2026; Framework's Traders_Tags.xml)"
+    },
+    "PhobosMunition_CaseLight": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Orbital_ShipArms",
+        "Orbital_CombatSupplier"
+      ],
+      "note": "by its trade tag Munitions (owner's card f35-munitions-tag, 23 Dec 2026; Framework's Traders_Tags.xml)"
+    },
     "PhobosRampBomb_MediumCase": {
       "sellers": [
         "Base_Outlander_Standard",

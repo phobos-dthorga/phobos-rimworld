@@ -3,7 +3,7 @@
   <!-- The bombs the C-27J rolls out of her ramp in a row (D'thorga Vehicles 0.187.0, piece rb-s4.1; docs/development/ramp-bombs.md, RB31; the owner's choice of
        23 Dec 2026, card ar-other-carriers). Each flies the run of its kind that the test loads flew. Made whole at the bench, 230 kg as the real ones about were [C].
        What they are made of is authored: the case at half a kilogram of steel a unit, the filling far short of its weight. With Combat Extended some of it is
-       prometheum or high explosive (Mods/CombatExtended/Patches/C27J_Bombs.xml). Plain bombs wait for the F-35B's Mk 82. Names are saved: never rename one. -->
+       prometheum or high explosive (Mods/CombatExtended/Patches/C27J_Bombs.xml). Her plain bombs are the Mk 82 of Munitions.xml, one folder up. Names are saved: never rename one. -->
   <ThingDef Name="PhobosRampRackBase" ParentName="ResourceBase" Abstract="True">
     <thingClass>ThingWithComps</thingClass>
     <tickerType>Normal</tickerType>
