@@ -306,6 +306,7 @@ the place of the building's own, put the pictures on the building:
 ```
 
 - They cost nothing a frame, and one picture serves every facing.
+- **A building too large for one sharp picture** is laid out from small parts instead: [picture layouts](modding/picture-layouts.md).
 - **The Upgrades window draws the building with each upgrade on it** from the same list, with nothing more to write.
 - A building that draws itself in code implements `IPhobosUpgradePicture`: give back your pieces for an `UpgradeView`, and draw the
   map from the same ones.

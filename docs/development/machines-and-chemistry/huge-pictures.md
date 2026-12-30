@@ -1,9 +1,9 @@
 # Picturing gargantuan things: the design of slice hm-s15 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM75 to HM96, slice hm-s15 in seven pieces. **Designed:** a picture
-budget tool, two measurements, parts laid out by data, three trials and the rule written from them. **Has its go:** the three
-pieces that cost nothing, hm-s15.1 to hm-s15.3 (the owner's card of 30 Dec 2026, below). **Waits on:** the owner's go for each
-paid trial (hm-s15.4 to hm-s15.6), inside the one ceiling they gave; hm-s15.7 follows the third trial.
+**Status (30 Dec 2026):** rows HM75 to HM96, slice hm-s15 in seven pieces. **Built:** parts laid out by data, hm-s15.3
+(Framework 0.1015.0). **Not built, with their go:** the picture budget tool and the two measurements (hm-s15.1, hm-s15.2).
+**Waits on:** the owner's go for each paid trial (hm-s15.4 to hm-s15.6), inside the one ceiling they gave; hm-s15.7 follows
+the third trial.
 
 ## The owner's go and answers (30 Dec 2026)
 
@@ -85,13 +85,25 @@ adds nothing to play, and its report states how long the run took apart from the
 | --- | --- | --- | --- |
 | HM82 | **A building's picture may be a layout of parts.** A Def extension lists pieces: which part, where on the footprint, how large, at what angle, in what order, and optionally a count and a step so one part repeats in a row. They are printed into the map mesh with the building, so they cost nothing a frame [code, as `CompPhobosBuildingUpgrades.PostPrintOnto` prints one] | **Lets** a unit far past the services' reach be drawn at full detail. **Stops** nothing: a single picture stays the ordinary way. **Changes** how a huge unit is made: many small pictures and a file, not one great one. **Noticed by** nothing in play: stated, not by accident | None |
 | HM83 | **The model is the wire dipole's** | `DipolePiece(Part, X, Z, Width, Height, AngleDegrees, Order)` ships today, with its layout in code and game-free tests [code]. Here the layout is XML, so another modder can lay out a unit without C# | None |
-| HM84 | **One sheet for a unit's parts** | Each distinct part picture is its own draw call in each map section it touches [A, an inference from the decompile]. So a unit's parts ship as one sheet and each piece names a region of it; `cut_sheet.py` already cuts such sheets for input [code] | None |
+| HM84 | **One sheet for a unit's parts** | Each distinct part picture would be its own draw call [code]: the game prints a building into the one map section that holds its middle, one draw for each picture and height. So a unit's parts ship as one sheet and each piece names a region of it; `cut_sheet.py` already cuts such sheets for input [code] | None |
 | HM85 | **A piece may belong to a stage, a fitting or a state** | `stage` (it stands once that stage of a build in stages is done, which is HM14: no picture for each stage), `with` and `without` (as upgrade looks have), and `when` (lit, cold, working), so a furnace glows by swapping one piece | None |
 | HM86 | **The same layout names the plant's vessels** [A] | A piece may carry the key of the vessel it is, so the works' flow sheet (HM21) and the picture agree by construction. Optional: a piece with no key is only a picture | None |
 
 **Where it lives** [A]: beside the upgrade looks in the Framework's core, sharing their printer, because builds in stages (core)
 and upgrade looks (core) both use it. `python scripts/framework-homes.py check` decides: if it refuses, the extension starts in
 the plants' part and moves when its second user comes (`rules/libraries.md`).
+
+**As built** (Framework 0.1015.0): `PhobosPictureLayoutExtension`, its comp and the shared printer are in
+`src/PhobosFramework/Upgrades/PictureLayout.cs`, the arithmetic in `Rules/PictureLayoutRule.cs`, and the guide for modders in
+[picture-layouts.md](../../modding/picture-layouts.md). `framework-homes.py check` accepts it in the core. What the design did not say [A]:
+
+- **All the parts lie on one slope, as one picture would.** The game lifts the far edge of every picture it prints, so parts each on a slope of
+  their own would cut through one another. A part rises over another only where the two overlap, by a hair, and never as high as an upgrade's look.
+- **`drawSize` must cover the layout**: the game stops drawing a building once that size is off the screen. A layout that reaches past it is
+  named at start-up.
+- **A frame built in stages may show the layout of what it becomes** (`sameAs`), so the parts are written once.
+- **Working and idle are known for any building**; a state of its own needs a small interface.
+- **For the budget tool** (HM76): a layout holds `sheetSize`, each part's region in pixels and its size in cells, which is all a budget needs.
 
 **What moves, and does not** [code]: a part printed into the mesh cannot slide or turn. A part that moves is drawn each frame
 while on screen, as the great bowl's nine are. So a kiln's turning (HM88) is one moving strip, counted in its budget, and stops

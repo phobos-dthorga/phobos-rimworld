@@ -110,8 +110,13 @@ public readonly struct UpgradeView
 }
 
 /// <summary>One piece of a building's picture, in cells from the building's centre (x east, y north), as the upgrades' window draws it (0.416.0). One with no
-/// texture is a wire or a cable: a line as long as its width, turned anticlockwise by its angle.</summary>
-public readonly record struct UpgradePiece(Texture? Texture, Vector2 Centre, Vector2 Size, float AngleDegrees, Color Colour);
+/// texture is a wire or a cable: a line as long as its width. Each is turned anticlockwise by its angle.</summary>
+public readonly record struct UpgradePiece(Texture? Texture, Vector2 Centre, Vector2 Size, float AngleDegrees, Color Colour)
+{
+    /// <summary>What of its texture it shows, in shares from the lower left; all of it where null (0.1015.0). Beside the constructor, never in it: a mod built against
+    /// an older Framework calls the one with five.</summary>
+    public Rect? Region { get; init; }
+}
 
 /// <summary>A building, or a comp on one, that draws itself from pieces and can say what it would look like with other upgrades (0.416.0).</summary>
 public interface IPhobosUpgradePicture
@@ -134,6 +139,7 @@ public static class UpgradePicture
     {
         List<UpgradePiece> pieces = new(), above = new();
         bool own = building is IPhobosUpgradePicture self && self.AddPieces(view, pieces);
+        own |= building.TryGetComp<CompPhobosPictureLayout>()?.AddPieces(view, pieces) == true;
         if (building.def.GetModExtension<PhobosUpgradeLooksExtension>()?.looks is { } looks)
         {
             foreach (PhobosUpgradeLook look in looks)
@@ -192,7 +198,9 @@ public static class UpgradePicture
                 Widgets.DrawLine(Place(piece.Centre - along), Place(piece.Centre + along), piece.Colour, Mathf.Max(1.5f, piece.Size.y * pixelsACell));
                 continue;
             }
-            GUI.DrawTexture(new Rect(0f, 0f, piece.Size.x * pixelsACell, piece.Size.y * pixelsACell) { center = Place(piece.Centre) }, piece.Texture);
+            // The window turns a picture clockwise by its angle, as the map does.
+            Widgets.DrawTextureFitted(new Rect(0f, 0f, piece.Size.x * pixelsACell, piece.Size.y * pixelsACell) { center = Place(piece.Centre) }, piece.Texture, 1f, piece.Size,
+                piece.Region ?? new Rect(0f, 0f, 1f, 1f), -piece.AngleDegrees);
         }
     }
 }

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Upgrades;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -154,7 +155,8 @@ public sealed class CompPhobosDamageMarks : ThingComp, ISteadyLook
         bool turned = graphic.ShouldDrawRotated;
         Vector2 size = turned || !rot.IsHorizontal ? graphic.drawSize : graphic.drawSize.Rotated();
         Vector3 centre = parent.TrueCenter() + graphic.DrawOffset(rot);
-        centre.y += MarkLift;
+        // Over every part of a picture laid out in parts, which rises further than one picture does (Framework 0.1015.0).
+        centre.y += MarkLift + (parent.GetComp<CompPhobosPictureLayout>() is { AnyShown: true } ? (float)PictureLayoutRule.Top : 0f);
         Printer_Plane.PrintPlane(layer, centre, size, graphic.MatAt(rot, parent), turned ? rot.AsAngle : 0f);
     }
 }

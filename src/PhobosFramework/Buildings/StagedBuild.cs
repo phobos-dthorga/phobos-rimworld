@@ -93,7 +93,8 @@ public class PhobosMapStage : SiteStage
 {
     /// <summary>This stage's share of the frame's hit points (YD10): a hit takes work back off the stage under way by this, never off a finished stage.</summary>
     public int hitPoints = 500;
-    /// <summary>The stage's own picture once it stands, drawn in place of the game's frame look until a later stage's takes over; none until its art is drawn.</summary>
+    /// <summary>The stage's own picture once it stands, drawn in place of the game's frame look until a later stage's takes over; none until its art is drawn.
+    /// A frame whose picture is a layout of parts (<see cref="PhobosPictureLayoutExtension"/>) needs none: its pieces wait for their stages.</summary>
     public GraphicData? graphicData;
 }
 
@@ -259,6 +260,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     {
         if (work.FinishStage() is not { } stage) return;
         SetHitPoints();
+        Layout?.Look();
         Redraw();
         Messages.Message(work.StoodMessage(LabelShort, stage, last: AllBuilt && Stages.stagesAfter == 0),
             this, MessageTypeDefOf.PositiveEvent);
@@ -400,8 +402,11 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         }
     }
 
-    /// <summary>The tiles of the frame look due now; none while a stage's own picture is drawn in their place.</summary>
-    int TilesDue => PictureDue != null ? 0 : Mathf.CeilToInt(WholeShare * def.size.x * def.size.z * StagedFrameLook.TilesPerCell);
+    /// <summary>Its picture as a layout of parts, some of which wait for a stage (Framework 0.1015.0), where its Def has one: it has its own mesh made again.</summary>
+    CompPhobosPictureLayout? Layout => GetComp<CompPhobosPictureLayout>();
+
+    /// <summary>The tiles of the frame look due now; none while a stage's own picture, or any part of its layout, is drawn in their place.</summary>
+    int TilesDue => PictureDue != null || Layout is { AnyShown: true } ? 0 : Mathf.CeilToInt(WholeShare * def.size.x * def.size.z * StagedFrameLook.TilesPerCell);
 
     /// <summary>Asks for the map's mesh again only when another of the frame's tiles is due, or its stage's picture changed.</summary>
     void Redraw()
@@ -415,7 +420,8 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         tilesPrinted = TilesDue;
         picturePrinted = PictureDue;
         // In place of the frame look, never under it (Framework 0.945.0): the look's tiles are drawn above everything built, so they hid the picture.
-        if (picturePrinted is { } picture) picture.Graphic.Print(layer, this, 0f);
+        if (Layout is { AnyShown: true } layout) layout.PostPrintOnto(layer);
+        else if (picturePrinted is { } picture) picture.Graphic.Print(layer, this, 0f);
         else StagedFrameLook.Print(layer, this, tilesPrinted, Stages.color);
     }
 

@@ -33,6 +33,15 @@ public class CompProperties_PhobosPlant : CompProperties
     {
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (plant == null) yield return parentDef.defName + ": CompProperties_PhobosPlant names no plant";
+        // Framework 0.1015.0 (HM86): a picture laid out in parts may say which vessel each part is, so a drawing of the works can find it.
+        else if (parentDef.GetModExtension<PhobosPictureLayoutExtension>() is { } picture)
+        {
+            foreach (PhobosPicturePiece piece in picture.pieces)
+            {
+                if (piece.vessel.Length > 0 && !plant.plant.vessels.Exists(vessel => vessel.key == piece.vessel))
+                    yield return parentDef.defName + ": its picture's part " + piece.part + " is of the vessel " + piece.vessel + ", which its plant does not have";
+            }
+        }
     }
 }
 

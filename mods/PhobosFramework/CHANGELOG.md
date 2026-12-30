@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1015.0] - 2026-12-30 - Draft
+
+A huge building's picture laid out from small parts, slice hm-s15.3 (docs/development/machines-and-chemistry/huge-pictures.md, HM82 to HM86). The owner's go of 30 Dec 2026: "The three free pieces". No building of ours uses it yet, and no picture was made for it.
+No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The Upgrades window turns every part of a wire antenna as the map does.** Its insulators and coils were drawn upright there, whichever way the wire ran. A silo's second door leaf was drawn unturned too.
+
+### For modders
+
+- **A building's picture can be laid out from small parts on one sheet**, in XML with no code: PhobosPictureLayoutExtension. A part can repeat in a row, stand at any angle, wait for a stage of building or an upgrade, or change while the building works. All of it is one draw call, and nothing runs each frame.
+- docs/modding/picture-layouts.md is the guide, with an example mod in examples/DthorgaPictureExample. A state of your own implements IPhobosPictureStates.
+- UpgradePiece has a Region, for a piece that shows only part of its texture.
+- scripts/art/compose_picture_layout.py puts a layout together as one picture, with the game closed.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1014.0] - 2026-12-30 - Draft
 
 What the AC-130U Spooky II's ramp missiles stand on, piece slice gs-s6.4 (docs/development/aircraft/vehicle-ac130u.md, "Ramp missiles, and loading them again in flight"), in one commit with D'thorga Vehicles 0.207.0. The rule is the owner's card of 30 Dec 2026, "Bombs still, missiles moving", with the loadmaster reloading in flight.

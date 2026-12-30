@@ -18,6 +18,39 @@ public interface IFxWork
     float WorkShare { get; }
 }
 
+/// <summary>
+/// What says whether a building is at work, and how hard, 0 to 1: its own word (<see cref="IFxWork"/>), else its heat pusher's, else its power and
+/// switch. Its looks (<see cref="CompPhobosWorkLooks"/>) and its picture laid out in parts read it (Framework 0.1015.0). Found once, when the building is
+/// set down; never saved.
+/// </summary>
+public readonly struct BuildingAtWork
+{
+    readonly ThingWithComps? building;
+    readonly IFxWork? work;
+    readonly CompHeatPusher? heat;
+    readonly CompPowerTrader? power;
+
+    BuildingAtWork(ThingWithComps building)
+    {
+        this.building = building;
+        work = building as IFxWork ?? building.AllComps.Find(static comp => comp is IFxWork) as IFxWork;
+        heat = building.GetComp<CompHeatPusher>();
+        power = building.GetComp<CompPowerTrader>();
+    }
+
+    public static BuildingAtWork On(ThingWithComps building) => new(building);
+
+    public (bool working, float share) Now
+    {
+        get
+        {
+            if (work != null) return (work.WorkingNow, Mathf.Clamp01(work.WorkShare));
+            if (heat != null) return (heat.ShouldPushHeatNow, 1f);
+            return (power != null && power.PowerOn && FlickUtility.WantsToBeOn(building), 1f);
+        }
+    }
+}
+
 /// <summary>What one look is: puffs of a fleck, heat shimmer, or a lamp.</summary>
 public enum WorkLookKind
 {
@@ -77,37 +110,14 @@ public class CompPhobosWorkLooks : ThingComp
     const int LookTicks = 250;
 
     /// <summary>What says it is working, found when it is set down; not saved.</summary>
-    IFxWork? work;
-    CompHeatPusher? heat;
-    CompPowerTrader? power;
+    BuildingAtWork atWork;
 
     public CompProperties_PhobosWorkLooks Props => (CompProperties_PhobosWorkLooks)props;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
-        work = parent as IFxWork;
-        if (work == null)
-        {
-            foreach (ThingComp comp in parent.AllComps)
-            {
-                if (comp is IFxWork found)
-                {
-                    work = found;
-                    break;
-                }
-            }
-        }
-        heat = parent.GetComp<CompHeatPusher>();
-        power = parent.GetComp<CompPowerTrader>();
-    }
-
-    /// <summary>Whether it works now and how hard: its own word, else its heat pusher's, else its power and switch.</summary>
-    (bool working, float share) Working()
-    {
-        if (work != null) return (work.WorkingNow, Mathf.Clamp01(work.WorkShare));
-        if (heat != null) return (heat.ShouldPushHeatNow, 1f);
-        return (power != null && power.PowerOn && FlickUtility.WantsToBeOn(parent), 1f);
+        atWork = BuildingAtWork.On(parent);
     }
 
     public override void CompTick()
@@ -131,7 +141,7 @@ public class CompPhobosWorkLooks : ThingComp
     void Look(int ticks)
     {
         if (!parent.Spawned || !BuildingFx.Shown) return;
-        (bool working, float share) = Working();
+        (bool working, float share) = atWork.Now;
         if (!working || share <= 0f) return;
         if (Seen.Wants("framework.work-looks", parent, parent.def.defName)) Seen.Note("framework.work-looks", parent, null, parent.def.defName);
         (float halfLength, float halfWidth) = MachineFx.Half(parent);

@@ -91,6 +91,7 @@
         {"name": "world line example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaLineExample"]},
         {"name": "machine example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaMachineExample"]},
         {"name": "ship example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaShipExample"]},
+        {"name": "picture example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaPictureExample"]},
         {"name": "news example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaNewsExample"]},
         {"name": "welcome kit example", "run": ["{python}", "scripts/check-vehicle-schemas.py", "--mod", "examples/DthorgaWelcomeExample"]}
       ]

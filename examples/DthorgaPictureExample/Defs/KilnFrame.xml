@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The same kiln built in stages. It shows the kiln's own layout, each piece once its stage stands, and gives way to the kiln (Kiln.xml) after the last.
+    Guide: docs/modding/picture-layouts.md. Every figure is an example.
+  -->
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <!-- Rename the prefix to your own. Saves hold this name. -->
+    <defName>DthorgaPictureExample_KilnFrame</defName>
+    <label>example kiln, built in stages</label>
+    <description>The example kiln, built in three stages: its piers, its shell, and its two ends. Each shows as it stands.</description>
+    <graphicData>
+      <texPath>DthorgaPictureExample/KilnWhole</texPath>
+      <drawSize>(12,6)</drawSize>
+    </graphicData>
+    <size>(12,3)</size>
+    <rotatable>false</rotatable>
+    <designationCategory>Misc</designationCategory>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>200</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <becomes>DthorgaPictureExample_Kiln</becomes>
+        <stages>
+          <li><label>piers</label><personDays>0.1</personDays><hitPoints>100</hitPoints><cost><Steel>10</Steel></cost></li>
+          <li><label>shell and tyres</label><personDays>0.2</personDays><hitPoints>300</hitPoints><cost><Steel>40</Steel></cost></li>
+          <li><label>feed end and hood</label><personDays>0.1</personDays><hitPoints>200</hitPoints><cost><Steel>10</Steel></cost></li>
+        </stages>
+      </li>
+      <!-- The kiln's layout, shown here too. Its pieces say which stage they wait for. -->
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <sameAs>DthorgaPictureExample_Kiln</sameAs>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

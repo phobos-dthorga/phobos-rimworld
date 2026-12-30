@@ -289,10 +289,10 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
             // An upright picture is drawn facing north when the building faces south, and its looks with it (Framework 0.662.1). A look with
             // sides is drawn upright from the side it faces (Framework 0.675.0).
             float turn = look.turns ? Phobos.Framework.Buildings.Graphic_PhobosUpright.ShownFor(parent).AsAngle : 0f;
-            Vector3 at = parent.DrawPos + (turn == 0f ? look.drawOffset : look.drawOffset.RotatedBy(turn));
-            at.y = parent.DrawPos.y + look.altitude;
+            Vector3 at = turn == 0f ? look.drawOffset : look.drawOffset.RotatedBy(turn);
+            at.y = look.altitude;
             (Material material, bool mirrored) = look.For(parent.Rotation);
-            Printer_Plane.PrintPlane(layer, at, look.drawSize, material, turn, mirrored);
+            BuildingPlanes.Print(layer, parent, at, look.drawSize, material, turn, mirrored);
             if (Seen.Wants("framework.upgrade-look", parent, look.with[0].defName)) Seen.Note("framework.upgrade-look", parent, look.texPath, look.with[0].defName);
         }
     }

@@ -36,7 +36,9 @@
           "id": "hm-s15.3",
           "name": "A building's picture as a layout of parts, printed into the map mesh, from one sheet",
           "rows": ["HM82-HM86"],
-          "touches": ["src/PhobosFramework/Upgrades/"]
+          "touches": ["src/PhobosFramework/Upgrades/"],
+          "tests": ["3852", "3853", "3854", "3855"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1015.0"}]
         },
         {
           "id": "hm-s15.4",

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A kiln twelve cells long whose picture is laid out from small parts, and a chimney that can be fitted to it. The frame that builds it in stages is in KilnFrame.xml
+    beside this file. Guide: docs/modding/picture-layouts.md. Every figure is an example.
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <!-- Rename the prefix to your own. Saves hold this name. -->
+    <defName>DthorgaPictureExample_Kiln</defName>
+    <label>example kiln</label>
+    <description>A long kiln that does nothing, to show a picture laid out in parts. Its fire is lit while it has power, and a chimney can be fitted to it.</description>
+    <thingClass>Building</thingClass>
+    <!-- Never RealtimeOnly: the parts are printed into the map with it. -->
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData>
+      <!-- One picture of the whole, for its blueprint and its icon. Its drawSize must cover the layout, or parts vanish at the edge of the screen. -->
+      <texPath>DthorgaPictureExample/KilnWhole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(12,6)</drawSize>
+    </graphicData>
+    <size>(12,3)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Misc</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <!-- For the chimney below. A layout without upgrades needs no comp at all. -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>DthorgaPictureExample/KilnParts</texPath>
+        <!-- The sheet as you drew it, in pixels. The regions are measured in the same pixels, from its upper left corner. -->
+        <sheetSize>(1024,256)</sheetSize>
+        <parts>
+          <!-- left, top, width, height in pixels; then width and height in cells. -->
+          <li><name>shell</name><region>(16,16,128,128)</region><size>(2,2)</size></li>
+          <li><name>tyre</name><region>(176,16,48,160)</region><size>(0.75,2.5)</size></li>
+          <li><name>pier</name><region>(256,16,64,80)</region><size>(1,1.25)</size></li>
+          <li><name>feed</name><region>(352,16,128,192)</region><size>(2,3)</size></li>
+          <li><name>hoodCold</name><region>(512,16,160,192)</region><size>(2.5,3)</size></li>
+          <li><name>hoodLit</name><region>(704,16,160,192)</region><size>(2.5,3)</size></li>
+          <li><name>chimney</name><region>(896,16,64,192)</region><size>(1,3)</size></li>
+          <li><name>pipe</name><region>(176,208,160,32)</region><size>(2.5,0.5)</size></li>
+        </parts>
+        <pieces>
+          <!-- Three piers, three cells apart. Built in stages, they are the first to stand. -->
+          <li><part>pier</part><at>(-3,-0.9)</at><count>3</count><step>(3,0)</step><stage>1</stage></li>
+          <!-- Five lengths of one shell, end to end, with three tyres over them. -->
+          <li><part>shell</part><at>(-4,0.4)</at><count>5</count><step>(2,0)</step><order>1</order><stage>2</stage></li>
+          <li><part>tyre</part><at>(-3,0.4)</at><count>3</count><step>(3,0)</step><order>2</order><stage>2</stage></li>
+          <li><part>feed</part><at>(-5,0.3)</at><order>3</order><stage>3</stage></li>
+          <!-- The same end of the kiln twice: cold, and with its fire lit. Only one shows at a time. -->
+          <li><part>hoodCold</part><at>(4.75,0.3)</at><order>3</order><stage>3</stage><when>idle</when></li>
+          <li><part>hoodLit</part><at>(4.75,0.3)</at><order>3</order><stage>3</stage><when>working</when></li>
+          <!-- A gas pipe laid aslant: angle is in degrees, anticlockwise. -->
+          <li><part>pipe</part><at>(2.9,-0.75)</at><angle>25</angle><order>4</order><stage>3</stage></li>
+          <!-- Behind everything, and only with the upgrade. -->
+          <li>
+            <part>chimney</part>
+            <at>(-5.2,1.5)</at>
+            <order>-1</order>
+            <with><li>DthorgaPictureExample_Chimney</li></with>
+          </li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>DthorgaPictureExample_Chimney</defName>
+    <label>example chimney</label>
+    <description>A tall steel chimney at the cold end of the kiln.</description>
+    <buildings><li>DthorgaPictureExample_Kiln</li></buildings>
+    <costList><Steel>20</Steel></costList>
+    <work>600</work>
+    <constructionSkill>3</constructionSkill>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>
