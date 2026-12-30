@@ -4,6 +4,26 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.207.0] - 2026-12-30 - Draft
+
+The last of the AC-130J Ghostrider's fits for the AC-130U Spooky II, slice gs-s6.4 (docs/development/aircraft/vehicle-ac130u.md, "Ramp missiles, and loading them again in flight"), in one commit with D'thorga Framework 0.1014.0, which it needs. The owner's go of 30 Dec 2026: "Yup, proceed!"
+The missile's picture is AI-generated and was picked by the owner on 30 Dec 2026; the button's is drawn by script. Weights, costs and figures are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Ten small missiles in the Spooky II's ramp that hit what moves.** Fit the ramp launch tubes, after precision strike package, and the television set, whose laser guides them. They reach 80 cells from the circle with the guns still firing. The ramp stays shut, so nothing shows from outside.
+- **The loadmaster loads the tubes again in flight**: carry spare missiles as cargo, and one goes in every 20 seconds over a map.
+- **The Griffin missile**, made at a machining table or fabrication bench: 25 steel, 25 chemfuel, 2 components and 1 advanced component, and 1 FSX too with Combat Extended. Arms dealers may sell it.
+
+### Changed
+
+- **Precision strike package unlocks the ramp launch tubes and their missiles too.**
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before you go back to an older version, take the missiles and the ramp launch tubes off, and sell or use the missiles in store and cargo.
+
 ## [0.206.0] - 2026-12-30 - Draft
 
 The third of the AC-130J Ghostrider's fits for the AC-130U Spooky II, slice gs-s6.3 (docs/development/aircraft/vehicle-ac130u.md, "Wing bombs, and letting go from the circle"), in one commit with D'thorga Framework 0.1013.0, which it needs. The owner's go of 30 Dec 2026: "Yup, proceed!"

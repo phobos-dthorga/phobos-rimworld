@@ -185,4 +185,76 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- The AGM-176 Griffin (piece gs-s6.4; docs/development/aircraft/vehicle-ac130u.md, GS25 and GS40): 20 kg with its tube, a 5.9 kg warhead, 1.1 m long [S]. Made whole, as
+       the GBU-39 is, its chemfuel for the warhead and the motor both. Damage, blast, parts and work are authored [A]. -->
+  <ThingDef ParentName="PhobosMunitionBase">
+    <defName>PhobosHung_MissileGriffin</defName>
+    <label>Griffin missile</label>
+    <description>A 20 kg missile in its launch tube. It follows a laser light on its target, so it can hit what moves. Its burst is small: made for one vehicle, or one person among many.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Munitions/MissileGriffin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2, 1.2)</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>20</Mass>
+      <Flammability>1</Flammability>
+      <WorkToMake>1500</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>25</Steel>
+      <Chemfuel>25</Chemfuel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosResearch_PrecisionStrike</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosCarriedStoreExtension">
+        <storeClass>PhobosStoreClass_SmallMissile</storeClass>
+        <plainly>20 kg missile, laser-guided</plainly>
+        <perStation>10</perStation>
+        <outsideSquareMetres>0.02</outsideSquareMetres>
+        <outsideLoss>0.003</outsideLoss>
+        <burstShare>0.3</burstShare>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosStoreExtension">
+        <kind>PhobosAttackRun_SmallMissiles</kind>
+        <damageAmount>40</damageAmount>
+        <blastRadius>1.9</blastRadius>
+        <guidance>Laser</guidance>
+        <reachCells>120</reachCells>
+        <driftCellsPerSecond>6</driftCellsPerSecond>
+        <trail>true</trail>
+        <releaseSound>RocketswarmLauncher_Fire</releaseSound>
+        <fallingPath>Phobos/Vehicles/Munitions/MissileGriffin</fallingPath>
+        <drawLength>1.5</drawLength>
+        <drawWidth>0.35</drawWidth>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>1.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <damageAmountBase>40</damageAmountBase>
+        <startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+        <startWickOnDamageTaken>
+          <li>Flame</li>
+        </startWickOnDamageTaken>
+        <wickTicks>70~150</wickTicks>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

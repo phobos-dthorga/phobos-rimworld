@@ -131,8 +131,17 @@ public class StationSpec
     public bool sheds;
     /// <summary>It takes up the hold a vehicle would be driven into, so it is one or the other.</summary>
     public bool fillsHold;
+    /// <summary>Tubes that fire through what covers them (Framework 0.1014.0): inside as a bay is, but with no door, so nothing waits for one, jams or shows.</summary>
+    public bool throughDoor;
+    /// <summary>The seat whose person reloads it in flight (Framework 0.1014.0), from spares in her cargo and up to what was ordered there; none: on the ground alone.
+    /// And how long each takes, seconds of flight.</summary>
+    public string? reloadRole;
+    public float reloadSeconds = 20f;
 
     public bool Outside => place != StationPlace.Bay;
+
+    /// <summary>Whether a bay's door must open before anything leaves it.</summary>
+    public bool HasDoor => !Outside && !throughDoor;
 
     /// <summary>Whether what lies there goes when she sheds her load (JW14).</summary>
     public bool Sheds => Outside || sheds;
@@ -178,6 +187,8 @@ public class CompProperties_PhobosStores : VehicleCompProperties
         {
             if (station.part is { } part && parentDef is VehicleDef vehicle && vehicle.components.All(c => c.key != part))
                 yield return parentDef.defName + " stores: station " + station.key + " names no part of hers (" + part + ")";
+            if (station.reloadRole is { } role && parentDef is VehicleDef crewed && crewed.properties?.roles?.Any(r => r.key == role) != true)
+                yield return parentDef.defName + " stores: station " + station.key + " names no seat of hers (" + role + ")";
         }
     }
 
@@ -191,6 +202,9 @@ public class CompProperties_PhobosStores : VehicleCompProperties
             if (station.label.NullOrEmpty()) yield return "station " + station.key + " has no label";
             if (station.mostKilograms <= 0f) yield return "station " + station.key + " holds nothing (mostKilograms)";
             if (station.racks.Any(r => r.most < 1 || !station.Takes(r.storeClass))) yield return "station " + station.key + ": a rack is for a class the station takes, and holds at least 1 (racks)";
+            if (station.throughDoor && station.Outside) yield return "station " + station.key + ": throughDoor is for one inside (place Bay)";
+            if (station.reloadRole != null && (station.reloadSeconds <= 0f || station.carrier != null))
+                yield return "station " + station.key + ": one reloaded in flight has reloadSeconds above 0, and no carrier";
             if (station.classes.Count == 0) yield return "station " + station.key + " takes no class of store (classes)";
             if (station.carrier != null && PhobosStoreCarrierExtension.Of(station.carrier) == null)
                 yield return "station " + station.key + ": its carrier " + station.carrier.defName + " has no PhobosStoreCarrierExtension";

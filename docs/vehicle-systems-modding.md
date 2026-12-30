@@ -2071,6 +2071,8 @@ Give the vehicle the comp:
 | `needs` | A vehicle stat: she has the station only while it is above 0, so an upgrade can bring one (none). |
 | `racks` | How many of a class go there, in place of each store's own `perStation`: `<li><storeClass>PhobosStoreClass_Incendiary</storeClass><most>12</most></li>` (none). |
 | `sheds`, `fillsHold` | A drop of stores lets it go though it is inside (false); it takes the hold a vehicle would be driven into (false). |
+| `throughDoor` | For a `Bay` (Framework 0.1014.0): tubes that fire through what covers them, so no door opens, jams or shows on radar (false). |
+| `reloadRole`, `reloadSeconds` | The key of the seat whose person loads it again **in flight** (Framework 0.1014.0), from spares in the vehicle's cargo and up to what the player ordered there (none), and the seconds of flight each takes (20). One person loads one station at a time. |
 
 Beside the stations: `doorTicks` and `doorStaysTicks` (90 each), `doorsSquareMetres` (what an open bay adds to its radar cross-section, 1), `doorJamsBelow` (0.3 of
 the part's health) and `guidePage`.

@@ -1,0 +1,33 @@
+[
+ {
+  "name": "ac130u-ramp-missile",
+  "title": "AC-130U Spooky II: the small missile in her ramp tubes, seen from above",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "width": 1366,
+  "height": 2048,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-vehicles/generated/ac130u-small-bomb/ac130u-small-bomb-2.png",
+    "role": "Image 1 is our own small guided bomb for the same aircraft (the owner's pick, 29 Dec 2026): match its outline, greys, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosHung_MissileGriffin",
+   "node": "the AGM-176 Griffin (GS25), about 1.1 m long: the item lying in a stockpile and the missile in the air. In its tube it is never seen",
+   "this_request": "one missile alone on white, nose up; cut and laid on a square by export_munitions.py",
+   "pixels": 256,
+   "design": "docs/development/aircraft/vehicle-ac130u.md, GS25",
+   "record": "assets/phobos-vehicles/requests/ac130u-paid-record.md",
+   "context": "The small missile of the Spooky II's ten ramp tubes, lying in a stockpile and flying at its target.",
+   "slices": [
+    "gs-s6"
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nBACKGROUND: plain pure white, the same everywhere. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light. The white touches the object's black outline directly on every side.\n\nCreate an ORIGINAL game sprite of ONE slim, straight metal tube with a rounded glass nose and four thin fins at its tail, alone, lying flat with its nose pointing straight toward the TOP of the canvas: a small guided missile about as long as a person's leg. Nothing else is in the picture: no aircraft, no launcher, no rack, no crate, no second one. It is symmetrical left to right, centred, about 75 percent of the canvas tall; the tube is about 10 percent of the canvas wide.\n\nImage 1 is our own picture of a small bomb for the same aircraft: match its black outline, its shading, its greys and its clean finish only, so that the two look like one maker's set. Do NOT copy its shape: draw no long pointed nose, no folded blades along the back and no square tail blocks.\n\nIts parts, from the TOP of the canvas to the BOTTOM:\n1. The nose: a short, round, blunt dome of very dark glass with one small soft highlight. It is about as long as the tube is wide.\n2. A narrow bright steel ring straight across behind the glass.\n3. The body: one long straight pale grey tube of exactly even width, with three thin panel seams straight across it and two tiny round screws beside each seam.\n4. A darker grey section over the last quarter of the tube, the same width: its small motor.\n5. At the very end, thin swept fins in dark grey: one sticking out to the left and one to the right, each a narrow swept blade about as wide as the tube, and between them one more fin standing straight up, which from above shows only as a thin dark line along the middle of the tail.\n6. A flat bottom: one straight line across.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a soft highlight along its length, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art, not a blueprint.\n\nNo people, smoke, flame, exhaust, flash, sparks, text, letters, numbers, logos, symbols, coloured bands, dust or damage. No floor, ground, shadow outside the object, perspective, tilt or visible side faces. Top surfaces only."
+ }
+]

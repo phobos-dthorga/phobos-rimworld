@@ -191,7 +191,11 @@
           "id": "gs-s6.4",
           "name": "Ten small missiles in the ramp that follow what moves, and the loadmaster reloading them in flight",
           "rows": ["GS25", "GS38", "GS40"],
-          "waits": ["the missile's picture: paid, two tries, at most US$0.30 (the owner, 30 Dec 2026), then the owner's pick"]
+          "tests": ["3841", "3842", "3843", "3844"],
+          "built": [
+            {"mod": "PhobosFramework", "version": "0.1014.0"},
+            {"mod": "PhobosVehicles", "version": "0.207.0"}
+          ]
         }
       ]
     },

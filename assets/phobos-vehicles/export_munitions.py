@@ -26,6 +26,7 @@ MARGIN = 3                        # Clear pixels at its nose and tail, so a shru
 # Its file: the pick, and what it is.
 PICKS = {
     'BombSmallGuided': (G / 'ac130u-small-bomb/ac130u-small-bomb-2.png', 'the GBU-39 small guided bomb, its wings folded along its back', '29 December 2026'),
+    'MissileGriffin': (G / 'ac130u-ramp-missile/ac130u-ramp-missile-1.png', 'the AGM-176 Griffin small guided missile, out of its tube', '30 December 2026'),
 }
 
 

@@ -1,8 +1,8 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
 **Status (30 Dec 2026):** she flies, fires, sees at night and looks after herself. **Built:** the aircraft, her armour, thirteen seats, price, all her
-pictures and icons, her three guns, each an upgrade (`gs-s3`), her sensors (`gs-s4`), her defences (`gs-s5`), and of the Ghostrider's fits (`gs-s6`, which has its go) the 30 mm gun,
-the fire-control console and the wing bombs. **Not built:** that slice's ramp missiles, being built; her own sounds (`gs-s7`) and the sketch `gs-s8`, which wait for a go.
+pictures and icons, her three guns, each an upgrade (`gs-s3`), her sensors (`gs-s4`), her defences (`gs-s5`), and the Ghostrider's fits (`gs-s6`): the 30 mm gun,
+the fire-control console, the wing bombs and the ramp missiles. **Not built:** her own sounds (`gs-s7`) and the sketch `gs-s8`, which wait for a go.
 
 The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -600,9 +600,22 @@ D'thorga Framework 0.1013.0 and D'thorga Vehicles 0.206.0 (GS24, GS37, GS40).
 - **Nothing in the game takes the navigation signal away yet**, so "it stays aboard" is seen only through the dev switch.
 - **The bomb's picture is one for all three uses**, item, rack and air (`export_munitions.py`). Beneath the wing about half of each bomb shows ahead of it.
 
+### Ramp missiles, and loading them again in flight (piece `gs-s6.4`)
+
+D'thorga Framework 0.1014.0 and D'thorga Vehicles 0.207.0 (GS25, GS38, GS40).
+
+- **They needed little that was new**: a guided thing already followed its target while something lit it. New is the station: inside as a bay is, with no door (`throughDoor`), so nothing opens, jams or shows on radar.
+- **The loadmaster's work is one look a second, in the air over a map** (`CompPhobosStores.Reload.cs`): one at a time, 20 seconds each, up to what the player ordered there. **Off the map it waits**, and one in hand is begun again after a landing or a
+  load. Her text says how many are in, when the next is, and what stops it. Any aircraft's station may name a seat.
+- **On a run the first leaves 55 cells short** [A], not the 90 of the bombs, so that her light, 60 cells in the dark, is already on it. The others may lie up to 120 away while the light reaches them.
+- **She does not count as out of weapons between two loads**: with a spare and somebody to load it, "come home when dry" stays quiet.
+- **A hit on the gun deck reaches what is in the tubes**, and a fire may set them off: 30% of their weight counts as explosive.
+- **The same light serves every target while the camera is kept on nothing.** Kept on one place, it lights only that.
+- **Its picture is the owner's pick of 30 Dec 2026** (try 1 of two paid; the agent's lean was try 2): item and flight. The run buttons of both weapons are drawn by script (`draw_attack_run_icons.py`).
+
 ## Slices
 
-**`gs-s1` to `gs-s5` had the owner's go** and are built; `gs-s6` has it and is being built. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
+**`gs-s1` to `gs-s6` had the owner's go** and are built. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
 
 | Slice | What | After |
 | --- | --- | --- |
@@ -611,7 +624,7 @@ D'thorga Framework 0.1013.0 and D'thorga Vehicles 0.206.0 (GS24, GS37, GS40).
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | **Built, 30 Dec 2026** ([as built](#as-built-her-guns-slice-gs-s3-30-dec-2026)). A recording of three guns aiming at once is still wanted |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | **Built, 30 Dec 2026** ([as built](#as-built-her-eyes-slice-gs-s4-30-dec-2026)) |
 | `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | **Built, 30 Dec 2026** ([as built](#as-built-keeping-her-alive-slice-gs-s5-30-dec-2026)) |
-| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control console, wing bombs, ramp missiles (GS22 to GS25, GS37 to GS40) | `gs-s4`; **three of [its pieces](#the-pieces) built, 30 Dec 2026** ([as built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026)) |
+| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control console, wing bombs, ramp missiles (GS22 to GS25, GS37 to GS40) | **Built, 30 Dec 2026**, in four [pieces](#the-pieces) ([as built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026)) |
 | `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |
 | `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |
 

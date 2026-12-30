@@ -29,6 +29,8 @@ public sealed class StoreStation : IExposable, IThingHolder
     // Set again as the aircraft loads; not saved.
     CompPhobosStores? stores;
     StationSpec? spec;
+    /// <summary>The tick the one being loaded in flight is in; below 0 while none is. One begun as the game is saved is begun again.</summary>
+    internal int ReloadDue = -1;
 
     /// <summary>For loading a save only.</summary>
     public StoreStation() => held = new ThingOwner<Thing>(this);

@@ -92,6 +92,19 @@ out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is i
 - **Nothing asks again after the press**: read how many of yours are inside first.
 - **A mountain's roof stops them.** With bombs aboard, radars see the aircraft from a little further.
 
+## Its missiles
+
+**Ten Griffin missiles in tubes in the ramp**, after **precision strike package**. Small and quick, for what moves: one vehicle, or one person among many.
+
+1. **Fit the ramp launch tubes and the television set**, and seat a television operator (or use the console). Its laser guides them.
+2. **Make the missiles** where the bombs are made: 25 steel, 25 chemfuel, 2 components and 1 advanced component (1 FSX too). Order ten on the load screen.
+3. **Load spares as cargo and seat a loadmaster**: one goes in every 20 seconds over a map.
+4. **Fire them as you do the bombs**, from the circle or on a run.
+
+- **The laser must stay on the target**: 120 cells by day, 60 in the dark. Smoke, a roof, fog or heavy weather breaks it, and the missile lands long.
+- **Keep camera on another place, and nothing lights the target.** Let the camera follow first.
+- **Nothing shows from outside.** The ramp stays shut, and radars see no difference.
+
 ## Its sensors
 
 Each works only with somebody in its seat. **Fit one of the last two for a second target.** With the **fire-control console** the fire control officer works all
@@ -142,10 +155,12 @@ three alone.
 | **Armoured glazing** (after **aircraft armour**) | The cockpit's glass cracks far less often. 170 kg carried as cargo |
 | **Spall liner** (Combat Extended; after **aircraft armour**) | Ten panels, 250 kg carried as cargo, behind the plates round its crew ([what spall is](truck-armour.md#spall)); re-lined once a tenth is worn |
 | **Wing bomb racks** (after **precision strike package**) | [Eight small guided bombs](#its-bombs): 300 kg carried as cargo. The bombs count in its take-off weight, not as cargo |
+| **Ramp launch tubes** (after **precision strike package**) | [Ten small guided missiles](#its-missiles), loaded again in flight: 150 kg carried as cargo |
 
-**Everything with three guns weighs about 5,350 kg**, more than its cargo room; with the 30 mm, about 4,550. Choose, or leave no room for spare rounds.
+**Everything with three guns weighs about 5,500 kg**, more than its cargo room; with the 30 mm, about 4,700. Choose, or leave no room for spare rounds.
 
 The fittings other aircraft take go on it too: [safer fuel tanks](vehicle-damage-and-repairs.md#fuel-tanks), or the **early-warning dome** ([avionics](aircraft-and-sling-loads.md#avionics)).
 
 <!-- guide covers: Phobos_AC130U at read-this-first-gotchas -->
 <!-- guide covers: PhobosHung_BombSmallGuided at its-bombs -->
+<!-- guide covers: PhobosHung_MissileGriffin at its-missiles -->

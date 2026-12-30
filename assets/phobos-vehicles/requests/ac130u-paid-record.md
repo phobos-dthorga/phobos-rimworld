@@ -1,11 +1,12 @@
 # The AC-130U Spooky II's pictures: the plan, her body and her small parts (29 Dec 2026)
 
-**Status (29 Dec 2026):** every picture planned. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). **All six of her small parts are
+**Status (30 Dec 2026):** every picture planned, made and picked. **Her body is picked: try 1** (the owner, 29 Dec 2026, on D'thorga Companion's Picks page: "I picked try 1"). **All six of her small parts are
 picked too** ([the picks](#the-owners-picks-of-the-small-parts)), the 105 mm gun after a second asking in new words. Her propeller cost nothing. **All of it
 is exported** ([what came out](#exported-and-staged)), and **her starting colour is the owner's pick: dark gunship grey**. **Her body, paint, icon, propellers and damage looks shipped with her Def** in
-D'thorga Vehicles 0.193.0 (slice `gs-s2`); her guns, heat shields and bombs stay staged on K: until the slice that makes each work.
+D'thorga Vehicles 0.193.0 (slice `gs-s2`); her guns and heat shields followed with their slices, and her small bomb
+and her ramp missile as items (0.206.0 and 0.207.0, slice `gs-s6`).
 
-**Spent so far: US$3.98 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/aircraft/vehicle-ac130u.md), rows GS2 and GS34.
+**Spent so far: US$4.28 of the owner's US$5.00 cap** for the whole aircraft (card `gs-picture-cap`, 29 Dec 2026). Slice `gs-s1` of [her design](../../../docs/development/aircraft/vehicle-ac130u.md), rows GS2 and GS34.
 Requests: [ac130u-paid.json](ac130u-paid.json) (the body), [ac130u-parts-paid.json](ac130u-parts-paid.json) (the small parts) and
 [ac130u-gun-105-paid.json](ac130u-gun-105-paid.json) (the 105 mm gun again: tries 3 and 4). Made under [the paid rules](../../../docs/development/art-and-sound/paid-image-generation-rules.md#running-the-fal-engine).
 
@@ -21,7 +22,8 @@ Costs are the engine's table ceilings (US$0.30 at 4K, US$0.15 at 2K); fal's answ
 | 29 Dec 2026 | Try 2 of the same five | 5 | US$0.75 | US$2.40 |
 | 29 Dec 2026 | The 30 mm gun, tries 1 and 2 (2K) | 2 | US$0.30 | US$2.70 |
 | 29 Dec 2026 | The 105 mm gun again, tries 3 and 4 (2K), run by a session on the owner's word: "Yes to both, the engine kit icon and the gun" | 2 | US$0.30 | US$3.00 |
-| 30 Dec 2026 | Seven icons ([ac130u-icons-paid.json](ac130u-icons-paid.json)), two tries each: fire control and strike radar by OpenAI (US$0.18), the other five by fal at 1K (US$0.80). OpenAI refused the guns ("illicit"), unbilled | 14 | US$0.98 | **US$3.98** |
+| 30 Dec 2026 | Seven icons ([ac130u-icons-paid.json](ac130u-icons-paid.json)), two tries each: fire control and strike radar by OpenAI (US$0.18), the other five by fal at 1K (US$0.80). OpenAI refused the guns ("illicit"), unbilled | 14 | US$0.98 | US$3.98 |
+| 30 Dec 2026 | The ramp missile ([ac130u-ramp-missile-paid.json](ac130u-ramp-missile-paid.json)), tries 1 and 2 (2K), on the owner's card "Paid, two tries, US$0.30" | 2 | US$0.30 | **US$4.28** |
 
 ## The whole plan
 
@@ -241,6 +243,11 @@ Eleven, four tries each, on this PC, at no cost (`ac130u-icons.json`), queued fo
 
 **Her engine kit's icon was moved up to be the next one made**: it is the only one of the eleven with something in the game to go on today. **The heat shields' comes after it**: the Spartan's heat suppressors (slice `gp-s6`)
 use the same picture, and were begun that night. The others ship with the slice that makes each work.
+
+## Her ramp missile
+
+One missile for the item and the flight ([the design](../../../docs/development/aircraft/vehicle-ac130u.md), GS25), two tries. **The owner picked try 1** by card, 30 Dec 2026; the agent's lean was try 2.
+Cut by [export_munitions.py](../export_munitions.py), which cuts the small bomb too. The near-copy check flagged neither.
 
 ## Owed
 

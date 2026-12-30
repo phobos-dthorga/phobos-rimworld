@@ -24,6 +24,7 @@ flowchart TB
   StrikeRadar["Strike radar"]
   FireControl["Fire-control console"]
   WingStores["Wing bomb racks"]
+  RampTubes["Ramp launch tubes"]
   EngineGuards["Engine and gearbox guards"]
   HeavyEngineGuards["Heavy engine guards"]
   ArmouredGlazing["Armoured glazing"]

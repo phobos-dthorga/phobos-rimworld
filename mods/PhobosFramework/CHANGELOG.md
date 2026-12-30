@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1014.0] - 2026-12-30 - Draft
+
+What the AC-130U Spooky II's ramp missiles stand on, piece slice gs-s6.4 (docs/development/aircraft/vehicle-ac130u.md, "Ramp missiles, and loading them again in flight"), in one commit with D'thorga Vehicles 0.207.0. The rule is the owner's card of 30 Dec 2026, "Bombs still, missiles moving", with the loadmaster reloading in flight.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft's crew can load its launch tubes again in flight**, on aircraft made for it: somebody in the right seat takes spares from the cargo, one at a time. The aircraft's text says how many are loaded, when the next is in, or what stops it.
+
+### Changed
+
+- **The warning that nothing lights a target names the weapon** that will stay aboard, a missile as well as a bomb.
+
+### For modders
+
+- A station has throughDoor, for tubes that fire through what covers them with no door to open, and reloadRole with reloadSeconds, the seat that loads it again in flight. All are in docs/vehicle-systems-modding.md.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.1013.0] - 2026-12-30 - Draft
 
 Letting guided weapons go from a circle, piece slice gs-s6.3 (docs/development/aircraft/vehicle-ac130u.md, "Wing bombs, and letting go from the circle"), in one commit with D'thorga Vehicles 0.206.0. The rules are the owner's cards of 30 Dec 2026: "Your choice each time" and "One button, right-click to change".

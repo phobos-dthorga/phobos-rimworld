@@ -117,7 +117,7 @@ public sealed class StoresDesk : IStoresDesk
     {
         bool answers = Transponder.AnswersEveryone(Vehicle), opens = false;
         for (int i = 0; i < specs.Count && !opens; i++)
-            opens = !specs[i].Outside && PhobosCarriedStoreExtension.Of(PlanOf(specs[i]).Store)?.storeClass is { leaves: true };
+            opens = specs[i].HasDoor && PhobosCarriedStoreExtension.Of(PlanOf(specs[i]).Store)?.storeClass is { leaves: true };
         double metres = AirCombat.Track(Vehicle).cruiseMetres;
         double Km(RadarSize size) => AircraftSignature.SeenKilometres(SkyRule.AnsweredSquareMetres(size.SquareMetres, answers), metres);
         RadarSize shut = AircraftSignature.With(Vehicle, full, 0), open = AircraftSignature.With(Vehicle, full, stores.Props.doorsSquareMetres);

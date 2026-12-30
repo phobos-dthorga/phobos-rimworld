@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- Our munitions with Combat Extended (docs/development/aircraft/ramp-bombs.md, RB31; the GBU-39: vehicle-ac130u.md, GS40): part of its explosive is FSX, 0.23 a kilogram of real explosive beside the chemfuel
+  <!-- Our munitions with Combat Extended (docs/development/aircraft/ramp-bombs.md, RB31; the GBU-39 and the Griffin: vehicle-ac130u.md, GS40): part of its explosive is FSX, 0.23 a kilogram of real explosive beside the chemfuel
        (the owner's ratio of 2 Nov 2026), and each has its bulk [A]. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="PhobosHung_BombPlain"]/costList</xpath>
@@ -30,6 +30,18 @@
     <xpath>Defs/ThingDef[defName="PhobosHung_BombSmallGuided"]/statBases</xpath>
     <value>
       <Bulk>18</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_MissileGriffin"]/costList</xpath>
+    <value>
+      <FSX>1</FSX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosHung_MissileGriffin"]/statBases</xpath>
+    <value>
+      <Bulk>4</Bulk>
     </value>
   </Operation>
 </Patch>

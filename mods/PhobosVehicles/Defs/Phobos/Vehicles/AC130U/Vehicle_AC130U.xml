@@ -941,6 +941,24 @@
             <twin>LeftWingRack</twin>
             <needs>Phobos_WingBombRacks</needs>
           </li>
+          <!-- Ten tubes in the ramp (GS25, GS38; 0.207.0). They fire through the shut ramp, so nothing opens and nothing shows; the loadmaster puts a spare in every 20
+               seconds of flight [A]. Ten missiles are 200 kg. -->
+          <li>
+            <key>RampTubes</key>
+            <label>ramp tubes</label>
+            <place>Bay</place>
+            <throughDoor>true</throughDoor>
+            <mostKilograms>220</mostKilograms>
+            <classes>
+              <li>PhobosStoreClass_SmallMissile</li>
+            </classes>
+            <part>RearBody</part>
+            <aside>0</aside>
+            <along>-9.5</along>
+            <needs>Phobos_RampTubes</needs>
+            <reloadRole>loadmaster</reloadRole>
+            <reloadSeconds>20</reloadSeconds>
+          </li>
         </stations>
       </li>
       <!-- Damage pictures while a part is below 60% health, and the cockpit's cracked glass, as the C-27J's. Each is cut to its own marks: drawSize and

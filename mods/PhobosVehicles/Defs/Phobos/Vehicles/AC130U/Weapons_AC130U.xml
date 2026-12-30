@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- What the AC-130U Spooky II's Ghostrider weapons stand on (docs/development/aircraft/vehicle-ac130u.md, GS24, GS37; D'thorga Vehicles 0.206.0, piece gs-s6.3): how each
-       is flown, the class her racks take, and the figure of hers that says the racks are fitted. The weapons are items, in Munitions.xml. Every figure is authored [A],
+  <!-- What the AC-130U Spooky II's Ghostrider weapons stand on (docs/development/aircraft/vehicle-ac130u.md, GS24, GS25, GS37; D'thorga Vehicles 0.206.0 and 0.207.0, pieces gs-s6.3 and gs-s6.4): how each
+       is flown, the class her racks and tubes take, and the figures of hers that say they are fitted. The weapons are items, in Munitions.xml. Every figure is authored [A],
        at our map scale. Names are saved: never rename one. -->
 
   <!-- GBU-39s: let go from wherever she flies at anything within 80 cells, since one let go sideways must turn first, or on a run at up to 120. They glide by the
@@ -42,6 +42,60 @@
     <color>(0.35, 0.82, 0.86)</color>
     <markLetter>S</markLetter>
   </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <!-- Griffins (GS25; 0.207.0, piece gs-s6.4): quick, small, and after whatever her television set's laser is on, so they hit what moves. Let go within 80 cells of where she
+       flies. On a run the first leaves 55 cells short, inside her light's 60 in the dark. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_SmallMissiles</defName>
+    <label>small guided missiles</label>
+    <description>The aircraft fires one small missile at each target. The missile follows the laser light on its target, so it hits what moves. The light must stay on the target until it lands.</description>
+    <shape>Guided</shape>
+    <iconPath>Phobos/Vehicles/AC130U/RunRampMissiles</iconPath>
+    <leavesLabel>small guided missiles fired</leavesLabel>
+    <unitsLabel>small guided missiles</unitsLabel>
+    <goneLabel>fired</goneLabel>
+    <leadInCells>10</leadInCells>
+    <runOutCells>4</runOutCells>
+    <heightMetres>60</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>6</maxDegreesOff>
+    <maxCellsAside>2</maxCellsAside>
+    <releaseCells>55</releaseCells>
+    <storeSpeed>40</storeSpeed>
+    <circleReachCells>80</circleReachCells>
+    <maxTargets>4</maxTargets>
+    <noseDegrees>60</noseDegrees>
+    <secondsBetween>1.5</secondsBetween>
+    <storesAPass>4</storesAPass>
+    <wallHeightMetres>3</wallHeightMetres>
+    <gapSeconds>3</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <Phobos.VehicleSystems.PhobosStoreClassDef>
+    <defName>PhobosStoreClass_SmallMissile</defName>
+    <label>small guided missile</label>
+    <description>A small missile that follows the laser light on its target. It is fired from a tube.</description>
+    <color>(0.92, 0.6, 0.3)</color>
+    <markLetter>M</markLetter>
+  </Phobos.VehicleSystems.PhobosStoreClassDef>
+
+  <Vehicles.VehicleStatDef>
+    <!-- Above 0 while the upgrade is fitted: her ramp station needs it (Vehicle_AC130U.xml). -->
+    <defName>Phobos_RampTubes</defName>
+    <label>ramp launch tubes</label>
+    <description>Ten tubes in the ramp for small guided missiles.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>Integer</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Air</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
 
   <Vehicles.VehicleStatDef>
     <!-- Above 0 while the upgrade is fitted: her two wing stations need it (Vehicle_AC130U.xml). -->

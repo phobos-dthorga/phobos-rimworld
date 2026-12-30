@@ -564,6 +564,47 @@
       </ingredients>
     </li>
     <li>
+      <!-- Ten launch tubes in the ramp for Griffins (GS25): the station on her Def that needs this stat. 150 kg, cost and work [A]. Nothing shows from outside: they fire
+           through the shut ramp, and there is no picture of them. -->
+      <key>RampTubes</key>
+      <label>Ramp launch tubes</label>
+      <displayLabel>true</displayLabel>
+      <description>Ten tubes in the ramp for small missiles that follow a laser, so they hit what moves. They fire through the shut ramp: nothing opens, and nothing shows from outside. The television set must keep its laser on the target until the missile lands: up to 120 cells off by day and 60 in the dark, with no smoke, roof or bad weather in between. Carry spare missiles as cargo, and the loadmaster puts one in every 20 seconds of flight.</description>
+      <upgradeExplanation>Ten small guided missiles, reloaded in flight. Weighs 150 kg, without the missiles.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/RampTubes</icon>
+      <work>4000</work>
+      <gridCoordinate>(22, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_PrecisionStrike</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_RampTubes</def>
+              <value>1</value>
+            </li>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-150</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>150</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>150</Steel>
+        <Plasteel>15</Plasteel>
+        <ComponentIndustrial>8</ComponentIndustrial>
+        <ComponentSpacer>1</ComponentSpacer>
+      </ingredients>
+    </li>
+    <li>
       <!-- Engine and gearbox guards (GS20), as the Spartan's (aircraft-protection.md, GP9), Splinter to Rifle, on all four engines: twice her weight, materials
            and nearly twice her work [A]. -->
       <key>EngineGuards</key>

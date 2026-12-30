@@ -50,7 +50,7 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
     VehicleComponent? PartOf(StationSpec spec) => spec.part is { } key ? Vehicle.statHandler?.GetComponent(key) : null;
 
     /// <summary>Whether a bay's door no longer moves: its part is badly hurt.</summary>
-    bool Jammed(StationSpec spec) => !spec.Outside && PartOf(spec) is { } part && part.HealthPercent < Props.doorJamsBelow;
+    bool Jammed(StationSpec spec) => spec.HasDoor && PartOf(spec) is { } part && part.HealthPercent < Props.doorJamsBelow;
 
     /// <summary>A hit may have jammed a bay whose doors stand open: then they will not shut.</summary>
     void MayStick(StationSpec spec)
@@ -126,11 +126,12 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
             : "PhobosStores_RefuseJammed".Translate(jammed.label.Named("STATION"), store.label.Named("STORE"), Vehicle.LabelShort.Named("VEHICLE")).Resolve();
     }
 
+    /// <summary>Whether one of these lies behind a door that must open first.</summary>
     bool InABay(ThingDef store)
     {
         for (int i = 0; i < stations.Count; i++)
         {
-            if (stations[i].Spec is { Outside: false } && stations[i].CountOf(store) > 0) return true;
+            if (stations[i].Spec is { HasDoor: true } && stations[i].CountOf(store) > 0) return true;
         }
         return false;
     }
@@ -155,11 +156,11 @@ public sealed partial class CompPhobosStores : IPhobosRunStores
     {
         if (station < 0 || station >= stations.Count) return false;
         StoreStation from = stations[station];
-        if (from.Spec is not { } spec || from.CountOf(store) <= 0 || Jammed(spec) || !from.Ready || (!spec.Outside && (!DoorsOpen || TicksToOpen > 0))) return false;
+        if (from.Spec is not { } spec || from.CountOf(store) <= 0 || Jammed(spec) || !from.Ready || (spec.HasDoor && (!DoorsOpen || TicksToOpen > 0))) return false;
         double before = Kilograms;
         TakeOne(from);
         Changed();
-        string variant = spec.place.ToString();
+        string variant = spec.throughDoor ? "Tubes" : spec.place.ToString();
         if (Seen.Wants("aircraft.store-released", Vehicle, variant))
             Seen.Note("aircraft.store-released", Vehicle, store.label, variant, new List<KeyValuePair<string, double>>
             {

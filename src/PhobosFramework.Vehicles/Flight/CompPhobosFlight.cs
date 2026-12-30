@@ -1232,6 +1232,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         if (run != null && v.Spawned && Airborne && (now + v.thingIDNumber) % AttackRunFigures.LookEveryTicks == 0) RunLook();
         // Framework 0.1013.0 (GS37): what is to be let go from wherever she flies.
         if (circleAims.Count > 0 && v.Spawned && Airborne && (now + v.thingIDNumber) % LookTicks == 0) CircleStep(now);
+        // Framework 0.1014.0 (GS38): a station somebody aboard loads again in flight.
+        if (v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == ReloadLookOffset) Stores?.ReloadLook(now);
         // Framework 0.891.0: a way home that came to nothing is tried again; and, on a rare tick, whether her guns have run dry.
         if (homeBound && v.Spawned && Airborne && (now + v.thingIDNumber) % JudgeEveryTicks == 0) HomeLook();
         // JT13: fuel let go, its weight with it.
@@ -1249,6 +1251,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
 
     /// <summary>Its look for anything aiming at it falls between its other looks of each second.</summary>
     const int AimLookOffset = 45;
+    /// <summary>And its look at what is loaded again in flight.</summary>
+    const int ReloadLookOffset = 52;
 
     bool HasTarget => !float.IsNaN(targetX);
 

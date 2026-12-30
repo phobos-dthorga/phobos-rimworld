@@ -24,6 +24,9 @@
   <PhobosStores_InspectPod>{STORE}: {ROUNDS}</PhobosStores_InspectPod>
   <PhobosStores_PodRounds>{ROUNDS} of {MOST} rounds</PhobosStores_PodRounds>
   <PhobosStores_WaitsLanding>Arming waits for it to land.</PhobosStores_WaitsLanding>
+  <PhobosStores_ReloadNext>{STATION}: {COUNT} of {ORDERED} loaded. The {SEAT} has the next in within {SECONDS} s. Spares in the cargo: {SPARES}.</PhobosStores_ReloadNext>
+  <PhobosStores_ReloadNobody>{STATION}: {COUNT} of {ORDERED} loaded. Nobody able is in the {SEAT}'s seat to load the rest. Spares in the cargo: {SPARES}.</PhobosStores_ReloadNobody>
+  <PhobosStores_ReloadNoSpare>{STATION}: {COUNT} of {ORDERED} loaded. No spare {STORE} is in the cargo.</PhobosStores_ReloadNoSpare>
   <PhobosStores_WaitsNone>Arming waits for {COUNT} x {STORE}: none in stock.</PhobosStores_WaitsNone>
   <PhobosStores_WaitsFew>Arming waits for {COUNT} x {STORE}: only {HERE} in stock.</PhobosStores_WaitsFew>
   <PhobosStores_WaitsHands>Arming waits for someone to haul.</PhobosStores_WaitsHands>

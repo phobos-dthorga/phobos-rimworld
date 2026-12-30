@@ -161,6 +161,8 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
         {
             // A gun pod with nothing in it fights no more than an empty gun does, nor does a bomb still to be filled or fuzed.
             if (PhobosCarriedStoreExtension.Of(stations[i].Store)?.storeClass?.weapon == true && stations[i].Pod is not { Rounds: 0 } && stations[i].Ready) return true;
+            // Empty for the moment, with a spare in her cargo and somebody to load it.
+            if (!planned && PhobosCarriedStoreExtension.Of(ReloadWants(stations[i]))?.storeClass?.weapon == true && ReloadStops(stations[i]) == null) return true;
             if (planned && PhobosCarriedStoreExtension.Of(stations[i].Plan.Store)?.storeClass?.weapon == true) return true;
         }
         return false;
@@ -277,6 +279,7 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
             if (stations[i].Bomb is { } bomb) text += "\n" + "PhobosStores_InspectPod".Translate(bomb.parent.def.LabelCap.Named("STORE"), bomb.State().Named("ROUNDS")).Resolve();
             if (stations[i].Pod is { Endless: false } pod) text += "\n" + "PhobosStores_InspectPod".Translate(pod.parent.def.LabelCap.Named("STORE"), pod.Count.Named("ROUNDS")).Resolve();
         }
+        if (ReloadLines() is { } reloading) text += "\n" + reloading;
         return WaitsFor() is { } waits ? text + "\n" + waits : text;
     }
 
@@ -285,7 +288,8 @@ public sealed partial class CompPhobosStores : VehicleComp, IThingHolder
     {
         if (AsWanted) return null;
         if (!Vehicle.Spawned || Vehicle.Map is not { } map) return null;
-        if (OnMapFlight.Airborne(Vehicle)) return "PhobosStores_WaitsLanding".Translate().Resolve();
+        // What somebody aboard reloads has a line of its own.
+        if (OnMapFlight.Airborne(Vehicle)) return stations.TrueForAll(s => s.AsWanted || ReloadWants(s) != null) ? null : "PhobosStores_WaitsLanding".Translate().Resolve();
         for (int i = 0; i < stations.Count; i++)
         {
             if (HoldTaken(stations[i])) return "PhobosBomb_WaitsHold".Translate().Resolve();

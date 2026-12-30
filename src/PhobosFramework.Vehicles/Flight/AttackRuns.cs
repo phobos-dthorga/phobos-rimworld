@@ -295,7 +295,7 @@ public sealed partial class RunLayout : PassLayout
             for (int i = 0; i < Landings.Count && Warning == null; i++)
             {
                 if (!TargetLights.Lit(map, flight.Vehicle.Faction, Landings[i].Target, out string? why))
-                    Warning = "PhobosAttackRun_WarnNoLight".Translate(TargetName(Landings[i].Target).Named("TARGET"), why!.Named("WHY")).Resolve();
+                    Warning = "PhobosAttackRun_WarnNoLight".Translate(TargetName(Landings[i].Target).Named("TARGET"), why!.Named("WHY"), store.Label.Named("WEAPON")).Resolve();
             }
         }
         return thick;
