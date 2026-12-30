@@ -4,6 +4,29 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-30 - Draft
+
+Needs D'thorga Framework 0.1023.0. The leaching tank, slice fc-s20.3 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC62, FC66 and FC67), on the
+owner's go of 30 Dec 2026: "Go for the ore and the leaching tank first". The tank's size, cost, times and wear, its research, the acid's price and the ore's own heat of forming are the agent's, authored, for the owner to
+revise. Its pictures were made by the paid service and picked by the owner; the small heaps on it are drawn by our own script. It borrows the urea works' and the kiln's sounds. No setting is added, removed or given a new default.
+
+### Added
+
+- **The leaching tank turns borate ore into boric acid, a batch at a time.** It takes a lime kiln's carbon dioxide by pipe and 15 ore, and in about half a day gives about 13 boric acid, with limestone blocks the kiln can burn again.
+- **Its window shows the five steps in a row**, how far the one under way has come, and what the batch waits for: ore, water, gas, or somebody to empty a bin.
+- **Off holds a batch where it stands, and Last batch finishes it and begins no other.** A power cut loses nothing.
+- **Boric acid**, a good to sell for now. Chemical traders deal in it both ways.
+- **A research project, boron refining**, after nitrogen fixing.
+- **With Dubs Bad Hygiene the tank takes its water from the plumbing**, as the hydrogen cell does.
+
+### Changed
+
+- **Borate ore has a use**: the leaching tank takes it.
+
+### Save compatibility
+
+- Safe to add mid-game. Before going back to an older version, take the tank down: a save with one in it loses the tank and any boric acid.
+
 ## [0.33.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1020.0. Borate ore, slice fc-s20.1 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC60 and FC61), on the

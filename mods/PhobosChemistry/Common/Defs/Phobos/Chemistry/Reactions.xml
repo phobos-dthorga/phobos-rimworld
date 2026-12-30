@@ -24,6 +24,29 @@
   </Phobos.Framework.Plants.PhobosReactionDef>
 
   <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_BorateLeaching</defName>
+    <label>leaching borate ore</label>
+    <description>Carbon dioxide pressed into hot water takes the calcium out of the ore as limestone, and leaves the boron as boric acid.</description>
+    <source>The balance of colemanite, carbon dioxide and water. Its speed is authored, for ore ground small and stirred: about 4 moles an hour for each bar in a tank of 110 litres at 65 °C. How it quickens with heat stands near the 51.7 kJ/mol reported for ulexite in water full of carbon dioxide (as a search summary gave it; the paper itself not read), and it follows the gas's pressure.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Colemanite</substance></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Water</substance><amount>4</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Limestone</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_BoricAcid</substance><amount>6</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>0.036</rate>
+      <rateCelsius>65</rateCelsius>
+      <activationKj>50</activationKj>
+      <leansOn><li><substance>PhobosMatter_CarbonDioxide</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
     <defName>PhobosReaction_WoodBurning</defName>
     <label>burning wood</label>
     <description>A wood fire with air to spare. It happens only in a fire somebody has lit.</description>

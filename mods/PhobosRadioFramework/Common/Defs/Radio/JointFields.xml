@@ -144,7 +144,7 @@
     <description>Workbenches, metals, stone and chemistry: what other things are made from.</description>
     <iconThing>ComponentIndustrial</iconThing>
     <order>70</order>
-    <projects><li>AdvancedFabrication</li><li>BiofuelRefining</li><li>DeepDrilling</li><li>Fabrication</li><li>Machining</li><li>Smithing</li><li>Stonecutting</li><li>WastepackAtomizer</li><li>PhobosResearch_CrudeDistillation</li><li>PhobosResearch_LimeBurning</li><li>PhobosResearch_NitrogenFixing</li><li>PhobosResearch_WorksRefinement</li><li>PhobosResearch_RocketPropellants</li><li>PhobosResearch_AirPurification</li><li>PhobosResearch_DryDocks</li><li>PhobosResearch_PressureHulls</li></projects>
+    <projects><li>AdvancedFabrication</li><li>BiofuelRefining</li><li>DeepDrilling</li><li>Fabrication</li><li>Machining</li><li>Smithing</li><li>Stonecutting</li><li>WastepackAtomizer</li><li>PhobosResearch_CrudeDistillation</li><li>PhobosResearch_LimeBurning</li><li>PhobosResearch_NitrogenFixing</li><li>PhobosResearch_WorksRefinement</li><li>PhobosResearch_RocketPropellants</li><li>PhobosResearch_BoronRefining</li><li>PhobosResearch_AirPurification</li><li>PhobosResearch_DryDocks</li><li>PhobosResearch_PressureHulls</li></projects>
     <commonality>1.1</commonality>
     <hills>1.8</hills>
     <figure>Scatter</figure>

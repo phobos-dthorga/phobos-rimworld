@@ -1,0 +1,44 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+  "source": "assets/phobos-chemistry/generated/leaching-tank-cutaway/leaching-tank-cutaway-1.png",
+  "source_sha256": "8dd000f4fde673cb249ed71ed22c025f3f0dec18ab5671b7ed6d78f7eec4bfae",
+  "target_sha256": "39edd4d53c0bc05664e3c7c5719bbc6657cb5d163f3ac224d82da7c6490b8f89",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.054,
+      0.0625,
+      0.1523,
+      0.165
+    ],
+    [
+      0.2682,
+      0.3105,
+      0.1224,
+      0.4658
+    ],
+    [
+      0.2871,
+      0.3105,
+      0.2383,
+      0.541
+    ],
+    [
+      0.6784,
+      0.7334,
+      0.097,
+      0.1338
+    ],
+    [
+      0.8145,
+      0.7334,
+      0.0964,
+      0.1338
+    ]
+  ],
+  "date": "2026-12-30T17:54:56",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

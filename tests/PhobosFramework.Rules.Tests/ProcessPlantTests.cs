@@ -50,6 +50,9 @@ static class Chem
         // Air as liquids (FD2): placed from the gas with the heat of boiling at the boiling point (NIST), so each boils there at 1 bar.
         new("LiquidO2", "O2", MatterPhase.Liquid, -1.864, 158.047, 1.141, new HeatRange(54, 155, 53)),
         new("LiquidN2", "N2", MatterPhase.Liquid, 0.588, 157.238, 0.807, new HeatRange(63, 126, 57)),
+        // Boron from the ground (FC62): colemanite's figures are authored, boric acid's are CODATA's and NIST-JANAF's.
+        new("Colemanite", "Ca2B6H10O16", MatterPhase.Solid, -6940, 320, 2.42, new HeatRange(250, 500, 440)),
+        new("BoricAcid", "H3BO3", MatterPhase.Solid, -1094.8, 89.95, 1.435, new HeatRange(298, 1500, 40.82396, 195.2296, -86.64855, 13.60210, -0.919735)),
         new("He", "He", MatterPhase.Gas, 0, 126.153, 0, new HeatRange(100, 3000, 20.786)),
     };
 

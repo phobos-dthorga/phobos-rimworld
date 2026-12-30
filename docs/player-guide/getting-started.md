@@ -223,6 +223,7 @@ colony that has already researched some of it ([submarines](submarines.md)). An 
 | Dry docks, pressure hulls, strategic submarine | Stonecutting, Machining, Electricity, Fabrication, Vehicle parts, Battery, Anti-satellite missile; in that order | The dry dock and the hull shop, then a hull's sections, then the great missile boat ([the strategic submarine](strategic-submarine.md#building-her)) |
 | Clinical equipment, respiratory care, burn care, anaesthesia, bronchodilators, piped oxygen | Medicine production, Hospital bed, Vitals monitor, Drug production, Oxygen network | D'thorga Medical's equipment ([medical](medical.md#equipment)) |
 | Lime burning, nitrogen fixing, works refinement | Stonecutting, Microelectronics; in that order | The lime kiln, then the fertiliser works and its gas pipes, then its finer upgrades ([chemistry](chemistry.md)) |
+| Boron refining | Nitrogen fixing | The leaching tank ([chemistry](chemistry.md#the-leaching-tank)) |
 | Local radio | Microelectronics | Radios, the base station and antennas ([radio](radio.md)) |
 <!-- end generated -->
 

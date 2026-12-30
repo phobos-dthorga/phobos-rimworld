@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1023.0] - 2026-12-30 - Draft
+
+The seen-in-play notes follow a machine's batches, with D'thorga Chemistry 0.34.0's leaching tank, slice fc-s20.3 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC66 and FC67), on the owner's go of 30 Dec 2026: "Go for the ore and the leaching tank first".
+No setting is added, removed or given a new default.
+
+### For modders
+
+- **The seen-in-play notes say each step a batch enters, that it finished, and what one waits for.** They are taken for any machine with a batch.
+- **D'thorga Chemistry's leaching tank is the worked example of a batch**, named in docs/modding/chemistry.md under Work done in batches.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1022.0] - 2026-12-30 - Draft
 
 A machine of the plant engine can do its work in steps, one batch after another, slice fc-s20.2 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, row FC66), on the owner's go of 30 Dec 2026: "Go for the ore and the leaching tank first". Nothing changes in play yet: D'thorga Chemistry's leaching tank, which comes next, is the first to use it.

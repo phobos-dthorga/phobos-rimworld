@@ -750,7 +750,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         // A stage of its readings that stops it (Framework 0.831.0), or a trip (0.994.0), stops it as a power cut does, and it asks for nothing while it lasts.
         if (stopped) demandKilowatts = 0;
         plant.WearFactor = WearFactor;
+        (int stepBefore, int finishedBefore) = (plant.Batch?.Step ?? 0, plant.Batch?.Finished ?? 0);
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
+        if (plant.Batch is { } batch) SeeBatch(batch, stepBefore, finishedBefore);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
         if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)((demandKilowatts + SideKilowatts + LineKilowatts) * 1000 / PowerUnits.RealWattsPerGameWatt));
@@ -770,6 +772,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         sounds?.Look(hours);
         Mending.Look();
         if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
+    }
+
+    /// <summary>Notes a batch moving on, for the test list (Framework 0.1023.0): each step as it is entered, a batch finished, and what one waits for.</summary>
+    void SeeBatch(PlantBatch batch, int stepBefore, int finishedBefore)
+    {
+        string? seen = batch.Finished > finishedBefore ? "finished" : batch.Waiting != null ? "waits" : batch.Step != stepBefore ? batch.Now?.key : null;
+        if (seen != null && Seen.Wants("framework.plant-batch", parent, seen)) Seen.Note("framework.plant-batch", parent, parent.def.defName + (seen == "waits" ? ": " + batch.Waiting!.waits : ""), seen);
     }
 
     /// <summary>

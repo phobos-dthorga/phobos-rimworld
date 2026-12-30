@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.33.0, built 30 December 2026 for House D'thorga.
+Version 0.34.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -35,8 +35,10 @@ chapter](../../docs/player-guide/chemistry.md).
   General page).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
   under a roof.
-- **With Dubs Bad Hygiene, the hydrogen cell needs plumbing** joined to a water tower. Without it, it has a shallow well of its
-  own.
+- **With Dubs Bad Hygiene, the hydrogen cell and the leaching tank need plumbing** joined to a water tower. Without it, each has a
+  shallow well of its own.
+- **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.
+- **Boric acid is a good to sell for now.** Nothing takes it yet.
 
 ### Pipes
 
@@ -101,6 +103,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Air separator** | Nitrogen out of the air | 3 by 2 | 140 steel, 4 components | Nitrogen fixing |
 | **Ammonia converter** | Hydrogen and nitrogen to ammonia, over hot iron at 150 times the air's pressure | 3 by 3 | 280 steel, 8 components | Nitrogen fixing |
 | **Urea works** | Ammonia and carbon dioxide to urea | 3 by 3 | 260 steel, 7 components | Nitrogen fixing |
+| **Leaching tank** | Borate ore and carbon dioxide to boric acid, a batch of about half a day at a time; limestone back for the kiln | 3 by 3 | 240 steel, 6 components, 20 cloth | Boron refining |
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
 | **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia and bottled gas | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |
 | **Hydrogen valve**, and one for each other gas | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |

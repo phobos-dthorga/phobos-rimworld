@@ -225,6 +225,55 @@
     </figures>
   </Phobos.Framework.Plants.PhobosSubstanceDef>
 
+  <!-- Boron from the ground (Chemistry 0.34.0; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC62 and FC67): the ore's colemanite, and the
+       boric acid that carbon dioxide and water make of it. No heat of formation of colemanite's was read, so its figures are ours and say so. Boric acid is reckoned
+       as its crystals even while it is dissolved, a simplification. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Colemanite</defName>
+    <label>colemanite</label>
+    <description>Calcium borate with water in its crystals, honey-coloured. It is what is worth digging in borate ore.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>No measured figure was read. Ours, set so that leaching it gives off a little heat and runs to its end at a few bar of carbon dioxide, as it is reported to (Gonen, Nyankson and Gupta, Industrial and Engineering Chemistry Research 55, 5116, 2016, the abstract)</source></formation>
+      <entropy><kind>Authored</kind><source>No measured figure was read. Ours, set with the heat of forming above</source></entropy>
+      <density><kind>Authored</kind><source>The mineral's usual figure</source></density>
+      <heat><kind>Authored</kind><source>Ours, a round figure for its atoms, held level</source></heat>
+    </sources>
+    <colour>(206, 168, 104)</colour>
+    <figures>
+      <formula>Ca2B6H10O16</formula>
+      <phase>Solid</phase>
+      <formationKj>-6940</formationKj>
+      <entropy>320</entropy>
+      <density>2.42</density>
+      <heat>
+        <li><from>250</from><to>500</to><a>440</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_BoricAcid</defName>
+    <label>boric acid</label>
+    <description>White, slippery flakes. It dissolves well in hot water and poorly in cold, which is how it is parted from everything else.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <density><kind>Authored</kind><source>The crystal's usual figure</source></density>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></heat>
+    </sources>
+    <colour>(238, 240, 240)</colour>
+    <figures>
+      <formula>H3BO3</formula>
+      <phase>Solid</phase>
+      <formationKj>-1094.8</formationKj>
+      <entropy>89.95</entropy>
+      <density>1.435</density>
+      <heat>
+        <li><from>298</from><to>1500</to><a>40.82396</a><b>195.2296</b><c>-86.64855</c><d>13.60210</d><e>-0.919735</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
   <Phobos.Framework.Plants.PhobosSubstanceDef>
     <defName>PhobosMatter_Quicklime</defName>
     <label>quicklime</label>

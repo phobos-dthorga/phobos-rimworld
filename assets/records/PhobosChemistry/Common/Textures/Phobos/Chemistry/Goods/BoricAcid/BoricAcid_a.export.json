@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoricAcid/BoricAcid_a.png",
+  "source": "assets/phobos-chemistry/generated/borate-goods/borate-goods-1.png",
+  "source_sha256": "76a75df8c887be59681484c185ff217258f7c85addb09b2fc03ef3a2d660adfb",
+  "target_sha256": "a776bb21ca9f63c6db0faf61e0a8e656919d53aab3c28f6c0959778c64091935",
+  "size": [
+    128,
+    128
+  ],
+  "square": 4,
+  "date": "2026-12-30T17:39:59",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

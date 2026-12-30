@@ -4,16 +4,18 @@
   <name>D'thorga Chemistry</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.33.0</modVersion>
+  <modVersion>0.34.0</modVersion>
   <description>Make fertiliser from stone, wood, water and air. A lime kiln burns limestone to quicklime over a wood fire, with no electricity at all. A hydrogen cell parts water, an air separator takes the nitrogen out of the air, an ammonia converter joins the two over hot iron, and a urea works turns that and the kiln's gas into white pellets: the strongest solid feed there is for a crop.
 
 Every machine is worked out from the real chemistry. It has vessels with heat and pressure in them, reactions that give and take heat, and parts that wear. Press Look inside and you see it cut open and at work: the stone glowing in the shaft, the bubbles off the plates, the ammonia dripping off its cold coil. Open the porthole and you see the molecules.
+
+Borate ore lies in some hills and deep down. A leaching tank turns it into boric acid, a batch at a time, with the kiln's gas.
 
 Gas pipes of one kind join the machines, and take the colour of the gas in them. A gas holder keeps some for later. Six upgrades change what a machine can really do, and each is seen on it.
 
 Colonists do the rest by themselves: they haul, light the fire, mend what is worn, and somebody with a head for it keeps each machine well adjusted. Players who would sooner not look after machines can switch wear off.
 
-With D'thorga Farming, quicklime sweetens sour fields and urea feeds them. Without it, they are goods to sell. With Dubs Bad Hygiene, the hydrogen cell takes its water from the plumbing.
+With D'thorga Farming, quicklime sweetens sour fields and urea feeds them. Without it, they are goods to sell. With Dubs Bad Hygiene, the hydrogen cell and the leaching tank take their water from the plumbing.
 
 Needs D'thorga Framework.
 

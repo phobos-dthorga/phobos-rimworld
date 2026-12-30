@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Bad Hygiene the leaching tank takes its water from the plumbing in place of its own shallow well, as the hydrogen cell does. It keeps most of its water from batch to batch, and uses up about six litres a day. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LeachingTank"]/wells</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_LeachingTank"]/description</xpath>
+    <value>
+      <description>A stirred steel tank under pressure, with a filter press beside it. Bring it borate ore and join it to a lime kiln's gas: a batch at a time, the carbon dioxide takes the calcium out of the ore as limestone, which can go back to the kiln, and leaves boric acid. It takes its water from the plumbing it is joined to. A batch takes about half a day.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_LeachingTank"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+        <vessel>water</vessel>
+        <substance>PhobosMatter_Water</substance>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+</Patch>

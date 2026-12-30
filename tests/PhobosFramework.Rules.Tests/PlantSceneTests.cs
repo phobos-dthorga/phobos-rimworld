@@ -11,7 +11,7 @@ namespace Phobos.Framework.Rules.Tests;
 public class PlantSceneTests
 {
     const string Kiln = "PhobosPlant_LimeKiln", Cell = "PhobosPlant_HydrogenCell", Separator = "PhobosPlant_AirSeparator", Converter = "PhobosPlant_AmmoniaConverter",
-        Urea = "PhobosPlant_UreaWorks";
+        Urea = "PhobosPlant_UreaWorks", Tank = "PhobosPlant_LeachingTank";
 
     static PlantRun AtWork(double hours, bool lit = true) => AtWork(Kiln, hours, lit);
 
@@ -26,6 +26,19 @@ public class PlantSceneTests
             if (done == 0 && on && plant == Kiln) run.Light();
             run.Advance(0.1, air, on);
         }
+        return run;
+    }
+
+    /// <summary>A works that goes in batches, some way into one of its steps.</summary>
+    static PlantRun AtStep(string plant, int step, double share)
+    {
+        PlantRun run = ShippedPlants.Make(plant);
+        for (double done = 0; done < 60 && !(run.Batch!.Step == step && StepRule.Share(run.Batch.At) >= share); done += 0.1)
+        {
+            ShippedPlants.Feed(plant, run);
+            run.Advance(0.1, PlantSpec.Kelvin(15), true);
+        }
+        Assert.Equal(step, run.Batch!.Step);
         return run;
     }
 
@@ -136,7 +149,8 @@ public class PlantSceneTests
         Assert.Equal(ShippedPlants.Plants.Where(plant => plant.Value.devices.Count > 0).Select(plant => plant.Key).Order(), ShippedPlants.Views.Keys.Order());
         foreach (string plant in ShippedPlants.Views.Keys)
         {
-            PlantScene scene = Scene(AtWork(plant, 60), plant);
+            // One that goes in batches is looked at in a step that moves something.
+            PlantScene scene = Scene(ShippedPlants.Plants[plant].batch == null ? AtWork(plant, 60) : AtStep(plant, 2, 0.2), plant);
             for (int i = 0; i < 20; i++)
             {
                 scene.Draw(0.5);
@@ -284,10 +298,12 @@ public class PlantSceneTests
             (Cell, "cold", 2.0, "", 0.0, "cell"), (Cell, "working", 40.0, "", 0.0, "cell"), (Separator, "cold", 1.0, "", 0.0, "gas"), (Separator, "working", 2.0, "", 0.0, "gas"),
             (Separator, "worn", 2.0, "pellets", 0.0, "gas"), (Converter, "cold", 1.0, "", 0.0, "bed"), (Converter, "working", 72.0, "", 0.0, "bed"),
             (Urea, "cold", 1.0, "", 0.0, "reactor"), (Urea, "working", 72.0, "", 1100.0, "reactor"),
+            (Tank, "cold", 1.0, "", 0.0, "tank"), (Tank, "leaching", 2.3, "", 0.0, "tank"), (Tank, "filtering", 3.2, "", 0.0, "tank"), (Tank, "emptying", 5.3, "", 0.0, "tank"),
             (Kiln, "upgraded", 40.0, "", 0.0, "shaft"), (Cell, "upgraded", 40.0, "", 0.0, "cell"), (Converter, "upgraded", 72.0, "", 0.0, "bed"),
         })
         {
-            PlantRun run = AtWork(plant, hours, name != "cold", name == "upgraded");
+            // For the tank, the hours are the step it is at, and how far through it.
+            PlantRun run = plant == Tank && name != "cold" ? AtStep(plant, (int)hours, hours % 1) : AtWork(plant, hours, name != "cold", name == "upgraded");
             if (worn != "") run.SetHealth(run.Spec.Part(worn), 0.2);
             if (bin > 0) run.VesselOf("sacks").Moles[run.SubstanceOf("PhobosMatter_Urea")] = bin;
             PlantScene scene = Scene(run, plant, name == "upgraded");

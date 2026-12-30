@@ -60,6 +60,25 @@
   </ResearchProjectDef>
 
   <ResearchProjectDef>
+    <defName>PhobosResearch_BoronRefining</defName>
+    <label>boron refining</label>
+    <description>Boron out of borate ore: a stirred tank that takes the ore, hot water and a lime kiln's carbon dioxide, and gives boric acid a batch at a time.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>1600</baseCost>
+    <researchViewX>12</researchViewX>
+    <researchViewY>5</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_NitrogenFixing</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
     <defName>PhobosResearch_RocketPropellants</defName>
     <label>rocket propellants</label>
     <description>What a rocket burns: a kerosene still that cuts rocket kerosene out of chemfuel, and a cryogenic air plant that makes liquid oxygen and sends its nitrogen out by pipe.</description>

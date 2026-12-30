@@ -390,9 +390,6 @@
     "fc-s1",
     "ms-s11"
    ],
-   "waits": [
-    "paid pictures for the leaching tank, a map picture and a painted cutaway, a card each"
-   ],
    "rows": [
     "FC60",
     "FC61",
@@ -450,6 +447,20 @@
      "id": "fc-s20.3",
      "name": "The leaching tank: ore, the lime kiln's carbon dioxide and water give boric acid in a batch, and limestone goes back to the kiln",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1023.0"
+      },
+      {
+       "mod": "PhobosRadioFramework",
+       "version": "0.620.1"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.34.0"
+      }
+     ],
      "rows": [
       "FC62",
       "FC67"

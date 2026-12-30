@@ -201,6 +201,7 @@ public class PlantUpkeepTests
         ["PhobosPlant_AirSeparator"] = ("beds", "PhobosMatter_Nitrogen", ""),
         ["PhobosPlant_AmmoniaConverter"] = ("drain", "PhobosMatter_LiquidAmmonia", ""),
         ["PhobosPlant_UreaWorks"] = ("pour", "PhobosMatter_Urea", ""),
+        ["PhobosPlant_LeachingTank"] = ("drawOff", "PhobosMatter_BoricAcid", ""),
         ["PhobosPlant_KeroseneStill"] = ("keroseneDraw", "PhobosMatter_Kerosene", ""),
         ["PhobosPlant_CrudeColumn"] = ("keroseneDraw", "PhobosMatter_Kerosene", ""),
         ["PhobosPlant_CryogenicAirPlant"] = ("drain", "PhobosMatter_LiquidOxygen", ""),

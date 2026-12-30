@@ -1,9 +1,9 @@
 # Chemistry
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.33.0 and D'thorga Framework 0.1022.0. Built: borate ore to mine, which nothing uses yet; the
+**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.34.0 and D'thorga Framework 0.1023.0. Built: borate ore to mine, and the leaching tank that turns it into boric acid in batches; the
 chain from limestone, wood, water and air to quicklime and urea; the kerosene still, the cryogenic air plant and the crude
 column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; leaks, fires and bursts of tanks;
-the launch silo's own fuel tanks; and three invented substances, a nuclear step and work in batches that no machine uses yet. **Passed in game by the owner:** no row.
+the launch silo's own fuel tanks; and three invented substances and a nuclear step that no machine uses yet. **Passed in game by the owner:** no row.
 **Accepted, seen often:** fourteen rows, listed under [Tests](#tests); the rest have no verdict yet. Leaks from pipes, acids,
 plumes in the ground, asphalt floors, hydrogen from naphtha, a deep column and the fine chemicals works are designs only.
 
@@ -48,9 +48,12 @@ and how to add a machine of your own is in [D'thorga Chemistry for modders](../.
 | Ammonia converter (3×3) | Hydrogen and nitrogen | Ammonia | Counted above |
 | Urea works (3×3) | Ammonia and carbon dioxide | About 10 kg of urea a day, for the whole works | Counted above |
 | Gas holder (3×3) | Any one gas | The same gas | None |
+| Leaching tank (3×3) | 15 kg of borate ore a batch, carbon dioxide, a little water | About 13.5 kg of boric acid and 7.3 kg of limestone a batch, each about 9.5 hours; one kiln's gas makes about two a day | About 3 kW while it warms, 0.3 kW after |
 
 Behind each is a small set of vessels, with devices between them and parts that wear:
 
+- **The leaching tank** works in five steps (charge, leach, filter, cool, draw off), each a change to its own pumps, heater and valves
+  ([batches](../../modding/chemistry.md#work-done-in-batches)). The limestone goes before the gas is let down: without its pressure the change would run back.
 - **The kiln** burns lime where its shaft is hotter than 800 °C, and keeps burning through a power cut: the gas then leaves by a
   relief valve. Its fire is lit by hand and can be banked. Marble is a second good for the same hatch, switched off to start with.
 - **The cell** uses 51 to 55 kWh for a kilogram of hydrogen. Half current makes each kilogram a little cheaper.

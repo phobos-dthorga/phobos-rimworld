@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.620.1] - 2026-12-30 - Draft
+
+A field for D'thorga Chemistry 0.34.0's new research, slice fc-s20.3 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Boron refining can be shared in joint research**, in the same field as D'thorga Chemistry's other projects.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.620.0] - 2026-12-30 - Draft
 
 What a pit fire needs, for D'thorga Industry 0.14.0: slice hm-s10.5 (docs/development/world/open-cut.md, HM389 and HM391). No setting is added, removed or given a new default.

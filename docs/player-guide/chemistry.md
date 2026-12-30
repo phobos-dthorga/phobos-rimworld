@@ -107,6 +107,31 @@ with a deep drill or the drill rig.
 - **Many hills have none.** A caravan's or a flight's ground survey names it when a tile has some.
 - **Chemical traders buy and sell it**: bulk goods caravans and ships, and our medical and parts merchants.
 
+### The leaching tank
+
+**Turns borate ore into boric acid, worth about twice as much a kilogram.** Nothing takes the acid yet, so it is a good to sell.
+
+1. **Research boron refining** (after nitrogen fixing) and build a **leaching tank**.
+2. **Lay a carbon dioxide pipe** to it from a burning lime kiln, whose blower needs electricity.
+3. **Keep borate ore in a stockpile.** Haulers fill its hopper, and a batch begins by itself.
+
+**It works a batch at a time, about half a day for each**: 15 ore gives about 13 boric acid, and limestone blocks the kiln can burn again.
+The window shows the steps in a row, with the one under way filled as far as it has come:
+
+| Step | What happens |
+| --- | --- |
+| **Charge** | Ore and water go in and are warmed to 65 °C. It draws most of its power here, about 3 kW |
+| **Leach** | Carbon dioxide is pressed in until the ore is spent |
+| **Filter** | The limestone is filtered out while the tank is hot |
+| **Cool** | The gas is let go, and the acid comes out of the water as crystals |
+| **Draw off** | The acid goes to its bin, for haulers |
+
+- **When it stands still, its window says what it waits for**: ore, water, carbon dioxide, or somebody to empty a bin.
+- **One kiln at full fire feeds about two batches a day.** The urea works draws on the same gas, so with both, burn a second kiln or keep a gas holder.
+- **Off holds a batch where it stands, and so does a power cut.** Nothing is lost. **Last batch** finishes the one under way and begins no other.
+- **Its filter cloths want changing after about two weeks of batches**, whole, for 20 cloth. Clogged, they leave limestone in the tank.
+- **With Dubs Bad Hygiene it must be on your plumbing.** It keeps its water from batch to batch and uses little.
+
 ## Rocket propellants
 
 **Research rocket propellants** (after nitrogen fixing). Two machines make what the Radio's launch silo burns:
@@ -330,6 +355,7 @@ Select a machine and press **Look inside**.
 | **Ammonia converter** | Bed heat: 400 to 550 °C | Hotter is quicker, turns less of the gas, and kills the iron, fast above 500. **450 is a good place to stay** |
 | | Purge: shut, **a little**, wide | Shut, argon gathers until it crowds out the rest. Wide, good gas is lost |
 | **Urea works** | Off, **idling**, on | Idling keeps the pans hot |
+| **Leaching tank** | Off, last batch, **on** | Off holds a batch half done |
 
 **Its smoke may be seen.** Towns within about 30 km, and parties on the road, learn that a works runs here. A machine says from how far.
 A banked or idling one shows less, rain and fog hide it, and it never brings a raid by itself.
@@ -360,8 +386,8 @@ A banked or idling one shows less, rain and fog hide it, and it never brings a r
 - **An alert, Machine needs seeing to**, names a machine that will not come right by itself.
 - **The hottest parts are mended only once they are cold**: the kiln's grate and firebrick, the cell's plates, the converter's seals
   and iron, the urea works' let-down valve. Put the machine out, let builders do all of it in one go, and light it again.
-- **Mending takes the share that is worn**, so mending early is never dearer by much. The converter's **iron** and the separator's
-  **sieve** are changed whole; the old iron gives three quarters of its steel back.
+- **Mending takes the share that is worn**, so mending early is never dearer by much. The converter's **iron**, the separator's
+  **sieve** and the leaching tank's **cloths** are changed whole; the old iron gives three quarters of its steel back.
 - **A blow to a machine lands on one of its parts**, so a raid can stop a works without destroying it.
 - **Parts wear, and a machine's adjustment drifts.** To play without either, switch off **Parts of working machines wear** (Options >
   Mod settings > D'thorga Framework > General).
@@ -396,4 +422,5 @@ The sums are real; what you see is helped a little.
 Where each figure comes from is in [the design record](../development/archive/building-systems.md#where-the-figures-come-from).
 
 <!-- guide covers: PhobosBorateOre, PhobosMineableBorate at borate-ore -->
+<!-- guide covers: PhobosChemistry_LeachingTank, PhobosBoricAcid, PhobosResearch_BoronRefining at the-leaching-tank -->
 <!-- guide covers: PhobosChemistry_* -->

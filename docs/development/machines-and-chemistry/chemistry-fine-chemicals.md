@@ -1,8 +1,8 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
 **Status (30 Dec 2026):** mostly design, and **designed game first, in the whole record** [O]: play decides a chain's shape, chemistry
-names it. **Built:** invented substances and the estimator (fc-s1); nuclear steps (fc-s18); borate ore (fc-s20.1); batch work joined to a works (fc-s20.2). **Has its go:** the leaching
-tank (fc-s20.3); the first kettle (fc-s2), once fc-s19 to fc-s21 are built and its pictures picked. **Planned, no go:** neutrons (fc-s19),
+names it. **Built:** invented substances and the estimator (fc-s1); nuclear steps (fc-s18); borate ore (fc-s20.1); batch work joined to a works (fc-s20.2); the leaching tank
+([fc-s20.3](#fc-s20-as-built-30-dec-2026)). **Has its go:** the first kettle (fc-s2), once fc-s19 and fc-s21 are built and its pictures picked. **Planned, no go:** neutrons (fc-s19),
 the other three boron buildings (fc-s21). The medicines, dealings and mech serums are sketches. No card waits.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
@@ -24,7 +24,7 @@ check**, and to be read at a source before any figure of it reaches a Def.
 - **The whole record is designed game first** [O, 30 Dec 2026, card `fc-game-first`]: play decides a chain's shape, chemistry names it, and no
   design waits on a figure being read at a source. Read [the note](#game-first-from-30-dec-2026) before planning any slice of it; the three newest
   plans (fc-s19, fc-s20, fc-s2) are written that way, and **every sketch below is judged by what it asks of a colony when its own plan is written**.
-- **Only `fc-s1`, `fc-s18`, borate ore (`fc-s20.1`) and batch work (`fc-s20.2`) are built (30 Dec 2026), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
+- **Only `fc-s1`, `fc-s18` and `fc-s20` (borate ore, batch work, the leaching tank) are built (30 Dec 2026), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
   ([the owner's answers](#the-owners-answers-24-dec-2026)), and sixteen more since; no card waits.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
   **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
@@ -921,6 +921,39 @@ bought good, the source device's first use, the dose component, one setting, and
 - **Saves**: the buildings and the item are ordinary things; the dose component saves nothing. Safe to add and to remove.
 - **Another game**: the dose-with-distance-and-walls rule is game-free and belongs in the kit; the buildings are RimWorld's.
 
+## fc-s20 as built (30 Dec 2026)
+
+**Built** on the owner's go of the same day [O, by card: "Go for the ore and the leaching tank first"]: borate ore (D'thorga Chemistry 0.33.0), batch work joined to a works
+(D'thorga Framework 0.1022.0), the leaching tank (Framework 0.1023.0, Chemistry 0.34.0, and D'thorga Signals and Society 0.620.1 for its
+research's joint field). No setting is added. [The plan](#the-plan-for-fc-s20-30-dec-2026) stands except where this part
+corrects it. Marks as in the plan.
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| **The ore** (FC60, FC61) | `BorateOre.xml` | As common as jade in a hill, 40 to a rock; one entry in the deep ores |
+| **Batches** (FC66) | `Rules/PlantBatch.cs`, `PlantBatchSpec.cs`, `PlantSteps.cs` | Steps with a least time, an end, needs and changes, moved by `StepRule`. They begin by themselves, so no job starts one: that is the kettle's |
+| **The tank** (FC62, FC67) | `Plant_LeachingTank.xml` | 3 by 3; five steps; acid out, limestone back as blocks |
+
+### What building it found (fc-s20)
+
+- **The gas may go only after the limestone has.** Carbon dioxide's pressure drives this change, and let down over the limestone it would run back. So the filter is its own step, hot and
+  under pressure, before the cooling. The plan had no order for them.
+- **It leaches at 65 °C and up to 8 bar.** Published work leaches this ore with carbon dioxide under pressure at 40 to 70 °C, at far higher pressures (Gönen and others, 2016, read in its
+  abstract) [R]. The speed is authored [A], so that a kiln's gas sets the pace.
+- **Boric acid's figures are published** (CODATA and NIST) [R]. **No published heat of forming was found for the ore's mineral, colemanite**: ours is authored [A], and says so in its Def.
+- **One kiln at full fire makes gas for about two batches a day**, by the rule tests. A urea works on the same pipe takes its share of it.
+
+### The agent's choices, for the owner to revise (fc-s20)
+
+| What | Figure |
+| --- | --- |
+| The tank | 240 steel, 6 components, 20 cloth, skill 7; about 3 kW while it warms |
+| A batch | 15 kg of ore; steps of at least 1, 3, 2, 2 and 1 hours |
+| **Boron refining**, a project of its own | 1,600, after nitrogen fixing |
+| Wear | The filter cloths come to half in about two weeks of batches, the rest in about two months |
+| Prices | Ore 1.5 a kilogram, boric acid 3 |
+| Sounds | Borrowed from the urea works and the kiln; the tank has none of its own |
+
 ## The plan for fc-s20 (30 Dec 2026)
 
 **The ore and the leaching tank have their go; the other three buildings wait for the owner's word once the tank is played** [O, 30 Dec
@@ -1596,7 +1629,7 @@ lots; goods of the game's own kind stay, plain.
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
 | fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | **Built** (30 Dec 2026: [as built](#fc-s18-as-built-30-dec-2026)) |
 | fc-s19 | Neutrons of our own: three sources of rising danger, heavy water three ways, and the dose near them ([planned](#the-plan-for-fc-s19-30-dec-2026), 30 Dec 2026) | FC57, FC58 | **A go.** Its paid pictures: the fusor and the heavy water plant |
-| fc-s20 | Boron from the ground: borate ore in the hills and deep down, batch work joined to a works, and the leaching tank ([planned](#the-plan-for-fc-s20-30-dec-2026), 30 Dec 2026) | FC60 to FC62, FC66, FC67 | **It has its go; the ore and batch work are built** (Chemistry 0.33.0, Framework 0.1022.0). The tank's pictures are picked |
+| fc-s20 | Boron from the ground: borate ore in the hills and deep down, batch work joined to a works, and the leaching tank ([planned](#the-plan-for-fc-s20-30-dec-2026), 30 Dec 2026) | FC60 to FC62, FC66, FC67 | **Built** (30 Dec 2026: [as built](#fc-s20-as-built-30-dec-2026)) |
 | fc-s21 | The rest of the boron line: the roasting furnace, the hydride line and the cage reactor, a building each | FC62, FC67 | **A go**, after the leaching tank is played. fc-s20; six paid pictures |
 
 **What a next game would need:** its own vessels, rooms and pictures, and its own list of products. The estimator, the steps, the lots and

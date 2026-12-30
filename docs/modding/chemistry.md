@@ -236,7 +236,7 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
 
 ## Work done in batches
 
-**A works may do its work in steps, one batch after another** (Framework 0.1022.0): fill, warm, empty. A sketch of the leaching tank:
+**A works may do its work in steps, one batch after another** (Framework 0.1022.0): fill, warm, empty. The leaching tank does, cut short here; `Plant_LeachingTank.xml` has it whole:
 
 ```xml
 <batch>

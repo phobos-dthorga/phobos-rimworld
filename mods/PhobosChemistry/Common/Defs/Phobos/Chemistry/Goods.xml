@@ -85,4 +85,34 @@
       <li Class="Phobos.Framework.Items.CompProperties_PhobosFlaskBoilOff"><sharePerDay>0.015</sharePerDay></li>
     </comps>
   </ThingDef>
+
+  <!-- Boric acid (Chemistry 0.34.0, slice fc-s20.3; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC62). One is a kilogram. Its price, about twice the
+       ore's, is authored. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosBoricAcid</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
+    <label>boric acid</label>
+    <description>Slippery white flakes, leached out of borate ore. It makes an old eyewash, and it is death to cockroaches. A works that makes anything of boron begins with it.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/BoricAcid</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>3</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
 </Defs>

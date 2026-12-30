@@ -215,6 +215,37 @@
     </comps>
   </ThingDef>
 
+  <!-- The first of the boron line's machines (Chemistry 0.34.0, slice fc-s20.3; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67). -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_LeachingTank</defName>
+    <label>leaching tank</label>
+    <description>A stirred steel tank under pressure, with a filter press beside it. Bring it borate ore and join it to a lime kiln's gas: a batch at a time, the carbon dioxide takes the calcium out of the ore as limestone, which can go back to the kiln, and leaves boric acid. It draws its water from its own shallow well. A batch takes about half a day.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/LeachingTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.456,3.456)</drawSize>
+      <drawOffset>(-0.096,0,0.027)</drawOffset>
+      <drawOffsetEast>(0.027,0,0.096)</drawOffsetEast>
+      <drawOffsetSouth>(0.096,0,-0.027)</drawOffsetSouth>
+      <drawOffsetWest>(-0.027,0,-0.096)</drawOffsetWest>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Mass>750</Mass>
+    </statBases>
+    <costList><Steel>240</Steel><ComponentIndustrial>6</ComponentIndustrial><Cloth>20</Cloth></costList>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_BoronRefining</li></researchPrerequisites>
+    <uiOrder>55</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_LeachingTank</plant></li>
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_GasHolder</defName>
     <label>gas holder</label>

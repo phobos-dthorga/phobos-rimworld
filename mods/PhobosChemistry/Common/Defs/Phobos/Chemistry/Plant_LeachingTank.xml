@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The leaching tank (Chemistry 0.34.0, slice fc-s20.3; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC62 and FC67), the first works that goes in
+       batches: ore and hot water are stirred together, carbon dioxide is pressed in through a ring until the ore is spent, the limestone is filtered out while it is hot, and
+       what is left is cooled until the boric acid comes out as crystals. The gas goes only after the limestone has: without its pressure the change would run back. The water
+       stays in the tank for the next batch. Sizes, times and wear are authored; the rest follows from the substances. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_LeachingTank</defName>
+    <label>leaching tank</label>
+    <description>Borate ore is stirred in hot water with carbon dioxide pressed through it. The calcium comes out as limestone, and the boron stays as boric acid.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Colemanite</li>
+        <li>PhobosMatter_Limestone</li>
+        <li>PhobosMatter_BoricAcid</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_BorateLeaching</li>
+      </reactions>
+      <vessels>
+        <li><key>ore</key><label>ore hopper</label><litres>90</litres><store>true</store><room>185</room></li>
+        <li><key>water</key><label>water tank</label><litres>100</litres><store>true</store><room>5500</room></li>
+        <li><key>gas</key><label>carbon dioxide inlet</label><litres>350</litres><store>true</store><room>120</room><fullBar>8</fullBar></li>
+        <li><key>acid</key><label>boric acid bin</label><litres>90</litres><store>true</store><room>970</room></li>
+        <li><key>lime</key><label>limestone bin</label><litres>60</litres><store>true</store><room>400</room></li>
+        <li><key>tank</key><label>tank</label><litres>110</litres><wallKj>60</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>charge</key><kind>Mover</kind><from>ore</from><to>tank</to><rating>40</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_Colemanite</li></only><mostMoles>36.5</mostMoles></li>
+        <li><key>fill</key><kind>Mover</kind><from>water</from><to>tank</to><rating>3500</rating><working>0</working><only><li>PhobosMatter_Water</li></only><mostMoles>3330</mostMoles></li>
+        <li><key>heater</key><kind>Heater</kind><to>tank</to><rating>3</rating><working>0</working><setCelsius>65</setCelsius></li>
+        <!-- What a stirrer does to a tank of water is warm it. -->
+        <li><key>stirrer</key><kind>Heater</kind><to>tank</to><rating>0.25</rating><working>0</working><setCelsius>95</setCelsius></li>
+        <li><key>gasIn</key><kind>Mover</kind><from>gas</from><to>tank</to><rating>25</rating><working>0</working><only><li>PhobosMatter_CarbonDioxide</li></only><mostBar>8</mostBar><efficiency>0.5</efficiency></li>
+        <li><key>filter</key><kind>Mover</kind><from>tank</from><to>lime</to><rating>90</rating><working>0</working><only><li>PhobosMatter_Limestone</li></only></li>
+        <li><key>letDown</key><kind>Valve</kind><from>tank</from><rating>40</rating><working>0</working></li>
+        <li><key>cooler</key><kind>Wall</kind><from>tank</from><rating>0.08</rating><working>0</working></li>
+        <li><key>drawOff</key><kind>Mover</kind><from>tank</from><to>acid</to><rating>300</rating><working>0</working><only><li>PhobosMatter_BoricAcid</li></only></li>
+        <li><key>lagging</key><kind>Wall</kind><from>tank</from><rating>0.004</rating></li>
+      </devices>
+      <batch>
+        <needs>
+          <li><reading>oreLeft</reading><atLeast>15</atLeast><waits>It waits for borate ore: a batch takes 15 kg.</waits></li>
+          <li><reading>acidHeld</reading><atMost>45</atMost><waits>It waits for somebody to empty the boric acid bin.</waits></li>
+          <li><reading>limeHeld</reading><atMost>32</atMost><waits>It waits for somebody to empty the limestone bin.</waits></li>
+        </needs>
+        <steps>
+          <li>
+            <key>charging</key><label>charge</label><hours>1</hours><entered>A batch of borate ore goes into the leaching tank.</entered>
+            <changes><li><at>charge</at><figure>Working</figure><set>1</set></li><li><at>fill</at><figure>Working</figure><set>1</set></li><li><at>heater</at><figure>Working</figure><set>1</set></li><li><at>stirrer</at><figure>Working</figure><set>1</set></li></changes>
+            <needs><li><reading>waterLeft</reading><atLeast>0.5</atLeast><waits>It waits for water.</waits></li></needs>
+            <until>
+              <li><reading>unleached</reading><atLeast>14.5</atLeast></li>
+              <li><reading>liquor</reading><atLeast>55</atLeast></li>
+              <li><reading>tank</reading><atLeast>60</atLeast></li>
+            </until>
+          </li>
+          <li>
+            <key>leaching</key><label>leach</label><hours>3</hours><entered>Carbon dioxide goes into the leaching tank, and the ore begins to turn.</entered>
+            <changes><li><at>gasIn</at><figure>Working</figure><set>1</set></li><li><at>heater</at><figure>Working</figure><set>1</set></li><li><at>stirrer</at><figure>Working</figure><set>1</set></li></changes>
+            <needs><li><reading>pressure</reading><atLeast>1</atLeast><waits>It waits for carbon dioxide.</waits></li></needs>
+            <until><li><reading>unleached</reading><atMost>0.5</atMost></li></until>
+          </li>
+          <li>
+            <key>filtering</key><label>filter</label><hours>2</hours><entered>The ore is spent. The press filters the limestone out while the tank is hot.</entered>
+            <changes><li><at>filter</at><figure>Working</figure><set>1</set></li><li><at>heater</at><figure>Working</figure><set>1</set></li><li><at>stirrer</at><figure>Working</figure><set>1</set></li></changes>
+          </li>
+          <li>
+            <key>cooling</key><label>cool</label><hours>2</hours><entered>The leaching tank lets its gas go and cools, and boric acid comes out of the water.</entered>
+            <changes><li><at>letDown</at><figure>Working</figure><set>1</set></li><li><at>cooler</at><figure>Working</figure><set>1</set></li><li><at>stirrer</at><figure>Working</figure><set>1</set></li></changes>
+          </li>
+          <li>
+            <key>emptying</key><label>draw off</label><hours>1</hours><entered>The boric acid is drawn off to its bin.</entered>
+            <changes><li><at>drawOff</at><figure>Working</figure><set>1</set></li><li><at>stirrer</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>made</reading><atMost>0.3</atMost></li></until>
+          </li>
+        </steps>
+      </batch>
+      <!-- A device wears by what it does, and here each works only for its own step: so a day's figure is higher than an always-on works' for the same life. -->
+      <parts>
+        <li>
+          <key>stirrer</key><label>stirrer</label><description>Keeps the ore up in the water. As its shaft and blades wear, less of the gas finds any ore.</description>
+          <wear><perDay>0.008</perDay><device>stirrer</device></wear>
+          <does>
+            <li><at>stirrer</at><figure>Working</figure></li>
+            <li><at>gasIn</at><figure>Working</figure><failed>0.1</failed></li>
+          </does>
+        </li>
+        <li>
+          <key>pumps</key><label>feed pumps</label><description>Bring in the water and press in the carbon dioxide.</description>
+          <wear><perDay>0.04</perDay><device>gasIn</device></wear>
+          <does>
+            <li><at>fill</at><figure>Working</figure></li>
+            <li><at>gasIn</at><figure>Working</figure></li>
+          </does>
+        </li>
+        <li>
+          <key>heater</key><label>heating coil</label><description>Warms the tank. As it furs up, every batch takes longer to begin.</description>
+          <wear><perDay>0.03</perDay><device>heater</device></wear>
+          <does><li><at>heater</at><figure>Working</figure><failed>0.05</failed></li></does>
+        </li>
+        <li>
+          <key>cloths</key><label>filter cloths</label><description>Hold the limestone back in the press. Clogged, they leave some of it in the tank, to be filtered with the next batch.</description>
+          <wear><perDay>0.5</perDay><device>filter</device></wear>
+          <does><li><at>filter</at><figure>Working</figure><failed>0.1</failed></li></does>
+        </li>
+        <li>
+          <key>adjustment</key><label>adjustment</label><description>How fast the gas is fed. Badly set, it goes in slower than the ore could take it. It drifts as the machine works.</description>
+          <wear><perDay>0.3</perDay><device>gasIn</device></wear>
+          <does><li><at>gasIn</at><figure>Rating</figure><from>0.7</from><to>0</to><failed>0.65</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Batches follow one another while there is ore. Off holds a batch where it stands.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off></li>
+            <li><key>last</key><label>last batch</label><lastBatch>true</lastBatch></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>step</key><label>batch</label><kind>Step</kind></li>
+        <li><key>tank</key><label>tank</label><kind>Celsius</kind><vessel>tank</vessel><least>-20</least><most>100</most></li>
+        <li><key>pressure</key><label>tank pressure</label><kind>Bar</kind><vessel>tank</vessel><decimals>1</decimals><least>0</least><most>10</most></li>
+        <li><key>unleached</key><label>ore still to leach</label><kind>Kilograms</kind><vessel>tank</vessel><substance>PhobosMatter_Colemanite</substance><decimals>1</decimals><least>0</least><most>16</most></li>
+        <li><key>made</key><label>boric acid in the tank</label><kind>Kilograms</kind><vessel>tank</vessel><substance>PhobosMatter_BoricAcid</substance><decimals>1</decimals><least>0</least><most>16</most></li>
+        <li><key>liquor</key><label>water in the tank</label><kind>Kilograms</kind><vessel>tank</vessel><substance>PhobosMatter_Water</substance><least>0</least><most>70</most></li>
+        <li>
+          <key>oreLeft</key><label>ore left</label><kind>Kilograms</kind><vessel>ore</vessel><substance>PhobosMatter_Colemanite</substance><least>0</least><most>80</most>
+          <stages><li><to>15</to><label>less than a batch</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>waterLeft</key><label>water left</label><kind>Kilograms</kind><vessel>water</vessel><substance>PhobosMatter_Water</substance><least>0</least><most>100</most></li>
+        <li><key>acidHeld</key><label>boric acid in the bin</label><kind>Kilograms</kind><vessel>acid</vessel><substance>PhobosMatter_BoricAcid</substance><least>0</least><most>60</most></li>
+        <li><key>limeHeld</key><label>limestone in the bin</label><kind>Kilograms</kind><vessel>lime</vessel><substance>PhobosMatter_Limestone</substance><least>0</least><most>40</most></li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/LeachingTank</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>ore</vessel><box><x>76</x><y>58</y><w>248</w><h>180</h></box></li>
+        <li><kind>Lumps</kind><vessel>ore</vessel><device>charge</device><box><x>80</x><y>64</y><w>240</w><h>172</h></box></li>
+        <!-- The tank's foot is round, so it is drawn in two: the narrower lower part, and the rest over it. -->
+        <li><kind>Space</kind><vessel>tank</vessel><box><x>436</x><y>806</y><w>350</w><h>64</h></box></li>
+        <li><kind>Space</kind><vessel>tank</vessel><box><x>406</x><y>314</y><w>406</w><h>500</h></box></li>
+        <li><kind>Liquid</kind><vessel>tank</vessel><fullMoles>400</fullMoles><box><x>436</x><y>806</y><w>350</w><h>64</h></box></li>
+        <li><kind>Liquid</kind><vessel>tank</vessel><reaction>PhobosReaction_BorateLeaching</reaction><fullMoles>4400</fullMoles><box><x>406</x><y>330</y><w>406</w><h>484</h></box></li>
+        <li><kind>Lumps</kind><vessel>tank</vessel><device>stirrer</device><fullMoles>1300</fullMoles><box><x>470</x><y>620</y><w>280</w><h>250</h></box></li>
+        <li><kind>Space</kind><vessel>lime</vessel><box><x>1036</x><y>746</y><w>162</w><h>146</h></box></li>
+        <li><kind>Lumps</kind><vessel>lime</vessel><device>filter</device><box><x>1038</x><y>752</y><w>158</w><h>138</h></box></li>
+        <li><kind>Space</kind><vessel>acid</vessel><box><x>1246</x><y>746</y><w>162</w><h>146</h></box></li>
+        <li><kind>Pellets</kind><vessel>acid</vessel><grain>12</grain><box><x>1248</x><y>752</y><w>158</w><h>138</h></box></li>
+        <li>
+          <kind>Flow</kind><device>gasIn</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over>
+          <path><li><x>0</x><y>808</y></li><li><x>300</x><y>808</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>gasIn</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over>
+          <path><li><x>348</x><y>808</y></li><li><x>484</x><y>808</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>filter</device><substance>PhobosMatter_Limestone</substance><over>true</over>
+          <path><li><x>911</x><y>760</y></li><li><x>911</x><y>550</y></li><li><x>930</x><y>528</y></li><li><x>946</x><y>526</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>drawOff</device><substance>PhobosMatter_BoricAcid</substance><over>true</over>
+          <path><li><x>911</x><y>760</y></li><li><x>911</x><y>550</y></li><li><x>930</x><y>528</y></li><li><x>946</x><y>526</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>filter</device><substance>PhobosMatter_Limestone</substance><over>true</over>
+          <path><li><x>1117</x><y>658</y></li><li><x>1117</x><y>724</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>drawOff</device><substance>PhobosMatter_BoricAcid</substance><over>true</over>
+          <path><li><x>1322</x><y>658</y></li><li><x>1322</x><y>724</y></li></path>
+        </li>
+        <li><kind>Smoke</kind><device>letDown</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over><box><x>716</x><y>90</y><w>60</w><h>130</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>606</x><y>940</y></at><reading>tank</reading></li>
+        <li><at><x>720</x><y>400</y></at><reading>pressure</reading></li>
+        <li><at><x>200</x><y>24</y></at><reading>oreLeft</reading></li>
+        <li><at><x>500</x><y>400</y></at><reading>unleached</reading></li>
+        <li><at><x>1117</x><y>950</y></at><reading>limeHeld</reading></li>
+        <li><at><x>1327</x><y>950</y></at><reading>acidHeld</reading></li>
+        <li><at><x>740</x><y>60</y></at><part>stirrer</part></li>
+        <li><at><x>900</x><y>930</y></at><part>pumps</part></li>
+        <li><at><x>330</x><y>620</y></at><part>heater</part></li>
+        <li><at><x>1220</x><y>380</y></at><part>cloths</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>tank</vessel><label>tank</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <looks>
+        <li><kind>Heap</kind><vessel>ore</vessel><picture>Phobos/Chemistry/Things/LeachingTank_Ore</picture><box><x>368</x><y>62</y><w>107</w><h>110</h></box></li>
+        <li><kind>Heap</kind><vessel>lime</vessel><picture>Phobos/Chemistry/Things/LeachingTank_Lime</picture><box><x>293</x><y>372</y><w>80</w><h>82</h></box></li>
+        <li><kind>Heap</kind><vessel>acid</vessel><picture>Phobos/Chemistry/Things/LeachingTank_Acid</picture><box><x>397</x><y>372</y><w>80</w><h>82</h></box></li>
+        <li><kind>Steam</kind><device>letDown</device><puffs>90</puffs><riseMetres>5</riseMetres><box><x>180</x><y>60</y><w>32</w><h>32</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the urea works' pumps, the kiln's stone and the gas let out. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>stirrer</li><li>gasIn</li></devices><sound>PhobosChemistry_UreaWorks</sound></li>
+      <li><kind>Begins</kind><devices><li>letDown</li></devices><restHours>6</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Takes</role></li>
+    </ports>
+    <hatches>
+      <li><vessel>ore</vessel><substance>PhobosMatter_Colemanite</substance><sound>PhobosChemistry_KilnCharge</sound><goods><li><thing>PhobosBorateOre</thing></li></goods></li>
+      <li><vessel>acid</vessel><substance>PhobosMatter_BoricAcid</substance><gives>true</gives><goods><li><thing>PhobosBoricAcid</thing></li></goods></li>
+      <!-- The press leaves it in slabs that a mason would call blocks, and the kiln takes blocks. -->
+      <li><vessel>lime</vessel><substance>PhobosMatter_Limestone</substance><gives>true</gives><sound>PhobosChemistry_KilnDraw</sound><goods><li><thing>BlocksLimestone</thing></li></goods></li>
+    </hatches>
+    <wells>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>120</kilogramsPerDay></li>
+    </wells>
+    <services>
+      <li>
+        <part>stirrer</part><costList><Steel>30</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1800</work><constructionSkill>6</constructionSkill><coolVessel>tank</coolVessel><coolBelow>45</coolBelow>
+      </li>
+      <li>
+        <part>pumps</part><costList><Steel>25</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1500</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>heater</part><costList><Steel>20</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill><coolVessel>tank</coolVessel><coolBelow>45</coolBelow>
+      </li>
+      <li>
+        <part>cloths</part><whole>true</whole><costList><Cloth>20</Cloth></costList><work>900</work><constructionSkill>3</constructionSkill>
+      </li>
+    </services>
+    <care><part>adjustment</part></care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

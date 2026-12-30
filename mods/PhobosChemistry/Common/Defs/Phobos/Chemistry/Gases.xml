@@ -18,7 +18,7 @@
   <Phobos.Framework.Plants.PhobosGasDef>
     <defName>PhobosGas_CarbonDioxide</defName>
     <label>carbon dioxide</label>
-    <description>What limestone gives up in the kiln. The urea works joins it to ammonia.</description>
+    <description>What limestone gives up in the kiln. The urea works joins it to ammonia, and the leaching tank presses it into borate ore.</description>
     <colour>(150, 178, 120)</colour>
     <substances><li>PhobosMatter_CarbonDioxide</li></substances>
   </Phobos.Framework.Plants.PhobosGasDef>
