@@ -1,0 +1,51 @@
+{
+  "file": "borate-goods-2.png",
+  "sha256": "25d6800c82690e92463987918787d1a1062ca7833b5f7d14d2386c3f246f6ee4",
+  "date": "2026-12-30T17:25:08",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved heap of quicklime from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, CRYSTAL ORE: rough lumps of dark grey-brown rock with short stout glassy crystals of pale honey yellow growing out of them, the rock and the crystals about half and half. Left: two lumps. Middle: a small heap of about five lumps. Right: a large heap of about eleven lumps.\nBOTTOM ROW, WHITE FLAKES IN DRUMS: short round open-topped drums of plain kraft brown fibreboard with a grey steel rim at top and bottom, each filled level to its rim with small flat pearly white flakes. Left: one drum. Middle: two drums side by side. Right: four drums standing close together in a square.\n\nThe two goods must be told apart at once when drawn only 64 pixels wide: the ore is jagged dark lumps with yellow crystals and no container, the flakes are always in brown drums with a white top.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparkle, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/leaching-tank-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 536,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 472
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1908
+  },
+  "cost_usd": 0.044,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 30.8,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Quicklime/Quicklime_c.png",
+      "sha256": "af473f58c401a95b7d3ea7f6138e929cdadb8b38f9d581f1c9b0564f2574b686",
+      "role": "our approved heap of quicklime from the same works: match its view, outline weight and shading only; do not copy its white lumps"
+    }
+  ]
+}

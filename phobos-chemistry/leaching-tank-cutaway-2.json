@@ -1,0 +1,51 @@
+{
+  "file": "leaching-tank-cutaway-2.png",
+  "sha256": "2d7188e06088230de21b3ce5477da7ffa895c9ab128d7c7d5c191378279ae768",
+  "date": "2026-12-30T17:28:28",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, edge to edge, with no dark areas, no vignette, no gradient and no glow.\n\nCreate an ORIGINAL illustration of a colony's LEACHING TANK, where crushed ore is stirred in fizzing water under pressure until the good part dissolves out of it, cut open so that its inside can be seen. Image 1 is our approved urea works of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT, high up on a steel frame: a square ORE HOPPER with an open top and sides that slope in to a sliding gate, cut open, with one empty hollow; a short covered chute slopes down from its gate into the top of the tank. CENTRE, much the largest: a wide upright PRESSURE TANK with thick steel walls, a domed bolted lid and a dished bottom, cut open, with one very large empty hollow. A round grey electric motor sits on the lid's middle; from it one straight thin steel shaft runs down the middle of the hollow to two plain flat horizontal paddles, one at half height and one near the bottom, drawn in front of the hollow. From the left edge of the picture, low down, one gas pipe with a bolted flange runs right through the tank's wall to a flat ring near the bottom. RIGHT, at half height: a closed FILTER PRESS, a row of narrow upright ribbed plates clamped between two end blocks, fed by one pipe from the tank's foot through a small round closed pump. UNDER the filter press two square steel BINS stand side by side, each cut open with its own empty hollow. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the ore hopper, the whole inside of the pressure tank behind its shaft and paddles, and the inside of each of the two bins. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: muted grey-green painted steel, bright stainless steel, worn grey steel with bolted flanges, pale concrete, one small faded safety-orange band on the gas pipe. Rich, careful detail in the bolts, flanges and filter plates.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/leaching-tank-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2248,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 712
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3620
+  },
+  "cost_usd": 0.057,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 44.1,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/UreaWorks.png",
+      "sha256": "e4fc84d71c5c4c7dc3dd43cc0889afc81ebfcf53b1c0eb429207d9b981d873f5",
+      "role": "our approved urea works of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
