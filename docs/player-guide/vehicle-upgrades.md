@@ -201,11 +201,14 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 
 ## AC-130U Spooky II
 
-**Its guns and the fits that go with them are still to come.**
+**It arrives unarmed: fit each gun you want.** All three go on together, 2,800 kg in all. How they share targets is in [the Spooky II](spooky-ii.md#its-guns).
 
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/EngineSeries35.png" width="48" alt=""> | **Series 3.5 engine kit** | They burn 9.7% less fuel for the same power, so the aircraft stays up longer on a tank and needs less for every flight |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun25.png" width="48" alt=""> | **25 mm Gatling gun** | It is for people and light machines, and reaches only from the tight circle |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun40.png" width="48" alt=""> | **40 mm Bofors gun** | It reaches from the tight and the middle circle |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun105.png" width="48" alt=""> | **105 mm howitzer** | It reaches from every circle, the wide one too |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/SpallLiner.png" width="48" alt=""> | **Spall liner** (with Combat Extended) | When a round gets through a plate, its shattered inner face flies at the people behind; the liner catches most of it |
 
 ## Fittings for other mods' aircraft

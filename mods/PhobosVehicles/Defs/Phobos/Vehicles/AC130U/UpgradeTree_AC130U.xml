@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The AC-130U Spooky II's upgrades (docs/development/vehicle-ac130u.md). Her first are an engine kit and, with Combat Extended, a spall liner
-       (Mods/CombatExtended/Patches/SpallLiner.xml), the owner's pick of 29 Dec 2026: "Engine kit and spall liner". Her guns (gs-s3), protection
-       (gs-s5) and the Ghostrider's fits (gs-s6) join them. Node keys are saved in the game: never rename or remove one. -->
+       (Mods/CombatExtended/Patches/SpallLiner.xml), the owner's pick of 29 Dec 2026: "Engine kit and spall liner". Her three guns are upgrades beside
+       them (the owner's card of 30 Dec 2026, "Three upgrades to fit"). Her protection (gs-s5) and the Ghostrider's fits (gs-s6) join them. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_AC130U_UpgradeTree</defName>
     <modExtensions>
@@ -42,6 +42,266 @@
         <Steel>60</Steel>
         <ComponentIndustrial>8</ComponentIndustrial>
       </ingredients>
+    </li>
+    <li>
+      <!-- GAU-12/U, 25 mm (Turrets_AC130U.xml; GS7). It stops with the forward racks: her fuselage there holds the gun, its drum and its gunner. The gun and its
+           drum empty, 400 kg; cost and work [A]. Its picture is the owner's pick, set where the real one stands. -->
+      <key>Gun25</key>
+      <label>25 mm Gatling gun</label>
+      <displayLabel>true</displayLabel>
+      <description>A five-barrelled GAU-12 cannon behind the flight deck, firing 30 rounds a second out of the left side. It is for people and light machines, and reaches only from the tight circle. Needs its own gunner. By itself it picks people first.</description>
+      <upgradeExplanation>Racks for 3,000 rounds. Weighs 400 kg.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/Gun25</icon>
+      <work>5000</work>
+      <gridCoordinate>(7, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_AC130U</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <roles>
+            <li>
+              <key>gunner25</key>
+              <editKey>gun25</editKey>
+              <handlingTypes>Turret</handlingTypes>
+              <slotsToOperate>1</slotsToOperate>
+              <turretIds>
+                <li>Gun25</li>
+              </turretIds>
+            </li>
+          </roles>
+        </li>
+        <li Class="Vehicles.TurretUpgrade">
+          <turrets>
+            <li Class="Phobos.VehicleSystems.PhobosSharedTargetTurret">
+              <key>Gun25</key>
+              <def>Phobos_AC130U_Gun25</def>
+              <gizmoLabel>Side gun, 25 mm</gizmoLabel>
+              <component>
+                <key>ForwardMagazine</key>
+                <healthPercent>0</healthPercent>
+              </component>
+              <angleRestricted>(210, 330)</angleRestricted>
+              <defaultAngleRotated>270</defaultAngleRotated>
+              <renderProperties>
+                <north>(-3.63, 9.77)</north>
+              </renderProperties>
+            </li>
+          </turrets>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosAutoTargetUpgrade">
+          <turretKeys>
+            <li>Gun25</li>
+          </turretKeys>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-400</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>400</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>250</Steel>
+        <Plasteel>30</Plasteel>
+        <ComponentIndustrial>8</ComponentIndustrial>
+      </ingredients>
+      <graphicOverlays>
+        <li>
+          <graphicData>
+            <texPath>Phobos/Vehicles/AC130U/AC130U_Gun25</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(2.2326, 1.4884)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(-3.6279, 0, 9.7674)</drawOffsetNorth>
+            <drawOffsetEast>(9.7674, 0, 3.6279)</drawOffsetEast>
+            <drawOffsetSouth>(3.6279, 0, -9.7674)</drawOffsetSouth>
+            <drawOffsetWest>(-9.7674, 0, 3.6279)</drawOffsetWest>
+            <layer>1</layer>
+          </graphicData>
+        </li>
+      </graphicOverlays>
+    </li>
+    <li>
+      <!-- Bofors L/60, 40 mm (Turrets_AC130U.xml; GS7). The gun with its mount, 900 kg; cost and work [A]. It stops with the aft racks, as the 105 mm does. -->
+      <key>Gun40</key>
+      <label>40 mm Bofors gun</label>
+      <displayLabel>true</displayLabel>
+      <description>An L/60 Bofors gun aft of the wing on the left side, firing clips of four shells that burst. It reaches from the tight and the middle circle. Needs its own gunner, whose hands set how fast the next clip goes in. By itself it picks vehicles, turrets and big machines first.</description>
+      <upgradeExplanation>Racks for 256 shells. Weighs 900 kg.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/Gun40</icon>
+      <work>5000</work>
+      <gridCoordinate>(12, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_AC130U</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <roles>
+            <li>
+              <key>gunner40</key>
+              <editKey>gun40</editKey>
+              <handlingTypes>Turret</handlingTypes>
+              <slotsToOperate>1</slotsToOperate>
+              <turretIds>
+                <li>Gun40</li>
+              </turretIds>
+            </li>
+          </roles>
+        </li>
+        <li Class="Vehicles.TurretUpgrade">
+          <turrets>
+            <li Class="Phobos.VehicleSystems.PhobosSharedTargetTurret">
+              <key>Gun40</key>
+              <def>Phobos_AC130U_Gun40</def>
+              <gizmoLabel>Side gun, 40 mm</gizmoLabel>
+              <component>
+                <key>AftMagazine</key>
+                <healthPercent>0</healthPercent>
+              </component>
+              <angleRestricted>(210, 330)</angleRestricted>
+              <defaultAngleRotated>270</defaultAngleRotated>
+              <renderProperties>
+                <north>(-4, -4.65)</north>
+              </renderProperties>
+            </li>
+          </turrets>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosAutoTargetUpgrade">
+          <turretKeys>
+            <li>Gun40</li>
+          </turretKeys>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-900</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>900</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>450</Steel>
+        <Plasteel>20</Plasteel>
+        <ComponentIndustrial>8</ComponentIndustrial>
+      </ingredients>
+      <graphicOverlays>
+        <li>
+          <graphicData>
+            <texPath>Phobos/Vehicles/AC130U/AC130U_Gun40</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(2.9767, 0.7442)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(-4, 0, -4.6512)</drawOffsetNorth>
+            <drawOffsetEast>(-4.6512, 0, 4)</drawOffsetEast>
+            <drawOffsetSouth>(4, 0, 4.6512)</drawOffsetSouth>
+            <drawOffsetWest>(4.6512, 0, 4)</drawOffsetWest>
+            <layer>1</layer>
+          </graphicData>
+        </li>
+      </graphicOverlays>
+    </li>
+    <li>
+      <!-- M102, 105 mm (Turrets_AC130U.xml; GS7): 1,500 kg [S, the howitzer in tow]; cost and work [A]. No holding back near our own (the owner's card of 30 Dec
+           2026, "Fire as any turret does"). -->
+      <key>Gun105</key>
+      <label>105 mm howitzer</label>
+      <displayLabel>true</displayLabel>
+      <description>An M102 howitzer behind the 40 mm gun, firing one heavy shell at a time. It reaches from every circle, the wide one too. Two gunners load it in half the time one takes. By itself it picks vehicles, turrets and big machines first. It holds back for nobody: whoever stands near what it fires on is in danger.</description>
+      <upgradeExplanation>Racks for 100 shells. Weighs 1,500 kg.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/Gun105</icon>
+      <work>6000</work>
+      <gridCoordinate>(17, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_AC130U</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <roles>
+            <li>
+              <key>gunner</key>
+              <editKey>gun105</editKey>
+              <handlingTypes>Turret</handlingTypes>
+              <slotsToOperate>1</slotsToOperate>
+              <turretIds>
+                <li>Gun105</li>
+              </turretIds>
+            </li>
+          </roles>
+        </li>
+        <li Class="Vehicles.TurretUpgrade">
+          <turrets>
+            <li Class="Phobos.VehicleSystems.PhobosSharedTargetTurret">
+              <key>Gun105</key>
+              <def>Phobos_AC130U_Gun105</def>
+              <gizmoLabel>Side gun, 105 mm</gizmoLabel>
+              <component>
+                <key>AftMagazine</key>
+                <healthPercent>0</healthPercent>
+              </component>
+              <angleRestricted>(210, 330)</angleRestricted>
+              <defaultAngleRotated>270</defaultAngleRotated>
+              <renderProperties>
+                <north>(-4.28, -6.42)</north>
+              </renderProperties>
+            </li>
+          </turrets>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosAutoTargetUpgrade">
+          <turretKeys>
+            <li>Gun105</li>
+          </turretKeys>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-1500</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>1500</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>800</Steel>
+        <Plasteel>40</Plasteel>
+        <ComponentIndustrial>10</ComponentIndustrial>
+      </ingredients>
+      <graphicOverlays>
+        <li>
+          <graphicData>
+            <texPath>Phobos/Vehicles/AC130U/AC130U_Gun105</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(2.9767, 1.4884)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(-4.2791, 0, -6.4186)</drawOffsetNorth>
+            <drawOffsetEast>(-6.4186, 0, 4.2791)</drawOffsetEast>
+            <drawOffsetSouth>(4.2791, 0, 6.4186)</drawOffsetSouth>
+            <drawOffsetWest>(6.4186, 0, 4.2791)</drawOffsetWest>
+            <layer>1</layer>
+          </graphicData>
+        </li>
+      </graphicOverlays>
     </li>
     </nodes>
   </Vehicles.UpgradeTreeDef>

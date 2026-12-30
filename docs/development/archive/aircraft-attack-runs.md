@@ -191,7 +191,7 @@ built, at our map scale; his are named only to show that the kinds differ.
 - **AR26. Side guns in a circle** [A]. For an aircraft whose guns point sideways (the C-27J's later gunship fit; a door gun on the Osprey): she
   circles the point at the radius her guns need. Not the jet's. **As it stands, 29 Dec 2026**: the C-27J's gun kit does this already for one gun: she circles left and
   fires into the circle, aiming by herself and over walls (Framework 0.966.0). Several guns at several reaches in one circle, and two targets at once, are designed
-  for [the AC-130U Spooky II](../aircraft/vehicle-ac130u.md) (GS12, GS13), in slice `gs-s3` of her list; this row left the sketch `ar-s6` for it.
+  for [the AC-130U Spooky II](../aircraft/vehicle-ac130u.md) (GS12, GS13), in slice `gs-s3` of her list; this row left the sketch `ar-s6` for it. **Built, 30 Dec 2026** (Framework 0.1008.0): any aircraft's Defs can take it.
 - **AR27. Diving and air-to-air passes**: a dive kind is left room for and not designed; passes at aircraft are in
   [the jet's air to air record](../aircraft/vehicle-f35b.md#the-f-35b-in-the-air-against-aircraft-23-dec-2026).
 - **AR18. Kinds are Defs** [A]: placer (line, point with direction, target, circle), lead-in, run-out, height, speed share, limits for firing,

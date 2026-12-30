@@ -4,6 +4,27 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.201.0] - 2026-12-30 - Draft
+
+The AC-130U Spooky II's three guns, slice gs-s3 (docs/development/aircraft/vehicle-ac130u.md, "As built: her guns"), in one commit with D'thorga Framework 0.1008.0, which it needs. The owner's, by card on 30 Dec 2026: each gun
+an upgrade, a seat for each gun, no holding back near our own people, and "She decides, you override". The guns' reach, weight, cost, burst and racks are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **The AC-130U Spooky II can be armed: a 25 mm Gatling gun, a 40 mm Bofors gun and a 105 mm howitzer.** Each is an upgrade with its own materials and work, and all three go on together. Told to circle a place, it turns left and they fire into the circle by themselves.
+- **Each gun has its own reach.** The 25 mm reaches the middle of the tight circle, the 40 mm of the middle one too, and the 105 mm of the widest.
+- **Each gun has its own seat**: one gunner at the 25 mm, one at the 40 mm, two at the 105 mm. With one gunner the 105 mm takes nearly twice as long between shells.
+- **Its guns can fire on two targets at once**, while somebody sits in both the television and the infrared operator's seat. The two heavy guns take vehicles, turrets and big machines first, the 25 mm people.
+- **Racks for the rounds**: 3,000, 256 and 100. Haulers fill them on the ground, with Combat Extended's own 25, 40 and 105 mm ammunition, or without it steel and mortar shells. They are heavy, and with Combat Extended a fire aboard can set them off.
+
+### Changed
+
+- **Take care near the 105 mm.** It holds back for nobody, your own people included. Each gun's button switches its automatic aim off.
+
+### Save compatibility
+
+- Safe to update mid-game. A Spooky II you already have gets the new gunners' seats by itself, with everybody aboard still in a seat.
+- Before you go back to an older version, take its guns off.
 ## [0.200.0] - 2026-12-30 - Draft
 
 The V-22 Osprey gets the chaff and flare dispensers the real one has as standard, more of slice gp-s8.2 (GP24 of docs/development/aircraft/aircraft-protection.md, "What gp-s8 built"), on the owner's card of

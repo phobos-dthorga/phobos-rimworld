@@ -1077,6 +1077,21 @@
       "depth": "partial",
       "note": "lowers the fuel rate the powertrain and the world map's flights both burn by; the engines' own wear and heat are untouched",
       "code": "src/PhobosFramework.Vehicles/Systems/Powertrain.cs"
+    },
+    "Phobos_AC130U_UpgradeTree/Gun25": {
+      "depth": "full",
+      "note": "a gun with its own seat, reach, racks, weight and share of her targets; its rounds weigh and can cook off",
+      "code": "src/PhobosFramework.Vehicles/Flight/SideGuns.cs"
+    },
+    "Phobos_AC130U_UpgradeTree/Gun40": {
+      "depth": "full",
+      "note": "a gun with its own seat, reach, racks, weight and share of her targets, loaded by the hands at it",
+      "code": "src/PhobosFramework.Vehicles/Flight/SideGuns.cs"
+    },
+    "Phobos_AC130U_UpgradeTree/Gun105": {
+      "depth": "full",
+      "note": "a gun with two seats, its own reach, racks, weight and share of her targets, loaded by the hands at it",
+      "code": "src/PhobosFramework.Vehicles/Flight/SideGuns.cs"
     }
   }
 }

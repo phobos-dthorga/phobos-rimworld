@@ -33,6 +33,10 @@
   <PhobosFlight_SideGunFiring>{GUN}: has a target.</PhobosFlight_SideGunFiring>
   <PhobosFlight_SideGunLooking>{GUN}: looking for a target. It sees no enemy in the open on its side.</PhobosFlight_SideGunLooking>
   <PhobosFlight_SideGunByHand>{GUN}: automatic aim is off. Switch it on at the gun's button, or pick its targets yourself.</PhobosFlight_SideGunByHand>
+  <PhobosFlight_SideGunNobody>Nobody is at the gun.</PhobosFlight_SideGunNobody>
+  <PhobosFlight_SideGunTargets>Targets: {NOW} of {MOST} at once. A second needs somebody in each sensor seat.</PhobosFlight_SideGunTargets>
+  <PhobosFlight_CircleGuns>{OPTION}. Its middle is in reach of: {GUNS}</PhobosFlight_CircleGuns>
+  <PhobosFlight_CircleNoGun>no side gun</PhobosFlight_CircleNoGun>
   <PhobosFlight_CircleWaySetByGun>{VEHICLE} circles toward its side gun, so the gun faces the centre</PhobosFlight_CircleWaySetByGun>
   <PhobosFlight_RopeDown>Rope down</PhobosFlight_RopeDown>
   <PhobosFlight_RopeDownDesc>From a steady hover, the {VEHICLE} comes down to about {METRES} m and everyone in a passenger's or crew chief's seat slides down the fast ropes, two at a time, onto the ground behind the ramp. Then it climbs back. It must hold still the whole time: if it has to come down, whoever is on a rope falls.</PhobosFlight_RopeDownDesc>

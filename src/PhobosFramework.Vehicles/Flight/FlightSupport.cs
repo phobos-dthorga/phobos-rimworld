@@ -658,6 +658,9 @@ public static class FlightGizmos
             string label = (HeightReach.Holds ? "PhobosFlight_CircleSizeOptionReach" : "PhobosFlight_CircleSizeOption").Translate(SizeName(size).Named("SIZE"),
                 Mathf.RoundToInt(flight.RadiusOfSize(size)).Named("CELLS"),
                 Mathf.CeilToInt((float)HeightReachRule.Slant(flight.RadiusOfSize(size), flight.Props.flightHeightMetres / FlightRules.MetresPerCell)).Named("REACH")).Resolve();
+            // Framework 0.1008.0: with several side guns of different reach, which of them a circle leaves behind is the choice too.
+            if (SideGuns.ReachingMiddle(flight.Vehicle, flight.RadiusOfSize(size), flight.Props.flightHeightMetres / (float)FlightRules.MetresPerCell) is { } reaching)
+                label = "PhobosFlight_CircleGuns".Translate(label.Named("OPTION"), reaching.Named("GUNS")).Resolve();
             if (size == flight.OrbitSize) label = "PhobosFlight_CircleCurrent".Translate(label.Named("OPTION")).Resolve();
             options.Add(new FloatMenuOption(label, () => flight.SetOrbitSize(size)));
         }

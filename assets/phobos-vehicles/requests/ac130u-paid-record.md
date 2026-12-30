@@ -208,7 +208,7 @@ By [export_ac130u.py](../export_ac130u.py), free, on the processor, 29 Dec 2026.
 | Graphics memory | About **130 MiB** in all, 96 of it the body: worked out at one byte a pixel with zoom levels, not measured |
 
 - **They ship when something draws them, not before** [A]: the game loads every picture in a mod's folder whether or not anything draws it. So `gs-s2` shipped 51 (body, masks, icon, propellers, damage), about 128 MiB worked out the same way, and
-  the exporter leaves the rest out, by `WAITS_FOR`, which names the slice each waits for: the 25 mm and 40 mm guns `gs-s3`, the heat shields `gs-s5`, the 30 mm gun and the small bombs `gs-s6`. **Take a line out of
+  the exporter leaves the rest out, by `WAITS_FOR`, which names the slice each waits for: the heat shields `gs-s5`, the 30 mm gun and the small bombs `gs-s6`. **Take a line out of
   `WAITS_FOR` in the slice that draws it**, then run `export_ac130u.py --out` on the mod's textures folder again.
 - **Agent's figures, for the owner to revise**: where each gun stands is in the table [above](#what-try-1-changes-in-the-plan); the whole guns are 2.0, 2.4, 2.7 and 2.2 m long (25, 40, 105 and 30 mm), the part inside her unseen (at 2.7 m the 105 mm shows its bright cylinder with two whole straps); a shield is
   0.95 m wide and shows 1.0 m behind the wing; a bomb shows 0.85 m ahead of it.

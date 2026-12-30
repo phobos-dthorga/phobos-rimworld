@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The AC-130U's side guns with Combat Extended (D'thorga Vehicles 0.201.0; docs/development/aircraft/vehicle-ac130u.md, GS7): each fires Combat
+       Extended's high-explosive round by default, and reaches far enough along the straight line down from her 40 cells of height for the circles
+       it is meant for: 53, 61 and 70 cells to the middle of the tight, the middle and the wide one [A]. Loaded only while Combat Extended is active
+       (LoadFolders.xml). Their cartridges are Combat Extended's own doing: while its ammunition system is on, its vehicle compatibility reads each
+       gun's ammunition set and sets the cartridges, one a round; with that system off they keep the steel and the mortar shells. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun25"]/projectile</xpath>
+    <value>
+      <projectile>Bullet_25x137mmNATO_HE</projectile>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun25"]/maxRange</xpath>
+    <value>
+      <maxRange>57</maxRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun40"]/projectile</xpath>
+    <value>
+      <projectile>Bullet_40x311mmR_HE</projectile>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun40"]/maxRange</xpath>
+    <value>
+      <maxRange>66</maxRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun105"]/projectile</xpath>
+    <value>
+      <projectile>Bullet_105mmHowitzerShell_HE_directfire</projectile>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun105"]/maxRange</xpath>
+    <value>
+      <maxRange>80</maxRange>
+    </value>
+  </Operation>
+</Patch>

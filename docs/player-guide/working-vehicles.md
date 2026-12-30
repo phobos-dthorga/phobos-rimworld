@@ -59,7 +59,7 @@ Each name is a real word from engineering or earth science that says something t
 | **Billy field kitchen** | 3 x 8 | A kitchen tent at camp; cooks in a resting caravan | [The field kitchen](field-kitchen.md) |
 | **V-22 Osprey** | 5 x 9 | A tiltrotor: lifts off like a helicopter, crosses the world like an aeroplane | [Osprey and Spartan](osprey-and-spartan.md#v-22-osprey) |
 | **C-27J Spartan** | 5 x 11 | A turboprop transport from rough strips, with parachute drops | [Osprey and Spartan](osprey-and-spartan.md#c-27j-spartan) |
-| **AC-130U Spooky II** | 5 x 15 | A four-engined gunship, armoured round its crew; its guns are still to come | [The Spooky II](spooky-ii.md) |
+| **AC-130U Spooky II** | 5 x 15 | A four-engined gunship, armoured round its crew, with three side guns to fit | [The Spooky II](spooky-ii.md) |
 | **Fathom seabed crawler** (F1) | 4 x 9 | A small submarine, set aside for now and off the build menu | [Submarines](submarines.md) |
 <!-- end generated -->
 

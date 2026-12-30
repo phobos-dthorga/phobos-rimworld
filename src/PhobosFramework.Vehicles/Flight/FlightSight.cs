@@ -29,7 +29,8 @@ public static class FlightSeesOverWalls
 
 /// <summary>
 /// The same for a spot on the ground picked by the player: Vehicle Framework's check of a turret's target draws a line along the ground for
-/// one, with nothing to ask for a thing. Range and arc are asked again, since its "no" does not say which of the three it was.
+/// one, with nothing to ask for a thing. Range and arc are asked again, since its "no" does not say which of the three it was. A gun that lobs its
+/// shell is refused while a roof covers the cell beneath the vehicle, which from the air covers nothing (Framework 0.1008.0).
 /// </summary>
 [HarmonyPatch(typeof(TargetingHelper), nameof(TargetingHelper.TargetMeetsRequirements), new[] { typeof(VehicleTurret), typeof(IntVec3), typeof(LocalTargetInfo), typeof(IntVec3) },
     new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out })]
@@ -37,11 +38,12 @@ public static class FlightHitsGroundOverWalls
 {
     public static void Postfix(VehicleTurret turret, LocalTargetInfo target, ref bool __result)
     {
-        if (__result || !FlightRegistry.Any || target.HasThing || !target.IsValid || !FlightRegistry.InAir(turret.vehicle)) return;
+        if (__result || !FlightRegistry.Any || !target.IsValid || !FlightRegistry.InAir(turret.vehicle)) return;
+        bool lobs = turret.ProjectileDef?.projectile is { flyOverhead: true };
+        if (target.HasThing && !lobs) return;
         Map map = turret.vehicle.Map;
-        if (!target.Cell.InBounds(map) || turret.ProjectileDef?.projectile is { flyOverhead: true }) return;
-        if (!turret.InRange(target) || !turret.AngleBetween(target.CenterVector3)) return;
-        __result = FlightSightRule.Sees(false, true, target.Cell.Roofed(map), false);
+        if (target == turret.vehicle || !target.Cell.InBounds(map) || !turret.InRange(target) || !turret.AngleBetween(target.CenterVector3)) return;
+        __result = lobs || FlightSightRule.Sees(false, true, target.Cell.Roofed(map), false);
     }
 }
 

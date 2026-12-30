@@ -77,7 +77,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 | --- | --- | --- | --- |
 | V-22 Osprey (ours) | Our flight | Its own | Everything on this page: hook, ropes, hoist, guns that take a run, upgrades |
 | C-27J Spartan (ours) | Our flight, on wings | Its own | Hold and ramp, airdrops, LAPES, ramp bombs, a side gun, a fire tank |
-| AC-130U Spooky II (ours) | Our flight, on wings | Its own | Its gun positions are empty; no ramp bombs, warning receiver or flares |
+| AC-130U Spooky II (ours) | Our flight, on wings | Its own | Up to three side guns that share targets; no ramp bombs, warning receiver or flares |
 | Mosquito, Cherokee, Louie (Vanilla Vehicles Expanded) | Ours with the setting, else Vehicle Framework | StockRotorcraft | Hooks on the Cherokee and Louie |
 | Frog, Toad, Goliath (Vanilla Vehicles Expanded) | Vehicle Framework | StockThrustLift | Lift by thruster; lopsided thrust on fuel |
 | Harrier | Its fixed-wing framework | FixedWingJet | Avionics, dodge scaling, salvo, parts bill |
@@ -485,6 +485,10 @@ Every figure in the table is authored; each kind is a `PhobosAttackRunKindDef` i
   F-35B; dev actions fit test ones to any aircraft on our flight.
 - **The C-27J's side gun is not a run.** It is a 30 mm cannon out of the left door (`SideGuns.cs`): told to circle, she always
   turns left, so the gun faces the centre and fires on what is inside the circle.
+- **The AC-130U's three side guns share a fire control** (`PhobosSharedTargetTurret`, `SideGunRule`): one target for each sensor seat
+  with somebody able in it, two at most. Heavy guns pick heavy things and work together; the light one picks people. A target the
+  player gives counts, and the one held longest gives way. The time between a hand-loaded gun's shots goes by the hands at it. Their
+  rounds stand in racks inside her, which a fire can set off (`CookOff.cs`).
 - **What a strike did** is told only as far as somebody saw it (`StrikeReports.cs`): from the aircraft within 80 cells, from the
   ground within 40.
 - **Bombs in the air belong to the map** (`StoresInAir.cs`), not to the aircraft that let them go, and are saved with it.
@@ -547,7 +551,7 @@ a pallet.
 | --- | --- | --- | --- | --- |
 | V-22 Osprey | Full nav, autopilot, warning, CM, oxygen | none | Its own bill | Its tree: second hook, armour, IR jammer, terrain radar, inlet barrier |
 | C-27J Spartan | Full nav, autopilot, radar, warning, oxygen; CM by an upgrade | none | Its own bill | Its tree: gun kit, bomb cradle, armour, aids |
-| AC-130U Spooky II | Full nav, autopilot, radar, oxygen | none | Its own bill | Unarmed |
+| AC-130U Spooky II | Full nav, autopilot, radar, oxygen | none | Its own bill | Its tree: three side guns, engine kit |
 | UH-60M | Full nav, autopilot, warning, CM | none | 2 engines, 2 rotor drives … | Generic refits |
 | C-17 | Full nav, autopilot, radar, warning, CM, oxygen | none | 4 engines, 4 alternators … | Generic refits |
 | C-130, C-295 | Full nav, autopilot, radar, warning, CM, oxygen | none | 4 or 2 engines …; bills | Generic refits |
@@ -703,7 +707,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Stores/CompPhobosStores.cs` and its parts, `StoreDefs.cs`, `BombFilling.cs`, `GunPod.cs` | Stations, letting go, harm; filling and fuzing; gun pods |
 | `Stores/StoresDesk.cs`, `Window_PhobosStores.cs`, `StoreLoads.cs`, `StoreJobs.cs` | The load screen, saved loads, loading |
 | `Flight/HeightReach.cs`, `HeightBursts.cs`, `OthersAloft.cs`; `Rules/HeightReachRule.cs` | Height as armour |
-| `Flight/CompPhobosFlight.Heavy.cs`, `HotExhaust.cs`, `SideGuns.cs` | Coming home too heavy; worn floors; the side gun |
+| `Flight/CompPhobosFlight.Heavy.cs`, `HotExhaust.cs`, `SideGuns.cs` | Coming home too heavy; worn floors; side guns and what they share |
 | `Flight/CompPhobosFlight.Drop.cs`, `.Lapes.cs`, `.Water.cs`, `FireTank.cs` | Passes with a load |
 | `src/PhobosFramework.World/Rules/TakeoffWayRule.cs`, `TakeoffRule.cs`, `HeavyLandingRule.cs` | Ways off the ground; landing heavy |
 | `src/PhobosFramework.World/Rules/StoresFlightRule.cs`, `HungStoresRule.cs` | What stores do to a flight |
@@ -906,7 +910,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 ## Limits and known gaps
 
 - **Below Full drivetrain, no flight limit applies**, every engine out included (inferred from the code).
-- **The AC-130U is unarmed**: its gun positions are empty, and it has no warning receiver or flares.
+- **The AC-130U has no warning receiver or flares.** Its guns, each an upgrade, never pick a wall by themselves.
 - **Most kinds of attack run have no aircraft yet** (see the gotchas), and no other faction's aircraft flies one.
 - **The landing check judges only lift-checked aircraft**: never those on rabiosus's framework, nor the Harrier.
 - **A blocked strip** sends an aircraft round, then into a circle; it never looks for another strip by itself.

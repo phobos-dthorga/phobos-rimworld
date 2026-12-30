@@ -85,14 +85,14 @@
         "record: docs/development/aircraft/vehicle-ac130u.md",
         "record: docs/development/archive/aircraft-attack-runs.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want you to go through, gs-s3, towards, gs-s5, sequentially"},
       "after": ["gs-s2", "pf-s3"],
-      "waits": [
-        "it keeps rows PF5 and PF11 of the aeroplane flight record as they are",
-        "her circles, 34, 46 and 58 cells since gs-s2, held against each gun's reach",
-        "a recording to show three self-aiming guns on one aircraft cost nothing worth noting"
-      ],
-      "rows": ["GS7-GS13"]
+      "rows": ["GS7-GS13"],
+      "tests": ["3810", "3811", "3812", "3813", "3814", "3815", "3816", "3817", "3818"],
+      "built": [
+        {"mod": "PhobosFramework", "version": "0.1008.0"},
+        {"mod": "PhobosVehicles", "version": "0.201.0"}
+      ]
     },
     {
       "id": "gs-s4",
@@ -105,7 +105,7 @@
         "record: docs/development/aircraft/vehicle-ac130u.md",
         "record: docs/development/systems/radar-and-sensors.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want you to go through, gs-s3, towards, gs-s5, sequentially"},
       "after": ["gs-s2"],
       "waits": [
         "read the radar and sensors living page, and the flight one, before any of it"
@@ -122,7 +122,7 @@
         "record: docs/development/aircraft/vehicle-ac130u.md",
         "record: docs/development/aircraft/aircraft-protection.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want you to go through, gs-s3, towards, gs-s5, sequentially"},
       "after": ["gs-s2", "gp-s1", "gp-s2", "gp-s3", "gp-s4"],
       "rows": ["GS19-GS21"]
     },

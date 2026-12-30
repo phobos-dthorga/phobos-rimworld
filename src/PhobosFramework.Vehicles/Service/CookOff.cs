@@ -38,11 +38,50 @@ public static class CookOff
     {
         // Framework 0.929.0 (JW16): what hangs from her stations burns as what lies in her hold does.
         float kilograms = vehicle.GetComp<CompPhobosStores>()?.BurstingKilograms ?? 0f;
+        kilograms += RackKilograms(vehicle);
         ThingOwner? cargo = vehicle.inventory?.innerContainer;
         if (cargo == null) return kilograms;
         foreach (Thing thing in cargo)
         {
             if (CombatExtendedAmmo.CooksOff(thing.def)) kilograms += thing.GetStatValue(StatDefOf.Mass) * thing.stackCount;
+        }
+        return kilograms;
+    }
+
+    /// <summary>A gun whose rounds stand in racks inside the vehicle, holding some that can cook off (Framework 0.1008.0, GS12).</summary>
+    static bool Racked(VehicleTurret gun) => gun is { shellCount: > 0, loadedAmmo: not null } && gun.def.GetModExtension<PhobosSideGunExtension>()?.roundsInRacks == true
+        && CombatExtendedAmmo.CooksOff(gun.loadedAmmo);
+
+    static float RoundKilograms(VehicleTurret gun) => gun.loadedAmmo.BaseMass * gun.def.chargePerAmmoCount;
+
+    static float RackKilograms(VehiclePawn vehicle)
+    {
+        float kilograms = 0f;
+        if (vehicle.CompVehicleTurrets?.Turrets is not { } turrets) return kilograms;
+        foreach (VehicleTurret gun in turrets)
+        {
+            if (Racked(gun)) kilograms += gun.shellCount * RoundKilograms(gun);
+        }
+        return kilograms;
+    }
+
+    /// <summary>Takes that much out of her guns' racks, whole rounds, the first gun's before the next's. Returns what is still owed.</summary>
+    static double ConsumeRacks(VehiclePawn vehicle, double kilograms)
+    {
+        if (vehicle.CompVehicleTurrets?.Turrets is not { } turrets) return kilograms;
+        foreach (VehicleTurret gun in turrets)
+        {
+            if (kilograms <= 0) break;
+            if (!Racked(gun)) continue;
+            float each = Mathf.Max(0.001f, RoundKilograms(gun));
+            int before = gun.shellCount, count = Mathf.Clamp(Mathf.CeilToInt((float)(kilograms / each)), 1, before);
+            gun.SetMagazineCount(before - count);
+            kilograms -= count * each;
+            if (Seen.Wants("vehicles.rack-cook-off", vehicle, gun.key))
+            {
+                Seen.Note("vehicles.rack-cook-off", vehicle, gun.key, gun.key,
+                    new[] { new KeyValuePair<string, double>("before", before), new KeyValuePair<string, double>("after", gun.shellCount) });
+            }
         }
         return kilograms;
     }
@@ -124,7 +163,8 @@ public static class CookOff
             if (count >= stack.stackCount) stack.Destroy();
             else stack.SplitOff(count).Destroy();
         }
-        // What hangs outside the hold goes after what is in it.
+        // Then what stands in her guns' racks, and last what hangs outside the hold.
+        left = ConsumeRacks(vehicle, left);
         if (left > 0) vehicle.GetComp<CompPhobosStores>()?.Consume(left);
     }
 }

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The AC-130U Spooky II's three side guns (D'thorga Vehicles 0.201.0; docs/development/aircraft/vehicle-ac130u.md, GS7 to GS13). Each is fitted by
+       its own upgrade (UpgradeTree_AC130U.xml: the owner's card of 30 Dec 2026, "Three upgrades to fit"), and its fixed picture is that upgrade's, so
+       none is drawn here. All fire out of the left side, so she circles left, and share her fire control (D'thorga Framework 0.1008.0's
+       PhobosSharedTargetTurret and PhobosFireControlExtension).
+
+       Their magazines are her racks: what she carries of each round when full. A colonist fills them on the ground; more taken from the cargo goes in
+       on top. Marks: [S] secondary source, [A] authored.
+
+       How far each reaches is set against her circles (Flight_AC130U.xml: 34, 46 and 58 cells) [A]: the 25 mm from the tight one, the 40 mm from the
+       middle one too, the 105 mm from all three. With Combat Extended they reach by the straight line down from 40 cells, so the same three figures
+       are 57, 66 and 80 there (Mods/CombatExtended/Patches/AC130U_Guns.xml).
+
+       Without Combat Extended the 25 mm and the 40 mm take steel, by about the real rounds' weight: 0.5 kg and 2.15 kg against steel's half kilogram. -->
+
+  <!-- GAU-12/U Equaliser, 25 x 137 mm, five barrels: 1,800 rounds a minute, 3,000 carried [S]. Two ticks a shot is that rate; the burst and the
+       pause between bursts are [A]. -->
+  <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
+    <defName>Phobos_AC130U_Gun25</defName>
+    <label>25 mm side gun</label>
+    <turretType>Rotatable</turretType>
+    <matchParentColor>false</matchParentColor>
+    <gizmoIconTexPath>Phobos/Vehicles/AC130U/Upgrades/Gun25</gizmoIconTexPath>
+    <magazineCapacity>3000</magazineCapacity>
+    <chargePerAmmoCount>1</chargePerAmmoCount>
+    <genericAmmo>true</genericAmmo>
+    <ammunition>
+      <thingDefs>
+        <li>Steel</li>
+      </thingDefs>
+    </ammunition>
+    <reloadTimer>60</reloadTimer>
+    <warmUpTimer>1</warmUpTimer>
+    <rotationSpeed>1.5</rotationSpeed>
+    <minRange>3</minRange>
+    <maxRange>41</maxRange>
+    <projectile>Bullet_AutocannonTurret</projectile>
+    <shotSound>Shot_Minigun</shotSound>
+    <fireModes>
+      <li>
+        <label>Long burst</label>
+        <shotsPerBurst>45</shotsPerBurst>
+        <ticksBetweenShots>2</ticksBetweenShots>
+        <ticksBetweenBursts>150~180</ticksBetweenBursts>
+        <texPath>Phobos/VehicleSystems/FireMode/Burst</texPath>
+      </li>
+      <li>
+        <label>Short burst</label>
+        <shotsPerBurst>15</shotsPerBurst>
+        <ticksBetweenShots>2</ticksBetweenShots>
+        <ticksBetweenBursts>90~120</ticksBetweenBursts>
+        <texPath>Phobos/VehicleSystems/FireMode/Single</texPath>
+      </li>
+    </fireModes>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosSideGunExtension">
+        <left>true</left>
+        <prefers>People</prefers>
+        <roundsInRacks>true</roundsInRacks>
+      </li>
+      <!-- Combat Extended's own 25 x 137 mm muzzle speed (192); sway, spread and recoil [A]. -->
+      <li Class="Vehicles.CETurretDataDefModExtension">
+        <ammoSet>AmmoSet_25x137mmNATO</ammoSet>
+        <speed>192</speed>
+        <sway>0.9</sway>
+        <spread>0.06</spread>
+        <recoil>0.8</recoil>
+        <shotHeight>1.5</shotHeight>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleTurretDef>
+
+  <!-- L/60 Bofors, 40 x 311 mmR: 100 rounds a minute in clips of four, 256 carried [S]. A clip takes 108 ticks and the next is up a second later. -->
+  <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
+    <defName>Phobos_AC130U_Gun40</defName>
+    <label>40 mm side gun</label>
+    <turretType>Rotatable</turretType>
+    <matchParentColor>false</matchParentColor>
+    <gizmoIconTexPath>Phobos/Vehicles/AC130U/Upgrades/Gun40</gizmoIconTexPath>
+    <magazineCapacity>256</magazineCapacity>
+    <chargePerAmmoCount>4</chargePerAmmoCount>
+    <genericAmmo>true</genericAmmo>
+    <ammunition>
+      <thingDefs>
+        <li>Steel</li>
+      </thingDefs>
+    </ammunition>
+    <reloadTimer>60</reloadTimer>
+    <warmUpTimer>0.5</warmUpTimer>
+    <rotationSpeed>1.2</rotationSpeed>
+    <minRange>4</minRange>
+    <maxRange>53</maxRange>
+    <projectile>Phobos_Bullet_40mmShell</projectile>
+    <shotSound>Shot_Autocannon</shotSound>
+    <fireModes>
+      <li>
+        <label>Clip of four</label>
+        <shotsPerBurst>4</shotsPerBurst>
+        <ticksBetweenShots>36</ticksBetweenShots>
+        <ticksBetweenBursts>30</ticksBetweenBursts>
+        <forcedMissRadius>1.4</forcedMissRadius>
+        <texPath>Phobos/VehicleSystems/FireMode/Burst</texPath>
+      </li>
+      <li>
+        <label>Single shot</label>
+        <shotsPerBurst>1</shotsPerBurst>
+        <ticksBetweenShots>36</ticksBetweenShots>
+        <ticksBetweenBursts>60</ticksBetweenBursts>
+        <forcedMissRadius>1.2</forcedMissRadius>
+        <texPath>Phobos/VehicleSystems/FireMode/Single</texPath>
+      </li>
+    </fireModes>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosSideGunExtension">
+        <left>true</left>
+        <prefers>Heavy</prefers>
+        <handLoaded>true</handLoaded>
+        <handsForFullSpeed>1</handsForFullSpeed>
+        <roundsInRacks>true</roundsInRacks>
+      </li>
+      <!-- Combat Extended's own 40 x 311 mmR muzzle speed (158); sway, spread and recoil [A]. -->
+      <li Class="Vehicles.CETurretDataDefModExtension">
+        <ammoSet>AmmoSet_40x311mmR</ammoSet>
+        <speed>158</speed>
+        <sway>0.8</sway>
+        <spread>0.05</spread>
+        <recoil>1</recoil>
+        <shotHeight>1.5</shotHeight>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleTurretDef>
+
+  <!-- M102 howitzer, 105 x 372 mmR: about 100 carried; six to ten rounds a minute [S]. One aimed shell every 6 seconds of the game's clock with both
+       gunners at it, twelve with one: a second of it is the aiming, the rest the loading, by the hands there. Without Combat Extended it takes the
+       game's own mortar shells. -->
+  <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
+    <defName>Phobos_AC130U_Gun105</defName>
+    <label>105 mm side gun</label>
+    <turretType>Rotatable</turretType>
+    <matchParentColor>false</matchParentColor>
+    <gizmoIconTexPath>Phobos/Vehicles/AC130U/Upgrades/Gun105</gizmoIconTexPath>
+    <magazineCapacity>100</magazineCapacity>
+    <chargePerAmmoCount>1</chargePerAmmoCount>
+    <ammunition>
+      <thingDefs>
+        <li>Shell_HighExplosive</li>
+        <li>Shell_Incendiary</li>
+        <li>Shell_EMP</li>
+      </thingDefs>
+    </ammunition>
+    <reloadTimer>120</reloadTimer>
+    <warmUpTimer>1</warmUpTimer>
+    <rotationSpeed>0.9</rotationSpeed>
+    <minRange>6</minRange>
+    <maxRange>65</maxRange>
+    <projectile>Bullet_Shell_HighExplosive</projectile>
+    <shotSound>Mortar_LaunchA</shotSound>
+    <fireModes>
+      <li>
+        <label>Single shell</label>
+        <shotsPerBurst>1</shotsPerBurst>
+        <ticksBetweenShots>60</ticksBetweenShots>
+        <ticksBetweenBursts>300</ticksBetweenBursts>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <texPath>Phobos/VehicleSystems/FireMode/Single</texPath>
+      </li>
+    </fireModes>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosSideGunExtension">
+        <left>true</left>
+        <prefers>Heavy</prefers>
+        <handLoaded>true</handLoaded>
+        <handsForFullSpeed>2</handsForFullSpeed>
+        <roundsInRacks>true</roundsInRacks>
+      </li>
+      <!-- Combat Extended's own direct-fire 105 mm muzzle speed (147); sway, spread and recoil [A]. -->
+      <li Class="Vehicles.CETurretDataDefModExtension">
+        <ammoSet>AmmoSet_105mmHowitzerShell_directfire</ammoSet>
+        <speed>147</speed>
+        <sway>0.6</sway>
+        <spread>0.04</spread>
+        <recoil>1</recoil>
+        <shotHeight>1.5</shotHeight>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleTurretDef>
+
+  <!-- The 40 mm shell without Combat Extended, which has its own: a small burst. It comes down from above, so no wall on the way stops it and a thin
+       roof falls in under it, as the game treats a mortar's shell. Damage and radius [A]. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Phobos_Bullet_40mmShell</defName>
+    <label>40 mm shell</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>28</damageAmountBase>
+      <speed>80</speed>
+      <explosionRadius>1.1</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+    </projectile>
+  </ThingDef>
+</Defs>

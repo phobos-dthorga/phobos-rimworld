@@ -14,6 +14,9 @@ Design: [The AC-130U Spooky II: design (29 Dec 2026)](../aircraft/vehicle-ac130u
 ```mermaid
 flowchart TB
   EngineSeries35["Series 3.5 engine kit"]
+  Gun25["25 mm Gatling gun"]
+  Gun40["40 mm Bofors gun"]
+  Gun105["105 mm howitzer"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   classDef tiein stroke-dasharray: 5 5
   class PhobosSpallLiner tiein

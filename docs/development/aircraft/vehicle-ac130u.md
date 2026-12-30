@@ -1,9 +1,8 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
-**Status (30 Dec 2026):** partly built: she flies, unarmed. **Built:** the aircraft, her armour, thirteen seats, price, two
-upgrades, and all her pictures and icons. **Not built:** her three guns (`gs-s3`), her sensors (`gs-s4`), her defences (`gs-s5`),
-the Ghostrider's fits (`gs-s6`), her own sounds (`gs-s7`), and the sketch `gs-s8`. **Waits on:** the owner's go for each; the guns
-come next.
+**Status (30 Dec 2026):** partly built: she flies and fires. **Built:** the aircraft, her armour, thirteen seats, price, all her
+pictures and icons, and her three guns, each an upgrade (`gs-s3`). **Not built:** her sensors (`gs-s4`) and defences (`gs-s5`), which
+have the owner's go; the Ghostrider's fits (`gs-s6`), her own sounds (`gs-s7`), and the sketch `gs-s8`, which have none.
 
 The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -45,8 +44,13 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | What should her upgrade tree start with? | **Engine kit** · Engine kit and spall liner · No upgrades until `gs-s5` | Engine kit and spall liner |
 | What should she cost? | **Twice the Spartan** (30,000 silver) · Three times the Spartan (45,000) · A little over the Osprey (22,000) | "37,500 silver ^ ^" |
 | Build slice `gs-s2` as planned? | **Yes, build it** · Not yet · Change the plan first | Yes, build it |
+| Build `gs-s3`, `gs-s4` and `gs-s5` (30 Dec 2026)? | Asked for by the owner, no card | "I want you to go through, `gs-s3`, towards, `gs-s5`, sequentially": the go for all three |
+| How does she get her guns? | **Armed from new** · Three upgrades to fit · The 25 mm from new, the others fitted | **Three upgrades to fit**: "She arrives unarmed as today, and you fit each gun in the hangar for its own materials and work. The price stays 37,500 silver" |
+| Who works which gun? | **They share themselves out** · A seat for each gun · All guns, at a shared speed | **A seat for each gun**: one at the 25 mm, one at the 40 mm, two at the 105 mm |
+| May the 105 mm fire near her own side's people? | **Hold the big guns near ours** · Fire as any turret does · The 105 mm by hand only | **Fire as any turret does**: no holding back |
+| Which guns take which target? | **She decides, you override** · Nearest first, no matching · The second target by hand only | She decides, you override |
 
-The first three rows were answered in the session; the next five in D'thorga Companion the same day; the last four in the session that built `gs-s2`, the same evening. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
+The first three rows were answered in the session; the next five in D'thorga Companion the same day; the next four in the session that built `gs-s2`, the same evening; the last five in the session that built `gs-s3`, on 30 Dec 2026. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
 the card's other answer was "Not yet: no pictures until you say". The Companion's other four answers say how a slice is built, not that it may be.
 
 **Earlier choices this record stands on or reverses:**
@@ -318,15 +322,59 @@ The tree, kept current from the Def: [AC-130U Spooky II](../vehicles/upgrade-tre
 | [Joint research](../../player-guide/joint-research.md) | Her research is in the field machines' field |
 | [The low loader](../vehicles/vehicle-low-loader.md) | Its draft shares four lists and D'thorga Vehicles' changelog with this slice, which landed first |
 
+## As built: her guns (slice `gs-s3`, 30 Dec 2026)
+
+D'thorga Framework 0.1008.0 and D'thorga Vehicles 0.201.0. The owner's four answers of that day are in the table above; every figure here is the agent's [A] unless marked.
+
+| | 25 mm GAU-12 | 40 mm Bofors | 105 mm M102 |
+| --- | --- | --- | --- |
+| Reach, cells: without and with Combat Extended | 41, 57 | 53, 66 | 65, 80 |
+| Middle of the circle in reach (34, 46, 58 cells) | The tight one | The tight and middle ones | All three |
+| Rate | 45 rounds in a second and a half [S, 1,800 a minute], then up to three seconds | Clips of four, a shell every 36 ticks [S, 100 a minute] | One every 360 ticks with two gunners, 660 with one |
+| Racks | 3,000 [S] | 256 [S] | 100 [S] |
+| Fires, with Combat Extended | 25x137 mm | 40x311 mm | 105 mm howitzer, its direct-fire set |
+| Fires, without | The game's autocannon shell, 1 steel a round | A bursting shell of ours, 4 steel | The game's mortar shells |
+| Picks first | People | Heavy things | Heavy things |
+| Weight | 400 kg | 900 kg | 1,500 kg [S] |
+
+- **What is shared lives in one place** (`Flight/SideGuns.cs`, its sums in `SideGunRule`): `PhobosSharedTargetTurret`, a turret class of ours named in XML, and
+  `PhobosFireControlExtension` on the vehicle's Def. Any author's side guns can take both ([for modders](../../vehicle-features-modding.md#side-guns)). It patches nothing.
+- **Two targets** (GS13): one for each of the television and infrared seats with somebody able in it, never fewer than one, two at most. A target the player gives counts; the one
+  held longest gives way, and its guns look again. The limit is asked again before every burst, so an operator hit in the air costs her the second target at once.
+- **By themselves** (GS7 to GS9): "heavy" is a vehicle, a turret or another building that fights, or a body of 1.5 or more. Of equals, a gun joins one another gun of its liking
+  is on, then takes a free one, and only then one a gun of the other liking is on. So the two heavy guns work together and the 25 mm takes the other target.
+- **Hands** (GS10): the time between a hand-loaded gun's bursts is multiplied by the hands it wants over the hands at it, and grows for hurt hands. Vehicle Framework's own curve
+  counts every gunner aboard, whichever gun they are at, so it was not used.
+- **Racks** (GS11): a gun's magazine is its racks. Haulers fill it on the ground, its rounds weigh (they did already), a wrecked rack silences its guns, and with Combat Extended a
+  fire sets the rounds off, after what lies in her cargo. More rounds taken from her cargo go in on top: Vehicle Framework alone would lose those already there.
+- **An aircraft from before this version** has one seat for four gunners. It gets the two new seats when it is placed on a map, and whoever no longer has a place moves to them
+  (`Service/SeatMend.cs`, for Defs of ours only).
+
+### What differs from the design
+
+- **Walls are for the player to pick** (GS8 and GS9 said the big guns take them). No turret in this game picks a wall by itself, and hers do not.
+- **How far apart two targets may be is not limited** (GS13). The real kilometre is wider than any map, so the limit would never have been met.
+- **Only the 105 mm wants two pairs of hands** (GS10 said the 40 mm too): the owner's answer seats one at the 40 mm.
+- **Without Combat Extended the 40 and the 105 mm lob their shells**, as the game's mortars do. In the air that is as it should be: they fall past walls, and thick rock stops them.
+  Parked, they lob over walls too.
+- **His framework's rule for guns over walls** (PV7) gives cover a quarter of its worth from the air. Ours leaves cover as the game has it: her shells come down steeply, but a sandbag
+  is still a sandbag. Not changed here; the two gunships differ in that.
+- **She keeps her circles**: 34, 46 and 58 cells. The guns' reaches were set to them, and the circle's menu names the guns that reach the middle of each size.
+
+### Other factions
+
+Raiders never bring her. The rules are any aircraft's: another faction's gunship with such guns shares targets, is slowed by hurt gunners and burns with its racks as ours does. On
+the ground at a base her guns fire as any parked vehicle's do. One we capture keeps her guns and her racks.
+
 ## Slices
 
-**`gs-s1` and `gs-s2` had the owner's go**, both 29 Dec 2026, and both are built; the others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
+**`gs-s1` to `gs-s3` had the owner's go** and are built; `gs-s4` and `gs-s5` have it too, since 30 Dec 2026. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
 
 | Slice | What | After |
 | --- | --- | --- |
 | `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Built, 30 Dec 2026**: every picture made, picked and exported. Her guns, heat shields and bombs are staged, and nine of her eleven icons are in the mod's files, for the slices that use them |
 | `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | **Built, 29 Dec 2026** |
-| `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | `gs-s2` |
+| `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | **Built, 30 Dec 2026** ([as built](#as-built-her-guns-slice-gs-s3-30-dec-2026)). A recording of three guns aiming at once is still wanted |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | `gs-s2` |
 | `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | `gs-s2`; `gp-s1` to `gp-s4` |
 | `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control package, wing stores, ramp tubes (GS22 to GS25) | `gs-s3`; `f35-s3` (its piece `f35-s3.4`) |

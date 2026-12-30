@@ -2049,6 +2049,22 @@ C-27J's gun kit (`Turrets_C27J.xml`).
 | Field | What it does (default) |
 | --- | --- |
 | `left` | The gun fires out of the left side; false for the right (true). |
+| `roundsInRacks` | Its loaded rounds stand inside the vehicle, so a fire aboard can set them off, with Combat Extended (false). |
+| `prefers` | What it picks first by itself: `Nearest`, `People` or `Heavy` (`Nearest`). \* |
+| `handLoaded` | The time between its bursts goes by the people at it (false). \* |
+| `handsForFullSpeed` | How many people that takes; half of them take twice as long (1). \* |
+
+\* Only for a turret whose entry on the vehicle or in the upgrade names our class: `<li Class="Phobos.VehicleSystems.PhobosSharedTargetTurret">`. Such guns
+also share targets where the **vehicle's** Def carries a fire control: one target for each seat named with somebody able in it.
+
+```xml
+<li Class="Phobos.VehicleSystems.PhobosFireControlExtension">
+  <operatorRoles><li>televisionOperator</li><li>infraredOperator</li></operatorRoles>
+  <mostTargets>2</mostTargets>
+</li>
+```
+
+Shipped on the AC-130U (`Turrets_AC130U.xml`).
 
 ## Remote control and routes
 

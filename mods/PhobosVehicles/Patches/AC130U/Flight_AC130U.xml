@@ -30,7 +30,8 @@
         <landingRollCells>35</landingRollCells>
         <needsBuiltFloor>false</needsBuiltFloor>
         <!-- Circling at 5.6 cells a second, 34, 46 or 58 cells from the middle [A]: 13 degrees a second at that speed turns in 24.7 cells, so the
-             tightest leaves her room. To be held against her guns' reach in slice gs-s3. -->
+             tightest leaves her room. Her guns' reaches are set against them (Turrets_AC130U.xml): the 25 mm
+             reaches the middle of the tight one, the 40 mm of the middle one too, the 105 mm of all three. -->
         <orbitSpeedCellsPerSecond>5.6</orbitSpeedCellsPerSecond>
         <orbitRadiusCells>34</orbitRadiusCells>
         <orbitRadiiCells>

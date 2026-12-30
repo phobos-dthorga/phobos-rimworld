@@ -46,7 +46,7 @@ public static class VehicleWorkLimits
         Apply();
     }
 
-    static bool IsOurs(VehicleDef vehicle) =>
+    internal static bool IsOurs(VehicleDef vehicle) =>
         vehicle.modContentPack?.PackageId?.StartsWith(GameComponent_PhobosVersionLedger.PackagePrefix, StringComparison.OrdinalIgnoreCase) == true;
 
     static void Add(VehicleDef vehicle, JobDef? job, int cells)

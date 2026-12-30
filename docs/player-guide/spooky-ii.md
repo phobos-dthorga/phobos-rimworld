@@ -1,17 +1,18 @@
 # The Spooky II
 
-**The AC-130U Spooky II: a gunship with four turboprops and a crew of thirteen, armoured where its people are. For now its gun positions are empty: you can
-build, buy, fly and protect it, and it cannot fire.** Part of D'thorga Vehicles. How every aircraft flies is in
+**The AC-130U Spooky II: a gunship with four turboprops and a crew of thirteen, armoured where its people are. It circles a place and fires up to three guns
+out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is in
 [aircraft and sling loads](aircraft-and-sling-loads.md). [Back to working vehicles](working-vehicles.md).
 
 ## Read this first (gotchas)
 
-- **It has no guns yet.** Buy or build it now for the aircraft itself. For a gunship that fires today, fit the
-  [Spartan's gun kit](osprey-and-spartan.md#c-27j-spartan).
+- **It arrives unarmed.** Fit each gun in its **Upgrades** tab: [its guns](#its-guns).
+- **The 105 mm holds back for nobody.** Your own people near what it fires on are in danger. Its automatic aim has its own button.
+- **The size of the circle decides which guns reach.** Only the 105 mm reaches from the widest.
 - **It needs a long strip**: up to 55 cells to take off at its full weight, and 35 to land. Clear, level ground will do; no floor is needed.
 - **It never hovers**, and has no sling, ropes, hoist or parachute drop.
 - **It is no transport.** No hold, no passenger seats and no walk-in cabin: thirteen seats for its crew, and cargo room meant for ammunition and stores.
-- **Both pilots are needed.** Everybody else only rides until its guns and sensors come.
+- **Both pilots are needed**, and a gunner in each gun's own seat. The rest of the crew ride, but for the two camera operators, who allow a second target.
 - **It is very large**: about 47 cells across its wings. On the ground it stands on 5 by 15 cells, and its wings are drawn over what is beside them.
 - **Raiders never bring one.**
 
@@ -19,7 +20,7 @@ build, buy, fly and protect it, and it cannot fire.** Part of D'thorga Vehicles.
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Cargo, Fuel. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Fact | Figure |
 | --- | --- |
-| Crew | Two pilots, a flight engineer, a navigator, a fire control officer, an electronic warfare officer, two camera operators, a loadmaster and four gunners |
+| Crew | Two pilots, a flight engineer, a navigator, a fire control officer, an electronic warfare officer, two camera operators, a loadmaster and four gunners: one at the 25 mm, one at the 40 mm, two at the 105 mm |
 | Cargo | 5,000 kg |
 | Full weight | 70,300 kg |
 | Speed between places | 483 km/h; it cruises at about 6,100 m, and its cabin holds its air |
@@ -46,6 +47,26 @@ build, buy, fly and protect it, and it cannot fire.** Part of D'thorga Vehicles.
 - **With an engine out it flies on**, slower, thirstier and easier to hit; an outer engine costs more than an inner one.
 - **With its hydraulics lost it keeps 70% of its flight control**: its controls are worked by cables, with hydraulics to help.
 
+## Its guns
+
+| Gun | For | Reaches from | Carries |
+| --- | --- | --- | --- |
+| **25 mm Gatling gun** | People and light machines; long bursts | The tight circle | 3,000 rounds |
+| **40 mm Bofors gun** | Vehicles, turrets and big machines; clips of four shells that burst | The tight and middle circles | 256 |
+| **105 mm howitzer** | The same, and walls you pick; one heavy shell at a time | Every circle | 100 |
+
+1. **Fit the guns**, then **fill them on the ground**: haulers carry ammunition straight to their racks. They take 25x137 mm, 40x311 mm and 105 mm howitzer
+   shells under Combat Extended; otherwise steel, and mortar shells for the 105 mm.
+2. **Seat a gunner at each.** Two at the 105 mm fire it twice as fast as one. A hurt gunner is slower.
+3. **Take off and press Circle here.** It turns left, and its guns fire by themselves. **Circles** names the guns that reach the middle of each size.
+
+- **They share one target.** With somebody in **both** camera seats, television and infrared, they take **two**: the big guns the heaviest thing there, the
+  25 mm the people.
+- **Aim a gun yourself and that target counts.** If it is one too many, the one held longest is let go.
+- **By themselves they never fire at walls or at anyone under a roof.** Aim the 105 mm at a wall by hand.
+- **Racks are inside.** With the forward racks wrecked the 25 mm is silent; with the aft ones, the other two. In a fire, the rounds in them go off (Combat
+  Extended).
+
 ## What protects it
 
 | Where | What it stops |
@@ -65,6 +86,7 @@ build, buy, fly and protect it, and it cannot fire.** Part of D'thorga Vehicles.
 
 | Upgrade | What it does |
 | --- | --- |
+| **25 mm Gatling gun**, **40 mm Bofors gun**, **105 mm howitzer** | [Its guns](#its-guns): 400, 900 and 1,500 kg carried as cargo, and racks for their rounds |
 | **Series 3.5 engine kit** | New turbine blades and vanes in all four engines: 9.7% less fuel burned, on the map and between places |
 | **Spall liner** (Combat Extended; after **aircraft armour**) | Ten panels, 250 kg carried as cargo, behind the plates round its crew ([what spall is](truck-armour.md#spall)); re-lined once a tenth is worn |
 

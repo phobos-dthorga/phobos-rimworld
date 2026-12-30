@@ -11,7 +11,7 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.200.0, built 30 December 2026 for House D'thorga.
+Version 0.201.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -78,7 +78,7 @@ How each vehicle works, its buttons, upgrades and armour, are in the player guid
 | [Pintle shower trailer](../../docs/player-guide/trailers.md#pintle-shower-trailer) | 3 x 8 | Showers and toilets at camp |
 | [V-22 Osprey](../../docs/player-guide/osprey-and-spartan.md#v-22-osprey) | 5 x 9 | A tiltrotor with two pilots, a crew chief and 24 seats: lifts off like a helicopter, crosses the world like an aeroplane |
 | [C-27J Spartan](../../docs/player-guide/osprey-and-spartan.md#c-27j-spartan) | 5 x 11 | A turboprop transport from rough strips: 40 seats or one small vehicle, parachute drops, and a gunship you can armour |
-| [AC-130U Spooky II](../../docs/player-guide/spooky-ii.md) | 5 x 15 | A four-engined gunship with thirteen seats, armoured round its crew; its guns are still to come |
+| [AC-130U Spooky II](../../docs/player-guide/spooky-ii.md) | 5 x 15 | A four-engined gunship with thirteen seats, armoured round its crew; three side guns are fitted as upgrades |
 | [X-1 submarine test hull](../../docs/player-guide/submarines.md#the-x-1-test-hull) | 4 x 9 | Dev mode only, for trying out diving; cannot be built |
 
 - **[The harbour](../../docs/player-guide/harbour.md)**: a harbour board that reads the sea and warns of gales, and mooring posts that

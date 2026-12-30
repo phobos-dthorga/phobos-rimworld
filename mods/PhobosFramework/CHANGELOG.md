@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1008.0] - 2026-12-30 - Draft
+
+What the AC-130U Spooky II's three guns stand on, slice gs-s3 (docs/development/aircraft/vehicle-ac130u.md, "As built: her guns"), in one commit with D'thorga Vehicles 0.201.0. The rules are the agent's, on the owner's four cards of 30 Dec 2026.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft can fire several side guns into one circle.** It turns towards the side they fire from, and its text says what each gun is doing.
+- **Side guns that share targets.** They fire on one target for each camera operator at work, two at most. One you pick yourself counts, and the one held longest gives way.
+- **The Circles button names the guns that reach the middle of each circle**, on an aircraft with more than one side gun.
+
+### Changed
+
+- **A vehicle of ours gets seats its design has gained since it was built**, when it is next placed on a map. Nobody aboard loses their seat.
+- **A gun that lobs its shells can fire from an aircraft over a roof.** The roof beneath the aircraft stopped it before.
+
+### For modders
+
+- PhobosSharedTargetTurret is a turret class to name in XML, for side guns that pick by what they are meant for, share targets and are loaded by the hands at them. PhobosFireControlExtension on the vehicle's Def names the seats that allow a second target.
+- PhobosSideGunExtension has four new fields: prefers, handLoaded, handsForFullSpeed and roundsInRacks.
+- They are described in docs/vehicle-features-modding.md, under "Side guns".
+
+### Save compatibility
+
+- Safe to update mid-game. What it saves is Vehicle Framework's own: the seats and the guns.
 ## [0.1007.4] - 2026-12-30 - Draft
 
 The fault PV9 of docs/development/other-mods/potemkinvillager-updates-2026-12-29.md (docs/development/outstanding-work.md, row LB177). It was found by reading the code.

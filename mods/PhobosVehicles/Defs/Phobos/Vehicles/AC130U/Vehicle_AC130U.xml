@@ -6,7 +6,8 @@
     [A] authored by an agent, for the owner to revise. She never hovers: she flies on our own flight as an aeroplane
     (Patches/AC130U/Flight_AC130U.xml).
 
-    **Unarmed as built, and her description says so**: her three guns are slice gs-s3. She carries no cargo, vehicle or passengers and has no walk-in
+    **She leaves the works unarmed, and her description says so**: each of her three guns is an upgrade (Turrets_AC130U.xml; the owner's card of 30
+    Dec 2026, "Three upgrades to fit"). She carries no cargo, vehicle or passengers and has no walk-in
     cabin (GS36).
 
     Footprint 5 x 15 cells [A]: x -2 to 2, z -7 (tail) to 7 (nose). She is drawn about 47 x 35 (40.4 m span, 29.8 m length [S] at the Osprey's
@@ -25,7 +26,7 @@
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_AC130U</defName>
     <label>AC-130U Spooky II</label>
-    <description>Lockheed AC-130U Spooky II: a gunship with four turboprops. It cannot hover: it takes off along a strip of clear, level ground, up to 55 cells at its full weight, and lands on one of 35. Two pilots fly it, and thirteen make its full crew. Plates that stop heavy machine-gun fire stand round the crew, the controls and the ammunition racks; its wings, engines and tail have none. Its three gun positions are empty. It has no hold and no passenger seats, and its cargo room is for ammunition and stores.</description>
+    <description>Lockheed AC-130U Spooky II: a gunship with four turboprops. It cannot hover: it takes off along a strip of clear, level ground, up to 55 cells at its full weight, and lands on one of 35. Two pilots fly it, and thirteen make its full crew. Plates that stop heavy machine-gun fire stand round the crew, the controls and the ammunition racks; its wings, engines and tail have none. Its three gun positions are empty until a gun is fitted at each: 25 mm, 40 mm and 105 mm. It has no hold and no passenger seats, and its cargo room is for ammunition and stores.</description>
     <graphicData>
       <texPath>Phobos/Vehicles/AC130U/AC130U</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
@@ -79,7 +80,8 @@
     <properties>
       <visibilityWeight>12</visibilityWeight>
       <!-- The real thirteen [S, FAS and The Aviation Zone], every one a seat [O, card gs-crew: "All thirteen seats; three can fly and fight"]. Two
-           pilots fly her. Until her guns come (slice gs-s3) and her sensors (gs-s4) the others only ride. Places in her are the agent's: the control
+           pilots fly her. Each gunner's seat works its own gun once that is fitted (the owner's card of 30 Dec 2026, "A seat for each gun"), and
+           somebody in each of the two sensor seats lets her guns take two targets at once (PhobosFireControlExtension below). Places in her are the agent's: the control
            booth is amidships and the gunners stand aft [C]. -->
       <roles>
         <li>
@@ -176,14 +178,36 @@
           </hitbox>
         </li>
         <li>
-          <key>gunner</key>
-          <label>gunner</label>
+          <key>gunner25</key>
+          <label>25 mm gunner</label>
+          <!-- Behind the flight deck, at the forward racks. -->
+          <slots>1</slots>
+          <hitbox>
+            <cells>
+              <li>(-1, 4)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>gunner40</key>
+          <label>40 mm gunner</label>
           <!-- On the gun deck. -->
-          <slots>4</slots>
+          <slots>1</slots>
           <hitbox>
             <cells>
               <li>(-1, -2)</li>
               <li>(0, -2)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <!-- The key of all four gunners until 0.201.0, kept for the two who stayed; an aircraft built before gets the other two seats when it is placed
+               (D'thorga Framework's SeatMend). -->
+          <key>gunner</key>
+          <label>105 mm gunner</label>
+          <slots>2</slots>
+          <hitbox>
+            <cells>
               <li>(-1, -3)</li>
               <li>(0, -3)</li>
             </cells>
@@ -761,7 +785,7 @@
         </categories>
       </li>
       <li>
-        <!-- Empty until her guns are fitted (slice gs-s3). Here from the first Def because a part added among these later would shift the parts her
+        <!-- The 25 mm gun's rounds, once it is fitted: with these racks gone it cannot fire. Here from the first Def because a part added among these later would shift the parts her
              loadout appends, and with them the wear a saved aircraft keeps by position. -->
         <key>ForwardMagazine</key>
         <label>forward ammunition racks</label>
@@ -778,6 +802,7 @@
         </hitbox>
       </li>
       <li>
+        <!-- The 40 and the 105 mm guns' rounds, once they are fitted. -->
         <key>AftMagazine</key>
         <label>aft ammunition racks</label>
         <health>160</health>
@@ -797,6 +822,14 @@
       <!-- Combat Extended shoots at her 7-cell width [A, GS2], the C-27J's 5 widened for her fuselage. -->
       <li Class="Phobos.VehicleSystems.PhobosArmourExtension">
         <hitWidthCells>7</hitWidthCells>
+      </li>
+      <!-- Dual target attack (GS10): one target for each sensor with somebody at it, two at the most. -->
+      <li Class="Phobos.VehicleSystems.PhobosFireControlExtension">
+        <operatorRoles>
+          <li>televisionOperator</li>
+          <li>infraredOperator</li>
+        </operatorRoles>
+        <mostTargets>2</mostTargets>
       </li>
       <li Class="Phobos.VehicleSystems.PhobosVehicleFiguresExtension">
         <!-- A C-130H's 34,382 kg empty [S]; four T56-A-15 of 3,424 kW each [P] (Drivetrain_T56.xml). -->
@@ -848,6 +881,9 @@
       </li>
     </soundOneShotsOnEvent>
     <comps>
+      <!-- Her guns, once fitted: a Def without this comp cannot hold one. Colonists fill their racks straight from storage. -->
+      <li Class="Vehicles.CompProperties_VehicleTurrets" />
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosGunLoading" />
       <!-- Damage pictures while a part is below 60% health, and the cockpit's cracked glass, as the C-27J's. Each is cut to its own marks: drawSize and
            offsets are AC130U.layout.json's, printed by scripts/art/vehicle_looks.py xml; tests/test_vehicle_looks.py holds them. -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
@@ -1147,7 +1183,7 @@
   <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
     <defName>Phobos_AC130U_Blueprint</defName>
     <label>AC-130U Spooky II</label>
-    <description>Lockheed AC-130U Spooky II: a four-turboprop gunship with thirteen seats, armoured round its crew. Its gun positions are empty. It needs a strip of up to 55 cells to take off.</description>
+    <description>Lockheed AC-130U Spooky II: a four-turboprop gunship with thirteen seats, armoured round its crew. Its three guns are fitted afterwards, as upgrades. It needs a strip of up to 55 cells to take off.</description>
     <graphicData>
       <texPath>Phobos/Vehicles/AC130U/AC130U</texPath>
       <graphicClass>Graphic_Multi</graphicClass>

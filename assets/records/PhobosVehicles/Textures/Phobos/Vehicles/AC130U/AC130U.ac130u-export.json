@@ -26,6 +26,10 @@
       "path": "assets/phobos-vehicles/generated/ac130u-gun-40/ac130u-gun-40-2.png",
       "sha256": "88e3af41559a34d7c1267052d7a4e92a94025ca5fdc2f231cc7b74734a6fd1e4"
     },
+    "Gun105": {
+      "path": "assets/phobos-vehicles/generated/ac130u-gun-105/ac130u-gun-105-3.png",
+      "sha256": "b9c3d27a16f5557d0a4174ba10c91a194b1642888f3f426e67597b962d019254"
+    },
     "Gun30": {
       "path": "assets/phobos-vehicles/generated/ac130u-gun-30/ac130u-gun-30-1.png",
       "sha256": "d92bd26d027e51fa2264cc3cf03ce78ddfced595f04806d5523485d137c04073"
@@ -97,6 +101,16 @@
     "AC130U_DamageTail_south.png": "4d274415d5ba130a8032265898109e156e399918240d9c2bbc4340b0e15b3ea4",
     "AC130U_DamageGlass_north.png": "d98e787b7fa19b02afe2340013932aa0fe01cbb59f81f1a612b0afe94cf3c29a",
     "AC130U_DamageGlass_east.png": "607a0fc7850273a288e34cfdc557bb1cd1dd4f4be615336e277a3e656c6a37e7",
-    "AC130U_DamageGlass_south.png": "d13fd13b7476871f552c95cdee852cb981d136f6d7368cf49be5a584c7af4a28"
-  }
+    "AC130U_DamageGlass_south.png": "d13fd13b7476871f552c95cdee852cb981d136f6d7368cf49be5a584c7af4a28",
+    "AC130U_Gun25_north.png": "732e8202c848650fe4d50b167ed05c068edaa5eedc1f69cd515f27a4e5132013",
+    "AC130U_Gun25_east.png": "ccfd766fcc0acdd178cb1276ebe1568dbb3f7748a427e1be0269e6cd6893be4c",
+    "AC130U_Gun25_south.png": "ee5627b7485b370c8c9d9413c0d33859e47267e05c082f404cf2eff8cba40772",
+    "AC130U_Gun40_north.png": "59aafd8c518997b253799707ee750e1af629d4d9a6b8190532534e53ea2db6b8",
+    "AC130U_Gun40_east.png": "a033518c40dc86904efc692521165b98e0743d48bedbd0facf6d0879f131cf15",
+    "AC130U_Gun40_south.png": "d8615483860d145bc1979dfea6d9fa6a8fb571d21e4661dcf8aaa9a26abdbf19",
+    "AC130U_Gun105_north.png": "113d2dba330211ea64046158b9109817d2350070f19b3173af500e59508a27af",
+    "AC130U_Gun105_east.png": "a37df001b1e239b758ecd47c512581c9dee441c9bbb69a13a6a8e05843fd2ad6",
+    "AC130U_Gun105_south.png": "a2b94a3ac4ab01d62a2b75d0c3c96270c04def7af3bffdbfa689163ff0e98666"
+  },
+  "looks_cut_by": "scripts/art/vehicle_looks.py: each look and overlay cut to what it shows, not a pixel of it changed (29 Dec 2026)"
 }

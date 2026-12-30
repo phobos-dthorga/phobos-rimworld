@@ -46,7 +46,7 @@
   <Phobos.VehicleSystems.PhobosAircraftSaleDef>
     <defName>PhobosSale_AC130U</defName>
     <label>AC-130U Spooky II for sale</label>
-    <description>A gunship with four turboprops and thirteen seats, its gun positions empty. It cannot hover, so it needs a long strip to come in on.</description>
+    <description>A gunship with four turboprops and thirteen seats, sold unarmed: its three guns are fitted afterwards. It cannot hover, so it needs a long strip to come in on.</description>
     <aircraft>Phobos_AC130U</aircraft>
     <research>
       <li>PhobosResearch_AC130U</li>
