@@ -1,9 +1,9 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
-**Status (30 Dec 2026):** mostly design, and **designed game first from 30 Dec 2026** [O]: play decides a chain's shape, chemistry names
-it. **Built:** invented substances and the estimator (fc-s1). **Has its go:** nuclear steps in the engine (fc-s18). **Planned, no go:**
-neutrons (fc-s19) and boron (fc-s20). **Not built:** the first kettle (fc-s2), which waits on those three and on paid pictures; the
-medicines, dealings and mech serums are sketches. One card waits: `fc-game-first`.
+**Status (30 Dec 2026):** mostly design, and **designed game first, in the whole record** [O]: play decides a chain's shape, chemistry
+names it. **Built:** invented substances and the estimator (fc-s1). **Has its go:** nuclear steps in the engine (fc-s18). **Planned, no
+go:** neutrons (fc-s19), boron (fc-s20) and the first kettle (fc-s2), which waits on those three and on the kettle's pictures. The
+medicines, dealings and mech serums are sketches. No card waits.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -21,10 +21,11 @@ check**, and to be read at a source before any figure of it reaches a Def.
 
 ## Read this first
 
-- **It is designed game first** [O, 30 Dec 2026]: play decides a chain's shape, chemistry names it, and no design waits on a figure being read
-  at a source. Read [the note](#game-first-from-30-dec-2026) before planning any slice of it; the two newest plans (fc-s19, fc-s20) are written that way.
+- **The whole record is designed game first** [O, 30 Dec 2026, card `fc-game-first`]: play decides a chain's shape, chemistry names it, and no
+  design waits on a figure being read at a source. Read [the note](#game-first-from-30-dec-2026) before planning any slice of it; the three newest
+  plans (fc-s19, fc-s20, fc-s2) are written that way, and **every sketch below is judged by what it asks of a colony when its own plan is written**.
 - **Only `fc-s1` is built (30 Dec 2026), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
-  ([the owner's answers](#the-owners-answers-24-dec-2026)), and nine more since; no card waits.
+  ([the owner's answers](#the-owners-answers-24-dec-2026)), and sixteen more since; no card waits.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
   **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
   whose first product is neutroamine and whose later ones are the medicines.
@@ -314,10 +315,12 @@ So a choice, which the owner made: **a small share** [O, 24 Dec 2026, card `fc-t
 
 **Balance** [O]: the route costs more power and more to build than any other mod's maker, and gives more a batch. **The long way is
 rewarded with yield** [O, 24 Dec 2026]: "The reward for the player going through all this is greatly increased production/yields." **A
-batch gives about three times the best other maker's** [O, 24 Dec 2026, card `fc-yield-size`]: about 18 against Factory Additions' 6 [A:
-authored from that answer, and set again once the first kettle is played]. Factory Additions' bills give
-6 from 20 human meat, and 5 from 25 neutroaleaves, in about 5,000 ticks [Defs]; Rimefeller's refiner is not read. The figure is authored, and
-set against those at the build.
+batch gives about three times the best other maker's** [O, 24 Dec 2026, card `fc-yield-size`]. **The figure is 75, one full stack, for a
+batch of about a day** [O, 30 Dec 2026, a card with [fc-s2's plan](#the-plan-for-fc-s2-30-dec-2026); authored, and set again once the first
+kettle is played]. **The record's earlier "about 18 against Factory Additions' 6" was wrong by the day and is withdrawn**: that mod's bill
+gives 6 in 4,800 ticks, which is about 75 a day if the machine is kept fed, so 18 a day would have made the hardest route the slowest in
+the game [Defs, worked 30 Dec 2026]. Its other bills give 5 from 25 neutroaleaves in about 5,000 ticks [Defs]; Rimefeller's refiner is not
+read. **What ours asks instead of meat** is the cage, the works' own gases, a day, a chemist and a neutron source.
 
 ### Boron from the ground (FC60 to FC62)
 
@@ -778,8 +781,12 @@ corner of the works that you must shield, feed and keep people away from." That'
 - **What is already built is unaffected**: fc-s1's substances, the estimator and its gate step stand, and a substance's figures still say how they
   were got. The change is to the designing, not to the honesty of a figure that reaches a Def.
 - **The gameplay rules that came out of the old frame stay**, because they were never about realism: **no reactor of ours** [O, 15 Dec 2026],
-  leaking and burning need no setting in RimWorld [O, 16 Dec 2026], and a batch gives about three times the best other maker's [O, card `fc-yield-size`].
-- **How far the rethink reaches beyond this record is open**: card `fc-game-first`.
+  leaking and burning need no setting in RimWorld [O, 16 Dec 2026], and a batch gives about three times the best other maker's [O, card
+  `fc-yield-size`], which is **75 a batch** once worked out against the other makers by the day (FC59).
+- **It reaches the whole of this record** [O, 30 Dec 2026, card `fc-game-first`, against three options: these two slices only, the whole
+  record, every chemistry design we have]. So the medicines, the dealings and the mech serums are judged by what they ask of a colony when
+  each is planned, not by how a real route runs; the other chemistry records take the same wording as each is next touched, rather than in a
+  sweep, since several are other sessions' work and mid-flight.
 
 ## The plan for fc-s19 (30 Dec 2026)
 
@@ -937,6 +944,176 @@ the four reactions as data on vessels the works already has, a sealed-room check
 - **Saves**: ore in rock and in the deep grid are the game's own; the substances are held by name. Safe to add; a map already generated gains no ore, which the record should say in the guide.
 - **Another game**: the four-stage shape is a design, not code; the reactions are data.
 
+## The plan for fc-s2 (30 Dec 2026)
+
+**No go yet.** Rows FC6 to FC8, FC17, FC23 and the three new rows below: **the first kettle**, where the works finally makes
+something. Written **game first**, to the owner's aim of 30 Dec 2026: a dangerous machine in the corner of the works that you
+shield, feed and keep people away from. Its seven choices were answered by the owner in the session that planned it (30 Dec 2026,
+[the cards](#the-cards-and-the-owners-answers-for-fc-s2-30-dec-2026)). **Its older answers hold**: the works' own gases first
+(card `fc-first-route`), the game's neutroamine stays plain (card `fc-lots`), and it is built before the model's cost line
+(card `fc-wait-cost`).
+
+Marks: [O] the owner; [A] the agent's choice, for the owner to revise; [code] read in our code on 30 Dec 2026; [Defs] from the
+Def tools on the owner's mod list; [R] another record of ours.
+
+### The four questions (fc-s2)
+
+| | |
+| --- | --- |
+| **What it lets a player do** | Make neutroamine, in quantity, from limestone, air, water and their own hillside: a stack of 75 from one batch, where the rim only ever buys it or renders it from meat |
+| **What it stops** | Treating the works as scenery. A batch wants somebody to start it and somebody to come back for it, and the neutron source beside it wants a wall between it and everyone else |
+| **What it changes** | The works stops being a fertiliser plant with a sideline and becomes the colony's chemical industry. Spare power, a spare chemist and a shielded corner are suddenly worth having, and the ammonia converter gains a second customer |
+| **Who notices** | The chemist who starts it; whoever walks past the source; the Machine tab and the log; haulers; every other mod's bill that takes neutroamine; traders; sleeve gestators, where Altered Carbon 2 is active (SV32) [R] |
+
+### What a batch is
+
+**One batch is a day's work and a full stack** [O, card of 30 Dec 2026]:
+
+| | |
+| --- | --- |
+| **What it gives** | **75 neutroamine**, one full stack, authored [A, from the owner's answer] |
+| **How long it takes** | **About a day** of game time, so the kettle is an event, not a conveyor |
+| **Why that size** | The owner's rule is that the long way is rewarded with yield (card `fc-yield-size`, "about three times"). **The record's old figure of 18 was wrong by the day**: a Factory Additions synthesizer makes 6 in 4,800 ticks, which is about 75 a day if it is kept fed, so 18 a day made the hardest route the slowest in the game [Defs, worked 30 Dec 2026]. At 75 a batch our kettle matches a synthesizer that never stops, **and eats no meat at all**: that machine would want some 250 human meat a day to keep up |
+| **What it is worth** | About 450 silver a batch at the item's 6 silver [Defs]. Three batches grow the cheapest Altered Carbon sleeve (228) [R] |
+
+### How it plays
+
+**1. The kettle is one building, and the bed is one of its upgrades** [O, card of 30 Dec 2026: "Make it a kettle upgrade"]. The
+amination bed (FC8) was drawn as a building of its own before the lithium amine was picked; with the boron line now closing the
+cage and adding its amine (`fc-s20.4`), a separate bed had no job left in the first kettle. As an upgrade it has one, and **the
+owner's own reason for keeping ammonia in the route is written into the design** [O, their words with the card]: "I feel ammonia
+gives it some honesty too due to dead tissue/meat, ammonia-based compounds, amines/neutro[amine], etc." So:
+
+- **A plain kettle takes the cage, the works' own gases and ammonia from the pipe**, and gives 75. The ammonia converter is on the
+  critical path from the first batch, which is what makes the works one works rather than two.
+- **The amination bed upgrade gives 100 a batch for twice the ammonia** [O, card of 30 Dec 2026; the figures are authored, A]. It
+  is drawn on the kettle once fitted, as the shared rule asks, and it needs its own small picture before it ships.
+- **One building, two paid pictures** (a map picture and a painted cutaway), where the old plan wanted four. That is the one wait
+  this slice has left.
+
+**2. Two visits, and a shielded gap between them** [O, card of 30 Dec 2026: "Start it, come back to empty it"]. The chemist starts
+the batch; the steps then run by themselves (FC6, built as MS21); when it is done the kettle holds it until somebody draws it off.
+
+- **Nobody need stand near the kettle while the source is running**, which is the point of the source being dangerous: the dose
+  (`fc-s19`) is something the player designs a room around, not something a job forces on them.
+- **A finished batch waits in the kettle, and the next cannot start until it is drawn off.** The Machine tab says "waiting to be
+  emptied", and that is the one thing it waits for.
+- **Loading, cleaning and mending stay haulers' and builders' work** (FC23, unchanged).
+
+**3. A batch that stands begins to spoil** [O, card of 30 Dec 2026: "It waits, and slowly spoils"]. When the power or the neutron
+source stops mid-batch, the batch pauses where it is.
+
+| | |
+| --- | --- |
+| **The grace** | **About six hours** of game time, in which nothing is lost [A] |
+| **After it** | The batch loses what it will give, **down to half and no further** [A], over about a day |
+| **The warning** | From the moment it pauses: the kettle's own line, the Machine tab's step, and the works' one alert say it is standing and what it will cost. **The player can always see it coming**, as the honest-data rule asks |
+| **Why not lose it** | A solar flare costing a whole day and everything that went in is the kind of loss that teaches a player to stop using a machine |
+
+**4. What the chemist brings to it** [O, card of 30 Dec 2026: "A better chemist gets more"]. Intellectual, as seeing to a machine
+already uses [R: the chemistry chapter]:
+
+- **Intellectual 6 to start a batch at all**; below it the button is greyed with its reason, as the shared rule asks.
+- **At 6 a batch gives about 70 per cent; at 10 and above, all of it** [A, the figures]. Ten is already the level at which somebody
+  sets one of our machines perfectly, so the works has one ladder, not two.
+- **It is shown before the batch starts**, on the button, with no dice: "Thrumbo-hide Wren, Intellectual 7: about 80 of 75". The
+  share is settled when the batch is started, by who started it, and does not change if somebody else empties it [A].
+
+**5. Batches are ordered by a level, as the tanks are** [O, card of 30 Dec 2026: "Keep a stock level"]. The kettle's window carries
+what the fuel tank's already does, which the player has met before:
+
+| Control | What it does |
+| --- | --- |
+| **Keep at least** | How much neutroamine to keep about the colony. Below it, the chemist starts another batch; at or above it, the kettle rests |
+| **One batch now** | Starts a single batch whatever the level says |
+| **Stop after this batch** | Finishes what is running and then rests |
+
+- **It starts at zero**, so a new kettle does nothing until the player asks it to [A]: a machine that starts eating the colony's
+  cage the moment it is built would be a nasty surprise.
+- **The count is of neutroamine the colony can reach**, on the same footing as a tank's "leave out" [A].
+
+### What ships with it [A]
+
+| Piece | What it is |
+| --- | --- |
+| **The jacketed kettle** (FC7) | One building on the one systems model, with its steps (FC6), its parts, its heat, its window and its cutaway |
+| **The amination bed upgrade** (FC8, reshaped) | An upgrade of the kettle: 100 a batch for twice the ammonia, drawn on the machine |
+| **The route** (FC17) | The reactions as data: the cage and the works' gases in, neutroamine out, with the nuclear step `fc-s18` gives and the source `fc-s19` gives |
+| **The chemist's batch** (FC23, FC63 to FC65) | The job that starts one, the level that orders them, the skill that sets the share, and the spoiling of a batch left standing |
+| **One setting** | **Batches spoil when they stand**, **on** (below) |
+| **Research** | The works' own project, after works refinement [A], named and costed in the slice |
+| **No trade row** | Neutroamine is the game's own item and already has its traders [Defs]. Nothing new is sold by this slice |
+
+### The new rows
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| FC63 | **A level orders the batches** | Keep at least, one batch now, stop after this batch, as a fuel tank's levels [O] | **Lets** the works be set and left. **Stops** the kettle eating the cage unasked, since it starts at zero. **Changes** nothing for a player who orders each batch by hand. **Noticed by** the chemist's job list | The model's stepped work; a comparison a look | None |
+| FC64 | **A batch that stands spoils** | Six hours' grace, then down to half over a day, warned from the first moment [O] | **Lets** a power cut matter without being ruinous. **Stops** leaving a finished batch in a dead kettle for a season. **Changes** what a battery bank is worth to the works. **Noticed by** the alert, the Machine tab, the kettle's own line | A figure on the step; no new look | **Moderate**: a slow loss the player is warned of, so its setting starts **on** |
+| FC65 | **The chemist's share** | Intellectual 6 to start; about 70 per cent at 6, all of it at 10, shown on the button before it starts [O] | **Lets** a good chemist be worth having. **Stops** a colony with nobody able starting one at all. **Changes** who is worth training. **Noticed by** the button, the log's entry for the batch | A read of one skill when a batch starts | None |
+
+### Settings
+
+**One new setting** [A], in D'thorga Chemistry's section, to be reported to the owner in the reply that delivers the build:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Batches spoil when they stand** | Off, a paused batch waits for ever and loses nothing. On, FC64 above | **On** (a moderate risk, by the shared rule) |
+
+### What fc-s2 changes in the other designs
+
+Checked on 30 Dec 2026 against every list in `config/designs/`, the records that name this slice, the saved handoffs and
+`outstanding-work.md`.
+
+| Where | What changes |
+| --- | --- |
+| `config/designs/fc.json`, **fc-s2** | Its name drops the amination bed as a building; it gains rows FC63 to FC65; its `waits` becomes **the kettle's two paid pictures and the bed upgrade's small picture**, one card each, where it said four pictures for two buildings. Its `after` is unchanged: fc-s1, ms-s11, fc-s18, fc-s19, fc-s20. **Edited with this plan** |
+| This record, **FC8** | The amination bed stops being a building of its own and becomes the kettle's upgrade, with the owner's reason. **Edited with this plan** |
+| This record, **FC59's balance paragraph** | "About 18 against Factory Additions' 6" is **corrected to 75 a batch**, with the day-by-day working that showed 18 to be wrong. **Edited with this plan** |
+| This record, the **game-first note** | Its yield line follows the same correction. **Edited with this plan** |
+| [Machine systems](machine-systems.md) MS21 | **Nothing changes, and this is its first user in play**: the record already says so, and says the kettle brings the job that starts a run. The job is this slice's |
+| [Analyser bench](../signals-and-defence/analyser-bench.md) | **Nothing changes.** Its status says "`fc-s2` needs AB1", which was true when the assay was in this slice; the assay is `fc-s4`'s (FC14), and the kettle needs no bench. **Reported, not edited**: that record is not claimed by this session, and its line is a pointer, not a rule |
+| [Secured aboard](../space/secured-aboard.md) | **Nothing changes.** It already says a trip stops a batch as a power cut does, and that what a stopped batch loses is this record's rule. **FC64 is now that rule**, so the pointer comes true |
+| [Altered Carbon tie-ins](../other-mods/altered-carbon-tie-ins.md) SV32, `sv-s11` | **Nothing changes**, and SV32's figures now work out: three batches of 75 grow the cheapest sleeve. `sv-s11` is a sketch after `fc-s2` and stays one |
+| [Blast furnace](blast-furnace.md), [huge machines](huge-machines-and-process-machinery.md) | **Nothing changes.** Both name the kettle as stepped work's first user, which this slice makes true |
+| `config/trade-stock.json` | **No row.** The product is the game's own item |
+| The test list | Rows when it is built, not before |
+| `config/decisions.json` | **The card `fc-game-first` is answered and removed with this plan** (below) |
+
+### Thought through ahead, for fc-s2
+
+- **A power cut** is FC64's whole subject: the batch pauses, warns, and spoils slowly rather than vanishing.
+- **Other mods' bills** take our neutroamine without knowing: it is the game's own item, by the owner's answer to `fc-lots`.
+- **Speed**: one plant more on the model's own look, once a rare tick. Nothing every tick. Measured once it stands, by the owner's
+  choice of 24 Dec 2026 (`fc-wait-cost`).
+- **Saves**: a kettle is an ordinary building; its step and contents save as every plant's do. Safe to add; removing the mod takes
+  the kettle and leaves the neutroamine, which is the game's own.
+- **A second kettle** needs nothing new: each is its own machine, with its own level, and they take turns at one neutron source
+  because a source drives one step in one vessel (`fc-s18`).
+- **Another game**: the kettle is RimWorld's; the batch level, the spoiling and the skill share are rules of the model, game-free.
+- **Being wrong**: the batch size, the spoiling figures and the skill share are the first things to set again once it is played,
+  which is what the stopping point after this slice is for.
+
+### The cards, and the owner's answers for fc-s2 (30 Dec 2026)
+
+Seven cards were asked in the session that wrote this plan, and **all seven were answered the same day** [O]. Every option offered
+is listed, the chosen one first; the agent's lean is marked where it was taken.
+
+| Card | Question | Options offered | Answer [O] |
+| --- | --- | --- | --- |
+| (batch size) | How much does one batch give? | **75, about one full stack** (the lean) · 225, three times a synthesizer's whole day · 18, but a batch takes a few hours · 18, a day each, as the record said | **75 a batch** |
+| (the bed) | Does the amination bed still get built? | **Make it a kettle upgrade** · Drop it from this slice (the lean) · Keep it, and give it the job of adding the amine | **A kettle upgrade**, with the owner's reason: ammonia gives the route honesty, through dead tissue and meat, ammonia-based compounds, amines |
+| (the bed's effect) | What does the upgrade do? | **More from each batch: 100 for twice the ammonia** (the lean) · Quicker batches · Steadier batches | **More from each batch** |
+| (the chemist) | How much does a batch ask of the chemist? | **Start it, come back to empty it** (the lean) · Start it, then hands off · Start, tend in the middle, empty | **Two visits** |
+| (interruption) | What happens when the power or the source stops halfway? | **It waits, and slowly spoils** (the lean) · It waits unharmed · The batch is lost | **It waits and spoils** |
+| (skill) | How much does the chemist's skill matter? | **A better chemist gets more** (the lean) · Only a skill floor · Skill does not matter | **A better chemist gets more** |
+| (ordering) | How are batches ordered? | **Keep a stock level** (the lean) · One at a time, by hand · Always, while there is feed | **Keep a stock level** |
+
+**Where the owner chose against the lean: the amination bed.** The agent leaned to drop it from this slice, since the boron line
+now adds the amine. The owner kept it as an upgrade and gave the reason above, which is the better answer: it keeps the ammonia
+converter on the critical path from the first batch, and it keeps a route whose names a chemist can follow from meat and rot
+through ammonia to the amine in neutroamine's own name.
+
 ## Part two: the works
 
 ### What it asks of the one systems model
@@ -974,7 +1151,7 @@ painted cutaway, with no stand-ins [R: [building systems](../archive/building-sy
 | --- | --- | --- | --- | --- | --- |
 | FC6 | **Stepped work** | A machine works through named steps, each with its conditions: charge, heat, hold, cool, discharge, clean. The chemist starts a batch; the steps then follow by themselves while their conditions hold | **Lets** a batch be a thing with a beginning and an end. **Stops** nothing. **Changes** a works from a river to a rhythm. **Noticed by** the Machine tab, the log | The model's (MS21); a look once a rare tick | None |
 | FC7 | **The jacketed kettle** | A stirred, glass-lined vessel with a jacket for heating and cooling: the general reactor | **Lets** any liquid step be done. **Noticed by** the room (heat, fumes) | A plant on the model | Moderate: a runaway (FC24) |
-| FC8 | **The amination bed** | A hot tube of catalyst: alcohol and ammonia in, amines and water out [C] | **Lets** nitrogen from our own ammonia go into a carbon skeleton. **Changes** what the converter is worth | A plant; its catalyst a part | Low |
+| FC8 | **The amination bed**, the kettle's upgrade | A hot tube of catalyst on the kettle's side: more ammonia in, more neutroamine out. **An upgrade, not a building of its own** [O, 30 Dec 2026, with [fc-s2's plan](#the-plan-for-fc-s2-30-dec-2026)]: 100 a batch in place of 75, for twice the ammonia. The owner's reason for keeping ammonia in the route: it "gives it some honesty ... due to dead tissue/meat, ammonia-based compounds, amines/neutro[amine]" [O] | **Lets** nitrogen from our own ammonia go into the molecule, so the converter is on the critical path from the first batch. **Changes** what the converter is worth. **Noticed by** the kettle's picture, which shows the bed once it is fitted | An upgrade with a small picture; its catalyst a part | Low |
 | FC9 | **The mixer-settler** | Two liquids that will not mix, stirred and left to part. **An amine moves to the water as acid is added, and back to the oil with lime or lye** [C]. Drawn as two coloured layers | **Lets** a product be pulled out of a mess. **Stops** selling the mess. **Noticed by** the cutaway, the waste tank | A plant, and **two liquid layers in the engine** | Low: solvent that leaks and burns |
 | FC10 | **Crystalliser and filter** | Cool the liquor, grow crystals, filter and dry them | **Lets** a solid, weighed product. **Changes** how pure it is, by how slowly it was cooled | A plant | Low |
 | FC11 | **The fermenter** | A stirred tank of broth and a living culture, with air, kept warm and clean | **Lets** living things do the chemistry. **Stops** nothing. **Changes** what meat, grain and sugar are worth. **Noticed by** the room, the cook | A plant; its culture a quantity (MS22) | Low; a spoiled broth is lost |
@@ -1026,8 +1203,11 @@ flowchart LR
 
 ### Who works it (FC23)
 
-The working chemist already keeps a machine adjusted [R: building systems]. Here they also **start each batch and take its sample**. Loading,
-cleaning and mending stay haulers' and builders' work. A batch nobody starts is not made; a batch nobody samples is not known.
+The working chemist already keeps a machine adjusted [R: building systems]. Here they also **start each batch, come back to draw it off, and
+take its sample**. Loading, cleaning and mending stay haulers' and builders' work. A batch nobody starts is not made; a batch nobody samples
+is not known. **How much of that the first kettle asks, and what the chemist's own skill is worth, is settled in
+[fc-s2's plan](#the-plan-for-fc-s2-30-dec-2026)** [O, 30 Dec 2026]: two visits, Intellectual 6 to start one, and the share rising to all of
+it at 10. The sample is `fc-s4`'s (FC14), not the first kettle's.
 
 ### What goes wrong (FC24, FC25)
 
@@ -1190,7 +1370,7 @@ lots; goods of the game's own kind stay, plain.
 | --- | --- | --- | --- |
 | **ms-s11** | Stepped work in the model | MS21 | A go |
 | **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule ([planned](#the-plan-for-fc-s1-30-dec-2026), 30 Dec 2026) | FC2 to FC5, FC52, FC56 | **The owner's go, and its four cards.** Its two older waits are answered: no measured figure for the cage exists to read, and no Benson method has boron groups |
-| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, with the amination bed and the chemist's batch | FC6 to FC8, FC17, FC23 | fc-s1, ms-s11, fc-s18, fc-s19, fc-s20; measured after it stands, not before [O] |
+| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, the amination bed as its upgrade, and the chemist's batch ([planned](#the-plan-for-fc-s2-30-dec-2026), 30 Dec 2026) | FC6 to FC8, FC17, FC23, FC63 to FC65 | **A go.** fc-s1, ms-s11, fc-s18, fc-s19, fc-s20; the kettle's pictures; measured after it stands, not before [O] |
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
 | fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
@@ -1271,8 +1451,9 @@ of shield, were proposals of that hour and are not part of this design.
 
 ### What waits now
 
-**One card waits** (30 Dec 2026): `fc-game-first`, how far the game-first rethink reaches beyond these two slices. **fc-s18 has its go**;
-`fc-s19` and `fc-s20` are planned and wait for theirs. Four cards were asked that day, for `fc-s1`, and **the owner answered all four the same day**
+**No card waits** (30 Dec 2026). `fc-game-first` was answered the same day, **the whole record**, and is acted on in its
+[note](#game-first-from-30-dec-2026). **fc-s18 has its go**; `fc-s19`, `fc-s20` and `fc-s2` are planned and wait for theirs, and the first
+kettle's seven choices are answered ([its cards](#the-cards-and-the-owners-answers-for-fc-s2-30-dec-2026)). Four cards were asked that day, for `fc-s1`, and **the owner answered all four the same day**
 ([their answers](#the-cards-and-the-owners-answers-30-dec-2026)): the cage's figures are authored and anchored on the computed
 value, a figure says where it came from one figure at a time, **pgradd is installed and Benson used from the start** (against the
 agent's lean), and the three molecules ship in fc-s1, which is built.

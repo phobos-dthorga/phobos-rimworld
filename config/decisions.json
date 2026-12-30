@@ -31,32 +31,6 @@
    "why": "The chains, the alert and the launch window all warn before a fight, and each slide comes from a burn that really happened. But I have not seen how often they come, and you will.",
    "from": "docs/development/space/secured-aboard.md",
    "asked": "2026-12-30"
-  },
-  {
-   "id": "fc-game-first",
-   "question": "How far does the game-first rethink of 30 Dec 2026 reach?",
-   "context": "You said we cannot go with authored, real-life figures and that it would not be fun except for the most ardent of chemists, and that the aim is a dangerous machine in the corner of the works that you must shield, feed and keep people away from. The two plans written that day (fc-s19, fc-s20) are built to that aim. What is open is whether the rest of the fine chemicals record, and the other chemistry designs, are reworked the same way. Nothing already built changes either way: a substance's figures still say how they were got.",
-   "options": [
-    {
-     "id": "these-two",
-     "label": "These two slices only",
-     "detail": "fc-s19 and fc-s20 are game-first; the rest of the record keeps its present frame until each slice is planned, and is rethought then."
-    },
-    {
-     "id": "whole-record",
-     "label": "The whole fine chemicals record",
-     "detail": "Its spine is reworded: play decides the shape of every chain in it, chemistry names it. The medicines, the dealings and the mech serums are judged by what they ask of a colony, not by how a real route runs. A day's work on the record, no code."
-    },
-    {
-     "id": "every-chemistry-design",
-     "label": "Every chemistry design we have",
-     "detail": "The same rewording in D'thorga Chemistry's own record, the cell hall, the blast furnace chain and the huge machines: each says game-first, and its real figures become flavour. Several records, some of them another session's, so it would be done slice by slice rather than in a sweep."
-    }
-   ],
-   "lean": "whole-record",
-   "why": "The two plans came out far better for the change, and the rest of this record still reads as though a published figure settles a design. But the other records are other sessions' work and some are mid-flight, so sweeping them all now would collide; they can take it as each is next touched.",
-   "from": "docs/development/machines-and-chemistry/chemistry-fine-chemicals.md",
-   "asked": "2026-12-30"
   }
  ]
 }
