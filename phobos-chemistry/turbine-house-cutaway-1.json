@@ -1,0 +1,51 @@
+{
+  "file": "turbine-house-cutaway-1.png",
+  "sha256": "0e01ef2499238dec1b800b26b10ec27b4434cf79d409a565b5744c5527506ccd",
+  "date": "2026-12-31T09:25:32",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's STEAM TURBINE and its generator, cut open so that the inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height. ACROSS THE UPPER MIDDLE, one straight level line of parts on one steel shaft that runs from left to right: (1) LEFT: a square steel STEAM CHEST with thick walls, cut open, with one square empty hollow; one thick pipe wrapped in pale cream lagging with thin steel bands comes down into its top from the picture's top edge. (2) MIDDLE, much the largest: the TURBINE CASING, thick steel walls painted muted dark green outside, shaped like a cone lying on its side, narrow at the left and very tall at the right, cut open, with one large empty hollow of the same cone shape. Inside the hollow, drawn in front of it, six upright narrow bladed steel WHEELS stand on the shaft in a row, each taller than the last from left to right, with clear empty gaps between them. (3) RIGHT: the GENERATOR, a big closed grey steel barrel with a row of upright cooling slots and a closed cap at its right end, not cut open. BELOW the wide right end of the turbine casing, joined to it by a short wide steel neck: the CONDENSER, a wide low steel tank with thick walls, cut open, with one wide empty hollow; five straight thin steel tubes run level through the hollow, drawn in front of it. From the condenser's left end one very thick bare steel pipe runs left and leaves at the picture's left edge, ending in a bolted flange. The turbine and the generator stand on two thick piers of warm red-brown brick, and everything stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the steam chest, the inside of the turbine casing behind and between its wheels, and the inside of the condenser behind its tubes. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: muted dark green painted steel, bright bare steel wheels, worn grey steel with bolted flanges, warm red-brown brick, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe. Rich, careful detail in the blades, bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, water, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/power-house-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2313,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 777
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3685
+  },
+  "cost_usd": 0.0573,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 41.1,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
