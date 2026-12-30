@@ -11,8 +11,8 @@ in its next version. Every field of every class is on the reference site's [XML 
 
 - **Without D'thorga Chemistry active, the `Phobos.Framework.Plants` classes are not loaded**, and every Def of yours that names one is an error: list Chemistry in your
   mod's `modDependencies`, or ask us as above.
-- **Everything wrong is said when the game starts**, as red config errors with the Def's name: a reaction whose atoms do not balance, a port on no vessel, a part nobody can
-  mend. Read the log once before testing.
+- **Everything wrong is said when the game starts**, as red config errors with the Def's name: a reaction whose atoms do not balance (but for the one a
+  [nuclear step](#a-nuclear-step) names), a port on no vessel, a part nobody can mend. Read the log once before testing.
 - **Never write a heat of reaction, a yield or a ceiling.** They are worked out from the substances' own figures. If yours comes out wrong, a substance's figure is wrong.
 - **A shipped name never changes.** Saves hold a substance's defName and the keys of vessels, parts, controls and readings.
 - **Every figure says where it comes from**, or the Def is an error: under `sources`, one for each figure, as `Measured` (with its citation), `Estimated`
@@ -107,6 +107,42 @@ From `mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Reactions.xml`:
 
 An `<amount>` beside a substance is its number in the equation (1 when left out). `leansOn` gives the power of each pressure its speed follows; `blockedBy` names what poisons its
 catalyst.
+
+**In a formula, a square bracket names one kind of atom** (Framework 0.1018.0): `[2H]2O` is heavy water. It balances only against itself. Known: 1H to 3H, 3He, 4He, 6Li, 7Li, 10B,
+11B, 12C to 14C, 14N, 15N and 16O.
+
+## A nuclear step
+
+**A neutron may turn one element into another** (Framework 0.1018.0). From the same file; no works of ours uses it yet:
+
+```xml
+<figures>
+  <uses><li><substance>PhobosMatter_CarboraneAmine</substance></li></uses>
+  <makes>
+    <li><substance>PhobosMatter_LithiumAmine</substance></li>   <!-- first: how far the step has come is read from this one -->
+    <li><substance>PhobosMatter_Helium</substance></li>
+  </makes>
+  <nuclear>
+    <from><li>10B</li><li>n</li></from>   <!-- n is the neutron: in the change alone, never a substance -->
+    <to><li>7Li</li><li>4He</li></to>
+    <turns>0.00005</turns>                <!-- the share it turns, and then it is done; 1 when left out -->
+    <escapes>0.16</escapes>               <!-- the share of its heat that leaves as gamma rays -->
+  </nuclear>
+</figures>
+```
+
+- **Never write its heat**: it is worked out from the atoms' published masses. **Never give it a `rate`**: that is an error.
+- **Only a neutron source drives it**, a powered device; its `rating` is moles of neutrons an hour:
+
+```xml
+<li><key>source</key><kind>NeutronSource</kind><from>pot</from><reaction>PhobosReaction_BoronSplitting</reaction>
+    <rating>0.00002</rating><kilowattHoursPerMole>300000</kilowattHoursPerMole></li>
+```
+
+- **A stronger source is quicker and makes no more**: it stops once the step has turned its share.
+- **A source must draw more than its neutrons give**, or it is an error: no reactors. `bornBy` lists the changes that make its neutrons, each a `from` and a `to`, and their heat
+  counts too. Nothing may change its `kilowattHoursPerMole`; upgrades change its `rating`.
+- **The reading `Turned`** says how far the step has come, in per cent. `MadePerDay`, `HoldsBar` and `MostGasShare` cannot read one.
 
 ## A machine
 
@@ -279,7 +315,7 @@ In a folder that loads only with Dubs Bad Hygiene, as `mods/PhobosChemistry/Mods
 
 ## Looking at it with the game closed
 
-- `dotnet test tests/PhobosFramework.Rules.Tests` reads every plant under `mods/`, runs it, and holds it to losing no atom and no joule.
+- `dotnet test tests/PhobosFramework.Rules.Tests` reads every plant under `mods/`, runs it, and holds it to losing no atom and no joule; what a nuclear step turns and gives is counted.
 - `python scripts/art/draw_plant_view.py PAINTING PLANT OUT` draws its window as the game would.
 
 ---

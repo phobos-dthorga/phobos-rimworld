@@ -47,7 +47,17 @@ public static class PlantCheck
             if (HeatedStoreRule.Problem(vessel) is { } heating) problems.Add("the vessel " + vessel.key + " " + heating);
             foreach (SubstanceAmount held in vessel.holds) CheckSubstance(spec, held.substance, "the vessel " + vessel.key, problems);
         }
-        foreach (DeviceSpec device in spec.devices) CheckDevice(spec, device, air, problems);
+        foreach (DeviceSpec device in spec.devices)
+        {
+            CheckDevice(spec, device, air, problems);
+            ReactionFigures? driven = device.reaction == "" ? null : reaction(device.reaction);
+            if (device.kind == ProcessDeviceKind.NeutronSource)
+            {
+                NuclearStep? step = driven?.Build(device.reaction, substances, out _)?.Nuclear;
+                foreach (string problem in NeutronSourceRule.Problems(spec, device, spec.reactions.Contains(device.reaction) ? driven : null, step)) problems.Add("the device " + device.key + " " + problem);
+            }
+            else if (driven?.nuclear != null) problems.Add("the device " + device.key + " drives a nuclear step, and only a neutron source can");
+        }
         foreach (PartSpec part in spec.parts) CheckPart(spec, part, problems);
         foreach (ControlSpec control in spec.controls)
         {
@@ -63,7 +73,7 @@ public static class PlantCheck
                 foreach (string wanted in option.keepsFor) CheckSubstance(spec, wanted, who, problems);
             }
         }
-        foreach (ReadingSpec reading in spec.readings) CheckReading(spec, reading, problems);
+        foreach (ReadingSpec reading in spec.readings) CheckReading(spec, reading, reading.reaction != "" && reaction(reading.reaction)?.nuclear != null, problems);
         return problems;
     }
 
@@ -77,11 +87,13 @@ public static class PlantCheck
         return null;
     }
 
-    /// <summary>What is wrong with one reaction over these substances: one that is missing, or atoms that do not balance.</summary>
+    /// <summary>What is wrong with one reaction over these substances: one that is missing, atoms that do not balance, or a nuclear step that cannot be one.</summary>
     public static void CheckReaction(string key, ReactionFigures figures, IReadOnlyList<Substance> substances, List<string> problems)
     {
         if (figures.uses.Count == 0 || figures.makes.Count == 0) problems.Add(key + " uses or makes nothing");
         else if (figures.Build(key, substances, out string lacks) is not { } made) problems.Add(key + " needs " + lacks);
+        else if (figures.nuclear != null && NuclearStep.Make(figures.nuclear, substances, made.Terms, out string wrong) == null) problems.Add(key + ": " + wrong);
+        else if (figures.nuclear != null && figures.rate != 0) problems.Add(key + " is a nuclear step with a rate: only its neutron source says how fast it goes");
         else if (made.Unbalanced() is { } unbalanced) problems.Add(unbalanced);
     }
 
@@ -94,6 +106,8 @@ public static class PlantCheck
     static void CheckTarget(PlantSpec spec, string at, PlantFigure figure, string who, List<string> problems)
     {
         if ((PlantFigures.OfVessel(figure) ? spec.Vessel(at) : spec.Device(at)) < 0) problems.Add(who + " changes the " + figure + " of " + at + ", which the plant has not");
+        // Its draw is what keeps it from being a reactor, so nothing may lower it: an upgrade or a worn part changes its rating.
+        else if (figure == PlantFigure.KilowattHoursPerMole && spec.devices[spec.Device(at)].kind == ProcessDeviceKind.NeutronSource) problems.Add(who + " changes what the neutron source " + at + " draws for each mole, which nothing may");
     }
 
     static void CheckKeys(PlantSpec spec, List<string> problems)
@@ -151,6 +165,8 @@ public static class PlantCheck
                 if (Air(device.from)) problems.Add(who + " takes from nothing");
                 if (device.kind == ProcessDeviceKind.Cell && device.kilowattHoursPerMole <= 0) problems.Add(who + " takes no electricity");
                 break;
+            case ProcessDeviceKind.NeutronSource:
+                break;
             case ProcessDeviceKind.Heater or ProcessDeviceKind.Chiller:
                 if (double.IsNaN(device.setCelsius)) problems.Add(who + " holds no heat: it has no setCelsius");
                 if (device.kind == ProcessDeviceKind.Chiller && device.efficiency <= 0) problems.Add(who + " has no efficiency");
@@ -175,18 +191,21 @@ public static class PlantCheck
         if (part.wear.vessel != "" && spec.Vessel(part.wear.vessel) < 0) problems.Add(who + " wears by no vessel of the plant");
     }
 
-    static void CheckReading(PlantSpec spec, ReadingSpec reading, List<string> problems)
+    static void CheckReading(PlantSpec spec, ReadingSpec reading, bool nuclear, List<string> problems)
     {
         string who = "the reading " + reading.key;
         bool vessel = reading.kind is PlantReadingKind.Celsius or PlantReadingKind.Bar or PlantReadingKind.Kilograms or PlantReadingKind.Full or PlantReadingKind.GasShare
-            or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar;
+            or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned;
         bool device = reading.kind is PlantReadingKind.FlowPerDay or PlantReadingKind.KilowattHoursPerKilogram or PlantReadingKind.HeatKept;
-        bool reaction = reading.kind is PlantReadingKind.MostGasShare or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar;
+        bool reaction = reading.kind is PlantReadingKind.MostGasShare or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned;
         bool substance = reading.kind is PlantReadingKind.GasShare or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted
             or PlantReadingKind.MadePerDay or PlantReadingKind.KilowattHoursPerKilogram;
         if ((vessel || reading.vessel != "") && spec.Vessel(reading.vessel) < 0) problems.Add(who + " reads no vessel of the plant");
         if ((device || reading.device != "") && spec.Device(reading.device) < 0) problems.Add(who + " reads no device of the plant");
         if ((reaction || reading.reaction != "") && !spec.reactions.Contains(reading.reaction)) problems.Add(who + " reads no reaction of the plant");
+        else if (reading.kind == PlantReadingKind.Turned && !nuclear) problems.Add(who + " reads how far a nuclear step has come, of a reaction that is none");
+        else if (nuclear && reading.kind is PlantReadingKind.MostGasShare or PlantReadingKind.HoldsBar or PlantReadingKind.MadePerDay)
+            problems.Add(who + " reads a rate or a balance of a nuclear step, which has neither: read Turned, or its source's FlowPerDay");
         if (substance || reading.substance != "") CheckSubstance(spec, reading.substance, who, problems);
         if (reading.kind == PlantReadingKind.Converted) CheckSubstance(spec, reading.second, who, problems);
         if (reading.most <= reading.least) problems.Add(who + " has no range for its history");

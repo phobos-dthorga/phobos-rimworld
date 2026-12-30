@@ -284,6 +284,16 @@
     "date": "2026-12-30",
     "words": "Go for fc-s18 now, plan the other two (card fc-road-to-kettle)"
    },
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1018.0"
+    },
+    {
+     "mod": "PhobosChemistry",
+     "version": "0.30.0"
+    }
+   ],
    "touches": [
     "src/PhobosFramework.Plants/Rules/",
     "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Substances.xml",

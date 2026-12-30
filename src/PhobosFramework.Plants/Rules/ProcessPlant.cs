@@ -22,6 +22,11 @@ public enum ProcessDeviceKind
     /// <summary>An open flame: burns what <see cref="ProcessDevice.From"/> holds with outside air, by <see cref="ProcessDevice.Reaction"/>, and leaves its heat in
     /// <see cref="ProcessDevice.To"/>. The flue gas goes to the open air at that vessel's heat, so the hotter it is kept, the more goes up the flue.</summary>
     Burner,
+    /// <summary>
+    /// So many moles of neutrons an hour into <see cref="ProcessDevice.From"/> while it has power (Framework 0.1018.0): they drive one nuclear step,
+    /// <see cref="ProcessDevice.Reaction"/>, each turning one atom, until its share is turned. What it draws ends as heat outside.
+    /// </summary>
+    NeutronSource,
 }
 
 /// <summary>
@@ -39,7 +44,7 @@ public sealed class ProcessDevice
     public int From = Air, To = Air;
     /// <summary>Its rating. Heater: kilowatts. Wall: kilowatts for each kelvin of difference. Mover: moles an hour. Valve: moles an hour for each bar
     /// of difference. Cell: kilowatts. Burner:
-    /// kilowatts of fuel. Chiller: kilowatts of heat taken out.</summary>
+    /// kilowatts of fuel. Chiller: kilowatts of heat taken out. Neutron source: moles of neutrons an hour.</summary>
     public double Rating;
     /// <summary>0 to 1: the share of its rating it can do now.</summary>
     public double Working = 1;
@@ -81,12 +86,14 @@ public sealed class ProcessDevice
     /// <summary>Mover: how much of its power ends as squeezing (0 for one that takes no power worth counting), for the work of compressing gas. Chiller: its
     /// share of the best a refrigerator could do (Carnot's).</summary>
     public double Efficiency;
-    /// <summary>Cell and burner: the reaction it drives, its place in the plant's list.</summary>
+    /// <summary>Cell, burner and neutron source: the reaction it drives, its place in the plant's list.</summary>
     public int Reaction = -1;
     /// <summary>Cell: kilowatt-hours for each mole of reaction; what the reaction does not hold ends as heat in <see cref="From"/>. Mover: kilowatt-hours
-    /// for each mole on top of squeezing it, as parting air takes.</summary>
+    /// for each mole on top of squeezing it, as parting air takes. Neutron source: kilowatt-hours for each mole of neutrons.</summary>
     public double KilowattHoursPerMole;
-    /// <summary>Cell: where each thing it makes goes, by substance; <see cref="From"/> when not named.</summary>
+    /// <summary>Neutron source: joules its own nuclear changes give for each mole of neutrons, shed outside.</summary>
+    public double OwnHeat;
+    /// <summary>Cell and neutron source: where each thing it makes goes, by substance; <see cref="From"/> when not named.</summary>
     public (int substance, int vessel)[] Outlets = Array.Empty<(int, int)>();
 
     /// <summary>Over the last <see cref="ProcessPlant.Advance"/>: kilowatts of electricity, moles an hour moved (or of reaction), kilowatts of heat
@@ -130,6 +137,10 @@ public sealed class ProcessPlant
     public readonly double[] Sent;
     /// <summary>Joules: electricity in, heat lost to the outside by walls, and the heat carried off with what was sent out less what came in.</summary>
     public double ElectricJoules, LostJoules, CarriedJoules;
+    /// <summary>Joules nuclear changes gave since it was made, and how many of them left as gamma rays: the one energy that comes from the substances' mass.</summary>
+    public double NuclearJoules, RadiatedJoules;
+    /// <summary>For each reaction, the moles of its nuclear change since it was made: what to take back to find every atom that was ever put in.</summary>
+    public readonly double[] Changed;
     /// <summary>For each vessel and reaction, moles of reaction an hour over the last <see cref="Advance"/>.</summary>
     public readonly double[,] Speeds;
 
@@ -144,6 +155,7 @@ public sealed class ProcessPlant
         Sent = new double[substances.Count];
         foreach ((int substance, double share) in air) Air[substance] = share;
         Speeds = new double[vessels.Count, reactions.Count];
+        Changed = new double[reactions.Count];
     }
 
     public void Advance(double hours)
@@ -281,6 +293,9 @@ public sealed class ProcessPlant
                 break;
             case ProcessDeviceKind.Burner:
                 Burn(device, dt);
+                break;
+            case ProcessDeviceKind.NeutronSource:
+                Irradiate(device, dt);
                 break;
         }
     }
@@ -448,15 +463,54 @@ public sealed class ProcessPlant
         ProcessVessel? from = At(device.From);
         if (from == null || device.Reaction < 0 || device.KilowattHoursPerMole <= 0) return;
         Reaction reaction = Reactions[device.Reaction];
-        double extent = device.Rating * device.Working * Watched(device) * dt / device.KilowattHoursPerMole;
+        double extent = Supplied(device, from, reaction, device.Rating * device.Working * Watched(device) * dt / device.KilowattHoursPerMole);
+        if (extent <= 0) return;
+        double kilowattHours = extent * device.KilowattHoursPerMole, joules = kilowattHours * KilojoulesPerKilowattHour * 1000;
+        ElectricJoules += joules;
+        Convert(device, from, reaction, extent, joules);
+        device.Kilowatts += kilowattHours;
+        device.Flow += extent;
+    }
+
+    /// <summary>
+    /// A source's neutrons into a vessel: each turns one atom of what the step uses, until the step's share is turned, the vessel has none left or it is too
+    /// hot to take more. The heat is the mass's; the part that leaves as gamma rays is counted, and what the source draws and gives by itself ends outside.
+    /// </summary>
+    void Irradiate(ProcessDevice device, double dt)
+    {
+        if (At(device.From) is not { Store: false } from || device.Reaction < 0 || Reactions[device.Reaction] is not { Nuclear: { } step } reaction) return;
+        double neutrons = step.Change.NeutronsIn, extent = device.Rating * device.Working * Watched(device) * dt / neutrons;
+        extent = Supplied(device, from, reaction, Math.Min(extent, step.Left(from)));
+        // Past the top of the scale heat would vanish, so no step takes the vessel more than half of what is left of the way there.
+        if (step.HeatKept > 0) extent = Math.Min(extent, from.HeatCapacity() * (ProcessVessel.HottestKelvin - from.Kelvin) / 2 / step.HeatKept);
+        if (extent <= 0) return;
+        double kilowattHours = extent * neutrons * device.KilowattHoursPerMole, drawn = kilowattHours * KilojoulesPerKilowattHour * 1000, own = extent * neutrons * device.OwnHeat;
+        ElectricJoules += drawn;
+        NuclearJoules += extent * step.Change.Heat + own;
+        RadiatedJoules += extent * step.Change.Heat * step.Escapes;
+        LostJoules += drawn + own;
+        Changed[device.Reaction] += extent;
+        Convert(device, from, reaction, extent, extent * step.HeatKept);
+        device.Kilowatts += kilowattHours;
+        device.HeatKilowatts += extent * step.HeatKept / 1000 / KilojoulesPerKilowattHour;
+        device.Flow += extent;
+    }
+
+    /// <summary>The moles of a driven reaction there is enough to use for, and room for what it makes, of so many wanted.</summary>
+    double Supplied(ProcessDevice device, ProcessVessel from, Reaction reaction, double extent)
+    {
         foreach (ReactionTerm term in reaction.Terms)
         {
             if (term.Count < 0) extent = Math.Min(extent, from.Moles[term.Substance] / -term.Count);
             else if (At(OutletOf(device, term.Substance)) is { Store: true } full) extent = Math.Min(extent, Math.Max(0, full.Room - full.AllMoles()) / term.Count);
         }
-        if (extent <= 0) return;
-        double kilowattHours = extent * device.KilowattHoursPerMole, joules = kilowattHours * KilojoulesPerKilowattHour * 1000, heat = from.HeatContent() + joules;
-        ElectricJoules += joules;
+        return extent;
+    }
+
+    /// <summary>Uses and makes what a driven reaction does, with so many joules more in the vessel it happens in.</summary>
+    void Convert(ProcessDevice device, ProcessVessel from, Reaction reaction, double extent, double joules)
+    {
+        double heat = from.HeatContent() + joules;
         foreach (ReactionTerm term in reaction.Terms)
         {
             double moles = term.Count * extent;
@@ -471,7 +525,7 @@ public sealed class ProcessPlant
                 from.Moles[term.Substance] += moles;
                 continue;
             }
-            // What leaves takes its own heat with it, at the cell's temperature; the rest of the electricity stays as warmth.
+            // What leaves takes its own heat with it, at the vessel's temperature; the rest stays as warmth.
             double carried = moles * Substances[term.Substance].Enthalpy(from.Kelvin);
             heat -= carried;
             ProcessVessel? to = At(outlet);
@@ -487,8 +541,6 @@ public sealed class ProcessPlant
             }
         }
         from.SettleTo(heat);
-        device.Kilowatts += kilowattHours;
-        device.Flow += extent;
     }
 
     /// <summary>
@@ -548,7 +600,7 @@ public sealed class ProcessPlant
         return device.From;
     }
 
-    /// <summary>The moles of each element in it and sent from it: the same for ever, whatever it does.</summary>
+    /// <summary>The moles of each element in it and sent from it, with every nuclear change taken back: the same for ever, whatever it does.</summary>
     public SortedDictionary<string, double> Atoms()
     {
         var sum = new SortedDictionary<string, double>(StringComparer.Ordinal);
@@ -558,13 +610,19 @@ public sealed class ProcessPlant
             foreach (ProcessVessel vessel in Vessels) moles += vessel.Moles[i];
             foreach (KeyValuePair<string, int> atom in Substances[i].Atoms) sum[atom.Key] = sum.GetValueOrDefault(atom.Key) + moles * atom.Value;
         }
+        for (int r = 0; r < Reactions.Count; r++)
+        {
+            if (Reactions[r].Nuclear is not { } step) continue;
+            foreach (KeyValuePair<string, int> atom in step.Atoms) sum[atom.Key] = sum.GetValueOrDefault(atom.Key) - Changed[r] * atom.Value;
+        }
         return sum;
     }
 
-    /// <summary>The joules in it, sent from it and lost by it, less the electricity it was given: the same for ever, while the air's heat holds.</summary>
+    /// <summary>The joules in it, sent from it and lost by it, less the electricity it was given and what its nuclear changes gave: the same for ever, while
+    /// the air's heat holds.</summary>
     public double Energy()
     {
-        double joules = LostJoules + CarriedJoules - ElectricJoules;
+        double joules = LostJoules + CarriedJoules + RadiatedJoules - ElectricJoules - NuclearJoules;
         foreach (ProcessVessel vessel in Vessels) joules += vessel.HeatContent();
         return joules;
     }

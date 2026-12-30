@@ -59,6 +59,8 @@ public class ReactionFigures
     public List<SubstanceAmount> leansOn = new();
     /// <summary>Gases that block its catalyst: how much each bar slows it.</summary>
     public List<SubstanceAmount> blockedBy = new();
+    /// <summary>A nuclear step (Framework 0.1018.0): the atom that changes, and into what. It has no rate: a neutron source drives it. None for chemistry.</summary>
+    public NuclearFigures? nuclear;
 
     /// <summary>The reaction over a plant's substances, or null with the one it lacks.</summary>
     public Reaction? Build(string key, IReadOnlyList<Substance> substances, out string lacks)
@@ -81,7 +83,7 @@ public class ReactionFigures
         return new Reaction(key, substances, terms.ToArray())
         {
             Basis = basis, RateAt = rate, ReferenceKelvin = PlantSpec.Kelvin(rateCelsius), Activation = activationKj * 1000, RateOfReverse = rateOfReverse,
-            Orders = orders, Blockers = blockers.ToArray(),
+            Orders = orders, Blockers = blockers.ToArray(), Nuclear = nuclear == null ? null : NuclearStep.Make(nuclear, substances, terms, out _),
         };
     }
 
@@ -130,7 +132,8 @@ public class DeviceSpec
     public ProcessDeviceKind kind;
     /// <summary>The vessels it works between; none is the open air.</summary>
     public string from = "", to = "";
-    /// <summary>Kilowatts for a heater, cell, burner or chiller; kilowatts a kelvin for a wall; moles an hour for a mover; moles an hour a bar for a valve.</summary>
+    /// <summary>Kilowatts for a heater, cell, burner or chiller; kilowatts a kelvin for a wall; moles an hour for a mover; moles an hour a bar for a valve;
+    /// moles of neutrons an hour for a neutron source.</summary>
     public double rating;
     /// <summary>
     /// An upgrade it comes with (Framework 0.774.0): until that is fitted it is not there, so its rating may be 0, and the upgrade sets it. The lime kiln's oil
@@ -156,8 +159,13 @@ public class DeviceSpec
     public double efficiency;
     public string reaction = "";
     public double kilowattHoursPerMole;
-    /// <summary>Cell: where each thing it makes goes; a vessel named "air" is the open air. What is not named stays in the cell.</summary>
+    /// <summary>Cell and neutron source: where each thing made goes; a vessel named "air" is the open air. What is not named stays in the vessel.</summary>
     public List<OutletSpec> outlets = new();
+    /// <summary>
+    /// Neutron source: how it makes its neutrons, as nuclear changes that happen equally often (Framework 0.1018.0). Their heat is worked out and counted with
+    /// what the source must draw. None, for one whose own heat is not worth counting.
+    /// </summary>
+    public List<NuclearChangeFigures> bornBy = new();
 }
 
 public class OutletSpec
@@ -295,6 +303,8 @@ public enum PlantReadingKind
     HoldsBar,
     /// <summary>The share of a burner's heat that stays, per cent.</summary>
     HeatKept,
+    /// <summary>How far a nuclear step has come in a vessel, per cent: 100 when it has turned the share it turns (Framework 0.1018.0).</summary>
+    Turned,
 }
 
 public enum ReadingLevel

@@ -206,4 +206,24 @@
     </figures>
   </Phobos.Framework.Plants.PhobosReactionDef>
 
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_BoronSplitting</defName>
+    <label>boron splitting</label>
+    <description>A neutron finds one of the cage's boron atoms and splits it into lithium, which stays, and helium, which leaves. Only a neutron source drives it, and it is done when one molecule in twenty thousand has turned.</description>
+    <source>Its heat is never written: it is the mass that goes missing, by the Ame2026 atomic masses (Huang, Chakma, Wang, Kondev and Naimi, Chinese Physics C 50, 2026), 2.790 MeV for each atom. The share that leaves as gamma rays: 0.478 MeV in 93.7 of every 100 (Dietz, Thompson, Al-Sheikhly, Sterniczuk and Bartels, Radiation Physics and Chemistry 180, 109319, 2021). That the lithium stays in the cage is invented. The share turned is authored.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_CarboraneAmine</substance></li></uses>
+      <makes>
+        <li><substance>PhobosMatter_LithiumAmine</substance></li>
+        <li><substance>PhobosMatter_Helium</substance></li>
+      </makes>
+      <nuclear>
+        <from><li>10B</li><li>n</li></from>
+        <to><li>7Li</li><li>4He</li></to>
+        <turns>0.00005</turns>
+        <escapes>0.16</escapes>
+      </nuclear>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
 </Defs>

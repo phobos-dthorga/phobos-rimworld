@@ -47,6 +47,9 @@ public static class PlantReading
             case PlantReadingKind.HeatKept:
                 double given = BurnedKilowatts(plant, plant.Devices[device]);
                 return given <= Nothing ? 0 : 100 * Math.Clamp(plant.Devices[device].HeatKilowatts / given, 0, 1);
+            case PlantReadingKind.Turned:
+                NuclearStep step = plant.Reactions[reaction].Nuclear!;
+                return 100 * Math.Min(1, step.Turned(vessel!) / step.Turns);
             default:
                 return 0;
         }

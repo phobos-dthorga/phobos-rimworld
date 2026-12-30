@@ -21,7 +21,8 @@ figure for figure against ours. Its source is kept outside git, at `mockups/fert
 
 - **Nothing about a reaction is typed in.** Each substance carries its published figures; the heat a reaction gives and the point where it stops are worked out from
   them. A new reaction needs its formula and how fast it goes, and the rest follows.
-- **No atom and no joule is ever lost.** What goes to the open air is counted. A test holds every plant to it.
+- **No atom changes but in a step that says which, and no joule appears but what that step's masses give** (a nuclear step, Framework 0.1018.0). Otherwise none is ever lost,
+  and what goes to the open air is counted. A test holds every plant to it.
 - **A building is a small plant**: vessels that hold things, and parts that heat, cool, pump, burn or split. A part that wears does less, and the plant answers by
   itself. Nobody writes "a worn cooler costs 20%".
 - **Two mods.** D'thorga Framework holds the sums, the parts, the wear, the window and the pipes. **D'thorga Chemistry** holds the substances, the reactions, the

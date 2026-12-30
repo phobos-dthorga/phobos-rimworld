@@ -1,9 +1,9 @@
 # Chemistry
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.29.0 and D'thorga Framework 0.1007.2. Built: the
+**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.30.0 and D'thorga Framework 0.1018.0. Built: the
 chain from limestone, wood, water and air to quicklime and urea; the kerosene still, the cryogenic air plant and the crude
 column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; leaks, fires and bursts of tanks;
-the launch silo's own fuel tanks; and three invented substances that no machine uses yet. **Passed in game by the owner:** no row.
+the launch silo's own fuel tanks; and three invented substances and a nuclear step that no machine uses yet. **Passed in game by the owner:** no row.
 **Accepted, seen often:** fourteen rows, listed under [Tests](#tests); the rest have no verdict yet. Leaks from pipes, acids,
 plumes in the ground, asphalt floors, hydrogen from naphtha, a deep column and the fine chemicals works are designs only.
 
@@ -173,10 +173,13 @@ flowchart TD
   since the last look (at most an hour, so a long gap is not caught up), sets each device's figure from the controls, upgrades,
   worn parts and power, and hands the plant to the sums.
 - **The sums** (`Rules/ProcessPlant`, no game types) step by 0.025 hours. Each vessel has moles of each substance and a heat;
-  each device is a heater, wall, mover, valve, cell, chiller or burner. Matter and energy are conserved, and tests hold them to
-  it.
+  each device is a heater, wall, mover, valve, cell, chiller, burner or neutron source. Matter and energy are conserved, and tests
+  hold them to it; what a nuclear step turns and gives is kept in a book of its own.
 - **Reactions** (`Rules/Reaction`, `ReactionRule`) run toward a balance point worked out from entropy and formation heat with
   temperature, by a rate from a published law where one is used. The heat they take or give is the difference of the substances'.
+- **A nuclear step** (`Rules/NuclearStep`) turns one atom into another. It has no rate and no balance point: a neutron source drives
+  it (`ProcessPlant.Irradiate`) until its share is turned. Its heat comes from the Ame2026 atomic masses (`Rules/Nuclide`), and a
+  source must draw more than all its neutrons give (`NeutronSourceRule`), so no plant can be a reactor.
 - **Rest.** A plant with nothing hot, moving or due rests, and only its power switch or a change wakes it. A store keeps the
   temperature outside.
 - **Power.** The insides work in real watts, and the draw at the plug is the same number (`PowerUnits.RealWattsPerGameWatt` is 1).
@@ -196,7 +199,8 @@ flowchart TD
 ### Invented substances
 
 `PhobosMatter_Carborane`, `PhobosMatter_CarboraneAmine` and `PhobosMatter_LithiumAmine` are the boron-cage molecules the fine
-chemicals works will need for neutroamine. **Nothing makes, uses or sells them yet**, so they do nothing in play. What they
+chemicals works will need for neutroamine. **Nothing makes, uses or sells them yet**, so they do nothing in play. The step from the second to the
+third is written (`PhobosReaction_BoronSplitting`), and waits for a kettle and a neutron source. What they
 brought is a rule: a substance marked `<invented>` must give every figure a source of its own, and an estimate must name its
 method and library, so the kit's `substance-estimate` can work it out again (the gate's "substances" step,
 `config/substances.json`). All of these three molecules' figures are authored, because no method the kit has can read a boron
@@ -219,7 +223,7 @@ The part is in `src/PhobosFramework.Plants/`, about 12,000 lines in an assembly 
 | `PlantLink.cs` | A two-way link with another mod's pipe network |
 | `Window_PhobosPlant.cs`, `Window_PhobosPorthole.cs`, `PlantPictures.cs`, `PlantSounds.cs`, `PlantMapLooks.cs` | What is seen and heard |
 | `Pipes/` | The pieces, valves, heated pipes, the map's runs, placing, and machines over pipes |
-| `Rules/` | All sums, without game types: `ProcessPlant`, `ProcessVessel`, `Reaction`, `PipeRunRule`, `StoreBreachRule` and others |
+| `Rules/` | All sums, without game types: `ProcessPlant`, `ProcessVessel`, `Reaction`, `NuclearStep`, `PipeRunRule`, `StoreBreachRule` and others |
 
 Elsewhere: `src/PhobosFramework/Plants/PlantLinks.cs` (the core's door to the part), `Plants/Pipes/LaidPieces.cs` (hidden pipes
 shown while building), `Machines/MachineTrips.cs` (a running works aboard a ship trips on a hard hit),
@@ -315,7 +319,8 @@ The full list is in the [tie-in register](../tie-in-register.md#dthorga-chemistr
   the air plant with the nitrogen; crude and chemfuel are a few average cuts.
 - **Heavy cut has a pipe but no machine that gives it.** Bottled gas comes only from the column, and nothing but its flare burns
   it.
-- **The invented molecules have no plant.** The first kettle waits for nuclear steps in the engine.
+- **The invented molecules have no plant.** The first kettle waits for the neutron sources, the ore and the boron
+  buildings.
 - **Not built:** acids, plumes and their cures, asphalt floors, hydrogen from naphtha and the deep column.
 
 ## Tests

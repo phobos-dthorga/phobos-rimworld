@@ -95,7 +95,8 @@ public sealed class PlantRun
 
     /// <summary>Whether a device is dead without electricity.</summary>
     public static bool NeedsPower(DeviceSpec device) =>
-        !device.unpowered && (device.kind is ProcessDeviceKind.Heater or ProcessDeviceKind.Mover or ProcessDeviceKind.Cell or ProcessDeviceKind.Chiller);
+        !device.unpowered && (device.kind is ProcessDeviceKind.Heater or ProcessDeviceKind.Mover or ProcessDeviceKind.Cell or ProcessDeviceKind.Chiller
+            or ProcessDeviceKind.NeutronSource);
 
     /// <summary>A new plant, or null with the first thing wrong with its blueprint (<see cref="PlantCheck"/> says all of them).</summary>
     public static PlantRun? Make(PlantSpec spec, Func<string, SubstanceFigures?> substance, Func<string, ReactionFigures?> reaction, double airKelvin, out string error)
@@ -151,7 +152,7 @@ public sealed class PlantRun
             LeastMoles = spec.leastMoles, ExcessAir = spec.excessAir,
             FlueRecovery = spec.flueRecovery, HeldBack = spec.heldBack, Together = spec.together, Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
             SetKelvin = double.IsNaN(spec.setCelsius) ? 0 : PlantSpec.Kelvin(spec.setCelsius), Watch = spec.watch == "" ? -1 : plant.Vessel(spec.watch),
-            Reaction = spec.reaction == "" ? -1 : plant.reactions.IndexOf(spec.reaction),
+            Reaction = spec.reaction == "" ? -1 : plant.reactions.IndexOf(spec.reaction), OwnHeat = NeutronSourceRule.OwnHeat(spec, out _),
         };
         if (!double.IsNaN(spec.watchBelow)) device.WatchBelow = PlantSpec.Kelvin(spec.watchBelow);
         if (!double.IsNaN(spec.watchAbove)) device.WatchAbove = PlantSpec.Kelvin(spec.watchAbove);
@@ -335,6 +336,7 @@ public sealed class PlantRun
             ProcessDeviceKind.Heater or ProcessDeviceKind.Cell => d.Kilowatts / d.Rating,
             ProcessDeviceKind.Chiller => d.HeatKilowatts / d.Rating,
             ProcessDeviceKind.Burner => PlantReading.BurnedKilowatts(Plant, d) / d.Rating,
+            ProcessDeviceKind.NeutronSource => d.Flow * Plant.Reactions[d.Reaction].Nuclear!.Change.NeutronsIn / d.Rating,
             _ => d.HeatKilowatts != 0 || d.Flow > 0 ? 1 : 0,
         };
         return Math.Clamp(share, 0, 1);

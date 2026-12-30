@@ -104,7 +104,8 @@ public static class ReactionRule
     /// </summary>
     public static double Run(Reaction reaction, ProcessVessel vessel, double hours)
     {
-        if (vessel.Store || hours <= 0) return 0;
+        // A nuclear step is a neutron source's to drive (ProcessPlant), and never happens by itself.
+        if (vessel.Store || hours <= 0 || reaction.Nuclear != null) return 0;
         foreach (ReactionTerm term in reaction.Terms)
         {
             // Nothing to go forward from: only worth looking further when there is something to run back from.

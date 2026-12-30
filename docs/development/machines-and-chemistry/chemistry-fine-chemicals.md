@@ -1,8 +1,8 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
 **Status (30 Dec 2026):** mostly design, and **designed game first, in the whole record** [O]: play decides a chain's shape, chemistry
-names it. **Built:** invented substances and the estimator (fc-s1). **Has its go:** nuclear steps (fc-s18); borate ore and the leaching
-tank (fc-s20); the first kettle (fc-s2), once fc-s18 to fc-s21 are built and its pictures picked. **Planned, no go:** neutrons (fc-s19),
+names it. **Built:** invented substances and the estimator (fc-s1); nuclear steps (fc-s18). **Has its go:** borate ore and the leaching
+tank (fc-s20); the first kettle (fc-s2), once fc-s19 to fc-s21 are built and its pictures picked. **Planned, no go:** neutrons (fc-s19),
 the other three boron buildings (fc-s21). The medicines, dealings and mech serums are sketches. No card waits.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
@@ -24,7 +24,7 @@ check**, and to be read at a source before any figure of it reaches a Def.
 - **The whole record is designed game first** [O, 30 Dec 2026, card `fc-game-first`]: play decides a chain's shape, chemistry names it, and no
   design waits on a figure being read at a source. Read [the note](#game-first-from-30-dec-2026) before planning any slice of it; the three newest
   plans (fc-s19, fc-s20, fc-s2) are written that way, and **every sketch below is judged by what it asks of a colony when its own plan is written**.
-- **Only `fc-s1` is built (30 Dec 2026), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
+- **Only `fc-s1` and `fc-s18` are built (30 Dec 2026), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
   ([the owner's answers](#the-owners-answers-24-dec-2026)), and sixteen more since; no card waits.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
   **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
@@ -647,9 +647,50 @@ groups and so none serves neutroamine itself. The owner chose to install **pgrad
   Whether a Benson implementation is any more honest than Joback about what it could not match **is not known and is to be tested
   in the slice that builds it**, by giving it the same boron cage and seeing what comes back.
 
+## fc-s18 as built (30 Dec 2026)
+
+**Built**: phobos-modkit 1.368.0 (the formula reader), D'thorga Framework 0.1018.0 (the engine), D'thorga Chemistry 0.30.0 (helium and the boron step). **Nothing a
+player can do changes**, no plant uses it yet, and no setting is added. [The plan](#the-plan-for-fc-s18-30-dec-2026) stands except where this part corrects it. Marks as in
+the plan; [R] is read at its source on 30 Dec 2026.
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| **Kinds of atom** (FC53) | `Rules/Nuclide.cs`; the kit's `NUCLIDES` | Fifteen nuclides and the neutron, with weights and natural shares. `tests/test_nuclide_tables.py` holds the two tables together |
+| **The change** (FC54, FC55) | `Rules/NuclearStep.cs`, `ReactionFigures.nuclear` | Balances protons and nucleons, works the heat out of the masses, and is laid on the reaction's own atoms |
+| **The source** (FC59, FC70) | `Rules/NeutronSourceRule.cs`, `ProcessPlant.Irradiate` | The device kind `NeutronSource`: so many moles of neutrons an hour into one vessel while it has power, until the step's share is turned |
+| **How far it has come** | The reading `Turned` | Per cent of its share, for the kettle's window and for a batch step to end on |
+| **What ships** | `Substances.xml`, `Reactions.xml` | `PhobosMatter_Helium` and `PhobosReaction_BoronSplitting` |
+
+### The figures, now read at their sources [R]
+
+| Figure | Value | Source |
+| --- | --- | --- |
+| The boron step's heat | **2.790 MeV** an atom, worked out | Ame2026's own table of masses, from the Atomic Mass Data Center |
+| The gamma ray | 0.478 MeV, in **93.7** of 100 captures; so **0.16** of the heat leaves | Dietz and others, *Radiation Physics and Chemistry* 180, 109319 (2021) |
+| Boron-10 in natural boron | **19.9%** | NIST, Atomic Weights and Isotopic Compositions |
+| Heavy hydrogen joining, for a fusor | 3.269 and 4.033 MeV; **7.30 MeV for each neutron**, if both ways are as frequent | Worked out from Ame2026. The even split is an assumption |
+
+### What it corrects in the plans
+
+- **A batch's heat is less than the first kettle's plan says.** 75 neutroamine is 1.5 kg of amine, 9.4 moles. At one in 20,000 turned that is **35 kWh**, not 47 (at one in 2,000,
+  351, not 470), and the helium is 0.002 g.
+- **The fusor's floor is about 5.3 kW** for a batch in a day, not 14: 2.79 and 7.30 MeV for each neutron, 127 kWh in all. **For `fc-s19`'s builder**: it must draw more. The engine
+  works the floor out, once the source's `bornBy` says how its neutrons are made.
+- **A sealed source is refused as things stand**, since it draws nothing. `fc-s19` adds its fixed small output, as the plan says, and its own rule for it.
+- **No start-up check can keep a step below 4,000 K**, since that hangs on the vessel, its load and its cooling. The source holds back instead: no look takes a vessel past half
+  of what is left of the way there, so no heat vanishes.
+
+### Choices made at the build, for the owner to revise [A]
+
+- **The share turned is written on the step**, one in 20,000, and not on the source: so every source makes the same batch, and only takes longer or shorter (FC70, three to one to a half).
+- **A step may not give neutrons back.** A step that breeds neutrons is an error, so nothing here can feed itself.
+- **A source's draw for each neutron can't be changed** by an upgrade, a control or wear. They change how many neutrons an hour it gives.
+- **The atoms are held by a book of what was turned**, not by counting nucleons alone: every element is still checked, with each change taken back.
+- **A step may not turn more of a kind than nature puts in the substance**: checked at start-up from the natural shares.
+
 ## The plan for fc-s18 (30 Dec 2026)
 
-**It has the owner's go** (30 Dec 2026, card `fc-road-to-kettle`: "Go for fc-s18 now, plan the other two"). **Nothing here is built yet.** It is the first of the three slices between fc-s1 and the first kettle, and the only
+**It has the owner's go** (30 Dec 2026, card `fc-road-to-kettle`: "Go for fc-s18 now, plan the other two"), **and is [built](#fc-s18-as-built-30-dec-2026)**, which corrects some of this. It is the first of the three slices between fc-s1 and the first kettle, and the only
 one with no building, no goods, no picture and no setting: **the engine learns that a step may change one element into another, honestly.** Rows FC53, FC54, FC55
 and FC59. Written by the session that built fc-s1, from the code as it stood that night and a check of every design list, record and saved handoff. **Its two
 cards are answered** [O, 30 Dec 2026]: the step names the change (`fc-nuclear-formulas`), and a source drives the step (`fc-neutron-held`).
@@ -1168,9 +1209,9 @@ the saved handoffs and the other sessions at work. **Eleven cards, all answered 
 | Where does the cage come from? | `fc-s20` promised "vessels the works already has" for the boron stages. **There are none**: every machine of ours does one job [code, Defs]. The only general vessel in any plan was this kettle, which came after `fc-s20`: a circle | The owner chose **a building for each stage** ([the four boron buildings](#the-four-boron-buildings-fc66-fc67)), so the kettle makes neutroamine and nothing else |
 | Will ammonia join the cage? | **Not by itself.** By the three molecules' own figures, cage + NH3 → amine + H2 has a free energy of about +70 kJ a mole at 80 °C, and an equilibrium constant near 5 x 10^-11: practically none reacts [mine, from fc-s1's Defs] | Something must carry the spare hydrogen away. With oxygen it becomes 2 C2B10H12 + 2 NH3 + O2 → 2 C2B10H13N + 2 H2O, which gives off about 180 kJ a mole and runs to the end. The atoms balance [by count] |
 | Can a step switch a heater or a pump? | **No.** Stepped work (MS21) is in the Framework's core; a works' devices are set by controls and upgrades only [code] | FC66, built with the leaching tank, before the kettle |
-| What is the helium worth? | A batch of 75 is 9.4 moles of cage. At one molecule in 20,000 turned it gives **0.0025 g of helium**; at every molecule turned, 37 g [mine] | The helium is counted in the atoms and vented. **FC56's "helium for the weather station's balloons" is withdrawn** |
-| How much heat is the neutron step? | 2.790 MeV an atom is 269 million kJ a mole [R, fc-s18]. A batch gives about 470 kWh at one in 2,000 turned, and about **47 kWh at one in 20,000**: some 4 kW while a day's batch runs [mine] | The share turned is authored at **one in 20,000** [A], a kettle's heat, which its jacket sheds into the room. Set again in play |
-| What does that ask of the fusor? | fc-s18's check 7, with fc-s19's correction (the source's own reaction heat counts): for the fusor, about 14 kW of heat in all for that batch [mine, taking 7.3 MeV for each neutron a heavy-hydrogen fusor makes: **from memory, to be read before the build**] | **For `fc-s19`'s builder**: the fusor draws more than that, or the plant is a config error. Its plan sets the figure; this one only states the floor |
+| What is the helium worth? | A batch of 75 is 9.4 moles of cage. At one molecule in 20,000 turned it gives **0.002 g of helium**; at every molecule turned, 37 g [mine] | The helium is counted in the atoms and vented. **FC56's "helium for the weather station's balloons" is withdrawn** |
+| How much heat is the neutron step? | 2.790 MeV an atom is 269 million kJ a mole [R, fc-s18]. A batch gives about 351 kWh at one in 2,000 turned, and about **35 kWh at one in 20,000**: some 1.5 kW while a day's batch runs (corrected by [fc-s18](#fc-s18-as-built-30-dec-2026)) | The share turned is authored at **one in 20,000** [A], a kettle's heat, which its jacket sheds into the room. Set again in play |
+| What does that ask of the fusor? | fc-s18's check 7, with fc-s19's correction (the source's own reaction heat counts): for the fusor, about **5.3 kW** of heat in all for that batch in a day, at 7.30 MeV for each neutron a heavy-hydrogen fusor makes ([worked out](#fc-s18-as-built-30-dec-2026) from the masses) | **For `fc-s19`'s builder**: the fusor draws more than that, or the plant is a config error. Its plan sets the figure; this one only states the floor |
 | How real is the neutron count? | The batch wants about 3 x 10^20 neutrons. A real fusor makes some 10^14 in a day [C, rough] | Game-ified, as FC59 already says. Said plainly here too |
 | What does Vanilla Gravship Expanded offer? | An oxygen canister (`VGE_OxygenCanister`, 0.05 kg, 0.4 silver, bought only) and an oxygen pipe network (`VGE_OxygenNet`, on Vanilla Expanded Framework's pipe system) [Defs]. D'thorga Medical and D'thorga Vehicles already tie to that mod; D'thorga Chemistry does not | 20 canisters weigh what one of our 1 kg flasks does, so the tie counts by weight and needs no figure of its own |
 
@@ -1553,7 +1594,7 @@ lots; goods of the game's own kind stay, plain.
 | fc-s15 | The mock-up page | FC48 | A go; best before fc-s2 |
 | fc-s16 | A check of atoms; a vessel aboard; keys as world goods | FC46, FC47, FC49 | Later |
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
-| fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | Nothing: planned, with its go (30 Dec 2026) |
+| fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | **Built** (30 Dec 2026: [as built](#fc-s18-as-built-30-dec-2026)) |
 | fc-s19 | Neutrons of our own: three sources of rising danger, heavy water three ways, and the dose near them ([planned](#the-plan-for-fc-s19-30-dec-2026), 30 Dec 2026) | FC57, FC58 | **A go.** Its paid pictures: the fusor and the heavy water plant |
 | fc-s20 | Boron from the ground: borate ore in the hills and deep down, batch work joined to a works, and the leaching tank ([planned](#the-plan-for-fc-s20-30-dec-2026), 30 Dec 2026) | FC60 to FC62, FC66, FC67 | **It has its go.** The tank's two paid pictures; item icons (a night's batch) |
 | fc-s21 | The rest of the boron line: the roasting furnace, the hydride line and the cage reactor, a building each | FC62, FC67 | **A go**, after the leaching tank is played. fc-s20; six paid pictures |
@@ -1619,7 +1660,7 @@ of shield, were proposals of that hour and are not part of this design.
 ### What waits now
 
 **No card waits** (30 Dec 2026). `fc-game-first` was answered the same day, **the whole record**, and is acted on in its
-[note](#game-first-from-30-dec-2026). **fc-s18 has its go**, and so, from the second round of that day, have `fc-s20` (the ore and the leaching tank) and `fc-s2` (once what it
+[note](#game-first-from-30-dec-2026). **fc-s18 is built**. From the second round of that day, goes stand for `fc-s20` (the ore and the leaching tank) and `fc-s2` (once what it
 waits on is built); `fc-s19` and `fc-s21` are planned and wait for theirs. The first
 kettle's seven choices are answered ([its cards](#the-cards-and-the-owners-answers-for-fc-s2-30-dec-2026)). Four cards were asked that day, for `fc-s1`, and **the owner answered all four the same day**
 ([their answers](#the-cards-and-the-owners-answers-30-dec-2026)): the cage's figures are authored and anchored on the computed
@@ -1631,8 +1672,8 @@ agent's lean), and the three molecules ship in fc-s1, which is built.
 - **Everything marked [C] is unsourced** and is the agent's own: the owner is asked to correct it, and each is read at a source before use.
 - **Group methods are rough**: an estimated heat of formation can be out by tens of kilojoules a mole [C]. The record's claim is honesty about
   how a figure was got, not accuracy.
-- **The neutron step's rate and heat are game-ified**, and the record says where (FC59). Its nuclear reactions and their energies are from
-  the agent's memory [C], to be read at a source; the table of nuclear masses is not chosen.
+- **The neutron step's rate and heat are game-ified**, and the record says where (FC59). The boron step's energy is
+  [read at its sources](#fc-s18-as-built-30-dec-2026); the other molecules' steps are still from the agent's memory [C].
 - **The lithium amine, the owner's pick, has no figures the tools can give.** Searched again on 30 Dec 2026: **no measured heat of
   formation for the bare cage was found**, the one computed study is unread (its server refused the file), and nothing at all exists
   for the amine or the lithium product. All three are **authored and marked so** [O], anchored on the published computed value [S].
@@ -1691,4 +1732,4 @@ agent's lean), and the three molecules ship in fc-s1, which is built.
 
 The opening as it stood before the records were sorted, kept for its history and its links.
 
-**Status (30 Dec 2026):** **slice `fc-s1` is built** (phobos-modkit 1.360.0, D'thorga Framework 0.1001.0, D'thorga Chemistry 0.29.0: [what was built, and what the building found](#fc-s1-as-built-30-dec-2026)); the rest is design. **The road to the first kettle, `fc-s2`, is not open**: it waits on `fc-s18`, which **has its plan and the owner's go** (30 Dec 2026), and on `fc-s19` and `fc-s20`, two sketches whose plans are to be written for the owner to read before either is built [O, card `fc-road-to-kettle`]. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13), of which **ms-s11 is built** (stepped work, Framework 0.903.0); ms-s12 and ms-s13 are design. **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined in seven batches, the dangerous ones kept, and a batch giving about three times the best other maker's. **The first slice, fc-s1, is now planned** ([the plan](#the-plan-for-fc-s1-30-dec-2026)), **its four cards are answered** (30 Dec 2026), and **it waits only on pgradd being installed and the owner's go**: the cage's figures were looked for on 30 Dec 2026 and **none that is measured was found to read**, so all three of its molecules are authored and marked so, anchored on a published computed value.
+**Status (30 Dec 2026):** **slice `fc-s1` is built** (phobos-modkit 1.360.0, D'thorga Framework 0.1001.0, D'thorga Chemistry 0.29.0: [what was built, and what the building found](#fc-s1-as-built-30-dec-2026)); the rest is design. **The road to the first kettle, `fc-s2`, is not open**: it waited on `fc-s18`, **now built** (30 Dec 2026), and waits on `fc-s19` and `fc-s20`, two sketches whose plans are to be written for the owner to read before either is built [O, card `fc-road-to-kettle`]. Its slices are listed in `config/designs/fc.json` (fc-s1 to fc-s20), and three it asks of the shared machine model in `config/designs/ms.json` (ms-s11 to ms-s13), of which **ms-s11 is built** (stepped work, Framework 0.903.0); ms-s12 and ms-s13 are design. **The owner answered all sixteen cards on 24 Dec 2026** ([their answers](#the-owners-answers-24-dec-2026)): neutroamine is an amine made with neutrons, the agent proposes three molecules for the owner to pick from, and a seventeenth, `fc-prisoner-exception`, the same day: an order may start a deadly dependency on anyone, a prisoner costs less blame and needs no order. **Three molecules and the neutron step were proposed the same day** ([the neutron step](#the-neutron-step-three-molecules-to-pick-from-24-dec-2026)), **and the owner picked the lithium amine**, a boron cage, with boron dug as ore and refined in seven batches, the dangerous ones kept, and a batch giving about three times the best other maker's. **The first slice, fc-s1, is now planned** ([the plan](#the-plan-for-fc-s1-30-dec-2026)), **its four cards are answered** (30 Dec 2026), and **it waits only on pgradd being installed and the owner's go**: the cage's figures were looked for on 30 Dec 2026 and **none that is measured was found to read**, so all three of its molecules are authored and marked so, anchored on a published computed value.

@@ -53,6 +53,9 @@ public sealed class Reaction
     /// <summary>Gases that sit on the catalyst and block it while they are there: the speed is divided by one plus the sum of each one's figure
     /// times its pressure in bar.</summary>
     public (int substance, double perBar)[] Blockers = Array.Empty<(int, double)>();
+    /// <summary>For a nuclear step (Framework 0.1018.0), the atom it changes: it runs one way, only where a neutron source drives it, and has no equilibrium.
+    /// Null for chemistry.</summary>
+    public NuclearStep? Nuclear;
     /// <summary>Below this strength a substance the speed leans on is read as this, so a power below nothing stays finite.</summary>
     public const double LeastActivity = 1e-3;
 
@@ -63,13 +66,17 @@ public sealed class Reaction
         Terms = terms;
     }
 
-    /// <summary>What is wrong with the reaction's atoms, or null when every atom that goes in comes out.</summary>
+    /// <summary>What is wrong with the reaction's atoms, or null when every atom that goes in comes out, but for those a nuclear step says it changes.</summary>
     public string? Unbalanced()
     {
         var sum = new SortedDictionary<string, double>(StringComparer.Ordinal);
         foreach (ReactionTerm term in Terms)
         {
             foreach (KeyValuePair<string, int> atom in Substances[term.Substance].Atoms) sum[atom.Key] = sum.GetValueOrDefault(atom.Key) + atom.Value * term.Count;
+        }
+        if (Nuclear != null)
+        {
+            foreach (KeyValuePair<string, int> atom in Nuclear.Atoms) sum[atom.Key] = sum.GetValueOrDefault(atom.Key) - atom.Value;
         }
         foreach (KeyValuePair<string, double> atom in sum)
         {
@@ -79,7 +86,7 @@ public sealed class Reaction
         return null;
     }
 
-    /// <summary>Joules for each mole of reaction: negative gives off heat.</summary>
+    /// <summary>Joules for each mole of reaction, by its bonds: negative gives off heat. A nuclear step's own heat is <see cref="NuclearChange.Heat"/>.</summary>
     public double Heat(double kelvin)
     {
         double joules = 0;

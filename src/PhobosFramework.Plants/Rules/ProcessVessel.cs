@@ -13,7 +13,7 @@ public sealed class ProcessVessel
     public const double GasConstantBarLitres = Reaction.GasConstant / 100;
     /// <summary>The share of a vessel always left to gas, however full of solids or liquid it gets.</summary>
     const double LeastGasShare = 0.02;
-    const double ColdestKelvin = 50, HottestKelvin = 4000;
+    internal const double ColdestKelvin = 50, HottestKelvin = 4000;
 
     public readonly string Key;
     public readonly IReadOnlyList<Substance> Substances;

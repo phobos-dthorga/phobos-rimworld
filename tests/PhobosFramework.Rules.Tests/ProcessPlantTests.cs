@@ -50,6 +50,7 @@ static class Chem
         // Air as liquids (FD2): placed from the gas with the heat of boiling at the boiling point (NIST), so each boils there at 1 bar.
         new("LiquidO2", "O2", MatterPhase.Liquid, -1.864, 158.047, 1.141, new HeatRange(54, 155, 53)),
         new("LiquidN2", "N2", MatterPhase.Liquid, 0.588, 157.238, 0.807, new HeatRange(63, 126, 57)),
+        new("He", "He", MatterPhase.Gas, 0, 126.153, 0, new HeatRange(100, 3000, 20.786)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

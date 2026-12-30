@@ -622,4 +622,23 @@
     </figures>
   </Phobos.Framework.Plants.PhobosSubstanceDef>
 
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Helium</defName>
+    <label>helium</label>
+    <description>The lightest gas that reacts with nothing. Here it is what flies out of a boron atom when a neutron splits it.</description>
+    <sources>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <heat><kind>Authored</kind><source>Five halves of the gas constant, as for any gas of single atoms</source></heat>
+    </sources>
+    <colour>(255, 196, 148)</colour>
+    <figures>
+      <formula>He</formula>
+      <phase>Gas</phase>
+      <entropy>126.153</entropy>
+      <heat>
+        <li><from>100</from><to>3000</to><a>20.786</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
 </Defs>

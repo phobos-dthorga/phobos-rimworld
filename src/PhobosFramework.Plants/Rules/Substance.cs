@@ -13,7 +13,8 @@ public enum MatterPhase
 
 /// <summary>
 /// A chemical formula as a count of atoms, read from text as chemists write it: "NH3", "Ca(OH)2", "CO(NH2)2". Game-free. The atomic masses are
-/// the abridged standard atomic weights of IUPAC's Commission on Isotopic Abundances and Atomic Weights.
+/// the abridged standard atomic weights of IUPAC's Commission on Isotopic Abundances and Atomic Weights. A square bracket names one kind of atom
+/// (Framework 0.1018.0): "[2H]2O" is heavy water. It is counted apart from the element's natural mix, as no chemistry turns one into the other.
 /// </summary>
 public static class ChemicalFormula
 {
@@ -49,6 +50,16 @@ public static class ChemicalFormula
                 group = stack.Pop();
                 i++;
             }
+            else if (c == '[')
+            {
+                int end = formula.IndexOf(']', i);
+                if (end < 0) return Refuse("a square bracket is never closed in " + formula, out error);
+                string name = formula.Substring(i + 1, end - i - 1);
+                // A neutron is no part of a compound: it belongs to a nuclear step alone.
+                if (Nuclides.Find(name) is not { IsNeutron: false }) return Refuse("no nuclide is called " + name + " in " + formula, out error);
+                group = new Dictionary<string, int>(StringComparer.Ordinal) { [name] = 1 };
+                i = end + 1;
+            }
             else if (char.IsAsciiLetterUpper(c))
             {
                 int end = i + 1;
@@ -80,7 +91,7 @@ public static class ChemicalFormula
     public static double MolarMass(IReadOnlyDictionary<string, int> atoms)
     {
         double grams = 0;
-        foreach (KeyValuePair<string, int> atom in atoms) grams += Masses[atom.Key] * atom.Value;
+        foreach (KeyValuePair<string, int> atom in atoms) grams += (Nuclides.Find(atom.Key)?.Mass ?? Masses[atom.Key]) * atom.Value;
         return grams;
     }
 }

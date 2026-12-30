@@ -4,6 +4,20 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-30 - Draft
+
+Needs D'thorga Framework 0.1018.0. The step that turns carborane amine into lithium amine, slice fc-s18 of the fine chemicals works
+(docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC53 to FC55, FC59 and FC70), on the owner's go of 30 Dec 2026. The share it turns, one molecule in twenty
+thousand, is the agent's figure, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Helium, and the step that makes lithium amine**: a neutron splits one boron atom of the cage into lithium, which stays, and helium. Nothing in play uses either yet; the first kettle will.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.29.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1001.0. Slice fc-s1 of the fine chemicals works (docs/development/chemistry-fine-chemicals.md, rows FC2 to FC5, FC52 and FC56), on the owner's go of

@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1018.0] - 2026-12-30 - Draft
+
+The plant engine can turn one element into another where a neutron source drives it, slice fc-s18 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC53 to FC55, FC59 and FC70), with phobos-modkit 1.368.0. The owner's go of 30 Dec 2026: "Go for fc-s18 now, plan the other two". Nothing changes in play: no works uses it yet.
+No setting is added, removed or given a new default.
+
+### For modders
+
+- **A reaction may be a nuclear step**: its nuclear element says which atom changes into what. The change must balance protons and neutrons, and its heat is worked out from the published masses, never written.
+- **A neutron source is a new kind of plant device**, NeutronSource. It drives one nuclear step in one vessel while it has power. A stronger one is quicker and makes no more, since it stops once the step has turned its share.
+- **A source that would give more heat than the power it draws is an error at start-up**, and nothing may lower what it draws for each neutron. So no works can be a reactor.
+- **A formula may name one kind of atom**, as in heavy water, with the number and symbol in square brackets.
+- **A new reading, Turned**, says how far a nuclear step has come in a vessel, in per cent.
+- How to write all of it is in docs/modding/chemistry.md, under A nuclear step.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1017.0] - 2026-12-30 - Draft
 
 A held upgrade queue says so, after the owner's C-27J sat with three upgrades queued and held, and nothing on the screen said why none was built. The owner's word of 30 Dec 2026: "Yes, and we might need to put a message in Alerts". Design record: docs/development/archive/upgrade-queues.md, UQ6 and UQ14.
