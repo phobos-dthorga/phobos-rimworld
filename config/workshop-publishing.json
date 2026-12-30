@@ -546,7 +546,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.1007.4",
+      "uploadedVersion": "0.1010.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -948,9 +948,14 @@
           "version": "0.1007.4",
           "date": "2026-12-30",
           "visibility": "private"
+        },
+        {
+          "version": "0.1010.0",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "59da2f0df02c4cef"
+      "uploadedPage": "23ebaf90ca760d91"
     },
     "PhobosMedical": {
       "itemId": "3852218178",
@@ -1129,7 +1134,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.613.0",
+      "uploadedVersion": "0.617.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1494,9 +1499,14 @@
           "version": "0.613.0",
           "date": "2026-12-30",
           "visibility": "private"
+        },
+        {
+          "version": "0.617.0",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "32d15d476932fffe"
+      "uploadedPage": "71ed02731eef7e8c"
     },
     "PhobosVehicles": {
       "itemId": "3852218563",
@@ -1504,7 +1514,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.199.0",
+      "uploadedVersion": "0.203.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1688,9 +1698,14 @@
           "version": "0.199.0",
           "date": "2026-12-30",
           "visibility": "private"
+        },
+        {
+          "version": "0.203.0",
+          "date": "2026-12-30",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "e6ad25d71d840cb3",
+      "uploadedPage": "e127a01f0435ef81",
       "pageUploads": [
         {
           "version": "0.176.1",
