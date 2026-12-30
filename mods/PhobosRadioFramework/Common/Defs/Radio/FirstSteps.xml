@@ -7,8 +7,9 @@
     <order>20</order>
     <steps>
       <li>
-        <text>Distance, height, walls and hills decide who can hear whom on the radio. A {STATION} keeps the colony in touch; a {HANDHELD} goes with whoever carries it.</text>
+        <text>Distance, height, walls and hills decide who can hear whom on the radio. Once you have studied {LOCALRADIO}, a {STATION} keeps the colony in touch; a {HANDHELD} goes with whoever carries it.</text>
         <names>
+          <li><key>LOCALRADIO</key><research>PhobosRadio_LocalRadio</research></li>
           <li><key>STATION</key><thing>PhobosRadio_BaseStation</thing></li>
           <li><key>HANDHELD</key><thing>PhobosRadio_HandheldVHF</thing></li>
         </names>

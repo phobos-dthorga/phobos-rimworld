@@ -10,6 +10,7 @@
     <description>Systems are a battery, an engine that runs hot, oil, tyres and brakes that wear, and parts a mechanic services. Switching other mods' vehicles off later is safe.</description>
     <topic>PhobosSetupTopic_Basics</topic>
     <order>10</order>
+    <main>true</main>
     <answers>
       <li>
         <key>all</key>
@@ -32,13 +33,32 @@
     <label>How much should vehicles ask of you?</label>
     <topic>PhobosSetupTopic_Vehicles</topic>
     <order>10</order>
+    <risk>moderate</risk>
+    <version>2</version>
+    <main>true</main>
     <answers>
+      <li>
+        <key>show</key>
+        <label>Only show me</label>
+        <description>Every system shows its state, but none causes wear, breakdowns, refusals or slowing, and raiders do not arrive by aircraft. Battle damage and the other dangers keep their own questions.</description>
+        <sets>
+          <li><setting>vehicles.showOnly</setting><value>true</value></li>
+          <li><setting>vehicles.drivetrain</setting><value>DisplayOnly</value></li>
+          <li><setting>vehicles.destroyedParts</setting><value>false</value></li>
+          <li><setting>vehicles.jumpStartNeedsKit</setting><value>false</value></li>
+          <li><setting>vehicles.assumeBoosterPack</setting><value>true</value></li>
+          <li><setting>vehicles.hoverLimit</setting><value>WarnOnly</value></li>
+          <li><setting>vehicles.realisticFeedWater</setting><value>false</value></li>
+          <li><setting>vehicles.boilerExplosions</setting><value>false</value></li>
+        </sets>
+      </li>
       <li>
         <key>lighter</key>
         <label>Lighter</label>
         <description>Vehicles show their systems but drive at their authors' speeds; a destroyed part is repaired like any other damage; every vehicle carries a booster pack for a flat battery; a jet too heavy to hover gets a warning only.</description>
         <styles><li>gentle</li></styles>
         <sets>
+          <li><setting>vehicles.showOnly</setting><value>false</value></li>
           <li><setting>vehicles.drivetrain</setting><value>DisplayOnly</value></li>
           <li><setting>vehicles.destroyedParts</setting><value>false</value></li>
           <li><setting>vehicles.jumpStartNeedsKit</setting><value>false</value></li>
@@ -55,6 +75,7 @@
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
         <sets>
+          <li><setting>vehicles.showOnly</setting><value>false</value></li>
           <li><setting>vehicles.drivetrain</setting><value>Full</value></li>
           <li><setting>vehicles.destroyedParts</setting><value>true</value></li>
           <li><setting>vehicles.jumpStartNeedsKit</setting><value>true</value></li>
@@ -70,6 +91,7 @@
         <description>As Full, and steam locomotives (Trains of the Rim) take on their real water at water stops, and a boiler run dry can explode.</description>
         <styles><li>harsh</li></styles>
         <sets>
+          <li><setting>vehicles.showOnly</setting><value>false</value></li>
           <li><setting>vehicles.drivetrain</setting><value>Full</value></li>
           <li><setting>vehicles.destroyedParts</setting><value>true</value></li>
           <li><setting>vehicles.jumpStartNeedsKit</setting><value>true</value></li>
@@ -89,8 +111,8 @@
     <defName>PhobosSetupQ_VehicleRealSpeeds</defName>
     <label>Should aircraft fly at their real speeds between places?</label>
     <description>On, an aircraft crosses the world map at its real cruising speed, about 446 km/h for the Osprey, and burns fuel to match, so how far it flies on a tank stays the same. Off, it flies as fast as its author made it, several times faster.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>20</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>70</order>
     <setting>vehicles.realWorldSpeeds</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -98,8 +120,9 @@
     <defName>PhobosSetupQ_AircraftShotAt</defName>
     <label>Should enemy air defences fire at your aircraft?</label>
     <description>Larger enemy towns have missiles that fire at an aircraft flying within reach on the world map. You are asked before it goes near the ones you know of. A hit can bring it down with everybody aboard.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>30</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>10</order>
+    <main>true</main>
     <risk>high</risk>
     <setting>framework.aircraftShotAt</setting>
     <harsh>true</harsh>
@@ -109,8 +132,8 @@
     <defName>PhobosSetupQ_CrewlessRisk</defName>
     <label>How much risk should an aircraft with nobody aboard take?</label>
     <description>Nobody is aboard to answer before a risky flight, so it goes by this. It stays while the chance of a hit from air defences you know of on its next leg is more than this, and flies on once the way is clear.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>31</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>20</order>
     <whenAnswers>
       <li><question>PhobosSetupQ_AircraftShotAt</question><answers><li>true</li></answers></li>
     </whenAnswers>
@@ -161,23 +184,11 @@
     <defName>PhobosSetupQ_CrewlessFlightLink</defName>
     <label>Should aircraft with nobody aboard need a radio link home?</label>
     <description>On, it takes its orders by radio and keeps to its round only while its radios reach home, straight or through a repeater. Lost, it circles a while, then flies home. Off, it flies its round whatever its radios reach.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>40</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>80</order>
     <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
     <setting>vehicles.crewlessFlightLink</setting>
     <gentle>false</gentle>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_CrewlessLoiter</defName>
-    <label>How long should it circle when it loses the link?</label>
-    <description>It circles where it is, waiting for the link to come back, before it gives up and flies home. Its fuel can cut this short.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>41</order>
-    <whenAnswers>
-      <li><question>PhobosSetupQ_CrewlessFlightLink</question><answers><li>true</li></answers></li>
-    </whenAnswers>
-    <setting>vehicles.crewlessLoiterHours</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
@@ -185,7 +196,7 @@
     <label>How much radio reach should a supply truck with nobody aboard need?</label>
     <description>A crewless supply truck is driven by radio. All the way: every mile must stay in reach of home, so repeaters decide how far your supply runs stretch. To set off and at stops: it drives itself between stops.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>50</order>
+    <order>80</order>
     <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
     <setting>vehicles.supplyRunRadio</setting>
     <gentle>StartAndStops</gentle>
@@ -195,7 +206,7 @@
     <defName>PhobosSetupQ_SupplyRunLostLink</defName>
     <label>What should a supply truck do when it drives out of reach?</label>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>51</order>
+    <order>90</order>
     <whenAnswers>
       <li><question>PhobosSetupQ_SupplyRunRadio</question><answers><li>AllTheWay</li></answers></li>
     </whenAnswers>
@@ -210,20 +221,10 @@
     <defName>PhobosSetupQ_VehicleHeliHook</defName>
     <label>The Chinook, Caracal and Griffon: whose cargo hook?</label>
     <description>Ours lifts a vehicle on a sling, fitted on the Fittings tab. Transport Helicopters' own carries a cargo net of goods, or downed people lying on it. Before switching theirs off in a colony, set down any net a helicopter is carrying: one still hanging is lost.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>60</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>110</order>
     <whenMods><li>potemkinvillager.transporthelicopters</li></whenMods>
     <setting>vehicles.transportHeliHook</setting>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_VehicleHeliSearchlight</defName>
-    <label>The Chinook, Caracal and Griffon: whose searchlight?</label>
-    <description>Ours is a searchlight under the nose like every other helicopter's, switched by hand, lighting the ground ahead and drawing on the battery. Transport Helicopters' own is aimed by the co-pilot and dazzles anyone caught in it.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>61</order>
-    <whenMods><li>potemkinvillager.transporthelicopters</li></whenMods>
-    <setting>vehicles.transportHeliSearchlight</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
@@ -231,7 +232,7 @@
     <label>Should the Lightning run on batteries?</label>
     <description>On, the Lightning becomes an electric van: it charges from a powered network with stored energy instead of taking chemfuel, and keeps its range. Lightnings already built keep the chemfuel in their tanks as charge.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>70</order>
+    <order>110</order>
     <whenMods><li>PhobosDthorga.Vehicles</li><li>OskarPotocki.VanillaVehiclesExpandedTier3</li></whenMods>
     <setting>vehicles.electricLightning</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
@@ -241,7 +242,7 @@
     <label>Should vehicles keep Vehicle Framework's own Health tab?</label>
     <description>Off, vehicles with systems get our Health tab in its place: the parts grouped outside and inside, what each does to the vehicle's speed and strength, and the conditions under each. On, Vehicle Framework's own list stays.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>80</order>
+    <order>120</order>
     <setting>vehicles.keepVfHealthTab</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -254,12 +255,12 @@
     <label>How hard should engines and running gear be on you?</label>
     <description>Engines take power for what they drive, brakes heat on long descents, rough ground and weather wear tyres and grip, fuel filters clog and thin air saps power.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>100</order>
+    <order>20</order>
     <answers>
       <li>
         <key>lighter</key>
         <label>Lighter</label>
-        <description>Fuel and power follow the load, but brakes never fade, rough ground wears nothing, fuel filters never clog and a failing turbocharger harms only itself.</description>
+        <description>Brakes never fade, rough ground wears nothing, fuel filters never clog and a failing turbocharger harms only itself.</description>
         <styles><li>gentle</li></styles>
         <sets>
           <li><setting>vehicles.loadDependentFuel</setting><value>true</value></li>
@@ -276,8 +277,8 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
-        <description>Everything wears as it does by default; a clogged filter only weakens an engine, and diesel never gels.</description>
+        <label>Standard</label>
+        <description>Everything wears as it does by default; a clogged filter only weakens an engine, and chemfuel never thickens in the cold.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
         <sets>
@@ -296,7 +297,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, and a blocked fuel filter stops the engine until it is changed, and diesel gels in deep cold. Either can strand a vehicle.</description>
+        <description>As Standard, and a blocked fuel filter stops the engine until it is changed, and chemfuel thickens in deep cold. Either can strand a vehicle.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.loadDependentFuel</setting><value>true</value></li>
@@ -318,8 +319,8 @@
     <defName>PhobosSetupQ_AircraftEngines</defName>
     <label>How much should aircraft engines ask of you?</label>
     <description>Aircraft burn fuel by what their engines do and climb to their own heights. Their engines can foul, clog, fault and lose power when damaged.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>101</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>60</order>
     <version>2</version>
     <answers>
       <li>
@@ -344,7 +345,7 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
+        <label>Standard</label>
         <description>Every engine fault and wear as it is by default; broken instruments keep an aircraft down at night and in fog.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
@@ -366,7 +367,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, and losing the oxygen up high leaves everyone aboard short of breath.</description>
+        <description>As Standard, and losing the oxygen up high leaves everyone aboard short of breath.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.aircraftFuel</setting><value>true</value></li>
@@ -391,14 +392,14 @@
     <label>How dangerous should a hit or burning vehicle be?</label>
     <description>Ammunition can cook off, fuel tanks explode, armour throws spall inside, glass splinters and burning tyres relight. Some worse dangers are off by default.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>102</order>
+    <order>40</order>
     <risk>moderate</risk>
     <version>3</version>
     <answers>
       <li>
         <key>lighter</key>
         <label>Lighter</label>
-        <description>No cook-off or tank explosions, no spall from hits the plate stops, no glass splinters, tyres stay out once put out, a submarine is never trapped under ice, a holed submarine never floods, and a loose vehicle never slides on a ship's deck.</description>
+        <description>No cook-off or tank explosions, no spall from hits the plate stops, no glass splinters, tyres stay out once put out, and a loose vehicle never slides on a ship's deck.</description>
         <styles><li>gentle</li></styles>
         <sets>
           <li><setting>vehicles.ammoCookOff</setting><value>false</value></li>
@@ -406,8 +407,6 @@
           <li><setting>vehicles.tyresRelight</setting><value>false</value></li>
           <li><setting>vehicles.shockSpall</setting><value>false</value></li>
           <li><setting>vehicles.glassSplinters</setting><value>false</value></li>
-          <li><setting>vehicles.trappedUnderIce</setting><value>false</value></li>
-          <li><setting>vehicles.hullsFlood</setting><value>false</value></li>
           <li><setting>vehicles.looseVehiclesSlide</setting><value>false</value></li>
           <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
@@ -420,8 +419,8 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
-        <description>The dangers on by default: cook-off, tank explosions, spall, splinters, relighting tyres, sea ice, flooding hulls and loose vehicles sliding on a ship's deck.</description>
+        <label>Standard</label>
+        <description>The dangers on by default: cook-off, tank explosions, spall, splinters, relighting tyres and loose vehicles sliding on a ship's deck.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
         <sets>
@@ -430,8 +429,6 @@
           <li><setting>vehicles.tyresRelight</setting><value>true</value></li>
           <li><setting>vehicles.shockSpall</setting><value>true</value></li>
           <li><setting>vehicles.glassSplinters</setting><value>true</value></li>
-          <li><setting>vehicles.trappedUnderIce</setting><value>true</value></li>
-          <li><setting>vehicles.hullsFlood</setting><value>true</value></li>
           <li><setting>vehicles.looseVehiclesSlide</setting><value>true</value></li>
           <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
@@ -445,7 +442,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, and burning tyres burst, batteries can catch fire and flares can start fires where they land.</description>
+        <description>As Standard, and burning tyres burst, batteries can catch fire and flares can start fires where they land.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.ammoCookOff</setting><value>true</value></li>
@@ -453,8 +450,6 @@
           <li><setting>vehicles.tyresRelight</setting><value>true</value></li>
           <li><setting>vehicles.shockSpall</setting><value>true</value></li>
           <li><setting>vehicles.glassSplinters</setting><value>true</value></li>
-          <li><setting>vehicles.trappedUnderIce</setting><value>true</value></li>
-          <li><setting>vehicles.hullsFlood</setting><value>true</value></li>
           <li><setting>vehicles.looseVehiclesSlide</setting><value>true</value></li>
           <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
           <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
@@ -473,7 +468,7 @@
     <label>How much should crews and their vehicles need on the road?</label>
     <description>Riders have moods in their cabs, a house battery freezes and wears, heavy vehicles bog in soft ground and a trailer on broken gear crawls.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>103</order>
+    <order>50</order>
     <answers>
       <li>
         <key>lighter</key>
@@ -493,7 +488,7 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
+        <label>Standard</label>
         <description>Cab moods, battery wear and cold, bogging and trailer faults, as by default.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
@@ -511,7 +506,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, and nobody watches a parked vehicle's battery while the radio plays, and insects may come out of a test hole.</description>
+        <description>As Standard, and nobody watches a parked vehicle's battery while the radio plays, and insects may come out of a test hole.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.cabMoods</setting><value>true</value></li>
@@ -532,7 +527,7 @@
     <label>How much should tuning and repairs ask?</label>
     <description>A tune or a regrade waits for a dyno bay, a tank holds one fluid until its compartments are fitted, and colonists can patch leaks and tracks away from base.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>104</order>
+    <order>60</order>
     <answers>
       <li>
         <key>lighter</key>
@@ -548,7 +543,7 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
+        <label>Standard</label>
         <description>Tunes need a dyno bay, compartments are fitted, and field fixes are allowed.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
@@ -562,7 +557,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, but nothing is patched away from a base: a broken vehicle is towed or carried home.</description>
+        <description>As Standard, but nothing is patched away from a base: a broken vehicle is towed or carried home.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.tuningNeedsRig</setting><value>true</value></li>
@@ -578,8 +573,8 @@
     <defName>PhobosSetupQ_VehicleEnemies</defName>
     <label>How much should other factions' vehicles threaten you?</label>
     <description>Raiders may arrive by aircraft, and vehicles of other factions come fitted for their faction.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>105</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>70</order>
     <risk>moderate</risk>
     <answers>
       <li>
@@ -595,7 +590,7 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
+        <label>Standard</label>
         <description>Raiders may fly in; a contract's waiting vehicle or traveller is always somewhere quiet.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
@@ -608,7 +603,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, and enemies, turrets or angry animals may wait where a contract sends you, where your storyteller allows violent quests.</description>
+        <description>As Standard, and enemies, turrets or angry animals may wait where a contract sends you, where your storyteller allows violent quests.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.raidersArriveByAir</setting><value>true</value></li>
@@ -623,8 +618,9 @@
     <defName>PhobosSetupQ_Airdrops</defName>
     <label>How risky should airdrops be?</label>
     <description>People, cargo and vehicles dropped by parachute can land hard, and a parachute is only as good as whoever packed it.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>106</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>100</order>
+    <risk>moderate</risk>
     <answers>
       <li>
         <key>lighter</key>
@@ -638,7 +634,7 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
+        <label>Standard</label>
         <description>Landings can injure and damage; parachutes never fail.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
@@ -650,7 +646,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, and a badly packed parachute can fail, by its packer's Crafting skill.</description>
+        <description>As Standard, and a badly packed parachute can fail, by its packer's Crafting skill.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.airdropLandingRisk</setting><value>true</value></li>
@@ -663,9 +659,9 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_SlingLoads</defName>
     <label>How much should a helicopter's slung load ask?</label>
-    <description>A hook lifts less in heat, no lift starts in a gale, a slung load slows the flight and costs fuel, and a colonist hooks it on.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>107</order>
+    <description>A hook lifts less in heat, a gale strains it, a slung load slows the flight and costs fuel, and a colonist hooks it on.</description>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>90</order>
     <answers>
       <li>
         <key>lighter</key>
@@ -681,7 +677,7 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
+        <label>Standard</label>
         <description>Heat, wind and drag all count, as by default.</description>
         <styles><li>standard</li><li>harsh</li></styles>
         <recommended>true</recommended>
@@ -699,8 +695,9 @@
     <defName>PhobosSetupQ_AircraftShotDown</defName>
     <label>Can an aircraft be shot down over a map?</label>
     <description>Hits wear an aircraft's flight controls, engines and airframe, and one that can no longer stay up comes down. With somebody at the controls you choose the ground it slides to a stop on. Everyone aboard is hurt, and its fuel may burn. It holds for raiders' aircraft as for yours. Without it, only lost engines, fuel or crew bring one down.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>32</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>30</order>
+    <main>true</main>
     <risk>high</risk>
     <setting>vehicles.aircraftShotDown</setting>
     <gentle>false</gentle>
@@ -710,9 +707,9 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_HeightIsArmour</defName>
     <label>Does height protect an aircraft from guns?</label>
-    <description>A weapon reaches an aircraft over a map only if its range covers the straight line up to it. An aircraft circling wide is then beyond rifles, while machine guns and sniper rifles still reach it. Its own guns lose the same reach downwards, and a raider's aircraft is as hard for you to reach. What bursts on the ground does not reach it either. It holds for aircraft from other mods too, and the short guns of helicopters can then no longer hit the ground. Without it, an aircraft in the air is shot at as if it stood on the ground.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>32.5</order>
+    <description>A weapon reaches an aircraft over a map only if its range covers the straight line up to it. An aircraft circling wide is then beyond rifles, while machine guns and sniper rifles still reach it. Its own guns lose the same reach downwards, and a raider's aircraft is as hard for you to reach. What bursts on the ground does not reach it either. It holds for aircraft from other mods too: their short guns lose the ground as well, but D'thorga Patches gives the helicopters it knows guns that still reach it. Without it, an aircraft in the air is shot at as if it stood on the ground.</description>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>40</order>
     <risk>low</risk>
     <whenMods><li>CETeam.CombatExtended</li></whenMods>
     <setting>vehicles.heightIsArmour</setting>
@@ -722,9 +719,10 @@
     <defName>PhobosSetupQ_LargeBombs</defName>
     <label>May aircraft drop bombs of several tonnes?</label>
     <description>A cargo aircraft can be fitted to drop one very large bomb from its ramp. The burst fells trees, flattens buildings and kills people in a wide circle, yours too. It is dropped only on your order, after a preview that counts who is in reach, and nobody drops one on you. But a filled bomb can go off in a fire, after a warning.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>33</order>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>50</order>
     <risk>high</risk>
+    <whenMods><li>PhobosDthorga.Vehicles</li></whenMods>
     <setting>vehicles.largeBombs</setting>
     <gentle>false</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
@@ -734,7 +732,8 @@
     <label>How much should a fuel depot ask?</label>
     <description>Fuel in a depot ages, and weather wears the depot.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>108</order>
+    <order>70</order>
+    <risk>moderate</risk>
     <answers>
       <li>
         <key>lighter</key>
@@ -749,7 +748,7 @@
       </li>
       <li>
         <key>standard</key>
-        <label>As built</label>
+        <label>Standard</label>
         <description>Fuel ages and weather counts; neighbours leave a depot alone.</description>
         <styles><li>standard</li></styles>
         <recommended>true</recommended>
@@ -762,7 +761,7 @@
       <li>
         <key>harsher</key>
         <label>Harsher</label>
-        <description>As built, and hostile neighbours may raid a depot.</description>
+        <description>As Standard, and hostile neighbours may raid a depot.</description>
         <styles><li>harsh</li></styles>
         <sets>
           <li><setting>vehicles.depotFuelAgeing</setting><value>true</value></li>
@@ -771,5 +770,94 @@
         </sets>
       </li>
     </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Slice wz-s1 (the owner's card of 31 Dec 2026, "One question, three answers"). Asked with either mod that has submarines; an answer sets only the settings of the mods loaded. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_Submarines</defName>
+    <label>How much should submarines ask of you?</label>
+    <description>Holes and ice are for every submarine. The rest is for the great missile submarine of D'thorga Submarines, which a colony builds in a dry dock or buys.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>100</order>
+    <main>true</main>
+    <whenAnyMod><li>PhobosDthorga.Submarines</li><li>PhobosDthorga.Vehicles</li></whenAnyMod>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>The missile submarine takes half the building work. Months below, short watches and shared air do her crew no harm, her dives never tire her hull, and nobody holds or keeps her. No submarine is trapped under ice, and a holed one never floods.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>submarines.buildPace</setting><value>Half</value></li>
+          <li><setting>submarines.monthsBelow</setting><value>false</value></li>
+          <li><setting>submarines.shortWatchTires</setting><value>false</value></li>
+          <li><setting>submarines.sicknessInSharedAir</setting><value>false</value></li>
+          <li><setting>submarines.divesTireHull</setting><value>false</value></li>
+          <li><setting>submarines.yardMayKeep</setting><value>false</value></li>
+          <li><setting>framework.boatsHeld</setting><value>false</value></li>
+          <li><setting>vehicles.trappedUnderIce</setting><value>false</value></li>
+          <li><setting>vehicles.hullsFlood</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>Standard</label>
+        <description>Her crew miss the open air, tire on short watches and pass on a sickness, her hull is due an inspection after many deep dives, and a faction that catches her in its water may hold her for a time. Sea ice and flooding count.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>submarines.buildPace</setting><value>Normal</value></li>
+          <li><setting>submarines.monthsBelow</setting><value>true</value></li>
+          <li><setting>submarines.shortWatchTires</setting><value>true</value></li>
+          <li><setting>submarines.sicknessInSharedAir</setting><value>true</value></li>
+          <li><setting>submarines.divesTireHull</setting><value>true</value></li>
+          <li><setting>submarines.yardMayKeep</setting><value>true</value></li>
+          <li><setting>framework.boatsHeld</setting><value>true</value></li>
+          <li><setting>vehicles.trappedUnderIce</setting><value>true</value></li>
+          <li><setting>vehicles.hullsFlood</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As Standard, and building her takes twice the work.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>submarines.buildPace</setting><value>Double</value></li>
+          <li><setting>submarines.monthsBelow</setting><value>true</value></li>
+          <li><setting>submarines.shortWatchTires</setting><value>true</value></li>
+          <li><setting>submarines.sicknessInSharedAir</setting><value>true</value></li>
+          <li><setting>submarines.divesTireHull</setting><value>true</value></li>
+          <li><setting>submarines.yardMayKeep</setting><value>true</value></li>
+          <li><setting>framework.boatsHeld</setting><value>true</value></li>
+          <li><setting>vehicles.trappedUnderIce</setting><value>true</value></li>
+          <li><setting>vehicles.hullsFlood</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_DmsAirDefence</defName>
+    <label>Should The Dead Man's Switch - Expedition's air defences fire at aircraft?</label>
+    <description>Its defended settlements lock on to aircraft on the world map and fire, and your own such defences may fire at others'. You are asked before you set off towards one you know of, and chaff and flares carried aboard help. Without it, aircraft pass over them all untouched.</description>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>15</order>
+    <risk>high</risk>
+    <whenMods><li>Aoba.DeadManSwitch.Expedition</li></whenMods>
+    <setting>vehicles.airDefenceSeesAircraft</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_ClusterDuds</defName>
+    <label>Should some cluster bomblets lie where they fell?</label>
+    <description>About one in twenty does not go off, and goes off later under anyone who steps on it, your own people too, until someone skilled clears it. The preview shows which ones before you order the run.</description>
+    <topic>PhobosSetupTopic_Aircraft</topic>
+    <order>55</order>
+    <risk>high</risk>
+    <whenMods><li>PhobosDthorga.Vehicles</li></whenMods>
+    <setting>vehicles.clusterDuds</setting>
+    <harsh>true</harsh>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

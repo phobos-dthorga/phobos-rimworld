@@ -316,6 +316,23 @@ public sealed class SetupView
             if (KitChoice.Card(new Rect(0f, y, width, height), label, text, Session.Style == style, marks)) Session.SetStyle(style);
             y += height + 6f;
         }
+        return DrawLength(width, y + Gap);
+    }
+
+    /// <summary>The main questions or every one (slice wz-s1). Left out where there is nothing between them, as with one small mod.</summary>
+    float DrawLength(float width, float y)
+    {
+        (int main, int all) = Session.Lengths();
+        if (main == all || main == 0) return y;
+        y = Heading(width, y, "PhobosFramework_SetupLengthTitle".Translate());
+        foreach (bool full in new[] { false, true })
+        {
+            string label = full ? "PhobosFramework_SetupLengthFull".Translate(all.Named("COUNT")) : "PhobosFramework_SetupLengthShort".Translate(main.Named("COUNT"));
+            string text = full ? "PhobosFramework_SetupLengthFullDesc".Translate() : "PhobosFramework_SetupLengthShortDesc".Translate();
+            float height = KitChoice.HeightOf(width, text);
+            if (KitChoice.Card(new Rect(0f, y, width, height), label, text, Session.Full == full)) Session.SetFull(full);
+            y += height + 6f;
+        }
         return y;
     }
 
@@ -432,6 +449,18 @@ public sealed class SetupView
     float DrawReview(float width, float y)
     {
         y = Heading(width, y, "PhobosFramework_SetupFinishTitle".Translate());
+        if (Session.LeftToStyle is var left && left > 0)
+        {
+            y = Label(0f, y, width, "PhobosFramework_SetupLeftToStyle".Translate(left.Named("COUNT"), StyleWords(Session.Style).Label.Named("STYLE"))) + 6f;
+            if (KitButtons.Act(new Rect(0f, y, Mathf.Min(GuideButtonWidth, width), 30f), "PhobosFramework_SetupOpenRest".Translate(), null,
+                    "PhobosFramework_SetupOpenRestDesc".Translate()))
+            {
+                Session.SetFull(true);
+                GoTo(Steps().FindIndex(s => s.Key.StartsWith(TopicPrefix)));
+                return y;
+            }
+            y += 30f + Gap;
+        }
         List<(SetupSetting Setting, string Was, string Now)> changes = Session.Changes();
         if (changes.Count == 0) y = Label(0f, y, width, "PhobosFramework_SetupNoChanges".Translate()) + Gap;
         else
@@ -457,7 +486,11 @@ public sealed class SetupView
             }
             y += Gap;
         }
-        y += KitText.Quiet(new Rect(0f, y, width, 60f), (ForColony ? "PhobosFramework_ColonySetupFinishText" : "PhobosFramework_SetupFinishText").Translate());
+        y += KitText.Quiet(new Rect(0f, y, width, 60f), (ForColony ? "PhobosFramework_ColonySetupFinishText" : "PhobosFramework_SetupFinishText").Translate()) + 6f;
+        // The guide, where a player's next question is answered (slice wz-s1, WZ10): its button on the bottom bar, and its key as they have it bound.
+        if (Guide.ModGuide.Pages.Count > 0)
+            y += KitText.Quiet(new Rect(0f, y, width, 60f), Guide.GuideMark.Key is { } key
+                ? "PhobosFramework_SetupGuideWhereKey".Translate(key.Named("KEY")) : "PhobosFramework_SetupGuideWhere".Translate());
         return y;
     }
 }

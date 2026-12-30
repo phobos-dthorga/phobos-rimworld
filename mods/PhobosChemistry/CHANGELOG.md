@@ -4,6 +4,23 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.38.1] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Whether its machines wear is asked by D'thorga Framework now**, with the same setting, since other machines share it.
+
+### Fixed
+
+- **A first step said that sour soil grows badly.** It does so only when you choose the full soil rules. The step now says what to study for a lime kiln, and what the kiln is for.
+- **The setup card tells of all the works the mod has now**, rocket propellants and crude oil among them. It spoke of fertiliser alone.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. With this version, D'thorga Framework must be 0.1037.0 or newer, or the question on wear is not asked.
+
 ## [0.38.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1036.0. The machines' side of the control desk, slice hm-s2.3 (docs/development/machines-and-chemistry/running-a-works.md, HM340 to HM343), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". No setting of D'thorga Chemistry's is added, removed or given a new default; D'thorga Framework has the one that goes with this.

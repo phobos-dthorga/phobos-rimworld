@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.208.1] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The setup card lists what the mod has now**: the Osprey, the Spartan, the gunship and the submarines too.
+- **The first steps no longer explain how a working vehicle is set up**, which its own button says when you need it.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.208.0] - 2026-12-30 - Draft
 
 What is concrete takes cement, with D'thorga Framework 0.1024.0, which it needs: slice hm-s6.2 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM276 and HM278), on the owner's go of 30 Dec 2026. The prices are the agent's, for the owner to revise. No setting is added, removed or given a new default.

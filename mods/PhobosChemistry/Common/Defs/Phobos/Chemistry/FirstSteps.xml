@@ -7,8 +7,9 @@
     <order>40</order>
     <steps>
       <li>
-        <text>Sour soil grows poorly. A {KILN} turns limestone or marble and wood into quicklime, which sweetens it.</text>
+        <text>After {LIMEBURNING}, a {KILN} needs no electricity: it makes quicklime from limestone or marble and wood, the first step towards fertiliser of your own.</text>
         <names>
+          <li><key>LIMEBURNING</key><research>PhobosResearch_LimeBurning</research></li>
           <li><key>KILN</key><thing>PhobosChemistry_LimeKiln</thing></li>
         </names>
       </li>

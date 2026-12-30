@@ -4,6 +4,24 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.24.1] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The first step on paddocks says that you need a tractor first.**
+- **The question on the Agricultural Frame's hay is a plain yes or no**, and says what each means.
+- **The setup card tells of soil care**, which needs no machine.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
+### Compatibility and limits
+
+- Needs D'thorga Framework 0.1037.0 or newer.
+
 ## [0.24.0] - 2026-12-28 - Draft
 
 Needs D'thorga Framework 0.958.0. Slice fh-s8 of docs/development/framework-homes.md, on the owner's direction of 28 Dec 2026 that a mod's own code lives in that mod: three files of the Framework's

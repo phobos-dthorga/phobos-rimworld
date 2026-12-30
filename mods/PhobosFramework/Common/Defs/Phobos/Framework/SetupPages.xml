@@ -4,7 +4,7 @@
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_Framework</defName>
     <label>D'thorga Framework</label>
-    <description>The base every D'thorga mod builds on: the air your colonists breathe, smoke in roofed rooms, and machines that rest when idle.</description>
+    <description>The base every D'thorga mod builds on, and a good deal of its own: air that smoke and gas can spoil, ditches and banks, towns that hold land and plan their raids, lines across the world map, and the D'thorga Guide.</description>
     <order>0</order>
     <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/getting-started.md</guideUrl>
   </Phobos.Framework.Setup.PhobosSetupPageDef>

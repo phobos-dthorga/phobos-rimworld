@@ -6,8 +6,8 @@
     <defName>PhobosSetupQ_BiotechMechPower</defName>
     <label>How much power do mech rechargers draw?</label>
     <description>The game's own small, flat figure, or power by the size of the mech charging, so a big mech can strain a small grid.</description>
-    <topic>PhobosSetupTopic_Basics</topic>
-    <order>75</order>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>120</order>
     <answers>
       <li>
         <key>gameFigure</key>

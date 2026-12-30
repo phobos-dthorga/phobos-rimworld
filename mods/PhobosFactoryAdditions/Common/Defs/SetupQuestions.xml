@@ -6,8 +6,8 @@
     <defName>PhobosSetupQ_FactoryWater</defName>
     <label>Do factory bills need piped water?</label>
     <description>Soup and mass-produced meals on the conveyor oven can draw water from your plumbing, and dirty water can make the food unsafe.</description>
-    <topic>PhobosSetupTopic_Basics</topic>
-    <order>70</order>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>110</order>
     <whenMods><li>Dubwise.DubsBadHygiene</li></whenMods>
     <answers>
       <li>

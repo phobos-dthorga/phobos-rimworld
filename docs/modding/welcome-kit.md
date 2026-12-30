@@ -186,14 +186,16 @@ same thing. Your settings window stays the master; the wizard only sets it:
 - **The long form** lists two to four `answers`, each setting several settings at once, and can wait on an earlier answer
   (`whenAnswers`) or on other mods being loaded (`whenMods`). D'thorga Farming's
   [`SetupQuestions.xml`](../../mods/PhobosFarming/Common/Defs/Phobos/Farming/SetupQuestions.xml) shows both forms.
-- **The topics** are D'thorga Framework's: `PhobosSetupTopic_Basics`, `_Vehicles`, `_Radio`, `_Trade`, `_Health` and `_Land`. A topic with
-  nothing to ask is passed over.
+- **The topics** are D'thorga Framework's: `PhobosSetupTopic_Basics`, `_Vehicles`, `_Aircraft`, `_Raids`, `_Radio`, `_World`, `_Trade`,
+  `_Health`, `_Fire` and `_Land`. A topic with nothing to ask is passed over.
+- **`<main>true</main>`** asks it on the short way too, where a player picks "The main questions". Without it, the play style answers it there.
+  Keep it for a choice that changes a whole colony.
 - **Raise a question's `version`** when it or its answers change, so players who answered the old one are asked again.
 
 ## 4. The new-colony page
 
 **There is nothing to write.** When a player starts a new colony, a page after the storyteller asks every question again, yours too, so
-they can set this colony up as they like. It starts with a choice of play style, then the topics, then a look over what changed.
+they can set this colony up as they like. It starts with a choice of play style and of how much to choose, then the topics, then a look over what changed.
 **Keep my settings** passes it by, leaving every setting as it was. Settings that need a restart are greyed there, with their reason.
 
 ## 5. First steps in a new colony

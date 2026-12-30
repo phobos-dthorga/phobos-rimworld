@@ -2,41 +2,67 @@
 <Defs>
   <!-- The setup wizard's topics (round two; docs/development/first-load-setup-wizard.md, the owner's card of 10 Dec 2026, "by topic"): each
        a step, with the questions any of our mods put in it. A topic with nothing to ask is passed over. A mod adds a question to a topic by
-       naming it; a new topic needs a good reason, as every one is a step more. -->
+       naming it; a new topic needs a good reason, as every one is a step more. The owner's cards of 31 Dec 2026 made them ten: raids and war, the
+       wider world and aircraft each have their own (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md, WZ2). The
+       first six Def names stay as they were, since another mod may name them. -->
   <Phobos.Framework.Setup.PhobosSetupTopicDef>
     <defName>PhobosSetupTopic_Basics</defName>
     <label>Before you start</label>
-    <description>Choices best made before a colony begins. Some take effect only after a restart: the game asks when you finish.</description>
+    <description>Which mods' things are ours, and how much you want to read. Some choices take effect only after a restart: the game asks when you finish.</description>
     <order>10</order>
   </Phobos.Framework.Setup.PhobosSetupTopicDef>
   <Phobos.Framework.Setup.PhobosSetupTopicDef>
     <defName>PhobosSetupTopic_Vehicles</defName>
-    <label>Vehicles and travel</label>
-    <description>How vehicles run, wear and break, and how they travel.</description>
+    <label>Vehicles on land and water</label>
+    <description>What a vehicle, a train or a submarine asks of you: how it runs, wears and breaks, and how it is mended.</description>
     <order>20</order>
   </Phobos.Framework.Setup.PhobosSetupTopicDef>
   <Phobos.Framework.Setup.PhobosSetupTopicDef>
-    <defName>PhobosSetupTopic_Radio</defName>
-    <label>Radio and the wider world</label>
-    <description>Who hears your calls, who warns you of trouble, and what can go wrong on the air.</description>
+    <defName>PhobosSetupTopic_Aircraft</defName>
+    <label>Aircraft</label>
+    <description>How aircraft fly, what can go wrong up there, and who can shoot at them.</description>
     <order>30</order>
   </Phobos.Framework.Setup.PhobosSetupTopicDef>
   <Phobos.Framework.Setup.PhobosSetupTopicDef>
-    <defName>PhobosSetupTopic_Trade</defName>
-    <label>Trade and towns</label>
-    <description>How the towns around you trade, lend and change.</description>
+    <defName>PhobosSetupTopic_Raids</defName>
+    <label>Raids and war</label>
+    <description>Who comes for you, how much warning you get, and what your own missiles and theirs can do.</description>
     <order>40</order>
   </Phobos.Framework.Setup.PhobosSetupTopicDef>
   <Phobos.Framework.Setup.PhobosSetupTopicDef>
-    <defName>PhobosSetupTopic_Health</defName>
-    <label>Health and danger</label>
-    <description>Burns, smoke and bad air, and how your colonists look after each other.</description>
+    <defName>PhobosSetupTopic_Radio</defName>
+    <label>Radio</label>
+    <description>Who hears whom, what spoils a signal, and how much your people do by themselves.</description>
     <order>50</order>
   </Phobos.Framework.Setup.PhobosSetupTopicDef>
   <Phobos.Framework.Setup.PhobosSetupTopicDef>
-    <defName>PhobosSetupTopic_Land</defName>
-    <label>Fields, weather and power</label>
-    <description>Your fields and the machines that work them, the weather, and saving power.</description>
+    <defName>PhobosSetupTopic_World</defName>
+    <label>Towns and the wider world</label>
+    <description>What the towns and people around you do when you are not looking: travel, letters, borders and the lines between places.</description>
     <order>60</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Trade</defName>
+    <label>Trade and industry</label>
+    <description>How towns trade with you and each other, what they build, and how good and hard times go round.</description>
+    <order>70</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Health</defName>
+    <label>Doctors and care</label>
+    <description>What your doctors may do without asking, and for whom.</description>
+    <order>80</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Fire</defName>
+    <label>Fire, gas and radiation</label>
+    <description>Smoke and bad air, heat and burns, and what stays in the body after a blast.</description>
+    <order>90</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Land</defName>
+    <label>Fields and machines</label>
+    <description>The soil your crops grow in, the weather over it, and the machines and power at home.</description>
+    <order>100</order>
   </Phobos.Framework.Setup.PhobosSetupTopicDef>
 </Defs>

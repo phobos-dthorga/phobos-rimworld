@@ -9,6 +9,12 @@
       <li>
         <text>A fire in a roofed room fills it with smoke that your colonists breathe. Let it clear before anyone sleeps or works there again.</text>
       </li>
+      <li>
+        <text>A ditch with an {BANK} behind it needs no research and no materials but the soil itself: cover for your people, and a wheeled vehicle has to go round.</text>
+        <names>
+          <li><key>BANK</key><thing>PhobosEarthwork_Bank</thing></li>
+        </names>
+      </li>
     </steps>
   </Phobos.Framework.Setup.PhobosFirstStepsDef>
 </Defs>

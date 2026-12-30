@@ -164,7 +164,7 @@ public static class SetupWizard
         LoadedModManager.GetMod<FrameworkMod>()?.WriteSettings();
     }
 
-    /// <summary>The seen-in-play note, one per case: opened, preset (a play style or an answer), finished, skipped. Its text is built only when wanted.</summary>
+    /// <summary>The seen-in-play note, one per case: opened, length (the short way or every question), preset (a play style or an answer), finished, skipped. Its text is built only when wanted.</summary>
     internal static void Note(string variant, Func<string> what)
     {
         if (Phobos.Framework.Seen.Wants("framework.setup-wizard", variant: variant)) Phobos.Framework.Seen.Note("framework.setup-wizard", what: what(), variant: variant);
@@ -214,6 +214,7 @@ public sealed class SetupSession
         Everything = everything;
         NoRestart = noRestart;
         FirstTime = FrameworkMod.Settings.setupSeen.Count == 0;
+        Full = everything && !noRestart;
         Style = SetupRule.Styles.Contains(FrameworkMod.Settings.setupStyle) ? FrameworkMod.Settings.setupStyle : SetupRule.Standard;
         ModCount = LoadedModManager.RunningModsListForReading.Count;
         OurModCount = LoadedModManager.RunningModsListForReading.Count(m => m.PackageId.StartsWith(OurPackagePrefix, StringComparison.OrdinalIgnoreCase));
@@ -258,8 +259,38 @@ public sealed class SetupSession
 
     bool Due(PhobosSetupQuestionDef question) => SetupWizard.Due(question, question.version);
 
-    /// <summary>The questions put to the player now: on the pathway, and new to them unless they asked for everything.</summary>
-    public IEnumerable<PhobosSetupQuestionDef> Asked => onPathway.Where(q => Everything || Due(q));
+    /// <summary>
+    /// Every question rather than the main ones (slice wz-s1, the owner's card of 31 Dec 2026, "Short or full"). The first showing and a new
+    /// colony's steps start short; opened from the settings window, it starts full, since a player who goes looking wants all of it.
+    /// </summary>
+    public bool Full { get; private set; }
+
+    /// <summary>
+    /// Only the main questions are put: never after an update, when the few that are new are all asked, nor where none of the mods loaded
+    /// has a main one, which would leave nothing to ask.
+    /// </summary>
+    bool ShortWay => AsksStyle && !Full && onPathway.Any(q => q.main && (Everything || Due(q)));
+
+    /// <summary>The questions put to the player now: on the pathway, new to them unless they asked for everything, and the main ones only on the short way.</summary>
+    public IEnumerable<PhobosSetupQuestionDef> Asked => onPathway.Where(q => SetupRule.Put(Everything, Due(q), ShortWay, q.main));
+
+    /// <summary>How many questions the short way leaves to the play style.</summary>
+    public int LeftToStyle => ShortWay ? onPathway.Count(q => (Everything || Due(q)) && !q.main) : 0;
+
+    /// <summary>How many questions each way puts, for the choice between them: the main ones, and all of them.</summary>
+    public (int Main, int All) Lengths()
+    {
+        List<PhobosSetupQuestionDef> all = onPathway.Where(q => Everything || Due(q)).ToList();
+        return (all.Count(q => q.main), all.Count);
+    }
+
+    /// <summary>The player picks how much to choose; no answer changes with it, only which questions are put.</summary>
+    public void SetFull(bool full)
+    {
+        if (Full == full) return;
+        Full = full;
+        SetupWizard.Note("length", () => full ? "every question" : "the main questions");
+    }
 
     /// <summary>The topics with a question put to the player, in order, each with its questions.</summary>
     public List<(PhobosSetupTopicDef Topic, List<PhobosSetupQuestionDef> Questions)> Topics() =>

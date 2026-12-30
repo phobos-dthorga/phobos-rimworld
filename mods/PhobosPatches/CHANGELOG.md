@@ -6,6 +6,19 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.72.1] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **What we found says that the helicopters' guns reach the ground** from the air with Combat Extended, and what we do with the Supplemental Framework for VTOL Vehicle.
+- **The question on pollution pumps is asked on the page about fields and machines**, not before you start.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.72.0] - 2026-12-31 - Draft
 
 The EA-6B Prowler's jamming button joins its Radio and radar tile on the command bar: slice gb-s7 (docs/development/screens-and-first-steps/gizmo-crowding.md). Needs D'thorga Framework 0.1035.0. No setting is added, removed or given a new default.

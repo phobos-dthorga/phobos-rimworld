@@ -9,7 +9,7 @@
     <label>Whose parts should our buildings and vehicles be built from?</label>
     <description>Some things of ours are built from parts: an engine, a fuel tank, tyres. Other mods may make such parts too.</description>
     <topic>PhobosSetupTopic_Basics</topic>
-    <order>20</order>
+    <order>30</order>
     <answers>
       <li>
         <key>others</key>
@@ -34,7 +34,8 @@
     <label>How much detail do you want to read?</label>
     <description>What vehicles, radios and medical equipment show when you look at them.</description>
     <topic>PhobosSetupTopic_Basics</topic>
-    <order>30</order>
+    <order>20</order>
+    <main>true</main>
     <answers>
       <li>
         <key>plain</key>
@@ -71,29 +72,11 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_KeepGameLogAlive</defName>
-    <label>Keep the game's log going after its message limit?</label>
-    <description>The game stops writing its log after 10,000 messages in a session, so a fault after that leaves no trace. Kept going, the log names the message that filled it.</description>
-    <topic>PhobosSetupTopic_Basics</topic>
-    <order>40</order>
-    <setting>framework.keepGameLogAlive</setting>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_GasSource</defName>
-    <label>Where should gases come from?</label>
-    <description>Smoke and fumes are taken from the game and other mods where they already exist, and ours fill in only where nothing else does.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>80</order>
-    <setting>framework.gasSourceMode</setting>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_MachinesSlowWhenHot</defName>
     <label>Should computers slow and stop when too hot?</label>
     <description>A computer's chips slow themselves from 85 °C and shut it down at 100 °C, as real ones do. Either way it warms its room.</description>
     <topic>PhobosSetupTopic_Land</topic>
-    <order>82</order>
+    <order>90</order>
     <gentle>false</gentle>
     <!-- Only with a mod that brings computers: D'thorga Radio Framework's desktop and server rack are the first (Framework 0.631.0). -->
     <whenAnyMod>
@@ -107,7 +90,7 @@
     <label>Should idle buildings use less power?</label>
     <description>A workbench, television, turret or powered door draws full power only while in use, and lights in empty rooms dim.</description>
     <topic>PhobosSetupTopic_Land</topic>
-    <order>80</order>
+    <order>100</order>
     <setting>framework.standbyPower</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -116,7 +99,7 @@
     <label>Should rain soak open fields?</label>
     <description>Rain wets the soil crops grow in outdoors. It only ever helps them grow.</description>
     <topic>PhobosSetupTopic_Land</topic>
-    <order>70</order>
+    <order>50</order>
     <setting>framework.rainSoaksFields</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -126,8 +109,8 @@
     <defName>PhobosSetupQ_NuclearTown</defName>
     <label>What should our nuclear missile do to a town you cannot see?</label>
     <description>When one of our nuclear missiles comes down on a town with no map open. A town you have a map of always takes the strike itself.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>90</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>140</order>
     <whenAnyMod>
       <li>PhobosDthorga.RadioFramework</li>
     </whenAnyMod>
@@ -135,20 +118,11 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_FrameworkMarkWhatIsNew</defName>
-    <label>Should our windows mark what changed since you last looked?</label>
-    <description>A small yellow dot beside a row that says something different from when you last had that window or tab open. Hold the mouse over the row to read what it said before.</description>
-    <topic>PhobosSetupTopic_Basics</topic>
-    <order>60</order>
-    <setting>framework.markWhatIsNew</setting>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_FrameworkShowNews</defName>
     <label>Should a mod's big news open on the main menu when it updates?</label>
     <description>Once for each piece of news, such as a new feature or something to do before you carry on with a colony. Either way, Read the news in D'thorga Framework's settings keeps all of it for you.</description>
     <topic>PhobosSetupTopic_Basics</topic>
-    <order>61</order>
+    <order>70</order>
     <setting>framework.showNews</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -157,7 +131,7 @@
     <label>Should starting a new colony offer these questions again?</label>
     <description>A page among a new colony's steps, after the storyteller, with the play style and these questions, so you can set them for the colony ahead. Next passes it by and changes nothing. They are the same settings for every colony.</description>
     <topic>PhobosSetupTopic_Basics</topic>
-    <order>62</order>
+    <order>60</order>
     <setting>framework.offerColonySetup</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -166,7 +140,7 @@
     <label>Should a new colony get a letter with its first steps?</label>
     <description>One letter, a couple of hours after landing, with the few things worth doing in the first days for the mods you have: what to build first, and what to watch for. Only in a new colony, never again.</description>
     <topic>PhobosSetupTopic_Basics</topic>
-    <order>63</order>
+    <order>50</order>
     <setting>framework.firstStepsLetter</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -177,8 +151,8 @@
     <defName>PhobosSetupQ_BeatenRaidsWeaken</defName>
     <label>Should a beaten raid weaken the town it came from?</label>
     <description>Raiders you down, kill or take prisoner are a loss for their town, which then sends less until it recovers.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>100</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>40</order>
     <whenAnyMod>
       <li>SmashPhil.VehicleFramework</li>
       <li>PhobosDthorga.RadioFramework</li>
@@ -191,8 +165,9 @@
     <defName>PhobosSetupQ_FactionsPlanAttacks</defName>
     <label>Should enemies plan their raids from their towns?</label>
     <description>An enemy with a grudge and a town gathers a raid there over some days, which you may hear of and strike first.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>101</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>20</order>
+    <main>true</main>
     <gentle>false</gentle>
     <whenAnyMod>
       <li>SmashPhil.VehicleFramework</li>
@@ -206,8 +181,8 @@
     <defName>PhobosSetupQ_LandShapesTowns</defName>
     <label>Should the land shape how big towns are?</label>
     <description>In a new world, towns on good land are more often big, and towns on poor land small.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>102</order>
+    <topic>PhobosSetupTopic_World</topic>
+    <order>50</order>
     <whenAnyMod>
       <li>SmashPhil.VehicleFramework</li>
       <li>PhobosDthorga.RadioFramework</li>
@@ -220,8 +195,8 @@
     <defName>PhobosSetupQ_FactionsHoldLand</defName>
     <label>Should factions hold the land round their towns?</label>
     <description>Each town, and each of your homes, holds the land round it as far as its people reach, shown on the world map.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>103</order>
+    <topic>PhobosSetupTopic_World</topic>
+    <order>60</order>
     <whenAnyMod>
       <li>SmashPhil.VehicleFramework</li>
       <li>PhobosDthorga.RadioFramework</li>
@@ -234,8 +209,8 @@
     <defName>PhobosSetupQ_CrossingSlowed</defName>
     <label>Should crossing others' land be slower?</label>
     <description>Your caravans, convoys and boats keep off another faction's roads and wait at its borders.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>104</order>
+    <topic>PhobosSetupTopic_World</topic>
+    <order>70</order>
     <gentle>false</gentle>
     <whenAnswers>
       <li><question>PhobosSetupQ_FactionsHoldLand</question><answers><li>true</li></answers></li>
@@ -252,8 +227,8 @@
     <defName>PhobosSetupQ_TravellersLoseWay</defName>
     <label>Can travellers lose their way in the dark?</label>
     <description>A caravan off the roads at night, on ground your colony has not crossed lately, can wander from its way.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>105</order>
+    <topic>PhobosSetupTopic_World</topic>
+    <order>80</order>
     <gentle>false</gentle>
     <whenAnyMod>
       <li>SmashPhil.VehicleFramework</li>
@@ -267,8 +242,8 @@
     <defName>PhobosSetupQ_Rescues</defName>
     <label>Can other factions be asked to help with a breakdown?</label>
     <description>When a vehicle or gravship of yours is stuck far away, a friendly faction can be called to bring what it needs.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>106</order>
+    <topic>PhobosSetupTopic_World</topic>
+    <order>90</order>
     <whenAnyMod>
       <li>SmashPhil.VehicleFramework</li>
       <li>PhobosDthorga.RadioFramework</li>
@@ -279,10 +254,10 @@
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_PowerLinesWear</defName>
-    <label>Should power lines on the world map wear and fall in storms?</label>
-    <description>Lines nobody looks after fall more often each year, and must be mended before they carry power again.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>110</order>
+    <label>Should power, fuel and water lines on the world map wear and fail?</label>
+    <description>Lines nobody looks after come down or leak more often each year, storms most of all, and must be mended before they carry anything again.</description>
+    <topic>PhobosSetupTopic_World</topic>
+    <order>120</order>
     <gentle>false</gentle>
     <setting>framework.powerLinesWear</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
@@ -291,8 +266,8 @@
     <defName>PhobosSetupQ_PowerLinesBurn</defName>
     <label>Can fallen power lines start fires?</label>
     <description>A live line that comes down in hot, dry country can set the land alight.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>111</order>
+    <topic>PhobosSetupTopic_World</topic>
+    <order>130</order>
     <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
     <harsh>true</harsh>
     <risk>moderate</risk>
@@ -302,9 +277,9 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_PowerLinesCut</defName>
     <label>Can enemies cut your power lines?</label>
-    <description>A hostile town near one of your lines may cut it or pull down a pole.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>112</order>
+    <description>A hostile town near one of your power, fuel or water lines may cut it, or pull down a dam or another power place nobody guards.</description>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>100</order>
     <harsh>true</harsh>
     <risk>moderate</risk>
     <setting>framework.powerLinesCut</setting>
@@ -314,8 +289,8 @@
     <defName>PhobosSetupQ_PowerLinesTapped</defName>
     <label>Can enemies tap your power lines?</label>
     <description>A hostile town near one of your lines may hang its own wire on it and take part of the power.</description>
-    <topic>PhobosSetupTopic_Land</topic>
-    <order>113</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>110</order>
     <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
     <harsh>true</harsh>
     <setting>framework.powerLinesTapped</setting>
@@ -324,9 +299,9 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_KeepOutOfBadAir</defName>
     <label>Should people keep out of smoke and carbon monoxide?</label>
-    <description>Nobody goes by themself where the air would harm them, and anyone caught in it gets out.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>90</order>
+    <description>Unless you order them, nobody walks into air that would harm them, and anyone caught in it gets out.</description>
+    <topic>PhobosSetupTopic_Fire</topic>
+    <order>20</order>
     <setting>framework.keepOutOfBadAir</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -334,8 +309,8 @@
     <defName>PhobosSetupQ_FiresNeedAir</defName>
     <label>Should fires in closed rooms run out of air?</label>
     <description>A fire in a closed room burns low and can go out; an open door or vent lets it burn on.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>91</order>
+    <topic>PhobosSetupTopic_Fire</topic>
+    <order>30</order>
     <setting>framework.firesNeedAir</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -343,8 +318,8 @@
     <defName>PhobosSetupQ_FlareUps</defName>
     <label>Can opening the door on a starved fire make it flare up?</label>
     <description>A hot room whose fire used up the air can burst into flame through the doorway when the door opens.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>92</order>
+    <topic>PhobosSetupTopic_Fire</topic>
+    <order>40</order>
     <gentle>false</gentle>
     <risk>moderate</risk>
     <whenAnswers>
@@ -353,33 +328,13 @@
     <setting>framework.flareUps</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_RadiationFromNuclear</defName>
-    <label>Should nuclear blasts from other mods give a dose of radiation?</label>
-    <description>Small nuclear weapons from other mods dose everyone near the flash, when a radiation model is loaded.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>95</order>
-    <gentle>false</gentle>
-    <setting>framework.radiationFromNuclear</setting>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_RadiationFromAntimatter</defName>
-    <label>Should antimatter blasts give a dose of radiation?</label>
-    <description>Antigrain shells, traps and warheads dose everyone near the flash, when a radiation model is loaded.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>96</order>
-    <gentle>false</gentle>
-    <setting>framework.radiationFromAntimatter</setting>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
   <!-- Framework 0.790.0 (the owner's card wm-track-figures): only with Vehicle Framework, where tracked vehicles can be. -->
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_TrackFigures</defName>
     <label>How fast should tanks' tracks wear?</label>
     <description>A tracked vehicle's pins wear and its tracks hang slack as it drives, and a mechanic sees to them now and then.</description>
     <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>85</order>
+    <order>30</order>
     <gentle>Gentler</gentle>
     <harsh>Harsher</harsh>
     <whenAnyMod>
@@ -392,10 +347,10 @@
     <defName>PhobosSetupQ_HelpersShotDown</defName>
     <label>Can help from other factions be shot down on its way?</label>
     <description>Supply drops and rescues flying to you can be shot down by your helpers' enemies.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>90</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>80</order>
     <harsh>true</harsh>
-    <risk>moderate</risk>
+    <risk>high</risk>
     <whenAnyMod>
       <li>SmashPhil.VehicleFramework</li>
       <li>PhobosDthorga.RadioFramework</li>
@@ -408,8 +363,8 @@
     <defName>PhobosSetupQ_CrashEnemies</defName>
     <label>Should enemies go after help that came down?</label>
     <description>Whoever shot it down sometimes sends people to where it fell, while you go there too.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>91</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>90</order>
     <harsh>true</harsh>
     <whenAnswers>
       <li><question>PhobosSetupQ_HelpersShotDown</question><answers><li>true</li></answers></li>
@@ -426,8 +381,8 @@
     <defName>PhobosSetupQ_BackblastHurts</defName>
     <label>Should a missile's launch backblast hurt people?</label>
     <description>Anyone close to a launcher when a missile lights is burnt and stunned.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>92</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>120</order>
     <gentle>false</gentle>
     <whenAnyMod>
       <li>PhobosDthorga.RadioFramework</li>
@@ -439,8 +394,8 @@
     <defName>PhobosSetupQ_MissilesNeedTwoKeys</defName>
     <label>Should a strike missile need two people to turn their keys?</label>
     <description>A strike fires only when two of your people, awake, calm and willing, turn their keys at the panel.</description>
-    <topic>PhobosSetupTopic_Vehicles</topic>
-    <order>93</order>
+    <topic>PhobosSetupTopic_Raids</topic>
+    <order>130</order>
     <whenAnyMod>
       <li>PhobosDthorga.RadioFramework</li>
     </whenAnyMod>
@@ -451,9 +406,64 @@
     <defName>PhobosSetupQ_MailPromisesBreak</defName>
     <label>Can promises made by mail be broken?</label>
     <description>A reply may promise goods or a visit by a day; a broken promise disappoints those who read it.</description>
-    <topic>PhobosSetupTopic_Radio</topic>
-    <order>140</order>
+    <topic>PhobosSetupTopic_World</topic>
+    <order>40</order>
     <gentle>false</gentle>
+    <whenMods><li>PhobosDthorga.RadioFramework</li></whenMods>
     <setting>framework.mailPromisesBreak</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Moved here from D'thorga Chemistry (slice wz-s1): the setting is the Framework's, and generators, computers and depots wear by it too. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_PlantPartsWear</defName>
+    <label>Should the parts of working machines wear?</label>
+    <description>The parts of our machines, such as a lime kiln or a generator hall, wear as they work, and the machine drifts out of adjustment. Builders mend them and researchers set them right.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>80</order>
+    <main>true</main>
+    <whenAnyMod><li>PhobosDthorga.Chemistry</li><li>SmashPhil.VehicleFramework</li><li>PhobosDthorga.RadioFramework</li></whenAnyMod>
+    <setting>framework.plantPartsWear</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadiationFromBlasts</defName>
+    <label>Should nuclear and antimatter blasts give a dose of radiation?</label>
+    <description>Everyone near the flash of another mod's small nuclear weapon, or of an antigrain shell, trap or warhead, takes a dose. Walls, rock and distance cut it.</description>
+    <topic>PhobosSetupTopic_Fire</topic>
+    <order>90</order>
+    <whenAnyMod><li>PhobosDthorga.Medical</li><li>Dubwise.Rimatomics</li></whenAnyMod>
+    <answers>
+      <li>
+        <key>none</key>
+        <label>Neither</label>
+        <description>A blast burns and breaks, and that is all.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>framework.radiationFromNuclear</setting><value>false</value></li>
+          <li><setting>framework.radiationFromAntimatter</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>nuclear</key>
+        <label>Nuclear weapons only</label>
+        <description>Antigrain stays as the game made it.</description>
+        <sets>
+          <li><setting>framework.radiationFromNuclear</setting><value>true</value></li>
+          <li><setting>framework.radiationFromAntimatter</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>both</key>
+        <label>Both</label>
+        <description>A blast you were close to can make you ill in the days after.</description>
+        <styles><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>framework.radiationFromNuclear</setting><value>true</value></li>
+          <li><setting>framework.radiationFromAntimatter</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

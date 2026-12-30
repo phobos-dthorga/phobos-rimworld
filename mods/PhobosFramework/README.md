@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1036.0, built 31 December 2026 for House D'thorga.
+Version 0.1037.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -24,9 +24,9 @@ Version 0.1036.0, built 31 December 2026 for House D'thorga.
   Expanded Framework** as well.
 - **The vehicle systems change every Vehicle Framework vehicle you have, from any mod.** To narrow that, set **Which vehicles** in
   **D'thorga Vehicle Systems**' settings **before you load a colony**: it needs a restart. Switching vehicles off later is safe.
-- **A setup wizard opens on the main menu the first time**: a page for each active D'thorga mod, what it does, what it
-  changes in other mods, and its settings to decide before a colony, presets first. **Skip setup** keeps your settings; **Setup and
-  introduction**, on the General page of this mod's settings, opens it again.
+- **A setup wizard opens on the main menu the first time**: what each active D'thorga mod does and changes in other mods, how you like
+  to play, and then the main questions (about 15) or every one. **Skip setup** keeps your settings; **Setup and introduction**, on the
+  General page of this mod's settings, opens it again.
 - **Settings to decide before a colony**: **Which vehicles** and **Parts for building** (both need a restart); **How engines and
   drivetrains work** (**Drivetrain shown, speeds unchanged** keeps every vehicle at its author's speed); the rule for an aircraft
   too heavy or too hot to lift off; and, for steam locomotives, **Boiler explosions** and **Realistic feed water**. The reasons

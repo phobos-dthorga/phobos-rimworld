@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The first-steps letter (D'thorga Framework 0.683.0, the welcome kit): in-world words, no mod or setting named. Agent-authored, held for the
+       owner's review. Each {KEY} is filled with the label of the Def its name gives. Slice wz-s1. -->
+  <Phobos.Framework.Setup.PhobosFirstStepsDef>
+    <defName>PhobosFirstSteps_VehicleSystems</defName>
+    <order>75</order>
+    <steps>
+      <li>
+        <text>A vehicle left standing for weeks may not start: its battery runs down. A {BENCH} makes the parts, kits and packs that keep vehicles going, so build one before you lean on a truck.</text>
+        <names>
+          <li><key>BENCH</key><thing>PhobosVehicles_PartsBench</thing></li>
+        </names>
+      </li>
+    </steps>
+  </Phobos.Framework.Setup.PhobosFirstStepsDef>
+</Defs>

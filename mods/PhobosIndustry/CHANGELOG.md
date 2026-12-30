@@ -4,6 +4,31 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Added
+
+- **A first step for a new colony**: where brown coal hides, and what a pit is good for.
+
+### Changed
+
+- **The setup card tells of the pits and of mines, farms and mills**, and opens the guide's page on pits. It spoke of halls alone.
+- **Whether bare coal catches fire is asked with fires**, and a gentle play style answers no.
+
+### Fixed
+
+- **The letter about smoke on your land is asked about only with Biotech**, which it needs.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
+### Compatibility and limits
+
+- Needs D'thorga Framework 0.1037.0 or newer.
+
 ## [0.14.1] - 2026-12-31 - Draft
 
 Brown coal and briquettes on D'thorga Chemistry's stockyard, slice hm-s5.4 (docs/development/machines-and-chemistry/heavy-lifts.md, HM256). No setting is added, removed or given a new default; Bare coal can burn now covers heaps as well, as its design said, and its words say so.

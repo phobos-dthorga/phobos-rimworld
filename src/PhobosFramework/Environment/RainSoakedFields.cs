@@ -8,8 +8,8 @@ namespace Phobos.Framework.Environment;
 
 /// <summary>
 /// Rain soaks open fields (Framework 0.269.0; the owner's cards of 23 Nov 2026, farming record SL10): the map's ground wetness, which
-/// rain fills within the hour, reaches the soil crops grow in. Off by default (owner: such things have cost noticeable performance
-/// before), and while off neither patch is in the game at all (<see cref="SwitchedPatch"/>), so it costs nothing.
+/// rain fills within the hour, reaches the soil crops grow in. On by default since the owner's card of 31 Dec 2026; while off neither patch is in
+/// the game at all (<see cref="SwitchedPatch"/>), so it costs nothing.
 /// <para>Where a mod keeps the soil's water, it is that mod's figure (owner: "Dub's is preferred when available"): its tie-in registers
 /// its own patch through <see cref="KeptBy"/>, which raises its figure while it rains and leaves the drying to it. Otherwise our own
 /// patch makes open ground more fertile in proportion to the map's figure, drying as it dries (owner: "otherwise our own code takes

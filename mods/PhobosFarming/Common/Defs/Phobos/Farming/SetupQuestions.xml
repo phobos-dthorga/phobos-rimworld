@@ -9,7 +9,7 @@
     <defName>PhobosSetupQ_FarmingHands</defName>
     <label>How should machines and hands share the fields?</label>
     <topic>PhobosSetupTopic_Land</topic>
-    <order>10</order>
+    <order>30</order>
     <answers>
       <li>
         <key>easier</key>
@@ -53,7 +53,8 @@
     <label>Can a field's soil be cared for?</label>
     <description>Ploughed, fed, limed and tested for a bigger harvest. A field nobody cares for gives what it does in the plain game, never less.</description>
     <topic>PhobosSetupTopic_Land</topic>
-    <order>20</order>
+    <order>10</order>
+    <main>true</main>
     <setting>farming.soilRules</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -62,7 +63,7 @@
     <defName>PhobosSetupQ_FarmingSoilEverywhere</defName>
     <label>Which fields have a soil to care for?</label>
     <topic>PhobosSetupTopic_Land</topic>
-    <order>30</order>
+    <order>20</order>
     <whenAnswers>
       <li><question>PhobosSetupQ_FarmingSoilRules</question><answers><li>FieldCare</li></answers></li>
     </whenAnswers>
@@ -86,8 +87,8 @@
   <!-- Farming 0.21.0: only while Dead Man's Switch - Legion is loaded, whose Agricultural Frame drops the hay. -->
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_FarmingFrameHay</defName>
-    <label>Which crops give the Agricultural Frame its extra hay?</label>
-    <description>Only crops that leave straw behind, such as grains and haygrass, or every plant it harvests, as its author made it.</description>
+    <label>Should only crops that leave straw give the Agricultural Frame extra hay?</label>
+    <description>On, only grains, haygrass and others that leave straw behind. Off, every plant it harvests, as its author made it.</description>
     <topic>PhobosSetupTopic_Land</topic>
     <order>40</order>
     <whenMods><li>Srxf.DeadManSwitch.Legion</li></whenMods>

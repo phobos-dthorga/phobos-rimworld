@@ -4,10 +4,12 @@
   <name>D'thorga Submarines</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.46.0</modVersion>
+  <modVersion>0.47.0</modVersion>
   <description>A great submarine of your own, in the making: a strategic missile boat inspired by the Typhoon, with two hulls side by side and her missile tubes ahead of the sail. She lies at a berth, modest outside and large inside, and her decks are yours to fit out.
 
-This first version holds no boat yet. It has a plain measuring hull, 9 by 45 cells, that players never build: it is there to measure what a hull of her size costs on a map before her pictures are made.
+She is a season's work for ten people, or bought whole from a seafaring faction. She dives to 400 metres, carries eight missile tubes that keep neighbours from war, and has a crew to feed, rest and look after. She needs a coast: a colony far from the sea will never have her.
+
+Safe to add to a running colony. Decide the setting Submarine build work before you lay her down.
 
 Needs Harmony, D'thorga Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society.
 

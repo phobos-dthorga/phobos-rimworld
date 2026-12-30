@@ -4,6 +4,18 @@ Maintained from 5 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Its two setup questions stand with the fields** they are about, after the soil.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.5.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.

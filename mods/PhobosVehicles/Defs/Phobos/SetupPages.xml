@@ -4,7 +4,7 @@
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_Vehicles</defName>
     <label>D'thorga Vehicles</label>
-    <description>Working vehicles of its own: the Talus tipper truck, the Ullage tanker, the Kelly drill rig, the Datum survey truck, the Busbar generator set, the Pintle trailers and the Billy field kitchen, the V-22 Osprey and the C-27J Spartan.</description>
+    <description>Working vehicles of its own: a tipper, a tanker, a drill rig, a survey truck, an excavator, a generator set, trailers and a field kitchen; the V-22 Osprey, the C-27J Spartan and the Spooky II gunship; and submarines for a colony by the sea, with a harbour for them.</description>
     <order>15</order>
     <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/working-vehicles.md</guideUrl>
   </Phobos.Framework.Setup.PhobosSetupPageDef>

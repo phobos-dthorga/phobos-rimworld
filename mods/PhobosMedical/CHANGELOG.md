@@ -6,6 +6,33 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.61.0] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Added
+
+- **What we found says that our heat round fires steps back** with Atmosphere Overhaul or Celsius, which work out the air's heat themselves.
+
+### Changed
+
+- **One question on smoke and carbon monoxide**, with three answers: neither, smoke only, or both. There was one on smoke alone, and none on the gas that can kill a sleeper.
+- **One question on fires heating the air**, for the open and for large rooms together.
+- **Fire, gas and radiation have a page of their own** in the setup wizard, apart from doctors and care.
+- **The nearest helper and fallout dust are no longer asked.** Both settings stay, as you set them.
+
+### Fixed
+
+- **The question on doctors giving medicine says what they give**: every medicine a condition calls for, not painkillers alone.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
+### Compatibility and limits
+
+- Needs D'thorga Framework 0.1037.0 or newer.
+
 ## [0.60.0] - 2026-12-30 - Draft
 
 For a colony of sixty and more: a person's care choices set for many people at once, and one button on the health tab. No setting is added or changed.

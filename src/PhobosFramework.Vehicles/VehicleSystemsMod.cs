@@ -906,6 +906,11 @@ public class VehicleSystemsMod : SettingsBookMod
         Tick("vehicles.slingWeather", "PhobosSling_SettingWeather", () => Settings.slingWeather, x => Settings.slingWeather = x, Defaults.slingWeather);
         Tick("vehicles.slingSlowFlight", "PhobosSling_SettingSlowFlight", () => Settings.slingSlowFlight, x => Settings.slingSlowFlight = x, Defaults.slingSlowFlight);
         Tick("vehicles.largeBombs", "PhobosVehicleSystems_SettingLargeBombs", () => Settings.largeBombs, x => Settings.largeBombs = x, Defaults.largeBombs);
+        // Slice wz-s1: "Only show me" in How much should vehicles ask of you, and the two dangers to and from aircraft nobody was asked about.
+        Tick("vehicles.showOnly", "PhobosVehicleSystems_SettingShowOnly", () => Settings.showOnly, x => Settings.showOnly = x, Defaults.showOnly);
+        Tick("vehicles.clusterDuds", "PhobosVehicleSystems_SettingClusterDuds", () => Settings.clusterDuds, x => Settings.clusterDuds = x, Defaults.clusterDuds);
+        Tick("vehicles.airDefenceSeesAircraft", "PhobosVehicleSystems_SettingAirDefenceSees", () => Settings.airDefenceSeesAircraft,
+            x => Settings.airDefenceSeesAircraft = x, Defaults.airDefenceSeesAircraft);
         Tick("vehicles.aircraftShotDown", "PhobosVehicleSystems_SettingShotDown", () => Settings.aircraftShotDown, x => Settings.aircraftShotDown = x, Defaults.aircraftShotDown);
         Tick("vehicles.heightIsArmour", "PhobosVehicleSystems_SettingHeightIsArmour", () => Settings.heightIsArmour, x => Settings.heightIsArmour = x, Defaults.heightIsArmour);
         Tick("vehicles.slingGroundCrew", "PhobosSling_SettingCrew", () => Settings.slingGroundCrew, x => Settings.slingGroundCrew = x, Defaults.slingGroundCrew);

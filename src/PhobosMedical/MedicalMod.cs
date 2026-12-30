@@ -51,7 +51,7 @@ public class MedicalMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Medical";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.60.0";
+    public const string ModVersion = "0.61.0";
     public const string LogPrefix = "[D'thorga Medical]";
 
     /// <summary>The five mods this one replaced: package ID, name, settings folder and Mod class (for the one-time import).</summary>
@@ -117,6 +117,9 @@ public class MedicalMod : SettingsBookMod
         // Medical 0.53.0: the settings that shape how a colony goes, from the backlog of 18 Dec 2026; the rest stay in the settings window
         // (config/setup-coverage.json says why for each).
         Tick("medical.smoke", "PhobosBurns_SettingSmoke", () => Settings.burns.smoke, x => Settings.burns.smoke = x, d.burns.smoke);
+        // Medical 0.61.0 (slice wz-s1): asked with smoke, one question for what a fire puts in the air.
+        Tick("medical.carbonMonoxide", "PhobosBurns_SettingCarbonMonoxide", () => Settings.burns.carbonMonoxide, x => Settings.burns.carbonMonoxide = x,
+            d.burns.carbonMonoxide);
         Tick("medical.fireHeatIndoors", "PhobosBurns_SettingFireHeatIndoors", () => Settings.burns.fireHeatIndoors, x => Settings.burns.fireHeatIndoors = x,
             d.burns.fireHeatIndoors);
         Tick("medical.dosing", "PhobosDosing_SettingEnabled", () => Settings.dosing.enabled, x => Settings.dosing.enabled = x, d.dosing.enabled);

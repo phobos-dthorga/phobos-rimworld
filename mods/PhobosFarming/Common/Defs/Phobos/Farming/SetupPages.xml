@@ -4,7 +4,7 @@
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_Farming</defName>
     <label>D'thorga Farming</label>
-    <description>Machines that work your fields: mark a growing zone as a paddock, and tractors plough, cultivate and sow it, and a combine harvester cuts it, row by row, by themselves.</description>
+    <description>Machines that work your fields: mark a growing zone as a paddock, and tractors plough, cultivate and sow it, and a combine harvester cuts it, row by row, by themselves. Soil can be tested, limed and fed for bigger harvests, whether or not you have a machine.</description>
     <order>40</order>
     <version>2</version>
     <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/farming.md</guideUrl>

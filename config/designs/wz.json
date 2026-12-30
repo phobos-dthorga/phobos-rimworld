@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "wz",
+    "title": "The setup wizard, the guide and every setting, audited",
+    "records": ["docs/development/screens-and-first-steps/wizard-guide-settings-audit.md"]
+  },
+  "slices": [
+    {
+      "id": "wz-s1",
+      "name": "The setup wizard: short or full, ten topics, the questions that were missing, cards, tie-in lines and first steps brought up to date",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "Short or full (Recommended); Two new topics (Recommended); Yes, four answers (Recommended); One question, three answers (Recommended)"},
+      "touches": ["src/PhobosFramework/Setup/", "src/PhobosFramework/Rules/SetupRule.cs", "mods/", "config/setup-coverage.json", "record: docs/development/archive/welcome-kit.md"],
+      "rows": ["WZ1-WZ10"],
+      "tests": ["3991", "3992", "3993", "3994"],
+      "built": [{"mod": "PhobosFramework", "version": "0.1037.0"}, {"mod": "PhobosRadioFramework", "version": "0.625.0"}, {"mod": "PhobosMedical", "version": "0.61.0"}, {"mod": "PhobosSubmarines", "version": "0.47.0"}, {"mod": "PhobosIndustry", "version": "0.15.0"}, {"mod": "PhobosFarming", "version": "0.24.1"}, {"mod": "PhobosVehicles", "version": "0.208.1"}, {"mod": "PhobosPatches", "version": "0.72.1"}, {"mod": "PhobosChemistry", "version": "0.38.1"}, {"mod": "PhobosWeather", "version": "0.5.1"}, {"mod": "PhobosFactoryAdditions", "version": "0.23.4"}]
+    },
+    {
+      "id": "wz-s2",
+      "name": "Settings whose words were wrong, four faults behind them, and one tick for carbon monoxide in place of the gas source",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "Missile losses always count (Recommended); Replace with one tick (Recommended); Change the words (Recommended)"},
+      "touches": ["src/PhobosFramework/", "src/PhobosFramework.World/", "src/PhobosRadio/", "src/PhobosMedical/", "src/PhobosPatches.Irbm/", "mods/", "config/setup-coverage.json"],
+      "rows": ["WZ12-WZ19"]
+    },
+    {
+      "id": "wz-s3",
+      "name": "The long settings pages split by subject, and a setting that needs another greyed with its reason",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "Split and grey (Recommended)"},
+      "after": ["wz-s2"],
+      "touches": ["src/PhobosFramework/FrameworkMod.cs", "src/PhobosFramework.Vehicles/VehicleSystemsMod.cs", "src/PhobosRadio/RadioMod.cs", "src/PhobosMedical/", "mods/"],
+      "rows": ["WZ21-WZ23"]
+    },
+    {
+      "id": "wz-s4",
+      "name": "Four presets for how much doctors decide, in the wizard and above the triage settings",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "Four presets (Recommended)"},
+      "after": ["wz-s1"],
+      "touches": ["src/PhobosMedical/", "mods/PhobosMedical/"],
+      "rows": ["WZ20"]
+    },
+    {
+      "id": "wz-s5",
+      "name": "Every thing a player selects opens a guide page, and what the pages lacked or had wrong is mended",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "I call for an audit; the guide's four parts chosen by card"},
+      "touches": ["docs/player-guide/"],
+      "rows": ["WZ24", "WZ25"]
+    },
+    {
+      "id": "wz-s6",
+      "name": "The kit's guide coverage check, its report of out-of-date pages, and a setup card's features with no bare numbers",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "A check for things with no page (Recommended), A report of out-of-date pages (Recommended)"},
+      "after": ["wz-s5"],
+      "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/guide/"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/welcome/"}, "config/gate.json", "record: docs/development/screens-and-first-steps/in-game-guide.md"],
+      "rows": ["WZ11", "WZ26", "WZ27"]
+    },
+    {
+      "id": "wz-s7",
+      "name": "Lessons in the game's Learning Helper for the dozen most complex machines",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "Lessons in the Learning Helper"},
+      "after": ["wz-s5"],
+      "touches": ["src/PhobosFramework/Guide/", "mods/", "record: docs/development/screens-and-first-steps/in-game-guide.md"],
+      "rows": ["WZ28"]
+    },
+    {
+      "id": "wz-s8",
+      "name": "\"Different from vanilla\" sections on each main guide page",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "\"Different from vanilla\" sections"},
+      "after": ["wz-s5"],
+      "touches": ["docs/player-guide/", "record: docs/development/screens-and-first-steps/in-game-guide.md"],
+      "rows": ["WZ29"]
+    }
+  ]
+}

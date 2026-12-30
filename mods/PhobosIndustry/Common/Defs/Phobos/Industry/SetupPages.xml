@@ -4,8 +4,9 @@
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_Industry</defName>
     <label>D'thorga Industry</label>
-    <description>Other people's towns build halls inside their walls to work their goods into dearer ones, enlarge those that do well and close those that do badly, each for a reason you can read.</description>
+    <description>The world's towns build halls, mines, farms and mills of their own, enlarge those that do well and close those that do badly, each for a reason you can read. And you can dig brown coal on the world map, in a pit your caravans open.</description>
     <order>45</order>
     <version>1</version>
+    <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/pits.md</guideUrl>
   </Phobos.Framework.Setup.PhobosSetupPageDef>
 </Defs>

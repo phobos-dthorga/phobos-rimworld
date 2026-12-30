@@ -24,7 +24,7 @@
 
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_VehiclesVehicleRaid</defName>
-    <description>When its mod presets load at start-up, its outlander and pirate raids, settlements, outposts and ambushes can bring our armed vehicles and those of other vehicle mods; its Auto-fill leaves our work vehicles out.</description>
+    <description>When its mod presets load at start-up, its outlander and pirate raids, settlements, outposts and ambushes can bring our armed vehicles and those of other vehicle mods, and a raid brings only what its town has; its Auto-fill leaves our work vehicles out.</description>
     <packageIds><li>gabrieel1482.raidvehicleframework</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 </Defs>

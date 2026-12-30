@@ -4,6 +4,39 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1037.0] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole for the first time: slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's request of 31 Dec 2026 and twelve cards the same day ("Short or full"; "Two new topics"; "One question, three answers"; the play styles). Which questions are on the short way, which are no longer asked, and every word are the agent's, for the owner to revise. One default changes: **Rain soaks open fields** is on for a colony that never chose it (it was off); a choice already saved stays. No setting is added or removed.
+
+### Added
+
+- **The setup wizard has a short way.** After your play style it asks how much you want to choose: the main questions, about 15, or every one. On the short way your play style answers the rest, and the last page says how many and opens them if you like. From Mod settings it still opens with every question.
+- **Questions that were missing.** How much submarines ask of you, whether duds of cluster bombs lie about, whether another mod's air defences fire at aircraft, and an answer "Only show me" to how much vehicles should ask of you.
+- **Two new first steps**: a ditch and a bank as cover that wheeled vehicles must go round, and a parts bench before you lean on a truck.
+- **The last page names the D'thorga Guide**, with where its button is and its key.
+
+### Changed
+
+- **Ten subjects in the wizard, better sorted.** Raids and war, Towns and the wider world, and Aircraft are pages of their own, and every question stands where you would look for it.
+- **Rain soaks open fields is on by default.** Outdoor fields grow a little better after rain. A choice you already saved stays as it is.
+- **A gentle start is gentler**: bare coal does not catch fire by itself, fires do not heat the open air, and radio terminals make no radio noise.
+- **Some questions are no longer asked**, since nothing you plan hangs on them: the game's log, marks for what is new, how long an aircraft circles without its link, whose searchlight three helicopters carry, and where gases come from. Each setting is still in Mod settings.
+- **Two questions about radiation from blasts are one**, and whether machines wear is asked with any mod that has such machines.
+
+### Fixed
+
+- **Questions that could change nothing in your game are no longer asked**: nuclear and antimatter doses ask only with D'thorga Medical, and bombs of several tonnes only with D'thorga Vehicles.
+- **Wrong words in several questions**, among them a gale, which strains a sling and does not forbid the lift, fuel that thickens in deep cold, and lines on the world map, which carry fuel and water too.
+
+### For modders
+
+- **A setup question can be on the short way**, with main set to true in its Def. A question with none is asked on the full way alone.
+- **Four new setup topics**: PhobosSetupTopic_Aircraft, PhobosSetupTopic_Raids, PhobosSetupTopic_World and PhobosSetupTopic_Fire. The six older names stand.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. The wizard opens once more for the questions that are new, and leaves every answer you gave.
+
 ## [0.1036.0] - 2026-12-31 - Draft
 
 The control desk of a works, slice hm-s2.3 (docs/development/machines-and-chemistry/running-a-works.md, HM340 to HM343), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". The owner chose, by card, a desktop computer as the desk, one data cable to any machine, a short look every six hours, and an order that runs by itself. The hours seen ahead and the hour between steps are the agent's, authored, for the owner to revise. **One setting is new**: Computers start and stop machines, on, under Machines in D'thorga Framework's settings.

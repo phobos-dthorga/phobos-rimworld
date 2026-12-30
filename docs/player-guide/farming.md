@@ -111,7 +111,7 @@ Without Dubs Bad Hygiene nothing feeds phosphorus.
 | **Send our soil readings**, answering a town's news | Once a field has been tested in the last 60 days | The town's next good harvest is likelier for 15 days |
 | Ask for **its growers' advice** | A town on rich land that knows you | For 15 days your fields in care at that home give 8% more |
 
-**Rain soaks open fields** (a D'thorga Framework setting, **off by default**, under **Fields**): on, rain wets the soil outdoors
+**Rain soaks open fields** (a D'thorga Framework setting, **on by default**, under **Fields**): rain wets the soil outdoors
 within the hour, and wet soil makes crops grow faster, never slower. Any growing zone outdoors gains, paddock or not. With Dubs Bad
 Hygiene it fills Dubs' own irrigation (its **Rain irrigation** option must be on too), which dries as Dubs dries it; without it, our
 own figure dries over the following hours.

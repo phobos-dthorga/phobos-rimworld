@@ -8,7 +8,7 @@
     <label>Where should the weather card stand?</label>
     <description>A small card with the days ahead, on every map with a barometer or a weather screen.</description>
     <topic>PhobosSetupTopic_Land</topic>
-    <order>40</order>
+    <order>70</order>
     <setting>framework.weatherCard</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -17,7 +17,7 @@
     <label>Should you be warned of frost?</label>
     <description>The evening before a night cold enough to cost you crops, a letter says which and about how many. It needs a weather screen that is read in the mornings.</description>
     <topic>PhobosSetupTopic_Land</topic>
-    <order>50</order>
+    <order>60</order>
     <setting>framework.frostWarnings</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

@@ -4,7 +4,7 @@
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_Medical</defName>
     <label>D'thorga Medical</label>
-    <description>Burns and smoke that matter, doctors who dose and operate on their own, and hospital and field equipment to treat it all. Built to sit beside More Injuries and Combat Extended; neither is required.</description>
+    <description>Burns, smoke, bad air and radiation that matter, doctors who dose, operate and replace parts as far as you let them, and hospital and field equipment to treat it all. Built to sit beside More Injuries and Combat Extended; neither is required.</description>
     <order>30</order>
     <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/medical.md</guideUrl>
   </Phobos.Framework.Setup.PhobosSetupPageDef>

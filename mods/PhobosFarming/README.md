@@ -7,7 +7,7 @@ harvester cuts it, row by row by themselves.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.24.0, built 28 December 2026 for House D'thorga.
+Version 0.24.1, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -99,7 +99,7 @@ In **Options > Mod settings > D'thorga Farming**.
 | Every growing zone, not paddocks alone | On: every growing zone has a soil to care for, so a colony with no machines can feed and lime its fields too. Off: only paddocks | Off |
 | Agricultural Frame: hay only from straw crops | With The Dead Man's Switch - Legion. On: its Agricultural Frame's extra hay comes only from crops that leave straw (grains, peas, chickpeas, canola, corn, sunflowers, haygrass). Off: hay from every plant, as its author made it | On |
 
-**Rain soaks open fields**, which helps any outdoor growing zone, is a D'thorga Framework setting (under **Fields**, off by
+**Rain soaks open fields**, which helps any outdoor growing zone, is a D'thorga Framework setting (under **Fields**, on by
 default).
 
 ## More

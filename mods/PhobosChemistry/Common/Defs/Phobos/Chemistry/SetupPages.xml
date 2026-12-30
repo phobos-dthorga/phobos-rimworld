@@ -4,7 +4,7 @@
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_Chemistry</defName>
     <label>D'thorga Chemistry</label>
-    <description>A fertiliser works: a lime kiln that needs no electricity, and four machines that make urea out of water, air and the kiln's gas. Each is worked out from the real chemistry, and you can look inside and watch.</description>
+    <description>Works that make things by the real chemistry: lime and fertiliser from stone, wood, water and air, rocket propellants, and with Rimefeller, crude oil. Machines join by pipes, wear and are tuned, and you can look inside each one and watch.</description>
     <order>45</order>
     <version>1</version>
     <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/chemistry.md</guideUrl>

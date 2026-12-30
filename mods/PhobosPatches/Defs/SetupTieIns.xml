@@ -31,14 +31,14 @@
   <!-- Mods/HindHelicopter, Mods/AircraftRearm -->
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_PatchesHind</defName>
-    <description>It is built from a bare shell plus engines, rotors, avionics and other parts made separately, and its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Shturm missiles are built from parts at their real weight.</description>
+    <description>It is built from a bare shell plus engines, rotors, avionics and other parts made separately, and its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Shturm missiles are built from parts at their real weight, and its guns reach the ground from the air.</description>
     <packageIds><li>potemkinvillager.mi24hindhelicopter</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 
   <!-- Mods/MongooseHelicopter, Mods/HellfireMissile, Mods/AircraftRearm -->
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_PatchesMongoose</defName>
-    <description>It is built from a bare shell plus engines, rotors, avionics and other parts made separately, and its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Hellfire missiles are built around a seeker head, at their real weight.</description>
+    <description>It is built from a bare shell plus engines, rotors, avionics and other parts made separately, and its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Hellfire missiles are built around a seeker head, at their real weight, and its gun reaches the ground from the air.</description>
     <packageIds><li>potemkinvillager.mongooseattackhelicopter</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 
@@ -56,13 +56,13 @@
 
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_PatchesTransportHelicopters</defName>
-    <description>Its helicopters are built from a bare shell plus engines, rotors, avionics and other parts made separately.</description>
+    <description>Its helicopters are built from a bare shell plus engines, rotors, avionics and other parts made separately. With Combat Extended, their door guns reach the ground from the air.</description>
     <packageIds><li>potemkinvillager.transporthelicopters</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_PatchesAttackHelicopters</defName>
-    <description>Its Apache, Alligator and SuperCobra are built from a bare shell plus engines, rotors, avionics and other parts made separately. With Combat Extended, the Apache's and Alligator's missiles are made from what they weigh, and the SuperCobra's rockets can be made at The Dead Man's Switch's ammunition fabricator too.</description>
+    <description>Its Apache, Alligator and SuperCobra are built from a bare shell plus engines, rotors, avionics and other parts made separately. With Combat Extended, the Apache's and Alligator's missiles are made from what they weigh, and the SuperCobra's rockets can be made at The Dead Man's Switch's ammunition fabricator too, and their guns reach the ground from the air.</description>
     <packageIds><li>potemkinvillager.attackhelicopters</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 
@@ -167,5 +167,10 @@
     <defName>PhobosTieIn_PatchesOutposts</defName>
     <description>Its outposts cannot be founded from a caravan carrying a vehicle, which could leave the outpost empty and lose the caravan.</description>
     <packageIds><li>OskarPotocki.VanillaFactionsExpanded.Core</li><li>SmashPhil.VehicleFramework</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesVtolSupplemental</defName>
+    <description>Its loading jobs count as Rearm and refuel, and aircraft we build from parts keep our cost, not both.</description>
+    <packageIds><li>potemkinvillager.vtolsupplemental</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 </Defs>

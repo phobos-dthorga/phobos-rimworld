@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The first-steps letter (D'thorga Framework 0.683.0, the welcome kit): in-world words, no mod or setting named. Agent-authored, held for the
+       owner's review. Each {KEY} is filled with the label of the Def its name gives. Slice wz-s1. -->
+  <Phobos.Framework.Setup.PhobosFirstStepsDef>
+    <defName>PhobosFirstSteps_Industry</defName>
+    <order>45</order>
+    <steps>
+      <li>
+        <text>Low, wet ground can hide {COAL}. Stop a caravan there and survey it: a pit feeds your fires for years, where wood runs out.</text>
+        <names>
+          <li><key>COAL</key><thing>PhobosBrownCoal</thing></li>
+        </names>
+      </li>
+    </steps>
+  </Phobos.Framework.Setup.PhobosFirstStepsDef>
+</Defs>

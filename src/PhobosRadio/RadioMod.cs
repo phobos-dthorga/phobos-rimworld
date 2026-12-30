@@ -748,6 +748,12 @@ public class RadioMod : SettingsBookMod
             () => Settings.seaTraffic, x => Settings.seaTraffic = x, defaults.seaTraffic,
             (Physics.GroundTrafficAmount[])System.Enum.GetValues(typeof(Physics.GroundTrafficAmount)), x => ("PhobosRadio_SeaTraffic" + x).Translate());
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
+        // Slice wz-s1: the wizard asks which machines are noisy, computers among them, and whether things in orbit stay hidden until found.
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.machineNoiseDepth", this, () => "PhobosRadio_SettingMachineNoiseDepth".Translate(), null,
+            () => Settings.machineNoiseDepth, x => Settings.machineNoiseDepth = x, defaults.machineNoiseDepth,
+            (Physics.NoiseGuessDepth[])System.Enum.GetValues(typeof(Physics.NoiseGuessDepth)), x => ("PhobosRadio_MachineNoiseDepth" + x).Translate());
+        Tick("radio.orbitFoundOnlyByRadar", "PhobosRadio_SettingOrbitFoundOnlyByRadar", () => Settings.orbitFoundOnlyByRadar, x => Settings.orbitFoundOnlyByRadar = x,
+            defaults.orbitFoundOnlyByRadar);
         Tick("radio.strongSignalsSpoilTelevision", "PhobosRadio_SettingStrongSignalsSpoilTelevision", () => Settings.strongSignalsSpoilTelevision,
             x => Settings.strongSignalsSpoilTelevision = x, defaults.strongSignalsSpoilTelevision);
         Tick("radio.stationBatteriesWear", "PhobosRadio_SettingStationBatteriesWear", () => Settings.stationBatteriesWear,

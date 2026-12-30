@@ -144,6 +144,12 @@ public static class SetupRule
         return errors;
     }
 
+    /// <summary>
+    /// Whether a question on the pathway is put to the player: one they asked for (<paramref name="everything"/>) or have not seen
+    /// (<paramref name="due"/>), and, on the short way, only a main one. The rest are answered all the same, by the play style.
+    /// </summary>
+    public static bool Put(bool everything, bool due, bool shortWay, bool main) => (everything || due) && (!shortWay || main);
+
     /// <summary>The things not yet seen, in the order given: tie-ins found since the player last finished the wizard.</summary>
     public static List<string> NotSeen(IEnumerable<string> things, IReadOnlyDictionary<string, int> seen) =>
         things.Where(t => !seen.ContainsKey(t)).ToList();

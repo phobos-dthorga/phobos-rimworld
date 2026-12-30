@@ -75,9 +75,10 @@ public class FrameworkSettings : ModSettings
     public int standbyPercent = Rules.StandbyPowerRule.DefaultStandbyPercent;
     /// <summary>Animals light the rooms they walk into (agent default: off, as LightsOut's own default).</summary>
     public bool standbyAnimalsLight;
-    /// <summary>Rain soaks open fields (Environment/RainSoakedFields; the owner's cards of 23 Nov 2026, farming record SL10: off by default, as
-    /// such things have cost noticeable performance before). Changes at once: its patches go in and come out with it.</summary>
-    public bool rainSoaksFields;
+    /// <summary>Rain soaks open fields (Environment/RainSoakedFields; the owner's cards of 23 Nov 2026, farming record SL10). On by default
+    /// since the owner's card of 31 Dec 2026 (slice wz-s1); off until then, as such things had cost noticeable performance before. Changes at once: its
+    /// patches go in and come out with it.</summary>
+    public bool rainSoaksFields = true;
     /// <summary>A prompt radiation dose from nuclear blasts that carry a PhobosRadiationBurst (Health/RadiationBursts; owner, 27 Nov 2026,
     /// docs/development/radiation-bursts.md). On by default: graded moderate, agent default for the owner to confirm.</summary>
     public bool radiationFromNuclear = true;
@@ -331,7 +332,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref standbyDoors, "PhobosFramework_StandbyDoors", true);
         Scribe_Values.Look(ref standbyPercent, "PhobosFramework_StandbyPercent", Rules.StandbyPowerRule.DefaultStandbyPercent);
         Scribe_Values.Look(ref standbyAnimalsLight, "PhobosFramework_StandbyAnimalsLight", false);
-        Scribe_Values.Look(ref rainSoaksFields, "PhobosFramework_RainSoaksFields", false);
+        Scribe_Values.Look(ref rainSoaksFields, "PhobosFramework_RainSoaksFields", true);
         Scribe_Values.Look(ref radiationFromNuclear, "PhobosFramework_RadiationFromNuclear", true);
         Scribe_Values.Look(ref radiationFromAntimatter, "PhobosFramework_RadiationFromAntimatter", true);
         Scribe_Values.Look(ref capsuleGrade, "PhobosFramework_CapsuleGrade", Rules.CapsuleGrade.Realistic);
@@ -436,7 +437,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1036.0";
+    public const string ModVersion = "0.1037.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 

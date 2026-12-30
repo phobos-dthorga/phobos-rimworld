@@ -45,4 +45,14 @@
     <description>Its air defences see and fire on aircraft flying over the world map, you are warned before flying into them, and aircraft stay grounded at a base whose alarm has tripped.</description>
     <packageIds><li>SmashPhil.VehicleFramework</li><li>Aoba.DeadManSwitch.Expedition</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehicleSystemsCombatExtended</defName>
+    <description>Aircraft in the air are out of reach of short guns, theirs and yours, and an EMP stalls vehicles again.</description>
+    <packageIds><li>SmashPhil.VehicleFramework</li><li>CETeam.CombatExtended</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehicleSystemsHardBurn</defName>
+    <description>Its burns and collisions slide a vehicle nobody chained down aboard a ship, and its bulkheads never close on one.</description>
+    <packageIds><li>SmashPhil.VehicleFramework</li><li>cjessop.hardburnoverhaul</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
 </Defs>

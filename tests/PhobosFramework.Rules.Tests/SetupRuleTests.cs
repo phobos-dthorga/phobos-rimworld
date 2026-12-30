@@ -167,6 +167,17 @@ public class SetupRuleTests
             ("drones", YesNo, When("fly", "maybe")),
         })[0]);
 
+    [Theory]
+    [InlineData(false, true, false, false, true)] // new after an update: asked, main or not
+    [InlineData(false, false, false, true, false)] // seen before, and not asked for
+    [InlineData(true, false, false, false, true)] // every question
+    [InlineData(true, true, true, false, false)] // the short way leaves it to the play style
+    [InlineData(true, true, true, true, true)]
+    [InlineData(false, true, true, true, true)]
+    [InlineData(false, false, true, true, false)]
+    public void TheShortWayPutsOnlyTheMainQuestions(bool everything, bool due, bool shortWay, bool main, bool put) =>
+        Assert.Equal(put, SetupRule.Put(everything, due, shortWay, main));
+
     [Fact]
     public void ThingsNotSeenKeepTheirOrder() => Assert.Equal(new[] { "rimpacts", "ce" }, SetupRule.NotSeen(new[] { "rimpacts", "Radio", "ce" }, Seen));
 }

@@ -11,7 +11,7 @@
   <PhobosFramework_SetupStepOf>Step {STEP} of {COUNT}</PhobosFramework_SetupStepOf>
 
   <PhobosFramework_SetupWelcomeTitle>Welcome to D'thorga</PhobosFramework_SetupWelcomeTitle>
-  <PhobosFramework_SetupWelcome>This sets up the D'thorga mods you have. First, what they are and how they work with the other mods you have loaded. Then a few questions, chosen by which mods you have: how you like to play, and the choices worth making before a colony begins. Some answers lead to more questions, and some to none.\n\nEvery choice here is also in Options > Mod settings, where you can change it later. "Skip setup" keeps your settings as they are.</PhobosFramework_SetupWelcome>
+  <PhobosFramework_SetupWelcome>This sets up the D'thorga mods you have. First, what they are and how they work with the other mods you have loaded. Then how you like to play, and the questions for the mods you have: the main ones only, or every one, as you choose. Some answers lead to more questions, and some to none.\n\nEvery choice here is also in Options > Mod settings, where you can change it later. "Skip setup" keeps your settings as they are.</PhobosFramework_SetupWelcome>
   <PhobosFramework_SetupWelcomeAgain>Something is new since you last finished this: a question, a mod of ours, or a mod we work with that you have added. Only what is new is asked; everything else stays as you set it.\n\n"Skip setup" keeps your settings as they are.</PhobosFramework_SetupWelcomeAgain>
   <PhobosFramework_SetupWelcomeEverything>Everything is here: each mod of ours, each mod we work with, and each question for the mods you have, with the answers you gave last time. Change what you like, then press Finish on the last step.\n\n"Skip setup" keeps your settings as they are.</PhobosFramework_SetupWelcomeEverything>
   <PhobosFramework_SetupModsFound>You have {COUNT} mods loaded, {OURS} of them ours. Ours work with the others in {TIEINS} ways worth knowing.</PhobosFramework_SetupModsFound>
@@ -37,6 +37,18 @@
   <PhobosFramework_SetupStyleStandardDesc>As the mods are made to be played: each question's recommended answer.</PhobosFramework_SetupStyleStandardDesc>
   <PhobosFramework_SetupStyleHarsh>Harsh</PhobosFramework_SetupStyleHarsh>
   <PhobosFramework_SetupStyleHarshDesc>Closer to the real thing, losses included: where a question has a harsher answer, it is picked.</PhobosFramework_SetupStyleHarshDesc>
+
+  <!-- Slice wz-s1 (the owner's card of 31 Dec 2026, "Short or full"). -->
+  <PhobosFramework_SetupLengthTitle>How much do you want to choose?</PhobosFramework_SetupLengthTitle>
+  <PhobosFramework_SetupLengthShort>The main questions ({COUNT})</PhobosFramework_SetupLengthShort>
+  <PhobosFramework_SetupLengthShortDesc>The ones that change a colony most. Your play style answers the rest, and the last step can open them.</PhobosFramework_SetupLengthShortDesc>
+  <PhobosFramework_SetupLengthFull>Every question ({COUNT})</PhobosFramework_SetupLengthFull>
+  <PhobosFramework_SetupLengthFullDesc>All of them, by subject, each with your play style's answer already picked.</PhobosFramework_SetupLengthFullDesc>
+  <PhobosFramework_SetupLeftToStyle>{COUNT} more questions were not asked: each takes the {STYLE} answer, unless you had already set it another way.</PhobosFramework_SetupLeftToStyle>
+  <PhobosFramework_SetupOpenRest>Show me every question</PhobosFramework_SetupOpenRest>
+  <PhobosFramework_SetupOpenRestDesc>Adds the questions left out to the list on the left. Nothing you have chosen changes.</PhobosFramework_SetupOpenRestDesc>
+  <PhobosFramework_SetupGuideWhereKey>In a colony, the D'thorga Guide explains all of this: its button is on the bar at the bottom of the screen, and {KEY} opens it at whatever you have selected.</PhobosFramework_SetupGuideWhereKey>
+  <PhobosFramework_SetupGuideWhere>In a colony, the D'thorga Guide explains all of this: its button is on the bar at the bottom of the screen.</PhobosFramework_SetupGuideWhere>
 
   <PhobosFramework_SetupFrom>From {MOD}</PhobosFramework_SetupFrom>
   <PhobosFramework_SetupRecommended>(recommended)</PhobosFramework_SetupRecommended>
@@ -67,9 +79,9 @@
   <PhobosFramework_SettingOfferColonySetup>Offer the D'thorga setup when starting a colony</PhobosFramework_SettingOfferColonySetup>
   <PhobosFramework_SettingOfferColonySetupDesc>A page among a new colony's steps, after the storyteller, with the play style and the setup's questions. Next passes it by and changes nothing. The settings it sets are the same for every colony.</PhobosFramework_SettingOfferColonySetupDesc>
   <PhobosFramework_ColonySetupTitle>Your D'thorga settings</PhobosFramework_ColonySetupTitle>
-  <PhobosFramework_ColonySetupStepIntro>Before you start</PhobosFramework_ColonySetupStepIntro>
+  <PhobosFramework_ColonySetupStepIntro>About this page</PhobosFramework_ColonySetupStepIntro>
   <PhobosFramework_ColonySetupIntroTitle>Set up the colony ahead</PhobosFramework_ColonySetupIntroTitle>
-  <PhobosFramework_ColonySetupIntro>These are the setup's questions, for the mods you have now. Pick a play style, look through the topics on the left, and change what you like. Next on the last step keeps your choices and goes on to the world; Keep my settings goes on and changes nothing.</PhobosFramework_ColonySetupIntro>
+  <PhobosFramework_ColonySetupIntro>These are the setup's questions, for the mods you have now. Pick a play style and how much to choose, look through the topics on the left, and change what you like. Next on the last step keeps your choices and goes on to the world; Keep my settings goes on and changes nothing.</PhobosFramework_ColonySetupIntro>
   <PhobosFramework_ColonySetupIntroQuiet>The settings are the same for every colony, not this one alone. Answers that need a restart are greyed here: set them from the main menu, Options > Mod settings > D'thorga Framework, "Setup and introduction".</PhobosFramework_ColonySetupIntroQuiet>
   <PhobosFramework_ColonySetupNeedsRestart>Needs a restart, so it is set from the main menu: Options > Mod settings > D'thorga Framework, "Setup and introduction".</PhobosFramework_ColonySetupNeedsRestart>
   <PhobosFramework_ColonySetupFinishText>Next keeps these and goes on to the world. To turn this page off, untick "Offer the D'thorga setup when starting a colony" in D'thorga Framework's settings.</PhobosFramework_ColonySetupFinishText>

@@ -4,7 +4,7 @@
   <Phobos.Framework.Setup.PhobosSetupPageDef>
     <defName>PhobosSetup_VehicleSystems</defName>
     <label>D'thorga Vehicle Systems</label>
-    <description>With Vehicle Framework, every vehicle gets real systems: a battery, an engine that runs hot, oil, tyres and brakes that wear, and parts a mechanic services. A laden truck slows in sand, mud and snow, and a destroyed part has to be made and fitted again.</description>
+    <description>With Vehicle Framework, every vehicle gets real systems: a battery, an engine that runs hot, oil, tyres and brakes that wear, and parts a mechanic makes and fits. Aircraft climb, burn fuel by what they carry and can be hit; trucks run supply rounds between homes and depots; and a generator hall can power a whole colony.</description>
     <order>10</order>
     <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/vehicle-systems.md</guideUrl>
   </Phobos.Framework.Setup.PhobosSetupPageDef>

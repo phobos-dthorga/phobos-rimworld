@@ -12,7 +12,29 @@
 
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_RadioIrbm</defName>
-    <description>Its enemy missiles that our radars see count as detected, so they show on the world map early, with name and speed once identified.</description>
+    <description>Its enemy missiles that our radars see count as detected, so they show on the world map early, with name and speed once identified, and our interceptor silos stop its warheads.</description>
     <packageIds><li>kazepsi.irbm</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_RadioHardBurn</defName>
+    <description>Homes in orbit stay over their place, as it needs. Our radars and jammers aboard count in its ship fights, and our anti-satellite missiles can strike its stations and wrecks.</description>
+    <packageIds><li>cjessop.hardburnoverhaul</li></packageIds>
+    <standsDown>true</standsDown>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_RadioRimPacts</defName>
+    <description>While it keeps the world's wars and territory, ours step back, until you move them over on our Client states page.</description>
+    <packageIds><li>wowgag.RimPacts</li></packageIds>
+    <standsDown>true</standsDown>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_RadioGravship2</defName>
+    <description>A huge telescope's radar makes your gravship easier to find, and our anti-satellite missiles can strike the enemies that follow it.</description>
+    <packageIds><li>vanillaexpanded.gravship2</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_RadioSilenceTheWitnesses</defName>
+    <description>Client states that still obey you are no witnesses to what you did to others.</description>
+    <packageIds><li>metinuas.silencethewitnesses</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 </Defs>

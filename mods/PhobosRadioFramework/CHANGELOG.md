@@ -5,6 +5,35 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.625.0] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. How much war there is in the world is asked by the owner's card "Yes, four answers", and only without RimPacts. No setting is added, removed or given a new default.
+
+### Added
+
+- **The setup wizard asks how much war there should be**: none, between others but never on you, standard, or restless. Not with RimPacts, which keeps the world's wars itself.
+- **It asks whether things in orbit stay hidden until you find them**, if you have Odyssey, and which machines make radio noise.
+- **What we found says more about other mods**: Hard Burn, RimPacts, Vanilla Gravship Expanded and Silence the Witnesses each have a line on what changes with them.
+
+### Changed
+
+- **One question for all the warnings you get, and one for what a huge telescope brings.** There were three and four.
+- **Trade, letters, wars and radio are asked on pages of their own.**
+- **Whether a town closes a shared project's file when you go quiet is no longer asked.** The setting stays.
+
+### Fixed
+
+- **Crop insurance, supply contracts and world industry are asked only once towns have good and hard times**, since they do nothing without them.
+- **The first steps say that a radio station needs research first.**
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
+### Compatibility and limits
+
+- Needs D'thorga Framework 0.1037.0 or newer.
+
 ## [0.624.1] - 2026-12-31 - Draft
 
 A desktop computer can be the control desk of a works, toward slice hm-s2.3 (docs/development/machines-and-chemistry/running-a-works.md, HM340). Needs D'thorga Framework 0.1036.0. No setting is added, removed or given a new default.

@@ -27,6 +27,11 @@ public class PhobosSetupQuestionDef : Def
     public PhobosSetupTopicDef? topic;
     /// <summary>Where it sits in its topic (100).</summary>
     public float order = 100f;
+    /// <summary>
+    /// One of the fifteen or so that change a colony most, asked on the short way too (slice wz-s1, the owner's card of 31 Dec 2026, "Short or
+    /// full"). Any other is answered by the play style there, and the last step says how many were.
+    /// </summary>
+    public bool main;
     /// <summary>Raise it when the question or its answers change, so players who answered an older one are asked again (1).</summary>
     public int version = 1;
     /// <summary>Asked only while every one of these mods is loaded, by package ID.</summary>

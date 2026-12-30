@@ -4,6 +4,26 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.47.0] - 2026-12-31 - Draft
+
+The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. The mod had no card in the wizard at all, and its description still said that it held no boat. No setting is added, removed or given a new default.
+
+### Added
+
+- **The setup wizard has a card for this mod**, and one question for its settings: how much submarines should ask of you. Lighter halves the work of building her and spares her crew sickness and sunless months; Harsher doubles the work.
+
+### Fixed
+
+- **The mod's description said that there was no boat yet.** It now says what she is and what she needs.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
+### Compatibility and limits
+
+- Needs D'thorga Framework 0.1037.0 or newer.
+
 ## [0.46.0] - 2026-12-30 - Draft
 
 Who notices a boat you bought (docs/development/strategic-submarine-order.md): slice sub-so-s4, rows SO18 to SO21, on the owner's go of 29 Dec 2026 and their card so-maker-knows. Needs D'thorga Framework 0.997.0 and

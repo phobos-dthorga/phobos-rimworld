@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- This mod's card in the setup wizard's "What we found" step (slice wz-s1; docs/development/screens-and-first-steps/wizard-guide-settings-audit.md, WZ7).
+       What a submarine asks of the player is one question, in D'thorga Framework's Vehicle Framework folder, as part of it is for every submarine. -->
+  <Phobos.Framework.Setup.PhobosSetupPageDef>
+    <defName>PhobosSetup_Submarines</defName>
+    <label>D'thorga Submarines</label>
+    <description>A great missile submarine of your own, inspired by the Typhoon: built by ten people over a season in a dry dock, or bought whole. She hides, carries missiles that keep neighbours from war, and has a crew to feed, rest and look after. She needs a coast.</description>
+    <order>17</order>
+    <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/strategic-submarine.md</guideUrl>
+  </Phobos.Framework.Setup.PhobosSetupPageDef>
+</Defs>

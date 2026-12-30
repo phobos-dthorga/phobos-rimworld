@@ -7,7 +7,7 @@
     <order>50</order>
     <steps>
       <li>
-        <text>Mark a growing zone as a paddock, and tractors plough, cultivate and sow it row by row by themselves; a combine harvester cuts it.</text>
+        <text>Once you have a tractor, mark a growing zone as a paddock: tractors plough, cultivate and sow it row by row by themselves; a combine harvester cuts it.</text>
       </li>
     </steps>
   </Phobos.Framework.Setup.PhobosFirstStepsDef>

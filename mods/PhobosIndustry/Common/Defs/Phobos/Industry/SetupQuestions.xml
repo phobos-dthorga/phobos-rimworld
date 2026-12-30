@@ -7,7 +7,7 @@
     <label>Should towns build halls of their own?</label>
     <description>Other people's towns put silver by and spend it on halls inside their walls: a tannery, a foundry, a gunsmith. They enlarge those that do well and close those that do badly. Gifts to a town help it pay.</description>
     <topic>PhobosSetupTopic_Trade</topic>
-    <order>45</order>
+    <order>70</order>
     <whenAnswers>
       <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
     </whenAnswers>
@@ -19,7 +19,7 @@
     <label>How busy should towns be?</label>
     <description>The least time between one town's new works, a hall or a place on its land. A town also needs a good reason, and the silver.</description>
     <topic>PhobosSetupTopic_Trade</topic>
-    <order>46</order>
+    <order>80</order>
     <!-- Asked with halls off too: it paces the places towns open on the world map as well (0.5.0). -->
     <whenAnswers>
       <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
@@ -55,7 +55,7 @@
     <label>How many mines, farms, mills and salvage yards should the world have?</label>
     <description>Towns open them by themselves, on their own land on the world map, where the ground holds what somebody is short of. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony.</description>
     <topic>PhobosSetupTopic_Trade</topic>
-    <order>47</order>
+    <order>90</order>
     <whenAnswers>
       <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
     </whenAnswers>
@@ -96,7 +96,7 @@
     <label>Should halls, mines and mills pollute?</label>
     <description>They pollute their own ground and what lies downwind, a little each quadrum. A polluted town harvests less, and may pay to clean up. With Biotech, pollution within 4 tiles of your home can bring noxious haze.</description>
     <topic>PhobosSetupTopic_Trade</topic>
-    <order>48</order>
+    <order>100</order>
     <whenAnswers>
       <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
     </whenAnswers>
@@ -129,12 +129,13 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_IndustrySmokeWarns</defName>
     <label>Should a letter warn you before smoke reaches your home?</label>
-    <description>One comes a quadrum before smoke first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. It needs Biotech.</description>
+    <description>One comes a quadrum before smoke first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it.</description>
     <topic>PhobosSetupTopic_Trade</topic>
-    <order>49</order>
+    <order>110</order>
     <whenAnswers>
       <li><question>PhobosSetupQ_IndustryPollute</question><answers><li>light</li><li>machines</li></answers></li>
     </whenAnswers>
+    <whenMods><li>ludeon.rimworld.biotech</li></whenMods>
     <setting>industry.smokeWarns</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
@@ -143,8 +144,9 @@
     <defName>PhobosSetupQ_IndustryBareCoal</defName>
     <label>Should coal left lying too long be able to burn?</label>
     <description>Weeks of hot, dry weather can set bare coal alight. You are warned when it is half way, and your people can cover it. A pit fire burns for weeks, and its smoke angers the towns downwind. Much brown coal in a stockyard can smoulder too, if nobody turns it.</description>
-    <topic>PhobosSetupTopic_Trade</topic>
-    <order>50</order>
+    <topic>PhobosSetupTopic_Fire</topic>
+    <order>100</order>
     <setting>industry.bareCoalBurns</setting>
+    <gentle>false</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

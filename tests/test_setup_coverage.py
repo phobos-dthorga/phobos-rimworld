@@ -7,7 +7,9 @@ question is a promise nobody keeps: "the wizard offers the switch" while it neve
 - every registered setting is set by some question, or listed in config/setup-coverage.json's settingsWindowOnly with its reason
   (which may also name a saved key never registered, kept to the settings window for the reason it gives);
 - every setting a question names is registered, and every listed one is registered and asked by no question;
-- no setting is set by two questions, which would each undo the other's answer.
+- no setting is set by two questions, which would each undo the other's answer;
+- every question names a topic there is, and waits only on questions asked before it (slice wz-s1): one that waits on a later one
+  would never be asked, which the game says only in its log.
 
 Settings are read from the C#: the first argument of a Tick or Choice call (SetupSettings' own, and each mod's Tick helper around it).
 
@@ -88,6 +90,27 @@ def asked():
     return found
 
 
+TOPIC = re.compile(r'<Phobos\.Framework\.Setup\.PhobosSetupTopicDef>(.*?)</Phobos\.Framework\.Setup\.PhobosSetupTopicDef>', re.S)
+
+
+def _tag(body, name):
+    found = re.search(rf'<{name}>\s*(\S+?)\s*</{name}>', body)
+    return found.group(1) if found else None
+
+
+def places():
+    """({topic: its order}, {question: (its topic, its order, the questions it waits on)})."""
+    topics, questions = {}, {}
+    for path in (ROOT / 'mods').rglob('*.xml'):
+        text = path.read_text(encoding='utf-8')
+        for body in TOPIC.findall(text):
+            topics[_tag(body, 'defName')] = float(_tag(body, 'order') or 100)
+        for body in QUESTION.findall(text):
+            questions[_tag(body, 'defName')] = (_tag(body, 'topic'), float(_tag(body, 'order') or 100),
+                                                re.findall(r'<question>\s*(\S+?)\s*</question>', body))
+    return topics, questions
+
+
 class SetupCoverageTests(unittest.TestCase):
     def setUp(self):
         self.registered = registered()
@@ -119,6 +142,13 @@ class SetupCoverageTests(unittest.TestCase):
         twice = sorted(f'{s}: {", ".join(sorted(q))}' for s, q in self.asked.items() if len(q) > 1)
         self.assertEqual([], twice, 'two questions set one setting, so the later answer undoes the earlier')
 
+    def test_every_question_has_a_topic_and_waits_on_earlier_ones(self):
+        topics, questions = places()
+        self.assertGreater(len(questions), 50)
+        self.assertEqual([], sorted(f'{q}: {t}' for q, (t, _, _) in questions.items() if t not in topics), 'a question names a topic there is not')
+        place = {q: (topics[t], order) for q, (t, order, _) in questions.items()}
+        late = sorted(f'{q} waits on {w}' for q, (_, _, waits) in questions.items() for w in waits if w not in place or place[w] >= place[q])
+        self.assertEqual([], late, 'a question waits on one that is not asked before it, so it would never be asked')
 
     def test_every_saved_setting_is_registered_or_listed(self):
         coverage = json.loads(COVERAGE.read_text(encoding='utf-8'))
