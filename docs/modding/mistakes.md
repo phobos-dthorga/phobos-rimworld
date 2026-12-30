@@ -103,6 +103,7 @@ still waiting to be fixed when written up here.
 | Another mod's upgrade says "10% faster" and makes the thing 27% faster, only with your mod | You changed the base figure, and the upgrade still adds its flat amount from the old one | Scale what upgrades add by the same share as the base |
 | People run from a fire and stop in a fridge right beside it | You asked how cold the cell is, and another mod answered for the inside of the box standing there | For the air somebody stands in, ask `GenTemperature.TryGetTemperatureForCell` |
 | A condition never leaves older people, long after what caused it has healed | Its score adds something that never goes away, such as age, and nothing asks whether the cause is still there | Ask whether the cause is there first; let the score say only how bad it is |
+| An artificial eye gets a cataract, or an artificial heart a tumour | Your code picked the body part by its kind, and never asked whether it is still flesh | Skip a part where `PartOrAnyAncestorHasDirectlyAddedParts` is true |
 | The one line you are waiting for never comes, though the code runs | A sample keeps the first ten of a kind, and yours is one in hundreds | Never pick one thing out of a sampled set; give it a line of its own |
 | A check or a tool reports nothing wrong after files were moved | The lists that name those files by path still point at the old folders | Hold every such path to a file on disk with a test |
 
@@ -1553,6 +1554,22 @@ float target = burned < 0.15f ? 0f : TargetFromScore(age + burned * 100f);
 ```
 
 **Test a formula with its cause at nothing**, for the oldest, the smallest and the sickest it can meet. Our tests tried a 20-year-old with a small burn, whose score is under the scale, and so they passed. Ours was burn shock. Fixed in Medical 0.57.4.
+
+## A sickness of flesh on a part that is not flesh
+
+**What you see:** a colonist with artificial eyes has a cataract on each. Nothing is in the log, and the health tab shows the artificial eye and the cataract on one line.
+
+**Why:** the code looked for the body's eyes by their kind and gave each a cataract. A body part is still there once an artificial one is fitted: only a condition says what fills it. The game's own ageing asks before it gives
+anything. Code that adds a condition itself has to ask too.
+
+**The fix:**
+
+```csharp
+if (pawn.health.hediffSet.PartOrAnyAncestorHasDirectlyAddedParts(part)) continue;
+```
+
+It is true for the part itself and for anything under a fitted part, such as the hand of an artificial arm. **A save can hold what the fault already gave**: take it away once at load, and only what the game itself could never have
+put there. Ours was radiation's late effects. Fixed in Medical 0.57.5.
 
 ## Catching these before players do
 

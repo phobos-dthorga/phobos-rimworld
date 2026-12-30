@@ -9,7 +9,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.57.4, built 30 December 2026 for House D'thorga.
+Version 0.57.5, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

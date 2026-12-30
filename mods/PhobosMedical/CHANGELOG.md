@@ -6,6 +6,19 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.57.5] - 2026-12-30 - Draft
+
+The owner's colonist Aryn'dythyrn had a cataract on each of two artificial eyes. Radiation's late effects never asked whether a part was still flesh. Their save held two such cataracts, both hers, and no such
+tumour. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Radiation no longer gives cataracts or tumours to artificial parts.** An artificial eye could cloud over years after a dose, and a tumour could form in an artificial organ. Only parts of flesh get them now.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved. On loading, a cataract or tumour sitting on an artificial part is taken away, with a line in the log naming whose.
+
 ## [0.57.4] - 2026-12-30 - Draft
 
 The owner asked why so many colonists had burn shock. Their save held 15 with it: 14 with no burn at all and one with a trace of one, the youngest 43. The score adds age to the burned percentage, and nothing

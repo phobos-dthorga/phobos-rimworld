@@ -26,6 +26,40 @@ public static class LateEffects
 
     static double Strength => RadiationPart.Preset.lateEffects;
 
+    static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Medical", "Radiation");
+
+    /// <summary>
+    /// A part of glass, metal or plastic takes no cataract and grows no tumour (Medical 0.57.5: an artificial eye had been given
+    /// cataracts). The game's own word for it: the part, or one above it, was fitted.
+    /// </summary>
+    public static bool IsArtificial(Pawn pawn, BodyPartRecord part) => pawn.health.hediffSet.PartOrAnyAncestorHasDirectlyAddedParts(part);
+
+    /// <summary>
+    /// At each load: takes away a cataract or a tumour sitting on an artificial part, which versions before 0.57.5 could give. The game
+    /// itself never puts either there, so none is anybody else's. Finds nothing the second time.
+    /// </summary>
+    public static void MendArtificialParts()
+    {
+        List<Hediff> wrong = new();
+        foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+        {
+            if (pawn.health?.hediffSet == null) continue;
+            wrong.Clear();
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                Hediff hediff = hediffs[i];
+                if ((hediff.def == RadiationDefOf.Cataract || hediff.def == RadiationDefOf.Carcinoma) && hediff.Part != null && IsArtificial(pawn, hediff.Part)) wrong.Add(hediff);
+            }
+            for (int i = 0; i < wrong.Count; i++)
+            {
+                Logger.Info(pawn.LabelShort + ": " + wrong[i].def.label + " taken from an artificial " + wrong[i].Part.Label + ", where it could never have formed.");
+                if (Seen.Wants("radiation.artificial-part-mended", pawn)) Seen.Note("radiation.artificial-part-mended", pawn, wrong[i].def.defName + " on " + wrong[i].Part.Label);
+                pawn.health.RemoveHediff(wrong[i]);
+            }
+        }
+    }
+
     /// <summary>From the refresh: the highest dose reached, what is now coming and when, and sterility, which follows the dose at once.</summary>
     public static void Judge(Pawn pawn, Hediff_PhobosRadiationDose dose)
     {
@@ -121,7 +155,7 @@ public static class LateEffects
         {
             dose.thyroidCancerDay = Hediff_PhobosRadiationDose.LateGiven;
             BodyPartRecord? neck = pawn.health.hediffSet.GetNotMissingParts().FirstOrDefault(p => p.def == BodyPartDefOf.Neck);
-            if (neck != null)
+            if (neck != null && !IsArtificial(pawn, neck))
             {
                 Hediff carcinoma = HediffMaker.MakeHediff(RadiationDefOf.Carcinoma, pawn, neck);
                 carcinoma.Severity = PhobosRadiationRulesDef.Current.cancerStartSeverity;
@@ -136,7 +170,7 @@ public static class LateEffects
             int eyes = 0;
             foreach (BodyPartRecord eye in pawn.health.hediffSet.GetNotMissingParts().Where(p => p.def.tags.Contains(BodyPartTagDefOf.SightSource)).ToList())
             {
-                if (pawn.health.hediffSet.hediffs.Any(h => h.def == RadiationDefOf.Cataract && h.Part == eye)) continue;
+                if (IsArtificial(pawn, eye) || pawn.health.hediffSet.hediffs.Any(h => h.def == RadiationDefOf.Cataract && h.Part == eye)) continue;
                 pawn.health.AddHediff(RadiationDefOf.Cataract, eye);
                 eyes++;
             }
@@ -147,7 +181,7 @@ public static class LateEffects
 
     static bool Due(int day, int today) => day >= 0 && today >= day;
 
-    /// <summary>Where a solid cancer forms: from a place in the rules' list fixed by who the person is, the first such part they still have.</summary>
+    /// <summary>Where a solid cancer forms: from a place in the rules' list fixed by who the person is, the first such part they still have of flesh.</summary>
     static BodyPartRecord? CancerPart(Pawn pawn)
     {
         List<BodyPartDef> places = PhobosRadiationRulesDef.Current.solidCancerParts;
@@ -157,7 +191,7 @@ public static class LateEffects
         for (int i = 0; i < places.Count; i++)
         {
             BodyPartDef place = places[(start + i) % places.Count];
-            if (parts.FirstOrDefault(p => p.def == place) is { } part) return part;
+            if (parts.FirstOrDefault(p => p.def == place && !IsArtificial(pawn, p)) is { } part) return part;
         }
         return null;
     }
