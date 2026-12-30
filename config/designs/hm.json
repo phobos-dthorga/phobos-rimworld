@@ -3,21 +3,105 @@
   "project": {
     "id": "hm",
     "title": "Huge machines and process machinery",
-    "records": ["docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md"]
+    "records": [
+      "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
+      "docs/development/machines-and-chemistry/huge-pictures.md",
+      "docs/development/machines-and-chemistry/works-heat.md",
+      "docs/development/machines-and-chemistry/cell-hall.md",
+      "docs/development/machines-and-chemistry/blast-furnace.md"
+    ]
   },
   "slices": [
     {
       "id": "hm-s15",
-      "name": "How a gargantuan thing is pictured: a kit of parts laid out by data, sections that repeat, the body as terrain, a picture budget tool, two measurements and three trials; the 3D method on paper only",
-      "state": "sketch",
-      "rows": ["HM1-HM14"]
+      "name": "How a gargantuan thing is pictured: a picture budget tool, two measurements, parts laid out by data, three trials, and the rule written from them; the 3D method on paper only",
+      "state": "firm",
+      "waits": ["each trial with a paid picture asks its own go and ceiling"],
+      "rows": ["HM1-HM14", "HM75-HM96"],
+      "pieces": [
+        {
+          "id": "hm-s15.1",
+          "name": "The picture budget tool, in the kit with no game in it",
+          "rows": ["HM75-HM77"],
+          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/"}]
+        },
+        {
+          "id": "hm-s15.2",
+          "name": "Two measurements: the largest picture the game takes, and graphics memory read from the card, on both engines",
+          "rows": ["HM78-HM81"],
+          "touches": ["src/PhobosFramework/Runs/", "config/game-runs.json", "record: docs/development/aircraft/vehicle-ac130u.md"]
+        },
+        {
+          "id": "hm-s15.3",
+          "name": "A building's picture as a layout of parts, printed into the map mesh, from one sheet",
+          "rows": ["HM82-HM86"],
+          "touches": ["src/PhobosFramework/Upgrades/"]
+        },
+        {
+          "id": "hm-s15.4",
+          "name": "Trial one: the rotary kiln from sections that repeat and one sliding strip",
+          "rows": ["HM87-HM89"],
+          "touches": ["assets/phobos-chemistry/"]
+        },
+        {
+          "id": "hm-s15.5",
+          "name": "Trial two: the cooling tower as one picture, the control",
+          "rows": ["HM90"],
+          "touches": ["assets/phobos-chemistry/"]
+        },
+        {
+          "id": "hm-s15.6",
+          "name": "Trial three: the blast furnace both ways, as parts and as one picture, shown fairly side by side",
+          "rows": ["HM91-HM94"],
+          "touches": ["assets/phobos-chemistry/"]
+        },
+        {
+          "id": "hm-s15.7",
+          "name": "The owner's pick written as the rule for huge pictures",
+          "rows": ["HM95", "HM96"],
+          "touches": ["assets/AGENTS.md"]
+        }
+      ]
     },
     {
       "id": "hm-s1",
-      "name": "Steam and heat as a ledger for a works: grades of heat, who gives and who takes, a boiler, a cooling tower, and the heated asphalt line as its first user",
-      "state": "sketch",
+      "name": "Steam and heat as a ledger for a works: three grades with a pipe for each, givers and takers, a works boiler, a let-down valve, a radiator and a cooling tower",
+      "state": "firm",
       "after": ["ms-s6"],
-      "rows": ["HM15-HM20"]
+      "waits": ["the cooling tower's picture, trial hm-s15.5 (for hm-s1.5 only)"],
+      "rows": ["HM15-HM20", "HM100-HM127"],
+      "pieces": [
+        {
+          "id": "hm-s1.1",
+          "name": "The ledger: three grades, a pipe for each, the Main device, ranks when heat is short",
+          "rows": ["HM100-HM109"],
+          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/"]
+        },
+        {
+          "id": "hm-s1.2",
+          "name": "Givers and takers that exist: the ammonia converter, the crude column, the heated asphalt line and tank",
+          "rows": ["HM110-HM114"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/Pipes/"]
+        },
+        {
+          "id": "hm-s1.3",
+          "name": "The works boiler, on any fuel our fuel model knows",
+          "rows": ["HM115-HM117", "HM121", "HM122"],
+          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s1.4",
+          "name": "The let-down valve and the radiator",
+          "rows": ["HM118-HM120"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s1.5",
+          "name": "The cooling tower: it sheds to the sky, drinks water, and shows a plume",
+          "rows": ["HM123-HM127"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        }
+      ]
     },
     {
       "id": "hm-s2",
@@ -55,9 +139,48 @@
     },
     {
       "id": "hm-s7",
-      "name": "The cell hall: chlorine, caustic soda and hydrogen from brine, for the chlorate cell, the boron refining, the pulp mill and the soap kettle",
-      "state": "sketch",
-      "rows": ["HM50-HM61"]
+      "name": "The cell hall: chlorine, caustic soda and hydrogen from brine, by membrane or mercury cells, with salt and brine of our own, bleach and hydrochloric acid",
+      "state": "firm",
+      "waits": ["paid pictures of one cell of each kind, a rectifier, a header and two small towers"],
+      "rows": ["HM50-HM61", "HM72", "HM140-HM176"],
+      "pieces": [
+        {
+          "id": "hm-s7.1",
+          "name": "The new substances and goods, each figure through substance-estimate, their pipes and their trade rows",
+          "rows": ["HM140", "HM164", "HM167"],
+          "touches": ["mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s7.2",
+          "name": "Salt and brine: salt pans, a brine well, salt by trade, the saturator and brine treatment, another mod's salt",
+          "rows": ["HM141-HM146"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s7.3",
+          "name": "The membrane hall in two sizes: its cells, current, wear, parts bill and evaporator; shedding by steps (after hm-s15.3)",
+          "rows": ["HM147-HM157"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Machines/", "record: docs/development/machines-and-chemistry/machine-systems.md"]
+        },
+        {
+          "id": "hm-s7.4",
+          "name": "Chlorine: leaks, vents and bursts always; the absorber and bleach, the acid burner, a chlorine store",
+          "rows": ["HM158-HM163", "HM165", "HM166"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s7.5",
+          "name": "The mercury hall: cheaper, harm to its workers from the first day, a tally of mercury for the ground, and its setting",
+          "rows": ["HM72", "HM168-HM176"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/", "record: docs/development/systems/health-layer.md"]
+        },
+        {
+          "id": "hm-s7.6",
+          "name": "The words of the four designs the hall supplies, read again: the chlorate cell, the boron refining, the pulp mill and the soap kettle",
+          "rows": ["HM165", "HM166"],
+          "touches": ["docs/development/outstanding-work.md"]
+        }
+      ]
     },
     {
       "id": "hm-s8",
@@ -81,10 +204,11 @@
     },
     {
       "id": "hm-s11",
-      "name": "The powerhouse: a walk-in hall with a boiler and a steam turbine, fired by fuel oil, asphalt, wood gas or furnace gas; no reactor",
-      "state": "sketch",
+      "name": "The powerhouse as a plain building: a turbine house that makes power from high steam, back-pressure or condensing, and a boiler house; no reactor",
+      "state": "firm",
       "after": ["hm-s1"],
-      "rows": ["HM27", "HM28"]
+      "rows": ["HM27", "HM28", "HM128-HM133"],
+      "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
     },
     {
       "id": "hm-s12",
@@ -94,17 +218,74 @@
     },
     {
       "id": "hm-s13",
-      "name": "The grim side, by the dealings rules: a rendering and bone works, the cheap mercury cell, and the works as a prize and a target",
+      "name": "The grim side, by the dealings rules: a rendering and bone works, and the works as a prize and a target (the mercury cell moved to hm-s7.5)",
       "state": "sketch",
       "after": ["hm-s7"],
-      "rows": ["HM71", "HM72", "HM74"]
+      "rows": ["HM71", "HM74"]
     },
     {
       "id": "hm-s14",
-      "name": "The blast furnace chain: a fuel works, the furnace and its stoves, a campaign of years that must not go cold, and a steelworks",
-      "state": "sketch",
-      "after": ["hm-s15", "hm-s1", "hm-s6"],
-      "rows": ["HM65-HM70", "HM73"]
+      "name": "The blast furnace chain: a charcoal retort, iron ore three ways, the furnace with its stoves and cast house, a campaign that must not go cold, supporting fuels, and two steelworks",
+      "state": "firm",
+      "after": ["hm-s15", "hm-s1"],
+      "waits": ["the furnace's picture, trial hm-s15.6 (for hm-s14.4)", "the open cut, hm-s10 (for hm-s14.9 only)"],
+      "rows": ["HM65-HM70", "HM73", "HM180-HM224"],
+      "pieces": [
+        {
+          "id": "hm-s14.1",
+          "name": "The new substances and goods, each figure through substance-estimate, their pipes, trade rows and goods families",
+          "rows": ["HM180-HM184"],
+          "touches": ["mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/", "config/trade-stock.json"]
+        },
+        {
+          "id": "hm-s14.2",
+          "name": "The charcoal retort: a batch in steps that gives charcoal, wood gas, tar, acetic acid and methanol",
+          "rows": ["HM185-HM190"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s14.3",
+          "name": "Iron ore three ways: a world good from towns' mines, our own rock on new maps by the world's seed, and mined steel as a charge",
+          "rows": ["HM191-HM197"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosIndustry/", "record: docs/development/world/world-industry.md"]
+        },
+        {
+          "id": "hm-s14.4",
+          "name": "The furnace, its stoves and its cast house, built in stages, with tapping and its gas",
+          "rows": ["HM198-HM204"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s14.5",
+          "name": "A campaign: lining wear, relining as a refit in stages on a building, a furnace gone cold, banking, and its setting",
+          "rows": ["HM208-HM213"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Buildings/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s14.6",
+          "name": "Supporting fuels at the tuyeres: asphalt and bottled gas, with Rimefeller",
+          "rows": ["HM205-HM207"],
+          "touches": ["mods/PhobosChemistry/Mods/Rimefeller/"]
+        },
+        {
+          "id": "hm-s14.7",
+          "name": "The oxygen converter, on the air plant's oxygen, giving steel billet and heat to the main",
+          "rows": ["HM214-HM217", "HM220", "HM221"],
+          "touches": ["mods/PhobosChemistry/"]
+        },
+        {
+          "id": "hm-s14.8",
+          "name": "The open hearth, fired by the furnace's gas, taking much scrap",
+          "rows": ["HM218-HM221"],
+          "touches": ["mods/PhobosChemistry/"]
+        },
+        {
+          "id": "hm-s14.9",
+          "name": "Later fuels: brown coal char from the open cut, and another mod's coal where loaded",
+          "rows": ["HM222-HM224"],
+          "touches": ["mods/PhobosChemistry/"]
+        }
+      ]
     }
   ]
 }

@@ -19,5 +19,9 @@ Part is built; each status says what is left.
 
 Each waits for the owner's go unless its status says otherwise.
 
-- [Huge machines and process machinery](huge-machines-and-process-machinery.md) (30 Dec 2026): huge pictures, heat, cell hall, furnaces: HM1-HM74. Sketches.
+- [Huge machines and process machinery](huge-machines-and-process-machinery.md) (30 Dec 2026): survey and hub of list hm, HM1-HM74. Ten sketches.
+- [Picturing gargantuan things](huge-pictures.md) (30 Dec 2026): a budget tool, two measurements, parts by data, three trials: HM75-HM96. Designed.
+- [Steam and heat for a works](works-heat.md) (30 Dec 2026): a heat ledger in three grades, boiler, cooling tower, powerhouse: HM100-HM135. Designed.
+- [The cell hall](cell-hall.md) (30 Dec 2026): chlorine, caustic and hydrogen from brine, membrane or mercury: HM140-HM179. Designed.
+- [The blast furnace chain](blast-furnace.md) (30 Dec 2026): retort, ore, furnace, campaign, two steelworks: HM180-HM229. Designed.
 - [Ventilation and hydrogen](ventilation-and-hydrogen.md) (7 Nov 2026): the electrolyser's hydrogen, vents, and workstation gases. Design only, put off.

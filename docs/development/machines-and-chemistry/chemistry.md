@@ -239,7 +239,7 @@ with a few saved numbers a plume and no grid.
 | **Ammonium** | Two to three and a half times slower than the water | Turns to nitrate in time [C] | As nitrate; caught early, dug out | The same study: retardation 2.0 in the plume, 3.5 in the tracer test [S] |
 | **Acid** | Until the ground has used it up | Short on limestone, long on sand [C] | Lime, or a trench of limestone across its path | Limestone is one of EPA's barrier materials [S] |
 | **Oil and fuel** | Slowly, floating on the water | Microbes eat it: months to years, hardly at all in the cold | Air, warmth and a little fertiliser for the microbes; digging | EPA, "A Citizen's Guide to Bioremediation", 2012 [S] |
-| **Metals** (lead, spent catalyst) | Hardly at all | For ever | Digging; plants that take them up, over years | EPA, "A Citizen's Guide to Phytoremediation", 2012 [S] |
+| **Metals** (lead, spent catalyst; mercury from a mercury cell hall, whose tally of what it lost becomes its plume: HM174, [the cell hall](cell-hall.md)) | Hardly at all | For ever | Digging; plants that take them up, over years | EPA, "A Citizen's Guide to Phytoremediation", 2012 [S] |
 
 **How fast?** The US Geological Survey puts groundwater at about **7 to 60 cm a day** [S, summary]. At our metre a cell, with a RimWorld year of 60 days
 standing for 365, that is **about 25 to 220 cells a game year**. A spill in sand reaches a well 60 cells away inside a year or so; in clay, after the

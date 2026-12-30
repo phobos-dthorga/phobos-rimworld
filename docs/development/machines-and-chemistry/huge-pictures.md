@@ -1,0 +1,149 @@
+# Picturing gargantuan things: the design of slice hm-s15 (30 Dec 2026)
+
+**Status (30 Dec 2026):** designed, nothing made; rows HM75 to HM96, slice hm-s15 in seven pieces. **Designed:** a picture
+budget tool, two measurements, parts laid out by data, three trials and the rule written from them. **Waits on:** the owner's go,
+piece by piece; every trial with a paid picture asks its own go and ceiling.
+
+**What this is:** the full design of part one of [Huge machines and process machinery](huge-machines-and-process-machinery.md)
+(rows HM1 to HM14 there, which stay as the survey). It comes first: the kiln, the crane, the open cut and the blast furnace all
+wait on it.
+
+**The marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** a
+named source; **[M]** read with a tool or from an installed file on 30 Dec 2026; **[code]** read in our code, Defs or records;
+**[mine]** the agent's arithmetic from such a figure.
+
+## Read this first
+
+- **No rule for huge pictures is written yet, by the owner's choice** [O, card `hm-pixel-floor`: "Judge by trial first"]. One
+  unit is drawn both ways and the owner picks with both in front of them; the rule is written from that (HM95).
+- **The limit is by picture budget, not by cells** [O, card `hm-home-size`: "By picture budget, with about 625 cells as a
+  guide"]. So the budget tool (HM75) is built before anything is paid for.
+- **Two of our largest things already ship below the detail we thought was the floor** [M]: the great bowl at 72 pixels a cell
+  and the dry dock's gate at 64, against the submarine's 83 and the AC-130U's 86. Nobody has called either poor. The trials ask
+  the owner's eye, not these figures.
+- **Nothing prints a set of sub-pictures for a plain building today** [code]. The nearest, upgrade looks, needs an upgrade fitted.
+  HM82 is that mechanism.
+- **A test picture never sits in a shipped mod's folder** [code: the game loads every picture in a mod's folder whether or not
+  anything draws it].
+- **The 3D method stays on paper** [O: "Research on paper first"]. Nothing here installs Blender or plans a trial of it.
+
+## What was found while planning (30 Dec 2026)
+
+Each corrects a sentence in the survey; the hub's own lines were mended in the same commit.
+
+| Found | Where it was read |
+| --- | --- |
+| **Memory differs by format.** A picture with alpha is packed as BC7: 1.33 bytes a pixel with its zoom chain. An opaque paint mask is BC1: 0.67 | Installed `.dds` headers [M]. The kit's `rimworld-textures.md` gives the packing rule, not these rates |
+| So the AC-130U's six body files come to about **72 MiB, not the 96** her record gives, which used one rate for all six | [mine], from the same headers |
+| **No constant of 16,384 was found in the game's code.** The loader for packed pictures has no size check at all; the one use of the card's own limit is for the game's atlases | The decompile, through `scripts/query-code.py` [M] |
+| By the arithmetic, one square picture with alpha, packed and unpacked: 2,048 px 5.3 and 21 MiB; 4,096 px 21.3 and 85; 8,192 px 85.3 and 341; 16,384 px 341 and 1,365 | [mine]; the first is confirmed on the installed great bowl. **None is read from the card** |
+| The paid service's current prices are far below the old table: a medium 3,840 x 1,280 picture has a ceiling of US$0.074 | `paid-image-generation-rules.md` [code] |
+| The kit's patterns draw floors only: opaque, three kinds (`stripes`, `planks`, `tread`), 2,048 px at most | `external/phobos-modkit/docs/patterns.md` [code] |
+| `game-runs` starts the real game with a data folder of its own, not a copy of the game, and loads only mods on our products list or the owner's whole list | `external/phobos-modkit/docs/game-runs.md` [code] |
+| **No tool of ours reads graphics memory.** `perf.py watch` reads the game's private bytes, where pictures are only part of "outside .NET" | [code] |
+
+## The picture budget tool (hm-s15.1; HM75 to HM77)
+
+| Row | What | Detail |
+| --- | --- | --- |
+| HM75 | **`picture-budget`, a kit command with no game in it** | Given a list of pieces (pixels wide and high, alpha or not, how many facings, how many copies of the file), it says the megabytes each holds, packed and unpacked, and the total. The packing rule is data passed in: for RimWorld, the rates above and the rule that a zoom level four or more pixels tall must be a multiple of four high [code]. **A next game needs** its own rates and rule as a small file |
+| HM76 | **It reads a plan before any art exists** | A design's layout file (HM82) or a plain list in JSON. It also says the canvas each piece should have, in steps of 256 px [code, `damage-marks.md`], and the pixels a cell that gives |
+| HM77 | **Every design here states its budget from it** | The hub's rule ("every design states its picture budget before any art") is held by a line in each unit's record, written by the tool. It replaces sums by hand, which gave the 96 MiB above |
+
+It reuses the kit's `DdsLayout` sums [code, `games/rimworld/textures.py`], which today start from a file that exists; the tool
+adds the same sums from planned pixels. It reads only, and changes nothing.
+
+## Two measurements (hm-s15.2; HM78 to HM81)
+
+Both are asked of the owner when the piece is planned, and **nothing attaches to their own game**: each runs through `game-runs`
+on its own data folder, from the night queue or on the owner's word, with the game closed [code].
+
+| Row | What | Detail |
+| --- | --- | --- |
+| HM78 | **The largest picture the game truly takes** | A small test mod, kept outside every shipped mod and never committed with pictures, holds one test picture at 4,096, 8,192 and 16,384 px, as PNG and as packed DDS, since the two load by different paths [M]. A new kind of run places a building that uses each and writes what the game holds: width, height, format, zoom levels, and the card's own stated limit |
+| HM79 | **Graphics memory, read from the card** | The same run, with one huge picture packed and one not, and the card's memory read from outside before and after, by Windows' own counter for a process's graphics memory. **This needs nothing installed** if that counter serves; if it does not, the agent asks the owner for a tool, naming it and its licence |
+| HM80 | **On both engines** | The owner plays on Waylith [code, `scripts/AGENTS.md`]; a result there may not hold on the ordinary engine, so the run says which it used, and both are run where both are installed |
+| HM81 | **What changes after** | The "4,096 pixels at most" sentences in `vehicle-ac130u.md` and `vehicle-c27j.md` are put right with the measured figure, and the rates above gain "measured" or are corrected |
+
+**Its cost, said as the measuring rules ask** (`rules/measuring.md`): the new kind of run only exists in a run started for it,
+adds nothing to play, and its report states how long the run took apart from the figures.
+
+## Parts laid out by data (hm-s15.3; HM82 to HM86)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM82 | **A building's picture may be a layout of parts.** A Def extension lists pieces: which part, where on the footprint, how large, at what angle, in what order, and optionally a count and a step so one part repeats in a row. They are printed into the map mesh with the building, so they cost nothing a frame [code, as `CompPhobosBuildingUpgrades.PostPrintOnto` prints one] | **Lets** a unit far past the services' reach be drawn at full detail. **Stops** nothing: a single picture stays the ordinary way. **Changes** how a huge unit is made: many small pictures and a file, not one great one. **Noticed by** nothing in play: stated, not by accident | None |
+| HM83 | **The model is the wire dipole's** | `DipolePiece(Part, X, Z, Width, Height, AngleDegrees, Order)` ships today, with its layout in code and game-free tests [code]. Here the layout is XML, so another modder can lay out a unit without C# | None |
+| HM84 | **One sheet for a unit's parts** | Each distinct part picture is its own draw call in each map section it touches [A, an inference from the decompile]. So a unit's parts ship as one sheet and each piece names a region of it; `cut_sheet.py` already cuts such sheets for input [code] | None |
+| HM85 | **A piece may belong to a stage, a fitting or a state** | `stage` (it stands once that stage of a build in stages is done, which is HM14: no picture for each stage), `with` and `without` (as upgrade looks have), and `when` (lit, cold, working), so a furnace glows by swapping one piece | None |
+| HM86 | **The same layout names the plant's vessels** [A] | A piece may carry the key of the vessel it is, so the works' flow sheet (HM21) and the picture agree by construction. Optional: a piece with no key is only a picture | None |
+
+**Where it lives** [A]: beside the upgrade looks in the Framework's core, sharing their printer, because builds in stages (core)
+and upgrade looks (core) both use it. `python scripts/framework-homes.py check` decides: if it refuses, the extension starts in
+the plants' part and moves when its second user comes (`rules/libraries.md`).
+
+**What moves, and does not** [code]: a part printed into the mesh cannot slide or turn. A part that moves is drawn each frame
+while on screen, as the great bowl's nine are. So a kiln's turning (HM88) is one moving strip, counted in its budget, and stops
+being drawn when the kiln is off screen or the "drawn far out" rule of the bowl applies.
+
+## The three trials (hm-s15.4 to hm-s15.6; HM87 to HM94)
+
+Cheapest first, **each on the owner's go**, each paid run with `--dry-run` first and `--max-usd` on the real one, two tries a
+picture, the owner picking by card [code, `assets/AGENTS.md`]. A paid-only run may go while the owner plays; anything on the
+graphics card waits for the game to be closed.
+
+| Row | Trial | How | What it answers | Paid, at most [mine, from the current table] |
+| --- | --- | --- | --- | --- |
+| HM87 | **The rotary kiln, 4 x 30** [A] | A shell section, a tyre with its rollers, the girth gear, the hot end's hood and the cold end's feed are each drawn once; the shell repeats by script along the length | Whether a section with structure reads as painted when it repeats (the hub's HM3) | Five parts, two tries each: about US$1 |
+| HM88 | Its turning | One narrow strip of highlight that slides across the shell while it works | Whether one moving strip is enough to read as turning, and what it costs a frame | None |
+| HM89 | **A new pattern kind in the kit for it** | The kit's patterns are opaque floors [code]. A shell needs a kind with an outline and alpha, or the kiln's sections are cut from a paid picture instead. **The trial tries the paid sections first**, and the kit gains a kind only if they show seams | None |
+| HM90 | **The cooling tower, 9 x 9** | One picture, the ordinary way: 1,152 px at 128 a cell, 1,728 px at one and a half times, inside every limit | The control: what "full detail" looks like at this size, to hold the other two against | One picture, two tries: about US$0.25 |
+| HM91 | **The blast furnace, both ways** | The furnace, its three stoves, its skip and its cast house, about 16 x 12 in all [A]. **As parts** (HM82): each drawn alone on white at full detail, laid out by a file. **As one picture** at the most the service gives, about 3,840 px across, which is about 240 px a cell here, so "less detail" is tested by also showing it at half that | The owner's rule (HM95). And whether parts from different tries sit together as one painting, with light and shadow agreeing | Seven parts and one whole, two tries each: about US$2 |
+| HM92 | **One plan that every part is drawn to** | A plan drawn by script, as the submarine's stage plans are, goes to the service with each part's request, with a named role [code] | Keeps the parts true to one whole | None |
+| HM93 | **Shown fairly** | Both ways are put in the game on a copy of the owner's save by a `game-runs` screens run, at the same zoom, and shown side by side on cards drawn by `review_cards.py`: never a raw original beside a shipped size [code] | The owner judges what a player would see | None |
+| HM94 | **Each trial states its budget first** | From HM75: megabytes as parts and as one picture, before the go is asked | Money and memory are both seen before any is spent | None |
+
+**About US$3.25 for all three** [mine], against the US$5 ceilings the owner has given for a vehicle's pictures. The figure is an
+estimate from the current price table; a real run's `--dry-run` gives the true one.
+
+## The rule, written from the trials (hm-s15.7; HM95, HM96)
+
+| Row | What |
+| --- | --- |
+| HM95 | **The owner's pick becomes the rule**, in `assets/AGENTS.md`: when a thing is one whole picture at less detail, when it must be parts, and the floor of detail if there is one. Asked by card with both furnaces in front of them. The "one and a half times" rule is then said to be for vehicles, or widened, as the owner chooses |
+| HM96 | **The 3D method is looked at again only then** [O]. Its facts are unchanged: Blender is free under the GNU GPL; pictures made with it would be ours; and **a modelling script of ours in this public repository would have to carry the GPL**, where our shared rule is that code is MIT (`rules/licences.md`, which names no copyleft). So a trial would need the owner's word on the licence first |
+
+## The four questions
+
+The behaviour here is for us who make the mods, not for a player. **Lets:** units of any size at full detail. **Stops:** paying
+for a picture before its memory is known. **Changes:** a huge unit is designed as a layout first. **Who notices:** nobody in the
+game, by choice; players notice only that huge things exist and the game still runs.
+
+## Checked against the other designs
+
+| Record or rule | How it meets this | What changed there |
+| --- | --- | --- |
+| `assets/AGENTS.md` | "A part that sits on a vehicle and stands alone is drawn alone on white and laid on by script" and the one and a half times rule both say "vehicle" | Nothing yet: HM95 writes the buildings' rule on the owner's pick |
+| `archive/drawn-patterns.md` PT1 | A pattern has "no outline of its own" | Nothing: HM89 keeps a kiln's sections out of it unless the paid sections fail |
+| `archive/strategic-submarine-yard.md`, `Building_PhobosStagedBuild` | Each stage has a whole picture today | Nothing: HM85 is offered to new builds in stages, and the submarine's three pictures stay |
+| `vehicle-ac130u.md`, `ac130u-paid-record.md` | The body's 96 MiB | Left as written, with the correction recorded here: both are records of what was reckoned then |
+| The hub, HM1 | Two sources were wrong | Mended in this commit |
+| `config/designs/hm.json` | hm-s15 is firm, in seven pieces | hm-s15.5's picture is the cooling tower's own (hm-s1.5), and hm-s15.6's parts are the blast furnace's (hm-s14.4): a trial the owner likes is not drawn twice |
+
+No saved handoff names these files [M, `design-progress queue-list --all`].
+
+## Thought through ahead
+
+- **Speed.** Printed parts cost nothing a frame; each moving part is counted. A unit with more than a handful of moving parts
+  says so in its record.
+- **Memory.** The budget tool before every picture. Parts shared by several units (a stair, a stack, a pipe run) are held once.
+- **Other games.** The budget tool and the layout's arithmetic hold no game; a next game needs its packing rule and its own
+  printer.
+- **The game changing.** The printer uses the game's own plane printing, as five of our printers already do [code].
+- **Strangers.** A layout is XML, so another author's unit may use it; the page in `docs/modding` is written when HM82 is built.
+
+## Sources
+
+The outside sources are the hub's, under [Pictures](huge-machines-and-process-machinery.md#sources): Wube Software's Friday
+Facts 146 and 218 on rendering in layers, and the Blender Foundation's answers on its licence. Everything else here was read in
+our own code, records and installed files. Neither source endorses our mods.

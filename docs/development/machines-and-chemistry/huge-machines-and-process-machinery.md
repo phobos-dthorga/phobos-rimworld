@@ -1,14 +1,20 @@
 # Huge machines and process machinery: how to have more of both (30 Dec 2026)
 
-**Status (30 Dec 2026):** fifteen sketches (hm-s1 to hm-s15, rows HM1 to HM74), none with a go yet. **Designed:** how a gargantuan
-thing is pictured, which comes first, steam and heat as a ledger, a works on one screen, machines on rails, the cell hall (written
-furthest), an arc furnace, the blast furnace chain and an open cut on the world map. **Waits on:** the owner's eleven cards, then
-a go.
+**Status (30 Dec 2026):** the survey and hub of list `hm` (rows HM1 to HM74); nothing is made. **Designed in full, in records of
+their own:** pictures (hm-s15), steam and heat with the powerhouse (hm-s1, hm-s11), the cell hall (hm-s7) and the blast furnace
+chain (hm-s14). **Still sketches here:** the other ten slices. **Waits on:** the owner's go, slice by slice.
 
-**Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
+## The four full designs (30 Dec 2026)
 
-- HM56's setting "Chemical leaks": the owner's later answers are that leaks and fire need no setting (16 and 22 Dec 2026). Whether
-  a burst chlorine header needs one of its own is HM56's own question.
+The owner asked for "some of the sketches" to be "turned into proper design files", and chose all four offered. Each record
+works out its rows below in full, with the owner's answers, and **where it differs from a row here, the design stands**.
+
+| Design | Slices | Rows here it works out | Its own rows |
+| --- | --- | --- | --- |
+| [Picturing gargantuan things](huge-pictures.md) | hm-s15 | HM1 to HM14 | HM75 to HM96 |
+| [Steam and heat for a works](works-heat.md) | hm-s1, hm-s11 | HM15 to HM20, HM27, HM28 | HM100 to HM135 |
+| [The cell hall](cell-hall.md) | hm-s7 | HM50 to HM61, HM72 | HM140 to HM179 |
+| [The blast furnace chain](blast-furnace.md) | hm-s14 | HM65 to HM70, HM73 | HM180 to HM229 |
 
 **Where it came from:** the owner, 30 Dec 2026: "I absolutely love two things most of all when it comes to systems design: huge,
 honking, machines, and process machinery. In what ways can we achieve these two goals in either a new way of doing things, or as
@@ -46,6 +52,37 @@ figure.
 | The route for making metal at scale | Arc furnace and press (the lean) · Blast furnace chain too · Leave metals out | **Blast furnace chain too** |
 | The unit taken furthest | The cell hall (the lean) · Steam and the powerhouse · The rotary kiln and cement · The gantry crane | **The cell hall** |
 | A trial of the 3D method, which needs Blender installed | Research on paper first (the lean) · Yes, plan a trial now · No 3D | **Research on paper first** |
+
+### The eleven cards, answered in D'thorga Companion (30 Dec 2026)
+
+Each was in `config/decisions.json` and is taken out now that it is recorded here and acted on in the design named.
+
+| Card | Asked | Options offered | The owner chose | Acted on in |
+| --- | --- | --- | --- | --- |
+| `hm-pixel-floor` | The rule for a picture past the services' reach | Judge by trial first (the lean) · A stated floor of detail · Always parts | **Judge by trial first** | `huge-pictures.md` HM91, HM95 |
+| `hm-steam-grades` | Grades of heat | Three (the lean) · Two | **Three: high steam, low steam, warm water** | `works-heat.md` HM100 |
+| `hm-crane-role` | What a gantry crane is for in a build in stages | Needed for heavy stages, with a dearer way round (the lean) · It only speeds a build · Needed for heavy stages | **Needed for heavy stages, with a dearer way round** | `blast-furnace.md` HM200; hm-s5 when it is designed |
+| `hm-cell-kinds` | Kinds of cell | Membrane and mercury (the lean) · All three · Membrane only | **Membrane and mercury** | `cell-hall.md` |
+| `hm-cell-salt` | Where the salt comes from | Our own brine and salt, and another mod's where loaded (the lean) · Ours only · Bought only | **Our own brine and salt, and another mod's salt where loaded** | `cell-hall.md` HM140 to HM146 |
+| `hm-pilot-figures` | Which of the pilot's figures a world works takes | The average over its last working year (the lean) · Its best run · The average over its whole life | **The average over its last working year** | HM38 below; hm-s9 when it is designed |
+| `hm-furnace-fuel` | The blast furnace's fuel | Charcoal (the lean) · Brown coal · Another mod's coal · All three, charcoal first | **All three, charcoal first**, with the note: "We could also use the asphalt (i.e. heavy fuel oil) from our D'thorga Chemistry mod and possibly the Bottled Gas all as supporting fuels." | `blast-furnace.md` HM185, HM205, HM222 |
+| `hm-furnace-ore` | The blast furnace's ore | A world good (the lean) · Our own ore rock on maps · Mined steel counts as ore | In their own words: **"All three? ^ ^;;"** | `blast-furnace.md` HM191 to HM197 |
+| `hm-cold-furnace` | What a furnace gone cold loses | Its lining, moderate, on at first (the lean) · Its lining, high, off at first · Nothing but time | **Its lining: moderate risk, on at first** | `blast-furnace.md` HM210, HM213 |
+| `hm-home-size` | How large one thing may be on the home map | By picture budget, with about 625 cells as a guide (the lean) · 25 x 25 at most · Up to the dry dock's size | **By picture budget, with about 625 cells as a guide** | `huge-pictures.md` HM75 |
+| `hm-next-unit` | Which unit is worked out next | Steam and heat as a ledger (the lean) · The rotary kiln · The blast furnace chain · The gantry crane | **Steam and heat as a ledger** | `works-heat.md` |
+
+### Eight more, by card in the session that wrote the designs (30 Dec 2026)
+
+| Question | Options offered | The owner chose |
+| --- | --- | --- |
+| Which sketches are written out as full designs | Steam and heat ledger · The cell hall · Picturing gargantuan things · The blast furnace chain (any number) | **All four** |
+| How units are joined for sharing heat | One steam main (the lean) · A pipe for each grade · No pipe: neighbours share | **A pipe for each grade** |
+| The powerhouse, since walk-in halls need Vehicle Framework | Plain building, inside later (the lean) · Walk-in from the start · Leave it a sketch | **Plain building, inside later** |
+| How chlorine gets out | As ammonia and the tanks: always (the lean) · Leaks always, a burst behind a setting · Leaks only, never a burst | **As ammonia and the tanks: always** |
+| How mined steel counts as ore | Same weight in, better grade out (the lean) · More steel out than in · Ore only: two ways, not three | **Same weight in, better grade out** |
+| Which maps get our ore rock | By the world's seed (the lean) · On every new map, a little · Only where you turn it on | **By the world's seed** |
+| What the mercury cell does until the ground model is built | Harm to its workers now, a tally for the ground (the lean) · It waits for the ground model · Workers only, for good | **Harm to its workers now, a tally for the ground** |
+| The steelworks' process | Oxygen converter (the lean) · Open hearth · Both, by choice · Air-blown converter | **Both, by choice** |
 
 ## What stands already
 
@@ -86,8 +123,8 @@ conveyor, scale-up from a pilot plant.
 | The paid services' largest picture | OpenAI: 3,840 px longest edge, 3 to 1 at most. fal: fixed shapes; the largest returned was 4,800 x 3,584 | `scripts/art/openai_images.py`, `fal_images.py`, `ac130u-paid-record.md` [code] |
 | The "1.5 times drawn size" rule | At 128 px a cell it runs out at 20 cells (3,840 px) or 25 cells (4,800 px) | `assets/AGENTS.md`; the division is [mine] |
 | What we ship past that | The submarine at about 83 px a cell on a 3,840 px master, enlarged about 1.5 times to 5,888 px; the AC-130U at 86; the C-27J at 120 | Their records and installed headers [M] |
-| The largest texture | Our records say "4,096 pixels at most" with **no source**; the engine takes the graphics card's own limit, up to 16,384 [code, decompiled]; the submarine ships at 5,888 | `vehicle-ac130u.md`, `vehicle-c27j.md` [code]. **Not measured in the game** |
-| Memory | About 1.33 bytes a pixel with alpha (BC7 and its zoom chain), held whether drawn or not; four times that when a height down the zoom chain is not a multiple of four | `external/phobos-modkit/docs/rimworld-textures.md` [code]. **Every figure is worked out; none is read from the card** |
+| The largest texture | Our records say "4,096 pixels at most" with **no source**; no limit was found in the game's loader for packed pictures, and no constant of 16,384 either (`huge-pictures.md`); the submarine ships at 5,888 | `vehicle-ac130u.md`, `vehicle-c27j.md` [code]. **Not measured in the game** |
+| Memory | About 1.33 bytes a pixel with alpha (BC7 and its zoom chain) and 0.67 for an opaque mask (BC1), held whether drawn or not; four times that when a height down the zoom chain is not a multiple of four | The rates from installed `.dds` headers [M]; the packing rule from `external/phobos-modkit/docs/rimworld-textures.md` [code]. **Every figure is worked out; none is read from the card** |
 | Canvas sides | In steps of 256 px, so the picture stays packed | `damage-marks.md` [code] |
 | Facings | A building needs one picture and the game turns it; a paintable vehicle needs six | The Defs [code] |
 | Moving parts | A part printed into the map mesh costs nothing a frame; a moving one costs a mesh a frame while on screen (the great bowl: nine, and twelve lamps by night) | `CompBowlReceiver.cs` [code] |
@@ -175,7 +212,7 @@ When it is designed, the screen says how it meets each of the seven lines for sc
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
-| HM23 | **The largest units go up as a frame in stages**: foundations, steel, vessels, piping, lining, first heat. A `PhobosStagedBuildDef` with a parts bill for each stage, as the submarine has | **Lets** a works be a project, with many hands at once. **Stops** a furnace appearing in a day. **Noticed by** the region, as her building is (`NoticedWorks`) | None |
+| HM23 | **The largest units go up as a frame in stages**: foundations, steel, vessels, piping, lining, first heat. The mod extension `PhobosStagedBuildExtension` on the building's own Def, with the goods for each stage, as the submarine has (no `PhobosStagedBuildDef` exists: the name was wrong here until 30 Dec 2026) | **Lets** a works be a project, with many hands at once. **Stops** a furnace appearing in a day. **Noticed by** the region, as her building is (`NoticedWorks`) | None |
 | HM24 | **A heavy part is a load.** A column's shell or a furnace's bell is made at a bench or bought, carried on the low loader (ll-s3 names a prime mover), and set in place by a crane. The mobile crane sketched beside the Fossor waits "until something heavy needs lifting" [code]: this is that | **Changes** a build into a move as well. **Noticed by** the road, the yard and whoever watches the road | Low |
 
 ### Turnarounds (hm-s4; HM25, HM26)
@@ -269,8 +306,8 @@ and no plant makes it (FC62); the soda pulp mill needs caustic (GZ26); the soap 
 | HM53 | **Where the salt comes from.** The owner's game has `VCE_Salt` (Vanilla Cooking Expanded) and no chlorine good but three aircraft bombs [M, `query-defs.py`] | Card `hm-cell-salt` | None |
 | HM54 | **In the plant model**: stores for brine, chlorine, hydrogen and caustic liquor; one vessel for the cells, driven by the device kind `cell` the layer already has (the hydrogen cell uses it) [code]. Whether its five substances exist in Chemistry's Defs is read when it is planned | None new: it is one plant, one look | None |
 | HM55 | **Its power is its cost.** It is the heaviest steady load a works has, on direct current. It joins the power-net ledger and sheds by turning its cells down before a bank runs flat, as the shared rule on stored charge asks | **Changes** when a colony runs it: with spare power. **Noticed by** every other machine on the net | Low |
-| HM56 | **Chlorine is the danger.** A leak follows the leaks rule (CH17, design: setting "Chemical leaks", on). A burst header can kill: proposed **high** [A], so its own setting, starting off; the grade is the owner's to confirm | **Stops** a hall beside bedrooms. **Noticed by** everyone downwind, the doctor | High, proposed |
-| HM57 | **Where each product goes**: chlorine to the boron refining (FC62), to bleach with caustic [C], and with hydrogen to hydrochloric acid [C]; caustic to the pulp mill (GZ26), the soap kettle (FP10) and the chlorate cell's liquor (SP21); hydrogen to the ammonia converter by our gas pipe, beside the hydrogen cell | **Lets** one hall feed five works | None |
+| HM56 | **Chlorine is the danger.** It leaks, vents and can burst as ammonia and the tanks do, **always, with no setting** [O, by card, 30 Dec 2026]; the design is HM158 to HM161 in `cell-hall.md` | **Stops** a hall beside bedrooms. **Noticed by** everyone downwind, the doctor | High [A], with no setting by the owner's word |
+| HM57 | **Where each product goes**: chlorine to the boron refining (FC62), to bleach with caustic [C], and with hydrogen to hydrochloric acid [C]; caustic to the pulp mill (GZ26), and the soap kettle (FP10). The chlorate cell (SP21) starts from brine, so it shares the hall's brine works and takes none of its chlorine or caustic (`cell-hall.md`, HM166); hydrogen to the ammonia converter by our gas pipe, beside the hydrogen cell | **Lets** one hall feed five works | None |
 | HM58 | **What it is built from**, by role: cells, a rectifier, busbars, brine pumps, a chlorine header. Intermediate parts, not a pile of steel, as the owner prefers (19 Nov 2026) | **Lets** the hall be a project | None |
 | HM59 | **Its picture**: one cell drawn once and repeated in rows by script, with busbars as strips (HM2, HM3). It is the natural first use of the kit of parts | Paid art for one cell, a rectifier and the header; two tries each | None |
 | HM60 | **Its size** [A]: two sizes, as the generator halls have, and not a bank for each few cells, because each building is a look and each look costs about 105 to 150 µs | Card `hm-home-size` touches it | None |
@@ -316,21 +353,8 @@ own setting.
 
 ## The cards
 
-In `config/decisions.json`, each with its options, the agent's lean and why.
-
-| Card | Asks | Holds |
-| --- | --- | --- |
-| `hm-pixel-floor` | What holds for a picture past the services' reach: a stated floor of detail, always parts, or judged by trial first | hm-s15 |
-| `hm-steam-grades` | Three grades of heat, or two | hm-s1 |
-| `hm-crane-role` | Whether a crane speeds a staged build, is needed for its heavy stages, or is needed with a dearer way round | hm-s5 |
-| `hm-cell-kinds` | Which kinds of cell the hall has | hm-s7 |
-| `hm-cell-salt` | Where the hall's salt comes from | hm-s7 |
-| `hm-pilot-figures` | Which of the pilot's figures a scaled-up works takes | hm-s9 |
-| `hm-furnace-fuel` | The blast furnace's fuel | hm-s14 |
-| `hm-furnace-ore` | The blast furnace's ore | hm-s14 |
-| `hm-cold-furnace` | What a furnace gone cold loses, its risk grade and its setting | hm-s14 |
-| `hm-home-size` | The largest footprint on the home map | none |
-| `hm-next-unit` | Which unit is worked out after the cell hall | none |
+All eleven are answered and recorded under [the owner's answers](#the-eleven-cards-answered-in-dthorga-companion-30-dec-2026).
+None is open for this record.
 
 ## Checked against the other designs
 
@@ -345,15 +369,16 @@ Each record below gained the line named, in the commit that wrote this record.
 | `strategic-submarine-plant.md`, `colony-gazette.md`, `farming-production.md` | SP21, GZ26, FP10: chlorine or caustic from the cell hall (HM57) |
 | `chemistry-fine-chemicals.md` | FC62: chlorine is made by the cell hall or bought. **fc-s20 gains no `after`**: the owner's road to the first kettle is not made longer |
 | `vehicle-excavator.md` | The crane sketch's heavy load is HM24; F5 points to the open cut (HM41) |
-| `vehicle-low-loader.md` | **Not changed**: another session holds a claim on that record and its list. HM24 points to its prime mover (ll-s3) from here, and the line is owed there when the claim is released |
+| `vehicle-low-loader.md` | Its record names HM24 ("a section of a pressure vessel as a load"): read there on 30 Dec 2026, so nothing is owed |
 | `world-industry.md`, `places-that-sleep.md` | IN33 and the sleeping ledger: scale-up (HM37 to HM40) |
 | `world-lines.md` | A solids line as a possible kind (HM43) |
 | `vehicle-schematic.md`, `walk-in-machines.md`, `radio-machine-noise.md`, `universal-hoppers.md` | SC1 (HM21); WR17 (HM28, HM67); the arc furnace and the rectifier as machines to judge (HM61, HM62); UH16 (HM32) |
 | `strategic-submarine-hull.md`, `vehicle-ac130u.md`, `vehicle-c27j.md`, `art-pipeline.md` | Pointers to part one; "4,096 pixels at most" is marked as having no source, to be measured (HM12) |
 
 **On the list:** hm-s1 comes after ms-s6; hm-s3 after ll-s1; hm-s9 after wi-s5; hm-s10 after fossor-s5 and wl-s6; hm-s11 after
-hm-s1, waiting on sub-s2's recording; hm-s13 after hm-s7; hm-s14 after hm-s1 and hm-s6; and hm-s3, hm-s5, hm-s6, hm-s10 and
-hm-s14 after hm-s15. No other list changed. No saved handoff concerns these files.
+hm-s1 (nothing waits for a recording: the owner, 30 Dec 2026); hm-s13 after hm-s7; hm-s14 after hm-s15 and hm-s1 (no longer after
+hm-s6: its slag has other uses until the kiln comes, `blast-furnace.md` HM204); and hm-s3, hm-s5, hm-s6 and hm-s10 after hm-s15.
+HM72 moved from hm-s13 to hm-s7. No other list changed. No saved handoff concerns these files.
 
 **Earlier owner choices this record sits beside, none reversed:** no rate in pipes (20 Dec 2026); no reactor (15 Dec); the
 game's smelter over a glass furnace of ours (22 Nov); other mods' and the game's buildings stay off the full machine model

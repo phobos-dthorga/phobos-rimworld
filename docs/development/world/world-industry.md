@@ -273,6 +273,9 @@ Each is a simplification for the game, from the source beside it.
 
 **The game has no coal, tin or lime of its own** [gen, to check against the mod list]: such goods are named only where an installed mod has
 them, D'thorga Chemistry's lime among them. Otherwise the ground feeds the family (fuels, metals, chemicals), never a good that is not there.
+**Iron ore, salt and charcoal would be such goods** once Chemistry's blast furnace and cell hall are built (designs, 30 Dec 2026: HM191 and HM184
+in [the blast furnace](../machines-and-chemistry/blast-furnace.md), HM143 in [the cell hall](../machines-and-chemistry/cell-hall.md)); the towns'
+mines keep their names and their steel (HM192). A mine of the player's own on a world tile has no row yet (HM197), and is noted for wi-s5.
 
 ### Why some halls stand at the mine
 
