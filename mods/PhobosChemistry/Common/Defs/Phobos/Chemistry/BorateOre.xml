@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Borate ore (Chemistry 0.33.0, slice fc-s20.1; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC60 and FC61): colemanite, a
+       real boron mineral, in the hills and deep down, on the game's own pattern. The rock is the game's flecked rock in colours of our own, so it needs no
+       picture. How common it is and how much a rock gives are jade's figures (authored: "about as a hill holds jade"); a deep lump gives more to a load
+       than jade's, as it is an ore and no gemstone. Prices are authored. -->
+  <ThingDef ParentName="RockBase">
+    <defName>PhobosMineableBorate</defName>
+    <label>borate ore</label>
+    <description>Dark rock shot through with pale, honey-coloured crystals of colemanite, a mineral that holds boron.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RockFlecked_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(84,78,72)</color>
+      <colorTwo>(232,204,132)</colorTwo>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+    </statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>PhobosBorateOre</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0.065</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>2~8</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+    </building>
+  </ThingDef>
+
+  <!-- One is a kilogram. Not Stuff: nothing is built of it. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosBorateOre</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_LabChemicals</li>
+    </tradeTags>
+    <label>borate ore</label>
+    <description>Lumps of dark rock set with honey-coloured crystals of colemanite, a mineral of calcium and boron. Boron is what the hardest glass and some of the strangest chemistry are made from, and chemical traders pay for it.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/BorateOre</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>ChunkRock_Drop</soundInteract>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>false</smeltable>
+    <deepCommonality>0.5</deepCommonality>
+    <deepCountPerPortion>30</deepCountPerPortion>
+    <deepLumpSizeRange>1~4</deepLumpSizeRange>
+  </ThingDef>
+</Defs>

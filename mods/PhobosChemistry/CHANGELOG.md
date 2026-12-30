@@ -4,6 +4,19 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-30 - Draft
+
+Needs D'thorga Framework 0.1020.0. Borate ore, slice fc-s20.1 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC60 and FC61), on the
+owner's go of 30 Dec 2026: "Go for the ore and the leaching tank first". How common it is and what a rock gives are the game's figures for jade; its price, its weight and what a deep load
+gives are the agent's, authored, for the owner to revise. Its pictures were made by the paid service and picked by the owner. No setting is added, removed or given a new default.
+
+### Added
+
+- **Borate ore, in the hills and deep down**: dark rock with honey-coloured crystals, about as rare as jade. Miners, an excavator, a deep drill and the drill rig all dig it, and a survey truck or a ground scanner finds it. The leaching tank that takes it comes next; until then it is a good to sell. Chemical traders deal in it both ways.
+
+### Save compatibility
+
+- Safe to update mid-game. A map you already have gains none in its hills: look on a map you have not visited yet, or deep down with a scanner. A deep survey already made keeps what it found.
 ## [0.32.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1020.0. The lime kiln has a height, slice hm-s12.1 (docs/development/machines-and-chemistry/tall-things.md, HM410). The figure is the agent's, authored, for the owner to revise.

@@ -391,8 +391,7 @@
     "ms-s11"
    ],
    "waits": [
-    "paid pictures for the leaching tank, a map picture and a painted cutaway, a card each",
-    "item icons for the ore and boric acid, a night's batch"
+    "paid pictures for the leaching tank, a map picture and a painted cutaway, a card each"
    ],
    "rows": [
     "FC60",
@@ -414,6 +413,12 @@
      "id": "fc-s20.1",
      "name": "Borate ore: colemanite as a mineable rock on the game's own pattern, and one entry in its deep-ore list, so the survey truck, a scanner, the drill rig or a deep drill find it",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.33.0"
+      }
+     ],
      "rows": [
       "FC60",
       "FC61"

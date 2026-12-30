@@ -1,6 +1,6 @@
 # Chemistry
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.30.0 and D'thorga Framework 0.1018.0. Built: the
+**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.33.0 and D'thorga Framework 0.1020.0. Built: borate ore to mine, which nothing uses yet; the
 chain from limestone, wood, water and air to quicklime and urea; the kerosene still, the cryogenic air plant and the crude
 column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; leaks, fires and bursts of tanks;
 the launch silo's own fuel tanks; and three invented substances and a nuclear step that no machine uses yet. **Passed in game by the owner:** no row.

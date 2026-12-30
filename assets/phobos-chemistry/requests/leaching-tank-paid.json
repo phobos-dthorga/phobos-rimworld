@@ -1,0 +1,84 @@
+[
+ {
+  "name": "borate-goods",
+  "title": "Borate ore and boric acid, in three sizes of stack each (FC60, FC67)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Quicklime/Quicklime_c.png",
+    "role": "our approved heap of quicklime from the same works: match its view, outline weight and shading only; do not copy its white lumps"
+   }
+  ],
+  "art_plan": {
+   "item": "the two new goods of slice fc-s20 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md), each with a small, a middling and a full stack",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+   "size": "items about 64 px in game; each is near 500 px here",
+   "why": "goods lying in the game's world, so the paid service (assets/AGENTS.md)",
+   "note": "six on one sheet, to spend less; exported as _a, _b and _c for a stack",
+   "sheet": [3, 2],
+   "white_goods": true,
+   "pieces": [
+    { "name": "BorateOre/BorateOre_a", "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BorateOre/BorateOre_a.png", "size": 128, "square": true },
+    { "name": "BorateOre/BorateOre_b", "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BorateOre/BorateOre_b.png", "size": 128, "square": true },
+    { "name": "BorateOre/BorateOre_c", "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BorateOre/BorateOre_c.png", "size": 128, "square": true },
+    { "name": "BoricAcid/BoricAcid_a", "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoricAcid/BoricAcid_a.png", "size": 128, "square": true },
+    { "name": "BoricAcid/BoricAcid_b", "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoricAcid/BoricAcid_b.png", "size": 128, "square": true },
+    { "name": "BoricAcid/BoricAcid_c", "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoricAcid/BoricAcid_c.png", "size": 128, "square": true }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved heap of quicklime from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, CRYSTAL ORE: rough lumps of dark grey-brown rock with short stout glassy crystals of pale honey yellow growing out of them, the rock and the crystals about half and half. Left: two lumps. Middle: a small heap of about five lumps. Right: a large heap of about eleven lumps.\nBOTTOM ROW, WHITE FLAKES IN DRUMS: short round open-topped drums of plain kraft brown fibreboard with a grey steel rim at top and bottom, each filled level to its rim with small flat pearly white flakes. Left: one drum. Middle: two drums side by side. Right: four drums standing close together in a square.\n\nThe two goods must be told apart at once when drawn only 64 pixels wide: the ore is jagged dark lumps with yellow crystals and no container, the flakes are always in brown drums with a white top.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparkle, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "leaching-tank-map",
+  "title": "Leaching tank as it stands on the map (PhobosChemistry_LeachingTank, FC67)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/UreaWorks.png",
+    "role": "our approved urea works of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the leaching tank, a 3 by 3 building; the limestone in its tray and the boric acid in its bin are drawn live by the game",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+   "size": "a 3 by 3 building, about 400 px in game; ships at 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+   "note": "both bins are empty: the game fills them",
+   "pixels": 512
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, edge to edge, with no dark areas, no vignette, no gradient and no glow.\n\nCreate an ORIGINAL game building sprite of a colony's LEACHING TANK, where crushed ore is stirred in fizzing water under pressure until the good part dissolves out of it. Image 1 is our approved urea works of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs, stained a little with pale mud. FOUR dominant shapes on it: (1) CENTRE LEFT, much the largest: the wide round lid of an upright pressure tank, a PERFECT CIRCLE seen from straight above, painted muted grey-green steel, with a ring of big bolts round its rim, two crossed steel beams over it, and in its exact middle a round grey electric motor that turns a stirrer below. (2) UPPER RIGHT: a square open steel ORE HOPPER with sloping inner sides going down to a dark empty square hole, joined to the tank by a short covered chute. (3) MIDDLE RIGHT: a small ribbed filter press seen from above, a row of ten narrow upright plates clamped between two end blocks. (4) BOTTOM RIGHT: two square open steel bins side by side below the filter press, both empty with plain grey floors. On the LEFT edge one short pipe with a bolted flange pointing left.\n\nMaterials: muted grey-green painted steel, bright stainless steel, worn grey steel, pale concrete, one small faded safety-orange band on the pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe hopper and both bins are empty. No ore, powder, liquid, fire, glow, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "leaching-tank-cutaway",
+  "title": "Leaching tank cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/UreaWorks.png",
+    "role": "our approved urea works of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the leaching tank's cutaway, shown large in its window; levels, bubbles, lumps and flow are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+   "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md)",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, edge to edge, with no dark areas, no vignette, no gradient and no glow.\n\nCreate an ORIGINAL illustration of a colony's LEACHING TANK, where crushed ore is stirred in fizzing water under pressure until the good part dissolves out of it, cut open so that its inside can be seen. Image 1 is our approved urea works of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT, high up on a steel frame: a square ORE HOPPER with an open top and sides that slope in to a sliding gate, cut open, with one empty hollow; a short covered chute slopes down from its gate into the top of the tank. CENTRE, much the largest: a wide upright PRESSURE TANK with thick steel walls, a domed bolted lid and a dished bottom, cut open, with one very large empty hollow. A round grey electric motor sits on the lid's middle; from it one straight thin steel shaft runs down the middle of the hollow to two plain flat horizontal paddles, one at half height and one near the bottom, drawn in front of the hollow. From the left edge of the picture, low down, one gas pipe with a bolted flange runs right through the tank's wall to a flat ring near the bottom. RIGHT, at half height: a closed FILTER PRESS, a row of narrow upright ribbed plates clamped between two end blocks, fed by one pipe from the tank's foot through a small round closed pump. UNDER the filter press two square steel BINS stand side by side, each cut open with its own empty hollow. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the ore hopper, the whole inside of the pressure tank behind its shaft and paddles, and the inside of each of the two bins. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: muted grey-green painted steel, bright stainless steel, worn grey steel with bolted flanges, pale concrete, one small faded safety-orange band on the gas pipe. Rich, careful detail in the bolts, flanges and filter plates.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ }
+]

@@ -97,6 +97,16 @@ Laying the pipes:
   empty or you press **Let the gas out**. Its pane names the pipes beside it that it stands apart from.
 - **A valve**, one for each gas, has a lever somebody goes and turns. Shut, it parts the pipe in two, and keeps a store for later.
 
+## Borate ore
+
+**Dark rock with honey-coloured crystals, in the hills or deep down, about as rare as jade.** It holds boron. Mine it by hand or with the
+[excavator](excavator.md), or find a deep lump with a [survey truck](ore-trucks.md#datum-survey-truck) or the ground scanner and bring it up
+with a deep drill or the drill rig.
+
+- **A map you already had when it was added has none in its hills.** New maps may, and deep ground is worth a scan anywhere.
+- **Many hills have none.** A caravan's or a flight's ground survey names it when a tile has some.
+- **Chemical traders buy and sell it**: bulk goods caravans and ships, and our medical and parts merchants.
+
 ## Rocket propellants
 
 **Research rocket propellants** (after nitrogen fixing). Two machines make what the Radio's launch silo burns:
@@ -382,4 +392,5 @@ The sums are real; what you see is helped a little.
 
 Where each figure comes from is in [the design record](../development/archive/building-systems.md#where-the-figures-come-from).
 
+<!-- guide covers: PhobosBorateOre, PhobosMineableBorate at borate-ore -->
 <!-- guide covers: PhobosChemistry_* -->

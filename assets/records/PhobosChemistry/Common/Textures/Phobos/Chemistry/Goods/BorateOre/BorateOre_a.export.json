@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BorateOre/BorateOre_a.png",
+  "source": "assets/phobos-chemistry/generated/borate-goods/borate-goods-1.png",
+  "source_sha256": "76a75df8c887be59681484c185ff217258f7c85addb09b2fc03ef3a2d660adfb",
+  "target_sha256": "a9932623f613ab595a41acf2bab9e4e554233764107abc44648cc0b47bda9550",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-30T17:39:59",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}
