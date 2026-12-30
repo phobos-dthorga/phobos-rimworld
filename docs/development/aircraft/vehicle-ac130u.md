@@ -320,11 +320,11 @@ The tree, kept current from the Def: [AC-130U Spooky II](../vehicles/upgrade-tre
 
 ## Slices
 
-**`gs-s1` and `gs-s2` had the owner's go**, both 29 Dec 2026, and `gs-s2` is built; the others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
+**`gs-s1` and `gs-s2` had the owner's go**, both 29 Dec 2026, and both are built; the others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
 
 | Slice | What | After |
 | --- | --- | --- |
-| `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Made and picked, 30 Dec 2026**: her guns, heat shields and bombs, and ten of her eleven icons, wait for the slices that use them |
+| `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Built, 30 Dec 2026**: every picture made, picked and exported. Her guns, heat shields and bombs are staged, and nine of her eleven icons are in the mod's files, for the slices that use them |
 | `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | **Built, 29 Dec 2026** |
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | `gs-s2` |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | `gs-s2` |

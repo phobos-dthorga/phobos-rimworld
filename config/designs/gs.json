@@ -22,19 +22,23 @@
       "pieces": [
         {
           "id": "gs-s1.1",
-          "name": "Every picture planned, and her bare body from above at our scale as one picture, never a stand-in: try 1 picked by the owner, 29 Dec 2026"
+          "name": "Every picture planned, and her bare body from above at our scale as one picture, never a stand-in: try 1 picked by the owner, 29 Dec 2026",
+          "built": [{"commit": "4c51cde35"}]
         },
         {
           "id": "gs-s1.2",
-          "name": "Her guns, the 30 mm, the heat shield and the small guided bomb: all six picked by the owner, 29 Dec 2026 (the 105 mm gun made again in new words, try 3), US$3.00 of US$5 spent; her four propellers by script"
+          "name": "Her guns, the 30 mm, the heat shield and the small guided bomb: all six picked by the owner, 29 Dec 2026 (the 105 mm gun made again in new words, try 3), US$3.00 of US$5 spent; her four propellers by script",
+          "built": [{"commit": "4c51cde35"}, {"commit": "03f9d7ec2"}]
         },
         {
           "id": "gs-s1.3",
-          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon, propellers, guns and stores: all of them, 29 Dec 2026 (export_ac130u.py). Body, paint, icon, propellers and damage looks shipped with her Def in gs-s2, in dark gunship grey (the owner, 29 Dec 2026); each gun, shield and bomb ships with the slice that makes it work"
+          "name": "The export: three facings, paint masks, damage looks each cut to its part, her icon, propellers, guns and stores: all of them, 29 Dec 2026 (export_ac130u.py). Body, paint, icon, propellers and damage looks shipped with her Def in gs-s2, in dark gunship grey (the owner, 29 Dec 2026); each gun, shield and bomb ships with the slice that makes it work",
+          "built": [{"commit": "c7e5cc2aa"}, {"commit": "03f9d7ec2"}]
         },
         {
           "id": "gs-s1.4",
           "name": "Her eleven icons, all picked by the owner on 30 Dec 2026: four of the local night run's and seven of the paid model's. The engine kit's is in use; the others are in the game's files, each for the slice that makes its upgrade",
+          "tests": ["3750"],
           "built": [
             {
               "mod": "PhobosVehicles",
