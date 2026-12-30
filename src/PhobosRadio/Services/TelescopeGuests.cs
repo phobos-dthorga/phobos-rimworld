@@ -8,38 +8,29 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>
-/// Time on a telescope for others (Radio 0.193.0; docs/development/radio-huge-telescopes.md, HT17): now and then a friendly faction asks for some hours of one. They bring their own question and
-/// take the answer with them; the colony has their thanks.
-/// <para>Cost: one random number a game hour while a telescope stands.</para>
+/// Time on a telescope for others (Radio 0.193.0; docs/development/radio-huge-telescopes.md, HT17): a friendly faction asks for some hours of one. They bring their own question and take the
+/// answer with them; the colony has their thanks. Since Radio 0.614.0 the storyteller picks when (<see cref="IncidentWorker_PhobosTelescopeTimeAsked"/>).
+/// <para>Cost: when a storyteller asks, a look at the telescopes and the factions. Saves nothing.</para>
 /// </summary>
 public static class TelescopeGuests
 {
-    /// <summary>The game tick before which nobody asks again.</summary>
-    static int quietUntil;
-
-    public static void Clear() => quietUntil = 0;
-
-    public static void ExposeData() => Scribe_Values.Look(ref quietUntil, "PhobosTelescopeGuestsQuiet");
-
-    public static void Hourly()
-    {
-        if (Find.TickManager.TicksGame < quietUntil || !Rand.MTBEventOccurs(TelescopeRulesDef.Current.guestDays, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
-        Ask();
-    }
-
     /// <summary>Those that work and listen for no other guest.</summary>
     internal static IEnumerable<ITelescope> Free => Telescopes.All.Where(telescope => telescope.Stopped == null && telescope.State.guestHours <= 0f);
+
+    /// <summary>The friendly factions who know what to do with a telescope.</summary>
+    static IEnumerable<Faction> Askers => Find.FactionManager.AllFactionsVisible.Where(static faction => !faction.IsPlayer && !faction.defeated && !faction.temporary
+        && faction.def.humanlikeFaction && !faction.HostileTo(Faction.OfPlayer) && faction.def.techLevel >= TechLevel.Industrial);
+
+    /// <summary>Whether somebody could ask now (Radio 0.614.0): what a storyteller's pick needs.</summary>
+    internal static bool CouldAsk => Free.Any() && Askers.Any();
 
     /// <summary>Somebody asks. False when nobody friendly would, or every telescope is busy.</summary>
     internal static bool Ask()
     {
         ITelescope? free = Free.RandomElementWithFallback();
         // Somebody who pays the colony for research is the likelier to ask (TelescopeCommissions).
-        Find.FactionManager.AllFactionsVisible.Where(faction => !faction.IsPlayer && !faction.defeated && !faction.temporary && faction.def.humanlikeFaction
-            && !faction.HostileTo(Faction.OfPlayer) && faction.def.techLevel >= TechLevel.Industrial)
-            .TryRandomElementByWeight(static faction => TelescopeCommissions.For(faction!) == null ? 1f : TelescopeRulesDef.Current.commissionWeight, out Faction? asks);
+        Askers.TryRandomElementByWeight(static faction => TelescopeCommissions.For(faction!) == null ? 1f : TelescopeRulesDef.Current.commissionWeight, out Faction? asks);
         if (free == null || asks == null || LetterMaker.MakeLetter(DefDatabase<LetterDef>.GetNamed("PhobosRadio_TelescopeGuestLetter")) is not ChoiceLetter_PhobosTelescopeGuest letter) return false;
-        quietUntil = Find.TickManager.TicksGame + 5 * GenDate.TicksPerDay;
         letter.Set(asks, free);
         Find.LetterStack.ReceiveLetter(letter);
         return true;

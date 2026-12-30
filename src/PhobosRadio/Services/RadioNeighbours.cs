@@ -10,12 +10,13 @@ using Verse.AI;
 namespace Phobos.Radio.Services;
 
 // Neighbours ask for yours (Radio 0.32.0; docs/development/radio-friends-school-medevac.md, the owner's card of 27 Nov 2026: "Goodwill, now
-// and then"). Now and then a faction that is not hostile, with a settlement the colony's stations reach, asks by radio for the colony's
-// best doctor or mechanic for an hour. Yes earns goodwill when the hour is done; no costs nothing.
+// and then"). A faction that is not hostile, with a settlement the colony's stations reach, asks by radio for the colony's best doctor or
+// mechanic for an hour. Yes earns goodwill when the hour is done; no costs nothing. Since Radio 0.614.0 the storyteller picks when
+// (IncidentWorker_PhobosNeighbourAsks; docs/development/world/storyteller-timers.md, ST13).
 
 /// <summary>
 /// Neighbours' calls: when one is asked, who is asked for, and the hour at the radio.
-/// <para>Cost: one chance roll a game hour; a reach search and a look over a colony's colonists only when the roll asks.</para>
+/// <para>Cost: a comparison a game hour; a reach search (kept a while) and a look over a colony's colonists only when a storyteller asks.</para>
 /// </summary>
 public static class RadioNeighbours
 {
@@ -63,22 +64,16 @@ public static class RadioNeighbours
     public static (Faction faction, SkillDef skill)? CallOf(Pawn colonist) =>
         callFaction.TryGetValue(colonist, out var faction) && callSkill.TryGetValue(colonist, out var skill) ? (faction, skill) : null;
 
-    /// <summary>Once a game hour: by chance (the rules' days on average), a neighbour asks.</summary>
+    /// <summary>Once a game hour: calls nobody is on any more end, and a neighbour whose call nobody heard tries once more.</summary>
     public static void Hourly()
     {
         LetGoLost();
-        var rules = RadioRulesDef.Current;
-        // Radio 0.73.0 (RN4): a neighbour whose call nobody heard tries once more, the rules' hours later.
-        if (On && retryAt >= 0 && Find.TickManager.TicksGame >= retryAt)
-        {
-            retryAt = -1;
-            retrying = true;
-            try { TryAsk(forced: false); }
-            finally { retrying = false; }
-            return;
-        }
-        if (!On || rules.neighbourMtbDays <= 0f || !Rand.MTBEventOccurs(rules.neighbourMtbDays, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
-        TryAsk(forced: false);
+        // Radio 0.73.0 (RN4): a neighbour whose call nobody heard tries once more, the rules' hours later: the same call the storyteller picked.
+        if (!On || retryAt < 0 || Find.TickManager.TicksGame < retryAt) return;
+        retryAt = -1;
+        retrying = true;
+        try { TryAsk(forced: false); }
+        finally { retrying = false; }
     }
 
     /// <summary>
@@ -99,17 +94,26 @@ public static class RadioNeighbours
     /// </summary>
     public static bool TryAsk(bool forced)
     {
-        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
-            if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map)) is { } link && Ask(map, link, forced) is { } heard) return heard;
+        foreach (Map map in Find.Maps.Where(WorldPlaces.PlayersPlace).InRandomOrder())
+            if (Caller(map) is { } link && Ask(map, link, forced) is { } heard) return heard;
         if (forced) Messages.Message("PhobosRadioNeighbour_NoneToAsk".Translate().Resolve(), MessageTypeDefOf.RejectInput, historical: false);
         return false;
     }
 
-    /// <summary>
-    /// This faction asks over this line (Radio 0.138.0: a far one too, <see cref="RadioFarCalls"/>): null with no colonist here good enough, free and
-    /// able, false when nobody heard the call, true when it was asked or answered by order.
-    /// </summary>
-    public static bool? Ask(Map map, FactionDoctorLink link, bool forced)
+    /// <summary>The line to the neighbour who would call this place now: null with no station here, or nobody in reach who would talk.</summary>
+    private static FactionDoctorLink? Caller(Map map) =>
+        RadioNet.For(map).Stations.Count == 0 ? null : FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map));
+
+    /// <summary>Whether a neighbour could ask this home for somebody now (Radio 0.614.0): what a storyteller's pick needs. Whether anybody hears the
+    /// call is not asked: one nobody hears is missed, as any call is.</summary>
+    internal static bool CouldAsk(Map map) => Caller(map) is { } link && WhoFor(map, link.Faction, out _).Colonist != null;
+
+    /// <summary>A neighbour asks this home now. False when none could; true when one called, heard or missed.</summary>
+    internal static bool AskHome(Map map) => Caller(map) is { } link && Ask(map, link, forced: false) != null;
+
+    /// <summary>Who this faction would ask a place for, and for which skill: its best at Medicine or Construction who is free and able to take a call;
+    /// a builder first while a town of theirs is <paramref name="silent"/> (Radio 0.208.0, LR4). No colonist when nobody is good enough.</summary>
+    private static (Pawn? Colonist, SkillDef? Skill) WhoFor(Map map, Faction faction, out Settlement? silent)
     {
         var rules = RadioRulesDef.Current;
         Pawn? best = null;
@@ -126,9 +130,18 @@ public static class RadioNeighbours
                 bestLevel = record.Level;
             }
         }
-        // Radio 0.208.0 (LR4): with a town of theirs silent, they ask for a builder first.
-        Settlement? silent = TownHappenings.Broken(link.Faction, map.Tile);
-        if (silent != null && BestFree(map, SkillDefOf.Construction, rules.neighbourMinSkill) is { } builder) (best, bestSkill) = (builder, SkillDefOf.Construction);
+        silent = TownHappenings.Broken(faction, map.Tile);
+        return silent != null && BestFree(map, SkillDefOf.Construction, rules.neighbourMinSkill) is { } builder ? (builder, SkillDefOf.Construction) : (best, bestSkill);
+    }
+
+    /// <summary>
+    /// This faction asks over this line (Radio 0.138.0: a far one too, <see cref="RadioFarCalls"/>): null with no colonist here good enough, free and
+    /// able, false when nobody heard the call, true when it was asked or answered by order.
+    /// </summary>
+    public static bool? Ask(Map map, FactionDoctorLink link, bool forced)
+    {
+        var rules = RadioRulesDef.Current;
+        (Pawn? best, SkillDef? bestSkill) = WhoFor(map, link.Faction, out Settlement? silent);
         if (best == null || bestSkill == null) return null;
         // Radio 0.73.0 (RN4, RN4b): the call is heard only if someone listens; one nobody hears is missed, and tried once more later.
         if (RadioWatch.Hear(map, link.Faction.Name, "PhobosRadioWatch_WhatNeighbour".Translate().Resolve(), "neighbour") is not { } listener)

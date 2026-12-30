@@ -148,11 +148,12 @@ public sealed class RunnerRequest : IExposable
 }
 
 /// <summary>
-/// A runner with a request (RN46): about once a fortnight, at the neighbours' calls' own rate, a friendly town within 12 tiles that the radio
-/// does not reach sends a runner asking for the colony's best doctor or mechanic to come. Yes gives the colony ten days to bring a colonist with
-/// the skill to the town, as a caravan; arriving earns more goodwill than the radio's hour. Follows the setting "Neighbours ask for help".
-/// <para>Cost: one chance roll a game hour; a walk over the world's settlements only when it asks; while a request waits, a look a game hour at
-/// the colony's caravans (a handful).</para>
+/// A runner with a request (RN46): a friendly town within 12 tiles that the radio does not reach sends a runner asking for the colony's best
+/// doctor or mechanic to come. Since Radio 0.614.0 the storyteller picks when (<see cref="IncidentWorker_PhobosRunnerAsks"/>). Yes gives the
+/// colony ten days to bring a colonist with the skill to the town, as a caravan; arriving earns more goodwill than the radio's hour. Follows the
+/// setting "Neighbours ask for help".
+/// <para>Cost: when a storyteller asks, a walk over the world's settlements; while a request waits, a look a game hour at the colony's caravans
+/// (a handful).</para>
 /// </summary>
 public static class RadioRunners
 {
@@ -176,30 +177,33 @@ public static class RadioRunners
     /// <summary>Whether a request of this faction is waiting (Radio 0.131.0: one heard on the radio waits as a runner's does).</summary>
     public static bool WaitingFor(Faction faction) => requests.Any(r => r.faction == faction);
 
-    /// <summary>Once a game hour: a caravan at a waiting request's town answers it; by chance, a runner comes.</summary>
+    /// <summary>Once a game hour: a caravan at a waiting request's town answers it.</summary>
     public static void Hourly()
     {
         if (requests.Count > 0) LookAtCaravans();
-        var rules = RadioRulesDef.Current;
-        if (!RadioNeighbours.On || rules.neighbourMtbDays <= 0f || !Rand.MTBEventOccurs(rules.neighbourMtbDays, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
-        TrySend(forced: false);
     }
 
-    /// <summary>A runner comes now, if one can (also the dev action's): a friendly town within the runner's distance, out of the radio's reach,
-    /// with no request of its faction waiting, asking for a skill the colony has someone good at. False when none could come.</summary>
-    public static bool TrySend(bool forced)
+    /// <summary>Who would send a runner to this home now, and the skill they would ask for: a friendly town within the runner's distance, out of the
+    /// radio's reach, with no request of its faction waiting, and a skill the colony has someone good at. Null when none could.</summary>
+    internal static (Settlement Town, SkillDef Skill)? CouldSend(Map map) =>
+        BestSkill(map, RadioRulesDef.Current.neighbourMinSkill) is { } skill && TownFor(map) is { } town ? (town, skill) : null;
+
+    /// <summary>A runner comes to this home now, if one can. False when none could come.</summary>
+    internal static bool Send(Map map)
     {
+        if (CouldSend(map) is not { } ask) return false;
         var rules = RadioRulesDef.Current;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome).InRandomOrder())
-        {
-            if (TownFor(map) is not { } town || BestSkill(map, rules.neighbourMinSkill) is not { } skill) continue;
-            var letter = (ChoiceLetter_PhobosRunner)LetterMaker.MakeLetter(WordOfMouthDefOf.PhobosRadio_RunnerRequest);
-            letter.Set(town.Faction, town, skill, rules.neighbourMinSkill, Find.TickManager.TicksGame + rules.neighbourExpiryTicks);
-            Find.LetterStack.ReceiveLetter(letter);
-            return true;
-        }
-        if (forced) Messages.Message("PhobosRadioWoM_RunnerNoneToSend".Translate().Resolve(), MessageTypeDefOf.RejectInput, historical: false);
-        return false;
+        var letter = (ChoiceLetter_PhobosRunner)LetterMaker.MakeLetter(WordOfMouthDefOf.PhobosRadio_RunnerRequest);
+        letter.Set(ask.Town.Faction, ask.Town, ask.Skill, rules.neighbourMinSkill, Find.TickManager.TicksGame + rules.neighbourExpiryTicks);
+        Find.LetterStack.ReceiveLetter(letter);
+        return true;
+    }
+
+    /// <summary>The dev action's: a runner comes to any home that one can come to, or a message says none can.</summary>
+    internal static void SendNow()
+    {
+        if (!Find.Maps.Where(m => m.IsPlayerHome).InRandomOrder().Any(Send))
+            Messages.Message("PhobosRadioWoM_RunnerNoneToSend".Translate().Resolve(), MessageTypeDefOf.RejectInput, historical: false);
     }
 
     /// <summary>The nearest friendly town within the runner's distance of a map that the radio does not reach, with no request waiting.</summary>

@@ -208,7 +208,6 @@ public static class Telescopes
             Step(telescope);
             if (telescope is Outpost_PhobosValley valley) TelescopeAstronomers.Hourly(valley);
         }
-        TelescopeGuests.Hourly();
         TelescopeGravships.Hourly();
     }
 

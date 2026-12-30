@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Who asks the colony for something, and how often (Radio 0.614.0; docs/development/world/storyteller-timers.md, ST12 to ST17). Ordinary small
+    events any storyteller may pick for a home, each only while somebody truly could ask; there is no clock of ours behind them. The chances are
+    authored [A], 8 in all where a home can be asked in all five ways: "a fair share" of a storyteller's small events (the owner's card of
+    30 Dec 2026), about one ask in 17 to 20 days with a storyteller who sends a small event about every five days. Among themselves they
+    keep the shares their old rolls gave them. The refire days are authored too: far calls keep "never two in a day", telescope time its five days.
+    A call by radio reaches a home in orbit as well, so those four may fire on any planet layer; a runner walks, so that one may not.
+  -->
+  <IncidentDef Abstract="True" Name="PhobosRadio_AskBase">
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <minRefireDays>3</minRefireDays>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_AskBase">
+    <defName>PhobosRadio_RunnerAsks</defName>
+    <label>a runner with a request</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosRunnerAsks</workerClass>
+    <baseChance>1.4</baseChance>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_AskBase">
+    <defName>PhobosRadio_NeighbourAsks</defName>
+    <label>a neighbour asks for help by radio</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosNeighbourAsks</workerClass>
+    <baseChance>1.4</baseChance>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_AskBase">
+    <defName>PhobosRadio_PassTrafficOn</defName>
+    <label>a message to pass on</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosPassTrafficOn</workerClass>
+    <baseChance>2.4</baseChance>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_AskBase">
+    <defName>PhobosRadio_FarCall</defName>
+    <label>a call from far away</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosFarCall</workerClass>
+    <baseChance>2</baseChance>
+    <minRefireDays>1</minRefireDays>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_AskBase">
+    <defName>PhobosRadio_TelescopeTimeAsked</defName>
+    <label>telescope time asked for</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosTelescopeTimeAsked</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>5</minRefireDays>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+</Defs>

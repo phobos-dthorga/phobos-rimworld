@@ -104,7 +104,9 @@ them **from the air**, what came **from you**, and their **savings**. Hold the m
 
 ## When a town asks for help
 
-**By radio, about once a fortnight:** a friendly neighbour asks for your best doctor or mechanic for an hour. It needs Medicine or Construction 6 or more.
+**The storyteller picks when**, among its other small events, and only while somebody could really ask. One that seldom sends small events seldom sends these.
+
+**By radio:** a friendly neighbour asks for your best doctor or mechanic for an hour. It needs Medicine or Construction 6 or more.
 
 - **Yes** is **5 goodwill** once the hour is done, and a little skill for whoever did it. If they are busy, the button offers the best who is free.
 - **No**, or no answer within 6 hours, costs nothing.

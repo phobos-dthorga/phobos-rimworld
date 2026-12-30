@@ -137,7 +137,6 @@ public class GameComponent_PhobosTelescopes : GameComponent
         TelescopeFinds.Clear();
         OddSignal.Clear();
         SkyRocks.Clear();
-        TelescopeGuests.Clear();
         TelescopeSenders.Clear();
         TelescopeMarket.Clear();
         TelescopeTales.Clear();
@@ -166,7 +165,6 @@ public class GameComponent_PhobosTelescopes : GameComponent
         TelescopeFinds.ExposeData();
         OddSignal.ExposeData();
         SkyRocks.ExposeData();
-        TelescopeGuests.ExposeData();
         TelescopeSenders.ExposeData();
         TelescopeMarket.ExposeData();
     }

@@ -998,8 +998,6 @@ public class RadioRulesDef : Def
 
     // Neighbours ask for yours (Radio 0.32.0; the owner's card of 27 Nov 2026: "Goodwill, now and then"). The goodwill is the card's figure;
     // the rest are agent defaults, authored.
-    /// <summary>Days between neighbours' calls on average, across every faction.</summary>
-    public float neighbourMtbDays = 15f;
     /// <summary>The least Medicine or Construction a colonist they ask for has.</summary>
     public int neighbourMinSkill = 6;
     /// <summary>Goodwill a call done in full earns (the owner's card).</summary>
@@ -1187,8 +1185,6 @@ public class RadioRulesDef : Def
     public float personRelayMishearChance = 0.5f;
 
     // The regional net (Radio 0.121.0; docs/development/radio-life-on-the-air.md, RN25). Every figure authored, for the owner to revise.
-    /// <summary>Days on average between two neighbours' requests to pass traffic on, while neighbours' calls are on.</summary>
-    public float regionalMtbDays = 8f;
     /// <summary>How many of the settlements in reach are paired up, at most (eight give 28 pairs, each one world link sum).</summary>
     public int regionalSettlementsLooked = 8;
     /// <summary>How long passing traffic on takes, in ticks (half an hour).</summary>

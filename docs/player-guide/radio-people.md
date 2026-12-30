@@ -43,7 +43,7 @@ where they stand.
 **They call you too:**
 
 - **Allies in reach warn of raids**, about three hours ahead, or up to six when the raiders walk past a town of theirs.
-- **Far factions call you** by HF about every 10 days (a setting), with news, a trader for nothing, or a request for your best doctor or
+- **Far factions call you** by HF now and then (a setting: from never to often), with news, a trader for nothing, or a request for your best doctor or
   mechanic.
 
 ## Radio watch

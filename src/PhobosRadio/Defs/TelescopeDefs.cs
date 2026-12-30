@@ -162,8 +162,7 @@ public class TelescopeRulesDef : Def
     public float clockBlurShare = 0.5f;
     public int clockNightsSaved = 1;
 
-    /// <summary>The mean time between two requests by a friendly faction for time on a telescope, in days, what it gives them, and how many hours of listening it takes.</summary>
-    public float guestDays = 24f;
+    /// <summary>What a friendly faction that asks for time on a telescope gives in goodwill, and how many hours of listening it takes.</summary>
     public int guestGoodwill = 8;
     public float guestHours = 12f;
 

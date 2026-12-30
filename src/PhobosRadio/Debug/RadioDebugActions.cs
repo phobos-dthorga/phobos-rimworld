@@ -504,7 +504,7 @@ public static class RadioDebugActions
     [DebugAction(Category, "Joint research: somebody asks for a fallen town's papers", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void AskForLastCopies() => Log.Message("[PhobosRadio]\n" + PaperPromises.ComeDue());
 
-    /// <summary>Radio 0.36.0: a neighbour asks now, for testing, if any can (the letter, as by chance).</summary>
+    /// <summary>Radio 0.36.0: a neighbour asks now, for testing, if any can (the letter, as when a storyteller picks it).</summary>
     [DebugAction(Category, "Neighbour asks for help now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void NeighbourAsksNow() => RadioNeighbours.TryAsk(forced: true);
 
@@ -708,7 +708,7 @@ public static class RadioDebugActions
 
     /// <summary>Radio 0.81.0 (RN46): a runner comes now with a request, for testing.</summary>
     [DebugAction(Category, "Runner with a request now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
-    private static void RunnerNow() => RadioRunners.TrySend(forced: true);
+    private static void RunnerNow() => RadioRunners.SendNow();
 
     /// <summary>Radio 0.159.0: every faction in radio reach is thanked as for a colonist who came, so those at the goodwill limit owe a favour.</summary>
     [DebugAction(Category, "Factions in reach thank us (favours)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]

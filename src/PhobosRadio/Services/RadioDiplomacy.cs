@@ -405,11 +405,10 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
     List<Faction>? checkInKeys;
     List<int>? checkInValues;
 
-    // Radio 0.138.0: the regular calls, the last far call and the parleys are the game's own, so a new game or a load starts with none.
+    // Radio 0.138.0: the regular calls and the parleys are the game's own, so a new game or a load starts with none.
     public GameComponent_PhobosRadioDiplomacy(Game game)
     {
         RadioSkeds.Clear();
-        RadioFarCalls.Clear();
         RadioParley.Clear();
     }
 
@@ -514,7 +513,6 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         Scribe_Collections.Look(ref orders, "PhobosRadio_TraderOrders", LookMode.Deep);
         Scribe_Collections.Look(ref checkedIn, "PhobosRadio_CheckedIn", LookMode.Reference, LookMode.Value, ref checkInKeys, ref checkInValues);
         RadioSkeds.ExposeData();
-        RadioFarCalls.ExposeData();
         RadioParley.ExposeData();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {

@@ -10,59 +10,55 @@ namespace Phobos.Radio.Services;
 
 /// <summary>
 /// Far factions call the colony (Radio 0.138.0; docs/development/radio-hf-planet.md, HP3, the owner's card of 2 Dec 2026, "Far factions call
-/// you"): now and then, while a band is open, a town past the neighbours' range calls by HF, and whoever is listening takes it. They have news,
-/// offer to send a trader for nothing, or ask for the colony's best doctor or mechanic for an hour. Nobody listening, and the call is missed.
-/// <para>Cost: one chance roll a game hour. On a hit, the reach list of one home map (kept) and the listening look. Saves only when the last one
-/// came.</para>
+/// you"): while a band is open, a town past the neighbours' range calls by HF, and whoever is listening takes it. They have news, offer to send a
+/// trader for nothing, or ask for the colony's best doctor or mechanic for an hour. Nobody listening, and the call is missed. Since Radio 0.614.0
+/// the storyteller picks when (<see cref="IncidentWorker_PhobosFarCall"/>), and the setting is a share of its chance.
+/// <para>Cost: when a storyteller asks, the reach list of one home map (kept) and a distance to each. Saves nothing.</para>
 /// </summary>
 public static class RadioFarCalls
 {
-    /// <summary>The presets of how many days lie between calls, on average; 0 for none.</summary>
+    /// <summary>The setting's presets, as they are saved: days between calls until Radio 0.614.0, and since then a share of the storyteller's chance
+    /// (<see cref="Share"/>); 0 for never.</summary>
     public static readonly int[] DaysPresets = { 0, 5, 10, 20 };
+
+    /// <summary>The preset at which a call is as likely as its Def says; half the days, twice as likely.</summary>
+    const float WholeShareDays = 10f;
+
+    /// <summary>What the player's setting makes of the storyteller's chance: 2 for often, 1, a half for seldom, 0 for never.</summary>
+    internal static float Share => RadioMod.Settings.farCallDays is > 0 and var days ? WholeShareDays / days : 0f;
 
     /// <summary>What each kind of call weighs (agent defaults): news, a trader offered, help asked for.</summary>
     const float NewsWeight = 4f, TraderWeight = 3f, HelpWeight = 3f;
 
-    static int last = -GenDate.TicksPerDay;
+    /// <summary>The far towns this place's stations reach by HF now.</summary>
+    static IEnumerable<FactionDoctorLink> Far(Map map) => !WorldPlaces.PlayersPlace(map) || RadioNet.For(map).Stations.Count == 0 ? Enumerable.Empty<FactionDoctorLink>()
+        : RadioDiplomacy.InReach(map).Where(link => link.Band is { path: BandPath.Hf }
+            && WorldPlaces.TilesApart(map.Tile, link.Settlement.Tile) > RadioRulesDef.Current.factionSearchTiles);
 
-    public static void Clear() => last = -GenDate.TicksPerDay;
+    /// <summary>Whether a far faction could call this home now (Radio 0.614.0): what a storyteller's pick needs.</summary>
+    internal static bool CouldCall(Map map) => Far(map).Any();
 
-    public static void ExposeData() => Scribe_Values.Look(ref last, "PhobosRadio_LastFarCall", -GenDate.TicksPerDay);
+    /// <summary>The dev action's: a far faction calls now, if one can: why none did, in the player's words, or null when one called (heard or missed).</summary>
+    public static string? TryCall() => Find.Maps.InRandomOrder().Any(Call) ? null : "PhobosRadioFar_None".Translate().Resolve();
 
-    /// <summary>Once a game hour: by chance (the setting's days on average), never two within a day.</summary>
-    public static void Hourly()
+    /// <summary>A far faction calls this place now. False when none could; true when one called, heard or missed.</summary>
+    internal static bool Call(Map map)
     {
-        int days = RadioMod.Settings.farCallDays;
-        if (days <= 0 || Find.TickManager.TicksGame - last < GenDate.TicksPerDay || !Rand.MTBEventOccurs(days, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
-        TryCall();
-    }
-
-    /// <summary>A far faction calls now, if one can: why none did, in the player's words, or null when one called (heard or missed).</summary>
-    public static string? TryCall()
-    {
-        RadioRulesDef rules = RadioRulesDef.Current;
-        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
+        if (!Far(map).TryRandomElement(out FactionDoctorLink link)) return false;
+        TraderKindDef? trader = CaravanKinds.Pick(link.Faction, static kind => kind.requestable && kind.TitleRequiredToTrade == null);
+        float pick = Rand.Range(0f, NewsWeight + (trader == null ? 0f : TraderWeight) + (RadioNeighbours.On ? HelpWeight : 0f));
+        // Help asks its own colonist, and its own listener: with none who could answer, they have news instead.
+        if (pick >= NewsWeight + (trader == null ? 0f : TraderWeight) && RadioNeighbours.Ask(map, link, forced: false) is { } heard)
         {
-            var far = RadioDiplomacy.InReach(map).Where(link => link.Band is { path: BandPath.Hf }
-                && WorldPlaces.TilesApart(map.Tile, link.Settlement.Tile) > rules.factionSearchTiles).ToList();
-            if (!far.TryRandomElement(out FactionDoctorLink link)) continue;
-            last = Find.TickManager.TicksGame;
-            TraderKindDef? trader = CaravanKinds.Pick(link.Faction, static kind => kind.requestable && kind.TitleRequiredToTrade == null);
-            float pick = Rand.Range(0f, NewsWeight + (trader == null ? 0f : TraderWeight) + (RadioNeighbours.On ? HelpWeight : 0f));
-            // Help asks its own colonist, and its own listener: with none who could answer, they have news instead.
-            if (pick >= NewsWeight + (trader == null ? 0f : TraderWeight) && RadioNeighbours.Ask(map, link, forced: false) is { } heard)
-            {
-                if (heard) Note(map, link, "help");
-                return null;
-            }
-            bool offers = trader != null && pick >= NewsWeight;
-            string what = (offers ? "PhobosRadioFar_WhatTrader" : "PhobosRadioFar_WhatNews").Translate().Resolve();
-            if (RadioWatch.Hear(map, link.Faction.Name, what, "far") is not { } listener) return null;
-            if (offers) Offer(map, link, trader!, listener);
-            else News(map, link, listener);
-            return null;
+            if (heard) Note(map, link, "help");
+            return true;
         }
-        return "PhobosRadioFar_None".Translate().Resolve();
+        bool offers = trader != null && pick >= NewsWeight;
+        string what = (offers ? "PhobosRadioFar_WhatTrader" : "PhobosRadioFar_WhatNews").Translate().Resolve();
+        if (RadioWatch.Hear(map, link.Faction.Name, what, "far") is not { } listener) return true;
+        if (offers) Offer(map, link, trader!, listener);
+        else News(map, link, listener);
+        return true;
     }
 
     /// <summary>They offer to send a trader for nothing: the letter of a caravan overheard, in their own words.</summary>

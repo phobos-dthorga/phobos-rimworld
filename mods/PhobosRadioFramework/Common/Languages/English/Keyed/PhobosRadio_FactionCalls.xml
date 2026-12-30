@@ -109,11 +109,11 @@
   <PhobosRadioFar_TraderLabel>{FACTION} calling with an offer</PhobosRadioFar_TraderLabel>
   <PhobosRadioFar_TraderText>{SETTLEMENT} of {FACTION}, {KM} km away, called and talked with {LISTENER}. They would like to trade with us, and can send a {KIND}.\n\nIt costs us nothing, and they would be here in about {TIME}.</PhobosRadioFar_TraderText>
   <PhobosRadio_SettingFarCalls>Far factions call you</PhobosRadio_SettingFarCalls>
-  <PhobosRadio_SettingFarCallsDesc>How often a faction far across the planet calls your HF station while a band is open: with news, with a trader for nothing, or asking for your best doctor or mechanic for an hour. Somebody must be listening. Never more than one a day.</PhobosRadio_SettingFarCallsDesc>
+  <PhobosRadio_SettingFarCallsDesc>How likely the storyteller is to pick a call from a faction far across the planet, among its other small events, while a band is open to your HF station. They have news, a trader for nothing, or ask for your best doctor or mechanic for an hour. Somebody must be listening. Never more than one a day.</PhobosRadio_SettingFarCallsDesc>
   <PhobosRadio_SettingFarCalls0>Never</PhobosRadio_SettingFarCalls0>
-  <PhobosRadio_SettingFarCalls5>About every 5 days</PhobosRadio_SettingFarCalls5>
-  <PhobosRadio_SettingFarCalls10>About every 10 days</PhobosRadio_SettingFarCalls10>
-  <PhobosRadio_SettingFarCalls20>About every 20 days</PhobosRadio_SettingFarCalls20>
+  <PhobosRadio_SettingFarCalls5>Often (twice as likely)</PhobosRadio_SettingFarCalls5>
+  <PhobosRadio_SettingFarCalls10>Now and then</PhobosRadio_SettingFarCalls10>
+  <PhobosRadio_SettingFarCalls20>Seldom (half as likely)</PhobosRadio_SettingFarCalls20>
 
   <!-- Calls to hostile factions. -->
   <PhobosRadioCall_MenuHostile>{CALL} (hostile)</PhobosRadioCall_MenuHostile>

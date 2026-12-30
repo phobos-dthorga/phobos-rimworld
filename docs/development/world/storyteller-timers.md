@@ -1,8 +1,8 @@
 # Where our mods keep the clock: timers a storyteller could own (29 Dec 2026)
 
-**Status (30 Dec 2026):** designed and answered; nothing is built. It lists 32 timers of ours (ST1 to ST32) and what the owner
-chose for each. **Not built:** the six asks (st-s1), the mast raid (st-s2), mail read by enemies and a prisoner's people (st-s3),
-a design for war and the odd signal (st-s4). **Waits on:** a session; each has the owner's go.
+**Status (30 Dec 2026):** it lists 32 timers of ours (ST1 to ST32) and what the owner chose for each. **Built:** the asks (st-s1).
+**Not built:** the mast raid (st-s2), mail read by enemies and a prisoner's people (st-s3), a design for war and the odd signal
+(st-s4). **Waits on:** a session; each has the owner's go.
 
 **In short:**
 
@@ -267,11 +267,11 @@ The rule asks that a thing which comes at a time of our own says why. For the ti
 
 ## The slices that follow
 
-Listed in `config/designs/st.json`. **Nothing is built.** Each is offered as a session of its own; none was started here.
+Listed in `config/designs/st.json`, which says what is built.
 
 | Slice | What it builds | Rows | Stands |
 | --- | --- | --- | --- |
-| `st-s1` | The six asks become ordinary incidents any storyteller may pick, each firing only while its facts hold; their hourly rolls go, their dev actions stay; the far calls' setting becomes a share of the chance | ST12 to ST17 | **Has its go** (card `st-asks`) |
+| `st-s1` | The six asks become ordinary incidents any storyteller may pick, each firing only while its facts hold; their hourly rolls go, their dev actions stay; the far calls' setting becomes a share of the chance | ST12 to ST17 | **Built**, Radio 0.614.0 ([as built](#as-built-the-asks-st-s1-radio-06140)) |
 | `st-s2` | A raid on a repeater mast or radar site becomes an ordinary incident, firing only while a mast stands within reach of a hostile town and its setting is on; each mast's own roll goes | ST1 | **Has its go** (card `st-trouble`) |
 | `st-s3` | Enemies who read the colony's mail, and a prisoner's people: no raid forced by us. The call is a cause for a plan of attack; the opened report is something they know, which the game's own ambush and the storyteller's own raid then carry | ST2, ST3 | **Has its go** (cards `st-trouble` and `st-own-act`) |
 | `st-s4` | A design, shown to the owner before anything is built: how a storyteller could pick the day a faction declares war, and the day the odd signal's sender comes | ST6, ST7 | **Has its go**, for the design only (card `st-kept`) |
@@ -279,6 +279,38 @@ Listed in `config/designs/st.json`. **Nothing is built.** Each is offered as a s
 
 **How often each then comes is the storyteller's.** With the game's own storytellers the six asks will very likely come less often
 than today's one in two days. Each slice's test rows say so, and its changelog tells players.
+
+## As built: the asks (st-s1, Radio 0.614.0)
+
+Five, not six: **ST15 had already stopped rolling** (Radio 0.610.0, slice `si-s3`), so nothing of it was left. The other five are
+ordinary small events for a home (`Misc`, in `Defs/Radio/Asks.xml`), with one worker base in `RadioAsks.cs`.
+
+**The owner's card of 30 Dec 2026, asked in the session: how much of a storyteller's small events should the asks be?**
+
+| Option | What it meant |
+| --- | --- |
+| **A fair share** (chosen; the agent's lean) | About one ask every 17 to 20 days, roughly one in four small events |
+| A larger share | About one every 11 to 12 days, four in ten |
+| A small share | About one every 29 to 35 days |
+
+Measured on the owner's own game (Cassandra: a small event about every 4.8 days; some 20 to 25 of the pool's weight usable at a
+time), a fair share is a weight of 8 in all. **Shared out by the agent as the old rolls stood to each other**:
+
+| Ask | Chance | Days before it can come again |
+| --- | --- | --- |
+| A message to pass on (ST14) | 2.4 | 3 |
+| A far faction calls (ST16) | 2, times the setting's share | 1, so never two in a day |
+| A runner (ST12) | 1.4 | 3 |
+| A neighbour asks by radio (ST13) | 1.4 | 3 |
+| Telescope time (ST17) | 0.8 | 5, the quiet days it had |
+
+What differs from before, all the agent's choices:
+
+- **A call nobody hears is still the event.** It is missed and logged, and a neighbour still tries once more three hours later.
+- **Only homes are asked.** A storyteller's small events go to homes, so a camp with a radio is no longer called.
+- **A home in orbit is asked by radio** as before; a runner walks, and does not come there.
+- **"Far factions call you" keeps its saved values** (0, 5, 10, 20). They now mean never, twice as likely, as likely as the Def says, half as likely.
+- The archived records of these features are left as they were written, by the archive's rule; this section is where the change is told.
 
 ## Checked against the other designs
 

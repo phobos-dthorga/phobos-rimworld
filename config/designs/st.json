@@ -16,6 +16,8 @@
         "date": "2026-12-29",
         "words": "All six now (card st-asks)"
       },
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.614.0"}],
+      "tests": ["3780"],
       "touches": [
         "src/PhobosRadio/Services/WordOfMouth.cs",
         "src/PhobosRadio/Services/RadioNeighbours.cs",

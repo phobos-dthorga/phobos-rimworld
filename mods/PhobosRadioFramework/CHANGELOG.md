@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.614.0] - 2026-12-30 - Draft
+
+Who asks the colony for something, and when, is the storyteller's (docs/development/world/storyteller-timers.md): slice st-s1, rows ST12, ST13, ST14, ST16 and ST17, on the owner's cards of 29 Dec 2026 ("All six now") and 30 Dec 2026 ("A fair share"). ST15 had already stopped rolling
+in 0.610.0. How the share is split among the five, and the days between, are agent-authored, for the owner to revise. No setting is added or removed, and no default changes; the choices of "Far factions call you" mean something new (below).
+
+### Changed
+
+- **The storyteller now picks when somebody asks you for something.** A neighbour who wants your doctor for an hour, a message to pass on, a runner from a town with no radio, a call from far away, and a request for telescope time all come among the storyteller's other small events. Each comes only while somebody could really ask.
+- **Expect fewer of them.** Where all five could happen they used to come about every two days. With Cassandra it is now nearer one in 17 to 20 days, and other storytellers differ. One that never sends small events never sends these.
+- **"Far factions call you" now says how likely such a call is**: never, seldom, now and then or often. It used to be a number of days. Your choice carries over: 5 days is often, 10 is now and then, 20 is seldom.
+- **Only your homes are asked.** A camp with a radio is no longer called by neighbours or by far factions. Homes in orbit still are.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Letters already waiting for an answer, and runners' requests you said yes to, go on as they were.
+
 ## [0.613.0] - 2026-12-30 - Draft
 
 A satellite that follows up what is heard looks at every net new to the colony too (docs/development/signals-intelligence-places.md): slice si-s4.5, row SI12, on the owner's answer of 30 Dec 2026 to card si-follow-orders, "Orders, and every net heard for the first time". The ten days are the agent's,

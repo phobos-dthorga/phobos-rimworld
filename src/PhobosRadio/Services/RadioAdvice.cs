@@ -925,10 +925,8 @@ public class GameComponent_RadioAdvice : GameComponent
         if (Find.TickManager.TicksGame % GenDate.TicksPerHour == 0)
         {
             RadioFriends.LookOver();
-            // Radio 0.36.0: by chance, a neighbour asks for a colonist on the radio.
+            // Radio 0.73.0 (RN4): a neighbour whose call nobody heard tries once more. When neighbours ask is the storyteller's (RadioAsks.cs, since Radio 0.614.0).
             RadioNeighbours.Hourly();
-            // Radio 0.121.0 (RN25): by chance, a neighbour asks the colony's station to pass traffic on to another who cannot hear them.
-            RadioRegionalNet.Hourly();
             // Radio 0.122.0 (RN26): the trade net, once a day at the rules' hour.
             RadioTradeNet.Hourly();
             // Radio 0.123.0 (RN31): guests call home in the evening; prisoners with a radio may call their people (a setting, off).
@@ -969,8 +967,6 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioContests.Hourly();
             // Radio 0.138.0 (HP2): regular calls agreed with other factions, at their hour.
             RadioSkeds.Hourly();
-            // Radio 0.138.0 (HP3): by chance, a far faction calls by HF.
-            RadioFarCalls.Hourly();
             // Radio 0.72.0: a letter when a solar flare begins (the radio's own flare).
             RadioFlare.Hourly();
             // Radio 0.73.0 (RN5): the standing order to ask a trader in, once a day at the rules' hour.
