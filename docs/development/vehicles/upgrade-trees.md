@@ -13,17 +13,22 @@ Design: [The AC-130U Spooky II: design (29 Dec 2026)](../aircraft/vehicle-ac130u
 <!-- upgrade-tree: Phobos_AC130U_UpgradeTree -->
 ```mermaid
 flowchart TB
+  subgraph alt1 ["Only one of these"]
+    Gun25["25 mm Gatling gun"]
+    Gun30["30 mm cannon"]
+  end
   EngineSeries35["Series 3.5 engine kit"]
-  Gun25["25 mm Gatling gun"]
   Gun40["40 mm Bofors gun"]
   Gun105["105 mm howitzer"]
   TelevisionSet["Television set"]
   StrikeRadar["Strike radar"]
+  FireControl["Fire-control console"]
   EngineGuards["Engine and gearbox guards"]
   HeavyEngineGuards["Heavy engine guards"]
   ArmouredGlazing["Armoured glazing"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   EngineGuards --> HeavyEngineGuards
+  Gun40 x--x Gun30
   classDef tiein stroke-dasharray: 5 5
   class PhobosSpallLiner tiein
 ```

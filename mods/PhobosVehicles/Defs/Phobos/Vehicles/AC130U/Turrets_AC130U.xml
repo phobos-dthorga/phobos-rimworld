@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The AC-130U Spooky II's three side guns (D'thorga Vehicles 0.201.0; docs/development/aircraft/vehicle-ac130u.md, GS7 to GS13). Each is fitted by
+  <!-- The AC-130U Spooky II's side guns (D'thorga Vehicles 0.201.0; docs/development/aircraft/vehicle-ac130u.md, GS7 to GS13; the 30 mm, GS22). Each is fitted by
        its own upgrade (UpgradeTree_AC130U.xml: the owner's card of 30 Dec 2026, "Three upgrades to fit"), and its fixed picture is that upgrade's, so
        none is drawn here. All fire out of the left side, so she circles left, and share her fire control (D'thorga Framework 0.1008.0's
        PhobosSharedTargetTurret and PhobosFireControlExtension).
@@ -8,11 +8,11 @@
        Their magazines are her racks: what she carries of each round when full. A colonist fills them on the ground; more taken from the cargo goes in
        on top. Marks: [S] secondary source, [A] authored.
 
-       How far each reaches is set against her circles (Flight_AC130U.xml: 34, 46 and 58 cells) [A]: the 25 mm from the tight one, the 40 mm from the
+       How far each reaches is set against her circles (Flight_AC130U.xml: 34, 46 and 58 cells) [A]: the 25 mm from the tight one, the 40 and the 30 mm from the
        middle one too, the 105 mm from all three. With Combat Extended they reach by the straight line down from 40 cells, so the same three figures
        are 57, 66 and 80 there (Mods/CombatExtended/Patches/AC130U_Guns.xml).
 
-       The 40 mm and the 105 mm walk onto a target (GS14; the owner's card of 30 Dec 2026, "First shell wide, then closer"): RangingRule in D'thorga
+       The 30, 40 and 105 mm walk onto a target (GS14; the owner's card of 30 Dec 2026, "First shell wide, then closer"): RangingRule in D'thorga
        Framework 0.1009.0 holds the figures.
 
        Without Combat Extended the 25 mm and the 40 mm take steel, by about the real rounds' weight: 0.5 kg and 2.15 kg against steel's half kilogram. -->
@@ -186,6 +186,65 @@
         <sway>0.6</sway>
         <spread>0.04</spread>
         <recoil>1</recoil>
+        <shotHeight>1.5</shotHeight>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleTurretDef>
+
+  <!-- The Ghostrider's gun (D'thorga Vehicles 0.205.0; GS22), a GAU-23/A, 30 x 173 mm: 200 rounds a minute [P, Northrop Grumman's sheet], one every 18 ticks. It
+       takes the place of both smaller guns. Belt-fed, so its gunner's hands set no pace. It walks onto its target as the 40 mm does and reaches as far; racks for
+       500 [A], as no figure for the real one was found. Its round, its steel and its Combat Extended figures are the C-27J's gun kit's, which is the same gun. -->
+  <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
+    <defName>Phobos_AC130U_Gun30</defName>
+    <label>30 mm side gun</label>
+    <turretType>Rotatable</turretType>
+    <matchParentColor>false</matchParentColor>
+    <gizmoIconTexPath>Phobos/Vehicles/AC130U/Upgrades/Gun30</gizmoIconTexPath>
+    <magazineCapacity>500</magazineCapacity>
+    <chargePerAmmoCount>1.5</chargePerAmmoCount>
+    <genericAmmo>true</genericAmmo>
+    <ammunition>
+      <thingDefs>
+        <li>Steel</li>
+      </thingDefs>
+    </ammunition>
+    <reloadTimer>60</reloadTimer>
+    <warmUpTimer>1</warmUpTimer>
+    <rotationSpeed>1.5</rotationSpeed>
+    <minRange>3</minRange>
+    <maxRange>53</maxRange>
+    <projectile>Bullet_AutocannonTurret</projectile>
+    <shotSound>Shot_Autocannon</shotSound>
+    <fireModes>
+      <li>
+        <label>Burst of ten</label>
+        <shotsPerBurst>10</shotsPerBurst>
+        <ticksBetweenShots>18</ticksBetweenShots>
+        <ticksBetweenBursts>90</ticksBetweenBursts>
+        <texPath>Phobos/VehicleSystems/FireMode/Burst</texPath>
+      </li>
+      <li>
+        <label>Single shot</label>
+        <shotsPerBurst>1</shotsPerBurst>
+        <ticksBetweenShots>18</ticksBetweenShots>
+        <ticksBetweenBursts>45</ticksBetweenBursts>
+        <texPath>Phobos/VehicleSystems/FireMode/Single</texPath>
+      </li>
+    </fireModes>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosSideGunExtension">
+        <left>true</left>
+        <prefers>Nearest</prefers>
+        <walksOntoTarget>true</walksOntoTarget>
+        <roundsInRacks>true</roundsInRacks>
+      </li>
+      <!-- Combat Extended's own 30 x 173 mm muzzle speed (181); sway, spread and recoil the gun kit's [A]. -->
+      <li Class="Vehicles.CETurretDataDefModExtension">
+        <ammoSet>AmmoSet_30x173mmNATO</ammoSet>
+        <speed>181</speed>
+        <sway>0.9</sway>
+        <spread>0.04</spread>
+        <recoil>1.2</recoil>
         <shotHeight>1.5</shotHeight>
       </li>
     </modExtensions>

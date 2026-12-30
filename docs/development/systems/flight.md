@@ -552,7 +552,7 @@ a pallet.
 | --- | --- | --- | --- | --- |
 | V-22 Osprey | Full nav, autopilot, warning, CM, oxygen | none | Its own bill | Its tree: second hook, armour, IR jammer, terrain radar, inlet barrier |
 | C-27J Spartan | Full nav, autopilot, radar, warning, oxygen; CM by an upgrade | none | Its own bill | Its tree: gun kit, bomb cradle, armour, aids |
-| AC-130U Spooky II | Full nav, autopilot, radar, warning, CM, oxygen, its own radar and infrared jammers | none | Its own bill | Its tree: three side guns, two sensors, engine kit, engine guards, glazing |
+| AC-130U Spooky II | Full nav, autopilot, radar, warning, CM, oxygen, its own radar and infrared jammers | none | Its own bill | Its tree: four side guns, one in place of two, two sensors, a fire-control console, engine kit, engine guards, glazing |
 | UH-60M | Full nav, autopilot, warning, CM | none | 2 engines, 2 rotor drives … | Generic refits |
 | C-17 | Full nav, autopilot, radar, warning, CM, oxygen | none | 4 engines, 4 alternators … | Generic refits |
 | C-130, C-295 | Full nav, autopilot, radar, warning, CM, oxygen | none | 4 or 2 engines …; bills | Generic refits |

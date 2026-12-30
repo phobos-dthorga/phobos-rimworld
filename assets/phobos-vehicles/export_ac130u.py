@@ -7,7 +7,7 @@ The third aircraft after export_osprey.py and export_c27j.py; what they share is
     python assets/phobos-vehicles/export_ac130u.py --out mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U      ship what her Def draws
 
 **Only what she draws is shipped**: the game loads every picture in a mod's folder, drawn or not. Her body, propellers and damage looks came with her Def (slice gs-s2).
-Her guns, heat shields and small bombs stay staged until the slice that fits each (WAITS_FOR): take a name out of WAITS_FOR in the change that draws it, and ship again.
+Her small bombs stay staged (WAITS_FOR), for the cards; what else is ever staged so leaves WAITS_FOR in the change that draws it, and is shipped again.
 
 What it makes, from the design (docs/development/vehicle-ac130u.md, GS2 and GS34) and the owner's picks of 29 Dec 2026 (requests/ac130u-paid-record.md):
 
@@ -97,7 +97,7 @@ BOMB = G / 'ac130u-small-bomb/ac130u-small-bomb-2.png'
 BOMB_LENGTH_M, BOMB_AHEAD_M = 1.8, 0.85       # Its length [S, GBU-39], and how far its nose stands ahead of the wing
 BOMBS_AT_M = (13.0, 14.0, 15.0, 16.0)         # Metres out from her centre line, each side
 # What no Def draws yet, and the slice of docs/development/vehicle-ac130u.md that will: staged with the rest, never shipped
-WAITS_FOR = {'Gun30': "the Ghostrider's fits (slice gs-s6)", 'SmallBombs': "the Ghostrider's fits (slice gs-s6)"}
+WAITS_FOR = {'SmallBombs': "nothing: the stores kit draws each bomb by itself (GS24), so this overlay is for the cards alone"}
 PREVIEW = {'soil': (92, 76, 58), 'stone': (48, 48, 52)}
 GUNSHIP_GREY = (96, 103, 109)     # The owner's pick (card ac130u-grey, 29 Dec 2026), for her Def's colour in gs-s2; by eye from US Federal Standard 595's 36118 [A]
 

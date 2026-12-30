@@ -4,6 +4,26 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.205.0] - 2026-12-30 - Draft
+
+The first two of the AC-130J Ghostrider's fits for the AC-130U Spooky II, slice gs-s6.1 and slice gs-s6.2 (docs/development/aircraft/vehicle-ac130u.md, "As built: the Ghostrider's fits"), in one commit with D'thorga Framework 0.1012.0, which it needs, and D'thorga Signals and Society 0.617.1. The owner's go of 30 Dec 2026: "Yup, proceed!"
+Weights, costs and figures are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A new research after the gunship's, precision strike package** (3,500).
+- **A 30 mm cannon for the Spooky II, in place of its 25 and 40 mm guns.** One gun for people and machines alike, with one gunner, reaching from the tight and the middle circle, with racks for 500 rounds. It is 800 kg lighter than the two it replaces. Its first bursts at a new place land wide; the television set's laser and the strike radar bring them in. Take the other two guns off first. You can go back.
+- **A fire-control console for the Spooky II.** The fire control officer works the heat camera, the television set and the strike radar alone. With the 30 mm cannon, six people fight the aircraft fully. If the officer is hit, somebody in a sensor's old seat keeps that sensor going.
+
+### Changed
+
+- **The Spooky II's 25 mm gunner is now called the forward gunner**, as the seat works either gun.
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before you go back to an older version, take the 30 mm cannon and the fire-control console off.
+
 ## [0.204.0] - 2026-12-30 - Draft
 
 Rows of plain bombs for the C-27J Spartan, slice rb-s4.2 (the last piece of rb-s4; docs/development/aircraft/ramp-bombs.md, RB31), in one commit with D'thorga Framework 0.1011.0, which it needs. The owner's, by card on 30 Dec 2026: "One after another", the cost of the other aircraft's Mk 82s,

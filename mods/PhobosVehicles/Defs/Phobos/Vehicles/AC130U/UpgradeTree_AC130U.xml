@@ -2,7 +2,7 @@
 <Defs>
   <!-- The AC-130U Spooky II's upgrades (docs/development/vehicle-ac130u.md). Her first are an engine kit and, with Combat Extended, a spall liner
        (Mods/CombatExtended/Patches/SpallLiner.xml), the owner's pick of 29 Dec 2026: "Engine kit and spall liner". Her three guns are upgrades beside
-       them (the owner's card of 30 Dec 2026, "Three upgrades to fit"), and her television set and strike radar stand a row below. Engine guards and armoured glazing stand in the armour columns on the right (gs-s5); the Ghostrider's fits (gs-s6) join them. Node keys are saved in the game: never rename or remove one. -->
+       them (the owner's card of 30 Dec 2026, "Three upgrades to fit"), and her television set and strike radar stand a row below. Engine guards and armoured glazing stand in the armour columns on the right (gs-s5); the Ghostrider's fits (gs-s6) stand after the guns and the sensors. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_AC130U_UpgradeTree</defName>
     <modExtensions>
@@ -49,7 +49,7 @@
       <key>Gun25</key>
       <label>25 mm Gatling gun</label>
       <displayLabel>true</displayLabel>
-      <description>A five-barrelled GAU-12 cannon behind the flight deck, firing 30 rounds a second out of the left side. It is for people and light machines, and reaches only from the tight circle. Needs its own gunner. By itself it picks people first.</description>
+      <description>A five-barrelled GAU-12 cannon behind the flight deck, firing 30 rounds a second out of the left side. It is for people and light machines, and reaches only from the tight circle. Needs its own gunner. By itself it picks people first. It cannot be fitted together with the 30 mm cannon.</description>
       <upgradeExplanation>Racks for 3,000 rounds. Weighs 400 kg.</upgradeExplanation>
       <icon>Phobos/Vehicles/AC130U/Upgrades/Gun25</icon>
       <work>5000</work>
@@ -58,6 +58,9 @@
       <researchPrerequisites>
         <li>PhobosResearch_AC130U</li>
       </researchPrerequisites>
+      <disableIfUpgradeNodesEnabled>
+        <li>Gun30</li>
+      </disableIfUpgradeNodesEnabled>
       <upgrades>
         <li Class="Vehicles.VehicleUpgrade">
           <roles>
@@ -135,7 +138,7 @@
       <key>Gun40</key>
       <label>40 mm Bofors gun</label>
       <displayLabel>true</displayLabel>
-      <description>An L/60 Bofors gun aft of the wing on the left side, firing clips of four shells that burst. It reaches from the tight and the middle circle. Needs its own gunner, whose hands set how fast the next clip goes in. By itself it picks vehicles, turrets and big machines first.</description>
+      <description>An L/60 Bofors gun aft of the wing on the left side, firing clips of four shells that burst. It reaches from the tight and the middle circle. Needs its own gunner, whose hands set how fast the next clip goes in. By itself it picks vehicles, turrets and big machines first. It cannot be fitted together with the 30 mm cannon.</description>
       <upgradeExplanation>Racks for 256 shells. Weighs 900 kg.</upgradeExplanation>
       <icon>Phobos/Vehicles/AC130U/Upgrades/Gun40</icon>
       <work>5000</work>
@@ -144,6 +147,9 @@
       <researchPrerequisites>
         <li>PhobosResearch_AC130U</li>
       </researchPrerequisites>
+      <disableIfUpgradeNodesEnabled>
+        <li>Gun30</li>
+      </disableIfUpgradeNodesEnabled>
       <upgrades>
         <li Class="Vehicles.VehicleUpgrade">
           <roles>
@@ -304,6 +310,97 @@
       </graphicOverlays>
     </li>
     <li>
+      <!-- GAU-23/A, 30 mm (Turrets_AC130U.xml; GS22, the owner's cards of 29 and 30 Dec 2026): in the 25 mm's place and instead of both smaller guns, so all three
+           nodes name each other. The gun is 156 kg [P]; its mount, belt and racks make 500 [A]; cost and work [A]. Its gunner takes the 25 mm gunner's seat. -->
+      <key>Gun30</key>
+      <label>30 mm cannon</label>
+      <displayLabel>true</displayLabel>
+      <description>A GAU-23 cannon behind the flight deck, firing bursts of ten out of the left side. One gun for people and machines alike, with one gunner, reaching from the tight and the middle circle. It takes the place of the 25 mm and the 40 mm guns: both come off first. Its first bursts at a new place land wide. The television set's laser and the strike radar bring them in. By itself it picks whatever is nearest.</description>
+      <upgradeExplanation>Racks for 500 rounds. Weighs 500 kg.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/Gun30</icon>
+      <work>5000</work>
+      <gridCoordinate>(22, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_PrecisionStrike</li>
+      </researchPrerequisites>
+      <disableIfUpgradeNodesEnabled>
+        <li>Gun25</li>
+        <li>Gun40</li>
+      </disableIfUpgradeNodesEnabled>
+      <upgrades>
+        <li Class="Vehicles.VehicleUpgrade">
+          <roles>
+            <li>
+              <key>gunner25</key>
+              <editKey>gun30</editKey>
+              <handlingTypes>Turret</handlingTypes>
+              <slotsToOperate>1</slotsToOperate>
+              <turretIds>
+                <li>Gun30</li>
+              </turretIds>
+            </li>
+          </roles>
+        </li>
+        <li Class="Vehicles.TurretUpgrade">
+          <turrets>
+            <li Class="Phobos.VehicleSystems.PhobosSharedTargetTurret">
+              <key>Gun30</key>
+              <def>Phobos_AC130U_Gun30</def>
+              <gizmoLabel>Side gun, 30 mm</gizmoLabel>
+              <component>
+                <key>ForwardMagazine</key>
+                <healthPercent>0</healthPercent>
+              </component>
+              <angleRestricted>(210, 330)</angleRestricted>
+              <defaultAngleRotated>270</defaultAngleRotated>
+              <renderProperties>
+                <north>(-3.91, 9.77)</north>
+              </renderProperties>
+            </li>
+          </turrets>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosAutoTargetUpgrade">
+          <turretKeys>
+            <li>Gun30</li>
+          </turretKeys>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-500</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>500</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>300</Steel>
+        <Plasteel>40</Plasteel>
+        <ComponentIndustrial>10</ComponentIndustrial>
+      </ingredients>
+      <graphicOverlays>
+        <li>
+          <graphicData>
+            <texPath>Phobos/Vehicles/AC130U/AC130U_Gun30</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(2.2326, 0.7442)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <drawOffsetNorth>(-3.907, 0, 9.7674)</drawOffsetNorth>
+            <drawOffsetEast>(9.7674, 0, 3.907)</drawOffsetEast>
+            <drawOffsetSouth>(3.907, 0, -9.7674)</drawOffsetSouth>
+            <drawOffsetWest>(-9.7674, 0, 3.907)</drawOffsetWest>
+            <layer>1</layer>
+          </graphicData>
+        </li>
+      </graphicOverlays>
+    </li>
+    <li>
       <!-- The low-light television set with its laser (GS14; the owner's card of 30 Dec 2026, "Camera from new, fit the rest"). The sensor is a row of her loadout's list, there
            while the stat is. Its weight, cost and work [A]. It is inside her forward side and shows on no picture. -->
       <key>TelevisionSet</key>
@@ -380,6 +477,47 @@
       <ingredients>
         <Steel>120</Steel>
         <Gold>20</Gold>
+        <ComponentIndustrial>8</ComponentIndustrial>
+        <ComponentSpacer>3</ComponentSpacer>
+      </ingredients>
+    </li>
+    <li>
+      <!-- The fire control officer's console (GS23, the owner's card of 30 Dec 2026, "One console, six people"): PhobosFireControlExtension on her Def names the seat,
+           this stat and its load. Weight, cost and work [A]. It is inside her and shows on no picture. -->
+      <key>FireControl</key>
+      <label>Fire-control console</label>
+      <displayLabel>true</displayLabel>
+      <description>One console from which the fire control officer works the heat camera, the television set and the strike radar alone, so six people can fight the aircraft fully. The old seats still work: somebody in one keeps that sensor alive if the officer is hit. Two targets at once still need two sensors. Without power the console is dark.</description>
+      <upgradeExplanation>One person for all three sensors. Draws 20 A. Weighs 150 kg.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/FireControl</icon>
+      <work>5000</work>
+      <gridCoordinate>(12, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_PrecisionStrike</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_FireControlConsole</def>
+              <value>1</value>
+            </li>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-150</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>150</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>80</Steel>
+        <Gold>15</Gold>
         <ComponentIndustrial>8</ComponentIndustrial>
         <ComponentSpacer>3</ComponentSpacer>
       </ingredients>

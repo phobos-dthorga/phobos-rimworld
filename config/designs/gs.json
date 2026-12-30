@@ -153,19 +153,29 @@
         "record: docs/development/aircraft/vehicle-ac130u.md",
         "record: docs/development/aircraft/vehicle-f35b-stores.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "Yup, proceed!"},
       "after": ["gs-s3", "gs-s4"],
       "rows": ["GS22-GS25", "GS37-GS40"],
       "pieces": [
         {
           "id": "gs-s6.1",
           "name": "One research for all four fits, and the 30 mm gun in place of the 25 and the 40 mm",
-          "rows": ["GS22", "GS39"]
+          "rows": ["GS22", "GS39"],
+          "tests": ["3833", "3834"],
+          "built": [
+            {"mod": "PhobosVehicles", "version": "0.205.0"},
+            {"mod": "PhobosRadioFramework", "version": "0.617.1"}
+          ]
         },
         {
           "id": "gs-s6.2",
           "name": "The fire-control console: one officer works all three sensors, so six people fight her fully",
-          "rows": ["GS23"]
+          "rows": ["GS23"],
+          "tests": ["3835", "3836"],
+          "built": [
+            {"mod": "PhobosFramework", "version": "0.1012.0"},
+            {"mod": "PhobosVehicles", "version": "0.205.0"}
+          ]
         },
         {
           "id": "gs-s6.3",

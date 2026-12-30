@@ -1103,6 +1103,16 @@
       "note": "a radar with its own seat, part, switch, draw and weight: one more target, aim through weather, corrected shells, convoys found; heard while it sends",
       "code": "src/PhobosFramework.Vehicles/Sensors/GunSight.cs"
     },
+    "Phobos_AC130U_UpgradeTree/Gun30": {
+      "depth": "full",
+      "note": "a gun with its own seat, reach, racks, weight and share of her targets, which finds the range; takes two guns' place",
+      "code": "src/PhobosFramework.Vehicles/Flight/SideGuns.cs"
+    },
+    "Phobos_AC130U_UpgradeTree/FireControl": {
+      "depth": "full",
+      "note": "a console with its own seat, draw and weight: one person works every sensor, and blinds them all when hit",
+      "code": "src/PhobosFramework.Vehicles/Sensors/AircraftSensors.cs"
+    },
     "Phobos_AC130U_UpgradeTree/EngineGuards": {
       "depth": "flat",
       "note": "Vehicle Framework armour, carried weight"

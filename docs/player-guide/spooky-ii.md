@@ -22,7 +22,7 @@ out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is i
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Cargo, Fuel. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Fact | Figure |
 | --- | --- |
-| Crew | Two pilots, a flight engineer, a navigator, a fire control officer, an electronic warfare officer, two camera operators, a loadmaster and four gunners: one at the 25 mm, one at the 40 mm, two at the 105 mm |
+| Crew | Two pilots, a flight engineer, a navigator, a fire control officer, an electronic warfare officer, two camera operators, a loadmaster and four gunners: a forward gunner at the 25 or the 30 mm, one at the 40 mm, two at the 105 mm |
 | Cargo | 5,000 kg |
 | Full weight | 70,300 kg |
 | Speed between places | 483 km/h; it cruises at about 6,100 m, and its cabin holds its air |
@@ -56,22 +56,26 @@ out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is i
 | **25 mm Gatling gun** | People and light machines; long bursts | The tight circle | 3,000 rounds |
 | **40 mm Bofors gun** | Vehicles, turrets and big machines; clips of four shells that burst | The tight and middle circles | 256 |
 | **105 mm howitzer** | The same, and walls you pick; one heavy shell at a time | Every circle | 100 |
+| **30 mm cannon** (after **precision strike package**) | Whatever is nearest; bursts of ten | The tight and middle circles | 500 rounds |
 
-1. **Fit the guns**, then **fill them on the ground**: haulers carry ammunition straight to their racks. They take 25x137 mm, 40x311 mm and 105 mm howitzer
-   shells under Combat Extended; otherwise steel, and mortar shells for the 105 mm.
+**The 30 mm takes the place of both the 25 and the 40 mm**: one gunner instead of two and 800 kg lighter, but one gun fewer firing. Take those two off first; you can go back.
+
+1. **Fit the guns**, then **fill them on the ground**: haulers carry ammunition straight to their racks. They take 25x137 mm, 40x311 mm, 30x173 mm and
+   105 mm howitzer shells under Combat Extended; otherwise steel, and mortar shells for the 105 mm.
 2. **Seat a gunner at each.** Two at the 105 mm fire it twice as fast as one. A hurt gunner is slower.
 3. **Take off and press Circle here.** It turns left, and its guns fire by themselves. **Circles** names the guns that reach the middle of each size.
 
-- **They share one target.** With **two sensors** at work they take **two**: the big guns the heaviest thing there, the 25 mm the people.
-- **The first 40 and 105 mm shells at a new place land wide**, and the next ones closer. A target that runs has to be found again.
+- **They share one target.** With **two sensors** at work they take **two**: the 40 and 105 mm the heaviest thing there, the 25 mm the people.
+- **The first 30, 40 and 105 mm shells at a new place land wide**, and the next ones closer. A target that runs has to be found again.
 - **Aim a gun yourself and that target counts.** If it is one too many, the one held longest is let go.
 - **By themselves they never fire at walls or at anyone under a roof.** Aim the 105 mm at a wall by hand.
-- **Racks are inside.** With the forward racks wrecked the 25 mm is silent; with the aft ones, the other two. In a fire, the rounds in them go off (Combat
+- **Racks are inside.** With the forward racks wrecked the 25 or the 30 mm is silent; with the aft ones, the other two. In a fire, the rounds in them go off (Combat
   Extended).
 
 ## Its sensors
 
-Each works only with somebody in its seat. **Fit one of the last two for a second target.**
+Each works only with somebody in its seat. **Fit one of the last two for a second target.** With the **fire-control console** the fire control officer works all
+three alone.
 
 | Sensor | Seat | What it does |
 | --- | --- | --- |
@@ -80,6 +84,8 @@ Each works only with somebody in its seat. **Fit one of the last two for a secon
 | **Strike radar** (upgrade) | Fire control officer | Sees through smoke, fog and snow, puts the second shell on target, and finds convoys on the move |
 
 - **The strike radar starts on standby**: switch it on with its button. **While it sends, other factions' radar sites can hear it** and send somebody to look.
+- **With the console and the 30 mm, six people fight it fully**: two pilots, the officer, the forward gunner and two at the 105 mm. If the officer is hit, or the console
+  has no power, it is blind: somebody in a camera's old seat keeps that camera going.
 - **Smoke, fog and heavy snow blind both cameras.** Only a smoke discharger's screen hides a target from the radar.
 - **Keep camera on** holds the picture on one place. The guns' own targets are followed all the same.
 
@@ -109,12 +115,14 @@ Each works only with somebody in its seat. **Fit one of the last two for a secon
 | --- | --- |
 | **25 mm Gatling gun**, **40 mm Bofors gun**, **105 mm howitzer** | [Its guns](#its-guns): 400, 900 and 1,500 kg carried as cargo, and racks for their rounds |
 | **Television set**, **strike radar** | [Its sensors](#its-sensors): 100 and 250 kg carried as cargo |
+| **30 mm cannon** (after **precision strike package**) | [One gun](#its-guns) in place of the 25 and the 40 mm: 500 kg carried as cargo |
+| **Fire-control console** (after **precision strike package**) | One officer works [every sensor](#its-sensors): 150 kg carried as cargo |
 | **Series 3.5 engine kit** | New turbine blades and vanes in all four engines: 9.7% less fuel burned, on the map and between places |
 | **Engine and gearbox guards** (after **aircraft armour**), then **heavy engine guards** (after **heavy aircraft armour**) | All four engines and gearboxes stop rifle rounds, then rifle rounds made to pierce armour. 600 kg each, carried as cargo |
 | **Armoured glazing** (after **aircraft armour**) | The cockpit's glass cracks far less often. 170 kg carried as cargo |
 | **Spall liner** (Combat Extended; after **aircraft armour**) | Ten panels, 250 kg carried as cargo, behind the plates round its crew ([what spall is](truck-armour.md#spall)); re-lined once a tenth is worn |
 
-**Everything at once weighs about 4,900 kg**, nearly all its cargo room: choose, or leave no room for spare rounds.
+**Everything with three guns weighs about 5,050 kg**, more than its cargo room; with the 30 mm, about 4,250. Choose, or leave no room for spare rounds.
 
 The fittings other aircraft take go on it too: [safer fuel tanks](vehicle-damage-and-repairs.md#fuel-tanks), or the **early-warning dome** ([avionics](aircraft-and-sling-loads.md#avionics)).
 

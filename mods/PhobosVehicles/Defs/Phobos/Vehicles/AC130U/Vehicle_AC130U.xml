@@ -6,7 +6,7 @@
     [A] authored by an agent, for the owner to revise. She never hovers: she flies on our own flight as an aeroplane
     (Patches/AC130U/Flight_AC130U.xml).
 
-    **She leaves the works unarmed, and her description says so**: each of her three guns is an upgrade (Turrets_AC130U.xml; the owner's card of 30
+    **She leaves the works unarmed, and her description says so**: each of her guns is an upgrade (Turrets_AC130U.xml; the owner's card of 30
     Dec 2026, "Three upgrades to fit"). She carries no cargo, vehicle or passengers and has no walk-in
     cabin (GS36).
 
@@ -202,8 +202,8 @@
         </li>
         <li>
           <key>gunner25</key>
-          <label>25 mm gunner</label>
-          <!-- Behind the flight deck, at the forward racks. -->
+          <label>forward gunner</label>
+          <!-- Behind the flight deck, at the forward racks: at the 25 mm gun, or the 30 mm that takes its place (GS22). "25 mm gunner" until 0.205.0; the key stays. -->
           <slots>1</slots>
           <hitbox>
             <cells>
@@ -808,7 +808,7 @@
         </categories>
       </li>
       <li>
-        <!-- The 25 mm gun's rounds, once it is fitted: with these racks gone it cannot fire. Here from the first Def because a part added among these later would shift the parts her
+        <!-- The rounds of the 25 mm gun or the 30 mm, whichever is fitted: with these racks gone it cannot fire. Here from the first Def because a part added among these later would shift the parts her
              loadout appends, and with them the wear a saved aircraft keeps by position. -->
         <key>ForwardMagazine</key>
         <label>forward ammunition racks</label>
@@ -847,9 +847,12 @@
         <hitWidthCells>7</hitWidthCells>
       </li>
       <!-- Dual target attack (GS10): one target for each sensor that guides her guns and has somebody at it, two at the most: the sensors marked guidesGuns in her
-           loadout below. -->
+           loadout below. The console, once fitted, lets the fire control officer work every one of them (GS23). -->
       <li Class="Phobos.VehicleSystems.PhobosFireControlExtension">
         <mostTargets>2</mostTargets>
+        <consoleRole>fireControlOfficer</consoleRole>
+        <consoleStat>Phobos_FireControlConsole</consoleStat>
+        <consoleLoad>fireControlConsole</consoleLoad>
       </li>
       <li Class="Phobos.VehicleSystems.PhobosVehicleFiguresExtension">
         <!-- A C-130H's 34,382 kg empty [S]; four T56-A-15 of 3,424 kW each [P] (Drivetrain_T56.xml). -->
@@ -1432,6 +1435,18 @@
         <iconPath>Phobos/Vehicles/AC130U/Upgrades/StrikeRadar</iconPath>
         <available Class="Phobos.VehicleSystems.When_StatAbove">
           <stat>Phobos_StrikeRadar</stat>
+          <value>0</value>
+        </available>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+      <li>
+        <name>fireControlConsole</name>
+        <label>fire-control console</label>
+        <description>The fire control officer's console, which works all her sensors from one seat. Without power it is dark, and each sensor needs somebody in its own seat.</description>
+        <amps>20</amps>
+        <shedOrder>4</shedOrder>
+        <available Class="Phobos.VehicleSystems.When_StatAbove">
+          <stat>Phobos_FireControlConsole</stat>
           <value>0</value>
         </available>
         <when Class="Phobos.VehicleSystems.When_EngineRunning" />

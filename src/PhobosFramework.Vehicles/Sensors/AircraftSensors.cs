@@ -60,7 +60,8 @@ public class AircraftSensorSpec
     public bool measuresDistance;
     /// <summary>What it is called, where its kind's name says too little (Framework 0.1009.0): two cameras aboard one aircraft.</summary>
     [MustTranslate] public string? label;
-    /// <summary>The key of the seat somebody must sit in for it to work (Framework 0.1009.0). Null: it needs nobody.</summary>
+    /// <summary>The key of the seat somebody must sit in for it to work (Framework 0.1009.0), or at the vehicle's fire-control console where it has one
+    /// (<see cref="PhobosFireControlExtension.consoleRole"/>, 0.1012.0). Null: it needs nobody.</summary>
     public string? operatorRole;
     /// <summary>It is carried only while this stat of the vehicle is above 0 (Framework 0.1009.0): one an upgrade node fits. Null: always.</summary>
     public VehicleStatDef? stat;
@@ -222,7 +223,18 @@ public static class AircraftSensors
     static bool Works(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) =>
         comp.PartEfficiency(sensor.role, 1f) >= WorkingFrom
         && (sensor.load == null || comp.LoadPowers(sensor.load))
-        && (sensor.operatorRole == null || SeatWork.Attended(comp.Vehicle, sensor.operatorRole));
+        && Operated(comp, sensor);
+
+    /// <summary>Whether somebody works it: in its own seat, or at the console that works them all (GS23).</summary>
+    static bool Operated(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor)
+    {
+        if (sensor.operatorRole == null || SeatWork.Attended(comp.Vehicle, sensor.operatorRole)) return true;
+        if (SideGuns.FireControl(comp.Vehicle) is not { } control || !control.ConsoleWorks(comp)) return false;
+        string variant = sensor.operatorRole;
+        if (Seen.Wants("aircraft.console-works", comp.Vehicle, variant))
+            Seen.Note("aircraft.console-works", comp.Vehicle, sensor.label ?? sensor.kind.ToString(), variant, new[] { new KeyValuePair<string, double>("guiding", sensor.guidesGuns ? 1 : 0) });
+        return true;
+    }
 
     /// <summary>How many of her sensors guide her guns now (Framework 0.1009.0): each that works, a radar only while it sends.</summary>
     public static int GuidingGuns(VehiclePawn vehicle)

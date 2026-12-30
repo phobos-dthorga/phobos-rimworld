@@ -201,7 +201,7 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 
 ## AC-130U Spooky II
 
-**It arrives unarmed: fit each gun you want.** All three go on together, 2,800 kg in all. **A second target at once needs the television set or the strike radar.** More in [the Spooky II](spooky-ii.md#its-guns).
+**It arrives unarmed: fit each gun you want.** The 25, 40 and 105 mm go on together, 2,800 kg in all. **The 30 mm cannon takes the place of the 25 and the 40 mm.** **A second target at once needs the television set or the strike radar.** More in [the Spooky II](spooky-ii.md#its-guns).
 
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
@@ -209,8 +209,10 @@ other mods' aircraft, and its harbour. [Back to working vehicles](working-vehicl
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun25.png" width="48" alt=""> | **25 mm Gatling gun** | It is for people and light machines, and reaches only from the tight circle |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun40.png" width="48" alt=""> | **40 mm Bofors gun** | It reaches from the tight and the middle circle |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun105.png" width="48" alt=""> | **105 mm howitzer** | It reaches from every circle, the wide one too |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/Gun30.png" width="48" alt=""> | **30 mm cannon** | One gun for people and machines alike, with one gunner, reaching from the tight and the middle circle |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/TelevisionSet.png" width="48" alt=""> | **Television set** | With the television operator at it, her guns can take one more target at once |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/StrikeRadar.png" width="48" alt=""> | **Strike radar** | With the fire control officer at it, her guns can take one more target at once |
+| <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/AC130U/Upgrades/FireControl.png" width="48" alt=""> | **Fire-control console** | One console from which the fire control officer works the heat camera, the television set and the strike radar alone, so six people can fight the aircraft fully |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/EngineGuards.png" width="48" alt=""> | **Engine and gearbox guards** | Plates under and beside each engine and its propeller gearbox: rifle rounds no longer go through to them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/Upgrades/HeavyEngineGuards.png" width="48" alt=""> | **Heavy engine guards** | Titanium plates over the guards of each engine and its propeller gearbox: rifle rounds made to pierce armour no longer go through to them |
 | <img src="../../mods/PhobosVehicles/Textures/Phobos/Vehicles/Upgrades/ArmouredCab.png" width="48" alt=""> | **Armoured glazing** | Thick armoured panes in the cockpit's frames in place of ordinary glass |

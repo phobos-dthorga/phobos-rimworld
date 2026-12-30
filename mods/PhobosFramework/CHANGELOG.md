@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1012.0] - 2026-12-30 - Draft
+
+What the AC-130U Spooky II's fire-control console stands on, piece slice gs-s6.2 (docs/development/aircraft/vehicle-ac130u.md, "As built: the Ghostrider's fits"), in one commit with D'thorga Vehicles 0.205.0. The rule is the owner's card of 30 Dec 2026, "One console, six people".
+No setting is added, removed or given a new default.
+
+### Added
+
+- **One person can work every sensor of an aircraft that has a fire-control console.** The sensors' own seats go on working beside it.
+
+### For modders
+
+- PhobosFireControlExtension can name a console: consoleRole is its seat, consoleStat the vehicle stat that says it is fitted (the new Phobos_FireControlConsole, or your own), and consoleLoad its electrical load. It is in docs/vehicle-features-modding.md, under "Side guns".
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1011.0] - 2026-12-30 - Draft
 
 What rows of plain bombs from a cargo hold stand on, slice rb-s4.2 (docs/development/aircraft/ramp-bombs.md, RB31), in one commit with D'thorga Vehicles 0.204.0. The owner's card of 30 Dec 2026: "One after another". No setting is added, removed or given a new default.

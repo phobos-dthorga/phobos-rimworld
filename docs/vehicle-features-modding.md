@@ -2070,8 +2070,14 @@ also share targets where the **vehicle's** Def carries a fire control: one targe
 ```xml
 <li Class="Phobos.VehicleSystems.PhobosFireControlExtension">
   <mostTargets>2</mostTargets>
+  <consoleRole>fireControlOfficer</consoleRole>
+  <consoleStat>Phobos_FireControlConsole</consoleStat>
+  <consoleLoad>fireControlConsole</consoleLoad>
 </li>
 ```
+
+The last three are optional: a **console** from which one person works every sensor that has an `operatorRole`. `consoleRole` is its seat's key,
+`consoleStat` the vehicle stat an upgrade node raises to fit it, and `consoleLoad` its electrical load in the loadout. The sensors' own seats go on working.
 
 Shipped on the AC-130U (`Turrets_AC130U.xml`).
 
@@ -2084,7 +2090,7 @@ An aircraft loadout's `<avionics>` may list `<sensors>`; a fitting may add some 
 | `kind` | `Camera`, `Radar` (its figures go under `radar`), `HeatWarning`, `LaunchWarning`, `Listening`, `NarrowLink`, `WideLink` or `PilotView`. |
 | `label` | Its own name in the aircraft's text, where it has two of a kind. |
 | `role`, `load` | The part it sits on, and the electrical load it runs from (`Avionics`, none). |
-| `operatorRole` | The key of the seat somebody must sit in for it to work (none). |
+| `operatorRole` | The key of the seat somebody must sit in for it to work, unless a [console](#side-guns) works it (none). |
 | `stat` | It is aboard only while this vehicle stat is above 0: raise it in an upgrade node (always aboard). |
 | `reachCells`, `seesCells` | How far it looks over a map, and how much it shows. For a camera, and for a radar of the kind `Strike`. |
 | `darkReachCells` | A camera that needs some light: how far it looks in the dark (as by day). |

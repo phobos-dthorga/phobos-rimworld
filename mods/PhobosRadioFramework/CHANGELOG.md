@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.617.1] - 2026-12-30 - Draft
+
+One line for D'thorga Vehicles 0.205.0's new research, slice gs-s6.1 (docs/development/aircraft/vehicle-ac130u.md, GS39). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Precision strike package, D'thorga Vehicles' new research, belongs to the joint research field engines and machines.**
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.617.0] - 2026-12-30 - Draft
 
 The towns' own newspapers (docs/development/mail-and-data/colony-gazette.md, GZ27 to GZ31): slice tp-s1, slice tp-s2 and slice tp-s3, and with them slice si-s3.6 (SI5), on the owner's five cards of 30 Dec 2026: "Design, then build", "Leaves out, never lies", "Large towns and cities", all four ways in, and "Moods

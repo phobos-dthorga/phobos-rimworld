@@ -1,8 +1,8 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
 **Status (30 Dec 2026):** she flies, fires, sees at night and looks after herself. **Built:** the aircraft, her armour, thirteen seats, price, all her
-pictures and icons, her three guns, each an upgrade (`gs-s3`), and her sensors (`gs-s4`) and her defences (`gs-s5`). **Not built, and
-waiting for a go:** the Ghostrider's fits (`gs-s6`, planned in full), her own sounds (`gs-s7`) and the sketch `gs-s8`.
+pictures and icons, her three guns, each an upgrade (`gs-s3`), her sensors (`gs-s4`), her defences (`gs-s5`), and of the Ghostrider's fits (`gs-s6`, which has its go) the 30 mm gun
+and the fire-control console. **Not built:** that slice's wing bombs and ramp missiles, being built; her own sounds (`gs-s7`) and the sketch `gs-s8`, which wait for a go.
 
 The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -210,7 +210,7 @@ On the sensors list built for any aircraft ([signature and sensors](vehicle-f35b
 
 ## Growing: the Ghostrider's fits (slice `gs-s6`)
 
-**Planned 30 Dec 2026, not built.** The owner's seven answers of that day are in [the choices](#the-owners-choices); every figure is the agent's [A] unless marked. Four upgrades and two weapons, after one new
+**Planned 30 Dec 2026; the owner's go the same day ("Yup, proceed!").** Pieces `gs-s6.1` and `gs-s6.2` are [built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026). The owner's seven answers of that day are in [the choices](#the-owners-choices); every figure is the agent's [A] unless marked. Four upgrades and two weapons, after one new
 research. **It no longer waits for the F-35B's weapons**: read again, nothing here needs them ([why](#what-the-plan-changed)).
 
 | Fit | What it lets the player do | What it costs them |
@@ -562,9 +562,32 @@ D'thorga Framework 0.1010.0 and D'thorga Vehicles 0.203.0. The owner's cards: "A
 The rules are any faction's: another's gunship jams, warns and fires its flares without the player's switch, and its dispensers come a quarter to three quarters full. At a base she is parked: the jammers and flares
 are for the air, the plates and bottles always count. One we capture keeps what is fitted and what is left. Raiders never bring her.
 
+## As built: the Ghostrider's fits (slice `gs-s6`, 30 Dec 2026)
+
+### The 30 mm gun and the research (piece `gs-s6.1`)
+
+D'thorga Vehicles 0.205.0 and D'thorga Signals and Society 0.617.1. Defs only, as planned (GS22, GS39).
+
+- **Its bullet has no burst without Combat Extended**, so its accuracy is the game's own hit chance, which the ranging lowers and raises as it does the shells' spread (`TurretPace`).
+- **It has two fire modes**: bursts of ten with a second and a half between, and single shots.
+- **Its place in her tree** is the end of the guns' row. The other three fits stand after the sensors.
+- **The research** is `PhobosResearch_PrecisionStrike`, beside hers, in the joint research field of engines and machines.
+- **With three guns and everything else she is now over her cargo room**, by about 50 kg: the console's 150. With the 30 mm she has room.
+
+### The fire-control console (piece `gs-s6.2`)
+
+D'thorga Framework 0.1012.0 and D'thorga Vehicles 0.205.0 (GS23).
+
+- **`PhobosFireControlExtension` names the console**: its seat, the stat that says it is fitted (`Phobos_FireControlConsole`) and its load. Any author's vehicle can have one
+  ([for modders](../../vehicle-features-modding.md#side-guns)).
+- **A sensor works if its own seat is attended or the console works** (`AircraftSensors.Works`): so everything that reads a sensor follows, her guns' aim, the light for a bomb, the radar's picture.
+  A sensor nobody works still says "nobody at it".
+- **It costs nothing while the seats are filled**: the console is asked only for a sensor whose own seat is empty.
+- **The strike radar was the officer's already**, so what the console adds is the two cameras.
+
 ## Slices
 
-**`gs-s1` to `gs-s5` had the owner's go** and are built. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
+**`gs-s1` to `gs-s5` had the owner's go** and are built; `gs-s6` has it and is being built. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
 
 | Slice | What | After |
 | --- | --- | --- |
@@ -573,7 +596,7 @@ are for the air, the plates and bottles always count. One we capture keeps what 
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | **Built, 30 Dec 2026** ([as built](#as-built-her-guns-slice-gs-s3-30-dec-2026)). A recording of three guns aiming at once is still wanted |
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | **Built, 30 Dec 2026** ([as built](#as-built-her-eyes-slice-gs-s4-30-dec-2026)) |
 | `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | **Built, 30 Dec 2026** ([as built](#as-built-keeping-her-alive-slice-gs-s5-30-dec-2026)) |
-| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control console, wing bombs, ramp missiles (GS22 to GS25, GS37 to GS40) | `gs-s4`; **planned, waits for a go** ([its pieces](#the-pieces)) |
+| `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control console, wing bombs, ramp missiles (GS22 to GS25, GS37 to GS40) | `gs-s4`; **two of [its pieces](#the-pieces) built, 30 Dec 2026** ([as built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026)) |
 | `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |
 | `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |
 

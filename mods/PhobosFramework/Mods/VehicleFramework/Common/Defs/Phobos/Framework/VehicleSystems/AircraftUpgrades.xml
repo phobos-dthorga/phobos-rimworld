@@ -160,6 +160,22 @@
     </showOnVehicleTypes>
   </Vehicles.VehicleStatDef>
   <Vehicles.VehicleStatDef>
+    <!-- Framework 0.1012.0 (docs/development/aircraft/vehicle-ac130u.md, GS23): above 0 while a node has fitted one. PhobosFireControlExtension on the vehicle's
+         Def names it beside the seat it stands at. -->
+    <defName>Phobos_FireControlConsole</defName>
+    <label>fire-control console</label>
+    <description>A console from which one person works every sensor of the aircraft.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>Integer</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Air</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
     <defName>Phobos_TerrainRadar</defName>
     <label>terrain-following radar</label>
     <description>A radar that lets the aircraft fly low and blind, at night and in weather.</description>

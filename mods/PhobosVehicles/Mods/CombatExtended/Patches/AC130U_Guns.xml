@@ -30,6 +30,18 @@
     </value>
   </Operation>
   <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun30"]/projectile</xpath>
+    <value>
+      <projectile>Bullet_30x173mmNATO_HE</projectile>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun30"]/maxRange</xpath>
+    <value>
+      <maxRange>66</maxRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
     <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_AC130U_Gun105"]/projectile</xpath>
     <value>
       <projectile>Bullet_105mmHowitzerShell_HE_directfire</projectile>

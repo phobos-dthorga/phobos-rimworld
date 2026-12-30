@@ -66,10 +66,24 @@ public class PhobosFireControlExtension : DefModExtension
     /// <summary>The most targets at once, however many sensors there are.</summary>
     public int mostTargets = 2;
 
+    /// <summary>
+    /// A console from which one person works every sensor that has a seat of its own (Framework 0.1012.0; GS23): the seat it stands at, the vehicle stat that
+    /// says it is fitted (null: always), and the electrical load it runs from (null: it needs none). Null: there is none. The sensors' own seats still work.
+    /// </summary>
+    public string? consoleRole;
+    public VehicleStatDef? consoleStat;
+    public string? consoleLoad;
+
+    /// <summary>Whether somebody able sits at the console, it is fitted, and it has power.</summary>
+    public bool ConsoleWorks(CompPhobosVehicleSystems comp) =>
+        consoleRole != null && (consoleStat == null || comp.Vehicle.GetStatValue(consoleStat) > 0f) && (consoleLoad == null || comp.LoadPowers(consoleLoad))
+        && SeatWork.Attended(comp.Vehicle, consoleRole);
+
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (mostTargets < 1) yield return "PhobosFireControlExtension: mostTargets must be 1 or more";
+        if (consoleRole == null && (consoleStat != null || consoleLoad != null)) yield return "PhobosFireControlExtension: a console needs the seat it stands at (consoleRole)";
     }
 }
 

@@ -113,7 +113,10 @@
     "AC130U_Gun105_south.png": "a2b94a3ac4ab01d62a2b75d0c3c96270c04def7af3bffdbfa689163ff0e98666",
     "AC130U_HeatShields_north.png": "ec2573d2395b9a7dbb8a90de4b3518c5eeada52498afa0207ac5b9a7725ae1aa",
     "AC130U_HeatShields_east.png": "50c3a3d24c735662e8cb1fec83df66f06240f939b163497de46fda3c6d35459d",
-    "AC130U_HeatShields_south.png": "a0b2b1dcc8ceec649e5cf2f9e2d9c621204124c42a9a9f2b39acad288e956470"
+    "AC130U_HeatShields_south.png": "a0b2b1dcc8ceec649e5cf2f9e2d9c621204124c42a9a9f2b39acad288e956470",
+    "AC130U_Gun30_north.png": "71ce8f57ebc43b79d1dcd5575b2b5f70a2b44921e70c93a8f1cc3bf4fdebacb6",
+    "AC130U_Gun30_east.png": "5dfab7177d4b3a55bd5fff260f93c48993f8927432fe3aaced127be292aa1a25",
+    "AC130U_Gun30_south.png": "df78e7c26cacd882ac6a506bd2860a709def88d5003bf48d31e9dc4b123115ce"
   },
   "looks_cut_by": "scripts/art/vehicle_looks.py: each look and overlay cut to what it shows, not a pixel of it changed (29 Dec 2026)"
 }
