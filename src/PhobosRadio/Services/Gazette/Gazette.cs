@@ -375,6 +375,9 @@ public static class Gazette
     {
         Dictionary<int, string> now = PeopleNow();
         var told = new HashSet<string>(facts.Where(static f => f.Kind is GazetteKind.Birth or GazetteKind.Death).Select(static f => f.Key));
+        // Whoever has no body and is kept has not left: they are counted among the colony's until they wake, or are gone.
+        foreach (KeyValuePair<int, string> one in store.people)
+            if (!now.ContainsKey(one.Key) && Persons.Kept(one.Key)) now[one.Key] = one.Value;
         int day = Math.Max(0, to - 1);
         if (store.people.Count > 0 || store.lastNumber > 0)
         {

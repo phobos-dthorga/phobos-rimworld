@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Phobos.Framework.Identity;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -30,13 +31,18 @@ public static class LifeNewsBirthPatch
 
 /// <summary>
 /// Patch three: a death. The game tells no listener of ours when a pawn dies; this is the method every death goes through. A postfix that returns at once for anyone not
-/// one of the colony's people, and otherwise only writes letters.
+/// one of the colony's people, and otherwise only writes letters. Since Radio 0.623.0 it waits until it is sure that the person died, and not only their body.
 /// </summary>
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
 public static class LifeNewsDeathPatch
 {
     public static void Postfix(Pawn __instance)
     {
-        if (__instance.Dead && __instance.Faction is { IsPlayer: true } && __instance.RaceProps.Humanlike) LifeNews.Happened(LifeEvent.Death, __instance);
+        if (!__instance.Dead || __instance.Faction is not { IsPlayer: true } || !__instance.RaceProps.Humanlike) return;
+        // A body somebody only borrowed has died, and not whoever was awake in it: they are where they live.
+        if (Persons.Of(__instance) != Persons.SettledOf(__instance)) return;
+        // Where they died: by the time it is sure, nothing may be left of the body to say so.
+        Map? at = __instance.MapHeld;
+        Persons.WhenGone(__instance, () => LifeNews.Happened(LifeEvent.Death, __instance, at: at));
     }
 }

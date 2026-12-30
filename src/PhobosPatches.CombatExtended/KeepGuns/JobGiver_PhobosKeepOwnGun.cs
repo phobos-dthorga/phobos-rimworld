@@ -94,7 +94,8 @@ public static class KeepGunsRule
     /// <summary>Notes the gun in hand as this person's own, and keeps it as Simple Sidearms' preferred ranged weapon when that was a grenade.</summary>
     public static void NoteHeld(Pawn pawn, ThingWithComps gun)
     {
-        OwnGun? own = OwnGuns.For(pawn, make: true);
+        // Whoever only borrows the body holds nothing of their own in it, and it keeps what it had.
+        OwnGun? own = OwnGuns.Borrowed(pawn) ? null : OwnGuns.For(pawn, make: true);
         if (own != null && (own.GunDef != gun.def.defName || own.StuffDef != gun.Stuff?.defName || own.DroppedId != OwnGun.None))
         {
             own.GunDef = gun.def.defName;

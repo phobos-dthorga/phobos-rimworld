@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -120,6 +121,17 @@ public static class FactionDoctors
         refreshNext = 0;
         spreading.Clear();
         wanted.Clear();
+    }
+
+    /// <summary>One of a faction's own helpers lives in another body now: it is them there. One with no body is replaced when next asked for.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        foreach (Dictionary<Faction, Pawn> helpers in new[] { doctors, mechanics, counsellors })
+            foreach ((Faction faction, Pawn held) in helpers.ToList())
+            {
+                if (Persons.After(move, held) is { } now) helpers[faction] = now;
+                else helpers.Remove(faction);
+            }
     }
 
     /// <summary>Saved with the game: each faction's doctor and mechanic, and when its last call was opened and last used.</summary>

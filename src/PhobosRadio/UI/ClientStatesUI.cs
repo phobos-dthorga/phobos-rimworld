@@ -97,7 +97,7 @@ public class WorldObjectComp_PhobosClientTown : WorldObjectComp
         };
         if (ClientCalls.BringRefusal(caravan, town) is { } noHelp) help.Disable(noHelp);
         yield return help;
-        List<Pawn> may = caravan.PawnsListForReading.Where(ClientStates.MayGovern).ToList();
+        List<Pawn> may = Phobos.Framework.Identity.Persons.Once(caravan.PawnsListForReading).Where(ClientStates.MayGovern).ToList();
         var govern = new Command_Action
         {
             defaultLabel = "PhobosRadioClients_GovernCommand".Translate(),
@@ -140,7 +140,7 @@ public class Dialog_PhobosFoundClient : KitDialog
         this.caravan = caravan;
     }
 
-    public Dialog_PhobosFoundClient(Map map, PlanetTile tile) : this(tile, map.mapPawns.FreeColonistsSpawned.Concat(map.mapPawns.SlavesOfColonySpawned).Where(ClientStates.MayFound).ToList())
+    public Dialog_PhobosFoundClient(Map map, PlanetTile tile) : this(tile, Phobos.Framework.Identity.Persons.Once(map.mapPawns.FreeColonistsSpawned.Concat(map.mapPawns.SlavesOfColonySpawned)).Where(ClientStates.MayFound).ToList())
     {
         this.map = map;
     }

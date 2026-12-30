@@ -65,6 +65,7 @@ public class CombatExtendedPatchesMod : SettingsBookMod
     {
         Settings = GetSettings<CombatExtendedPatchesSettings>();
         AddSettingsPages();
+        Phobos.Framework.Identity.Persons.Moved += OwnGuns.Follow;
         var harmony = new Harmony(PatchesPart.PackageId);
         EmptyAmmoLinksGuard.Apply(harmony);
         HarmonyPatchApplier.ApplyEach(harmony, typeof(CombatExtendedPatchesMod).Assembly, PatchesPart.LogPrefix);

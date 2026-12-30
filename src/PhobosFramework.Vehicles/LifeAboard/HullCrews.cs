@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rooms;
@@ -38,21 +39,24 @@ public static class HullCrews
         return people.Where(static pawn => !pawn.Dead && pawn.RaceProps.Humanlike).ToList();
     }
 
-    public static HullCrew Of(CompPhobosWatchBill comp, Pawn pawn) => comp.blueCrew.Contains(pawn) ? HullCrew.Blue : comp.goldCrew.Contains(pawn) ? HullCrew.Gold : HullCrew.None;
+    public static HullCrew Of(CompPhobosWatchBill comp, Pawn pawn) => In(comp.blueCrew, pawn) ? HullCrew.Blue : In(comp.goldCrew, pawn) ? HullCrew.Gold : HullCrew.None;
+
+    /// <summary>A crew names people by the body they live in; whoever is awake in another for a while is still in it.</summary>
+    static bool In(List<Pawn> crew, Pawn pawn) => crew.Any(held => held != null && Persons.SettledOf(held) == Persons.Of(pawn));
 
     static List<Pawn> List(CompPhobosWatchBill comp, HullCrew crew) => crew == HullCrew.Gold ? comp.goldCrew : comp.blueCrew;
 
-    /// <summary>The living people of a crew who are still the colony's.</summary>
-    public static List<Pawn> Members(CompPhobosWatchBill comp, HullCrew crew) => List(comp, crew).Where(Ours).ToList();
+    /// <summary>The living people of a crew who are still the colony's, each in the body they are awake in now.</summary>
+    public static List<Pawn> Members(CompPhobosWatchBill comp, HullCrew crew) =>
+        List(comp, crew).Select(static held => held == null ? null : Persons.AwakeBody(held)).Where(Ours).Select(static held => held!).ToList();
 
     static bool Ours(Pawn? pawn) => pawn is { Dead: false, Destroyed: false, IsColonist: true };
 
     /// <summary>Puts someone in a crew, or in neither. Nobody is in both.</summary>
     public static void Name(CompPhobosWatchBill comp, Pawn pawn, HullCrew crew)
     {
-        comp.blueCrew.Remove(pawn);
-        comp.goldCrew.Remove(pawn);
-        if (crew != HullCrew.None) List(comp, crew).Add(pawn);
+        foreach (List<Pawn> held in new[] { comp.blueCrew, comp.goldCrew }) held.RemoveAll(one => one == null || Persons.SettledOf(one) == Persons.Of(pawn));
+        if (crew != HullCrew.None && Persons.Home(pawn) is { } home) List(comp, crew).Add(home);
         if (Seen.Wants("vehicles.hull-crews.named", comp.Vehicle)) Seen.Note("vehicles.hull-crews.named", comp.Vehicle, $"{comp.blueCrew.Count} in Blue, {comp.goldCrew.Count} in Gold");
     }
 
@@ -63,7 +67,7 @@ public static class HullCrews
         if (comp.Vehicle.Spawned) people.AddRange(comp.Vehicle.Map.mapPawns.FreeColonistsSpawned);
         people.AddRange(comp.blueCrew);
         people.AddRange(comp.goldCrew);
-        return people.Where(static pawn => Ours(pawn) && pawn.RaceProps.Humanlike && pawn is not VehiclePawn).Distinct().OrderBy(static pawn => pawn.LabelShort).ToList();
+        return Persons.Once(people.Where(static pawn => Ours(pawn) && pawn.RaceProps.Humanlike && pawn is not VehiclePawn && Persons.Home(pawn) != null).Distinct()).OrderBy(static pawn => pawn.LabelShort).ToList();
     }
 
     /// <summary>Why a crew cannot be called aboard now, or null.</summary>

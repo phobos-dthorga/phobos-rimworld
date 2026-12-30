@@ -310,7 +310,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
             TurnPlanned(planned, pawn);
             return;
         }
-        if (!AwaitingKeys || keys.Contains(pawn)) return;
+        if (!AwaitingKeys || keys.Any(one => Identity.Persons.Same(one, pawn))) return;
         keys.Add(pawn);
         keys.RemoveAll(static one => one == null || !TwoKeys.Able(one));
         if (keys.Count < TwoKeys.Needed)

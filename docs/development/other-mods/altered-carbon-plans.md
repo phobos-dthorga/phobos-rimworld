@@ -1,7 +1,7 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (31 Dec 2026):** the first is being built. **sv-s2** (who a person is): steps 1 to 6 of 11 are built (`sv-s2.1`, Framework 0.1032.0), and
-change nothing in play yet; next is step 7. **Has its go, after sv-s2:** sv-s3 (life support), sv-s4 (casts on our links), sv-s6 (the
+**Status (31 Dec 2026):** the first is being built. **sv-s2** (who a person is): steps 1 to 10 of 11 are built (Framework 0.1033.0), and
+change nothing in play yet; next is step 11, the tie-in. **Has its go, after sv-s2:** sv-s3 (life support), sv-s4 (casts on our links), sv-s6 (the
 stack beacon) and sv-s19 (asking a captured mind). sv-s20 (the trial sleeve) comes with fc-s12. **Waits on:** sv-s7 (backup by link)
 has "not yet"; sv-s21 is a sketch. **Built elsewhere:** stacks fitted by the doctors ([its record](../medical/stacks-and-standing-care.md), SV139 on).
 
@@ -145,22 +145,24 @@ body, so SV89 does not cover them.
 | 4 | Identity cards, keepsakes, duplicates (needs 3) | Built, 0.1032.0 |
 | 5 | The radio's records kept by a text: joint research, tapes, lessons, mail answers | Built, 0.622.1 |
 | 6 | The radio's records kept by a number: licences, the log, the gazette, promises | Built, 0.622.1 |
-| 7 | The radio's references to a pawn, and deaths | |
-| 8 | Crews, watches, two-key firing, town losses, the Combat Extended guns | |
-| 9 | Lists show a person once | |
-| 10 | The guard in `config/code-guards.json` | |
+| 7 | The radio's references to a pawn, and deaths | Built, 0.1033.0 and Signals and Society 0.623.0 |
+| 8 | Crews, watches, two-key firing, town losses, the Combat Extended guns | Built, 0.1033.0 and Patches 0.71.0 |
+| 9 | Lists show a person once | Built, 0.1033.0. "Resting at home" beside a name comes with step 11 |
+| 10 | The guard in `config/code-guards.json` | Built: `who-is-this-person`, `the-two-who-write` |
 | 11 | The Altered Carbon answerer | |
 
-**What steps 1 to 6 do, for the later ones to know** (31 Dec 2026) [A]:
+**What steps 1 to 10 do, for the last to know** (31 Dec 2026) [A]:
 
 - **While somebody is kept, their letters wait.** One that arrives is handed on as ordinary mail and the turn goes back to them; the letter that
-  explains the silence (card `sv2-kept-letters`) comes with steps 7 and 11.
+  explains the silence (card `sv2-kept-letters`) comes with step 11.
 - **A keepsake is marked once its owner is really gone**, not when a body of theirs is buried or burnt while their mind is kept (card
   `sv2-keepsake-when`).
-- **Somebody whose body was taken over keeps their number and name in a correspondence, with no pawn.** Step 7 must do the same for friendships.
-- **Step 7, in short:** ask whether a dead body's person is gone one tick after the death, not during it, before a death is posted or printed; one
-  place in the radio hears `Persons.Moved` and tells each store that keeps a pawn; friendships are looked up by the body a person lives in, and
-  put aside by number while they are kept, for the hourly tidying drops the dead.
+- **Somebody whose body was taken over keeps their number and name in a correspondence, with no pawn.** A radio friendship and a pen friendship are put
+  aside by number meanwhile, and are theirs again in the body they wake in.
+- **A death is told as its tick ends where minds can be kept** (`Persons.WhenGone`), for a stack is taken out as the body dies and is only then known.
+- **One listener for the radio** (`PeopleFollow`), one for the boats (`HerWatch.Follow`), one for the guns. Each record is told on its own.
+- **Stay with the body, on purpose:** who saw a work being built and has not left with word of it, raiders on their way, base defenders, a doctor's
+  readings, and every short back-off. The guard lists each with its reason.
 
 **Each of steps 1 to 10 changes nothing while nobody has moved.** The proof is one save written by the old build and by the new: hours,
 licences, letters, readers, tapes, crews and people held must be equal as sorted lists, and no new key may be there.
@@ -169,6 +171,22 @@ licences, letters, readers, tapes, crews and people held must be equal as sorted
 living person's place; the stand-in the mod makes when an occupied body is taken over answers for itself, or the gazette prints a death
 twice; a new game must switch the hooks on as a loaded one does. **Not proved:** that Saya Lisitsin's old hours can be found again (her
 saved number must be read first), and what Anomaly's own copying does to a body with a stack.
+
+**Found by the review of steps 7 to 10, for step 11 to mend** (31 Dec 2026) [A]. Each needs somebody who is kept, or whose body was taken over, so
+none can happen before step 11:
+
+| What | What would go wrong | The mend |
+| --- | --- | --- |
+| `IPersonAnswerer.Holds` | It must say no for somebody alive with a copy of their mind kept, or their friends fall silent | Look for a living body first |
+| `Persons.Borrow` | Which body the borrower lives in is not saved | Say it again after a load, before the first hourly look |
+| A radio or pen friend whose own body is taken over | The friendship ends at once, though they are kept | Hold it by number and name, and give it back as they wake |
+| Silent keys (`RadioSilentKey`) | Somebody kept and then lost for good, with no body left, is never marked | Keep their number, name and callsign until then |
+| The gazette | A death held back while the mind was kept is never printed if the mind is lost later | Keep number and name; print it then |
+| A tape's speaker (`PhobosTape`) | One whose body is gone from the world is never known to have died | Keep the speaker's number |
+| Her captain and crews (`CompPhobosWatchBill`) | Somebody whose body is taken over loses their place for good | Three short lists by number, given back as they wake |
+| The watch rota (`WatchRoster`) and mailed therapy (`MailedTherapy`) | Somebody whose body is taken over has an unticked watch ticked again, and an answer they paid for never comes | Their number beside each, given back as they wake |
+| Care choices (`CompPhobosPatient`) | "No surgery" and the stack answers stay with the old body | Carry them over in a listener of our own in `Health` |
+| Launch keys (`CompPhobosLaunchBay`, `PhobosStrikeMission`) | A cast that ends between two keys lets one person turn both | Remember who turned a key, as well as the body |
 
 ### The four questions, risk and setting
 

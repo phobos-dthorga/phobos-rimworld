@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.623.0] - 2026-12-31 - Draft
+
+Radio friends, pen friends, tapes, governors and everybody else this mod keeps hold of learn to follow a mind into another body: slice sv-s2.2 (docs/development/other-mods/altered-carbon-plans.md). **Nothing changes in play yet.** Needs D'thorga Framework 0.1033.0. No setting is added, removed or given a new default.
+
+### Changed
+
+- **One place hears that somebody lives in another body**, and tells radio friends, pen friends, tapes, silent keys, the watch rota, doctors by radio, people met, letters on the road and at sea, client states and the submarine letters.
+- **News of a death waits until the person is known to be gone**, and not only their body. With no mod that keeps minds, it comes at once, as it did.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved while nobody has moved.
+
 ## [0.622.1] - 2026-12-31 - Draft
 
 The records of this mod know a person by who they are, not by their body: slice sv-s2.1 (docs/development/other-mods/altered-carbon-plans.md). **Nothing changes in play yet.** Needs D'thorga Framework 0.1032.0. No setting is added, removed or given a new default.

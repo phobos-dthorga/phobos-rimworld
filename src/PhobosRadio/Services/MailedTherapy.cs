@@ -36,7 +36,7 @@ public sealed class CareReply : IExposable
 
     public void ExposeData()
     {
-        Scribe_References.Look(ref patient, "PhobosReply_Patient");
+        Scribe_References.Look(ref patient, "PhobosReply_Patient", saveDestroyedThings: Persons.SavesDead(patient));
         Scribe_Values.Look(ref counsellorName, "PhobosReply_CounsellorName", "?");
         Scribe_References.Look(ref home, "PhobosReply_Home");
         if (Scribe.mode == LoadSaveMode.Saving && tape is { Destroyed: true }) tape = null;
@@ -77,15 +77,24 @@ public static class MailedTherapy
         if (Scribe.mode == LoadSaveMode.PostLoadInit) waiting.RemoveAll(static reply => reply?.patient == null);
     }
 
-    static bool Over(CareReply reply) => reply.patient is not { Dead: false, Discarded: false } || Now - reply.at > CareRulesDef.Current.replyWaitsDays * GenDate.TicksPerDay;
+    /// <summary>Somebody lives in another body now: what was written to them, or is on its way about them, is for them there. A doctor's readings stay the body's.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        foreach (CareReply reply in waiting) reply.patient = Persons.After(move, reply.patient);
+        foreach (SatelliteMailItem item in SatelliteMail.Items)
+            if (item.about is Pawn patient && item.def?.Worker is SatelliteMailTherapy) item.about = Persons.After(move, patient);
+    }
+
+    static bool Over(CareReply reply) => reply.patient is not { } patient || (patient.Dead || patient.Discarded) && !Persons.Outlives(patient) || Now - reply.at > CareRulesDef.Current.replyWaitsDays * GenDate.TicksPerDay;
 
     // ---- Who writes ----
 
-    /// <summary>Whether somebody has written already and has had no answer, or not heard it yet.</summary>
+    /// <summary>Whether somebody has written already and has had no answer, or not heard it yet; or has no body of their own an answer could be held for.</summary>
     internal static bool Open(Pawn patient)
     {
+        if (Persons.Home(patient) == null) return true;
         foreach (SatelliteMailItem item in SatelliteMail.Items)
-            if (item.about == patient && item.def?.Worker is SatelliteMailTherapy) return true;
+            if (item.about is Pawn held && (held == patient || Persons.SettledOf(held) == Persons.Of(patient)) && item.def?.Worker is SatelliteMailTherapy) return true;
         return For(patient) != null;
     }
 
@@ -129,10 +138,11 @@ public static class MailedTherapy
         TherapyForm form = written.Form;
         NamedArgument who = patient.LabelShortCap.Named("PATIENT"), by = counsellor.LabelShortCap.Named("COUNSELLOR");
         PhobosMessage message = Message(item, home, from, patient, form, counsellor.LabelShort);
-        if (patient.Dead || patient.Faction is not { IsPlayer: true })
+        bool died = patient.Dead && !Persons.Outlives(patient);
+        if (died || patient.Faction is not { IsPlayer: true })
         {
-            message.words = (patient.Dead ? "PhobosRadioCare_TooLate" : "PhobosRadioCare_Left").Translate(who).Resolve();
-            PhobosMail.Deliver(message, loud: patient.Dead);
+            message.words = (died ? "PhobosRadioCare_TooLate" : "PhobosRadioCare_Left").Translate(who).Resolve();
+            PhobosMail.Deliver(message, loud: died);
             return;
         }
         PhobosCorrespondence? pair = Correspondences.Begin(CareDefOf.PhobosRadio_Counselling, patient, counsellor, keepOther: false);
@@ -194,7 +204,7 @@ public static class MailedTherapy
     public static CareReply? For(Pawn? patient)
     {
         foreach (CareReply reply in waiting)
-            if (reply.patient == patient) return reply;
+            if (patient != null && reply.patient is { } held && Persons.SettledOf(held) == Persons.Of(patient)) return reply;
         return null;
     }
 
@@ -265,10 +275,11 @@ public static class MailedTherapy
     // ---- What it does ----
 
     /// <summary>The words have been read through, by the patient or out to them.</summary>
-    internal static void Read(CareReply reply, Pawn? reader)
+    /// <param name="patient">Who took them in, in the body they are awake in.</param>
+    internal static void Read(CareReply reply, Pawn patient, Pawn? reader)
     {
         waiting.Remove(reply);
-        if (reply.patient is not { Dead: false } patient) return;
+        if (patient.Dead) return;
         Reached(patient, reply.counsellorName, reply.quality, 1f, 1f, again: false, violent: false, reader == null ? "read" : "read out", reply.letter);
         if (reader != null && Seen.Wants("radio.therapy-brought", patient)) Seen.Note("radio.therapy-brought", patient, reader.LabelShort);
     }
@@ -276,9 +287,12 @@ public static class MailedTherapy
     /// <summary>A tape has been heard through: whoever waited for it waits no more.</summary>
     internal static void Heard(PhobosTape tape, Pawn patient, TapeHearing hearing)
     {
-        int letter = waiting.Find(reply => reply.patient == patient && reply.tape?.Key == tape.Key)?.letter ?? 0;
-        waiting.RemoveAll(reply => reply.patient == patient && reply.tape?.Key == tape.Key);
+        int letter = waiting.Find(IsThis)?.letter ?? 0;
+        waiting.RemoveAll(IsThis);
         Reached(patient, tape.SpeakerName, tape.Strength, hearing.Kind, hearing.Worth, hearing.HeardBefore, hearing.Violent, hearing.Violent ? "from a distance" : "heard", letter);
+
+        // A reply is held for the body they live in; they may have heard it in another.
+        bool IsThis(CareReply reply) => reply.patient is { } held && Persons.SettledOf(held) == Persons.Of(patient) && reply.tape?.Key == tape.Key;
     }
 
     /// <summary>What a counsellor's words do once they have reached somebody: they lift them for some days, shorten a harmless coma, and now and then are the ones that were needed.</summary>
@@ -393,14 +407,16 @@ public sealed class SatelliteMailTherapy : SatelliteMailWorker
         if (item.about is not Pawn patient) return;
         // A tape asked for ahead of time is no letter about how it is with them now.
         if (item.def?.GetModExtension<TherapyMailExtension>() is not { forBadDay: true }) CareWriters.Wrote(patient, itsReadings: false);
-        item.data = CareWritten.Now(patient).ToString();
-        if (MindCare.BrokenDown(patient)) item.answerTicks = Math.Min(item.answerTicks, CareRulesDef.Current.crisisAnswerHours.RandomInRange * GenDate.TicksPerHour);
+        // It is with them as it is in the body they are awake in.
+        Pawn awake = Persons.AwakeBody(patient) ?? patient;
+        item.data = CareWritten.Now(awake).ToString();
+        if (MindCare.BrokenDown(awake)) item.answerTicks = Math.Min(item.answerTicks, CareRulesDef.Current.crisisAnswerHours.RandomInRange * GenDate.TicksPerHour);
     }
 
     public override void Written(SatelliteMailItem item)
     {
         if (item.about is not Pawn patient) return;
-        TherapyForm form = MailedTherapy.FormFor(item, patient, ForBadDay);
+        TherapyForm form = MailedTherapy.FormFor(item, Persons.AwakeBody(patient) ?? patient, ForBadDay);
         item.data = (CareWritten.Parse(item.data) with { Form = form }).ToString();
         SatelliteMail.SizeAnswer(item, MailedTherapy.SizeOf(form));
     }

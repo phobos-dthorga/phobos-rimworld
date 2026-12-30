@@ -84,6 +84,12 @@ public static class WorldPost
         occasions.RemoveAll(static occasion => occasion?.def == null);
     }
 
+    /// <summary>Somebody lives in another body now: whoever wrote, and whoever it is to or about, is the same person there.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        foreach (WorldAffair affair in affairs) (affair.pawn, affair.dear) = (Persons.After(move, affair.pawn), Persons.After(move, affair.dear));
+    }
+
     // ---- Once a game hour ----
 
     internal static void Hourly()

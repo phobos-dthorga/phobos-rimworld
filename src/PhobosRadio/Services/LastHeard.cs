@@ -175,6 +175,12 @@ public static class LastHeard
     public static IRoadSource Source { get; set; } = new CaravansOnly();
 
     public static IReadOnlyList<HeardTrack> Tracks => tracks;
+
+    /// <summary>Somebody lives in another body now: an answer they owe is theirs there. Who is on a road goes by the bodies on it.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        foreach (HeardTrack track in tracks) track.owes = Persons.After(move, track.owes);
+    }
     /// <summary>Goes up at each look, and whenever something is written to or from the road.</summary>
     public static int Version { get; private set; }
 

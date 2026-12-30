@@ -1,5 +1,6 @@
 using System.Linq;
 using Phobos.Framework;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Initiatives;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -37,7 +38,7 @@ public sealed class WorldFactTownFell : WorldFactWorker
 /// <summary>Somebody leads their people.</summary>
 public sealed class WorldFactLeads : WorldFactWorker
 {
-    public override bool Check(WorldAffair affair) => affair.pawn is { Dead: false, Faction: { IsPlayer: false } faction } pawn && faction.leader == pawn;
+    public override bool Check(WorldAffair affair) => affair.pawn is { Dead: false, Faction: { IsPlayer: false } faction } pawn && Persons.Same(faction.leader, pawn);
     public override bool CanBe(WorldAffair affair) => affair.pawn is { Dead: false, Destroyed: false, Faction: { IsPlayer: false, defeated: false, temporary: false } };
     public override void Make(WorldAffair affair)
     {

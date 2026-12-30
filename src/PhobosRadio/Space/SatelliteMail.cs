@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -683,7 +684,8 @@ public static class SatelliteMail
         item.answers = answers;
         if (data.Length > 0) item.data = data;
         // What was chosen may have burned or left since the list was drawn: then there is nothing to send.
-        if (chosen != null && def.Worker.ChoiceStays) item.about = chosen;
+        // Somebody's own troubles are held against the body they live in, whichever they are awake in as they write.
+        if (chosen != null && def.Worker.ChoiceStays) item.about = def.Worker is SatelliteMailTherapy && chosen is Pawn who ? Persons.Home(who) ?? who : chosen;
         else if (chosen != null && (item.content = def.Worker.Pack(chosen, home)) == null) return null;
         HandOver(item, home, far);
         TakeTurn(def, far);

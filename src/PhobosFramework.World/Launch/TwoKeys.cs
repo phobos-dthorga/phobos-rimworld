@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -37,7 +38,7 @@ public static class TwoKeys
     public static (List<Pawn> Two, string? Refused) Choose(Thing panel)
     {
         if (panel.Map is not { } map) return (new List<Pawn>(), "PhobosTwoKeys_Nobody".Translate().Resolve());
-        List<Pawn> two = map.mapPawns.FreeColonistsSpawned
+        List<Pawn> two = Persons.Once(map.mapPawns.FreeColonistsSpawned)
             .Where(pawn => Able(pawn) && pawn.CanReach(panel, PathEndMode.Touch, Danger.Some))
             .OrderBy(pawn => pawn.Position.DistanceToSquared(panel.Position))
             .Take(Needed).ToList();
@@ -51,11 +52,11 @@ public static class TwoKeys
 
     /// <summary>Why the people aboard cannot launch, or null: fewer than two able and willing, counting sleepers, who are woken for it.</summary>
     public static string? AboardRefusal(IEnumerable<Pawn> aboard) =>
-        !On || aboard.Count(AbleIfWoken) >= Needed ? null : "PhobosTwoKeys_NotAboard".Translate().Resolve();
+        !On || Persons.Once(aboard).Count(AbleIfWoken) >= Needed ? null : "PhobosTwoKeys_NotAboard".Translate().Resolve();
 
     /// <summary>Why the people on a panel's map could not launch by hand, or null: with the setting on, fewer than two able, counting sleepers.</summary>
     public static string? HereRefusal(Map? map) =>
-        !On || map == null || map.mapPawns.FreeColonistsSpawned.Count(AbleIfWoken) >= Needed ? null : "PhobosTwoKeys_TooFew".Translate().Resolve();
+        !On || map == null || Persons.Once(map.mapPawns.FreeColonistsSpawned).Count(AbleIfWoken) >= Needed ? null : "PhobosTwoKeys_TooFew".Translate().Resolve();
 
     /// <summary>
     /// Calls whoever is still needed to turn the keys of a planned strike (Framework 0.850.0, LC23b): the nearest awake who can reach the panel, then the
@@ -64,11 +65,11 @@ public static class TwoKeys
     /// </summary>
     public static string CallPlanned(Thing panel, PhobosStrikeMission strike)
     {
-        List<Pawn> all = panel.Map.mapPawns.FreeColonistsSpawned;
-        List<Pawn> coming = all.Where(pawn => pawn.CurJobDef == TwoKeysDefOf.PhobosFramework_TurnLaunchKey && pawn.CurJob.targetA.Thing == panel && !strike.Turned.Contains(pawn)).ToList();
+        List<Pawn> all = Persons.Once(panel.Map.mapPawns.FreeColonistsSpawned).ToList();
+        List<Pawn> coming = all.Where(pawn => pawn.CurJobDef == TwoKeysDefOf.PhobosFramework_TurnLaunchKey && pawn.CurJob.targetA.Thing == panel && !strike.HasTurned(pawn)).ToList();
         int missing = NeededPlanned - strike.Turned.Count - coming.Count;
         if (missing > 0)
-            foreach (Pawn pawn in all.Where(pawn => AbleIfWoken(pawn) && !pawn.Drafted && !strike.Turned.Contains(pawn) && pawn.CurJobDef != TwoKeysDefOf.PhobosFramework_TurnLaunchKey
+            foreach (Pawn pawn in all.Where(pawn => AbleIfWoken(pawn) && !pawn.Drafted && !strike.HasTurned(pawn) && pawn.CurJobDef != TwoKeysDefOf.PhobosFramework_TurnLaunchKey
                          && pawn.CanReach(panel, PathEndMode.Touch, Danger.Some))
                          .OrderBy(static pawn => pawn.Awake() ? 0 : 1).ThenBy(pawn => pawn.Position.DistanceToSquared(panel.Position)).Take(missing).ToList())
             {
@@ -90,7 +91,7 @@ public static class TwoKeys
     /// </summary>
     public static (bool Turned, string Says) TurnAboard(Thing hull, PhobosStrikeMission strike, IEnumerable<Pawn> crew)
     {
-        List<Pawn> able = crew.Where(AbleIfWoken).ToList();
+        List<Pawn> able = Persons.Once(crew).Where(AbleIfWoken).ToList();
         if (strike.WaitsAt(hull) && strike.Turned.Count(able.Contains) >= NeededPlanned) return (true, "");
         strike.TurnBack();
         if (able.Count < NeededPlanned) return (false, "PhobosTwoKeys_NobodyAboardPlanned".Translate(NeededPlanned.Named("NEEDED")).Resolve());

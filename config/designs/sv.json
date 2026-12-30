@@ -75,12 +75,10 @@
     },
     {
      "id": "sv-s2.2",
-     "name": "What keeps the pawn itself, and deaths: friendships, tapes on the shelf, the gazette's deaths, crews, watches, lists, and the guard (steps 7 to 10)",
+     "name": "What keeps the pawn itself, and deaths: friendships, tapes on the shelf, the gazette's deaths, lent people, letters (step 7)",
      "rows": [
       "SV37",
-      "SV90",
-      "SV92",
-      "SV93"
+      "SV89"
      ],
      "after": [
       "sv-s2.1"
@@ -88,9 +86,52 @@
      "touches": [
       "src/PhobosFramework/Identity/",
       "src/PhobosRadio/Services/",
-      "src/PhobosFramework.Vehicles/",
+      "record: docs/development/other-mods/altered-carbon-plans.md"
+     ],
+     "tests": [
+      "3955"
+     ],
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1033.0"
+      },
+      {
+       "mod": "PhobosRadioFramework",
+       "version": "0.623.0"
+      }
+     ]
+    },
+    {
+     "id": "sv-s2.4",
+     "name": "Crews, watches, launch keys, town losses, own guns, lists that show a person once, and the guard (steps 8 to 10)",
+     "rows": [
+      "SV90",
+      "SV92",
+      "SV93"
+     ],
+     "after": [
+      "sv-s2.2"
+     ],
+     "touches": [
+      "src/PhobosFramework.Vehicles/LifeAboard/",
+      "src/PhobosFramework.World/Launch/",
+      "src/PhobosPatches.CombatExtended/KeepGuns/",
       "config/code-guards.json",
       "record: docs/development/other-mods/altered-carbon-plans.md"
+     ],
+     "tests": [
+      "3956"
+     ],
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1033.0"
+      },
+      {
+       "mod": "PhobosPatches",
+       "version": "0.71.0"
+      }
      ]
     },
     {
@@ -102,9 +143,14 @@
       "SV91"
      ],
      "after": [
-      "sv-s2.2"
+      "sv-s2.4"
      ],
      "touches": [
+      "src/PhobosFramework/Health/CompPhobosPatient.cs",
+      "src/PhobosFramework.Vehicles/LifeAboard/HerWatch.cs",
+      "src/PhobosFramework.World/Launch/",
+      "src/PhobosRadio/Services/",
+      "src/PhobosRadio/Tapes/PhobosTape.cs",
       "mods/PhobosFramework/LoadFolders.xml",
       "config/patch-watch.json",
       "record: docs/development/tie-in-register.md"

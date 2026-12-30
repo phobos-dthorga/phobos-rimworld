@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rooms;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Work;
@@ -94,11 +95,11 @@ public class CompPhobosWatchBill : ThingComp, IPhobosPostHost
         {
             if (namedCaptain is { Dead: false } named && named.Faction == Faction.OfPlayer) return named;
             return HerWatch.People(this).Where(static p => p.skills != null)
-                .OrderByDescending(static p => p.skills.GetSkill(SkillDefOf.Social).Level).ThenBy(static p => p.thingIDNumber).FirstOrDefault();
+                .OrderByDescending(static p => p.skills.GetSkill(SkillDefOf.Social).Level).ThenBy(Persons.Of).FirstOrDefault();
         }
     }
 
-    public bool Crew(Pawn pawn) => pawn.Faction == Faction.OfPlayer && pawn != Captain;
+    public bool Crew(Pawn pawn) => pawn.Faction == Faction.OfPlayer && !Persons.Same(pawn, Captain);
 
     /// <summary>Her bill now, on her open deck: worked out again at most every 250 ticks.</summary>
     public WatchBill Bill
@@ -173,12 +174,16 @@ public class CompPhobosWatchBill : ThingComp, IPhobosPostHost
     public override void PostExposeData()
     {
         base.PostExposeData();
-        Scribe_References.Look(ref namedCaptain, "PhobosCrew_Captain");
+        Scribe_References.Look(ref namedCaptain, "PhobosCrew_Captain", saveDestroyedThings: Persons.SavesDead(namedCaptain));
         Scribe_Values.Look(ref closedSections, "PhobosCrew_ClosedSections", -1);
         Scribe_Collections.Look(ref closedEmpty, "PhobosCrew_ClosedEmpty", LookMode.Value);
         Scribe_Values.Look(ref closedEars, "PhobosCrew_ClosedEars", 1);
-        Scribe_Collections.Look(ref blueCrew, "PhobosCrew_Blue", LookMode.Reference);
-        Scribe_Collections.Look(ref goldCrew, "PhobosCrew_Gold", LookMode.Reference);
+        // With minds that can be kept, somebody dead who is kept is still in their crew when they wake.
+        bool kept = Persons.Answerer != null;
+        if (kept && Scribe.mode == LoadSaveMode.Saving)
+            foreach (List<Pawn> crew in new[] { blueCrew, goldCrew }) crew.RemoveAll(static pawn => pawn == null || (pawn.Dead || pawn.Destroyed) && !Persons.SavesDead(pawn));
+        Scribe_Collections.Look(ref blueCrew, "PhobosCrew_Blue", kept, LookMode.Reference);
+        Scribe_Collections.Look(ref goldCrew, "PhobosCrew_Gold", kept, LookMode.Reference);
         Scribe_Collections.Look(ref goingAshore, "PhobosCrew_GoingAshore", LookMode.Reference);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         closedEmpty ??= new List<PostKind>();
@@ -202,7 +207,22 @@ public static class HerWatch
     public static void Register()
     {
         PostHosts.Register(HostOn);
+        Persons.Moved += Follow;
         Phobos.Framework.Settling.MindLines.RegisterRoomPlan(RoomPlan);
+    }
+
+    /// <summary>Somebody lives in another body now (Framework 0.1033.0): a captain and a crew are the same people there. Their places aboard are the body's.</summary>
+    static void Follow(PersonMove move)
+    {
+        foreach (VehiclePawn vehicle in VehicleSystems.EveryVehicle())
+        {
+            if (vehicle.GetComp<CompPhobosWatchBill>() is not { } comp) continue;
+            comp.namedCaptain = Persons.After(move, comp.namedCaptain);
+            Persons.Change(comp.blueCrew, move);
+            Persons.Change(comp.goldCrew, move);
+            comp.goingAshore.RemoveAll(pawn => pawn == move.From);
+            comp.Forget();
+        }
     }
 
     /// <summary>
@@ -232,8 +252,11 @@ public static class HerWatch
         return null;
     }
 
-    /// <summary>Everyone of hers aboard: on her open rooms' maps, seated in her, and held in her closed rooms.</summary>
-    public static IEnumerable<Pawn> People(CompPhobosWatchBill comp)
+    /// <summary>Everyone of hers aboard, each once: on her open rooms' maps, seated in her, and held in her closed rooms. Somebody with a body resting aboard while
+    /// they are awake in another is the one hand they are.</summary>
+    public static IEnumerable<Pawn> People(CompPhobosWatchBill comp) => Persons.Once(Bodies(comp));
+
+    static IEnumerable<Pawn> Bodies(CompPhobosWatchBill comp)
     {
         var seen = new HashSet<Pawn>();
         if (comp.Rooms is { } rooms)
@@ -258,7 +281,7 @@ public static class HerWatch
     public static (WatchBill Bill, List<Pawn> Crew) Work(CompPhobosWatchBill comp, WatchState state)
     {
         Pawn? captain = comp.Captain;
-        List<Pawn> crew = People(comp).Where(p => p != captain && p.RaceProps.Humanlike).OrderBy(static p => p.thingIDNumber).ToList();
+        List<Pawn> crew = People(comp).Where(p => !Persons.Same(p, captain) && p.RaceProps.Humanlike).OrderBy(Persons.Of).ToList();
         var posts = comp.PlannedPosts.Select(static p => p.Post).ToList();
         var hands = new List<WatchHand>(crew.Count);
         for (int i = 0; i < crew.Count; i++) hands.Add(Watches.Hand(i, crew[i], posts));
@@ -440,7 +463,7 @@ public static class HerWatch
         {
             new("PhobosWatch_CaptainDefault".Translate().Resolve(), () => NameCaptain(comp, null)),
         };
-        foreach (Pawn pawn in People(comp).Where(static p => p.RaceProps.Humanlike))
+        foreach (Pawn pawn in People(comp).Where(static p => p.RaceProps.Humanlike && Persons.Home(p) != null))
             options.Add(new FloatMenuOption(pawn.LabelShort, () => NameCaptain(comp, pawn)));
         return options;
     }
@@ -478,7 +501,10 @@ public static class HerWatch
     /// <summary>Names her captain (PE7), or with null goes back to whoever is best with people. Says who it is now.</summary>
     public static void NameCaptain(CompPhobosWatchBill comp, Pawn? pawn)
     {
-        comp.namedCaptain = pawn;
+        // Somebody with no body of their own cannot be named: the one they borrow is another's.
+        Pawn? home = pawn == null ? null : Persons.Home(pawn);
+        if (pawn != null && home == null) return;
+        comp.namedCaptain = home;
         comp.Forget();
         if (comp.Captain is { } captain)
         {

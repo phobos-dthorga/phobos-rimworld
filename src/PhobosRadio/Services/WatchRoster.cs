@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Identity;
 using RimWorld;
 using Verse;
 
@@ -58,7 +59,10 @@ public static class WatchRoster
 
     public static void ExposeData()
     {
-        Scribe_Collections.Look(ref seen, "PhobosRadioWatchRosterSeen", LookMode.Reference);
+        // With minds that can be kept, somebody dead who is kept stays in it: their watch stays as the player left it.
+        bool kept = Persons.Answerer != null;
+        if (kept && Scribe.mode == LoadSaveMode.Saving) seen.RemoveWhere(static pawn => (pawn.Dead || pawn.Destroyed) && !Persons.SavesDead(pawn));
+        Scribe_Collections.Look(ref seen, kept, "PhobosRadioWatchRosterSeen", LookMode.Reference);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             seen ??= new HashSet<Pawn>();
@@ -75,7 +79,8 @@ public static class WatchRoster
             if (!map.IsPlayerHome) continue;
             foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
             {
-                if (seen.Contains(pawn) || pawn.workSettings is not { EverWork: true } work) continue;
+                // A body somebody only borrows has its work from them, and gives it back: what the player unticked would come home ticked.
+                if (seen.Contains(pawn) || Persons.Of(pawn) != Persons.SettledOf(pawn) || pawn.workSettings is not { EverWork: true } work) continue;
                 seen.Add(pawn);
                 bool ticked = Tick(pawn, work, RadioWatch.WatchWork);
                 if (RadarWork is { } radar) ticked |= Tick(pawn, work, radar);
@@ -84,6 +89,9 @@ public static class WatchRoster
         }
         if (seen.Count > 512) seen.RemoveWhere(pawn => pawn.Dead || pawn.Destroyed);
     }
+
+    /// <summary>Somebody lives in another body now, and has their work with them: a watch the player unticked stays unticked.</summary>
+    internal static void Follow(PersonMove move) => Persons.Change(seen, move);
 
     private static bool Tick(Pawn pawn, Pawn_WorkSettings work, WorkTypeDef type)
     {

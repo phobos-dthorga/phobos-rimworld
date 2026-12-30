@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -54,8 +55,8 @@ public sealed class VlfItem : IExposable
         Scribe_Values.Look(ref postedAt, "PhobosVlf_PostedAt");
         Scribe_Collections.Look(ref heardBy, "PhobosVlf_HeardBy", LookMode.Value);
         Scribe_Values.Look(ref keyCalledFor, "PhobosVlf_KeyCalledFor", -1);
-        Scribe_References.Look(ref forPawn, "PhobosVlf_ForPawn");
-        Scribe_References.Look(ref fromPawn, "PhobosVlf_FromPawn");
+        Scribe_References.Look(ref forPawn, "PhobosVlf_ForPawn", saveDestroyedThings: Persons.SavesDead(forPawn));
+        Scribe_References.Look(ref fromPawn, "PhobosVlf_FromPawn", saveDestroyedThings: Persons.SavesDead(fromPawn));
         if (Scribe.mode == LoadSaveMode.PostLoadInit) heardBy ??= new List<int>();
     }
 }
@@ -90,6 +91,13 @@ public sealed class VlfTimetable : GameComponent
 
     /// <summary>A message's size on the air, in bytes (UTF-8).</summary>
     public static int BytesOf(string subject, string words) => Encoding.UTF8.GetByteCount(subject) + Encoding.UTF8.GetByteCount(words);
+
+    /// <summary>Somebody lives in another body now: a letter is for them, or from them, there. One for somebody who has no body any more is not sent: nobody is there to hear it.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        Current?.items.RemoveAll(item => item.forPawn != null && Persons.After(move, item.forPawn) == null);
+        foreach (VlfItem item in Items) (item.forPawn, item.fromPawn) = (Persons.After(move, item.forPawn), Persons.After(move, item.fromPawn));
+    }
 
     // ---- Posting ----
 

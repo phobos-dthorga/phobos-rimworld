@@ -91,8 +91,8 @@ public static class TownLosses
         int noted = 0;
         foreach (Pawn pawn in pawns)
         {
-            if (pawn == null || pawn.Faction != home.Faction || !pawn.RaceProps.Humanlike || lists.raiders.Contains(pawn.thingIDNumber)) continue;
-            lists.raiders.Add(pawn.thingIDNumber);
+            if (pawn == null || pawn.Faction != home.Faction || !pawn.RaceProps.Humanlike || lists.raiders.Contains(Identity.Persons.SettledOf(pawn))) continue;
+            lists.raiders.Add(Identity.Persons.SettledOf(pawn));
             lists.raiderTowns.Add(home.ID);
             lists.raiderTicks.Add(now);
             noted++;
@@ -112,7 +112,7 @@ public static class TownLosses
         MotorPools.LeftGroup(pawn, how, group);
         bool lost = how is PawnLostCondition.Incapped or PawnLostCondition.Killed or PawnLostCondition.MadePrisoner;
         if (!lost && how != PawnLostCondition.ExitedMap || pawn == null || Read() is not { } lists) return;
-        int at = lists.raiders.IndexOf(pawn.thingIDNumber);
+        int at = lists.raiders.IndexOf(Identity.Persons.SettledOf(pawn));
         Settlement? town;
         if (at >= 0)
         {
@@ -143,9 +143,9 @@ public static class TownLosses
             else return;
         }
         Add(lists, town, 1);
-        if (how != PawnLostCondition.Killed && !lists.held.Contains(pawn.thingIDNumber))
+        if (how != PawnLostCondition.Killed && !lists.held.Contains(Identity.Persons.SettledOf(pawn)))
         {
-            lists.held.Add(pawn.thingIDNumber);
+            lists.held.Add(Identity.Persons.SettledOf(pawn));
             lists.heldTowns.Add(town.ID);
             lists.heldTicks.Add(Find.TickManager.TicksGame);
         }
@@ -196,7 +196,7 @@ public static class TownLosses
         if (people != null)
             foreach (Pawn pawn in people)
             {
-                int at = pawn == null ? -1 : lists.raiders.IndexOf(pawn.thingIDNumber);
+                int at = pawn == null ? -1 : lists.raiders.IndexOf(Identity.Persons.SettledOf(pawn));
                 if (at >= 0 && TownOf(lists.raiderTowns[at]) is { } town) return town;
             }
         if (!latestToo) return null;
@@ -213,7 +213,7 @@ public static class TownLosses
     internal static void Returned(Pawn pawn)
     {
         if (!On || pawn == null || pawn.Dead || Read() is not { held.Count: > 0 } lists) return;
-        int at = lists.held.IndexOf(pawn.thingIDNumber);
+        int at = lists.held.IndexOf(Identity.Persons.SettledOf(pawn));
         if (at < 0) return;
         int townId = lists.heldTowns[at];
         RemoveAt(lists.held, lists.heldTowns, lists.heldTicks, at);

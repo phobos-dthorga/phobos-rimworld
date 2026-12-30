@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using HarmonyLib;
+using Phobos.Framework.Identity;
 using Phobos.Framework;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
@@ -755,6 +756,29 @@ public static class ClientStates
         }
     }
 
+    /// <summary>Somebody lives in another body now: a governor, a person lent and the founders of a planned town are the same people there.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        if (Store is not { } store) return;
+        foreach (ClientState client in store.Clients)
+        {
+            Pawn? before = client.governor, now = Persons.After(move, before);
+            if (now != before)
+            {
+                Find.WorldPawns.ForcefullyKeptPawns.Remove(before);
+                client.governor = now;
+                if (now is { Spawned: false }) Find.WorldPawns.ForcefullyKeptPawns.Add(now);
+            }
+            foreach (ClientLent lent in client.lent) lent.pawn = Persons.After(move, lent.pawn);
+        }
+        foreach (ClientPlan plan in store.Plans)
+        {
+            Persons.Change(plan.founders, move);
+            plan.governor = Persons.After(move, plan.governor);
+        }
+        store.Changed();
+    }
+
     // ---- The store's rounds ----
 
     /// <summary>Once an hour: what is brought arrives, a planned party at its tile founds its town, the people lent who died are let go.</summary>
@@ -772,7 +796,7 @@ public static class ClientStates
                     client.asks.RemoveAt(i);
                     store.Changed();
                 }
-            if (client.lent.RemoveAll(static l => l.pawn is null or { Dead: true }) > 0) store.Changed();
+            if (client.lent.RemoveAll(static l => l.pawn is null || l.pawn.Dead && !Persons.Outlives(l.pawn)) > 0) store.Changed();
         }
         foreach (ClientPlan plan in store.Plans.ToList())
         {
@@ -816,14 +840,15 @@ public static class ClientStates
             }
             foreach (Settlement town in towns)
                 if (store.PeopleOf(town) == null) store.SetPeople(town, TownKinds.Of(town)?.People ?? F.foundingPeopleLeast);
-            if (client.governor is { Dead: true } dead)
+            // One whose mind is kept governs nothing meanwhile, and has their place back when they wake.
+            if (client.governor is { Dead: true } dead && !Persons.Outlives(dead))
             {
                 Find.WorldPawns.ForcefullyKeptPawns.Remove(dead);
                 client.governor = null;
                 Find.LetterStack.ReceiveLetter("PhobosRadioClients_GovernorDiedLabel".Translate(), "PhobosRadioClients_GovernorDiedText".Translate(dead.LabelShort.Named("PAWN"),
                     client.Name.Named("CLIENT")), LetterDefOf.NegativeEvent, (LookTargets?)null, client.faction);
             }
-            if (client.governor is { } governor)
+            if (client.governor is { Dead: false } governor)
                 client.taught += ClientStateRule.TeachPerDay(governor.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0, F);
             client.loyalty = ClientStateRule.Loyalty(client.parts = PartsOf(client), F);
             Rise(store, client, towns);

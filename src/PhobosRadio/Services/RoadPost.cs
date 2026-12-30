@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -99,6 +100,12 @@ public static class RoadPost
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         letters ??= new List<RoadLetter>();
         letters.RemoveAll(static letter => letter == null);
+    }
+
+    /// <summary>Somebody lives in another body now: a letter is from them, or for them, there.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        foreach (RoadLetter letter in letters) (letter.writer, letter.reader) = (Persons.After(move, letter.writer), Persons.After(move, letter.reader));
     }
 
     /// <summary>The letters on their way to one of them.</summary>

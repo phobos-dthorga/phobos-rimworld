@@ -3,6 +3,8 @@ using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Radio.Physics;
+using Phobos.Framework.Identity;
+using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -43,6 +45,13 @@ public static class RadioGuests
             prisonersCalled.RemoveWhere(pawn => pawn == null);
         }
     }
+
+    /// <summary>
+    /// Somebody lives in another body now: what their people knew was of the old one, which nobody holds any more, so it is forgotten, and whoever is still a
+    /// prisoner may call once from the new one. The same as the hourly look makes of an old body.
+    /// </summary>
+    internal static void Follow(PersonMove move) =>
+        prisonersCalled.RemoveWhere(held => (held == move.To ? move.Displaced != PersonTable.Nobody : Persons.SettledOf(held) == move.Person) && Over(held));
 
     /// <summary>Once a game hour: guests at each home map's hour; prisoners on every home map, with their setting on.</summary>
     public static void Hourly()

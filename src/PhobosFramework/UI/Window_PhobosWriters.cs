@@ -75,7 +75,7 @@ public sealed class Window_PhobosWriters : KitPanel
         if (version == Correspondences.Version && Time.realtimeSinceStartup - readAt < ReadSeconds) return;
         (version, readAt) = (Correspondences.Version, Time.realtimeSinceStartup);
         rows.Clear();
-        foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Where(static pawn => !pawn.DevelopmentalStage.Baby()).OrderBy(static pawn => pawn.LabelShort))
+        foreach (Pawn pawn in Identity.Persons.Once(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists).Where(static pawn => !pawn.DevelopmentalStage.Baby()).OrderBy(static pawn => pawn.LabelShort))
             rows.Add(new Row { Pawn = pawn, Name = pawn.LabelShortCap, Chosen = kinds.ConvertAll(def => Correspondences.ChoiceOf(def, pawn)).ToArray(), Writes = kinds.ConvertAll(def => WritesTo(def, pawn)).ToArray() });
         doing = kinds.ConvertAll(def => def.On ? def.Worker.Doing(home) : "PhobosWriters_SwitchedOff".Translate().Resolve()).ToArray();
     }

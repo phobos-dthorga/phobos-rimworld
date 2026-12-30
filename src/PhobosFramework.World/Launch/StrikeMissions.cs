@@ -62,12 +62,15 @@ public class PhobosStrikeMission : PhobosMission
         }
     }
 
+    /// <summary>Whether this person has turned one, in whatever body: two keys are two people.</summary>
+    public bool HasTurned(Pawn pawn) => Turned.Any(one => Identity.Persons.Same(one, pawn));
+
     /// <summary>Whether its keys are to be turned at this panel now: called there, its time come, and still to launch by itself.</summary>
     public bool WaitsAt(Thing panel) => keysAt == panel && order && tick <= Find.TickManager.TicksAbs;
 
     internal void Turn(Pawn pawn)
     {
-        if (Turned.Contains(pawn)) return;
+        if (HasTurned(pawn)) return;
         turnedFor = tick;
         turned.Add(pawn);
     }

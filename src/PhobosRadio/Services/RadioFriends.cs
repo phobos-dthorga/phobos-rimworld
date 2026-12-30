@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -42,6 +43,8 @@ public sealed class RadioFriendship : IExposable
 public static class RadioFriends
 {
     private static Dictionary<Pawn, RadioFriendship> friendships = new();
+    /// <summary>By number, for whoever has no body now and is kept (Radio 0.623.0).</summary>
+    private static Dictionary<int, RadioFriendship> aside = new();
     private static Dictionary<Faction, int> goodwillQuadrum = new();
     private static Dictionary<Faction, int> goodwillCount = new();
     private static List<Pawn>? friendshipKeys;
@@ -52,13 +55,16 @@ public static class RadioFriends
     public static void Clear()
     {
         friendships = new Dictionary<Pawn, RadioFriendship>();
+        aside = new Dictionary<int, RadioFriendship>();
         goodwillQuadrum = new Dictionary<Faction, int>();
         goodwillCount = new Dictionary<Faction, int>();
     }
 
     public static void ExposeData()
     {
+        if (Scribe.mode == LoadSaveMode.Saving) PeopleFollow.PutAside(friendships, aside);
         Scribe_Collections.Look(ref friendships, "PhobosRadioFriendships", LookMode.Reference, LookMode.Deep, ref friendshipKeys, ref friendshipValues);
+        PeopleFollow.Look(ref aside, "PhobosRadioFriendshipsAside");
         Scribe_Collections.Look(ref goodwillQuadrum, "PhobosRadioFriendGoodwillQuadrum", LookMode.Reference, LookMode.Value, ref quadrumKeys, ref quadrumValues);
         Scribe_Collections.Look(ref goodwillCount, "PhobosRadioFriendGoodwillCount", LookMode.Reference, LookMode.Value, ref countKeys, ref countValues);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -67,6 +73,7 @@ public static class RadioFriends
             goodwillQuadrum ??= new Dictionary<Faction, int>();
             goodwillCount ??= new Dictionary<Faction, int>();
             friendships.RemoveAll(pair => pair.Key == null || pair.Value?.Friend == null);
+            aside.RemoveAll(static pair => pair.Value?.Friend == null);
             goodwillQuadrum.RemoveAll(pair => pair.Key == null);
             goodwillCount.RemoveAll(pair => pair.Key == null);
         }
@@ -76,7 +83,19 @@ public static class RadioFriends
     internal static IEnumerable<Faction?> Factions => friendships.Values.Select(static held => held.Friend?.Faction);
 
     /// <summary>A colonist's friendship, or null.</summary>
-    public static RadioFriendship? Of(Pawn colonist) => friendships.TryGetValue(colonist, out var held) ? held : null;
+    public static RadioFriendship? Of(Pawn colonist) => PeopleFollow.Held(friendships, aside, colonist);
+
+    /// <summary>Somebody lives in another body now: their friendship is theirs there, and a friend is known in theirs.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        PeopleFollow.Change(friendships, aside, move);
+        foreach (RadioFriendship held in friendships.Values.Concat(aside.Values))
+        {
+            held.LastLeader = Persons.After(move, held.LastLeader);
+            // A friend with no body is not to be found: whoever is in it now never was the friend, so it ends as lost at the next look.
+            held.Friend = Persons.After(move, held.Friend)!;
+        }
+    }
 
     /// <summary>The stage of a friendship by its hours: 0 a new friend, 1 a friend, 2 a close friend (the rules' hours).</summary>
     public static int Stage(float hours)
@@ -92,6 +111,8 @@ public static class RadioFriends
     /// </summary>
     public static Pawn? FriendInReach(Pawn colonist, Map map)
     {
+        // A friend whose mind is kept is silent: nobody answers, and nobody takes their place.
+        if (Of(colonist)?.Friend is { } silent && Persons.Outlives(silent)) return null;
         if (Of(colonist) is { } held && held.Friend is { Dead: false, Destroyed: false } friend && friend.Faction is { } faction)
         {
             if (!FactionDoctors.Talks(faction) || FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is not { } reached)
@@ -103,7 +124,7 @@ public static class RadioFriends
         if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map)) is not { } link) return null;
         // Radio 0.225.0: somebody of theirs the colonist writes to already is who they talk to, so that there is one friendship and not two.
         if ((PenPals.FriendOf(colonist, link.Faction) ?? FactionDoctors.MakePerson(link.Faction, null)) is not { } made) return null;
-        friendships[colonist] = new RadioFriendship { Friend = made };
+        PeopleFollow.Hold(friendships, aside, colonist, new RadioFriendship { Friend = made });
         string madeText = "PhobosRadioFriend_Made".Translate(colonist.LabelShort.Named("COLONIST"), made.LabelShort.Named("FRIEND"),
             link.Faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT")).Resolve();
         Messages.Message(madeText, colonist, MessageTypeDefOf.PositiveEvent, historical: false);
@@ -162,19 +183,20 @@ public static class RadioFriends
     /// </summary>
     public static void LookOver()
     {
-        if (friendships.Count == 0) return;
+        PeopleFollow.SetAside(friendships, aside);
+        if (friendships.Count == 0 && aside.Count == 0) return;
         int now = Find.TickManager.TicksGame;
         long hour = Find.TickManager.TicksAbs / GenDate.TicksPerHour;
-        foreach (var pair in friendships.ToList())
+        foreach ((Pawn colonist, RadioFriendship held) in PeopleFollow.Awake(friendships, aside))
         {
-            Pawn colonist = pair.Key;
-            RadioFriendship held = pair.Value;
             Pawn friend = held.Friend;
             if (colonist.Dead || colonist.Destroyed)
             {
-                friendships.Remove(colonist);
+                PeopleFollow.Drop(friendships, aside, held);
                 continue;
             }
+            // A friend whose mind is kept is silent, and not lost.
+            if (friend != null && Persons.Outlives(friend)) continue;
             if (friend is { Dead: true })
             {
                 if (held.NotHeardSince < 0)
@@ -187,14 +209,14 @@ public static class RadioFriends
             }
             else if (friend is { Destroyed: false, Faction: { defeated: true } })
             {
-                friendships.Remove(colonist);
+                PeopleFollow.Drop(friendships, aside, held);
                 if (!Rand.Chance(WorldRule.FleeChance) || !Flee(colonist, friend)) Lose(colonist, friend);
                 continue;
             }
             bool lost = friend == null || friend.Dead || friend.Destroyed || friend.Faction == null || !FactionDoctors.Talks(friend.Faction);
             if (lost)
             {
-                friendships.Remove(colonist);
+                PeopleFollow.Drop(friendships, aside, held);
                 Lose(colonist, friend);
                 continue;
             }

@@ -221,18 +221,28 @@ public sealed class GameComponent_PhobosIdentity : GameComponent
     internal readonly List<(Thing Item, Map Map, IntVec3 At)> drops = new();
     internal readonly List<(Pawn Original, Pawn Copy)> copies = new();
     internal readonly Dictionary<int, (string How, bool Keep)> billBodies = new();
+    internal readonly List<(Pawn Body, System.Action IfGone)> deaths = new();
 
     public GameComponent_PhobosIdentity(Game game) => IdentityCards.Clear();
 
     public override void GameComponentTick()
     {
+        if (deaths.Count > 0) Persons.SettleDeaths(this);
         if (drops.Count == 0 && copies.Count == 0) return;
         Keepsakes.PutDown(this);
         Duplicates.Settle(this);
     }
 
+    /// <summary>A death while the game is paused is told at once, not in the middle of the next save.</summary>
+    public override void GameComponentUpdate()
+    {
+        if (deaths.Count > 0) Persons.SettleDeaths(this);
+    }
+
     public override void ExposeData()
     {
+        // A death that waits is told before the game is saved, for what it does cannot be.
+        if (Scribe.mode == LoadSaveMode.Saving) Persons.SettleDeaths(this);
         Scribe_Collections.Look(ref searched, "PhobosIdentitySearched", LookMode.Value);
         Scribe_Collections.Look(ref marked, "PhobosIdentityKeepMarked", LookMode.Value);
         Scribe_Collections.Look(ref kept, "PhobosIdentityKept", LookMode.Value);

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Settling;
 using Phobos.Radio.Physics;
@@ -25,7 +26,7 @@ public sealed class SeaPerson : IExposable
 
     public void ExposeData()
     {
-        Scribe_References.Look(ref pawn, "PhobosSeaMail_Pawn");
+        Scribe_References.Look(ref pawn, "PhobosSeaMail_Pawn", saveDestroyedThings: Persons.SavesDead(pawn));
         Scribe_Values.Look(ref lastLetterAt, "PhobosSeaMail_LastLetter");
         Scribe_Values.Look(ref lastWordAt, "PhobosSeaMail_LastWord");
         Scribe_Collections.Look(ref knownDead, "PhobosSeaMail_KnownDead", LookMode.Reference);
@@ -74,6 +75,18 @@ public sealed class SeaLetters : GameComponent
         Day(Find.TickManager.TicksAbs);
     }
 
+    /// <summary>Somebody lives in another body now: at sea, or one of those they write to.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        if (Current is not { } letters) return;
+        foreach (SeaPerson person in letters.people)
+        {
+            person.pawn = Persons.After(move, person.pawn);
+            Persons.Change(person.knownDead, move);
+            Persons.Change(person.answersTo, move);
+        }
+    }
+
     void Day(long now)
     {
         var atSea = new Dictionary<Pawn, VlfListener>();
@@ -94,7 +107,7 @@ public sealed class SeaLetters : GameComponent
                 people.Remove(person);
             }
             // Ashore somewhere else, they are not at sea, and what is kept waits until they are home; gone, it is let go.
-            else if (person.pawn == null || person.pawn.Dead) people.Remove(person);
+            else if (person.pawn == null || person.pawn.Dead && !Persons.Outlives(person.pawn)) people.Remove(person);
         }
         List<Tale>? tales = null;
         foreach ((Pawn pawn, VlfListener listener) in atSea)
@@ -120,7 +133,7 @@ public sealed class SeaLetters : GameComponent
     {
         if (pawn.relations == null) yield break;
         foreach (Pawn other in pawn.relations.RelatedPawns.Concat(Friends(pawn)).Distinct())
-            if (other != pawn && other.RaceProps.Humanlike && other.Dead != alive) yield return other;
+            if (other != pawn && other.RaceProps.Humanlike && other.Dead != alive && (alive || !Persons.Outlives(other))) yield return other;
     }
 
     static IEnumerable<Pawn> Friends(Pawn pawn)

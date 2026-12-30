@@ -21,7 +21,9 @@ public static class DroppedWhenDownedPatch
         if (pawn == null || !KeepGunsRule.IsOurSoldier(pawn)) return;
         Thing? dropped = pawn.mindState?.droppedWeapon;
         if (dropped == null || !SingleUseWeapons.IsGun(dropped.def)) return;
-        if (OwnGuns.For(pawn, make: true) is not { } own) return;
+        // Lent for a while, the body's own gun is still to be fetched, and whatever else was in its hands is not.
+        bool lent = OwnGuns.Borrowed(pawn);
+        if (OwnGuns.For(pawn, make: !lent) is not { } own || lent && (own.GunDef != dropped.def.defName || own.StuffDef != dropped.Stuff?.defName)) return;
         own.DroppedId = dropped.thingIDNumber;
         own.GunDef = dropped.def.defName;
         own.StuffDef = dropped.Stuff?.defName;

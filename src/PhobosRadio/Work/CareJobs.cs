@@ -131,7 +131,7 @@ public class JobDriver_PhobosReadReply : JobDriver_PhobosAtDesk
         yield return read;
         yield return Toils_General.Do(() =>
         {
-            if (MailedTherapy.For(pawn) is { } reply) MailedTherapy.Read(reply, null);
+            if (MailedTherapy.For(pawn) is { } reply) MailedTherapy.Read(reply, pawn, null);
         });
     }
 }
@@ -175,7 +175,7 @@ public class JobDriver_PhobosBringReply : JobDriver
             if (pawn.pather.Moving) pawn.pather.StopDead();
             pawn.rotationTracker.FaceTarget(patient);
             if (Reply is not { } reply || (reply.done += delta) < CareRulesDef.Current.ReadTicks) return;
-            MailedTherapy.Read(reply, pawn);
+            MailedTherapy.Read(reply, patient, pawn);
             EndJobWith(JobCondition.Succeeded);
         };
         read.handlingFacing = true;

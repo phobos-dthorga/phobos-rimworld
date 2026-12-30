@@ -1229,6 +1229,139 @@
           "why": "the Def's own field"
         }
       ]
+    },
+    {
+      "id": "who-is-this-person",
+      "rule": "A record of a person asks who they are, for a mind can move to another body; only what belongs to the body itself uses the pawn's own number or ID.",
+      "use": "Persons.Of, SettledOf, TextOf or LoadIdOf (src/PhobosFramework/Identity/Persons.cs); a use that is the body's is listed here with its reason",
+      "pattern": "(?i)\\b(?:\\w*(?:pawn|reader|writer|colonist|author|patient|doctor|operator|teacher|student|learner|speaker|listener|captain|driver|friend|visitor|prisoner|person|leader|governor|raider)|ours|other|who|p|body|held|soldier|passenger|surgeon|pilot|gunner|guest|member)[?!]?\\.(?:thingIDNumber|ThingID|GetUniqueLoadID)\\b",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Identity/*.cs",
+          "why": "the shared place itself, and the marks a body keeps"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Hold/CompPhobosDeck.cs",
+          "why": "a vehicle, not a person"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Litter/CompPhobosLitter.cs",
+          "why": "the body's: when this doctor's hands last tended, not saved"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Litter/LitterService.cs",
+          "why": "the body's: how far a patient lies from a bed"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Litter/Medevac.cs",
+          "why": "the body's: who was just carried home"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Rooms/RoomPrints.cs",
+          "why": "things in a room, for a printed list"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Sales/AircraftSales.cs",
+          "why": "a seed, so one trader makes one offer"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Service/VehicleMotionFx.Vehicles.cs",
+          "why": "a seed for a spark's place"
+        },
+        {
+          "path": "src/PhobosFramework.World/WorldMap/RaidColumns.cs",
+          "why": "the body's: who of a raid stands on this map"
+        },
+        {
+          "path": "src/PhobosFramework.World/WorldMap/SeaDistress.cs",
+          "why": "the body's: which map this one walked onto"
+        },
+        {
+          "path": "src/PhobosFramework/Items/StudyAtWork.cs",
+          "why": "a short rest from a book, not saved"
+        },
+        {
+          "path": "src/PhobosFramework/Mood/ColonyMoodFile.cs",
+          "why": "the game's own ID, written for a file read outside the game"
+        },
+        {
+          "path": "src/PhobosFramework/Persistence/WorldPawnHolds.cs",
+          "why": "the game's own list of world pawns, by body"
+        },
+        {
+          "path": "src/PhobosFramework/Settling/SettleUp.cs",
+          "why": "a seed for a spread"
+        },
+        {
+          "path": "src/PhobosFramework/Work/LoopWatch.cs",
+          "why": "the body's: which body begins the same job over and over"
+        },
+        {
+          "path": "src/PhobosMedical/Protection/ProtectionZones.cs",
+          "why": "the body's: what it wears and what it was given, and when it was turned back"
+        },
+        {
+          "path": "src/PhobosMedical/Radiation/Services/RadiationService.cs",
+          "why": "the body's: a seed for how its flesh takes a dose"
+        },
+        {
+          "path": "src/PhobosMedical/Triage/Services/NearestHelps.cs",
+          "why": "the body's: what lies near it"
+        },
+        {
+          "path": "src/PhobosMedical/Triage/Services/TriagePlanner*.cs",
+          "why": "the body's: which condition of it the player was told of, and an order between equals"
+        },
+        {
+          "path": "src/PhobosPatches.CombatExtended/KeepGuns/SidearmLoopGuard.cs",
+          "why": "told once a session, not saved"
+        },
+        {
+          "path": "src/PhobosRadio/Services/CareWriters.cs",
+          "why": "the body's: when a doctor last read it"
+        },
+        {
+          "path": "src/PhobosRadio/Services/LastHeard.cs",
+          "why": "an order between equals"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioAir.cs",
+          "why": "a seed for whose turn it is to speak"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioFriends.cs",
+          "why": "a seed for the hour of the week"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioUrgent.cs",
+          "why": "the body's: what is wrong with it, told once"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RaidOperators.cs",
+          "why": "an order between equals"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RoadLetters.cs",
+          "why": "a seed for a letter's words"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RoadPost.cs",
+          "why": "the body's: who of those on the road is hurt"
+        }
+      ]
+    },
+    {
+      "id": "the-two-who-write",
+      "rule": "The two of a correspondence are compared as people, never as pawns: somebody may be awake in another body for a while, and no move is told of then.",
+      "use": "IsOurs, IsOther and AreBoth of PhobosCorrespondence (src/PhobosFramework/Correspondence/Correspondences.cs)",
+      "pattern": "\\bpair\\.(?:ours|other)\\s*(?:==|!=)(?!\\s*null)",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": []
     }
   ]
 }

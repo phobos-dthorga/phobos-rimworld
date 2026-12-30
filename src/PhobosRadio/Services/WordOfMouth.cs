@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
@@ -556,28 +557,68 @@ public sealed class PenFriendship : IExposable
 public static class RadioPenFriends
 {
     private static Dictionary<Pawn, PenFriendship> friends = new();
+    /// <summary>By number, for whoever has no body now and is kept (Radio 0.623.0).</summary>
+    private static Dictionary<int, PenFriendship> aside = new();
     private static List<Pawn>? keys;
     private static List<PenFriendship>? values;
 
-    public static void Clear() => friends = new Dictionary<Pawn, PenFriendship>();
+    public static void Clear()
+    {
+        friends = new Dictionary<Pawn, PenFriendship>();
+        aside = new Dictionary<int, PenFriendship>();
+    }
 
     public static void ExposeData()
     {
+        if (Scribe.mode == LoadSaveMode.Saving) PeopleFollow.PutAside(friends, aside);
         Scribe_Collections.Look(ref friends, "PhobosRadioPenFriends", LookMode.Reference, LookMode.Deep, ref keys, ref values);
+        PeopleFollow.Look(ref aside, "PhobosRadioPenFriendsAside");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             friends ??= new Dictionary<Pawn, PenFriendship>();
             friends.RemoveAll(pair => pair.Key == null || pair.Value?.Friend == null);
+            aside.RemoveAll(static pair => pair.Value?.Friend == null);
         }
     }
 
     /// <summary>A colonist's pen friendship, or null.</summary>
-    public static PenFriendship? Of(Pawn colonist) => friends.TryGetValue(colonist, out var held) ? held : null;
+    public static PenFriendship? Of(Pawn colonist) => PeopleFollow.Held(friends, aside, colonist);
+
+    /// <summary>Somebody lives in another body now: their pen friend is theirs there, and a pen friend is known in theirs.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        PeopleFollow.Change(friends, aside, move);
+        foreach (PenFriendship held in friends.Values.Concat(aside.Values).ToList())
+        {
+            held.LastLeader = Persons.After(move, held.LastLeader);
+            Pawn? now = Persons.After(move, held.Friend);
+            if (now == held.Friend) continue;
+            LetGo(held);
+            if (now != null)
+            {
+                held.Friend = now;
+                continue;
+            }
+            // Whoever is in that body now never was the friend: the friendship is over.
+            friends.RemoveAll(pair => pair.Value == held);
+            aside.RemoveAll(pair => pair.Value == held);
+        }
+    }
+
+    /// <summary>The game need not keep the friend in the world for us any longer.</summary>
+    private static void LetGo(PenFriendship held)
+    {
+        if (held.Kept && held.Friend != null) Find.WorldPawns.ForcefullyKeptPawns.Remove(held.Friend);
+        held.Kept = false;
+    }
 
     /// <summary>Once a game hour: friendships that have ended are let go, friends gone home are kept in the world, and new pen friends are made.</summary>
     public static void Hourly()
     {
+        PeopleFollow.SetAside(friends, aside, LetGo);
         if (friends.Count > 0) Prune();
+        foreach (PenFriendship held in aside.Values)
+            if (!Persons.Outlives(held.Friend)) Keep(held);
         foreach (Map map in Find.Maps)
         {
             if (!map.IsPlayerHome) continue;
@@ -587,10 +628,10 @@ public static class RadioPenFriends
                 if (!WordOfMouth.StandsIn(map, faction)) continue;
                 foreach (Pawn visitor in lord.ownedPawns)
                 {
-                    if (!WordOfMouth.Visitor(visitor) || visitor.relations == null || friends.Values.Any(f => f.Friend == visitor)) continue;
+                    if (!WordOfMouth.Visitor(visitor) || visitor.relations == null || friends.Values.Concat(aside.Values).Any(f => f.Friend == visitor)) continue;
                     foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
                     {
-                        if (colonist.relations == null || friends.ContainsKey(colonist)) continue;
+                        if (colonist.relations == null || Of(colonist) != null) continue;
                         if (!WorldRule.PenFriends(colonist.relations.OpinionOf(visitor), visitor.relations.OpinionOf(colonist))) continue;
                         Make(colonist, visitor, faction);
                         break;
@@ -602,7 +643,7 @@ public static class RadioPenFriends
 
     private static void Make(Pawn colonist, Pawn visitor, Faction faction)
     {
-        friends[colonist] = new PenFriendship { Friend = visitor, Faction = faction, LastLeader = faction.leader };
+        PeopleFollow.Hold(friends, aside, colonist, new PenFriendship { Friend = visitor, Faction = faction, LastLeader = faction.leader });
         string text = "PhobosRadioWoM_PenFriendMade".Translate(colonist.LabelShort.Named("COLONIST"), visitor.LabelShort.Named("FRIEND"),
             faction.Name.Named("FACTION")).Resolve();
         Messages.Message(text, colonist, MessageTypeDefOf.PositiveEvent, historical: false);
@@ -614,12 +655,12 @@ public static class RadioPenFriends
     /// mouth's hourly look, once a group.</summary>
     public static void GroupArrived(Lord lord, Faction faction, Map map)
     {
-        if (friends.Count == 0) return;
-        foreach (var pair in friends.ToList())
+        if (friends.Count == 0 && aside.Count == 0) return;
+        foreach ((Pawn colonist, PenFriendship held) in PeopleFollow.Awake(friends, aside))
         {
-            if (pair.Value.Faction != faction) continue;
-            if (pair.Value.LastWord >= 0 && Find.TickManager.TicksGame - pair.Value.LastWord < GenDate.TicksPerDay) continue;
-            Deliver(pair.Key, pair.Value, map, inPerson: lord.ownedPawns.Contains(pair.Value.Friend));
+            if (held.Faction != faction) continue;
+            if (held.LastWord >= 0 && Find.TickManager.TicksGame - held.LastWord < GenDate.TicksPerDay) continue;
+            Deliver(colonist, held, map, inPerson: lord.ownedPawns.Contains(held.Friend));
         }
     }
 
@@ -628,6 +669,8 @@ public static class RadioPenFriends
     public static void Deliver(Pawn colonist, PenFriendship held, Map map, bool inPerson)
     {
         Pawn friend = held.Friend;
+        // One whose mind is kept sends nothing, and nobody has them to mourn.
+        if (Persons.Outlives(friend)) return;
         if (friend.Dead)
         {
             End(colonist, held, null);
@@ -662,28 +705,35 @@ public static class RadioPenFriends
                 End(colonist, held, null);
                 continue;
             }
-            // A friend who has died is told of by the next group of their faction, and mourned then.
-            if (friend.Dead) continue;
+            // A friend who has died is told of by the next group of their faction, and mourned then. One whose mind is kept is only silent.
+            if (friend.Dead || Persons.Outlives(friend)) continue;
             if (friend.Destroyed || friend.Discarded || held.Faction is not { } faction || !WordOfMouth.Friendly(faction) || friend.Faction != faction)
             {
                 End(colonist, held, "PhobosRadioWoM_PenFriendLostTouch".Translate(colonist.LabelShort.Named("COLONIST"), friend.LabelShort.Named("FRIEND")).Resolve());
                 continue;
             }
-            // Gone home with their group: kept among the world's people, as the radio's friends and doctors are, until the friendship ends.
-            if (!held.Kept && !friend.Spawned && Find.WorldPawns.Contains(friend))
-            {
-                Find.WorldPawns.ForcefullyKeptPawns.Add(friend);
-                held.Kept = true;
-            }
-            // Back on a map (a later visit), the game took them off its list: kept again when they leave.
-            else if (held.Kept && friend.Spawned) held.Kept = false;
+            Keep(held);
         }
+    }
+
+    /// <summary>Asks the game to keep a friend in the world while they are away.</summary>
+    private static void Keep(PenFriendship held)
+    {
+        Pawn friend = held.Friend;
+        // Gone home with their group: kept among the world's people, as the radio's friends and doctors are, until the friendship ends.
+        if (!held.Kept && !friend.Spawned && Find.WorldPawns.Contains(friend))
+        {
+            Find.WorldPawns.ForcefullyKeptPawns.Add(friend);
+            held.Kept = true;
+        }
+        // Back on a map (a later visit), the game took them off its list: kept again when they leave.
+        else if (held.Kept && friend.Spawned) held.Kept = false;
     }
 
     private static void End(Pawn colonist, PenFriendship held, string? why)
     {
-        friends.Remove(colonist);
-        if (held.Kept && held.Friend != null) Find.WorldPawns.ForcefullyKeptPawns.Remove(held.Friend);
+        PeopleFollow.Drop(friends, aside, held);
+        LetGo(held);
         if (why == null) return;
         RadioLog.Add(RadioLogKind.Friend, why);
         if (Seen.Wants("radio.pen-friend", colonist, "lost touch")) Seen.Note("radio.pen-friend", colonist, held.Friend?.LabelShort ?? "?", "lost touch");

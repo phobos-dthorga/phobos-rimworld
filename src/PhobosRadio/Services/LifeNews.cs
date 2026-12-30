@@ -39,13 +39,14 @@ public static class LifeNews
     static bool warned;
 
     /// <summary>Called by the game's birth, wedding and death; never fails them.</summary>
-    internal static void Happened(LifeEvent life, Pawn one, Pawn? other = null)
+    /// <param name="at">Where, for somebody who may be nowhere by now; where they are, if left out.</param>
+    internal static void Happened(LifeEvent life, Pawn one, Pawn? other = null, Map? at = null)
     {
         try
         {
             // The colony's paper hears of it too (GZ1), whatever the letters do.
             Gazette.Life(life, one, other);
-            Send(life, one, other);
+            Send(life, one, other, at ?? one.MapHeld);
         }
         catch (Exception error)
         {
@@ -54,16 +55,16 @@ public static class LifeNews
         }
     }
 
-    static void Send(LifeEvent life, Pawn one, Pawn? other)
+    static void Send(LifeEvent life, Pawn one, Pawn? other, Map? at)
     {
         if (Current.ProgramState != ProgramState.Playing || one.RaceProps?.Humanlike != true || one.Faction is not { IsPlayer: true }) return;
-        if (one.MapHeld is not { IsPlayerHome: true } from || !SatelliteMail.HasStation(from)) return;
+        if (at is not { IsPlayerHome: true } from || !SatelliteMail.HasStation(from)) return;
         // Whose news it is: the one it happened to, and for a wedding the other too (a newborn is too young to be dear to anyone far away yet).
         Pawn[] about = life == LifeEvent.Wedding && other != null ? new[] { one, other } : new[] { one };
         foreach (MapParent far in SatelliteMail.Homes(from))
         {
             if (far.Map is not { } to || !SatelliteMail.HasStation(to)) continue;
-            List<Pawn> readers = to.mapPawns.FreeColonistsSpawned.Where(reader => !about.Contains(reader) && about.Any(each => RoadLetters.Kin(reader, each) != LetterKin.None)).ToList();
+            List<Pawn> readers = to.mapPawns.FreeColonistsSpawned.Where(reader => !about.Any(each => Persons.Same(each, reader)) && about.Any(each => RoadLetters.Kin(reader, each) != LetterKin.None)).ToList();
             if (readers.Count == 0) continue;
             if (WriterAt(from, about, life) is not { } writer || SatelliteMail.Estimate(RoadDefOf.PhobosRadio_OwnPost, from, far, OwnPost.LetterKilobytes, 0f) == null) continue;
             if (Compose(life, writer, one, other, from, readers) is not { } letter) continue;
@@ -77,7 +78,7 @@ public static class LifeNews
     /// <summary>Who writes it: the one it happened to, if alive and able; else whoever at that home thought most of them.</summary>
     static Pawn? WriterAt(Map from, Pawn[] about, LifeEvent life) =>
         from.mapPawns.FreeColonistsSpawned.Where(RoadPost.Able)
-            .OrderByDescending(pawn => life != LifeEvent.Death && about.Contains(pawn) ? int.MaxValue : about.Where(each => each != pawn).Select(each => pawn.relations?.OpinionOf(each) ?? 0).DefaultIfEmpty(0).Max())
+            .OrderByDescending(pawn => life != LifeEvent.Death && about.Any(each => Persons.Same(each, pawn)) ? int.MaxValue : about.Where(each => !Persons.Same(each, pawn)).Select(each => pawn.relations?.OpinionOf(each) ?? 0).DefaultIfEmpty(0).Max())
             .FirstOrDefault();
 
     static PhobosMessage? Compose(LifeEvent life, Pawn writer, Pawn one, Pawn? other, Map from, List<Pawn> readers)

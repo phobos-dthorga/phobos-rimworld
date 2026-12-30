@@ -10,7 +10,10 @@ namespace Phobos.Framework.Identity;
 /// it (<see cref="PersonTable.Nobody"/> for nobody).</summary>
 public readonly record struct PersonMove(int Person, Pawn? From, Pawn To, int Displaced);
 
-/// <summary>What a mod that keeps minds outside bodies answers for us: whether this person's mind is kept somewhere now.</summary>
+/// <summary>
+/// What a mod that keeps minds outside bodies answers for us: whether this person has no living body of their own and their mind is kept somewhere all the
+/// same. No for somebody who lives, even with a copy of their mind kept beside them.
+/// </summary>
 public interface IPersonAnswerer
 {
     bool Holds(int person);
@@ -108,6 +111,46 @@ public static class Persons
     public static PersonState StateOf(int person, Pawn? body) =>
         PersonTable.State(body is { Dead: false, Discarded: false } && SettledOf(body) == person && !LeftBehind(body), Answerer?.Holds(person) == true);
 
+    /// <summary>Whether this person has no body, and their mind is kept somewhere all the same.</summary>
+    public static bool Kept(int person) => Answerer?.Holds(person) == true;
+
+    /// <summary>
+    /// Asked of the body a record holds (Framework 0.1033.0): whether the person who lived in it is not in it and not dead either, for they live elsewhere or
+    /// their mind is kept. The body may be dead, or alive and empty: nobody answers in it. False in every game where no mind can move, so a death is a
+    /// death there.
+    /// </summary>
+    public static bool Outlives(Pawn body) => (Answerer != null || !Empty) && (LeftBehind(body) || Kept(SettledOf(body)));
+
+    /// <summary>
+    /// Whether a saved reference to this body must be written though it is dead or gone from the map, for the person outlives it: what
+    /// <c>Scribe_References.Look</c> asks as <c>saveDestroyedThings</c>. False where no mind can move, so such a game is saved as before.
+    /// </summary>
+    public static bool SavesDead(Pawn? held) => held is { Discarded: false } body && Outlives(body);
+
+    /// <summary>
+    /// Does something about a death once it is sure that the person died, and not only their body: at once where no mind can move; else as the tick ends, for a
+    /// mind is taken out of a body as it dies and is only then kept. Nothing is done for somebody who outlives it, now or later.
+    /// </summary>
+    public static void WhenGone(Pawn body, Action ifGone)
+    {
+        if (Answerer == null && Empty || IdentityCards.Kept is not { } kept) ifGone();
+        else if (!LeftBehind(body)) kept.deaths.Add((body, ifGone));
+    }
+
+    /// <summary>What waited for the end of a tick is settled: each on its own, so a fault in one never keeps the others from it.</summary>
+    internal static void SettleDeaths(GameComponent_PhobosIdentity kept)
+    {
+        if (kept.deaths.Count == 0) return;
+        List<(Pawn Body, Action IfGone)> due = kept.deaths.ToList();
+        kept.deaths.Clear();
+        foreach ((Pawn body, Action ifGone) in due)
+        {
+            if (!body.Dead || Outlives(body)) continue;
+            try { ifGone(); }
+            catch (Exception error) { Log.Error("[D'thorga Framework] News of a death could not be told: " + error); }
+        }
+    }
+
     /// <summary>
     /// A person lives in this body from now on: for the tie-in with a mod that moves minds, and nobody else. Tells every record that asked to be told.
     /// </summary>
@@ -158,6 +201,42 @@ public static class Persons
     /// <summary>The body the person awake in this one lives in: this one, but for somebody away in a far body, and null for one of those who has none of their own. What
     /// lasts is held against it.</summary>
     public static Pawn? Home(Pawn body) => Of(body) == SettledOf(body) ? body : IdentityCards.Kept is { } kept && kept.awayFrom.TryGetValue(body.thingIDNumber, out Pawn? lives) ? lives : null;
+
+    /// <summary>
+    /// The body in which whoever lives in this one is awake: this one, but for a colonist away in a far body. Null while somebody else is awake in it and they
+    /// themselves are awake nowhere. What reaches a person, as a letter, a grief or an order does, goes to it.
+    /// </summary>
+    public static Pawn? AwakeBody(Pawn livesIn)
+    {
+        if (Empty) return livesIn;
+        return Among(RimWorld.PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists, SettledOf(livesIn)) ?? (Of(livesIn) == SettledOf(livesIn) ? livesIn : null);
+    }
+
+    /// <summary>
+    /// For a record that holds one pawn and is told of a move: whom it should hold now. The new body, where it held the one who moved, in any body they had;
+    /// null where it held somebody who has no body any more, for the pawn is another person now; else what it held.
+    /// </summary>
+    public static Pawn? After(PersonMove move, Pawn? held) =>
+        held == null ? null : held == move.To ? move.Displaced == PersonTable.Nobody ? held : null : SettledOf(held) == move.Person ? move.To : held;
+
+    /// <summary>A list that names people: whoever moved is named in their new body, and whoever has none any more is left out.</summary>
+    public static void Change(List<Pawn> people, PersonMove move)
+    {
+        for (int i = people.Count - 1; i >= 0; i--)
+        {
+            if (After(move, people[i]) is { } now) people[i] = now;
+            else people.RemoveAt(i);
+        }
+    }
+
+    /// <summary>As the list, for a set.</summary>
+    public static void Change(HashSet<Pawn> people, PersonMove move)
+    {
+        bool theirs = people.Any(held => held != move.To && SettledOf(held) == move.Person);
+        if (theirs) people.RemoveWhere(held => held != move.To && SettledOf(held) == move.Person);
+        if (theirs) people.Add(move.To);
+        else if (move.Displaced != PersonTable.Nobody) people.Remove(move.To);
+    }
 
     // ---- For a record that holds a person: the pawn it always held, and their number beside it ----
 

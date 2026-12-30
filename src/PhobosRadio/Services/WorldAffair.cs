@@ -97,8 +97,8 @@ public sealed class WorldAffair : IExposable
         Scribe_References.Look(ref town, "PhobosAffairTown");
         Scribe_Values.Look(ref townName, "PhobosAffairTownName", "?");
         Scribe_References.Look(ref other, "PhobosAffairOther");
-        Scribe_References.Look(ref pawn, "PhobosAffairPawn");
-        Scribe_References.Look(ref dear, "PhobosAffairDear");
+        Scribe_References.Look(ref pawn, "PhobosAffairPawn", saveDestroyedThings: Phobos.Framework.Identity.Persons.SavesDead(pawn));
+        Scribe_References.Look(ref dear, "PhobosAffairDear", saveDestroyedThings: Phobos.Framework.Identity.Persons.SavesDead(dear));
         Scribe_Values.Look(ref writer, "PhobosAffairWriter", "?");
         Scribe_Values.Look(ref sender, "PhobosAffairSender", "");
         Scribe_Collections.Look(ref say, "PhobosAffairSays", LookMode.Value, LookMode.Value);

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Globalization;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Persistence;
 using Verse;
 
@@ -29,17 +30,30 @@ public static class OwnGuns
     public static OwnGun? For(Pawn pawn, bool make)
     {
         if (!EnsureLoaded()) return null;
-        if (byPawn.TryGetValue(pawn.thingIDNumber, out OwnGun? gun)) return gun;
+        // Whoever lives in the body, never somebody who borrows it: a gun in borrowed hands is no gun of theirs.
+        int person = Persons.SettledOf(pawn);
+        if (byPawn.TryGetValue(person, out OwnGun? gun)) return gun;
         if (!make) return null;
-        gun = new OwnGun(pawn.thingIDNumber);
-        byPawn[pawn.thingIDNumber] = gun;
-        order.Add(pawn.thingIDNumber);
+        gun = new OwnGun(person);
+        byPawn[person] = gun;
+        order.Add(person);
         while (order.Count > MaxRemembered)
         {
             byPawn.Remove(order[0]);
             order.RemoveAt(0);
         }
         return gun;
+    }
+
+    /// <summary>Whether somebody else is awake in this body for a while.</summary>
+    internal static bool Borrowed(Pawn pawn) => Persons.Of(pawn) != Persons.SettledOf(pawn);
+
+    /// <summary>Somebody lives in another body now (Patches 0.71.0): their kind of gun is still theirs, and the one the old body let fall is nobody's to fetch.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        if (!EnsureLoaded() || !byPawn.TryGetValue(move.Person, out OwnGun? gun) || gun.DroppedId == OwnGun.None) return;
+        gun.DroppedId = OwnGun.None;
+        Save();
     }
 
     /// <summary>Writes every record back into the part store. Called after a change, which is rare: a new gun in hand, a drop, a recovery.</summary>

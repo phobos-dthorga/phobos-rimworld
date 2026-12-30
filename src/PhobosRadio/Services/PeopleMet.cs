@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -25,8 +26,8 @@ public sealed class MetPerson : IExposable
 
     public void ExposeData()
     {
-        Scribe_References.Look(ref pawn, "PhobosMetPerson");
-        Scribe_References.Look(ref helper, "PhobosMetHelper");
+        Scribe_References.Look(ref pawn, "PhobosMetPerson", saveDestroyedThings: Persons.SavesDead(pawn));
+        Scribe_References.Look(ref helper, "PhobosMetHelper", saveDestroyedThings: Persons.SavesDead(helper));
         Scribe_Values.Look(ref how, "PhobosMetHow", "");
         Scribe_Values.Look(ref nextAt, "PhobosMetNextAt");
         Scribe_Values.Look(ref wrote, "PhobosMetWrote");
@@ -110,6 +111,27 @@ public static class PeopleMet
         if (met is { kept: true, pawn: { } pawn }) Find.WorldPawns.ForcefullyKeptPawns.Remove(pawn);
     }
 
+    /// <summary>Somebody lives in another body now: whoever was met is the same person there, and so is whoever was good to them.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        foreach (MetPerson met in people.ToList())
+        {
+            met.helper = Persons.After(move, met.helper);
+            if (Persons.After(move, met.pawn) is not { } now)
+            {
+                Forget(met);
+                continue;
+            }
+            if (now == met.pawn) continue;
+            if (met is { kept: true, pawn: { } before })
+            {
+                Find.WorldPawns.ForcefullyKeptPawns.Remove(before);
+                met.kept = Find.WorldPawns.ForcefullyKeptPawns.Add(now);
+            }
+            met.pawn = now;
+        }
+    }
+
     // ---- They write ----
 
     internal static void Hourly(Map home)
@@ -117,6 +139,8 @@ public static class PeopleMet
         for (int i = people.Count - 1; i >= 0; i--)
         {
             MetPerson met = people[i];
+            // Kept, they are nobody's to write to for now, and nobody is forgotten.
+            if (met.pawn is { } body && Persons.Outlives(body)) continue;
             // Dead, come back, carried off or changed sides: whatever happened, they are no longer somebody out there who remembers.
             if (met.pawn is not { Dead: false, Destroyed: false, Faction: { IsPlayer: false, defeated: false } faction } pawn || PawnUtility.IsKidnappedPawn(pawn))
             {

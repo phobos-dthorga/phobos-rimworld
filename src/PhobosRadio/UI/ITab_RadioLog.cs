@@ -156,7 +156,7 @@ public class ITab_RadioLog : StationTab
     {
         if (friendsOn.TryGet(map.uniqueID, out var held)) return held;
         held = new List<(Pawn colonist, RadioFriendship friendship)>();
-        foreach (Pawn colonist in map.mapPawns.FreeColonists)
+        foreach (Pawn colonist in Phobos.Framework.Identity.Persons.Once(map.mapPawns.FreeColonists))
             if (RadioFriends.Of(colonist) is { Friend: not null } friendship) held.Add((colonist, friendship));
         friendsOn.Set(map.uniqueID, held);
         return held;

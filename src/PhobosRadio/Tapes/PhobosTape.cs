@@ -112,7 +112,8 @@ public class PhobosTape : Book, IPhobosNotRead
     {
         get
         {
-            if (!speakerDied && speaker is { Dead: true } gone)
+            // Somebody whose mind is kept, or who lives in another body, has not died with this one.
+            if (!speakerDied && speaker is { Dead: true } gone && !Persons.Outlives(gone))
             {
                 speakerDied = true;
                 diedAt = GenTicks.TicksAbs - (gone.Corpse?.Age ?? 0);
@@ -126,6 +127,9 @@ public class PhobosTape : Book, IPhobosNotRead
 
     /// <summary>Whether it is for this person, whatever body they are in.</summary>
     public bool IsFor(Pawn pawn) => Persons.Empty && listener == pawn || (listenerId.Length > 0 ? listenerId == Persons.TextOf(pawn) : listener == pawn);
+
+    /// <summary>Whoever speaks on it or whom it is for lives in another body now. Their names and texts stand as they were.</summary>
+    internal void Follow(PersonMove move) => (speaker, listener) = (Persons.After(move, speaker), Persons.After(move, listener));
 
     public override Color DrawColor => kind?.color ?? base.DrawColor;
     public override bool IsReadable => false;
@@ -275,6 +279,20 @@ public static class TapeRegistry
             game.Check();
             return known;
         }
+    }
+
+    /// <summary>Somebody lives in another body now: every tape is told, and the list by listener is made again.</summary>
+    internal static void Follow(PersonMove move)
+    {
+        game.Check();
+        if (known.Count == 0) return;
+        tapesFor.Clear();
+        foreach (PhobosTape tape in known)
+        {
+            tape.Follow(move);
+            if (tape.Listener is { } listener) tapesFor[listener] = tapesFor.GetValueOrDefault(listener) + 1;
+        }
+        Version++;
     }
 
     internal static void Add(PhobosTape tape)

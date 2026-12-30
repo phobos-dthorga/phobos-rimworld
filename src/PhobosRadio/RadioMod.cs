@@ -673,6 +673,8 @@ public class RadioMod : SettingsBookMod
         Phobos.Framework.Computing.DataFiles.Register(Services.PrintFiles.Instance);
         // Radio 0.609.0: and the logs of what it overheard.
         Phobos.Framework.Computing.DataFiles.Register(Traffic.InterceptFiles.Instance);
+        // Radio 0.623.0: somebody whose mind is in another body now is followed there.
+        Services.PeopleFollow.Listen();
         // Radio 0.609.0 (NR6, NR10): one of a raid carries its radio, and calls home if it goes badly.
         Phobos.Framework.WorldMap.ColonyHarms.AttackersCame += Services.RaidOperators.Came;
         // Radio 0.597.0: goods another mod of ours hands to a town, as a boat's price paid partly in goods is, count as brought there (YD27).

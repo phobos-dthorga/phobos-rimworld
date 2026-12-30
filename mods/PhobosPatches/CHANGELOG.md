@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.71.0] - 2026-12-31 - Draft
+
+A soldier's own gun is kept by who they are, ready for minds that move to another body: slice sv-s2.4 (docs/development/other-mods/altered-carbon-plans.md). **Nothing changes in play yet.** Needs D'thorga Framework 0.1033.0. No setting is added, removed or given a new default.
+
+### Changed
+
+- **With Combat Extended, the kind of gun a colonist calls their own goes with them into a new body.** Whoever borrows a body for a while never changes it.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.70.0] - 2026-12-30 - Draft
 
 The guns of potemkinvillager's helicopters reach the ground from the air again: slice gp-s5.4 (docs/development/aircraft-protection.md, GP3), on the owner's answer of 30 Dec 2026 to card gp-others-short-guns, "Yes, as real ones reach". The transport helicopters' door guns, which the card did not name, are included. The 20 mm, 30x113 mm and 30x165 mm guns'

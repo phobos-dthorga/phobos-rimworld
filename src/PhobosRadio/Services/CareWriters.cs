@@ -252,7 +252,7 @@ public static class CareWriters
             return;
         }
         SatelliteMail.Send(wish.Kind, home, wish.Far, patient, wish.Errand == CareErrand.Low ? MailGrade.Routine : MailGrade.Priority, quiet: true);
-        int cost = SatelliteMail.Items.LastOrDefault(item => item.about == patient && item.def == wish.Kind)?.goodwillSpent ?? 0;
+        int cost = SatelliteMail.Items.LastOrDefault(item => (item.about == patient || item.about == (Persons.Home(patient) ?? patient)) && item.def == wish.Kind)?.goodwillSpent ?? 0;
         string text = (wish.Errand == CareErrand.Readings ? "PhobosRadioCare_WroteReadings" : writer == patient ? "PhobosRadioCare_WroteOwn" : "PhobosRadioCare_WroteFor").Translate(by, who, where).Resolve();
         if (cost > 0) text += " " + "PhobosRadioCare_WroteCost".Translate(cost.Named("GOODWILL"), (wish.Far.Faction?.Name ?? "").Named("FACTION")).Resolve();
         Messages.Message(text, writer, MessageTypeDefOf.TaskCompletion, historical: false);

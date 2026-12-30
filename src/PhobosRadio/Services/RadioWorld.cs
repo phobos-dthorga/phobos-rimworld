@@ -325,14 +325,20 @@ public static class RadioSilentKey
                 if (pawn.Faction != Faction.OfPlayer) withCalls.Remove(pawn);
                 continue;
             }
+            // Somebody whose mind is kept, or who lives in another body, is no silent key.
+            if (Persons.Outlives(pawn)) continue;
             withCalls.Remove(pawn);
             if (marked.Contains(pawn)) continue;
             Mark(pawn);
         }
         float hours = RadioRulesDef.Current.operatorCallsignHours;
         foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
-            if (RadioOperators.Hours(pawn) >= hours) withCalls.Add(pawn);
+            // The body they live in: whoever borrows another for a while has no callsign there.
+            if (RadioOperators.Hours(pawn) >= hours && Persons.Home(pawn) is { } home) withCalls.Add(home);
     }
+
+    /// <summary>Somebody lives in another body now: they are looked for there.</summary>
+    internal static void Follow(PersonMove move) => Persons.Change(withCalls, move);
 
     /// <summary>Marks a colonist a silent key (also the dev action's, for any colonist with a callsign).</summary>
     public static void Mark(Pawn pawn)

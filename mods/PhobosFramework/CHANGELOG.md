@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1033.0] - 2026-12-31 - Draft
+
+Records that keep a pawn, and not a number, learn to follow a mind into another body too: slice sv-s2.2 and slice sv-s2.4, steps 7 to 10 of the eleven of sv-s2 (docs/development/other-mods/altered-carbon-plans.md), on the owner's go of 28 Dec 2026: "Go, build it". **Nothing changes in play yet**: no mod moves a mind before the last step. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A boat's captain and her two crews are kept by who they are**, and so are the towns that lost a fighter in a raid.
+- **Two launch keys are two people.** Somebody awake in one body while another rests counts once, at a panel, on a watch bill and in the list of who writes to whom.
+
+### For modders
+
+- **Persons.Outlives asks whether the person of a dead or empty body lives on**, and Persons.WhenGone does something about a death once that is sure. Where no mind can move, it does it at once. Persons.SavesDead says when a save must name a dead body.
+- **Persons.AwakeBody says which body somebody is awake in**, for a letter, a grief or an order that must reach them.
+- **Persons.After says which pawn a record should hold after a move**, and Persons.Change does the same for a list or a set.
+- **A new use of a person's own number, under the names we usually give a person, fails our gate** until it asks Persons.Of, or is listed as the body's with its reason.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved while nobody has moved.
+
 ## [0.1032.0] - 2026-12-31 - Draft
 
 A person's records learn to follow their mind into another body: slice sv-s2.1, the first six of the eleven steps of sv-s2 (docs/development/other-mods/altered-carbon-plans.md), on the owner's go of 28 Dec 2026: "Go, build it". **Nothing changes in play yet**: no mod moves a mind through it before the last step, and until then every answer is the body's own number, as before. No setting is added, removed or given a new default.
