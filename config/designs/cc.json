@@ -201,6 +201,61 @@
           "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.240.0"}]
         }
       ]
+    },
+    {
+      "id": "cc-s11",
+      "name": "A third agent program, after Codex: a short trial on a real computer first. Researched 31 Dec 2026; the owner's card cc-third-program chooses which",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s12",
+      "name": "The three places that hold Claude Code alone become data: the set-up lines, the answer that turns a question back (and what silence means), and the reader of a program's records",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s13",
+      "name": "An agent program or an editor brought by a plugin, held as a game's own tools are: signed by a trusted key itself",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s14",
+      "name": "The first words for the new identity: the README, the installer's description, About and Home say agent sessions first. The owner's card cc-first-words says when",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s15",
+      "name": "A signed installer (the Companion's later.md, O6): the question to SignPath about paid extras first. The owner's card cc-signing-route chooses the way",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s16",
+      "name": "A Linux build (the release audit's C2): a Python to carry, an AppImage that updates, and the window's no-network promise proved again. The owner's card cc-next-system says when",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s17",
+      "name": "Being found: a winget entry, and the lines for working together as a Claude Code plugin from a marketplace of our own. The owner's card cc-marketplace",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s18",
+      "name": "A way to give: a Sponsor link in About and the README. The owner's card cc-giving chooses where",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s19",
+      "name": "A first paid extra: written down only, and not before SignPath has answered. The owner's card cc-extra-first",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s20",
+      "name": "The page list for a person with no game: the pages about games as one folded area. The owner's card cc-game-pages",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s21",
+      "name": "Our hooks say nothing to an agent program they do not know: Copilot CLI and Grok Build read Claude Code's hook files, so ours may already run there",
+      "state": "sketch"
     }
   ]
 }
