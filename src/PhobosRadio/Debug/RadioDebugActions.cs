@@ -151,13 +151,18 @@ public static class RadioDebugActions
     [DebugAction(Category, "Mail: a town asks to meet you", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void TrueMeeting() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] Come: " + WorldPost.OneNow(WorldDefOf.PhobosRadio_TownMeeting, home) : "[PhobosRadio] No home to write to.");
 
-    /// <summary>Radio 0.197.0: an enemy has read of every caravan home has heard from, and ambushes it now. A real fight: save first.</summary>
-    [DebugAction(Category, "Mail: enemies have read of every caravan (ambush)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    /// <summary>Radio 0.197.0: an enemy has read of a caravan home has heard from, and the storyteller's ambush for it comes now. A real fight: save first.</summary>
+    [DebugAction(Category, "Mail: enemies have read of a caravan (ambush)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void ReadOfRoad() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] " + MailEyes.ReadNow(home) : "[PhobosRadio] No home.");
 
-    /// <summary>Radio 0.197.0: what enemies have really read is acted on now, not hours or days later.</summary>
-    [DebugAction(Category, "Mail: what was read is acted on now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
-    private static void ReadIsDue() => Log.Message($"[PhobosRadio] Looked at; {MailEyes.AllDue()} thing(s) that were read still wait.");
+    /// <summary>Radio 0.616.0: the nearest enemy has read how many live at a home, so their next raid there says so.</summary>
+    [DebugAction(Category, "Mail: the nearest enemy has read of this home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void ReadOfHome() => Log.Message("[PhobosRadio] " + (Find.CurrentMap is { IsPlayerHome: true } home ? MailEyes.ReadOfHome(home) : "This is not a home."));
+
+    /// <summary>Radio 0.197.0: enemies have had the hours they need to reach the caravans they really read of. Since Radio 0.616.0 the storyteller picks the ambush, so this only
+    /// lets it.</summary>
+    [DebugAction(Category, "Mail: what was read on the road can be acted on now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void ReadIsDue() => Log.Message($"[PhobosRadio] {MailEyes.AllReady()} report(s) from the road are ready: the ambush may now be picked.");
 
     /// <summary>Radio 0.197.0: a home shares code books with its other homes and the nearest towns, so that what they write from now on is sealed.</summary>
     [DebugAction(Category, "Mail: code books with everybody near", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
@@ -542,7 +547,7 @@ public static class RadioDebugActions
         foreach (Pawn pawn in Find.Selector.SelectedPawns)
         {
             string? why = RadioGuests.PrisonerCallNow(pawn);
-            Messages.Message(pawn.LabelShort + ": " + (why ?? "called; their people are coming"), MessageTypeDefOf.NeutralEvent, historical: false);
+            Messages.Message(pawn.LabelShort + ": " + (why ?? "called; their people know where they are held, and it is a cause for their raids"), MessageTypeDefOf.NeutralEvent, historical: false);
         }
     }
 

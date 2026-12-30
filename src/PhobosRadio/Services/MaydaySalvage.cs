@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Rules;
+using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -49,17 +50,22 @@ public sealed class IncidentWorker_PhobosSalvageParty : IncidentWorker_PhobosKno
 }
 
 /// <summary>
-/// How often salvagers may come in each sort of country: as often as the game's own ambushes there, sooner by <see cref="MaydayRule.AmbushDaysShare"/>. Read from the
-/// game's ambush once at start-up, so country another mod adds to it counts too, and country with no ambushes has no salvagers.
+/// How often enemies who know where a caravan is may come in each sort of country (Radio 0.594.0 for salvagers; one place for both since Radio 0.616.0): as often as the game's own
+/// ambushes there, sooner by the share of each kind (<see cref="MaydayRule.AmbushDaysShare"/>, <see cref="MailEyesRule.AmbushDaysShare"/>). Read from the game's ambush once at
+/// start-up, so country another mod adds to it counts too, and country with no ambushes has none of these.
 /// </summary>
 [StaticConstructorOnStartup]
-public static class MaydaySalvageDays
+public static class KnownAmbushDays
 {
-    static MaydaySalvageDays()
+    static KnownAmbushDays()
     {
         if (DefDatabase<IncidentDef>.GetNamedSilentFail("Ambush")?.mtbDaysByBiome is not { } ambushes) return;
         foreach (IncidentDef def in DefDatabase<IncidentDef>.AllDefsListForReading)
-            if (def.workerClass == typeof(IncidentWorker_PhobosSalvageParty) && def.mtbDaysByBiome.NullOrEmpty())
-                def.mtbDaysByBiome = ambushes.Select(static one => new MTBByBiome { biome = one.biome, mtbDays = one.mtbDays * MaydayRule.AmbushDaysShare }).ToList();
+        {
+            float share = def.workerClass == typeof(IncidentWorker_PhobosSalvageParty) ? MaydayRule.AmbushDaysShare
+                : def.workerClass == typeof(IncidentWorker_PhobosReadMailAmbush) ? MailEyesRule.AmbushDaysShare : 0f;
+            if (share > 0f && def.mtbDaysByBiome.NullOrEmpty())
+                def.mtbDaysByBiome = ambushes.Select(one => new MTBByBiome { biome = one.biome, mtbDays = one.mtbDays * share }).ToList();
+        }
     }
 }

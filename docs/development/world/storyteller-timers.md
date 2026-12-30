@@ -1,8 +1,8 @@
 # Where our mods keep the clock: timers a storyteller could own (29 Dec 2026)
 
-**Status (30 Dec 2026):** it lists 32 timers of ours (ST1 to ST32) and what the owner chose for each. **Built:** the asks (st-s1)
-and the raid on a mast (st-s2). **Not built:** mail read by enemies and a prisoner's people (st-s3), a design for war and the odd
-signal (st-s4). **Waits on:** a session; each has the owner's go.
+**Status (30 Dec 2026):** it lists 32 timers of ours (ST1 to ST32) and what the owner chose for each. **Built:** the asks (st-s1),
+the raid on a mast (st-s2), and mail read by enemies with a prisoner's people (st-s3). **Not built:** a design for war and the odd
+signal (st-s4), and what comes of it (st-s5). **Waits on:** a session; st-s4 has the owner's go.
 
 **In short:**
 
@@ -273,7 +273,7 @@ Listed in `config/designs/st.json`, which says what is built.
 | --- | --- | --- | --- |
 | `st-s1` | The six asks become ordinary incidents any storyteller may pick, each firing only while its facts hold; their hourly rolls go, their dev actions stay; the far calls' setting becomes a share of the chance | ST12 to ST17 | **Built**, Radio 0.614.0 ([as built](#as-built-the-asks-st-s1-radio-06140)) |
 | `st-s2` | A raid on a repeater mast or radar site becomes an ordinary incident, firing only while a mast stands within reach of a hostile town and its setting is on; each mast's own roll goes | ST1 | **Built**, Radio 0.615.0 ([as built](#as-built-the-raid-on-a-mast-st-s2-radio-06150)) |
-| `st-s3` | Enemies who read the colony's mail, and a prisoner's people: no raid forced by us. The call is a cause for a plan of attack; the opened report is something they know, which the game's own ambush and the storyteller's own raid then carry | ST2, ST3 | **Has its go** (cards `st-trouble` and `st-own-act`) |
+| `st-s3` | Enemies who read the colony's mail, and a prisoner's people: no raid forced by us. The call is a cause for a plan of attack; the opened report is something they know, which the game's own ambush and the storyteller's own raid then carry | ST2, ST3 | **Built**, Radio 0.616.0 ([as built](#as-built-what-enemies-know-st-s3-radio-06160)) |
 | `st-s4` | A design, shown to the owner before anything is built: how a storyteller could pick the day a faction declares war, and the day the odd signal's sender comes | ST6, ST7 | **Has its go**, for the design only (card `st-kept`) |
 | `st-s5` | Building what `st-s4` shows | ST6, ST7 | A sketch, until the owner has seen the design |
 
@@ -327,6 +327,31 @@ for the owner to revise:
 - **What a raid does is unchanged**: a mast is gone with its generators, a site keeps its foundations. Whether a far site should only be
   put out of action is FA41's question, in the faction attacks record.
 - **Wear stays ours**: it is wear, not somebody's act.
+
+## As built: what enemies know (st-s3, Radio 0.616.0)
+
+Nothing of ours forces a raid or an ambush for these two any more. Both settings stay, and stay off at first.
+
+**The owner's card of 30 Dec 2026, asked in the session: a caravan's report was read. How does the ambush come?**
+
+| Option | What it meant |
+| --- | --- |
+| **Its own ambush, the storyteller picks** (chosen; the agent's lean) | An ordinary ambush event of ours, in the shape of the salvage party's (AM4): it can fire only while the report is fresh and the caravan is where it said |
+| Only the game's own ambush | Nothing new: when the game's ambush happens to come from the faction that read it, its letter says so. It would hardly ever be seen |
+| Both | The two together |
+
+| What was | What it is now (the agent's choices, for the owner to revise) |
+| --- | --- |
+| **A report read on the road** brought a forced ambush 3 to 10 hours later | `PhobosRadio_ReadMailAmbush`. It can be picked from 3 to 22 hours after the report, while the caravan is within 10 tiles of where it wrote from or farther on the way it said. In each sort of country it comes twenty times as readily as the game's own ambush: about even odds for a report read in temperate country, less for a small, quiet caravan. How strong is the storyteller's. Still 8 days between two |
+| **A report read from a home** brought a forced raid of three quarters' strength, 1 to 3 days later, on a roll by how few live there | A fact in the knowledge kit, `PhobosRadio_WayReadInMail`, for 20 days: how many live there, and whether anything was wrong. When the storyteller sends that faction against that home, the raid's letter says how they knew, once. For people who live by raiding it is also a cause (`PhobosRadio_ReasonReadMail`) where eight or fewer live, or something is wrong |
+| **A prisoner's call** queued a raid of their faction, at least 6 hours later | A fact, `PhobosRadio_WayPrisonerCalled`, which holds while they are a prisoner, and a cause for that faction (`PhobosRadio_ReasonPrisoner`, and its twin for people who live by raiding). A cause can be behind a raid or a plan of attack; nothing says one will come |
+
+- **People with goodwill hold only the colony's deeds as causes** (faction attacks, card 3), so a home read of is no cause to them. Their raid's letter still says how they knew.
+- **Holding one of theirs is a deed, so the call is a cause for everybody.** Strength 2, as a wrong done is.
+- **The warning gives no hours now**, because nobody knows them. It says that they know, and for how long it stands.
+- **Who reads is unchanged**: still a chance for each hop (`MailEyesRule.ReadChance`), until SI48 puts real listeners there.
+- **A false letter's ambush stays ours** (`MailEyes.Strike`): the trap is at the place and on the day its letter named, and the colony chose to go.
+- **A save part-way through:** a road report already read stands until it is stale; one about a home becomes a fact at the next hour; a raid already queued for a prisoner still comes.
 
 ## Checked against the other designs
 

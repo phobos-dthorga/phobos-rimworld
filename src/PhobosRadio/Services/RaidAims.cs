@@ -50,6 +50,7 @@ internal static class RaidAims
         WatcherSightings.AfterRaid(parms);
         StoreAim.AfterRaid(parms);
         GreatWorkAim.AfterRaid(parms);
+        MailEyes.AfterRaid(parms);
         // Whatever this raid was, no earlier letter's aim can still be waiting for its lords (fault-read of 16 Dec 2026, E11): a letter written
         // for a raid that never came would otherwise hold its raid, and the raid's map, until a raid with the same parameters came.
         Forget();
@@ -62,6 +63,7 @@ internal static class RaidAims
         WatcherSightings.Forget();
         StoreAim.Forget();
         GreatWorkAim.Forget();
+        MailEyes.ForgetTold();
     }
 }
 
@@ -226,8 +228,8 @@ public class LordJob_PhobosForStores : LordJob, ILordAvoidTraps
 }
 
 /// <summary>
-/// The aims' lines at the end of the enemy raid's letter (Radio 0.492.0, gathering Radio 0.327.0's and 0.414.0's): a postfix that adds lines and
-/// changes nothing about the raid; the letter has no extension point for it, as the Framework's raid-home line (LM1) found. Low priority, after the
+/// How they knew of this home from its own mail (<see cref="MailEyes.LetterLine"/>, Radio 0.616.0), then the aims' lines, at the end of the enemy raid's letter (Radio 0.492.0,
+/// gathering Radio 0.327.0's and 0.414.0's): a postfix that adds lines and changes nothing about the raid; the letter has no extension point for it, as the Framework's raid-home line (LM1) found. Low priority, after the
 /// Framework's lines, as the satellite's line always was.
 /// </summary>
 [HarmonyPatch(typeof(IncidentWorker_RaidEnemy), "GetLetterText")]
@@ -236,8 +238,9 @@ internal static class Patch_IncidentWorker_RaidEnemy_GetLetterText_RaidAims
 {
     static void Postfix(IncidentParms parms, ref string __result)
     {
-        if (__result == null || RaidAims.LetterLines(parms) is not { } lines) return;
-        __result += "\n\n" + lines;
+        if (__result == null) return;
+        if (MailEyes.LetterLine(parms) is { } knew) __result += "\n\n" + knew;
+        if (RaidAims.LetterLines(parms) is { } lines) __result += "\n\n" + lines;
     }
 }
 

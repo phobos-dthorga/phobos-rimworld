@@ -88,4 +88,24 @@
     <description>Their raiders' radios were made out on the way in: who sent them, and which home they go for.</description>
     <newer>Replace</newer>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- Radio 0.616.0 (docs/development/world/storyteller-timers.md, ST2 and ST3): what a hostile faction read of one of the colony's homes in its own plain mail. Its detail is how
+       many live there and whether anything was wrong. It ends after 20 days (MailEyesRule.HomeKnownDays), or once a raid of theirs on that home has told of it in its letter;
+       the colony hears of it then, and not before. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayReadInMail</defName>
+    <label>read in your mail</label>
+    <description>They read it in a report of the colony's own, sent in plain writing by radio: how many live there, and whether anything was wrong.</description>
+    <newer>Replace</newer>
+    <forgetWhenEnded>true</forgetWhenEnded>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
+  <!-- Radio 0.616.0 (ST3): one of theirs, a prisoner of the colony's, called them from a hand-held. It holds until the prisoner is one no longer. The colony hears the call only
+       where somebody was listening. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayPrisonerCalled</defName>
+    <label>told by the prisoner</label>
+    <description>One of theirs, held prisoner, called them by radio and said where.</description>
+    <newer>Extend</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 </Defs>

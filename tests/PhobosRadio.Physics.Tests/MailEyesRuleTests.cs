@@ -25,10 +25,21 @@ public class MailEyesRuleTests
     [Fact]
     public void Few_hands_and_bad_news_bring_them()
     {
-        Assert.True(MailEyesRule.HomeChance(2, false) > MailEyesRule.HomeChance(6, false));
-        Assert.True(MailEyesRule.HomeChance(6, false) > MailEyesRule.HomeChance(20, false));
-        Assert.True(MailEyesRule.HomeChance(20, true) > MailEyesRule.HomeChance(20, false));
-        Assert.True(MailEyesRule.HomeChance(1, true) <= 0.8);
+        Assert.True(MailEyesRule.HomeDraw(2, false) > MailEyesRule.HomeDraw(6, false));
+        Assert.True(MailEyesRule.HomeDraw(6, false) > MailEyesRule.HomeDraw(20, false));
+        Assert.Equal(0, MailEyesRule.HomeDraw(20, false));
+        Assert.True(MailEyesRule.HomeDraw(20, true) > 0);
+        Assert.True(MailEyesRule.HomeDraw(1, true) <= 1);
+    }
+
+    [Fact]
+    public void A_report_is_of_use_once_they_can_be_there_and_until_it_is_stale()
+    {
+        Assert.False(MailEyesRule.Fresh(0));
+        Assert.False(MailEyesRule.Fresh(MailEyesRule.RoadHoursLeast - 0.1));
+        Assert.True(MailEyesRule.Fresh(MailEyesRule.RoadHoursLeast));
+        Assert.True(MailEyesRule.Fresh(MailEyesRule.RoadHoursOver));
+        Assert.False(MailEyesRule.Fresh(MailEyesRule.RoadHoursOver + 0.1));
     }
 
     [Fact]

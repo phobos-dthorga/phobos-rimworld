@@ -1207,8 +1207,6 @@ public class RadioRulesDef : Def
     public int guestCallHour = 19;
     public int guestCallTicks = 420;
     public int guestCallGoodwill = 1;
-    /// <summary>The least time, in game hours, before a prisoner's people arrive after their call: the travel time when it is longer.</summary>
-    public float prisonerRaidMinHours = 6f;
 
     // The signal that should not be there (Radio 0.124.0; docs/development/radio-life-on-the-air.md, RN43). Authored, for the owner to revise.
     /// <summary>The hour of each colony's night the roll is made, and the chance for each step of the monolith's level, plus one.</summary>

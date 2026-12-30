@@ -74,6 +74,8 @@
         "date": "2026-12-29",
         "words": "The three threats now (card st-trouble); Hand both over, as I answered (card st-own-act)"
       },
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.616.0"}],
+      "tests": ["917", "1515", "1516", "3782", "3783"],
       "touches": [
         "src/PhobosRadio/Services/MailEyes.cs",
         "src/PhobosRadio/Services/RadioGuests.cs",

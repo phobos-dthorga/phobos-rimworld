@@ -1,3 +1,4 @@
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,8 @@ namespace Phobos.Radio.Services;
 /// Guests and prisoners on the radio (Radio 0.123.0; docs/development/radio-life-on-the-air.md, RN31). A guest of the colony whose faction
 /// talks and is in reach calls home from a station's desk in the evening: a little goodwill, and a better mood. A prisoner who gets hold of a
 /// hand-held calls their people, only where physics allows it: their set must reach a home station of ours with a repeater, and that
-/// repeater's chain a settlement of theirs. Then their people come for them, sooner than the storyteller would send anyone.
+/// repeater's chain a settlement of theirs. Then their people know where they are held, and it is a cause to come (<see cref="AttackReasonWorker_Prisoner"/>): no raid is made,
+/// timed or sized here (Radio 0.616.0; docs/development/world/storyteller-timers.md, ST3; until then we queued one).
 /// <para>Cost (the record's, stated before building): guests once a game day a home map, at the rules' hour: a walk over the map's pawns
 /// for guests, the reach list (kept an hour), the nearest free desk. Prisoners once a game hour a home map, only with their setting on: a
 /// walk over the prisoners; for one holding a set and not yet heard, one link sum to each repeater station's ends and, where one hears them,
@@ -52,7 +54,7 @@ public static class RadioGuests
             if (GenLocalDate.HourOfDay(map) == rules.guestCallHour) GuestsCallHome(map, rules);
             if (RadioMod.Settings.prisonerCalls) PrisonersLook(map, rules);
         }
-        if (prisonersCalled.Count > 0) prisonersCalled.RemoveWhere(pawn => pawn.Dead || pawn.Destroyed || !pawn.IsPrisoner);
+        if (prisonersCalled.Count > 0) prisonersCalled.RemoveWhere(static pawn => (pawn.Dead || pawn.Destroyed || !pawn.IsPrisoner) && Over(pawn));
     }
 
     // ---- Guests ----
@@ -132,7 +134,7 @@ public static class RadioGuests
 
     /// <summary>
     /// The prisoner's call, if physics carries it: their set to a home station of ours with a repeater, then that repeater's chain to one of
-    /// their faction's nearest settlements. Why it did not go, or null when it did (their people are coming).
+    /// their faction's nearest settlements. Why it did not go, or null when it did (their people know).
     /// </summary>
     public static string? TryCall(Pawn prisoner, CompRadio set, Faction faction, Map map, RadioRulesDef rules)
     {
@@ -163,35 +165,39 @@ public static class RadioGuests
             if (FactionDoctors.EndOf(settlement) is not { } end) continue;
             if (RelayNodes.OnwardMargin(repeater, new[] { end }, relays, rules.maxRelayHops, rules) is not { } margin
                 || rules.MarginBands.Classify(margin) == LinkOutcome.NoContact) continue;
-            ComeForThem(prisoner, faction, settlement, map, rules);
+            Heard(prisoner, faction, settlement, map);
             return null;
         }
         return "the repeater's chain reaches no settlement of theirs";
     }
 
-    /// <summary>Their people set out: a raid of that faction after the travel time from the settlement reached (at least the rules' hours). Only
-    /// a colonist listening hears the call, and then the player is warned.</summary>
-    private static void ComeForThem(Pawn prisoner, Faction faction, Settlement settlement, Map map, RadioRulesDef rules)
+    /// <summary>
+    /// Their people know from now on where the prisoner is held (Radio 0.616.0). It is a cause for a raid or a plan of theirs while the prisoner is held; when one comes, and
+    /// whether, is the storyteller's. Only a colonist listening hears the call, and then the player is told.
+    /// </summary>
+    private static void Heard(Pawn prisoner, Faction faction, Settlement settlement, Map map)
     {
-        int now = Find.TickManager.TicksGame;
-        int arrive = now + System.Math.Max((int)(rules.prisonerRaidMinHours * GenDate.TicksPerHour), RadioDiplomacy.TravelTicks(settlement.Tile, map.Tile));
-        IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
-        parms.faction = faction;
-        parms.forced = true;
-        Find.Storyteller.incidentQueue.Add(IncidentDefOf.RaidEnemy, arrive, parms, retryDurationTicks: GenDate.TicksPerDay);
-        string hours = (arrive - now).ToStringTicksToPeriod();
+        GameComponent_PhobosKnowledge? kit = GameComponent_PhobosKnowledge.Current;
+        kit?.Note(Known.Of(faction), Known.Of(prisoner), RadioGuestsDefOf.PhobosRadio_WayPrisonerCalled, Find.TickManager.TicksGame);
         if (RadioWatch.Of(map, fresh: true).FirstListener is { } listener)
         {
             RadioLog.Add(RadioLogKind.Urgent, "PhobosRadioPrisoner_Overheard".Translate(listener.LabelShort.Named("LISTENER"), prisoner.LabelShort.Named("PRISONER"),
                 faction.Name.Named("FACTION")).Resolve());
             Find.LetterStack.ReceiveLetter("PhobosRadioPrisoner_Label".Translate(prisoner.LabelShort.Named("PRISONER")),
                 "PhobosRadioPrisoner_Text".Translate(listener.LabelShort.Named("LISTENER"), prisoner.LabelShort.Named("PRISONER"), faction.Name.Named("FACTION"),
-                    settlement.LabelCap.Named("SETTLEMENT"), hours.Named("TIME")),
-                LetterDefOf.ThreatBig, new LookTargets(prisoner), faction);
+                    settlement.LabelCap.Named("SETTLEMENT")),
+                LetterDefOf.NegativeEvent, new LookTargets(prisoner), faction);
         }
         if (Seen.Wants("radio.prisoner-call", prisoner))
             Seen.Note("radio.prisoner-call", prisoner, faction.Name + " from " + settlement.LabelCap, null,
-                new[] { new KeyValuePair<string, double>("hours", (arrive - now) / (double)GenDate.TicksPerHour) });
+                new[] { new KeyValuePair<string, double>("known", kit != null && kit.Knows(Known.Of(faction), Known.Of(prisoner), RadioGuestsDefOf.PhobosRadio_WayPrisonerCalled) ? 1 : 0) });
+    }
+
+    /// <summary>No longer a prisoner: their people have nobody to come for. Always true, so it can stand in a removal's test.</summary>
+    private static bool Over(Pawn prisoner)
+    {
+        GameComponent_PhobosKnowledge.Current?.Forget(Known.Of(prisoner), RadioGuestsDefOf.PhobosRadio_WayPrisonerCalled);
+        return true;
     }
 
     /// <summary>Dev action: the selected prisoner calls now, with their set (or one given to them); why not, or null.</summary>
@@ -211,6 +217,8 @@ public static class RadioGuestsDefOf
     public static JobDef PhobosRadio_GuestCallHome = null!;
     public static ThoughtDef PhobosRadio_CalledHome = null!;
     public static HistoryEventDef PhobosRadio_GuestCalledHome = null!;
+    /// <summary>One of theirs, a prisoner of the colony's, called them (Radio 0.616.0).</summary>
+    public static PhobosWayOfLearningDef PhobosRadio_WayPrisonerCalled = null!;
 
     static RadioGuestsDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioGuestsDefOf));
 }

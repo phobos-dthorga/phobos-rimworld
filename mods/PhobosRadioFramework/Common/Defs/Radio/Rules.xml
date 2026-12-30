@@ -418,11 +418,10 @@
       <li>Cloth</li>
     </tradeNetGoods>
     <!-- Guests and prisoners (Radio 0.123.0; life on the air, RN31). Agent defaults, authored: guests call home at 19:00 for ten minutes, for
-         1 goodwill; a prisoner's people take at least six hours to come, longer when their settlement is further. -->
+         1 goodwill. A prisoner's call has no figure here since Radio 0.616.0: it gives their people a cause, and the storyteller decides the rest. -->
     <guestCallHour>19</guestCallHour>
     <guestCallTicks>420</guestCallTicks>
     <guestCallGoodwill>1</guestCallGoodwill>
-    <prisonerRaidMinHours>6</prisonerRaidMinHours>
     <!-- The signal that should not be there (Radio 0.124.0; life on the air, RN43). Agent defaults, authored: at 02:00, 3% for each step of
          the monolith's level plus one (3% before the monolith wakes, 15% at its last level). -->
     <strangeHour>2</strangeHour>

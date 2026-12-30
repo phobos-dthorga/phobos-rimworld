@@ -439,7 +439,9 @@ A town that gets one is 4 goodwill happier, once. **It works only once it is the
 | Satellite | Enemy towns near either end, half as often |
 | **Microwave, light, power line, by hand, or anything sealed** | **Nobody** |
 
-- **Only reports tell them anything.** A convoy may then be **ambushed** some hours later, and a home with few people **raided** a day or more later. At most one ambush in 8 days and one raid in 20.
+- **Only reports tell them anything.** The storyteller still picks when they come.
+- **A convoy** may be **ambushed** from 3 to 22 hours after its report, at most once in 8 days.
+- **A home**: for 20 days they know how many live there, and a raid's letter then says how they knew. Raiders by trade are drawn to one with **eight people or fewer**, or with trouble.
 - **Go another way than you wrote**, and you are not found.
 
 **Meet us half-way**: a town may ask you to meet its people on the way, until a day it names. A caravan there presses **Meet them** and trades as at the town. 4 goodwill the first time. **With False letters on, two in five are an enemy's trap.** Each has **two** things wrong:

@@ -36,4 +36,37 @@
     <strength>1</strength>
     <lastsDays>-1</lastsDays>
   </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- Radio 0.616.0 (docs/development/world/storyteller-timers.md, ST3): one of theirs the colony holds prisoner called them from a hand-held. It stands while the prisoner is
+       held, and is felt as a wrong done is. The second is the same for people who live by raiding, who hold only the reasons marked for them. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosRadio_ReasonPrisoner</defName>
+    <label>a prisoner who called them</label>
+    <description>One of theirs, held prisoner by the colony, reached them by radio and asked to be freed.</description>
+    <workerClass>Phobos.Radio.Services.AttackReasonWorker_Prisoner</workerClass>
+    <strength>2</strength>
+    <lastsDays>-1</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosRadio_ReasonPrisonerRaiders</defName>
+    <label>a prisoner who called them</label>
+    <description>One of theirs, held prisoner by the colony, reached them by radio and asked to be freed.</description>
+    <workerClass>Phobos.Radio.Services.AttackReasonWorker_Prisoner</workerClass>
+    <strength>2</strength>
+    <lastsDays>-1</lastsDays>
+    <byRaiders>true</byRaiders>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- Radio 0.616.0 (ST2): people who live by raiding read in the colony's own mail that few live at a home, or that something is wrong there. Its worker gives a share of the
+       strength by how few (MailEyesRule.HomeDraw); the fact itself ends after 20 days (MailEyesRule.HomeKnownDays). -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosRadio_ReasonReadMail</defName>
+    <label>what your mail told</label>
+    <description>They read in the colony's mail that few live at a home of its, or that something is wrong there.</description>
+    <workerClass>Phobos.Radio.Services.AttackReasonWorker_ReadMail</workerClass>
+    <strength>2</strength>
+    <lastsDays>20</lastsDays>
+    <byRaiders>true</byRaiders>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
 </Defs>

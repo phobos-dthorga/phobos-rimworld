@@ -131,7 +131,27 @@ It is opened by itself once it lies at the home it is for. If it is lost, what w
     <allowCaravanIncidentsWhichGenerateMap>true</allowCaravanIncidentsWhichGenerateMap>
   </WorldObjectDef>
 
-  <!-- The game's own ambush, by whoever read your mail or wrote a false letter. Nothing but the mail ever starts it. -->
+  <!-- Enemies who read where a caravan is (Radio 0.616.0; docs/development/world/storyteller-timers.md, ST2): an ordinary ambush any storyteller may pick, only while a report
+       they read is fresh and the caravan is still where it said. How often, by country, is the game's own ambush's days times a share (MailEyesRule.AmbushDaysShare), filled in
+       at start-up. The letter says which report it was. -->
+  <IncidentDef>
+    <defName>PhobosRadio_ReadMailAmbush</defName>
+    <label>ambush by whoever read your mail</label>
+    <category>ThreatBig</category>
+    <targetTags>
+      <li>Caravan</li>
+    </targetTags>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosReadMailAmbush</workerClass>
+    <pointsScaleable>true</pointsScaleable>
+    <minRefireDays>8</minRefireDays>
+    <letterLabel>Caravan ambushed</letterLabel>
+    <!-- The game fills in the caravan, what their people are called, and the faction. -->
+    <letterText>{0} has been ambushed by {1} from {2}!</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <tale>CaravanAmbushedByHumanlike</tale>
+  </IncidentDef>
+
+  <!-- The game's own ambush, by whoever wrote a false letter, at the place and on the day it named. Nothing but the letter ever starts it. -->
   <IncidentDef>
     <defName>PhobosRadio_MailAmbush</defName>
     <label>ambush</label>

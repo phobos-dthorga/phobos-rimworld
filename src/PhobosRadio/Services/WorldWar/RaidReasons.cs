@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Operations;
 using Phobos.Framework.WorldMap;
+using Phobos.Radio.Physics;
 using Phobos.Radio.Recon;
 using RimWorld;
 using RimWorld.Planet;
@@ -85,5 +87,46 @@ public class AttackReasonWorker_Hunger : AttackReasonWorker
     {
         if (from == null || from.Faction != faction || !LivingEconomy.Known(from) || LivingEconomy.Hardship(from) < ReconPictures.HardTimes) return;
         into.Add(new AttackMatter(Find.TickManager.TicksGame, from.Tile, "PhobosRadioAttackReason_Hunger".Translate(from.LabelCap.Named("TOWN")).Resolve()));
+    }
+}
+
+/// <summary>
+/// One of theirs the colony holds prisoner, who called them from a hand-held (Signals and Society 0.616.0; docs/development/world/storyteller-timers.md, ST3, slice st-s3; the
+/// owner's card st-own-act, "Hand both over"). It stands while the prisoner is held at a home of the colony's. Until then our own code queued a raid for it. Held by any faction
+/// with people: those who live by raiding hold it by a Def of their own, as every reason of theirs is.
+/// </summary>
+public class AttackReasonWorker_Prisoner : AttackReasonWorker
+{
+    public override void Held(Faction faction, Settlement? from, List<AttackMatter> into)
+    {
+        if (GameComponent_PhobosKnowledge.Current is not { } kit) return;
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome) continue;
+            foreach (Pawn prisoner in map.mapPawns.PrisonersOfColony)
+                if (prisoner.Faction == faction && kit.Known(Known.Of(faction), Known.Of(prisoner), RadioGuestsDefOf.PhobosRadio_WayPrisonerCalled) is { } call)
+                    into.Add(new AttackMatter(call.learned, map.Tile, "PhobosRadioAttackReason_Prisoner".Translate(prisoner.LabelShort.Named("PRISONER")).Resolve()));
+        }
+    }
+}
+
+/// <summary>
+/// Easy prey, by the colony's own mail (Signals and Society 0.616.0; ST2): people who live by raiding read that few live at a home, or that something is wrong there
+/// (<see cref="MailEyes.KnownOf"/>). The fewer, the more it draws them (<see cref="MailEyesRule.HomeDraw"/>). Nothing for a home with many hands and no trouble.
+/// </summary>
+public class AttackReasonWorker_ReadMail : AttackReasonWorker
+{
+    public override void Held(Faction faction, Settlement? from, List<AttackMatter> into)
+    {
+        if (!RadioMod.Settings.enemiesReadMail) return;
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome || MailEyes.KnownOf(faction, map) is not { } fact || fact.detail.Count < 2) continue;
+            (int people, bool trouble) = (fact.detail[0], fact.detail[1] != 0);
+            if (MailEyesRule.HomeDraw(people, trouble) is not (> 0 and var draw)) continue;
+            NamedArgument place = map.Parent.LabelCap.Named("PLACE");
+            into.Add(new AttackMatter(fact.learned, map.Tile, (people <= MailEyesRule.FewHands ? "PhobosRadioAttackReason_ReadFew".Translate(place)
+                : "PhobosRadioAttackReason_ReadTrouble".Translate(place)).Resolve(), (float)draw));
+        }
     }
 }

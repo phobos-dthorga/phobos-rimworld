@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.616.0] - 2026-12-30 - Draft
+
+What enemies learn from your mail and your prisoners no longer sends them at a time of ours (docs/development/world/storyteller-timers.md): slice st-s3, rows ST2 and ST3, on the owner's cards of 29 Dec 2026 ("The three threats now", "Hand both over, as I answered") and 30 Dec 2026 ("Its own ambush, storyteller picks").
+The hours a report stays fresh, the days they go by it, how readily the ambush comes and how strongly each cause is felt are agent-authored, for the owner to revise. No setting is added, removed or given a new default; the descriptions of "Enemies may read plain mail" and "Prisoners can call their people" say what they do now.
+
+### Changed
+
+- **A prisoner who calls their people no longer brings a raid within hours.** Their people now know where they are held, and have a cause to come for as long as you hold them. When the storyteller sends that faction, its raid may be for the prisoner, and the letter says so. Let the prisoner go and the cause is gone.
+- **An enemy who reads where your caravan is may lie in wait for it, when the storyteller picks it.** They have from 3 to 22 hours after the report, and only while the caravan is where it said it would be. Going another way than you wrote still saves you. The letter says which report they read.
+- **An enemy who reads how few live at one of your homes no longer sets out by itself a day later.** For 20 days they know. If the storyteller sends that faction to that home, its letter tells you how they knew. To people who live by raiding, a home with eight people or fewer, or with trouble, is easy prey and a reason to choose it.
+- **The warning about a prisoner's call gives no hours now**, because nobody knows them.
+
+### For modders
+
+- Two new ways of learning in the knowledge kit, PhobosRadio_WayReadInMail and PhobosRadio_WayPrisonerCalled, and three new reasons for a raid: PhobosRadio_ReasonPrisoner, PhobosRadio_ReasonPrisonerRaiders and PhobosRadio_ReasonReadMail.
+- A new ambush any storyteller may pick, PhobosRadio_ReadMailAmbush. Its days in each biome are filled in at start-up from the game's own ambush.
+- The radio rules lose prisonerRaidMinHours.
+- New dev action **Mail: the nearest enemy has read of this home**. **Mail: what was read is acted on now** is now **Mail: what was read on the road can be acted on now**, and **Mail: enemies have read of every caravan (ambush)** ambushes one.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. A raid already on its way for a prisoner still comes. What enemies had read before the update is kept: a caravan's report until it is stale, a home's for 20 days from the day it was read.
+
 ## [0.615.0] - 2026-12-30 - Draft
 
 When raiders find a repeater mast is the storyteller's (docs/development/world/storyteller-timers.md): slice st-s2, row ST1, on the owner's card of 29 Dec 2026, "The three threats now". Its chance, the most that many masts add up to and the days between are agent-authored, for the owner to revise.

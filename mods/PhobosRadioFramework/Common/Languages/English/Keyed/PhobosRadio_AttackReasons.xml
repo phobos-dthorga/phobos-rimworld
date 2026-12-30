@@ -5,4 +5,7 @@
   <PhobosRadioAttackReason_ClientTown>{TOWN}, which {CLIENT} took from them</PhobosRadioAttackReason_ClientTown>
   <PhobosRadioAttackReason_ClientWar>their war with {CLIENT}</PhobosRadioAttackReason_ClientWar>
   <PhobosRadioAttackReason_Hunger>food, as {TOWN} goes hungry</PhobosRadioAttackReason_Hunger>
+  <PhobosRadioAttackReason_Prisoner>{PRISONER}, whom you hold prisoner</PhobosRadioAttackReason_Prisoner>
+  <PhobosRadioAttackReason_ReadFew>easy prey, as your own mail told them how few live at {PLACE}</PhobosRadioAttackReason_ReadFew>
+  <PhobosRadioAttackReason_ReadTrouble>easy prey, as your own mail told them of trouble at {PLACE}</PhobosRadioAttackReason_ReadTrouble>
 </LanguageData>

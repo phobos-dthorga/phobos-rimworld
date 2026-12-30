@@ -234,8 +234,8 @@ little certainty**, about 1% an hour or more.
 - **Jam it**, or **hold a broadcast evening of your own** that day: then nobody hears it, and your listeners grow surer.
 - **Find a pirate station and take it.** With a **Yagi beam** on the map, three nights of listening show its place on the world map. Take it, and it is silent for 60 days.
 
-**Prisoners can call their people** (a setting, off): one who still wears a hand-held, or finds one in their room, may call a rescue, once. It must reach a station of yours **with the repeater upgrade** and through it a
-town of theirs. If somebody is listening, you are warned.
+**Prisoners can call their people** (a setting, off): one who still wears a hand-held, or finds one in their room, may call for rescue, once. It must reach a station of yours **with the repeater upgrade** and through it a
+town of theirs. **While you hold them, their people have a cause to come**: a raid's letter may name the prisoner. If somebody is listening, you are told of the call.
 
 **Strange signals at night** (needs Anomaly; a setting, off): now and then at 02:00 somebody who listens hears what should not be there. Mood only: **-3** for a day, or **-8** for three for the voice of one of your own dead.
 

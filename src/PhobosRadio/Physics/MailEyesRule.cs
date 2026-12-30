@@ -27,17 +27,30 @@ public static class MailEyesRule
 
     // ---- What they do about it ----
 
-    /// <summary>How long they take to get to a road, in hours, and to a home, in days; and how long they then wait for somebody to come by, in hours.</summary>
-    public const int RoadHoursLeast = 3, RoadHoursMost = 10, HomeHoursLeast = 24, HomeHoursMost = 72, WaitHours = 12;
-    /// <summary>The fewest days between two attacks for what was read: on the road, and at home.</summary>
-    public const int RoadEveryDays = 8, HomeEveryDays = 20;
-    /// <summary>They come with whoever is at hand, not with all they have.</summary>
-    public const double HomeStrength = 0.75;
+    /// <summary>How long they take to get to a road, in hours, and how long after it was written a report still says where a caravan is.</summary>
+    public const int RoadHoursLeast = 3, RoadHoursOver = 22;
+    /// <summary>The fewest days between two ambushes for what was read on the road.</summary>
+    public const int RoadEveryDays = 8;
+    /// <summary>How long they go by what they read of a home, in days: people come and go.</summary>
+    public const int HomeKnownDays = 20;
+    /// <summary>The days between two ambushes for a report read, as a share of the days between two of the game's own in the same country: about one in twenty days there, so
+    /// about even odds in the hours a report is fresh. They know where to look, and for how long.</summary>
+    public const float AmbushDaysShare = 0.05f;
+
+    /// <summary>Whether enough time has gone by for them to get there, and not so much that the report says nothing any more.</summary>
+    public static bool Fresh(double hours) => hours >= RoadHoursLeast && hours <= RoadHoursOver;
+
     /// <summary>How far from where a report was written they look, in tiles.</summary>
     public const double LooksTiles = 10;
 
-    /// <summary>The chance that a report read from a home brings them to it: it says how many live there, and whether anything is wrong.</summary>
-    public static double HomeChance(int people, bool trouble) => Math.Clamp((people <= 4 ? 0.6 : people <= 8 ? 0.35 : 0.15) + (trouble ? 0.2 : 0), 0, 0.8);
+    /// <summary>
+    /// How strongly a report read from a home draws people who live by raiding, 0 to 1: it says how many live there, and whether anything is wrong. Nothing for a home with many
+    /// hands and no trouble.
+    /// </summary>
+    public static double HomeDraw(int people, bool trouble) => Math.Clamp((people <= FewestHands ? 0.6 : people <= FewHands ? 0.35 : 0) + (trouble ? 0.2 : 0), 0, 1);
+
+    /// <summary>How many living at a home are few enough to say so, and how many are very few.</summary>
+    public const int FewHands = 8, FewestHands = 4;
 
     /// <summary>
     /// Whether they find a caravan they have read of: near where it wrote from, or farther on the way it said it was going. One that has turned aside, or had said nothing of
