@@ -1,8 +1,9 @@
 # Tall things have height: the design of slice hm-s12 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM410 to HM431, slice hm-s12 in four pieces. **Designed:** a height in metres
-for stacks, towers and columns; a stack that carries smoke off the yard; pilots who steer round; a plume others learn from; an aerial
-on a stack. **Waits on:** a stack's picture, and the owner's go. No other slice need come first.
+**Status (30 Dec 2026):** rows HM410 to HM431, slice hm-s12 in four pieces. **Built:** hm-s12.1, a height in metres and red lights from
+30 m (Framework 0.1020.0, Signals and Society 0.618.0, Chemistry 0.32.0). **Has its go:** hm-s12.3, pilots who steer round and a plume
+others learn from. **Designed, no go:** a stack that carries smoke off the yard (hm-s12.2, which waits on its picture too) and an aerial on
+a stack (hm-s12.4).
 
 **What this is:** the full design of "Tall things have height" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM45 to HM49 there).
@@ -16,7 +17,7 @@ unsourced; **[mine]** the agent's arithmetic.
 - **Pilots always steer round** [O, by card]: "I've found the AI for aircraft in the game to be rather terrible when it comes to
   pathfinding." So nothing here asks an aircraft to find a path, and nothing is ever struck (HM417).
 - **Others may learn that a works is running from its plume** [O, by card]. It is knowledge, which ages; it never sizes or starts a raid.
-- **No building of ours has a height today** [code], but for radio masts and radars, which keep theirs for radio alone.
+- **No building of ours had a height before hm-s12.1** [code], but for radio masts and radars, which kept theirs for radio alone.
 - **Our plants' smoke is only a picture** [code: "nothing in play reads it"]. World pollution carried downwind exists, for towns' halls
   only.
 - **No aerial can be mounted on another building today** [code]. HM424 is new, and was found in no radio record.
@@ -28,6 +29,17 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM410 | **A Def says how tall it is**, in metres, in one small extension of the core's. Ours [A]: a plant's own flue 8; a brick stack 30; a great stack 60, raised by an upgrade to 90; crude column 25; blast furnace 35; cooling tower 60; gantry crane 40. For scale: Hazelwood's eight stood 137 m [S] | The ground of every row below | None |
 | HM411 | **A mast's own height stays where it is**: the radio reads its own figure, and the extension reads that, so no thing has two heights | **Stops** two truths | None |
 | HM412 | **Red lights from 30 m** [O, already the rule for radars], by the same lamps [code, `ObstructionLights`]. They are for looks and for those who see the works by night (HM421) | **Noticed by** the night | None |
+
+**As built (hm-s12.1, 30 Dec 2026; the choices are the agent's [A]):**
+
+- **The height is one line on a Def, a comp**, `CompProperties_PhobosHeight` (`docs/framework-modding.md`), not a bare extension: it joins the
+  map's list of tall things, lights its own lamps, and takes the figure `heightMetres` from an upgrade, as a mast's taller tower does.
+- **Radio masts, dishes, radars and stations answer for themselves** (`IPhobosTall`), by the figure their radio works by. A Def that has one
+  of them and the comp too is a config error, so nothing has two heights. The hills under a radar are not counted: this is height above
+  its own ground.
+- **Only the lime kiln has a figure today**, 8 m. The stacks, the column, the furnace, the tower and the crane take theirs with their pieces.
+- **The coast station's mast is 30 m and had no lights**; it has one now, on the lamp its picture always showed.
+- **The information card says the height.** Nothing else about a low thing changes.
 
 ## A stack (hm-s12.2; HM413 to HM416)
 

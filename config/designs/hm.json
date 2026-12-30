@@ -434,14 +434,21 @@
       "id": "hm-s12",
       "name": "Tall things have height: a stack lifts smoke off the yard, pilots steer round it, a plume is seen from far, and it may carry an aerial",
       "state": "firm",
-      "waits": ["pictures of two stacks (for hm-s12.2)"],
+      "go": {"date": "2026-12-30", "words": "Build slices hm-s12.1 and hm-s12.3 of \"Huge machines and process machinery\" in phobos-rimworld, in that order"},
+      "waits": ["the go covers hm-s12.1 and hm-s12.3 only: the stack (hm-s12.2) and the aerial (hm-s12.4) each ask their own", "pictures of two stacks (for hm-s12.2)"],
       "rows": ["HM45-HM49", "HM410-HM428"],
       "pieces": [
         {
           "id": "hm-s12.1",
           "name": "A height in metres on a Def, and red lights from 30 m",
           "rows": ["HM410-HM412"],
-          "touches": ["src/PhobosFramework/Buildings/"]
+          "tests": ["3857", "3858"],
+          "touches": ["src/PhobosFramework/Buildings/", "src/PhobosRadio/Comps/", "mods/PhobosChemistry/"],
+          "built": [
+            {"mod": "PhobosFramework", "version": "0.1020.0"},
+            {"mod": "PhobosRadioFramework", "version": "0.618.0"},
+            {"mod": "PhobosChemistry", "version": "0.32.0"}
+          ]
         },
         {
           "id": "hm-s12.2",

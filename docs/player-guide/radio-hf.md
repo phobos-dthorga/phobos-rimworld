@@ -137,7 +137,7 @@ beacons heard**.
 - **To hear them, fit the MF receiver** to a base station, a radio terminal or the HF station, **and the MF whip to a mast on its coax**
   (after HF radio; 10 steel, 1 component). **Both only listen.**
 - **To send on them, build a coast station** (after HF radio): a tall mast on a 2 by 2 pad, with its transmitter hut and a desk. It sends a
-  kilowatt.
+  kilowatt. At night and in fog a red light burns at the top of its mast, 30 m up.
 - **Build it near the shore.** By day its signal runs along the sea for hundreds of kilometres, much less far over land. By night it
   also comes down from the sky, farther away.
 - **It sends your sea forecast to the ports nearby, every 4 hours**, reading as far ahead as your best harbour board

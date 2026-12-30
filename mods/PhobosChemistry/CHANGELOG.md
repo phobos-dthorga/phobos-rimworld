@@ -4,6 +4,19 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-30 - Draft
+
+Needs D'thorga Framework 0.1020.0. The lime kiln has a height, slice hm-s12.1 (docs/development/machines-and-chemistry/tall-things.md, HM410). The figure is the agent's, authored, for the owner to revise.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **The lime kiln's flue stands 8 m high**, as its information card says. That is too low for red lights, and for any aircraft to mind.
+
+### Save compatibility
+
+- Safe to update or go back mid-game, together with D'thorga Framework.
+
 ## [0.30.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1018.0. The step that turns carborane amine into lithium amine, slice fc-s18 of the fine chemicals works

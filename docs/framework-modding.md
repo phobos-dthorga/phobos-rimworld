@@ -412,6 +412,24 @@ A blast that removes buildings, such as a nuclear strike, should not hit a vehic
   The design and its sources: [nuclear strikes, vehicles and people](development/world/nuclear-strike-effects.md).
 - **A taker of your own** implements `ILargeBlastTaker` and calls `LargeBlasts.Register` once at startup.
 
+## How tall a building stands (Framework 0.1020.0)
+
+**One line on a building's Def says how high its top is, in metres:**
+
+```xml
+<li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight">
+  <metres>35</metres>
+  <top>(0, 0, 4.2)</top>
+</li>
+```
+
+- **From 30 m it carries steady red lights** in the dark and in fog, with more part way up above 45 m. `top` is where they stand: its top, in
+  cells from the middle of its picture, with the building facing north.
+- **An upgrade with the figure `heightMetres`** makes it taller.
+- **Don't add it to a radio mast, a dish or a radar of ours**: those have their height already, and a second one is a config error.
+- In C#, `TallThings.On(map)` lists every tall thing on a map, and `TallThings.Of(thing)` or `Of(def)` says how tall one is. A comp of your
+  own joins the list with `IPhobosTall`.
+
 ## Bulk goods: bins, silos and loose grain (Framework 0.182.0)
 
 A building with a bulk store (`CompProperties_PhobosBulkStore`) holds loose goods by the kilogram, not as stacks: a field bin, a silo.

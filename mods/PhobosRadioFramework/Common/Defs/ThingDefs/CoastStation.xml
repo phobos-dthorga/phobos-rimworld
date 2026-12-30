@@ -72,6 +72,8 @@
         <noiseFigureDb>10</noiseFigureDb>
         <antennaGainDbi>-1</antennaGainDbi>
         <antennaHeightMetres>30</antennaHeightMetres>
+        <!-- The red lamp at the mast's top in the picture, from the picture's middle: 80 of 2,048 pixels down, over 16 cells. -->
+        <mastTop>(0, 0, 7.375)</mastTop>
         <engageSound>PhobosRadio_SquelchStation</engageSound>
       </li>
       <!-- LR66: the weather radar (Upgrades.xml). -->

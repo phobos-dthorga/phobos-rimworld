@@ -63,6 +63,8 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_LimeKiln</plant></li>
       <!-- Firelight while it is hot, whatever its electricity does. -->
       <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>6</glowRadius><glowColor>(255,146,64,0)</glowColor></li>
+      <!-- Its own flue (HM410): too low for red lights, or for an aircraft to mind. -->
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>8</metres></li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
     <modExtensions>

@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.618.0] - 2026-12-30 - Draft
+
+Needs D'thorga Framework 0.1020.0. The masts tell the rest of the game how tall they are, slice hm-s12.1 (docs/development/machines-and-chemistry/tall-things.md, HM411 and HM412). Their radio is as it was: each keeps the one height its signal is worked out by.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **A coast station's mast carries a red light at its top**, at night and in fog. It is 30 m tall, and the tall radar masts already had theirs. The lamp was in its picture all along, and never lit.
+
+### For modders
+
+- **mastTop on CompProperties_Radio** says where a station's own mast has its top, for its red light. Antennas, dishes, radars and stations each answer as IPhobosTall.
+
+### Save compatibility
+
+- Safe to update or go back mid-game, together with D'thorga Framework.
+
 ## [0.617.1] - 2026-12-30 - Draft
 
 One line for D'thorga Vehicles 0.205.0's new research, slice gs-s6.1 (docs/development/aircraft/vehicle-ac130u.md, GS39). No setting is added, removed or given a new default.

@@ -2,19 +2,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Phobos.Framework;
+using Phobos.Framework.Buildings;
+using Phobos.Framework.Effects;
 using Phobos.Framework.Items;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.Sound;
 
 namespace Phobos.Radio;
 
 /// <summary>A radio: a hand-held (worn apparel) or a base station (a powered building).</summary>
-public class CompProperties_Radio : CompProperties
+public class CompProperties_Radio : CompProperties, IPhobosTallProps
 {
+    /// <summary>A station stands to its own aerial's height (Radio 0.618.0, HM411); a hand-held or a set in a vehicle stands nowhere.</summary>
+    double IPhobosTallProps.TallMetres => isStation ? antennaHeightMetres : 0.0;
+
     public List<BandDef> bands = new();
     public ModeDef? mode;
     public float transmitPowerWatts = 5f;
@@ -32,6 +38,9 @@ public class CompProperties_Radio : CompProperties
         return antennaGainDbi;
     }
     public float antennaHeightMetres = 1.5f;
+    /// <summary>Where a station's own mast has its top, in cells from the middle of its picture (x east, z north, facing north): its red light from 30 m
+    /// stands there (Radio 0.618.0, HM412). None by default.</summary>
+    public Vector3? mastTop;
     /// <summary>Its built-in antenna lies flat (Radio 0.545.0): a listening post's long wire. Whips and masts stand upright.</summary>
     public bool antennaHorizontal;
 
@@ -119,7 +128,7 @@ public class CompProperties_Radio : CompProperties
     }
 }
 
-public class CompRadio : ThingComp
+public class CompRadio : ThingComp, IPhobosTall
 {
     private const int RareTicks = 250;
     private bool transmitting;
@@ -129,6 +138,9 @@ public class CompRadio : ThingComp
 
     /// <summary>A station in use: in touch with someone, so it sends for the mode's duty cycle (the lamp and needle, Radio 0.6.0).</summary>
     public bool Transmitting => transmitting;
+
+    Thing IPhobosTall.TallThing => parent;
+    double IPhobosTall.TallMetres => ((IPhobosTallProps)Props).TallMetres;
 
     public CompProperties_Radio Props => (CompProperties_Radio)props;
     public ModeDef Mode => Props.mode!;
@@ -285,6 +297,8 @@ public class CompRadio : ThingComp
     public override void CompTickRare()
     {
         if (!Props.isStation || !parent.Spawned) return;
+        // Radio 0.618.0 (HM412): red lights on a mast of its own, whether it works or not, as on a radar's.
+        if (Props.mastTop is { } top) BuildingFx.ObstructionLights(parent, Props.antennaHeightMetres, TallThings.InPicture(parent, top));
         var net = RadioNet.For(parent.Map);
         var powerComp = parent.TryGetComp<CompPowerTrader>();
         var power = Services.RadioFlare.PowerOf(parent);
@@ -334,7 +348,11 @@ public class CompRadio : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         bandsKept = false;
-        if (Props.isStation && parent is Building) Phobos.Framework.Environment.MapRegistry<CompRadio>.Add(parent.Map, this);
+        if (Props.isStation && parent is Building)
+        {
+            Phobos.Framework.Environment.MapRegistry<CompRadio>.Add(parent.Map, this);
+            TallThings.Join(this);
+        }
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -343,6 +361,7 @@ public class CompRadio : ThingComp
         if (Props.isStation)
         {
             Phobos.Framework.Environment.MapRegistry<CompRadio>.Remove(map, this);
+            TallThings.Leave(this, map);
             // Radio 0.590.2: and the net gathers its stations again before it is next asked, or for up to a second it still names one that has left.
             Services.RadioNet.For(map)?.MarkDirty();
         }

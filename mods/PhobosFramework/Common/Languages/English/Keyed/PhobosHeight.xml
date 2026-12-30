@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A tall building's height on its information card (0.1020.0, slice hm-s12.1). -->
+  <PhobosHeight_Label>Height</PhobosHeight_Label>
+  <PhobosHeight_Metres>{METRES} m</PhobosHeight_Metres>
+  <PhobosHeight_Desc>How high its top stands above the ground. Aircraft pass over it higher, and none runs in low through it. From 30 m it carries red lights in the dark and in fog.</PhobosHeight_Desc>
+</LanguageData>

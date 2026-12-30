@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Buildings;
 using Phobos.Framework.Effects;
 using Phobos.Framework.Emitters;
 using Phobos.Framework.Rules;
@@ -18,8 +19,10 @@ namespace Phobos.Radio;
 /// (<see cref="RadarRule"/>): a frequency, a peak power, one antenna that sends and hears, a receiver's bandwidth and noise figure, and the
 /// height of its mast. XML first, so another modder adds a radar with a Def. Every figure on the shipped radars is authored and says so.
 /// </summary>
-public class CompProperties_Radar : CompProperties
+public class CompProperties_Radar : CompProperties, IPhobosTallProps
 {
+    double IPhobosTallProps.TallMetres => mastMetres;
+
     public float megahertz = 3000f;
     public float peakPowerWatts = 100000f;
     public float antennaGainDbi = 33f;
@@ -60,7 +63,7 @@ public class CompProperties_Radar : CompProperties
 /// <para>Cost: a roof look over its footprint once a rare tick; the antenna is one mesh drawn a frame while on screen; the sums are asked by
 /// the radar picture only.</para>
 /// </summary>
-public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote, IPhobosSendingBuilding
+public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote, IPhobosSendingBuilding, IPhobosTall
 {
     /// <summary>The taller tower's figure, the antenna's height in metres (RadioUpgrades.HeightMetres).</summary>
     public const string TowerFigure = RadioUpgrades.HeightMetres;
@@ -148,6 +151,10 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote, I
     /// <summary>The antenna's height over the plain: its mast (a taller tower if fitted) and its tile's hills.</summary>
     public double HeightMetres => HeightWith(RadioUpgrades.Figure(parent, TowerFigure, Props.mastMetres));
 
+    // Radio 0.618.0 (HM411): how tall it stands is its mast or its tower, never the hills under it.
+    Thing IPhobosTall.TallThing => parent;
+    double IPhobosTall.TallMetres => RadioUpgrades.Figure(parent, TowerFigure, Props.mastMetres);
+
     private double HeightWith(float mastMetres) => mastMetres + (parent.Spawned ? RelayNode.SiteOf(parent.Map.Tile) : 0.0);
 
     /// <summary>The noise its receiver hears, in dBm.</summary>
@@ -197,6 +204,7 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote, I
         LookAtWeatherAndJamming();
         MapComponent_PhobosRadar.For(parent.Map).Add(this);
         SendingBuildings.Join(parent, this);
+        TallThings.Join(this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -204,6 +212,7 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote, I
         base.PostDeSpawn(map, mode);
         MapComponent_PhobosRadar.For(map).Remove(this);
         SendingBuildings.Leave(this, map);
+        TallThings.Leave(this, map);
     }
 
     /// <summary>Destroyed, not only taken down: a fix on it goes with it (Radio 0.485.0), as it did when the comp held it.</summary>

@@ -1,9 +1,9 @@
 # Huge machines and process machinery: how to have more of both (30 Dec 2026)
 
-**Status (30 Dec 2026):** the survey and hub of list `hm` (rows HM1 to HM74); no machine of it is made. **Designed in full, in twelve
+**Status (30 Dec 2026):** the survey and hub of list `hm` (rows HM1 to HM74); only how tall a thing stands (hm-s12.1) is built. **Designed in full, in twelve
 records of their own:** slices hm-s1 to hm-s15, every one. **Still sketches:** walking the pit's floor (hm-s16), and a crane that runs away (hm-s17), on the back bench.
 **Waits on:** the owner's go, slice by slice.
-**Has its go:** hm-s15's three pieces that cost nothing, hm-s15.1 to hm-s15.3 (the owner's card of 30 Dec 2026).
+**Has its go (30 Dec 2026):** hm-s15.1 to hm-s15.3, hm-s12.1 and hm-s12.3.
 
 ## The twelve full designs (30 Dec 2026)
 

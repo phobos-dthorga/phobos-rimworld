@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1020.0] - 2026-12-30 - Draft
+
+A building can say how tall it is, slice hm-s12.1 (docs/development/machines-and-chemistry/tall-things.md, HM410 to HM412), on the owner's go of 30 Dec 2026. It is what later pieces read: aircraft that pass over tall things, and a works seen from far.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **A tall building shows its height on its information card.** The first is D'thorga Chemistry's lime kiln, with a flue of 8 m.
+
+### For modders
+
+- **CompProperties_PhobosHeight says how high a building's top stands**, in metres. From 30 m it gets steady red lights at night and in fog. It is written up in docs/framework-modding.md, How tall a building stands.
+- **IPhobosTall and TallThings** list the tall things on a map, for a comp that knows its own height. A Def with two heights is a config error.
+
 ## [0.1018.0] - 2026-12-30 - Draft
 
 The plant engine can turn one element into another where a neutron source drives it, slice fc-s18 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, rows FC53 to FC55, FC59 and FC70), with phobos-modkit 1.368.0. The owner's go of 30 Dec 2026: "Go for fc-s18 now, plan the other two". Nothing changes in play: no works uses it yet.

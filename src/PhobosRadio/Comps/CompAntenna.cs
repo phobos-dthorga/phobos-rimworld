@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Buildings;
 using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -8,8 +9,10 @@ using Verse;
 namespace Phobos.Radio;
 
 /// <summary>An antenna building: parameters, not a simulation, as the design says.</summary>
-public class CompProperties_Antenna : CompProperties
+public class CompProperties_Antenna : CompProperties, IPhobosTallProps
 {
+    double IPhobosTallProps.TallMetres => heightMetres;
+
     public List<BandDef> bands = new();
     public float gainDbi;
     public float heightMetres = 3f;
@@ -85,9 +88,13 @@ public class BandGain
     public float gainDbi;
 }
 
-public class CompAntenna : ThingComp, IPhobosUpgradeNote
+public class CompAntenna : ThingComp, IPhobosUpgradeNote, IPhobosTall
 {
     public CompProperties_Antenna Props => (CompProperties_Antenna)props;
+
+    // Radio 0.618.0 (HM411): the height its radio works by, with its taller pole or tower.
+    Thing IPhobosTall.TallThing => parent;
+    double IPhobosTall.TallMetres => RadioUpgrades.Figure(parent, RadioUpgrades.HeightMetres, Props.heightMetres);
 
     private readonly List<BandDef> bands = new();
     /// <summary>Which feeding <see cref="bands"/> was last filled for (1 as an upright, 2 otherwise; 0 for not yet): a cache, not saved,
@@ -115,12 +122,14 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote
         base.PostSpawnSetup(respawningAfterLoad);
         bandsFor = 0;
         DirectionFinding.MastChanged(parent);
+        TallThings.Join(this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
         DirectionFinding.MastChanged(parent);
+        TallThings.Leave(this, map);
     }
 
     public override void PostExposeData()

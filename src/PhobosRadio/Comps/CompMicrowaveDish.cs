@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Buildings;
 using Phobos.Framework.WorldMap;
 using Phobos.Framework.Effects;
 using Phobos.Framework.Upgrades;
@@ -16,8 +17,10 @@ namespace Phobos.Radio;
 /// A microwave dish (Radio 0.151.0; docs/development/radio-data-links.md, DL22): its size decides its gain on every band, and its height the horizon. The
 /// radio behind it is its band's (<see cref="BandDef.microwaveRadio"/>). XML first, so another modder adds a dish with a Def. Figures authored.
 /// </summary>
-public class CompProperties_MicrowaveDish : CompProperties
+public class CompProperties_MicrowaveDish : CompProperties, IPhobosTallProps
 {
+    double IPhobosTallProps.TallMetres => heightMetres;
+
     /// <summary>How wide the reflector is, in metres.</summary>
     public float diameterMetres = 0.6f;
     /// <summary>How high it stands on its own mount, in metres; on a mast or at a post, the mast's height counts instead.</summary>
@@ -49,7 +52,7 @@ public class CompProperties_MicrowaveDish : CompProperties
 /// are <see cref="Backbone"/>'s.
 /// <para>Cost: a roof look over its footprint once a rare tick; one mesh a frame while on screen.</para>
 /// </summary>
-public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
+public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote, IPhobosTall
 {
     /// <summary>How fast the head turns, in degrees a tick (authored, for looks).</summary>
     const float TurnDegreesPerTick = 0.35f;
@@ -61,6 +64,10 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
 
     public CompProperties_MicrowaveDish Props => (CompProperties_MicrowaveDish)props;
 
+    // Radio 0.618.0 (HM411): its own mount, or the taller tower it is fitted on.
+    Thing IPhobosTall.TallThing => parent;
+    double IPhobosTall.TallMetres => RadioUpgrades.Figure(parent, RadioUpgrades.HeightMetres, Props.heightMetres);
+
     /// <summary>What keeps it from working, or null.</summary>
     public BackboneState? Fault => roofed ? BackboneState.Roofed : parent.IsBrokenDown() ? BackboneState.Broken
         : power is { PowerOn: false } ? BackboneState.NoPower : null;
@@ -71,12 +78,14 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
         power = parent.GetComp<CompPowerTrader>();
         LookAtRoof();
         Backbone.MarkDirty();
+        TallThings.Join(this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
         Backbone.MarkDirty();
+        TallThings.Leave(this, map);
     }
 
     public override void CompTickRare()
