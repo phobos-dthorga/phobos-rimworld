@@ -220,6 +220,35 @@
    ]
   },
   {
+   "id": "sv-staying-parts",
+   "question": "Should people who are only staying with you be given cures and upgraded parts as guests, not as colonists?",
+   "context": "Somebody staying for a quest, or lent by a client state, counts as a guest for neural stacks, because they take the stack home. For body parts they still count as colonists: with your colonists on upgrades, a guest may walk off with your bionic leg.",
+   "options": [
+    {
+     "id": "as-guests",
+     "label": "As guests, for parts as well",
+     "detail": "They follow your guests' step and grade for cures, upgrades and missing parts. Your own button on one of them still wins. A worker you have for a year keeps a missing leg unless you say otherwise."
+    },
+    {
+     "id": "missing-only",
+     "label": "Missing parts as colonists, the rest as guests",
+     "detail": "A lost leg is still replaced as for a colonist, since they work for you meanwhile. Cures and upgrades follow the guests' choice."
+    },
+    {
+     "id": "as-now",
+     "label": "Leave it as it is",
+     "detail": "They count as colonists for parts, and take home whatever was fitted."
+    }
+   ],
+   "lean": "missing-only",
+   "why": "A person without a leg does little for you while they stay, but a swap of a healthy part is a gift to another town.",
+   "from": "docs/development/medical/stacks-and-standing-care.md",
+   "asked": "2026-12-31",
+   "slices": [
+    "sv-s26"
+   ]
+  },
+  {
    "id": "hm-next-build",
    "question": "Which of the huge machines should be built next?",
    "context": "Everything that could be built without a bought picture and without a question for you is built. Each of these is designed, and waits only for your yes and for its pictures. A picture costs about US$0.05 a try, two tries each; the exact price is shown to you before anything is bought.",
@@ -466,6 +495,146 @@
    "asked": "2026-12-30",
    "slices": [
     "hm-s15.8"
+   ]
+  },
+  {
+   "id": "sv-care-go",
+   "question": "The care sheet is planned: shall I build it, and how far in the first go?",
+   "context": "One page called Care. Groups of people down the side, what the doctors do unasked across the top, and who waits for what underneath. You asked for this plan by card on 30 Dec. A page where every button works, with invented people: https://claude.ai/artifact/EhC5saCCdyRwULfd6GzXhu",
+   "options": [
+    {
+     "id": "first-two",
+     "label": "The sheet and your own groups",
+     "detail": "The page itself, who waits for operations and stacks, and groups such as your fighters, made in three clicks. Each works by itself, so the sheet comes first."
+    },
+    {
+     "id": "sheet-only",
+     "label": "The sheet only",
+     "detail": "The page with the game's own groups. You try it, then say whether the rest is worth it."
+    },
+    {
+     "id": "all-six",
+     "label": "All six slices",
+     "detail": "Also parts that wait, a number kept back, one Care button on each person, and costly medicine by group."
+    },
+    {
+     "id": "not-now",
+     "label": "Not now",
+     "detail": "Nothing is built; the plan stays."
+    }
+   ],
+   "lean": "first-two",
+   "why": "The groups are where most of the work for 60 people goes, and the other four are small additions once these are in.",
+   "from": "docs/development/medical/care-sheet.md",
+   "asked": "2026-12-31",
+   "slices": [
+    "sv-s26"
+   ]
+  },
+  {
+   "id": "sv-care-bar",
+   "question": "Should the bottom bar have a Care button from the start?",
+   "context": "The care sheet also opens from the health tab and by a key you set. A setting shows or hides the button either way.",
+   "options": [
+    {
+     "id": "on",
+     "label": "Yes, shown at first",
+     "detail": "One more button on the bar. You can hide it in the settings."
+    },
+    {
+     "id": "off",
+     "label": "No, hidden at first",
+     "detail": "You open the sheet from a person's health tab, or switch the button on."
+    }
+   ],
+   "lean": "on",
+   "why": "A page nobody finds helps nobody.",
+   "from": "docs/development/medical/care-sheet.md",
+   "asked": "2026-12-31",
+   "slices": [
+    "sv-s26"
+   ]
+  },
+  {
+   "id": "sv-care-who",
+   "question": "Who may be in a care group of your own?",
+   "context": "For example your fighters, given bionic parts while everybody else gets prosthetics. A person is in one group at most, and their own button still wins.",
+   "options": [
+    {
+     "id": "colonists",
+     "label": "Colonists only",
+     "detail": "Slaves, prisoners and guests follow their own rows. If a colonist is enslaved, the group waits for them to come back."
+    },
+    {
+     "id": "with-slaves",
+     "label": "Colonists and slaves",
+     "detail": "A trusted slave can be served with the fighters."
+    },
+    {
+     "id": "anyone",
+     "label": "Anyone on the map",
+     "detail": "Prisoners and guests too."
+    }
+   ],
+   "lean": "colonists",
+   "why": "One slave or prisoner worth a leg can still be set by their own button, and the groups stay easy to understand.",
+   "from": "docs/development/medical/care-sheet.md",
+   "asked": "2026-12-31",
+   "slices": [
+    "sv-s26"
+   ]
+  },
+  {
+   "id": "sv-care-back",
+   "question": "When you keep some parts back for yourself, does that also hold back a part for somebody who has lost one?",
+   "context": "Say you keep 2 bionic legs back. A colonist loses a leg, and those 2 are the last in stock.",
+   "options": [
+    {
+     "id": "no",
+     "label": "No, a lost part is always replaced",
+     "detail": "Keeping back only holds up upgrades, cures and neural stacks."
+    },
+    {
+     "id": "yes",
+     "label": "Yes, those are mine to give",
+     "detail": "They go without until you order it or make more."
+    }
+   ],
+   "lean": "no",
+   "why": "Nobody should lack a leg while one lies in stock.",
+   "from": "docs/development/medical/care-sheet.md",
+   "asked": "2026-12-31",
+   "slices": [
+    "sv-s26"
+   ]
+  },
+  {
+   "id": "sv-care-one-button",
+   "question": "Should each person's care buttons become one Care button?",
+   "context": "There can be four on a person now: how far the doctors may go, new parts, whose grade of parts, and the neural stack.",
+   "options": [
+    {
+     "id": "one",
+     "label": "One Care button",
+     "detail": "It lists every choice, as the small one on the health tab does from Medical 0.60.0. One more click to change one person."
+    },
+    {
+     "id": "apart",
+     "label": "Keep them apart",
+     "detail": "As now: up to four."
+    },
+    {
+     "id": "health-tab",
+     "label": "None, health tab only",
+     "detail": "No care buttons on the command bar at all."
+    }
+   ],
+   "lean": "one",
+   "why": "Once groups do most of the work, a person's own answer is rare, and three buttons fewer on everybody is worth one more click.",
+   "from": "docs/development/medical/care-sheet.md",
+   "asked": "2026-12-31",
+   "slices": [
+    "sv-s26"
    ]
   }
  ]

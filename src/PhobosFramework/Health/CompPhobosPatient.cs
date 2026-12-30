@@ -118,14 +118,7 @@ public class CompPhobosPatient : ThingComp
         try
         {
             if (preference.Applies != null && !preference.Applies(pawn)) return null;
-            int choice = PatientPreferences.Choice(pawn, preference);
-            return new Command_Action
-            {
-                defaultLabel = preference.LabelKey.Translate(preference.OptionKeys[choice].Translate().Named("CHOICE")),
-                defaultDesc = preference.DescKey.Translate(),
-                icon = PatientPreferences.IconFor(preference),
-                action = () => Find.WindowStack.Add(new FloatMenu(PatientPreferences.MenuFor(pawn, preference))),
-            };
+            return new Command_CareChoice(pawn, preference);
         }
         catch (Exception exception)
         {

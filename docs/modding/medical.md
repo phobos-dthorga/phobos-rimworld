@@ -395,6 +395,8 @@ empty mind-keeper in somebody, from stock, is marked by hand. Altered Carbon 2's
 - Thresholds, bands, the part grades and the bill cap: `Common/Defs/Phobos/Triage/Rules.xml` (one `PhobosTriageRulesDef`, first
   loaded wins).
 - The per-person authority: D'thorga Framework's patient comp; the saved key is `PhobosTriage_Authority`.
+- **Somebody who will leave again** (a quest's guest, one lent by a client state): register yours with the Framework's
+  `PeopleStaying.Register`, and ask `PeopleStaying.ForAWhile` before giving a colonist something for good (Framework 0.1030.0).
 - **To hold surgery for a patient** (as the hyperbaric chamber does), use the Framework's `Patients.SurgeryBarred`, described in [the
   triage record](../development/archive/triage.md).
 

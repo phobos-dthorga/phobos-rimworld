@@ -26,6 +26,11 @@ public sealed class PatientPreference
     public readonly Func<Pawn, int> DefaultFor;
     /// <summary>Whether the gizmo shows for this pawn at all; null for every patient the doctors look after.</summary>
     public readonly Func<Pawn, bool>? Applies;
+    /// <summary>
+    /// Whether the menu begins with "as their group", which clears the person's own answer (Framework 0.1030.0), so a press can be taken
+    /// back. Switch it off for a choice whose first option already says so.
+    /// </summary>
+    public bool OffersGroupAnswer { get; init; } = true;
     /// <summary>A texture path for the gizmo; null or missing gives the game's industrial medicine icon.</summary>
     public readonly string? IconPath;
 
@@ -66,15 +71,51 @@ public static class PatientPreferences
     }
 
     /// <summary>The choices as a menu; picking one saves it on the pawn's patient comp.</summary>
-    public static List<FloatMenuOption> MenuFor(Pawn pawn, PatientPreference preference)
+    public static List<FloatMenuOption> MenuFor(Pawn pawn, PatientPreference preference) => MenuFor(new[] { pawn }, preference);
+
+    /// <summary>The choices as a menu that sets everybody named (Framework 0.1030.0). It opens with "as their group", which takes back a
+    /// person's own answer: without it, one press left them out of their group's setting for good.</summary>
+    public static List<FloatMenuOption> MenuFor(IReadOnlyList<Pawn> people, PatientPreference preference)
     {
         var options = new List<FloatMenuOption>();
+        if (preference.OffersGroupAnswer)
+        {
+            int first = DefaultChoice(people[0], preference);
+            bool same = true;
+            for (int i = 1; i < people.Count && same; i++) same = DefaultChoice(people[i], preference) == first;
+            options.Add(new FloatMenuOption(same
+                ? "PhobosFramework_CareChoiceAsGroupNow".Translate(preference.OptionKeys[first].Translate().Named("CHOICE"))
+                : "PhobosFramework_CareChoiceAsGroup".Translate(), () => SetAll(people, preference, null)));
+        }
         for (int i = 0; i < preference.OptionKeys.Count; i++)
         {
             int index = i;
-            options.Add(new FloatMenuOption(preference.OptionKeys[i].Translate(), () => pawn.TryGetComp<CompPhobosPatient>()?.SetChoice(preference.Key, index)));
+            options.Add(new FloatMenuOption(preference.OptionKeys[i].Translate(), () => SetAll(people, preference, index)));
         }
         return options;
+    }
+
+    static readonly List<PatientPreference> offered = new();
+
+    /// <summary>The choices this person has now, in the order they were registered. The list is used again by the next call.</summary>
+    public static List<PatientPreference> OfferedTo(Pawn pawn)
+    {
+        offered.Clear();
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i].Applies == null || all[i].Applies!(pawn)) offered.Add(all[i]);
+        }
+        return offered;
+    }
+
+    /// <summary>The menu as a window, with how many people it sets as its title when there are several.</summary>
+    public static FloatMenu MenuWindow(IReadOnlyList<Pawn> people, PatientPreference preference) => people.Count > 1
+        ? new FloatMenu(MenuFor(people, preference), "PhobosFramework_CareChoiceSetsAll".Translate(people.Count.Named("COUNT")))
+        : new FloatMenu(MenuFor(people, preference));
+
+    static void SetAll(IReadOnlyList<Pawn> people, PatientPreference preference, int? choice)
+    {
+        for (int i = 0; i < people.Count; i++) people[i].TryGetComp<CompPhobosPatient>()?.SetChoice(preference.Key, choice);
     }
 
     /// <summary>The choice's label with the pawn's current option, as on the pawn's button.</summary>
@@ -117,9 +158,12 @@ public static class PatientPreferences
     {
         CompPhobosPatient? comp = pawn.TryGetComp<CompPhobosPatient>();
         int? saved = comp?.SavedChoice(preference.Key);
-        int choice = saved ?? preference.DefaultFor(pawn);
-        if (choice < 0) choice = 0;
-        if (choice >= preference.OptionKeys.Count) choice = preference.OptionKeys.Count - 1;
-        return choice;
+        return Within(saved ?? preference.DefaultFor(pawn), preference);
     }
+
+    /// <summary>What the pawn would follow with no answer of their own: their group's.</summary>
+    static int DefaultChoice(Pawn pawn, PatientPreference preference) => Within(preference.DefaultFor(pawn), preference);
+
+    static int Within(int choice, PatientPreference preference) =>
+        choice < 0 ? 0 : choice >= preference.OptionKeys.Count ? preference.OptionKeys.Count - 1 : choice;
 }

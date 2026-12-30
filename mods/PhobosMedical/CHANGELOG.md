@@ -6,6 +6,31 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.60.0] - 2026-12-30 - Draft
+
+For a colony of sixty and more: a person's care choices set for many people at once, and one button on the health tab. No setting is added or changed.
+
+### Added
+
+- **Care choices can be set for many people at once.** Select several people and press a care button: the answer goes to everybody among them who has that choice, and the button says how many. One person was set before, whichever you had pressed last.
+- **As their group is the first line in each of these menus.** It takes back an answer of their own, so that person follows Triage's settings again.
+
+### Changed
+
+- **The health tab has one care button beside the medicine choice.** It lists every choice for that person. There was a small button for each before, and four of them lay over the words Allow medicine.
+
+### Fixed
+
+- **Somebody lent to you by a client state counts as a guest for neural stacks**, since they go home with it. They counted as a colonist before.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Answers you gave each person stay.
+
+### Compatibility and limits
+
+- Needs D'thorga Framework 0.1030.0 or newer.
+
 ## [0.59.0] - 2026-12-30 - Draft
 
 The owner's request of 30 December 2026, a tie-in with Altered Carbon 2 for a colony of sixty and more: slice sv-s23 (docs/development/medical/stacks-and-standing-care.md). Settings, shown only with that mod: Neural stacks for the living,

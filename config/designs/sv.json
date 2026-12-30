@@ -179,10 +179,12 @@
   },
   {
    "id": "sv-s10",
-   "name": "The body as equipment: a sleeve's logbook, care for sleeve shock, triage, the chart's honest choice, clean air, gestator wear, sleeves bred for the job",
+   "name": "The body as equipment: a sleeve's logbook, care for sleeve shock, the chart's honest choice, clean air, gestator wear, sleeves bred for the job",
    "state": "sketch",
    "rows": [
-    "SV26-SV31",
+    "SV26",
+    "SV27",
+    "SV29-SV31",
     "SV34"
    ]
   },
@@ -384,7 +386,9 @@
     "a plan of its own and the owner's go"
    ],
    "rows": [
-    "SV149-SV154"
+    "SV28",
+    "SV149-SV154",
+    "SV158"
    ],
    "touches": [
     "record: docs/development/medical/stacks-and-standing-care.md"
@@ -410,16 +414,100 @@
   },
   {
    "id": "sv-s26",
-   "name": "One care sheet for the whole colony: groups by standing orders, who waits and why, a reserve of each item",
-   "state": "sketch",
+   "name": "The care sheet: one page of groups by standing orders, who waits and for what, and some of each item kept back",
+   "state": "firm",
    "waits": [
-    "its plan, which the owner chose to have written next (card of 30 Dec 2026), and then their go"
+    "the owner's go (card sv-care-go)"
    ],
    "rows": [
-    "SV145-SV148"
+    "SV145-SV148",
+    "SV159-SV166"
    ],
-   "touches": [
-    "record: docs/development/medical/stacks-and-standing-care.md"
+   "pieces": [
+    {
+     "id": "sv-s26.1",
+     "name": "The sheet: the table and its answers, undo, the ways in, saving, who waits for operations and stacks, and what needs the player",
+     "rows": [
+      "SV159-SV161",
+      "SV163",
+      "SV165",
+      "SV166"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/care-sheet.md"
+     ]
+    },
+    {
+     "id": "sv-s26.2",
+     "name": "Groups of the player's own, and who is served first",
+     "rows": [
+      "SV162"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/care-sheet.md"
+     ],
+     "after": [
+      "sv-s26.1"
+     ]
+    },
+    {
+     "id": "sv-s26.3",
+     "name": "Missing parts and better parts in the waiting list",
+     "rows": [
+      "SV163"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/care-sheet.md"
+     ],
+     "after": [
+      "sv-s26.1"
+     ]
+    },
+    {
+     "id": "sv-s26.4",
+     "name": "A number of each item kept back for the player's own orders",
+     "rows": [
+      "SV164"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/care-sheet.md"
+     ],
+     "after": [
+      "sv-s26.1"
+     ]
+    },
+    {
+     "id": "sv-s26.5",
+     "name": "One Care button on a person in place of up to four",
+     "rows": [
+      "SV160"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/care-sheet.md"
+     ],
+     "after": [
+      "sv-s26.2"
+     ]
+    },
+    {
+     "id": "sv-s26.6",
+     "name": "Prevention, long-term care and pain relief by group",
+     "rows": [
+      "SV166"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/care-sheet.md"
+     ],
+     "after": [
+      "sv-s26.1"
+     ]
+    }
    ]
   }
  ]

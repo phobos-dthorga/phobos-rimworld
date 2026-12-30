@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1030.0] - 2026-12-30 - Draft
+
+What D'thorga Medical 0.60.0 and D'thorga Signals and Society 0.622.0 needed for a colony of sixty and more. No setting is added, removed or given a new default.
+
+### Added
+
+- **Care buttons set everybody you selected.** With several people selected, one press opens one menu, and your answer goes to everybody among them who has that choice. The button says how many people it sets, and says that their answers differ where they do.
+- **As their group stands first in each menu**, and takes back a person's own answer.
+
+### For modders
+
+- **PatientPreferences.MenuFor takes a list of people**, MenuWindow gives it as a window, and OfferedTo gives the choices one person has. Set OffersGroupAnswer to false on a choice whose first option already means the group's.
+- **PeopleStaying.ForAWhile says who will leave again**: a quest's guest, and anyone a mod registers. Ask it before giving a colonist something for good.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.1029.0] - 2026-12-30 - Draft
 
 Chemistry machines that turn themselves down before the batteries run flat, slice hm-s7.7 (docs/development/machines-and-chemistry/cell-hall.md, HM152, taken ahead of the cell hall it was written for), and what coal in the works boiler needed of the plants part, slice hm-s1.6 (docs/development/machines-and-chemistry/works-heat.md, HM116), on the owner's word of 30 Dec 2026: "Proceed as far as you can with what you have and for where you need me, defer questions, picks, etc. to Companion, please". The two steps, the shares they come at and that the switch starts on are the agent's, authored, for the owner to revise. Which machines do it is in D'thorga Chemistry 0.36.0.

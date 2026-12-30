@@ -37,7 +37,11 @@ public static class TriagePreferences
     public static readonly PatientPreference Layer = new(
         "PhobosTriage_PartsLayer", "PhobosTriage_LayerLabel", "PhobosTriage_LayerDesc",
         new[] { "PhobosTriage_LayerOwn", "PhobosTriage_LayerColonists", "PhobosTriage_LayerSlaves", "PhobosTriage_LayerPrisoners", "PhobosTriage_LayerGuests" },
-        _ => 0, pawn => StepOf(pawn) > PartsStep.Off, PartsIconPath);
+        _ => 0, pawn => StepOf(pawn) > PartsStep.Off, PartsIconPath)
+    {
+        // Its first choice is already their own group.
+        OffersGroupAnswer = false,
+    };
 
     /// <summary>
     /// Whether the doctors fit an empty stack in this person (Medical 0.59.0; the owner's card of 30 Dec 2026, "By group, plus a button"):

@@ -440,4 +440,9 @@
   <PhobosFramework_SizeGiga>{SIZE} GB</PhobosFramework_SizeGiga>
   <!-- A cold liquid boiling off its flasks (Framework 0.669.0). -->
   <PhobosFramework_BoilOff>Boils off: {SHARE}% a day, about one flask every {DAYS} days.</PhobosFramework_BoilOff>
+  <!-- A person's care choices as buttons (Framework 0.1030.0). DIFFERS stands where one person's answer would: "Doctors fit a neural stack: differs". -->
+  <PhobosFramework_CareChoiceDiffers>differs</PhobosFramework_CareChoiceDiffers>
+  <PhobosFramework_CareChoiceSetsAll>Sets {COUNT} people at once: everybody selected who has this choice.</PhobosFramework_CareChoiceSetsAll>
+  <PhobosFramework_CareChoiceAsGroupNow>as their group: {CHOICE}</PhobosFramework_CareChoiceAsGroupNow>
+  <PhobosFramework_CareChoiceAsGroup>as their group</PhobosFramework_CareChoiceAsGroup>
 </LanguageData>

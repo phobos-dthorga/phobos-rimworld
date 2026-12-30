@@ -9,7 +9,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.59.0, built 30 December 2026 for House D'thorga.
+Version 0.60.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -180,7 +180,7 @@ the bottom of a page.
 | The grade of part each group is given: Your colonists / Your slaves / Your prisoners / Guests | Anything that fills the gap, prosthetic, bionic or archotech. A missing part gets that grade, or a better one when you have none; a cure or an upgrade never goes above it. Colonists are served first | Prosthetic |
 | People waiting for a cure or an upgrade at once | A slider, 1 to 20, on one map; missing parts and life-saving operations are never held back | 2 |
 | Respect beliefs against artificial parts | Someone whose beliefs object (a body purist) gets only natural parts, and no neural stack | On |
-| Neural stacks for the living: Your colonists / Your slaves / Your prisoners / Guests | Shown only with Altered Carbon 2. The doctors fit an empty stack from stock in everybody of the group who has none; each person without one has a button too. Someone staying for a quest counts as a guest | Off |
+| Neural stacks for the living: Your colonists / Your slaves / Your prisoners / Guests | Shown only with Altered Carbon 2. The doctors fit an empty stack from stock in everybody of the group who has none; each person without one has a button too. Someone staying for a while counts as a guest | Off |
 | People waiting for a neural stack at once | Shown only with Altered Carbon 2. A slider, 1 to 20, on one map, counted apart from cures and upgrades | 2 |
 | ***Radiation*** | | |
 | Radiation sickness runs its real course | Off: Dubs Rimatomics' own radiation sickness | On |

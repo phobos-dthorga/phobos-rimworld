@@ -14,11 +14,12 @@ air](../systems/gases-and-air.md).
 Part is built; each status says what is left.
 
 - [Doctors cure failing parts and upgrade healthy ones](doctors-better-parts.md) (30 Dec 2026): a new part as the cure, upgrades. Built but implants.
-- [Neural stacks fitted by the doctors](stacks-and-standing-care.md) (30 Dec 2026): stacks for the living by group. Built but three sketches.
+- [Neural stacks fitted by the doctors](stacks-and-standing-care.md) (30 Dec 2026): stacks for the living by group. Built but two sketches.
 - [Medical care, round two](medical-care-round-two.md) (27 Nov 2026): dosing, disease classes, animals, vaccines and prevention. Built but slice 4.
 
 ## Designed, nothing built yet
 
 Each waits for the owner's go unless its status says otherwise.
 
+- [The care sheet](care-sheet.md) (31 Dec 2026): one page for what the doctors do unasked, by group, and who waits for what. Design only.
 - [D'thorga Genomes](genomes.md) (29 Dec 2026): a new mod: genomes read, kept, sent and written, and a House's line. Design only; checks done, cards answered.

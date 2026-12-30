@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.622.0] - 2026-12-30 - Draft
+
+People lent by a client state are known to be going home, for D'thorga Medical 0.60.0. Needs D'thorga Framework 0.1030.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Somebody a client state lent you counts as staying for a while**, not for good. The doctors then follow your choice for guests before they fit a neural stack in them, since they take it home.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.621.1] - 2026-12-30 - Draft
 
 A field for D'thorga Chemistry 0.35.0's new research, toward slice hm-s1.1 of the huge machines (docs/development/machines-and-chemistry/works-heat.md). No setting is added, removed or given a new default.

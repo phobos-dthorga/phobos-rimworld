@@ -41,6 +41,23 @@ public static class ClientStates
         TownFortunes.VerdictFrom = static town => Verdict(town);
         // Radio 0.487.0: a client state keeps the colony's flights on its lists, so its air defences never take the colony's aircraft for strangers.
         Phobos.Framework.Skies.FlightLists.Register(static faction => Of(faction) != null);
+        // Radio 0.622.0: people a client lent go home one day, so what is given to colonists for good asks about them first.
+        Phobos.Framework.Health.PeopleStaying.Register(IsLent);
+    }
+
+    /// <summary>Whether this person is one a client state lent the colony.</summary>
+    static bool IsLent(Pawn pawn)
+    {
+        if (Store is not { } store) return false;
+        for (int c = 0; c < store.Clients.Count; c++)
+        {
+            List<ClientLent> lent = store.Clients[c].lent;
+            for (int i = 0; i < lent.Count; i++)
+            {
+                if (lent[i].pawn == pawn) return true;
+            }
+        }
+        return false;
     }
 
     /// <summary>The world map draws a town in its owner's colour, kept once worked out: forgotten after its owner changes, so it is drawn again.</summary>

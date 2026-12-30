@@ -1,9 +1,9 @@
 # Neural stacks fitted by the doctors, and care that runs itself (30 Dec 2026)
 
 **Status (30 Dec 2026):** `sv-s23` is built in D'thorga Medical 0.59.0: the doctors fit empty neural stacks from Altered Carbon 2 in the
-living people of the groups the player ticks. **Three sketches, none with a go:** one care sheet for the whole colony (`sv-s26`), the
-dead brought back by standing order (`sv-s24`), and casting bodies (`sv-s25`). **The owner chose the care sheet to be
-planned next** (30 Dec 2026). Rows 3931 to 3937 and 3950 wait for the owner.
+living people of the groups the player ticks. Medical 0.60.0 lets one care button set many people.
+[The care sheet](care-sheet.md) (`sv-s26`) is planned in its own record. **Two sketches, none with a go:** the
+dead brought back by standing order (`sv-s24`), and casting bodies (`sv-s25`). **Waits on:** the card `sv-staying-parts`. Rows 3931 to 3937 and 3950 to 3953 wait for the owner.
 
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal, for the owner to revise; **[C]** read in the code or Defs
 of ours or of the other mod on 30 Dec 2026. The rows follow [the Altered Carbon 2 plans](../other-mods/altered-carbon-plans.md) (SV138).
@@ -67,7 +67,8 @@ same `PartStock` as body parts, so one stack is promised to one person, the play
 
 **Known limits:** a bill already queued stays when the number at once is lowered; the number holds back only new ones. A failed
 operation normally leaves the stack where it was laid, since the mod uses it up only on success; an ordinary part is always lost
-(read in the code). **People lent by a client state count as colonists for now**, so they take a stack home; the next version mends it.
+(read in the code). Somebody lent by a client state counts as a guest
+from Medical 0.60.0, as a quest's guest does.
 
 ### The four questions
 
@@ -97,41 +98,34 @@ chance of success it asks for (85% to start), and that nobody hurt is operated o
 **No go for any of them.** Each is a shape to choose from, with what is honest about it. By card on 30 Dec 2026 the owner chose which
 plan comes next: **the care sheet** [O]. Not chosen now: the dead brought back · casting bodies · none.
 
-### One care sheet for the whole colony (`sv-s26`): the agent's lean
+### One care sheet for the whole colony (`sv-s26`)
 
-**In one line:** one table, a row for each group and a column for each thing the doctors do unasked, with who waits and why under it.
-
-The settings window now holds four of these, each with its own group ticks: operations, parts, grades and stacks. Each new one adds a
-row of ticks and a button on every person. For 60 people that is the burden again, in another place.
-
-| Row | Idea [A] |
-| --- | --- |
-| SV145 | **A page in the game**, not in the settings: groups down, standing orders across, one click to change a cell. Settings stay the default for a new colony |
-| SV146 | **Groups of the player's own**, such as "fighters" or "the old hands", made by picking people once. A person's own button is then rarely needed |
-| SV147 | **Who waits, and for what**, in one list: no stack in stock, no surgeon good enough, beliefs against it. The one figure that matters is how many are short, so the player buys or makes that many |
-| SV148 | **A reserve**: keep so many of an item back for the player's own use, so the doctors never spend the last one |
-
-**Generic by its nature:** nothing in it is about stacks. It serves cures, upgrades, stacks, implants and prevention alike, and any
-later order becomes a column. **That is why it should come first.** It would also take buttons off each person, which
-[gizmo crowding](../screens-and-first-steps/gizmo-crowding.md) wants. **What would have to be asked:** whether a group of the player's own beats the game's
-four, and what happens to someone in two groups.
+**Planned in full in a record of its own: [the care sheet](care-sheet.md)** (31 Dec 2026), which waits for the owner's go. The four ideas it
+began from: a page in the game with groups down and standing orders across (SV145), groups of the player's own (SV146), who waits and for
+what (SV147), and a number kept back for the player's own use (SV148). It comes first because the two sketches below need its page and list.
 
 ### The dead brought back by standing order (`sv-s24`)
 
 **In one line:** someone of a chosen group dies, and the colony does the rest: the stack out, a sleeve found, the operation done.
 
-What the mod asks of the player today [C]: mark the body for its stack to be taken; have it carried to a cache; design a sleeve and have
-the gestator grow it, on neutroamine and power; have the sleeve laid in a casket or bed; and order the stack fitted in it. **Five orders for
-each death.** With 60 people and a bad raid, that is the burden.
+What the mod asks of the player today [C], as read in its code on 30 Dec 2026. **Five orders for each death:** mark the body for its
+stack to be taken; order a sleeve; open the gestator once it is grown; order the stack fitted, picking the sleeve; open the casket (not
+needed with a bed). Carrying the stack to a cache and the sleeve to a casket or bed is done by itself. **Then two chores**: their work
+priorities and their bed are lost. With 60 people and a bad raid, that is the burden.
 
 | Row | Idea [A] |
 | --- | --- |
 | SV149 | **Who comes back**: a tick for each group, off, and a choice on each person that wins either way. Anyone whose beliefs despise it stays dead |
 | SV150 | **Sleeves kept ready**: a number of empty ones to hold, grown to a design the player saved in the mod. This is stock like any other, so a large colony sets a number and forgets it |
-| SV151 | **Which sleeve**: the one nearest the person's old body in race, sex and age, and never one their beliefs object to. When none suits, they wait and the list says so |
+| SV151 | **Which body, in this order**: their own corpse made good in the gestator, then a copy of their old body, then a ready sleeve nearest it in race, sex and age. A body from [D'thorga Genomes](genomes.md) (GN42) would be a fourth way. Never one their beliefs object to. When none suits, they wait and the list says so. **One sleeve is promised to one person.** A corpse whose stack was taken has no head, and the gestator refuses it [C], so the first way means taking no stack out |
 | SV152 | **Only into an empty body**, checked when queued and again as the operation starts: the wrong body here is a death |
-| SV153 | **Never two of one person**: nobody is woken from a stack while they live |
-| SV154 | **The bill is honest**: a sleeve costs days of power and neutroamine, and the person wakes with the mod's own sleeve shock and feelings about a new body. A lost battle is still paid for, in time |
+| SV153 | **Never two of one person**: nobody is woken from a stack while they live, and only somebody the colony chose to keep is woken: never a stranger's stack, never a spare copy in store |
+| SV154 | **The bill is honest**: an ordinary sleeve takes about 22 days and 264 neutroamine by the mod's own figures [C], and the person wakes with its sleeve shock and feelings about a new body. A lost battle is still paid for, in time |
+| SV158 | **They get their life back**: work priorities, bed and what they remember are noted at death and given back. The mod loses all three [C] |
+| SV28 | **Triage knows about stacks**, moved here from `sv-s10`: with a stack and a body ready, somebody dying is tagged for their stack, and one with no stack is treated first. Changed by belief |
+
+**Two dangers read in the code** [C]. A living person picked by mistake is killed with no question asked, so emptiness is tested when the
+operation is queued and again as it starts. A plain surgery bill takes any mind from any cache, an enemy's too, so ours must name its stack.
 
 **What to be candid about** [A]: this takes the weight out of a death. For some colonies that is the point; for others it is the story
 gone. So it is off, and the group ticks matter more here than anywhere. **After** `sv-s2`, or each person brought back loses their radio
@@ -156,7 +150,7 @@ It needs `sv-s24`'s ready sleeves first, and pays off once casts ride our links 
 ### For a large economy
 
 **Nothing new is needed to make the stock** [A]. A bench bill set to "do until you have" already keeps a number of empty stacks, and
-SV147's count says what that number should be. A town that sells them is a matter for the goods families, not for the doctors.
+SV147's count says what that number should be. Our towns and merchants never stock them [O] (card `sv-their-goods`: no).
 
 ## What a next game would need
 
