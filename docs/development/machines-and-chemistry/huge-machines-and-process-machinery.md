@@ -1,7 +1,7 @@
 # Huge machines and process machinery: how to have more of both (30 Dec 2026)
 
 **Status (30 Dec 2026):** the survey and hub of list `hm` (rows HM1 to HM74); no machine of it is made. **Designed in full, in twelve
-records of their own:** slices hm-s1 to hm-s15, every one. **Still a sketch:** walking the pit's floor (hm-s16).
+records of their own:** slices hm-s1 to hm-s15, every one. **Still sketches:** walking the pit's floor (hm-s16), and a crane that runs away (hm-s17), on the back bench.
 **Waits on:** the owner's go, slice by slice.
 **Has its go:** hm-s15's three pieces that cost nothing, hm-s15.1 to hm-s15.3 (the owner's card of 30 Dec 2026).
 
@@ -107,7 +107,7 @@ Each was in `config/decisions.json` and is taken out now that it is recorded her
 | --- | --- | --- |
 | Which home-map sketches are written out | Gantry crane and heavy lifts · Rotary kiln and cement · Arc furnace and forging press · Running a works (any number) | **All four** |
 | Which that reach beyond the home map | The open cut and its dredger · Tall things have height · Scale-up · The grim side (any number) | **All four** |
-| A gantry crane in a storm | It stops and pins itself; unpowered, it can run (the lean) · Pinning is your job · Wind only stops the work | **It stops and pins itself; unpowered, it can run** |
+| A gantry crane in a storm | It stops and pins itself; unpowered, it can run (the lean) · Pinning is your job · Wind only stops the work | **It stops and pins itself; unpowered, it can run**. Later the same day the running away was put on the back bench (hm-s17) |
 | Heavy parts | A few true heavy parts (the lean) · Carried by hand as now · Everything over a weight | **A few true heavy parts**, with the note: "We could have possible third-party tie-ins and we also have that yet to be programmed low loader trailer." |
 | A hot kiln that stops | It bends, with a small standby drive as the guard (the lean) · It bends, and hands can turn it · It only loses its heat | **It bends, with a small standby drive as the guard** |
 | A town standing on the coal | Buy them out, or drive them out (the lean) · Only the decent way · No, pits only take empty land | **Buy them out, or drive them out** |
@@ -440,7 +440,7 @@ Each record below gained the line named, in the commit that wrote this record.
 
 **On the list:** hm-s1 comes after ms-s6; hm-s9 after wi-s5 and hm-s2; hm-s11 after hm-s1 (nothing waits for a recording: the owner,
 30 Dec 2026); hm-s14 after hm-s15 and hm-s1 (no longer after hm-s6: its slag has other uses until the kiln comes, `blast-furnace.md`
-HM204); hm-s16 after hm-s10, wi-s7 and hm-s15. **The rest wait on no other slice as a whole**: where one piece of theirs waits on something, the
+HM204); hm-s16 after hm-s10, wi-s7 and hm-s15; hm-s17 after hm-s5. **The rest wait on no other slice as a whole**: where one piece of theirs waits on something, the
 list says so beside that piece. hm-s3 no longer waits for ll-s1, nor hm-s10 for fossor-s5 and wl-s6, nor hm-s13 for hm-s7, nor hm-s3,
 hm-s5, hm-s6 and hm-s10 for the whole of hm-s15 (its parts by data are built); each record says why.
 HM72 moved from hm-s13 to hm-s7. No other list changed. No saved handoff concerns these files.

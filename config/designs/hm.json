@@ -206,7 +206,7 @@
       "name": "Machines on rails: a carriage on one line, as a gantry crane, a travelling hoist in a hall, and a stacker over a stockyard",
       "state": "firm",
       "waits": ["the crane's and the stacker's pictures"],
-      "rows": ["HM29-HM32", "HM230-HM239", "HM250-HM256"],
+      "rows": ["HM29-HM32", "HM230-HM238", "HM250-HM256"],
       "pieces": [
         {
           "id": "hm-s5.1",
@@ -216,8 +216,8 @@
         },
         {
           "id": "hm-s5.2",
-          "name": "The gantry crane, the wind, its pins and its setting (after hm-s5.1)",
-          "rows": ["HM234-HM239"],
+          "name": "The gantry crane, the wind and its pins (after hm-s5.1)",
+          "rows": ["HM234-HM238"],
           "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Buildings/"]
         },
         {
@@ -560,6 +560,14 @@
       "state": "sketch",
       "after": ["hm-s10", "wi-s7", "hm-s15"],
       "rows": ["HM41", "HM42"]
+    },
+    {
+      "id": "hm-s17",
+      "name": "A crane caught by a storm without power runs down its rails, with a setting of its own",
+      "state": "sketch",
+      "after": ["hm-s5"],
+      "waits": ["on the back bench: the owner's word, 30 Dec 2026"],
+      "rows": ["HM239"]
     }
   ]
 }

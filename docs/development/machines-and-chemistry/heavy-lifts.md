@@ -20,7 +20,9 @@ unsourced; **[mine]** the agent's arithmetic.
   also have that yet to be programmed low loader trailer"]. Everything else is carried as now.
 - **"Too heavy to carry" is a new rule** [code]. The game counts the room a thing takes, not its weight: a 130 kg hull section
   goes in one trip, and a 2,300 kg missile is only an item. No item of ours changes; the rule is for new parts alone (HM240).
-- **In a storm the crane stops and pins itself; without power it can run** [O, by card]. The map's own weather decides.
+- **In a storm the crane stops and pins itself** [O, by card]. The map's own weather decides. **A crane without power running away in a
+  storm is on the back bench** [O, 30 Dec 2026: "The only one I wish to keep on a back bench"]: HM239 keeps the idea, as the sketch
+  hm-s17, and is not built with the crane.
 - **The stockyard is one heap, counted in tonnes** [O, by card].
 - **Three things the sketches got wrong** [code]: the dock's gate has no moving picture, only the water changes; the sling's
   drawing needs Vehicle Framework and a vehicle, so a building cannot use it as it is; and the balance rule sits in the vehicle
@@ -44,7 +46,7 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM236 | **An operator makes it quicker, not possible** [A]: it works slowly alone; a person at the post doubles its pace, more with skill | **Lets** a skilled person be worth a seat. **Noticed by** the work tab | None |
 | HM237 | **Its power** comes from the net through the hydraulics and drive every machine shares [code]. It holds its load when the power goes: a crane's brakes close without power [C] | **Stops** a dropped load. Nothing ever falls on anybody | None |
 | HM238 | **Wind.** Above a working limit it lifts nothing. In a storm it travels to its pins and says so. A document on port practice gives 22 m/s as the most to work in [S, unverified]; ours is read from the map's own weather [A for the figure] | **Changes** when heavy work is done. **Noticed by** the weather | None |
-| HM239 | **Caught without power, it can run** [O]. If a storm comes while it is unpowered or broken, it cannot reach its pins: it runs down the rails to its buffers, and the crane, and a part it carried, are damaged. In Guam a port crane broke from its place and rolled about 300 m [S] | **Stops** leaving a crane dead in the storm season. **Noticed by** the alert, hours ahead, since the game knows the weather only as it comes: the alert is "not pinned, and no power" on any day | **Moderate**: a costly repair, never a loss of the crane or a person |
+| HM239 | **On the back bench: not built with the crane** (hm-s17). Until then a crane without power stays where it stopped, and comes to no harm. **The idea: caught without power, it can run.** If a storm comes while it is unpowered or broken, it cannot reach its pins: it runs down the rails to its buffers, and the crane, and a part it carried, are damaged. In Guam a port crane broke from its place and rolled about 300 m [S] | **Stops** leaving a crane dead in the storm season. **Noticed by** the alert, hours ahead, since the game knows the weather only as it comes: the alert is "not pinned, and no power" on any day | **Moderate**: a costly repair, never a loss of the crane or a person |
 
 **A tower crane, a jib that lifts and a mobile crane** are not designed here. The mobile crane stays the Fossor record's sketch.
 
@@ -94,7 +96,7 @@ unsourced; **[mine]** the agent's arithmetic.
 
 ## Screens
 
-No new window. **The control post's pane** names: **Crane** (working, pinned, stopped by wind, "not pinned: no power"), **Load** (what
+No new window. **The control post's pane** names: **Crane** (working, pinned, stopped by wind, "no power"), **Load** (what
 hangs, and its kilograms), **Orders** (what it does next, and where), **Wind** (now, and the limit, in m/s). **The yard's pane** has a
 line for each bay in tonnes, and "empty: bring ore, coal or stone to the loading end". Seven lines: parts are named (1); a word stands
 beside every colour (2); units are written (3); setting a heavy stage shows its days both ways before the order (4); "heavy part",
@@ -102,9 +104,8 @@ beside every colour (2); units are written (3); setting a heavy stage shows its 
 
 ## Settings
 
-| Setting [A for the words] | What it does | Default | Why |
-| --- | --- | --- | --- |
-| A crane caught by a storm without power can run | HM239; off, it stays where it stopped | On | The owner's card: moderate risk, on at first |
+**None** [A], while the runaway (HM239) is on the back bench. It would bring one, "A crane caught by a storm without power can run", on at
+first by the owner's card.
 
 ## Pictures
 
@@ -118,7 +119,7 @@ item picture**, drawn large.
 | Piece | What | After |
 | --- | --- | --- |
 | hm-s5.1 | The carriage and its rails | - |
-| hm-s5.2 | The gantry crane, wind and its setting | hm-s5.1, and its pictures |
+| hm-s5.2 | The gantry crane, the wind and its pins | hm-s5.1, and its pictures |
 | hm-s5.3 | The travelling hoist | hm-s5.1 |
 | hm-s5.4 | The stockyard, stacker and crusher | hm-s5.1 |
 | hm-s3.1 | Heavy parts, the gang, other mods' lifters | - |
@@ -142,7 +143,7 @@ data are built (Framework 0.1015.0).
 ## Thought through ahead
 
 - **Speed.** At rest a crane costs its two or three meshes while on screen; the yard is one look. Budget from ms-s6's figures.
-- **Power cuts.** HM237, HM239: the load is held; the storm is the danger, and it is said on any day.
+- **Power cuts.** HM237: the load is held, and the crane stays where it stopped.
 - **Libraries.** The carriage and heavy parts start in the Framework's plants' part, beside their first user; the balance rule
   moves to the core only in the change that uses it here (`rules/libraries.md`).
 - **Strangers.** All of it works with no other mod. Vehicle Framework gives the deck; the two lifters are optional.
