@@ -17,6 +17,7 @@ gives are the agent's, authored, for the owner to revise. Its pictures were made
 ### Save compatibility
 
 - Safe to update mid-game. A map you already have gains none in its hills: look on a map you have not visited yet, or deep down with a scanner. A deep survey already made keeps what it found.
+
 ## [0.32.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1020.0. The lime kiln has a height, slice hm-s12.1 (docs/development/machines-and-chemistry/tall-things.md, HM410). The figure is the agent's, authored, for the owner to revise.

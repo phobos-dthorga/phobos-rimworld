@@ -74,6 +74,7 @@ public static class PlantCheck
             }
         }
         foreach (ReadingSpec reading in spec.readings) CheckReading(spec, reading, reading.reaction != "" && reaction(reading.reaction)?.nuclear != null, problems);
+        CheckBatch(spec, problems);
         return problems;
     }
 
@@ -191,6 +192,50 @@ public static class PlantCheck
         if (part.wear.vessel != "" && spec.Vessel(part.wear.vessel) < 0) problems.Add(who + " wears by no vessel of the plant");
     }
 
+    /// <summary>A batch's steps (Framework 0.1022.0): each ends some day, says what it waits for, tests readings the plant has and changes what it has.</summary>
+    static void CheckBatch(PlantSpec spec, List<string> problems)
+    {
+        int shown = spec.readings.FindAll(reading => reading.kind == PlantReadingKind.Step).Count;
+        if (spec.batch == null)
+        {
+            if (shown > 0) problems.Add("a reading reads a batch's step, but the plant has no batch");
+            if (spec.controls.Exists(control => control.options.Exists(option => option.lastBatch))) problems.Add("a control's option asks for a last batch, but the plant has no batch");
+            return;
+        }
+        if (shown != 1) problems.Add("a plant with a batch has one reading of the kind Step, to show it by");
+        if (spec.batch.steps.Count == 0) problems.Add("the batch has no steps");
+        CheckNeeds(spec, spec.batch.needs, "the batch", problems);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (PlantStepSpec step in spec.batch.steps)
+        {
+            string who = "the step " + step.key;
+            CheckKey(step.key, seen, problems);
+            if (step.key.Contains(' ')) problems.Add(who + " has a space in its key, which a save could not read back");
+            if (step.label == "") problems.Add(who + " has no label");
+            if (step.hours < 0 || (step.hours == 0 && step.until.Count == 0)) problems.Add(who + " needs hours, or until, or both");
+            foreach (ReadingTest test in step.until) CheckTest(spec, test, who, problems);
+            CheckNeeds(spec, step.needs, who, problems);
+            CheckChanges(spec, step.changes, who, problems);
+        }
+    }
+
+    static void CheckNeeds(PlantSpec spec, List<PlantStepNeed> needs, string who, List<string> problems)
+    {
+        foreach (PlantStepNeed need in needs)
+        {
+            CheckTest(spec, need, who, problems);
+            if (need.waits == "") problems.Add(who + " needs something of " + need.reading + " and has no words for waiting (waits)");
+        }
+    }
+
+    static void CheckTest(PlantSpec spec, ReadingTest test, string who, List<string> problems)
+    {
+        int reading = spec.Reading(test.reading);
+        if (reading < 0 || spec.readings[reading].kind == PlantReadingKind.Step) problems.Add(who + " tests '" + test.reading + "', which is no reading of the plant's vessels or devices");
+        if (double.IsNaN(test.atLeast) && double.IsNaN(test.atMost)) problems.Add(who + " tests " + test.reading + " against nothing: give atLeast, atMost or both");
+        else if (test.atLeast > test.atMost) problems.Add(who + " tests " + test.reading + " for what can never be");
+    }
+
     static void CheckReading(PlantSpec spec, ReadingSpec reading, bool nuclear, List<string> problems)
     {
         string who = "the reading " + reading.key;
@@ -208,6 +253,8 @@ public static class PlantCheck
             problems.Add(who + " reads a rate or a balance of a nuclear step, which has neither: read Turned, or its source's FlowPerDay");
         if (substance || reading.substance != "") CheckSubstance(spec, reading.substance, who, problems);
         if (reading.kind == PlantReadingKind.Converted) CheckSubstance(spec, reading.second, who, problems);
+        // A step reading takes its range and its stages from the batch (PlantSpec.NameSteps).
+        if (reading.kind == PlantReadingKind.Step) return;
         if (reading.most <= reading.least) problems.Add(who + " has no range for its history");
         if (!StageRule.Ordered(reading.stages.ConvertAll(stage => stage.from), reading.stages.ConvertAll(stage => stage.to))) problems.Add(who + " has stages that overlap or are out of order");
     }

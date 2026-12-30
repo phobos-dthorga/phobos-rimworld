@@ -46,9 +46,13 @@ public sealed class PlantRun
     public double GivenOff { get; private set; }
     /// <summary>Nothing is hot, moving or changing: it costs nothing until something is.</summary>
     public bool Resting { get; private set; }
+    /// <summary>The batch it works through (Framework 0.1022.0), or null for a plant that always works.</summary>
+    public PlantBatch? Batch { get; }
 
     readonly List<Slot> slots = new();
     readonly Change[][][] controls;
+    /// <summary>What each step of a batch changes, in the steps' order; none for a plant that always works.</summary>
+    readonly Change[][] steps = Array.Empty<Change[]>();
     Change[] fitted = Array.Empty<Change>();
     /// <summary>For each device: whether it is dead without electricity, and whether some change already switches it.</summary>
     readonly bool[] needsPower, switched;
@@ -89,6 +93,11 @@ public sealed class PlantRun
             wearDevice[p] = part.wear.device == "" ? -1 : spec.Device(part.wear.device);
             wearVessel[p] = part.wear.vessel == "" ? -1 : spec.Vessel(part.wear.vessel);
         }
+        if (spec.batch != null)
+        {
+            Batch = new PlantBatch(this, spec.batch);
+            steps = spec.batch.steps.ConvertAll(step => Resolve(step.changes)).ToArray();
+        }
         NoteStarts();
         Tune();
     }
@@ -108,6 +117,7 @@ public sealed class PlantRun
             return null;
         }
         error = "";
+        spec.NameSteps();
         var substances = new Substance[spec.substances.Count];
         var air = new List<(int, double)>();
         for (int i = 0; i < substances.Length; i++)
@@ -233,25 +243,31 @@ public sealed class PlantRun
     }
 
     /// <summary>A control stands at an option that shuts the plant down.</summary>
-    public bool ShutOff
+    public bool ShutOff => AnyChosen(option => option.off);
+
+    /// <summary>A control stands at an option that asks for no batch after the one under way.</summary>
+    public bool NoMoreBatches => AnyChosen(option => option.lastBatch);
+
+    bool AnyChosen(Predicate<ControlOption> test)
     {
-        get
+        for (int c = 0; c < Chosen.Length; c++)
         {
-            for (int c = 0; c < Chosen.Length; c++)
-            {
-                if (Spec.controls[c].options[Chosen[c]].off) return true;
-            }
-            return false;
+            if (test(Spec.controls[c].options[Chosen[c]])) return true;
         }
+        return false;
     }
 
-    /// <summary>Works every changed figure out again: the blueprint's, then what sets it (controls, then upgrades), then what multiplies it, then the power.</summary>
+    /// <summary>Works every changed figure out again: the blueprint's, then what sets it (controls, the batch's step, then upgrades), then what multiplies it, then the power.</summary>
     public void Tune()
     {
         foreach (Slot slot in slots) slot.Value = slot.Base;
+        // A plant shut off does nothing of its step: the option's own changes stand.
+        Change[] step = Batch is { Step: var at and > 0 } && !ShutOff ? steps[at - 1] : Array.Empty<Change>();
         for (int c = 0; c < controls.Length; c++) Set(controls[c][Chosen[c]]);
+        Set(step);
         Set(fitted);
         for (int c = 0; c < controls.Length; c++) Multiply(controls[c][Chosen[c]]);
+        Multiply(step);
         Multiply(fitted);
         for (int p = 0; p < effects.Length; p++)
         {
@@ -599,11 +615,21 @@ public sealed class PlantRun
         powered = hasPower;
         ranAirKelvin = airKelvin;
         Plant.AirKelvin = airKelvin;
-        Tune();
         double before = Plant.LostJoules;
-        Plant.Advance(hours);
+        if (Batch == null)
+        {
+            Tune();
+            Plant.Advance(hours);
+        }
+        // A long look is caught up a quarter of an hour at a time, each step following the last.
+        else for (double left = hours; left > 1e-9; left -= StepRule.LongestMove)
+        {
+            Tune();
+            Plant.Advance(Math.Min(left, StepRule.LongestMove));
+            Batch.Move(Math.Min(left, StepRule.LongestMove), hasPower);
+        }
         GivenOff = Plant.LostJoules - before;
-        Resting = Still();
+        Resting = Still() && Batch is null or { Stands: true };
         if (!Resting) Wear(hours);
     }
 

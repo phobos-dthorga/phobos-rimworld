@@ -234,6 +234,36 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
 - **Every works with readings has a Machine tab**, beside its painted window: a card of its readings, their stages and graphs.
   Nothing in your XML asks for it.
 
+## Work done in batches
+
+**A works may do its work in steps, one batch after another** (Framework 0.1022.0): fill, warm, empty. A sketch of the leaching tank:
+
+```xml
+<batch>
+  <needs><li><reading>ore</reading><atLeast>15</atLeast><waits>It waits for borate ore.</waits></li></needs>
+  <steps>
+    <li><key>charging</key><label>charge</label>
+      <changes><li><at>charge</at><figure>Working</figure><set>1</set></li></changes>
+      <until><li><reading>unleached</reading><atLeast>15</atLeast></li></until></li>
+    <li><key>leaching</key><label>leach</label><hours>6</hours>
+      <changes><li><at>gasIn</at><figure>Working</figure><set>1</set></li></changes>
+      <until><li><reading>unleached</reading><atMost>0.5</atMost></li></until></li>
+  </steps>
+</batch>
+...
+<readings><li><key>step</key><label>batch</label><kind>Step</kind></li>
+```
+
+- **A device that only one step works** has `<working>0</working>`, and the step sets its `Working` to 1. A step changes any figure an option can: after the
+  controls, before the upgrades.
+- **A step ends once its `hours` are done and every `until` holds.** Give either or both. Both test the works' own readings, in the unit shown.
+- **`needs`** is what a step, or the start of a batch, cannot go on without. It stands still meanwhile and says that need's `waits`, a whole sentence.
+- **A batch begins by itself** once its `needs` hold. An option with `<lastBatch>true</lastBatch>` finishes the one under way and begins no other; one with `off`
+  holds it where it stands, as a power cut does.
+- **One reading of the kind `Step`** shows it. Its stages are the steps, so write none; `stageEffects` may name a step's key.
+- **A save holds the step's key.** What the vessels hold stays, so a step that is gone loses nothing, and the next batch begins on top of it: let your first
+  step's `until` be a level, never an amount added.
+
 ## Looking after it
 
 - **`services`**: what mending each part takes. `whole` for what is changed and never mended; `coolVessel` for a part in the heat.

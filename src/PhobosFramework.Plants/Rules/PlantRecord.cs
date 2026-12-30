@@ -6,13 +6,13 @@ using System.Text;
 namespace Phobos.Framework.Rules;
 
 /// <summary>
-/// A plant's state as lines of text for a save (Framework 0.423.0): what each vessel holds and how hot it is, each part's health, each control's option and
-/// which fires burn. Everything is named, never numbered, so a plant whose blueprint has changed since keeps all it still knows: a vessel, part or
+/// A plant's state as lines of text for a save (Framework 0.423.0): what each vessel holds and how hot it is, each part's health, each control's option,
+/// which fires burn and how far a batch has come. Everything is named, never numbered, so a plant whose blueprint has changed since keeps all it still knows: a vessel, part or
 /// substance that is gone is passed over, and a new one stays as it was made. Game-free.
 /// </summary>
 public static class PlantRecord
 {
-    const string VesselLine = "vessel", PartLine = "part", ControlLine = "control", FireLine = "fire", Kelvin = "kelvin", Activity = "activity";
+    const string VesselLine = "vessel", PartLine = "part", ControlLine = "control", FireLine = "fire", BatchLine = "batch", Kelvin = "kelvin", Activity = "activity";
 
     public static List<string> Write(PlantRun run)
     {
@@ -37,6 +37,7 @@ public static class PlantRecord
         {
             if (device.Lit) lines.Add(FireLine + " " + device.Key);
         }
+        if (run.Batch is { Now: { } step } batch) lines.Add(BatchLine + " " + step.key + " " + Text(StepRule.Share(batch.At)));
         return lines;
     }
 
@@ -62,6 +63,9 @@ public static class PlantRecord
                     break;
                 case FireLine:
                     if (run.Spec.Device(words[1]) is var d and >= 0) run.Plant.Devices[d].Lit = true;
+                    break;
+                case BatchLine:
+                    if (words.Length > 2 && Number(words[2], out double share)) run.Batch?.Restore(words[1], share);
                     break;
             }
         }

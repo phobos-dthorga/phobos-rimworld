@@ -259,6 +259,8 @@ public class ControlOption
     /// </summary>
     public string keeps = "";
     public List<string> keepsFor = new();
+    /// <summary>For a plant that works in batches (Framework 0.1022.0): the batch under way is finished with it, and no other begins.</summary>
+    public bool lastBatch;
 }
 
 /// <summary>A setting the player chooses by a row of buttons.</summary>
@@ -305,6 +307,8 @@ public enum PlantReadingKind
     HeatKept,
     /// <summary>How far a nuclear step has come in a vessel, per cent: 100 when it has turned the share it turns (Framework 0.1018.0).</summary>
     Turned,
+    /// <summary>The step of the plant's batch (Framework 0.1022.0): 0 for none, else the step's number and how far through it. Its stages are the batch's steps.</summary>
+    Step,
 }
 
 public enum ReadingLevel
@@ -357,6 +361,24 @@ public class PlantSpec
     public List<PartSpec> parts = new();
     public List<ControlSpec> controls = new();
     public List<ReadingSpec> readings = new();
+    /// <summary>The steps it works through, one batch after another (Framework 0.1022.0); none, and it works always.</summary>
+    public PlantBatchSpec? batch;
+
+    /// <summary>
+    /// Makes the batch's steps the stages of the step reading, so they are written once: the first from 1 to 2, the second from 2 to 3. The same steps, not
+    /// copies, so a translated step is a translated stage. It may be called again.
+    /// </summary>
+    public void NameSteps()
+    {
+        if (batch == null) return;
+        for (int i = 0; i < batch.steps.Count; i++) (batch.steps[i].from, batch.steps[i].to) = (i + 1, i + 2);
+        foreach (ReadingSpec reading in readings)
+        {
+            if (reading.kind != PlantReadingKind.Step) continue;
+            reading.stages = new List<ReadingStage>(batch.steps);
+            (reading.least, reading.most) = (0, batch.steps.Count + 1);
+        }
+    }
 
     public static double Kelvin(double celsius) => celsius + ZeroCelsius;
 

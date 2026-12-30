@@ -1023,6 +1023,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             }
         }
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
+        // A works that goes in batches says where its batch stands, and the one thing it waits for (Framework 0.1022.0).
+        if (plant.Batch is { } batch)
+        {
+            if (batch.Now is { } step) text.AppendLine("PhobosPlant_BatchLine".Translate(step.label.Named("STEP"), ((float)StepRule.Share(batch.At)).ToStringPercent().Named("SHARE")).Resolve());
+            if (batch.Waiting is { } need) text.AppendLine(need.waits);
+        }
         if (TwoWay is { } tank)
         {
             text.AppendLine(TankText(tank));

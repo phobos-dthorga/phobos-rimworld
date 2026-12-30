@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1022.0] - 2026-12-30 - Draft
+
+A machine of the plant engine can do its work in steps, one batch after another, slice fc-s20.2 of the fine chemicals works (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, row FC66), on the owner's go of 30 Dec 2026: "Go for the ore and the leaching tank first". Nothing changes in play yet: D'thorga Chemistry's leaching tank, which comes next, is the first to use it.
+No setting is added, removed or given a new default.
+
+### For modders
+
+- **A plant may have a batch**: a row of steps, each with its least time, what ends it, what it needs and what it does to the plant's heaters, pumps and valves. A step changes the same figures a control's option does.
+- **A batch begins by itself** once what it needs is there. A step that lacks something stands still and says what it waits for, in your words.
+- **An option can finish the batch under way and begin no other**: lastBatch, beside off, which holds a batch where it stands.
+- **A new reading, Step**, shows which step is under way and how far it is. The machine's window draws every step in a row, with what the batch waits for beneath.
+- **A mistake in a batch is an error at start-up**: a step with no end, a reading or a device that is not there, two steps with one key.
+- How to write one is in docs/modding/chemistry.md, under Work done in batches.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. A save holds a batch by its step's key, and only for a plant that has one.
 ## [0.1021.0] - 2026-12-30 - Draft
 
 Aircraft mind tall things, and a works is seen from far by its smoke: slice hm-s12.3 (docs/development/machines-and-chemistry/tall-things.md, HM417 to HM423), on the owner's go of 30 Dec 2026. The owner's two choices are kept: pilots always steer round and nothing is ever struck, and what others learn never sizes or starts a raid. The heights, distances and shares are authored. The words players read are agent-written, for the owner to revise.

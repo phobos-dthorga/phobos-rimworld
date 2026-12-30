@@ -3,6 +3,14 @@
   <!-- Buildings with a plant of vessels, parts and reactions (Framework 0.423.0). -->
   <PhobosPlant_ReadingLine>{READING}: {STAGE}</PhobosPlant_ReadingLine>
   <PhobosPlant_WantsLighting>Its fire is out. Somebody must light it.</PhobosPlant_WantsLighting>
+  <!-- A machine that works in batches, one step after another (Framework 0.1022.0). {STEP} is the step's name, such as "leaching". -->
+  <PhobosPlant_Batch>Batch</PhobosPlant_Batch>
+  <PhobosPlant_BatchTip>What this machine makes, it makes a batch at a time, one step after another. The next batch begins by itself once everything it needs is there.</PhobosPlant_BatchTip>
+  <PhobosPlant_BatchLine>Batch: {STEP}, {SHARE} done</PhobosPlant_BatchLine>
+  <PhobosPlant_BatchNone>No batch is being made.</PhobosPlant_BatchNone>
+  <PhobosPlant_StepTip>{STEP}: {SHARE} done</PhobosPlant_StepTip>
+  <PhobosPlant_StepDone>{STEP}: done</PhobosPlant_StepDone>
+  <PhobosPlant_StepToCome>{STEP}: still to come</PhobosPlant_StepToCome>
   <!-- A store joined to another mod's network (Framework 0.670.0): {NETWORK} is its name, such as "Rimefeller's oil pipeline". -->
   <PhobosPlant_LinkUnjoined>Not joined to {NETWORK}.</PhobosPlant_LinkUnjoined>
   <PhobosPlant_LinkEmpty>Nothing to take from {NETWORK}.</PhobosPlant_LinkEmpty>

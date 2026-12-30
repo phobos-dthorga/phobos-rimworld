@@ -120,6 +120,13 @@ public class PhobosPlantDef : Def
 
     static readonly List<Machines.MachineEffect> NoEffects = new();
 
+    /// <summary>A batch's steps are the stages of its step reading from here on (Framework 0.1022.0), for the checks, the machine model and the window alike.</summary>
+    public override void ResolveReferences()
+    {
+        base.ResolveReferences();
+        plant.NameSteps();
+    }
+
     /// <summary>An option that needs an upgrade needs one that exists and changes this plant, and a control cannot start at it.</summary>
     IEnumerable<string> NeededUpgradeProblems()
     {

@@ -1,9 +1,9 @@
 # Chemistry
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.33.0 and D'thorga Framework 0.1020.0. Built: borate ore to mine, which nothing uses yet; the
+**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.33.0 and D'thorga Framework 0.1022.0. Built: borate ore to mine, which nothing uses yet; the
 chain from limestone, wood, water and air to quicklime and urea; the kerosene still, the cryogenic air plant and the crude
 column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; leaks, fires and bursts of tanks;
-the launch silo's own fuel tanks; and three invented substances and a nuclear step that no machine uses yet. **Passed in game by the owner:** no row.
+the launch silo's own fuel tanks; and three invented substances, a nuclear step and work in batches that no machine uses yet. **Passed in game by the owner:** no row.
 **Accepted, seen often:** fourteen rows, listed under [Tests](#tests); the rest have no verdict yet. Leaks from pipes, acids,
 plumes in the ground, asphalt floors, hydrogen from naphtha, a deep column and the fine chemicals works are designs only.
 

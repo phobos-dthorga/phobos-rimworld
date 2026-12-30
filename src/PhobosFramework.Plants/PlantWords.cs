@@ -13,7 +13,16 @@ public static class PlantWords
     {
         string format = "F" + reading.decimals;
         if (reading.kind == PlantReadingKind.Celsius) return ((float)value).ToStringTemperature(format);
+        if (reading.kind == PlantReadingKind.Step) return Step(reading, value);
         return Key(reading.kind).Translate(((float)value).ToString(format).Named("VALUE")).Resolve();
+    }
+
+    /// <summary>A batch's step in words, the core's own for stepped work: "leaching, 40% done", or that nothing runs.</summary>
+    static string Step(ReadingSpec reading, double value)
+    {
+        int step = StepRule.StepOf(value, reading.stages.Count);
+        return step == 0 ? "PhobosFramework_StepsIdle".Translate().Resolve()
+            : "PhobosFramework_StepsAtShare".Translate(reading.stages[step - 1].label.Named("STEP"), ((float)StepRule.Share(value)).ToStringPercent().Named("SHARE")).Resolve();
     }
 
     static string Key(PlantReadingKind kind) => kind switch
@@ -40,6 +49,7 @@ public static class PlantWords
         : run.WantsLighting() ? ("PhobosPlant_StateFireOut".Translate(), PhobosWidgets.Caution)
         : comp.Tripped ? ("PhobosPlant_StateTripped".Translate(), PhobosWidgets.Caution)
         : !comp.HasPower ? ("PhobosPlant_StateNoPower".Translate(), PhobosWidgets.Caution)
+        : run.Batch?.Waiting is { } need ? (need.waits, PhobosWidgets.Caution)
         : run.Resting ? ("PhobosPlant_StateAtRest".Translate(), PhobosWidgets.Off)
         : ("PhobosPlant_StateAtWork".Translate(), PhobosWidgets.Good);
 }

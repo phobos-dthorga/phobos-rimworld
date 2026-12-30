@@ -19,7 +19,7 @@ namespace Phobos.Framework.Plants;
 public sealed class Window_PhobosPlant : KitPanel
 {
     const float TitleHeight = KitText.TitleHeight, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = 120f, OptionWidth = 92f, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f, HatchHeight = 58f, MendWidth = 62f;
-    const float TagHeight = 20f, LevelHeight = 26f, LevelLabelWidth = 110f;
+    const float StepsHeight = 40f, TagHeight = 20f, LevelHeight = 26f, LevelLabelWidth = 110f;
     const int HistoryHours = CompPhobosPlant.HistoryHours;
 
     static readonly Color Ground = new(0.11f, 0.12f, 0.13f), TagGround = new(0.04f, 0.05f, 0.06f, 0.82f), TagEdge = new(1f, 1f, 1f, 0.22f), Faint = KitColours.Quiet;
@@ -80,10 +80,15 @@ public sealed class Window_PhobosPlant : KitPanel
         DrawTitle(new Rect(inRect.x, inRect.y, inRect.width - KitText.CloseXRoom, TitleHeight), run);
         float top = inRect.y + TitleHeight + Gap, height = inRect.yMax - top;
         var left = new Rect(inRect.x, top, inRect.width - SideWidth - Gap, height);
-        float controls = def.plant.controls.Count * (ControlHeight + 4f);
+        float controls = def.plant.controls.Count * (ControlHeight + 4f) + (run.Batch == null ? 0f : StepsHeight + 4f);
         float picture = scene == null ? 0f : Mathf.Min(left.width * (float)(def.view.height / def.view.width), left.height - controls - LeastGraph - 2 * Gap);
         if (scene != null) DrawPicture(new Rect(left.x, left.y, left.width, picture), run);
         float y = left.y + picture + (picture > 0f ? Gap : 0f);
+        if (run.Batch is { } batch)
+        {
+            PlantSteps.Draw(new Rect(left.x, y, left.width, StepsHeight), batch.Steps, batch.At, batch.Waiting?.waits, ControlLabelWidth);
+            y += StepsHeight + 4f;
+        }
         DrawControls(ref y, left, run);
         DrawGraph(new Rect(left.x, y + 4f, left.width, left.yMax - y - 4f));
         DrawSide(new Rect(left.xMax + Gap, top, SideWidth, height), run);
@@ -249,7 +254,8 @@ public sealed class Window_PhobosPlant : KitPanel
         }
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
             Widgets.Label(new Rect(8f, row.y + 1f, width - valueWidth - 20f, 22f), reading.label.CapitalizeFirst().Truncate(width - valueWidth - 20f));
-        if (stage != null)
+        // A batch's step is its own words already.
+        if (stage != null && reading.kind != PlantReadingKind.Step)
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Faint)) Widgets.Label(new Rect(8f, row.y + 21f, width * 0.5f - 8f, 18f), stage.label.Truncate(width * 0.5f - 8f));
         if (comp.History(i) is { } history) PhobosWidgets.Sparkline(new Rect(width * 0.5f, row.y + 23f, width * 0.5f - 6f, 14f), history, (float)reading.least, (float)reading.most, colour);
         if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, ReadingTip(i));

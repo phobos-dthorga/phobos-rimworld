@@ -942,7 +942,7 @@ MS21, Framework 0.903.0, 24 Dec 2026, slice ms-s11, on the owner's go the same d
 - **Dirt needs no new kind** [A]: an ordinary reading, filled by a flow in the working steps and drained by one in the cleaning step (`When_Step`).
 - **A long absence is caught up** a quarter of an hour at a time, so the steps still follow one another.
 - **A machine at work never rests** its looks, however steady its readings.
-- **Nobody uses it in play yet.** Its first user is the fine chemicals works' first vessel (slice fc-s2), which also brings the job that starts a run. Dev mode can start one on any machine that has steps.
+- **A works' batch moves by this same rule** (Framework 0.1022.0, slice fc-s20.2, FC66 of [the fine chemicals works](chemistry-fine-chemicals.md)): its steps also work the works' own devices, and it begins by itself. Its first user is the leaching tank. The kettle (slice fc-s2) is the first that somebody starts, and brings that job. Dev mode can start one on any other machine that has steps.
 - **Lets** work with a beginning and an end. **Stops** nothing. **Changes** a machine to a rhythm. **Noticed by** the Machine tab and the log. **Risk**: none.
 - **What a next game would need**: `StepRule` as it is, and its own conditions.
 

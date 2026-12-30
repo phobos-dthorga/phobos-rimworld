@@ -432,6 +432,12 @@
      "id": "fc-s20.2",
      "name": "Batch work joined to a works: a works' own steps, each with its time, what ends it, what it needs and the changes it makes to the works' devices, moved by the one step rule and shown on the Machine tab",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1022.0"
+      }
+     ],
      "rows": [
       "FC66"
      ],
