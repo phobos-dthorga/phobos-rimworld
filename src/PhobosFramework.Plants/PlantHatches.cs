@@ -51,6 +51,11 @@ public class PlantHatch
     public bool both;
     /// <summary>For a hatch both ways, how many of its goods haulers leave about the map for whoever uses them, until the player says otherwise.</summary>
     public int keepOut = 25;
+    /// <summary>
+    /// For a store used only under one option of a control (Framework 0.1029.0): both keys, and nobody fills it by themselves while another option is chosen. A
+    /// boiler set to wood takes no chemfuel. None, and it is filled whatever the controls say. An order by hand still fills it.
+    /// </summary>
+    [NoTranslate] public string control = "", option = "";
     /// <summary>An inlet is filled once it is down to this share.</summary>
     public float askBelow = 0.6f;
     /// <summary>An outlet is emptied once this many are ready, or it is full.</summary>
@@ -67,6 +72,8 @@ public class PlantHatch
         if (goods.Count == 0 || goods.Any(good => good.thing == null)) yield return who + " names no goods, or goods that are not there";
         if (gives && goods.Count != 1) yield return who + " gives more than one kind of thing";
         if (gives && both) yield return who + " gives and is both ways: a hatch both ways gives already";
+        if ((control != "" || option != "") && (plant.Control(control) is not (>= 0 and var by) || !plant.controls[by].options.Exists(each => each.key == option)))
+            yield return who + " is filled only with " + option + " of " + control + ", which is no option of a control of the plant";
         if (both && keepOut < 0) yield return who + " keeps fewer than none out";
         if (goods.Any(good => good.thing != null && good.Kilograms <= 0)) yield return who + " has goods that weigh nothing";
         foreach (string other in with.Where(other => !plant.substances.Contains(other))) yield return who + " counts " + other + ", which the plant has not";

@@ -9,7 +9,7 @@
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_WorksBoiler</defName>
     <label>works boiler</label>
-    <description>Burns wood or chemfuel under a drum of water, and gives high steam to the pipe beside it. It burns only as much as the steam taken needs.</description>
+    <description>Burns wood, chemfuel or another fuel you choose in its window, under a drum of water, and gives high steam to the pipe beside it. It burns only as much as the steam taken needs.</description>
     <plant>
       <substances>
         <li>PhobosMatter_Nitrogen</li>
@@ -120,7 +120,7 @@
           </options>
         </li>
         <li>
-          <key>fuel</key><label>fuel</label><description>What it burns. Somebody must light it again after a change. Haulers keep every store filled that is switched on under Goods, so switch off what you do not burn.</description><start>wood</start>
+          <key>fuel</key><label>fuel</label><description>What it burns. Somebody must light it again after a change. Haulers bring only the fuel chosen here.</description><start>wood</start>
           <options>
             <li><key>wood</key><label>wood</label><changes><li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>chemfuel</key><label>chemfuel</label><changes><li><at>burner</at><figure>Working</figure><set>0</set></li></changes></li>
@@ -156,7 +156,7 @@
         <!-- No fuel is trouble by itself, as another may be burning: the cold drum says so. -->
         <li><key>wood</key><label>wood left</label><kind>Kilograms</kind><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><least>0</least><most>170</most></li>
         <li><key>chemfuel</key><label>chemfuel left</label><kind>Kilograms</kind><vessel>chemfuel</vessel><least>0</least><most>45</most></li>
-        <li><key>heatKept</key><label>share of the wood's heat kept</label><kind>HeatKept</kind><device>burner</device></li>
+        <li><key>heatKept</key><label>share of the fire's heat kept</label><kind>HeatKept</kind></li>
         <li>
           <key>fouled</key><label>fouled</label><kind>Fouled</kind><least>0</least><most>100</most>
           <stages>
@@ -235,9 +235,9 @@
     <!-- A log stands for 1.5 kg of dry wood, as in the lime kiln, and chemfuel for the three cuts the kerosene still takes it as (authored). Chemfuel comes by hand
          only: a pipe may bring another mix of its cuts, and its burner takes them in one fixed share. -->
     <hatches>
-      <li><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><goods><li><thing>WoodLog</thing><kilograms>1.5</kilograms></li></goods></li>
+      <li><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><control>fuel</control><option>wood</option><goods><li><thing>WoodLog</thing><kilograms>1.5</kilograms></li></goods></li>
       <li>
-        <vessel>chemfuel</vessel><substance>PhobosMatter_Kerosene</substance><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with>
+        <vessel>chemfuel</vessel><substance>PhobosMatter_Kerosene</substance><control>fuel</control><option>chemfuel</option><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with>
         <goods>
           <li>
             <thing>Chemfuel</thing><kilograms>0.8</kilograms>

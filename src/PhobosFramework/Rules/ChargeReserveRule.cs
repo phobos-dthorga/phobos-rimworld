@@ -23,6 +23,9 @@ public static class ChargeReserveRule
     /// <summary>How far past the line a rank must charge back before it comes on again (authored).</summary>
     public const double RecoveryMargin = 0.05;
 
+    /// <summary>The share of its batteries' charge by which our machines are all out [A]: a tenth, kept for lights and what never goes out.</summary>
+    public const double MachineFloorShare = 0.1;
+
     /// <summary>
     /// How many ranks are out at this reading, with no memory: none at or above <paramref name="floor"/> + <paramref name="headroom"/>,
     /// every rank below the floor, and in the band between, one more rank for each equal step down (rank 1 at the top of the band).

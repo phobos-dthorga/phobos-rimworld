@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.35.0, built 30 December 2026 for House D'thorga.
+Version 0.36.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -41,6 +41,8 @@ chapter](../../docs/player-guide/chemistry.md).
   its own. **Heat goes only from a hotter main to a cooler one, and only through a let-down valve.**
 - **A works boiler burns only what is asked of it.** While nobody asks, choose **banked** (little fuel, up to an hour to give steam again) or
   **steam up** (far more fuel, steam at once). Its feed pump needs electricity, so a power cut stops the steam.
+- **The hydrogen cell, air plant, still, urea works and crude column turn themselves down before your batteries run flat**, and come back as
+  they charge. **Turn down on low batteries**, a switch in each one's window, starts on.
 - **The works boiler and the crude column foul as they work.** A **turnaround** is due after about two years at full work: plan it in the
   machine's window. Put off for twice as long, the machine makes about 30% less and its tubes fail. A letter comes 15 days before.
 - **A radiator gives its room about three times the heat it takes** from warm water: a kindness of the game, not physics.
@@ -125,7 +127,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Bulk silo** | Keeps about 8,000 kg of limestone or marble, as blocks or chunks, or about 4,500 kg of quicklime or 4,800 kg of urea | 3 by 3 | 250 steel | Lime burning |
 | **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
 | **Heated asphalt pipe**, and one **under the floor** (with Rimefeller) | Asphalt from the crude column into the heated asphalt tank, kept warm by the column's spare heat, or about 45 W a length; sets solid without power | 1 | 4 or 5 steel | Crude distillation |
-| **Works boiler** | Wood or chemfuel to high steam, about 20 kW; with Rimefeller, asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
+| **Works boiler** | Wood or chemfuel to high steam, about 20 kW; with D'thorga Industry coal, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
 | **High steam pipe**, and one **under the floor**; the same for low steam and warm water | Carries heat from what gives it to what takes it | 1 | 3 or 4 steel | Heat mains |
 | **High steam valve**, and one for low steam and warm water | Parts a heat main in two, as a gas valve does | 1 | 20 steel, 1 component | Heat mains |
 | **Let-down valve** | Lets heat down from a hotter main to a cooler one, never up | 1 | 10 steel, 1 component | Heat mains |

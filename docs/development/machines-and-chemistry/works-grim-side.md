@@ -27,12 +27,12 @@ unsourced; **[mine]** the agent's arithmetic.
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
-| HM470 | **A cooker of 3 x 4 with a press** [A], worked in steps: load, cook, drain, press, grind. A real batch cooker is a steam-jacketed drum with a stirrer, ending at 121 to 135 °C after an hour and a half to two and a half [S] | **Lets** a carcass be worth something when nobody will eat it | Low |
+| HM470 | **A cooker of 3 x 4 with a press** [A], worked in steps: load, cook, drain, press, grind. A real batch cooker is a steam-jacketed drum with a stirrer, ending at 121 to 135 °C after an hour and a half to two and a half [S]. **A machine's hatch takes named goods, and every race's corpse is a good of its own** [code], so whether it is a worktable or a machine is the owner's: card `hm-bone-works-kind` | **Lets** a carcass be worth something when nobody will eat it | Low |
 | HM471 | **It takes any animal's body, fresh or rotten**, whole. The freezer is not needed | **Stops** heaps of the dead rotting after a manhunting pack or a blight of the herd. **Changes** a mess into a season's fertiliser | None |
 | HM472 | **Two goods: tallow and bone meal** [A], and no more: the rest of the dry matter is burnt under the cooker, and most of a body is water. Of a whole dead cow 12 parts in 100 are fat; of a hog, 30 [S] | **Stops** five small goods where two will do | None |
 | HM473 | **So a 100 kg pig gives** about 25 kg of tallow and 8 of bone meal; a cow of 400 kg about 40 and 35 [A, from those shares with a loss, and an authored share for bone] | None | None |
 | HM474 | **Heat**: low steam from the main where there is one (its 130 °C is just enough), else its own fire, which burns its own leavings | **Lets** it join a works, or stand alone on a farm | None |
-| HM475 | **It stinks.** The vapours are its known fault, and real works burn or wash them [S]. It is a smoky unit (HM414): stand it away, give it a stack, or fit a scrubber | **Changes** where it is built. **Noticed by** anybody who sleeps near | None |
+| HM475 | **It stinks.** The vapours are its known fault, and real works burn or wash them [S]. It is a smoky unit (HM414): stand it away, give it a stack, or fit a scrubber. **The smell needs the stack, hm-s12.2, which is not built** [code]: built before it, the works says nothing of a smell | **Changes** where it is built. **Noticed by** anybody who sleeps near | None |
 | HM476 | **Sold or not**: tallow and bone meal by bulk goods traders and outlander towns. A row each in `config/trade-stock.json` | **Lets** a colony without a herd buy them | None |
 | HM477 | **Meal is not fed to animals** [A], and the pane says so: feeding cattle to cattle is how a brain disease spread in life [C]. No such illness is built | None | None |
 

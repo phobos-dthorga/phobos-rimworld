@@ -19,7 +19,7 @@ namespace Phobos.Framework.Plants;
 /// </summary>
 public sealed class Window_PhobosPlant : KitPanel
 {
-    const float TitleHeight = KitText.TitleHeight, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = 120f, OptionWidth = 92f, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f, HatchHeight = 58f, MendWidth = 62f;
+    const float TitleHeight = KitText.TitleHeight, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = PlantControls.LabelWidth, OptionWidth = PlantControls.OptionWidth, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f, HatchHeight = 58f, MendWidth = 62f;
     const float StepsHeight = 40f, TagHeight = 20f, LevelHeight = 26f, LevelLabelWidth = 110f;
     const int HistoryHours = CompPhobosPlant.HistoryHours;
 
@@ -180,27 +180,17 @@ public sealed class Window_PhobosPlant : KitPanel
 
     void DrawControls(ref float y, Rect left, PlantRun run)
     {
-        for (int c = 0; c < def.plant.controls.Count; c++)
+        for (int c = 0; c < def.plant.controls.Count; c++, y += ControlHeight + 4f)
         {
-            ControlSpec control = def.plant.controls[c];
-            var label = new Rect(left.x, y, ControlLabelWidth, ControlHeight);
-            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(label, control.label.CapitalizeFirst().Truncate(ControlLabelWidth));
-            TooltipHandler.TipRegion(label, control.description);
-            float x = label.xMax, width = Mathf.Min(OptionWidth, (left.xMax - x) / Mathf.Max(1, control.options.Count) - 4f);
-            for (int o = 0; o < control.options.Count; o++, x += width + 4f)
-            {
-                ControlOption option = control.options[o];
-                var button = new Rect(x, y, width, ControlHeight);
-                if (!comp.Allows(option))
-                {
-                    string upgrade = DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(option.needs)?.label ?? option.needs;
-                    KitRows.Unusable(button, option.label.CapitalizeFirst(), "PhobosPlant_OptionNeeds".Translate(upgrade.Named("UPGRADE")).Resolve());
-                }
-                else if (KitRows.Toggle(button, option.label.CapitalizeFirst(), run.Chosen[c] == o, control.description)) comp.Choose(c, o);
-            }
-            y += ControlHeight + 4f;
+            int control = c;
+            // The setting it turns itself down by as the batteries run low has the switch for that at the end of its row (HM152).
+            PlantControls.DrawRow(new Rect(left.x, y, left.width, ControlHeight), def.plant.controls[c], run.Chosen[c], run.Option(c), Needs, option => comp.Choose(control, option),
+                comp.Eases && c == def.plant.EaseControl ? !comp.KeepOn : null, () => comp.KeepOn = !comp.KeepOn);
         }
     }
+
+    /// <summary>The upgrade an option needs that is not fitted, by its label, or null where it may be chosen.</summary>
+    string? Needs(ControlOption option) => comp.Allows(option) ? null : DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(option.needs)?.label ?? option.needs;
 
     void DrawGraph(Rect space)
     {
@@ -316,7 +306,10 @@ public sealed class Window_PhobosPlant : KitPanel
         float each = Mathf.Min(OptionWidth, (width - 14f) / buttons - 4f), x = 8f;
         string keeps = (hatch.both ? "PhobosPlant_HatchKept".Translate() : hatch.gives ? "PhobosPlant_HatchEmptied".Translate() : "PhobosPlant_HatchFilled".Translate()).Resolve();
         string keepsTip = (hatch.both ? "PhobosPlant_HatchKeptTip".Translate() : hatch.gives ? "PhobosPlant_HatchEmptiedTip".Translate() : "PhobosPlant_HatchFilledTip".Translate()).Resolve();
-        if (KitRows.Switch(new Rect(x, row.y + 30f, each, 20f), keeps, comp.Keeps(hatch), keepsTip)) comp.SwitchKeeping(hatch);
+        var keepsAt = new Rect(x, row.y + 30f, each, 20f);
+        // A store another choice would use is left alone meanwhile, and says so (a boiler's chemfuel, while it burns wood).
+        if (!comp.InUse(hatch)) KitRows.Unusable(keepsAt, keeps, "PhobosPlant_HatchUnused".Translate(def.plant.controls[def.plant.Control(hatch.control)].label.Named("SETTING")).Resolve());
+        else if (KitRows.Switch(keepsAt, keeps, comp.Keeps(hatch), keepsTip)) comp.SwitchKeeping(hatch);
         if (buttons > 1)
         {
             foreach (PlantGood good in hatch.goods)
@@ -326,7 +319,7 @@ public sealed class Window_PhobosPlant : KitPanel
                 using (new TextBlock(GameFont.Tiny))
                 {
                     if (KitRows.Switch(new Rect(x, row.y + 30f, each, 20f), label.Truncate(each - 4f), comp.Uses(hatch, good),
-                            "PhobosPlant_GoodTip".Translate(label.Named("GOOD"), good.Kilograms.ToString("0.#").Named("WEIGHT")).Resolve())) comp.SwitchUse(hatch, good);
+                            "PhobosPlant_GoodTip".Translate(label.Named("GOOD"), good.Kilograms.ToString("0.##").Named("WEIGHT")).Resolve())) comp.SwitchUse(hatch, good);
                 }
             }
         }

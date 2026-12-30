@@ -143,7 +143,8 @@ public static class PlantHands
     public static Job? BringJob(Pawn pawn, CompPhobosPlant comp, bool forced)
     {
         string? lacking = null;
-        foreach (PlantHatch hatch in comp.Hatches)
+        // By order, one its setting does not use is filled only after those it does: a boiler set to coal is brought coal first.
+        foreach (PlantHatch hatch in forced ? comp.Hatches.OrderByDescending(comp.InUse).ToList() : comp.Hatches)
         {
             if (hatch.gives || (!forced && !comp.Keeps(hatch))) continue;
             if (hatch.both)

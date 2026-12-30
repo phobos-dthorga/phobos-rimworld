@@ -20,7 +20,7 @@ public static class MachineShedding
     public const int Ranks = 3;
 
     /// <summary>The share of the batteries' whole charge by which every rank is out [A]: a tenth, kept for lights and what is never shed.</summary>
-    public const double FloorShare = 0.1;
+    public const double FloorShare = ChargeReserveRule.MachineFloorShare;
 
     /// <summary>The batteries' charge on a net as a share of what they hold, and whether they are gaining; null with no batteries.</summary>
     public static (double share, bool charging)? Batteries(PowerNet? net)

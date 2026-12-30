@@ -286,8 +286,24 @@ public class ControlSpec
     /// <summary>The option it starts at.</summary>
     public string start = "";
     public List<ControlOption> options = new();
+    /// <summary>
+    /// The options it turns itself down to as the batteries on its power line run low, first to last (Framework 0.1029.0, HM152): half, then off. None, and it is
+    /// never turned down. At most one control of a plant has any.
+    /// </summary>
+    public List<string> easesTo = new();
 
     public int Start => Math.Max(0, options.FindIndex(option => option.key == start));
+
+    /// <summary>The option it works at when turned down by some steps from the one the player chose: never one above it, and never from off.</summary>
+    public int Eased(int chosen, int steps)
+    {
+        if (steps <= 0 || easesTo.Count == 0 || options[chosen].off) return chosen;
+        // One already standing at a step is turned down only by the steps past it.
+        int step = Math.Min(easesTo.Count, Math.Max(steps, easesTo.IndexOf(options[chosen].key) + 1));
+        int at = options.FindIndex(option => option.key == easesTo[step - 1]);
+        // Options are listed from low to high.
+        return at < 0 || at > chosen ? chosen : at;
+    }
 }
 
 /// <summary>What a reading reads.</summary>
@@ -406,5 +422,7 @@ public class PlantSpec
     public int Device(string key) => devices.FindIndex(device => device.key == key);
     public int Part(string key) => parts.FindIndex(part => part.key == key);
     public int Control(string key) => controls.FindIndex(control => control.key == key);
+    /// <summary>The control it turns itself down by as the batteries run low (Framework 0.1029.0), or -1 for none.</summary>
+    public int EaseControl => controls.FindIndex(control => control.easesTo.Count > 0);
     public int Reading(string key) => readings.FindIndex(reading => reading.key == key);
 }

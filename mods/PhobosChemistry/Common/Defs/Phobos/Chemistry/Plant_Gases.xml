@@ -60,6 +60,7 @@
       <controls>
         <li>
           <key>current</key><label>current</label><description>How hard the cell is driven.</description><start>full</start>
+          <easesTo><li>half</li><li>off</li></easesTo>
           <options>
             <li><key>off</key><label>off</label><off>true</off><changes><li><at>stack</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>half</key><label>half</label><changes><li><at>stack</at><figure>Rating</figure><times>0.5</times></li><li><at>stack</at><figure>KilowattHoursPerMole</figure><times>0.94</times></li></changes></li>

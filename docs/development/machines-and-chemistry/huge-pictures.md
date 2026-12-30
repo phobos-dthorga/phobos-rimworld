@@ -158,6 +158,10 @@ graphics card waits for the game to be closed.
 **About US$3.25 for all three** [mine], against the US$5 ceilings the owner has given for a vehicle's pictures. The figure is an
 estimate from the current price table; a real run's `--dry-run` gives the true one.
 
+**Trial two's request is written and waits for the owner** (`assets/phobos-chemistry/requests/cooling-tower-paid.json`, under `waiting` in
+`config/art.json`; card `hm-picture-trials`): US$0.27 at most for two tries. It would ship at 1,280 x 1,280, since a canvas goes in steps of 256.
+Picture budget (picture-budget, kit 1.375.0, RimWorld's rule): 1 piece, 1 file; 2.08 MiB packed, 8.33 MiB unpacked. Arithmetic, not read from a graphics card.
+
 ## The rule, written from the trials (hm-s15.7; HM95, HM96)
 
 | Row | What |

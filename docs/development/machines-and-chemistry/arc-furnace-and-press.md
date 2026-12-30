@@ -29,14 +29,14 @@ unsourced; **[mine]** the agent's arithmetic.
 | --- | --- | --- | --- |
 | HM300 | **Steel billet**, the good the blast furnace's steelworks also makes (HM214): 25 kg a piece [A], hauled by hand. **Made by whichever is built first**, with one Def for both | **Stops** two kinds of heavy steel | None |
 | HM301 | **What counts as scrap**: anything steel, by the steel in it: slag chunks, wrecks' salvaged parts, dead mechanoids, worn weapons and armour, a furnace's frozen charge (HM210), and plain steel | **Lets** a battlefield be melted. **No scrap good is made**: the furnace takes the things themselves | None |
-| HM302 | **It gives about a quarter more than the smelter** [A], and **never more than nine tenths of the steel in a thing**, a rule a test holds, so nothing can be made and melted for gain | **Stops** steel from nothing | None |
+| HM302 | **It gives about a quarter more than the smelter** [A], and **never more than nine tenths of the steel in a thing**, a rule a test holds, so nothing can be made and melted for gain. **Slag is the exception** [A, 30 Dec 2026]: the game's smelter already gives 15 steel (7.5 kg) from an 8 kg chunk, more than nine tenths, so slag gives the smelter's 15 and no more | **Stops** steel from nothing | None |
 | HM303 | **The smelter stays as it is** [O, 22 Nov 2026] for small work and for steel by the bar | None | None |
 
 ## The arc furnace (hm-s8.2; HM304 to HM311)
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
-| HM304 | **A furnace of 5 x 5** [A], built in stages. A heat is 250 kg of scrap [A], charged by hands or a hoist, melted, tapped as ten billets | **Lets** wrecks become the heavy stock the largest builds want. **Noticed by** everyone near: it roars | Low |
+| HM304 | **A furnace of 5 x 5** [A], built in stages. A heat is 250 kg of steel recovered [A], not of scrap put in, so that ten billets of 25 kg come out whole, charged by hands or a hoist, melted, tapped as ten billets | **Lets** wrecks become the heavy stock the largest builds want. **Noticed by** everyone near: it roars | Low |
 | HM305 | **Its power is the real figure**: 440 kWh for a tonne [S], so about 110 kWh a heat, 27 kW over four hours, with 40 kW as it bites [mine, and A for the hours]. Our largest load today is the great VLF station at 30 kW; the large generator hall makes 12 [code] | **Changes** the power net: a furnace is a reason to build a dam | None |
 | HM306 | **It will not strike without headroom** [O]: it reads what the net has to spare, and says "needs 40 kW to spare, has 22". Real furnaces short their arc as they bite, and the pull on the line swings wildly [S] | **Stops** a black-out by surprise | None |
 | HM307 | **Lights on its net flicker while it melts** [O]. Drawn as a dimming over the lamp's own picture: the light on the ground is not worked out again, which would be dear [A] | **Noticed by** every lit room, which is the point | None |

@@ -38,8 +38,10 @@ public sealed class PlantRun
     public readonly ProcessPlant Plant;
     /// <summary>Each part's health, 1 sound to 0 gone. A catalyst's is its vessel's activity: read it with <see cref="HealthOf"/>.</summary>
     public readonly double[] Health;
-    /// <summary>For each control, the option in use.</summary>
+    /// <summary>For each control, the option the player chose. What it works at is <see cref="Option"/>.</summary>
     public readonly int[] Chosen;
+    /// <summary>The steps it has turned itself down to spare the batteries (Framework 0.1029.0, HM152): 0 for none. Set at each look, so not saved here.</summary>
+    public int EasedSteps { get; private set; }
     /// <summary>How fast parts wear and catalysts age, as a setting: 0 not at all, 1 as written.</summary>
     public double WearFactor { get => Plant.CatalystAging; set => Plant.CatalystAging = value; }
     /// <summary>The joules given to the surroundings over the last <see cref="Advance"/>: walls, coolers and motors, not what went up a flue.</summary>
@@ -238,12 +240,31 @@ public sealed class PlantRun
         Tune();
     }
 
+    /// <summary>Turns itself down by some steps to spare the batteries, or back up (Framework 0.1029.0).</summary>
+    public void EaseTo(int steps)
+    {
+        if (steps == EasedSteps) return;
+        EasedSteps = steps;
+        Tune();
+    }
+
+    /// <summary>The option a control works at now: the player's, or the one it has turned itself down to.</summary>
+    public int Option(int control) => EasedSteps == 0 ? Chosen[control] : Spec.controls[control].Eased(Chosen[control], EasedSteps);
+
+    ControlOption OptionOf(int control) => Spec.controls[control].options[Option(control)];
+
+    /// <summary>It works at less than the player chose, to spare the batteries.</summary>
+    public bool Eased => EasedSteps > 0 && Spec.EaseControl is var control and >= 0 && Option(control) != Chosen[control];
+
+    /// <summary>It has turned itself off to spare the batteries.</summary>
+    public bool EasedOff => Eased && OptionOf(Spec.EaseControl).off;
+
     /// <summary>The option that keeps a store for some goods only, as the controls stand now (Framework 0.858.0), or null where none does.</summary>
     public ControlOption? KeptBy(string vessel)
     {
         for (int c = 0; c < Chosen.Length; c++)
         {
-            ControlOption option = Spec.controls[c].options[Chosen[c]];
+            ControlOption option = OptionOf(c);
             if (option.keeps != "" && option.keeps == vessel) return option;
         }
         return null;
@@ -270,7 +291,7 @@ public sealed class PlantRun
     {
         for (int c = 0; c < Chosen.Length; c++)
         {
-            if (test(Spec.controls[c].options[Chosen[c]])) return true;
+            if (test(OptionOf(c))) return true;
         }
         return false;
     }
@@ -281,10 +302,10 @@ public sealed class PlantRun
         foreach (Slot slot in slots) slot.Value = slot.Base;
         // A plant shut off does nothing of its step: the option's own changes stand.
         Change[] step = Batch is { Step: var at and > 0 } && !ShutOff ? steps[at - 1] : Array.Empty<Change>();
-        for (int c = 0; c < controls.Length; c++) Set(controls[c][Chosen[c]]);
+        for (int c = 0; c < controls.Length; c++) Set(controls[c][Option(c)]);
         Set(step);
         Set(fitted);
-        for (int c = 0; c < controls.Length; c++) Multiply(controls[c][Chosen[c]]);
+        for (int c = 0; c < controls.Length; c++) Multiply(controls[c][Option(c)]);
         Multiply(step);
         Multiply(fitted);
         for (int p = 0; p < effects.Length; p++)
@@ -766,7 +787,7 @@ public sealed class PlantRun
         if (main.Working <= 0 || (main.Feed >= 0 && Held(main.Feed) <= 0)) return false;
         for (int d = 0; d < Plant.Devices.Count; d++)
         {
-            if (Plant.Devices[d] is { Kind: ProcessDeviceKind.Burner, Lit: true, Working: > 0 } fire && fire.Follows == device && Held(fire.From) > 0) return true;
+            if (Plant.Devices[d] is { Kind: ProcessDeviceKind.Burner, Lit: true, Working: > 0, Rating: > 0 } fire && fire.Follows == device && Held(fire.From) > 0) return true;
         }
         return false;
     }

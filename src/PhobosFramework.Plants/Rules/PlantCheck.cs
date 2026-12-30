@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Phobos.Framework.Rules;
 
@@ -143,10 +144,14 @@ public static class PlantCheck
         if (!Air(vessel) && spec.Vessel(vessel) < 0) problems.Add(who + " names " + vessel + ", which is no vessel of the plant");
     }
 
+    /// <summary>Whether one of the plant's controls gives a device its rating, as the works boiler's fuel does for its coal: until that is chosen, the device rests.</summary>
+    static bool RatedByAnOption(PlantSpec spec, string device) =>
+        spec.controls.Any(control => control.options.Any(option => option.changes.Any(change => change.at == device && change.figure == PlantFigure.Rating && change.set > 0)));
+
     static void CheckDevice(PlantSpec spec, DeviceSpec device, double air, List<string> problems)
     {
         string who = "the device " + device.key;
-        if (device.rating < 0 || (device.rating == 0 && device.needs == "")) problems.Add(who + " has no rating");
+        if (device.rating < 0 || (device.rating == 0 && device.needs == "" && !RatedByAnOption(spec, device.key))) problems.Add(who + " has no rating");
         CheckPlace(spec, device.from, who, problems);
         CheckPlace(spec, device.to, who, problems);
         if (device.watch != "" && spec.Vessel(device.watch) < 0) problems.Add(who + " watches no vessel of the plant");
@@ -251,7 +256,7 @@ public static class PlantCheck
         string who = "the reading " + reading.key;
         bool vessel = reading.kind is PlantReadingKind.Celsius or PlantReadingKind.Bar or PlantReadingKind.Kilograms or PlantReadingKind.Full or PlantReadingKind.GasShare
             or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned;
-        bool device = reading.kind is PlantReadingKind.FlowPerDay or PlantReadingKind.KilowattHoursPerKilogram or PlantReadingKind.HeatKept;
+        bool device = reading.kind is PlantReadingKind.FlowPerDay or PlantReadingKind.KilowattHoursPerKilogram;
         bool reaction = reading.kind is PlantReadingKind.MostGasShare or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned;
         bool substance = reading.kind is PlantReadingKind.GasShare or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted
             or PlantReadingKind.MadePerDay or PlantReadingKind.KilowattHoursPerKilogram;

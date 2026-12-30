@@ -88,7 +88,7 @@ computers' liquid loop (MH5) would be its second user, and the ledger moves to t
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
-| HM123 | **A natural-draught tower, 9 x 9**, on warm water: it takes the heat nobody wants and gives it to the sky. No fan and no power: the warm air rises by itself [S] | **Lets** a turbine condense and a works run in summer. **Stops** a condensing turbine with nowhere to shed | None |
+| HM123 | **A natural-draught tower, 9 x 9**, on warm water: it takes the heat nobody wants and gives it to the sky. No fan and no power: the warm air rises by itself [S]. **It takes spare heat only**, is served after everybody else and never wakes a fire [A]: as a plain taker it would have the boiler burn to heat the sky [code] | **Lets** a turbine condense and a works run in summer. **Stops** a condensing turbine with nowhere to shed | None |
 | HM124 | **It drinks.** A wet tower loses about 1% of the water going round for each 10 °F it cools it [S, the United States Environmental Protection Agency]. By the heat it takes to boil water away, each kilowatt shed takes about 1.6 kg of water an hour, about 38 kg a day [mine, from 2,257 kJ a kilogram] | **Changes** water into the works' second fuel. **Noticed by** the well or the water net (Dubs Bad Hygiene's, where loaded, as the hydrogen cell's is [code]) | Low: it says when dry |
 | HM125 | **Dry, it sheds nothing**: its line says so, the alert names it, and what relied on it slows as HM107 has it | **Stops** a silent loss | Low |
 | HM126 | **It works less well when hot and damp outside** [A]: what it can shed falls as the outside air warms toward 60 °C, from the weather the map really has | **Noticed by** the season: honest data, no dice | None |
@@ -133,16 +133,31 @@ Framework 0.1027.0 and Chemistry 0.35.0, 30 Dec 2026. The machines' cost figures
 - **A pipe's loss** (HM106) is 0.08, 0.06 and 0.05 W for each cell and kelvin, high steam to warm water, and is drawn only while heat passes.
 - **The boiler**: 24 kW of fuel gives about 20 kW. By the rule tests a cold drum takes three hours, a banked fire burns about 3 logs a day and gives again within
   the hour, and steam up burns about 26 logs a day. A drum too hot lets steam go. Without water it gives nothing and nothing is harmed.
-- **Chemfuel reaches the boiler by hand only**: a pipe may bring another mix of its cuts. Coal waits, though a burner for it is only data.
+- **Chemfuel reaches the boiler by hand only**: a pipe may bring another mix of its cuts. Coal came
+  next, in Chemistry 0.36.0: [below](#coal-in-the-works-boiler-hm-s16-hm116).
 - **A mended fault, older than this**: plants, heated pipes and heated stores warmed their rooms about 86 times too much, as a plant's second is not the game's.
   It is `CompPhobosPlant.GameSecond`.
 - **The flow sheet** draws a heat main in its grade's colour, with the kilowatts of the last look.
 
 **Known limits:** nothing built takes high steam directly yet, so it serves only through a valve. Dubs Bad Hygiene has a radiator of its own, for its own pipes:
-the two never join. With wood chosen, haulers still fill the chemfuel tank once, unless it is switched off under Goods.
+the two never join.
 
 **Pictures**: 18 pieces in 18 files with the turnaround's scaffold; 4.04 MiB packed, 16.1 MiB unpacked, 4.24 MiB held (`picture-budget`). The three pipes share one
 atlas, tinted.
+
+### Coal in the works boiler (hm-s1.6, HM116)
+
+Framework 0.1029.0 and Chemistry 0.36.0, 30 Dec 2026, on the owner's word for the night: "Proceed as far as you can with what you have".
+With D'thorga Industry loaded, **coal** is one more fuel: a bunker, a grate of its own and a choice, all added by a patch.
+
+- **Its make-up is one substance, C7H6O2** [A]: 68.8 parts in 100 carbon, 26.2 oxygen and 5.0 hydrogen, and 26.6 MJ for a dry kilogram. The Victorian
+  government gives its brown coal as 65 to 70, 25 to 30 and 4 to 5.5, and 26.6 MJ/kg on average, dry
+  ([Resources Victoria](https://resources.vic.gov.au/geology-exploration/coal), read 30 Dec 2026). Its ash and sulphur are left out.
+- **A piece counts by its heat, with its water's share taken off** [A]: a brown coal as 0.275 kg of dry coal (about 7 MJ), a briquette as 0.82 kg (about 21 MJ).
+- **At full fire that is about 97 briquettes a day, or 290 brown coal**, beside 87 logs. A log stands for 1.5 kg of dry wood in every plant of ours, about
+  24 MJ, far more than the fuel model gives a wood. **Whether coal should be put on the wood's scale is the owner's**: card `hm-coal-scale`.
+- **Haulers bring only the chosen fuel**, for every plant: a hatch may name the control and option it serves. What was brought before stays.
+- **A burner may have no rating until its fuel is chosen**, so that no other fuel's option need name it, whatever mod brings either.
 
 ## The four questions, for the ledger as a whole
 

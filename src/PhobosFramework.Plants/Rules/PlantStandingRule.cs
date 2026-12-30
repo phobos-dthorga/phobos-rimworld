@@ -54,6 +54,7 @@ public static class PlantStandingRule
         int heat = run.HeatProduct;
         if (heat >= 0 ? run.HeatGiven > LeastHeat * hours : run.Made > LeastMade * hours) return new PlantStanding(PlantCause.Working);
         if (stopped) return new PlantStanding(PlantCause.Broken);
+        if (run.EasedOff) return new PlantStanding(powered ? PlantCause.SparesBatteries : PlantCause.NoPower);
         if (run.ShutOff) return new PlantStanding(PlantCause.SwitchedOff);
         if (!powered) return new PlantStanding(PlantCause.NoPower);
         if (run.Batch is { } batch)
@@ -93,7 +94,7 @@ public static class PlantStandingRule
         if (device.Wanted) return false;
         foreach (ProcessDevice fire in run.Plant.Devices)
         {
-            if (fire.Kind == ProcessDeviceKind.Burner && fire.Follows == main && fire.Working > 0 && kelvin >= fire.RestBelow - ProcessDevice.WatchBand) return true;
+            if (fire.Kind == ProcessDeviceKind.Burner && fire.Follows == main && fire.Working > 0 && fire.Rating > 0 && kelvin >= fire.RestBelow - ProcessDevice.WatchBand) return true;
         }
         return false;
     }

@@ -143,6 +143,7 @@
              (the owner's answer of 14 Dec 2026, "a taller column upgrade unlocks triple"; Upgrades_CrudeColumn.xml here). Agent's figures, measured by RocketFuelPlantTests. -->
         <li>
           <key>rate</key><label>firing</label><description>How hard the column is worked: more crude through it, for more power.</description><start>full</start>
+          <easesTo><li>half</li><li>off</li></easesTo>
           <options>
             <li><key>off</key><label>off</label><off>true</off><changes><li><at>furnace</at><figure>Working</figure><set>0</set></li><li><at>feedPump</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>half</key><label>half</label><changes><li><at>feedPump</at><figure>Rating</figure><times>0.5</times></li><li><at>furnace</at><figure>Rating</figure><times>0.65</times></li><li><at>stripperHeat</at><figure>Rating</figure><times>0.5</times></li><li><at>bottoms</at><figure>Rating</figure><times>0.5</times></li><li><at>heavyReturn</at><figure>Rating</figure><times>0.5</times></li></changes></li>

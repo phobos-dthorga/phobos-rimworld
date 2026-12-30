@@ -30,7 +30,24 @@ public sealed class PlantScenes : IScenes
         scenes.Part("plant-turnaround-working", "A turnaround under way", new Vector2(330f, 180f), rect => Side(rect, (ref float y, float width) => Turnaround(ref y, width, 1.1,
             "PhobosTurnaround_Working".Translate(PlantTurnaround.StageLabel(TurnaroundStage.Cleaning).Named("STAGE"), "42%".Named("SHARE"), 6.Named("HANDS")).Resolve(), 0.42f, null)));
         scenes.Part("plant-heat-ports", "What a plant gives heat mains and takes from them", new Vector2(330f, 200f), rect => Side(rect, HeatPorts));
+        scenes.Part("plant-control-eased", "A setting the machine has turned itself down from, and one with no such switch", new Vector2(860f, 72f), rect => Controls(rect));
+        scenes.Part("plant-control-narrow", "The same with five settings, in a narrow window", new Vector2(560f, 72f), rect => Controls(rect));
         scenes.Part("plant-steps-last", "A batch at its last step, in a narrow window", Narrow, rect => Draw(rect, 5.4, null));
+    }
+
+    /// <summary>The crude column's firing, turned down to half from full, and a row with nothing to turn down (Framework 0.1029.0).</summary>
+    static void Controls(Rect rect)
+    {
+        rect = rect.ContractedBy(6f);
+        ControlSpec Of(string label, params string[] options)
+        {
+            var control = new ControlSpec { key = label, label = label };
+            foreach (string option in options) control.options.Add(new ControlOption { key = option, label = option });
+            return control;
+        }
+        PlantControls.DrawRow(new Rect(rect.x, rect.y, rect.width, 26f), Of("firing", "off", "half", "full", "double", "triple"), 2, 1,
+            option => option.key == "triple" ? "taller column" : null, _ => { }, true, () => { });
+        PlantControls.DrawRow(new Rect(rect.x, rect.y + 30f, rect.width, 26f), Of("purge", "shut", "a little", "wide"), 1, 1, _ => null, _ => { }, null, () => { });
     }
 
     delegate void SideDrawing(ref float y, float width);

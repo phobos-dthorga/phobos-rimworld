@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The works boiler burns D'thorga Industry's brown coal and briquettes (Chemistry 0.36.0, slice hm-s1.6, HM116): a bunker, a grate of its own and one more
+       choice of fuel. The boiler is the first thing at home, beside stoves and generators, that coal is good for by the hundred kilograms. -->
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/substances</xpath>
+        <value>
+          <li>PhobosMatter_BrownCoal</li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/reactions</xpath>
+        <value>
+          <li>PhobosReaction_BrownCoalBurning</li>
+        </value>
+      </li>
+      <!-- About 120 kg of dry coal, a day and a half at full fire: 150 briquettes, or 440 pieces of coal as it is dug. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/vessels</xpath>
+        <value>
+          <li><key>coal</key><label>coal bunker</label><litres>300</litres><store>true</store><room>1000</room></li>
+        </value>
+      </li>
+      <!-- Coal in lumps burns less evenly than a liquid and better than logs: 1.4 (authored). It has no rating until coal is chosen, so no other fuel need shut it. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/devices</xpath>
+        <value>
+          <li>
+            <key>coalBurner</key><kind>Burner</kind><from>coal</from><to>fire</to><rating>0</rating><reaction>PhobosReaction_BrownCoalBurning</reaction>
+            <excessAir>1.4</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/parts/li[key="tubes"]/does</xpath>
+        <value>
+          <li><at>coalBurner</at><figure>FlueRecovery</figure><failed>0.4</failed></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/parts/li[key="grate"]/does</xpath>
+        <value>
+          <li><at>coalBurner</at><figure>Working</figure></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/parts/li[key="adjustment"]/does</xpath>
+        <value>
+          <li><at>coalBurner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.6</failed></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/fouling/does</xpath>
+        <value>
+          <li><at>coalBurner</at><figure>Rating</figure><times>0.83</times></li>
+          <li><at>coalBurner</at><figure>FlueRecovery</figure><times>0.38</times></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/controls/li[key="fire"]/options/li[key="out"]/changes</xpath>
+        <value>
+          <li><at>coalBurner</at><figure>Working</figure><set>0</set></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/controls/li[key="fire"]/options/li[key="steamUp"]/changes</xpath>
+        <value>
+          <li><at>coalBurner</at><figure>RestBelow</figure><set>300</set></li>
+          <li><at>coalBurner</at><figure>Least</figure><set>0.3</set></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/controls/li[key="fuel"]/options</xpath>
+        <value>
+          <li>
+            <key>coal</key><label>coal</label>
+            <changes>
+              <li><at>burner</at><figure>Working</figure><set>0</set></li>
+              <li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li>
+              <li><at>coalBurner</at><figure>Rating</figure><set>24</set></li>
+            </changes>
+          </li>
+        </value>
+      </li>
+      <!-- Rimefeller's two burners are shut too. Its own patch does this where it comes after this one; where it comes before, this does. -->
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/devices/li[key="asphaltBurner"]</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/controls/li[key="fuel"]/options/li[key="coal"]/changes</xpath>
+          <value>
+            <li><at>asphaltBurner</at><figure>Working</figure><set>0</set></li>
+            <li><at>gasBurner</at><figure>Working</figure><set>0</set></li>
+          </value>
+        </match>
+      </li>
+      <li Class="PatchOperationInsert">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/readings/li[key="heatKept"]</xpath>
+        <value>
+          <li><key>coal</key><label>coal left, as if dry</label><kind>Kilograms</kind><vessel>coal</vessel><substance>PhobosMatter_BrownCoal</substance><least>0</least><most>125</most></li>
+        </value>
+      </li>
+      <!-- What a piece stands for is its dry coal by its heat, its water's own share taken off: 7 MJ for a kilogram as it is dug and 21 for a briquette, against 25.5 a
+           kilogram dry with its steam gone up the chimney. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/hatches</xpath>
+        <value>
+          <li>
+            <vessel>coal</vessel><substance>PhobosMatter_BrownCoal</substance><control>fuel</control><option>coal</option>
+            <goods>
+              <li><thing>PhobosCoalBriquette</thing><kilograms>0.82</kilograms></li>
+              <li><thing>PhobosBrownCoal</thing><kilograms>0.275</kilograms></li>
+            </goods>
+          </li>
+        </value>
+      </li>
+      <!-- In the window and on the map: the same flames and the same chimney as the other fires, with more smoke than wood. -->
+      <li Class="PatchOperationInsert">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/view/layers/li[kind="Smoke" and device="burner"]</xpath>
+        <value>
+          <li><kind>Smoke</kind><device>coalBurner</device><box><x>162</x><y>6</y><w>54</w><h>548</h></box></li>
+        </value>
+      </li>
+      <li Class="PatchOperationInsert">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/view/layers/li[kind="Fire" and device="chemfuelBurner"]</xpath>
+        <value>
+          <li><kind>Fire</kind><device>coalBurner</device><box><x>212</x><y>676</y><w>426</w><h>154</h></box></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/map/looks</xpath>
+        <value>
+          <li><kind>Smoke</kind><device>coalBurner</device><vessel>fire</vessel><puffs>300</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/sounds/li[kind="Works"]/devices</xpath>
+        <value>
+          <li>coalBurner</li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

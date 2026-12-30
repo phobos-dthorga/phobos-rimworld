@@ -158,6 +158,22 @@ public class PhobosPlantDef : Def
         }
     }
 
+    /// <summary>A control that turns itself down names its own options, in their order down, and none that needs an upgrade (Framework 0.1029.0).</summary>
+    IEnumerable<string> EaseProblems()
+    {
+        if (plant.controls.Count(control => control.easesTo.Count > 0) > 1) yield return "more than one control has easesTo: a plant turns itself down by one";
+        foreach (ControlSpec control in plant.controls)
+        {
+            foreach (string step in control.easesTo)
+            {
+                ControlOption? option = control.options.Find(each => each.key == step);
+                if (option == null) yield return "control " + control.key + " eases to " + step + ", which is none of its options";
+                else if (option.needs != "") yield return "control " + control.key + " eases to " + step + ", which needs an upgrade";
+                else if (option.off && step != control.easesTo[^1]) yield return "control " + control.key + " eases to " + step + ", which is off, before its last step";
+            }
+        }
+    }
+
     /// <summary>Whether the plant knows every substance of a good, so that a holder of it loses none of what a pipe brings.</summary>
     public bool Knows(PhobosPipedDef good) => good.substances.All(plant.substances.Contains);
 
@@ -170,6 +186,7 @@ public class PhobosPlantDef : Def
         foreach (string problem in sounds.SelectMany(sound => sound.ConfigErrors(plant))) yield return problem;
         foreach (string problem in hatches.SelectMany(hatch => hatch.ConfigErrors(plant))) yield return problem;
         foreach (string problem in NeededUpgradeProblems()) yield return problem;
+        foreach (string problem in EaseProblems()) yield return problem;
         foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
         foreach (string problem in links.SelectMany(link => link.ConfigErrors(plant))) yield return problem;
         foreach (string problem in links.SelectMany(link => link.HatchErrors(hatches))) yield return problem;

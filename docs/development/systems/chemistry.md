@@ -1,6 +1,6 @@
 # Chemistry
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.35.0 and D'thorga Framework 0.1027.0. Built: borate ore to mine, and the leaching tank that turns it into boric acid in batches; the
+**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.36.0 and D'thorga Framework 0.1029.0. Built: borate ore to mine, and the leaching tank that turns it into boric acid in batches; the
 chain from limestone, wood, water and air to quicklime and urea; the kerosene still, the cryogenic air plant and the crude
 column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; the heat mains and the works boiler; fouling and turnarounds; leaks, fires and bursts of tanks;
 the launch silo's own fuel tanks; and three invented substances and a nuclear step that no machine uses yet. **Passed in game by the owner:** no row.
@@ -110,11 +110,18 @@ is a sum of kilowatts: no pressure, no rate, nothing in the pipe.
 | Low steam | 130 °C | 7 W | Crude column, 30% of what it loses, about 1.5 kW, less what the asphalt line takes first | Asphalt tank and line, held at 110 °C |
 | Warm water | 60 °C | 2 W | A let-down valve | Radiators, 0.544 kW each at most |
 
-- **The works boiler** burns wood or chemfuel (with Rimefeller, asphalt or bottled gas) at 24 kW, and its drum gives high steam above 270 °C, about three hours
+- **The works boiler** burns wood or chemfuel (with D'thorga Industry, coal; with Rimefeller, asphalt or bottled gas) at 24 kW, and its drum gives high steam above 270 °C, about three hours
   from cold. It burns only what is asked. With nobody asking, a banked fire lets the drum fall to 200 °C and burns about 4 kg of wood a day; steam up holds
   300 °C, never burns under three tenths, and takes about 39 kg. It has no pressure and cannot burst.
 - **A radiator gives its room the heat of the game's own heater**, about three times what it takes from the main: the owner's choice, authored.
 - **The asphalt line is a taker where a main's pipe shares a cell with it**; the tank, where a pipe lies beside it. Cable and heater draw what is left short.
+
+### Low batteries
+
+**Five machines go down their own setting as their power line's batteries run low** (`PlantEaseRule`, `CompPhobosPlant.LookAtBatteries`): at four tenths of the
+charge to half (the urea works to idle), at a quarter to off, and back a twentieth higher while the batteries gain. It never goes down while they gain. They are the hydrogen
+cell, the air plant, the still, the urea works and the crude column. `ControlSpec.easesTo` names the steps; `PlantRun.Chosen` stays the player's, and
+`PlantRun.Option` is what it works at. Each has a switch, on at first and saved.
 
 ### Fouling and the turnaround
 
@@ -351,6 +358,7 @@ The [settings reference](../settings-reference.md) has each one in full. The fir
 | --- | --- |
 | Rimefeller | Crude column, asphalt tank and pipe, oil burner; asphalt and bottled gas for the works boiler. The fuel tank shares its chemfuel pipeline: Even out, overflow or only give |
 | Dubs Bad Hygiene | The leaching tank and the works boiler (about 75 litres a day at full fire) take their water from the plumbing. So does the hydrogen cell, about 10 litres a day; in the lite mode it keeps its well |
+| D'thorga Industry | Brown coal and briquettes in the works boiler, by a patch |
 | D'thorga Signals and Society | The launch silo's kerosene and liquid oxygen tanks; the world line pump draws from our pipes |
 | D'thorga Vehicles | A parked tanker fills from a run and pumps into one, without joining two runs into one |
 | D'thorga Farming | Lime and urea for the soil |

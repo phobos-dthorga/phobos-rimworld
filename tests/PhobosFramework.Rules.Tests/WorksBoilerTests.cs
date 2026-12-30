@@ -18,6 +18,7 @@ public class WorksBoilerTests
         ["wood"] = ("wood", "burner", new[] { ("Wood", 950.0) }),
         ["chemfuel"] = ("chemfuel", "chemfuelBurner", new[] { ("Kerosene", 105.7), ("Naphtha", 119.8), ("GasOil", 44.2) }),
         ["asphalt"] = ("asphalt", "asphaltBurner", new[] { ("Residue", 120.0) }),
+        ["coal"] = ("coal", "coalBurner", new[] { ("BrownCoal", 950.0) }),
         ["gas"] = ("gas", "gasBurner", new[] { ("Propane", 110.0) }),
     };
 
@@ -72,6 +73,7 @@ public class WorksBoilerTests
     [Theory]
     [InlineData("wood", 120, 140)]
     [InlineData("chemfuel", 42, 52)]
+    [InlineData("coal", 75, 88)]
     [InlineData("asphalt", 42, 52)]
     [InlineData("gas", 40, 50)]
     public void Each_fuel_gives_about_twenty_kilowatts_for_twenty_four_burned(string fuel, double least, double most)
@@ -82,6 +84,8 @@ public class WorksBoilerTests
         Assert.InRange(given, 19, 21);
         Assert.InRange(burned, least, most);
         Assert.InRange(PlantReading.Read(run, new ReadingSpec { kind = PlantReadingKind.HeatKept, device = Fuels[fuel].burner }), 82, 92);
+        // The window's own reading names no burner, and is right on any fuel.
+        Assert.InRange(PlantReading.Read(run, run.Spec.readings.Single(reading => reading.kind == PlantReadingKind.HeatKept)), 82, 92);
     }
 
     [Fact]
@@ -169,7 +173,7 @@ public class WorksBoilerTests
         foreach ((string fuel, (_, string burner, _)) in Fuels)
         {
             PlantRun run = Make(fuel);
-            Assert.Equal(new[] { burner }, burners.Where(each => run.DeviceOf(each).Working > 0));
+            Assert.Equal(new[] { burner }, burners.Where(each => run.DeviceOf(each) is { Working: > 0, Rating: > 0 }));
             Choose(run, "fire", "steamUp");
             Assert.Equal(0.3, run.DeviceOf(burner).Least);
             Choose(run, "fire", "out");

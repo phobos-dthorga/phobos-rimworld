@@ -65,7 +65,7 @@ unsourced; **[mine]** the agent's arithmetic from such a figure.
 | HM149 | **What that makes, each day at full current** [mine, at 0.199 kWh a mole]: the cell room 51 kg of chlorine, 58 kg of caustic soda and 1.5 kg of hydrogen from 85 kg of salt; the hall three times each | **Stops** value from nothing: the balance is the engine's own, and an unbalanced reaction is a config error [code] | None |
 | HM150 | **In the plant model** [code for the kinds]: stores for brine, chlorine, hydrogen and caustic liquor; one vessel for the cells, driven by a `Cell` device with its reaction and its outlets, as the hydrogen cell is. A full chlorine or caustic store holds the cells back | None new: one plant, one look | None |
 | HM151 | **Current is a control**: off, a third, two thirds, full. Lower current costs less power for each mole, as the hydrogen cell's half setting does [code] | **Lets** the hall follow spare power | None |
-| HM152 | **It turns itself down before a bank runs flat** [the shared rule on stored charge]: a third at a named share of the net's charge, off at a lower one, back by itself as charge recovers, each said on its line and in one message. **This needs shedding by steps**, which the machines' model lacks: it sheds all or nothing today [code]. The step is a small addition to that model, for every machine that sets its own draw | **Stops** a flat bank and a dead colony. **Noticed by** the power alert | Low |
+| HM152 | **It turns itself down before a bank runs flat** [the shared rule on stored charge]: a third at a named share of the net's charge, off at a lower one, back by itself as charge recovers, each said on its line and in one message. **This needs shedding by steps**, which the machines' model lacks: it sheds all or nothing today [code]. The step is a small addition to that model, for every machine that sets its own draw. **Built ahead of the hall, for our chemistry machines** (hm-s7.7): [as built](#as-built-turning-down-before-flat-hm-s77-hm152) | **Stops** a flat bank and a dead colony. **Noticed by** the power alert | Low |
 | HM153 | **Ports**: chlorine and hydrogen on gas pipes of their own (hydrogen's exists), brine and caustic liquor on liquid pipes. Every cell under the hall joins [code] | **Lets** hydrogen reach the ammonia converter beside the hydrogen cell's | None |
 | HM154 | **What wears**: membranes (by use, faster on hard brine, HM145), the anode coating, the brine pumps, the rectifier. Each a part with its service, as the hydrogen cell's plates are [code] | **Lets** a hall be kept, and a neglected one cost more power | Low |
 | HM155 | **What it is built from**, by role [code, the parts bill rule]: cell frames, membranes, a rectifier, busbars, brine pumps, a chlorine header. Intermediate parts [O, 19 Nov 2026]. `bills tree` is run before and after the bill is written | **Lets** the hall be a project | None |
@@ -138,6 +138,21 @@ mercury cell, a rectifier, a header and the two small towers, two tries each. It
 before any is asked for. The hall does not wait for the trials: it is the layout's natural first user, so **hm-s7.3 comes after
 hm-s15.3**.
 
+## As built: turning down before flat (hm-s7.7, HM152)
+
+Framework 0.1029.0 and Chemistry 0.36.0, 30 Dec 2026, on the owner's word for the night: "Proceed as far as you can with what you have".
+The rest of the hall is a design still. All of this is the agent's, for the owner to revise [A].
+
+- **A machine goes down its own setting, a step at a time**: to half at four tenths of its power line's charge, off at a quarter, and back at a twentieth more
+  while they charge. HM152 asked for a third; every machine built today has half.
+- **It never goes further down while the batteries gain.** A bank just built, or drawn down by one night, stops nothing.
+- **Five do it**: the hydrogen cell, the cryogenic air plant, the kerosene still, the urea works (to idle, then off) and the crude column. The ammonia converter
+  must not go cold, and the kiln, the leaching tank and the boiler draw too little.
+- **Each has a switch, "Turn down on low batteries", which starts on**, for machines in saves too. It is no mod setting: it belongs to the machine.
+- **The player's choice is never changed.** The window marks the setting it works at. The line, one message for each step in six hours at most, the log, the book and the
+  works sheet say why. Switched off by hand, off the power line or shut for its turnaround, it says nothing of the batteries.
+- **The rule is the machines' own** (`ChargeReserveRule`, one sum of a line's batteries); `PlantEaseRule` adds the steps. A plant names them in `easesTo`.
+
 ## Checked against the other designs
 
 | Record | How it meets this | What changed there, in this commit |
@@ -147,7 +162,7 @@ hm-s15.3**.
 | `archive/strategic-submarine-plant.md` SP21, `outstanding-work.md` LB102 | The chlorate cell starts from brine | LB102 gains a pointer to HM166 and the brine works. The archive is not edited |
 | `mail-and-data/colony-gazette.md` GZ26 | Makes caustic from soda ash and slaked lime already | Nothing: that route stays as the way with no hall; HM165 says so |
 | `farming/farming-production.md` FP10 | Soap from potash lye; caustic is a pointer | Nothing |
-| `machine-systems.md` MS8 | Shedding is all or nothing | A line under MS8: shedding by steps is asked for by HM152 |
+| `machine-systems.md` MS8 | Shedding is all or nothing | Done: chemistry machines go down by steps (hm-s7.7); MS8 says so |
 | `ventilation-and-hydrogen.md` | No row covers chlorine | Nothing: put off by the owner. HM160 notes what it would add |
 | `world/world-industry.md` IN27 | Dry lakes give salt | Nothing: HM143 uses it as built |
 | The hub | HM56's setting; HM57's chlorate pointer | Both mended; the "out of date below" line is taken out |

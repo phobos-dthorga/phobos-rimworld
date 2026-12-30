@@ -45,8 +45,15 @@ public static class PlantReading
             case PlantReadingKind.HoldsBar:
                 return Math.Exp(plant.Reactions[reaction].LogEquilibrium(vessel!.Kelvin));
             case PlantReadingKind.HeatKept:
-                double given = BurnedKilowatts(plant, plant.Devices[device]);
-                return given <= Nothing ? 0 : 100 * Math.Clamp(plant.Devices[device].HeatKilowatts / given, 0, 1);
+                double given = 0, kept = 0;
+                // Without a burner of its own it reads every fire of the plant: of several fuels one burns.
+                for (int d = 0; d < plant.Devices.Count; d++)
+                {
+                    if (plant.Devices[d].Kind != ProcessDeviceKind.Burner || (device >= 0 && d != device)) continue;
+                    given += BurnedKilowatts(plant, plant.Devices[d]);
+                    kept += plant.Devices[d].HeatKilowatts;
+                }
+                return given <= Nothing ? 0 : 100 * Math.Clamp(kept / given, 0, 1);
             case PlantReadingKind.Turned:
                 NuclearStep step = plant.Reactions[reaction].Nuclear!;
                 return 100 * Math.Min(1, step.Turned(vessel!) / step.Turns);

@@ -218,6 +218,255 @@
     "gb-s2",
     "gb-s3"
    ]
+  },
+  {
+   "id": "hm-next-build",
+   "question": "Which of the huge machines should be built next?",
+   "context": "Everything that could be built without a bought picture and without a question for you is built. Each of these is designed, and waits only for your yes and for its pictures. A picture costs about US$0.05 a try, two tries each; the exact price is shown to you before anything is bought.",
+   "options": [
+    {
+     "id": "power-house",
+     "label": "The power house and its cooling tower",
+     "detail": "A steam turbine makes electricity from the works boiler's steam, and the tower gets rid of the warmth left over. It gives high steam its first real use. About four sheets of pictures, plus the tower's (US$0.25)."
+    },
+    {
+     "id": "retort",
+     "label": "The charcoal retort",
+     "detail": "Wood goes in; charcoal and a burnable gas come out. It stands alone, and the boiler can burn both. About three pictures."
+    },
+    {
+     "id": "arc-furnace",
+     "label": "The arc furnace",
+     "detail": "Slag, dead mechanoids and worn weapons are melted down to steel billets, for a great deal of electricity at once. About three pictures."
+    },
+    {
+     "id": "control-desk",
+     "label": "The control desk",
+     "detail": "One person watches the whole works from a desk, is warned hours ahead, and stops the works or starts it again. One picture."
+    },
+    {
+     "id": "rest",
+     "label": "Nothing new for now",
+     "detail": "You try what is built first."
+    }
+   ],
+   "lean": "power-house",
+   "why": "It gives the new boiler and heat mains a purpose beyond warming rooms, and everything it needs under it is built.",
+   "from": "docs/development/machines-and-chemistry/huge-machines-and-process-machinery.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s11",
+    "hm-s1.5",
+    "hm-s14.2",
+    "hm-s8.2",
+    "hm-s2.3"
+   ]
+  },
+  {
+   "id": "hm-picture-trials",
+   "question": "May the paid trials for pictures of truly huge things begin?",
+   "context": "You set a ceiling of US$5 for three trials, each to be asked for by itself. They are the cooling tower as one picture (about US$0.25), a long kiln put together from repeating sections (about US$1), and the blast furnace both ways, side by side (about US$2).",
+   "options": [
+    {
+     "id": "tower",
+     "label": "The cooling tower first, then ask again",
+     "detail": "At most US$0.27 for two tries. If you like it, it is the tower's own picture, so nothing is wasted. Its request is ready: you can also buy it by a press in the Companion, where art waits."
+    },
+    {
+     "id": "tower-kiln",
+     "label": "The tower and the kiln",
+     "detail": "About US$1.25 together. The furnace is asked for once you have seen both."
+    },
+    {
+     "id": "all",
+     "label": "All three, cheapest first",
+     "detail": "About US$3.25, inside your ceiling. It stops if one goes badly."
+    },
+    {
+     "id": "wait",
+     "label": "Not yet",
+     "detail": "No trial runs."
+    }
+   ],
+   "lean": "tower",
+   "why": "It is the cheapest, and the power house needs that picture anyway.",
+   "from": "docs/development/machines-and-chemistry/huge-pictures.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s15.4",
+    "hm-s15.5",
+    "hm-s15.6"
+   ]
+  },
+  {
+   "id": "hm-coal-scale",
+   "question": "How much heat should coal give in the works boiler, beside a log?",
+   "context": "In our chemistry machines a log counts as 1.5 kg of dry wood, about 24 MJ. Coal has its real heat: a briquette about 21 MJ, a brown coal as it is dug about 7 MJ. So a boiler at full fire burns about 87 logs, 97 briquettes or 290 brown coal a day. In the game's stoves and generators a brown coal burns as one log does, and a briquette as three.",
+   "options": [
+    {
+     "id": "true",
+     "label": "Keep coal's real heat",
+     "detail": "As built. Raw brown coal is poor stuff, so pressing it into briquettes is worth the work."
+    },
+    {
+     "id": "match",
+     "label": "Match the game's stoves",
+     "detail": "A brown coal counts as one log and a briquette as three. At full fire that is about 87 brown coal or 29 briquettes a day, and the heat is no longer coal's own."
+    }
+   ],
+   "lean": "true",
+   "why": "The figures come from the Victorian government's page on its own brown coal, and they are what makes the briquette press matter.",
+   "from": "docs/development/machines-and-chemistry/works-heat.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s1.6"
+   ]
+  },
+  {
+   "id": "hm-desk-computer",
+   "question": "May an ordinary desktop computer of ours do the control desk's work?",
+   "context": "The control desk is designed: somebody sits at it, sees trouble in the works hours ahead, and stops or starts it all. The design of networked computers says any machine on the network could do that.",
+   "options": [
+    {
+     "id": "both",
+     "label": "Yes, either one",
+     "detail": "A desktop computer with a data cable to the works does the same job. It could be built before the desk has a picture."
+    },
+    {
+     "id": "weaker",
+     "label": "Yes, but it only watches",
+     "detail": "A computer shows the works and warns. Stopping and starting it all needs the desk."
+    },
+    {
+     "id": "desk",
+     "label": "No, only the desk",
+     "detail": "The works has a control room of its own, or none."
+    }
+   ],
+   "lean": "both",
+   "why": "One rule for every computer is simpler to remember, and you could use it sooner.",
+   "from": "docs/development/machines-and-chemistry/running-a-works.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s2.3"
+   ]
+  },
+  {
+   "id": "hm-bone-works-kind",
+   "question": "What sort of building should the bone works be?",
+   "context": "The bone works boils the dead down to tallow and bone meal. The design asks for two things that do not fit together in the code: a bill where you choose which bodies, and a machine with steps and a cutaway window, as the leaching tank has.",
+   "options": [
+    {
+     "id": "table",
+     "label": "A worktable with bills",
+     "detail": "You choose which bodies, as at the butcher's table. Somebody works at it. It has no cutaway window."
+    },
+    {
+     "id": "machine",
+     "label": "A machine with steps",
+     "detail": "Haulers fill it, and it works by itself, with a window that shows its steps. Choosing bodies needs new code."
+    },
+    {
+     "id": "both",
+     "label": "Bills to load it, steps to run it",
+     "detail": "A bill says which bodies go in, then it works by itself with a window. The most work of the three."
+    }
+   ],
+   "lean": "table",
+   "why": "Choosing whose body it is matters most here, and the game's bills already do that well.",
+   "from": "docs/development/machines-and-chemistry/works-grim-side.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s13.1"
+   ]
+  },
+  {
+   "id": "hm-smoke-raiders",
+   "question": "May raiders come because they saw the smoke of your works?",
+   "context": "Other factions can already learn of a works from its smoke. This would let those who live by raiding take it as a reason when they plan an attack. It never makes a raid, or changes its size or its day: those stay the storyteller's. It can change which of their towns a raid sets out from, and give you warning of it.",
+   "options": [
+    {
+     "id": "great",
+     "label": "Yes, for a great works they made out",
+     "detail": "A lime kiln by itself is no reason. A works with several big machines is, and the more it is worth, the better the reason."
+    },
+    {
+     "id": "any",
+     "label": "Yes, for any smoke they saw",
+     "detail": "Even one kiln is a reason, though a weak one."
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "Smoke is seen, and nothing more comes of it."
+    }
+   ],
+   "lean": "great",
+   "why": "It gives a large works a price that others can see, without making one kiln a danger.",
+   "from": "docs/development/machines-and-chemistry/works-grim-side.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s13.3"
+   ]
+  },
+  {
+   "id": "hm-salt-first",
+   "question": "Should salt come before the great cell hall that needs it?",
+   "context": "The cell hall makes chlorine and caustic soda from salt water, and is a large piece of work. Salt pans, salt as a good, and soda ash from it could be a small piece on their own first. Soda ash would then no longer need Vanilla Cooking Expanded's salt.",
+   "options": [
+    {
+     "id": "salt",
+     "label": "Salt first",
+     "detail": "One bought picture, for the salt. Salt is something to sell and to make soda ash, and so glass, from."
+    },
+    {
+     "id": "together",
+     "label": "All of it with the hall",
+     "detail": "Nothing appears until the hall does, so no good lies about without a use."
+    },
+    {
+     "id": "later",
+     "label": "Leave the cell hall for later",
+     "detail": "Neither is built for now."
+    }
+   ],
+   "lean": "together",
+   "why": "Potash already does the same work in our glass, so salt alone would add little.",
+   "from": "docs/development/machines-and-chemistry/cell-hall.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s7.1",
+    "hm-s7.2"
+   ]
+  },
+  {
+   "id": "hm-measure-night",
+   "question": "May the picture measurements be taken one night?",
+   "context": "Two figures decide how large our pictures may be: the largest the game takes, and what each size holds in your graphics card's memory. The run starts RimWorld by itself with only our mods, for up to an hour and a half. RimWorld must be closed, and nobody touches your saves.",
+   "options": [
+    {
+     "id": "tonight",
+     "label": "Yes, the next night I say so",
+     "detail": "It goes in the queue and waits until you say which night."
+    },
+    {
+     "id": "any",
+     "label": "Yes, any night the game is closed",
+     "detail": "The next session with a free night may take it."
+    },
+    {
+     "id": "no",
+     "label": "Not yet",
+     "detail": "The records keep saying that the figures are not known."
+    }
+   ],
+   "lean": "any",
+   "why": "It costs nothing but the time, and three designs lean on the two figures.",
+   "from": "docs/development/machines-and-chemistry/huge-pictures.md",
+   "asked": "2026-12-30",
+   "slices": [
+    "hm-s15.8"
+   ]
   }
  ]
 }

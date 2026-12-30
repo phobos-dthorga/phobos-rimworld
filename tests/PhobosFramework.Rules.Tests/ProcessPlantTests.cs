@@ -13,7 +13,7 @@ namespace Phobos.Framework.Rules.Tests;
 /// </summary>
 static class Chem
 {
-    public const int N2 = 0, H2 = 1, NH3 = 2, CO2 = 3, O2 = 4, Steam = 5, Water = 6, CaCO3 = 7, CaO = 8, Ar = 9, LiquidNH3 = 10, Carbamate = 11, Urea = 12, Wood = 13;
+    public const int N2 = 0, H2 = 1, NH3 = 2, CO2 = 3, O2 = 4, Steam = 5, Water = 6, CaCO3 = 7, CaO = 8, Ar = 9, LiquidNH3 = 10, Carbamate = 11, Urea = 12, Wood = 13, Coal = 14;
 
     public static readonly Substance[] All =
     {
@@ -37,6 +37,7 @@ static class Chem
         new("Urea", "CO(NH2)2", MatterPhase.Liquid, -318.5, 140.2, 1.25, new HeatRange(298, 600, 140)),
         // Cellulose for wood: 17.3 MJ/kg burned to liquid water gives what it is made with; its entropy and heat capacity are authored.
         new("Wood", "C6H10O5", MatterPhase.Solid, -985, 180, 0.5, new HeatRange(298, 900, 200)),
+        new("Coal", "C7H6O2", MatterPhase.Solid, -364, 170, 0.75, new HeatRange(298, 900, 160)),
         // A fuel's three cuts, each one straight-chain hydrocarbon (Chemistry 0.3.0, FD1): each liquid is placed from its vapour to boil at its compound's
         // boiling point with its heat of boiling there (NIST Chemistry WebBook); vapour and liquid share one authored heat capacity.
         new("NaphthaVapour", "C7H16", MatterPhase.Gas, -187.6, 427.9, 0, new HeatRange(250, 800, 225)),

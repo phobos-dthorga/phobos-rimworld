@@ -204,6 +204,11 @@ On the building:
   An option with `<needs>` (an upgrade's defName; Framework 0.677.0) is greyed until that upgrade is fitted, and when it comes off the
   control steps back to the nearest option before it that needs nothing missing. The upgrade must change this plant, and no control may
   start at such an option: the game says so at start-up. The crude column's triple, which needs its taller column, is the example.
+- **`<easesTo>` on one control** (Framework 0.1029.0) lists the options the machine goes down through as the batteries on its power line run low, each lower than
+  the last: `<li>half</li><li>off</li>`. It then has a switch for it, on at first, and says what it does by itself. Leave it out where stopping costs more than
+  the power saved, as in the ammonia converter.
+- **A hatch may name a `<control>` and an `<option>`** (Framework 0.1029.0): haulers fill it only while that option is chosen, as the works boiler's wood and chemfuel. What is
+  in it stays.
 
 ## What a reading's stage does
 

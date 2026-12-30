@@ -114,6 +114,7 @@
       <controls>
         <li>
           <key>rate</key><label>firing</label><description>How hard the kettle is heated.</description><start>full</start>
+          <easesTo><li>half</li><li>off</li></easesTo>
           <options>
             <li><key>off</key><label>off</label><off>true</off><changes><li><at>reboiler</at><figure>Working</figure><set>0</set></li><li><at>feedPump</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>half</key><label>half</label><changes><li><at>reboiler</at><figure>Rating</figure><times>0.5</times></li></changes></li>

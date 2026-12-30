@@ -781,6 +781,11 @@ public class HeatPlantTests
         Wrong("draws on no store of the plant", spec => spec.devices[1].feed = "well");
         Wrong("draws nothing", spec => spec.devices[1].feedPerKwh = 0);
         Wrong("has no rating", spec => spec.devices[1].rating = 0);
+        // One that a control's option rates rests until it is chosen, and nothing is wrong with it.
+        PlantSpec chosen = Boiler();
+        chosen.devices[1].rating = 0;
+        chosen.controls.Add(new ControlSpec { key = "chosen", options = { new ControlOption { key = "off" }, new ControlOption { key = "on", changes = { new PlantChange { at = chosen.devices[1].key, figure = PlantFigure.Rating, set = 5 } } } } });
+        Assert.DoesNotContain(PlantCheck.Problems(chosen, Substance, Reaction), one => one.Contains("rating"));
         Wrong("follows no heat main", spec => spec.devices[0].follows = "lining");
         Wrong("follows no heat main", spec => spec.devices[0].follows = "stem");
         Wrong("is no burner that watches a vessel", spec => spec.devices[0].watch = "");

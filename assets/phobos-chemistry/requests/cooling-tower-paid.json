@@ -1,0 +1,29 @@
+[
+ {
+  "name": "cooling-tower-map",
+  "title": "Cooling tower as it stands on the map (trial two of the huge pictures, HM90)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the cooling tower, a 9 by 9 building; its plume is drawn live by the game",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CoolingTower.png",
+   "size": "a 9 by 9 building, about 1,150 px across in game when close; ships at 1280 x 1280",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md). It is the paid trial hm-s15.5 (docs/development/machines-and-chemistry/huge-pictures.md, HM90): not bought until the owner says so, on the card hm-picture-trials or by pressing it here",
+   "note": "the mouth is dark and empty: the game's plume rises from it. If the owner likes it, it is the tower's own picture (hm-s1.5)",
+   "pixels": 1280
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces and no horizon.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a great round concrete COOLING TOWER of a colony's chemical works, seen from straight above. Image 1 is our approved boiler of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different thing.\n\nSquare canvas, the tower filling about 96 percent of it. It is a set of PERFECT CIRCLES, one inside another, all with the same centre, which is the centre of the canvas. From the outside in: (1) a low round basin wall of pale concrete, with a narrow ring of still, dark blue-green water just inside it; (2) a ring of about thirty short thick slanting concrete legs, evenly spaced all the way round, with dark gaps between them; (3) much the largest, the broad sloping SHELL of pale weathered concrete, seen from above as a wide smooth ring that grows lighter toward its inner edge, with faint even ribs running straight from the outside to the inside and soft streaks of grey weathering; (4) a thick round RIM of paler concrete with a narrow steel walkway and a thin handrail on it; (5) inside the rim, one very large round MOUTH, dark blue-grey and empty, about half the width of the canvas, with a hint of even rows of slats far down in it. ONE small thing breaks the circle: at the bottom of the canvas two short thick steel pipes with bolted flanges enter the basin wall side by side, one with a faded warm orange band, one with a faded blue band.\n\nMaterials: pale weathered concrete, worn grey steel, still dark water, two faded painted bands.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe mouth is empty. No steam, smoke, cloud, plume, ladder lying loose, people, text, letters, numbers, logos, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ }
+]

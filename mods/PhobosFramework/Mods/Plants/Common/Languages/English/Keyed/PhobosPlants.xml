@@ -44,6 +44,7 @@
   <PhobosPlant_HatchAmount>{HELD} of {MOST} kg</PhobosPlant_HatchAmount>
   <PhobosPlant_HatchFilled>Keep filled</PhobosPlant_HatchFilled>
   <PhobosPlant_HatchFilledTip>Haulers bring more whenever it is getting low.</PhobosPlant_HatchFilledTip>
+  <PhobosPlant_HatchUnused>Nobody fills this while the {SETTING} is set to something else. What is in it stays, and an order by hand still adds to it.</PhobosPlant_HatchUnused>
   <PhobosPlant_HatchEmptied>Keep emptied</PhobosPlant_HatchEmptied>
   <PhobosPlant_HatchEmptiedTip>Haulers take out what is ready. A full bin stops the machine.</PhobosPlant_HatchEmptiedTip>
   <!-- A hatch both ways: a tank between the works and whoever uses its goods (Framework 0.741.0). -->
@@ -68,7 +69,7 @@
   <PhobosPlant_TankEmpty>Empty. It takes the first that comes of {GOODS}.</PhobosPlant_TankEmpty>
   <PhobosPlant_TankEmptyNothing>Empty, and nothing is to be brought to it.</PhobosPlant_TankEmptyNothing>
   <PhobosPlant_TankOther>Holds something its hatch cannot give out.</PhobosPlant_TankOther>
-  <PhobosPlant_GoodTip>{GOOD}, {WEIGHT} kg each. Haulers bring it here, and a pipeline it is joined to sends it, only while this is lit.</PhobosPlant_GoodTip>
+  <PhobosPlant_GoodTip>{GOOD}: each counts here as {WEIGHT} kg. Haulers bring it here, and a pipeline it is joined to sends it, only while this is lit.</PhobosPlant_GoodTip>
   <PhobosPlant_Mend>Mend</PhobosPlant_Mend>
   <PhobosPlant_MendLeave>Leave it</PhobosPlant_MendLeave>
   <PhobosPlant_MendBelow>Mend below</PhobosPlant_MendBelow>
@@ -85,6 +86,18 @@
 
   <!-- The machine's log, and what people are called for (Framework 0.427.0). -->
   <PhobosPlant_StateOff>shut off</PhobosPlant_StateOff>
+  <PhobosPlant_StateEased>turned down to {SETTING}: batteries low</PhobosPlant_StateEased>
+  <PhobosPlant_StateEasedOff>turned itself off: batteries low</PhobosPlant_StateEasedOff>
+  <PhobosPlant_EaseSwitch>Turn down on low batteries</PhobosPlant_EaseSwitch>
+  <PhobosPlant_EaseSwitchTip>Turns itself down as the batteries on its power line run low, and off before they are flat. It comes back by itself as they charge. Batteries that are gaining charge never turn it down. Off, it works as you set it until the batteries are empty.</PhobosPlant_EaseSwitchTip>
+  <PhobosPlant_EasedLine>Turned itself down to {SETTING}: the batteries are low</PhobosPlant_EasedLine>
+  <PhobosPlant_EasedOffLine>Turned itself off: the batteries are low</PhobosPlant_EasedOffLine>
+  <PhobosPlant_EasedMessage>The batteries are running low, so the {MACHINE} turned itself down to {SETTING}. It comes back as they charge.</PhobosPlant_EasedMessage>
+  <PhobosPlant_EasedOffMessage>The batteries are low, so the {MACHINE} turned itself off to spare what is left. It comes back as they charge.</PhobosPlant_EasedOffMessage>
+  <PhobosPlant_LogEased>Turned itself down to {SETTING}, to spare the batteries.</PhobosPlant_LogEased>
+  <PhobosPlant_LogEasedOff>Turned itself off, to spare the batteries.</PhobosPlant_LogEasedOff>
+  <PhobosPlant_LogEaseUp>Went back up to {SETTING}: the batteries are charging.</PhobosPlant_LogEaseUp>
+  <PhobosPlant_LogEaseBack>Went back to the setting you chose: the batteries have charge again.</PhobosPlant_LogEaseBack>
   <PhobosPlant_StateTripped>tripped by a hard hit</PhobosPlant_StateTripped>
   <!-- The plant's book (Framework 0.1025.0). -->
   <PhobosPlant_Book>Book</PhobosPlant_Book>
@@ -119,6 +132,7 @@
   <PhobosPlant_CauseWarming>warming up or running out</PhobosPlant_CauseWarming>
   <PhobosPlant_CauseNoTakers>nobody wanted its heat</PhobosPlant_CauseNoTakers>
   <PhobosPlant_CauseTurnaround>at its turnaround</PhobosPlant_CauseTurnaround>
+  <PhobosPlant_CauseSparesBatteries>off to spare the batteries</PhobosPlant_CauseSparesBatteries>
   <PhobosPlant_CauseStore>a store</PhobosPlant_CauseStore>
   <PhobosPlant_LogAgo>({TIME} ago)</PhobosPlant_LogAgo>
   <PhobosPlant_LogMended>The {PART} was mended.</PhobosPlant_LogMended>
@@ -160,6 +174,7 @@
   <PhobosWorks_WhyWarming>the {UNIT} has been warming up, or running out, for {TIME}</PhobosWorks_WhyWarming>
   <PhobosWorks_WhyNoTakers>the {UNIT} has been hot for {TIME} with nobody asking for its heat</PhobosWorks_WhyNoTakers>
   <PhobosWorks_WhyTurnaround>the {UNIT} has been shut for its turnaround for {TIME}</PhobosWorks_WhyTurnaround>
+  <PhobosWorks_WhySparesBatteries>the {UNIT} has been off for {TIME} to spare the batteries</PhobosWorks_WhySparesBatteries>
   <PhobosWorks_NowWorking>at work</PhobosWorks_NowWorking>
   <PhobosWorks_NowSwitchedOff>switched off</PhobosWorks_NowSwitchedOff>
   <PhobosWorks_NowNoPower>no power</PhobosWorks_NowNoPower>
@@ -171,6 +186,7 @@
   <PhobosWorks_NowWarming>warming or running out</PhobosWorks_NowWarming>
   <PhobosWorks_NowNoTakers>nobody wants its heat</PhobosWorks_NowNoTakers>
   <PhobosWorks_NowTurnaround>at its turnaround</PhobosWorks_NowTurnaround>
+  <PhobosWorks_NowSparesBatteries>off to spare the batteries</PhobosWorks_NowSparesBatteries>
   <PhobosWorks_NowStore>a store</PhobosWorks_NowStore>
   <PhobosWorks_NowFor>{STATE}, {TIME}</PhobosWorks_NowFor>
   <PhobosWorks_GaveOut>gave {AMOUNT}</PhobosWorks_GaveOut>

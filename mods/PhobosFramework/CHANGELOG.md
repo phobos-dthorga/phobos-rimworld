@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1029.0] - 2026-12-30 - Draft
+
+Chemistry machines that turn themselves down before the batteries run flat, slice hm-s7.7 (docs/development/machines-and-chemistry/cell-hall.md, HM152, taken ahead of the cell hall it was written for), and what coal in the works boiler needed of the plants part, slice hm-s1.6 (docs/development/machines-and-chemistry/works-heat.md, HM116), on the owner's word of 30 Dec 2026: "Proceed as far as you can with what you have and for where you need me, defer questions, picks, etc. to Companion, please". The two steps, the shares they come at and that the switch starts on are the agent's, authored, for the owner to revise. Which machines do it is in D'thorga Chemistry 0.36.0.
+No setting is added, removed or given a new default. Each machine that can turn itself down has a switch in its own window, and it starts on.
+
+### Added
+
+- **A machine that lives on electricity turns itself down as your batteries run low.** At four tenths of their charge it goes to half, at a quarter it goes off, and it comes back by itself as they charge. It says so on its line, in its window and in one message.
+- **Your own choice stands.** The window keeps the setting you chose and marks the one it works at now.
+- **Batteries that are charging never turn a machine down**, however low they are.
+- **Turn down on low batteries, a switch in each such machine's window**, starts on. Switch it off for a machine that must run to the last.
+- **The book of the works and the works sheet say when a machine stood to spare the batteries.**
+
+### Changed
+
+- **Haulers bring a machine only what its setting uses.** A machine that takes one of several fuels no longer has the others brought to it. What is in it stays, and an order by hand still adds more.
+
+### For modders
+
+- **An easesTo list on a plant's control** names the options it goes down through, each lower than the last, the last of them off.
+- **A hatch with control and option** is filled only while that option is chosen. The chemistry page of the modding guide has both.
+- **A device may have no rating of its own** where an option of a control gives it one.
+
+### Save compatibility
+
+- Safe to update mid-game and to go back. The machines you already have start with the switch on. Going back forgets it.
+
+
+
 ## [0.1027.0] - 2026-12-30 - Draft
 
 Heat mains, slice hm-s1.1, slice hm-s1.2 and slice hm-s1.4 (docs/development/machines-and-chemistry/works-heat.md, HM100 to HM120), and fouling with turnarounds, slice hm-s4.1 and slice hm-s4.2 (docs/development/machines-and-chemistry/running-a-works.md, HM345 to HM353), on the owner's go of 30 Dec 2026: "Yup!". The owner chose, by card the same day, what a boiler's fire does while nobody asks, that radiators are generous, that every user of heat is served alike at first, and the pictures. The figures and the order of a turnaround's steps are the agent's, authored, for the owner to revise. What uses them is in D'thorga Chemistry 0.35.0.

@@ -27,7 +27,7 @@ unsourced; **[mine]** the agent's arithmetic.
 | --- | --- | --- | --- |
 | HM440 | **Any plant of ours may be a pilot.** After a whole working year its pane offers **Draw up the plans** | **Lets** a colony own a works too large for any map. **Changes** a home plant into a thing worth tuning before it is copied | None |
 | HM441 | **A working year is four quadrums in the book in which it worked at least half the time** [A]. Fewer, and the button is greyed: "2 of 4 working quadrums" | **Stops** a copy of one lucky week | None |
-| HM442 | **The plans are figures, set down once**: for each kilogram made, the feed, power, fuel, heat, water and hands; its stoppages as a share of the year; its dirt and wear. The plans are a thing, a roll of drawings, that can be kept, copied, given, sold or stolen | **Lets** a design be a good. **Noticed by** a town that would like it (HM445's price) | None |
+| HM442 | **The plans are figures, set down once**: for each kilogram made, the feed, power, fuel, heat, water and hands; its stoppages as a share of the year; its dirt and wear. **The book as built (Framework 0.1025.0) holds the goods, power, fuel, heat and hours, but no hands, dirt or wear** [code]: those are added to it first. The plans are a thing, a roll of drawings, that can be kept, copied, given, sold or stolen | **Lets** a design be a good. **Noticed by** a town that would like it (HM445's price) | None |
 | HM443 | **Later plans from the same pilot are later figures.** A works already built keeps the plans it was built from, and may be refitted to better ones in a turnaround | **Lets** tuning at home still pay, years after | None |
 | HM444 | **The pilot may be taken down once its plans are drawn** | **Stops** a plant kept for a piece of paper | None |
 

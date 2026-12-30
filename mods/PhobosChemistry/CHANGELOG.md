@@ -4,6 +4,23 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-30 - Draft
+
+Needs D'thorga Framework 0.1029.0. Coal in the works boiler, slice hm-s1.6 (docs/development/machines-and-chemistry/works-heat.md, HM116), and the five machines that turn themselves down on low batteries, slice hm-s7.7 (docs/development/machines-and-chemistry/cell-hall.md, HM152), on the owner's word of 30 Dec 2026: "Proceed as far as you can with what you have and for where you need me, defer questions, picks, etc. to Companion, please". Coal is given its measured heat, from the Victorian government's page on brown coal; the share of it a fire box keeps is the agent's, authored. No setting is added, removed or given a new default.
+
+### Added
+
+- **With D'thorga Industry, the works boiler burns brown coal and briquettes.** Choose coal as its fuel. Giving all it can, it burns about 97 briquettes a day, or about 290 brown coal as it is dug. So press it into briquettes if you can.
+- **The hydrogen cell, the cryogenic air plant, the kerosene still, the urea works and the crude column turn themselves down as your batteries run low**, and come back as they charge. The ammonia converter does not, since it must not go cold.
+
+### Changed
+
+- **Haulers bring a works boiler only the fuel you chose.** With wood chosen, nobody fills its chemfuel tank.
+
+### Save compatibility
+
+- Safe to update mid-game. A boiler you already have gains an empty coal bunker, and keeps the fuel you chose. Before you go back, or take D'thorga Industry out, set the boiler to another fuel: the coal in it is lost.
+
 ## [0.35.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1027.0. The heat mains' pipes and buildings, the works boiler and the first plants that foul: slice hm-s1.1, slice hm-s1.2, slice hm-s1.3 and slice hm-s1.4 (docs/development/machines-and-chemistry/works-heat.md, HM100 to HM122), and slice hm-s4.1 and slice hm-s4.2 (docs/development/machines-and-chemistry/running-a-works.md, HM345 to HM353), on the owner's go of 30 Dec 2026: "Yup!". The boiler's, valve's, radiator's and scaffold's pictures were made by the paid service and picked by the owner; the pipes are drawn by our own script. Costs, temperatures, sizes, wear and times are the agent's, authored, for the owner to revise. The boiler borrows the lime kiln's sounds. No setting is added, removed or given a new default.

@@ -521,8 +521,15 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
 
     static string KeyOf(PlantHatch hatch, PlantGood good) => hatch.vessel + " " + good.thing!.defName;
 
-    /// <summary>Whether haulers see to this hatch by themselves.</summary>
-    public bool Keeps(PlantHatch hatch) => !switched.Contains(hatch.vessel);
+    /// <summary>Whether haulers see to this hatch by themselves: the player has not stopped them, and the store is used as the controls stand.</summary>
+    public bool Keeps(PlantHatch hatch) => !switched.Contains(hatch.vessel) && InUse(hatch);
+
+    /// <summary>Whether a hatch's store is used as the player's choices stand (Framework 0.1029.0): one kept for one option of a control is not, under another.</summary>
+    public bool InUse(PlantHatch hatch)
+    {
+        if (hatch.control == "" || Run is not { } plant || plant.Spec.Control(hatch.control) is not (>= 0 and var control)) return true;
+        return plant.Spec.controls[control].options[plant.Chosen[control]].key == hatch.option;
+    }
     /// <summary>Whether these goods are brought to it.</summary>
     public bool Uses(PlantHatch hatch, PlantGood good) => good.startOff == switched.Contains(KeyOf(hatch, good));
     public void SwitchKeeping(PlantHatch hatch) => Switch(hatch.vessel);
@@ -761,6 +768,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         // Shut for its turnaround it is stopped as by a trip, and more: nothing in it works, whether or not that needs power.
         bool stopped = StoppedByStage() || plant.Stopped;
         bool hasPower = HasPower && !stopped;
+        LookAtBatteries(plant, stopped);
         foreach (PlantWell well in Props.plant!.wells)
         {
             if (hasPower || well.unpowered) plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * hours / 24,
@@ -884,6 +892,8 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     /// <summary>What is wrong that will not come right by itself, or null.</summary>
     public string? Trouble()
     {
+        // It has switched itself off for the batteries' sake: the power needs seeing to (HM152).
+        if (Run is { EasedOff: true, Stopped: false }) return EasedLineNow();
         // At its turnaround it is seen to, whatever its readings say.
         if (Run is not { ShutOff: false, Stopped: false } plant) return null;
         for (int i = 0; i < stageSince.Length; i++)
@@ -926,6 +936,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         if (line.quantity == TurnaroundLine) words = "PhobosTurnaround_LogDone".Translate().Resolve();
         else if (line.quantity.StartsWith(FailedLine) && spec.Part(line.quantity[FailedLine.Length..]) is var broken and >= 0)
             words = "PhobosTurnaround_LogFailed".Translate(spec.parts[broken].label.Named("PART")).Resolve();
+        else if (EasedWords(spec, line.quantity) is { } eased) words = eased;
         int part = spec.Part(line.quantity);
         if (part >= 0) words = (Tending.Is(line.quantity) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
         return true;
@@ -1097,6 +1108,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
             }
         }
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
+        if (EasedLineNow() is { } eased) text.AppendLine(eased);
         // A works that goes in batches says where its batch stands, and the one thing it waits for (Framework 0.1022.0).
         if (plant.Batch is { } batch)
         {
@@ -1162,6 +1174,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
             emptying ??= new List<string>();
         }
         ExposeHeat();
+        ExposeEasing();
         Mending.ExposeData();
         Tending.ExposeData();
         Turnaround.ExposeData();

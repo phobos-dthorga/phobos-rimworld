@@ -353,10 +353,11 @@ Waste heat is used first, and the boiler makes up the rest.
 **4 by 3, of 120 stone blocks, 100 steel and four parts** from the machining table: a boiler drum, fire tubes, a boiler burner and a feed pump.
 
 1. **Lay a high steam pipe** against it, and give it electricity for its pump. It has a shallow well; with Dubs Bad Hygiene it must be on your plumbing.
-2. **Choose its fuel** in its window: wood or chemfuel, or with Rimefeller asphalt or bottled gas by pipe. Switch off under **Goods** what you do not burn.
+2. **Choose its fuel** in its window: wood or chemfuel, with D'thorga Industry coal, or with Rimefeller asphalt or bottled gas by pipe. Haulers bring only what you chose.
 3. **Somebody lights it.** In about three hours it gives high steam. It must be lit again after a change of fuel.
 
-- **It burns only what is asked of it.** Giving all it can, that is about 87 logs or 58 chemfuel a day.
+- **It burns only what is asked of it.** Giving all it can, that is about 87 logs, 58 chemfuel, 97 briquettes or 290 brown coal
+  a day.
 - **While nobody asks, its fire is your choice**: **banked** burns about 3 logs a day and needs up to an hour to give steam again; **steam up** burns about
   26 and gives it at once; **out** cools it for mending.
 - **Without water or electricity it gives no steam.** It cannot burst.
@@ -434,6 +435,15 @@ A banked or idling one shows less, rain and fog hide it, and it never brings a r
 | **Fouled** (crude column, works boiler) | Coke or scale in its tubes | Plan its [turnaround](#fouling-and-the-turnaround) |
 | Less in hot weather | The converter's cold side cannot drain its ammonia so well | The refrigerator cures it |
 | **Badly adjusted** | Nobody has seen to it for days | See below |
+
+### When your batteries run low
+
+**The hydrogen cell, air plant, still, urea works and crude column turn themselves down before your batteries are flat.** At 40% charge they go to half (the
+urea works to idle), at 25% they go off, and they come back by themselves as the batteries charge.
+
+- **Your own setting stays chosen.** An amber edge marks the one the machine works at now.
+- **To keep one running to the last**, switch off **Turn down on low batteries** beside its setting. Your lights may then go out sooner.
+- **Batteries that are charging never turn a machine down**, however low they are.
 
 ## Who does what
 

@@ -83,7 +83,7 @@ as built it closes the weakest for a better one [code]. A player's pit must neve
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM376 | **A bucket-wheel dredger as the last stage**: steel, cement, and three heavy parts brought by road: the wheel, its shaft and the slewing ring (HM240). It multiplies the pit's output by ten [A], with six people | **Lets** one pit feed a works. **Changes** the roads for a season. **Noticed by** the towns it passes | None |
-| HM377 | **It needs power**, 25 kW [A], by a power line or a power place near it. Without, the pit digs by hand | **Stops** a dredger in a far wood with no line. **Changes** what a power line is for | None |
+| HM377 | **It needs power**, 25 kW [A], by a power line or a power place near it. **The pit's own station gives 24** [code], so one of the two figures moves when it is built. Without, the pit digs by hand | **Stops** a dredger in a far wood with no line. **Changes** what a power line is for | None |
 | HM378 | **It wears by what it digs**, and its teeth are its tools, by the tool wear the Fossor uses [code]. A turnaround (hm-s4) when long due | **Noticed by** the pit's output | Low |
 
 ## Briquettes and gas beside the pit (hm-s10.3; HM379 to HM383)

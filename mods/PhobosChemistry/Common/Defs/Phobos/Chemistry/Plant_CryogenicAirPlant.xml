@@ -105,6 +105,7 @@
       <controls>
         <li>
           <key>rate</key><label>air</label><description>How much air is taken in.</description><start>full</start>
+          <easesTo><li>half</li><li>off</li></easesTo>
           <options>
             <li><key>off</key><label>off</label><off>true</off><changes><li><at>compressor</at><figure>Working</figure><set>0</set></li><li><at>turbine</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>half</key><label>half</label><changes><li><at>compressor</at><figure>Rating</figure><times>0.5</times></li></changes></li>

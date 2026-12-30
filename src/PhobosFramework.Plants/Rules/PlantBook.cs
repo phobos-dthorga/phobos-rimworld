@@ -27,6 +27,8 @@ public enum PlantCause
     NoTakers,
     /// <summary>It is shut for its turnaround (Framework 0.1027.0).</summary>
     Turnaround,
+    /// <summary>It turned itself off to spare the batteries on its power line (Framework 0.1029.0).</summary>
+    SparesBatteries,
 }
 
 /// <summary>By which way something came into a plant's store, or left it.</summary>

@@ -56,6 +56,7 @@ public static class PlantWords
         PlantCause.Warming => "PhobosPlant_CauseWarming".Translate(),
         PlantCause.NoTakers => "PhobosPlant_CauseNoTakers".Translate(),
         PlantCause.Turnaround => "PhobosPlant_CauseTurnaround".Translate(),
+        PlantCause.SparesBatteries => "PhobosPlant_CauseSparesBatteries".Translate(),
         _ => "PhobosPlant_CauseStore".Translate(),
     }).Resolve();
 
@@ -70,11 +71,13 @@ public static class PlantWords
     /// <summary>What the whole plant is doing, in a few words, and its colour.</summary>
     public static (string words, Color colour) State(CompPhobosPlant comp, PlantRun run) =>
         run.Stopped ? (PlantTurnaround.StageLabel(comp.Turnaround.Stage).CapitalizeFirst(), PhobosWidgets.Caution)
-        : run.ShutOff && run.Resting ? ("PhobosPlant_StateOff".Translate(), PhobosWidgets.Off)
+        : run.EasedOff && comp.HasPower ? ("PhobosPlant_StateEasedOff".Translate(), PhobosWidgets.Caution)
+        : run.ShutOff && !run.EasedOff && run.Resting ? ("PhobosPlant_StateOff".Translate(), PhobosWidgets.Off)
         : run.WantsLighting() ? ("PhobosPlant_StateFireOut".Translate(), PhobosWidgets.Caution)
         : comp.Tripped ? ("PhobosPlant_StateTripped".Translate(), PhobosWidgets.Caution)
         : !comp.HasPower ? ("PhobosPlant_StateNoPower".Translate(), PhobosWidgets.Caution)
         : run.Batch?.Waiting is { } need ? (need.waits, PhobosWidgets.Caution)
         : run.Resting ? ("PhobosPlant_StateAtRest".Translate(), PhobosWidgets.Off)
+        : comp.EasedTo is { } eased ? ("PhobosPlant_StateEased".Translate(eased.Named("SETTING")), PhobosWidgets.Caution)
         : ("PhobosPlant_StateAtWork".Translate(), PhobosWidgets.Good);
 }

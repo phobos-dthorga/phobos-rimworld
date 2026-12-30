@@ -93,7 +93,7 @@
       "state": "firm",
       "after": ["ms-s6"],
       "go": {"date": "2026-12-30", "words": "Yup!"},
-      "waits": ["the go covers hm-s1.1 to hm-s1.4 only; the cooling tower's picture, trial hm-s15.5 (for hm-s1.5)"],
+      "waits": ["the go covers hm-s1.1 to hm-s1.4, and the owner's word for the night of 30 Dec 2026 (\"Proceed as far as you can with what you have\") hm-s1.6; the cooling tower's picture, trial hm-s15.5 (for hm-s1.5)"],
       "rows": ["HM15-HM20", "HM100-HM127"],
       "pieces": [
         {
@@ -133,6 +133,14 @@
           "name": "The cooling tower: it sheds to the sky, drinks water, and shows a plume",
           "rows": ["HM123-HM127"],
           "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+        },
+        {
+          "id": "hm-s1.6",
+          "name": "Brown coal and briquettes in the works boiler, and haulers that bring only the chosen fuel (taken out of hm-s1.3)",
+          "rows": ["HM116"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["3940", "3941"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1029.0"}, {"mod": "PhobosChemistry", "version": "0.36.0"}]
         }
       ]
     },
@@ -301,7 +309,8 @@
       "id": "hm-s7",
       "name": "The cell hall: chlorine, caustic soda and hydrogen from brine, by membrane or mercury cells, with salt and brine of our own, bleach and hydrochloric acid",
       "state": "firm",
-      "waits": ["paid pictures of one cell of each kind, a rectifier, a header and two small towers"],
+      "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
+      "waits": ["the go covers hm-s7.7 only; the hall itself, hm-s7.1 to hm-s7.6, asks its own", "paid pictures of one cell of each kind, a rectifier, a header and two small towers"],
       "rows": ["HM50-HM61", "HM72", "HM140-HM176"],
       "pieces": [
         {
@@ -318,7 +327,7 @@
         },
         {
           "id": "hm-s7.3",
-          "name": "The membrane hall in two sizes: its cells, current, wear, parts bill and evaporator; shedding by steps (after hm-s15.3)",
+          "name": "The membrane hall in two sizes: its cells, current, wear, parts bill and evaporator; its shedding by steps is built, as hm-s7.7 (after hm-s15.3)",
           "rows": ["HM147-HM157"],
           "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Machines/", "record: docs/development/machines-and-chemistry/machine-systems.md"]
         },
@@ -339,6 +348,14 @@
           "name": "The words of the four designs the hall supplies, read again: the chlorate cell, the boron refining, the pulp mill and the soap kettle",
           "rows": ["HM165", "HM166"],
           "touches": ["docs/development/outstanding-work.md"]
+        },
+        {
+          "id": "hm-s7.7",
+          "name": "A chemistry machine turns itself down in steps before the batteries run flat (taken out of hm-s7.3; it needs no cell hall)",
+          "rows": ["HM152"],
+          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/"],
+          "tests": ["3938", "3939"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1029.0"}, {"mod": "PhobosChemistry", "version": "0.36.0"}]
         }
       ]
     },

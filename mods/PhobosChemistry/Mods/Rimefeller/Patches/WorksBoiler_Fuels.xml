@@ -158,12 +158,6 @@
           <li>gasBurner</li>
         </value>
       </li>
-      <li Class="PatchOperationReplace">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/description</xpath>
-        <value>
-          <description>Burns wood, chemfuel, asphalt or bottled gas under a drum of water, and gives high steam to the pipe beside it. It burns only as much as the steam taken needs.</description>
-        </value>
-      </li>
     </operations>
   </Operation>
 </Patch>
