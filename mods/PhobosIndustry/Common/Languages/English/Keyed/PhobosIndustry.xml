@@ -34,7 +34,7 @@
 
   <PhobosIndustry_SectionPits>Your own pits</PhobosIndustry_SectionPits>
   <PhobosIndustry_SettingBareCoalBurns>Bare coal can burn</PhobosIndustry_SettingBareCoalBurns>
-  <PhobosIndustry_SettingBareCoalBurnsDesc>Coal faces left bare in a pit of yours catch fire after weeks of hot, dry weather, or when a burning power line or a great explosion reaches them. You are warned at half way. The fire burns for weeks, and its smoke angers the towns downwind. Off: bare coal never burns, and a pit already on fire goes out.</PhobosIndustry_SettingBareCoalBurnsDesc>
+  <PhobosIndustry_SettingBareCoalBurnsDesc>Coal faces left bare in a pit of yours catch fire after weeks of hot, dry weather, or when a burning power line or a great explosion reaches them. You are warned at half way. The fire burns for weeks, and its smoke angers the towns downwind. More than 10 tonnes of brown coal in a stockyard also warms, and smoulders slowly away if nobody turns it. Off: coal never burns, in a pit or a stockyard, and what already burns goes out.</PhobosIndustry_SettingBareCoalBurnsDesc>
 
   <PhobosIndustry_SizeSmall>small</PhobosIndustry_SizeSmall>
   <PhobosIndustry_SizeMedium>medium</PhobosIndustry_SizeMedium>

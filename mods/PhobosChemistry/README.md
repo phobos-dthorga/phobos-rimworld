@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.36.0, built 30 December 2026 for House D'thorga.
+Version 0.37.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -67,6 +67,9 @@ chapter](../../docs/player-guide/chemistry.md).
   poisonous if the sphere is holed, destroyed or let out**: build it away from bedrooms.
 - **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty.
 - **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks.
+- **A stockyard keeps a hundred tonnes of stone chunks and borate ore**, with D'thorga Industry coal too. **Loose stone is hauled only once marked**: press **Bring loose
+  stone** in its Heap tab. Only what lies ready at its loading end counts as in store.
+- **More than 10 tonnes of brown coal in a stockyard warms by itself**, and builders turn it.
 
 ### With Rimefeller only
 
@@ -100,7 +103,7 @@ chapter](../../docs/player-guide/chemistry.md).
 ### Adding and removing it
 
 - **Safe to add to a running colony.**
-- **Removing it** takes its machines, pipes, holders and tanks and all that is in them. Quicklime and urea stay, as they are D'thorga
+- **Removing it** takes its machines, pipes, holders and tanks and all that is in them. **Empty every stockyard first**: all that lies on it goes too. Quicklime and urea stay, as they are D'thorga
   Framework's. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 
 ## What it adds
@@ -125,6 +128,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Fuel tank** | Keeps about 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel; haulers fill it and take it out by its levels | 4 by 4 | 400 steel, 2 components | Rocket propellants |
 | **Cold sphere** | Keeps about 8,000 kg of liquid oxygen, losing 0.2 % a day, or about 4,260 kg of ammonia, by your choice | 4 by 4 | 450 steel, 4 components | Rocket propellants |
 | **Bulk silo** | Keeps about 8,000 kg of limestone or marble, as blocks or chunks, or about 4,500 kg of quicklime or 4,800 kg of urea | 3 by 3 | 250 steel | Lime burning |
+| **Stockyard** | Keeps 100 tonnes of up to four goods: stone chunks, borate ore, and with D'thorga Industry coal | 8 by 16 | 200 cement, 50 steel | Stonecutting |
 | **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
 | **Heated asphalt pipe**, and one **under the floor** (with Rimefeller) | Asphalt from the crude column into the heated asphalt tank, kept warm by the column's spare heat, or about 45 W a length; sets solid without power | 1 | 4 or 5 steel | Crude distillation |
 | **Works boiler** | Wood or chemfuel to high steam, about 20 kW; with D'thorga Industry coal, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |

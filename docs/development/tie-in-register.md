@@ -138,7 +138,8 @@ The mod needs D'thorga Framework alone. Its code is there.
 | --- | --- | --- |
 | Dubs Bad Hygiene | The hydrogen cell takes its water from the plumbing in place of its own shallow well, as Medical's oxygen electrolyser does: about ten litres a day. In Dubs' lite mode, which has no plumbing, it keeps a well | `Mods/DubsBadHygiene`; `PlantWater.cs` in `src/PhobosFramework.Hygiene` |
 | Rimefeller (`dubwise.rimefeller`) | The crude column (0.4.0, FD4): crude from Rimefeller's oil pipeline split into chemfuel back into it, rocket kerosene, asphalt and bottled gas; asphalt burns in the wood-fired generator. Rimefeller's own refinery is untouched | `Mods/Rimefeller`; the pipeline through D'thorga Framework's PlantsRimefeller tie-in |
-| D'thorga Industry (`PhobosDthorga.Industry`) | Brown coal and briquettes as a fuel of the works boiler (0.36.0): a coal bunker, a grate and a choice, and what coal is made of | `Mods/Industry` |
+| D'thorga Industry (`PhobosDthorga.Industry`) | Brown coal and briquettes as a fuel of the works boiler (0.36.0): a coal bunker, a grate and a choice, and what coal is made of. Coal on the stockyard's heap (0.37.0) | `Mods/Industry` |
+| Vehicle Framework, Vanilla Expanded Framework | A truck backs up to the stockyard's loading end, and factory belts take it for a hopper (0.37.0) | Marks on the stockyard's Def, with `MayRequire` |
 
 **With D'thorga Farming** nothing switches on: quicklime and urea are D'thorga Framework's goods, and Farming spreads them whoever made them.
 

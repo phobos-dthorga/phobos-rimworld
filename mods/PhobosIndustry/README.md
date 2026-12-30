@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony, and safe to remove once your own pits are given up.
 
-Version 0.14.0, built 30 December 2026 for House D'thorga.
+Version 0.14.1, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -100,7 +100,7 @@ In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places
 | Places on the world map | How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, from 0 to 100, with buttons for 20, 40 and 80. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Towns open them by themselves, on their own land | 40 |
 | Halls and places pollute | How much towns' halls, mines, mills and salvage yards pollute their own ground and what lies downwind: Off, Light, or As the game's machines (four times Light). Off: no more is made, and soot already there goes on fading | Light |
 | Smoke warns before reaching your home | A letter a quadrum before smoke first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. Needs Biotech | On |
-| Bare coal can burn | Coal faces left bare in a pit of yours catch fire after weeks of hot, dry weather, or when a burning power line or a great explosion reaches them. Off: nothing in a pit catches fire, and a pit already on fire goes out | On |
+| Bare coal can burn | Coal faces left bare in a pit of yours catch fire after weeks of hot, dry weather, or when a burning power line or a great explosion reaches them. More than 10 tonnes of brown coal in a stockyard also warms, and smoulders away if nobody turns it. Off: coal never burns, in a pit or a stockyard, and what already burns goes out | On |
 
 ## For modders
 

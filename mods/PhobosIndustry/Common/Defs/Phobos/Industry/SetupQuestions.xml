@@ -141,8 +141,8 @@
   <!-- The pit fire (0.14.0): on is the owner's; every word is the agent's [A]. -->
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_IndustryBareCoal</defName>
-    <label>Should coal left bare in your pits be able to burn?</label>
-    <description>Weeks of hot, dry weather can set bare coal alight. You are warned when it is half way, and your people can cover it. A pit fire burns for weeks, and its smoke angers the towns downwind.</description>
+    <label>Should coal left lying too long be able to burn?</label>
+    <description>Weeks of hot, dry weather can set bare coal alight. You are warned when it is half way, and your people can cover it. A pit fire burns for weeks, and its smoke angers the towns downwind. Much brown coal in a stockyard can smoulder too, if nobody turns it.</description>
     <topic>PhobosSetupTopic_Trade</topic>
     <order>50</order>
     <setting>industry.bareCoalBurns</setting>

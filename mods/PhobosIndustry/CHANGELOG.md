@@ -4,6 +4,19 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-31 - Draft
+
+Brown coal and briquettes on D'thorga Chemistry's stockyard, slice hm-s5.4 (docs/development/machines-and-chemistry/heavy-lifts.md, HM256). No setting is added, removed or given a new default; Bare coal can burn now covers heaps as well, as its design said, and its words say so.
+
+### Changed
+
+- **With D'thorga Chemistry, brown coal and briquettes can lie in a stockyard.** More than 10 tonnes of brown coal in one warms by itself, and builders turn it.
+- **The setting Bare coal can burn covers those heaps too.** Off, coal never warms in one.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.14.0] - 2026-12-30 - Draft
 
 Needs D'thorga Signals and Society 0.620.0. Coal left bare in a pit can catch fire: slice hm-s10.5 of docs/development/world/open-cut.md, the last of three pieces the owner approved on 30 Dec 2026. One setting is

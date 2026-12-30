@@ -183,7 +183,7 @@ first bench".
 
 | Setting [A for the words] | What it does | Default | Why |
 | --- | --- | --- | --- |
-| Bare coal can burn | HM389, and a heap left too long (HM256); off, neither catches | On | The owner's card |
+| Bare coal can burn | HM389, and more than 10 t of brown coal left unturned in a stockyard (HM256, built in Framework 0.1031.0); off, neither catches | On | The owner's card |
 | A pit may drive a town out | HM395; off, only the decent way is offered | On [A] | As the other dark acts: only ever by the player's own order. The owner chose that it has a setting; its default is the agent's |
 
 ## Pictures

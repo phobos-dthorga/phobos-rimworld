@@ -175,8 +175,8 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
         {
             if (c.GetEdifice(map) is Building_Storage store)
             {
-                // Another side's storage is a building like any other: nothing lands on it.
-                if (store.Faction != Vehicle.Faction || !store.Accepts(thing)) continue;
+                // Another side's storage is a building like any other: nothing lands on it. Nor on a part of ours that is no storage, such as a stockyard's bays.
+                if (!TakesHere(store, c, map, thing)) continue;
                 storageWouldTake = true;
                 if (c.IsValidStorageFor(map, thing))
                 {
@@ -217,10 +217,12 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
         Map map = Vehicle.Map;
         foreach (IntVec3 c in fan)
         {
-            if (c.GetEdifice(map) is Building_Storage store && store.Faction == Vehicle.Faction && store.Accepts(thing)) return true;
+            if (c.GetEdifice(map) is Building_Storage store && TakesHere(store, c, map, thing)) return true;
         }
         return false;
     }
+
+    bool TakesHere(Building_Storage store, IntVec3 c, Map map, Thing thing) => store.Faction == Vehicle.Faction && ReferenceEquals(c.GetSlotGroup(map)?.parent, store) && store.Accepts(thing);
 
     /// <summary>Whether this thing aboard comes off in this tip: everything by hand; for a gathering run, only what the run gathers (Framework 0.144.0).</summary>
     bool Tips(Thing thing) => !tipForRun || (tipWhich != null && tipWhich(thing));

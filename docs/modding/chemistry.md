@@ -408,6 +408,24 @@ The tank farm's buildings (Chemistry's fuel tank, cold sphere, heated asphalt ta
 - **Smoke is seen from far**: `riseMetres`, in [Framework modding](../framework-modding.md).
 - **Goods given out go straight to a plant that wants them**, before a stockpile: no field is needed.
 
+### Goods a stockyard holds
+
+A `Phobos.Framework.Plants.PhobosHeapGoodsDef` (Framework 0.1031.0) says what may lie on a stockyard's heap. Steel slag, for example:
+
+```xml
+<Phobos.Framework.Plants.PhobosHeapGoodsDef>
+  <defName>MyMod_HeapSlag</defName>
+  <label>steel slag</label>
+  <things><li>ChunkSlagSteel</li></things>
+  <colour>(120,112,104)</colour>
+</Phobos.Framework.Plants.PhobosHeapGoodsDef>
+```
+
+- **`things`, or whole `categories`.** What rots, or has quality or a stuff, cannot be one: the heap keeps only a count.
+- **`grain`** is `Coarse` or `Fine`; **`colour`** and `colourTwo` tint its lumps. Left out, a stone takes its own colour.
+- **`warms`** gives `leastTonnes`, `days` at 20 C until it smoulders, and `setting`, the ID of a tick that switches it off.
+- **A "do until you have" bill counts only what lies ready**, so it runs on while the rest is on the heap.
+
 ## Water from Dubs' plumbing
 
 In a folder that loads only with Dubs Bad Hygiene, as `mods/PhobosChemistry/Mods/DubsBadHygiene` does: take the plant's `wells` away, and add to the building

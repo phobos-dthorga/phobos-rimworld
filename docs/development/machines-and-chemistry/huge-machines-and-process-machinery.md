@@ -297,7 +297,7 @@ Chemistry must not need vehicles.
 | HM29 | **A carriage that travels one line.** A building with a track and a carriage whose place along it is one number. It is drawn moving by frame time, finds no path, and costs nothing at rest. Not a railcar, which the owner set aside (22 Nov 2026) | **Lets** a very large thing move without being a vehicle | None |
 | HM30 | **A gantry crane over the dry dock and the yard.** Belfast's Samson and Goliath span 140 m, lift 840 tonnes each and run on an 800 m track across the dock and the assembly area [S] | **Lets** a heavy stage be set in one lift. **Changes** the yard's days (card `hm-crane-role`). **Noticed by** anyone who sees the yard: a crane that size says what is built there | Low |
 | HM31 | **An overhead crane in a hall**, for the generator hall's large repairs (WR16) and the powerhouse | **Lets** a cracked head be lifted, not dragged | None |
-| HM32 | **A stacker and reclaimer over a stockyard**, with the crusher that was parked (UH16) at its head | **Lets** bulk solids be kept by the heap. **Stops** a thousand hauling trips | None |
+| HM32 | **A stacker and reclaimer over a stockyard**, with the crusher that was parked (UH16) at its head | **Lets** bulk solids be kept by the heap. **Stops** a thousand hauling trips. The stockyard itself is built (hm-s5.4) | None |
 
 It lifts by the hydraulics, the wearing tools and the balance rule that are already shared, and hangs its load by the sling's
 drawing (`src/PhobosFramework.Vehicles/Sling/`) [code].

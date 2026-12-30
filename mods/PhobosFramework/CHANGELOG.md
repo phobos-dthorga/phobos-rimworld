@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1031.0] - 2026-12-31 - Draft
+
+The stockyard's heap and its loading end, slice hm-s5.4 (docs/development/machines-and-chemistry/heavy-lifts.md, HM252, HM253 and HM256), on the owner's word of 30 Dec 2026: "Proceed as far as you can with what you have and for where you need me, defer questions, picks, etc. to Companion, please". The yard itself is in D'thorga Chemistry 0.37.0; its stacker and crusher come later. How many stacks lie ready, the days coal takes to warm and what it then loses are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A stockyard keeps a hundred tonnes as one heap of up to four goods.** A few stacks of each lie ready at its loading end, which is ordinary storage for haulers, trucks and belts.
+- **A Heap tab on a stockyard** shows each bay in tonnes, and how many stacks of its good lie ready. It has two buttons: one has loose stone brought, and one empties the yard.
+- **Brown coal in a great heap warms by itself, and builders turn it.** An alert names a yard whose coal has not been turned in time.
+
+### For modders
+
+- **A PhobosHeapGoodsDef says what may lie on a stockyard's heap**, how it looks there and whether it warms. The chemistry page of the modding guide has it.
+
+### Save compatibility
+
+- Safe to update mid-game. Empty every stockyard before going back to an older version.
+
 ## [0.1030.0] - 2026-12-30 - Draft
 
 What D'thorga Medical 0.60.0 and D'thorga Signals and Society 0.622.0 needed for a colony of sixty and more. No setting is added, removed or given a new default.

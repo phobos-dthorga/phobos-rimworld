@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The stockyard (docs/development/machines-and-chemistry/heavy-lifts.md, HM252 to HM254 and HM256): one heap, counted in tonnes, with a loading end along its back that is
+       ordinary storage. Its stacker and crusher come later. Size, tonnes, cost and work are authored. Floor and heaps are drawn by scripts/art/draw_stockyard.py.
+       No hit points: a concrete floor under stone cannot be shot away, so what lies on it is never lost to a shell. It must then never be Standable with no work to build: the game
+       clears such buildings away by itself. Flat, so it is no cover. No MarketValue in its statBases: the heap's worth is added to the worked-out value, and would be added twice. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosChemistry_Stockyard</defName>
+    <label>stockyard</label>
+    <description>A wide concrete floor with low kerbs, open to the sky, where stone, ore and coal lie in great heaps instead of a thousand small ones. It holds a hundred tonnes of up to four goods, each in a bay of its own. Everything comes and goes at the loading end, the marked strip along its back, where a few stacks of each good always lie ready for haulers and for work nearby. Its storage settings say what it takes: untick a good and it is put out again. It cannot be taken down while anything lies on it.</description>
+    <techLevel>Industrial</techLevel>
+    <thingClass>Phobos.Framework.Plants.Building_PhobosStockyard</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Stockyard/Stockyard</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(8,16)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/Things/Stockyard/Stockyard_MenuIcon</uiIconPath>
+    <size>(8,16)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Rare</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0</fillPercent>
+    <surfaceType>Item</surfaceType>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList>
+      <Steel>50</Steel>
+      <PhobosCement>200</PhobosCement>
+    </costList>
+    <statBases>
+      <WorkToBuild>8000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-6</Beauty>
+    </statBases>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>121</uiOrder>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>Stonecutting</li>
+    </researchPrerequisites>
+    <inspectorTabs>
+      <li>Phobos.Framework.Plants.ITab_PhobosHeap</li>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosHeap">
+        <tonnes>100</tonnes>
+        <loadingCells>8</loadingCells>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosStockyard</li>
+    </placeWorkers>
+    <building>
+      <!-- Eight cells of 3: the game keeps a whole cell for one hauler until they have come, so two cells would serve two haulers. At most 8 stacks lie ready, so 16 places are free for a
+           truck, whose quick body tips 12 or 13 things between two looks. -->
+      <maxItemsInCell>3</maxItemsInCell>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+      <!-- Every other good of the PhobosHeapGoodsDefs is added as the game starts. -->
+      <fixedStorageSettings>
+        <filter><categories><li>StoneChunks</li></categories></filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Normal</priority>
+        <filter><categories><li>StoneChunks</li></categories></filter>
+      </defaultStorageSettings>
+    </building>
+    <modExtensions>
+      <li Class="PipeSystem.FactoryHopperExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+        <isfactoryHopper>true</isfactoryHopper>
+      </li>
+      <!-- A truck backs up to the loading end, which is behind the yard. -->
+      <li Class="Phobos.VehicleSystems.PhobosBackUpSideExtension" MayRequire="SmashPhil.VehicleFramework">
+        <side>Back</side>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- What may lie on a heap. To add a good, write one of these: its things, or whole categories. Leave out what rots, or has quality or a stuff. -->
+  <Phobos.Framework.Plants.PhobosHeapGoodsDef>
+    <defName>PhobosHeap_Stone</defName>
+    <label>stone chunks</label>
+    <categories><li>StoneChunks</li></categories>
+  </Phobos.Framework.Plants.PhobosHeapGoodsDef>
+  <Phobos.Framework.Plants.PhobosHeapGoodsDef>
+    <defName>PhobosHeap_BorateOre</defName>
+    <label>borate ore</label>
+    <things><li>PhobosBorateOre</li></things>
+    <grain>Fine</grain>
+    <colour>(112,104,96)</colour>
+    <colourTwo>(226,190,124)</colourTwo>
+  </Phobos.Framework.Plants.PhobosHeapGoodsDef>
+</Defs>

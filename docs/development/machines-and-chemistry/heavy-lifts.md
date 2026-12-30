@@ -1,7 +1,7 @@
 # Cranes, heavy parts and the stockyard: the design of slices hm-s5 and hm-s3 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM230 to HM259. **Designed:** a carriage on rails, a gantry crane, a
-travelling hoist, a stockyard with its stacker (hm-s5, four pieces); true heavy parts, and heavy stages in a build (hm-s3, three
+**Status (31 Dec 2026):** the stockyard is built (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1); the rest is designed; rows HM230 to HM259. **Designed:** a carriage on rails, a gantry crane, a
+travelling hoist, a stacker over the stockyard (hm-s5, five pieces); true heavy parts, and heavy stages in a build (hm-s3, three
 pieces). **Waits on:** the crane's pictures, the low loader (ll-s1) for one piece, and the owner's go.
 
 **What this is:** the full design of "Machines on rails" and "Plants that go up in stages, with heavy lifts" in
@@ -57,7 +57,7 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM250 | **A hoist on a beam between two walls**, spanning up to 9 cells [A], under a roof. The same carriage, smaller, and no wind. It moves billets, forgings and ladles between the machines beneath it: from the steelworks to the press, from the press to the hull shop | **Lets** a heavy shop feed itself. **Stops** the press waiting for a hauler with a hot billet | None |
 | HM251 | **For a generator hall's great repairs** it is a fitting of the hall, not this building: the hall's inside is its own small map [code], so a hoist there is one more upgrade that shortens the bearings' work (WR16) | **Lets** a cracked bearing be lifted, not dragged. Vehicle Framework only, as the hall is | None |
 
-## The stockyard and its stacker (hm-s5.4; HM252 to HM256)
+## The stockyard and its stacker (hm-s5.4 and hm-s5.5; HM252 to HM256)
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
@@ -66,6 +66,34 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM254 | **The stacker and reclaimer** is the carriage of HM230 over the yard: with power it stacks and feeds plants beside the yard straight from the heap. Without one, hands work the loading end | **Changes** hauling into one machine | None |
 | HM255 | **A crusher at its head** (UH16, parked): chunks go in whole and join the heap as kilograms of their stone. **No new material is made**, which was the reason it was parked [code]. **What people then carry out is not decided**; the lean [A] is that a crushed heap only feeds the machines beside it. The kiln takes limestone chunks already [code], so the crusher waits for the rotary kiln | **Lets** limestone chunks feed a kiln without a stonecutter | None |
 | HM256 | **Brown coal warms in the heap** if it lies long unturned: coals of that kind are known to catch by themselves in store [S]. The reclaimer turns it. It falls under the pit fire's setting ([the open cut](../world/open-cut.md)) | **Changes** coal into a thing used, not hoarded. **Noticed by** the yard's line, days before | Low: seen coming |
+
+### The stockyard as built (hm-s5.4, 31 Dec 2026)
+
+Built without its stacker, as HM254 allows: "without one, hands work the loading end". Every figure here is [A], for the owner to revise.
+
+- **Where it lives.** The code is in the plants' part of the Framework, which loads only with D'thorga Chemistry; the building and its pictures are
+  Chemistry's; the two coal goods load with D'thorga Industry. **Industry without Chemistry has coal and no yard.**
+- **The one rule.** A few stacks of each good lie ready at the end, and anything more goes onto the heap. Each good's number is none, 1, 2 or 4, and at most 8
+  stacks lie ready in all. So 16 of the end's 24 places are free for a truck, which tips 12 or 13 things between two looks.
+- **The end is eight cells of three places, not two cells** (HM253): the game keeps a whole storage cell for one hauler from the start of the trip, so two cells would serve
+  two haulers however many were free [code]. A tipper now takes a storage building for storage only at its storage cells, or it would refuse to tip beside a bay.
+- **The storage tick is the only order.** Unticked, a good is put out until its bay is free. **Empty out** does it for all, and stays on until pressed again.
+- **The weight never refuses what lies at the end**, or haulers would carry it off and back for ever. It only stops more being fetched, once less than 500 kg
+  of room is left. To make a place for a good that is short, the heap may go up to 4 t over.
+- **A bay is a count of pieces, not kilograms**, so nothing is lost to rounding. A piece's damage is forgotten there. A good whose mod is gone keeps its bay,
+  by name, until the mod is back or the player clears it away.
+- **It cannot be shelled, burnt or taken down while it holds anything.** A concrete floor under stone is no target, and a lost heap would be a loss nobody
+  saw coming. It gives no cover, and people cross it a little slowly.
+- **It counts in the colony's wealth**, as goods on the ground do (card `hm-yard-wealth`). Our tanks and the bulk silo do not count theirs today.
+- **Coal warms by one number, with no dice**: more than 10 t smoulders after 40 days at 20 C, about 29 at 30 C, and far later in the cold. **The days are authored; no source gives them.**
+  Builders turn it from six tenths, an hour for each 10 t, several at once. Fresh coal and taking some out both cool it. Smouldering, it loses a
+  twentieth a day and goes out by itself under 10 t. It never spreads.
+- **Kindnesses, said to the player**: coal keeps in a yard though it would crumble lying about; no fire from outside lights a heap; briquettes never warm.
+- **Pictures are drawn by script** (`scripts/art/draw_stockyard.py`): a floor for each way it faces, and two sheets of heaps in five sizes, tinted by the good.
+  Things in the world are painted by rule (`assets/AGENTS.md`); this one was drawn because the owner was asleep and no picture could be bought.
+  They are printed into the map, so they cost nothing a frame. Picture budget (picture-budget, kit 1.375.0, RimWorld's rule): 7 pieces, 10 files; 13.7 MiB
+  packed, 80.7 MiB unpacked. Arithmetic, not read from a graphics card.
+- **Left alone**: `Census.cs` counts rooms aboard vehicles only, where a yard cannot stand. No link to other mods' benches yet.
 
 ## True heavy parts (hm-s3.1, hm-s3.2; HM240 to HM245)
 
@@ -104,7 +132,7 @@ beside every colour (2); units are written (3); setting a heavy stage shows its 
 
 ## Settings
 
-**None** [A], while the runaway (HM239) is on the back bench. It would bring one, "A crane caught by a storm without power can run", on at
+**None** [A], while the runaway (HM239) is on the back bench. Coal that warms in a stockyard follows D'thorga Industry's "Bare coal can burn". It would bring one, "A crane caught by a storm without power can run", on at
 first by the owner's card.
 
 ## Pictures
@@ -121,7 +149,8 @@ item picture**, drawn large.
 | hm-s5.1 | The carriage and its rails | - |
 | hm-s5.2 | The gantry crane, the wind and its pins | hm-s5.1, and its pictures |
 | hm-s5.3 | The travelling hoist | hm-s5.1 |
-| hm-s5.4 | The stockyard, stacker and crusher | hm-s5.1 |
+| hm-s5.4 | The stockyard, its loading end, and coal that warms in the heap | -; built |
+| hm-s5.5 | The stacker and its crusher over the stockyard | hm-s5.1 |
 | hm-s3.1 | Heavy parts, the gang, other mods' lifters | - |
 | hm-s3.2 | Heavy parts on the low loader's deck | hm-s3.1, ll-s1 |
 | hm-s3.3 | Heavy stages in a build | hm-s3.1; useful before the crane, by jacks and timber |
@@ -149,7 +178,7 @@ data are built (Framework 0.1015.0).
 - **Strangers.** All of it works with no other mod. Vehicle Framework gives the deck; the two lifters are optional.
 - **Other games.** A carriage on a line, a wind limit and a gang's pace hold no game.
 - **The game changing.** No patch. One new job for a gang, on the many-hands work our vehicles already use [code].
-- **Leaving a save.** Rails, posts and parts go with the mod; a heap's goods go with the yard, said in the README when built.
+- **Leaving a save.** Rails, posts and parts go with the mod; a heap's goods go with the yard, and Chemistry's README says to empty every yard first.
 
 ## Sources
 

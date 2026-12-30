@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The stockyard's heap and its loading end. -->
+  <PhobosYard_Tab>Heap</PhobosYard_Tab>
+  <PhobosYard_Heap>Heap</PhobosYard_Heap>
+  <PhobosYard_Total>Heap: {HELD} t of {ROOM} t</PhobosYard_Total>
+  <PhobosYard_BayAmount>{TONNES} t</PhobosYard_BayAmount>
+  <PhobosYard_BayPieces>{TONNES} t on the heap, in {COUNT} pieces</PhobosYard_BayPieces>
+  <PhobosYard_BayFree>Free bay</PhobosYard_BayFree>
+  <PhobosYard_BayUnknown>{GOOD} ({COUNT}): nobody here knows this good any more. It stays until it is known again.</PhobosYard_BayUnknown>
+  <PhobosYard_StateTaken>Taken in. More than the ready stacks goes onto the heap.</PhobosYard_StateTaken>
+  <PhobosYard_StateCool>Taken in. Left as it is, it smoulders in about {DAYS} days.</PhobosYard_StateCool>
+  <PhobosYard_StatePutOut>Being put out. It needs another store that takes it.</PhobosYard_StatePutOut>
+  <PhobosYard_Ready>Ready</PhobosYard_Ready>
+  <PhobosYard_ReadyNone>None</PhobosYard_ReadyNone>
+  <PhobosYard_ReadyDesc>How many stacks of this good lie ready at the loading end. A chunk is a stack by itself. With none, all of it stays on the heap, where no worker can reach it. No more than {MOST} stacks lie ready in all, shared between the goods.</PhobosYard_ReadyDesc>
+  <PhobosYard_ReadyNotNow>This good is being put out.</PhobosYard_ReadyNotNow>
+  <PhobosYard_NoBay>No bay for {GOOD}: untick a good in the storage settings to free one.</PhobosYard_NoBay>
+  <PhobosYard_Sum>{ROOM} t of room. Bays free: {BAYS}.</PhobosYard_Sum>
+  <PhobosYard_ReadyNote>Only what lies at the loading end counts as in store: for work at a bench, for traders and caravans, and in the list of goods.</PhobosYard_ReadyNote>
+  <PhobosYard_EmptyBring>Empty. Haulers bring what is ticked in its storage settings: stone chunks to begin with. For loose stone, press Bring loose stone in its Heap tab.</PhobosYard_EmptyBring>
+  <PhobosYard_Full>The yard is full.</PhobosYard_Full>
+
+  <PhobosYard_Bring>Bring loose stone</PhobosYard_Bring>
+  <PhobosYard_BringDesc>Marks the nearest loose stones this yard has room for, up to {COUNT} at a press, for haulers to bring. Each goes to the store with the highest priority that takes it, then the nearest, so raise this yard's priority to have them all. The Cancel order takes the marks off again.</PhobosYard_BringDesc>
+  <PhobosYard_BringNotNow>The yard takes nothing in while it is being emptied or taken down.</PhobosYard_BringNotNow>
+  <PhobosYard_BringNoneTicked>No stone is ticked in its storage settings.</PhobosYard_BringNoneTicked>
+  <PhobosYard_BringNone>No loose stone was found that the yard could take.</PhobosYard_BringNone>
+  <PhobosYard_BringWaiting>Nothing more to mark. Stones that are marked and wait for haulers: {COUNT}.</PhobosYard_BringWaiting>
+  <PhobosYard_Brought>Stones marked to be brought: {COUNT} ({TONNES} t). Others that lie about: {LEFT}.</PhobosYard_Brought>
+
+  <PhobosYard_EmptyOut>Empty out</PhobosYard_EmptyOut>
+  <PhobosYard_EmptyOutDesc>Puts everything out at the loading end and takes nothing in, until you switch it off again. Haulers carry it to any other store that takes it.</PhobosYard_EmptyOutDesc>
+  <PhobosYard_EmptyingLine>Being emptied. What is put out needs another store that takes it.</PhobosYard_EmptyingLine>
+  <PhobosYard_EmptiedLine>Empty, and takes nothing in until Empty out is switched off.</PhobosYard_EmptiedLine>
+  <PhobosYard_BayCleared>Off the heap of the {YARD}, and its bay is free: {GOOD}.</PhobosYard_BayCleared>
+  <PhobosYard_NotWhileHeld>{TONNES} t still lies on the heap. Empty it out first, in its Heap tab.</PhobosYard_NotWhileHeld>
+
+  <PhobosYard_OnlyUnknown>Nobody here knows what is left on the heap ({GOOD}), so it cannot be put out. Press Clear away in the Heap tab first.</PhobosYard_OnlyUnknown>
+  <PhobosYard_ClearAway>Clear away</PhobosYard_ClearAway>
+  <PhobosYard_ClearAwayDesc>Nobody here knows this good, so it can never be put out. This forgets it for good.</PhobosYard_ClearAwayDesc>
+  <PhobosYard_ClearAsk>Clear away {GOOD} ({COUNT})?\n\nIt is gone for good.</PhobosYard_ClearAsk>
+  <PhobosYard_Cleared>{GOOD} ({COUNT}) cleared away.</PhobosYard_Cleared>
+
+  <PhobosYard_LostLabel>Stockyard lost</PhobosYard_LostLabel>
+  <PhobosYard_LostText>The {YARD} is gone. As much of its heap as would lie there was put down. The rest is lost: {WHAT}.</PhobosYard_LostText>
+  <PhobosYard_WorthLine>What lies on the heap: {VALUE}</PhobosYard_WorthLine>
+
+  <!-- Coal that warms in a heap. -->
+  <PhobosYard_WarmLine>The {GOOD} is warm, and smoulders in about {DAYS} days. Builders will turn it.</PhobosYard_WarmLine>
+  <PhobosYard_SmoulderLine>The {GOOD} smoulders, and burns away until builders have turned it.</PhobosYard_SmoulderLine>
+  <PhobosYard_Turned>The {GOOD} in the {YARD} has been turned, and is cool again.</PhobosYard_Turned>
+  <PhobosYard_WentOut>The {GOOD} in the {YARD} has gone out by itself.</PhobosYard_WentOut>
+  <PhobosYard_SmouldersLabel>Coal smoulders</PhobosYard_SmouldersLabel>
+  <PhobosYard_SmouldersText>The {GOOD} in the {YARD} lay unturned too long, and has begun to smoulder inside.\n\nIt burns away, about a twentieth a day, until builders have turned it or less than {TONNES} tonnes is left. It does not spread, and it can still be used.</PhobosYard_SmouldersText>
+  <PhobosYard_AlertWarm>Coal warms in a heap</PhobosYard_AlertWarm>
+  <PhobosYard_AlertWarmDesc>Brown coal left lying in a great heap warms from inside. Builders turn it when they have time, and nobody has yet. Fresh coal cools it, and so does taking some out.</PhobosYard_AlertWarmDesc>
+  <PhobosYard_AlertWarmLine>{YARD}: {TROUBLE}</PhobosYard_AlertWarmLine>
+  <PhobosYard_AlertNoBuilders>Nobody here is assigned to construction.</PhobosYard_AlertNoBuilders>
+</LanguageData>

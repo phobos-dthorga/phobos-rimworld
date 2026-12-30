@@ -126,7 +126,7 @@ urea works and for the fine chemicals' leaching tank (fc-s20), and the limestone
 | HM294 | **Gypsum is left out**, and said so: real cement takes about 5% [S]. Asking for it would be a small good on every batch, which the test's second line refuses | **Stops** a nuisance | None |
 
 **Clinker stays in the plant**: it is piped to nothing and hauled by nobody. The mill stands at the kiln's cool end and takes it
-straight, or takes it from the stockyard.
+straight, or takes it from the stockyard, whose goods are a list in XML (`PhobosHeapGoodsDef`).
 
 ## The four questions, for the whole
 

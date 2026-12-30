@@ -23,4 +23,29 @@ public static class PlantDebugActions
         }
         if (fouled == 0) Log.Message("[Phobos] Nothing selected is a plant that fouls.");
     }
+
+    [DebugAction(DebugCategory.Name, "Stockyard: 20 t of each ticked good", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void FillYard() => OnYard(static heap =>
+    {
+        foreach (ThingDef good in HeapGoods.Things.Where(heap.Ticked).Take(HeapRule.Bays)) heap.DebugFill(good, 20, 0f);
+    });
+
+    [DebugAction(DebugCategory.Name, "Stockyard: 60 t of brown coal, nearly warm", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void WarmCoal() => OnYard(static heap => Coal(heap, 60, 0.59f));
+
+    [DebugAction(DebugCategory.Name, "Stockyard: its coal about to smoulder", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void HotCoal() => OnYard(static heap => Coal(heap, 0, 0.999f));
+
+    /// <summary>By name: the coal is D'thorga Industry's.</summary>
+    static void Coal(CompPhobosHeap heap, double tonnes, float warmed)
+    {
+        if (DefDatabase<ThingDef>.GetNamedSilentFail("PhobosBrownCoal") is { } coal) heap.DebugFill(coal, tonnes, warmed);
+        else Log.Message("[Phobos] There is no brown coal without D'thorga Industry.");
+    }
+
+    static void OnYard(System.Action<CompPhobosHeap> act)
+    {
+        if (Find.Selector.SingleSelectedThing is ThingWithComps thing && thing.GetComp<CompPhobosHeap>() is { } heap) act(heap);
+        else Log.Message("[Phobos] The one thing selected is not a stockyard.");
+    }
 }

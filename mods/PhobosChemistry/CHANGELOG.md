@@ -4,6 +4,22 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.37.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1031.0. The stockyard, slice hm-s5.4 (docs/development/machines-and-chemistry/heavy-lifts.md, HM252, HM253 and HM256), on the owner's word of 30 Dec 2026: "Proceed as far as you can with what you have and for where you need me, defer questions, picks, etc. to Companion, please". The owner chose one heap counted in tonnes; its size, price and goods are the agent's, authored, for the owner to revise. Floor and heaps are drawn by our own script, so nothing was paid for. No setting is added, removed or given a new default.
+
+### Added
+
+- **A stockyard holds a hundred tonnes of stone and ore in great heaps**, with D'thorga Industry coal too. It is a concrete floor of 8 by 16 under open sky, for 200 cement and 50 steel, and it needs stonecutting.
+- **Each good has a bay of its own, and there are four.** You see each heap grow and shrink.
+- **Bring loose stone** marks the nearest hundred stones for your haulers, so a rubble field can be cleared by a few presses.
+- **Its storage settings are the order.** Untick a good, and it is put out at the loading end until its bay is free.
+- **Nothing in it is lost by accident.** It cannot be taken down while anything lies on it, and no shell or fire harms it.
+
+### Save compatibility
+
+- Safe to add mid-game. **Removing the mod takes every stockyard and all that lies on it**, so empty them first.
+
 ## [0.36.0] - 2026-12-30 - Draft
 
 Needs D'thorga Framework 0.1029.0. Coal in the works boiler, slice hm-s1.6 (docs/development/machines-and-chemistry/works-heat.md, HM116), and the five machines that turn themselves down on low batteries, slice hm-s7.7 (docs/development/machines-and-chemistry/cell-hall.md, HM152), on the owner's word of 30 Dec 2026: "Proceed as far as you can with what you have and for where you need me, defer questions, picks, etc. to Companion, please". Coal is given its measured heat, from the Victorian government's page on brown coal; the share of it a fire box keeps is the agent's, authored. No setting is added, removed or given a new default.

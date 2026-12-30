@@ -244,6 +244,24 @@ same three levels as the tanks.
 - **Holed below half its hit points, it spills its goods as dust** round its foot, as fast however full it is, about 20 kg an hour at a
   quarter of its hit points. The dust never catches, and the rain washes it away.
 
+### The stockyard
+
+**Research stonecutting.** A concrete floor, 8 by 16, under open sky, for 200 cement and 50 steel. It keeps a hundred tonnes of stone chunks and
+borate ore in great heaps, and with D'thorga Industry brown coal and briquettes.
+
+- **Loose stone is not hauled by itself.** Press **Bring loose stone** in its **Heap** tab: it marks the nearest hundred for your haulers. Raise the yard's
+  priority if another store gets them instead.
+- **It starts with stone chunks only.** Tick ore or coal in its storage settings to have them brought.
+- **Everything comes and goes at the loading end**, the marked strip along its back. A few stacks of each good lie ready there; the rest is on the heap. **Ready** in the
+  tab says how many.
+- **Only what lies ready counts as in store**, for benches, traders, caravans and the list of goods. To sell from the heap, choose a higher
+  **Ready**, or **Empty out**.
+- **Four bays, one for each good**, and each kind of stone is a good. To free a bay, untick its good in the storage settings: it is put out, so give it another store.
+- **More than 10 tonnes of brown coal warms by itself**, over about 40 days in mild weather and sooner in heat. **Builders turn it**, and an alert says when nobody has. Left
+  longer it smoulders: a twentieth burns away each day until it is turned. It does not spread.
+- **It cannot be taken down while anything lies on it.** Press **Empty out** first.
+- **A truck can tip its load there** (with D'thorga Vehicles): it backs up to the loading end.
+
 ### The heated asphalt tank (with Rimefeller)
 
 **Research crude distillation.** A lagged tank, 4 by 4, of 420 steel and 3 components, for the crude column's asphalt. It is filled
@@ -492,6 +510,7 @@ The sums are real; what you see is helped a little.
 - A hydrogen leak, and the small ammonia leak at a worn converter, harm nobody; ammonia from a holed tank does.
 - The crude column's furnace is electric, and a real one burns some of its own gas and oil.
 - A block of asphalt holds several logs' worth of heat, and burns as one.
+- **Coal keeps in a stockyard**, though it would crumble lying in the rain. No fire from outside lights a heap, and briquettes never warm.
 
 Where each figure comes from is in [the design record](../development/archive/building-systems.md#where-the-figures-come-from).
 
@@ -500,4 +519,5 @@ Where each figure comes from is in [the design record](../development/archive/bu
 <!-- guide covers: window works at the-whole-works-on-one-sheet -->
 <!-- guide covers: PhobosResearch_HeatMains, PhobosHeat_*, PhobosChemistry_Pipe*Steam*, PhobosChemistry_PipeWarmWater*, PhobosChemistry_ValveHighSteam, PhobosChemistry_ValveLowSteam, PhobosChemistry_ValveWarmWater, PhobosChemistry_LetDownValve, PhobosChemistry_Radiator at heat-mains -->
 <!-- guide covers: PhobosChemistry_WorksBoiler, PhobosChemistry_BoilerDrum, PhobosChemistry_FireTubes, PhobosChemistry_BoilerBurner, PhobosChemistry_FeedPump at the-works-boiler -->
+<!-- guide covers: PhobosChemistry_Stockyard at the-stockyard -->
 <!-- guide covers: PhobosChemistry_* -->

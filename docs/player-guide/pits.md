@@ -97,6 +97,8 @@ A burning power line or a great explosion beside the pit does it at once.
 
 **Bare coal can burn** in D'thorga Industry's settings turns all this off.
 
+With D'thorga Chemistry, brown coal also keeps by the tonne in [a stockyard](chemistry.md#the-stockyard) at home. Much of it warms there, and builders turn it.
+
 ## Knowing how it does
 
 Select the pit and open its **Pit** page: what is dug, what waits, who is there and how much coal is left. From afar it is only as fresh as your last

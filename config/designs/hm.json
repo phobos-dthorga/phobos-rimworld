@@ -232,7 +232,8 @@
       "id": "hm-s5",
       "name": "Machines on rails: a carriage on one line, as a gantry crane, a travelling hoist in a hall, and a stacker over a stockyard",
       "state": "firm",
-      "waits": ["the crane's and the stacker's pictures"],
+      "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
+      "waits": ["the go covers hm-s5.4 only; the carriage, the crane, the hoist and the stacker ask their own", "the crane's and the stacker's pictures"],
       "rows": ["HM29-HM32", "HM230-HM238", "HM250-HM256"],
       "pieces": [
         {
@@ -255,9 +256,17 @@
         },
         {
           "id": "hm-s5.4",
-          "name": "The stockyard, its stacker and its crusher (after hm-s5.1)",
-          "rows": ["HM252-HM256"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Buildings/"]
+          "name": "The stockyard, its loading end, and coal that warms in the heap",
+          "rows": ["HM252", "HM253", "HM256"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["3942", "3943", "3944", "3945", "3946", "3947", "3948", "3949", "3963", "3964", "3965"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1031.0"}, {"mod": "PhobosChemistry", "version": "0.37.0"}, {"mod": "PhobosIndustry", "version": "0.14.1"}]
+        },
+        {
+          "id": "hm-s5.5",
+          "name": "The stacker and its crusher over the stockyard (after hm-s5.1)",
+          "rows": ["HM254", "HM255"],
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
         }
       ]
     },
