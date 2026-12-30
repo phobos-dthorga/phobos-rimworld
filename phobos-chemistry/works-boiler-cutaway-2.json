@@ -1,0 +1,51 @@
+{
+  "file": "works-boiler-cutaway-2.png",
+  "sha256": "df7aa95b4deb6716927e058b3682e9eb8b7ad632ee1d343fb295bab945f44b14",
+  "date": "2026-12-30T22:18:51",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's WORKS BOILER, where a fire boils water so that its steam can carry heat to the other machines, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height. ACROSS THE UPPER MIDDLE, much the largest: one long wide steel DRUM lying left to right with thick steel walls and rounded ends, painted muted dark green outside, cut open, with one very large empty hollow. Four straight thin steel tubes run level from one end of the hollow to the other, in its lower half, drawn in front of the hollow. On top of the drum's middle stands a small steel dome, closed, and from it one thick pipe wrapped in pale cream lagging with thin steel bands runs right and leaves at the picture's right edge, ending in a bolted flange. UNDER THE DRUM'S LEFT HALF: a FIREBOX of warm red-brown brick lined with pale cream firebrick, cut open, with one wide empty hollow; a flat black iron grate crosses the hollow low down, with a clear empty gap above and below it; a black iron door closes its left side. UNDER THE DRUM'S RIGHT HALF: solid brickwork, not hollow. AT THE LEFT END OF THE DRUM, rising to the picture's top edge: a tall straight steel CHIMNEY, cut open along its whole length, with one tall narrow empty hollow, standing on the brickwork. FAR RIGHT, on the floor: a square steel WATER TANK cut open with its own empty hollow, and beside it a small round closed electric pump whose thin pipe runs up into the drum's right end. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the drum behind its tubes, the inside of the firebox above and below its grate, the inside of the chimney, and the inside of the water tank. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: muted dark green painted steel, warm red-brown brick, pale cream firebrick, worn grey steel with bolted flanges, black iron, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe. Rich, careful detail in the bricks, bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, flames, glow, smoke, steam, bubbles, water, wood, coal, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/works-boiler-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2311,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 775
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3683
+  },
+  "cost_usd": 0.0573,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 40.1,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LimeKiln.png",
+      "sha256": "c7b4a276ce02c86f55b50ed96215754cee557a58ed8dfe6e3e166a35f082d298",
+      "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
