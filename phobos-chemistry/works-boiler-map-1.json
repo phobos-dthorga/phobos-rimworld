@@ -1,0 +1,51 @@
+{
+  "file": "works-boiler-map-1.png",
+  "sha256": "469a90914fcd82d24be6169928a606fe9c26a755da9cf52c52418038efffd82a",
+  "date": "2026-12-30T22:16:31",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's WORKS BOILER, where a fire boils water so that its steam can carry heat to the other machines. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, four wide by three high, the machine filling about 94 percent of it, a plain rectangle, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes on it: (1) CENTRE, much the largest: one long wide STEEL DRUM lying left to right, seen from straight above as a smooth rounded bar with softly rounded ends, painted muted dark green, half sunk in a rectangle of warm red-brown brickwork that shows as an even border all round it; three flat steel straps cross the drum, and a small round steel dome with a ring of bolts sits on its middle. (2) TOP RIGHT: the round CHIMNEY seen from straight above, a PERFECT CIRCLE: a thick grey steel rim with bolts round one dark empty round hole. (3) BOTTOM LEFT, at the front of the brickwork: a wide low black iron FIRE DOOR frame seen from above, with two thick hinges and one plain bar handle. (4) BOTTOM RIGHT: a small round grey electric PUMP beside a square steel water tank with a flat bolted lid; one short thin pipe joins the pump to the drum. From the dome one thick pipe wrapped in pale cream lagging with thin steel bands runs straight to the top edge and ends in a bolted flange there.\n\nMaterials: muted dark green painted steel, warm red-brown brick, worn grey steel, black iron, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe chimney is empty. No fire, flames, glow, smoke, steam, wood, coal, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1152
+  ],
+  "request_file": "assets/phobos-chemistry/requests/works-boiler-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1627,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 603
+    },
+    "output_tokens": 1629,
+    "output_tokens_details": {
+      "image_tokens": 1629,
+      "text_tokens": 0
+    },
+    "total_tokens": 3256
+  },
+  "cost_usd": 0.0601,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1152",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1152
+  ],
+  "seconds": 43.4,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LimeKiln.png",
+      "sha256": "3634af4963e4a17f5d9afb9de33525a13a5f0ae65e4aded35d62808cb788259b",
+      "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
