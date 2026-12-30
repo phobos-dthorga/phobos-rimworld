@@ -233,7 +233,8 @@
     {
       "id": "sc-s9",
       "name": "Rows for other agent programs, when somebody uses one here",
-      "state": "sketch"
+      "state": "merged",
+      "into": "cc-s7"
     },
     {
       "id": "sc-s10",
