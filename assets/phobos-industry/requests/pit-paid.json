@@ -1,0 +1,126 @@
+[
+  {
+    "name": "pit-marks",
+    "title": "The pit's marks on the world map: pegged out, first bench, full pit, and with works beside it (HM371, HM373, HM380)",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Framework/World/PowerDam3.png",
+        "role": "our approved mark of a dam on the same world map: match its simple bold shapes, thick outline and slight view from above only; do not draw its dam, water or lightning"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosIndustry_Pit* on the world map (docs/development/world/open-cut.md, slices hm-s10.1 and hm-s10.3): a mark for each size, and one for a pit with works beside it",
+      "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World",
+      "size": "about 32 to 64 px in game; each is near 500 px here",
+      "why": "it stands in the game's world, so the paid service (assets/AGENTS.md; the owner's card of 30 Dec 2026)",
+      "note": "four on one sheet, so that they are one family for one price",
+      "sheet": [
+        2,
+        2
+      ],
+      "pieces": [
+        {
+          "name": "Pit1",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/Pit1.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Pit2",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/Pit2.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Pit3",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/Pit3.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "PitWorks",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PitWorks.png",
+          "size": 128,
+          "square": true
+        }
+      ]
+    },
+    "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL map marks for a strategy game's world map: small, bold, simple pictures of a place, each seen from high above at a slight angle. Image 1 is our approved mark of a dam from the same game: match its bold simple shapes, thick outline and slight view from above only; draw completely different places.\n\nSquare canvas, plain pure white background, holding a SHEET OF 4 SEPARATE MARKS in 2 equal columns and 2 equal rows. Each mark is centred in its own quarter, fills about 80 percent of it, and touches no other: wide clear white lies between them. Each is an oval patch of dull green grassland with a hole in the ground of growing size.\n\nTOP LEFT: the oval of grass with a small square of bare brown earth in its middle, a short wooden peg at each of its four corners with a cord between them, and one small heap of soil beside it. No hole yet.\nTOP RIGHT: the oval of grass with a shallow round hole of ONE step, its floor dark chocolate brown, its rim pale brown earth, and one small heap of soil beside it.\nBOTTOM LEFT: the oval of grass almost filled by a big deep hole going down in THREE wide clear steps, like a bowl of rings, pale brown at the top, dark brown lower, almost black at the floor. One pale ramp road winds down it.\nBOTTOM RIGHT: the same big hole of three steps, a little smaller and moved to the left, and beside it on the right one plain grey steel shed with a pitched roof and one tall thin plain chimney.\n\nEach must be understood when drawn only 32 pixels wide.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, smoke, steam, water, lightning, vehicles, people, trees, text, letters, numbers, logos or flags. No frame, grid lines or shadow outside the marks."
+  },
+  {
+    "name": "pit-goods",
+    "title": "Brown coal and coal briquettes, in three sizes of stack each (HM379, HM380)",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Quicklime/Quicklime_c.png",
+        "role": "our approved heap of quicklime from the same game: match its view, outline weight and shading only; do not copy its white lumps"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosBrownCoal and PhobosCoalBriquette (docs/development/world/open-cut.md, slices hm-s10.1 and hm-s10.3), each with a small, a middling and a full stack",
+      "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods",
+      "size": "items about 64 px in game; each is near 500 px here",
+      "why": "goods lying in the game's world, so the paid service (assets/AGENTS.md; the owner's card of 30 Dec 2026)",
+      "note": "six on one sheet, to spend less; exported as _a, _b and _c for a stack",
+      "sheet": [
+        3,
+        2
+      ],
+      "pieces": [
+        {
+          "name": "BrownCoal/BrownCoal_a",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/BrownCoal/BrownCoal_a.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "BrownCoal/BrownCoal_b",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/BrownCoal/BrownCoal_b.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "BrownCoal/BrownCoal_c",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/BrownCoal/BrownCoal_c.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "CoalBriquette/CoalBriquette_a",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/CoalBriquette/CoalBriquette_a.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "CoalBriquette/CoalBriquette_b",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/CoalBriquette/CoalBriquette_b.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "CoalBriquette/CoalBriquette_c",
+          "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/CoalBriquette/CoalBriquette_c.png",
+          "size": 128,
+          "square": true
+        }
+      ]
+    },
+    "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved heap of quicklime from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, BROWN LUMPS: rough, crumbly, dull lumps of dark chocolate brown, some with a paler woody brown streak or two running along them, like old broken bog wood turned to earth. Left: two lumps. Middle: a small heap of about five lumps. Right: a large heap of about eleven lumps with crumbs at its foot.\nBOTTOM ROW, PRESSED BLACK BRICKS: small smooth oblong bricks with rounded ends, all alike, charcoal black with a soft grey shine on top and one plain shallow groove across the middle. Left: two bricks. Middle: a small neat stack of five. Right: a large neat stack of about twelve, laid crosswise in layers.\n\nThe two goods must be told apart at once when drawn only 64 pixels wide: the lumps are rough and brown, the bricks smooth, black and stacked in order.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparkle, smoke, steam, people, text, letters, numbers, labels, logos, sacks or boxes. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+  }
+]

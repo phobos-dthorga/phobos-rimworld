@@ -418,7 +418,9 @@
           "id": "hm-s10.5",
           "name": "A pit on fire: bare faces, covering them, smoke on real towns, and its setting (after hm-s10.1)",
           "rows": ["HM387-HM391"],
-          "touches": ["src/PhobosIndustry/"]
+          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/", "src/PhobosRadio/"],
+          "tests": ["3875", "3876", "3877", "3878", "3895"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.14.0"}, {"mod": "PhobosRadioFramework", "version": "0.620.0"}]
         },
         {
           "id": "hm-s10.6",

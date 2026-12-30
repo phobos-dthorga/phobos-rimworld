@@ -84,7 +84,9 @@ public class WorldObjectComp_PhobosPitFounder : WorldObjectComp
 {
     public override IEnumerable<Gizmo> GetGizmos()
     {
-        if (parent is Caravan { IsPlayerControlled: true } caravan && PitGround.Kinds.Count > 0 && Find.WorldSelector.SingleSelectedObject == caravan) yield return PitFounding.Button(caravan);
+        if (parent is not Caravan { IsPlayerControlled: true } caravan || PitGround.Kinds.Count == 0 || Find.WorldSelector.SingleSelectedObject != caravan) yield break;
+        yield return PitFounding.Button(caravan);
+        if (PitTowns.Button(caravan) is { } amends) yield return amends;
     }
 }
 
@@ -95,6 +97,7 @@ static class PitStartup
     static PitStartup()
     {
         TileLines.Register(PitGround.Line);
+        PitTowns.Register();
         foreach (WorldObjectDef def in DefDatabase<WorldObjectDef>.AllDefsListForReading)
             if (def.worldObjectClass != null && typeof(Caravan).IsAssignableFrom(def.worldObjectClass) && !def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosPitFounder))
                 def.comps.Add(new WorldObjectCompProperties_PhobosPitFounder());

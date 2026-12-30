@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- A water line that reaches a pit brings water to fight its fire with (D'thorga Industry 0.14.0; docs/development/world/open-cut.md, HM390). The line comes with Dubs Bad Hygiene,
+       and a game without it is no fault: a river through the tile does as well. Another mod's line may carry the same mark. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/Phobos.Framework.WorldLines.PhobosWorldLineDef[defName="PhobosFramework_WaterLine"]</xpath>
+    <value>
+      <li Class="Phobos.Industry.Pits.PhobosPitWater" />
+    </value>
+  </Operation>
+</Patch>

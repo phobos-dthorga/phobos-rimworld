@@ -39,6 +39,8 @@ public class IndustrySettings : ModSettings
 
     /// <summary>"Smoke warns before reaching your home" (0.9.0): a letter a quadrum before smoke first falls on a home of the colony's.</summary>
     public bool smokeWarns = true;
+    /// <summary>Coal faces left bare in a pit can catch fire (0.14.0; docs/development/world/open-cut.md, HM389): on, by the owner's card.</summary>
+    public bool bareCoalBurns = true;
 
     public override void ExposeData()
     {
@@ -48,6 +50,7 @@ public class IndustrySettings : ModSettings
         Scribe_Values.Look(ref placesOnMap, "PhobosIndustry_PlacesOnMap", 40);
         Scribe_Values.Look(ref pollute, "PhobosIndustry_Pollute", SmokeLevel.Light);
         Scribe_Values.Look(ref smokeWarns, "PhobosIndustry_SmokeWarns", true);
+        Scribe_Values.Look(ref bareCoalBurns, "PhobosIndustry_BareCoalBurns", true);
     }
 }
 
@@ -61,7 +64,7 @@ public class IndustryMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Industry";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.13.0";
+    public const string ModVersion = "0.14.0";
     public const string LogPrefix = "[D'thorga Industry]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Industry");
@@ -97,6 +100,8 @@ public class IndustryMod : SettingsBookMod
             () => Settings.pollute, x => Settings.pollute = x, SmokeLevel.Light, SmokeLevels, x => ("PhobosIndustry_Pollute" + x).Translate());
         SetupSettings.Tick("industry.smokeWarns", this, () => "PhobosIndustry_SettingSmokeWarns".Translate(), () => "PhobosIndustry_SettingSmokeWarnsDesc".Translate(),
             () => Settings.smokeWarns, x => Settings.smokeWarns = x, true);
+        SetupSettings.Tick("industry.bareCoalBurns", this, () => "PhobosIndustry_SettingBareCoalBurns".Translate(), () => "PhobosIndustry_SettingBareCoalBurnsDesc".Translate(),
+            () => Settings.bareCoalBurns, x => Settings.bareCoalBurns = x, true);
         LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").On("pits").Log());
     }
 
@@ -121,5 +126,7 @@ public class IndustryMod : SettingsBookMod
         list.Radio("PhobosIndustry_SettingPollute".Translate(), ref s.pollute, SmokeLevel.Light, SmokeLevels,
             x => ("PhobosIndustry_Pollute" + x).Translate(), x => ("PhobosIndustry_Pollute" + x + "Desc").Translate(), "PhobosIndustry_SettingPolluteDesc".Translate());
         list.Check("PhobosIndustry_SettingSmokeWarns".Translate(), ref s.smokeWarns, true, "PhobosIndustry_SettingSmokeWarnsDesc".Translate());
+        list.Section("PhobosIndustry_SectionPits".Translate());
+        list.Check("PhobosIndustry_SettingBareCoalBurns".Translate(), ref s.bareCoalBurns, true, "PhobosIndustry_SettingBareCoalBurnsDesc".Translate());
     }
 }

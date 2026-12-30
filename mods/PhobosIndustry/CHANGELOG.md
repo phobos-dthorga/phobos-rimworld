@@ -4,6 +4,29 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-30 - Draft
+
+Needs D'thorga Signals and Society 0.620.0. Coal left bare in a pit can catch fire: slice hm-s10.5 of docs/development/world/open-cut.md, the last of three pieces the owner approved on 30 Dec 2026. One setting is
+added, Bare coal can burn, on at first by the owner's choice. Figures are agent-authored, after the fire at the Hazelwood mine in 2014.
+
+### Added
+
+- **Digging leaves coal faces bare, and bare coal can catch fire.** Weeks of hot, dry weather at the pit add up until it does, and a letter warns you at half way. A power line that falls burning, or a great explosion
+  beside the pit, sets it alight at once. Nothing is left to chance.
+- **Your people cover bare faces**, by a standing order on the pit: when it is dry, always, or never. The Pit page says how much lies bare.
+- **A pit on fire digs nothing for 20 to 60 days**, by how much lay bare. More people there shorten it, and water from a river or a water line halves it.
+- **Its smoke lies over the towns downwind.** Their farms yield less, their factions think less of you, and they send no hands until a caravan makes up for it with silver, or with medicine and a doctor.
+- **A setting: Bare coal can burn**, under Your own pits. Off, nothing in a pit catches fire.
+- **Pits, brown coal and briquettes have pictures of their own**, picked by the owner. A pit's mark on the world map grows with its stages, and changes once something stands beside it.
+
+### For modders
+
+- PhobosPitExtension takes a fire part, for a good that burns, a picture for each stage, and a worksPicture. A world line marked with PhobosPitWater brings water to a pit.
+
+### Save compatibility
+
+- Safe to add mid-game: a pit you have already starts with nothing bare.
+
 ## [0.13.0] - 2026-12-30 - Draft
 
 Needs D'thorga Signals and Society 0.619.0. A pit can have a briquette works and a power station beside it: slice hm-s10.3 of docs/development/world/open-cut.md, the second of three pieces the owner approved on

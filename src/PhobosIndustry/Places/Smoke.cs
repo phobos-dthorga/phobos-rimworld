@@ -104,6 +104,16 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
         return smoke <= 0.0 ? null : new SmokeSource(KeyOf(place), new PlanetTile(place.tile, surface), PlaceWords.Name(place), smoke, share);
     }
 
+    /// <summary>A pit on fire puts out so much today, on its own tile and those downwind (0.14.0): a day at a time, for it may be out before its turn of the quadrum comes.</summary>
+    internal void FallNow(WorldObject_PhobosPit pit, double amount)
+    {
+        if (Level <= 0.0 || amount <= 0.0 || pit.Tile.Layer != Find.WorldGrid.Surface) return;
+        // The fire's own letter has said that smoke is coming.
+        foreach (Map map in Find.Maps)
+            if (map.IsPlayerHome) warned.Add(KeyOf(pit) + ">" + map.Tile.tileId.ToString(CultureInfo.InvariantCulture));
+        Fall(new SmokeSource(KeyOf(pit), pit.Tile, pit.Label, amount, 0.0));
+    }
+
     static string KeyOf(IndustryPlace place) => "p" + place.tile.ToString(CultureInfo.InvariantCulture);
 
     static string KeyOf(WorldObject_PhobosPit pit) => "w" + pit.ID.ToString(CultureInfo.InvariantCulture);

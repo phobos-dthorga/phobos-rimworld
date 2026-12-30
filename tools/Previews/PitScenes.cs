@@ -17,6 +17,7 @@ public sealed class PitScenes : IScenes
     public void Add(SceneList scenes)
     {
         scenes.Part("pit-page", "A brown coal pit at work, with a briquette works, a power station, people living there and hired hands", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Working()));
+        scenes.Part("pit-page-fire", "A pit on fire, with bare coal and people fighting it", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Burning()));
         scenes.Part("pit-page-silent", "A pit with no radio, still being built", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Silent()));
     }
 
@@ -34,6 +35,15 @@ public sealed class PitScenes : IScenes
         Part("Hands", Say("PageHired", 8.Named("COUNT"), 8.Named("WANTED"), 12.Named("MOST")), Say("PagePurse", 1480.Named("SILVER"), "12 days".Named("TIME")),
             Say("PageLives", 3.Named("COUNT"), "Twik, Agnesh and Beep".Named("PEOPLE")), Say("PageLarder", "26.5".Named("DAYS"))),
         Part("Left", Say("LineLeft", T("1,120").Named("TONNES"), "5.2 years".Named("TIME")) + " " + Say("Presses")),
+    });
+
+    static PitPage Burning() => new("Brown coal pit", new List<PitPagePart>
+    {
+        Part("Digging", Say("IdleBurning"), Say("PageLately", T("2.9").Named("TONNES"))),
+        Part("Store", Say("LineStore", T("31.0").Named("TONNES"), "brown coal".Named("WHAT"), T("40").Named("MOST"))),
+        Part("Bare", Say("LineBurning", 12.Named("DAY"), "24 days".Named("TIME")), Say("LineBare", "72%".Named("BARE")), Say("LineOrder", Say("CoverWhenDry").Named("ORDER"))),
+        Part("Hands", Say("PageHiredNone", 4.Named("MOST")), Say("PageLives", 3.Named("COUNT"), "Twik, Agnesh and Beep".Named("PEOPLE")), Say("PageLarder", "26.5".Named("DAYS"))),
+        Part("Left", Say("LineLeftOnly", T("1,060").Named("TONNES")) + " " + Say("Presses")),
     });
 
     static PitPage Silent() => new("Brown coal pit", new List<PitPagePart>

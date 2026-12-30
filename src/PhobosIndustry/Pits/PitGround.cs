@@ -82,6 +82,8 @@ public static class PitGround
 public sealed class GameComponent_PhobosPits : GameComponent
 {
     Dictionary<string, double> dug = new();
+    // What towns still think less of the colony for the smoke of its pits, in goodwill, by their number (0.14.0).
+    Dictionary<int, int> owed = new();
 
     public GameComponent_PhobosPits(Game game)
     {
@@ -98,10 +100,18 @@ public sealed class GameComponent_PhobosPits : GameComponent
         if (kilograms > 0.0) dug[Key(kind, tile)] = Dug(kind, tile) + kilograms;
     }
 
+    internal bool AnyOwed => owed.Count > 0;
+    internal int Owed(int town) => owed.TryGetValue(town, out int less) ? less : 0;
+    internal void Remember(int town, int less) => owed[town] = Owed(town) + less;
+    internal void Settle(int town) => owed.Remove(town);
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Collections.Look(ref dug, "PhobosPits_Dug", LookMode.Value, LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) dug ??= new Dictionary<string, double>();
+        Scribe_Collections.Look(ref owed, "PhobosPits_Owed", LookMode.Value, LookMode.Value);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        dug ??= new Dictionary<string, double>();
+        owed ??= new Dictionary<int, int>();
     }
 }

@@ -32,6 +32,8 @@
   <PhobosPit_LineLeftOnly>{TONNES} still in the ground.</PhobosPit_LineLeftOnly>
   <PhobosPit_AsOf>(as of {AGO} ago)</PhobosPit_AsOf>
   <PhobosPit_NeverHeard>(no word yet)</PhobosPit_NeverHeard>
+  <PhobosPit_IdleBurning>Nobody digs while the pit burns.</PhobosPit_IdleBurning>
+  <PhobosPit_IdleCovering>Nobody is digging: everybody is covering bare coal, because it is very dry.</PhobosPit_IdleCovering>
   <PhobosPit_IdleEnded>Everything is dug out.</PhobosPit_IdleEnded>
   <PhobosPit_IdleBuilding>Nobody can dig until the first bench is cut.</PhobosPit_IdleBuilding>
   <PhobosPit_IdleFull>Digging has stopped: the loading place is full. Send a caravan to fetch some.</PhobosPit_IdleFull>
@@ -157,7 +159,59 @@
   <PhobosPit_PowerOn>Run the power station</PhobosPit_PowerOn>
   <PhobosPit_PowerOnDesc>Burn {WHAT} from the store for your power lines: {RAW} kg a day for each 1,000 W they take. Off: it burns none and gives none.</PhobosPit_PowerOnDesc>
 
+  <!-- Bare coal and the pit fire (0.14.0). -->
+  <PhobosPit_PartBare>Bare coal</PhobosPit_PartBare>
+  <PhobosPit_LineBare>{BARE} of the faces lie bare. Digging leaves more; covering takes them away.</PhobosPit_LineBare>
+  <PhobosPit_LineOrder>Your people cover them: {ORDER}.</PhobosPit_LineOrder>
+  <PhobosPit_LineDry>Very dry: bare faces may catch fire if this weather lasts.</PhobosPit_LineDry>
+  <PhobosPit_LineBurning>Day {DAY} of the fire. It burns another {TIME} with the people there now. More people shorten it, and so would water: a water line from home, or a river.</PhobosPit_LineBurning>
+  <PhobosPit_LineBurningWater>Day {DAY} of the fire. It burns another {TIME} with the people and the water there now.</PhobosPit_LineBurningWater>
+  <PhobosPit_Cover>Cover bare coal</PhobosPit_Cover>
+  <PhobosPit_CoverDesc>When the people here put soil back over old coal faces, so that they cannot catch fire.
+
+When it is dry: everybody stops digging and covers, until too little lies bare to burn.
+Always: about one person in eight covers, and the rest dig.
+Never: everybody digs.
+
+Now: {ORDER}.</PhobosPit_CoverDesc>
+  <PhobosPit_CoverNow>{ORDER} (now)</PhobosPit_CoverNow>
+  <PhobosPit_CoverWhenDry>when it is dry</PhobosPit_CoverWhenDry>
+  <PhobosPit_CoverAlways>always</PhobosPit_CoverAlways>
+  <PhobosPit_CoverNever>never</PhobosPit_CoverNever>
+  <PhobosPit_DryLabel>Pit very dry</PhobosPit_DryLabel>
+  <PhobosPit_Dry>It has been hot and dry for weeks at the {PIT}, and {BARE} of its coal faces lie bare. If this weather lasts, they will catch fire.
+
+{ORDER}</PhobosPit_Dry>
+  <PhobosPit_DryOrderWhenDry>The people there have stopped digging to cover them. If nobody is there, send somebody.</PhobosPit_DryOrderWhenDry>
+  <PhobosPit_DryOrderAlways>Some of the people there cover them all the time. More people cover faster, and "when it is dry" puts everybody to it.</PhobosPit_DryOrderAlways>
+  <PhobosPit_DryOrderNever>You have told the people there never to cover them. A button on the pit changes that.</PhobosPit_DryOrderNever>
+  <PhobosPit_FireLabel>Pit on fire</PhobosPit_FireLabel>
+  <PhobosPit_Fire>The {PIT} is on fire. {WHY} {BARE} of its coal faces lay bare.
+
+Nobody can dig while it burns. As things stand it burns for another {TIME}. More people there shorten that, and water from a water line or a river halves it. Nobody at the pit is hurt.</PhobosPit_Fire>
+  <PhobosPit_FireByWeather>Weeks of heat set the bare coal alight.</PhobosPit_FireByWeather>
+  <PhobosPit_FireByPowerLine>A power line came down burning beside the bare coal.</PhobosPit_FireByPowerLine>
+  <PhobosPit_FireByBurst>A great explosion close by set the bare coal alight.</PhobosPit_FireByBurst>
+  <PhobosPit_FireTowns>Its smoke drifts over {TOWNS}. While it lasts their fields yield less, and they will soon hold it against you.</PhobosPit_FireTowns>
+  <PhobosPit_FirePaper>The coal pit is on fire, {PLACE}. The smoke can be seen from far off, and it may burn for weeks.</PhobosPit_FirePaper>
+  <PhobosPit_FireOutLabel>Pit fire out</PhobosPit_FireOutLabel>
+  <PhobosPit_FireOut>The fire at the {PIT} is out after {TIME}. It burnt {TONNES} of coal in the ground, and ash covers what lay bare. Digging can go on.</PhobosPit_FireOut>
+  <PhobosPit_SmokeLabel>Smoke over the towns</PhobosPit_SmokeLabel>
+  <PhobosPit_Smoke>The {PIT} has burnt for {DAYS} days, and the towns in its smoke know whose it is.</PhobosPit_Smoke>
+  <PhobosPit_SmokeTown>{TOWN}: {GOODWILL} goodwill with {FACTION}</PhobosPit_SmokeTown>
+  <PhobosPit_SmokeRight>Until it is put right, these towns send no hands to your pits. Send a caravan to them with silver, or with medicine and a doctor.</PhobosPit_SmokeRight>
+  <PhobosPit_Amends>Make up for the smoke</PhobosPit_Amends>
+  <PhobosPit_AmendsDesc>{TOWN} remembers the smoke of your burning pit. Making up for it gives back the {GOODWILL} goodwill it cost you here, and the town sends hands to your pits again.</PhobosPit_AmendsDesc>
+  <PhobosPit_AmendsPay>Pay {SILVER} silver</PhobosPit_AmendsPay>
+  <PhobosPit_AmendsShort>the caravan does not carry that much</PhobosPit_AmendsShort>
+  <PhobosPit_AmendsPaid>{TOWN} took {SILVER} silver for the smoke, and calls it settled.</PhobosPit_AmendsPaid>
+  <PhobosPit_AmendsDoctor>{DOCTOR} treats the coughing, with medicine worth {MEDICINE} of the industrial kind</PhobosPit_AmendsDoctor>
+  <PhobosPit_AmendsMedicine>Give medicine worth {MEDICINE} of the industrial kind (half as much with a doctor of skill {SKILL})</PhobosPit_AmendsMedicine>
+  <PhobosPit_AmendsTreated>{DOCTOR} treated the sick of {TOWN}, and the town calls the smoke settled.</PhobosPit_AmendsTreated>
+  <PhobosPit_AmendsGiven>{TOWN} took the medicine for its sick, and calls the smoke settled.</PhobosPit_AmendsGiven>
+
   <!-- Its end. -->
+  <PhobosPit_GiveUpBurning>It is on fire. A pit can be given up once the fire is out: about {TIME}.</PhobosPit_GiveUpBurning>
   <PhobosPit_GiveUp>Give the pit up</PhobosPit_GiveUp>
   <PhobosPit_GiveUpDesc>Leave the {PIT} for good. People who live there set out as a caravan. Whatever lies there is lost.</PhobosPit_GiveUpDesc>
   <PhobosPit_GiveUpConfirm>Give the {PIT} up for good?\n\n{TONNES} waiting to be fetched and {SILVER} silver for pay will be lost. People who live there set out as a caravan. Anything built beside the pit goes with it. The seam stays in the ground, and a new pit can be opened here with what is left of it.</PhobosPit_GiveUpConfirm>

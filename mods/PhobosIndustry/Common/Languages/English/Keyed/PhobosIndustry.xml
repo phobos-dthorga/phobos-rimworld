@@ -32,6 +32,10 @@
   <PhobosIndustry_SettingSmokeWarns>Smoke warns before reaching your home</PhobosIndustry_SettingSmokeWarns>
   <PhobosIndustry_SettingSmokeWarnsDesc>A letter a quadrum before smoke from a town or a place first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. Off: it comes unannounced. Both need Biotech, without which no map shows pollution.</PhobosIndustry_SettingSmokeWarnsDesc>
 
+  <PhobosIndustry_SectionPits>Your own pits</PhobosIndustry_SectionPits>
+  <PhobosIndustry_SettingBareCoalBurns>Bare coal can burn</PhobosIndustry_SettingBareCoalBurns>
+  <PhobosIndustry_SettingBareCoalBurnsDesc>Coal faces left bare in a pit of yours catch fire after weeks of hot, dry weather, or when a burning power line or a great explosion reaches them. You are warned at half way. The fire burns for weeks, and its smoke angers the towns downwind. Off: bare coal never burns, and a pit already on fire goes out.</PhobosIndustry_SettingBareCoalBurnsDesc>
+
   <PhobosIndustry_SizeSmall>small</PhobosIndustry_SizeSmall>
   <PhobosIndustry_SizeMedium>medium</PhobosIndustry_SizeMedium>
   <PhobosIndustry_SizeLarge>large</PhobosIndustry_SizeLarge>

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/BrownCoal/BrownCoal_c.png",
+  "source": "assets/phobos-industry/generated/pit-goods/pit-goods-2.png",
+  "source_sha256": "52edd984d1c6704b3d954dc3b6df95aa66aae8ea0854ed0578157b583dc301c3",
+  "target_sha256": "2301caa9bde8b296291880a6fbfe505b606e4e96ce46062b705e510d80aa2592",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-30T18:40:34",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

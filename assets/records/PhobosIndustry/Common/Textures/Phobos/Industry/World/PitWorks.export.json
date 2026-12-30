@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PitWorks.png",
+  "source": "assets/phobos-industry/generated/pit-marks/pit-marks-1.png",
+  "source_sha256": "aba6d97f5d4d04879a30c3e9695005831f2ba2d19e94aa41ca9485b2f2648c94",
+  "target_sha256": "9ad7959ebba8c89c5581c93e4a56c5712be6805a936b75470d63cc641ea1b3a2",
+  "size": [
+    128,
+    128
+  ],
+  "square": 4,
+  "date": "2026-12-30T18:40:33",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

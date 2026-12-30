@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.PowerLines;
 using Phobos.Industry.Rules;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Industry.Pits;
@@ -34,9 +36,11 @@ static class PitWords
     public static void Letter(string label, TaggedString text, LetterDef kind, WorldObject about) => Find.LetterStack.ReceiveLetter(label.Translate(), text, kind, about);
 
     /// <summary>Why it digs nothing now, or null while it does.</summary>
-    public static string? Idle(WorldObject_PhobosPit pit) => pit.Left <= 0.0 ? "PhobosPit_IdleEnded".Translate().Resolve()
+    public static string? Idle(WorldObject_PhobosPit pit) => pit.Burning ? "PhobosPit_IdleBurning".Translate().Resolve()
+        : pit.Left <= 0.0 ? "PhobosPit_IdleEnded".Translate().Resolve()
         : !pit.Digs ? "PhobosPit_IdleBuilding".Translate().Resolve()
         : pit.Store >= pit.Holds - 0.5 ? "PhobosPit_IdleFull".Translate().Resolve()
+        : pit.OnlyCovering ? "PhobosPit_IdleCovering".Translate().Resolve()
         : pit.PerDayNow < 1.0 ? "PhobosPit_IdleNobody".Translate().Resolve() : null;
 
     static string Since(int? since) => since is not { } at ? "" : " " + (at < 0 ? "PhobosPit_NeverHeard".Translate() : "PhobosPit_AsOf".Translate((Find.TickManager.TicksGame - at).ToStringTicksToPeriod(allowSeconds: false).Named("AGO"))).Resolve();
@@ -48,6 +52,8 @@ static class PitWords
         string good = pit.Kind.good.label;
         if (pit.Holds > 0.0) yield return "PhobosPit_LineStore".Translate(Tonnes(store).Named("TONNES"), good.Named("WHAT"), Tonnes(pit.Holds).Named("MOST")).Resolve() + Since(since);
         foreach (string line in Beside(pit, made, since)) yield return line;
+        if (pit.Burning) yield return Fire(pit);
+        else if (pit.VeryDry) yield return "PhobosPit_LineDry".Translate().Resolve();
         // What it does now is for those who can hear of it.
         if (since == null) yield return Idle(pit) ?? "PhobosPit_LineDigs".Translate(Tonnes(pit.PerDayNow).Named("TONNES"), Tonnes(lately).Named("LATELY")).Resolve();
         yield return Ground(pit.Left, lately);
@@ -88,6 +94,14 @@ static class PitWords
         List<string> beside = Beside(pit, made, since).ToList();
         if (beside.Count > 0) parts.Add(new PitPagePart("PhobosPit_PartBeside".Translate().Resolve(), beside));
 
+        if (pit.CanBurn)
+        {
+            var bare = new List<string> { "PhobosPit_LineBare".Translate(Percent(pit.KnownBare).Named("BARE")).Resolve() + Since(since), "PhobosPit_LineOrder".Translate(Order(pit.Cover).Named("ORDER")).Resolve() };
+            if (pit.Burning) bare.Insert(0, Fire(pit));
+            else if (pit.VeryDry) bare.Insert(0, "PhobosPit_LineDry".Translate().Resolve());
+            parts.Add(new PitPagePart("PhobosPit_PartBare".Translate().Resolve(), bare));
+        }
+
         var hands = new List<string>
         {
             pit.Hired == 0 && pit.Wanted == 0 ? "PhobosPit_PageHiredNone".Translate(pit.Hireable.Named("MOST")).Resolve()
@@ -108,6 +122,16 @@ static class PitWords
         }));
         return new PitPage(pit.LabelCap, parts);
     }
+
+    static string Fire(WorldObject_PhobosPit pit) => (pit.Water ? "PhobosPit_LineBurningWater" : "PhobosPit_LineBurning").Translate((pit.FireDays + 1).Named("DAY"), Days(pit.FireLeft).Named("TIME")).Resolve();
+
+    public static string Percent(double share) => ((float)share).ToStringPercent("0");
+
+    /// <summary>So many days, in the game's own words.</summary>
+    public static string Days(double days) => Mathf.RoundToInt((float)(Math.Ceiling(days) * GenDate.TicksPerDay)).ToStringTicksToPeriod(allowSeconds: false);
+
+    /// <summary>What the people do about bare faces, as a choice.</summary>
+    public static string Order(PitCover order) => ("PhobosPit_Cover" + order).Translate().Resolve();
 
     public static float FoodDays(WorldObject_PhobosPit pit) => pit.EatsPerDay is > 0f and float eat ? pit.Larder / eat : 0f;
 

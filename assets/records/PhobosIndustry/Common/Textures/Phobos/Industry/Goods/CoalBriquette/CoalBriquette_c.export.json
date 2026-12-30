@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/CoalBriquette/CoalBriquette_c.png",
+  "source": "assets/phobos-industry/generated/pit-goods/pit-goods-2.png",
+  "source_sha256": "52edd984d1c6704b3d954dc3b6df95aa66aae8ea0854ed0578157b583dc301c3",
+  "target_sha256": "a47d2d244ee654aa6cb5f65ad3d3b9b95d96a2d019617b296f33b85150bd570e",
+  "size": [
+    128,
+    128
+  ],
+  "square": 6,
+  "date": "2026-12-30T18:40:34",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

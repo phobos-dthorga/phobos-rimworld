@@ -47,7 +47,7 @@ public partial class WorldObject_PhobosPit : WorldObject
     double knownStore, knownLately;
 
     Material? material; // not saved: made again from the picture
-    int materialFor = -1; // not saved: goes with the material
+    string? materialFor; // not saved: goes with the material
 
     public PhobosPitExtension Kind => def.GetModExtension<PhobosPitExtension>() ?? None;
     public PitFigures F => Kind.figures;
@@ -104,7 +104,7 @@ public partial class WorldObject_PhobosPit : WorldObject
         {
             if (Site!.Work(Builders(camped), Days, Tile)) FinishStage(built: true);
         }
-        if (Digs && Room > 0.0) today += Hands(camped, building, work: true) * Days;
+        DoWork(camped, building, Days, work: true);
         BurnHour();
         if (camped.Count > 0) Learn();
     }
@@ -119,6 +119,7 @@ public partial class WorldObject_PhobosPit : WorldObject
         store += brought;
         if (Digs || daysDug > 0) lately = PitRule.Lately(lately, brought, daysDug++);
         bool held = Math.Abs(store - before - brought) < 0.01 && Math.Abs(leftBefore - Left - brought) < 0.01;
+        FireDay(brought);
         WorksDay();
         PayDay();
         Eat();
@@ -186,7 +187,7 @@ public partial class WorldObject_PhobosPit : WorldObject
     /// <summary>Whether what lies there can be read from home now.</summary>
     public bool Speaks => radio || OnLine || Camped().Count > 0;
 
-    void Learn() => (knownAt, knownStore, knownLately, knownMade) = (Find.TickManager.TicksGame, store, lately, made);
+    void Learn() => (knownAt, knownStore, knownLately, knownMade, knownOpen) = (Find.TickManager.TicksGame, store, lately, made, open);
 
     /// <summary>What the colony knows of the store and the digging, and since when; null for now.</summary>
     public (double Store, double Lately, double Made, int? Since) Known => Speaks ? (store, lately, made, null) : (knownStore, knownLately, knownMade, knownAt);
@@ -274,5 +275,6 @@ public partial class WorldObject_PhobosPit : WorldObject
         Scribe_Values.Look(ref knownLately, "PhobosPit_KnownLately");
         ExposePeople();
         ExposeWorks();
+        ExposeFire();
     }
 }

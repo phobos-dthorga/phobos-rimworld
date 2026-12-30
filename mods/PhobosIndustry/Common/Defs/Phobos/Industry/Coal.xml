@@ -5,17 +5,15 @@
        own share taken off (Victoria's Department of Energy, Environment and Climate Action, https://resources.vic.gov.au/geology-exploration/coal). 7 is taken [A].
        A piece of the game's wood comes to the same 7 MJ, by the game's own generators: 22 wood a day do what 4.5 chemfuel do, at 34.2 MJ each
        (Framework's FuelEnergy.xml). So a piece of coal burns as a piece of wood does, and weighs two and a half times as much.
-       Price and stack are authored. It is a mix with no formula, so it has no row in config/substances.json.
-       Its picture is the game's own stone chunk in coal's colours until ours is picked. -->
+       Price and stack are authored. It is a mix with no formula, so it has no row in config/substances.json. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosBrownCoal</defName>
     <techLevel>Medieval</techLevel>
     <label>brown coal</label>
     <description>Soft, crumbling coal, more than half of it water. It burns in stoves, campfires and wood generators as wood does, but weighs far more for the same heat, so it is best burnt near where it is dug.</description>
     <graphicData>
-      <texPath>Things/Item/Chunk/ChunkStone</texPath>
-      <graphicClass>Graphic_Random</graphicClass>
-      <color>(82,60,44)</color>
+      <texPath>Phobos/Industry/Goods/BrownCoal</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <soundInteract>Stone_Drop</soundInteract>
     <soundDrop>Stone_Drop</soundDrop>
@@ -40,16 +38,15 @@
 
   <!-- The same coal, dried and pressed (0.13.0; HM380). One of it is a kilogram. Brown coal briquettes give 20.7 MJ/kg as a standard and 22.0 in Australia (United Nations
        Statistics Division, https://unstats.un.org/unsd/energystats/pubs/balance/2017/05.pdf, read as a search summary); 21 is taken [A]. So a piece burns as three of wood. Price and stack
-       are authored. Its picture is the game's own stone blocks in coal's colours until ours is picked. -->
+       are authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosCoalBriquette</defName>
     <techLevel>Industrial</techLevel>
     <label>coal briquette</label>
     <description>Brown coal dried and pressed into a hard black brick. It burns in stoves, campfires and wood generators, and one of them lasts as long as three pieces of wood.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/StoneBlocks</texPath>
+      <texPath>Phobos/Industry/Goods/CoalBriquette</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(58,52,50)</color>
     </graphicData>
     <soundInteract>Stone_Drop</soundInteract>
     <soundDrop>Stone_Drop</soundDrop>

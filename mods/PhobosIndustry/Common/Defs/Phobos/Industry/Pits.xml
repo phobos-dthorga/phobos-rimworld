@@ -40,9 +40,12 @@
           <li>Sandstone</li>
           <li>Limestone</li>
         </rocks>
+        <!-- Its mark on the world map goes by the last stage done, and by this one once something stands beside it (0.14.0; the owner's picks of 30 Dec 2026). -->
+        <worksPicture>Phobos/Industry/World/PitWorks</worksPicture>
         <stages>
           <li Class="Phobos.Industry.Pits.PitStage">
             <label>survey pegs</label>
+            <picture>Phobos/Industry/World/Pit1</picture>
             <cost>
               <WoodLog>30</WoodLog>
             </cost>
@@ -50,6 +53,7 @@
           </li>
           <li Class="Phobos.Industry.Pits.PitStage">
             <label>stripping the soil</label>
+            <picture>Phobos/Industry/World/Pit1</picture>
             <cost>
               <WoodLog>200</WoodLog>
               <Steel>100</Steel>
@@ -58,6 +62,7 @@
           </li>
           <li Class="Phobos.Industry.Pits.PitStage">
             <label>the first bench</label>
+            <picture>Phobos/Industry/World/Pit2</picture>
             <cost>
               <WoodLog>100</WoodLog>
               <Steel>100</Steel>
@@ -68,6 +73,7 @@
           </li>
           <li Class="Phobos.Industry.Pits.PitStage">
             <label>the loading place</label>
+            <picture>Phobos/Industry/World/Pit3</picture>
             <cost>
               <WoodLog>150</WoodLog>
               <Steel>150</Steel>
@@ -150,6 +156,19 @@
             </li>
           </stages>
         </power>
+        <!-- Bare coal and the pit fire (0.14.0; open-cut.md, HM387 to HM391). Every figure is authored [A]; what each does is told in PitFireRule.cs. At the 1,500 kg a day a seam is sized
+             by, half a year's digging leaves enough bare to catch, and four people digging by hand take nearly two. Unfought it burns for 30 to 60 days. Nothing here is a chance. -->
+        <fire>
+          <bareAll>150000</bareAll>
+          <coverPerDay>800</coverPerDay>
+          <coverShare>0.125</coverShare>
+          <takes>10</takes>
+          <leastBare>0.3</leastBare>
+          <safeBare>0.2</safeBare>
+          <leastDays>30</leastDays>
+          <mostDays>60</mostDays>
+          <smokeTiles>8</smokeTiles>
+        </fire>
       </li>
     </modExtensions>
   </WorldObjectDef>

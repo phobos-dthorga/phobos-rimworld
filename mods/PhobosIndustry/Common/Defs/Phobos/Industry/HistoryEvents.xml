@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Why a faction thinks less, or better again, of the colony for the smoke of a pit (0.14.0; docs/development/world/open-cut.md, HM391). -->
+  <HistoryEventDef>
+    <defName>PhobosIndustry_PitSmoke</defName>
+    <label>smoke from your burning pit</label>
+  </HistoryEventDef>
+  <HistoryEventDef>
+    <defName>PhobosIndustry_PitSmokePutRight</defName>
+    <label>made up for the smoke of your pit</label>
+  </HistoryEventDef>
+</Defs>

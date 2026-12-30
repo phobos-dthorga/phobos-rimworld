@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.620.0] - 2026-12-30 - Draft
+
+What a pit fire needs, for D'thorga Industry 0.14.0: slice hm-s10.5 (docs/development/world/open-cut.md, HM389 and HM391). No setting is added, removed or given a new default.
+
+### Added
+
+- **A fire in a coal pit of yours is told in the radio log and the colony's paper**, with D'thorga Industry.
+- **Its smoke costs towns part of their harvest**, as blight and dirty water do.
+
+### For modders
+
+- PowerLineDangers.Burnt says where country burns below a fallen line, and LivingEconomy.FieldsHarmed takes what else spoils a town's harvest.
+
+### Save compatibility
+
+- Safe to update or go back mid-game, with D'thorga Industry 0.14.0 or newer taken back too.
+
 ## [0.619.0] - 2026-12-30 - Draft
 
 Power lines take power from places of other mods, for the power station beside a pit in D'thorga Industry 0.13.0: slice hm-s10.3 (docs/development/world/open-cut.md, HM381). No setting is added, removed or given

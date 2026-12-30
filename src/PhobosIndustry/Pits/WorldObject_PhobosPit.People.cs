@@ -92,7 +92,18 @@ public partial class WorldObject_PhobosPit
     }
 
     /// <summary>What a day would bring at this moment's hands, in kilograms.</summary>
-    public double PerDayNow => Digs ? PitRule.Dig(Hands(Camped(), BuildingNow, work: false), Standing!.digs, Room, Left, F) : 0.0;
+    public double PerDayNow
+    {
+        get
+        {
+            if (!Digs || Burning) return 0.0;
+            double hands = Hands(Camped(), BuildingNow, work: false);
+            return PitRule.Dig(hands * (1.0 - CoverPart(hands)), Standing!.digs, Room, Left, F);
+        }
+    }
+
+    /// <summary>Whether everybody here has left the digging to cover bare faces.</summary>
+    public bool OnlyCovering => Digs && Room > 0.0 && !Burning && Hands(Camped(), BuildingNow, work: false) is > 0.0 and double hands && CoverPart(hands) >= 1.0;
 
     List<Pawn> Builders(List<Caravan> here) => here.SelectMany(CaravanHands.All).Concat(lodgers.Where(CaravanHands.CanWork)).Concat(Neighbours()).Distinct().ToList();
 
@@ -244,8 +255,8 @@ public partial class WorldObject_PhobosPit
 
     static bool Sends(Settlement town) => town is { Destroyed: false, Faction: { IsPlayer: false, defeated: false } faction } && faction.def.humanlikeFaction && !faction.def.permanentEnemy && !faction.HostileTo(Faction.OfPlayer);
 
-    /// <summary>The towns near enough, and friendly enough, to send hands: the nearest first.</summary>
-    public static List<Settlement> Towns(PhobosPitExtension kind, PlanetTile tile) => Find.WorldObjects.Settlements.Where(town => Sends(town) && WorldPlaces.TilesApart(town.Tile, tile) <= kind.hireTiles)
+    /// <summary>The towns near enough, and friendly enough, to send hands: the nearest first. One that remembers the smoke of a pit sends nobody until it is put right (0.14.0).</summary>
+    public static List<Settlement> Towns(PhobosPitExtension kind, PlanetTile tile) => Find.WorldObjects.Settlements.Where(town => Sends(town) && PitTowns.Owed(town) == 0 && WorldPlaces.TilesApart(town.Tile, tile) <= kind.hireTiles)
         .OrderBy(town => WorldPlaces.TilesApart(town.Tile, tile)).ToList();
 
     /// <summary>The most hands its neighbours can send.</summary>

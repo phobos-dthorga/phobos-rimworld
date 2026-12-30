@@ -78,7 +78,7 @@ public static class GazetteWords
             GazetteKind.Trade => "PhobosGazette_Trade".Translate(place, Silver(s.Silver).Named("SILVER")),
             GazetteKind.Sky => "PhobosGazette_Sky".Translate(who),
             GazetteKind.HallOpened or GazetteKind.HallGrew or GazetteKind.HallClosed or GazetteKind.HallShort or GazetteKind.WorkTalk or GazetteKind.BoatHeld or GazetteKind.PortCall
-                or GazetteKind.Mayday or GazetteKind.BoatSold => new TaggedString(s.Detail),
+                or GazetteKind.Mayday or GazetteKind.BoatSold or GazetteKind.PitFire => new TaggedString(s.Detail),
             GazetteKind.HallsMore => "PhobosGazette_HallsMore".Translate(((int)s.Figure).Named("COUNT")),
             GazetteKind.War => s.Key switch
             {

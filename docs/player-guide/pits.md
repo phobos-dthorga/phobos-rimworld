@@ -21,6 +21,7 @@ leave after two days without food. Without a radio you only know what your last 
 - **Only a halted caravan digs.** One on the move past the pit does nothing.
 - **Machines need somebody with them.** An excavator with no miner in its caravan digs nothing, and at work it burns its fuel.
 - **While a stage can be built, your people build it** and only the hired hands dig.
+- **Coal left bare can catch fire** after weeks of heat, and burn for weeks. Keep people at the pit to cover it.
 - **The briquette works and the power station need somebody at the pit**: a camped caravan, people who live there or hired hands.
 - **Nothing raids a pit** because it is one: this adds no threat of its own.
 
@@ -78,6 +79,23 @@ Once all four stages are done, press **Build beside the pit**. One is built at a
 - **The station says each day what it can give** until the next, and never more than the coal lasts for, so it does not go out in the night.
 - **With both, the station's coal for a day is left alone** and the rest is pressed. Each has a switch on the pit.
 - **Both smoke**, onto their own ground and downwind, like towns' halls. A setting turns that down or off.
+
+## Bare coal and the pit fire
+
+Digging leaves coal faces bare. Weeks of hot, dry weather can set them alight once **three tenths** lie bare; a letter warns you at half way.
+A burning power line or a great explosion beside the pit does it at once.
+
+- **Cover bare coal** on the pit says when your people put soil back:
+  - **When it is dry** (at first): everybody stops digging and covers, until too little lies bare to burn.
+  - **Always**: about one person in eight covers. Dug by hand, that keeps up.
+  - **Never**: everybody digs.
+- **On fire, the pit digs nothing** for 20 to 60 days, by how much lay bare. **Send people**: twelve make it half as fast again. **Water doubles
+  that**: a river through the tile, or a water line from a home whose pump sends.
+- **The smoke lies over towns** up to 8 tiles downwind, and any within 2. Their farms yield less. After two days their factions think less of you, more
+  so each quadrum, and those towns send you no hands.
+- **Make up for the smoke** is a button on a caravan that stands at such a town: silver, or medicine, half as much with a doctor of skill 6.
+
+**Bare coal can burn** in D'thorga Industry's settings turns all this off.
 
 ## Knowing how it does
 

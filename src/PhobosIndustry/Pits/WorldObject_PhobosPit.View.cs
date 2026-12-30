@@ -4,6 +4,7 @@ using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
+using Phobos.Industry.Rules;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -17,7 +18,10 @@ public partial class WorldObject_PhobosPit
     /// <summary>How the stage being built stands, or what it waits for.</summary>
     internal string StageLine => Site is not { } site ? "" : (site == Build ? "" : SiteLabel.CapitalizeFirst() + ": ") + site.StageText(Builders(Camped()), Tile);
 
-    public override Texture2D ExpandingIcon => (Build.Picture.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(Build.Picture, reportFailure: false)) ?? KitIcons.Get("UI/Designators/Mine");
+    /// <summary>The picture for how far it has come, and for whether anything stands beside it.</summary>
+    string Mark => (HasPress || HasStation) && !Kind.worksPicture.NullOrEmpty() ? Kind.worksPicture : Build.Picture;
+
+    public override Texture2D ExpandingIcon => (Mark.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(Mark, reportFailure: false)) ?? KitIcons.Get("UI/Designators/Mine");
 
     public override Color ExpandingIconColor => Color.white;
 
@@ -25,8 +29,9 @@ public partial class WorldObject_PhobosPit
     {
         get
         {
-            if (material != null && materialFor == Build.Done) return material;
-            materialFor = Build.Done;
+            string mark = Mark;
+            if (material != null && materialFor == mark) return material;
+            materialFor = mark;
             return material = MaterialPool.MatFrom(ExpandingIcon, ShaderDatabase.WorldOverlayTransparentLit, Color.white, WorldMaterials.WorldObjectRenderQueue);
         }
     }
@@ -62,14 +67,24 @@ public partial class WorldObject_PhobosPit
         if (lodgers.Count == 0) out_.Disable("PhobosPit_PageNobodyLives".Translate());
         yield return out_;
         foreach (Gizmo gizmo in WorksGizmos()) yield return gizmo;
+        if (CanBurn) yield return new Command_Action
+        {
+            defaultLabel = "PhobosPit_Cover".Translate(),
+            defaultDesc = "PhobosPit_CoverDesc".Translate(PitWords.Order(cover).Named("ORDER")).Resolve(),
+            icon = KitIcons.Get("UI/Designators/SmoothSurface", "UI/Designators/Mine"),
+            action = () => Find.WindowStack.Add(new FloatMenu(((PitCover[])Enum.GetValues(typeof(PitCover))).Select(order => new FloatMenuOption((order == cover ? "PhobosPit_CoverNow".Translate(PitWords.Order(order).Named("ORDER")).Resolve() : PitWords.Order(order)), () => Order(order))).ToList())),
+        };
         if (WorldComponent_PhobosPowerLines.Current is { } lines) yield return LineButtons.Plan(lines, Tile);
-        yield return new Command_Action
+        var giveUp = new Command_Action
         {
             defaultLabel = "PhobosPit_GiveUp".Translate(),
             defaultDesc = "PhobosPit_GiveUpDesc".Translate(Label.Named("PIT")).Resolve(),
             icon = KitIcons.Get("UI/Buttons/Abandon"),
             action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPit_GiveUpConfirm".Translate(Label.Named("PIT"), PitWords.Tonnes(store + made).Named("TONNES"), purse.Named("SILVER")), Destroy, destructive: true)),
         };
+        // A fire does not end because nobody owns it: it is put out, or burns out, first.
+        if (Burning) giveUp.Disable("PhobosPit_GiveUpBurning".Translate(PitWords.Days(FireLeft).Named("TIME")));
+        yield return giveUp;
         if (!DebugSettings.ShowDevGizmos) yield break;
         foreach (Gizmo gizmo in DevGizmos()) yield return gizmo;
     }
@@ -195,7 +210,8 @@ public partial class WorldObject_PhobosPit
             defaultLabel = "DEV: A day goes by",
             action = () =>
             {
-                today = Hands(Camped(), BuildingNow, work: false);
+                (today, coverToday, fightToday) = (0.0, 0.0, 0.0);
+                DoWork(Camped(), BuildingNow, 1.0, work: false);
                 for (int hour = 0; hour < GenDate.HoursPerDay; hour++) BurnHour();
                 Day();
             },
@@ -203,5 +219,9 @@ public partial class WorldObject_PhobosPit
         yield return new Command_Action { defaultLabel = "DEV: 100 silver, 50 food", action = () => (purse, larder) = (purse + 100, larder + 50f) };
         yield return new Command_Action { defaultLabel = "DEV: Fill the store", action = () => DevStore(Holds) };
         yield return new Command_Action { defaultLabel = "DEV: 10 t left in the ground", action = () => DevSeam(10_000) };
+        if (!CanBurn) yield break;
+        yield return new Command_Action { defaultLabel = "DEV: 70% bare", action = () => DevBare(0.7) };
+        yield return new Command_Action { defaultLabel = "DEV: Weeks of heat", action = () => DevDry(FireFigures!.takes * 0.75) };
+        yield return new Command_Action { defaultLabel = "DEV: Set it alight", action = () => { if (Bare < FireFigures!.leastBare) DevBare(0.7); Catch(PitFireCause.PowerLine); } };
     }
 }

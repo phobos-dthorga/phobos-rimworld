@@ -24,8 +24,11 @@ public static class PowerLineDangers
 
     // ---- Fire ----
 
+    /// <summary>Country has been set alight by a line that fell (0.620.0): the ends of every stretch that burns. For what else stands there and can burn.</summary>
+    public static event System.Action<IReadOnlyCollection<PlanetTile>>? Burnt;
+
     /// <summary>The hottest it gets at a place in the day to come.</summary>
-    static float Hottest(PlanetTile tile)
+    public static float Hottest(PlanetTile tile)
     {
         var temperatures = Find.World.GetComponent<TileTemperaturesComp>();
         return Enumerable.Range(0, 8).Max(step => temperatures.OutdoorTemperatureAt(tile, GenTicks.TicksAbs + step * GenDate.TicksPerDay / 8));
@@ -60,6 +63,7 @@ public static class PowerLineDangers
         // Near a town of somebody's: they know whose wire it was.
         said.AddRange(WorldLineHarm.Anger(PowerTowns.Near(ends.Distinct().ToList()), rules.fireGoodwill, PowerLineDefOf.PhobosFramework_PowerLineFire,
             (town, faction, goodwill) => lines.Works.Texts.Of("FireTown", town, faction, goodwill)));
+        Burnt?.Invoke(ends.Distinct().ToList());
         if (Seen.Wants("framework.power-line", null, "fire")) Seen.Note("framework.power-line", null, WorldPlaces.Describe(span.a) + ", " + burnt.Count + " stretches", "fire");
         return string.Join("\n\n", said);
     }

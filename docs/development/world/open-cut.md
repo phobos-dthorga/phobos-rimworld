@@ -1,9 +1,8 @@
 # The open cut and its dredger: the design of slice hm-s10 (30 Dec 2026)
 
-**Status (30 Dec 2026):** the pit (hm-s10.1) and what stands beside it, a briquette works and a power station (hm-s10.3), are built: D'thorga
-Industry 0.12.0 and 0.13.0. **Next, with its go:** the pit fire (hm-s10.5). **Designed, no go:** the dredger, the conveyor, a town on the coal,
-and town gas and char (hm-s10.7), which wait for something that burns them. **A sketch still:** walking the pit's floor (hm-s16). **Waits for
-the owner:** picking the pictures.
+**Status (30 Dec 2026):** the pit (hm-s10.1), a briquette works and a power station beside it (hm-s10.3) and the pit fire (hm-s10.5) are
+built: D'thorga Industry 0.12.0 to 0.14.0. **Designed, no go:** the dredger, the conveyor, a town on the coal, and town gas and char
+(hm-s10.7), which wait for something that burns them. **A sketch still:** walking the pit's floor (hm-s16).
 
 **What this is:** the full design of "The open cut and its dredger" in
 [Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM41 to HM44 there).
@@ -131,6 +130,20 @@ covered over, and that those which had been did not catch. It put eleven early d
 | HM390 | **Burning, it digs nothing**, for 20 to 60 days by how much lies bare and how many fight it. Water by a water line halves that [A]. Nobody dies in the pit by it | **Lets** help be sent. **Noticed by** the colony's coal | As above |
 | HM391 | **The smoke goes downwind to real towns**: they are ill at ease, then angry; hard times weigh on them; they remember whose pit it was. Taking their people in, sending filters and doctors, or paying is how it is put right | **Changes** a cheap pit into a dear one. **Noticed by** the towns, the gazette, the region | As above |
 
+**As built (hm-s10.5), where it differs or says more** [A unless marked]:
+
+- **Heat and the yearly rain are counted, not wind**: the game holds no wind strength for a far tile [code]. Wind says only where the smoke goes.
+- **Fire is brought by two things alone**: a power line of the colony's that falls burning (its own setting) and a great burst on the tile or the next. Neither
+  is sent because of the pit, and no raid is added. A burning caravan is nothing the game has [code].
+- **No storyteller is asked**: it follows from the weather and from what the player left bare, and is said at half way.
+- **"When it is dry" is the order at first**, and puts everybody to covering. Always takes one in eight, which keeps up with four people digging by hand.
+- **Three tenths bare is the least that catches**: about half a year at 1,500 kg a day.
+- **Ash covers what burnt**, so a pit starts again with nothing bare, and the seam is less by what burnt.
+- **What a town loses and minds**: up to two fifths of its harvest, and 3 goodwill on the second day, then 5 a quadrum. Enemies think no worse. Making up for
+  it costs 20 silver, or one industrial medicine, for each point, and gives the goodwill back.
+- **Taking a town's people in is left out**: it waits for the [settling-people design](settling-people-with-clients.md).
+- **A pit on fire cannot be given up.** One given up with bare faces is out of the story (simplified).
+
 ## A town that stands on the coal (hm-s10.6; HM392 to HM397)
 
 Yallourn was a model town, built by the State Electricity Commission for its own workers. In 1969 it was announced that the town would
@@ -175,7 +188,9 @@ first bench".
 
 ## Pictures
 
-World map marks for a pit at three sizes, for the briquette works and for a belt: small, by script and one paid picture. The dredger's great picture
+**Picked by the owner on 30 Dec 2026 and in the game** (Industry 0.14.0): marks for a pit pegged out, at its first bench, full, and with works beside it, and brown
+coal and briquettes in three stack sizes. Two paid sheets, two tries each, US$0.20 (`assets/phobos-industry/requests/pit-paid.json`). A belt's mark comes
+with the conveyor. The dredger's great picture
 waits for hm-s16, and is the largest of this whole project: it is budgeted then.
 
 **hm-s16, a sketch** [O that it is its own slice]: the pit's floor as a map on a visit, its benches as terrain (HM4), the dredger at

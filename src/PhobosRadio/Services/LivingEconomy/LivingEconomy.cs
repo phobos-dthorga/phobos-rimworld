@@ -337,6 +337,11 @@ public static partial class LivingEconomy
     }
 
     /// <summary>
+    /// What else spoils a town's harvest (0.620.0): each says what part of a day's growth it loses, 0 to 1, and the worst counts. The first is the smoke of a pit fire (D'thorga Industry). Added at start-up, once.
+    /// </summary>
+    public static readonly List<System.Func<Settlement, double>> FieldsHarmed = new();
+
+    /// <summary>
     /// One day of a town: growth in the temperature its tile really had (the game's seasonal curve, its day-to-day variation and the world's conditions)
     /// against growth on the seasonal curve alone; the world's blight, and what fallout on its fields spoils (Radio 0.587.0, WM37 of the strategic submarine's world
     /// record); the tile's pollution; a day at war where wars are listed.
@@ -352,7 +357,8 @@ public static partial class LivingEconomy
         float killed = q.Day(ordinary, real, F, warned: word == ForecastTold.Frost);
         if (word != ForecastTold.None) ForecastTrade.Came(store, town, word, killed > 0f);
         double spoiled = WorldFallout.FarmsLost(tile);
-        q.blight += Blight() * (1 - spoiled);
+        double harmed = FieldsHarmed.Count == 0 ? 0.0 : FieldsHarmed.Max(each => each(town));
+        q.blight += Blight() * (1 - spoiled) * (1 - harmed);
         q.fallout += spoiled;
         if (spoiled > 0 && Seen.Wants("radio.economy-fallout", null))
             Seen.Note("radio.economy-fallout", null, town.Label, null, new[] { new KeyValuePair<string, double>("lost", spoiled), new KeyValuePair<string, double>("microgray-hours", WorldFallout.RateAt(tile) * 1e6) });

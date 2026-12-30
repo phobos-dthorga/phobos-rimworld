@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony, and safe to remove once your own pits are given up.
 
-Version 0.13.0, built 30 December 2026 for House D'thorga.
+Version 0.14.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -19,7 +19,6 @@ Version 0.13.0, built 30 December 2026 for House D'thorga.
   bring its coal home or sell it. Towns' halls go with it and their towns get used to it at once. Every mod's steps are in
   [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 - **It never brings raids or other threats.**
-- **Brown coal, briquettes and the pits have no pictures of their own yet**: they borrow the game's until ours are picked.
 
 ## What it does
 
@@ -28,7 +27,7 @@ Version 0.13.0, built 30 December 2026 for House D'thorga.
 **Dig brown coal on the world map**, in a pit your caravans open, build in four stages and empty. Survey low, wet ground to find a seam; the world's
 seed says where coal lies, how much, and whether it can be pressed into briquettes. A camped caravan digs with its machines, people of yours
 may live there, and towns nearby send hired hands. **Beside a finished pit** you can build a briquette works, where the coal will press, and a
-power station for your power lines. **It has no map**, and with nobody there it does nothing. How to run one is in
+power station for your power lines. **Coal left bare can catch fire** after weeks of heat, unless your people cover it. **It has no map**, and with nobody there it does nothing. How to run one is in
 [Pits of your own](../../docs/player-guide/pits.md).
 
 ### Towns' own works
@@ -92,7 +91,7 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 
 ## Settings
 
-In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places** and **Smoke**. Nothing has to be decided before you start a colony.
+In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places**, **Smoke** and **Your own pits**. Nothing has to be decided before you start a colony.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -101,6 +100,7 @@ In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places
 | Places on the world map | How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, from 0 to 100, with buttons for 20, 40 and 80. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Towns open them by themselves, on their own land | 40 |
 | Halls and places pollute | How much towns' halls, mines, mills and salvage yards pollute their own ground and what lies downwind: Off, Light, or As the game's machines (four times Light). Off: no more is made, and soot already there goes on fading | Light |
 | Smoke warns before reaching your home | A letter a quadrum before smoke first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. Needs Biotech | On |
+| Bare coal can burn | Coal faces left bare in a pit of yours catch fire after weeks of hot, dry weather, or when a burning power line or a great explosion reaches them. Off: nothing in a pit catches fire, and a pit already on fire goes out | On |
 
 ## For modders
 
