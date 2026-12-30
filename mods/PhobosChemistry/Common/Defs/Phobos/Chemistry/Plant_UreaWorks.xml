@@ -101,7 +101,7 @@
               <li><at>gasPump</at><figure>Working</figure><set>0</set></li><li><at>ammoniaPump</at><figure>Working</figure><set>0</set></li>
               <li><at>reactorHeater</at><figure>Working</figure><set>0</set></li><li><at>stripperHeater</at><figure>Working</figure><set>0</set></li><li><at>panHeater</at><figure>Working</figure><set>0</set></li>
             </changes></li>
-            <li><key>idle</key><label>idling</label><changes><li><at>gasPump</at><figure>Working</figure><set>0</set></li><li><at>ammoniaPump</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>idle</key><label>idling</label><rests>true</rests><changes><li><at>gasPump</at><figure>Working</figure><set>0</set></li><li><at>ammoniaPump</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>on</key><label>on</label></li>
           </options>
         </li>

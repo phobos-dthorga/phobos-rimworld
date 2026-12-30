@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -20,7 +21,7 @@ public class WorkGiver_PhobosWorkMail : WorkGiver_Scanner
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => HfMail.Desks(pawn.Map);
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) =>
-        !t.IsForbidden(pawn) && MailSteps.OperatorOf(pawn.Map) == null && RadioSeats.CanSit(pawn, t) && RadioNet.For(pawn.Map).DeskHasRoom(t) && pawn.CanReach(t, PathEndMode.Touch, pawn.NormalMaxDanger());
+        !t.IsForbidden(pawn) && MailSteps.OperatorOf(pawn.Map) == null && DeskSeats.CanSit(pawn, t) && RadioNet.For(pawn.Map).DeskHasRoom(t) && pawn.CanReach(t, PathEndMode.Touch, pawn.NormalMaxDanger());
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false) => JobMaker.MakeJob(MailDeskDefOf.PhobosRadio_WorkMail, t);
 }

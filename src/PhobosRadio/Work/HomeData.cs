@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -133,7 +134,7 @@ public static class HomeDataMenu
         if (!pawn.IsColonistPlayerControlled || desk.Map != pawn.Map || !station.Props.isStation || !RadioFlare.Works(desk) || pawn.skills == null) yield break;
         bool teaches = DeskWork.Lessons(pawn).Count > 0, draws = DeskWork.CanDraw(pawn);
         if (!teaches && !draws) yield break;
-        string? why = !pawn.CanReach(desk, PathEndMode.Touch, Danger.Some) ? "NoPath".Translate().CapitalizeFirst().Resolve() : !RadioSeats.CanSit(pawn, desk) ? "PhobosRadioHomes_NoSeat".Translate().Resolve() : null;
+        string? why = !pawn.CanReach(desk, PathEndMode.Touch, Danger.Some) ? "NoPath".Translate().CapitalizeFirst().Resolve() : !DeskSeats.CanSit(pawn, desk) ? "PhobosRadioHomes_NoSeat".Translate().Resolve() : null;
         if (teaches) yield return Opens("PhobosRadioHomes_MenuLesson", why, () => DeskWork.Lessons(pawn), "", piece => Record(pawn, desk, piece.Skill!));
         if (draws) yield return Opens("PhobosRadioHomes_MenuDraw", why, () => DeskWork.Masterworks(pawn), "PhobosRadioHomes_NoMasterwork", piece => Draw(pawn, desk, piece.Piece!));
     }
@@ -182,7 +183,7 @@ public class WorkGiver_PhobosPrintHomeData : WorkGiver_Scanner
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (t.IsForbidden(pawn) || StoreComputers.Is(t) && !StoreComputers.Works(t)) return false;
-        if (!RadioSeats.CanSit(pawn, t) || HomePrinting.NextAt(t)?.def is not { } def) return false;
+        if (!DeskSeats.CanSit(pawn, t) || HomePrinting.NextAt(t)?.def is not { } def) return false;
         if (HomePrinting.Material(pawn, def) != null) return true;
         JobFailReason.Is("PhobosRadioHomes_NoPaper".Translate(HomePrinting.CostText(def).Named("COST")));
         return false;

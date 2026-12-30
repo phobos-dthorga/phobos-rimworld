@@ -169,6 +169,9 @@ public class FrameworkSettings : ModSettings
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
+    /// <summary>Whether a computer on a works' data network starts and stops its machines (Framework 0.1036.0; running-a-works.md, HM342). Off, it only watches them.
+    /// On by default, as the design proposed it and the owner took it: nothing is stopped but by the player's own order.</summary>
+    public bool desksRunWorks = true;
     /// <summary>
     /// Whether a hard hit trips a running works or generator hall aboard a ship, and a ramming hurts a full tank (Framework 0.994.0;
     /// docs/development/secured-aboard.md, SA11, SA13 and SA16). A high risk that starts on: the owner's card sa-machines-start of 29 Dec 2026.
@@ -371,6 +374,7 @@ public class FrameworkSettings : ModSettings
         guideRead ??= new Dictionary<string, string>();
         Scribe_Values.Look(ref guideSaid, "PhobosFramework_GuideSaid", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
+        Scribe_Values.Look(ref desksRunWorks, "PhobosFramework_DesksRunWorks", true);
         Scribe_Values.Look(ref hitsTripMachines, "PhobosFramework_HitsTripMachines", true);
         Scribe_Values.Look(ref breakdownsByUse, "PhobosFramework_BreakdownsByUse");
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
@@ -432,7 +436,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1035.0";
+    public const string ModVersion = "0.1036.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -809,6 +813,9 @@ public class FrameworkMod : SettingsBookMod
                     null, "PhobosFramework_SettingPlantWearPaceDesc".Translate());
                 list.Outdent();
             }
+            // Framework 0.1036.0 (HM342): only where there is a works, and computers to run it from.
+            if (Plants.PlantNetworks.Part is { AnyPlant: true })
+                list.Check("PhobosFramework_SettingDesksRunWorks".Translate(), ref s.desksRunWorks, Defaults.desksRunWorks, "PhobosFramework_SettingDesksRunWorksDesc".Translate());
             // Framework 0.994.0 (SA16): only with Odyssey, which has the ships.
             if (ModsConfig.OdysseyActive)
                 list.Check("PhobosFramework_SettingHitsTripMachines".Translate(), ref s.hitsTripMachines, Defaults.hitsTripMachines, "PhobosFramework_SettingHitsTripMachinesDesc".Translate());

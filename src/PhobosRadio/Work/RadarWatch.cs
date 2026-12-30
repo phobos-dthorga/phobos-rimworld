@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -39,7 +40,7 @@ public class WorkGiver_RadarWatch : WorkGiver_Scanner
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => MapComponent_PhobosRadar.For(pawn.Map).ConsoleThings;
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) =>
-        t.TryGetComp<CompRadarConsole>() is { Working: true } && !t.IsForbidden(pawn) && pawn.CanReserve(t, 1, -1, null, forced) && RadioSeats.CanSit(pawn, t);
+        t.TryGetComp<CompRadarConsole>() is { Working: true } && !t.IsForbidden(pawn) && pawn.CanReserve(t, 1, -1, null, forced) && DeskSeats.CanSit(pawn, t);
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {

@@ -66,6 +66,8 @@
   <PhobosComputing_NetOn>Computers on its network: {MACHINES}. Slowest link: {SPEED}.</PhobosComputing_NetOn>
   <PhobosComputing_NetWayOut>Ways out to the wider world: {COUNT}.</PhobosComputing_NetWayOut>
   <PhobosComputing_NetNoWayOut>No way out: nothing on this network reaches beyond the colony.</PhobosComputing_NetNoWayOut>
+  <PhobosComputing_NetWorks>Machines of a works joined by cable: {COUNT}.</PhobosComputing_NetWorks>
+  <PhobosComputing_NetWorksOn>On the data network. Computers that can watch it: {MACHINES}.</PhobosComputing_NetWorksOn>
   <PhobosComputing_NetNoCard>Not on the data network: it has no network card.</PhobosComputing_NetNoCard>
   <PhobosComputing_NetNoCable>Not on the data network: no data cable touches it.</PhobosComputing_NetNoCable>
   <PhobosComputing_NetSwitchOff>Not on the data network: the switch on its cable is off or has no power.</PhobosComputing_NetSwitchOff>

@@ -1,3 +1,4 @@
+using Phobos.Framework.Work;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -67,7 +68,7 @@ public static class RadioRoutes
         if (!desktop && !RadioFlare.Works(desk)) return "CannotUseNoPower".Translate();
         if (CallerRefusal(pawn, needs) is { } caller) return caller;
         if (needs.Carrier is { } carries && (desktop ? DesktopCarrierRefusal(desk, carries) : carries(desk)) is { } carrier) return carrier;
-        if (!RadioSeats.CanSit(pawn, desk)) return "PhobosRadioCall_NoSeat".Translate();
+        if (!DeskSeats.CanSit(pawn, desk)) return "PhobosRadioCall_NoSeat".Translate();
         if (needs.TakesChannel && !RadioNet.For(desk.Map).DeskHasRoom(desk)) return "PhobosRadioCall_NoChannel".Translate();
         return null;
     }

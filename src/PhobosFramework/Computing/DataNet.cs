@@ -15,7 +15,7 @@ namespace Phobos.Framework.Computing;
 /// <summary>
 /// For modders (Framework 0.637.0; docs/development/computers-kit.md, CK19 to CK21, CK28): a building on the data network. A computer
 /// (<c>Machine</c>) joins through a cable card fitted in its machine; a switch (<c>Switch</c>) carries the cable on while it has power and stops it without; a way
-/// out (<c>Gateway</c>, a radio station of the Radio Framework's) is on the network whenever cable touches it.
+/// out (<c>Gateway</c>, a radio station of the Radio Framework's) and a machine of a works (<c>Works</c>, Framework 0.1036.0) are on the network whenever cable touches them.
 /// </summary>
 public class CompProperties_PhobosDataPort : CompProperties
 {
@@ -64,7 +64,7 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
 
     void Watch()
     {
-        if (Props.kind == DataDeviceKind.Gateway) return;
+        if (Props.kind is DataDeviceKind.Gateway or DataDeviceKind.Works) return;
         bool joins = Joins;
         if (joins == lastJoins) return;
         lastJoins = joins;
@@ -73,7 +73,7 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
 
     public void PartsChanged() => Net?.Changed();
 
-    /// <summary>Whether it joins at all: a computer with a cable card, a switch with power and switched on, a way out always.</summary>
+    /// <summary>Whether it joins at all: a computer with a cable card, a switch with power and switched on, a way out and a machine of a works always.</summary>
     public bool Joins => Props.kind switch
     {
         DataDeviceKind.Machine => CardMbitPerSecond() > 0,
@@ -121,6 +121,7 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (Props.kind == DataDeviceKind.Machine && Plants.PlantNetworks.Part?.DeskButton(parent) is { } desk) yield return desk;
         if (parent.def.GetModExtension<PhobosComputerChassisExtension>() is not { holdsStore: true } || parent.Faction != Faction.OfPlayer || Store is not { } store) yield break;
         bool isStore = store.IsStore(parent);
         yield return new Command_Toggle
@@ -389,14 +390,15 @@ public sealed class MapComponent_PhobosDataNet : MapComponent
     public string Line(CompPhobosDataPort port)
     {
         DataNetwork? network = NetworkOf(port, out DataDeviceFault why);
+        if (network != null && port.Props.kind == DataDeviceKind.Works) return "PhobosComputing_NetWorksOn".Translate(network.Machines.Named("MACHINES")).Resolve();
         if (network != null) return NetworkWords(network);
         return why switch
         {
             DataDeviceFault.NoCard => "PhobosComputing_NetNoCard".Translate().Resolve(),
             DataDeviceFault.SwitchOff when port.Props.kind == DataDeviceKind.Switch => "PhobosComputing_NetSwitchNoPower".Translate().Resolve(),
             DataDeviceFault.SwitchOff => "PhobosComputing_NetSwitchOff".Translate().Resolve(),
-            // A way out with no cable says nothing: most radio stations are on no network, and need none.
-            _ => port.Props.kind == DataDeviceKind.Gateway ? "" : "PhobosComputing_NetNoCable".Translate().Resolve(),
+            // A way out with no cable says nothing: most radio stations are on no network, and need none. Nor does a machine of a works.
+            _ => port.Props.kind is DataDeviceKind.Gateway or DataDeviceKind.Works ? "" : "PhobosComputing_NetNoCable".Translate().Resolve(),
         };
     }
 
@@ -404,7 +406,8 @@ public sealed class MapComponent_PhobosDataNet : MapComponent
     {
         string line = "PhobosComputing_NetOn".Translate(network.Machines.Named("MACHINES"), DataWords.Speed(network.SlowestMbitPerSecond * 1e6).Named("SPEED")).Resolve();
         string way = network.Gateways > 0 ? "PhobosComputing_NetWayOut".Translate(network.Gateways.Named("COUNT")).Resolve() : "PhobosComputing_NetNoWayOut".Translate().Resolve();
-        return line + "\n" + way;
+        string works = network.Works > 0 ? "\n" + "PhobosComputing_NetWorks".Translate(network.Works.Named("COUNT")).Resolve() : "";
+        return line + "\n" + way + works;
     }
 
     /// <summary>A cable's line: the run it is in, how long, and what it joins; or that the switch over it lets nothing past.</summary>

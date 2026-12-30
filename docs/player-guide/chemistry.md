@@ -428,6 +428,18 @@ between them. North is up, as in your yard.
 - **Each line** is one good, with a day's amount in kilograms or moles. A dashed line is carried by hand. Point at one to see its two ends.
 - After you load a save, the amounts are worked out from the hours since.
 
+### A control desk
+
+**A desktop computer can watch and run a whole works** (with Signals and Society). Give it a network card, and lay **data cable from it to any one
+machine**. It then reaches every machine and tank joined to that one by pipes. Select the computer and press **Control desk**.
+
+- **A researcher looks in every six hours** while the works runs, for half an hour. They name what is on its way to trouble, two hours ahead, and
+  half an hour more for each level of Intellectual. An alert keeps those until they turn back. Nobody at the desk stops nothing.
+- **Stop the works** and **Start the works** show their order first: feeds first and hot machines last, an hour apart. The kiln and the boiler are
+  banked and the urea works idles, so nothing goes cold. A start puts each machine back as it was.
+- **The order goes on by itself, but the computer needs its power and its cable until it is done.** Cut off, it waits.
+- To let computers only watch, switch off **Computers start and stop machines** in D'thorga Framework's settings.
+
 ### The choices that matter
 
 | Machine | Choice | What it costs you |
@@ -520,6 +532,7 @@ Where each figure comes from is in [the design record](../development/archive/bu
 <!-- guide covers: PhobosBorateOre, PhobosMineableBorate at borate-ore -->
 <!-- guide covers: PhobosChemistry_LeachingTank, PhobosBoricAcid, PhobosResearch_BoronRefining at the-leaching-tank -->
 <!-- guide covers: window works at the-whole-works-on-one-sheet -->
+<!-- guide covers: window works-desk at a-control-desk -->
 <!-- guide covers: PhobosResearch_HeatMains, PhobosHeat_*, PhobosChemistry_Pipe*Steam*, PhobosChemistry_PipeWarmWater*, PhobosChemistry_ValveHighSteam, PhobosChemistry_ValveLowSteam, PhobosChemistry_ValveWarmWater, PhobosChemistry_LetDownValve, PhobosChemistry_Radiator at heat-mains -->
 <!-- guide covers: PhobosChemistry_WorksBoiler, PhobosChemistry_BoilerDrum, PhobosChemistry_FireTubes, PhobosChemistry_BoilerBurner, PhobosChemistry_FeedPump at the-works-boiler -->
 <!-- guide covers: PhobosChemistry_Stockyard at the-stockyard -->

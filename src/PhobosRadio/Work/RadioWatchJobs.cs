@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -33,7 +34,7 @@ public class WorkGiver_RadioWatch : WorkGiver_Scanner
         RadioNet.For(pawn.Map).Stations.Select(station => (Thing)station.parent).Concat(NetworkDesks.On(pawn.Map));
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) =>
-        t.Spawned && NetworkDesks.Works(t) && !t.IsForbidden(pawn) && !RadioNet.For(pawn.Map).WantsOperator(t) && RadioSeats.CanSit(pawn, t);
+        t.Spawned && NetworkDesks.Works(t) && !t.IsForbidden(pawn) && !RadioNet.For(pawn.Map).WantsOperator(t) && DeskSeats.CanSit(pawn, t);
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {

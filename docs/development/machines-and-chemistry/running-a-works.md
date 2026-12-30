@@ -1,8 +1,9 @@
 # Running a works: the flow sheet, the control room and turnarounds: the design of slices hm-s2 and hm-s4 (30 Dec 2026)
 
-**Status (30 Dec 2026):** the book (hm-s2.1, HM330 to HM333) is built in D'thorga Framework 0.1025.0; the flow sheet (hm-s2.2, HM334 to HM339) in 0.1026.0;
-fouling and turnarounds (hm-s4, HM345 to HM353) in 0.1027.0, with Chemistry 0.35.0, on the owner's go of 30 Dec 2026: "Yup!". The sheet's heat lines came with them.
-**Designed:** a control room (hm-s2.3, HM340 to HM344). **Waits on:** the owner's go for it.
+**Status (31 Dec 2026):** all built, on the owner's gos of 30 Dec ("Yup!") and 31 Dec 2026 ("Yes, build all three in that order"): the book
+(hm-s2.1) in D'thorga Framework 0.1025.0, the flow sheet (hm-s2.2) in 0.1026.0, fouling and turnarounds (hm-s4) in 0.1027.0 with
+Chemistry 0.35.0, the control desk (hm-s2.3) in 0.1036.0 with Chemistry 0.38.0.
+**Left:** a purpose-made desk with a picture of its own, which waits on nothing but a wish for it.
 
 **What this is:** the full design of "The works on one screen" and "Turnarounds" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM21, HM22, HM25 and HM26 there). They are one
@@ -81,6 +82,31 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM343 | **Stopping a whole works is an order of its own**, in the right order: feeds first, the hot units last, and any unit that must not go cold is banked, not stopped (HM211) | **Lets** a siege be met calmly. The desk says the order it will follow, and how long, before it is given | None |
 | HM344 | **An enemy at the desk** is not designed here, as X15 leaves it too | None | None |
 
+**The owner's cards of 31 Dec 2026** [O]:
+
+| Asked | Chosen | Also offered |
+| --- | --- | --- |
+| Whether a desktop computer may do the desk's work (`hm-desk-computer`) | **Yes, either one**; so the computer first, as it needs no picture | It only watches · Only the desk |
+| What the data cable must touch | **Any one machine**: everything joined to it by pipes is then seen and run. Cut that cable, and the desk loses all of it | A cable to every machine · No cable needed |
+| How the watch is kept | **A short look every six hours**: about half an hour, four times a day. The higher their Intellectual, the further ahead | Somebody always in the chair · Only when ordered |
+| Who carries out an order for the whole works | **It runs by itself**, given in the window; the desk must keep its power and its cable until it is done | Somebody at the desk until the last step |
+
+**As built (Framework 0.1036.0, Chemistry 0.38.0), where the rows left it open** [A]:
+
+- **Every machine and tank of D'thorga Chemistry's joins the data network** by cable alone, with no card. Another author's plant does with a
+  `CompProperties_PhobosDataPort` of kind `Works`. Any computer with a seat is the desk; a server rack has none.
+- **The watch is Research work**, before the bench, not a work column of its own. It is asked for only while something is hot or at work.
+- **A drift is a straight line followed on** (`DriftRule`): the slope of the last three hours, or of the last one where that is slower, to the next worse stage. It must
+  have stood in one stage for those three hours, so a furnace warming up is no fault. A store burnt down and filled again is none until it is lower than in the two days before.
+- **What is named stays named** in the desk's window and in one alert, with its hours kept up, until it turns back or gets there. The look sends one message, for what is new.
+- **The order goes by sort, then along the streams** (`WorksOrderRule`): cool units, hot units, then what gives the others their heat, an hour apart; started the other
+  way about. It skips what has nothing to do. A tank has no switch, and is left alone.
+- **Three plants are kept warm, not stopped**: the lime kiln and the works boiler banked, the urea works idling (`rests` on a control's option).
+- **A start puts each back as the desk found it.** One the player switched off before, or set by hand since, stays as they left it. With nothing stopped from a desk, a start
+  switches on all that is off.
+- **An order that is due waits while the desk cannot reach the machine**, says why once, and goes on when it can. With the computer gone it is called off.
+- **The log of each machine says** that it was stopped or started from a computer. It does not say which: they share a name.
+
 ## Fouling and the turnaround (hm-s4.1, hm-s4.2; HM345 to HM353)
 
 | Row | What | Lets, stops, changes, who notices | Risk |
@@ -141,18 +167,19 @@ A scene of the sheet is drawn with `screen-preview` before it is built, and show
 
 ## Settings
 
-**None is added** [A]. Starting and stopping from the desk uses X15's own.
+**One** (0.1036.0): **Computers start and stop machines**, on, under Machines in D'thorga Framework's settings: HM342's own, and X15's when that is built. Off,
+a desk only watches.
 
 ## Pictures
 
-The control desk and its wall panel: two ordinary pictures. The sheet is drawn by code. A unit open for its turnaround shows one shared
+A desk of its own and its wall panel, if they are made: two ordinary pictures. The desktop computer needed none, and its button borrows the plant window's. The sheet is drawn by code. A unit open for its turnaround shows one shared
 overlay of scaffold and open hatches, laid over its picture and never replacing it.
 
 ## Checked against the other designs
 
 | Record | How it meets this | What changed there |
 | --- | --- | --- |
-| `mail-and-data/remote-mail-and-data.md` X15 | Any machine read from a desk on its network, and started and stopped | Nothing: HM342 is its use at home, and whichever is built first makes the shared part |
+| `mail-and-data/remote-mail-and-data.md` X15 | Any machine read from a desk on its network, and started and stopped | Its shared part is made here: machines on the data network, the order from a computer, and the setting. X15 has the far desks left |
 | `archive/vehicle-schematic.md` SC1 | The vehicles' sheet | Nothing: only its rules are shared |
 | `machine-systems.md` MS10, MS20, MS21 | The log; breakdowns by use; stepped work's dirt | Nothing: the book is beside the log, not in it. With breakdowns by use switched on, a turnaround resets that part's days too |
 | `blast-furnace.md` HM209 | The relining is this | Nothing: it says so already |
@@ -163,8 +190,8 @@ overlay of scaffold and open hatches, laid over its picture and never replacing 
 
 - **Speed.** The book adds a few sums to a look that already has them; the sheet is worked out only while open, four times a second at
   most; finding what holds a works back is one walk over a few dozen units.
-- **Libraries.** The book and staged care start in the plants' part. The desk's sitting job is in the Radio Framework today [code], and
-  moves to the core in the change that gives it this second user.
+- **Libraries.** The book and staged care start in the plants' part. The desk's sitting job moved from the Radio Framework to the
+  core (`Work/DeskSeats.cs`) in the change that gave it this second user.
 - **Strangers.** Another author's plant on our pipes appears on the sheet by itself; it fouls only if its Def says so.
 - **Other games.** The book, the walk to what holds a works back, and the dirt's rule hold no game.
 - **The game changing.** No patch.

@@ -1,3 +1,4 @@
+using Phobos.Framework.Work;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -69,7 +70,7 @@ public static class RadioSchool
         {
             if (candidate == child || !CanTeach(candidate)) continue;
             Thing? at = null;
-            if (childDesk != null && !candidate.InBed() && RadioSeats.FreeSeats(candidate, childDesk) >= 2) at = childDesk;
+            if (childDesk != null && !candidate.InBed() && DeskSeats.FreeSeats(candidate, childDesk) >= 2) at = childDesk;
             else if (!RadioAdvice.InTouch(candidate))
             {
                 if (candidate.InBed() || RadioAdvice.NearestDesk(candidate, net) is not { } found) continue;

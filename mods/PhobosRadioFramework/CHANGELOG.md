@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.624.1] - 2026-12-31 - Draft
+
+A desktop computer can be the control desk of a works, toward slice hm-s2.3 (docs/development/machines-and-chemistry/running-a-works.md, HM340). Needs D'thorga Framework 0.1036.0. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A desktop computer's description says that it can watch and run a works**, with D'thorga Chemistry: join it by data cable to any one machine.
+
+### For modders
+
+- **Seats at radio desks are now D'thorga Framework's DeskSeats and JobDriver_PhobosSeated.** JobDriver_PhobosAtDesk works as before. The parts of RadioSeats that found and took a seat are gone; use DeskSeats.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. A colonist sitting at a radio desk as you save goes on after the load.
+
 ## [0.624.0] - 2026-12-31 - Draft
 
 A vehicle's radio and radar buttons join its Radio and radar tile on the command bar: slice gb-s7 (docs/development/screens-and-first-steps/gizmo-crowding.md). Needs D'thorga Framework 0.1035.0. No setting is added, removed or given a new default here.

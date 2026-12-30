@@ -67,6 +67,8 @@ public class PlantsPartMod : Mod
             return given;
         }
 
+        public Gizmo? DeskButton(Thing computer) => WorksDesks.Button(computer);
+
         public string? StoreError(ThingDef building, string vessel, string substance)
         {
             if (building.GetCompProperties<CompProperties_PhobosPlant>()?.plant?.plant is not { } plant) return "the building has no plant to fill.";

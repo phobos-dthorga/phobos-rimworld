@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -66,7 +67,7 @@ public class WorkGiver_PhobosKeepLogbook : WorkGiver_Scanner
         if (RadioAdvice.NearestDesk(pawn, RadioNet.For(pawn.Map)) is { } desk) yield return desk;
     }
 
-    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) => !t.IsForbidden(pawn) && RadioSeats.CanSit(pawn, t);
+    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) => !t.IsForbidden(pawn) && DeskSeats.CanSit(pawn, t);
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false) => JobMaker.MakeJob(EverydayLogbookDefOf.PhobosRadio_KeepLogbook, t);
 }

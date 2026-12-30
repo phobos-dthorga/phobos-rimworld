@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1035.0, built 31 December 2026 for House D'thorga.
+Version 0.1036.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -177,6 +177,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | General | Machines break down by use, not by chance | For D'thorga buildings only. One that can break down fails once it has run long enough with power (228 days on average, some sooner and some later), and a builder can service it first for 10 steel. Off: by chance, as the game has it | Off |
 | General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to; a vehicle's tread, brake pads, clutch, filters, batteries and turbine wear too, and a worn part sometimes breaks. Off: none of it happens, though a vehicle's damage still harms it. Shown while a mod has such a machine, or with Vehicle Framework | On |
 | General | Hard hits trip machines aboard a ship | A high risk that is on from the start: on a gravship, a running works or generator hall of ours stops when one blow takes a tenth of its full hit points, or when another ship rams yours at 5 g or more where it stands (with Hard Burn). It stays off until a builder resets it, or for a day, so lights, air and guns can go out together in a fight. A ramming also damages a tank, the fuller the worse. Nothing changes on the ground. Off, machines run until they break. Shown with Odyssey | On |
+| General | Computers start and stop machines | A desktop computer joined to a works by data cable can start and stop its machines, one by one or the whole works in order. Off, it only watches them: a colonist at it still sees trouble coming. Shown while a mod has such a machine | On |
 | General | How fast they wear (under the one above) | Slow (half), normal or fast (twice), for buildings and vehicles alike | Normal |
 | General | Heaters in heated tanks and pipes | How strong the heater of a heated tank is, such as the asphalt tank's 2 kW, and the heating cable of a heated pipe: as built, or 2, 3 or 5 times as strong. A stronger one warms a cold tank or a set line sooner; once hot, any draws only what is lost. Shown while a mod has such a tank or pipe | As built |
 | General | Machines slow and stop when too hot | A computer's chips slow themselves from 85 °C and shut it down at 100 °C, starting again once cooler; off, it still warms its room but never slows or stops for heat | On |

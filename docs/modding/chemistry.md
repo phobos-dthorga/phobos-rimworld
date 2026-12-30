@@ -207,6 +207,8 @@ On the building:
 - **`<easesTo>` on one control** (Framework 0.1029.0) lists the options the machine goes down through as the batteries on its power line run low, each lower than
   the last: `<li>half</li><li>off</li>`. It then has a switch for it, on at first, and says what it does by itself. Leave it out where stopping costs more than
   the power saved, as in the ammonia converter.
+- **For the control desk** (Framework 0.1036.0): give the building `Phobos.Framework.Computing.CompProperties_PhobosDataPort` with `<kind>Works</kind>`. A works is
+  stopped by the first control with an `off` option. An option with `<rests>true</rests>` is used instead, for a machine that must not go cold.
 - **A hatch may name a `<control>` and an `<option>`** (Framework 0.1029.0): haulers fill it only while that option is chosen, as the works boiler's wood and chemfuel. What is
   in it stays.
 

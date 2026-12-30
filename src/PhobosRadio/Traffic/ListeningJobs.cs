@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using Phobos.Radio.Work;
 using RimWorld;
@@ -28,7 +29,7 @@ public class WorkGiver_PhobosListeningWatch : WorkGiver_Scanner
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (t.IsForbidden(pawn) || !RadioSeats.CanSit(pawn, t) || RadioNet.For(pawn.Map).WantsOperator(t)) return false;
+        if (t.IsForbidden(pawn) || !DeskSeats.CanSit(pawn, t) || RadioNet.For(pawn.Map).WantsOperator(t)) return false;
         foreach (Pawn other in pawn.Map.mapPawns.FreeColonistsSpawned)
             if (other != pawn && other.CurJobDef == ListeningDefOf.PhobosRadio_ListeningWatch && other.CurJob.targetA.Thing == t) return false;
         // A subpersona keeps it alone, unless somebody is sent.

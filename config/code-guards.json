@@ -166,21 +166,16 @@
     },
     {
       "id": "radio-desk-seat",
-      "rule": "A radio desk job sits down through the shared seated step, never by walking to its seat by hand.",
-      "use": "JobDriver_PhobosAtDesk (src/PhobosRadio/Work/AtDesk.cs)",
-      "pattern": "RadioSeats\\.GoTo\\(",
+      "rule": "A job at a desk sits down through the shared seated step, never by walking to its seat by hand.",
+      "use": "JobDriver_PhobosSeated (src/PhobosFramework/Work/DeskSeats.cs), or JobDriver_PhobosAtDesk for a radio desk (src/PhobosRadio/Work/AtDesk.cs)",
+      "pattern": "DeskSeats\\.GoTo\\(",
       "files": [
-        "src/PhobosRadio/**/*.cs",
-        "src/PhobosRadio.*/**/*.cs"
+        "src/**/*.cs"
       ],
       "except": [
         {
-          "path": "src/PhobosRadio/Work/AtDesk.cs",
+          "path": "src/PhobosFramework/Work/DeskSeats.cs",
           "why": "the shared place itself"
-        },
-        {
-          "path": "src/PhobosRadio/Services/RadioSeats.cs",
-          "why": "where the walk is defined"
         }
       ]
     },

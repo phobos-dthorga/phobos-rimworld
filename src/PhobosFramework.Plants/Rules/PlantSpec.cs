@@ -264,6 +264,11 @@ public class ControlOption
     /// <summary>The plant is meant to stand still with it: what it lacks then is no trouble.</summary>
     public bool off;
     /// <summary>
+    /// It is kept warm with it in place of being stopped (Framework 0.1036.0; running-a-works.md, HM343): what a control desk sets when a whole works is stopped, so
+    /// it starts again without hands or hours of heating.
+    /// </summary>
+    public bool rests;
+    /// <summary>
     /// The defName of an upgrade it needs fitted (Framework 0.677.0; the owner's answer of 14 Dec 2026, "a taller column upgrade unlocks triple"): until then
     /// its button is greyed, and once the upgrade comes off the control goes back to the nearest option before it that needs nothing missing.
     /// </summary>

@@ -4,6 +4,19 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.38.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1036.0. The machines' side of the control desk, slice hm-s2.3 (docs/development/machines-and-chemistry/running-a-works.md, HM340 to HM343), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". No setting of D'thorga Chemistry's is added, removed or given a new default; D'thorga Framework has the one that goes with this.
+
+### Added
+
+- **Every machine and tank can be joined to a computer by data cable**, with Signals and Society. One cable to any of them is enough for the whole works: see Control desk on a desktop computer.
+- **The lime kiln and the works boiler are banked, and the urea works idles**, when the whole works is stopped from a computer. They start again without a fire to light or a long wait.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Machines you already have join too.
+
 ## [0.37.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1031.0. The stockyard, slice hm-s5.4 (docs/development/machines-and-chemistry/heavy-lifts.md, HM252, HM253 and HM256), on the owner's word of 30 Dec 2026: "Proceed as far as you can with what you have and for where you need me, defer questions, picks, etc. to Companion, please". The owner chose one heap counted in tonnes; its size, price and goods are the agent's, authored, for the owner to revise. Floor and heaps are drawn by our own script, so nothing was paid for. No setting is added, removed or given a new default.

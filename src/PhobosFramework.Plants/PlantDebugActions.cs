@@ -24,6 +24,16 @@ public static class PlantDebugActions
         if (fouled == 0) Log.Message("[Phobos] Nothing selected is a plant that fouls.");
     }
 
+    [DebugAction(DebugCategory.Name, "Control desk: a look is due at every works", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void WatchDue()
+    {
+        foreach (CompPhobosPlant plant in Environment.MapRegistry<CompPhobosPlant>.On(Find.CurrentMap)) plant.DebugWatchDue();
+        Log.Message("[Phobos] Every works on this map wants looking at now.");
+    }
+
+    [DebugAction(DebugCategory.Name, "Control desk: the next step of every order now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void HurryOrders() => Log.Message("[Phobos] Orders hurried on: " + (MapComponent_PhobosWorksDesks.For(Find.CurrentMap)?.DebugHurry() ?? 0));
+
     [DebugAction(DebugCategory.Name, "Stockyard: 20 t of each ticked good", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     static void FillYard() => OnYard(static heap =>
     {

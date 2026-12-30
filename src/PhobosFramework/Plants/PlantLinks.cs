@@ -82,6 +82,11 @@ public interface IPhobosPlantsPart
     double TakeFromPipes(Thing by, CellRect footprint, string good, double kilograms, out VehiclePipeMeet meet, out string? otherGood);
     /// <summary>Gives up to that many kilograms of a piped good into the stores on our pipes the footprint meets; as <see cref="TakeFromPipes"/>.</summary>
     double GiveToPipes(Thing by, CellRect footprint, string good, double kilograms, out VehiclePipeMeet meet, out string? otherGood);
+    /// <summary>
+    /// The button on a computer somebody can sit at that opens its control desk (Framework 0.1036.0; running-a-works.md, HM340): the works joined to it by data
+    /// cable, watched and run. Greyed with its reason while it reaches none; null for anything else, and on a map with no works.
+    /// </summary>
+    Gizmo? DeskButton(Thing computer);
     /// <summary>What is wrong with a building's Def as something that fills that store of its plant with that substance, or null.</summary>
     string? StoreError(ThingDef building, string vessel, string substance);
 }

@@ -13,6 +13,7 @@ public static class PlantJobDefOf
     public static JobDef PhobosFramework_EmptyPlant = null!;
     public static JobDef PhobosFramework_LightPlant = null!;
     public static JobDef PhobosFramework_TendPlant = null!;
+    public static JobDef PhobosFramework_WatchWorks = null!;
 
     static PlantJobDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PlantJobDefOf));
 }

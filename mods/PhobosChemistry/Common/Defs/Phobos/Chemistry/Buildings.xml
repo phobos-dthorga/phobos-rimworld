@@ -27,6 +27,10 @@
     <placeWorkers>
       <li>Phobos.Framework.Plants.PlaceWorker_PhobosPlantPorts</li>
     </placeWorkers>
+    <comps>
+      <!-- Every machine and tank joins the data network by a cable that touches it, for a computer to watch and run the works (HM340). -->
+      <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort"><kind>Works</kind></li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">

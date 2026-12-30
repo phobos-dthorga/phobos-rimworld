@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The control desk: a works watched and run from a computer (Framework 0.1036.0; docs/development/machines-and-chemistry/running-a-works.md, HM340 to HM343). -->
+  <PhobosDesk_Title>Control desk</PhobosDesk_Title>
+  <PhobosDesk_Button>Control desk</PhobosDesk_Button>
+  <PhobosDesk_ButtonDesc>Watch and run the works this computer is joined to. Data cable to any one of its machines reaches every machine and tank joined to that one by pipes.\n\nWhile the works runs, a researcher sits here for half an hour every six hours and names what is on its way to trouble.</PhobosDesk_ButtonDesc>
+  <PhobosDesk_Off>The computer is off or has no power.</PhobosDesk_Off>
+  <PhobosDesk_NoCard>The computer has no network card.</PhobosDesk_NoCard>
+  <PhobosDesk_NoCable>No data cable touches this computer. Lay one from it to any machine of the works.</PhobosDesk_NoCable>
+  <PhobosDesk_SwitchOff>The network switch on its data cable is off or has no power.</PhobosDesk_SwitchOff>
+  <PhobosDesk_NoWorks>Its data cable reaches no machine of a works. Lay it up to any one of them.</PhobosDesk_NoWorks>
+  <PhobosDesk_SettingOff>Computers may only watch machines here: starting and stopping them is turned off in the mod settings.</PhobosDesk_SettingOff>
+  <PhobosDesk_OutOfReach>the {UNIT} is out of the computer's reach</PhobosDesk_OutOfReach>
+  <PhobosDesk_WorksName>{UNIT} and {MORE} more</PhobosDesk_WorksName>
+
+  <PhobosDesk_SectionWatch>What the last look saw</PhobosDesk_SectionWatch>
+  <PhobosDesk_NeverLooked>Nobody has looked at this works from a computer yet.</PhobosDesk_NeverLooked>
+  <PhobosDesk_Looked>{PAWN} looked {TIME} ago, and saw {AHEAD} ahead.</PhobosDesk_Looked>
+  <PhobosDesk_NextLook>Next look in {TIME}</PhobosDesk_NextLook>
+  <PhobosDesk_LookDue>A look is due</PhobosDesk_LookDue>
+  <PhobosDesk_NoLook>Nothing at work to watch</PhobosDesk_NoLook>
+  <PhobosDesk_NothingSeenYet>A researcher comes by themselves once the works is running.</PhobosDesk_NothingSeenYet>
+  <PhobosDesk_NothingDrifting>Nothing was on its way to trouble.</PhobosDesk_NothingDrifting>
+  <PhobosDesk_NextTurnaround>The next turnaround is the {UNIT}'s, in {TIME}.</PhobosDesk_NextTurnaround>
+  <PhobosDesk_TurnaroundNow>The {UNIT} is due for its turnaround now.</PhobosDesk_TurnaroundNow>
+  <PhobosDesk_Drift>{READING} comes to "{STAGE}" in about {TIME}</PhobosDesk_Drift>
+  <PhobosDesk_DriftAt>{UNIT}: {DRIFT}.</PhobosDesk_DriftAt>
+  <PhobosDesk_Named>{PAWN} sees trouble coming at the works:</PhobosDesk_Named>
+  <PhobosDesk_MoreDrifts>and {COUNT} more</PhobosDesk_MoreDrifts>
+  <PhobosDesk_AlertLabel>Trouble coming at a works</PhobosDesk_AlertLabel>
+  <PhobosDesk_AlertDesc>Somebody at a control desk saw these readings on their way to trouble. Nothing is wrong yet. As they move now, they will get there in:</PhobosDesk_AlertDesc>
+  <PhobosDesk_NothingToWatch>Nothing at this works is hot or at work.</PhobosDesk_NothingToWatch>
+  <PhobosDesk_LookedAlready>Somebody looked less than six hours ago.</PhobosDesk_LookedAlready>
+
+  <PhobosDesk_SectionWhole>The whole works</PhobosDesk_SectionWhole>
+  <PhobosDesk_StopAll>Stop the works</PhobosDesk_StopAll>
+  <PhobosDesk_StartAll>Start the works</PhobosDesk_StartAll>
+  <PhobosDesk_InOrder>In order: {STEPS}. It takes {TIME}.</PhobosDesk_InOrder>
+  <PhobosDesk_OneStep>All at once: {UNITS}.</PhobosDesk_OneStep>
+  <PhobosDesk_NothingToStop>Every machine here is stopped or kept warm already.</PhobosDesk_NothingToStop>
+  <PhobosDesk_NothingToStart>Every machine here is switched on already.</PhobosDesk_NothingToStart>
+  <PhobosDesk_Stopping>Stopping the works: {DONE} of {STEPS} steps done</PhobosDesk_Stopping>
+  <PhobosDesk_Starting>Starting the works: {DONE} of {STEPS} steps done</PhobosDesk_Starting>
+  <PhobosDesk_NextStep>Next, in {TIME}: {UNITS}. It goes on by itself while this computer has power and its cable.</PhobosDesk_NextStep>
+  <PhobosDesk_Waits>It waits: {WHY}</PhobosDesk_Waits>
+  <PhobosDesk_CallOff>Call off</PhobosDesk_CallOff>
+  <PhobosDesk_CalledOff>The order is called off. Machines already seen to stay as they are.</PhobosDesk_CalledOff>
+  <PhobosDesk_OrderToStop>to stop the works</PhobosDesk_OrderToStop>
+  <PhobosDesk_OrderToStart>to start the works</PhobosDesk_OrderToStart>
+  <PhobosDesk_OrderWaits>The order {ORDER} waits: {WHY}</PhobosDesk_OrderWaits>
+  <PhobosDesk_OrderNoDesk>The order {ORDER} is called off: the computer it was given at is gone.</PhobosDesk_OrderNoDesk>
+  <PhobosDesk_AllStopped>The works has been stopped. What must not go cold is kept warm.</PhobosDesk_AllStopped>
+  <PhobosDesk_AllStarted>The works has been started. Machines that went cold need time to heat up, and a fire that went out needs lighting.</PhobosDesk_AllStarted>
+
+  <PhobosDesk_SectionUnits>Its machines and tanks</PhobosDesk_SectionUnits>
+  <PhobosDesk_Stop>Stop</PhobosDesk_Stop>
+  <PhobosDesk_Start>Start</PhobosDesk_Start>
+  <PhobosDesk_Open>Open</PhobosDesk_Open>
+  <PhobosDesk_RunTip>Sets it to {SETTING}.</PhobosDesk_RunTip>
+  <PhobosDesk_GoTo>Click to go to it.</PhobosDesk_GoTo>
+  <PhobosDesk_LogStopped>Stopped from a computer</PhobosDesk_LogStopped>
+  <PhobosDesk_LogStarted>Started from a computer</PhobosDesk_LogStarted>
+</LanguageData>

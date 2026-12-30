@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Phobos.Framework.Work;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -655,7 +656,7 @@ public class MapComponent_PhobosRadar : MapComponent
     }
 
     public CompRadarConsole? FreeConsole(Pawn pawn) =>
-        consoles.FirstOrDefault(c => c.Working && !c.parent.IsForbidden(pawn) && pawn.CanReserve(c.parent) && RadioSeats.CanSit(pawn, c.parent));
+        consoles.FirstOrDefault(c => c.Working && !c.parent.IsForbidden(pawn) && pawn.CanReserve(c.parent) && DeskSeats.CanSit(pawn, c.parent));
 
     public IEnumerable<Thing> ConsoleThings => consoles.Where(c => c.Working).Select(c => (Thing)c.parent);
 

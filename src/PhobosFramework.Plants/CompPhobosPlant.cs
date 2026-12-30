@@ -497,6 +497,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     {
         if (Run is not { } plant || !Allows(plant.Spec.controls[control].options[option])) return;
         plant.Choose(control, option);
+        ChosenByHand(control);
         // An option that keeps a store for some goods changes what its pipes may bring (Framework 0.858.0).
         if (!plant.Spec.controls[control].options.Any(each => each.keeps != "")) return;
         PipesChanged();
@@ -801,6 +802,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         readingsMoved = false;
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
         Looks++;
+        LookAtDrifts();
         // Its readings are quantities of the machine model (Framework 0.831.0): the model walks their stages now, unless they hold still and it rests.
         // A building whose machine looks at itself (a generator hall with a day tank) has it walk them at its own look.
         if (Model is { Props.lookedBySibling: true } model) model.LookFor(still: !readingsMoved && plant.Resting);
@@ -937,6 +939,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         else if (line.quantity.StartsWith(FailedLine) && spec.Part(line.quantity[FailedLine.Length..]) is var broken and >= 0)
             words = "PhobosTurnaround_LogFailed".Translate(spec.parts[broken].label.Named("PART")).Resolve();
         else if (EasedWords(spec, line.quantity) is { } eased) words = eased;
+        else if (DeskWords(line.quantity) is { } fromDesk) words = fromDesk;
         int part = spec.Part(line.quantity);
         if (part >= 0) words = (Tending.Is(line.quantity) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
         return true;
@@ -1175,6 +1178,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         }
         ExposeHeat();
         ExposeEasing();
+        ExposeDesk();
         Mending.ExposeData();
         Tending.ExposeData();
         Turnaround.ExposeData();

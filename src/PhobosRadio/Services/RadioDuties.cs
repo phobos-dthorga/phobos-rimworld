@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Trade;
+using Phobos.Framework.Work;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -360,7 +361,7 @@ public static class RadioDuties
                 foreach (Pawn pawn in able)
                 {
                     float score = duty.Score(pawn, DutyWay.Desk, station);
-                    if (score <= bestScore || station.IsForbidden(pawn) || !RadioSeats.CanSit(pawn, station)
+                    if (score <= bestScore || station.IsForbidden(pawn) || !DeskSeats.CanSit(pawn, station)
                         || !pawn.CanReach(station, Verse.AI.PathEndMode.Touch, Danger.Some)) continue;
                     (best, bestStation, bestCaravan, bestWay, bestScore) = (pawn, station, null, DutyWay.Desk, score);
                 }

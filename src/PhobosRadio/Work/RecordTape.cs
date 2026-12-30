@@ -4,6 +4,7 @@ using System.Linq;
 using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Tapes;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -90,7 +91,7 @@ public static class RecordTapeMenu
         string label = "PhobosRadioTapes_MenuRecord".Translate().Resolve();
         string? why = !RadioUsers.Talks(pawn) ? "PhobosRadioTapes_CannotTalk".Translate(pawn.LabelShortCap.Named("SPEAKER")).Resolve()
             : !pawn.CanReach(desk, PathEndMode.Touch, Danger.Some) ? "NoPath".Translate().CapitalizeFirst().Resolve()
-            : !RadioSeats.CanSit(pawn, desk) ? "PhobosRadioHomes_NoSeat".Translate().Resolve()
+            : !DeskSeats.CanSit(pawn, desk) ? "PhobosRadioHomes_NoSeat".Translate().Resolve()
             : NotCalm(pawn);
         yield return why != null ? new FloatMenuOption(label + ": " + why, null) : new FloatMenuOption(label, () =>
         {
@@ -104,7 +105,7 @@ public static class RecordTapeMenu
     /// <summary>The nearest thing a tape can be recorded at that somebody can get to and sit at, or null.</summary>
     internal static Thing? NearestRecorder(Pawn speaker) => TapePlayers.On(speaker.Map).Where(static player => player.Props.records && player.parent.Faction is { IsPlayer: true } && TapePlaying.Goes(player.parent))
         .Select(static player => (Thing)player.parent).OrderBy(thing => thing.Position.DistanceToSquared(speaker.Position))
-        .FirstOrDefault(thing => !thing.IsForbidden(speaker) && speaker.CanReach(thing, PathEndMode.Touch, Danger.None) && RadioSeats.CanSit(speaker, thing));
+        .FirstOrDefault(thing => !thing.IsForbidden(speaker) && speaker.CanReach(thing, PathEndMode.Touch, Danger.None) && DeskSeats.CanSit(speaker, thing));
 
     /// <summary>Why this is no day to record anything, or null: danger about, or a speaker who is low themself.</summary>
     internal static string? NotCalm(Pawn speaker) => speaker.Map.dangerWatcher.DangerRating != StoryDanger.None ? "PhobosRadioTapes_DangerAbout".Translate().Resolve()

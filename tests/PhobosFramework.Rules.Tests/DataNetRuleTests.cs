@@ -133,6 +133,16 @@ public class DataNetRuleTests
     }
 
     [Fact]
+    public void AMachineOfAWorksJoinsByItsCableAloneAndIsNoWayOut()
+    {
+        var works = new DataDevice(new[] { new PipeCell(4, 0) }, DataDeviceKind.Works, true, 1000);
+        var result = DataNetRule.Work(Row(1, 3), new[] { Machine(0, 0), works }, Figures);
+        Assert.Equal(1, Assert.Single(result.Networks).Works);
+        Assert.Equal(0, result.Networks[0].Gateways);
+        Assert.Equal(1, result.Networks[0].Machines);
+    }
+
+    [Fact]
     public void TheSlowestHopIsTheSlowestCard()
     {
         var result = DataNetRule.Work(Row(1, 3), new[] { Machine(0, 0, mbit: 100), Machine(4, 0) }, Figures);

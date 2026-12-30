@@ -170,9 +170,11 @@
         },
         {
           "id": "hm-s2.3",
-          "name": "The control room: a desk, its wall panel and a watch-keeper",
+          "name": "The control desk: a works watched and run from a computer joined to it by data cable, and a watch-keeper",
           "rows": ["HM340-HM344"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/", "config/trade-stock.json"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/", "src/PhobosFramework/Computing/", "src/PhobosFramework/Work/DeskSeats.cs"],
+          "tests": ["3968", "3969", "3970", "3971"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1036.0"}, {"mod": "PhobosChemistry", "version": "0.38.0"}]
         }
       ]
     },

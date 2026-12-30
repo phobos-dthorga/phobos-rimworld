@@ -282,7 +282,8 @@
     <costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
     <researchPrerequisites><li>PhobosResearch_HeatMains</li></researchPrerequisites>
     <uiOrder>136</uiOrder>
-    <comps>
+    <!-- No data socket: a computer has nothing to read or work here. -->
+    <comps Inherit="False">
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosLetDownValve" />
     </comps>
   </ThingDef>
@@ -322,7 +323,8 @@
     <placeWorkers>
       <li>PlaceWorker_Heater</li>
     </placeWorkers>
-    <comps>
+    <!-- No data socket: a computer has nothing to read or work here. -->
+    <comps Inherit="False">
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosRadiator">
         <grade>PhobosHeat_WarmWater</grade>
         <kilowatts>0.544</kilowatts>

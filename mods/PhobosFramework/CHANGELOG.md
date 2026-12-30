@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1036.0] - 2026-12-31 - Draft
+
+The control desk of a works, slice hm-s2.3 (docs/development/machines-and-chemistry/running-a-works.md, HM340 to HM343), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". The owner chose, by card, a desktop computer as the desk, one data cable to any machine, a short look every six hours, and an order that runs by itself. The hours seen ahead and the hour between steps are the agent's, authored, for the owner to revise. **One setting is new**: Computers start and stop machines, on, under Machines in D'thorga Framework's settings.
+
+### Added
+
+- **A desktop computer can watch and run a whole works.** Lay data cable from it to any one machine, and it reaches every machine and tank joined to that one by pipes. Select the computer and press Control desk. It needs Signals and Society for the computer and D'thorga Chemistry for the machines.
+- **Somebody sees trouble hours before it comes.** While the works runs, a researcher sits at the computer for half an hour every six hours. They name what is on its way to a limit: two hours ahead, and half an hour more for each level of Intellectual. An alert keeps it until it turns back.
+- **Stop or start the whole works with one order.** The window shows the order first: feeds first and hot machines last, an hour apart, and the other way about to start. The kiln and the boiler are banked and the urea works idles, so nothing goes cold. A start puts each machine back as it was.
+- **The order goes on by itself while the computer has its power and its cable.** Cut off, it waits and says why. You can call it off.
+- **Stop or start any one machine from the same window**, without walking to it. Its log says that it was done from a computer.
+- **A setting, Computers start and stop machines**, on at first. Off, computers only watch.
+
+### For modders
+
+- **A building of yours joins the data network as a machine of a works** with CompProperties_PhobosDataPort and the kind Works. It needs no network card.
+- **An option of a plant's control may say that it rests the machine**, with rests set to true: a control desk uses it in place of off when it stops the works.
+- **DeskSeats and JobDriver_PhobosSeated are a seat at any desk**: finding it, booking it, walking to it and sitting there. They were the radio desks' own before.
+
+### Save compatibility
+
+- Safe to update mid-game. Going back is safe too: an order under way is forgotten, and machines stay as they were last set.
+
 ## [0.1035.0] - 2026-12-31 - Draft
 
 A vehicle's buttons are gathered into tiles, and its switches move to the Dashboard: slice gb-s2, slice gb-s3, slice gb-s4, slice gb-s6 and slice gb-s7 of the command bar (docs/development/screens-and-first-steps/gizmo-crowding.md), on the owner's answers of 31 Dec 2026: "Everything chosen, in one build". From our code alone, an aircraft's flight orders could show 36 buttons at once and now show 17 at most; a vehicle's systems could show 21, with its lights and heaters on top, and now show 9 with them. **Four settings are new**, on the vehicle settings' new Command bar page.

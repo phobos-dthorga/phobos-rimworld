@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Skills;
+using Phobos.Framework.Work;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Work;
 using RimWorld;
@@ -426,7 +427,7 @@ public static class RadioAdvice
             if (!desk.Spawned || desk.Map != adviser.Map || !Phobos.Radio.Services.RadioFlare.Works(desk)) continue;
             float distance = adviser.Position.DistanceToSquared(desk.Position);
             if (distance >= best || desk.IsForbidden(adviser) || !adviser.CanReach(desk, PathEndMode.Touch, Danger.Some)) continue;
-            if (!RadioSeats.CanSit(adviser, desk) || forCall && !net.DeskHasRoom(desk)) continue;
+            if (!DeskSeats.CanSit(adviser, desk) || forCall && !net.DeskHasRoom(desk)) continue;
             best = distance;
             nearest = desk;
         }

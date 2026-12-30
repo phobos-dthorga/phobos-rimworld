@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -64,7 +65,7 @@ public static class CodeBookMenu
         Thing desk = station.parent;
         if (!pawn.IsColonistPlayerControlled || desk.Map is not { IsPlayerHome: true } home || home != pawn.Map || !station.Props.isStation || !RadioFlare.Works(desk) || !SatelliteMail.Offered) yield break;
         string label = "PhobosRadioSeal_Menu".Translate().Resolve();
-        string? why = !pawn.CanReach(desk, PathEndMode.Touch, Danger.Some) ? "NoPath".Translate().CapitalizeFirst().Resolve() : !RadioSeats.CanSit(pawn, desk) ? "PhobosRadioHomes_NoSeat".Translate().Resolve() : null;
+        string? why = !pawn.CanReach(desk, PathEndMode.Touch, Danger.Some) ? "NoPath".Translate().CapitalizeFirst().Resolve() : !DeskSeats.CanSit(pawn, desk) ? "PhobosRadioHomes_NoSeat".Translate().Resolve() : null;
         yield return why != null ? new FloatMenuOption(label + ": " + why, null) : new FloatMenuOption(label, () => Find.WindowStack.Add(new FloatMenu(Options(home, pawn, desk).ToList())));
     }
 

@@ -5,6 +5,7 @@ using Phobos.Framework;
 using Phobos.Framework.Buildings;
 using Phobos.Framework.Effects;
 using Phobos.Framework.Items;
+using Phobos.Framework.Work;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
@@ -588,11 +589,11 @@ public class CompRadio : ThingComp, IPhobosTall
             if (Traffic.Intercepts.InspectLine(parent.Map) is { } heard) sb.Append('\n').Append(heard);
         }
         // Radio 0.51.0: a seat something stands on (a station built before it had seats), which nobody can use.
-        int blocked = RadioSeats.BlockedSeats(parent);
+        int blocked = DeskSeats.BlockedSeats(parent);
         if (blocked > 0)
         {
             sb.AppendLine();
-            sb.Append((blocked >= RadioSeats.SeatsOf(parent).Count ? "PhobosRadio_SeatsAllBlocked" : "PhobosRadio_SeatBlocked").Translate());
+            sb.Append((blocked >= DeskSeats.SeatsOf(parent).Count ? "PhobosRadio_SeatsAllBlocked" : "PhobosRadio_SeatBlocked").Translate());
         }
         // Vehicles it serves, and who works it to drive them (Radio 0.12.0).
         var vehicles = net.VehiclesOn(parent);

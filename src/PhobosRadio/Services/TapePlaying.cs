@@ -147,7 +147,7 @@ public static class TapePlaying
         switch (route)
         {
             case TapeRoute.GoesThemself:
-                Thing? best = players.Where(player => listener.CanReach(player, PathEndMode.Touch, Danger.Some) && RadioSeats.CanSit(listener, player)).OrderBy(player => player.Position.DistanceToSquared(at.Position)).FirstOrDefault();
+                Thing? best = players.Where(player => listener.CanReach(player, PathEndMode.Touch, Danger.Some) && DeskSeats.CanSit(listener, player)).OrderBy(player => player.Position.DistanceToSquared(at.Position)).FirstOrDefault();
                 return best == null || !listener.CanReach(at, PathEndMode.Touch, Danger.Some) ? No("PhobosRadioTapes_NoWayThere".Translate(who).Resolve()) : new TapePlan(route, null, best, null);
             case TapeRoute.PlayerInRoom: return new TapePlan(route, null, near, null);
             case TapeRoute.OwnRadio: return new TapePlan(route, null, station, null);

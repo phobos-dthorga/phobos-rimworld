@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -34,7 +35,7 @@ public class JobGiver_PhobosRadioTrade : ThinkNode_JobGiver
     protected override Job? TryGiveJob(Pawn pawn)
     {
         if (RadioDuties.DeskOf(pawn) is not { Spawned: true } station || station.Map != pawn.Map) return null;
-        if (station.IsForbidden(pawn) || !RadioSeats.CanSit(pawn, station)) return null;
+        if (station.IsForbidden(pawn) || !DeskSeats.CanSit(pawn, station)) return null;
         Job job = JobMaker.MakeJob(RadioDuties.CalledTo(pawn)!.Job, station);
         job.expiryInterval = StintTicks;
         job.checkOverrideOnExpire = true;

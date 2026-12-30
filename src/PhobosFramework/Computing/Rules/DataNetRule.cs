@@ -11,12 +11,14 @@ public enum DataLinkKind
     Cable,
 }
 
-/// <summary>What a thing on the data network is: a computer, a switch that carries cable on or stops it, or a way out to the rest of the world.</summary>
+/// <summary>What a thing on the data network is: a computer, a switch that carries cable on or stops it, a way out to the rest of the world, or a machine of a works
+/// (Framework 0.1036.0), which computers on it read and run and which needs no card of its own.</summary>
 public enum DataDeviceKind
 {
     Machine,
     Switch,
     Gateway,
+    Works,
 }
 
 /// <summary>
@@ -62,6 +64,8 @@ public sealed class DataNetwork
     public int Machines;
     public int Switches;
     public int Gateways;
+    /// <summary>Machines of a works.</summary>
+    public int Works;
 }
 
 /// <summary>What the rule worked out: the runs, the networks, and for each thing its network (or -1) and why not. Cable under a switch without power is in no run.</summary>
@@ -175,6 +179,7 @@ public static class DataNetRule
             {
                 case DataDeviceKind.Machine: network.Machines++; break;
                 case DataDeviceKind.Switch: network.Switches++; break;
+                case DataDeviceKind.Works: network.Works++; break;
                 default: network.Gateways++; break;
             }
             foreach (int r in touches[d])

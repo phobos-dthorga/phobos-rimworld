@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Work;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -34,7 +35,7 @@ public class WorkGiver_RemoteOperation : WorkGiver_Scanner
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => RadioDuties.StationsToDrive(pawn.Map);
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) =>
-        RadioDuties.WantsDriver(t) && !t.IsForbidden(pawn) && pawn.CanReserve(t, 1, -1, null, forced) && RadioSeats.CanSit(pawn, t);
+        RadioDuties.WantsDriver(t) && !t.IsForbidden(pawn) && pawn.CanReserve(t, 1, -1, null, forced) && DeskSeats.CanSit(pawn, t);
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {

@@ -33,6 +33,14 @@
     <casualInterruptible>true</casualInterruptible>
   </JobDef>
 
+  <!-- The look at a whole works from a computer (Framework 0.1036.0, HM341): half an hour, four times a day while it works. -->
+  <JobDef>
+    <defName>PhobosFramework_WatchWorks</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosWatchWorks</driverClass>
+    <reportString>watching over the works.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
   <WorkGiverDef>
     <defName>PhobosFramework_FeedPlant</defName>
     <label>bring goods to working machines</label>
@@ -83,6 +91,20 @@
     <priorityInType>110</priorityInType>
     <requiredCapacities>
       <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFramework_WatchWorks</defName>
+    <label>watch over a works from a computer</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosWatchWorks</giverClass>
+    <workType>Research</workType>
+    <verb>watch the works from</verb>
+    <gerund>watching the works from</gerund>
+    <priorityInType>112</priorityInType>
+    <requiredCapacities>
+      <li>Sight</li>
     </requiredCapacities>
     <canBeDoneByMechs>false</canBeDoneByMechs>
   </WorkGiverDef>

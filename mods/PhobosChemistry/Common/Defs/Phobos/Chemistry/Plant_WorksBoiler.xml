@@ -107,7 +107,7 @@
                 <li><at>blowOff</at><figure>SetCelsius</figure><set>55</set></li>
               </changes>
             </li>
-            <li><key>banked</key><label>banked</label></li>
+            <li><key>banked</key><label>banked</label><rests>true</rests></li>
             <li>
               <key>steamUp</key><label>steam up</label>
               <changes>
