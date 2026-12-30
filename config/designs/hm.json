@@ -131,14 +131,17 @@
       "id": "hm-s2",
       "name": "The works on one screen: a book of what each plant made and burnt, a flow sheet of the whole works, and a control room",
       "state": "firm",
-      "waits": ["the heat ledger, hm-s1, for the sheet's heat lines alone"],
+      "go": {"date": "2026-12-30", "words": "All three, with the flow sheet"},
+      "waits": ["the go covers hm-s2.1 and hm-s2.2 only", "the heat ledger, hm-s1, for the sheet's heat lines alone"],
       "rows": ["HM21", "HM22", "HM330-HM344"],
       "pieces": [
         {
           "id": "hm-s2.1",
           "name": "The book of the works: what each plant took in, gave out and burnt, and why it stood, by quadrum",
           "rows": ["HM330-HM333"],
-          "touches": ["src/PhobosFramework.Plants/"]
+          "touches": ["src/PhobosFramework.Plants/"],
+          "tests": ["3900", "3901"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1025.0"}]
         },
         {
           "id": "hm-s2.2",

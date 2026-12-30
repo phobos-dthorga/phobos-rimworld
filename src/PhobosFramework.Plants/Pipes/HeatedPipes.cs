@@ -251,7 +251,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
                 // A holder's floor is in moles of its room: the same share of what it holds by weight, as it holds one good.
                 double floor = role == PortRole.Holds && all > 0 ? machine.PipeFloor(port.vessel) / all * held : 0;
                 double give = Math.Min(HeatedLineRule.Givable(held, floor), wanted - got);
-                if (give > HeatedLineRule.FullWithin) got += plant.Shovel(vessel, goodScratch, give);
+                if (give > HeatedLineRule.FullWithin) got += plant.Shovel(vessel, goodScratch, give, new Passage(StreamRoute.Pipe, run.Gas));
             }
         }
         if (got <= 0) return;

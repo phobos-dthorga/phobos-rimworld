@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1025.0] - 2026-12-30 - Draft
+
+Every plant keeps a book of what it took, gave and used: slice hm-s2.1 (docs/development/machines-and-chemistry/running-a-works.md, HM330 to HM333), on the owner's go of 30 Dec 2026: "All three, with the flow sheet". Which causes are told apart is the agent's, for the owner to revise.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **Every chemistry machine and tank keeps a book.** Press Look inside and see Book: the kilograms that came in and went out, what was lost, the electricity used, and the heat from its fire and given off.
+- **It says how the time went**: worked, no power, full, nothing to work with, waited for hands, broken, switched off or warming up, each in days and as a share.
+- **Choose this quadrum, last quadrum or last year.** A machine you already have starts its book now, and says since when.
+
+### For modders
+
+- **Your own plants get a book with nothing to add.** Code that puts into a store or takes from one names the way with a Passage: PlantRun's Put and Shovel take one as their last argument.
+- **PlantStandingRule says whether a plant works and, if not, why**, and which store that is about.
+
+### Save compatibility
+
+- Safe to update mid-game. The book is a few numbers a plant, for six quadrums at most. Without this version the save forgets it and nothing else.
+
 ## [0.1024.0] - 2026-12-30 - Draft
 
 Cement, and what takes it in place of steel: slice hm-s6.1 and slice hm-s6.2 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM270 to HM278), with D'thorga Vehicles 0.208.0 and Signals and Society 0.621.0, on the owner's go of 30 Dec 2026 and their earlier card: "Replace the steel because cement has MANY uses". The prices, yields and counts are the agent's, for the owner to revise. The sacks' picture is AI-generated and was picked by the owner.

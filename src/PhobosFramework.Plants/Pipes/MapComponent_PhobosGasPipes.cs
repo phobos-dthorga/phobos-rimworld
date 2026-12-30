@@ -31,8 +31,8 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     [Unsaved] readonly List<(ProcessVessel store, PortRole role)> sharing = new();
     [Unsaved] readonly List<IReadOnlyCollection<string>?> sharingOnly = new();
     [Unsaved] readonly List<double> sharingFloors = new();
-    /// <summary>Who each sharing store is, and what it held before the share, kilograms, where arrivals are told (<see cref="TellsArrivals"/>). Derived, never saved.</summary>
-    readonly List<(CompPhobosPlant machine, string vessel)> sharingWho = new();
+    /// <summary>Who each sharing store is, by its place in its plant, and what each held before the share, moles, one store after another. Derived, never saved.</summary>
+    readonly List<(CompPhobosPlant machine, PlantRun plant, int vessel)> sharingWho = new();
     readonly List<double> sharingBefore = new();
     /// <summary>A store whose goods do not run now gives nothing, though it may still take (TF8: a cold asphalt tank).</summary>
     static readonly IReadOnlyCollection<string> GivesNothing = System.Array.Empty<string>();
@@ -607,11 +607,8 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
                 // A store whose goods do not run now (a cold asphalt tank, Framework 0.758.0) gives nothing to its pipe, as its hatch gives nothing; it may still take.
                 sharingOnly.Add(ports[i].machine.NotFlowing(port.vessel) != null ? GivesNothing
                     : !PortsGiveOnlyTheirOwn ? null : port.role == PortRole.Gives ? port.Good?.substances : port.role == PortRole.Holds ? runGood : null);
-                if (TellsArrivals)
-                {
-                    sharingWho.Add((ports[i].machine, port.vessel));
-                    sharingBefore.Add(plant.Held(plant.Spec.Vessel(port.vessel)));
-                }
+                sharingWho.Add((ports[i].machine, plant, plant.Spec.Vessel(port.vessel)));
+                sharingBefore.AddRange(end.store.Moles);
                 sharingFloors.Add(fills && port.role == PortRole.Holds ? ports[i].machine.PipeFloor(port.vessel) : 0);
                 if (fills && port.role == PortRole.Takes)
                 {
@@ -621,12 +618,14 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             }
             if (PipeRunRule.Share(sharing, sharingOnly, sharingFloors, fills) <= 0) continue;
             foreach (int i in run.Ports) ports[i].machine.Run?.Touch();
-            for (int k = 0; k < sharingWho.Count; k++)
+            // What each store gave or took goes in its plant's book (Framework 0.1025.0, HM332): the pipes themselves remember nothing.
+            System.ReadOnlySpan<double> before = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(sharingBefore);
+            foreach ((CompPhobosPlant machine, PlantRun plant, int vessel) in sharingWho)
             {
-                (CompPhobosPlant machine, string vessel) = sharingWho[k];
-                if (machine.Run is not { } plant) continue;
-                double gained = plant.Held(plant.Spec.Vessel(vessel)) - sharingBefore[k];
-                if (gained > 0) Arrived(machine, vessel, gained, run);
+                int substances = plant.Spec.substances.Count;
+                double gained = plant.Passed(vessel, before[..substances], new Passage(StreamRoute.Pipe, run.Gas));
+                before = before[substances..];
+                if (gained > 0 && TellsArrivals) Arrived(machine, plant.Spec.vessels[vessel].key, gained, run);
             }
             NoteShared(run);
             // Seen in play (Framework 0.750.0, TF7): a tank fed a machine by pipe, such as the launch silo's propellant tanks.

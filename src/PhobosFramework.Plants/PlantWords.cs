@@ -43,6 +43,28 @@ public static class PlantWords
         _ => PhobosWidgets.Good,
     };
 
+    /// <summary>What it does or what stops it, in a few words (Framework 0.1025.0).</summary>
+    public static string Cause(PlantCause cause) => (cause switch
+    {
+        PlantCause.Working => "PhobosPlant_CauseWorking".Translate(),
+        PlantCause.SwitchedOff => "PhobosPlant_CauseSwitchedOff".Translate(),
+        PlantCause.NoPower => "PhobosPlant_CauseNoPower".Translate(),
+        PlantCause.Broken => "PhobosPlant_CauseBroken".Translate(),
+        PlantCause.Hands => "PhobosPlant_CauseHands".Translate(),
+        PlantCause.Full => "PhobosPlant_CauseFull".Translate(),
+        PlantCause.NoFeed => "PhobosPlant_CauseNoFeed".Translate(),
+        PlantCause.Warming => "PhobosPlant_CauseWarming".Translate(),
+        _ => "PhobosPlant_CauseStore".Translate(),
+    }).Resolve();
+
+    public static Color CauseColour(PlantCause cause) => cause switch
+    {
+        PlantCause.Working => PhobosWidgets.Good,
+        PlantCause.Broken => PhobosWidgets.Bad,
+        PlantCause.None or PlantCause.SwitchedOff => PhobosWidgets.Off,
+        _ => PhobosWidgets.Caution,
+    };
+
     /// <summary>What the whole plant is doing, in a few words, and its colour.</summary>
     public static (string words, Color colour) State(CompPhobosPlant comp, PlantRun run) =>
         run.ShutOff && run.Resting ? ("PhobosPlant_StateOff".Translate(), PhobosWidgets.Off)

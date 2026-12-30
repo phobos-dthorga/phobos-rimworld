@@ -59,6 +59,20 @@ public static class PlantHands
         return count;
     }
 
+    /// <summary>Whether goods a store takes by hand lie about the map for the colony to use (Framework 0.1025.0): an empty store then waits for hands, not for goods.</summary>
+    public static bool CouldBring(CompPhobosPlant comp, string vessel)
+    {
+        foreach (PlantHatch hatch in comp.Hatches)
+        {
+            if (hatch.vessel != vessel || hatch.gives) continue;
+            foreach (PlantGood good in hatch.goods)
+            {
+                if (comp.Uses(hatch, good) && good.thing != null && Outside(comp.parent.Map, good.thing) > 0) return true;
+            }
+        }
+        return false;
+    }
+
     /// <summary>
     /// The good a hatch both ways is for now: what its store holds, or, while it is empty, what somebody is already bringing, so two haulers never bring two goods
     /// into one store at once.
@@ -225,8 +239,9 @@ public static class PlantHands
                 Thing used = carried.SplitOff(moved);
                 if (!used.Destroyed) used.Destroy();
                 comp.Filled(hatch, kind);
-                if (kind.mixture.Count == 0) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms);
-                else foreach (PlantGoodPart part in kind.mixture) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(part.substance), moved * kind.Kilograms * part.share);
+                var by = new Passage(StreamRoute.Hands, kind.thing!.defName);
+                if (kind.mixture.Count == 0) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms, by);
+                else foreach (PlantGoodPart part in kind.mixture) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(part.substance), moved * kind.Kilograms * part.share, by);
                 PlantSounds.Play(hatch.sound ?? kind.thing!.soundDrop, comp.parent);
                 if (Seen.Wants("framework.plant-fed", comp.parent)) Seen.Note("framework.plant-fed", comp.parent, moved + " " + kind.thing!.label, comp.parent.def.defName);
                 if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "in")) Seen.Note("framework.hatch-both", comp.parent, moved + " " + kind.thing!.label, "in");
@@ -268,7 +283,7 @@ public static class PlantHands
         PlantGood good = hatch.both ? hatch.goods[comp.HeldFor(hatch)] : hatch.goods[0];
         int count = Math.Min(hatch.both ? ToGive(comp, hatch, forced) : PlantGoodsRule.Whole(Stock(comp, hatch).held, good.Kilograms), good.thing!.stackLimit);
         if (count <= 0) return;
-        run.Shovel(run.Spec.Vessel(hatch.vessel), hatch.both ? hatch.MadeOf(run, good) : hatch.Substances(run), count * good.Kilograms);
+        run.Shovel(run.Spec.Vessel(hatch.vessel), hatch.both ? hatch.MadeOf(run, good) : hatch.Substances(run), count * good.Kilograms, new Passage(StreamRoute.Hands, good.thing.defName));
         PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
         if (Seen.Wants("framework.plant-emptied", comp.parent)) Seen.Note("framework.plant-emptied", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
         if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "out")) Seen.Note("framework.hatch-both", comp.parent, count + " " + good.thing.label, "out");

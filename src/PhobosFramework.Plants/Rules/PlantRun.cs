@@ -48,6 +48,12 @@ public sealed class PlantRun
     public bool Resting { get; private set; }
     /// <summary>The batch it works through (Framework 0.1022.0), or null for a plant that always works.</summary>
     public PlantBatch? Batch { get; }
+    /// <summary>What came in, went out and was used, quadrum by quadrum (Framework 0.1025.0, HM330). Whatever puts into a store or takes from one says by which way.</summary>
+    public readonly PlantBook Book = new();
+    /// <summary>The stores its own devices make into, and those they draw from (<see cref="PlantStandingRule.StoresOf"/>).</summary>
+    public readonly int[] Products, Feeds;
+    /// <summary>The kilograms made over the last <see cref="Advance"/>: what came into its product stores or, for a plant with none, left its feeds.</summary>
+    public double Made { get; private set; }
 
     readonly List<Slot> slots = new();
     readonly Change[][][] controls;
@@ -66,6 +72,7 @@ public sealed class PlantRun
     {
         Spec = spec;
         Plant = plant;
+        (Products, Feeds) = PlantStandingRule.StoresOf(spec);
         Health = new double[spec.parts.Count];
         Array.Fill(Health, 1);
         Chosen = new int[spec.controls.Count];
@@ -438,13 +445,38 @@ public sealed class PlantRun
         return (what.Kilograms(store.Moles[substance]), double.IsInfinity(store.Room) ? double.PositiveInfinity : what.Kilograms(Math.Max(0, store.Room - store.AllMoles())));
     }
 
-    /// <summary>Puts a substance into a store, by hand or from a well, as much as there is room for. Returns the kilograms that went in.</summary>
-    public double Put(int vessel, int substance, double kilograms)
+    /// <summary>Writes in the book what passed a store: kilograms of one substance, in above nothing and out below it.</summary>
+    void Booked(int vessel, int substance, double kilograms, Passage by) =>
+        Book.Passed(Spec.vessels[vessel].key, Spec.substances[substance], kilograms, Plant.Substances[substance].MolesIn(kilograms), by);
+
+    /// <summary>
+    /// Writes in the book what a store gained and lost since its moles were copied, by one way: for the pipes, which share many stores out at once. Returns the
+    /// kilograms gained, less those lost.
+    /// </summary>
+    public double Passed(int vessel, ReadOnlySpan<double> before, Passage by)
+    {
+        double[] now = Plant.Vessels[vessel].Moles;
+        double gained = 0;
+        for (int i = 0; i < now.Length; i++)
+        {
+            if (now[i] == before[i]) continue;
+            double kilograms = Plant.Substances[i].Kilograms(now[i] - before[i]);
+            Booked(vessel, i, kilograms, by);
+            gained += kilograms;
+        }
+        return gained;
+    }
+
+    /// <summary>
+    /// Puts a substance into a store, by hand or from a well, as much as there is room for. Returns the kilograms that went in. The book is told the way it came.
+    /// </summary>
+    public double Put(int vessel, int substance, double kilograms, Passage by = default)
     {
         double into = Math.Min(kilograms, Stock(vessel, substance).room);
         if (into <= 0) return 0;
         ProcessVessel store = Plant.Vessels[vessel];
         store.Add(substance, into / Plant.Substances[substance].Kilograms(1), store.Kelvin);
+        Booked(vessel, substance, into, by);
         Touch();
         return into;
     }
@@ -473,31 +505,22 @@ public sealed class PlantRun
     }
 
     /// <summary>Takes several substances out of a store by the shovel as one good, and the same share of whatever else lies in it (Framework 0.669.0).</summary>
-    public double Shovel(int vessel, IReadOnlyList<int> substances, double kilograms)
-    {
-        if (substances.Count == 1) return Shovel(vessel, substances[0], kilograms);
-        ProcessVessel store = Plant.Vessels[vessel];
-        double held = Stock(vessel, substances).held;
-        if (held <= 0 || kilograms <= 0) return 0;
-        double share = Math.Min(1, kilograms / held);
-        for (int i = 0; i < store.Moles.Length; i++)
-        {
-            if (store.Moles[i] > 0 && Plant.Substances[i].Phase != MatterPhase.Gas) store.Take(i, store.Moles[i] * share);
-        }
-        Touch();
-        return held * share;
-    }
+    public double Shovel(int vessel, IReadOnlyList<int> substances, double kilograms, Passage by = default) =>
+        Shovel(vessel, Stock(vessel, substances).held, kilograms, by);
 
     /// <summary>Takes a substance out of a store by the shovel, and the same share of whatever else lies in it: wet fertiliser is taken with its water.</summary>
-    public double Shovel(int vessel, int substance, double kilograms)
+    public double Shovel(int vessel, int substance, double kilograms, Passage by = default) => Shovel(vessel, Stock(vessel, substance).held, kilograms, by);
+
+    /// <summary>Takes a share of all a store holds but gas: the kilograms wanted of those it holds of the good.</summary>
+    double Shovel(int vessel, double held, double kilograms, Passage by)
     {
         ProcessVessel store = Plant.Vessels[vessel];
-        double held = Stock(vessel, substance).held;
         if (held <= 0 || kilograms <= 0) return 0;
         double share = Math.Min(1, kilograms / held);
         for (int i = 0; i < store.Moles.Length; i++)
         {
-            if (store.Moles[i] > 0 && Plant.Substances[i].Phase != MatterPhase.Gas) store.Take(i, store.Moles[i] * share);
+            if (store.Moles[i] > 0 && Plant.Substances[i].Phase != MatterPhase.Gas)
+                Booked(vessel, i, -Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share)), by);
         }
         Touch();
         return held * share;
@@ -522,7 +545,10 @@ public sealed class PlantRun
                 {
                     if (spec.lossOf[s].substance == Spec.substances[i]) share = StoreLossRule.Share(spec.lossOf[s].amount, hours);
                 }
-                if (share > 0) lost += Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share));
+                if (share <= 0) continue;
+                double gone = Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share));
+                Booked(v, i, -gone, Passage.Lost);
+                lost += gone;
             }
         }
         return lost;
@@ -598,15 +624,39 @@ public sealed class PlantRun
         ProcessVessel store = Plant.Vessels[vessel];
         for (int i = 0; i < store.Moles.Length; i++)
         {
-            if (store.Moles[i] > 0) store.Take(i, store.Moles[i] * share);
+            if (store.Moles[i] > 0) Booked(vessel, i, -Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share)), Passage.Lost);
         }
         Touch();
         return held * share;
     }
 
+    /// <summary>The kilograms in its product stores or, for a plant that makes into none, those gone from its feeds: what grows as it makes.</summary>
+    double MadeSoFar()
+    {
+        double sum = 0;
+        foreach (int product in Products) sum += Held(product);
+        if (Products.Length > 0) return sum;
+        foreach (int feed in Feeds) sum -= Held(feed);
+        return sum;
+    }
+
+    /// <summary>Works it out for a span, and writes in the book the fuel it burnt and the heat it gave.</summary>
+    void Work(double hours)
+    {
+        Tune();
+        Plant.Advance(hours);
+        double burnt = 0;
+        foreach (ProcessDevice device in Plant.Devices)
+        {
+            if (device.Kind == ProcessDeviceKind.Burner) burnt += PlantReading.BurnedKilowatts(Plant, device);
+        }
+        Book.Burnt(burnt * hours);
+    }
+
     public void Advance(double hours, double airKelvin, bool hasPower)
     {
         if (hours <= 0) return;
+        Made = 0;
         if (Resting && hasPower == powered && Math.Abs(airKelvin - ranAirKelvin) < RestDrift)
         {
             GivenOff = 0;
@@ -615,20 +665,17 @@ public sealed class PlantRun
         powered = hasPower;
         ranAirKelvin = airKelvin;
         Plant.AirKelvin = airKelvin;
-        double before = Plant.LostJoules;
-        if (Batch == null)
-        {
-            Tune();
-            Plant.Advance(hours);
-        }
+        double before = Plant.LostJoules, madeBefore = MadeSoFar();
+        if (Batch == null) Work(hours);
         // A long look is caught up a quarter of an hour at a time, each step following the last.
         else for (double left = hours; left > 1e-9; left -= StepRule.LongestMove)
         {
-            Tune();
-            Plant.Advance(Math.Min(left, StepRule.LongestMove));
+            Work(Math.Min(left, StepRule.LongestMove));
             Batch.Move(Math.Min(left, StepRule.LongestMove), hasPower);
         }
         GivenOff = Plant.LostJoules - before;
+        Made = MadeSoFar() - madeBefore;
+        Book.Heat(GivenOff / 1000 / ProcessPlant.KilojoulesPerKilowattHour);
         Resting = Still() && Batch is null or { Stands: true };
         if (!Resting) Wear(hours);
     }

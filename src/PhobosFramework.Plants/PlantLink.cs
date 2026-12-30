@@ -77,7 +77,7 @@ public class PlantLink
             double units = PlantLinkRule.Units(unitsPerHour, hours, run.Stock(store, what).held / kilograms, net.Room(building));
             if (units <= 0) return run.Stock(store, what).held / kilograms < 1 ? null : "PhobosPlant_LinkFull".Translate(net.Label.Named("NETWORK")).Resolve();
             double stored = net.Give(building, units);
-            if (stored > 0) run.Shovel(store, what, stored * kilograms);
+            if (stored > 0) run.Shovel(store, what, stored * kilograms, By);
             Noted(building, net, stored, "out");
             return null;
         }
@@ -88,10 +88,19 @@ public class PlantLink
         if (wanted <= 0) return room / kilograms < 1 ? null : "PhobosPlant_LinkEmpty".Translate(net.Label.Named("NETWORK")).Resolve();
         double taken = net.Take(building, wanted);
         if (taken <= 0) return null;
-        if (mixture.Count == 0) run.Put(store, run.SubstanceOf(substance), taken * kilograms);
-        else foreach (PlantGoodPart part in mixture) run.Put(store, run.SubstanceOf(part.substance), taken * kilograms * part.share);
+        TakeIn(run, store, taken);
         Noted(building, net, taken, "in");
         return null;
+    }
+
+    /// <summary>What passes it, for the plant's book: its hatch's good, or the network's by name.</summary>
+    Passage By => new(StreamRoute.Network, good != "" ? good : network);
+
+    /// <summary>Puts units of the network's good into the store, as its mixture has it.</summary>
+    void TakeIn(PlantRun run, int store, double units)
+    {
+        if (mixture.Count == 0) run.Put(store, run.SubstanceOf(substance), units * kilograms, By);
+        else foreach (PlantGoodPart part in mixture) run.Put(store, run.SubstanceOf(part.substance), units * kilograms * part.share, By);
     }
 
     /// <summary>
@@ -125,15 +134,14 @@ public class PlantLink
         {
             double taken = net.Take(building, units);
             if (taken <= 0) return null;
-            if (mixture.Count == 0) run.Put(store, run.SubstanceOf(substance), taken * kilograms);
-            else foreach (PlantGoodPart part in mixture) run.Put(store, run.SubstanceOf(part.substance), taken * kilograms * part.share);
+            TakeIn(run, store, taken);
             comp.Filled(hatch, ours);
             Evened(building, taken, "in");
         }
         else if (units < 0)
         {
             double stored = net.Give(building, -units);
-            if (stored > 0) run.Shovel(store, Substances(run), stored * kilograms);
+            if (stored > 0) run.Shovel(store, Substances(run), stored * kilograms, By);
             Evened(building, stored, "out");
         }
         return null;

@@ -86,6 +86,36 @@
   <!-- The machine's log, and what people are called for (Framework 0.427.0). -->
   <PhobosPlant_StateOff>shut off</PhobosPlant_StateOff>
   <PhobosPlant_StateTripped>tripped by a hard hit</PhobosPlant_StateTripped>
+  <!-- The plant's book (Framework 0.1025.0). -->
+  <PhobosPlant_Book>Book</PhobosPlant_Book>
+  <PhobosPlant_BookNow>This quadrum</PhobosPlant_BookNow>
+  <PhobosPlant_BookLast>Last quadrum</PhobosPlant_BookLast>
+  <PhobosPlant_BookYear>Last year</PhobosPlant_BookYear>
+  <PhobosPlant_BookTip>What came in, what went out, and how the hours went. Last year is the last four whole quadrums.</PhobosPlant_BookTip>
+  <PhobosPlant_BookSince>Kept since {DATE}.</PhobosPlant_BookSince>
+  <PhobosPlant_BookEmpty>Nothing is written for this time.</PhobosPlant_BookEmpty>
+  <PhobosPlant_BookIn>Came in</PhobosPlant_BookIn>
+  <PhobosPlant_BookOut>Went out</PhobosPlant_BookOut>
+  <PhobosPlant_BookLost>Lost</PhobosPlant_BookLost>
+  <PhobosPlant_BookLostTip>Boiled off, leaked, let out or drained away.</PhobosPlant_BookLostTip>
+  <PhobosPlant_BookEnergy>Power and heat</PhobosPlant_BookEnergy>
+  <PhobosPlant_BookPower>Electricity used</PhobosPlant_BookPower>
+  <PhobosPlant_BookFuel>Heat from its fire</PhobosPlant_BookFuel>
+  <PhobosPlant_BookGiven>Heat given off</PhobosPlant_BookGiven>
+  <PhobosPlant_BookGivenTip>What its walls, coolers and motors gave to the room or the open air. What went up a flue is not counted.</PhobosPlant_BookGivenTip>
+  <PhobosPlant_BookTaken>Heat taken in</PhobosPlant_BookTaken>
+  <PhobosPlant_BookKilowattHours>{VALUE} kWh</PhobosPlant_BookKilowattHours>
+  <PhobosPlant_BookHours>How the time went</PhobosPlant_BookHours>
+  <PhobosPlant_BookShare>{TIME}, {SHARE}</PhobosPlant_BookShare>
+  <PhobosPlant_CauseWorking>worked</PhobosPlant_CauseWorking>
+  <PhobosPlant_CauseSwitchedOff>switched off</PhobosPlant_CauseSwitchedOff>
+  <PhobosPlant_CauseNoPower>no power</PhobosPlant_CauseNoPower>
+  <PhobosPlant_CauseBroken>broken or stopped</PhobosPlant_CauseBroken>
+  <PhobosPlant_CauseHands>waited for hands</PhobosPlant_CauseHands>
+  <PhobosPlant_CauseFull>full</PhobosPlant_CauseFull>
+  <PhobosPlant_CauseNoFeed>nothing to work with</PhobosPlant_CauseNoFeed>
+  <PhobosPlant_CauseWarming>warming up or running out</PhobosPlant_CauseWarming>
+  <PhobosPlant_CauseStore>a store</PhobosPlant_CauseStore>
   <PhobosPlant_LogAgo>({TIME} ago)</PhobosPlant_LogAgo>
   <PhobosPlant_LogMended>The {PART} was mended.</PhobosPlant_LogMended>
   <PhobosPlant_TroubleHot>{PART}: badly worn, and too hot to mend while it works</PhobosPlant_TroubleHot>

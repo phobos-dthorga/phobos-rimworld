@@ -118,7 +118,7 @@ public class CompPhobosLaunchPropellant : ThingComp, IPhobosLaunchNeeds, Launch.
         foreach (LaunchPropellantNeed need in Props.needs)
         {
             int substance = run.SubstanceOf(need.substance), vessel = run.Spec.Vessel(need.vessel);
-            if (substance >= 0 && vessel >= 0) run.Shovel(vessel, substance, need.kilograms);
+            if (substance >= 0 && vessel >= 0) run.Shovel(vessel, substance, need.kilograms, new Passage(StreamRoute.Used));
         }
         if (Seen.Wants("framework.launch-fuelled", parent)) Seen.Note("framework.launch-fuelled", parent, string.Join(", ", Props.needs.Select(need => need.kilograms + " kg " + Label(need))));
     }

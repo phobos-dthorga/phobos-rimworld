@@ -1,8 +1,8 @@
 # Running a works: the flow sheet, the control room and turnarounds: the design of slices hm-s2 and hm-s4 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM330 to HM358. **Designed:** a book of what each plant made and burnt, a
-flow sheet of the whole works, a control room (hm-s2, three pieces), fouling and turnarounds in stages (hm-s4, two pieces).
-**Waits on:** the heat ledger (hm-s1) for the sheet's heat lines alone, and the owner's go.
+**Status (30 Dec 2026):** the book (hm-s2.1, HM330 to HM333) is built in D'thorga Framework 0.1025.0; the flow sheet (hm-s2.2) has its go; the rest is
+designed; rows HM330 to HM358. **Designed:** a control room (hm-s2.3), fouling and turnarounds in stages (hm-s4, two pieces).
+**Waits on:** the heat ledger (hm-s1) for the sheet's heat lines alone, and the owner's go for hm-s2.3 and hm-s4.
 
 **What this is:** the full design of "The works on one screen" and "Turnarounds" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM21, HM22, HM25 and HM26 there). They are one
@@ -16,8 +16,8 @@ unsourced; **[mine]** the agent's arithmetic.
 
 - **The sheet opens from any unit; the control room adds more** [O, by card].
 - **Care put off: output falls, then a part fails** [O, by card]. Never an explosion from neglect alone, and no setting.
-- **Nothing of ours remembers how much a plant made** [code]. A plant keeps its readings for 48 hours, and its log has no quantities. A
-  pipe net keeps no flow either: "pipes hold nothing". So **the book of the works comes first** (HM330), and three designs need it: this
+- **Nothing of ours remembered how much a plant made** [code]. A plant kept its readings for 48 hours, and its log has no quantities. A
+  pipe net keeps no flow either: "pipes hold nothing". So **the book of the works came first** (HM330), and three designs need it: this
   one, [scale-up](../world/scale-up.md), and the turnaround's own clock.
 - **The vehicles' flow sheet is drawn for vehicles only** [code]. Its rules (fitting, marks that drift along a line, tones) hold no
   vehicle and sit in the core already; its panel and its layout Def do not carry over.
@@ -31,6 +31,20 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM331 | **Six quadrums are kept** [A]: the last whole year, the one before it in part, and the one under way. Saved in a few numbers a good; a plant with none of a good writes nothing | **Stops** a save growing for ever | None |
 | HM332 | **The pipes tell what passed**: each look already works out what every port gave and took [code, `SteadyLook`]; the sum for the last day is kept by run and by port, and is not saved | **Lets** the sheet name each stream | None |
 | HM333 | **A book starts empty.** A works older than this feature says "since the 5th of Jugust", never a made-up year | **Stops** a false figure | None |
+
+**As built (Framework 0.1025.0), where the rows left it open** [A]:
+
+- **It is written by substance, not by item**: hydrogen by pipe and by flask is one line, and what goes in can be weighed against what comes out. Chemfuel
+  shows as its cuts. Air drawn in, and what goes up a flue, is in no store and in no line.
+- **What boiled off, leaked or was let out has a line of its own**, Lost, so a book that does not add up says why.
+- **Working means making**: something came into a store its own devices make into. A converter kept hot with no hydrogen stands with nothing to work with.
+- **Three causes beside the row's five**: switched off by the player, broken or stopped by a stage of its readings, and warming up or running out.
+- **An empty hopper whose goods lie about the map waits for hands**, not for goods.
+- **HM332 is kept by store, by way and by good**, hour by hour for a day (`PlantBook.Streams`), so a run's flow is its stores' together. A pipe laid anew
+  forgets nothing. After a load the figures are worked out over the hours counted since.
+- **What passes says how it came** (`Passage`): by pipe, by hand, from its well, from another mod's network, or used by the building itself. The flow sheet
+  draws its lines from that.
+- **It is in the plant's window**, under Book; the figures are drawn by `PlantBooks`, whose picture is the scene `plant-book-year`.
 
 ## The flow sheet (hm-s2.2; HM334 to HM339)
 

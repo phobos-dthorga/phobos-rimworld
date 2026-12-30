@@ -30,7 +30,7 @@ public sealed class Window_PhobosPlant : KitPanel
     readonly Texture2D? painting;
     /// <summary>The readings' figures in words, made again only when the plant has been looked at.</summary>
     readonly string[] values;
-    int valuesOf = -1, chosen;
+    int valuesOf = -1, chosen, bookSpan;
     Vector2 scroll;
     float sideHeight;
 
@@ -222,6 +222,8 @@ public sealed class Window_PhobosPlant : KitPanel
             foreach (PlantHatch hatch in comp.Hatches) DrawHatch(ref y, inner.width, hatch, run);
             y += Gap;
         }
+        PlantBooks.Draw(ref y, inner.width, comp, ref bookSpan);
+        y += Gap;
         PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Parts".Translate());
         DrawMendLevel(ref y, inner.width);
         for (int i = 0; i < def.plant.parts.Count; i++) DrawPart(ref y, inner.width, def.plant.parts[i], (float)run.HealthOf(i));

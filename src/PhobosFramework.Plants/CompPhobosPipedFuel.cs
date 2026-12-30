@@ -79,7 +79,7 @@ public class CompPhobosPipedFuel : ThingComp, ISteadyLook
         double perKilogram = UnitsPerKilogram(), held = run.Held(vessel), room = Math.Max(0, fuel.Props.fuelCapacity - fuel.Fuel);
         double kilograms = PipedFuelRule.Kilograms(held, room, perKilogram);
         if (kilograms <= 0) return;
-        double taken = run.Shovel(vessel, substances, kilograms);
+        double taken = run.Shovel(vessel, substances, kilograms, new Passage(StreamRoute.Used));
         if (taken <= 0) return;
         fuel.Refuel((float)(taken * perKilogram));
         // Seen in play (row 2703, Framework 0.774.0): a burner's fuel tank topped up from its day tank by pipe.

@@ -74,6 +74,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
     PlantRun? run;
     bool tried;
     List<string>? saved;
+    /// <summary>Its book as the save held it, until the plant is made (Framework 0.1025.0).</summary>
+    List<string>? savedBook;
     int lookedTick = -1;
     HistoryRing?[] histories = Array.Empty<HistoryRing?>();
     /// <summary>Since when each reading has been in its stage, and what it last read. Derived, never saved; the stages are the machine model's (Framework 0.831.0).</summary>
@@ -160,7 +162,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
     {
         if (Run is not { } run) return;
         int store = run.Spec.Vessel(vessel), what = run.SubstanceOf(substance);
-        if (store >= 0 && what >= 0) run.Put(store, what, kilograms);
+        if (store >= 0 && what >= 0) run.Put(store, what, kilograms, new Passage(StreamRoute.Network, substance));
     }
     /// <summary>What a reading read at the last look.</summary>
     public double Reading(int reading) => reading < readings.Length ? readings[reading] : 0;
@@ -384,6 +386,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
             }
             int at = plant.Spec.Vessel(port.vessel);
             double toxic = ToxicRelease.CellsOf(plant, at, plant.Held(at));
+            plant.Drain(at, plant.Held(at));
             Array.Clear(vessel.Moles);
             if (parent.Spawned) ToxicRelease.Let(parent, parent.Map, toxic, atOnce: true);
         }
@@ -405,6 +408,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         Refit();
         if (saved != null) PlantRecord.Read(run, saved);
         saved = null;
+        if (savedBook != null) run.Book.Read(savedBook);
+        savedBook = null;
         KeepAllowed();
         int count = def.plant.readings.Count;
         if (histories.Length != count) histories = new HistoryRing?[count];
@@ -586,7 +591,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
                 PlantGood good = hatch.goods[heldFor];
                 if (!TwoWayHatchRule.Emptied(PlantHands.StockOf(this, hatch, good).held, good.Kilograms)) continue;
                 double left = PlantHands.Stock(this, hatch).held;
-                if (left > 0) plant.Shovel(plant.Spec.Vessel(hatch.vessel), hatch.Substances(plant), left);
+                if (left > 0) plant.Shovel(plant.Spec.Vessel(hatch.vessel), hatch.Substances(plant), left, Passage.Lost);
             }
             emptying.Remove(hatch.vessel);
             filledWith.Remove(hatch.vessel);
@@ -734,11 +739,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         double hours = ElapsedRule.Hours(now, lookedTick, MostHours);
         lookedTick = now;
         if (hours <= 0 || !parent.Spawned || Run is not { } plant) return;
+        PlantBooks.Turn(plant.Book, parent.Map);
         bool stopped = StoppedByStage();
         bool hasPower = HasPower && !stopped;
         foreach (PlantWell well in Props.plant!.wells)
         {
-            if (hasPower || well.unpowered) plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * hours / 24);
+            if (hasPower || well.unpowered) plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * hours / 24,
+                new Passage(StreamRoute.Well, well.substance));
         }
         List<PlantLink> links = Props.plant.links;
         if (linkTrouble.Length != links.Count) linkTrouble = new string?[links.Count];
@@ -756,6 +763,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
         if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)((demandKilowatts + SideKilowatts + LineKilowatts) * 1000 / PowerUnits.RealWattsPerGameWatt));
+        SeeStanding(plant, hours, hasPower, stopped);
         double seconds = hours * 3600;
         if (!plant.Resting || plant.GivenOff != 0) LostWatts = Math.Max(0, plant.GivenOff / seconds);
         // What the heated pipes took of its spare heat went into them, not the room (card tf8-line-power).
@@ -772,6 +780,31 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         sounds?.Look(hours);
         Mending.Look();
         if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
+    }
+
+    /// <summary>How it stands now, and since when, game ticks (Framework 0.1025.0, HM330): since a load at the earliest, as neither is saved.</summary>
+    [Unsaved]
+    PlantStanding standing;
+    [Unsaved]
+    int standingSince = -1;
+    public PlantStanding Standing => standing;
+    /// <summary>The hours it has stood so.</summary>
+    public double StandingHours => standingSince < 0 ? 0 : (Find.TickManager.TicksGame - standingSince) / (double)GenDate.TicksPerHour;
+
+    /// <summary>Works out whether it works or what stops it, and writes these hours and its electricity in the book.</summary>
+    void SeeStanding(PlantRun plant, double hours, bool hasPower, bool stopped)
+    {
+        PlantStanding now = PlantStandingRule.Of(plant, hours, hasPower, stopped);
+        // What it lacks lies about the map: it waits for somebody to bring it.
+        if (now is { Cause: PlantCause.NoFeed, Vessel: >= 0 } && PlantHands.CouldBring(this, plant.Spec.vessels[now.Vessel].key)) now = now with { Cause = PlantCause.Hands };
+        if (now != standing || standingSince < 0) standingSince = Find.TickManager.TicksGame;
+        standing = now;
+        plant.Book.Stood(now.Cause, hours);
+        // All it draws: its own devices, a heated store's heater, its share of a heated line, and what it draws idle.
+        if (power != null && hasPower) plant.Book.Used(PowerUnits.FromGameWatts(-power.PowerOutput) / 1000 * hours);
+        // Seen in play (row 3900): a plant's hours written in its book, once for each cause.
+        if (now.Cause != PlantCause.None && Seen.Wants("framework.plant-book", parent, now.Cause.ToString()))
+            Seen.Note("framework.plant-book", parent, parent.def.defName, now.Cause.ToString());
     }
 
     /// <summary>Notes a batch moving on, for the test list (Framework 0.1023.0): each step as it is entered, a batch finished, and what one waits for.</summary>
@@ -1112,6 +1145,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine, IPlantS
         List<string>? lines = Scribe.mode == LoadSaveMode.Saving && run != null ? PlantRecord.Write(run) : saved;
         Scribe_Collections.Look(ref lines, "PhobosPlant_state", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.Saving) saved = lines;
+        List<string>? book = Scribe.mode == LoadSaveMode.Saving && run != null ? run.Book.Write() : savedBook;
+        Scribe_Collections.Look(ref book, "PhobosPlant_book", LookMode.Value);
+        if (Scribe.mode != LoadSaveMode.Saving) savedBook = book;
         IReadOnlyList<ReadingSpec> specs = Readings;
         if (histories.Length != specs.Count) histories = new HistoryRing?[specs.Count];
         for (int i = 0; i < specs.Count; i++)

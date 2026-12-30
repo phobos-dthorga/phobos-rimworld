@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>What a plant is doing or what stops it, and the store that is about, by its place; -1 for none.</summary>
+public readonly record struct PlantStanding(PlantCause Cause, int Vessel = -1);
+
+/// <summary>
+/// Whether a plant works, and if not, why (Framework 0.1025.0; docs/development/machines-and-chemistry/running-a-works.md, HM330 and HM338). It works while
+/// something comes into a store it makes into; a fire kept in, or a bed kept hot with nothing to feed it, makes nothing and is no work. Game-free.
+/// </summary>
+public static class PlantStandingRule
+{
+    /// <summary>A store this near full, or this near empty, as a share of its room, is full or empty.</summary>
+    const double FullShare = 0.99, EmptyShare = 0.005;
+    /// <summary>Less than this many kilograms an hour is nothing made.</summary>
+    const double LeastMade = 1e-4;
+
+    /// <summary>The stores a plant's own devices make into, and those they draw from, each once.</summary>
+    public static (int[] products, int[] feeds) StoresOf(PlantSpec spec)
+    {
+        var products = new List<int>();
+        var feeds = new List<int>();
+        void Note(List<int> into, string vessel)
+        {
+            int at = vessel == "" || vessel == PlantSpec.OpenAir ? -1 : spec.Vessel(vessel);
+            if (at >= 0 && spec.vessels[at].store && !into.Contains(at)) into.Add(at);
+        }
+        foreach (DeviceSpec device in spec.devices)
+        {
+            // A wall or a valve on a store is no making: it lets heat or a full store's gas go.
+            if (device.kind is ProcessDeviceKind.Wall) continue;
+            Note(feeds, device.kind is ProcessDeviceKind.Valve ? "" : device.from);
+            Note(products, device.to);
+            foreach (OutletSpec outlet in device.outlets) Note(products, outlet.vessel);
+        }
+        return (products.ToArray(), feeds.ToArray());
+    }
+
+    /// <summary>
+    /// How a plant stands now, after it was worked out for <paramref name="hours"/>.
+    /// </summary>
+    /// <param name="powered">It has its electricity, or needs none.</param>
+    /// <param name="stopped">A stage of its readings or a hard hit stops it.</param>
+    public static PlantStanding Of(PlantRun run, double hours, bool powered, bool stopped)
+    {
+        if (run.Plant.Devices.Count == 0) return new PlantStanding(PlantCause.None);
+        if (run.Made > LeastMade * hours) return new PlantStanding(PlantCause.Working);
+        if (stopped) return new PlantStanding(PlantCause.Broken);
+        if (run.ShutOff) return new PlantStanding(PlantCause.SwitchedOff);
+        if (!powered) return new PlantStanding(PlantCause.NoPower);
+        if (run.Batch is { } batch)
+        {
+            // A batch under way works through all its steps, though only the last gives anything.
+            if (batch is { Now: not null, Waiting: null }) return new PlantStanding(PlantCause.Working);
+            if (batch.Waiting is { } need)
+            {
+                string vessel = run.Spec.readings[run.Spec.Reading(need.reading)].vessel;
+                int at = vessel == "" ? -1 : run.Spec.Vessel(vessel);
+                return new PlantStanding(Array.IndexOf(run.Products, at) >= 0 ? PlantCause.Full : PlantCause.NoFeed, at);
+            }
+            if (run.NoMoreBatches) return new PlantStanding(PlantCause.SwitchedOff);
+        }
+        if (run.WantsLighting()) return new PlantStanding(PlantCause.Hands);
+        foreach (int product in run.Products)
+        {
+            if (PlantReading.Full(run.Plant.Vessels[product]) >= FullShare) return new PlantStanding(PlantCause.Full, product);
+        }
+        foreach (int feed in run.Feeds)
+        {
+            if (Drawn(run, feed) && Bare(run.Plant.Vessels[feed])) return new PlantStanding(PlantCause.NoFeed, feed);
+        }
+        for (int p = 0; p < run.Health.Length; p++)
+        {
+            if (run.HealthOf(p) <= 0) return new PlantStanding(PlantCause.Broken);
+        }
+        return new PlantStanding(PlantCause.Warming);
+    }
+
+    /// <summary>Whether some device that is there and not switched off draws on a store: the lime kiln's oil burner draws on nothing until it is fitted.</summary>
+    static bool Drawn(PlantRun run, int store)
+    {
+        foreach (ProcessDevice device in run.Plant.Devices)
+        {
+            if (device.From == store && device.Working > 0 && device.Rating > 0 && device.Kind is not (ProcessDeviceKind.Wall or ProcessDeviceKind.Valve)) return true;
+        }
+        return false;
+    }
+
+    static bool Bare(ProcessVessel store) => store.AllMoles() <= (double.IsInfinity(store.Room) ? 0 : store.Room) * EmptyShare;
+}

@@ -1,0 +1,142 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
+using Phobos.Framework.Rules;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.Plants;
+
+/// <summary>
+/// A plant's book on the screen (Framework 0.1025.0; docs/development/machines-and-chemistry/running-a-works.md, HM330 to HM333): its lines in the player's words, and
+/// their place in the plant's window. The figures are <see cref="PlantBook"/>'s.
+/// </summary>
+public static class PlantBooks
+{
+    const float RowHeight = 21f, Indent = 8f;
+    /// <summary>Less than this passed and it is not worth a line, kilograms.</summary>
+    const double LeastShown = 0.05;
+
+    /// <summary>One line: what it is and its figure; a heading has no figure.</summary>
+    public readonly record struct Line(string Label, string Figure, Color Colour, string? Tip = null)
+    {
+        public bool Heading => Figure.Length == 0;
+    }
+
+    /// <summary>The spans the window offers: how many quadrums back the last one is, and how many there are.</summary>
+    static readonly (int back, int count)[] Spans = { (0, 1), (1, 1), (1, PlantBook.Year) };
+
+    /// <summary>Tells a book the time where its plant stands.</summary>
+    public static void Turn(PlantBook book, Map map)
+    {
+        long local = Find.TickManager.TicksAbs + (map.Tile.Valid ? GenDate.LocalTicksOffsetFromLongitude(Find.WorldGrid.LongLatOf(map.Tile).x) : 0);
+        book.Turn(Find.TickManager.TicksAbs, (int)(local / GenDate.TicksPerQuadrum), Find.TickManager.TicksGame / (double)GenDate.TicksPerHour);
+    }
+
+    /// <summary>The book's section of a plant's window: which span, since when, and its lines.</summary>
+    public static void Draw(ref float y, float width, CompPhobosPlant comp, ref int span)
+    {
+        if (comp.Run is not { } run) return;
+        PlantBook book = run.Book;
+        PhobosWidgets.Section(ref y, 0f, width, "PhobosPlant_Book".Translate());
+        string[] names = { "PhobosPlant_BookNow".Translate(), "PhobosPlant_BookLast".Translate(), "PhobosPlant_BookYear".Translate() };
+        float each = (width - Indent - 6f) / Spans.Length - 4f;
+        for (int i = 0; i < Spans.Length; i++)
+        {
+            if (KitRows.Toggle(new Rect(Indent + i * (each + 4f), y, each, 22f), names[i], span == i, "PhobosPlant_BookTip".Translate())) span = i;
+        }
+        y += 26f;
+        BookPage page = book.Sum(Spans[span].back, Spans[span].count);
+        Vector2 where = comp.parent.Map.Tile.Valid ? Find.WorldGrid.LongLatOf(comp.parent.Map.Tile) : Vector2.zero;
+        string since = book.Since < 0 ? "" : "PhobosPlant_BookSince".Translate(GenDate.DateFullStringAt(book.Since, where).Named("DATE")).Resolve();
+        DrawLines(ref y, width, Lines(page, SubstanceLabel, run.Plant.Devices.Count > 0), since);
+        if (!page.Empty && Seen.Wants("framework.plant-book-shown", comp.parent, span.ToString()))
+            Seen.Note("framework.plant-book-shown", comp.parent, comp.parent.def.defName, span.ToString());
+    }
+
+    public static string SubstanceLabel(string substance) => DefDatabase<PhobosSubstanceDef>.GetNamedSilentFail(substance)?.label ?? substance;
+
+    /// <summary>A page's lines, with only what is not nothing.</summary>
+    public static List<Line> Lines(BookPage page, Func<string, string> label, bool works)
+    {
+        var lines = new List<Line>();
+        Goods(lines, "PhobosPlant_BookIn".Translate(), page.In, label);
+        Goods(lines, "PhobosPlant_BookOut".Translate(), page.Out, label);
+        if (page.Lost >= LeastShown) lines.Add(new Line("PhobosPlant_BookLost".Translate(), Kilograms(page.Lost), Color.white, "PhobosPlant_BookLostTip".Translate()));
+        int before = lines.Count;
+        Energy(lines, "PhobosPlant_BookPower".Translate(), page.Power, null);
+        Energy(lines, "PhobosPlant_BookFuel".Translate(), page.Fuel, null);
+        Energy(lines, "PhobosPlant_BookGiven".Translate(), page.Given, "PhobosPlant_BookGivenTip".Translate());
+        Energy(lines, "PhobosPlant_BookTaken".Translate(), page.Taken, null);
+        if (lines.Count > before) lines.Insert(before, new Line("PhobosPlant_BookEnergy".Translate(), "", KitColours.Quiet));
+        double hours = page.AllHours();
+        if (!works || hours <= 0) return lines;
+        lines.Add(new Line("PhobosPlant_BookHours".Translate(), "", KitColours.Quiet));
+        foreach (PlantCause cause in Enum.GetValues<PlantCause>())
+        {
+            double stood = page.HoursOf(cause);
+            if (stood < 0.05) continue;
+            lines.Add(new Line(PlantWords.Cause(cause).CapitalizeFirst(), "PhobosPlant_BookShare".Translate(Time(stood).Named("TIME"), ((float)(stood / hours)).ToStringPercent().Named("SHARE")).Resolve(),
+                PlantWords.CauseColour(cause)));
+        }
+        return lines;
+    }
+
+    static void Goods(List<Line> lines, string heading, Dictionary<string, double> goods, Func<string, string> label)
+    {
+        if (!goods.Values.Any(kilograms => kilograms >= LeastShown)) return;
+        lines.Add(new Line(heading, "", KitColours.Quiet));
+        foreach (KeyValuePair<string, double> good in goods.OrderByDescending(good => good.Value))
+        {
+            if (good.Value >= LeastShown) lines.Add(new Line(label(good.Key).CapitalizeFirst(), Kilograms(good.Value), Color.white));
+        }
+    }
+
+    static void Energy(List<Line> lines, string label, double kilowattHours, string? tip)
+    {
+        if (kilowattHours >= 0.05) lines.Add(new Line(label, "PhobosPlant_BookKilowattHours".Translate(Figure(kilowattHours).Named("VALUE")).Resolve(), Color.white, tip));
+    }
+
+    public static string Kilograms(double kilograms) => "PhobosPlant_Kilograms".Translate(Figure(kilograms).Named("VALUE")).Resolve();
+
+    /// <summary>A figure with a decimal while it is small.</summary>
+    public static string Figure(double value) => value.ToString(value < 10 ? "0.0" : "N0");
+
+    /// <summary>Hours in the game's own words: "3.4 days".</summary>
+    static string Time(double hours) => ((int)(hours * GenDate.TicksPerHour)).ToStringTicksToPeriod(allowSeconds: false);
+
+    /// <summary>Draws a page's lines, and under them when the book was begun; a page with nothing says so.</summary>
+    public static void DrawLines(ref float y, float width, List<Line> lines, string since)
+    {
+        if (lines.Count == 0) y += KitText.Empty(new Rect(4f, y - 2f, width - 4f, 40f), "PhobosPlant_BookEmpty".Translate());
+        foreach (Line line in lines)
+        {
+            var row = new Rect(Indent, y, width - Indent - 6f, RowHeight);
+            if (line.Heading)
+            {
+                using (new TextBlock(GameFont.Tiny, TextAnchor.LowerLeft, line.Colour)) Widgets.Label(row, line.Label);
+                y += RowHeight;
+                continue;
+            }
+            float figure;
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleRight, line.Colour))
+            {
+                figure = Text.CalcSize(line.Figure).x + 2f;
+                Widgets.Label(new Rect(row.xMax - figure, row.y, figure, row.height), line.Figure);
+            }
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(row.x + 6f, row.y, row.width - figure - 14f, row.height), line.Label.Truncate(row.width - figure - 14f));
+            if (line.Tip != null) TooltipHandler.TipRegion(row, line.Tip);
+            y += RowHeight;
+        }
+        if (since.Length == 0) return;
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet))
+        {
+            float height = Text.CalcHeight(since, width - Indent - 6f);
+            Widgets.Label(new Rect(Indent, y + 2f, width - Indent - 6f, height), since);
+            y += height + 4f;
+        }
+    }
+}
