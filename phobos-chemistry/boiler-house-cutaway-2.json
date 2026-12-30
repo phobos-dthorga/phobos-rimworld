@@ -1,0 +1,51 @@
+{
+  "file": "boiler-house-cutaway-2.png",
+  "sha256": "9959b498537b052d5b280949fc2a891ee7273ab9d1d3e7239d8a09ea26fbd622",
+  "date": "2026-12-31T09:29:54",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's great BOILER HOUSE, where four fires boil water so that its steam can drive a whole works, cut open across all four boilers so that their insides can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; this is its far larger sister, with a different layout.\n\nLandscape canvas, the building filling about 94 percent of the width and height. FOUR BOILERS ALL ALIKE stand side by side in one long row of warm red-brown brickwork, evenly spaced, each seen END ON. Each boiler is two things, one above the other: ABOVE, a big round steel DRUM, a PERFECT CIRCLE with thick steel walls painted muted dark green outside, cut open, with one round empty hollow; nine small round steel tube ends, in three rows of three, stand in the lower half of the hollow, drawn in front of it. BELOW, a FIREBOX lined with pale cream firebrick, cut open, a plain rectangle with a flat top, with one wide empty hollow; a flat black iron grate crosses the hollow low down, with a clear empty gap above and below it. ABOVE all four drums: one long straight level pipe wrapped in pale cream lagging with thin steel bands, joined to the top of each drum by a short bolted steel stub, running right and leaving at the picture's right edge, ending in a bolted flange. AT THE FAR LEFT, rising from the brickwork to the picture's top edge: one tall straight wide steel CHIMNEY, cut open along its whole length, with one tall narrow empty hollow. AT THE FAR RIGHT, on the floor: a square steel WATER TANK cut open with its own empty hollow, and beside it a small round closed electric pump. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of all four drums behind their tube ends, the inside of all four fireboxes above and below their grates, the inside of the chimney, and the inside of the water tank. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: muted dark green painted steel, warm red-brown brick, pale cream firebrick, worn grey steel with bolted flanges, black iron, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe. Rich, careful detail in the bricks, bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, flames, glow, smoke, steam, bubbles, water, wood, coal, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/power-house-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2313,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 777
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3685
+  },
+  "cost_usd": 0.0573,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 36.4,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

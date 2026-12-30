@@ -1,0 +1,51 @@
+{
+  "file": "cooling-tower-cutaway-2.png",
+  "sha256": "3ef88f2b21429493d90fb1bb871e9ef8939710b82c0f3e5ae75fcbebd8d56fc6",
+  "date": "2026-12-31T09:27:33",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a great concrete COOLING TOWER, cut open so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different thing.\n\nLandscape canvas, the tower standing in the middle and filling about 94 percent of the height; it is as wide at its foot as it is tall. Its SHELL is one smooth thin wall of pale weathered concrete, cut straight through: very wide at the bottom, drawn in at a waist two thirds of the way up, and opening a little again to a thick rim at the open top. Only the left wall and the right wall are seen, cut through as two smooth thick curved bands, with one very large tall empty hollow between them, open at the top. The shell stands on short thick slanting concrete LEGS at its left foot and its right foot, with open white gaps between them where air comes in. ACROSS the hollow, low down, just above the legs: a deep band of PACKING, three level rows of thin wooden slats set close together, drawn in front of the hollow. Just above the packing one straight level steel pipe runs right across with a row of small round nozzles under it. UNDER the legs: a wide shallow BASIN of thick pale concrete, cut open, with one wide low empty hollow that runs its whole width. On the LEFT of the basin a thick pipe wrapped in pale cream lagging, with one faded warm orange band, comes from the picture's left edge, goes up beside the leg and joins the level pipe with the nozzles. On the RIGHT of the basin a bare steel pipe with one faded blue band leaves at the picture's right edge from a small closed pump.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the shell from the packing to the open top, the gaps behind the packing's slats, and the inside of the basin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale weathered concrete, brown wooden slats, worn grey steel with bolted flanges, pale cream pipe lagging, two faded painted bands. Rich, careful detail in the concrete, slats and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo steam, cloud, smoke, water, drops, ladder lying loose, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/power-house-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2264,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 728
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3636
+  },
+  "cost_usd": 0.0571,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 39.1,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
