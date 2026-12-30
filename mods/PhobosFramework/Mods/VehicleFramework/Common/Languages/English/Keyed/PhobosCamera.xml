@@ -3,10 +3,10 @@
   <!-- An aircraft's camera over a map, and what was seen of a strike (Framework 0.940.0; JS9 and JS15 in
        docs/development/vehicle-f35b-signature-sensors.md). -->
   <PhobosCamera_Keep>Keep camera on</PhobosCamera_Keep>
-  <PhobosCamera_KeepDesc>Keep the camera on a spot, a person or a vehicle within {CELLS} cells. It follows what moves, by day and, by heat, at night, and uncovers open ground it has not seen before. Smoke, fog and heavy snow blind it, and it sees through no roof.\n\nLeft alone, it looks at the ground beneath the aircraft and turns to the target of an attack run.</PhobosCamera_KeepDesc>
+  <PhobosCamera_KeepDesc>Keep the camera on a spot, a person or a vehicle within {CELLS} cells. It follows what moves, by day and, by heat, at night, and uncovers open ground it has not seen before. Smoke, fog and heavy snow blind it, and it sees through no roof.\n\nLeft alone, it looks at the ground beneath the aircraft, or at the middle of the circle a gunship flies, and turns to the target of an attack run.</PhobosCamera_KeepDesc>
   <PhobosCamera_KeepDescLight>It lights the target of a laser-guided bomb, unless it is kept on another place.</PhobosCamera_KeepDescLight>
   <PhobosCamera_Free>Let camera go</PhobosCamera_Free>
-  <PhobosCamera_FreeDesc>Stop keeping the camera on one place. It looks at the ground beneath the aircraft again, and turns to the target of an attack run.</PhobosCamera_FreeDesc>
+  <PhobosCamera_FreeDesc>Stop keeping the camera on one place. It looks where it likes again: at the ground beneath the aircraft, or at the middle of the circle a gunship flies. It turns to the target of an attack run.</PhobosCamera_FreeDesc>
   <PhobosCamera_RefuseOut>The {VEHICLE}'s camera cannot look: {WHY}.</PhobosCamera_RefuseOut>
   <PhobosCamera_RefuseFar>Too far away: the camera sees {CELLS} cells from the aircraft.</PhobosCamera_RefuseFar>
   <PhobosCamera_MsgKept>The {VEHICLE}'s camera is on {TARGET}.</PhobosCamera_MsgKept>

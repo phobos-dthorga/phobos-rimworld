@@ -77,7 +77,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 | --- | --- | --- | --- |
 | V-22 Osprey (ours) | Our flight | Its own | Everything on this page: hook, ropes, hoist, guns that take a run, upgrades |
 | C-27J Spartan (ours) | Our flight, on wings | Its own | Hold and ramp, airdrops, LAPES, ramp bombs, a side gun, a fire tank |
-| AC-130U Spooky II (ours) | Our flight, on wings | Its own | Up to three side guns that share targets; no ramp bombs, warning receiver or flares |
+| AC-130U Spooky II (ours) | Our flight, on wings | Its own | Up to three side guns that share targets and find the range, and sensors that guide them; no ramp bombs, warning receiver or flares |
 | Mosquito, Cherokee, Louie (Vanilla Vehicles Expanded) | Ours with the setting, else Vehicle Framework | StockRotorcraft | Hooks on the Cherokee and Louie |
 | Frog, Toad, Goliath (Vanilla Vehicles Expanded) | Vehicle Framework | StockThrustLift | Lift by thruster; lopsided thrust on fuel |
 | Harrier | Its fixed-wing framework | FixedWingJet | Avionics, dodge scaling, salvo, parts bill |

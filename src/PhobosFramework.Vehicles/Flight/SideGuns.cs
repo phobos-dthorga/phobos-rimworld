@@ -39,6 +39,10 @@ public class PhobosSideGunExtension : DefModExtension
     /// <see cref="PhobosSharedTargetTurret"/> alone.</summary>
     public bool handLoaded;
 
+    /// <summary>It fires shells whose first land wide at each new place, and are corrected onto it (Framework 0.1009.0; <see cref="RangingRule"/>). Read by
+    /// <see cref="PhobosSharedTargetTurret"/> alone.</summary>
+    public bool walksOntoTarget;
+
     /// <summary>How many people it takes to load it at its full speed, where it is loaded by hand.</summary>
     public int handsForFullSpeed = 1;
 
@@ -54,21 +58,17 @@ public class PhobosSideGunExtension : DefModExtension
 
 /// <summary>
 /// On a vehicle's Def: its side guns share a fire control (Framework 0.1008.0; GS10 of docs/development/aircraft/vehicle-ac130u.md). Its
-/// <see cref="PhobosSharedTargetTurret"/> guns fire on as many targets at once as there are sensors with somebody at them. Without this extension each
-/// gun picks for itself.
+/// <see cref="PhobosSharedTargetTurret"/> guns fire on as many targets at once as sensors guide them now (<see cref="AircraftSensorSpec.guidesGuns"/>;
+/// until Framework 0.1009.0, as seats at sensors were filled). Without this extension each gun picks for itself.
 /// </summary>
 public class PhobosFireControlExtension : DefModExtension
 {
-    /// <summary>The keys of the seats at its sensors, one target for each with somebody able in it.</summary>
-    public List<string> operatorRoles = new();
-
-    /// <summary>The most targets at once, however many seats there are.</summary>
+    /// <summary>The most targets at once, however many sensors there are.</summary>
     public int mostTargets = 2;
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (operatorRoles.NullOrEmpty()) yield return "PhobosFireControlExtension: name at least one seat under operatorRoles";
         if (mostTargets < 1) yield return "PhobosFireControlExtension: mostTargets must be 1 or more";
     }
 }
@@ -162,7 +162,8 @@ public static class SideGuns
             return "PhobosFlight_SideGunOut".Translate(name, why.Named("REASON")).Resolve();
         }
         if (!gun.HasAmmo) return "PhobosFlight_SideGunEmpty".Translate(name).Resolve();
-        if (gun.targetInfo.IsValid) return "PhobosFlight_SideGunFiring".Translate(name).Resolve();
+        if (gun.targetInfo.IsValid)
+            return (gun is PhobosSharedTargetTurret { RangeShare: < 1f } ? "PhobosFlight_SideGunRanging".Translate(name) : "PhobosFlight_SideGunFiring".Translate(name)).Resolve();
         return (gun.AutoTarget ? "PhobosFlight_SideGunLooking".Translate(name) : "PhobosFlight_SideGunByHand".Translate(name)).Resolve();
     }
 
@@ -219,25 +220,8 @@ public static class SideGuns
     /// <summary>How many targets her sharing guns may be on at once now; without end where her Def names no fire control.</summary>
     public static int Allowed(VehiclePawn vehicle)
     {
-        if (FireControl(vehicle) is not { } control) return int.MaxValue;
-        int operators = 0;
-        foreach (VehicleRoleHandler handler in vehicle.handlers)
-        {
-            if (!control.operatorRoles.Contains(handler.role.key)) continue;
-            foreach (Pawn pawn in handler.thingOwner)
-            {
-                if (!Able(handler, pawn)) continue;
-                operators++;
-                break;
-            }
-        }
-        return SideGunRule.Targets(operators, control.mostTargets);
+        return FireControl(vehicle) is { } control ? SideGunRule.Targets(AircraftSensors.GuidingGuns(vehicle), control.mostTargets) : int.MaxValue;
     }
-
-    /// <summary>Whether this one can do the work of the seat: on the aircraft's side, up and with the use of their hands. Vehicle Framework asks nothing of a
-    /// seat that neither drives nor shoots, which a sensor's is.</summary>
-    static bool Able(VehicleRoleHandler handler, Pawn pawn) =>
-        pawn.Faction == handler.vehicle.Faction && VehicleRoleHandler.CanOperateRole(pawn, handler.role.HandlingTypes | HandlingType.Movement);
 
     /// <summary>How many able people are at this gun.</summary>
     public static int HandsAt(VehicleTurret gun)
@@ -248,7 +232,7 @@ public static class SideGuns
             if (handler.role.TurretIds is not { } guns || !guns.Contains(gun.key)) continue;
             foreach (Pawn pawn in handler.thingOwner)
             {
-                if (Able(handler, pawn)) hands++;
+                if (SeatWork.Able(handler, pawn)) hands++;
             }
         }
         return hands;
@@ -322,6 +306,15 @@ public class PhobosSharedTargetTurret : VehicleTurret
 
     // When it took the target it is on. Not saved: after a load every target counts as taken at once, and the first to give way is the first gun's.
     int takenAt;
+
+    // Where its last shells were laid, how far they have been corrected there, and whether any has been fired there. Not saved: a loaded game finds the range again.
+    IntVec3 laidOn = IntVec3.Invalid;
+    double corrected;
+    bool firedThere;
+
+    /// <summary>The share of its accuracy its next shells have (Framework 0.1009.0; <see cref="RangingRule"/>): 1 once on the target, and always for a gun that
+    /// needs no ranging. Read by <see cref="TurretPace"/>. Not saved, as above.</summary>
+    public float RangeShare { get; private set; } = 1f;
 
     public PhobosSharedTargetTurret()
     {
@@ -417,7 +410,37 @@ public class PhobosSharedTargetTurret : VehicleTurret
     public override void PushTurretToQueue()
     {
         SideGuns.Settle(vehicle, null);
-        if (targetInfo.IsValid) base.PushTurretToQueue();
+        if (!targetInfo.IsValid) return;
+        if (Gun is { walksOntoTarget: true } && vehicle.Spawned) FindRange(targetInfo.Cell);
+        base.PushTurretToQueue();
+    }
+
+    public override void FireTurret()
+    {
+        base.FireTurret();
+        firedThere = true;
+    }
+
+    /// <summary>What the last shells taught, before the next are fired: a place far from theirs is ranged afresh.</summary>
+    void FindRange(IntVec3 target)
+    {
+        bool holds = laidOn.IsValid && RangingRule.Holds((target - laidOn).LengthHorizontal);
+        bool radar = holds && GunSight.RadarSees(vehicle, laidOn);
+        if (!holds) corrected = 0;
+        else if (firedThere) corrected = RangingRule.After(corrected, radar, !radar && GunSight.SeesLanding(vehicle, laidOn));
+        bool measured = GunSight.CameraSees(vehicle, target, measuring: true);
+        (laidOn, firedThere) = (target, false);
+        RangeShare = (float)RangingRule.Accuracy(measured, corrected);
+        TurretPace.Forget(this);
+        string variant = !holds ? measured ? "first-measured" : "first-guessed" : radar ? "corrected-radar" : "corrected-sight";
+        if (Seen.Wants("aircraft.side-gun-ranging", vehicle, key + "-" + variant))
+        {
+            Seen.Note("aircraft.side-gun-ranging", vehicle, key, key + "-" + variant, new[]
+            {
+                new KeyValuePair<string, double>("share", RangeShare), new KeyValuePair<string, double>("accuracy", TurretPace.For(this).accuracy),
+                new KeyValuePair<string, double>("corrected", corrected),
+            });
+        }
     }
 
     public override void ActivateBurstTimer()

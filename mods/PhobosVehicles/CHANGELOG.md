@@ -4,6 +4,27 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.202.0] - 2026-12-30 - Draft
+
+The AC-130U Spooky II's sensors, slice gs-s4 (docs/development/aircraft/vehicle-ac130u.md, "As built: her eyes"), in one commit with D'thorga Framework 0.1009.0, which it needs. The owner's, by card on 30 Dec 2026: "Camera from new, fit the rest" and
+"First shell wide, then closer". How far each sees, what it draws, weighs and costs, and how wide the first shells land are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Every Spooky II carries a heat camera.** With somebody in the infrared operator's seat, its guns aim at night as they do by day, and the camera shows open ground nobody has seen yet.
+- **A television set, as an upgrade.** With the television operator at it, the guns can take one more target at once. Its laser brings the first big shells closer and marks targets for laser-guided bombs. It sees half as far in the dark.
+- **A strike radar, as an upgrade.** With the fire control officer at it, the guns can take one more target at once. It sees through smoke, fog, snow and darkness, puts the second big shell on target, and finds convoys on the move. It starts on standby: while it sends, other factions' radar sites can hear it.
+
+### Changed
+
+- **The first 40 and 105 mm shells at a new place land wide, and the next ones closer.** The crew corrects by eye over about four shells or clips, and a target that runs has to be found again.
+- **A second target at once needs two sensors at work**, so it now takes the television set or the strike radar. Before, two people in the operators' seats were enough.
+
+### Save compatibility
+
+- Safe to update mid-game. A Spooky II you already have gets its heat camera by itself.
+- Before you go back to an older version, take the television set and the strike radar off.
+
 ## [0.201.0] - 2026-12-30 - Draft
 
 The AC-130U Spooky II's three guns, slice gs-s3 (docs/development/aircraft/vehicle-ac130u.md, "As built: her guns"), in one commit with D'thorga Framework 0.1008.0, which it needs. The owner's, by card on 30 Dec 2026: each gun

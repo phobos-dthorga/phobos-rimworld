@@ -54,10 +54,25 @@ public class AircraftSensorSpec
     /// laser-guided bomb where it looks. A pilot's display: reachCells is how far round the aircraft it shows the ground in clear air.</summary>
     public float reachCells, seesCells;
     public bool lightsTargets;
+    /// <summary>A camera that needs some light (Framework 0.1009.0): how far off it looks in the dark, cells. 0: as far as by day.</summary>
+    public float darkReachCells;
+    /// <summary>A camera with a laser that measures how far off its target is, for her guns (Framework 0.1009.0; <see cref="GunSight"/>).</summary>
+    public bool measuresDistance;
+    /// <summary>What it is called, where its kind's name says too little (Framework 0.1009.0): two cameras aboard one aircraft.</summary>
+    [MustTranslate] public string? label;
+    /// <summary>The key of the seat somebody must sit in for it to work (Framework 0.1009.0). Null: it needs nobody.</summary>
+    public string? operatorRole;
+    /// <summary>It is carried only while this stat of the vehicle is above 0 (Framework 0.1009.0): one an upgrade node fits. Null: always.</summary>
+    public VehicleStatDef? stat;
+    /// <summary>While it works it sees her side guns' targets for them and lets them take one more at once (Framework 0.1009.0; <see cref="GunSight"/>, <see cref="PhobosFireControlExtension"/>).</summary>
+    public bool guidesGuns;
     /// <summary>A radar's figures.</summary>
     public CarriedRadarExtension? radar;
     /// <summary>A data link's figures.</summary>
     public DataLinkSpec? link;
+
+    /// <summary>How far off a camera looks over this map now, cells.</summary>
+    public float ReachNow(Map? map) => darkReachCells > 0f && map != null && PilotView.Dark(map) ? darkReachCells : reachCells;
 
     public IEnumerable<string> ConfigErrors(Func<string, bool>? hasLoad = null, Func<string, bool>? hasRole = null)
     {
@@ -69,7 +84,10 @@ public class AircraftSensorSpec
         if (kind == SensorKind.Listening && errorDegrees <= 0f) yield return "listening gear needs an error above 0 degrees";
         if (kind == SensorKind.Camera && (reachCells <= 0f || seesCells is <= 0f or > 25f)) yield return "a camera needs how far it looks (reachCells) and how much it shows (seesCells, 25 at most)";
         if (kind == SensorKind.PilotView && reachCells is <= 0f or > 55f) yield return "a pilot's display needs how far round it shows the ground (reachCells, 55 at most)";
-        if (kind != SensorKind.Camera && lightsTargets) yield return "only a camera lights targets (lightsTargets)";
+        if (kind != SensorKind.Camera && (lightsTargets || measuresDistance || darkReachCells != 0f))
+            yield return "only a camera lights targets, measures distances and sees less in the dark (lightsTargets, measuresDistance, darkReachCells)";
+        if (radar?.kind == CarriedRadarKind.Strike && (reachCells <= 0f || seesCells is <= 0f or > 25f))
+            yield return "a radar that maps the ground needs how far it looks over a map (reachCells) and how much it shows (seesCells, 25 at most)";
         if (kind == SensorKind.Radar && radar == null) yield return "a sensor of the kind Radar needs its figures (radar)";
         if (radar != null) foreach (string error in radar.ConfigErrors()) yield return error;
         if (kind is SensorKind.NarrowLink or SensorKind.WideLink && link == null) yield return "a sensor of the kind " + kind + " needs its figures (link)";
@@ -166,13 +184,16 @@ public static class AircraftSensors
     static List<AircraftSensorSpec> Own(CompPhobosVehicleSystems comp) =>
         Testing(comp.Vehicle) ? shown.Contains(comp.Vehicle.thingIDNumber) ? testSetShown : testSet : comp.Props.loadout?.avionics?.sensors ?? none;
 
+    /// <summary>Whether it is aboard: always, or once the upgrade that fits it is there.</summary>
+    static bool Has(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) => sensor.stat == null || comp.Vehicle.GetStatValue(sensor.stat) > 0f;
+
     /// <summary>Every sensor of this kind she carries, working or not, added to <paramref name="into"/> (cleared first).</summary>
     public static void Carried(VehiclePawn? vehicle, SensorKind kind, List<AircraftSensorSpec> into)
     {
         into.Clear();
         if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return;
         foreach (AircraftSensorSpec sensor in Own(comp))
-            if (sensor.kind == kind) into.Add(sensor);
+            if (sensor.kind == kind && Has(comp, sensor)) into.Add(sensor);
         foreach (PhobosVehicleFittingDef def in comp.Fittings.FittedDefs())
             if (def.GetModExtension<AircraftSensorExtension>() is { } added)
                 foreach (AircraftSensorSpec sensor in added.sensors)
@@ -185,7 +206,7 @@ public static class AircraftSensors
         if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return null;
         List<AircraftSensorSpec> own = Own(comp);
         for (int i = 0; i < own.Count; i++)
-            if (own[i].kind == kind && (!working || Works(comp, own[i]))) return own[i];
+            if (own[i].kind == kind && Has(comp, own[i]) && (!working || Works(comp, own[i]))) return own[i];
         foreach (PhobosVehicleFittingDef def in comp.Fittings.FittedDefs())
         {
             if (def.GetModExtension<AircraftSensorExtension>() is not { } added) continue;
@@ -200,7 +221,21 @@ public static class AircraftSensors
 
     static bool Works(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) =>
         comp.PartEfficiency(sensor.role, 1f) >= WorkingFrom
-        && (sensor.load == null || comp.Vehicle.Faction is not { IsPlayer: true } || comp.LoadNamed(sensor.load) == null || comp.LoadActive(sensor.load));
+        && (sensor.load == null || comp.Vehicle.Faction is not { IsPlayer: true } || comp.LoadNamed(sensor.load) == null || comp.LoadActive(sensor.load))
+        && (sensor.operatorRole == null || SeatWork.Attended(comp.Vehicle, sensor.operatorRole));
+
+    /// <summary>How many of her sensors guide her guns now (Framework 0.1009.0): each that works, a radar only while it sends.</summary>
+    public static int GuidingGuns(VehiclePawn vehicle)
+    {
+        if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return 0;
+        int guiding = 0;
+        foreach (AircraftSensorSpec sensor in Own(comp))
+        {
+            if (!sensor.guidesGuns || !Has(comp, sensor) || !Works(comp, sensor)) continue;
+            if (sensor.radar == null || CarriedRadars.Transmitting(vehicle, sensor.radar)) guiding++;
+        }
+        return guiding;
+    }
 
     /// <summary>The working sensor of this kind, or null.</summary>
     public static AircraftSensorSpec? Working(VehiclePawn? vehicle, SensorKind kind) => First(vehicle, kind, working: true);
@@ -241,16 +276,21 @@ public static class AircraftSensors
     {
         if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return null;
         List<string>? says = null;
-        for (SensorKind kind = SensorKind.HeatWarning; kind <= SensorKind.Camera; kind++)
+        for (SensorKind kind = SensorKind.Radar; kind <= SensorKind.Camera; kind++)
         {
             Carried(vehicle, kind, listed);
-            if (listed.Count == 0) continue;
-            bool works = listed.Exists(sensor => Works(comp, sensor));
-            string name = ("PhobosSensor_" + kind).Translate().Resolve();
-            (says ??= new List<string>()).Add(works ? name : "PhobosSensor_Out".Translate(name.Named("SENSOR"), Why(comp, listed[0]).Named("WHY")).Resolve());
+            // One with a name of its own has its own place in the line; the rest of a kind share one, and a radar without a name says nothing here, as ever.
+            foreach (AircraftSensorSpec sensor in listed)
+                if (sensor.label is { } own) (says ??= new List<string>()).Add(Says(own, Works(comp, sensor), comp, sensor));
+            listed.RemoveAll(static sensor => sensor.label != null);
+            if (listed.Count == 0 || kind == SensorKind.Radar) continue;
+            (says ??= new List<string>()).Add(Says(("PhobosSensor_" + kind).Translate().Resolve(), listed.Exists(sensor => Works(comp, sensor)), comp, listed[0]));
         }
         return says == null ? null : "PhobosSensor_Line".Translate(says.ToCommaList().Named("SENSORS")).Resolve();
     }
+
+    static string Says(string name, bool works, CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) =>
+        works ? name : "PhobosSensor_Out".Translate(name.Named("SENSOR"), Why(comp, sensor).Named("WHY")).Resolve();
 
     /// <summary>How plainly she shows (<see cref="AircraftSignature.Inspect"/>) and what she carries to see with, for the inspect pane; null for neither.</summary>
     public static string? WithSignature(VehiclePawn vehicle)
@@ -265,6 +305,7 @@ public static class AircraftSensors
 
     static string Why(CompPhobosVehicleSystems comp, AircraftSensorSpec sensor) =>
         (comp.PartEfficiency(sensor.role, 1f) < WorkingFrom ? "PhobosSensor_WhyDamaged"
+            : (sensor.load == null || comp.LoadNamed(sensor.load) == null || comp.LoadActive(sensor.load)) && sensor.operatorRole != null ? "PhobosSensor_WhyNobody"
             : (sensor.load != null && comp.LoadNamed(sensor.load) is { } load ? comp.Switches.StateOf(load) : LoadState.NoPower) switch
             {
                 LoadState.SwitchedOff => "PhobosSensor_WhyOff",

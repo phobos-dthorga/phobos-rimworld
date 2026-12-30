@@ -87,6 +87,12 @@ public class When_PoorVisibility : VehicleSystemCondition
     public static bool Poor(VehiclePawn vehicle)
     {
         if (When_Night.IsNight(vehicle)) return true;
+        return BadWeather(vehicle);
+    }
+
+    /// <summary>The weather's own part of it, night aside (Framework 0.1009.0).</summary>
+    public static bool BadWeather(VehiclePawn vehicle)
+    {
         return vehicle.Spawned && vehicle.Map.weatherManager.CurWeatherAccuracyMultiplier < PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().poorVisibilityAccuracy;
     }
 }

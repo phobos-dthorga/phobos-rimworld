@@ -12,12 +12,12 @@ public static class CameraButtons
 
     public static IEnumerable<Gizmo> For(CompPhobosFlight flight)
     {
-        if (!flight.Airborne || AircraftSensors.First(flight.Vehicle, SensorKind.Camera) is not { } camera) yield break;
+        if (!flight.Airborne || (flight.Camera ?? AircraftSensors.First(flight.Vehicle, SensorKind.Camera)) is not { } camera) yield break;
         var keep = new Command_Target
         {
             defaultLabel = "PhobosCamera_Keep".Translate(),
-            defaultDesc = "PhobosCamera_KeepDesc".Translate(((int)camera.reachCells).Named("CELLS")).Resolve()
-                + (camera.lightsTargets ? "\n\n" + "PhobosCamera_KeepDescLight".Translate().Resolve() : ""),
+            defaultDesc = "PhobosCamera_KeepDesc".Translate(((int)camera.ReachNow(flight.Vehicle.Map)).Named("CELLS")).Resolve()
+                + (flight.LightsTargets ? "\n\n" + "PhobosCamera_KeepDescLight".Translate().Resolve() : ""),
             icon = SystemIcons.For(Icon),
             targetingParams = new TargetingParameters { canTargetLocations = true, canTargetPawns = true, canTargetBuildings = true, mapObjectTargetsMustBeAutoAttackable = false },
             action = target => flight.KeepCameraOn(target),

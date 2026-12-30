@@ -287,7 +287,7 @@
   <ResearchProjectDef ParentName="PhobosResearchTruckBase">
     <defName>PhobosResearch_AC130U</defName>
     <label>four-engined gunship</label>
-    <description>A gunship with four turboprops, thirteen seats and plates round its crew. It needs a long strip. Unlocks the AC-130U Spooky II and the three guns fitted in its side.</description>
+    <description>A gunship with four turboprops, thirteen seats and plates round its crew. It needs a long strip. Unlocks the AC-130U Spooky II, the three guns fitted in its side, and the sensors that guide them.</description>
     <baseCost>6500</baseCost>
     <researchViewX>4</researchViewX>
     <researchViewY>5.33</researchViewY>

@@ -225,6 +225,8 @@
   <PhobosCarriedRadar_KindWeather>Weather radar</PhobosCarriedRadar_KindWeather>
   <PhobosCarriedRadar_KindEarlyWarning>Early-warning radar</PhobosCarriedRadar_KindEarlyWarning>
   <PhobosCarriedRadar_KindGroundSurveillance>Ground surveillance radar</PhobosCarriedRadar_KindGroundSurveillance>
+  <PhobosCarriedRadar_KindMarine>Marine radar</PhobosCarriedRadar_KindMarine>
+  <PhobosCarriedRadar_KindStrike>Strike radar</PhobosCarriedRadar_KindStrike>
   <PhobosCarriedRadar_UnknownGround>Something moving on the ground</PhobosCarriedRadar_UnknownGround>
   <PhobosCarriedRadar_UnknownVessel>A vessel at sea</PhobosCarriedRadar_UnknownVessel>
   <PhobosCarriedRadar_Transmitting>{KIND}, transmitting from {HEIGHT} up. Other factions' radar sites may hear it.</PhobosCarriedRadar_Transmitting>

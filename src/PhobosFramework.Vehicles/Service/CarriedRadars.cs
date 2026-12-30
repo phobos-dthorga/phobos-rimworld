@@ -20,6 +20,9 @@ public enum CarriedRadarKind
     GroundSurveillance,
     /// <summary>A boat's marine radar (RMV5, slice 22): other vessels all round, still or moving, and aircraft low over the sea.</summary>
     Marine,
+    /// <summary>A gunship's or a strike aircraft's radar that maps the ground (Framework 0.1009.0; GS14 in docs/development/aircraft/vehicle-ac130u.md): it sees
+    /// a place on the map below through cloud, smoke and darkness, follows her own shells down, and finds convoys on the move over the world map.</summary>
+    Strike,
 }
 
 /// <summary>
@@ -138,6 +141,15 @@ public static class CarriedRadars
         return BuiltIn(vehicle) ?? AircraftSensors.First(vehicle, SensorKind.Radar)?.radar;
     }
 
+    /// <summary>The one of her radars a screen speaks of (Framework 0.1009.0): the first that sends, else <see cref="Of"/>'s.</summary>
+    public static CarriedRadarExtension? Shown(VehiclePawn vehicle)
+    {
+        All(vehicle, asked);
+        for (int i = 0; i < asked.Count; i++)
+            if (Transmitting(vehicle, asked[i])) return asked[i];
+        return Of(vehicle);
+    }
+
     /// <summary>The radar built into its avionics, with figures for a picture (UA3, Framework 0.547.0), or null.</summary>
     public static CarriedRadarExtension? BuiltIn(VehiclePawn? vehicle) =>
         AirCombat.Systems(vehicle)?.Props.loadout?.avionics is { radar: true, radarSet: { } set } ? set : null;
@@ -163,6 +175,29 @@ public static class CarriedRadars
         if (IsBuiltIn(vehicle, radar)) return AirCombat.RadarSetWorks(vehicle, buildSystems);
         if (RowOf(vehicle, radar) is { } row) return AircraftSensors.Works(vehicle, row);
         return (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle));
+    }
+
+    static readonly List<AircraftSensorSpec> mapping = new();
+
+    /// <summary>The row of her sensor list of a radar that maps the ground and sends now (Framework 0.1009.0), or null.</summary>
+    public static AircraftSensorSpec? Mapping(VehiclePawn vehicle)
+    {
+        AircraftSensors.Carried(vehicle, SensorKind.Radar, mapping);
+        for (int i = 0; i < mapping.Count; i++)
+        {
+            AircraftSensorSpec row = mapping[i];
+            if (row.radar is { kind: CarriedRadarKind.Strike } radar && Transmitting(vehicle, radar)) return row;
+        }
+        return null;
+    }
+
+    /// <summary>The first of her radars that sees convoys and people on the move over the world map and sends now (Framework 0.1009.0), or null.</summary>
+    public static CarriedRadarExtension? SeeingGround(VehiclePawn vehicle)
+    {
+        All(vehicle, asked);
+        for (int i = 0; i < asked.Count; i++)
+            if (asked[i].seesGround && Transmitting(vehicle, asked[i])) return asked[i];
+        return null;
     }
 
     static readonly List<CarriedRadarExtension> asked = new();
@@ -218,9 +253,9 @@ public static class CarriedRadars
     /// <summary>Whether it carries a radar that does not transmit now: on standby, without power, or its part down.</summary>
     public static bool OnStandby(VehiclePawn vehicle) => Of(vehicle) != null && !Transmitting(vehicle);
 
-    /// <summary>Why it does not transmit, in the player's words, or null when it does.</summary>
+    /// <summary>Why none of her radars transmits, in the player's words, or null when one does.</summary>
     public static string? WhyNot(VehiclePawn vehicle) =>
-        Transmitting(vehicle) ? null
+        AnyTransmits(vehicle) ? null
             : EmissionControl.Silent(vehicle) ? "PhobosEmissionControl_WhyNot".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
             : AimedJamming.WhatFor(vehicle) is { } jamming ? jamming
             : VehicleDevices.WhyNot(vehicle, Grant, "PhobosCarriedRadar_What".Translate().Resolve())

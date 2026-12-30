@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1009.0] - 2026-12-30 - Draft
+
+What the AC-130U Spooky II's sensors stand on, slice gs-s4 (docs/development/aircraft/vehicle-ac130u.md, "As built: her eyes"), in one commit with D'thorga Vehicles 0.202.0. The rules are the agent's, on the owner's cards of 30 Dec 2026.
+No setting is added, removed or given a new default.
+
+### Added
+
+- **Sensors that guide a gunship's guns.** Where a camera sees the target, darkness costs the side guns nothing. Where a radar that maps the ground sees it, fog, snow and smoke cost them nothing either.
+- **Big shells that find the range.** The first at a new place land wide and the next ones closer: at once with such a radar, over about four shells by eye. The gun's line says when it is finding the range.
+- **A sensor can need somebody at it.** Its line then says "nobody at it" while the seat is empty.
+
+### Changed
+
+- **A gunship's camera looks at the middle of its circle by itself**, not at the ground beneath it.
+- **Bombs dropped in the dark land no wider** from an aircraft whose sensors guide its guns.
+
+### For modders
+
+- A sensor in an aircraft's list takes seven new fields: label, operatorRole, stat, guidesGuns, measuresDistance, darkReachCells, and reach and picture size for a radar of the new kind Strike. They are in docs/vehicle-features-modding.md, under "Sensors".
+- PhobosSideGunExtension has the new field walksOntoTarget.
+- PhobosFireControlExtension no longer takes operatorRoles: remove it, and mark the sensors with guidesGuns instead.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved.
+
 ## [0.1008.0] - 2026-12-30 - Draft
 
 What the AC-130U Spooky II's three guns stand on, slice gs-s3 (docs/development/aircraft/vehicle-ac130u.md, "As built: her guns"), in one commit with D'thorga Vehicles 0.201.0. The rules are the agent's, on the owner's four cards of 30 Dec 2026.

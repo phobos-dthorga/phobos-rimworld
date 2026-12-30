@@ -12,7 +12,7 @@ out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is i
 - **It needs a long strip**: up to 55 cells to take off at its full weight, and 35 to land. Clear, level ground will do; no floor is needed.
 - **It never hovers**, and has no sling, ropes, hoist or parachute drop.
 - **It is no transport.** No hold, no passenger seats and no walk-in cabin: thirteen seats for its crew, and cargo room meant for ammunition and stores.
-- **Both pilots are needed**, and a gunner in each gun's own seat. The rest of the crew ride, but for the two camera operators, who allow a second target.
+- **Both pilots are needed**, and a gunner in each gun's own seat. Each of its [sensors](#its-sensors) needs somebody at it too. The rest of the crew ride.
 - **It is very large**: about 47 cells across its wings. On the ground it stands on 5 by 15 cells, and its wings are drawn over what is beside them.
 - **Raiders never bring one.**
 
@@ -60,12 +60,26 @@ out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is i
 2. **Seat a gunner at each.** Two at the 105 mm fire it twice as fast as one. A hurt gunner is slower.
 3. **Take off and press Circle here.** It turns left, and its guns fire by themselves. **Circles** names the guns that reach the middle of each size.
 
-- **They share one target.** With somebody in **both** camera seats, television and infrared, they take **two**: the big guns the heaviest thing there, the
-  25 mm the people.
+- **They share one target.** With **two sensors** at work they take **two**: the big guns the heaviest thing there, the 25 mm the people.
+- **The first 40 and 105 mm shells at a new place land wide**, and the next ones closer. A target that runs has to be found again.
 - **Aim a gun yourself and that target counts.** If it is one too many, the one held longest is let go.
 - **By themselves they never fire at walls or at anyone under a roof.** Aim the 105 mm at a wall by hand.
 - **Racks are inside.** With the forward racks wrecked the 25 mm is silent; with the aft ones, the other two. In a fire, the rounds in them go off (Combat
   Extended).
+
+## Its sensors
+
+Each works only with somebody in its seat. **Fit one of the last two for a second target.**
+
+| Sensor | Seat | What it does |
+| --- | --- | --- |
+| **Heat camera** (from new) | Infrared operator | The guns aim at night as they do by day |
+| **Television set** (upgrade) | Television operator | The same, half as far in the dark. Its laser brings the first shells closer and marks targets for laser-guided bombs |
+| **Strike radar** (upgrade) | Fire control officer | Sees through smoke, fog and snow, puts the second shell on target, and finds convoys on the move |
+
+- **The strike radar starts on standby**: switch it on with its button. **While it sends, other factions' radar sites can hear it** and send somebody to look.
+- **Smoke, fog and heavy snow blind both cameras.** Only a smoke discharger's screen hides a target from the radar.
+- **Keep camera on** holds the picture on one place. The guns' own targets are followed all the same.
 
 ## What protects it
 
@@ -87,6 +101,7 @@ out of its left side.** Part of D'thorga Vehicles. How every aircraft flies is i
 | Upgrade | What it does |
 | --- | --- |
 | **25 mm Gatling gun**, **40 mm Bofors gun**, **105 mm howitzer** | [Its guns](#its-guns): 400, 900 and 1,500 kg carried as cargo, and racks for their rounds |
+| **Television set**, **strike radar** | [Its sensors](#its-sensors): 100 and 250 kg carried as cargo |
 | **Series 3.5 engine kit** | New turbine blades and vanes in all four engines: 9.7% less fuel burned, on the map and between places |
 | **Spall liner** (Combat Extended; after **aircraft armour**) | Ten panels, 250 kg carried as cargo, behind the plates round its crew ([what spall is](truck-armour.md#spall)); re-lined once a tenth is worn |
 

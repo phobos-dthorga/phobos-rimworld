@@ -34,7 +34,7 @@ public class Dialog_CarriedRadarScope : KitPanel
             return;
         }
         Find.WindowStack.Add(new Dialog_CarriedRadarScope(vehicle));
-        if (Seen.Wants("radio.carried-radar-scope", vehicle)) Seen.Note("radio.carried-radar-scope", vehicle, CarriedRadars.Of(vehicle)?.kind.ToString() ?? "Heat");
+        if (Seen.Wants("radio.carried-radar-scope", vehicle)) Seen.Note("radio.carried-radar-scope", vehicle, CarriedRadars.Shown(vehicle)?.kind.ToString() ?? "Heat");
     }
 
     Dialog_CarriedRadarScope(VehiclePawn vehicle) => this.vehicle = vehicle;
@@ -45,7 +45,7 @@ public class Dialog_CarriedRadarScope : KitPanel
 
     protected override void DrawBody(Rect inRect, Rect whole)
     {
-        CarriedRadarExtension? radar = CarriedRadars.Of(vehicle);
+        CarriedRadarExtension? radar = CarriedRadars.Shown(vehicle);
         if (vehicle.Destroyed || CarriedRadarPictures.Look(vehicle) is not { } picture)
         {
             Close();

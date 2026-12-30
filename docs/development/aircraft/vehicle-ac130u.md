@@ -1,7 +1,7 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
-**Status (30 Dec 2026):** partly built: she flies and fires. **Built:** the aircraft, her armour, thirteen seats, price, all her
-pictures and icons, and her three guns, each an upgrade (`gs-s3`). **Not built:** her sensors (`gs-s4`) and defences (`gs-s5`), which
+**Status (30 Dec 2026):** partly built: she flies, fires and sees at night. **Built:** the aircraft, her armour, thirteen seats, price, all her
+pictures and icons, her three guns, each an upgrade (`gs-s3`), and her sensors (`gs-s4`). **Not built:** her defences (`gs-s5`), which
 have the owner's go; the Ghostrider's fits (`gs-s6`), her own sounds (`gs-s7`), and the sketch `gs-s8`, which have none.
 
 The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
@@ -49,8 +49,12 @@ By question card, 29 Dec 2026. Every option offered is listed; the agent's lean 
 | Who works which gun? | **They share themselves out** · A seat for each gun · All guns, at a shared speed | **A seat for each gun**: one at the 25 mm, one at the 40 mm, two at the 105 mm |
 | May the 105 mm fire near her own side's people? | **Hold the big guns near ours** · Fire as any turret does · The 105 mm by hand only | **Fire as any turret does**: no holding back |
 | Which guns take which target? | **She decides, you override** · Nearest first, no matching · The second target by hand only | She decides, you override |
+| Which of her sensors are aboard from new? | **Camera from new, fit the rest** · All three from new · All three are upgrades | **Camera from new, fit the rest**: the heat camera from new; the television set and the strike radar are two upgrades. A second target needs a second sensor |
+| How do her big shells find their target? | **First shell wide, then closer** · Only ever better than now · Leave it out | **First shell wide, then closer**: the laser measures, the radar corrects at once, the crew by eye more slowly; a target that runs is found again |
+| Which of her defences are aboard from new? | **All of it from new** · Warning, flares and shields from new · All as upgrades | **All of it from new**: warning, chaff and flares, two radar jammers, the jammer against heat-seekers, and heat shields on all four engines, on ones already owned and any faction's too |
+| And her tanks and fires? | **Fire bottles from new, tanks up to you** · All of it from new · Neither | **Fire bottles from new, tanks up to you** |
 
-The first three rows were answered in the session; the next five in D'thorga Companion the same day; the next four in the session that built `gs-s2`, the same evening; the last five in the session that built `gs-s3`, on 30 Dec 2026. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
+The first three rows were answered in the session; the next five in D'thorga Companion the same day; the next four in the session that built `gs-s2`, the same evening; the last nine in the session that built `gs-s3` to `gs-s5`, on 30 Dec 2026. **The picture cap's answer is the go for `gs-s1`**, as the F-35B's was for hers:
 the card's other answer was "Not yet: no pictures until you say". The Companion's other four answers say how a slice is built, not that it may be.
 
 **Earlier choices this record stands on or reverses:**
@@ -339,7 +343,7 @@ D'thorga Framework 0.1008.0 and D'thorga Vehicles 0.201.0. The owner's four answ
 
 - **What is shared lives in one place** (`Flight/SideGuns.cs`, its sums in `SideGunRule`): `PhobosSharedTargetTurret`, a turret class of ours named in XML, and
   `PhobosFireControlExtension` on the vehicle's Def. Any author's side guns can take both ([for modders](../../vehicle-features-modding.md#side-guns)). It patches nothing.
-- **Two targets** (GS13): one for each of the television and infrared seats with somebody able in it, never fewer than one, two at most. A target the player gives counts; the one
+- **Two targets** (GS13): one for each sensor that guides her guns and has somebody able at it, never fewer than one, two at most (until `gs-s4`, for each of the television and infrared seats filled). A target the player gives counts; the one
   held longest gives way, and its guns look again. The limit is asked again before every burst, so an operator hit in the air costs her the second target at once.
 - **By themselves** (GS7 to GS9): "heavy" is a vehicle, a turret or another building that fights, or a body of 1.5 or more. Of equals, a gun joins one another gun of its liking
   is on, then takes a free one, and only then one a gun of the other liking is on. So the two heavy guns work together and the 25 mm takes the other target.
@@ -366,16 +370,52 @@ D'thorga Framework 0.1008.0 and D'thorga Vehicles 0.201.0. The owner's four answ
 Raiders never bring her. The rules are any aircraft's: another faction's gunship with such guns shares targets, is slowed by hurt gunners and burns with its racks as ours does. On
 the ground at a base her guns fire as any parked vehicle's do. One we capture keeps her guns and her racks.
 
+## As built: her eyes (slice `gs-s4`, 30 Dec 2026)
+
+D'thorga Framework 0.1009.0, D'thorga Vehicles 0.202.0 and D'thorga Signals and Society 0.616.1. The owner's cards are in the table above; every figure here is the agent's [A].
+
+| | Heat camera | Television set | Strike radar |
+| --- | --- | --- | --- |
+| Aboard | From new | Upgrade, 100 kg | Upgrade, 250 kg |
+| Needs somebody in the seat of | The infrared operator | The television operator | The fire control officer |
+| Sits on | Her sensor station | Her forward body | Her avionics |
+| Sees over a map, cells: by day, in the dark | 120, 120 | 120, 60 | 120, 120 |
+| Shows of the ground, cells round | 9 | 9 | 15 |
+| Through smoke, fog, heavy snow | No | No | Yes, but not through a smoke discharger's screen |
+| For her guns | Aim as by day | Aim as by day; its laser measures the distance | Aim as in clear weather; follows each shell down |
+| For others | | Marks a target for a laser-guided bomb | Finds convoys on the move, and aircraft within 20 km, 240° round |
+| Draws | 10 A | 15 A | 60 A; starts on standby |
+
+- **They are rows of her loadout's sensor list** (JS7), with new fields any aircraft can use: a name, the seat it needs, the stat that says an upgrade has fitted it, whether it guides her guns,
+  whether it measures distances, and how far it sees in the dark ([for modders](../../vehicle-features-modding.md#sensors)).
+- **Two targets need two sensors** (GS13): new, she has one, so one target. `PhobosFireControlExtension` no longer names seats.
+- **Her guns' aim** (GS18; `Sensors/GunSight.cs`): where one of those sensors sees the target, the dark costs it nothing; the radar takes the weather's cost away too. The camera follows the guns' target
+  wherever the player keeps its picture. AR48's wider bombs in the dark are spared as well.
+- **Shells walk onto the target** (GS14; `Rules/RangingRule.cs`), the 40 and the 105 mm: 55% of the gun's accuracy at a new place, 80% if the laser measured it. After each shell or clip the radar
+  corrects all that is left, eyes or a camera a quarter of it. The correction holds while the target stays within 4 cells of where the last was laid. Not saved: a loaded game finds the range again.
+- **Being heard** (GS17) took nothing new: every radar of an aircraft's list is an emitter already.
+- **The camera's picture** looks at the middle of her circle by itself, not at the ground beneath her.
+
+### What differs from the design
+
+- **The strike radar reports nothing in words** (GS14 said it reports where shells land): the next shell lands closer, and her text says a gun is finding the range.
+- **Her heat camera is a row of the sensor list, not UA8's camera turret**: that turret is for crewless aircraft and still waits. What was built here serves it too.
+- **Heat is a word, not a sum**: the camera sees warm and cold things alike, as the F-35B's does.
+
+### Other factions
+
+The rules are any faction's: a gunship without somebody at its sensors aims worse at night and ranges by eye. Raiders never bring her.
+
 ## Slices
 
-**`gs-s1` to `gs-s3` had the owner's go** and are built; `gs-s4` and `gs-s5` have it too, since 30 Dec 2026. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
+**`gs-s1` to `gs-s4` had the owner's go** and are built; `gs-s5` has it too, since 30 Dec 2026. The others have none, and the cards' answers say how each is built, not that it may be. `config/designs/gs.json` holds them.
 
 | Slice | What | After |
 | --- | --- | --- |
 | `gs-s1` | Her pictures, at our scale as one picture and up to US$5 [O]: body first, then guns, damage looks, icons (GS2, GS34) | **Built, 30 Dec 2026**: every picture made, picked and exported. Her guns, heat shields and bombs are staged, and nine of her eleven icons are in the mod's files, for the slices that use them |
 | `gs-s2` | The aircraft: Def, loadout, parts and armour, flight figures, thirteen seats [O], research, parts bill, buying (GS1, GS3 to GS6, GS28, GS29, GS36) | **Built, 29 Dec 2026** |
 | `gs-s3` | Her three guns, their crews and magazines; several side guns in one circle; two targets at once (GS7 to GS13) | **Built, 30 Dec 2026** ([as built](#as-built-her-guns-slice-gs-s3-30-dec-2026)). A recording of three guns aiming at once is still wanted |
-| `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | `gs-s2` |
+| `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | **Built, 30 Dec 2026** ([as built](#as-built-her-eyes-slice-gs-s4-30-dec-2026)) |
 | `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | `gs-s2`; `gp-s1` to `gp-s4` |
 | `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control package, wing stores, ramp tubes (GS22 to GS25) | `gs-s3`; `f35-s3` (its piece `f35-s3.4`) |
 | `gs-s7` | Her own sounds (GS35) | `gs-s2`; a go for generating |

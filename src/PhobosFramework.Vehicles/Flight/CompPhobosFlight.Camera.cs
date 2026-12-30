@@ -8,7 +8,7 @@ namespace Phobos.VehicleSystems;
 
 /// <summary>
 /// An aircraft's camera over a map (Framework 0.940.0; JS9 in docs/development/vehicle-f35b-signature-sensors.md): it looks at one place at a time, by day and,
-/// by heat, at night. The player keeps it on a spot, a person or a vehicle, which it follows; left alone it looks at the ground beneath her, and turns to what
+/// by heat, at night. The player keeps it on a spot, a person or a vehicle, which it follows; left alone it looks at the ground beneath her, or at the middle of a gunship's circle, and turns to what
 /// a run is laid on. It lifts the game's own fog where it looks at open ground, lights a target for a laser-guided bomb, and sees what a strike left. Smoke, fog
 /// and hard snow blind it, and it sees through no roof.
 /// <para>Where it is kept is the player's order of the moment and is not saved: a loaded game looks beneath her again. Cost: a look every
@@ -24,8 +24,27 @@ public partial class CompPhobosFlight
     // Not saved: the player's order of the moment.
     LocalTargetInfo cameraOn = LocalTargetInfo.Invalid;
 
-    /// <summary>Her camera, while it works; null without one.</summary>
-    public AircraftSensorSpec? Camera => AircraftSensors.Working(Vehicle, SensorKind.Camera);
+    static readonly List<AircraftSensorSpec> cameras = new();
+
+    /// <summary>Her camera, while it works; null without one. Of two, the one that looks farthest now (Framework 0.1009.0).</summary>
+    public AircraftSensorSpec? Camera => BestCamera(lights: false);
+
+    AircraftSensorSpec? BestCamera(bool lights)
+    {
+        AircraftSensors.Carried(Vehicle, SensorKind.Camera, cameras);
+        AircraftSensorSpec? best = null;
+        foreach (AircraftSensorSpec camera in cameras)
+            if ((!lights || camera.lightsTargets) && (best == null || camera.ReachNow(Vehicle.Map) > best.ReachNow(Vehicle.Map)) && AircraftSensors.Works(Vehicle, camera)) best = camera;
+        return best;
+    }
+
+    /// <summary>Whether one of her cameras that work lights a target for a laser-guided bomb.</summary>
+    public bool LightsTargets => BestCamera(lights: true) != null;
+
+    float CameraReach(AircraftSensorSpec camera) => camera.ReachNow(Vehicle.Map);
+
+    /// <summary>What it looks at while it is kept on nothing: the ground beneath her, or the middle of the circle a gunship flies (Framework 0.1009.0).</summary>
+    IntVec3 LooksBy => state == FlightState.Orbit && !float.IsNaN(orbitX) && SideGuns.Of(Vehicle) != null ? GunLineLanding.CellAt(orbitX, orbitZ) : GunLineLanding.CellAt(x, z);
 
     /// <summary>Where it is kept, or invalid while it looks beneath her.</summary>
     public LocalTargetInfo CameraOn => cameraOn;
@@ -45,8 +64,8 @@ public partial class CompPhobosFlight
     {
         elsewhere = false;
         float own = testLight ? TestLightCells : Vehicle.def.GetModExtension<PhobosTargetLightExtension>()?.reachCells ?? 0f;
-        if (Camera is not { lightsTargets: true } camera || camera.reachCells <= own) return own;
-        if (CameraCovers(cell, LightKeptCells)) return camera.reachCells;
+        if (BestCamera(lights: true) is not { } camera || CameraReach(camera) <= own) return own;
+        if (CameraCovers(cell, LightKeptCells)) return CameraReach(camera);
         elsewhere = own <= 0f;
         return own;
     }
@@ -59,8 +78,8 @@ public partial class CompPhobosFlight
     public void KeepCameraOn(LocalTargetInfo target)
     {
         string? why = CameraRefusal();
-        if (why == null && (!target.IsValid || !CameraReaches(target.Cell, Camera!.reachCells)))
-            why = "PhobosCamera_RefuseFar".Translate(((int)Camera!.reachCells).Named("CELLS")).Resolve();
+        if (why == null && (!target.IsValid || !CameraReaches(target.Cell, CameraReach(Camera!))))
+            why = "PhobosCamera_RefuseFar".Translate(((int)CameraReach(Camera!)).Named("CELLS")).Resolve();
         if (why != null)
         {
             Messages.Message(why, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
@@ -71,11 +90,11 @@ public partial class CompPhobosFlight
             historical: false);
         if (Seen.Wants("aircraft.camera-kept", Vehicle, target.HasThing ? "thing" : "spot"))
             Seen.Note("aircraft.camera-kept", Vehicle, target.Thing?.def.defName, target.HasThing ? "thing" : "spot",
-                new[] { new KeyValuePair<string, double>("cells", target.Cell.DistanceTo(GunLineLanding.CellAt(x, z))), new KeyValuePair<string, double>("reach", Camera!.reachCells) });
+                new[] { new KeyValuePair<string, double>("cells", target.Cell.DistanceTo(GunLineLanding.CellAt(x, z))), new KeyValuePair<string, double>("reach", CameraReach(Camera!)) });
         CameraLook();
     }
 
-    /// <summary>Back to the ground beneath her.</summary>
+    /// <summary>Back to where it looks by itself.</summary>
     public void FreeCamera() => cameraOn = LocalTargetInfo.Invalid;
 
     string CameraTargetLabel => cameraOn.Thing?.LabelShort ?? "PhobosCamera_ASpot".Translate().Resolve();
@@ -84,7 +103,7 @@ public partial class CompPhobosFlight
     string? CameraInspect()
     {
         if (!cameraOn.IsValid) return null;
-        string key = Camera is not { } camera ? "PhobosCamera_InspectOut" : !CameraReaches(cameraOn.Cell, camera.reachCells) ? "PhobosCamera_InspectFar"
+        string key = Camera is not { } camera ? "PhobosCamera_InspectOut" : !CameraReaches(cameraOn.Cell, CameraReach(camera)) ? "PhobosCamera_InspectFar"
             : StrikeSight.HiddenBy(Vehicle.Map, cameraOn.Cell) switch
             {
                 StrikeUnseen.Smoke => "PhobosCamera_InspectSmoke",
@@ -104,11 +123,15 @@ public partial class CompPhobosFlight
         Map map = Vehicle.Map;
         // What it was kept on is dead, gone or off the map.
         if (cameraOn.HasThing && (cameraOn.Thing is not { Spawned: true } on || on.Map != map || on is Pawn { Dead: true })) cameraOn = LocalTargetInfo.Invalid;
-        if (Vehicle.Faction is not { IsPlayer: true } || Camera is not { } camera) return;
-        IntVec3 at = cameraOn.IsValid ? cameraOn.Cell : GunLineLanding.CellAt(x, z);
-        if (!at.InBounds(map) || !CameraReaches(at, camera.reachCells) || StrikeSight.HiddenBy(map, at) != StrikeUnseen.None) return;
+        if (Vehicle.Faction is not { IsPlayer: true }) return;
+        IntVec3 at = cameraOn.IsValid ? cameraOn.Cell : LooksBy;
+        if (!at.InBounds(map)) return;
+        // Her camera, and where it cannot see, a radar that maps the ground (Framework 0.1009.0).
+        float sees = Camera is { } camera && CameraReaches(at, CameraReach(camera)) && StrikeSight.HiddenBy(map, at) == StrikeUnseen.None ? camera.seesCells : 0f;
+        if (CarriedRadars.Mapping(Vehicle) is { } radar && radar.seesCells > sees && GunSight.RadarSees(Vehicle, at)) sees = radar.seesCells;
+        if (sees <= 0f) return;
         int shown = 0;
-        foreach (IntVec3 cell in GenRadial.RadialCellsAround(at, camera.seesCells, useCenter: true))
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(at, sees, useCenter: true))
         {
             if (!cell.InBounds(map) || !map.fogGrid.IsFogged(cell) || cell.Roofed(map)) continue;
             map.fogGrid.Unfog(cell);
@@ -121,7 +144,7 @@ public partial class CompPhobosFlight
     void DrawCamera()
     {
         if (!cameraOn.IsValid || !Find.Selector.IsSelected(Vehicle) || Camera is not { } camera) return;
-        bool sees = CameraReaches(cameraOn.Cell, camera.reachCells) && StrikeSight.HiddenBy(Vehicle.Map, cameraOn.Cell) == StrikeUnseen.None;
+        bool sees = CameraReaches(cameraOn.Cell, CameraReach(camera)) && StrikeSight.HiddenBy(Vehicle.Map, cameraOn.Cell) == StrikeUnseen.None;
         Vector3 at = cameraOn.HasThing ? cameraOn.Thing.DrawPos : cameraOn.Cell.ToVector3Shifted();
         GenDraw.DrawLineBetween(Vehicle.DrawPos, at, sees ? SimpleColor.White : SimpleColor.Red);
         GenDraw.DrawRadiusRing(cameraOn.Cell, camera.seesCells, sees ? Color.white : Color.red);

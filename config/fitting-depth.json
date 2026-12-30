@@ -1092,6 +1092,16 @@
       "depth": "full",
       "note": "a gun with two seats, its own reach, racks, weight and share of her targets, loaded by the hands at it",
       "code": "src/PhobosFramework.Vehicles/Flight/SideGuns.cs"
+    },
+    "Phobos_AC130U_UpgradeTree/TelevisionSet": {
+      "depth": "full",
+      "note": "a sensor with its own seat, part, draw and weight: one more target, closer first shells, aim in poor light and a mark for bombs; blinded by smoke and weather",
+      "code": "src/PhobosFramework.Vehicles/Sensors/GunSight.cs"
+    },
+    "Phobos_AC130U_UpgradeTree/StrikeRadar": {
+      "depth": "full",
+      "note": "a radar with its own seat, part, switch, draw and weight: one more target, aim through weather, corrected shells, convoys found; heard while it sends",
+      "code": "src/PhobosFramework.Vehicles/Sensors/GunSight.cs"
     }
   }
 }

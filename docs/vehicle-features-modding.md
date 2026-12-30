@@ -2053,18 +2053,37 @@ C-27J's gun kit (`Turrets_C27J.xml`).
 | `prefers` | What it picks first by itself: `Nearest`, `People` or `Heavy` (`Nearest`). \* |
 | `handLoaded` | The time between its bursts goes by the people at it (false). \* |
 | `handsForFullSpeed` | How many people that takes; half of them take twice as long (1). \* |
+| `walksOntoTarget` | Its first shells at a new place land wide, and are corrected onto it (false). \* |
 
 \* Only for a turret whose entry on the vehicle or in the upgrade names our class: `<li Class="Phobos.VehicleSystems.PhobosSharedTargetTurret">`. Such guns
-also share targets where the **vehicle's** Def carries a fire control: one target for each seat named with somebody able in it.
+also share targets where the **vehicle's** Def carries a fire control: one target for each [sensor](#sensors) that works and has
+`guidesGuns`.
 
 ```xml
 <li Class="Phobos.VehicleSystems.PhobosFireControlExtension">
-  <operatorRoles><li>televisionOperator</li><li>infraredOperator</li></operatorRoles>
   <mostTargets>2</mostTargets>
 </li>
 ```
 
 Shipped on the AC-130U (`Turrets_AC130U.xml`).
+
+### Sensors
+
+An aircraft loadout's `<avionics>` may list `<sensors>`; a fitting may add some with `AircraftSensorExtension`. What a sensor on a gunship can say:
+
+| Field | What it does (default) |
+| --- | --- |
+| `kind` | `Camera`, `Radar` (its figures go under `radar`), `HeatWarning`, `LaunchWarning`, `Listening`, `NarrowLink`, `WideLink` or `PilotView`. |
+| `label` | Its own name in the aircraft's text, where it has two of a kind. |
+| `role`, `load` | The part it sits on, and the electrical load it runs from (`Avionics`, none). |
+| `operatorRole` | The key of the seat somebody must sit in for it to work (none). |
+| `stat` | It is aboard only while this vehicle stat is above 0: raise it in an upgrade node (always aboard). |
+| `reachCells`, `seesCells` | How far it looks over a map, and how much it shows. For a camera, and for a radar of the kind `Strike`. |
+| `darkReachCells` | A camera that needs some light: how far it looks in the dark (as by day). |
+| `guidesGuns` | It sees the side guns' target for them, and allows one more target at once (false). |
+| `measuresDistance`, `lightsTargets` | A camera's laser: closer first shells, and a light for laser-guided bombs (false). |
+
+A radar of the kind `Strike` maps the ground: it guides guns through smoke and weather. Shipped on the AC-130U (`Vehicle_AC130U.xml`).
 
 ## Remote control and routes
 

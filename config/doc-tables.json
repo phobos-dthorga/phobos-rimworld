@@ -1225,7 +1225,7 @@
           },
           {
             "title": "AC-130U Spooky II",
-            "words": "**It arrives unarmed: fit each gun you want.** All three go on together, 2,800 kg in all. How they share targets is in [the Spooky II](spooky-ii.md#its-guns).",
+            "words": "**It arrives unarmed: fit each gun you want.** All three go on together, 2,800 kg in all. **A second target at once needs the television set or the strike radar.** More in [the Spooky II](spooky-ii.md#its-guns).",
             "things": [
               "Phobos_AC130U_UpgradeTree.*"
             ]

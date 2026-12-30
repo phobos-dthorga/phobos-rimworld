@@ -220,7 +220,7 @@ public sealed class RadarTruckPickets : IRaidPicketSource
     public IEnumerable<RaidPicket> Pickets(Map home)
     {
         foreach (VehiclePawn vehicle in CarriedRadarFleet.Transmitting())
-            if (CarriedRadars.Of(vehicle) is { seesGround: true } radar && !(vehicle.Spawned && vehicle.Map == home) && CarriedRadars.Place(vehicle, radar) is { Valid: true } place)
+            if (CarriedRadars.SeeingGround(vehicle) is { } radar && !(vehicle.Spawned && vehicle.Map == home) && CarriedRadars.Place(vehicle, radar) is { Valid: true } place)
                 yield return new RaidPicket(vehicle, vehicle.LabelCap, place.tile, tile => CarriedRadarPictures.SeesOnFoot(vehicle, tile), () => CarriedPictureSource.Ends(vehicle));
     }
 }

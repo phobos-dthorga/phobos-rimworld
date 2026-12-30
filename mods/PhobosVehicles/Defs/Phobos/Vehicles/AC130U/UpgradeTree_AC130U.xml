@@ -2,7 +2,7 @@
 <Defs>
   <!-- The AC-130U Spooky II's upgrades (docs/development/vehicle-ac130u.md). Her first are an engine kit and, with Combat Extended, a spall liner
        (Mods/CombatExtended/Patches/SpallLiner.xml), the owner's pick of 29 Dec 2026: "Engine kit and spall liner". Her three guns are upgrades beside
-       them (the owner's card of 30 Dec 2026, "Three upgrades to fit"). Her protection (gs-s5) and the Ghostrider's fits (gs-s6) join them. Node keys are saved in the game: never rename or remove one. -->
+       them (the owner's card of 30 Dec 2026, "Three upgrades to fit"), and her television set and strike radar stand a row below. Her protection (gs-s5) and the Ghostrider's fits (gs-s6) join them. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_AC130U_UpgradeTree</defName>
     <modExtensions>
@@ -302,6 +302,87 @@
           </graphicData>
         </li>
       </graphicOverlays>
+    </li>
+    <li>
+      <!-- The low-light television set with its laser (GS14; the owner's card of 30 Dec 2026, "Camera from new, fit the rest"). The sensor is a row of her loadout's list, there
+           while the stat is. Its weight, cost and work [A]. It is inside her forward side and shows on no picture. -->
+      <key>TelevisionSet</key>
+      <label>Television set</label>
+      <displayLabel>true</displayLabel>
+      <description>A camera for low light with a laser beside it. With the television operator at it, her guns can take one more target at once. The laser measures how far away a target is, so the first 40 and 105 mm shells land closer, and it marks targets for laser-guided bombs. It sees half as far in the dark. Smoke, fog and heavy snow blind it.</description>
+      <upgradeExplanation>One more target at once. Draws 15 A. Weighs 100 kg.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/TelevisionSet</icon>
+      <work>3000</work>
+      <gridCoordinate>(2, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_AC130U</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_TelevisionSet</def>
+              <value>1</value>
+            </li>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-100</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>100</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>40</Steel>
+        <Gold>10</Gold>
+        <ComponentIndustrial>6</ComponentIndustrial>
+        <ComponentSpacer>1</ComponentSpacer>
+      </ingredients>
+    </li>
+    <li>
+      <!-- Her strike radar, after the F-15E's (GS14 to GS17; the same card). Weight, cost and work [A]. Its switch is the load's, on standby at first. -->
+      <key>StrikeRadar</key>
+      <label>Strike radar</label>
+      <displayLabel>true</displayLabel>
+      <description>A radar that maps the ground through cloud, smoke and darkness. With the fire control officer at it, her guns can take one more target at once. It gives back all the aim that night and weather take, and it follows each shell down, so the second 40 or 105 mm shell is on target. It also finds convoys on the move. It starts on standby. While it sends, other factions' radar sites can hear it.</description>
+      <upgradeExplanation>One more target at once. Draws 60 A. Weighs 250 kg.</upgradeExplanation>
+      <icon>Phobos/Vehicles/AC130U/Upgrades/StrikeRadar</icon>
+      <work>5000</work>
+      <gridCoordinate>(7, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_AC130U</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_StrikeRadar</def>
+              <value>1</value>
+            </li>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-250</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>250</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>120</Steel>
+        <Gold>20</Gold>
+        <ComponentIndustrial>8</ComponentIndustrial>
+        <ComponentSpacer>3</ComponentSpacer>
+      </ingredients>
     </li>
     </nodes>
   </Vehicles.UpgradeTreeDef>

@@ -31,7 +31,7 @@ public static class StrikeSight
         {
             double dx = flight.Pose.X - cell.x - 0.5, dz = flight.Pose.Z - cell.z - 0.5;
             (view.overMap, view.cells) = (true, Math.Sqrt(dx * dx + dz * dz));
-            if (flight.Camera is { } camera) (view.cameraReach, view.cameraElsewhere) = (camera.reachCells, !flight.CameraCovers(cell, camera.seesCells));
+            if (flight.Camera is { } camera) (view.cameraReach, view.cameraElsewhere) = (camera.ReachNow(map), !flight.CameraCovers(cell, camera.seesCells));
             view.crew = SomeoneSees(from);
             view.nightSight = AirCombat.Works(from, AirCombat.NightSightQuantity) || PilotView.ReachCells(from) > 0;
         }

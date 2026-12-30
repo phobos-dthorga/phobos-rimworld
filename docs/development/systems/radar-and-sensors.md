@@ -25,7 +25,7 @@ any change to the sensing it describes.** Why it is this way is in the [decision
   `CarriedRadars.Of` when no fitted radar stands; it works while the avionics' `radar` does, with no standby switch. The C-17, C-27J
   and Prowler carry the weather radar's figures [authored].
 - **An aircraft may carry several radars and sensors** (F-35B JS7, Framework 0.939.0, Radio 0.568.0): `CarriedRadars.All` lists its radars, `AircraftSensors`
-  the rest. `CarriedRadars.Of` still gives the first. One picture holds what all of them find (`RadarContact.Found`: radar, heat, or told by data link).
+  the rest. `CarriedRadars.Of` still gives the first; ask `SeeingGround`, `Mapping` or `Shown` for the one that sees convoys, maps the ground or belongs on a screen. One picture holds what all of them find (`RadarContact.Found`: radar, heat, or told by data link).
 - **A picture holds what others see too** (F-35B JS14, Radio 0.570.0): `CarriedRadarPicture.Contacts` is its own sensors' (`Own`) and what its data net tells it, with
   `RadarContact.By`. Pass on `Own`, never `Contacts`, or a contact goes round for ever.
 - **A radar's power is not a constant**: ask `CarriedRadars.Watts` and `Sector`, which know whether it is turned down.
@@ -98,6 +98,7 @@ seen late") is planned: UA27.
 | Ground surveillance mast (carried) | 9.5 GHz | 2 kW | 32 dBi | 360°; 15 m mast raised at a halt; sees moving caravans | Built |
 | Marine (carried, boats) | 9.41 GHz | 10 kW | 30 dBi | 360°; 6 m up; 1 MHz, NF 5; sees vessels and aircraft; still boats count; high ground between hides a boat, by the one terrain test (`Shadowed`) | Built (RMV5, Radio 0.326.0; land hides a boat, Radio 0.525.1) |
 | Nose, F-35B (built in) | 9.7 GHz | 20 kW, quiet 200 W | 36 dBi | 120°, quiet 60°; 30 kHz, NF 4; tells moving targets; sees aircraft, vehicles on the move, vessels and rain | Built; the aircraft waits for its pictures |
+| Strike, AC-130U (an upgrade; `CarriedRadarKind.Strike`) | 9.3 GHz | 5 kW | 34 dBi | 240°; maps the ground: over a map it sees 120 cells through smoke and weather for her guns and follows their shells; over the world, convoys on the move; aircraft within 20 km; needs its operator | Built (Framework 0.1009.0) |
 | Sea search from the air | reuse `seesVessels` on an aircraft radar | | | antenna height from the flight | The F-35B's does; others planned: UA15 |
 | Air defence trackers and illuminators | 20 kW, 38 dBi; 125 kW-equivalent, 42 dBi; 600 kW, 38 dBi | | | `AirDefence/Defs/AirDefence.xml` (authored) | Built |
 
@@ -160,6 +161,7 @@ emitters (EW15, RD17: `JammerHunters`, behind its settings). Enemy aircraft that
 | Landing lights | Read by `RoughLandings.DarkUnlit` | `PhobosFitting_LandingLights` | Built |
 | Night sight | An infrared camera in words; changes aim only (`AvionicsAimRule`) | avionics | Built |
 | Pilot's display (F-35B JS16) | With a working heat warning, lifts the game's fog in the open 45 cells round the aircraft, by day and in the dark; fog and rain shorten it. An aircraft made to be flown by one (`needsPilotView`) makes no attack run in the dark without it | `Sensors/PilotView.cs`, `Flight/CompPhobosFlight.PilotView.cs`, `PilotViewRule` | Built (Framework 0.942.0); no aircraft ships with one yet |
+| Cameras that guide guns (AC-130U, GS15 and GS16) | A camera with `guidesGuns` sees her side guns' target by night, and allows one more at once; one with `measuresDistance` puts the first shells closer | `src/PhobosFramework.Vehicles/Sensors/GunSight.cs`, `RangingRule` | Built (Framework 0.1009.0) |
 | Heat camera as a sensor and picture source | | | Planned: UA8 |
 | Darkness and weather | `When_Dark`, `When_Night`, `When_PoorVisibility` (night, or the weather's accuracy below a threshold; off a map only night counts) | `src/PhobosFramework.Vehicles/Schema/Conditions.cs` | Built |
 | Radio landing beacon homed on by direction finding | | | Planned: UA31 |

@@ -57,6 +57,12 @@ public static class TurretPace
         return AirCombat.RadarSeesAt(vehicle, cells);
     }
 
+    /// <summary>The weapon's pace is worked out afresh when next asked (Framework 0.1009.0): a gunship's gun as it starts to fire.</summary>
+    public static void Forget(VehicleTurret turret)
+    {
+        if (paces.TryGetValue(turret, out Pace? pace)) pace.tick = -RecheckTicks;
+    }
+
     public static Pace For(VehicleTurret turret)
     {
         if (faulted || turret?.vehicle == null) return Full;
@@ -166,6 +172,22 @@ public static class TurretPace
                 nightSight = false;
                 radar = false;
             }
+            // Framework 0.1009.0 (GS14 and GS18): what guides a gunship's guns sees their target for them. Her strike radar sees it through darkness and
+            // weather, her camera through darkness and the thin weather it looks through, so neither costs them their aim.
+            if ((dark || weather) && turret.targetInfo.IsValid && turret.def?.HasModExtension<PhobosSideGunExtension>() == true)
+            {
+                bool byRadar = GunSight.RadarSees(vehicle, turret.targetInfo.Cell), byCamera = !byRadar && GunSight.CameraSees(vehicle, turret.targetInfo.Cell);
+                if (byRadar) (dark, weather) = (false, false);
+                else if (byCamera) (dark, weather) = (false, When_PoorVisibility.BadWeather(vehicle));
+                if ((byRadar || byCamera) && Seen.Wants("aircraft.guns-see", vehicle, byRadar ? "radar" : "camera"))
+                {
+                    Seen.Note("aircraft.guns-see", vehicle, turret.key, byRadar ? "radar" : "camera", new[]
+                    {
+                        new KeyValuePair<string, double>("glow", vehicle.Map.skyManager.CurSkyGlow), new KeyValuePair<string, double>("weatherAim", vehicle.Map.weatherManager.CurWeatherAccuracyMultiplier),
+                        new KeyValuePair<string, double>("accuracy", AvionicsAimRule.Factor(aircraftSight, dark, weather, nightSight, radar, air.aimBasicSight, air.aimNoSight, air.aimBlind, air.radarGivesBack)),
+                    });
+                }
+            }
             double aim = AvionicsAimRule.Factor(aircraftSight, dark, weather, nightSight, radar, air.aimBasicSight, air.aimNoSight, air.aimBlind,
                 air.radarGivesBack);
             pace.accuracy *= (float)aim;
@@ -173,6 +195,9 @@ public static class TurretPace
                 Seen.Note("aircraft.avionics-aim", vehicle, turret.key + (dark ? " dark" : "") + (weather ? " weather" : ""), aircraftSight.ToString(),
                     new[] { new KeyValuePair<string, double>("accuracy", aim) });
         }
+
+        // Framework 0.1009.0 (GS14): a shell gun of a gunship finds the range at each new place, whatever the setting above says.
+        if (turret is PhobosSharedTargetTurret ranging) pace.accuracy *= ranging.RangeShare;
 
         // Seen in play (Framework 0.118.0): what slowed or stopped this weapon, once a session each.
         if (mount != null && mount.HealthPercent <= rules.stopsAtOrBelow) Seen.Note("vehicles.weapon-stopped-by-mount", vehicle, turret.key);

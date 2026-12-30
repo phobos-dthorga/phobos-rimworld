@@ -566,7 +566,7 @@ public static class CarriedRadarPictures
     /// </summary>
     public static bool SeesOnFoot(VehiclePawn vehicle, PlanetTile tile)
     {
-        if (CarriedRadars.Of(vehicle) is not { seesGround: true } radar || CarriedRadars.Place(vehicle, radar) is not { Valid: true } place || !WorldPlaces.SameLayer(place.tile, tile)) return false;
+        if (CarriedRadars.SeeingGround(vehicle) is not { } radar || CarriedRadars.Place(vehicle, radar) is not { Valid: true } place || !WorldPlaces.SameLayer(place.tile, tile)) return false;
         RadioRulesDef rules = RadioRulesDef.Current;
         CarriedRadarPicture? picture = Look(vehicle);
         double floor = NoiseFloor.ThermalDbm(radar.bandwidthHz, radar.noiseFigureDb), peak = Decibels.FromWatts(CarriedRadars.Watts(vehicle, radar));

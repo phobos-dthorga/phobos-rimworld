@@ -12,6 +12,9 @@
        middle one too, the 105 mm from all three. With Combat Extended they reach by the straight line down from 40 cells, so the same three figures
        are 57, 66 and 80 there (Mods/CombatExtended/Patches/AC130U_Guns.xml).
 
+       The 40 mm and the 105 mm walk onto a target (GS14; the owner's card of 30 Dec 2026, "First shell wide, then closer"): RangingRule in D'thorga
+       Framework 0.1009.0 holds the figures.
+
        Without Combat Extended the 25 mm and the 40 mm take steel, by about the real rounds' weight: 0.5 kg and 2.15 kg against steel's half kilogram. -->
 
   <!-- GAU-12/U Equaliser, 25 x 137 mm, five barrels: 1,800 rounds a minute, 3,000 carried [S]. Two ticks a shot is that rate; the burst and the
@@ -116,6 +119,7 @@
         <left>true</left>
         <prefers>Heavy</prefers>
         <handLoaded>true</handLoaded>
+        <walksOntoTarget>true</walksOntoTarget>
         <handsForFullSpeed>1</handsForFullSpeed>
         <roundsInRacks>true</roundsInRacks>
       </li>
@@ -171,6 +175,7 @@
         <left>true</left>
         <prefers>Heavy</prefers>
         <handLoaded>true</handLoaded>
+        <walksOntoTarget>true</walksOntoTarget>
         <handsForFullSpeed>2</handsForFullSpeed>
         <roundsInRacks>true</roundsInRacks>
       </li>

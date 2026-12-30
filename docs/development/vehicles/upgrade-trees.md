@@ -17,6 +17,8 @@ flowchart TB
   Gun25["25 mm Gatling gun"]
   Gun40["40 mm Bofors gun"]
   Gun105["105 mm howitzer"]
+  TelevisionSet["Television set"]
+  StrikeRadar["Strike radar"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   classDef tiein stroke-dasharray: 5 5
   class PhobosSpallLiner tiein

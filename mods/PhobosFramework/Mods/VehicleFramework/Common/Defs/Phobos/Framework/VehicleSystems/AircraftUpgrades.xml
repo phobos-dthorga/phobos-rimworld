@@ -112,6 +112,38 @@
     </showOnVehicleTypes>
   </Vehicles.VehicleStatDef>
   <Vehicles.VehicleStatDef>
+    <!-- Framework 0.1009.0 (docs/development/aircraft/vehicle-ac130u.md, GS14): above 0 while a node has fitted one. The sensor itself is a row of the
+         loadout's list that names this stat. -->
+    <defName>Phobos_StrikeRadar</defName>
+    <label>strike radar</label>
+    <description>A radar that maps the ground and what moves on it, through cloud, smoke and darkness. While it sends it can be heard.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>Integer</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Air</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
+    <!-- Framework 0.1009.0 (docs/development/aircraft/vehicle-ac130u.md, GS14): above 0 while a node has fitted one. The sensor itself is a row of the
+         loadout's list that names this stat. -->
+    <defName>Phobos_TelevisionSet</defName>
+    <label>television set</label>
+    <description>A camera for low light with a laser that measures distances and marks targets.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>Integer</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Air</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
     <defName>Phobos_TerrainRadar</defName>
     <label>terrain-following radar</label>
     <description>A radar that lets the aircraft fly low and blind, at night and in weather.</description>

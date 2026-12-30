@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.616.1] - 2026-12-30 - Draft
+
+What the AC-130U Spooky II's strike radar needed here, slice gs-s4 (docs/development/aircraft/vehicle-ac130u.md), in one commit with D'thorga Framework 0.1009.0 and D'thorga Vehicles 0.202.0. The marine radar's missing name was found by reading the texts. No setting is
+added, removed or given a new default.
+
+### Fixed
+
+- **An aircraft or vehicle with more than one radar uses the right one to look for convoys.** Only its first radar was asked before, so a second one that sees the ground found nobody on foot and warned of no raid.
+- **The radar scope speaks of the radar that is switched on**, where a vehicle has two.
+- **The scope names a boat's marine radar.** It showed a code word in place of the name.
+
 ## [0.616.0] - 2026-12-30 - Draft
 
 What enemies learn from your mail and your prisoners no longer sends them at a time of ours (docs/development/world/storyteller-timers.md): slice st-s3, rows ST2 and ST3, on the owner's cards of 29 Dec 2026 ("The three threats now", "Hand both over, as I answered") and 30 Dec 2026 ("Its own ambush, storyteller picks").

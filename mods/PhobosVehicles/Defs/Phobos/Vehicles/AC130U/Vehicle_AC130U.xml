@@ -81,7 +81,7 @@
       <visibilityWeight>12</visibilityWeight>
       <!-- The real thirteen [S, FAS and The Aviation Zone], every one a seat [O, card gs-crew: "All thirteen seats; three can fly and fight"]. Two
            pilots fly her. Each gunner's seat works its own gun once that is fitted (the owner's card of 30 Dec 2026, "A seat for each gun"), and
-           somebody in each of the two sensor seats lets her guns take two targets at once (PhobosFireControlExtension below). Places in her are the agent's: the control
+           somebody at each of two sensors lets her guns take two targets at once (PhobosFireControlExtension below). Places in her are the agent's: the control
            booth is amidships and the gunners stand aft [C]. -->
       <roles>
         <li>
@@ -823,12 +823,9 @@
       <li Class="Phobos.VehicleSystems.PhobosArmourExtension">
         <hitWidthCells>7</hitWidthCells>
       </li>
-      <!-- Dual target attack (GS10): one target for each sensor with somebody at it, two at the most. -->
+      <!-- Dual target attack (GS10): one target for each sensor that guides her guns and has somebody at it, two at the most: the sensors marked guidesGuns in her
+           loadout below. -->
       <li Class="Phobos.VehicleSystems.PhobosFireControlExtension">
-        <operatorRoles>
-          <li>televisionOperator</li>
-          <li>infraredOperator</li>
-        </operatorRoles>
         <mostTargets>2</mostTargets>
       </li>
       <li Class="Phobos.VehicleSystems.PhobosVehicleFiguresExtension">
@@ -1267,8 +1264,8 @@
       <lift>Propeller</lift>
       <pressurised>true</pressurised>
     </cruise>
-    <!-- Instruments, navigation, autopilot and a weather radar, as the C-27J's. Her strike radar, cameras and warning sets, and her chaff, flares and
-         jammers, are slices gs-s4 and gs-s5: until then she has none, and no text says she does. -->
+    <!-- Instruments, navigation, autopilot and a weather radar, as the C-27J's. Her warning sets, chaff, flares and jammers are
+         slice gs-s5: until then she has none, and no text says she does. -->
     <avionics>
       <navigation>Full</navigation>
       <autopilot>true</autopilot>
@@ -1289,6 +1286,60 @@
       <nightSight>false</nightSight>
       <oxygen>true</oxygen>
       <cruisesHigh>true</cruisesHigh>
+      <!-- GS14 to GS18: her heat camera from new, her television set and her strike radar once fitted (the owner's card of 30 Dec 2026, "Camera from
+           new, fit the rest"). The kinds and what each does for her guns are the real ones [S, FAS and The Aviation Zone]; every figure is [A]. Each
+           needs its operator. The camera sits under her nose and the television set in her forward side, so one hit does not blind both. -->
+      <sensors>
+        <li>
+          <kind>Camera</kind>
+          <label>heat camera</label>
+          <role>SensorMount</role>
+          <load>heatCamera</load>
+          <operatorRole>infraredOperator</operatorRole>
+          <reachCells>120</reachCells>
+          <seesCells>9</seesCells>
+          <guidesGuns>true</guidesGuns>
+        </li>
+        <li>
+          <kind>Camera</kind>
+          <label>television set</label>
+          <role>Cabin</role>
+          <load>televisionSet</load>
+          <operatorRole>televisionOperator</operatorRole>
+          <stat>Phobos_TelevisionSet</stat>
+          <reachCells>120</reachCells>
+          <darkReachCells>60</darkReachCells>
+          <seesCells>9</seesCells>
+          <lightsTargets>true</lightsTargets>
+          <measuresDistance>true</measuresDistance>
+          <guidesGuns>true</guidesGuns>
+        </li>
+        <li>
+          <!-- An X-band set after the F-15E's, as hers was [S]; it looks out of her left side and ahead, where her circle's middle lies. -->
+          <kind>Radar</kind>
+          <label>strike radar</label>
+          <role>Avionics</role>
+          <load>strikeRadar</load>
+          <operatorRole>fireControlOfficer</operatorRole>
+          <stat>Phobos_StrikeRadar</stat>
+          <reachCells>120</reachCells>
+          <seesCells>15</seesCells>
+          <guidesGuns>true</guidesGuns>
+          <radar>
+            <kind>Strike</kind>
+            <megahertz>9300</megahertz>
+            <peakWatts>5000</peakWatts>
+            <gainDbi>34</gainDbi>
+            <bandwidthHz>1000000</bandwidthHz>
+            <noiseFigureDb>4</noiseFigureDb>
+            <sectorDegrees>240</sectorDegrees>
+            <mountMetres>1.5</mountMetres>
+            <aircraftMetres>20000</aircraftMetres>
+            <tellsMoving>true</tellsMoving>
+            <seesGround>true</seesGround>
+          </radar>
+        </li>
+      </sensors>
       <!-- To another mod's air defence, as potemkinvillager's C-130 [A]: the same airframe. -->
       <airTrack>
         <speed>12</speed>
@@ -1297,6 +1348,44 @@
         <size>3.2</size>
       </airTrack>
     </avionics>
+    <!-- Her sensors' draw, all [A]. The strike radar starts on standby, as every radar of ours does: silent until it is switched on. -->
+    <loads>
+      <li>
+        <name>heatCamera</name>
+        <label>heat camera</label>
+        <description>The camera under the nose, which sees people and engines by their heat, and its screen in the control booth.</description>
+        <amps>10</amps>
+        <shedOrder>4</shedOrder>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+      <li>
+        <name>televisionSet</name>
+        <label>television set</label>
+        <description>The camera for low light, its laser and its screen in the control booth.</description>
+        <amps>15</amps>
+        <shedOrder>4</shedOrder>
+        <available Class="Phobos.VehicleSystems.When_StatAbove">
+          <stat>Phobos_TelevisionSet</stat>
+          <value>0</value>
+        </available>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+      <li>
+        <name>strikeRadar</name>
+        <label>strike radar</label>
+        <description>The radar that maps the ground through cloud, smoke and darkness. Switched on, it sends and can be heard by other factions. On standby it is silent and sees nothing.</description>
+        <amps>60</amps>
+        <toggle>true</toggle>
+        <defaultOn>false</defaultOn>
+        <shedOrder>3</shedOrder>
+        <iconPath>Phobos/Vehicles/AC130U/Upgrades/StrikeRadar</iconPath>
+        <available Class="Phobos.VehicleSystems.When_StatAbove">
+          <stat>Phobos_StrikeRadar</stat>
+          <value>0</value>
+        </available>
+        <when Class="Phobos.VehicleSystems.When_EngineRunning" />
+      </li>
+    </loads>
     <!-- The generator, batteries, avionics and cabin fittings go in the forward body, not out on the first engine's nacelle, as on the C-27J [A]. -->
     <cellsOfRemap>
       <li>

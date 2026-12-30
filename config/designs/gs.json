@@ -107,10 +107,13 @@
       ],
       "go": {"date": "2026-12-30", "words": "I want you to go through, gs-s3, towards, gs-s5, sequentially"},
       "after": ["gs-s2"],
-      "waits": [
-        "read the radar and sensors living page, and the flight one, before any of it"
-      ],
-      "rows": ["GS14-GS18"]
+      "rows": ["GS14-GS18"],
+      "tests": ["3819", "3820", "3821", "3822", "3823", "3824"],
+      "built": [
+        {"mod": "PhobosFramework", "version": "0.1009.0"},
+        {"mod": "PhobosVehicles", "version": "0.202.0"},
+        {"mod": "PhobosRadioFramework", "version": "0.616.1"}
+      ]
     },
     {
       "id": "gs-s5",

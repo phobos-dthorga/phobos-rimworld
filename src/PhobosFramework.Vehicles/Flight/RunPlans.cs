@@ -184,14 +184,14 @@ public sealed class RunPlan
 
     /// <summary>
     /// How much wider this kind lands now (AR48; owner, 28 Dec 2026, by card): the kind's figure where it is as dark as blunts an aircraft's aim and no
-    /// night sight or pilot's display works aboard; else nothing. The same setting as its guns' aim in ordinary fire (vehicle-avionics.md, A11).
+    /// night sight, pilot's display or sensor that guides her guns works aboard; else nothing. The same setting as its guns' aim in ordinary fire (vehicle-avionics.md, A11).
     /// </summary>
     static float DarkWide(CompPhobosFlight flight, PhobosAttackRunKindDef kind)
     {
         VehiclePawn vehicle = flight.Vehicle;
         if (kind.darkWideCells <= 0f || !VehicleSystemsMod.Settings.avionicsAim || AirCombat.Systems(vehicle) is not { Usable: true } || !PilotView.Dark(vehicle.Map))
             return 0f;
-        return AirCombat.Works(vehicle, AirCombat.NightSightQuantity) || PilotView.ReachCells(vehicle) > 0 ? 0f : kind.darkWideCells;
+        return AirCombat.Works(vehicle, AirCombat.NightSightQuantity) || PilotView.ReachCells(vehicle) > 0 || AircraftSensors.GuidingGuns(vehicle) > 0 ? 0f : kind.darkWideCells;
     }
 
     /// <summary>What today's weather leaves of a strip of fire: wet ground, rain or snow falling, and snow lying. 1 for every other kind.</summary>
