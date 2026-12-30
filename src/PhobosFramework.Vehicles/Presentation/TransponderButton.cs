@@ -52,8 +52,8 @@ public static class TransponderInFlight
         foreach (Gizmo gizmo in __result) yield return gizmo;
         if (__instance.Vehicle is { } vehicle && Transponder.Offered(vehicle) && vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems)
         {
-            yield return TransponderButton.For(systems);
-            if (GuardBluff.Offered(vehicle)) yield return GuardBluffButton.For(systems);
+            yield return TransponderButton.For(systems).In(BarFamilyDefOf.PhobosBar_Switches, "radio.transponder");
+            if (GuardBluff.Offered(vehicle)) yield return GuardBluffButton.For(systems).In(BarFamilyDefOf.PhobosBar_Switches, "radio.bluff");
         }
     }
 }

@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1034.0, built 31 December 2026 for House D'thorga.
+Version 0.1035.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -67,7 +67,7 @@ Version 0.1034.0, built 31 December 2026 for House D'thorga.
 - **With Dubs Bad Hygiene, a coolant top-up and the Harrier's injection water need a plumbing pipe with water** beside the parked
   vehicle. Without it, the top-up takes chemfuel and the Harrier's water is free.
 - **Standby power stands down by itself while LightsOut or Turn It On and Off - RePowered is active**: switch them off to use it.
-- **Rain soaks open fields is off by default**; with Dubs Bad Hygiene its own **Rain irrigation** option must be on too.
+- **Rain soaks open fields** (on by default) needs Dubs Bad Hygiene's own **Rain irrigation** option on too, where you have that mod.
 - **The pipes and conduits our things lay beneath them are hidden**: look for them in the plumbing and power overlays.
 
 ## What it adds
@@ -346,6 +346,9 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Display, sound and stories | Depots weather | In frost or a very wet climate, a depot's vehicles wear a little each day and its loose fuel cans slowly leak | On |
 | Display, sound and stories | Stored fuel goes stale | Fuel kept in a depot more than about three months goes stale, a hundredth a day; fresh fuel freshens it | On |
 | Display, sound and stories | Hostile neighbours find depots | A depot within six tiles of a hostile settlement is found and emptied, sooner the closer it is | Off |
+| Command bar | A vehicle's switches on the command bar | Lights, heaters, radar, windows and standing orders: one tile that opens the Dashboard / one tile that opens a list / a button each, drawn small when the bar is full / a button each, always full size | One tile that opens the Dashboard |
+| Command bar | A tick for each tile (**Attack runs: one tile**, **Flight planning: one tile** and the rest) | Buttons of a kind share one tile with a list. Off: each stands on the bar by itself. Take off, land, every stop and every emergency always do | All on |
+| Command bar | Your pins and presets | How many buttons you keep on the bar (right-click a tile) and how many switch presets you saved (**Presets** on the Dashboard), and a button that lets every pin go | None |
 | Removing | Remove the added parts from this colony's vehicles | The button to press before removing the mod | |
 
 Per-vehicle figures (battery, alternator, engine heat, empty mass and more) are in **Vehicle Framework's own settings**, each

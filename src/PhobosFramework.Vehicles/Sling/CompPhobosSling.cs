@@ -1208,9 +1208,9 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking, 
             }),
         };
         if (Refusal() is { } refusal) lift.Disable(refusal);
-        yield return lift;
+        yield return lift.In(BarFamilyDefOf.PhobosBar_Cargo, "sling.lift");
         // The water bucket (Framework 0.101.0) hangs from the same hook: offered once a hook is fitted, and says why when it cannot go.
-        if (HookFitted) yield return WaterDrops.Gizmo(this);
+        if (HookFitted) yield return WaterDrops.Gizmo(this).In(BarFamilyDefOf.PhobosBar_Drops, "fire.bucket");
     }
 
     public override string? CompInspectStringExtra()

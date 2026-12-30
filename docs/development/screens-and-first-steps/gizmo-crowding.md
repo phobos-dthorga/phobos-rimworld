@@ -1,9 +1,9 @@
 # Fewer buttons on the bar: folding and merging our gizmos (15 Dec 2026)
 
-**Status (30 Dec 2026):** reopened as a catalogue of solutions, one fit for each kind of button. **Built:** the guide's "?" in a
-main button's corner (GB7) and the counting tool `scripts/gizmo-count.py` (GB9, slice gb-s1). **Not built:** every change in the
-game. **Waits on:** the owner's six cards (`gb-switches`, `gb-weapons`, `gb-flight-orders`, `gb-presets`, `gb-bar-level`,
-`gb-first-build`), then a go. The first design's eight answers are kept below as history.
+**Status (31 Dec 2026):** the six cards are answered. **Built:** the counting tool (gb-s1), the count in the game (gb-s2), switches
+on the Dashboard with their presets (gb-s3, gb-s6), one attack runs tile (gb-s4), and tiles by family for vehicles and the world map
+(gb-s7). **Not built:** stations, masts, storage and growing zones (gb-s10). **Waits on:** a count in the owner's game before the bar
+itself is looked at again (gb-s9), and a go for gb-s10.
 
 Asked for by the owner on 15 Dec 2026, answering card `ig-gizmo` of the in-game guide ([in-game-guide.md](in-game-guide.md), IG15):
 "some method of either hiding gizmos under other gizmos, merging gizmos of similar functionality together with minimal loss of
@@ -14,6 +14,102 @@ something about the gizmo overload. I therefore propose a research and record pu
 for one thing could have a better solution for another." And: "This affects so many vehicles too, mainly because of our mods in
 particular." By card the same day [O]: **reopen all eight old answers**; **ours first, with a fix of the bar itself researched as a
 separate card**; judge by **a counting tool** and **a mock-up page**.
+
+## As built (31 Dec 2026)
+
+Framework 0.1035.0, Signals and Society 0.624.0, D'thorga Patches 0.72.0. The owner's words: "How about we start the command bar build, but as a new session?"
+
+### How the cards were answered
+
+| Card | Answer | In the owner's words |
+| --- | --- | --- |
+| `gb-switches` | On the Dashboard, one tile on the bar | "The chosen choice is the default but the user should always be given settings to customize how this is provided in manners like this, given just how much of other authored work we are trespassing over." |
+| `gb-presets` | Yes, and I can save my own | "If it turns out to be too messy of a thing to manage in practice, simply go with the option, 'Yes, a few'." |
+| `gb-weapons` | One Attack runs tile | |
+| `gb-flight-orders` | Folders by family | Pages (GB15) and by state (GB13) were not chosen |
+| `gb-bar-level` | Look again after ours are done | |
+| `gb-first-build` | Everything chosen, in one build | |
+
+Three more were asked in the session, with every option offered:
+
+| Question | Chosen | The others |
+| --- | --- | --- |
+| How should the switches look on the Dashboard? | **Pictures with names**: three columns, a picture, a name and a mark each | Small pictures as before, coloured by state, the name on hover; let the player choose between the two |
+| How far should the tiles reach in this build? | **Vehicles and the world map** | Vehicles on the map only; everything, stations and storage too |
+| How fine should the settings be? | **One choice per group, plus pins** | One on/off setting, plus pins; per group, pins and each kind of vehicle keeping its own |
+
+### What was built
+
+- **A tile patches nothing.** Each button is wrapped in `Command_PhobosFolded` as it is made, through one extension,
+  `gizmo.In(family, "id")`; the game itself merges buttons of one group into one tile, across several selected things too.
+- **Fourteen families, each a Def** (`PhobosBarFamilyDef`, in `CommandBar.xml`), so another mod may add one or change a name.
+- **A tile opens a list** with each button's picture, name, tooltip and tick; a greyed one stays, with its reason.
+- **A preset presses the switches that differ, each by its own order**, so a refusal still holds and is counted in the message.
+- **A count in the game** (GB10): dev mode's "Command bar: count buttons" writes every button of the selection to the log, with the
+  mod that made it and the tile it is in. `python scripts/gizmo-count.py game` reads the latest.
+
+| Tile | Holds |
+| --- | --- |
+| Switches | every switched load, windows and doors, idle to charge, transponder, bluffs, automatic chaff, smoke when hit, searchlight aim, a convoy's standing orders; under Jobs, a service, a diagnosis, a field fix, a refit |
+| Attack runs | a run for each weapon, how runs are flown, stores loaded and dropped |
+| Flight planning | missions, rounds, circles, stands, taxi, cut engines, dump fuel; hold, scout and escort on the world map |
+| Drops and lines | parachute drops, low passes, ropes, the hoist, the fire tank and bucket |
+| Cargo and loading | move cargo, ramps, chains, casualties, the sling's lift, bulk loading |
+| Radio and radar | link, calls, cover, camera, radar scope, jamming, marking |
+| Errands | supply runs, loops, following, gathering, delivering, mech link, a control station |
+| Working gear | the tool arm, the winch, the generator's lead, a jammer mast, the rig's target, fuel cross-feed |
+| Tank | compartment, contents, pumping, selling, dumping |
+| Road work | bore, test hole, quarry, mast, relay, tipping, halts |
+| Business here | contracts, trade, help, mail, depots, a boat's anchorage |
+| Camp, Aboard, Workshop | bunks and sides; her window, rooms, watches and captain; fittings, bay, upgrade queue, purge |
+
+**What stays on the bar** (GB3): take off, land, fly to, hold, set up, pack up, every Stop, Cancel and Break off, every emergency
+(chaff and flares, put out fire, Mayday, medevac, smoke), and any button with a key of its own, since the game hears a key only for
+a button it draws.
+
+### Before and after
+
+From `python scripts/gizmo-count.py`: the most our code could ever show on each, conditions not weighed.
+
+| Host | Before | After |
+| --- | --- | --- |
+| An aircraft's flight orders | 36 | 17 |
+| Any vehicle's systems (its loads came on top before, 6 to 14 of them; they are in the Switches tile now) | 21 | 9 |
+| A convoy on the world map | 14 | 7 |
+| An aircraft in flight on the world map: HF radio | 14 | 7 |
+| An aircraft in flight on the world map: systems | 14 | 8 |
+| A convoy's radio | 11 | 4 |
+| A carried radar | 8 | 4 |
+| A relay mast; a radio station; a relay post (gb-s10) | 12; 10; 7 | as before |
+
+**These replace the figures of 30 Dec below.** The tool followed a method of the same name in another class, so it said 19 for a
+convoy, 15 for flight HF and 14 for a carried radar. The parked Osprey's 60 tiles should come to about 27, an estimate by hand; the
+count in the game settles it.
+
+### The Dashboard, line by line
+
+Held to the seven lines of phobos-modkit `rules/designs.md`; drawn with `tools/Previews/CommandBarScenes.cs` and looked at.
+
+1. Its parts are named: **Switches** and **Jobs and windows**, beside the parts it had.
+2. Nothing rests on colour: a tick is on, a dash is on but waiting, a cross is off, and the tooltip says it in words.
+3. It has no figure but a count. A name too long for its cell ends in dots, and its tooltip has it whole; the drawing showed every name whole.
+4. No steps, so no fourth line to meet. A preset says at once how many switches it changed and how many it could not.
+5. A switch has one name in the tile's list, on the Dashboard and in a pin.
+6. No keys of its own. A button with a key is never gathered.
+7. A vehicle with no switch shows neither heading. Another faction's shows them to look at, and says whose it is.
+
+**The four questions.** It lets the player see the few orders that matter, reach the rest in one more click, and set twenty switches
+in one. It stops a bar where Take off is lost among heaters. It changes single-click reach for what moved, which a pin or a setting
+gives back. Nothing outside notices: no save, no world, no other mod's button.
+
+**Another faction's vehicle**: its switches are shown and cannot be pressed. A captured one is the player's like any other.
+
+**Agent's choices, for the owner to revise**: the fourteen families, their names, order and reused pictures; the list of what stays on
+the bar; the presets' names and what each touches (as parked keeps a fridge, a cold box and the night heater; all off does not);
+presets never touch standing orders or jobs; pins are for every vehicle, not one kind; the Dashboard's width.
+
+**Left**: stations, masts, power lines, storage and growing zones (gb-s10, with GB2's tapes and papers and GB5's pairs); pictures of
+their own for the tiles; the bar itself, once a count is in (gb-s9).
 
 ## What to know first
 
@@ -30,7 +126,7 @@ separate card**; judge by **a counting tool** and **a mock-up page**.
   different homes. The catalogue below gives each kind its own.
 - **Counts are of two sorts, and only one is exact.** `python scripts/gizmo-count.py` reads our code: 421 places make a button (24
   dev-only), and each host's figure is the most it could ever show. What one vehicle really shows depends on its fittings and the
-  conditions the game weighs, so **only a count taken in the running game is exact** (GB10, not built).
+  conditions the game weighs, so **only a count taken in the running game is exact** (GB10, built 31 Dec 2026).
 - **"What is possible stays in view" holds for every candidate** (phobos-modkit `rules/designs.md`): a button moved to a panel,
   a folder or a page is still listed there, greyed with its reason when it cannot be used.
 - **No Workshop mod solves this on 1.7**, and five of the owner's mods already patch the bar's drawing. See
@@ -167,16 +263,16 @@ Inspiration, labelled as such; nothing here is a fact about RimWorld.
 | Row | What | Slice |
 | --- | --- | --- |
 | GB9 | The counting tool, `scripts/gizmo-count.py` | gb-s1, **built** |
-| GB10 | A count taken in the game: a dev-mode action that writes every button the bar shows for the selection, with the mod that made each, for the tool to read | gb-s2 |
-| GB11 | Switches live on the Dashboard; one Switches tile | gb-s3 |
-| GB12 | One tile for attack runs | gb-s4 |
-| GB13 | Buttons by state on aircraft | gb-s5 |
-| GB14 | Presets for switches | gb-s6 |
-| GB15 | Pages on the bar | gb-s8 |
+| GB10 | A count taken in the game: a dev-mode action that writes every button the bar shows for the selection, with the mod that made each, for the tool to read | gb-s2, **built** |
+| GB11 | Switches live on the Dashboard; one Switches tile | gb-s3, **built** |
+| GB12 | One tile for attack runs | gb-s4, **built** |
+| GB13 | Buttons by state on aircraft | gb-s5, not chosen |
+| GB14 | Presets for switches | gb-s6, **built** |
+| GB15 | Pages on the bar | gb-s8, not chosen |
 | GB16 | The bar itself | gb-s9 |
-| GB17 | A command window with search | gb-s8 |
+| GB17 | A command window with search | gb-s8, not chosen |
 
-The first design's rows (GB1 to GB6, GB8) are slice gb-s7. **Slices are in `config/designs/gb.json`.** GB10 comes first [A]: it
+The first design's rows GB1, GB3, GB4 and GB6 are slice gb-s7; GB2, GB5 and GB8 are gb-s10. **Slices are in `config/designs/gb.json`.** GB10 comes first [A]: it
 gives every later slice a true before and after.
 
 **What a next game needs**: the report's shape (a thing, its state, its buttons by kind and by who made them) is game-free; only

@@ -18,4 +18,4 @@ Part is built; each status says what is left.
 
 Each waits for the owner's go unless its status says otherwise.
 
-- [Fewer buttons on the bar](gizmo-crowding.md) (30 Dec 2026): a home for each kind of button; the Osprey shows 60. Counting tool and GB7 built; six cards wait.
+- [Fewer buttons on the bar](gizmo-crowding.md) (31 Dec 2026): tiles by family. Built for vehicles and the world map; stations and storage wait.

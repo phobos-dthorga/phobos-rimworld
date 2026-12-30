@@ -23,7 +23,7 @@ public static class CameraButtons
             action = target => flight.KeepCameraOn(target),
         };
         if (flight.CameraRefusal() is { } why) keep.Disable(why);
-        yield return keep;
+        yield return keep.In(BarFamilyDefOf.PhobosBar_Radio, "camera.keep");
         if (!flight.CameraOn.IsValid) yield break;
         yield return new Command_Action
         {
@@ -31,6 +31,6 @@ public static class CameraButtons
             defaultDesc = "PhobosCamera_FreeDesc".Translate(),
             icon = SystemIcons.For(FreeIcon),
             action = flight.FreeCamera,
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Radio, "camera.free");
     }
 }

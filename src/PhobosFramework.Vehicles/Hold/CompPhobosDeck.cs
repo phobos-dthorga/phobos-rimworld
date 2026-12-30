@@ -479,7 +479,7 @@ public sealed class CompPhobosDeck : CompPhobosSetUp, IKeepsTicking, IVehicleLoo
             action = () => Order(!down),
         };
         if (OrderRefusal() is { } refused) command.Disable(refused);
-        yield return command;
+        yield return command.In(BarFamilyDefOf.PhobosBar_Cargo, "cargo.ramps");
     }
 
     public override string? CompInspectStringExtra()

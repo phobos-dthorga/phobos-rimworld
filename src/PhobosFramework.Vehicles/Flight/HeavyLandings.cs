@@ -113,7 +113,7 @@ public static class DumpGizmos
             action = () => Find.WindowStack.Add(new FloatMenu(Options(flight))),
         };
         if (flight.DumpRefusal() is { } refused) dump.Disable(refused);
-        yield return dump;
+        yield return dump.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.dump");
     }
 
     static List<FloatMenuOption> Options(CompPhobosFlight flight)

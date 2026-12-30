@@ -842,7 +842,7 @@ public static class HullRooms
             defaultDesc = "PhobosHullWindow_OpenDesc".Translate(name).Resolve(),
             icon = SystemIcons.Schematic,
             action = () => Window_PhobosHull.Toggle(comp),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Aboard, "hull.window");
         if (Boarding(comp) is { } first)
         {
             var look = new Command_Action
@@ -857,7 +857,7 @@ public static class HullRooms
                 },
             };
             if (OpenRefusal(comp, first.key) is { } why) look.Disable(why);
-            yield return look;
+            yield return look.In(BarFamilyDefOf.PhobosBar_Aboard, "hull.look");
         }
         yield return new Command_Toggle
         {
@@ -866,7 +866,7 @@ public static class HullRooms
             icon = SystemIcons.For(Icons + "CloseCabin"),
             isActive = () => comp.keepOpen,
             toggleAction = () => comp.keepOpen = !comp.keepOpen,
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Aboard, "hull.keepOpen");
     }
 }
 

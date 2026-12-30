@@ -996,7 +996,7 @@ public partial class CompPhobosGatherRun : CompPhobosVehicleRun
         if (Running && delivering) run.Disable("PhobosGather_BusyDelivering".Translate(name).Resolve());
         else if (BusyWaiting(ErrandWaiting.Gather) is { } busy) run.Disable(busy);
         else if (!on && !waiting && CannotStart(needsDriver: false) is { } refused) run.Disable(refused);
-        yield return run;
+        yield return on || waiting ? run : run.In(BarFamilyDefOf.PhobosBar_Errands, "errand.gather");
         yield return new Command_Action
         {
             defaultLabel = "PhobosGather_FilterGizmo".Translate().Resolve(),
@@ -1004,7 +1004,7 @@ public partial class CompPhobosGatherRun : CompPhobosVehicleRun
                 UnloadChoiceWords.Named("UNLOAD")).Resolve(),
             icon = SystemIcons.For(Props.filterIconPath),
             action = OpenFilter,
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Errands, "errand.filter");
     }
 
     // ---- Keep working when enemies are about (owner, 19 Nov 2026) ----

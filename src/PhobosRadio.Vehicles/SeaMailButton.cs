@@ -32,7 +32,7 @@ public class WorldObjectComp_PhobosSeaMail : WorldObjectComp
             action = () => Send(convoy, aboard),
         };
         if (TooDeep(convoy)) command.Disable("PhobosSeaMail_TooDeep".Translate());
-        yield return command;
+        yield return command.In(BarFamilyDefOf.PhobosBar_Business, "town.mail");
     }
 
     /// <summary>Whether any boat of the convoy is under with her masts down: a transmission needs a mast in the air.</summary>

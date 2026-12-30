@@ -60,11 +60,11 @@ public static class AircraftOrderGizmos
                 action = flight.TaxiToStart,
             };
             if (flight.TaxiToStartRefusal() is { } startRefused) start.Disable(startRefused);
-            yield return start;
+            yield return start.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.taxi");
         }
-        yield return Mission(flight, who);
-        yield return Stand(flight, who);
-        if (HomeDry(flight, who) is { } dry) yield return dry;
+        yield return Mission(flight, who).In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.mission");
+        yield return Stand(flight, who).In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.stand");
+        if (HomeDry(flight, who) is { } dry) yield return dry.In(BarFamilyDefOf.PhobosBar_Switches, "flight.dry");
     }
 
     public static IEnumerable<Gizmo> InAir(CompPhobosFlight flight)
@@ -79,8 +79,8 @@ public static class AircraftOrderGizmos
         };
         if (flight.ComeHomeRefusal() is { } refused) home.Disable(refused);
         yield return home;
-        yield return Mission(flight, who);
-        if (HomeDry(flight, who) is { } dry) yield return dry;
+        yield return Mission(flight, who).In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.mission");
+        if (HomeDry(flight, who) is { } dry) yield return dry.In(BarFamilyDefOf.PhobosBar_Switches, "flight.dry");
     }
 
     /// <summary>Come home and Fly a mission for one crossing the world (AO1): the same two orders, given there.</summary>
@@ -107,7 +107,7 @@ public static class AircraftOrderGizmos
             defaultDesc = "PhobosMission_GizmoDesc".Translate(who),
             icon = Icon("FlyMission"),
             action = () => Sorties.PickPlace(vehicle, Icon("FlyMission"), inFlight.Launch),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.mission");
     }
 
     /// <summary>Fly a mission: over a point of this map, or over another place.</summary>

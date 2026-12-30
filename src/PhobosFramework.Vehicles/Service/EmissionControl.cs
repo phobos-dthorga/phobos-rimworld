@@ -129,7 +129,7 @@ public static class EmissionControl
                 defaultDesc = "PhobosEmissionControl_LevelDesc".Translate(vehicle.LabelShort.Named("VEHICLE")) + "\n\n" + Says(vehicle, Level(vehicle)),
                 icon = SystemIcons.EmissionControl,
                 action = () => Find.WindowStack.Add(new FloatMenu(Choices(vehicle))),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Radio, "radio.sending");
             yield break;
         }
         if (CarriedRadars.Of(vehicle) == null && AircraftSensors.First(vehicle, SensorKind.NarrowLink) == null) yield break;
@@ -142,7 +142,7 @@ public static class EmissionControl
             icon = SystemIcons.EmissionControl,
             isActive = () => quiet,
             toggleAction = () => Set(vehicle, quiet ? EmissionLevel.Open : EmissionLevel.Silent),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "radio.quiet");
     }
 
     static string Name(EmissionLevel level) => ("PhobosEmissionControl_" + level).Translate().Resolve();

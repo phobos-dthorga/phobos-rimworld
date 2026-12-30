@@ -189,7 +189,7 @@ public class CompPhobosFireTank : VehicleComp, IVehicleCarriedLoad
             },
         };
         if (FillRefusal() is { } refused) fill.Disable(refused);
-        yield return fill;
+        yield return fill.In(BarFamilyDefOf.PhobosBar_Drops, "fire.fill");
     }
 
     public override string CompInspectStringExtra()

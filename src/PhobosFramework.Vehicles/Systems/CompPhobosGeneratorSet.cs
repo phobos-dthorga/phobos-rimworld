@@ -650,9 +650,9 @@ public class CompPhobosGeneratorSet : CompPhobosSetUp, IVehicleEngineDemand, IVe
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer) yield break;
         yield return GeneratorGizmos.SetUpButton(this);
-        if (BufferFitted) yield return GeneratorGizmos.BatteryDriveButton(this);
-        if (LeadReach > 0 || leadTo != null) yield return GeneratorGizmos.LeadButton(this);
-        if (JammerFitted) yield return GeneratorGizmos.JammerButton(this);
+        if (BufferFitted) yield return GeneratorGizmos.BatteryDriveButton(this).In(BarFamilyDefOf.PhobosBar_Switches, "gen.battery");
+        if (LeadReach > 0 || leadTo != null) yield return GeneratorGizmos.LeadButton(this).In(BarFamilyDefOf.PhobosBar_Gear, "gen.lead");
+        if (JammerFitted) yield return GeneratorGizmos.JammerButton(this).In(BarFamilyDefOf.PhobosBar_Gear, "gen.jammer");
     }
 }
 

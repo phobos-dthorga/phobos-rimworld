@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.624.0] - 2026-12-31 - Draft
+
+A vehicle's radio and radar buttons join its Radio and radar tile on the command bar: slice gb-s7 (docs/development/screens-and-first-steps/gizmo-crowding.md). Needs D'thorga Framework 0.1035.0. No setting is added, removed or given a new default here.
+
+### Changed
+
+- **A vehicle's radio, camera, radar scope and jammer buttons are in one tile, Radio and radar**, on the map and on the world map. A boat's mail at a harbour town is in the Business here tile.
+- **Stop jamming, Stop marking and Call Mayday stay on the bar**, and so does everything else you need in a hurry.
+- To have them back as buttons of their own, untick Radio and radar on the Command bar page of the D'thorga Vehicle Systems settings.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.623.0] - 2026-12-31 - Draft
 
 Radio friends, pen friends, tapes, governors and everybody else this mod keeps hold of learn to follow a mind into another body: slice sv-s2.2 (docs/development/other-mods/altered-carbon-plans.md). **Nothing changes in play yet.** Needs D'thorga Framework 0.1033.0. No setting is added, removed or given a new default.

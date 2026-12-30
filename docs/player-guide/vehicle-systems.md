@@ -122,6 +122,18 @@ and Systems tabs.
 
 **Every button of ours says why when it is greyed out**: rest the mouse on it.
 
+**Buttons of a kind share one tile**, such as **Flight planning**, **Cargo and loading** or **Errands**. Click a tile for its list.
+**Orders you need in a hurry stay on the bar**: take off, land, every stop and every emergency.
+
+- **The Switches tile opens the Dashboard**, where every light, heater, radar and standing order has a **tick** (on), a **dash** (on, but
+  waiting) or a **cross** (off). With several vehicles selected it opens a list that switches them all.
+- **Presets**, on the Dashboard or by right-clicking the Switches tile, set many switches at once: **night running**, **as parked** (a
+  fridge and a cold box stay on), **all off** (they do not). **Save these switches as a preset** keeps your own, for every vehicle of
+  that kind.
+- **Right-click a tile to keep one of its buttons on the bar.** Right-click that button to put it back.
+- **Prefer the buttons as they were?** The **Command bar** page of the **D'thorga Vehicle Systems** settings says how switches show, and
+  has a tick for each tile.
+
 ## Warning lamps
 
 A lamp lights on the Dashboard when a system needs attention. **A soft chime sounds when a red one comes on.** Rest the mouse on a

@@ -60,6 +60,6 @@ public sealed partial class CompPhobosHitch
         // Framework 0.497.2: at a depot with no trailers it stays, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
         if (trailers.Count == 0) command.Disable("PhobosDepot_HookNoTrailers".Translate().Resolve());
         else if (Depots.HookUpRefusal(convoy, Vehicle, null) is { } refused) command.Disable(refused);
-        yield return command;
+        yield return command.In(BarFamilyDefOf.PhobosBar_Business, "depot.hook");
     }
 }

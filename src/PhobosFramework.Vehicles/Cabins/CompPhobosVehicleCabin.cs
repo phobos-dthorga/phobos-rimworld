@@ -150,7 +150,7 @@ public class CompPhobosVehicleCabin : ThingComp, IPhobosRoomHost
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
-        if (CabinRooms.OrderGizmo(this) is { } order) yield return order;
+        if (CabinRooms.OrderGizmo(this) is { } order) yield return order.In(BarFamilyDefOf.PhobosBar_Aboard, "cabin.room");
     }
 
     public override void PostExposeData()

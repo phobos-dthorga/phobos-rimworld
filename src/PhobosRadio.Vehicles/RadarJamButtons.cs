@@ -21,7 +21,7 @@ public static class RadarJamButtons
             defaultDesc = "PhobosRadarJam_Desc".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve() + (jamming == null ? "" : "\n\n" + jamming),
             icon = SystemIcons.For(JamIcon),
             action = () => Find.WindowStack.Add(new FloatMenu(Choices(vehicle))),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Radio, "radar.jam");
         if (jamming == null) yield break;
         yield return new Command_Action
         {

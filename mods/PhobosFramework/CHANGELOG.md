@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1035.0] - 2026-12-31 - Draft
+
+A vehicle's buttons are gathered into tiles, and its switches move to the Dashboard: slice gb-s2, slice gb-s3, slice gb-s4, slice gb-s6 and slice gb-s7 of the command bar (docs/development/screens-and-first-steps/gizmo-crowding.md), on the owner's answers of 31 Dec 2026: "Everything chosen, in one build". From our code alone, an aircraft's flight orders could show 36 buttons at once and now show 17 at most; a vehicle's systems could show 21, with its lights and heaters on top, and now show 9 with them. **Four settings are new**, on the vehicle settings' new Command bar page.
+
+### Added
+
+- **One Switches tile stands for every light, heater, radar, window and standing order of a vehicle.** Its corner says how many are on. It opens the Dashboard, where each switch has its picture, its name and a tick, a dash or a cross: on, on but waiting, or off.
+- **Presets set many switches at once**: night running, as parked and all off. As parked leaves a fridge, a cold box and the night heater alone; all off does not. Find them under Presets on the Dashboard, or by right-clicking the Switches tile.
+- **You can save presets of your own.** Name the switches as they stand, and every vehicle of that kind has the preset, in every colony. You can rename and forget them too.
+- **Right-click a tile to keep one of its buttons on the bar**, and right-click that button to put it back.
+- **You choose how switches show on the command bar**: one tile that opens the Dashboard (the default), one tile that opens a list, a button each that shrinks when the bar is full, or a button each at full size. The setting is A vehicle's switches on the command bar, in the D'thorga Vehicle Systems settings, on the Command bar page.
+- **You can have any one group of buttons back on the bar**, by unticking its tile on the same page. Every tile is on by default. Your pins and your own presets are kept with these settings, and there are none to begin with.
+
+### Changed
+
+- **Buttons of a kind share one tile**, on the map and on the world map: attack runs, flight planning, drops and lines, cargo and loading, radio and radar, errands, working gear, tank, road work, business here, camp, aboard and workshop. Click a tile for its list. A button that cannot be used is still in the list, with the reason.
+- **What you need in a hurry stays on the bar**: take off, land, fly to, hold, set up, pack up, every stop, every emergency and every button with a key of its own.
+- **The Dashboard is wider, and scrolls when a vehicle has more than fits.** Jobs you ask of your people, such as a service or a diagnosis, stand under their own heading there.
+- **Another faction's vehicle shows its switches on the Dashboard to look at only.** Nothing there can be pressed until the vehicle is yours.
+
+### For modders
+
+- **PhobosBarFamilyDef is a tile of your own**: a name, a picture and its place on the bar. Give a button to a tile in C# with gizmo.In(family, id).
+- **PhobosSwitchPresetDef is a preset**: which switches go on, which go off, which are left alone, and whether the rest go off.
+- **Command bar: count buttons, a dev action**, writes every button the bar shows for what you have selected to the log, with the mod that made each.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is kept in a save: tiles, pins and presets are settings.
+
 ## [0.1034.0] - 2026-12-31 - Draft
 
 Raiders who have made out a great works take it for a prize: slice hm-s13.3 (docs/development/machines-and-chemistry/works-grim-side.md, HM485), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". How many machines make a works great, and what they must be worth, are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

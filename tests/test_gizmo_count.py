@@ -59,6 +59,17 @@ internal static class MadeUpButtons
             };
         }
         if (comp.Running) yield return Stop(comp);
+        yield return new Command_Toggle
+        {
+            defaultLabel = "MadeUp_Heater".Translate(),
+        }.In(BarFamilyDefOf.MadeUpBar_Switches, "load.heater");
+        var radio = new Command_Toggle
+        {
+            defaultLabel = "MadeUp_Radio".Translate(),
+        };
+        if (comp.Broken) radio.Disable("why");
+        yield return comp.Alone ? radio : radio.In(BarFamilyDefOf.MadeUpBar_Switches, "load.radio");
+        yield return Winch(comp).In(BarFamilyDefOf.MadeUpBar_Gear, "gear.winch");
     }
 
     private static Command_Action Stop(CompMadeUp comp)
@@ -67,6 +78,14 @@ internal static class MadeUpButtons
         {
             defaultLabel = "MadeUp_Stop".Translate(),
             action = comp.Stop,
+        };
+    }
+
+    private static Command_Action Winch(CompMadeUp comp)
+    {
+        return new Command_Action
+        {
+            defaultLabel = "MadeUp_Winch".Translate(),
         };
     }
 
@@ -139,7 +158,7 @@ class GizmoCount(unittest.TestCase):
 
     def test_every_button_is_found_once_and_a_comment_is_not_one(self):
         self.assertEqual(sorted(site["label"] for site in self.data["sites"]),
-                         ["DEV: fill", "Lamp", "MadeUp_Orphan", "Play {0}", "Stop the tape"])
+                         ["DEV: fill", "Lamp", "MadeUp_Heater", "MadeUp_Orphan", "MadeUp_Radio", "MadeUp_Winch", "Play {0}", "Stop the tape"])
 
     def test_kinds(self):
         self.assertEqual(self.site("Lamp")["kind"], "switch")
@@ -157,9 +176,32 @@ class GizmoCount(unittest.TestCase):
     def test_a_host_reaches_buttons_through_other_button_methods_and_a_nested_class_is_not_the_host(self):
         found = count.hosts(self.data)
         self.assertEqual([host["host"] for host in found], ["CompMadeUp"])
-        self.assertEqual(sorted(site["label"] for site in found[0]["buttons"]), ["DEV: fill", "Lamp", "Play {0}", "Stop the tape"])
-        self.assertEqual(found[0]["count"], 3, "the dev-only button is not counted")
+        self.assertEqual(sorted(site["label"] for site in found[0]["buttons"]), ["DEV: fill", "Lamp", "MadeUp_Heater", "MadeUp_Radio", "MadeUp_Winch", "Play {0}", "Stop the tape"])
+        self.assertEqual(found[0]["count"], 6, "the dev-only button is not counted")
+        self.assertEqual(found[0]["drawn"], 5, "two switches share a tile")
         self.assertEqual(found[0]["perItem"], 1)
+
+    def test_a_buttons_tile_is_read_where_it_is_made_where_it_is_returned_and_where_its_maker_is_called(self):
+        tiles = {site["label"]: site["tile"] for site in count.hosts(self.data)[0]["buttons"]}
+        self.assertEqual({label: tiles[label] for label in ("Lamp", "MadeUp_Heater", "MadeUp_Radio", "MadeUp_Winch", "Stop the tape")},
+                         {"Lamp": "", "MadeUp_Heater": "MadeUpBar_Switches", "MadeUp_Radio": "MadeUpBar_Switches", "MadeUp_Winch": "MadeUpBar_Gear", "Stop the tape": ""})
+
+    def test_the_count_taken_in_the_game_is_read_from_its_log(self):
+        log = Path(self.folder.name) / "Player.log"
+        out = io.StringIO()
+        self.assertEqual(count.main(["game", "--log", str(log)], out), 1)
+        log.write_text("Loading\n[D'thorga] Command bar count: Osprey and 1 more: 2 drawn, 3 with no tiles\nmod | tile | id | kind | greyed | label\n"
+                       "RimWorld | - | - | Command_Toggle | no | Draft\nMade Up | MadeUpBar_Switches | load.radio | Command_Toggle | yes | Radio\n"
+                       "Made Up | MadeUpBar_Switches | load.heater | Command_Toggle | no | Heater\n\nAnother line | with a bar\n", encoding="utf-8")
+        taken = count.read_game(log)
+        self.assertEqual([(one["what"], one["drawn"], one["before"], len(one["buttons"])) for one in taken], [("Osprey and 1 more", 2, 3, 3)])
+        self.assertEqual(count.main(["game", "--log", str(log)], out), 0)
+        self.assertIn("| Made Up | 2 | 2 |", out.getvalue())
+
+    def test_the_games_log_entry_is_written_with_the_columns_read_here(self):
+        source = (ROOT / "src" / "PhobosFramework.Vehicles" / "CommandBar" / "BarCount.cs").read_text(encoding="utf-8")
+        self.assertIn('"' + " | ".join(count.GAME_COLUMNS) + '"', source)
+        self.assertIn('Opening = "Command bar count:"', source)
 
     def test_a_loadout_takes_its_parents_switches_and_only_switches(self):
         found = count.read_loads(self.mods)

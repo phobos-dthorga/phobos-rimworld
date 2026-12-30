@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The command bar's tiles, the Dashboard's switches and their presets (Framework 0.1035.0; docs/development/screens-and-first-steps/gizmo-crowding.md). -->
+  <PhobosBar_CountOn>{COUNT} on</PhobosBar_CountOn>
+  <PhobosBar_ClickList>Click for the list. Right-click to keep one of them on the bar.</PhobosBar_ClickList>
+  <PhobosBar_ClickDashboard>Click for the Dashboard. Right-click for the presets, or to keep a switch on the bar.</PhobosBar_ClickDashboard>
+  <PhobosBar_ClickSwitches>Click for the list. Right-click for the presets, or to keep a switch on the bar.</PhobosBar_ClickSwitches>
+  <PhobosBar_ItsChoices>This weapon's own choices.</PhobosBar_ItsChoices>
+  <PhobosBar_Keep>Keep on the bar: {BUTTON}</PhobosBar_Keep>
+  <PhobosBar_KeepOne>Keep a switch on the bar...</PhobosBar_KeepOne>
+  <PhobosBar_PutBack>Put back with the {FAMILY}</PhobosBar_PutBack>
+  <PhobosBar_NotOurs>{VEHICLE} is not yours to switch</PhobosBar_NotOurs>
+  <PhobosBar_OnWaiting>Switched on, and not running now: it waits for its hour, its work or its power.</PhobosBar_OnWaiting>
+  <PhobosBar_HeadSwitches>Switches</PhobosBar_HeadSwitches>
+  <PhobosBar_HeadJobs>Jobs and windows</PhobosBar_HeadJobs>
+
+  <PhobosPreset_Button>Presets</PhobosPreset_Button>
+  <PhobosPreset_ButtonTip>Set many switches at once: for driving at night, for standing parked, or as you saved them.</PhobosPreset_ButtonTip>
+  <PhobosPreset_Save>Save these switches as a preset...</PhobosPreset_Save>
+  <PhobosPreset_OneKind>select vehicles of one kind only</PhobosPreset_OneKind>
+  <PhobosPreset_Rename>Rename one of yours...</PhobosPreset_Rename>
+  <PhobosPreset_Forget>Forget one of yours...</PhobosPreset_Forget>
+  <PhobosPreset_ForgetConfirm>Forget the preset {PRESET}? No switch changes now.</PhobosPreset_ForgetConfirm>
+  <PhobosPreset_NewName>My preset {NUMBER}</PhobosPreset_NewName>
+  <PhobosPreset_NameTaken>Another preset for this vehicle has that name.</PhobosPreset_NameTaken>
+  <PhobosPreset_Saved>{PRESET} saved, with {COUNT} switches. Every vehicle of this kind has it.</PhobosPreset_Saved>
+  <PhobosPreset_Applied>{PRESET}: {COUNT} switches changed.</PhobosPreset_Applied>
+  <PhobosPreset_Refused>{COUNT} could not be changed now.</PhobosPreset_Refused>
+  <PhobosPreset_Nothing>{PRESET}: every switch stands that way already.</PhobosPreset_Nothing>
+
+  <PhobosVehicleSettings_PageBar>Command bar</PhobosVehicleSettings_PageBar>
+  <PhobosVehicleSettings_BarSwitches>A vehicle's switches on the command bar</PhobosVehicleSettings_BarSwitches>
+  <PhobosVehicleSettings_BarSwitchesDesc>Lights, heaters, radar, windows and standing orders. The Dashboard has every one of them whatever you choose here.</PhobosVehicleSettings_BarSwitchesDesc>
+  <PhobosVehicleSettings_BarSwitchesDashboard>One tile that opens the Dashboard</PhobosVehicleSettings_BarSwitchesDashboard>
+  <PhobosVehicleSettings_BarSwitchesDashboardDesc>With several vehicles selected there is no Dashboard, so the tile opens a list that switches them all.</PhobosVehicleSettings_BarSwitchesDashboardDesc>
+  <PhobosVehicleSettings_BarSwitchesList>One tile that opens a list</PhobosVehicleSettings_BarSwitchesList>
+  <PhobosVehicleSettings_BarSwitchesListDesc>Each switch with its picture, its name and a tick.</PhobosVehicleSettings_BarSwitchesListDesc>
+  <PhobosVehicleSettings_BarSwitchesSmallIcons>A button each, drawn small when the bar is full</PhobosVehicleSettings_BarSwitchesSmallIcons>
+  <PhobosVehicleSettings_BarSwitchesSmallIconsDesc>The game draws them small once the bar needs a third row. A small switch shows a tick or a cross in its corner.</PhobosVehicleSettings_BarSwitchesSmallIconsDesc>
+  <PhobosVehicleSettings_BarSwitchesAsBefore>A button each, always full size</PhobosVehicleSettings_BarSwitchesAsBefore>
+  <PhobosVehicleSettings_BarSwitchesAsBeforeDesc>A truck may show ten or more of them.</PhobosVehicleSettings_BarSwitchesAsBeforeDesc>
+  <PhobosVehicleSettings_SectionBarTiles>Buttons gathered into tiles</PhobosVehicleSettings_SectionBarTiles>
+  <PhobosVehicleSettings_BarTilesNote>A tile lists its buttons when you click it. Untick one to have its buttons on the bar, each on its own. Orders you give in a hurry are never gathered: take off, land, every stop and every emergency.</PhobosVehicleSettings_BarTilesNote>
+  <PhobosVehicleSettings_BarTile>{FAMILY}: one tile</PhobosVehicleSettings_BarTile>
+  <PhobosVehicleSettings_SectionBarOwn>Your pins and presets</PhobosVehicleSettings_SectionBarOwn>
+  <PhobosVehicleSettings_BarPinsNote>Buttons you keep on the bar: {COUNT}. Right-click a tile to keep one of its buttons, and right-click that button to put it back.</PhobosVehicleSettings_BarPinsNote>
+  <PhobosVehicleSettings_BarPinsClear>Put every button back in its tile</PhobosVehicleSettings_BarPinsClear>
+  <PhobosVehicleSettings_BarPinsClearDesc>Lets go of every pin at once.</PhobosVehicleSettings_BarPinsClearDesc>
+  <PhobosVehicleSettings_BarPresetsNote>Presets you saved: {COUNT}. Save, rename and forget them from the Presets button on a vehicle's Dashboard.</PhobosVehicleSettings_BarPresetsNote>
+</LanguageData>

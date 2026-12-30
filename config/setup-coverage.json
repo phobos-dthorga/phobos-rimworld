@@ -269,7 +269,11 @@
     "PhobosVehiclePatches_SortieOverUnjoinedBattle": "A fix to another author's mod that only puts right what it already meant to do; nothing a new colony is planned round. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "PhobosCloseAirSupportPatches_RealisticHandling": "How Close Air Support's aircraft handle in flight, felt once one flies; nothing a new colony is planned round. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "PhobosProwlerPatches_RealisticHandling": "How the EA-6B Prowler handles in flight, felt once one flies; nothing a new colony is planned round. Agent's choice of 19 Dec 2026, for the owner to revise.",
-    "PhobosSaveBridge_NeverConvert": "The saves the player told the save bridge never to convert, each added when that save loads and is asked about; not a choice made at a colony's start. Agent's choice of 19 Dec 2026, for the owner to revise."
+    "PhobosSaveBridge_NeverConvert": "The saves the player told the save bridge never to convert, each added when that save loads and is asked about; not a choice made at a colony's start. Agent's choice of 19 Dec 2026, for the owner to revise.",
+    "PhobosVehicleSystems_BarSwitches": "How a vehicle's switches show on the command bar: a matter of taste once a vehicle stands there, changed at any time. Agent's choice of 31 Dec 2026, for the owner to revise.",
+    "PhobosVehicleSystems_BarFamiliesOff": "Which tiles are laid out as buttons again: a matter of taste once a vehicle stands there, changed at any time. Agent's choice of 31 Dec 2026, for the owner to revise.",
+    "PhobosVehicleSystems_BarPins": "The buttons the player pinned with a right-click; not a choice made at a colony's start. Agent's choice of 31 Dec 2026, for the owner to revise.",
+    "PhobosVehicleSystems_BarPresets": "The switch presets the player saved from a Dashboard; not a choice made at a colony's start. Agent's choice of 31 Dec 2026, for the owner to revise."
   },
   "notASetting": {
     "PhobosFramework_CorrespondenceSwitches": "What the mod remembers for the player (pages seen, answers given, or lists edited on its own settings page), never one choice to ask. Agent's choice of 18 Dec 2026, for the owner to revise.",

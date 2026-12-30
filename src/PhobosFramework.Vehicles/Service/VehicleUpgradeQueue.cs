@@ -115,7 +115,7 @@ public sealed class CompPhobosUpgradeQueue : ThingComp, ISteadyLook
             defaultDesc = "PhobosUpgradeQueue_GizmoDesc".Translate(),
             icon = BuildingUpgrades.Icon,
             action = Queue.Open,
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Workshop, "shop.queue");
     }
 }
 

@@ -148,7 +148,7 @@ public class CompPhobosDeckChains : VehicleComp
                 defaultDesc = "PhobosDeckChains_UnchainDesc".Translate(),
                 icon = SystemIcons.For("Phobos/VehicleSystems/UnchainFromDeck"),
                 action = () => Give(DeckChainOrder.Unchain),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Cargo, "cargo.chain");
             yield break;
         }
         if (!Slides || !AboardShip) yield break;
@@ -160,7 +160,7 @@ public class CompPhobosDeckChains : VehicleComp
             action = () => Give(DeckChainOrder.Chain),
         };
         if (ChainRefusal() is { } refusal) chain.Disable(refusal);
-        yield return chain;
+        yield return chain.In(BarFamilyDefOf.PhobosBar_Cargo, "cargo.chain");
     }
 
     public override string CompInspectStringExtra()

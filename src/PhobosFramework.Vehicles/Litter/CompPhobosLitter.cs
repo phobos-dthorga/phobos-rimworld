@@ -331,7 +331,7 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
                 toggleAction = () => LitterService.SetCollecting(this, !collecting),
             };
             if (!collecting && LitterService.SwitchOnRefusal(this) is { } refusal) collect.Disable(refusal);
-            yield return collect;
+            yield return collect.In(BarFamilyDefOf.PhobosBar_Cargo, "litter.collect");
         }
         var unload = new Command_Action
         {
@@ -344,7 +344,7 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
         if (held.Count == 0) unload.Disable("PhobosLitter_NobodyAboard".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
         else if (!VehicleMotion.AtRest(Vehicle)) unload.Disable("PhobosLitter_Moving".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
         else if (OnMapFlight.Airborne(Vehicle)) unload.Disable("PhobosLitter_Airborne".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
-        yield return unload;
+        yield return unload.In(BarFamilyDefOf.PhobosBar_Cargo, "litter.unload");
     }
 
     public override string? CompInspectStringExtra()

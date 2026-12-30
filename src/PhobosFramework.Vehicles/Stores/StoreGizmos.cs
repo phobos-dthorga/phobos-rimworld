@@ -22,7 +22,7 @@ public static class StoreGizmos
             action = () => StoresDesk.Toggle(flight, stores),
         };
         if (stores.PlanRefusal() is { } refused) load.Disable(refused);
-        yield return load;
+        yield return load.In(BarFamilyDefOf.PhobosBar_AttackRuns, "stores.load");
     }
 
     public static IEnumerable<Gizmo> InAir(CompPhobosFlight flight)
@@ -36,7 +36,7 @@ public static class StoreGizmos
             action = () => Find.WindowStack.Add(new FloatMenu(Options(flight, stores))),
         };
         if (flight.DropStoresRefusal(carriersToo: true) is { } refused) drop.Disable(refused);
-        yield return drop;
+        yield return drop.In(BarFamilyDefOf.PhobosBar_AttackRuns, "stores.drop");
     }
 
     static List<FloatMenuOption> Options(CompPhobosFlight flight, CompPhobosStores stores)

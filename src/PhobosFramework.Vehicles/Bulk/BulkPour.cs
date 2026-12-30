@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
+using Phobos.VehicleSystems;
 using RimWorld;
 using UnityEngine;
+using Vehicles;
 using Verse;
 
 namespace Phobos.Framework.Bulk;
@@ -531,7 +533,7 @@ public static class BulkPour
         };
         if (hold.Contents.Empty) pour.Disable("PhobosBulk_Empty".Translate(name).Resolve());
         else if (hold.CannotPour() is { } cannot) pour.Disable(cannot);
-        yield return pour;
+        yield return hold.HoldThing is not VehiclePawn ? pour : pour.In(BarFamilyDefOf.PhobosBar_Cargo, "bulk.pour");
         // Framework 0.201.0: the auger takes in loose goods lying within its reach (grain kept back in stacks, bought seed).
         var load = new Command_Action
         {
@@ -542,7 +544,7 @@ public static class BulkPour
         };
         if (hold.CannotReceive() is { } refused) load.Disable(refused);
         else if (!AnyGroundInReach(hold)) load.Disable("PhobosBulk_NothingInReach".Translate(name, hold.ReachCells.Named("CELLS")).Resolve());
-        yield return load;
+        yield return hold.HoldThing is not VehiclePawn ? load : load.In(BarFamilyDefOf.PhobosBar_Cargo, "bulk.load");
     }
 
     /// <summary>The game's own load picture (the transport pod's), confirmed in the game's code.</summary>

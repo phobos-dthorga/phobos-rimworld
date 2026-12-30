@@ -13,14 +13,14 @@ public static class TankGizmos
 
     public static IEnumerable<Gizmo> For(CompPhobosTank tank)
     {
-        if (tank.Compartments.Count > 1) yield return CompartmentButton(tank);
-        yield return ContentsButton(tank);
+        if (tank.Compartments.Count > 1) yield return CompartmentButton(tank).In(BarFamilyDefOf.PhobosBar_Tank, "tank.compartment");
+        yield return ContentsButton(tank).In(BarFamilyDefOf.PhobosBar_Tank, "tank.contents");
         yield return DeployButton(tank);
         // Framework 0.283.0: a trailer that pumps packed (the shower trailer) offers its pump without its set-up.
         if (!tank.OffersPumpModes) yield break;
-        yield return ModeButton(tank, TankPumpMode.Load, "PhobosVehicleSystems_TankGizmoLoad".Translate(), "PhobosVehicleSystems_TankGizmoLoadDesc".Translate(), "Load");
-        yield return ModeButton(tank, TankPumpMode.Unload, "PhobosVehicleSystems_TankGizmoUnload".Translate(), "PhobosVehicleSystems_TankGizmoUnloadDesc".Translate(), "Unload");
-        yield return ModeButton(tank, TankPumpMode.Hold, "PhobosVehicleSystems_TankGizmoHold".Translate(), "PhobosVehicleSystems_TankGizmoHoldDesc".Translate(), "Hold");
+        yield return ModeButton(tank, TankPumpMode.Load, "PhobosVehicleSystems_TankGizmoLoad".Translate(), "PhobosVehicleSystems_TankGizmoLoadDesc".Translate(), "Load").In(BarFamilyDefOf.PhobosBar_Tank, "tank.load");
+        yield return ModeButton(tank, TankPumpMode.Unload, "PhobosVehicleSystems_TankGizmoUnload".Translate(), "PhobosVehicleSystems_TankGizmoUnloadDesc".Translate(), "Unload").In(BarFamilyDefOf.PhobosBar_Tank, "tank.unload");
+        yield return ModeButton(tank, TankPumpMode.Hold, "PhobosVehicleSystems_TankGizmoHold".Translate(), "PhobosVehicleSystems_TankGizmoHoldDesc".Translate(), "Hold").In(BarFamilyDefOf.PhobosBar_Tank, "tank.hold");
     }
 
     /// <summary>In a caravan: the compartment button, and at a settlement the bulk order.</summary>
@@ -28,9 +28,9 @@ public static class TankGizmos
     {
         MapParent? settlement = BulkOrders.VisitedSettlement(tank.Vehicle);
         if (settlement == null) yield break;
-        if (tank.Compartments.Count > 1) yield return OneTanker(CompartmentButton(tank), tank);
-        yield return OneTanker(BulkOrderButton(tank, settlement), tank);
-        yield return OneTanker(BulkSaleButton(tank, settlement), tank);
+        if (tank.Compartments.Count > 1) yield return OneTanker(CompartmentButton(tank), tank).In(BarFamilyDefOf.PhobosBar_Tank, "tank.compartment");
+        yield return OneTanker(BulkOrderButton(tank, settlement), tank).In(BarFamilyDefOf.PhobosBar_Tank, "tank.order");
+        yield return OneTanker(BulkSaleButton(tank, settlement), tank).In(BarFamilyDefOf.PhobosBar_Tank, "tank.sale");
     }
 
     /// <summary>The sale's own picture (5 Dec 2026: a tap over coins, the owner's pick).</summary>

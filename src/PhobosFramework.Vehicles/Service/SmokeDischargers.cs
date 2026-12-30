@@ -169,7 +169,7 @@ public sealed class CompPhobosSmoke : VehicleComp
             icon = SystemIcons.For(first.def.GetModExtension<PhobosSmokeDischargerExtension>()?.switchIcon),
             isActive = () => popWhenHit,
             toggleAction = () => SetPopWhenHit(!popWhenHit),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "smoke.whenHit");
     }
 
     public override void PostExposeData()

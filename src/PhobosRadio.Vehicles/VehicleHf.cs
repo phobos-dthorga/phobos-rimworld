@@ -551,6 +551,6 @@ public class CompPhobosVehicleHf : ThingComp
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
-        if (parent is VehiclePawn vehicle && ParkedRadio.Button(vehicle) is { } call) yield return call;
+        if (parent is VehiclePawn vehicle && ParkedRadio.Button(vehicle) is { } call) yield return call.In(BarFamilyDefOf.PhobosBar_Radio, "radio.call");
     }
 }

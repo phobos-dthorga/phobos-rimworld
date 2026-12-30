@@ -43,7 +43,7 @@ public static class RunGizmos
             if (kind.circleReachCells > 0f && circles?.Contains(kind) != true) (circles ??= new List<PhobosAttackRunKindDef>()).Add(kind);
             if (weapon is RunStore store && flight.FromCircle(kind))
             {
-                yield return FromCircle(flight, store);
+                yield return FromCircle(flight, store).In(BarFamilyDefOf.PhobosBar_AttackRuns, "run." + key);
                 continue;
             }
             NamedArgument kindName = kind.label.Named("KIND"), name = weapon.Label.Named("WEAPON"), aboard = weapon.Rounds.Named("ROUNDS"),
@@ -63,7 +63,7 @@ public static class RunGizmos
             if (kind.circleReachCells > 0f)
                 run.defaultDesc += "\n\n" + "PhobosCircle_SetToRun".Translate(kind.circleReachCells.ToString("0").Named("REACH")).Resolve();
             if (flight.RunRefusal(weapon) is { } refused) run.Disable(refused);
-            yield return run;
+            yield return run.In(BarFamilyDefOf.PhobosBar_AttackRuns, "run." + key);
         }
         if (!any) yield break;
         if (flight.CircleAims.Count > 0)
@@ -92,7 +92,7 @@ public static class RunGizmos
             defaultDesc = "PhobosAttackRun_SettingsDesc".Translate(who),
             icon = Icon("RunSettings"),
             action = () => Find.WindowStack.Add(new FloatMenu(Options(flight, lines, heavy, salvoes, circles))),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_AttackRuns, "run.settings");
     }
 
     /// <summary>The button of a weapon let go from wherever she flies (Framework 0.1013.0; GS37). Its description says which way it is set.</summary>

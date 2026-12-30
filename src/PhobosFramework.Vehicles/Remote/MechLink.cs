@@ -259,7 +259,7 @@ public sealed class CompPhobosMechLink : VehicleComp
                 defaultDesc = "PhobosMechLink_GizmoUnlinkDesc".Translate(),
                 icon = MechLinkIcons.Unlink,
                 action = () => Unlink(),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Errands, "remote.link");
             yield break;
         }
         if (!MechControl.KitWorks(vehicle)) yield break;
@@ -281,7 +281,7 @@ public sealed class CompPhobosMechLink : VehicleComp
                     if (target.Thing is Pawn chosen && LinkTo(chosen) is { } why) Messages.Message(why, vehicle, MessageTypeDefOf.RejectInput, false);
                 });
             },
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Errands, "remote.link");
     }
 
     public override string CompInspectStringExtra()

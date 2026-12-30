@@ -93,7 +93,7 @@ public sealed class CompPhobosDrillRig : CompPhobosRigWork
                 action = boring ? () => RoadWork.StopBore(convoy) : () => RoadWork.StartBore(convoy, Vehicle),
             };
             if (!boring && (busy != null ? busyText : RoadWork.BoreRefusal(convoy, Vehicle, starting: true)) is { } refused) bore.Disable(refused);
-            yield return bore;
+            yield return boring ? bore : bore.In(BarFamilyDefOf.PhobosBar_RoadWork, "road.bore");
         }
         // Framework 0.322.0 (EM35): prove a find the survey halt read here. Borrows the game's deep drill picture until its own is drawn.
         bool proving = busy is RoadTestHole;
@@ -107,7 +107,7 @@ public sealed class CompPhobosDrillRig : CompPhobosRigWork
             action = proving ? () => RoadWork.Stop(busy!, "PhobosRoadWork_TestHoleStopped".Translate().Resolve()) : () => RoadWork.StartTestHole(convoy, Vehicle),
         };
         if (!proving && (busy != null ? busyText : RoadWork.TestHoleRefusal(convoy, Vehicle, starting: true)) is { } holeRefused) hole.Disable(holeRefused);
-        yield return hole;
+        yield return proving ? hole : hole.In(BarFamilyDefOf.PhobosBar_RoadWork, "road.hole");
         // Framework 0.324.0 (EM36): break stone out with the hammer bit. Its own icon since Framework 0.337.1 (the owner's pick of 27 Nov 2026).
         bool quarrying = busy is RoadQuarry;
         var quarry = new Command_Action
@@ -119,7 +119,7 @@ public sealed class CompPhobosDrillRig : CompPhobosRigWork
                 : () => RoadWork.StartQuarry(convoy, Vehicle),
         };
         if (!quarrying && (busy != null ? busyText : RoadWork.QuarryRefusal(convoy, Vehicle, starting: true)) is { } quarryRefused) quarry.Disable(quarryRefused);
-        yield return quarry;
+        yield return quarrying ? quarry : quarry.In(BarFamilyDefOf.PhobosBar_RoadWork, "road.quarry");
     }
 
     /// <summary>The game's own figures (CompDeepDrill and CompCreatesInfestations).</summary>

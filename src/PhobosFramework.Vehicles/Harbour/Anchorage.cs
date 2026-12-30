@@ -142,6 +142,6 @@ public static class AnchorGizmos
             action = () => Anchorage.LetGo(caravan, comp),
         };
         if (Anchorage.Refusal(caravan) is { } why) letGo.Disable(why);
-        yield return letGo;
+        yield return letGo.In(BarFamilyDefOf.PhobosBar_Business, "boat.anchor");
     }
 }

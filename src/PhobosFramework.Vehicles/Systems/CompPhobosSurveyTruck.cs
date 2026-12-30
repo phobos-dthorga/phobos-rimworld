@@ -189,7 +189,7 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
                     : () => RoadWork.StartSurveyHalt(convoy, Vehicle),
             };
             if (!reading && RoadWork.SurveyHaltRefusal(convoy, Vehicle, starting: true) is { } refused) halt.Disable(refused);
-            yield return halt;
+            yield return reading ? halt : halt.In(BarFamilyDefOf.PhobosBar_RoadWork, "road.halt");
             // Framework 0.325.0 (EM33): the boom held up as a radio mast, with the Radio Framework. Its own icon since Framework 0.385.1.
             if (ConvoyRadio.Available)
             {
@@ -207,7 +207,7 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
                 bool busy = !raised && WorldComponent_PhobosRoadWork.Current?.JobOn(Vehicle) != null;
                 if (busy) mast.Disable("PhobosRoadWork_Busy".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
                 else if (!raised && RoadWork.MastRefusal(convoy, Vehicle) is { } mastRefused) mast.Disable(mastRefused);
-                yield return mast;
+                yield return raised ? mast : mast.In(BarFamilyDefOf.PhobosBar_RoadWork, "road.mast");
             }
         }
         if (!LongRangeFitted) yield break;
@@ -219,8 +219,8 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
             icon = SystemIcons.For("Phobos/VehicleSystems/RoadWork/RoadSurvey"),
             isActive = () => roadSurvey,
             toggleAction = () => SetRoadSurvey(!roadSurvey),
-        };
-        yield return RigGizmos.TargetButton(this);
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "road.survey");
+        yield return RigGizmos.TargetButton(this).In(BarFamilyDefOf.PhobosBar_Gear, "rig.target");
     }
 
     public override void PostExposeData()
@@ -357,8 +357,8 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
     {
         if (LongRangeFitted)
         {
-            yield return RigGizmos.LongRangeToggle(this);
-            if (LongRange) yield return RigGizmos.TargetButton(this);
+            yield return RigGizmos.LongRangeToggle(this).In(BarFamilyDefOf.PhobosBar_Switches, "rig.longRange");
+            if (LongRange) yield return RigGizmos.TargetButton(this).In(BarFamilyDefOf.PhobosBar_Gear, "rig.target");
         }
         if (DebugSettings.ShowDevGizmos && deployed)
         {

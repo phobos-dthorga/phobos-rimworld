@@ -70,6 +70,6 @@ public static class ProwlerJamButton
     {
         if (pawn is not VehiclePawn vehicle || vehicle.Faction != RimWorld.Faction.OfPlayer || !AircraftJamming.RadiosHeard) yield break;
         if (props!.Invoke(null, new object[] { vehicle }) == null || vehicle.GetComp<CompPhobosVehicleSystems>() is not { Usable: true } systems) yield break;
-        yield return GeneratorGizmos.AircraftJamButton(systems);
+        yield return GeneratorGizmos.AircraftJamButton(systems).In(BarFamilyDefOf.PhobosBar_Radio, "radio.jams");
     }
 }

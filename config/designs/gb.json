@@ -35,22 +35,32 @@
       "id": "gb-s2",
       "name": "A count taken in the game: a dev-mode action writes every button the bar shows for the selection, and the mod that made each",
       "state": "firm",
-      "waits": [
-        "what builds first"
-      ],
       "rows": [
         "GB10"
       ],
       "touches": [
-        "src/PhobosFramework/",
+        "src/PhobosFramework.Vehicles/CommandBar/BarCount.cs",
         "scripts/gizmo-count.py",
         "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ],
+      "go": {
+        "date": "2026-12-31",
+        "words": "How about we start the command bar build, but as a new session? (gb-first-build: Everything chosen, in one build)"
+      },
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1035.0"
+        }
+      ],
+      "tests": [
+        "3989"
       ]
     },
     {
       "id": "gb-s3",
       "name": "Switches live on the Dashboard: loads and standing switches leave the bar for one Switches tile",
-      "state": "sketch",
+      "state": "firm",
       "rows": [
         "GB11"
       ],
@@ -58,36 +68,65 @@
         "src/PhobosFramework.Vehicles/Systems/VehicleSystemsGizmos.cs",
         "src/PhobosFramework.Vehicles/Presentation/ITab_VehicleDashboard.cs",
         "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ],
+      "go": {
+        "date": "2026-12-31",
+        "words": "How about we start the command bar build, but as a new session? (gb-first-build: Everything chosen, in one build)"
+      },
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1035.0"
+        }
+      ],
+      "tests": [
+        "3980",
+        "3986",
+        "3987"
       ]
     },
     {
       "id": "gb-s4",
       "name": "One tile for attack runs",
-      "state": "sketch",
+      "state": "firm",
       "rows": [
         "GB12"
       ],
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/RunGizmos.cs",
         "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ],
+      "go": {
+        "date": "2026-12-31",
+        "words": "How about we start the command bar build, but as a new session? (gb-first-build: Everything chosen, in one build)"
+      },
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1035.0"
+        }
+      ],
+      "tests": [
+        "3983"
       ]
     },
     {
       "id": "gb-s5",
       "name": "An aircraft's buttons by state: parked, flying",
-      "state": "sketch",
+      "state": "dropped",
       "rows": [
         "GB13"
       ],
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
         "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
-      ]
+      ],
+      "why": "the owner chose folders by family for an aircraft's orders (card gb-flight-orders, 31 Dec 2026)"
     },
     {
       "id": "gb-s6",
       "name": "Presets for switches",
-      "state": "sketch",
+      "state": "firm",
       "after": [
         "gb-s3"
       ],
@@ -96,32 +135,73 @@
       ],
       "touches": [
         "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ],
+      "go": {
+        "date": "2026-12-31",
+        "words": "How about we start the command bar build, but as a new session? (gb-first-build: Everything chosen, in one build)"
+      },
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1035.0"
+        }
+      ],
+      "tests": [
+        "3981",
+        "3982"
       ]
     },
     {
       "id": "gb-s7",
-      "name": "The first design: a folder for each family, one button in place of one per item, pins, the corner mark, the squeeze",
-      "state": "sketch",
+      "name": "A tile for each family of buttons, for vehicles and the world map, with pins, the squeeze and the settings",
+      "state": "firm",
       "rows": [
-        "GB1-GB6",
-        "GB8"
+        "GB1",
+        "GB3",
+        "GB4",
+        "GB6"
       ],
       "touches": [
-        "src/PhobosFramework/",
+        "src/PhobosFramework.Vehicles/CommandBar/",
         "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ],
+      "go": {
+        "date": "2026-12-31",
+        "words": "How about we start the command bar build, but as a new session? (gb-first-build: Everything chosen, in one build)"
+      },
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1035.0"
+        },
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.624.0"
+        },
+        {
+          "mod": "PhobosPatches",
+          "version": "0.72.0"
+        }
+      ],
+      "tests": [
+        "3984",
+        "3985",
+        "3988",
+        "3990"
       ]
     },
     {
       "id": "gb-s8",
       "name": "Pages on the bar, and a command window with search",
-      "state": "sketch",
+      "state": "dropped",
       "rows": [
         "GB15",
         "GB17"
       ],
       "touches": [
         "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
-      ]
+      ],
+      "why": "the owner chose folders by family for an aircraft's orders, not pages (card gb-flight-orders, 31 Dec 2026)"
     },
     {
       "id": "gb-s9",
@@ -131,6 +211,29 @@
         "GB16"
       ],
       "touches": [
+        "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
+      ],
+      "waits": [
+        "a count in the owner's game now that ours are done (card gb-bar-level: Look again after ours are done)"
+      ]
+    },
+    {
+      "id": "gb-s10",
+      "name": "Tiles beyond vehicles: radio stations, relay masts, power lines, storage and growing zones, with one button in place of one per item, and pairs as one",
+      "state": "sketch",
+      "after": [
+        "gb-s7"
+      ],
+      "waits": [
+        "the owner's go"
+      ],
+      "rows": [
+        "GB2",
+        "GB5",
+        "GB8"
+      ],
+      "touches": [
+        "src/PhobosRadio/",
         "record: docs/development/screens-and-first-steps/gizmo-crowding.md"
       ]
     }

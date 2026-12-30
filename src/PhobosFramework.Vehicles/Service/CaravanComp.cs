@@ -198,17 +198,17 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
             Gizmo? gizmo = JumpStarts.CaravanGizmo(caravan, comp);
             if (gizmo != null) yield return gizmo;
             Gizmo? repair = RepairGizmo(caravan, comp);
-            if (repair != null) yield return repair;
+            if (repair != null) yield return repair.In(BarFamilyDefOf.PhobosBar_Workshop, "convoy.repair");
             // Framework 0.137.0: refuel from the cargo on the way (owner, 18 Nov 2026).
             Gizmo? refuel = CargoRefuel.Toggle(comp.Vehicle, comp);
-            if (refuel != null) yield return refuel;
+            if (refuel != null) yield return refuel.In(BarFamilyDefOf.PhobosBar_Switches, "convoy.refuel");
         }
         // Framework 0.397.0: run the engines at a halt, for the air brakes and the hydraulics.
         Gizmo? runEngines = CaravanIdling.Toggle(caravan);
-        if (runEngines != null) yield return runEngines;
+        if (runEngines != null) yield return runEngines.In(BarFamilyDefOf.PhobosBar_Switches, "convoy.engines");
         // Framework 0.404.0: the radio at a friendly town (docs/development/town-help-by-radio.md).
         foreach (Gizmo call in TownCalls.Gizmos(caravan)) yield return call;
-        if (TownHelp.Gizmo(caravan) is { } help) yield return help;
+        if (TownHelp.Gizmo(caravan) is { } help) yield return help.In(BarFamilyDefOf.PhobosBar_Business, "town.help");
         // Framework 0.199.0: lay a depot here, swap with one, refuel from one (docs/development/vehicle-depots.md).
         foreach (Gizmo depot in DepotGizmos.For(caravan)) yield return depot;
         // Framework 0.587.0: leave the boats safely on a shore (working boats, WB17).
@@ -395,7 +395,7 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     {
         if (Systems() is not { } comp) yield break;
         Gizmo? refuel = CargoRefuel.AircraftToggle(comp.Vehicle, comp);
-        if (refuel != null) yield return refuel;
+        if (refuel != null) yield return refuel.In(BarFamilyDefOf.PhobosBar_Switches, "flight.refuel");
         // Framework 0.357.0 (EW7): hold station over a tile, and end the hold.
         if (parent is AerialVehicleInFlight flight)
         {

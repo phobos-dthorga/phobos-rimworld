@@ -142,7 +142,7 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
                     action = () => Contracts.Collect(cargo, caravan),
                 };
                 if (Contracts.CollectRefusal(cargo, caravan) is { } why) collect.Disable(why);
-                yield return collect;
+                yield return collect.In(BarFamilyDefOf.PhobosBar_Business, "contract.collect");
             }
         }
         if (!Active || def == null || !Contracts.AtSettlement(caravan, parent)) yield break;
@@ -156,7 +156,7 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
                 action = () => Contracts.HandOver(this, caravan),
             };
             if (Contracts.HandOverRefusal(this, caravan) is { } why) handOver.Disable(why);
-            yield return handOver;
+            yield return handOver.In(BarFamilyDefOf.PhobosBar_Business, "contract.handOver");
             yield break;
         }
         if (def.kind != ContractKind.WorkOnSite)
@@ -174,7 +174,7 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
                 action = () => Contracts.AskToFulfil(this, caravan),
             };
             if (Contracts.FulfilRefusal(this, caravan) is { } why) fulfil.Disable(why);
-            yield return fulfil;
+            yield return fulfil.In(BarFamilyDefOf.PhobosBar_Business, "contract.fulfil");
             yield break;
         }
         bool here = workCaravan == caravan;
@@ -188,7 +188,7 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
             action = here ? () => Contracts.StopWork(this) : () => Contracts.StartWork(this, caravan),
         };
         if (!here && Contracts.WorkRefusal(this, caravan, out _, out _) is { } refused) work.Disable(refused);
-        yield return work;
+        yield return here ? work : work.In(BarFamilyDefOf.PhobosBar_Business, "contract.work");
     }
 
     public override void PostExposeData()

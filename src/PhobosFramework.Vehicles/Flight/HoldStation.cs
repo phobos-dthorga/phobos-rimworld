@@ -422,7 +422,7 @@ public static class HoldStation
             }, canTargetTiles: false, mouseAttachment: EscortIcon),
         };
         if (!AnyCharge(flight)) escort.Disable("PhobosEscort_NothingToEscort".Translate().Resolve());
-        yield return escort;
+        yield return escort.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "world.escort");
         yield return new Command_Action
         {
             defaultLabel = "PhobosHold_Gizmo".Translate().Resolve(),
@@ -433,7 +433,7 @@ public static class HoldStation
                 Order(flight, vehicle, target.Tile);
                 return true;
             }, canTargetTiles: true, mouseAttachment: HoldIcon),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "world.hold");
         yield return new Command_Action
         {
             defaultLabel = "PhobosScout_Gizmo".Translate().Resolve(),
@@ -444,6 +444,6 @@ public static class HoldStation
                 OrderScout(flight, vehicle, target.Tile);
                 return true;
             }, canTargetTiles: true, mouseAttachment: ScoutIcon),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "world.scout");
     }
 }

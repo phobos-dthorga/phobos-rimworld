@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.72.0] - 2026-12-31 - Draft
+
+The EA-6B Prowler's jamming button joins its Radio and radar tile on the command bar: slice gb-s7 (docs/development/screens-and-first-steps/gizmo-crowding.md). Needs D'thorga Framework 0.1035.0. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The EA-6B Prowler's jamming button is in the Radio and radar tile** with its other radio and radar buttons.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.71.0] - 2026-12-31 - Draft
 
 A soldier's own gun is kept by who they are, ready for minds that move to another body: slice sv-s2.4 (docs/development/other-mods/altered-carbon-plans.md). **Nothing changes in play yet.** Needs D'thorga Framework 0.1033.0. No setting is added, removed or given a new default.

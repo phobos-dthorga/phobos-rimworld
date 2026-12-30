@@ -799,7 +799,7 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
             action = () => RoadWork.TipLoad(convoy, Vehicle),
         };
         if (RoadWork.TipRefusal(convoy, Vehicle) is { } refused) tip.Disable(refused);
-        yield return tip;
+        yield return tip.In(BarFamilyDefOf.PhobosBar_RoadWork, "road.tip");
         // Framework 0.324.0 (EM39): grit winter tiles from the load as the convoy drives. Borrows the tip button's picture until its own is drawn.
         yield return new Command_Toggle
         {
@@ -809,7 +809,7 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
             icon = SystemIcons.For("Phobos/VehicleSystems/RoadWork/Grit"),
             isActive = () => RoadGround.Spreading(Vehicle),
             toggleAction = () => RoadGround.SetSpreading(Vehicle, !RoadGround.Spreading(Vehicle)),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "road.grit");
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()

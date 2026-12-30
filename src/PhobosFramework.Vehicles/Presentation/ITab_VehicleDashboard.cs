@@ -5,12 +5,10 @@ using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
-using Phobos.Framework.Sounds;
 using RimWorld;
 using UnityEngine;
 using Vehicles;
 using Verse;
-using Verse.Sound;
 
 namespace Phobos.VehicleSystems;
 
@@ -23,18 +21,24 @@ public class ITab_VehicleDashboard : KitTab
 {
     const float GaugeHeight = 36f;
     const float LightHeight = 18f;
-    const float SwitchSize = 32f;
     const float TellTaleSize = 24f;
     const float SparklineHeight = 16f;
     const float CheckEngineBelow = 0.5f;
     const float CheckEngineBadBelow = 0.25f;
     const string CheckEngineIcon = "Phobos/VehicleSystems/Dash/CheckEngine";
-    const string EngineKeyIcon = "Phobos/VehicleSystems/Dash/EngineKey";
 
     public ITab_VehicleDashboard() => labelKey = "PhobosVehicleSystems_TabDashboard";
 
-    protected override float Width => 460f;
-    protected override float WantedHeight => 368f;
+    /// <summary>The least height, and how much more than its contents the tab asks for, so a new warning light does not bring a scrollbar at once.</summary>
+    const float LeastHeight = 368f, Spare = 4f;
+
+    /// <summary>Three switches side by side, each with room for its name in two lines.</summary>
+    protected override float Width => 560f;
+    /// <summary>As tall as what it held when last drawn; the kit keeps it on the screen, and the rest scrolls.</summary>
+    protected override float WantedHeight => Mathf.Max(LeastHeight, OnMap.Height + Margin * 2f + Spare);
+
+    /// <summary>One scroll view for the map's tab and one for the world map's: the game makes one of each tab, so each serves every vehicle.</summary>
+    static readonly KitScroll OnMap = new(), OnWorld = new();
 
     static CompPhobosVehicleSystems? CompOf(Thing? thing) => thing is VehiclePawn vehicle ? vehicle.GetComp<CompPhobosVehicleSystems>() : null;
 
@@ -51,9 +55,16 @@ public class ITab_VehicleDashboard : KitTab
     /// </summary>
     public static void Draw(CompPhobosVehicleSystems comp, Rect outer, bool onWorld)
         // Unguarded here: the map tab's and the world tab's kit bases each guard their own side (Framework 0.475.0).
-        => DrawInner(comp, outer, onWorld);
+    {
+        KitScroll scroll = onWorld ? OnWorld : OnMap;
+        Rect view = scroll.Begin(outer);
+        float drawn = 0f;
+        try { drawn = DrawInner(comp, view, onWorld); }
+        finally { scroll.End(drawn); }
+    }
 
-    static void DrawInner(CompPhobosVehicleSystems comp, Rect outer, bool onWorld)
+    /// <summary>Draws it all from the top of <paramref name="outer"/>, and returns how tall it came out.</summary>
+    static float DrawInner(CompPhobosVehicleSystems comp, Rect outer, bool onWorld)
     {
         DisplayMode mode = VehicleSystemsMod.Settings.displayMode;
         bool figures = mode != DisplayMode.Plain;
@@ -210,116 +221,14 @@ public class ITab_VehicleDashboard : KitTab
             y += GaugeHeight + 6f;
         }
 
-        // The switches and the service button.
-        float switchX = outer.x;
-
-        Rect NextSwitch()
-        {
-            if (switchX + SwitchSize > outer.xMax)
-            {
-                switchX = outer.x;
-                y += SwitchSize + 6f;
-            }
-            var rect = new Rect(switchX, y, SwitchSize, SwitchSize);
-            switchX += SwitchSize + 6f;
-            return rect;
-        }
-
-        bool yours = !onWorld && comp.Tier == DetailTier.Full && comp.Vehicle.Faction == Faction.OfPlayer && comp.Vehicle.Spawned;
-        if (yours)
-        {
-            // The engine key: Vehicle Framework's draft, which is its ignition.
-            Rect key = NextSwitch();
-            bool running = comp.Vehicle.Drafted;
-            Widgets.DrawBoxSolid(key, running ? PhobosWidgets.Good : PhobosWidgets.Off);
-            if (Widgets.ButtonImage(key.ContractedBy(3f), SystemIcons.For(EngineKeyIcon))) comp.SetIgnition(!running);
-            Widgets.DrawBox(key);
-            TooltipHandler.TipRegion(key, "PhobosVehicleSystems_DashEngine".Translate() + ": " + (running ? "PhobosVehicleSystems_DashSwitchOn" : "PhobosVehicleSystems_DashSwitchOff").Translate()
-                + "\n" + "PhobosVehicleSystems_DashEngineDesc".Translate());
-
-            // The vehicle's own working buttons: set up, pack up, overdrive and the rest, the same commands the bottom bar shows.
-            foreach (CompPhobosSetUp setUp in comp.Vehicle.AllComps.OfType<CompPhobosSetUp>())
-            {
-                foreach (Gizmo gizmo in setUp.CompGetGizmosExtra())
-                {
-                    if (gizmo is not Command command || command.icon is not Texture2D picture || command.defaultLabel.NullOrEmpty() || command.defaultLabel.StartsWith("DEV")) continue;
-                    Rect rect = NextSwitch();
-                    bool active = command is Command_Toggle { isActive: not null } toggle && toggle.isActive();
-                    Widgets.DrawBoxSolid(rect, active ? PhobosWidgets.Good : PhobosWidgets.Off);
-                    if (Widgets.ButtonImage(rect.ContractedBy(3f), picture))
-                    {
-                        if (command.Disabled) Messages.Message(command.disabledReason, comp.Vehicle, MessageTypeDefOf.RejectInput, historical: false);
-                        else command.ProcessInput(Event.current);
-                    }
-                    Widgets.DrawBox(rect);
-                    TooltipHandler.TipRegion(rect, command.defaultLabel.CapitalizeFirst() + "\n" + command.defaultDesc + (command.Disabled ? "\n" + command.disabledReason : ""));
-                }
-            }
-        }
-        if (comp.Props.loadout != null)
-        {
-            // The loadout's switches and the fittings' (Framework 0.129.0, vehicle accessories).
-            foreach (ElectricalLoadSpec load in comp.Loads.Where(l => l.toggle && comp.LoadAvailable(l)))
-            {
-                Rect rect = NextSwitch();
-                bool on = comp.IsOn(load);
-                Widgets.DrawBoxSolid(rect, on ? (comp.LoadActive(load.name) ? PhobosWidgets.Good : PhobosWidgets.Caution) : PhobosWidgets.Off);
-                if (Widgets.ButtonImage(rect.ContractedBy(3f), SystemIcons.For(load.iconPath)))
-                {
-                    // The same click as the switch's button: the dashboard's switches are the same switches.
-                    (on ? PhobosSoundDefOf.PhobosFramework_SwitchOff : PhobosSoundDefOf.PhobosFramework_SwitchOn).PlayOneShotOnCamera();
-                    comp.SetSwitch(load, !on);
-                }
-                Widgets.DrawBox(rect);
-                // A load that switches itself (Framework 0.171.0) says so: its button allows it, or keeps it off on this vehicle.
-                string position = comp.Automatic(load)
-                    ? (on ? "PhobosVehicleSystems_DashSwitchAuto".Translate() : "PhobosVehicleSystems_DashSwitchKeptOff".Translate())
-                    : (on ? "PhobosVehicleSystems_DashSwitchOn".Translate() : "PhobosVehicleSystems_DashSwitchOff".Translate());
-                TooltipHandler.TipRegion(rect, load.label.CapitalizeFirst() + ": " + position
-                    + (load.description.NullOrEmpty() ? "" : "\n" + load.description));
-            }
-        }
-        Rect service = NextSwitch();
-        Widgets.DrawBoxSolid(service, comp.ServiceRequested ? PhobosWidgets.Caution : PhobosWidgets.Off);
-        if (Widgets.ButtonImage(service.ContractedBy(3f), SystemIcons.Service)) comp.SetServiceRequested(!comp.ServiceRequested);
-        Widgets.DrawBox(service);
-        TooltipHandler.TipRegion(service, "PhobosVehicleSystems_RequestService".Translate() + "\n" + "PhobosVehicleSystems_RequestServiceDesc".Translate());
-        if (comp.Tier == DetailTier.Full && comp.Vehicle.Faction == Faction.OfPlayer)
-        {
-            Rect fittings = NextSwitch();
-            if (Widgets.ButtonImage(fittings.ContractedBy(3f), SystemIcons.Fittings)) Find.WindowStack.Add(new Dialog_PhobosVehicleFittings(comp));
-            Widgets.DrawBox(fittings);
-            TooltipHandler.TipRegion(fittings, "PhobosVehicleSystems_ButtonFittings".Translate() + "\n" + "PhobosVehicleSystems_ButtonFittingsDesc".Translate());
-        }
-        // The intake separator's switch (Framework 0.365.0; docs/development/vehicle-inlet-separator.md): automatic, held on, held off. Green
-        // while it is on, grey while off; held off by hand is amber, as a reminder the engines take the dust.
-        if (yours && comp.IntakeSeparator.Fitted)
-        {
-            IntakeSeparator separator = comp.IntakeSeparator;
-            Rect rect = NextSwitch();
-            bool heldOff = separator.Mode == Phobos.Framework.Vehicles.Rules.SeparatorMode.Off;
-            Widgets.DrawBoxSolid(rect, separator.On ? PhobosWidgets.Good : heldOff ? PhobosWidgets.Caution : PhobosWidgets.Off);
-            if (Widgets.ButtonImage(rect.ContractedBy(3f), SystemIcons.IntakeSeparator))
-            {
-                (separator.On ? PhobosSoundDefOf.PhobosFramework_SwitchOff : PhobosSoundDefOf.PhobosFramework_SwitchOn).PlayOneShotOnCamera();
-                separator.Press();
-            }
-            Widgets.DrawBox(rect);
-            TooltipHandler.TipRegion(rect, "PhobosVehicleSystems_SeparatorButton".Translate(separator.ModeLabel.Named("MODE"),
-                (separator.On ? "PhobosVehicleSystems_DashSwitchOn" : "PhobosVehicleSystems_DashSwitchOff").Translate().Named("NOW"))
-                + "\n" + "PhobosVehicleSystems_SeparatorButtonDesc".Translate());
-        }
-        // The systems schematic (Framework 0.363.0; docs/development/vehicle-schematic.md): for those who read figures, as the Systems tab is,
-        // on a player's vehicle of a kind that has a page. Lit while its window is open.
-        if (figures && Window_PhobosVehicleSchematic.PageFor(comp) != null)
-        {
-            Rect schematic = NextSwitch();
-            bool open = Window_PhobosVehicleSchematic.IsOpenFor(comp);
-            Widgets.DrawBoxSolid(schematic, open ? PhobosWidgets.Good : PhobosWidgets.Off);
-            if (Widgets.ButtonImage(schematic.ContractedBy(3f), SystemIcons.Schematic)) Window_PhobosVehicleSchematic.Toggle(comp);
-            Widgets.DrawBox(schematic);
-            TooltipHandler.TipRegion(schematic, "PhobosVehicleSystems_ButtonSchematic".Translate() + "\n" + "PhobosVehicleSystems_ButtonSchematicDesc".Translate());
-        }
+        // The switches with their names, then the jobs that can be asked for and the windows opened from here (Framework 0.1034.0).
+        y += 2f;
+        (IReadOnlyList<SwitchTile> switches, IReadOnlyList<SwitchTile> jobs) = VehicleSwitches.Of(comp, onWorld);
+        bool ours = comp.Vehicle.Faction == Faction.OfPlayer;
+        SwitchPanel.Draw(outer.x, ref y, outer.width, "PhobosBar_HeadSwitches".Translate(), switches, ours ? "PhobosPreset_Button".Translate().Resolve() : null,
+            "PhobosPreset_ButtonTip".Translate(), () => VehicleSwitches.OpenPresets(comp));
+        SwitchPanel.Draw(outer.x, ref y, outer.width, "PhobosBar_HeadJobs".Translate(), jobs);
+        return y - outer.y;
     }
 
     /// <summary>A gauge or a warning clicked: the Systems tab opens at that system (in Plain mode there is no Systems tab to open).</summary>

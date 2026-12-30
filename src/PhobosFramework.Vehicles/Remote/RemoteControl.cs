@@ -440,7 +440,7 @@ public sealed class CompPhobosRemoteControl : VehicleComp
                 icon = station.Icon ?? SystemIcons.Switch,
                 isActive = () => wanted && Current is { StationToggle: true },
                 toggleAction = () => SetWanted(!(wanted && Current is { StationToggle: true })),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Errands, "remote.station");
         }
         else if (idle is { Enabled: true })
         {
@@ -456,9 +456,9 @@ public sealed class CompPhobosRemoteControl : VehicleComp
             off.Disable("PhobosRemote_GizmoDriveKitDown".Translate(reason.Named("REASON")).Resolve());
             // Seen in play (row 903): the button stayed, greyed out with the kit's reason.
             if (Seen.Wants("vehicles.remote-why", vehicle, "kit")) Seen.Note("vehicles.remote-why", vehicle, reason, "kit");
-            yield return off;
+            yield return off.In(BarFamilyDefOf.PhobosBar_Errands, "remote.station");
         }
-        yield return ChoiceButton("PhobosRemote_GizmoLostDesc".Translate());
+        yield return ChoiceButton("PhobosRemote_GizmoLostDesc".Translate()).In(BarFamilyDefOf.PhobosBar_Errands, "remote.lost");
     }
 
     /// <summary>On the world map (Framework 0.408.0): its standing order for a lost link, which an operated convoy follows there too.</summary>
@@ -466,7 +466,7 @@ public sealed class CompPhobosRemoteControl : VehicleComp
     {
         foreach (var gizmo in base.CompCaravanGizmos()) yield return gizmo;
         if (Vehicle.Faction == Faction.OfPlayer && RemoteControl.On && RemoteControl.CarriedStationSource(Vehicle) != null)
-            yield return ChoiceButton("PhobosRemote_GizmoLostRoadDesc".Translate(Vehicle.LabelShort.Named("VEHICLE")));
+            yield return ChoiceButton("PhobosRemote_GizmoLostRoadDesc".Translate(Vehicle.LabelShort.Named("VEHICLE"))).In(BarFamilyDefOf.PhobosBar_Errands, "remote.lost");
     }
 
     Command_Action ChoiceButton(string desc) =>

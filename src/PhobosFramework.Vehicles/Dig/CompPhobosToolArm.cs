@@ -559,7 +559,7 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder, ICarriedLook
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer) yield break;
-        yield return ChangeToolGizmo();
+        yield return WantedTool != null ? ChangeToolGizmo() : ChangeToolGizmo().In(BarFamilyDefOf.PhobosBar_Gear, "arm.tool");
         if (Tool is not { } held || ToolFigures is not { } figures) yield break;
         var renew = new Command_Toggle
         {
@@ -571,7 +571,7 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder, ICarriedLook
             toggleAction = () => renewOrdered = !renewOrdered,
         };
         if (!renewOrdered && held.HitPoints >= held.MaxHitPoints) renew.Disable("PhobosToolArm_RenewNotNeeded".Translate(held.LabelNoCount.Named("TOOL")).Resolve());
-        yield return renew;
+        yield return renew.In(BarFamilyDefOf.PhobosBar_Gear, "arm.renew");
     }
 
     /// <summary>The change-tool button: a menu of the tools of this arm's size on the map, or, with a swap asked for, calling it off. Presentation

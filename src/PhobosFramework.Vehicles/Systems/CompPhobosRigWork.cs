@@ -334,7 +334,7 @@ public abstract class CompPhobosRigWork : CompPhobosSetUp, IVehicleEngineDemand
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer) yield break;
         yield return RigGizmos.SetUpButton(this);
-        yield return RigGizmos.OverdriveToggle(this);
+        yield return RigGizmos.OverdriveToggle(this).In(BarFamilyDefOf.PhobosBar_Switches, "rig.overdrive");
         foreach (Gizmo gizmo in ExtraGizmos()) yield return gizmo;
     }
 

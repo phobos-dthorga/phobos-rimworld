@@ -383,7 +383,7 @@ public partial class CompPhobosGatherRun
         if (Running && !delivering) deliver.Disable("PhobosDeliver_BusyGathering".Translate(name).Resolve());
         else if (BusyWaiting(ErrandWaiting.Deliver) is { } busy) deliver.Disable(busy);
         else if (!on && !waiting && CannotDeliverForButton() is { } refused) deliver.Disable(refused);
-        yield return deliver;
+        yield return on || waiting ? deliver : deliver.In(BarFamilyDefOf.PhobosBar_Errands, "errand.deliver");
         yield return new Command_Toggle
         {
             defaultLabel = "PhobosDeliver_DriveBack".Translate().Resolve(),
@@ -391,7 +391,7 @@ public partial class CompPhobosGatherRun
             icon = SystemIcons.For(DriveBackIconPath),
             isActive = () => !deliverStays,
             toggleAction = () => SetDeliverStays(!deliverStays),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "errand.driveBack");
     }
 
     // ---- Waiting for a driver (Framework 0.177.0; docs/development/vehicles-at-work-tie-ins.md, VW3) ----

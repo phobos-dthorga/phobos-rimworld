@@ -879,14 +879,14 @@ public sealed class CompPhobosRoute : VehicleComp
                     defaultDesc = "PhobosRoute_GizmoFollowDesc".Translate(Rules.maxFollowers.Named("MOST")),
                     icon = RouteIcons.Follow,
                     action = BeginFollowTargeting,
-                };
+                }.In(BarFamilyDefOf.PhobosBar_Errands, "route.follow");
                 yield return new Command_Action
                 {
                     defaultLabel = "PhobosRoute_GizmoLoop".Translate(),
                     defaultDesc = "PhobosRoute_GizmoLoopDesc".Translate(),
                     icon = RouteIcons.Loop,
                     action = BeginLoopTargeting,
-                };
+                }.In(BarFamilyDefOf.PhobosBar_Errands, "route.loop");
                 break;
             case RouteMode.Follow:
                 yield return new Command_Action
@@ -904,7 +904,7 @@ public sealed class CompPhobosRoute : VehicleComp
                     defaultDesc = "PhobosRoute_GizmoWaypointDesc".Translate(),
                     icon = RouteIcons.Waypoint,
                     action = () => Find.Targeter.BeginTargeting(CellsOnMap(), target => AddWaypoint(target.Cell)),
-                };
+                }.In(BarFamilyDefOf.PhobosBar_Errands, "route.waypoint");
                 yield return new Command_Action
                 {
                     defaultLabel = "PhobosRoute_GizmoStopLoop".Translate(),

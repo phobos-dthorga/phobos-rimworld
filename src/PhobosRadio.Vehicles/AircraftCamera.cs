@@ -61,7 +61,7 @@ public static class AircraftCamera
             icon = Icon,
             isActive = () => AircraftPictures.On(vehicle),
             toggleAction = () => AircraftPictures.Switch(vehicle, !AircraftPictures.On(vehicle)),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "radio.pictures");
     }
 
     /// <summary>What it has aboard, for the inspect pane; null for none.</summary>

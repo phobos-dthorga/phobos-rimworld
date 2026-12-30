@@ -326,7 +326,7 @@ public static class AirSpotting
             mark.Disable(Words(vehicle, why));
             NoteRefused(vehicle, why);
         }
-        yield return mark;
+        yield return mark.In(BarFamilyDefOf.PhobosBar_Radio, "air.mark");
         if (!orders.ContainsKey(vehicle)) yield break;
         yield return new Command_Action
         {

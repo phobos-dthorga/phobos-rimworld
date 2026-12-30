@@ -26,6 +26,14 @@ public class VehicleSystemsSettings : ModSettings
     public List<string> disabledPackages = new();
     /// <summary>Loadout kinds that are off. Needs a restart.</summary>
     public List<string> disabledKinds = new();
+    /// <summary>How a vehicle's standing switches show on the command bar (Framework 0.1035.0; the owner's cards of 31 Dec 2026). Live.</summary>
+    public Phobos.Framework.Vehicles.Rules.SwitchesShown barSwitches = Phobos.Framework.Vehicles.Rules.SwitchesShown.Dashboard;
+    /// <summary>The families of buttons (<see cref="PhobosBarFamilyDef"/>, by Def name) that are not gathered into a tile. Live.</summary>
+    public List<string> barFamiliesOff = new();
+    /// <summary>The buttons the player pinned to the bar, by their ids. Live.</summary>
+    public List<string> barPins = new();
+    /// <summary>The player's own switch presets. Live.</summary>
+    public List<SavedSwitchPreset> barPresets = new();
     /// <summary>System Defs that are off. Live.</summary>
     public List<string> disabledSystems = new();
     /// <summary>Figures only: the systems run and show, but nothing happens to the vehicle. Live.</summary>
@@ -692,11 +700,18 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref crewlessFlightLink, "PhobosVehicleSystems_CrewlessFlightLink", true);
         Scribe_Values.Look(ref crewlessLoiterHours, "PhobosVehicleSystems_CrewlessLoiterHours", 1f);
         Scribe_Values.Look(ref messageLevel, "PhobosVehicleSystems_MessageLevel", MessageLevel.All);
+        Scribe_Values.Look(ref barSwitches, "PhobosVehicleSystems_BarSwitches", Phobos.Framework.Vehicles.Rules.SwitchesShown.Dashboard);
+        Scribe_Collections.Look(ref barFamiliesOff, "PhobosVehicleSystems_BarFamiliesOff", LookMode.Value);
+        Scribe_Collections.Look(ref barPins, "PhobosVehicleSystems_BarPins", LookMode.Value);
+        Scribe_Collections.Look(ref barPresets, "PhobosVehicleSystems_BarPresets", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             disabledPackages ??= new List<string>();
             disabledKinds ??= new List<string>();
             disabledSystems ??= new List<string>();
+            barFamiliesOff ??= new List<string>();
+            barPins ??= new List<string>();
+            barPresets ??= new List<SavedSwitchPreset>();
         }
     }
 }
@@ -1041,6 +1056,7 @@ public class VehicleSystemsMod : SettingsBookMod
             .Add(new SettingsPage("repairs", 60f, () => "PhobosVehicleSettings_PageRepairs".Translate(), DrawRepairs))
             .Add(new SettingsPage("crews", 70f, () => "PhobosVehicleSettings_PageCrews".Translate(), DrawCrews))
             .Add(new SettingsPage("display", 80f, () => "PhobosVehicleSettings_PageDisplay".Translate(), DrawDisplay))
+            .Add(new SettingsPage("bar", 85f, () => "PhobosVehicleSettings_PageBar".Translate(), DrawCommandBar))
             .Add(new SettingsPage("removing", 90f, () => "PhobosVehicleSettings_PageRemoving".Translate(), DrawRemoving));
     }
 
@@ -1382,6 +1398,27 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosDepot_SettingWeather".Translate(), ref s.depotWeather, d.depotWeather, "PhobosDepot_SettingWeatherDesc".Translate());
         list.Check("PhobosDepot_SettingFuelAgeing".Translate(), ref s.depotFuelAgeing, d.depotFuelAgeing, "PhobosDepot_SettingFuelAgeingDesc".Translate());
         list.Check("PhobosDepot_SettingHostile".Translate(), ref s.depotHostileNeighbours, d.depotHostileNeighbours, "PhobosDepot_SettingHostileDesc".Translate());
+    }
+
+    /// <summary>The command bar (Framework 0.1035.0; the owner's settings card of 31 Dec 2026: "One choice per group, plus pins").</summary>
+    static void DrawCommandBar(SettingsList list)
+    {
+        VehicleSystemsSettings s = Settings, d = Defaults;
+        list.Radio("PhobosVehicleSettings_BarSwitches".Translate(), ref s.barSwitches, d.barSwitches,
+            (Phobos.Framework.Vehicles.Rules.SwitchesShown[])System.Enum.GetValues(typeof(Phobos.Framework.Vehicles.Rules.SwitchesShown)),
+            shown => ("PhobosVehicleSettings_BarSwitches" + shown).Translate(), shown => ("PhobosVehicleSettings_BarSwitches" + shown + "Desc").Translate(),
+            "PhobosVehicleSettings_BarSwitchesDesc".Translate());
+        list.Section("PhobosVehicleSettings_SectionBarTiles".Translate());
+        list.Note("PhobosVehicleSettings_BarTilesNote".Translate());
+        foreach (PhobosBarFamilyDef family in DefDatabase<PhobosBarFamilyDef>.AllDefsListForReading.Where(static f => !f.switches).OrderBy(static f => f.order))
+        {
+            bool folds = !s.barFamiliesOff.Contains(family.defName);
+            if (list.Check("PhobosVehicleSettings_BarTile".Translate(family.LabelCap.Named("FAMILY")), ref folds, true, family.description)) Toggle(s.barFamiliesOff, family.defName, folds);
+        }
+        list.Section("PhobosVehicleSettings_SectionBarOwn".Translate());
+        list.Note("PhobosVehicleSettings_BarPinsNote".Translate(s.barPins.Count.Named("COUNT")));
+        if (list.Button("PhobosVehicleSettings_BarPinsClear".Translate(), "PhobosVehicleSettings_BarPinsClearDesc".Translate(), s.barPins.Count > 0)) s.barPins.Clear();
+        list.Note("PhobosVehicleSettings_BarPresetsNote".Translate(s.barPresets.Count.Named("COUNT")));
     }
 
     static void DrawRemoving(SettingsList list)

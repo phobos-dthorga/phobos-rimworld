@@ -444,7 +444,7 @@ public static class HerWatch
             action = () => Fill(comp),
         };
         if (FillRefusal(comp) is { } why) fill.Disable(why);
-        yield return fill;
+        yield return fill.In(BarFamilyDefOf.PhobosBar_Aboard, "hull.watches");
         Pawn? captain = comp.Captain;
         var name = new Command_Action
         {
@@ -454,7 +454,7 @@ public static class HerWatch
             action = () => Find.WindowStack.Add(new FloatMenu(CaptainChoices(comp))),
         };
         if (!People(comp).Any()) name.Disable("PhobosWatch_NobodyAboard".Translate().Resolve());
-        yield return name;
+        yield return name.In(BarFamilyDefOf.PhobosBar_Aboard, "hull.captain");
     }
 
     static List<FloatMenuOption> CaptainChoices(CompPhobosWatchBill comp)

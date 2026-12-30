@@ -30,7 +30,7 @@ public static class CargoMoveButtons
             },
         };
         if (nearest == null) move.Disable("PhobosCargoMove_NoPartner".Translate());
-        yield return move;
+        yield return move.In(BarFamilyDefOf.PhobosBar_Cargo, "cargo.move");
         if (CargoMoves.Pending(vehicle))
         {
             yield return new Command_Action

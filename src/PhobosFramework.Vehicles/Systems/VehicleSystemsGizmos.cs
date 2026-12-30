@@ -78,7 +78,7 @@ internal sealed class VehicleSystemsGizmos
     internal IEnumerable<Gizmo> CommandBarGizmos()
     {
         if (!comp.Usable || comp.Vehicle.Faction != Faction.OfPlayer) yield break;
-        if (comp.homeBay is { parent.Destroyed: false }) yield return BayGizmos.GoButton(comp, comp.homeBay);
+        if (comp.homeBay is { parent.Destroyed: false }) yield return BayGizmos.GoButton(comp, comp.homeBay).In(BarFamilyDefOf.PhobosBar_Workshop, "shop.bay");
         // The systems schematic on the command bar (Framework 0.378.0; the owner's card of 28 Nov 2026: it "should be much more prominent"),
         // as well as the Dashboard's button and its own tab: opens or closes this vehicle's page.
         if (Window_PhobosVehicleSchematic.PageFor(comp) != null)
@@ -95,9 +95,9 @@ internal sealed class VehicleSystemsGizmos
         // Framework 0.848.0 (slice fossor-s4): a land vehicle's firing position, laid out round where it stands.
         if (DigIn.Offered(comp.Vehicle)) yield return DigIn.Button(comp.Vehicle);
         // Framework 0.252.0: a twin's fuel cross-feed.
-        if (comp.SideTanks.Applies) yield return comp.SideTanks.Button();
+        if (comp.SideTanks.Applies) yield return comp.SideTanks.Button().In(BarFamilyDefOf.PhobosBar_Gear, "gear.crossfeed");
         // Framework 0.568.0: a parked vehicle with an engine and a battery may idle to charge it (ParkedCharging).
-        if (comp.Vehicle.Spawned && !comp.IsTrailer && !comp.AccessoryPower.GeneratorOnly && comp.TryGetQuantity("charge", out _)) yield return ParkedCharging.Toggle(comp);
+        if (comp.Vehicle.Spawned && !comp.IsTrailer && !comp.AccessoryPower.GeneratorOnly && comp.TryGetQuantity("charge", out _)) yield return ParkedCharging.Toggle(comp).In(BarFamilyDefOf.PhobosBar_Switches, "idleCharge");
         // Framework 0.568.0: goods moved between parked vehicles by hand (CargoMoves), and calling it off.
         if (comp.Vehicle.Spawned && !comp.Vehicle.Drafted && comp.Vehicle.inventory != null)
         {
@@ -109,8 +109,8 @@ internal sealed class VehicleSystemsGizmos
             foreach (Gizmo gizmo in SearchlightButtons.For(comp)) yield return gizmo;
         }
         // Slice 34 of the 6 Dec 2026 round (FDP14): whom the transponder answers. In flight on the world map too (TransponderInFlight).
-        if (Transponder.Offered(comp.Vehicle)) yield return TransponderButton.For(comp);
-        if (GuardBluff.Offered(comp.Vehicle)) yield return GuardBluffButton.For(comp);
+        if (Transponder.Offered(comp.Vehicle)) yield return TransponderButton.For(comp).In(BarFamilyDefOf.PhobosBar_Switches, "radio.transponder");
+        if (GuardBluff.Offered(comp.Vehicle)) yield return GuardBluffButton.For(comp).In(BarFamilyDefOf.PhobosBar_Switches, "radio.bluff");
         // A vehicle that won't start: the button sends the nearest colonist with a way to jump-start it (Framework 0.242.0).
         if (comp.Vehicle.Spawned && comp.JumpStarts.JumpStartNeed() != null)
         {
@@ -138,7 +138,7 @@ internal sealed class VehicleSystemsGizmos
             };
             // With the glass gone there is nothing to wind up (Framework 0.238.0, VG4).
             if (Glass.Gone(comp.Vehicle)) windows.Disable("PhobosVehicleSystems_GlassGoneWindows".Translate());
-            yield return windows;
+            yield return windows.In(BarFamilyDefOf.PhobosBar_Switches, "cab.windows");
         }
         // People use parked vehicles (Framework 0.289.0): one switch keeps this vehicle's stores for the road. The game's own forbid picture.
         if (VehicleVisits.Enabled && comp.Vehicle.Spawned)
@@ -150,29 +150,13 @@ internal sealed class VehicleSystemsGizmos
                 icon = comp.OpenToColony ? TexCommand.ForbidOff : TexCommand.ForbidOn,
                 isActive = () => comp.OpenToColony,
                 toggleAction = () => VehicleVisits.SetOpen(comp, !comp.OpenToColony),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Switches, "cab.open");
         }
-        if (comp.Props.loadout != null)
-        {
-            foreach (ElectricalLoadSpec load in comp.Switches.Loads)
-            {
-                if (!load.toggle || !comp.Switches.LoadAvailable(load)) continue;
-                ElectricalLoadSpec captured = load;
-                yield return new Command_Toggle
-                {
-                    defaultLabel = captured.label,
-                    defaultDesc = captured.description + "\n\n" + "PhobosVehicleSystems_LoadDraw".Translate(comp.EngineLoads.AmpsNow(captured).ToString("0.#").Named("AMPS"))
-                        + (comp.Switches.Automatic(captured) ? "\n\n" + "PhobosVehicleSystems_LoadAuto".Translate(captured.autoDescription.Named("WHEN")).Resolve() : ""),
-                    icon = SystemIcons.For(captured.iconPath),
-                    isActive = () => comp.Switches.IsOn(captured),
-                    toggleAction = () => comp.Switches.SetSwitch(captured, !comp.Switches.IsOn(captured)),
-                }.AsPhysicalSwitch();
-            }
-        }
+        foreach ((Gizmo load, string id) in VehicleSwitches.LoadToggles(comp)) yield return load.In(BarFamilyDefOf.PhobosBar_Switches, id);
         if (comp.Vehicle.Spawned && CargoRefuel.AircraftToggle(comp.Vehicle, comp) is { } refuel)
         {
             // Framework 0.139.0: set before a journey, an aircraft sets down on the way to refuel from the fuel it carries aboard.
-            yield return refuel;
+            yield return refuel.In(BarFamilyDefOf.PhobosBar_Switches, "flight.refuel");
         }
         if (comp.Vehicle.Spawned && AirCombat.HasMapSalvo(comp.Vehicle))
         {
@@ -199,7 +183,7 @@ internal sealed class VehicleSystemsGizmos
                     icon = AirCombat.CartridgeIcon,
                     isActive = () => dispensers.Automatic,
                     toggleAction = () => dispensers.SetAutomatic(!dispensers.Automatic),
-                };
+                }.In(BarFamilyDefOf.PhobosBar_Switches, "air.autoChaff");
             }
         }
         if (comp.Repairs.AnyFieldFixable)
@@ -211,7 +195,7 @@ internal sealed class VehicleSystemsGizmos
                 icon = SystemIcons.For("Phobos/VehicleSystems/FieldFix"),
                 isActive = () => comp.Repairs.FieldFixRequested,
                 toggleAction = () => comp.Repairs.SetFieldFixRequested(!comp.Repairs.FieldFixRequested),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Switches, "job.fieldFix", request: true);
         }
         if (comp.Fittings.AnythingToFit && comp.Fittings.AtRigShown)
         {
@@ -223,7 +207,7 @@ internal sealed class VehicleSystemsGizmos
                 defaultDesc = "PhobosVehicleSystems_FitGizmoDesc".Translate(),
                 icon = SystemIcons.Fittings,
                 action = () => Find.WindowStack.Add(new Dialog_PhobosVehicleFittings(comp)),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Workshop, "shop.fittings");
         }
         if (VehicleFittings.RigReach > 0 && !comp.Props.hull)
         {
@@ -236,9 +220,9 @@ internal sealed class VehicleSystemsGizmos
                 icon = SystemIcons.For("Phobos/VehicleSystems/Diagnose"),
                 isActive = () => comp.Diagnostics.Requested,
                 toggleAction = () => comp.Diagnostics.SetRequested(!comp.Diagnostics.Requested),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Switches, "job.diagnose", request: true);
         }
-        if (comp.Props.hull) yield return HullRefits.Gizmo(comp);
+        if (comp.Props.hull) yield return HullRefits.Gizmo(comp).In(BarFamilyDefOf.PhobosBar_Switches, "job.refit", request: true);
         else if (comp.Servicing.AllServices().Any())
         {
             yield return new Command_Toggle
@@ -248,7 +232,7 @@ internal sealed class VehicleSystemsGizmos
                 icon = SystemIcons.Service,
                 isActive = () => comp.serviceRequested,
                 toggleAction = () => comp.SetServiceRequested(!comp.serviceRequested),
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Switches, "job.service", request: true);
         }
     }
 

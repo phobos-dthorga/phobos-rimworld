@@ -189,7 +189,7 @@ public static class AshoreGizmos
             action = () => BoatsAshore.Leave(caravan, null),
         };
         if (refusal != null) leave.Disable(refusal);
-        yield return leave;
+        yield return leave.In(BarFamilyDefOf.PhobosBar_Business, "boat.leave");
         if (BoatsAshore.TownNear(caravan.Tile) is not { } town) yield break;
         int fee = BoatsAshore.Fee(BoatsAshore.Boats(caravan));
         var watched = new Command_Action
@@ -200,6 +200,6 @@ public static class AshoreGizmos
             action = () => BoatsAshore.Leave(caravan, town),
         };
         if ((refusal ?? BoatsAshore.WatchRefusal(caravan, town)) is { } why) watched.Disable(why);
-        yield return watched;
+        yield return watched.In(BarFamilyDefOf.PhobosBar_Business, "boat.watched");
     }
 }

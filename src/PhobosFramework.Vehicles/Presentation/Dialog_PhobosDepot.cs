@@ -129,7 +129,7 @@ public static class DepotGizmos
             action = () => Find.WindowStack.Add(new Dialog_PhobosDepot(caravan)),
         };
         if (Depots.LeaveRefusal(caravan) is { } refusal) open.Disable(refusal);
-        yield return open;
+        yield return open.In(BarFamilyDefOf.PhobosBar_Business, "depot.open");
         if (depot == null) yield break;
         var refuel = new Command_Action
         {
@@ -139,6 +139,6 @@ public static class DepotGizmos
             action = () => Depots.RefuelConvoy(caravan),
         };
         if (Depots.RefuelRefusal(caravan, depot) is { } none) refuel.Disable(none);
-        yield return refuel;
+        yield return refuel.In(BarFamilyDefOf.PhobosBar_Business, "depot.refuel");
     }
 }

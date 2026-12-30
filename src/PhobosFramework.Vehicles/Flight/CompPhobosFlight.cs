@@ -2064,7 +2064,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking, IVehicleLook
         if (!Vehicle.Spawned || Vehicle.Faction != Faction.OfPlayer || !Active) yield break;
         foreach (Gizmo gizmo in FlightGizmos.For(this)) yield return gizmo;
         foreach (Gizmo gizmo in CameraButtons.For(this)) yield return gizmo;
-        if (PilotView.MissingButton(Vehicle) is { } missing) yield return missing;
+        if (PilotView.MissingButton(Vehicle) is { } missing) yield return missing.In(BarFamilyDefOf.PhobosBar_Radio, "view.allRound");
     }
 
     public override string CompInspectStringExtra()

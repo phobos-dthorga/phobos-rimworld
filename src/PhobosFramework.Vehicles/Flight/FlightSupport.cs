@@ -457,7 +457,7 @@ public static class FlightGizmos
             action = flight.CutEngines,
         };
         if (flight.CutEnginesRefusal() is { } cutRefused) cut.Disable(cutRefused);
-        yield return cut;
+        yield return cut.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.cut");
 
         // Circling (Framework 0.153.0): a centre to fly round, and the size and way round, chosen from preset buttons.
         var circle = new Command_Action
@@ -468,7 +468,7 @@ public static class FlightGizmos
             action = () => Find.Targeter.BeginTargeting(CellsOnly, target => flight.Circle(target.Cell)),
         };
         if (flight.CircleRefusal(IntVec3.Invalid) is { } circleRefused) circle.Disable(circleRefused);
-        yield return circle;
+        yield return circle.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.circle");
 
         foreach (Gizmo gizmo in LineGizmos(flight)) yield return gizmo;
         foreach (Gizmo gizmo in AirdropGizmos(flight)) yield return gizmo;
@@ -485,7 +485,7 @@ public static class FlightGizmos
                 action = () => Find.Targeter.BeginTargeting(CellsOnly, target => flight.WaterPass(target.Cell)),
             };
             if (flight.WaterPassRefusal(IntVec3.Invalid) is { } waterRefused) water.Disable(waterRefused);
-            yield return water;
+            yield return water.In(BarFamilyDefOf.PhobosBar_Drops, "fire.pass");
         }
 
         string size = SizeName(flight.OrbitSize);
@@ -497,7 +497,7 @@ public static class FlightGizmos
                 + (HeightReach.Holds ? "\n\n" + "PhobosFlight_CircleSettingsHeight".Translate(who).Resolve() : ""),
             icon = Icon("CircleSize"),
             action = () => Find.WindowStack.Add(new FloatMenu(CircleOptions(flight))),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "flight.circles");
 
         var land = new Command_Action
         {
@@ -538,7 +538,7 @@ public static class FlightGizmos
             },
         };
         if (flight.DropPassRefusal(IntVec3.Invalid) is { } passRefused) pass.Disable(passRefused);
-        yield return pass;
+        yield return pass.In(BarFamilyDefOf.PhobosBar_Drops, "drop.pass");
         // LAPES (Framework 0.323.0): where the platform touches down and the way it slides, picked as a landing is.
         if (flight.CanLapes)
         {
@@ -551,7 +551,7 @@ public static class FlightGizmos
                     target => flight.LapesRefusal(target.Cell, vehicle.Rotation) == null, allowRotating: true),
             };
             if (flight.LapesRefusal(IntVec3.Invalid, Rot4.North) is { } lapesRefused) lapes.Disable(lapesRefused);
-            yield return lapes;
+            yield return lapes.In(BarFamilyDefOf.PhobosBar_Drops, "drop.lapes");
         }
         if (!flight.HoversSteadily) yield break;
         var here = new Command_Action
@@ -567,7 +567,7 @@ public static class FlightGizmos
             })),
         };
         if (flight.DropHereRefusal() is { } hereRefused) here.Disable(hereRefused);
-        yield return here;
+        yield return here.In(BarFamilyDefOf.PhobosBar_Drops, "drop.here");
     }
 
     /// <summary>Ropes and the hoist (Framework 0.155.0): shown only with their fittings; a stop while at work.</summary>
@@ -595,7 +595,7 @@ public static class FlightGizmos
                 action = flight.RopeDown,
             };
             if (flight.RopeRefusal() is { } refused) rope.Disable(refused);
-            yield return rope;
+            yield return rope.In(BarFamilyDefOf.PhobosBar_Drops, "line.rope");
         }
         if (flight.HasHoist)
         {
@@ -607,7 +607,7 @@ public static class FlightGizmos
                 action = () => Find.WindowStack.Add(new FloatMenu(HoistOptions(flight))),
             };
             if (flight.HoistRefusal() is { } refused) hoist.Disable(refused);
-            yield return hoist;
+            yield return hoist.In(BarFamilyDefOf.PhobosBar_Drops, "line.hoist");
         }
     }
 

@@ -112,7 +112,7 @@ public static class TownCalls
                 action = () => Call(convoy),
             };
             if (ConvoyRadio.TradeRefusal() is { } off) call.Disable(off.CapitalizeFirst());
-            yield return call;
+            yield return call.In(BarFamilyDefOf.PhobosBar_Business, "town.call");
             yield break;
         }
         var trade = new Command_Action
@@ -127,7 +127,7 @@ public static class TownCalls
             },
         };
         if (ConvoyRadio.TradeWindowRefusal(ask) is { } why) trade.Disable(why.CapitalizeFirst());
-        yield return trade;
+        yield return trade.In(BarFamilyDefOf.PhobosBar_Business, "town.trade");
         if (!ask.ByHand) yield break;
         yield return new Command_Action
         {

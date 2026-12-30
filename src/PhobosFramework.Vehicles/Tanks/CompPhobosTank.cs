@@ -1397,7 +1397,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         foreach (Gizmo gizmo in base.CompCaravanGizmos()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer || Fitted == null) yield break;
         foreach (Gizmo gizmo in TankGizmos.ForCaravan(this)) yield return gizmo;
-        if (WaterTreatment.Toggle(this) is { } treat) yield return treat;
+        if (WaterTreatment.Toggle(this) is { } treat) yield return treat.In(BarFamilyDefOf.PhobosBar_Switches, "tank.treat");
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -1405,7 +1405,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer || Fitted == null) yield break;
         foreach (Gizmo gizmo in TankGizmos.For(this)) yield return gizmo;
-        if (WaterTreatment.Toggle(this) is { } treat) yield return treat;
+        if (WaterTreatment.Toggle(this) is { } treat) yield return treat.In(BarFamilyDefOf.PhobosBar_Switches, "tank.treat");
         // An empty tank still holding a residue: the button sends the nearest colonist to purge it (Framework 0.242.0).
         if (Vehicle.Spawned && NeedsPurge)
         {
@@ -1418,7 +1418,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
                 {
                     if (TankPurgeSend.OrderNearest(Vehicle) is { } why) Messages.Message(why, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
                 },
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Workshop, "shop.purge");
         }
     }
 }

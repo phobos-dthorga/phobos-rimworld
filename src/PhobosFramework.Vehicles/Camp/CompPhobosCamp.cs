@@ -252,7 +252,7 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
             icon = SystemIcons.For("Phobos/VehicleSystems/NightDrive"),
             isActive = () => driving.SwitchedOn(caravan),
             toggleAction = () => driving.Toggle(caravan),
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "convoy.night");
         // A caravan with a field kitchen chooses how it cooks while it drives through the night (Framework 0.216.0; the owner, 22 Nov 2026):
         // the kettle simmers on the move unless meal halts are chosen here.
         if (!VehicleSystemsMod.Settings.caravanCooking || PhobosCaravanCooking.Current is not { } cooking || cooking.KitchenOf(caravan) is not { } cook) yield break;
@@ -265,7 +265,7 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
             toggleAction = () => cooking.ToggleHalts(caravan),
         };
         if (!driving.SwitchedOn(caravan)) halts.Disable("PhobosCaravanCooking_HaltGizmoStops".Translate().Resolve());
-        yield return halts;
+        yield return halts.In(BarFamilyDefOf.PhobosBar_Switches, "convoy.halts");
     }
 
     // ---- Sleeping in the bunk while parked (Framework 0.215.0; the record's B4) ----
@@ -1363,8 +1363,8 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer || !Vehicle.Spawned) yield break;
-        if (BunkFitted) yield return BunkSleeperGizmo();
-        if (DeckTentFitted && VehicleCabins.Enabled && Vehicle.Spawned && Vehicle.Faction == Faction.OfPlayer) yield return TentSleepersGizmo();
+        if (BunkFitted) yield return BunkSleeperGizmo().In(BarFamilyDefOf.PhobosBar_Camp, "camp.bunk");
+        if (DeckTentFitted && VehicleCabins.Enabled && Vehicle.Spawned && Vehicle.Faction == Faction.OfPlayer) yield return TentSleepersGizmo().In(BarFamilyDefOf.PhobosBar_Camp, "camp.tent");
         if (order != CampOrder.None)
         {
             yield return new Command_Action
@@ -1411,7 +1411,7 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
                 Forget();
                 LooksChanged();
             },
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Camp, "camp.side");
         if (spotSlots.Count > 0)
         {
             yield return new Command_Action
@@ -1424,7 +1424,7 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
                     ForgetSpots();
                     Messages.Message("PhobosCamp_SpotsForgotten".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), Vehicle, MessageTypeDefOf.SilentInput, historical: false);
                 },
-            };
+            }.In(BarFamilyDefOf.PhobosBar_Camp, "camp.forget");
         }
     }
 

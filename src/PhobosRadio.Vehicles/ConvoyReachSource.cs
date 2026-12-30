@@ -271,7 +271,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     public IEnumerable<Gizmo> CaravanGizmos(Caravan convoy)
     {
         // Radio 0.180.0: the road through the convoy's own camera, as home sees it; with the camera down too, to say so.
-        if (RoadCameras.Button(convoy) is { } camera) yield return camera;
+        if (RoadCameras.Button(convoy) is { } camera) yield return camera.In(BarFamilyDefOf.PhobosBar_Radio, "radio.roadCamera");
         // Radio 0.248.1: with no radio aboard, putting up a mast and calling a faction stay, greyed out, saying why (phobos-modkit rules/designs.md, "What is possible stays in view").
         bool noRadio = !HasVoice(convoy) && !VehicleHf.AnyIn(convoy);
         var build = new Command_Action
@@ -282,20 +282,20 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             action = () => BuildMast(convoy),
         };
         if ((noRadio ? "PhobosRadio_RelayRefuseNoRadio".Translate().Resolve() : MastRefusal(convoy)) is { } refused) build.Disable(refused);
-        yield return build;
+        yield return build.In(BarFamilyDefOf.PhobosBar_RoadWork, "road.relay");
         if (noRadio)
         {
             // Its own refusal says nobody aboard has a radio that works.
-            yield return AwayCalls.Button(AwayCalls.From(convoy));
+            yield return AwayCalls.Button(AwayCalls.From(convoy)).In(BarFamilyDefOf.PhobosBar_Radio, "radio.call");
             yield break;
         }
         // Radio 0.48.0: the Radio button, as a hand-held has on a map: its bars by the reach home, opening the path home seen from the side.
         string? reachLine = ConvoyRadio.Of(convoy)?.Line;
-        yield return Phobos.Radio.UI.WorldLinkGizmo.Make(convoy.LabelCap, CaravanTouch.KeptOutcome(convoy), reachLine, () => ConvoyLinks.Paths(convoy));
+        yield return Phobos.Radio.UI.WorldLinkGizmo.Make(convoy.LabelCap, CaravanTouch.KeptOutcome(convoy), reachLine, () => ConvoyLinks.Paths(convoy)).In(BarFamilyDefOf.PhobosBar_Radio, "radio.link");
         // Radio 0.92.0 (docs/development/radio-vehicle-hf.md, slice 2): call another faction from the road.
-        yield return AwayCalls.Button(AwayCalls.From(convoy));
+        yield return AwayCalls.Button(AwayCalls.From(convoy)).In(BarFamilyDefOf.PhobosBar_Radio, "radio.call");
         // Radio 0.42.0: the cover picture's button, as on a colony, a mast or a post.
-        foreach (Gizmo cover in Phobos.Radio.UI.WorldCoverGizmo.For(convoy)) yield return cover;
+        foreach (Gizmo cover in Phobos.Radio.UI.WorldCoverGizmo.For(convoy)) yield return cover.In(BarFamilyDefOf.PhobosBar_Radio, "radio.cover");
     }
 
     static List<Thing> Carried(Caravan convoy, ThingDef def) => Contracts.Carried(convoy).Where(t => t.def == def).ToList();

@@ -662,7 +662,7 @@ public static class RoundGizmos
                 action = () => RoundPlanner.Begin(round),
             };
             if (round.Running) plan.Disable("PhobosRound_RefuseWhileFlying".Translate());
-            yield return plan;
+            yield return plan.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "round.plan");
         }
         // Framework 0.497.2: with no stops planned, Fly and the waits stay, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
         string? noStops = round.Stops.Count == 0 ? "PhobosRound_NoStops".Translate().Resolve() : null;
@@ -686,7 +686,7 @@ public static class RoundGizmos
                 action = round.Start,
             };
             if ((noStops ?? round.StartRefusal()) is { } why) fly.Disable(why);
-            yield return fly;
+            yield return fly.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "round.fly");
         }
         var waits = new Command_Action
         {
@@ -696,7 +696,7 @@ public static class RoundGizmos
             action = () => Find.WindowStack.Add(new FloatMenu(StopOptions(round))),
         };
         if (noStops != null) waits.Disable(noStops);
-        yield return waits;
+        yield return waits.In(BarFamilyDefOf.PhobosBar_FlightPlanning, "round.waits");
     }
 
     static List<FloatMenuOption> StopOptions(CompPhobosRound round)

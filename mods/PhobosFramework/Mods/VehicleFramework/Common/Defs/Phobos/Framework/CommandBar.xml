@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The families of a vehicle's buttons that share one tile on the command bar (Framework 0.1035.0; the owner's cards of 31 Dec 2026;
+       docs/development/screens-and-first-steps/gizmo-crowding.md). Pictures are reused from the buttons they gather. The order keeps every tile after
+       the plain buttons (0) and before the game's own Copy (10). Another mod may add a family of its own. -->
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Switches</defName>
+    <label>switches</label>
+    <description>Everything this vehicle can leave on or off: its lights, its heaters, its radios and its standing orders, with the jobs you can ask of your people.</description>
+    <iconPath>Phobos/VehicleSystems/Switch</iconPath>
+    <order>1</order>
+    <switches>true</switches>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_AttackRuns</defName>
+    <label>attack runs</label>
+    <description>A run for each weapon aboard, how the runs are flown, and the stores she carries. Break off stays on the bar while a run is flown.</description>
+    <iconPath>Phobos/VehicleSystems/Flight/GunLine</iconPath>
+    <order>1.1</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_FlightPlanning</defName>
+    <label>flight planning</label>
+    <description>Missions, rounds, circles, stands and what to do with her fuel. Take off, Fly to, Hold and Land stay on the bar.</description>
+    <iconPath>Phobos/VehicleSystems/Flight/RoundPlan</iconPath>
+    <order>1.2</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Drops</defName>
+    <label>drops and lines</label>
+    <description>Everything let down from the air: parachute drops, ropes, the hoist and water on a fire.</description>
+    <iconPath>Phobos/VehicleSystems/Airdrop/AirdropOn</iconPath>
+    <order>1.3</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Cargo</defName>
+    <label>cargo and loading</label>
+    <description>Goods, casualties and vehicles aboard: moving them, lifting them, chaining them down and letting them off.</description>
+    <iconPath>Phobos/VehicleSystems/Airdrop/LoadHold</iconPath>
+    <order>1.4</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Radio</defName>
+    <label>radio and radar</label>
+    <description>The radio, the radar, the camera and the jammers. Stop jamming, Stop marking and Call Mayday stay on the bar.</description>
+    <iconPath>Phobos/VehicleSystems/Flight/Listening</iconPath>
+    <order>1.5</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Errands</defName>
+    <label>errands</label>
+    <description>Work it goes and does by itself: supply runs, loops, following, gathering and delivering. Every Stop is on the bar while one runs.</description>
+    <iconPath>Phobos/VehicleSystems/SupplyRun/Plan</iconPath>
+    <order>1.6</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Gear</defName>
+    <label>working gear</label>
+    <description>What its own machinery is set to: the tool on its arm, the service lead, the jammer mast, the fuel cross-feed.</description>
+    <iconPath>Phobos/VehicleSystems/Stations/Grab</iconPath>
+    <order>1.7</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Tank</defName>
+    <label>tank</label>
+    <description>What the tank holds and which way it pumps. Set up and Pack up stay on the bar.</description>
+    <iconPath>Phobos/VehicleSystems/Tank/Contents</iconPath>
+    <order>1.8</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_RoadWork</defName>
+    <label>road work</label>
+    <description>What the convoy can do where it stands: read the ground, drill, quarry, put up a mast, tip a load.</description>
+    <iconPath>Phobos/VehicleSystems/RoadWork/RoadSurvey</iconPath>
+    <order>1.85</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Business</defName>
+    <label>business here</label>
+    <description>What the people of this place offer, and what may be left here: contracts, trade, help, a depot, a safe shore for a boat.</description>
+    <iconPath>Phobos/VehicleSystems/Tank/BulkSale</iconPath>
+    <order>1.9</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Camp</defName>
+    <label>camp</label>
+    <description>Who sleeps where, and how the camp is laid out. Set up camp and Pack up camp stay on the bar.</description>
+    <iconPath>Phobos/VehicleSystems/Camp/SetUpCamp</iconPath>
+    <order>1.92</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Aboard</defName>
+    <label>aboard</label>
+    <description>Her people and her rooms: her window, a look inside, the watches and her captain.</description>
+    <iconPath>Phobos/VehicleSystems/Watch/FillWatches</iconPath>
+    <order>1.94</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <Phobos.VehicleSystems.PhobosBarFamilyDef>
+    <defName>PhobosBar_Workshop</defName>
+    <label>workshop</label>
+    <description>Work done on the vehicle itself: fittings and tunes, its upgrades, its bay and its tank's cleaning.</description>
+    <iconPath>Phobos/VehicleSystems/Fittings</iconPath>
+    <order>1.96</order>
+  </Phobos.VehicleSystems.PhobosBarFamilyDef>
+
+  <!-- Presets for the switches (the owner's card gb-presets). A switched load's id is "load." and its name in the loadout or the fitting. -->
+  <Phobos.VehicleSystems.PhobosSwitchPresetDef>
+    <defName>PhobosPreset_NightRunning</defName>
+    <label>night running</label>
+    <description>Headlights, navigation lights and the cab's warmth on; work lamps, camp lights and the searchlight off. Everything else is left as it is.</description>
+    <order>1</order>
+    <on>
+      <li>load.headlights</li>
+      <li>load.navigationLights</li>
+      <li>load.cabHeater</li>
+      <li>load.climateControl</li>
+    </on>
+    <off>
+      <li>load.workLamps</li>
+      <li>load.workLights</li>
+      <li>load.searchlight</li>
+      <li>load.campLights</li>
+    </off>
+  </Phobos.VehicleSystems.PhobosSwitchPresetDef>
+  <Phobos.VehicleSystems.PhobosSwitchPresetDef>
+    <defName>PhobosPreset_AsParked</defName>
+    <label>as parked</label>
+    <description>Everything that draws power off, but what must not stop: the fridge, a trailer's cold box, the night heater, a firebox's warmth and the vitals monitor are left as they are. Standing orders are not touched.</description>
+    <order>2</order>
+    <restOff>true</restOff>
+    <keep>
+      <li>load.campFridge</li>
+      <li>load.trailerColdBox</li>
+      <li>load.nightHeater</li>
+      <li>load.cabHeater</li>
+      <li>load.litterMonitor</li>
+    </keep>
+  </Phobos.VehicleSystems.PhobosSwitchPresetDef>
+  <Phobos.VehicleSystems.PhobosSwitchPresetDef>
+    <defName>PhobosPreset_AllOff</defName>
+    <label>all off</label>
+    <description>Everything that draws power off, a fridge and a cold box too, so food in them will spoil. Only the vitals monitor is left as it is. Standing orders are not touched.</description>
+    <order>3</order>
+    <restOff>true</restOff>
+    <keep>
+      <li>load.litterMonitor</li>
+    </keep>
+  </Phobos.VehicleSystems.PhobosSwitchPresetDef>
+</Defs>

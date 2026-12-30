@@ -22,7 +22,7 @@ public static class SearchlightButtons
             action = target => spot.AimAt(target),
         };
         if (spot.AimRefusal() is { } why) aim.Disable(why);
-        yield return aim;
+        yield return aim.In(BarFamilyDefOf.PhobosBar_Switches, "light.aim");
         if (!spot.Aim.IsValid) yield break;
         yield return new Command_Action
         {
@@ -30,6 +30,6 @@ public static class SearchlightButtons
             defaultDesc = "PhobosSearchlight_AheadButtonDesc".Translate(),
             icon = SystemIcons.For(Icon),
             action = spot.ClearAim,
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "light.ahead");
     }
 }

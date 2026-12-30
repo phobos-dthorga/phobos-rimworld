@@ -672,7 +672,7 @@ public sealed partial class CompPhobosHitch : VehicleComp
         Command_Action hitch = HitchCommand();
         if (Refusal() is { } refusal) hitch.Disable(refusal);
         yield return hitch;
-        if (CanWinch) yield return WinchGizmo();
+        if (CanWinch) yield return WinchGizmo().In(BarFamilyDefOf.PhobosBar_Gear, "gear.winch");
     }
 
     /// <summary>The Hitch button: choose what to tow, with "can this pull that?" beside the mouse.</summary>

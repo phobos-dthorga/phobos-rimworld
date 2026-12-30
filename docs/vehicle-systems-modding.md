@@ -883,6 +883,28 @@ The widgets are the Framework core's `Phobos.Framework.Interface.PhobosWidgets` 
 can draw the same gauges and graphs. `KitTabState<T>` (the UI kit; `TabState<T>` is obsolete) holds per-thing state for a shared tab
 instance.
 
+## Buttons on the command bar
+
+D'thorga Framework gathers a vehicle's buttons into tiles, one for each family. A tile is a Def:
+
+```xml
+<Phobos.VehicleSystems.PhobosBarFamilyDef>
+  <defName>MyMod_BarCrane</defName>
+  <label>crane</label>
+  <description>What the crane can do. Stop lifting stays on the bar.</description>
+  <iconPath>MyMod/UI/Crane</iconPath>
+  <order>1.7</order>
+</Phobos.VehicleSystems.PhobosBarFamilyDef>
+```
+
+- **`order`** lies between 0 and 10: after the plain buttons, before the game's own Copy.
+- **Give a button to it in C#**: `yield return myCommand.In(family, "crane.lift");`. The second name is kept in the player's settings when
+  they pin the button, so **never change it**. A button with a `hotKey` is left on the bar.
+- **Never give it a Stop or an emergency**: those must stay one click away.
+- **A preset** is a `Phobos.VehicleSystems.PhobosSwitchPresetDef`: `on`, `off` and `keep` list switches by name, and `restOff` turns every
+  other switched load off. A switched load's name is `load.` and its `id`, as in `load.headlights`.
+- **To see what a bar holds**, use dev mode's **Command bar: count buttons**: it writes every button and the mod that made it to the log.
+
 ## Dev actions
 
 With dev mode on, the debug actions menu's D'thorga category holds these, for the selected vehicles. In the menu each name starts

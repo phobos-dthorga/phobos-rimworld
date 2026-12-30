@@ -97,7 +97,7 @@ public static class BurnerGizmos
             icon = Icon("Afterburner"),
             isActive = () => !flight.AfterburnerNever,
             toggleAction = flight.SwitchAfterburner,
-        };
+        }.In(BarFamilyDefOf.PhobosBar_Switches, "flight.burner");
         if (!flight.CanDash) yield break;
         (float speed, float fuel) = flight.DashFigures();
         var dash = new Command_Toggle
@@ -109,6 +109,6 @@ public static class BurnerGizmos
             toggleAction = () => flight.SetDash(!flight.Dashing),
         };
         if (flight.DashRefusal() is { } refused) dash.Disable(refused);
-        yield return dash;
+        yield return dash.In(BarFamilyDefOf.PhobosBar_Switches, "flight.dash");
     }
 }

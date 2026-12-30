@@ -23,7 +23,7 @@ public static class TrailerWasteGizmos
 
     public static IEnumerable<Gizmo> For(CompPhobosTrailerPlumbing plumbing)
     {
-        yield return EmptyAtButton(plumbing);
+        yield return EmptyAtButton(plumbing).In(BarFamilyDefOf.PhobosBar_Tank, "tank.emptyAt");
         if (VehicleSystemsMod.Settings.FlagOn("trailerWasteDump")) yield return DumpButton(plumbing);
     }
 
@@ -62,6 +62,6 @@ public static class TrailerWasteGizmos
             action = () => plumbing.SetDumping(!open),
         };
         if (!open && plumbing.DumpRefusal() is { } refused) command.Disable(refused);
-        return command;
+        return open ? command : command.In(BarFamilyDefOf.PhobosBar_Tank, "tank.dump");
     }
 }

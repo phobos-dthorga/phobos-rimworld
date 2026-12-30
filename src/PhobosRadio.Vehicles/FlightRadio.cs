@@ -139,12 +139,12 @@ public static class FlightRadio
         if (!HasRadio(flight))
         {
             // Radio 0.248.1: Call a faction stays, greyed out by its own refusal: no radio aboard (phobos-modkit rules/designs.md, "What is possible stays in view").
-            yield return AwayCalls.Button(AwayCalls.From(flight));
+            yield return AwayCalls.Button(AwayCalls.From(flight)).In(BarFamilyDefOf.PhobosBar_Radio, "radio.call");
             yield break;
         }
         ConvoyReach? reach = Of(flight);
-        yield return WorldLinkGizmo.Make(flight.Vehicle.LabelShort, reach is { } way ? CaravanTouch.OutcomeOf(way) : null, reach?.Line, () => ConvoyLinks.Paths(flight));
-        yield return AwayCalls.Button(AwayCalls.From(flight));
+        yield return WorldLinkGizmo.Make(flight.Vehicle.LabelShort, reach is { } way ? CaravanTouch.OutcomeOf(way) : null, reach?.Line, () => ConvoyLinks.Paths(flight)).In(BarFamilyDefOf.PhobosBar_Radio, "radio.link");
+        yield return AwayCalls.Button(AwayCalls.From(flight)).In(BarFamilyDefOf.PhobosBar_Radio, "radio.call");
     }
 
     /// <summary>A seen-in-play note for a flight's way home by its voice radios: which radio, straight or relayed.</summary>
