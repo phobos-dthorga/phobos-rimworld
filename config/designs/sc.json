@@ -119,7 +119,7 @@
       "id": "sc-s5",
       "name": "While the owner is away: questions turned back to the Decisions page, permissions answered no, never a yes",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want to get as much of, \"Coordinating many sessions at once\", built in one go with the fewest sessions"},
       "rows": ["SC43-SC49"],
       "pieces": [
         {
@@ -132,7 +132,8 @@
             {"repository": "phobos-modkit", "path": "claude-hooks/"},
             {"repository": "phobos-modkit", "path": "rules/every-session.md"},
             {"repository": "phobos-modkit", "path": "tests/"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.370.0"}]
         },
         {
           "id": "sc-s5.2",
@@ -146,7 +147,8 @@
             {"repository": "phobos-companion", "path": "guide/"},
             {"repository": "phobos-companion", "path": "tests/"},
             {"repository": "phobos-companion", "path": "AGENTS.md"}
-          ]
+          ],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.236.0"}]
         }
       ]
     },
@@ -154,7 +156,7 @@
       "id": "sc-s6",
       "name": "Landing as one command, from a clean copy only when others have unfinished work there",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want to get as much of, \"Coordinating many sessions at once\", built in one go with the fewest sessions"},
       "after": ["sc-s3", "sc-s4"],
       "rows": ["SC5"],
       "touches": [
@@ -164,13 +166,14 @@
         {"repository": "phobos-modkit", "path": "tests/"},
         "config/landing.json",
         "scripts/AGENTS.md"
-      ]
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.369.0"}]
     },
     {
       "id": "sc-s7",
       "name": "The Sessions page, the day drawn as a dragon from the run records, and one line on Home",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want to get as much of, \"Coordinating many sessions at once\", built in one go with the fewest sessions"},
       "after": ["sc-s3", "sc-s4"],
       "rows": ["SC50-SC59"],
       "pieces": [
@@ -183,7 +186,8 @@
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_programs.py"},
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
             {"repository": "phobos-modkit", "path": "tests/"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.371.0"}]
         },
         {
           "id": "sc-s7.2",
@@ -203,7 +207,8 @@
             {"repository": "phobos-companion", "path": "docs/"},
             {"repository": "phobos-companion", "path": "tests/"},
             {"repository": "phobos-companion", "path": "AGENTS.md"}
-          ]
+          ],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.236.0"}]
         }
       ]
     },
@@ -211,7 +216,7 @@
       "id": "sc-s8",
       "name": "Put next: the owner's press moves one session up, never past a stated wait",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-30", "words": "I want to get as much of, \"Coordinating many sessions at once\", built in one go with the fewest sessions"},
       "after": ["sc-s7"],
       "rows": ["SC29"],
       "touches": [
@@ -222,7 +227,8 @@
         {"repository": "phobos-companion", "path": "src-tauri/"},
         {"repository": "phobos-companion", "path": "tests/"},
         {"repository": "phobos-companion", "path": "AGENTS.md"}
-      ]
+      ],
+      "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.236.0"}]
     },
     {
       "id": "sc-s9",
@@ -232,7 +238,19 @@
     {
       "id": "sc-s10",
       "name": "A failed check names the claim or slice it is about, so a circle nobody stated is seen",
-      "state": "sketch"
+      "state": "firm",
+      "go": {"date": "2026-12-30", "words": "By card: Design it and build it (Recommended)"},
+      "after": ["sc-s3"],
+      "rows": ["SC60-SC66"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims_run.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/landing.py"},
+        {"repository": "phobos-modkit", "path": "docs/claims-line.md"},
+        {"repository": "phobos-modkit", "path": "tests/"}
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.372.0"}]
     }
   ]
 }

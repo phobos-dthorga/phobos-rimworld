@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "description": "How a session's finished work lands on main from here: phobos-modkit's land command (its docs/landing.md; scripts/AGENTS.md says when). The gate is the one AGENTS.md names; items are lists joined by their numbers, never line by line.",
+  "gate": {"run": ["{python}", "scripts/check-all.py"]},
+  "prepare": [{"run": ["{python}", "scripts/doc-tables.py", "--write"]}],
+  "lend": [".local/install-settings.json"],
+  "items": [
+    {"path": "docs/development/in-game-test-pass.md", "start": "\\| (\\d+) \\|", "order": "up"},
+    {"path": "config/test-evidence.json", "start": "    \"(\\d+)\": [\\[{]", "until": "    \"|  \\}", "comma": true},
+    {"path": "mods/*/CHANGELOG.md", "start": "## \\[(\\d+\\.\\d+\\.\\d+)\\]", "until": "## \\[", "order": "down"},
+    {"path": "config/screen-previews.json", "start": "    \\{\"file\": \"([^\"]+)\"", "comma": true}
+  ],
+  "both": [{"path": "docs/development/in-game-test-pass.md", "line": "- \\*\\*"}],
+  "lists": [{"path": "config/screen-previews.json", "line": "^  \"mods\": (\\[.*\\]),$"}],
+  "versions": [
+    {"path": "mods/*/README.md", "line": "^Version (\\d+\\.\\d+\\.\\d+), built[^\\n]*$"},
+    {"path": "mods/*/About/About.xml", "line": "<modVersion>(\\d+\\.\\d+\\.\\d+)</modVersion>"},
+    {"path": "src/**/*.csproj", "line": "<Version>(\\d+\\.\\d+\\.\\d+)</Version>"},
+    {"path": "src/**/*.cs", "line": "\\bModVersion\\s*=\\s*\"(\\d+\\.\\d+\\.\\d+)\""},
+    {"path": "docs/README.md", "line": "^\\| \\*\\*[^|]+\\*\\* \\| (\\d+\\.\\d+\\.\\d+) \\|"},
+    {"path": "workshop/*/page.bbcode", "line": "^\\[b\\]Version:\\[/b\\] (\\d+\\.\\d+\\.\\d+)$"},
+    {"path": "config/maintained-constants.json", "line": "\"value\": \"(\\d+\\.\\d+\\.\\d+)\""}
+  ]
+}
