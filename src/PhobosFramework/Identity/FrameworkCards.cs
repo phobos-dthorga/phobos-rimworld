@@ -21,10 +21,11 @@ public class IdentityCardWorker : PhobosIdentityCardWorker
         Faction? faction = pawn.Faction;
         // A copy's papers are a copy (DU1): painted from the original's number, mirrored, until it is issued papers of its own (DU4).
         bool copy = Duplicates.IsCopy(pawn), own = copy && Duplicates.OwnPapers(pawn);
-        int seed = copy && !own ? Duplicates.SetOf(pawn) : pawn.thingIDNumber;
+        int seed = copy && !own ? Duplicates.SetOf(pawn) : Persons.Of(pawn);
         var card = new IdentityCard
         {
-            Key = "identity:" + pawn.thingIDNumber + (own ? ":own" : ""),
+            // The number it is painted from is in the key, or a body with somebody else in it would show the old picture.
+            Key = "identity:" + pawn.thingIDNumber + (Persons.Of(pawn) == pawn.thingIDNumber ? "" : ":" + seed) + (own ? ":own" : ""),
             Title = Def.LabelCap,
             Headline = pawn.Name?.ToStringFull ?? pawn.LabelShortCap,
             Subline = faction?.Name ?? "PhobosIdentity_NoFaction".Translate().Resolve(),
@@ -76,7 +77,7 @@ public class IdentityCardWorker : PhobosIdentityCardWorker
     /// Where somebody comes from: for the colony's own, its first home still standing (as the radio's callsigns go); for anybody else, one of their
     /// faction's settlements, the same one each time for the same person; else wherever they are.
     /// </summary>
-    public static PlanetTile HomeOf(Pawn pawn, bool ours) => HomeOf(pawn, ours, pawn.thingIDNumber);
+    public static PlanetTile HomeOf(Pawn pawn, bool ours) => HomeOf(pawn, ours, Persons.Of(pawn));
 
     /// <summary>As above, the town picked by <paramref name="seed"/>: a copy's card picks its original's (DU1).</summary>
     public static PlanetTile HomeOf(Pawn pawn, bool ours, int seed)
@@ -128,20 +129,22 @@ public class LettersCardWorker : PhobosIdentityCardWorker
 
     public override void Cards(Pawn pawn, bool ours, List<IdentityCard> into)
     {
+        // A body somebody left behind has no letters: they went with the person. One that somebody borrows shows theirs.
+        if (Persons.LeftBehind(pawn) && Persons.Of(pawn) == Persons.SettledOf(pawn)) return;
         foreach (PhobosCorrespondence pair in Correspondences.All)
         {
-            if (pair.def is not { } kind || pair.ours != pawn && pair.other != pawn) continue;
-            bool mine = pair.ours == pawn;
+            bool mine = pair.IsOurs(pawn);
+            if (pair.def is not { } kind || !mine && !pair.IsOther(pawn)) continue;
             Pawn? them = mine ? pair.other : pair.ours;
-            string with = mine ? pair.other?.LabelShortCap ?? pair.otherName : pair.ours?.LabelShortCap ?? "?";
+            string with = mine ? pair.other?.LabelShortCap ?? pair.otherName : pair.OursName;
             into.Add(Card(kind, "letters:" + pair.id + ":" + pawn.thingIDNumber, with, them?.Faction, pair.StageLabel, pair.id,
                 pair.place?.Tile ?? them?.Tile ?? PlanetTile.Invalid, pair.exchanges, pair.begunAt, pair.lastAt, -1));
         }
         // Those that ended still say whom they wrote to: a dead colonist's, and a dead stranger's (ID14).
         foreach (PhobosPastCorrespondence past in Correspondences.Past)
         {
-            if (past.def is not { } kind || past.oursId != pawn.thingIDNumber && past.otherId != pawn.thingIDNumber) continue;
-            bool mine = past.oursId == pawn.thingIDNumber;
+            if (past.def is not { } kind || past.oursId != Persons.Of(pawn) && past.otherId != Persons.Of(pawn)) continue;
+            bool mine = past.oursId == Persons.Of(pawn);
             PlanetTile tile = past.placeTile >= 0 ? new PlanetTile(past.placeTile, Find.WorldGrid.Surface) : PlanetTile.Invalid;
             into.Add(Card(kind, "letters-past:" + past.begunAt + ":" + past.oursId + ":" + past.otherId + ":" + pawn.thingIDNumber, mine ? past.otherName : past.oursName,
                 null, past.stage, past.oursId ^ past.otherId, tile, past.exchanges, past.begunAt, past.lastAt, past.endedAt));
@@ -189,7 +192,7 @@ public class LettersCardWorker : PhobosIdentityCardWorker
     {
         Pawn? ours = null;
         foreach (PhobosCorrespondence pair in Correspondences.All)
-            if (pair.other == pawn && !pair.BothOurs && pair.ours is { Dead: false } writer)
+            if (pair.IsOther(pawn) && !pair.BothOurs && pair.ours is { Dead: false } writer)
             {
                 ours = writer;
                 break;
@@ -197,7 +200,7 @@ public class LettersCardWorker : PhobosIdentityCardWorker
         // A dead stranger's pair has usually ended by the time anybody reads them: its record still says who wrote to them.
         if (ours == null)
             foreach (PhobosPastCorrespondence past in Correspondences.Past)
-                if (past.otherId == pawn.thingIDNumber && OursById(past.oursId) is { } writer)
+                if (past.otherId == Persons.Of(pawn) && OursById(past.oursId) is { } writer)
                 {
                     ours = writer;
                     break;
@@ -217,10 +220,5 @@ public class LettersCardWorker : PhobosIdentityCardWorker
     }
 
     /// <summary>One of the colony's living people by their ID number, wherever they are; or null.</summary>
-    static Pawn? OursById(int id)
-    {
-        foreach (Pawn each in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
-            if (each.thingIDNumber == id) return each;
-        return null;
-    }
+    static Pawn? OursById(int id) => Persons.Among(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists, id);
 }

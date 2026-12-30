@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -299,7 +300,7 @@ public static class RareStations
         {
             Place = rare.KindText.CapitalizeFirst(),
             Operator = op?.LabelShort ?? "?",
-            OperatorId = op?.thingIDNumber ?? 0,
+            OperatorId = op == null ? 0 : Persons.Of(op),
             Tick = Find.TickManager.TicksAbs,
             Report = RadioQsl.Report(link.MarginDb, link.Mode.keyed),
             Tiles = (int)SpacePath.Apart(station.parent.Map.Tile, rare.Tile),

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
@@ -181,7 +182,7 @@ public static class WorldPost
         {
             if (faction.IsPlayer || faction.Hidden || faction.temporary || faction.leader is not { } leader) continue;
             if (!leaders.TryGetValue(faction.loadID, out string? was)) leaders[faction.loadID] = NameOf(leader);
-            else if (!was.StartsWith(leader.thingIDNumber + "|"))
+            else if (!was.StartsWith(Persons.Of(leader) + "|"))
             {
                 leaders[faction.loadID] = NameOf(leader);
                 string old = was.Substring(was.IndexOf('|') + 1);
@@ -192,7 +193,7 @@ public static class WorldPost
         }
     }
 
-    static string NameOf(Pawn leader) => leader.thingIDNumber + "|" + leader.LabelShort;
+    static string NameOf(Pawn leader) => Persons.Of(leader) + "|" + leader.LabelShort;
 
     /// <summary>
     /// Something has happened, and somebody will write about it in a day or so, if anybody can. One of a kind waits at a time. <paramref name="home"/>: where it goes, or null for any home;
@@ -308,7 +309,10 @@ public static class WorldPost
         ? " " + "PhobosRadioWorldPost_Postmark".Translate(town.LabelCap.Named("TOWN"), kind.Def.label.Named("KIND")).Resolve() : "";
 
     /// <summary>The same for all that one person writes, whether they lived here once or not.</summary>
-    public static string KeyOf(Pawn pawn) => "PhobosPerson_" + pawn.thingIDNumber;
+    public static string KeyOf(Pawn pawn) => KeyOf(Persons.Of(pawn));
+
+    /// <summary>The same by a person's number, for one a record holds: never by whoever is awake in the body it holds.</summary>
+    public static string KeyOf(int person) => "PhobosPerson_" + person;
 
     /// <summary>A name such as a faction's people have.</summary>
     public static string NameFor(Faction? faction)

@@ -85,9 +85,9 @@ public sealed class Window_PhobosWriters : KitPanel
         var words = new System.Text.StringBuilder();
         foreach (PhobosCorrespondence pair in Correspondences.All)
         {
-            if (pair.def != def || pair.ours != pawn && !(def.mutual && pair.other == pawn)) continue;
+            if (pair.def != def || !pair.IsOurs(pawn) && !(def.mutual && pair.IsOther(pawn))) continue;
             if (words.Length == 0) words.Append("PhobosWriters_WritesTo".Translate(pawn.LabelShortCap.Named("PAWN")).Resolve());
-            string other = pair.ours == pawn ? pair.otherName : pair.ours?.LabelShortCap ?? "?";
+            string other = pair.IsOurs(pawn) ? pair.otherName : pair.OursName;
             words.Append("\n  - ").Append("PhobosWriters_WritesToLine".Translate(other.Named("OTHER"), pair.StageLabel.Named("STAGE"), pair.exchanges.Named("COUNT")).Resolve());
         }
         return words.ToString();

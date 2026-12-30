@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -318,7 +319,7 @@ public static class JointNet
             if (partner.project == null || partner.lastColonist.NullOrEmpty()) continue;
             string name = @"(?<!\w)" + Regex.Escape(partner.lastColonist) + @"(?!\w)";
             if (!evening.turns.Any(turn => turn.town == partner.town && Regex.IsMatch(turn.text, name))) continue;
-            if (PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.FirstOrDefault(pawn => pawn.LabelShort == partner.lastColonist) is not { needs.mood.thoughts.memories: { } memories } colonist) continue;
+            if (Persons.Once(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists).FirstOrDefault(pawn => pawn.LabelShort == partner.lastColonist) is not { needs.mood.thoughts.memories: { } memories } colonist) continue;
             memories.TryGainMemory(JointResearchDefOf.PhobosRadio_NamedOnNet);
             named++;
             if (Seen.Wants("radio.joint-net-named", colonist)) Seen.Note("radio.joint-net-named", colonist, partner.townName);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
@@ -93,7 +94,7 @@ public static class TapePlaying
 
     // ---- Recording ----
 
-    static string Pair(Pawn speaker, Pawn listener) => speaker.ThingID + "|" + listener.ThingID;
+    static string Pair(Pawn speaker, Pawn listener) => Persons.TextOf(speaker) + "|" + Persons.TextOf(listener);
 
     /// <summary>Ticks until this person may record another tape for that one; 0 for now.</summary>
     public static int RecordWait(Pawn speaker, Pawn listener) => recorded.TryGetValue(Pair(speaker, listener), out int at)
@@ -163,7 +164,7 @@ public static class TapePlaying
     }
 
     /// <summary>Ticks until somebody may be played another tape; 0 for now.</summary>
-    static int Wait(Pawn listener) => played.TryGetValue(listener.ThingID, out int at) ? Math.Max(0, at + (int)(CareRulesDef.Current.hoursBetweenPlays * GenDate.TicksPerHour) - Now) : 0;
+    static int Wait(Pawn listener) => played.TryGetValue(Persons.TextOf(listener), out int at) ? Math.Max(0, at + (int)(CareRulesDef.Current.hoursBetweenPlays * GenDate.TicksPerHour) - Now) : 0;
 
     /// <summary>What a way is, in a few words.</summary>
     public static string RouteText(TapePlan plan, Pawn listener) => plan.Refusal ?? ("PhobosRadioTapes_Way" + plan.Route).Translate(listener.LabelShortCap.Named("LISTENER"), (plan.Carrier?.LabelShortCap ?? "").Named("CARRIER"),
@@ -214,7 +215,7 @@ public static class TapePlaying
     {
         var hearing = new TapeHearing(KinTapeRule.Kind(tape.Pictures, tape.Pictures && PhobosScreens.In(where) != null), TapeWear.Worth(tape.Key), TapeWear.HeardBy(tape.Key, listener), MindCare.Violent(listener), ordered);
         TapeWear.Played(tape.Key, listener);
-        played[listener.ThingID] = Now;
+        played[Persons.TextOf(listener)] = Now;
         tape.Kind?.Worker.Played(tape, listener, hearing);
         if (Seen.Wants("radio.tape-heard", listener, where == null ? "radio" : "room"))
             Seen.Note("radio.tape-heard", listener, tape.Title, where == null ? "radio" : "room", new[] { new KeyValuePair<string, double>("worth", hearing.Worth) });

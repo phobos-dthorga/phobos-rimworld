@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Correspondence;
 using Phobos.Radio.Physics;
+using Phobos.Framework.Identity;
 using RimWorld;
 using Verse;
 
@@ -19,10 +20,10 @@ public static class Frenemies
     internal static IEnumerable<Pawn> Of(Pawn pawn)
     {
         foreach ((PhobosCorrespondence pair, PenPalWorker worker) in PenPals.All)
-            if (!worker.AreFriends && pair.BothOurs && (pair.ours == pawn ? pair.other : pair.other == pawn ? pair.ours : null) is { } other) yield return other;
+            if (!worker.AreFriends && pair.BothOurs && (pair.IsOurs(pawn) ? pair.other : pair.IsOther(pawn) ? pair.ours : null) is { } other) yield return other;
     }
 
-    internal static bool Are(Pawn pawn, Pawn other) => Of(pawn).Any(each => each == other);
+    internal static bool Are(Pawn pawn, Pawn other) => PenPals.All.Any(each => !each.Worker.AreFriends && each.Pair.BothOurs && each.Pair.AreBoth(pawn, other));
 
     /// <summary>Whether somebody goes out of their way for another: a partner, one of the family, a friend, or the one they cannot stand.</summary>
     internal static bool CaresFor(Pawn pawn, Pawn other) => RoadLetters.Kin(pawn, other) != LetterKin.None || Are(pawn, other);

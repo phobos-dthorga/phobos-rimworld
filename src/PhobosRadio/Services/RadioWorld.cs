@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -106,8 +107,8 @@ public static class RadioWorldNews
                 changes.Add((new RadioNewsItem($"lost:{faction.loadID}:{count}", "PhobosRadioWorld_NewsSettlementLost".Translate(
                     faction.Name.Named("FACTION")).Resolve()), now));
             settlements[faction] = count;
-            if (primed && leaders.TryGetValue(faction, out Pawn? was) && was != null && faction.leader is { } leader && leader != was)
-                changes.Add((new RadioNewsItem($"leader:{faction.loadID}:{leader.thingIDNumber}", "PhobosRadioWorld_NewsLeader".Translate(
+            if (primed && leaders.TryGetValue(faction, out Pawn? was) && was != null && faction.leader is { } leader && !Persons.Same(leader, was))
+                changes.Add((new RadioNewsItem($"leader:{faction.loadID}:{Persons.Of(leader)}", "PhobosRadioWorld_NewsLeader".Translate(
                     faction.Name.Named("FACTION"), leader.LabelShort.Named("LEADER")).Resolve()), now));
             leaders[faction] = faction.leader;
         }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -78,7 +79,7 @@ public static class Coming
         string what = (pods ? "PhobosRadioComing_WhatPods" : "PhobosRadioComing_WhatCaravan").Translate(ours.Count.Named("COUNT")).Resolve();
         string data = MailFactsRule.Set("", FactWhat, new[] { id.ToString(CultureInfo.InvariantCulture) });
         if (pods) data = MailFactsRule.Set(data, FactPods, new[] { "yes" });
-        data = MailFactsRule.Set(data, RadioPromises.FactWho, ours.Select(static pawn => pawn.thingIDNumber.ToString(CultureInfo.InvariantCulture)));
+        data = MailFactsRule.Set(data, RadioPromises.FactWho, ours.Select(static pawn => Persons.SettledOf(pawn).ToString(CultureInfo.InvariantCulture)));
         MailPromise promise = MailPromises.Make(ComingDefOf.PhobosRadio_PromiseComing, from.Parent, to.Parent, what, days, data);
         var letter = new PhobosMessage(ComingDefOf.PhobosRadio_Coming, MailGrade.Routine, "PhobosRadioComing_Subject".Translate(what.Named("WHAT"), from.Parent.LabelCap.Named("HOME")).Resolve(),
             "PhobosRadioComing_Words".Translate(what.CapitalizeFirst().Named("WHAT"), who.Named("WHO"), goods.Named("GOODS"), RadioPromiseReplies.DateIn(days, to.Tile).Named("DATE")).Resolve())
@@ -104,7 +105,7 @@ public static class Coming
     {
         if (promise.to is not MapParent { HasMap: true } home) return false;
         List<int> who = MailFactsRule.Numbers(promise.data, RadioPromises.FactWho);
-        if (who.Count > 0 && home.Map.mapPawns.FreeColonistsSpawned.Any(pawn => who.Contains(pawn.thingIDNumber))) return true;
+        if (who.Count > 0 && home.Map.mapPawns.FreeColonistsSpawned.Any(pawn => !Persons.LeftBehind(pawn) && who.Contains(Persons.SettledOf(pawn)))) return true;
         if (MailFactsRule.Get(promise.data, FactPods).Count == 0) return false;
         int id = MailFactsRule.Numbers(promise.data, FactWhat).FirstOrDefault();
         return !Find.WorldObjects.TravellingTransporters.Any(pods => pods.ID == id);

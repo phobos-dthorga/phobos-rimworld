@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -81,7 +82,7 @@ public static class LifeNews
 
     static PhobosMessage? Compose(LifeEvent life, Pawn writer, Pawn one, Pawn? other, Map from, List<Pawn> readers)
     {
-        string key = "PhobosPerson_" + writer.thingIDNumber, name = writer.LabelShortCap;
+        string key = WorldPost.KeyOf(writer), name = writer.LabelShortCap;
         if (PhobosMail.SenderOf(key) is { } sender && OwnPost.Unwanted(sender)) return null;
         NamedArgument person = one.LabelShortCap.Named("NAME"), home = from.Parent.LabelCap.Named("HOME"), partner = (other?.LabelShortCap ?? "").Named("OTHER");
         (string subject, string words) = life switch
@@ -91,8 +92,8 @@ public static class LifeNews
             _ => ("PhobosRadioLife_DeathSubject".Translate(person).Resolve(), "PhobosRadioLife_Death".Translate(person, home).Resolve()),
         };
         string data = MailFactsRule.Set("", FactLife, new[] { life.ToString() });
-        data = MailFactsRule.Set(data, FactAbout, new[] { one.thingIDNumber.ToString(CultureInfo.InvariantCulture) });
-        data = MailFactsRule.Set(data, FactReaders, readers.Select(static reader => reader.thingIDNumber.ToString(CultureInfo.InvariantCulture)));
+        data = MailFactsRule.Set(data, FactAbout, new[] { Persons.Of(one).ToString(CultureInfo.InvariantCulture) });
+        data = MailFactsRule.Set(data, FactReaders, readers.Select(static reader => Persons.Of(reader).ToString(CultureInfo.InvariantCulture)));
         return OwnPost.From(new PhobosMessage(LifeNewsDefOf.PhobosRadio_LifeNews, life == LifeEvent.Death ? MailGrade.Priority : MailGrade.Routine, subject, words)
         {
             signed = writer.LabelShort, kilobytes = OwnPost.LetterKilobytes, data = data,
@@ -104,7 +105,7 @@ public static class LifeNews
     {
         if (!Enum.TryParse(MailFactsRule.Get(message.data, FactLife).FirstOrDefault() ?? "", out LifeEvent life)) return;
         var ids = new HashSet<int>(MailFactsRule.Numbers(message.data, FactReaders));
-        List<Pawn> readers = home.mapPawns.FreeColonistsSpawned.Where(pawn => ids.Contains(pawn.thingIDNumber)).ToList();
+        List<Pawn> readers = Persons.Once(home.mapPawns.FreeColonistsSpawned).Where(pawn => ids.Contains(Persons.Of(pawn))).ToList();
         int stage = life switch
         {
             LifeEvent.Birth => StageBirth,

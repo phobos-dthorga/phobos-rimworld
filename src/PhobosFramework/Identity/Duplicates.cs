@@ -28,20 +28,35 @@ public static class Duplicates
     /// </summary>
     public static event Action<Pawn, Pawn>? Made;
 
-    /// <summary>The number shared by a person and every copy of them, or <see cref="int.MinValue"/> for one never copied.</summary>
-    public static int SetOf(Pawn pawn) => pawn.duplicate?.duplicateOf ?? int.MinValue;
+    /// <summary>
+    /// The number shared by a person and every copy of them, or <see cref="int.MinValue"/> for one never copied. The game writes it on the body, so it is
+    /// read off the body only for whoever that body began as; for anybody else in it, it is what was kept of them when they moved.
+    /// </summary>
+    public static int SetOf(Pawn pawn) => Persons.Empty && Kept is not { copySets.Count: > 0 } ? OnBody(pawn) : SetOf(Persons.Of(pawn), pawn);
+
+    static int OnBody(Pawn pawn) => pawn.duplicate?.duplicateOf ?? int.MinValue;
+
+    static int SetOf(int person, Pawn body) => Kept?.copySets.TryGetValue(person, out int set) == true ? set
+        : person == body.thingIDNumber ? OnBody(body) : int.MinValue;
+
+    /// <summary>Somebody is about to leave this body, or to be displaced from it: the set they are of goes with them.</summary>
+    internal static void Remember(GameComponent_PhobosIdentity kept, Pawn body)
+    {
+        int person = Persons.SettledOf(body);
+        if (!Persons.LeftBehind(body) && SetOf(person, body) is var set && set != int.MinValue) kept.copySets[person] = set;
+    }
 
     /// <summary>Whether this person is a copy: of a set, and not the first original.</summary>
-    public static bool IsCopy(Pawn pawn) => SetOf(pawn) is var of && of != int.MinValue && of != pawn.thingIDNumber;
+    public static bool IsCopy(Pawn pawn) => SetOf(pawn) is var of && of != int.MinValue && of != Persons.Of(pawn);
 
     /// <summary>Whether this copy has papers of its own (DU4).</summary>
-    public static bool OwnPapers(Pawn pawn) => Kept?.ownPapers.ContainsKey(pawn.thingIDNumber) == true;
+    public static bool OwnPapers(Pawn pawn) => Kept?.ownPapers.ContainsKey(Persons.Of(pawn)) == true;
 
     /// <summary>When this copy was made, as ticks since the world began; -1 where nobody saw it made (a copy from before this version, or none).</summary>
-    public static long CopiedAt(Pawn pawn) => Kept?.copiedAt.TryGetValue(pawn.thingIDNumber, out long at) == true ? at : -1;
+    public static long CopiedAt(Pawn pawn) => Kept?.copiedAt.TryGetValue(Persons.Of(pawn), out long at) == true ? at : -1;
 
     /// <summary>When this copy's own papers were issued, or -1.</summary>
-    public static long OwnPapersAt(Pawn pawn) => Kept?.ownPapers.TryGetValue(pawn.thingIDNumber, out long at) == true ? at : -1;
+    public static long OwnPapersAt(Pawn pawn) => Kept?.ownPapers.TryGetValue(Persons.Of(pawn), out long at) == true ? at : -1;
 
     /// <summary>How far a copy's hidden fault has grown, 0 to 1: the greater of an undiagnosed crumbling mind and organ decay (DU3). 0 without Anomaly.</summary>
     public static float Fault(Pawn pawn)
@@ -58,8 +73,8 @@ public static class Duplicates
     {
         var others = new List<Pawn>();
         if (set == int.MinValue) return others;
-        foreach (Pawn each in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
-            if (each != pawn && SetOf(each) == set) others.Add(each);
+        foreach (Pawn each in Persons.Once(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists))
+            if (!Persons.Same(each, pawn) && SetOf(each) == set) others.Add(each);
         return others;
     }
 
@@ -76,7 +91,13 @@ public static class Duplicates
         foreach ((Pawn original, Pawn copy) in made)
         {
             if (copy.Destroyed && !copy.Dead) continue;
-            kept.copiedAt[copy.thingIDNumber] = Find.TickManager.TicksAbs;
+            kept.copiedAt[Persons.Of(copy)] = Find.TickManager.TicksAbs;
+            // The game has written the body's number on both; where somebody else lives in that body, the set is theirs by their own.
+            if (Persons.Of(original) is var who && who != original.thingIDNumber)
+            {
+                int set = SetOf(who, original);
+                kept.copySets[who] = kept.copySets[Persons.Of(copy)] = set == int.MinValue ? who : set;
+            }
             int kinds = Practice.CopyAll(original, copy);
             IdentityCards.Changed();
             if (Seen.Wants("framework.duplicate-made", copy, copy.Faction == Faction.OfPlayer ? "ours" : "other"))
@@ -119,7 +140,7 @@ public static class Duplicates
         }
         string was = pawn.LabelShort;
         pawn.Name = name;
-        kept.ownPapers[pawn.thingIDNumber] = Find.TickManager.TicksAbs;
+        kept.ownPapers[Persons.Of(pawn)] = Find.TickManager.TicksAbs;
         IdentityCards.Changed();
         if (Noticed) pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(IdentityDefOf.PhobosIdentity_OwnPapers);
         Messages.Message("PhobosIdentity_OwnDone".Translate(was.Named("WAS"), name.ToStringShort.Named("NAME")), pawn, MessageTypeDefOf.PositiveEvent, historical: false);
@@ -140,6 +161,16 @@ public static class Duplicates
             other.needs?.mood?.thoughts?.memories?.TryGainMemory(IdentityDefOf.PhobosIdentity_SawMyPapers);
             if (Seen.Wants("framework.duplicate-saw-papers", other)) Seen.Note("framework.duplicate-saw-papers", other, searched.LabelShort);
         }
+    }
+
+    /// <summary>A body is dying. Whoever lived in it was of its set, or of their own where they came to it later; an old shell was nobody any more. Where a mind may be kept
+    /// their set is kept too, for the body may be gone by the time they wake.</summary>
+    internal static void BodyDied(Pawn body)
+    {
+        if (Persons.LeftBehind(body)) return;
+        if (Persons.Answerer != null && Kept is { } kept) Remember(kept, body);
+        int set = SetOf(Persons.SettledOf(body), body);
+        if (set != int.MinValue) Died(body, set);
     }
 
     /// <summary>One of a set has died (DU7): the others of the colony lose something of themselves.</summary>

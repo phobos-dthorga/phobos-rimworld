@@ -45,7 +45,7 @@ public static class RadioDuplicates
 
     /// <summary>Those out in the world the original writes to by letter, alive.</summary>
     static List<Pawn> PalsOf(Pawn original) =>
-        PenPals.All.Where(each => each.Pair.ours == original && !each.Pair.BothOurs && each.Pair.other is { Dead: false })
+        PenPals.All.Where(each => each.Pair.IsOurs(original) && !each.Pair.BothOurs && each.Pair.other is { Dead: false })
             .Select(static each => each.Pair.other!).Distinct().ToList();
 
     /// <summary>The copy writes to the original's pen pals too (DU5): each begins with them, puzzled at first. Says how many.</summary>
@@ -55,7 +55,7 @@ public static class RadioDuplicates
         Map? home = RadioCarrier.HomeOf(copy) ?? Find.Maps.FirstOrDefault(static map => map.IsPlayerHome);
         if (home != null && !copy.Dead)
             foreach ((PhobosCorrespondence pair, PenPalWorker worker) in PenPals.All.ToList())
-                if (pair.ours == original && pair.other is { Dead: false } other && pals.Contains(other) && worker.Begin(copy, new PenPalPerson(other, Twice, 1f), home) != null)
+                if (pair.IsOurs(original) && pair.other is { Dead: false } other && pals.Contains(other) && worker.Begin(copy, new PenPalPerson(other, Twice, 1f), home) != null)
                     begun++;
         Messages.Message("PhobosRadioDup_WritesToo".Translate(copy.LabelShort.Named("NAME"), begun.Named("COUNT")), copy,
             begun > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, historical: false);

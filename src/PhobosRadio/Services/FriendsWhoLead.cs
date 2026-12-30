@@ -53,7 +53,7 @@ public static class FriendsWhoLead
     /// <summary>A people has a new leader: whether it is somebody the colony writes with, who then writes to say so in place of a town of theirs.</summary>
     internal static bool Rose(Faction faction, Pawn leader, string old)
     {
-        if (Lasting(faction).FirstOrDefault(pair => pair.other == leader) is not { } pair) return false;
+        if (Lasting(faction).FirstOrDefault(pair => pair.IsOther(leader)) is not { } pair) return false;
         WorldPost.Happened(LongDefOf.PhobosRadio_FriendLeads, pair.ours is { Spawned: true, Map: { IsPlayerHome: true } map } ? map.Parent : null, faction, pair.id + "|" + old);
         return true;
     }

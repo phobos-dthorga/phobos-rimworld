@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
@@ -503,12 +504,13 @@ public static class JointResearch
         var done = new List<(Pawn Who, float Points)>();
         var now = new Dictionary<string, float>();
         float all = 0f, kept = 0f;
-        foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists)
+        foreach (Pawn pawn in Persons.Once(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists))
         {
+            string person = Persons.TextOf(pawn);
             float record = pawn.records?.GetValue(RecordDefOf.ResearchPointsResearched) ?? 0f;
             kept += record;
-            now[pawn.ThingID] = record;
-            if (!records.TryGetValue(pawn.ThingID, out float before) || record <= before) continue;
+            now[person] = record;
+            if (!records.TryGetValue(person, out float before) || record <= before) continue;
             done.Add((pawn, record - before));
             all += record - before;
         }

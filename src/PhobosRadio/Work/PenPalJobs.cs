@@ -48,7 +48,7 @@ public class JobDriver_PhobosWriteToFriend : JobDriver_PhobosAtDesk
         return pawn.ReserveSittableOrSpot(seat, job, errorOnFailed);
     }
 
-    public override string GetReport() => Pair is { } pair ? "PhobosRadioPen_WriteReport".Translate((pair.ours == pawn ? pair.otherName : pair.ours?.LabelShort ?? "?").Named("OTHER")).Resolve() : base.GetReport();
+    public override string GetReport() => Pair is { } pair ? "PhobosRadioPen_WriteReport".Translate((pair.IsOurs(pawn) ? pair.otherName : pair.ours?.LabelShort ?? "?").Named("OTHER")).Resolve() : base.GetReport();
 
     protected override IEnumerable<Toil> MakeNewToils()
     {

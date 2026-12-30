@@ -1,3 +1,4 @@
+using Phobos.Framework.Identity;
 using Phobos.Framework.Items;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -25,7 +26,7 @@ public class RecordedLesson : Book, IPhobosStudyWork, IPhobosStudyProgress
     public static string KeyOf(string teacherId, SkillDef? skill, int level) => "lesson|" + teacherId + "|" + skill?.defName + "|" + level;
 
     public static RecordedLesson By(Pawn teacher, SkillDef skill) =>
-        Make(skill, teacher.LabelShort, teacher.ThingID, teacher.skills.GetSkill(skill).GetLevel(includeAptitudes: false));
+        Make(skill, teacher.LabelShort, Persons.TextOf(teacher), teacher.skills.GetSkill(skill).GetLevel(includeAptitudes: false));
 
     public RecordedLesson Copy() => Make(skill!, teacher, teacherId, level);
 
@@ -84,7 +85,7 @@ public class RecordedLessonDoer : BookOutcomeDoer
     /// <summary>Whether there is anything left in it for this reader.</summary>
     public override bool DoesProvidesOutcome(Pawn reader)
     {
-        if (Lesson is not { Skill: { } skill } lesson || reader.skills?.GetSkill(skill) is not { TotallyDisabled: false } own || reader.ThingID == lesson.TeacherId) return false;
+        if (Lesson is not { Skill: { } skill } lesson || reader.skills?.GetSkill(skill) is not { TotallyDisabled: false } own || Persons.TextOf(reader) == lesson.TeacherId) return false;
         return own.GetLevel(includeAptitudes: false) < lesson.UpTo && DeskWork.Studied(reader, lesson.Key) < Props.studyHours * GenDate.TicksPerHour;
     }
 

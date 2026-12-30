@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -23,14 +24,14 @@ public static class TapeWear
     public static float Worth(string key) => TapeWearRule.Worth(Stale(key));
 
     /// <summary>Whether this person has heard this recording before.</summary>
-    public static bool HeardBy(string key, Pawn listener) => Kept?.heard.Contains(listener.ThingID + "|" + key) == true;
+    public static bool HeardBy(string key, Pawn listener) => Kept?.heard.Contains(Persons.TextOf(listener) + "|" + key) == true;
 
     /// <summary>It has been played through to somebody.</summary>
     public static void Played(string key, Pawn listener)
     {
         if (Kept is not { } kept || key.Length == 0) return;
         kept.wear[key] = new TapeWearEntry { stale = TapeWearRule.AfterPlay(Stale(key)), at = GenTicks.TicksAbs };
-        kept.heard.Add(listener.ThingID + "|" + key);
+        kept.heard.Add(Persons.TextOf(listener) + "|" + key);
     }
 
     /// <summary>For testing: every recording as if it had rested this many days longer (a minus makes them staler).</summary>

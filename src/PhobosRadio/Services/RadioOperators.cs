@@ -1,4 +1,5 @@
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Persistence;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -67,7 +68,7 @@ public static class RadioOperators
         Map? home = Find.Maps.Where(map => map.IsPlayerHome).OrderBy(map => map.uniqueID).FirstOrDefault();
         PlanetTile tile = home?.Tile ?? pawn.Tile;
         if (!tile.Valid) return null;
-        string call = QslRule.Callsign(QslCalls.PlacePrefixOf(tile), Find.WorldGrid.LongLatOf(tile).y, pawn.thingIDNumber);
+        string call = QslRule.Callsign(QslCalls.PlacePrefixOf(tile), Find.WorldGrid.LongLatOf(tile).y, Persons.Of(pawn));
         // Only the colony's own are licensed; a stranger asked about (a radio friend's name) is worked out as before.
         if (pawn.Faction == Faction.OfPlayer) RadioLicences.Issue(pawn, call, tile);
         return call;

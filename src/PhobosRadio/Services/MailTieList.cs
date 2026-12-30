@@ -37,6 +37,9 @@ public sealed record TieLine(TieKind Kind, WorldObject? Near, WorldObject? Far, 
     /// Empty names for a tie between places.</summary>
     public string OursName { get; init; } = "";
     public string OtherName { get; init; } = "";
+    /// <summary>Who the two are by number, whoever is awake in their bodies now; below nought where the tie is not between people the game holds.</summary>
+    public int OursPerson { get; init; } = -1;
+    public int OtherPerson { get; init; } = -1;
     public Pawn? OursPawn { get; init; }
     public Pawn? OtherPawn { get; init; }
     /// <summary>How close, from 0 to 1.</summary>
@@ -66,16 +69,18 @@ public static class MailTieList
 
         foreach (PhobosCorrespondence pair in Correspondences.All)
         {
-            if (pair.def == null || pair.ours == null) continue;
+            // Somebody whose mind is kept with no body has their ties still.
+            if (pair.def == null || pair.ours == null && pair.OursPerson < 0) continue;
             TieKind kind = KindOf(pair);
             WorldObject? near = WhereIs(pair.ours), far = pair.place is { Destroyed: false } place ? place : WhereIs(pair.other);
             string? why = far == null ? "PhobosRadioTies_WhyNoPlace".Translate(pair.otherName.Named("WHO")).Resolve()
-                : near == null ? "PhobosRadioTies_WhyAway".Translate(pair.ours.LabelShortCap.Named("WHO")).Resolve()
+                : near == null ? "PhobosRadioTies_WhyAway".Translate(pair.OursName.Named("WHO")).Resolve()
                 : pair.exchanges == 0 ? "PhobosRadioTies_WhyNotHeard".Translate(pair.otherName.Named("WHO")).Resolve() : null;
-            lines.Add(new TieLine(kind, near, far, "PhobosRadioTies_Between".Translate(pair.ours.LabelShortCap.Named("OURS"), pair.otherName.Named("OTHER")).Resolve(),
+            lines.Add(new TieLine(kind, near, far, "PhobosRadioTies_Between".Translate(pair.OursName.Named("OURS"), pair.otherName.Named("OTHER")).Resolve(),
                 pair.Stage, System.Math.Max(1, pair.def.stages.Count - 1), pair.StageLabel, why, Busy(near, far))
             {
-                OursName = pair.ours.LabelShortCap, OtherName = pair.other?.LabelShortCap ?? pair.otherName, OursPawn = pair.ours, OtherPawn = pair.other,
+                OursName = pair.OursName, OtherName = pair.other?.LabelShortCap ?? pair.otherName, OursPawn = pair.ours, OtherPawn = pair.other,
+                OursPerson = pair.OursPerson, OtherPerson = pair.OtherPerson,
                 PairId = pair.id, Next = pair.Stage + 1 < pair.def.stages.Count ? pair.def.stages[pair.Stage + 1].label : "",
             });
         }

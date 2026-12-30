@@ -1,9 +1,9 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (30 Dec 2026):** planned, none built. **Has its go:** sv-s2 (who a person is, first), sv-s3 (life support), sv-s4 (casts
-on our links) and sv-s6 (the stack beacon), both after sv-s2, and sv-s19 (asking a captured mind). sv-s20 (the trial sleeve) comes
-with the fine chemicals' trials, fc-s12. **Waits on:** sv-s7 (backup by link) has "not yet"; sv-s21 stays a sketch. **Built elsewhere:** the doctors fit empty stacks in the living by
-themselves (sv-s23, Medical 0.59.0), and SV139 on are in [its record](../medical/stacks-and-standing-care.md).
+**Status (31 Dec 2026):** the first is being built. **sv-s2** (who a person is): steps 1 to 6 of 11 are built (`sv-s2.1`, Framework 0.1032.0), and
+change nothing in play yet; next is step 7. **Has its go, after sv-s2:** sv-s3 (life support), sv-s4 (casts on our links), sv-s6 (the
+stack beacon) and sv-s19 (asking a captured mind). sv-s20 (the trial sleeve) comes with fc-s12. **Waits on:** sv-s7 (backup by link)
+has "not yet"; sv-s21 is a sketch. **Built elsewhere:** stacks fitted by the doctors ([its record](../medical/stacks-and-standing-care.md), SV139 on).
 
 **The owner's go to plan** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **The go to build is each slice's own card**, below.
 
@@ -81,6 +81,7 @@ own papers and their hours of practice, and their pen pals' letters stop.
 | Keepsake marks; a copy's own papers | A sleeve's own logbook (SV26, later) |
 | What they have read in the gazette, and news of their life | The marks a doctor leaves |
 | Who they are to a client state, a town, a base's defence | Which vehicle seat it is in |
+| What the doctors may do for them: every care choice made with a button (added 30 Dec 2026) | Operations already ordered |
 | Who they are to a house, by name and by mind ([D'thorga Genomes](../medical/genomes.md), GN23) | Its genome file, and how well it was read (GN23) |
 | Bench work done this round of joint research, and whose name is on a paper (added 29 Dec 2026) | The paper itself, wherever it lies |
 
@@ -101,7 +102,7 @@ pockets emptied.
 
 | Step | What | Where |
 | --- | --- | --- |
-| 1 | The table, `PersonOf`, the three states and the "moved" event, with tests; **nobody asks it yet** | Framework core, `Identity/`, game-free rule in `Rules/` |
+| 1 | The table, `PersonOf`, the three states and the "moved" event, with tests. **Built in Framework 0.1032.0** as `Persons` and `PersonTable` | Framework core, `Identity/`, game-free rule in `Rules/` |
 | 2 | Every use sorted and converted, a system at a time: identity, practice, letters, then the radio's; the guard goes on last | Framework, Signals and Society, the Combat Extended patch, Medical |
 | 3 | The Altered Carbon answerer: a small tie-in project loaded only with their mod, looking their names up, silent with one log line when one has moved | New tie-in folder in the Framework, with its rows in the tie-in register and the patch watch |
 
@@ -110,6 +111,64 @@ pockets emptied.
 - **Their next version** keeps the four places we hook and the last body's number, under the same names [C: their public source, read 27
   Dec 2026]. Only their list for other mods' data changes shape, and we do not use it.
 - **Practice keeps its saved keys.** They hold a pawn's whole load ID, race and all, so a person's first load ID is kept beside their number.
+
+### Checked against the code on 30 Dec 2026
+
+Three readers sorted every use (503 lines) and a fourth looked for what they missed. **All rows here are [A] unless marked.**
+
+**The table has two layers.** *Settled* says who lives in a body; *borrowed* lies over it while somebody casts. With one layer, the far body's
+own person would look gone during a cast, and their letters would end. A move also names who was **displaced**: somebody whose body was
+taken over has no body, though a living one still carries their number.
+
+**What the sorting above had missed** [C]:
+
+| Where | What would go wrong |
+| --- | --- |
+| `LifeNewsPatches`, on a person's death | **The worst.** Taking a stack from somebody living kills the body, so "they have died" would be posted and printed while they are kept. **Must be done before the tie-in lands** |
+| Letters that compare `pair.ours` or `pair.other` with a pawn (nine files) | A cast raises no event, so mending on the event is not enough: they must compare persons |
+| `RadioWorld.withCalls` | Only asks whether a body is dead, so somebody displaced never becomes a silent key |
+| `JointNet`, `JointPapers` | Find a person by their short name: during a cast two bodies share it. Take the one awake |
+| Friendships keyed by a pawn | A far body would find its own person's friends. Keep the key, put the person's number in the value |
+| `Gazette`, one `ToDictionary` by person | Fails outright once two bodies are one person |
+
+**Settled since:** a watch rota follows the mind, for the mod copies work priorities. A gun's kind follows whoever **lives** in the body, never a
+caster. A troubled letter follows the mind and a bedside reading the body. Base defenders and people aboard a vehicle stay with the
+body, so SV89 does not cover them.
+
+**Saves:** no old key needs changing. A new key is written only where somebody has moved or is kept, so a save stays as it was otherwise.
+
+| Build step | What | State |
+| --- | --- | --- |
+| 1 | Table, states, event | Built, 0.1032.0 |
+| 2 | Hours of practice, and hours at one vehicle | Built, 0.1032.0 |
+| 3 | Letters: stored numbers, the three states, every comparison, kept pairs that survive a load | Built, 0.1032.0 and Signals and Society 0.622.1 |
+| 4 | Identity cards, keepsakes, duplicates (needs 3) | Built, 0.1032.0 |
+| 5 | The radio's records kept by a text: joint research, tapes, lessons, mail answers | Built, 0.622.1 |
+| 6 | The radio's records kept by a number: licences, the log, the gazette, promises | Built, 0.622.1 |
+| 7 | The radio's references to a pawn, and deaths | |
+| 8 | Crews, watches, two-key firing, town losses, the Combat Extended guns | |
+| 9 | Lists show a person once | |
+| 10 | The guard in `config/code-guards.json` | |
+| 11 | The Altered Carbon answerer | |
+
+**What steps 1 to 6 do, for the later ones to know** (31 Dec 2026) [A]:
+
+- **While somebody is kept, their letters wait.** One that arrives is handed on as ordinary mail and the turn goes back to them; the letter that
+  explains the silence (card `sv2-kept-letters`) comes with steps 7 and 11.
+- **A keepsake is marked once its owner is really gone**, not when a body of theirs is buried or burnt while their mind is kept (card
+  `sv2-keepsake-when`).
+- **Somebody whose body was taken over keeps their number and name in a correspondence, with no pawn.** Step 7 must do the same for friendships.
+- **Step 7, in short:** ask whether a dead body's person is gone one tick after the death, not during it, before a death is posted or printed; one
+  place in the radio hears `Persons.Moved` and tells each store that keeps a pawn; friendships are looked up by the body a person lives in, and
+  put aside by number while they are kept, for the hourly tidying drops the dead.
+
+**Each of steps 1 to 10 changes nothing while nobody has moved.** The proof is one save written by the old build and by the new: hours,
+licences, letters, readers, tapes, crews and people held must be equal as sorted lists, and no new key may be there.
+
+**Hooks to mend in step 11:** ending a cast removes the borrowed entry and leaves settled ones alone; a destroyed stack must not take a
+living person's place; the stand-in the mod makes when an occupied body is taken over answers for itself, or the gazette prints a death
+twice; a new game must switch the hooks on as a loaded one does. **Not proved:** that Saya Lisitsin's old hours can be found again (her
+saved number must be read first), and what Anomaly's own copying does to a body with a stack.
 
 ### The four questions, risk and setting
 

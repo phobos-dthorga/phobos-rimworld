@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Items;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -152,13 +153,13 @@ public sealed class GameComponent_PhobosGazette : GameComponent
     internal bool MarkRead(int issue, Pawn reader)
     {
         if (!readers.TryGetValue(issue, out HashSet<int>? set)) readers[issue] = set = new HashSet<int>();
-        bool first = set.Add(reader.thingIDNumber);
+        bool first = set.Add(Persons.Of(reader));
         int newest = Newest?.number ?? issue;
         foreach (int old in readers.Keys.Where(k => k <= newest - ReadersKept).ToList()) readers.Remove(old);
         return first;
     }
 
-    internal bool HasRead(int issue, Pawn reader) => readers.TryGetValue(issue, out HashSet<int>? set) && set.Contains(reader.thingIDNumber);
+    internal bool HasRead(int issue, Pawn reader) => readers.TryGetValue(issue, out HashSet<int>? set) && set.Contains(Persons.Of(reader));
 }
 
 /// <summary>
@@ -294,13 +295,15 @@ public static class Gazette
     }
 
     /// <summary>The key a colonist is printed under, so the page can find them again.</summary>
-    public static string Key(Pawn pawn) => "p" + pawn.thingIDNumber;
+    public static string Key(Pawn pawn) => "p" + Persons.Of(pawn);
 
     // ---- Writing an issue ----
 
-    /// <summary>The colony's people now: free colonists of the player's, wherever they are, by id and name.</summary>
-    internal static Dictionary<int, string> PeopleNow() => PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Where(static p => p.RaceProps.Humanlike)
-        .ToDictionary(static p => p.thingIDNumber, static p => p.LabelShortCap);
+    /// <summary>The colony's people now: free colonists of the player's, wherever they are, by id and name. Each is counted by the body they live in, for whoever's body is
+    /// borrowed for a while has not left; an old shell is nobody, and nor is an empty body somebody is awake in for a while.</summary>
+    internal static Dictionary<int, string> PeopleNow() => PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Where(static p => p.RaceProps.Humanlike && !Persons.LeftBehind(p)
+            && (Persons.Of(p) == Persons.SettledOf(p) || Store?.people.ContainsKey(Persons.SettledOf(p)) == true))
+        .ToDictionary(Persons.SettledOf, static p => Persons.Of(p) != Persons.SettledOf(p) && Store?.people.TryGetValue(Persons.SettledOf(p), out string? name) == true ? name! : p.LabelShortCap);
 
     /// <summary>
     /// The issue due, written by <paramref name="editor"/>: the period's facts gathered and ranked by the rule (GZ1, GZ3), as many as their Intellectual
@@ -511,7 +514,7 @@ public static class Gazette
 
     /// <summary>A living colonist from the key the page prints them under.</summary>
     public static Pawn? PawnOf(string key) => key.Length > 1 && key[0] == 'p' && int.TryParse(key.Substring(1), out int id)
-        ? PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.FirstOrDefault(p => p.thingIDNumber == id) : null;
+        ? Persons.Among(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists, id) : null;
 }
 
 /// <summary>Put on a tale's Def (in XML) to say which story of the colony's paper it is: a raid, a threat killed, a deed, the sky.</summary>

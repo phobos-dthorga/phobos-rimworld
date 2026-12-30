@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
@@ -107,7 +108,7 @@ public static class RoadLetters
     }
 
     static bool MayWrite(Pawn pawn) => RoadPost.Able(pawn) && pawn.IsFreeNonSlaveColonist && pawn.needs?.mood != null
-        && (!wrote.TryGetValue(pawn.thingIDNumber, out long last) || last > Now || Now - last >= RadioRulesDef.Current.roadLetterPersonDays * GenDate.TicksPerDay);
+        && (!wrote.TryGetValue(Persons.Of(pawn), out long last) || last > Now || Now - last >= RadioRulesDef.Current.roadLetterPersonDays * GenDate.TicksPerDay);
 
     static bool ColonyMayWrite => wroteAt <= 0 || wroteAt > Now || Now - wroteAt >= RadioRulesDef.Current.roadLetterEveryDays * GenDate.TicksPerDay;
 
@@ -154,7 +155,7 @@ public static class RoadLetters
     static void Noted(Pawn writer)
     {
         wroteAt = Now;
-        wrote[writer.thingIDNumber] = Now;
+        wrote[Persons.Of(writer)] = Now;
     }
 
     /// <summary>
@@ -194,7 +195,7 @@ public static class RoadLetters
 
     static PhobosMessage? Compose(LetterFacts facts)
     {
-        string key = "PhobosPerson_" + facts.Writer.thingIDNumber, name = facts.Writer.LabelShortCap;
+        string key = WorldPost.KeyOf(facts.Writer), name = facts.Writer.LabelShortCap;
         if (PhobosMail.SenderOf(key) is not { } sender) PhobosMail.Know(key, name);
         else if (OwnPost.Unwanted(sender)) return null;
         string words = Words("r_home", facts);
@@ -202,13 +203,13 @@ public static class RoadLetters
         string subject = facts.Reader == null ? "PhobosRadioAway_LetterAll".Translate().Resolve() : "PhobosRadioAway_LetterTo".Translate(facts.Reader.LabelShortCap.Named("READER")).Resolve();
         return OwnPost.From(new PhobosMessage(RoadDefOf.PhobosRadio_LetterHome, MailGrade.Routine, subject, words)
         {
-            signed = facts.Writer.LabelShort, kilobytes = OwnPost.LetterKilobytes, data = facts.Writer.thingIDNumber + ":" + (facts.Reader?.thingIDNumber ?? 0),
+            signed = facts.Writer.LabelShort, kilobytes = OwnPost.LetterKilobytes, data = Persons.Of(facts.Writer) + ":" + (facts.Reader is { } reader ? Persons.Of(reader) : 0),
         }, key, name);
     }
 
     // ---- Reading ----
 
-    static Pawn? ById(int id) => id == 0 ? null : PawnsFinder.AllMapsWorldAndTemporary_Alive.FirstOrDefault(pawn => pawn.thingIDNumber == id);
+    static Pawn? ById(int id) => id == 0 ? null : Persons.Among(PawnsFinder.AllMapsWorldAndTemporary_Alive, id);
 
     static (Pawn? Writer, Pawn? Reader) People(PhobosMessage message) =>
         message.data.Split(':') is [{ } first, { } second] && int.TryParse(first, out int writer) && int.TryParse(second, out int reader) ? (ById(writer), ById(reader)) : (null, null);

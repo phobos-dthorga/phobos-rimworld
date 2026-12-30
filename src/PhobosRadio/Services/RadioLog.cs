@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -551,7 +552,7 @@ public static class RadioQsl
             Faction = faction,
             Place = settlement.LabelCap,
             Operator = colonist.LabelShort,
-            OperatorId = colonist.thingIDNumber,
+            OperatorId = Persons.Of(colonist),
             Tick = Find.TickManager.TicksAbs,
             Report = Report(link, link.Mode?.keyed == true),
             Tiles = tiles,

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -106,7 +107,7 @@ public static class Apprentices
         if (!over && skill != null && CaravanAt(town) is { } caravan && Learner(caravan, skill, MailFactsRule.Numbers(tie.data, FactWho).FirstOrDefault()) is { } pawn)
         {
             pawn.skills!.Learn(skill, DailyXp, direct: true);
-            tie.data = MailFactsRule.Set(tie.data, FactWho, new[] { pawn.thingIDNumber.ToString(CultureInfo.InvariantCulture) });
+            tie.data = MailFactsRule.Set(tie.data, FactWho, new[] { Persons.Of(pawn).ToString(CultureInfo.InvariantCulture) });
             tie.data = MailFactsRule.Set(tie.data, FactDays, new[] { (++days).ToString(CultureInfo.InvariantCulture) });
             if (Seen.Wants("radio.apprentice", pawn, "learned")) Seen.Note("radio.apprentice", pawn, town.LabelCap + ": " + skillName, "learned", new[] { new KeyValuePair<string, double>("xp", DailyXp) });
             over = days >= SeasonDays;
@@ -120,14 +121,14 @@ public static class Apprentices
     static Pawn? Learner(Caravan caravan, SkillDef skill, int began)
     {
         List<Pawn> able = caravan.PawnsListForReading.Where(pawn => pawn.IsFreeColonist && pawn.skills?.GetSkill(skill) is { TotallyDisabled: false }).ToList();
-        return able.FirstOrDefault(pawn => pawn.thingIDNumber == began)
+        return Persons.Among(able, began)
             ?? able.OrderByDescending(pawn => (int)pawn.skills!.GetSkill(skill).passion).ThenBy(pawn => pawn.skills!.GetSkill(skill).Level).FirstOrDefault();
     }
 
     static void Finished(Settlement town, SkillDef? skill, int days, int who)
     {
         if (TownPost.Nearest(town) is not { } home || skill == null) return;
-        string name = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.FirstOrDefault(pawn => pawn.thingIDNumber == who)?.LabelShort
+        string name = Persons.Among(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists, who)?.LabelShort
             ?? "PhobosRadioApprentice_Nobody".Translate().Resolve();
         var letter = new PhobosMessage(ApprenticeDefOf.PhobosRadio_Apprentice, MailGrade.Routine, "PhobosRadioApprentice_DoneSubject".Translate(town.LabelCap.Named("TOWN")).Resolve(),
             (days > 0 ? "PhobosRadioApprentice_DoneWords" : "PhobosRadioApprentice_NeverWords").Translate(name.Named("WHO"), skill.label.Named("TRADE"), days.Named("DAYS"),

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using RimWorld;
 using Verse;
 
@@ -73,12 +74,12 @@ public static class DeskWork
 
     // ---- Lessons studied ----
 
-    public static float Studied(Pawn reader, string lesson) => studied.TryGetValue(reader.ThingID + "|" + lesson, out float ticks) ? ticks : 0f;
-    public static float Study(Pawn reader, string lesson, float ticks) => studied[reader.ThingID + "|" + lesson] = Studied(reader, lesson) + ticks;
+    public static float Studied(Pawn reader, string lesson) => studied.TryGetValue(Persons.TextOf(reader) + "|" + lesson, out float ticks) ? ticks : 0f;
+    public static float Study(Pawn reader, string lesson, float ticks) => studied[Persons.TextOf(reader) + "|" + lesson] = Studied(reader, lesson) + ticks;
 
     // ---- What a colonist could make ----
 
-    public static string LessonKey(Pawn teacher, SkillDef skill) => RecordedLesson.KeyOf(teacher.ThingID, skill, teacher.skills.GetSkill(skill).GetLevel(includeAptitudes: false));
+    public static string LessonKey(Pawn teacher, SkillDef skill) => RecordedLesson.KeyOf(Persons.TextOf(teacher), skill, teacher.skills.GetSkill(skill).GetLevel(includeAptitudes: false));
     public static string DrawingsKey(Thing piece) => "drawn|" + piece.ThingID;
 
     /// <summary>The skills a colonist knows well enough to record a lesson in, the best first.</summary>

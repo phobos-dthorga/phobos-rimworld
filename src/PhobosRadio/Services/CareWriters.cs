@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Correspondence;
 using Phobos.Framework.Health;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -43,7 +44,7 @@ public static class CareWriters
     const int WaitsHours = 8, OwnHours = 4;
 
     static readonly List<CareWish> wishes = new();
-    /// <summary>When each person's troubles and readings last went, in game ticks, whoever sent them.</summary>
+    /// <summary>When each person's troubles and readings last went, in game ticks, whoever sent them. Troubles are the person's, whatever body they are in; readings are the body's.</summary>
     static Dictionary<string, int> troubles = new(), readings = new();
     /// <summary>For each home: which towns to ask about next, and what the last look came to, in words.</summary>
     static readonly Dictionary<int, int> next = new();
@@ -76,11 +77,12 @@ public static class CareWriters
     /// <summary>A letter about somebody has gone, by whoever's hand: nobody writes of them again by themself for a while, also where it is called back.</summary>
     internal static void Wrote(Pawn patient, bool itsReadings)
     {
-        (itsReadings ? readings : troubles)[patient.ThingID] = Now;
+        if (itsReadings) readings[patient.ThingID] = Now;
+        else troubles[Persons.TextOf(patient)] = Now;
         wishes.RemoveAll(wish => wish.Patient == patient && wish.Errand == CareErrand.Readings == itsReadings);
     }
 
-    static double DaysSince(Dictionary<string, int> sent, Pawn patient) => sent.TryGetValue(patient.ThingID, out int at) ? (Now - at) / (double)GenDate.TicksPerDay : double.PositiveInfinity;
+    static double DaysSince(Dictionary<string, int> sent, string who) => sent.TryGetValue(who, out int at) ? (Now - at) / (double)GenDate.TicksPerDay : double.PositiveInfinity;
 
     // ---- The look ----
 
@@ -144,7 +146,7 @@ public static class CareWriters
         bool broken = MindCare.BrokenDown(pawn), low = !broken && MindCare.Low(pawn) && pawn.needs.mood.CurInstantLevel < pawn.mindState.mentalBreaker.BreakThresholdMinor;
         // Whoever has written and had no answer, or not heard it yet, needs no second letter.
         if ((broken || low) && MailedTherapy.Open(pawn)) (broken, low) = (false, false);
-        return new CareNeed(broken, MailedAdvice.InDanger(pawn) && !MailedAdvice.Advised(pawn), low, DaysSince(troubles, pawn), DaysSince(readings, pawn));
+        return new CareNeed(broken, MailedAdvice.InDanger(pawn) && !MailedAdvice.Advised(pawn), low, DaysSince(troubles, Persons.TextOf(pawn)), DaysSince(readings, pawn.ThingID));
     }
 
     static SatelliteMailDef KindFor(CareErrand errand, bool ours) => errand == CareErrand.Readings ? ours ? CareDefOf.PhobosRadio_HomeReadings : CareDefOf.PhobosRadio_MailReadings
@@ -156,10 +158,12 @@ public static class CareWriters
         var places = new List<(MapParent, CarePlace)>();
         bool forBody = errand == CareErrand.Readings;
         int level = forBody ? MailedAdvice.LevelAt(home) : 0;
-        Pawn? knows = null;
+        // The pair is kept, never asked for again by its pawn: somebody else may be awake in that body.
+        PhobosCorrespondence? closest = null;
         if (!forBody)
             foreach (PhobosCorrespondence pair in Correspondences.All)
-                if (pair.def == CareDefOf.PhobosRadio_Counselling && pair.ours == patient && (knows == null || pair.trust > Correspondences.Between(pair.def, patient, knows)!.trust)) knows = pair.other;
+                if (pair.def == CareDefOf.PhobosRadio_Counselling && pair.IsOurs(patient) && pair.other != null && (closest == null || pair.trust > closest.trust)) closest = pair;
+        Pawn? knows = closest?.other;
 
         double Far(MapParent place) => SpacePath.Apart(home.Tile, place.Tile);
         foreach (MapParent other in SatelliteMail.Homes(home))

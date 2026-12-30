@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -439,14 +440,15 @@ public sealed class CaravansOnly : IRoadSource
         Pawn? first = null;
         foreach (Pawn pawn in caravan.PawnsListForReading)
         {
-            if (!pawn.IsColonist || pawn.Dead) continue;
+            if (!pawn.IsColonist || pawn.Dead || Persons.LeftBehind(pawn)) continue;
             if (LastHeard.WithKey(KeyFor(pawn)) != null) return KeyFor(pawn);
             if (first == null || pawn.thingIDNumber < first.thingIDNumber) first = pawn;
         }
         return first == null ? null : KeyFor(first);
     }
 
-    static string KeyFor(Pawn pawn) => "PhobosRoad_" + pawn.thingIDNumber;
+    // Whoever lives in the body, or a caravan would be another one for as long as somebody borrows it.
+    static string KeyFor(Pawn pawn) => "PhobosRoad_" + Persons.SettledOf(pawn);
 
     /// <summary>A caravan on foot as it is, its radio left out; null with none of the colony's people in it.</summary>
     public static RoadNow? Of(Caravan caravan)

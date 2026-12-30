@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -72,10 +73,10 @@ public static class Prisoners
         int silver = (int)System.Math.Round(theirs.Sum(static pawn => pawn.MarketValue) * SilverShare);
         Pawn? ours = Ours(town.Faction);
         string data = MailFactsRule.Set("", FactTown, new[] { town.ID.ToString(CultureInfo.InvariantCulture) });
-        data = MailFactsRule.Set(data, FactTheirs, theirs.Select(static pawn => pawn.thingIDNumber.ToString(CultureInfo.InvariantCulture)).ToArray());
+        data = MailFactsRule.Set(data, FactTheirs, theirs.Select(static pawn => Persons.Of(pawn).ToString(CultureInfo.InvariantCulture)).ToArray());
         data = MailFactsRule.Set(data, FactSilver, new[] { silver.ToString(CultureInfo.InvariantCulture) });
         data = MailFactsRule.SetLong(data, FactLoss, loss.LastTick);
-        if (ours != null) data = MailFactsRule.Set(data, FactOurs, new[] { ours.thingIDNumber.ToString(CultureInfo.InvariantCulture) });
+        if (ours != null) data = MailFactsRule.Set(data, FactOurs, new[] { Persons.Of(ours).ToString(CultureInfo.InvariantCulture) });
         string names = theirs.Select(static pawn => pawn.LabelShort).ToCommaList(useAnd: true);
         string words = "PhobosRadioPrisoners_Words".Translate(town.LabelCap.Named("TOWN"), names.Named("NAMES"), silver.Named("SILVER")).Resolve();
         if (ours != null) words += "\n\n" + "PhobosRadioPrisoners_WordsOurs".Translate(ours.LabelShort.Named("OURS"), town.LabelCap.Named("TOWN")).Resolve();
@@ -103,7 +104,7 @@ public static class Prisoners
         var found = new List<Pawn>();
         if (ids.Count == 0 || TownOf(letter)?.Faction is not { } faction) return found;
         foreach (Map home in Find.Maps)
-            if (home.IsPlayerHome) found.AddRange(Held(home, faction).Where(pawn => ids.Contains(pawn.thingIDNumber)));
+            if (home.IsPlayerHome) found.AddRange(Persons.Once(Held(home, faction)).Where(pawn => ids.Contains(Persons.Of(pawn))));
         return found;
     }
 
@@ -113,7 +114,7 @@ public static class Prisoners
     public static Pawn? OursHeld(PhobosMessage letter)
     {
         int id = MailFactsRule.Numbers(letter.data, FactOurs).FirstOrDefault();
-        return id > 0 && TownOf(letter)?.Faction is { } faction ? faction.kidnapped?.KidnappedPawnsListForReading.Find(pawn => pawn.thingIDNumber == id && !pawn.Dead) : null;
+        return id > 0 && TownOf(letter)?.Faction is { } faction && faction.kidnapped is { } taken ? Persons.Among(taken.KidnappedPawnsListForReading.Where(static pawn => !pawn.Dead), id) : null;
     }
 
     /// <summary>The goodwill for giving them back freely.</summary>

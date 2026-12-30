@@ -44,14 +44,14 @@ public static class RadioLicences
     public static IReadOnlyCollection<RadioLicence> All => byPawn.Values;
 
     /// <summary>This person's licence, or null.</summary>
-    public static RadioLicence? Of(Pawn pawn) => byPawn.TryGetValue(pawn.thingIDNumber, out RadioLicence? held) ? held : null;
+    public static RadioLicence? Of(Pawn pawn) => byPawn.TryGetValue(Persons.Of(pawn), out RadioLicence? held) ? held : null;
 
     /// <summary>Issues this person a licence for this callsign, at this home, now; nothing if they hold one already.</summary>
     public static RadioLicence? Issue(Pawn pawn, string call, PlanetTile tile)
     {
         if (call.Length == 0 || Kept is not { } kept) return null;
         if (Of(pawn) is { } held) return held;
-        var licence = new RadioLicence { PawnId = pawn.thingIDNumber, Call = call, IssuedAt = Find.TickManager.TicksAbs, TileId = tile.Valid ? tile.tileId : -1 };
+        var licence = new RadioLicence { PawnId = Persons.Of(pawn), Call = call, IssuedAt = Find.TickManager.TicksAbs, TileId = tile.Valid ? tile.tileId : -1 };
         kept.licences.Add(licence);
         byPawn[licence.PawnId] = licence;
         IdentityCards.Changed();
@@ -71,7 +71,7 @@ public static class RadioLicences
     {
         if (Kept is not { } kept || Of(pawn) is not { } held) return false;
         kept.licences.Remove(held);
-        byPawn.Remove(pawn.thingIDNumber);
+        byPawn.Remove(Persons.Of(pawn));
         IdentityCards.Changed();
         return true;
     }
@@ -84,10 +84,10 @@ public static class RadioLicences
     /// </summary>
     public static (string Call, PlanetTile Home)? Stranger(Pawn pawn)
     {
-        if (pawn.Faction is not { IsPlayer: false } faction || !FactionDoctors.Talks(faction) || !LicenceRule.StrangerHolds(pawn.thingIDNumber, (int)faction.def.techLevel)) return null;
+        if (pawn.Faction is not { IsPlayer: false } faction || !FactionDoctors.Talks(faction) || !LicenceRule.StrangerHolds(Persons.Of(pawn), (int)faction.def.techLevel)) return null;
         PlanetTile home = IdentityCardWorker.HomeOf(pawn, ours: false);
         if (!home.Valid) return null;
-        return (QslRule.Callsign(QslCalls.PlacePrefixOf(home), Find.WorldGrid.LongLatOf(home).y, pawn.thingIDNumber), home);
+        return (QslRule.Callsign(QslCalls.PlacePrefixOf(home), Find.WorldGrid.LongLatOf(home).y, Persons.Of(pawn)), home);
     }
 
     /// <summary>Whether the colony's log has a contact with the station at this tile: a card from it, other than one only heard.</summary>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using Verse;
 
@@ -6,7 +7,7 @@ namespace Phobos.Framework.Persistence;
 
 /// <summary>
 /// Each person's hours of practice at each kind of thing (Framework 0.190.0; docs/development/vehicle-emergent-play.md, EM11): a kind is
-/// any string a mod chooses, such as "vehicle/" and a vehicle's defName. Kept by the person's load ID, so a person who has died or left
+/// any string a mod chooses, such as "vehicle/" and a vehicle's defName. Kept by the person's load ID, their first body's where they have moved to another (<see cref="Persons"/>, Framework 0.1032.0), so a person who has died or left
 /// keeps their hours without the save holding a reference to them. Read with <see cref="Practice"/>. A few dozen entries in an ordinary
 /// colony; nothing here runs on a tick.
 /// </summary>
@@ -19,7 +20,7 @@ public sealed class GameComponent_PhobosPractice : GameComponent
     /// <summary>The record of the game in play, or null before a game exists.</summary>
     public static GameComponent_PhobosPractice? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosPractice>();
 
-    static string Key(Pawn pawn, string kind) => pawn.GetUniqueLoadID() + "|" + kind;
+    static string Key(Pawn pawn, string kind) => Persons.LoadIdOf(pawn) + "|" + kind;
 
     public float HoursOf(Pawn pawn, string kind) => hours.TryGetValue(Key(pawn, kind), out float value) ? value : 0f;
 
@@ -36,7 +37,7 @@ public sealed class GameComponent_PhobosPractice : GameComponent
     /// </summary>
     public int CopyAll(Pawn from, Pawn to)
     {
-        string prefix = from.GetUniqueLoadID() + "|";
+        string prefix = Persons.LoadIdOf(from) + "|";
         var found = new List<(string Kind, float Hours)>();
         foreach (KeyValuePair<string, float> each in hours)
             if (each.Key.StartsWith(prefix, System.StringComparison.Ordinal)) found.Add((each.Key.Substring(prefix.Length), each.Value));

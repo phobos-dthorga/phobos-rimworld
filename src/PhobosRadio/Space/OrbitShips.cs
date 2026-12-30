@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -225,7 +226,7 @@ public static class OrbitShips
             Faction = ship.Faction,
             Place = ship.name ?? "?",
             Operator = pawn.LabelShort,
-            OperatorId = pawn.thingIDNumber,
+            OperatorId = Persons.Of(pawn),
             Tick = Find.TickManager.TicksAbs,
             Report = report,
             Kind = QslContact.Ship,

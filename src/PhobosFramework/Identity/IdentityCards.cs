@@ -53,8 +53,9 @@ public static class IdentityCards
     /// <summary>Whether this person's cards may be read: always for the colony's own, else once somebody has looked through their things.</summary>
     public static bool Readable(Pawn pawn) => Ours(pawn) || Searched(pawn);
 
-    /// <summary>Whether somebody of the colony has looked through this stranger's things.</summary>
-    public static bool Searched(Pawn pawn) => Kept?.searched.Contains(pawn.thingIDNumber) == true;
+    /// <summary>Whether somebody of the colony has looked through this stranger's things: known in whatever body they are, and a body lying in the grass has
+    /// had its pockets emptied, whoever it was.</summary>
+    public static bool Searched(Pawn pawn) => Kept is { } kept && (kept.searched.Contains(Persons.Of(pawn)) || pawn.Dead && kept.searched.Contains(pawn.thingIDNumber));
 
     /// <summary>
     /// Whether somebody may look through this person's things now, and if not, why not (in words for the player). A stranger may be looked through
@@ -112,7 +113,7 @@ public static class IdentityCards
     /// (Framework 0.473.0, KS2), though each kind still says what it makes of them.</summary>
     internal static void Search(Pawn pawn, Pawn? reader, bool quiet)
     {
-        if (Kept is not { } kept || Ours(pawn) || !kept.searched.Add(pawn.thingIDNumber)) return;
+        if (Kept is not { } kept || Ours(pawn) || !kept.searched.Add(Persons.Of(pawn))) return;
         Changed();
         foreach (PhobosIdentityCardDef kind in Kinds)
             if (kind.strangersToo && !OthersCode.Rests(kind)) OthersCode.Run(kind, () => kind.Worker.FirstRead(pawn, reader));
@@ -126,7 +127,7 @@ public static class IdentityCards
     /// <summary>For testing: forgets that anybody looked through this person's things.</summary>
     internal static bool Forget(Pawn pawn)
     {
-        bool had = Kept?.searched.Remove(pawn.thingIDNumber) == true;
+        bool had = Kept?.searched.Remove(Persons.Of(pawn)) == true;
         Changed();
         return had;
     }
@@ -206,6 +207,12 @@ public sealed class GameComponent_PhobosIdentity : GameComponent
     internal Dictionary<int, long> copiedAt = new();
     internal Dictionary<int, long> ownPapers = new();
     internal Dictionary<string, int> returned = new();
+    /// <summary>Which person is in which body, where a mind has moved (Framework 0.1032.0); asked through <see cref="Persons"/>.</summary>
+    internal readonly PersonTable persons = new();
+    /// <summary>Which set of copies a person is of, where the body they are in does not say it (<see cref="Duplicates.SetOf"/>).</summary>
+    internal Dictionary<int, int> copySets = new();
+    // Not saved: far body to the body whoever borrows it lives in.
+    internal readonly Dictionary<int, Pawn> awayFrom = new();
 
     /// <summary>Whether this game holds anything of the Identity tab's.</summary>
     internal bool Any => searched.Count > 0 || marked.Count > 0 || kept.Count > 0 || copiedAt.Count > 0 || ownPapers.Count > 0;
@@ -232,6 +239,8 @@ public sealed class GameComponent_PhobosIdentity : GameComponent
         Scribe_Collections.Look(ref copiedAt, "PhobosIdentityCopiedAt", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref ownPapers, "PhobosIdentityOwnPapers", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref returned, "PhobosIdentityReturned", LookMode.Value, LookMode.Value);
+        persons.Expose();
+        Persons.Look(ref copySets, "PhobosIdentityCopySets");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         searched ??= new HashSet<int>();
         marked ??= new HashSet<int>();

@@ -90,7 +90,7 @@ public sealed class RadioCarrier : IMailCarrier
         if (HomeOf(pair.ours) is not { } home) return false;
         letter.data = DataOf(pair);
         // What it is known by at the other end, and by the player's choices about whoever wrote it.
-        letter.sender = WorldPost.KeyOf(fromOurs ? pair.ours! : pair.other!);
+        letter.sender = WorldPost.KeyOf(fromOurs ? pair.OursPerson : pair.OtherPerson);
         if (pair.BothOurs)
         {
             if (HomeOf(pair.other) is not { } there) return false;
@@ -116,7 +116,7 @@ public sealed class RadioCarrier : IMailCarrier
 
     /// <summary>Something has come to a home: whether it was such a letter, and somebody is there to deal with it.</summary>
     internal static bool Delivered(PhobosMessage message, Map home) =>
-        IdOf(message.data) is { } id && Correspondences.WithId(id) is { ours: { } ours } && Correspondences.Arrived(id, message, message.sender == WorldPost.KeyOf(ours), home);
+        IdOf(message.data) is { } id && Correspondences.WithId(id) is { } pair && (pair.ours != null || pair.OursPerson >= 0) && Correspondences.Arrived(id, message, message.sender == WorldPost.KeyOf(pair.OursPerson), home);
 
     /// <summary>One of the colony's own letters has reached the town it was sent to.</summary>
     internal static void Reached(SatelliteMailItem item)

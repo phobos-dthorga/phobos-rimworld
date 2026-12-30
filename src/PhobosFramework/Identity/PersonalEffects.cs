@@ -38,7 +38,7 @@ public class PhobosPersonalEffects : ThingWithComps
 
     internal void Fill(Pawn pawn, string how, IReadOnlyList<IdentityCard> from, List<int> close)
     {
-        personId = pawn.thingIDNumber;
+        personId = Persons.Of(pawn);
         personName = pawn.Name?.ToStringShort ?? pawn.LabelShort;
         faction = pawn.Faction is { IsPlayer: false } theirs ? theirs : pawn.Faction;
         byColony = pawn.Faction is { IsPlayer: false } other && (other.HostileTo(Faction.OfPlayer) || pawn.guest?.HostFaction == Faction.OfPlayer && pawn.IsPrisoner);

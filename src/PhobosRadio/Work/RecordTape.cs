@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Tapes;
 using Phobos.Radio.Services;
@@ -20,7 +21,7 @@ public class JobDriver_PhobosRecordTape : JobDriver_PhobosLongDeskWork
 {
     Pawn? Listener => job.GetTarget(TargetIndex.B).Pawn;
 
-    protected override string Key => "tape|" + pawn.ThingID + "|" + (Listener?.ThingID ?? "?");
+    protected override string Key => "tape|" + Persons.TextOf(pawn) + "|" + (Listener is { } listener ? Persons.TextOf(listener) : "?");
     protected override float Hours => CareRulesDef.Current.recordHours;
     /// <summary>The same two may make another later.</summary>
     protected override bool Once => false;
@@ -123,7 +124,7 @@ public static class RecordTapeMenu
     {
         float speaks = (speaker.skills?.GetSkill(SkillDefOf.Social) is { TotallyDisabled: false } social ? social.Level : 0) / 20f;
         string title = "PhobosRadioTapes_Title".Translate(speaker.LabelShortCap.Named("SPEAKER"), listener.LabelShort.Named("LISTENER"), GenDate.DateShortStringAt(GenTicks.TicksAbs, Find.WorldGrid.LongLatOf(home.Tile)).Named("DATE")).Resolve();
-        return PhobosTape.Make(CareDefOf.PhobosRadio_TapeFromHome, "home|" + speaker.ThingID + "|" + listener.ThingID + "|" + GenTicks.TicksAbs, speaker, speaker.LabelShortCap, listener, listener.LabelShortCap,
+        return PhobosTape.Make(CareDefOf.PhobosRadio_TapeFromHome, "home|" + Persons.TextOf(speaker) + "|" + Persons.TextOf(listener) + "|" + GenTicks.TicksAbs, speaker, speaker.LabelShortCap, listener, listener.LabelShortCap,
             title, Words(speaker, listener, home), pictures, speaks);
     }
 

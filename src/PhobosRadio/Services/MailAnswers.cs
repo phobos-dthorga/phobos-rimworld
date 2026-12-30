@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Correspondence;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Items;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
@@ -98,7 +99,7 @@ public static class MailAnswers
     /// <summary>The teacher of the lesson a letter brought, while they live and are the colony's; null otherwise.</summary>
     public static Pawn? TeacherOf(PhobosMessage letter) =>
         MailFactsRule.Get(letter.data, FactTeacher).FirstOrDefault() is { } id
-            ? PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction.FirstOrDefault(pawn => pawn.ThingID == id) : null;
+            ? Persons.AmongTexts(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction, id) : null;
 
     /// <summary>Whether a reply has been sent on this letter already.</summary>
     public static bool Done(PhobosMessage letter, string what) => MailFactsRule.Get(letter.data, FactDone).Contains(what);

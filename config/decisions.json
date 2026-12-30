@@ -498,6 +498,30 @@
    ]
   },
   {
+   "id": "sv2-keepsake-when",
+   "question": "When somebody's old body is buried while their mind is kept in a stack, should the things they left become keepsakes then?",
+   "context": "Today, burying a colonist marks what they owned as keepsakes. With minds that move to new bodies, a burial is not always a death. Nobody can move yet, so this changes nothing until that part is built.",
+   "options": [
+    {
+     "id": "wait",
+     "label": "Wait until they are really gone",
+     "detail": "Their things stay ordinary, and are marked only if the stack is lost too. If they wake in a new body, their things are simply theirs."
+    },
+    {
+     "id": "at-burial",
+     "label": "Mark them at the burial",
+     "detail": "A body is still mourned, and its things keep the memory of it. If the person wakes in a new body, the mark is taken off again."
+    }
+   ],
+   "lean": "wait",
+   "why": "A keepsake is what is left of somebody who is gone. Marking the things of a person who comes back next week would be false mourning.",
+   "from": "docs/development/other-mods/altered-carbon-plans.md",
+   "asked": "2026-12-31",
+   "slices": [
+    "sv-s2.2"
+   ]
+  },
+  {
    "id": "sv-care-go",
    "question": "The care sheet is planned: shall I build it, and how far in the first go?",
    "context": "One page called Care. Groups of people down the side, what the doctors do unasked across the top, and who waits for what underneath. You asked for this plan by card on 30 Dec. A page where every button works, with invented people: https://claude.ai/artifact/EhC5saCCdyRwULfd6GzXhu",

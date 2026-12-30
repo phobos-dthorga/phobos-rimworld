@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
@@ -12,10 +13,26 @@ public sealed class PhobosHeldMemory : IExposable
     public ThoughtDef? def;
     public Pawn? other;
     public int happenedAt;
+    int person = PersonTable.Nobody;
+
+    /// <summary>Whose it is, by number, whichever body they are in.</summary>
+    public int Person => Persons.NumberOf(pawn, person);
+
+    internal void Hold(Pawn whom) => (pawn, person) = (Persons.Home(whom), Persons.Of(whom));
+
+    /// <summary>Somebody lives in another body from now on. Whoever was displaced waits with no body, and the one in their old one is not told in their place.</summary>
+    internal void Follow(PersonMove move)
+    {
+        int number = Person;
+        if (number >= 0 && number == move.Displaced) (pawn, person) = (null, number);
+        if (number == move.Person) (pawn, person) = (move.To, number);
+        if (other != null && other == move.From) other = move.To;
+    }
 
     public void ExposeData()
     {
         Scribe_References.Look(ref pawn, "PhobosCrew_Pawn");
+        Persons.LookNumber(ref person, pawn, "PhobosCrew_Person");
         Scribe_Defs.Look(ref def, "PhobosCrew_Thought");
         Scribe_References.Look(ref other, "PhobosCrew_Other");
         Scribe_Values.Look(ref happenedAt, "PhobosCrew_HappenedAt");
@@ -42,7 +59,12 @@ public class GameComponent_PhobosHeldMemories : GameComponent
     /// <summary>How many memories wait now, for a dev line.</summary>
     public int Count => waiting.Count;
 
-    internal void Hold(Pawn pawn, ThoughtDef def, Pawn? other, int at) => waiting.Add(new PhobosHeldMemory { pawn = pawn, def = def, other = other, happenedAt = at });
+    internal void Hold(Pawn pawn, ThoughtDef def, Pawn? other, int at)
+    {
+        var held = new PhobosHeldMemory { def = def, other = other, happenedAt = at };
+        held.Hold(pawn);
+        waiting.Add(held);
+    }
 
     /// <summary>Gives a person the memories held for them, each with its real age; those past their days are dropped. The number given.</summary>
     internal int GiveHeld(Pawn pawn, int now)
@@ -51,7 +73,7 @@ public class GameComponent_PhobosHeldMemories : GameComponent
         for (int i = waiting.Count - 1; i >= 0; i--)
         {
             PhobosHeldMemory held = waiting[i];
-            if (held.pawn != pawn) continue;
+            if (!Persons.Is(pawn, held.Person)) continue;
             waiting.RemoveAt(i);
             if (held.def == null) continue;
             double age = SettlingLineRule.MemoryAgeHours(held.happenedAt / (double)ElapsedRule.TicksPerHour, now / (double)ElapsedRule.TicksPerHour,
@@ -62,6 +84,12 @@ public class GameComponent_PhobosHeldMemories : GameComponent
         return given;
     }
 
+    /// <summary>Somebody lives in another body from now on: what they have yet to be told of is told there (SV89).</summary>
+    internal void Follow(PersonMove move)
+    {
+        foreach (PhobosHeldMemory held in waiting) held.Follow(move);
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -69,7 +97,7 @@ public class GameComponent_PhobosHeldMemories : GameComponent
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         waiting ??= new List<PhobosHeldMemory>();
         // A person gone from the game (dead and discarded, their mod removed) takes their waiting memories with them.
-        waiting.RemoveAll(static held => held?.pawn == null || held.def == null);
+        waiting.RemoveAll(static held => held?.def == null || held.pawn == null && held.Person < 0);
     }
 }
 

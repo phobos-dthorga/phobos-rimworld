@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Correspondence;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -43,7 +44,7 @@ public class FrenemyWorker : PenPalWorker
     {
         foreach (PhobosCorrespondence pair in Correspondences.All.ToList())
             if (pair.def == Def && pair is { ours: { Spawned: true } ours, other: { Spawned: true } other } && ours.Map == home && other.Map == home) Helped(pair, ours, other);
-        List<Pawn> people = home.mapPawns.FreeColonistsSpawned.ToList();
+        List<Pawn> people = Persons.Once(home.mapPawns.FreeColonistsSpawned).ToList();
         if (people.Count > 1) Seek(people.RandomElement(), home);
     }
 
@@ -52,8 +53,8 @@ public class FrenemyWorker : PenPalWorker
     internal override PhobosCorrespondence? Seek(Pawn ours, Map home)
     {
         if (!Could(ours)) return null;
-        foreach (Pawn other in home.mapPawns.FreeColonistsSpawned.InRandomOrder().Take(FrenemyRule.Others + 1).ToList())
-            if (other != ours && Could(other) && !Known(ours, other) && FrenemyRule.Fits(Frenemies.RegardOf(ours, other), Frenemies.RegardOf(other, ours), AgeOf(ours), AgeOf(other))) return BeginHere(ours, other);
+        foreach (Pawn other in Persons.Once(home.mapPawns.FreeColonistsSpawned).InRandomOrder().Take(FrenemyRule.Others + 1).ToList())
+            if (!Persons.Same(other, ours) && Could(other) && !Known(ours, other) && FrenemyRule.Fits(Frenemies.RegardOf(ours, other), Frenemies.RegardOf(other, ours), AgeOf(ours), AgeOf(other))) return BeginHere(ours, other);
         return null;
     }
 
@@ -62,7 +63,7 @@ public class FrenemyWorker : PenPalWorker
     {
         if (LovePartnerRelationUtility.LovePartnerRelationExists(ours, other) || PenPals.Stopped(ours, other)) return true;
         foreach ((PhobosCorrespondence pair, _) in PenPals.All)
-            if (pair.ours == ours && pair.other == other || pair.ours == other && pair.other == ours) return true;
+            if (pair.AreBoth(ours, other)) return true;
         return false;
     }
 
@@ -108,7 +109,7 @@ public class FrenemyWorker : PenPalWorker
         PenPalTurn turn = TurnOf(pair);
         (Pawn writer, Pawn reader) = turn == PenPalTurn.Theirs ? (other, ours) : (ours, other);
         if (turn is PenPalTurn.OursOnTheWay or PenPalTurn.TheirsOnTheWay || RadioCarrier.HomeOf(ours) is not { } home || RadioCarrier.HomeOf(other) != home || !Minds(writer) || !Minds(reader)
-            || !Correspondences.May(Def, writer, outsider: false) || !Sends(pair, writer, reader, near: true)) Set(pair, NoteAt, TryDays);
+            || pair.OneIsBorrowed || !Correspondences.May(Def, writer, outsider: false) || !Sends(pair, writer, reader, near: true)) Set(pair, NoteAt, TryDays);
     }
 
     /// <summary>Whether somebody has a mind for such things now.</summary>
@@ -117,7 +118,7 @@ public class FrenemyWorker : PenPalWorker
     internal override bool Written(PhobosCorrespondence pair, Pawn writer)
     {
         if (!WritesNow(pair, writer) || pair is not { ours: { } ours, other: { } other }) return false;
-        if (Sends(pair, writer, writer == ours ? other : ours, near: false)) return true;
+        if (Sends(pair, writer, pair.IsOurs(writer) ? other : ours, near: false)) return true;
         pair.SetWhen(WriteAt, In(TryDays));
         return false;
     }
@@ -133,7 +134,7 @@ public class FrenemyWorker : PenPalWorker
     bool Sends(PhobosCorrespondence pair, Pawn writer, Pawn reader, bool near)
     {
         if (Rules.words is not { } words) return false;
-        bool fromOurs = writer == pair.ours;
+        bool fromOurs = pair.IsOurs(writer);
         string was = pair.Fact(Brought), next = pair.Fact(Next), wrote = pair.Fact(Wrote);
         FrenemyNote note = NoteIn(pair, Next) ?? FrenemyRule.Note(NoteIn(pair, Brought), Frenemies.RegardOf(writer, reader), writer.skills?.GetSkill(SkillDefOf.Social).Level ?? 0, Rand.Value, Rand.Value);
         PenPalStory about = PenPalLetters.StoryOf(reader, writer, Rules, pair.told);
@@ -191,7 +192,7 @@ public class FrenemyWorker : PenPalWorker
     {
         if (pair is not { ours: { } ours, other: { } other } || NoteIn(pair, Brought) is not { } note) return;
         (Pawn reader, Pawn writer) = TurnOf(pair) == PenPalTurn.Theirs ? (other, ours) : (ours, other);
-        if (reader.IsColonist && RadioCarrier.HomeOf(reader) == null)
+        if (pair.OneIsBorrowed || reader.IsColonist && RadioCarrier.HomeOf(reader) == null)
         {
             pair.SetWhen(ReadAt, In(TryDays));
             return;

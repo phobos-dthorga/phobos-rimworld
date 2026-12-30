@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Items;
 using Phobos.Framework.Persistence;
 using RimWorld;
@@ -123,8 +124,8 @@ public class PhobosTape : Book, IPhobosNotRead
     /// <summary>Days since the speaker's death was first known; 0 for one who has not died.</summary>
     public float DaysSinceDeath => SpeakerDied && diedAt >= 0 ? Math.Max(0f, (GenTicks.TicksAbs - diedAt) / (float)GenDate.TicksPerDay) : 0f;
 
-    /// <summary>Whether it is for this person.</summary>
-    public bool IsFor(Pawn pawn) => listener == pawn || listenerId.Length > 0 && listenerId == pawn.ThingID;
+    /// <summary>Whether it is for this person, whatever body they are in.</summary>
+    public bool IsFor(Pawn pawn) => Persons.Empty && listener == pawn || (listenerId.Length > 0 ? listenerId == Persons.TextOf(pawn) : listener == pawn);
 
     public override Color DrawColor => kind?.color ?? base.DrawColor;
     public override bool IsReadable => false;
@@ -139,10 +140,10 @@ public class PhobosTape : Book, IPhobosNotRead
         tape.key = key;
         tape.speaker = speaker;
         tape.speakerName = speakerName;
-        tape.speakerId = speaker?.ThingID ?? "";
+        tape.speakerId = speaker == null ? "" : Persons.TextOf(speaker);
         tape.listener = listener;
         tape.listenerName = listenerName;
-        tape.listenerId = listener?.ThingID ?? "";
+        tape.listenerId = listener == null ? "" : Persons.TextOf(listener);
         tape.madeAt = GenTicks.TicksAbs;
         tape.pictures = pictures;
         tape.strength = Mathf.Clamp01(strength);

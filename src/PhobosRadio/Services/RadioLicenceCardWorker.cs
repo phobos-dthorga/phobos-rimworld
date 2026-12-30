@@ -31,7 +31,7 @@ public class RadioLicenceCardWorker : PhobosIdentityCardWorker
             float need = RadioRulesDef.Current.operatorCallsignHours;
             into.Add(new IdentityCard
             {
-                Key = "licence-none:" + pawn.thingIDNumber,
+                Key = "licence-none:" + Persons.Of(pawn),
                 Title = Def.LabelCap,
                 Empty = true,
                 Subline = "PhobosRadioId_NoLicence".Translate(RadioOperators.Hours(pawn).ToString("0.#").Named("HOURS"), need.ToString("0").Named("NEED")).Resolve(),
@@ -41,11 +41,11 @@ public class RadioLicenceCardWorker : PhobosIdentityCardWorker
         PlanetTile tile = licence.Tile;
         var card = new IdentityCard
         {
-            Key = "licence:" + pawn.thingIDNumber + ":" + licence.Call,
+            Key = "licence:" + Persons.Of(pawn) + ":" + licence.Call,
             Title = Def.LabelCap,
             Headline = licence.Call,
             Subline = tile.Valid ? "PhobosRadioId_Grid".Translate(QslCalls.Locator(tile).Named("GRID"), QslCalls.AreaOf(tile).Named("AREA")).Resolve() : "",
-            Seed = pawn.thingIDNumber ^ GenText.StableStringHash(licence.Call),
+            Seed = Persons.Of(pawn) ^ GenText.StableStringHash(licence.Call),
             Tile = tile,
             Tick = (int)(licence.IssuedAt % GenDate.TicksPerDay),
             Tech = Faction.OfPlayer.def.techLevel,
@@ -56,7 +56,7 @@ public class RadioLicenceCardWorker : PhobosIdentityCardWorker
         back.Add(new IdentityLine("PhobosRadioId_IssuedOn".Translate(), IdentityCards.DateAt(licence.IssuedAt, tile)));
         if (tile.Valid) back.Add(new IdentityLine("PhobosRadioId_IssuedAt".Translate(), Find.WorldObjects.SettlementAt(tile)?.LabelCap ?? QslCalls.AreaOf(tile)));
         back.Add(new IdentityLine("PhobosRadioId_Hours".Translate(), RadioOperators.Hours(pawn).ToString("0.#")));
-        List<QslCard> cards = RadioQsl.Cards.Where(each => each.OperatorId == pawn.thingIDNumber || each.OperatorId < 0 && each.Operator == pawn.LabelShort).ToList();
+        List<QslCard> cards = RadioQsl.Cards.Where(each => each.OperatorId == Persons.Of(pawn) || each.OperatorId < 0 && each.Operator == pawn.LabelShort).ToList();
         back.Add(new IdentityLine("PhobosRadioId_Contacts".Translate(), cards.Count.ToString()));
         if (cards.Count > 0)
         {
@@ -77,13 +77,13 @@ public class RadioLicenceCardWorker : PhobosIdentityCardWorker
         bool worked = RadioLicences.Worked(home);
         var card = new IdentityCard
         {
-            Key = "licence-stranger:" + pawn.thingIDNumber,
+            Key = "licence-stranger:" + Persons.Of(pawn),
             Title = Def.LabelCap,
             Headline = call,
             Subline = worked ? "PhobosRadioId_WorkedHere".Translate().Resolve() : "PhobosRadioId_Grid".Translate(QslCalls.Locator(home).Named("GRID"), QslCalls.AreaOf(home).Named("AREA")).Resolve(),
-            Seed = pawn.thingIDNumber ^ GenText.StableStringHash(call),
+            Seed = Persons.Of(pawn) ^ GenText.StableStringHash(call),
             Tile = home,
-            Tick = pawn.thingIDNumber % GenDate.TicksPerDay,
+            Tick = Persons.Of(pawn) % GenDate.TicksPerDay,
             Tech = pawn.Faction?.def.techLevel ?? TechLevel.Industrial,
         };
         card.Back.Add(new IdentityLine("PhobosRadioId_Callsign".Translate(), call));

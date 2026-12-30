@@ -104,6 +104,6 @@ public static class DuplicateDied
 
     public static void Prefix(Pawn_DuplicateTracker __instance)
     {
-        if (__instance.duplicateOf != int.MinValue && PawnOf(__instance) is { } pawn) Duplicates.Died(pawn, __instance.duplicateOf);
+        if (PawnOf(__instance) is { } pawn) Duplicates.BodyDied(pawn);
     }
 }

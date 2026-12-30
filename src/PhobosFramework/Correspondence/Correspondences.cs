@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Debug;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -16,10 +17,14 @@ public sealed class PhobosCorrespondence : IExposable
     public int id;
     public PhobosCorrespondenceDef? def;
     public Pawn? ours, other;
+    /// <summary>The two by number, where the pawn does not say it already (<see cref="Persons"/>, Framework 0.1032.0).</summary>
+    int oursPerson = PersonTable.Nobody, otherPerson = PersonTable.Nobody;
     /// <summary>Where the other lives and is written to, for somebody out in the world; null where nothing needs to know (Framework 0.470.0).</summary>
     public WorldObject? place;
     /// <summary>The other's name, for when the game has let them go.</summary>
     public string otherName = "?";
+    /// <summary>The name of ours, only while they have no body of their own: "" otherwise.</summary>
+    string oursName = "";
     /// <summary>How close they are, 0 to 1. Moved with <see cref="Correspondences.Closer"/>.</summary>
     public float trust;
     /// <summary>How many times something has gone there and come back, and when the last did, as a tick since the world began.</summary>
@@ -35,6 +40,49 @@ public sealed class PhobosCorrespondence : IExposable
     Dictionary<string, string> facts = new();
     /// <summary>The game was asked to keep the other alive for this, and has to be told when it is over.</summary>
     internal bool kept;
+
+    /// <summary>The number of the person of ours, and of the other, whichever body they are in.</summary>
+    public int OursPerson => Persons.NumberOf(ours, oursPerson);
+    public int OtherPerson => Persons.NumberOf(other, otherPerson);
+
+    /// <summary>The name of ours, also while they have no body.</summary>
+    public string OursName => ours?.LabelShortCap ?? (oursName.Length > 0 ? oursName : "?");
+
+    /// <summary>Whether this is the one of ours, or the other, in whatever body they are awake now. Ask this, never whether the pawn is the same.</summary>
+    public bool IsOurs(Pawn? pawn) => Persons.Is(pawn, OursPerson);
+    public bool IsOther(Pawn? pawn) => Persons.Is(pawn, OtherPerson);
+
+    /// <summary>Whether these two are the pair, either way round.</summary>
+    public bool AreBoth(Pawn one, Pawn two) => IsOurs(one) && IsOther(two) || IsOurs(two) && IsOther(one);
+
+    /// <summary>Living, kept or gone, of each (<see cref="PersonState"/>).</summary>
+    internal PersonState OursState => Persons.StateOf(OursPerson, ours);
+    internal PersonState OtherState => Persons.StateOf(OtherPerson, other);
+    /// <summary>Whether one of them has no body to write or read with, and is not lost.</summary>
+    internal bool OneIsKept => OursState == PersonState.Kept || OtherState == PersonState.Kept;
+
+    /// <summary>Whether somebody else is awake now in the body one of the two lives in: nothing is written, handed over or read until they are themselves again.</summary>
+    public bool OneIsBorrowed => ours != null && Persons.Of(ours) != OursPerson || other != null && Persons.Of(other) != OtherPerson;
+
+    /// <summary>The two, as they are now. A person away in a far body is held by the body they live in.</summary>
+    internal void Hold(Pawn one, Pawn two)
+    {
+        (oursPerson, otherPerson) = (Persons.Of(one), Persons.Of(two));
+        (ours, other) = (Persons.Home(one), Persons.Home(two));
+        oursName = ours == null ? one.LabelShortCap : "";
+    }
+
+    /// <summary>One of the two lives in another body from now on. Says whether it was one of them.</summary>
+    internal bool Follow(PersonMove move)
+    {
+        bool mine = OursPerson == move.Person, theirs = OtherPerson == move.Person;
+        // Whoever was displaced keeps their number and their name and has no pawn: the one we held is somebody else now.
+        if (move.Displaced != PersonTable.Nobody && OursPerson == move.Displaced) (oursName, oursPerson, ours) = (OursName, move.Displaced, null);
+        if (move.Displaced != PersonTable.Nobody && OtherPerson == move.Displaced) (otherPerson, other) = (move.Displaced, null);
+        if (mine) (ours, oursPerson, oursName) = (move.To, move.Person, "");
+        if (theirs) (other, otherPerson) = (move.To, move.Person);
+        return mine || theirs;
+    }
 
     /// <summary>What is kept under a name; "" for nothing.</summary>
     public string Fact(string name) => facts.TryGetValue(name, out string? text) ? text : "";
@@ -67,6 +115,12 @@ public sealed class PhobosCorrespondence : IExposable
         Scribe_Defs.Look(ref def, "PhobosPair_Def");
         Scribe_References.Look(ref ours, "PhobosPair_Ours");
         Scribe_References.Look(ref other, "PhobosPair_Other");
+        Persons.LookNumber(ref oursPerson, ours, "PhobosPair_OursPerson");
+        Persons.LookNumber(ref otherPerson, other, "PhobosPair_OtherPerson");
+        // Their body may be forgotten while their mind is kept.
+        string name = Scribe.mode == LoadSaveMode.Saving && ours != null && OursState == PersonState.Kept ? OursName : oursName;
+        Scribe_Values.Look(ref name, "PhobosPair_OursName", "");
+        if (Scribe.mode == LoadSaveMode.LoadingVars) oursName = name ?? "";
         Scribe_Values.Look(ref otherName, "PhobosPair_OtherName", "?");
         Scribe_Values.Look(ref trust, "PhobosPair_Trust");
         Scribe_Values.Look(ref exchanges, "PhobosPair_Exchanges");
@@ -90,10 +144,25 @@ public sealed class PhobosWritersChoice : IExposable
     public Pawn? pawn;
     public PhobosCorrespondenceDef? def;
     public WritersChoice choice;
+    int person = PersonTable.Nobody;
+
+    public bool Is(Pawn asked) => Persons.Is(asked, Persons.NumberOf(pawn, person));
+    internal bool Gone => Persons.StateOf(Persons.NumberOf(pawn, person), pawn) == PersonState.Gone;
+    internal bool Unknown => pawn == null && person < 0;
+
+    internal void Hold(Pawn whom) => (pawn, person) = (Persons.Home(whom), Persons.Of(whom));
+
+    internal void Follow(PersonMove move)
+    {
+        int number = Persons.NumberOf(pawn, person);
+        if (number >= 0 && number == move.Displaced) (pawn, person) = (null, number);
+        if (number == move.Person) (pawn, person) = (move.To, number);
+    }
 
     public void ExposeData()
     {
         Scribe_References.Look(ref pawn, "PhobosChoice_Pawn");
+        Persons.LookNumber(ref person, pawn, "PhobosChoice_Person");
         Scribe_Defs.Look(ref def, "PhobosChoice_Def");
         Scribe_Values.Look(ref choice, "PhobosChoice_Choice");
     }
@@ -126,7 +195,7 @@ public static class Correspondences
     public static PhobosCorrespondence? Between(PhobosCorrespondenceDef def, Pawn ours, Pawn other)
     {
         foreach (PhobosCorrespondence pair in All)
-            if (pair.def == def && (pair.ours == ours && pair.other == other || def.mutual && pair.ours == other && pair.other == ours)) return pair;
+            if (pair.def == def && (pair.IsOurs(ours) && pair.IsOther(other) || def.mutual && pair.IsOurs(other) && pair.IsOther(ours))) return pair;
         return null;
     }
 
@@ -160,7 +229,7 @@ public static class Correspondences
         {
             if (pair.def != def) continue;
             all++;
-            if (pair.ours == ours || def.mutual && pair.other == ours) own++;
+            if (pair.IsOurs(ours) || def.mutual && pair.IsOther(ours)) own++;
         }
         (int each, int inAll) = MostOf(def, ours);
         return CorrespondenceRule.MayBegin(false, own, each, all, inAll);
@@ -177,8 +246,9 @@ public static class Correspondences
         if (!HasRoom(def, ours) || def.mutual && other.IsColonist && !HasRoom(def, other)) return null;
         var begun = new PhobosCorrespondence
         {
-            id = kept.nextId++, def = def, ours = ours, other = other, otherName = other.LabelShortCap, begunAt = Now, kept = keepOther && Find.WorldPawns.ForcefullyKeptPawns.Add(other),
+            id = kept.nextId++, def = def, otherName = other.LabelShortCap, begunAt = Now, kept = keepOther && Find.WorldPawns.ForcefullyKeptPawns.Add(other),
         };
+        begun.Hold(ours, other);
         kept.pairs.Add(begun);
         Version++;
         return begun;
@@ -208,7 +278,7 @@ public static class Correspondences
         if (pair is { kept: true, other: { } other })
         {
             // Another pair may have the same one still.
-            PhobosCorrespondence? heir = kept.pairs.Find(each => each.other == other);
+            PhobosCorrespondence? heir = kept.pairs.Find(each => each.OtherPerson == pair.OtherPerson);
             if (heir != null) heir.kept = true;
             else Find.WorldPawns.ForcefullyKeptPawns.Remove(other);
         }
@@ -231,10 +301,18 @@ public static class Correspondences
 
     // ---- On the way (Framework 0.470.0; CL9) ----
 
-    /// <summary>A carrier says that a letter has reached whoever it was for. False where there is no such pair any more: the letter is the carrier's to deal with.</summary>
+    /// <summary>
+    /// A carrier says that a letter has reached whoever it was for. False where there is no such pair any more, or one of the two has no body to read or to
+    /// have written with: the letter is the carrier's to deal with, and whose turn it was it is again.
+    /// </summary>
     public static bool Arrived(int id, Mail.PhobosMessage? letter, bool fromOurs, Map? home)
     {
         if (WithId(id) is not { def: { } def } pair) return false;
+        if (pair.OneIsKept)
+        {
+            Ask(def, () => def.Worker.Lost(pair, fromOurs));
+            return false;
+        }
         Ask(def, () => def.Worker.Arrived(pair, letter, fromOurs, home));
         return true;
     }
@@ -257,15 +335,20 @@ public static class Correspondences
     {
         if (Kept is { } kept)
             foreach (PhobosWritersChoice each in kept.choices)
-                if (each.pawn == pawn && each.def == def) return each.choice;
+                if (each.def == def && each.Is(pawn)) return each.choice;
         return WritersChoice.Follow;
     }
 
     public static void Choose(PhobosCorrespondenceDef def, Pawn pawn, WritersChoice choice)
     {
         if (Kept is not { } kept || ChoiceOf(def, pawn) == choice) return;
-        kept.choices.RemoveAll(each => each.pawn == pawn && each.def == def);
-        if (choice != WritersChoice.Follow) kept.choices.Add(new PhobosWritersChoice { pawn = pawn, def = def, choice = choice });
+        kept.choices.RemoveAll(each => each.def == def && each.Is(pawn));
+        if (choice != WritersChoice.Follow)
+        {
+            var made = new PhobosWritersChoice { def = def, choice = choice };
+            made.Hold(pawn);
+            kept.choices.Add(made);
+        }
         Version++;
         if (Seen.Wants("framework.writers-choice", pawn, choice.ToString())) Seen.Note("framework.writers-choice", pawn, def.defName, choice.ToString());
     }
@@ -309,6 +392,17 @@ public static class Correspondences
             if (pair is { kept: true, other: { Dead: false, Spawned: false } other } && Find.WorldPawns.Contains(other)) Find.WorldPawns.ForcefullyKeptPawns.Add(other);
     }
 
+    /// <summary>Somebody lives in another body from now on: their letters, and what was chosen for them, go with them (SV89).</summary>
+    internal static void Follow(PersonMove move)
+    {
+        if (Kept is not { } kept) return;
+        foreach (PhobosCorrespondence pair in kept.pairs)
+            if (pair.Follow(move) && pair.kept && pair.OtherPerson == move.Person && move.From is { } left) Find.WorldPawns.ForcefullyKeptPawns.Remove(left);
+        foreach (PhobosWritersChoice each in kept.choices) each.Follow(move);
+        KeepOthers(kept);
+        Version++;
+    }
+
     /// <summary>The look each game hour, at a fixed few. How many were looked at.</summary>
     internal static int Look(GameComponent_PhobosCorrespondences kept)
     {
@@ -318,11 +412,14 @@ public static class Correspondences
         if (now == null) return 0;
         foreach (PhobosCorrespondence pair in now)
         {
-            if (pair.def is not { } def || pair.ours is not { Dead: false, Discarded: false, Faction.IsPlayer: true } || pair.other is not { Dead: false, Discarded: false })
+            PersonState oursNow = pair.OursState;
+            if (pair.def is not { } def || oursNow == PersonState.Gone || pair.OtherState == PersonState.Gone || oursNow == PersonState.Living && pair.ours is not { Faction.IsPlayer: true })
             {
                 End(pair);
                 continue;
             }
+            // One of them is kept with no body to write with (SV88): nothing falls due, and nothing is over.
+            if (pair.OneIsKept) continue;
             Ask(def, () =>
             {
                 if (def.Worker.Ends(pair)) End(pair);
@@ -354,7 +451,7 @@ public sealed class PhobosPastCorrespondence : IExposable
 
     public static PhobosPastCorrespondence Of(PhobosCorrespondence pair, long now) => new()
     {
-        def = pair.def, oursId = pair.ours?.thingIDNumber ?? -1, otherId = pair.other?.thingIDNumber ?? -1, oursName = pair.ours?.LabelShortCap ?? "?",
+        def = pair.def, oursId = pair.OursPerson, otherId = pair.OtherPerson, oursName = pair.OursName,
         otherName = pair.other?.LabelShortCap ?? pair.otherName, stage = pair.StageLabel, exchanges = pair.exchanges,
         placeTile = pair.place?.Tile.tileId ?? -1, begunAt = pair.begunAt, lastAt = pair.lastAt, endedAt = now,
     };
@@ -397,7 +494,7 @@ public sealed class GameComponent_PhobosCorrespondences : GameComponent
         Scribe_Collections.Look(ref pairs, "PhobosPairs", LookMode.Deep);
         Scribe_Values.Look(ref next, "PhobosPairs_Next");
         Scribe_Values.Look(ref nextId, "PhobosPairs_NextId", 1);
-        if (Scribe.mode == LoadSaveMode.Saving) choices.RemoveAll(static each => each.pawn is not { Dead: false, Discarded: false });
+        if (Scribe.mode == LoadSaveMode.Saving) choices.RemoveAll(static each => each.Gone);
         Scribe_Collections.Look(ref choices, "PhobosPairs_Choices", LookMode.Deep);
         // Framework 0.472.0: the pairs that ended, for the Identity cards.
         Scribe_Collections.Look(ref past, "PhobosPairs_Past", LookMode.Deep);
@@ -406,9 +503,10 @@ public sealed class GameComponent_PhobosCorrespondences : GameComponent
         past ??= new List<PhobosPastCorrespondence>();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         // A kind whose mod is gone takes its pairs with it, and what was chosen for it.
-        pairs.RemoveAll(static pair => pair?.def == null || pair.ours == null);
+        // A pair with no pawn of ours but a number waits: their mind may be kept, and the hourly look says so.
+        pairs.RemoveAll(static pair => pair?.def == null || pair.ours == null && pair.OursPerson < 0);
         past.RemoveAll(static each => each?.def == null);
-        choices.RemoveAll(static each => each?.def == null || each.pawn == null);
+        choices.RemoveAll(static each => each?.def == null || each.Unknown);
         // Pairs from before Framework 0.470.0 have no number yet.
         foreach (PhobosCorrespondence pair in pairs)
             if (pair.id <= 0) pair.id = nextId++;

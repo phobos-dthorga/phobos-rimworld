@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Items;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
@@ -219,15 +220,15 @@ public class GazetteReadingDoer : BookOutcomeDoer
         bool read = copy.HasRead(reader);
         JoyFactor(book) = GazetteRule.Joy(read, copy.Old);
         if (read) return;
-        if (!progress.TryGetValue(reader.thingIDNumber, out float had) && reader.MapHeld is { } map)
+        if (!progress.TryGetValue(Persons.Of(reader), out float had) && reader.MapHeld is { } map)
             GazetteDefOf.PhobosRadio_PagesTurned.PlayOneShot(new TargetInfo(reader.PositionHeld, map));
         float done = had + factor;
         if (done < Props.readThrough)
         {
-            progress[reader.thingIDNumber] = done;
+            progress[Persons.Of(reader)] = done;
             return;
         }
-        progress.Remove(reader.thingIDNumber);
+        progress.Remove(Persons.Of(reader));
         copy.ReadThrough(reader);
     }
 

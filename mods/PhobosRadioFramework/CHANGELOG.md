@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.622.1] - 2026-12-31 - Draft
+
+The records of this mod know a person by who they are, not by their body: slice sv-s2.1 (docs/development/other-mods/altered-carbon-plans.md). **Nothing changes in play yet.** Needs D'thorga Framework 0.1032.0. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Letters, games and "write no more" are kept by person.** With no mod that moves minds, they are as they were, and so is everything below.
+- **So are licences, callsigns, contact cards, hours on the air and the log.**
+- **So are lessons, tapes, joint research and papers, promises, apprentices, prisoners' letters, letters from the road, and what each person has read in the gazette.**
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.622.0] - 2026-12-30 - Draft
 
 People lent by a client state are known to be going home, for D'thorga Medical 0.60.0. Needs D'thorga Framework 0.1030.0. No setting is added, removed or given a new default.

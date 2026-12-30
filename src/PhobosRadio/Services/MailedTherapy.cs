@@ -1,3 +1,4 @@
+using Phobos.Framework.Identity;
 using Phobos.Framework.WorldMap;
 using System;
 using System.Collections.Generic;
@@ -181,7 +182,7 @@ public static class MailedTherapy
     static PhobosTape Tape(Pawn counsellor, Pawn patient, Map home, string words, bool pictures, float quality)
     {
         string title = "PhobosRadioCare_TapeTitle".Translate(counsellor.LabelShortCap.Named("COUNSELLOR"), patient.LabelShort.Named("PATIENT"), GenDate.DateShortStringAt(GenTicks.TicksAbs, Find.WorldGrid.LongLatOf(home.Tile)).Named("DATE")).Resolve();
-        PhobosTape tape = PhobosTape.Make(CareDefOf.PhobosRadio_CounsellorsTape, "care|" + counsellor.ThingID + "|" + patient.ThingID + "|" + GenTicks.TicksAbs, counsellor, counsellor.LabelShortCap, patient,
+        PhobosTape tape = PhobosTape.Make(CareDefOf.PhobosRadio_CounsellorsTape, "care|" + Persons.TextOf(counsellor) + "|" + Persons.TextOf(patient) + "|" + GenTicks.TicksAbs, counsellor, counsellor.LabelShortCap, patient,
             patient.LabelShortCap, title, words, pictures, quality);
         GenPlace.TryPlaceThing(tape, FactionDoctors.StationEnds(home).FirstOrDefault()?.End.Thing?.Position ?? DropCellFinder.TradeDropSpot(home), home, ThingPlaceMode.Near);
         return tape;

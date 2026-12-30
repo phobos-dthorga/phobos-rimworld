@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -10,7 +11,7 @@ namespace Phobos.VehicleSystems;
 
 /// <summary>
 /// The hours each of the player's people has spent driving or flying this one vehicle, and whether it is lost (Framework 0.190.0;
-/// docs/development/vehicle-emergent-play.md, EM12). Saved with the vehicle, keyed by each person's load ID, so a person who has died or
+/// docs/development/vehicle-emergent-play.md, EM12). Saved with the vehicle, keyed by each person's load ID (<see cref="Persons"/>), so a person who has died or
 /// left keeps their place in its history without the save holding a reference to them.
 /// </summary>
 public sealed class VehicleDriverHours
@@ -22,7 +23,7 @@ public sealed class VehicleDriverHours
 
     public void Add(Pawn pawn, float more)
     {
-        string key = pawn.GetUniqueLoadID();
+        string key = Persons.LoadIdOf(pawn);
         hours[key] = (hours.TryGetValue(key, out float value) ? value : 0f) + more;
     }
 
@@ -101,12 +102,7 @@ public static class VehiclePractice
     public static Pawn? RegularDriver(CompPhobosVehicleSystems comp)
     {
         string? id = PracticeRule.Regular(comp.Practised.hours);
-        if (id == null) return null;
-        foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
-        {
-            if (pawn.GetUniqueLoadID() == id) return pawn;
-        }
-        return null;
+        return id == null ? null : Persons.AmongLoadIds(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists, id);
     }
 }
 

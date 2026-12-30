@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Items;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -25,12 +26,12 @@ public class TownPaperCopy : Book, IPhobosNewspaper
 
     public bool BeyondRack => issue is { InRack: false };
 
-    public bool HasRead(Pawn reader) => Issue?.readers.Contains(reader.thingIDNumber) ?? false;
+    public bool HasRead(Pawn reader) => Issue?.readers.Contains(Persons.Of(reader)) ?? false;
 
     public void ReadThrough(Pawn reader)
     {
         if (Issue is not { } read) return;
-        read.readers.Add(reader.thingIDNumber);
+        read.readers.Add(Persons.Of(reader));
         TownPapers.Came(read, whole: true, PaperWay.Read);
         if (Seen.Wants("radio.town-paper-read", reader)) Seen.Note("radio.town-paper-read", reader, read.paper + " #" + read.number);
     }

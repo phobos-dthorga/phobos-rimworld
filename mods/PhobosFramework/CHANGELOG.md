@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1032.0] - 2026-12-31 - Draft
+
+A person's records learn to follow their mind into another body: slice sv-s2.1, the first six of the eleven steps of sv-s2 (docs/development/other-mods/altered-carbon-plans.md), on the owner's go of 28 Dec 2026: "Go, build it". **Nothing changes in play yet**: no mod moves a mind through it before the last step, and until then every answer is the body's own number, as before. No setting is added, removed or given a new default.
+
+### For modders
+
+- **Ask Persons.Of who somebody is, not the pawn's own number**, for whatever belongs to a mind: practice, letters, cards, keepsakes. Wounds, a bed and gear stay with the body. Persons.Same compares two people.
+- **A correspondence has IsOurs, IsOther and AreBoth.** Use them in place of comparing its two pawns.
+- **Persons.Moved tells a record that keeps a pawn** that its person lives in another body now.
+- **Persons.StateOf says living, kept or gone.** A person whose mind is kept with no body is not dead: their letters wait.
+- **Persons.TextOf is what to keep in place of a pawn's load ID**, and Persons.AmongTexts finds the person again in a list of colonists. Persons.Once lists people with nobody twice.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved while nobody has moved.
+
 ## [0.1031.0] - 2026-12-31 - Draft
 
 The stockyard's heap and its loading end, slice hm-s5.4 (docs/development/machines-and-chemistry/heavy-lifts.md, HM252, HM253 and HM256), on the owner's word of 30 Dec 2026: "Proceed as far as you can with what you have and for where you need me, defer questions, picks, etc. to Companion, please". The yard itself is in D'thorga Chemistry 0.37.0; its stacker and crusher come later. How many stacks lie ready, the days coal takes to warm and what it then loses are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

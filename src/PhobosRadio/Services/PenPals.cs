@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Correspondence;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -41,13 +42,16 @@ public static class PenPals
     internal static double DaysSinceAsked => askedAt < 0 ? double.PositiveInfinity : (Now - askedAt) / (double)GenDate.TicksPerDay;
     internal static void Asked() => askedAt = Now;
 
-    static string KeyOf(Pawn one, Pawn other) => one.thingIDNumber < other.thingIDNumber ? one.ThingID + "|" + other.ThingID : other.ThingID + "|" + one.ThingID;
-    internal static bool Stopped(Pawn one, Pawn other) => stopped.Count > 0 && stopped.Contains(KeyOf(one, other));
+    static string KeyOf(int one, string text, int other, string otherText) => one < other ? text + "|" + otherText : otherText + "|" + text;
+    internal static bool Stopped(Pawn one, Pawn other) =>
+        stopped.Count > 0 && stopped.Contains(KeyOf(Persons.Of(one), Persons.TextOf(one), Persons.Of(other), Persons.TextOf(other)));
 
     /// <summary>The player's word that these two write no more: it ends quietly, and they do not begin again.</summary>
     public static void Stop(PhobosCorrespondence pair)
     {
-        if (pair is { ours: { } ours, other: { } other }) stopped.Add(KeyOf(ours, other));
+        // By the two the pair holds, whoever may be awake in their bodies.
+        string ours = Persons.TextOf(pair.OursPerson, pair.ours), other = Persons.TextOf(pair.OtherPerson, pair.other);
+        if (ours.Length > 0 && other.Length > 0) stopped.Add(KeyOf(pair.OursPerson, ours, pair.OtherPerson, other));
         pair.SetFact(PenPalWorker.Over, "stopped");
         Correspondences.End(pair);
     }
@@ -66,7 +70,7 @@ public static class PenPals
     internal static Pawn? FriendOf(Pawn colonist, Faction faction)
     {
         foreach ((PhobosCorrespondence pair, PenPalWorker worker) in All)
-            if (worker.AreFriends && pair.ours == colonist && pair.other is { Dead: false, Destroyed: false } other && other.Faction == faction) return other;
+            if (worker.AreFriends && pair.IsOurs(colonist) && pair.other is { Dead: false, Destroyed: false } other && other.Faction == faction) return other;
         return null;
     }
 
@@ -74,7 +78,7 @@ public static class PenPals
     internal static void Talked(Pawn colonist, Pawn friend, float hours)
     {
         foreach ((PhobosCorrespondence pair, PenPalWorker worker) in All)
-            if (worker.AreFriends && pair.ours == colonist && pair.other == friend)
+            if (worker.AreFriends && pair.IsOurs(colonist) && pair.IsOther(friend))
             {
                 float before = pair.trust;
                 Correspondences.Closer(pair, PenPalRule.TrustPerHour * hours);

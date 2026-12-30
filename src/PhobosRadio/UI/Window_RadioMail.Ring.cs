@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
@@ -51,8 +52,8 @@ public sealed partial class Window_RadioMail
         foreach (TieLine line in ties)
         {
             if (line.OursName.Length == 0 || line.OtherName.Length == 0 || ThenOf(line) is { Shown: false }) continue;
-            int a = Person(line.OursPawn?.ThingID ?? "ours|" + line.OursName, line.OursName, line.OursPawn, line.Near, TieColours[TieKind.Homes]);
-            int b = Person(line.OtherPawn?.ThingID ?? "other|" + line.OtherName + "|" + line.Far?.ID, line.OtherName, line.OtherPawn, line.Far, line.Far?.Faction?.Color ?? Soft);
+            int a = Person(line.OursPerson >= 0 ? "person|" + line.OursPerson : "ours|" + line.OursName, line.OursName, line.OursPawn, line.Near, TieColours[TieKind.Homes]);
+            int b = Person(line.OtherPerson >= 0 ? "person|" + line.OtherPerson : "other|" + line.OtherName + "|" + line.Far?.ID, line.OtherName, line.OtherPawn, line.Far, line.Far?.Faction?.Color ?? Soft);
             pairs.Add((a, b, line));
         }
         // Grouped by place: the colony's homes first, then towns, then those whose place is not known.

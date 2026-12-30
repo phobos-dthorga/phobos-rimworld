@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using Phobos.Framework.Correspondence;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -45,7 +46,7 @@ public static class GamesByMail
         if (StartRefusal(pair) != null) return;
         pair.SetFact(FactStanding, Text(0));
         pair.SetFact(FactMoves, Text(0));
-        pair.SetFact(FactFirst, Text(pair.ours!.thingIDNumber));
+        pair.SetFact(FactFirst, Text(pair.OursPerson));
         MailAnswers.MarkDone(letter, "game");
         if (Seen.Wants("radio.mail-game", pair.ours, "start")) Seen.Note("radio.mail-game", pair.ours, "with " + pair.otherName, "start");
     }
@@ -57,7 +58,7 @@ public static class GamesByMail
         (int moves, int standing) = Board(pair);
         // A letter carries two moves: the reader's, sent with their last letter, and the writer's answer to it.
         Pawn? writer = fromOurs ? ours : pair.other, other = fromOurs ? pair.other : ours;
-        bool writerFirst = writer != null && writer.thingIDNumber == Int(pair.Fact(FactFirst));
+        bool writerFirst = writer != null && (fromOurs ? pair.OursPerson : pair.OtherPerson) == Int(pair.Fact(FactFirst));
         standing = GameByMailRule.Step(standing, !writerFirst, Level(other), Level(writer), Rand.Value);
         standing = GameByMailRule.Step(standing, writerFirst, Level(writer), Level(other), Rand.Value);
         moves += 2;
@@ -77,7 +78,7 @@ public static class GamesByMail
 
     static string Name(PhobosCorrespondence pair, bool first)
     {
-        bool oursFirst = pair.ours != null && pair.ours.thingIDNumber == Int(pair.Fact(FactFirst));
+        bool oursFirst = pair.OursPerson == Int(pair.Fact(FactFirst));
         return first == oursFirst ? pair.ours?.LabelShort ?? "?" : pair.other?.LabelShort ?? pair.otherName;
     }
 
@@ -100,10 +101,10 @@ public static class GamesByMail
         int outcome = GameByMailRule.Outcome(standing);
         int firstId = Int(pair.Fact(FactFirst));
         ThoughtDef thought = GamesDefOf.PhobosRadio_GameByMail;
-        foreach (Pawn? player in new[] { pair.ours, pair.BothOurs ? pair.other : null })
+        foreach ((Pawn? player, int person) in new[] { (pair.ours, pair.OursPerson), (pair.BothOurs ? pair.other : null, pair.OtherPerson) })
         {
             if (player is not { Dead: false } || player.needs?.mood == null) continue;
-            int mine = player.thingIDNumber == firstId ? outcome : -outcome;
+            int mine = person == firstId ? outcome : -outcome;
             int stage = mine > 0 ? StageWon : mine < 0 ? StageLost : StageDrawn;
             player.needs.mood.thoughts.memories.TryGainMemory((Thought_Memory)ThoughtMaker.MakeThought(thought, stage));
             letter.results.Add(new MailResult(PhobosMailResultDefOf.PhobosMailResult_Mood, thought.stages[stage].baseMoodEffect, player.LabelShortCap, home.Parent, 1, thought.durationDays));

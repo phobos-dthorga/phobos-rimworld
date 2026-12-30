@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -60,7 +61,7 @@ public static class RadioPromises
 
     /// <summary>The data of a visit: everyone of the colony's at the home that promised it, now.</summary>
     public static string VisitData(Map from) =>
-        MailFactsRule.Set("", FactWho, from.mapPawns.FreeColonistsSpawned.Select(static pawn => pawn.thingIDNumber.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+        MailFactsRule.Set("", FactWho, from.mapPawns.FreeColonistsSpawned.Select(static pawn => Persons.SettledOf(pawn).ToString(System.Globalization.CultureInfo.InvariantCulture)));
 }
 
 /// <summary>Goods to another home: kept once its stores hold as many as it asked for.</summary>
@@ -76,7 +77,7 @@ public sealed class RadioPromiseVisit : PhobosMailPromiseWorker
     {
         if (promise.to is not MapParent { HasMap: true } home) return false;
         List<int> who = MailFactsRule.Numbers(promise.data, RadioPromises.FactWho);
-        return home.Map.mapPawns.FreeColonistsSpawned.Any(pawn => who.Contains(pawn.thingIDNumber));
+        return home.Map.mapPawns.FreeColonistsSpawned.Any(pawn => !Persons.LeftBehind(pawn) && who.Contains(Persons.SettledOf(pawn)));
     }
 }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework.Identity;
 using Phobos.Framework;
 using Phobos.Framework.Items;
 using Phobos.Radio.Physics;
@@ -174,7 +175,7 @@ public static class JointPapers
 
     /// <summary>Who signs for the colony: whoever did most of the work last sent, else whoever read the notes in, else the home's best researcher.</summary>
     static Pawn? AuthorOf(string name, Pawn? reader, Map home) =>
-        (name.Length == 0 ? null : PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.FirstOrDefault(pawn => pawn.LabelShort == name)) ?? reader
+        (name.Length == 0 ? null : Persons.Once(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists).FirstOrDefault(pawn => pawn.LabelShort == name)) ?? reader
         ?? home.mapPawns.FreeColonists.Where(pawn => !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Research)).OrderByDescending(pawn => pawn.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0).FirstOrDefault();
 
     static JointPaper Make(ResearchProjectDef project, JointPaperKindDef kind, Pawn author, Map home, Settlement? town, Faction? faction, string townName, string researcher, int seed,

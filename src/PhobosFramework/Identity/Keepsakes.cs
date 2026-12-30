@@ -22,10 +22,10 @@ public static class Keepsakes
     static GameComponent_PhobosIdentity? Kept => IdentityCards.Kept;
 
     /// <summary>Whether this person's effects are to be kept when their body goes.</summary>
-    public static bool Marked(Pawn pawn) => Kept?.marked.Contains(pawn.thingIDNumber) == true;
+    public static bool Marked(Pawn pawn) => Kept?.marked.Contains(Persons.Of(pawn)) == true;
 
     /// <summary>Whether this person's effects have been kept already: there is only ever one.</summary>
-    public static bool KeptAlready(Pawn pawn) => Kept?.kept.Contains(pawn.thingIDNumber) == true;
+    public static bool KeptAlready(Pawn pawn) => Kept?.kept.Contains(Persons.Of(pawn)) == true;
 
     /// <summary>Whether this person's effects may be marked to be kept, and if not, why not.</summary>
     public static AcceptanceReport MayMark(Pawn pawn)
@@ -45,8 +45,8 @@ public static class Keepsakes
             if (!may.Reason.NullOrEmpty()) Messages.Message(may.Reason, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        bool on = kept.marked.Add(pawn.thingIDNumber);
-        if (!on) kept.marked.Remove(pawn.thingIDNumber);
+        bool on = kept.marked.Add(Persons.Of(pawn));
+        if (!on) kept.marked.Remove(Persons.Of(pawn));
         string text = (on ? pawn.Dead ? "PhobosIdentity_KeepMarkedBody" : "PhobosIdentity_KeepMarkedLiving" : "PhobosIdentity_KeepUnmarked")
             .Translate(pawn.LabelShort.Named("NAME")).Resolve();
         Messages.Message(text, IdentityCards.Spot(pawn) is { Spawned: true } spot ? new LookTargets(spot) : LookTargets.Invalid, MessageTypeDefOf.SilentInput, historical: false);
@@ -63,6 +63,9 @@ public static class Keepsakes
     }
 
     // ---- The act ----
+
+    /// <summary>Whether whoever this body was is alive in another, or their mind is kept: nothing of theirs is kept yet, and the mark waits for their real end.</summary>
+    static bool LivesOn(Pawn pawn) => Persons.LeftBehind(pawn) || Persons.StateOf(Persons.Of(pawn), pawn) == PersonState.Kept;
 
     /// <summary>Whether nothing could want keeping: no mark and no bench's body waiting. Asked first as every body is destroyed.</summary>
     internal static bool Idle => Kept is not { } kept || kept.marked.Count == 0 && kept.billBodies.Count == 0;
@@ -98,7 +101,7 @@ public static class Keepsakes
             how = bill.How;
             bench = bill.Keep;
         }
-        if (!bench && !kept.marked.Contains(pawn.thingIDNumber) || kept.kept.Contains(pawn.thingIDNumber)) return;
+        if (!bench && !kept.marked.Contains(Persons.Of(pawn)) || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn)) return;
         if (corpse.MapHeld is { } map) Make(pawn, how, map, corpse.PositionHeld, null);
         else if (corpse.ParentHolder is Pawn_InventoryTracker carried) Make(pawn, how, null, IntVec3.Invalid, carried.innerContainer);
         // Anywhere else (a body destroyed out on the world map with nobody carrying it), the mark stays, and nothing is made.
@@ -108,14 +111,14 @@ public static class Keepsakes
     internal static void Buried(Corpse corpse, Building_Grave grave)
     {
         if (Kept is not { } kept || corpse.InnerPawn is not { RaceProps.Humanlike: true } pawn || grave.MapHeld is not { } map) return;
-        if (!kept.marked.Contains(pawn.thingIDNumber) || kept.kept.Contains(pawn.thingIDNumber)) return;
+        if (!kept.marked.Contains(Persons.Of(pawn)) || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn)) return;
         Make(pawn, "buried", map, grave.PositionHeld, null);
     }
 
     /// <summary>For testing: keeps this body's person's effects now, as if it had been destroyed where it lies.</summary>
     internal static bool KeepNow(Corpse corpse)
     {
-        if (Kept is not { } kept || corpse.InnerPawn is not { RaceProps.Humanlike: true } pawn || corpse.MapHeld is not { } map || kept.kept.Contains(pawn.thingIDNumber)) return false;
+        if (Kept is not { } kept || corpse.InnerPawn is not { RaceProps.Humanlike: true } pawn || corpse.MapHeld is not { } map || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn)) return false;
         Make(pawn, "destroyed", map, corpse.PositionHeld, null);
         return true;
     }
@@ -128,8 +131,8 @@ public static class Keepsakes
         var effects = (PhobosPersonalEffects)ThingMaker.MakeThing(IdentityDefOf.PhobosIdentity_Effects);
         effects.Fill(pawn, how, IdentityCards.For(pawn), CloseTo(pawn));
         IdentityCards.Changed();
-        kept.kept.Add(pawn.thingIDNumber);
-        kept.marked.Remove(pawn.thingIDNumber);
+        kept.kept.Add(Persons.Of(pawn));
+        kept.marked.Remove(Persons.Of(pawn));
         if (into != null) into.TryAdd(effects);
         else if (map != null) kept.drops.Add((effects, map, at));
         NamedArgument name = pawn.LabelShort.Named("NAME");
@@ -166,9 +169,9 @@ public static class Keepsakes
         {
             if (each == pawn || each.relations == null) continue;
             bool near = each.GetRelations(pawn).Any() || each.relations.OpinionOf(pawn) >= Pawn_RelationsTracker.FriendOpinionThreshold
-                || Correspondences.All.Any(pair => pair.ours == each && pair.other == pawn || pair.ours == pawn && pair.other == each)
-                || Correspondences.Past.Any(past => past.oursId == each.thingIDNumber && past.otherId == pawn.thingIDNumber || past.oursId == pawn.thingIDNumber && past.otherId == each.thingIDNumber);
-            if (near) close.Add(each.thingIDNumber);
+                || Correspondences.All.Any(pair => pair.AreBoth(each, pawn))
+                || Correspondences.Past.Any(past => past.oursId == Persons.Of(each) && past.otherId == Persons.Of(pawn) || past.oursId == Persons.Of(pawn) && past.otherId == Persons.Of(each));
+            if (near) close.Add(Persons.Of(each));
         }
         return close;
     }
@@ -198,7 +201,7 @@ public static class Keepsakes
         if (!pawn.inventory.innerContainer.TryAdd(effects)) return;
         effects.givenTo = pawn.LabelShort;
         effects.givenAt = Find.TickManager.TicksAbs;
-        bool close = effects.closeIds.Contains(pawn.thingIDNumber);
+        bool close = effects.closeIds.Contains(Persons.Of(pawn));
         if (close && pawn.needs?.mood?.thoughts?.memories is { } memories && ThoughtMaker.MakeThought(IdentityDefOf.PhobosIdentity_HasKeepsake) is Thought_PhobosKeepsake thought)
         {
             thought.person = effects.personName;

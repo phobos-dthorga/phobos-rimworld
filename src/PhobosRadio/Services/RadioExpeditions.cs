@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -226,7 +227,7 @@ public static class RadioExpeditions
         {
             Place = dx.Place,
             Operator = op.LabelShort,
-            OperatorId = op.thingIDNumber,
+            OperatorId = Persons.Of(op),
             Tick = Find.TickManager.TicksAbs,
             Report = RadioQsl.Report(link.MarginDb, link.Mode.keyed),
             Tiles = (int)SpacePath.Apart(station.parent.Map.Tile, dx.Tile),
