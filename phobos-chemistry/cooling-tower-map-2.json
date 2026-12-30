@@ -1,0 +1,72 @@
+{
+  "file": "cooling-tower-map-2.png",
+  "sha256": "41c4e13835926913a8e9aaeffc9f4214db0fe3b3359d9d0c7f6ec052b243770e",
+  "date": "2026-12-31T08:48:12",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces and no horizon.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a great round concrete COOLING TOWER of a colony's chemical works, seen from straight above. Image 1 is our approved boiler of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different thing.\n\nSquare canvas, the tower filling about 96 percent of it. It is a set of PERFECT CIRCLES, one inside another, all with the same centre, which is the centre of the canvas. From the outside in: (1) a low round basin wall of pale concrete, with a narrow ring of still, dark blue-green water just inside it; (2) a ring of about thirty short thick slanting concrete legs, evenly spaced all the way round, with dark gaps between them; (3) much the largest, the broad sloping SHELL of pale weathered concrete, seen from above as a wide smooth ring that grows lighter toward its inner edge, with faint even ribs running straight from the outside to the inside and soft streaks of grey weathering; (4) a thick round RIM of paler concrete with a narrow steel walkway and a thin handrail on it; (5) inside the rim, one very large round MOUTH, dark blue-grey and empty, about half the width of the canvas, with a hint of even rows of slats far down in it. ONE small thing breaks the circle: at the bottom of the canvas two short thick steel pipes with bolted flanges enter the basin wall side by side, one with a faded warm orange band, one with a faded blue band.\n\nMaterials: pale weathered concrete, worn grey steel, still dark water, two faded painted bands.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe mouth is empty. No steam, smoke, cloud, plume, ladder lying loose, people, text, letters, numbers, logos, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1536,
+    1536
+  ],
+  "request_file": "assets/phobos-chemistry/requests/cooling-tower-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1311,
+    "input_tokens_details": {
+      "image_tokens": 768,
+      "text_tokens": 543
+    },
+    "output_tokens": 2511,
+    "output_tokens_details": {
+      "image_tokens": 2511,
+      "text_tokens": 0
+    },
+    "total_tokens": 3822
+  },
+  "cost_usd": 0.0842,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1536
+  ],
+  "seconds": 44.6,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+      "sha256": "56420e78ff1ac7241a19aedffc697d0a11bfc9b88c30c9c80e6425a49e8321f8",
+      "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ],
+  "near_copy_flags": [
+    {
+      "source": "IconMorbidA.png",
+      "hash_distance": 5,
+      "ssim": 0.057
+    },
+    {
+      "source": "IconIslamicA.png",
+      "hash_distance": 11,
+      "ssim": 0.04
+    }
+  ],
+  "near_copy_accepted": {
+    "by": "owner",
+    "date": "2026-12-31",
+    "reason": "Picked by the owner by card on 31 Dec 2026, knowing of the flag. The check matched round outlines only: both sources are round icons, the structure barely agrees (0.057 and 0.04, where a copy is 0.60 or more), and nothing drawn in them is in the tower.",
+    "sources": [
+      "IconMorbidA.png",
+      "IconIslamicA.png"
+    ]
+  }
+}
