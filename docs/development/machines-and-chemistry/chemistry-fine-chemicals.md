@@ -1,9 +1,9 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
 **Status (30 Dec 2026):** mostly design, and **designed game first, in the whole record** [O]: play decides a chain's shape, chemistry
-names it. **Built:** invented substances and the estimator (fc-s1). **Has its go:** nuclear steps in the engine (fc-s18). **Planned, no
-go:** neutrons (fc-s19), boron (fc-s20) and the first kettle (fc-s2), which waits on those three and on the kettle's pictures. The
-medicines, dealings and mech serums are sketches. No card waits.
+names it. **Built:** invented substances and the estimator (fc-s1). **Has its go:** nuclear steps (fc-s18); borate ore and the leaching
+tank (fc-s20); the first kettle (fc-s2), once fc-s18 to fc-s21 are built and its pictures picked. **Planned, no go:** neutrons (fc-s19),
+the other three boron buildings (fc-s21). The medicines, dealings and mech serums are sketches. No card waits.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -181,7 +181,7 @@ Each is a real nuclear reaction [C: from memory; each read at a source before us
 | **Neutroamine is then** | The same cage with heavy hydrogens | **Quinuclidine with one carbon-14**: C6H12N2 + n → C7H13N. The cage at the heart of quinine, the old malaria medicine [C] | The cage opened by one corner, holding lithium: C2B9LiH13N, and helium off |
 | **Does an element change?** | No: the same element, heavier | **Yes, in place** | **Yes**, and a gas leaves |
 | **Is the product radioactive?** | No | **Yes.** With every molecule turned, one vial would hold about 11 curies of carbon-14 [C: from 62.4 millicuries a millimole]. It works only if a small share is turned (FC59) | No: both products are stable |
-| **By-product** | None | None | **Helium**, for the [weather station](../world/weather-station.md)'s balloons |
+| **By-product** | None | None | **Helium**, for the [weather station](../world/weather-station.md)'s balloons. **Withdrawn, 30 Dec 2026**: with a small share turned a batch gives a few thousandths of a gram, and even every molecule turned would give 37 g. It is counted in the atoms and is never a supply ([fc-s2's plan](#what-the-second-round-found)) |
 | **Its figures** | Estimate only: no measured heat of formation in the library; Joback gives -8.8 kJ a mole [L] | **Measured, no estimate needed**: heats of formation of +76.1 and -4.3 kJ a mole for the gases (NIST Chemistry WebBook, through chemicals) [L] | **None**: Joback's method has no boron groups, and the library holds no figure for the cage [L]. Figures would have to come from a paper, or be authored |
 | **Why it would be a medicine base** | Bonds to heavy hydrogen break more slowly, so a drug lasts longer; a medicine of this kind is approved [C] | A cage no ordinary route reaches from that feed; the antimalarial tie suits penoxycyline | Lithium is a medicine and boron with neutrons is a cancer treatment [C] |
 | **Weak point** | **With heavy water from the sea it needs no neutrons**: plain chemistry swaps the hydrogens (FC57). It becomes the route without neutrons | Every vial and all its waste is radioactive | Boron is a new raw good (none in the owner's game [Defs]); and it cannot meet the owner's answer that figures are estimated by named methods |
@@ -369,7 +369,7 @@ asked: **"Surface ore, with deep ore as a second source ^ ^"** [O, passed on by 
 | FC56 | The molecule, by the owner's pick | fc-s1 |
 | FC57, FC58 | Heavy water; neutron sources and their dose | fc-s19 |
 | FC59 | The share turned, and the heat | fc-s18 |
-| FC60 to FC62 | Borate ore in the hills and deep down; refining it to the cage | fc-s20 |
+| FC60 to FC62 | Borate ore in the hills and deep down; refining it to the cage | fc-s20, fc-s21 |
 
 ## fc-s1 as built (30 Dec 2026)
 
@@ -882,9 +882,15 @@ bought good, the source device's first use, the dose component, one setting, and
 
 ## The plan for fc-s20 (30 Dec 2026)
 
-**No go yet.** Rows FC60 to FC62: borate ore in the hills and deep down, and the line that turns it into the cage neutroamine is built on.
-Written game-first. Its older answers hold: **surface ore with deep ore second** [O], **every step a batch of its own** [O, card `fc-boron-chain`],
-and **"I want to keep the dangerous boron steps XD"** [O].
+**The ore and the leaching tank have their go; the other three buildings wait for the owner's word once the tank is played** [O, 30 Dec
+2026: "Go for the ore and the leaching tank first"]. Rows FC60 to FC62, FC66 and FC67: borate ore in the hills and deep down, and the line
+that turns it into the cage neutroamine is built on. Written game-first. Its older answers hold: **surface ore with deep ore second** [O],
+**every step a batch of its own** [O, card `fc-boron-chain`], and **"I want to keep the dangerous boron steps XD"** [O].
+
+**Changed the same day, in the session that planned the kettle: each stage is a building of its own** [O, by card: "A building for each
+stage"], where this plan first said "the four reactions as data on vessels the works already has". No machine of ours does more than one
+job, so there were no such vessels [code]. **The list is now two slices**: `fc-s20` is the ore and the leaching tank, and `fc-s21` the
+roasting furnace, the hydride line and the cage reactor ([the four buildings](#the-four-boron-buildings-fc66-fc67), below).
 
 ### The four questions (fc-s20)
 
@@ -909,11 +915,11 @@ of its own** as the owner chose:
 | --- | --- | --- | --- |
 | **1. Leach** | Ore, the lime kiln's **carbon dioxide** and water, in a pressure vessel, give **boric acid** and limestone, which goes back to the kiln | Ore, pressure, and a kiln already running: the works it already has, in a loop | Low. The friendly end of the line |
 | **2. Roast** | Boric acid, heated, gives **boron glass** | Heat and power | Low: hot |
-| **3. The hot line** | Boron glass, carbon and **chlorine**, then hydrogen, give the **hydride** (diborane, then decaborane) | Chlorine (bought at first; the [cell hall](cell-hall.md) makes it later), carbon, the works' own hydrogen, and a sealed room | **High**: the hydrides catch fire in air and poison. **Always, no setting** (the RimWorld exception). Carbon monoxide comes off it too |
+| **3. The hot line** | Boron glass, carbon and **chlorine**, then hydrogen, give the **hydride** (diborane, then decaborane) | Chlorine (bought at first; the [cell hall](cell-hall.md) makes it later), carbon, the works' own hydrogen, and room to stand apart | **High**: the hydrides catch fire in air and poison. **Always, no setting** (the RimWorld exception). Carbon monoxide comes off it too |
 | **4. Close the cage** | The hydride with **acetylene** gives the **carborane cage**, which then takes its amine | Acetylene (bought in cylinders at first), and nerve | **High**: acetylene lets go if it is pressed or knocked. The last step before the kettle |
 
 - **Why four and not seven** [A]: industry's extra steps ask the same thing of a colony twice. Four stages give four different problems —
-  a loop with the kiln, heat, a sealed room, and a gas that will not be pressed — and keep every dangerous one the owner asked to keep.
+  a loop with the kiln, heat, a machine to keep apart, and a gas that will not be pressed — and keep every dangerous one the owner asked to keep.
 - **Chlorine and acetylene are bought at first**, so **fc-s20 waits on no other record**: the cell hall (chlorine, HM158 to HM167 [R]) and a carbide
   furnace (acetylene) are the ways to stop buying them, later and elsewhere.
 - **Nothing is enriched.** Only about a fifth of natural boron catches a neutron, and at a small share turned that is plenty [O, card `fc-turned-share`]:
@@ -924,13 +930,41 @@ of its own** as the owner chose:
 gas, kept dissolved in a cylinder because it will not be pressed on its own. **Three sentences, not three pages.**
 
 **4. What ships with it** [A]: the ore rock and its item, four or five substances (boric acid, boron glass, the hydride, acetylene, the cage),
-the four reactions as data on vessels the works already has, a sealed-room check for stage 3, item icons, and the trade rows.
+**four buildings, one for each stage**, item icons, and the trade rows. **No sealed-room check**: the hydride line works anywhere [O, below].
+
+### The four boron buildings (FC66, FC67)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| FC66 | **A batch's steps work a works' own devices** | Stepped work (MS21) is built in the Framework's core, and a works' heaters, pumps and valves are set only by the player's controls and by upgrades [code: `SteppedWork.cs`, `PlantSpec.cs`]. **Nothing joins the two.** A works gains steps of its own: each has its least time, what ends it, what it needs, and **the changes it makes to the works' devices while it runs**, in the words a control's option already uses (`PlantChange`). The rule that moves a step stays the one there is (`StepRule`), and the step shows as a reading on the Machine tab, as MS21 says | **Lets** any works run a batch: charge, heat, hold, cool, discharge. **Stops** nothing. **Changes** a works from always-on to a rhythm. **Noticed by** the Machine tab, the log, the works' own line | C#, in the plants part (`src/PhobosFramework.Plants/`), which is where its first user is; one comparison a look | None |
+| FC67 | **A building for each boron stage** [O] | **Leaching tank** (3 x 3): ore, the kiln's carbon dioxide and water in, boric acid out, limestone back for the kiln. **Roasting furnace** (3 x 2): boric acid to boron glass. **Hydride line** (3 x 3): boron glass, carbon, chlorine and hydrogen to the hydride. **Cage reactor** (3 x 2): the hydride and acetylene to the carborane cage. Sizes are authored [A] | **Lets** a colony see its boron line as a row of machines, and wall off the one that burns. **Stops** running the whole line in one corner. **Changes** how much floor the works takes. **Noticed by** whoever is downwind, haulers, raiders who have seen it | Four plants on the model, each with batch work (FC66). **Eight paid pictures**, a map picture and a painted cutaway each | The hydride line and the cage reactor: **high**, and always, with no setting (the RimWorld exception). The other two: low |
+
+- **The leaching tank is built first, with the ore** [O], and is **the first machine that works in batches**: FC66 is built and played there
+  before the kettle exists. The owner skipped the mock-up page for that reason [O, by card: "Skip it; the leaching tank shows the pace"].
+- **The hydride line works anywhere** [O, by card: "Works anywhere; a leak is the lesson"]: in a room or outdoors, with no check on where it
+  stands. It warns of where it stands, and leaks and burns there. Walls and distance are the player's, as with the neutron source.
+- **Each line balances** [checked 30 Dec 2026, by count]: Ca2B6O11·5H2O + 2 CO2 + 4 H2O → 2 CaCO3 + 6 H3BO3; 2 H3BO3 → B2O3 + 3 H2O;
+  B2O3 + 3 C + 3 Cl2 → 2 BCl3 + 3 CO, then 2 BCl3 + 6 H2 → B2H6 + 6 HCl and 5 B2H6 → B10H14 + 8 H2; B10H14 + C2H2 → C2B10H12 + 2 H2.
+  **The hydride line gives off hydrogen chloride and carbon monoxide**, which is what makes it the one to wall off.
+- **The amine goes on in the kettle, not in the cage reactor** [O, by card, in [fc-s2's plan](#the-plan-for-fc-s2-30-dec-2026)]: so the last
+  boron stage ends at the bare cage, and `fc-s20.4`'s old name ("and the amine on the cage") is corrected.
+- **Picture budget** (picture-budget, kit 1.366.0, RimWorld's rule): 8 pieces, 8 files; 9.23 MiB packed, 36.9 MiB unpacked. Arithmetic, not
+  read from a graphics card. Canvases of 512 x 512 or 576 x 384 on the map and 1,536 x 1,024 for a cutaway, as the works' other machines [Defs].
+- **Held to the owner's test for new materials** (30 Dec 2026, for every game, passed on by the session writing
+  [the huge machines](huge-machines-and-process-machinery.md); the rule's own home is to be `external/phobos-modkit/rules/designs.md`): a new
+  good is in the thing's own bill and never a step laid first, replaces a good and never lengthens a bill, is asked for only by big things in
+  round amounts, is buyable or bench-made from the first day, and needs no babysitting. **Boric acid, boron glass and the cage are buyable
+  from the first day**, so any stage can be skipped by buying its product. **Two exceptions, with their reasons**: the chain is four goods
+  long because the owner chose every step a batch of its own and a building for each; and the hydride is sold by nobody, because nothing
+  sane ships it, which is the danger the owner asked to keep. A colony that will not make it buys the cage.
 
 ### What fc-s20 changes in the other designs
 
 | Where | What changes |
 | --- | --- |
-| `config/designs/fc.json`, **fc-s20** | Becomes **firm** with pieces: the ore (s20.1), the two mild stages (s20.2), the hot line (s20.3), the cage (s20.4). **Edited with this plan** |
+| `config/designs/fc.json`, **fc-s20** | Becomes **firm** with pieces: the ore (s20.1), the two mild stages (s20.2), the hot line (s20.3), the cage (s20.4). **Edited with this plan.** **Changed again the same day**: `fc-s20` is the ore (s20.1), batch work joined to a works (s20.2) and the leaching tank (s20.3), with its go; **`fc-s21`** is the roasting furnace (s21.1), the hydride line (s21.2) and the cage reactor (s21.3), with none. `fc-s20` no longer comes after `fc-s18`: neither the ore nor the tank has a nuclear step [A] |
+| [The lime kiln](chemistry.md) | Its carbon dioxide gains a second taker, the leaching tank, beside the urea works. The rotary kiln of [the huge machines](huge-machines-and-process-machinery.md) does not take that part: its carbon dioxide leaves by the stack with the flue gas (that record's own line, by its session, 30 Dec 2026). Limestone from the tank feeds either kiln |
+| [Machine systems](machine-systems.md) MS21, [the blast furnace](blast-furnace.md) HM186 | **The leaching tank is stepped work's first user, the kettle the second, the charcoal retort the third.** Those records' lines are mended by the session that holds them, the same day; machine systems' "its first user is `fc-s2`" is **reported, not edited** |
 | [Cell hall](cell-hall.md) HM165 | It already names the boron refining as a taker of its chlorine. **No edit, and no `after`**: fc-s20 buys chlorine until that hall exists |
 | [Huge machines](huge-machines-and-process-machinery.md) | A carbide furnace for acetylene would belong there, with the blast furnace chain's carbon. **Reported, not written**: no row is added by this plan |
 | [The excavator](../vehicles/vehicle-excavator.md), [survey truck](../archive/vehicle-survey-truck.md), [drill rig](../archive/vehicle-drill-rig.md) | **Nothing to change**: they work any ore the game knows, by the game's own marks and deep-ore list |
@@ -946,7 +980,12 @@ the four reactions as data on vessels the works already has, a sealed-room check
 
 ## The plan for fc-s2 (30 Dec 2026)
 
-**No go yet.** Rows FC6 to FC8, FC17, FC23 and the three new rows below: **the first kettle**, where the works finally makes
+**It has the owner's go, to be built once what it waits on is built** [O, 30 Dec 2026, by card: "Go, once what it waits on is built"]:
+`fc-s18`, `fc-s19`, `fc-s20`, `fc-s21`, and its pictures picked. **Nothing here is built.** A second round of eleven cards the same day
+changed parts of this plan; **[the second round](#the-second-round-30-dec-2026) is the newer word wherever the two differ**, and the
+sentences it overtook are marked where they stand.
+
+Rows FC6 to FC8, FC17, FC23, FC63 to FC65 and FC68 to FC70: **the first kettle**, where the works finally makes
 something. Written **game first**, to the owner's aim of 30 Dec 2026: a dangerous machine in the corner of the works that you
 shield, feed and keep people away from. Its seven choices were answered by the owner in the session that planned it (30 Dec 2026,
 [the cards](#the-cards-and-the-owners-answers-for-fc-s2-30-dec-2026)). **Its older answers hold**: the works' own gases first
@@ -984,7 +1023,8 @@ cage and adding its amine (`fc-s20.4`), a separate bed had no job left in the fi
 owner's own reason for keeping ammonia in the route is written into the design** [O, their words with the card]: "I feel ammonia
 gives it some honesty too due to dead tissue/meat, ammonia-based compounds, amines/neutro[amine], etc." So:
 
-- **A plain kettle takes the cage, the works' own gases and ammonia from the pipe**, and gives 75. The ammonia converter is on the
+- **A plain kettle takes the cage, ammonia from the pipe and liquid oxygen** (the second round, below; this line first said "the works'
+  own gases"), and gives 75. The ammonia converter is on the
   critical path from the first batch, which is what makes the works one works rather than two.
 - **The amination bed upgrade gives 100 a batch for twice the ammonia** [O, card of 30 Dec 2026; the figures are authored, A]. It
   is drawn on the kettle once fitted, as the shared rule asks, and it needs its own small picture before it ships.
@@ -1041,6 +1081,8 @@ what the fuel tank's already does, which the player has met before:
 | **The route** (FC17) | The reactions as data: the cage and the works' gases in, neutroamine out, with the nuclear step `fc-s18` gives and the source `fc-s19` gives |
 | **The chemist's batch** (FC23, FC63 to FC65) | The job that starts one, the level that orders them, the skill that sets the share, and the spoiling of a batch left standing |
 | **One setting** | **Batches spoil when they stand**, **on** (below) |
+| **Oxygen, and the tie** (FC68) | A hatch and a port for our liquid oxygen; with Vanilla Gravship Expanded - Chapter 1, its canisters and its oxygen pipe (the second round) |
+| **The least-skill row** (FC69) | Three buttons on the kettle (the second round) |
 | **Research** | The works' own project, after works refinement [A], named and costed in the slice |
 | **No trade row** | Neutroamine is the game's own item and already has its traders [Defs]. Nothing new is sold by this slice |
 
@@ -1113,6 +1155,130 @@ is listed, the chosen one first; the agent's lean is marked where it was taken.
 now adds the amine. The owner kept it as an upgrade and gave the reason above, which is the better answer: it keeps the ammonia
 converter on the critical path from the first batch, and it keeps a route whose names a chemist can follow from meat and rot
 through ammonia to the amine in neutroamine's own name.
+
+### The second round (30 Dec 2026)
+
+Planned again the same day by a second session, from the code as it stood and a check of the lists, the records that name this slice,
+the saved handoffs and the other sessions at work. **Eleven cards, all answered by the owner in that session** [O]. Marks as above.
+
+#### What the second round found
+
+| Asked | Found | What the plan does with it |
+| --- | --- | --- |
+| Where does the cage come from? | `fc-s20` promised "vessels the works already has" for the boron stages. **There are none**: every machine of ours does one job [code, Defs]. The only general vessel in any plan was this kettle, which came after `fc-s20`: a circle | The owner chose **a building for each stage** ([the four boron buildings](#the-four-boron-buildings-fc66-fc67)), so the kettle makes neutroamine and nothing else |
+| Will ammonia join the cage? | **Not by itself.** By the three molecules' own figures, cage + NH3 → amine + H2 has a free energy of about +70 kJ a mole at 80 °C, and an equilibrium constant near 5 x 10^-11: practically none reacts [mine, from fc-s1's Defs] | Something must carry the spare hydrogen away. With oxygen it becomes 2 C2B10H12 + 2 NH3 + O2 → 2 C2B10H13N + 2 H2O, which gives off about 180 kJ a mole and runs to the end. The atoms balance [by count] |
+| Can a step switch a heater or a pump? | **No.** Stepped work (MS21) is in the Framework's core; a works' devices are set by controls and upgrades only [code] | FC66, built with the leaching tank, before the kettle |
+| What is the helium worth? | A batch of 75 is 9.4 moles of cage. At one molecule in 20,000 turned it gives **0.0025 g of helium**; at every molecule turned, 37 g [mine] | The helium is counted in the atoms and vented. **FC56's "helium for the weather station's balloons" is withdrawn** |
+| How much heat is the neutron step? | 2.790 MeV an atom is 269 million kJ a mole [R, fc-s18]. A batch gives about 470 kWh at one in 2,000 turned, and about **47 kWh at one in 20,000**: some 4 kW while a day's batch runs [mine] | The share turned is authored at **one in 20,000** [A], a kettle's heat, which its jacket sheds into the room. Set again in play |
+| What does that ask of the fusor? | fc-s18's check 7, with fc-s19's correction (the source's own reaction heat counts): for the fusor, about 14 kW of heat in all for that batch [mine, taking 7.3 MeV for each neutron a heavy-hydrogen fusor makes: **from memory, to be read before the build**] | **For `fc-s19`'s builder**: the fusor draws more than that, or the plant is a config error. Its plan sets the figure; this one only states the floor |
+| How real is the neutron count? | The batch wants about 3 x 10^20 neutrons. A real fusor makes some 10^14 in a day [C, rough] | Game-ified, as FC59 already says. Said plainly here too |
+| What does Vanilla Gravship Expanded offer? | An oxygen canister (`VGE_OxygenCanister`, 0.05 kg, 0.4 silver, bought only) and an oxygen pipe network (`VGE_OxygenNet`, on Vanilla Expanded Framework's pipe system) [Defs]. D'thorga Medical and D'thorga Vehicles already tie to that mod; D'thorga Chemistry does not | 20 canisters weigh what one of our 1 kg flasks does, so the tie counts by weight and needs no figure of its own |
+
+#### What the second round changed
+
+**1. The kettle wants oxygen** (FC68) [O, by card: "Liquid oxygen from our air plant and we could also have a tie-in with VGE - Chapter 1.
+LOX could be an option too, again, from our own mods"]. The amine goes on in the kettle, by the works' own ammonia, and oxygen carries
+the spare hydrogen away as water. **A batch takes 5 kg** [A, authored: the chemistry needs about 0.15 kg, and the rest leaves with the
+spent gas]. It is got four ways:
+
+| Way | What it is | Kind |
+| --- | --- | --- |
+| **Our liquid oxygen, by flask** | Haulers bring 5 flasks from the cryogenic air plant, or bought ones | Data: a hatch on the kettle |
+| **Our liquid oxygen, by pipe** | The kettle takes it from our liquid pipe at any edge | Data: a port, as the air plant's own |
+| **Their canisters** | With Vanilla Gravship Expanded - Chapter 1 active, haulers bring 100 oxygen canisters in place of the flasks | Data, in `Mods/VanillaGravshipExpanded`, a new folder of that mod in this one |
+| **Their oxygen pipe** | The kettle joins their oxygen network and draws from it [O, by card: "Canisters and their pipe together"] | **C#**: a network of theirs read through `IPlantNetwork`, as Rimefeller's pipeline is, in a tie-in assembly of its own. **A watch goes in `config/patch-watch.json`**; it can break when that mod changes its pipes |
+
+- **This puts the cryogenic air plant, a trader or that mod on the way to the first batch.** The air plant is behind rocket propellants
+  research; liquid oxygen is already sold by the laboratory chemicals tag [Defs], so a colony without the plant buys it.
+- **The words a player reads name the gas, never the mod** (in-world text only).
+
+**2. Ammonia: 3 kg a batch, 6 kg with the amination bed** [O, by card]. Authored: the chemistry needs about 0.16 kg for 75, and the
+kettle is flooded, the rest leaving with the spent gas. One ammonia converter makes roughly 6 kg a day [R: the player guide's 10 kg of
+urea a day], so a plain batch is about half its day and a bed's batch the whole of it: a choice between fertiliser and medicine.
+
+**3. A stronger source changes only how long a batch takes** (FC70) [O, by card]. Every batch gives the same:
+
+| Source | A batch takes [A] |
+| --- | --- |
+| A sealed source | About three days |
+| The fusor | About a day |
+| Rimatomics' research reactor | About half a day |
+
+So a sealed source is slow and never a waste of the cage. In the engine's terms the three differ only in the neutrons an hour they give
+the one step (`fc-s18`), as one to three to six.
+
+**4. A finished batch keeps** [O, by card: "It keeps, and blocks the next"]. FC64's spoiling is for a batch **stopped part-way** only.
+Finished neutroamine waits in the kettle unharmed, and no new batch starts until it is drawn off.
+
+**5. Who starts a batch is the player's, by a row on the kettle** (FC69) [O, by card: "A row on the kettle: 6, 8 or 10"]. Three buttons,
+**Intellectual 6, 8 or 10**, starting at 6, each showing what a batch gives at that level (about 70 per cent, about 85, all of it [A]).
+Colonists below it leave the kettle alone; an order by hand works from 6 up, whatever the row says, and the button says what that
+colonist would get before the order is given.
+
+**6. The level's steps are the tank's own** [A]: **Keep at least** offers 0, 25, 75 and 150, the steps a tank's "Leave out" already has
+(`HatchLevels.OutSteps`), as buttons with round values.
+
+**7. No mock-up page** [O, by card]: the leaching tank shows the pace of batch work in play first. `fc-s15` stays a sketch.
+
+#### The second round's rows
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| FC68 | **The kettle takes oxygen** | 5 kg a batch, as our liquid oxygen by flask or pipe, or as Vanilla Gravship Expanded's canisters or oxygen pipe [O] | **Lets** the amine step run to the end. **Stops** a first batch with no oxygen. **Changes** what the cryogenic air plant is for: it had one user, the launch silo. **Noticed by** haulers, the Machine tab's "it waits for oxygen", traders | Data, and one small tie-in assembly for their pipe | Low: oxygen beside ammonia and heat. A leak feeds a fire, as the cold sphere's does, with no setting |
+| FC69 | **The least skill is set on the kettle** | A row of three buttons, Intellectual 6, 8 or 10, starting at 6 [O] | **Lets** the player keep a beginner off a dear batch. **Stops** nothing by default. **Changes** who the work giver offers the job to. **Noticed by** the chemist's job list | One saved value a kettle | None |
+| FC70 | **The source sets the time, not the make** | A sealed source about three days, the fusor about one, the research reactor about half [O] | **Lets** the cheap start be slow, not wasteful. **Stops** nothing. **Changes** what a stronger source is worth: batches a week. **Noticed by** the Machine tab's time left | A figure of each source, in `fc-s19` | None |
+
+#### How the window meets the seven lines
+
+The kettle's window is the works' own painted window with three rows added (the level, the skill, the batch). Held to the shared rule:
+
+| Line | How it is met |
+| --- | --- |
+| 1. Each part has a name | "Batch", "Keep at least", "Least skill", beside the works' own "Readings" and "Parts" |
+| 2. No meaning rests on colour alone | A standing batch says "standing: spoils in 4 hours" in words; the step's bar carries its name |
+| 3. A figure says its time and unit | "75 neutroamine", "about 14 hours left", "5 kg of liquid oxygen" |
+| 4. A step shows its answer; the last says the whole | Each step names itself and the one thing it waits for; the start button says the whole: who, what goes in, what comes out, how long |
+| 5. One thing, one name | "Batch" everywhere; "liquid oxygen" for the gas whatever brought it |
+| 6. The keys that work are shown | None of its own: the window's usual close key |
+| 7. An empty screen says the next thing | A kettle at rest with a level of zero says "Set Keep at least, or press One batch now" |
+
+**Greyed, never hidden**: One batch now is greyed with its reason while a batch runs, while one waits to be emptied, and while nobody
+of the least skill can reach it. Stop after this batch shows only while one runs, as Stop does beside Start.
+
+#### What the second round changes in the other designs
+
+| Where | What changes |
+| --- | --- |
+| `config/designs/fc.json`, **fc-s2** | Gains its go, rows FC68 to FC70, `after: fc-s21`, and its touches for the tie (the tie-in folder, its assembly, the tie-in register, `config/patch-watch.json`, the player guide). Its wait is its pictures alone. **Edited with this plan** |
+| `config/designs/fc.json`, **fc-s20, fc-s21** | As [fc-s20's plan](#the-plan-for-fc-s20-30-dec-2026) says. **Edited with this plan** |
+| **fc-s19** | Unedited. Its builder takes FC70's three times and the fusor's floor from the table above |
+| This record, FC56, FC59 | The helium by-product is withdrawn. **Edited with this plan** |
+| The tie-in register | **A row** for Vanilla Gravship Expanded - Chapter 1 under D'thorga Chemistry, in the commit that builds it, not before |
+| The cryogenic air plant ([chemistry](chemistry.md)) | A second user of its liquid oxygen. No change to the plant |
+| [Machine systems](machine-systems.md) MS21 | Its first user is the leaching tank, through FC66; the kettle is the second |
+| [Huge machines](huge-machines-and-process-machinery.md) and its new records | Checked with their session, 30 Dec 2026: no clash. The rotary kiln does not take the lime kiln's part; chlorine and charcoal are bought until its halls stand |
+| `config/trade-stock.json`, the test list, `config/decisions.json` | Nothing yet. No card waits: all eleven were answered in the session |
+
+**Picture budget** (picture-budget, kit 1.366.0, RimWorld's rule): 4 pieces, 4 files; 2.75 MiB packed, 11.0 MiB unpacked. Arithmetic, not
+read from a graphics card. The kettle on the map at 512 x 512, its cutaway at 1,536 x 1,024, and the bed twice, for the map and the cutaway.
+
+#### The cards of the second round
+
+Every option offered, the chosen one first; where the owner chose against the lean, it is marked.
+
+| Question | Options offered | Answer [O] |
+| --- | --- | --- |
+| Where do the four boron stages run? | **A building for each stage** · In the kettle itself (the lean) · Kettle, plus a sealed hot-line unit | **A building for each stage** (against the lean) |
+| What carries the spare hydrogen away in the kettle? | **Liquid oxygen from our air plant** · Air blown through (the lean) · Make the amine in the boron line | **Liquid oxygen**, in the owner's words above, with the Gravship Expanded tie (against the lean) |
+| How much ammonia does a batch use? | **3 kg, or 6 kg with the bed** (the lean) · The true 0.2 kg, or 0.4 · 3 kg in, most of it recovered | **3 kg, or 6 kg with the bed** |
+| What does a stronger source change? | **Only how long it takes** (the lean) · Time and amount · Nothing: all the same | **Only how long it takes** |
+| How does the kettle take Gravship Expanded's oxygen? | **Canisters and their pipe together** · Canisters now, their pipe later (the lean) · Canisters only | **Canisters and their pipe together** (against the lean) |
+| A finished batch waiting to be emptied? | **It keeps, and blocks the next** (the lean) · It spoils too, after a day | **It keeps** |
+| Who may start a batch? | **A row on the kettle: 6, 8 or 10** (the lean) · Always the best chemist you have · Only by my order | **A row on the kettle** |
+| How does the hydride line ask to be walled off? | **Works anywhere; a leak is the lesson** (the lean) · Runs only in a sealed room · Runs only in a sealed, aired room | **Works anywhere** |
+| Does the first kettle have its go? | **Go, once what it waits on is built** (the lean) · Ask me again when its turn comes · Not yet: I want changes | **Go**: "and just bare in mind there is another session that might have things currently in the process of design that is of relevance to here and vice versa. Communicate as appropriate" |
+| Does the boron line have its go? | **Go for the ore and the leaching tank first** (the lean) · Go for the whole line · No go yet | **The ore and the leaching tank first** |
+| A mock-up page before the kettle? | **Skip it; the leaching tank shows the pace** (the lean) · Yes, make the page first | **Skip it** |
 
 ## Part two: the works
 
@@ -1370,7 +1536,7 @@ lots; goods of the game's own kind stay, plain.
 | --- | --- | --- | --- |
 | **ms-s11** | Stepped work in the model | MS21 | A go |
 | **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule ([planned](#the-plan-for-fc-s1-30-dec-2026), 30 Dec 2026) | FC2 to FC5, FC52, FC56 | **The owner's go, and its four cards.** Its two older waits are answered: no measured figure for the cage exists to read, and no Benson method has boron groups |
-| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, the amination bed as its upgrade, and the chemist's batch ([planned](#the-plan-for-fc-s2-30-dec-2026), 30 Dec 2026) | FC6 to FC8, FC17, FC23, FC63 to FC65 | **A go.** fc-s1, ms-s11, fc-s18, fc-s19, fc-s20; the kettle's pictures; measured after it stands, not before [O] |
+| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, the amination bed as its upgrade, and the chemist's batch ([planned](#the-plan-for-fc-s2-30-dec-2026), 30 Dec 2026) | FC6 to FC8, FC17, FC23, FC63 to FC65, FC68 to FC70 | **It has its go.** fc-s1, ms-s11, fc-s18, fc-s19, fc-s20, fc-s21; the kettle's pictures; measured after it stands, not before [O] |
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
 | fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
@@ -1389,7 +1555,8 @@ lots; goods of the game's own kind stay, plain.
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
 | fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | Nothing: planned, with its go (30 Dec 2026) |
 | fc-s19 | Neutrons of our own: three sources of rising danger, heavy water three ways, and the dose near them ([planned](#the-plan-for-fc-s19-30-dec-2026), 30 Dec 2026) | FC57, FC58 | **A go.** Its paid pictures: the fusor and the heavy water plant |
-| fc-s20 | Boron from the ground: borate ore in the hills and deep down, and four stages from ore to the cage ([planned](#the-plan-for-fc-s20-30-dec-2026), 30 Dec 2026) | FC60 to FC62 | **A go.** Item icons (a night's batch); nothing else |
+| fc-s20 | Boron from the ground: borate ore in the hills and deep down, batch work joined to a works, and the leaching tank ([planned](#the-plan-for-fc-s20-30-dec-2026), 30 Dec 2026) | FC60 to FC62, FC66, FC67 | **It has its go.** The tank's two paid pictures; item icons (a night's batch) |
+| fc-s21 | The rest of the boron line: the roasting furnace, the hydride line and the cage reactor, a building each | FC62, FC67 | **A go**, after the leaching tank is played. fc-s20; six paid pictures |
 
 **What a next game would need:** its own vessels, rooms and pictures, and its own list of products. The estimator, the steps, the lots and
 the living quantities come as they are.
@@ -1452,7 +1619,8 @@ of shield, were proposals of that hour and are not part of this design.
 ### What waits now
 
 **No card waits** (30 Dec 2026). `fc-game-first` was answered the same day, **the whole record**, and is acted on in its
-[note](#game-first-from-30-dec-2026). **fc-s18 has its go**; `fc-s19`, `fc-s20` and `fc-s2` are planned and wait for theirs, and the first
+[note](#game-first-from-30-dec-2026). **fc-s18 has its go**, and so, from the second round of that day, have `fc-s20` (the ore and the leaching tank) and `fc-s2` (once what it
+waits on is built); `fc-s19` and `fc-s21` are planned and wait for theirs. The first
 kettle's seven choices are answered ([its cards](#the-cards-and-the-owners-answers-for-fc-s2-30-dec-2026)). Four cards were asked that day, for `fc-s1`, and **the owner answered all four the same day**
 ([their answers](#the-cards-and-the-owners-answers-30-dec-2026)): the cage's figures are authored and anchored on the computed
 value, a figure says where it came from one figure at a time, **pgradd is installed and Benson used from the start** (against the
