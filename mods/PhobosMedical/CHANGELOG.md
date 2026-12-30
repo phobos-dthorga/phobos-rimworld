@@ -6,6 +6,44 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.59.0] - 2026-12-30 - Draft
+
+The owner's request of 30 December 2026, a tie-in with Altered Carbon 2 for a colony of sixty and more: slice sv-s23 (docs/development/medical/stacks-and-standing-care.md). Settings, shown only with that mod: Neural stacks for the living,
+a tick each for your colonists, slaves, prisoners and guests, all off; and People waiting for a neural stack at once, 2. Shown to everyone: Lowest chance of success for operations nobody needs, 85%. No default of an older setting changes.
+
+### Added
+
+- **With Altered Carbon 2, the doctors can fit empty neural stacks by themselves.** Tick a group in Triage's settings and everybody in it who has no stack is given one from your stock, colonists first, then slaves, prisoners and guests. It is off for everyone until you choose.
+- **A button on each person makes an exception either way**, such as one trusted slave, or a colonist you want left alone. It shows only on someone who could be given a stack.
+- **You set how many people wait for a stack at once**, 2 to start, so your hospital keeps its beds. This is on top of the number for cures and upgrades.
+- **You set how sure a doctor must be before operating on someone healthy**, 85% to start, about Medicine 9. It holds for cures and upgrades with a new part, and for neural stacks: they are ordered only while you have a doctor that good, and ask for a doctor of that Medicine level.
+- **Someone who is hurt gets no neural stack until they are well**, so nobody is operated on again right after one that failed.
+
+### Changed
+
+- **Cures and upgrades now wait for a good enough doctor.** Any doctor with the skill the operation asks for did them before. Set the new slider to 0% to have that back.
+- **A cure or an upgrade is taken back while it cannot be done**, because its part, the medicine or the good doctor is gone, and ordered again once all are there. It stayed before, and kept that person in bed.
+
+### Fixed
+
+- **A body purist is given no artificial part by the doctors on their own.** Only a person's beliefs were asked before, never the trait itself. Switching off Respect beliefs against artificial parts lets them have one, as before.
+- **Two good doctors no longer wait in bed for each other.** A doctor who waits for such an operation is not counted on to do somebody else's.
+- **An operation the doctors ordered is withdrawn when you set that person to no medicine**, if it needs some. It stayed before, and kept them in bed waiting for it.
+
+### Save compatibility
+
+- Safe to add, update or go back mid-game. Going back keeps every stack already fitted, and loses only the new settings.
+
+### Compatibility and limits
+
+- Only ordinary empty stacks are used, never an archotech one, and never a stack that holds somebody's mind. An empty sleeve is never given one.
+- Your own operation on somebody's neck goes first, so a person you mean to give a neural receiver is left to you. Someone who has a receiver is left as they are.
+- Someone staying with you for a quest counts as a guest, since they take the stack with them. Anyone whose beliefs despise stacks is left out while beliefs against artificial parts are respected.
+
+### For modders
+
+- An operation of your own that fits an empty stack can be marked with PhobosStackOperationExtension; the medical page of the modding guide shows how.
+
 ## [0.58.0] - 2026-12-30 - Draft
 
 The owner's seven cards of 30 December 2026, after a colonist's cataracts showed that the doctors acted on no condition whose only cure is a new part (docs/development/medical/doctors-better-parts.md). Settings: the four

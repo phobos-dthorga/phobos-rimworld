@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Altered Carbon 2: the doctors may fit an empty neural stack in the living people the player chose (Medical 0.59.0). Only the
+       ordinary empty stack is marked (the owner's card of 30 Dec 2026, "Ordinary only"): an archotech stack stays the player's own order.
+       NEVER mark AC_InstallNeuralStack or AC_InstallArchotechStack: those fit a stack that holds a mind, and
+       Recipe_InstallNeuralStack.ApplyNeuralStackInternal then kills the mind of any living person it is fitted in (read in its code,
+       30 Dec 2026). -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/RecipeDef[defName="AC_InstallEmptyNeuralStack"]</xpath>
+    <value>
+      <li Class="Phobos.Triage.Defs.PhobosStackOperationExtension">
+        <buttonIcon>Things/Item/NeuralStacks/EmptyStack/StackEmptyA</buttonIcon>
+        <objectedToBy>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AC_Stacking_Despised</li>
+        </objectedToBy>
+        <wishedForBy>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AC_Stacking_Central</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AC_Stacking_Preferred</li>
+        </wishedForBy>
+      </li>
+    </value>
+  </Operation>
+</Patch>

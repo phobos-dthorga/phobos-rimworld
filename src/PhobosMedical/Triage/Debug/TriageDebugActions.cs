@@ -29,7 +29,7 @@ public static class TriageDebugActions
     }
 
     /// <summary>Select people: logs each one's triage category and score, worst condition, hours to death, queued operation and
-    /// refusal, and the bills on them. Reads only.</summary>
+    /// refusal, the bills on them, and whether they would be given an empty stack. Reads only.</summary>
     [DebugAction(DebugCategory.Name, "Triage: log triage of selected pawns", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     public static void LogSelected()
     {
@@ -45,6 +45,7 @@ public static class TriageDebugActions
                 .Append(", hours to death ").Append(float.IsInfinity(entry.HoursToDeath) ? "none" : entry.HoursToDeath.ToString("0.0"))
                 .Append(", queued ").Append(entry.Queued?.defName ?? "nothing").Append(", refusal ").Append(entry.Refusal)
                 .Append("; bills on the patient ").Append(pawn.BillStack?.Count ?? 0).Append(", ours in the ledger ").Append(TriageBillLedger.Current?.Count ?? 0);
+            if (StackOperations.Exist && pawn.BillStack != null) text.Append(", an empty stack: ").Append(TriagePlanner.StackVerdictOf(pawn));
         }
         Log.Message(text.ToString());
     }

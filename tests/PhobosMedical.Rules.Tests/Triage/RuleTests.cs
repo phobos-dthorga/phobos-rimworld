@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.Triage.Rules;
 using Xunit;
 
@@ -297,5 +298,80 @@ public class PartGradeRuleTests
     {
         Assert.Equal(0f, PartGradeRule.MinimumEfficiency(PartGrade.Makeshift, T));
         Assert.Equal(1.25f, PartGradeRule.MinimumEfficiency(PartGrade.Bionic, T));
+    }
+}
+
+/// <summary>Who the doctors give an empty stack to, and who is served first (Medical 0.59.0).</summary>
+public class StackRuleTests
+{
+    [Fact]
+    public void SomeoneChosenWhoCanTakeOneIsGivenOne() => Assert.Equal(StackVerdict.Fit, StackRule.Judge(new StackReading(true, false, true)));
+
+    [Theory]
+    [InlineData(false, false, true, false, false, StackVerdict.NotWanted)]
+    [InlineData(true, true, true, false, false, StackVerdict.EmptyBody)]
+    [InlineData(true, false, false, false, false, StackVerdict.CannotTake)]
+    [InlineData(true, false, true, true, false, StackVerdict.PlayersBill)]
+    [InlineData(true, false, true, false, true, StackVerdict.Belief)]
+    public void EachReasonAloneKeepsAPersonOut(bool wanted, bool empty, bool canTake, bool playersBill, bool belief, StackVerdict verdict) =>
+        Assert.Equal(verdict, StackRule.Judge(new StackReading(wanted, empty, canTake, playersBill, belief)));
+
+    [Fact]
+    public void SomeoneHurtWaitsUntilTheyAreWell()
+    {
+        Assert.Equal(StackVerdict.Healing, StackRule.Judge(new StackReading(true, false, true, hurt: true)));
+        // A reason that would still stand once they are well is the one given.
+        Assert.Equal(StackVerdict.Belief, StackRule.Judge(new StackReading(true, false, true, beliefObjects: true, hurt: true)));
+    }
+
+    [Fact]
+    public void AnEmptyBodyIsNeverGivenOneHoweverItWasChosen()
+    {
+        foreach (bool canTake in new[] { false, true })
+            foreach (bool bill in new[] { false, true })
+                foreach (bool belief in new[] { false, true })
+                    Assert.NotEqual(StackVerdict.Fit, StackRule.Judge(new StackReading(true, true, canTake, bill, belief)));
+    }
+
+    [Fact]
+    public void TheGroupComesFirstThenThoseWhoWishForOneThenAFixedOrder()
+    {
+        const int colonist = 0, slave = 1, guest = 3; // PatientGroup, in its own order
+        Assert.True(StackRule.Order(colonist, false, 9, slave, true, 1) < 0);
+        Assert.True(StackRule.Order(slave, false, 9, guest, true, 1) < 0);
+        Assert.True(StackRule.Order(colonist, true, 9, colonist, false, 1) < 0);
+        Assert.True(StackRule.Order(colonist, false, 1, colonist, false, 2) < 0);
+        Assert.Equal(0, StackRule.Order(colonist, false, 1, colonist, false, 1));
+        Assert.Equal(-StackRule.Order(colonist, true, 9, colonist, false, 1), StackRule.Order(colonist, false, 1, colonist, true, 9));
+    }
+}
+
+public class SurgeonRuleTests
+{
+    [Fact]
+    public void NobodyIsAskedWhenNobodyIsGoodEnough()
+    {
+        Assert.Equal(-1, SurgeonRule.LeastLevel(new List<(int, float)>(), 0.85f));
+        Assert.Equal(-1, SurgeonRule.LeastLevel(new List<(int, float)> { (5, 0.6f), (8, 0.8f) }, 0.85f));
+    }
+
+    [Fact]
+    public void WithNoFloorTheBillAsksForNoLevelButStillForADoctor()
+    {
+        Assert.Equal(0, SurgeonRule.LeastLevel(new List<(int, float)> { (15, 0.98f) }, 0f));
+        Assert.Equal(-1, SurgeonRule.LeastLevel(new List<(int, float)>(), 0f));
+    }
+
+    [Fact]
+    public void TheWeakestOfTheGoodOnesSetsTheLevel() =>
+        Assert.Equal(9, SurgeonRule.LeastLevel(new List<(int, float)> { (14, 0.98f), (9, 0.86f), (5, 0.6f) }, 0.85f));
+
+    [Fact]
+    public void ASkilledDoctorWhoFallsShortIsKeptOutWhereTheLevelCanDoIt()
+    {
+        // Medicine 12 with a ruined eye falls short; the level goes above them, though a good doctor of 9 is then left out as well.
+        Assert.Equal(15, SurgeonRule.LeastLevel(new List<(int, float)> { (12, 0.7f), (9, 0.86f), (15, 0.99f) }, 0.85f));
+        // With nobody better above them, the best good one sets it: the level can't tell the two apart.
+        Assert.Equal(9, SurgeonRule.LeastLevel(new List<(int, float)> { (12, 0.7f), (9, 0.86f) }, 0.85f));
     }
 }

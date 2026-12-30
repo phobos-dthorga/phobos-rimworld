@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Phobos.Framework.Defs;
 using Phobos.Triage.Rules;
+using RimWorld;
 using Verse;
 
 namespace Phobos.Triage.Defs;
@@ -69,4 +70,19 @@ public class PhobosTriageExtension : DefModExtension
 {
     public List<HediffDef> treatsHediffs = new();
     public bool neverAutoQueue;
+}
+
+/// <summary>
+/// On a RecipeDef: this operation fits an empty stack in a living person, which from then on keeps their mind (Medical 0.59.0). The doctors
+/// queue it on their own for the people the player chose. Put it only on a recipe that takes an empty stack: one that takes a stack
+/// holding a mind kills whoever it is fitted in.
+/// </summary>
+public class PhobosStackOperationExtension : DefModExtension
+{
+    /// <summary>The picture on each person's button: a texture path. Missing, the button shows a medicine.</summary>
+    public string? buttonIcon;
+    /// <summary>Beliefs whose holders are left out while beliefs are respected.</summary>
+    public List<PreceptDef> objectedToBy = new();
+    /// <summary>Beliefs whose holders are served first within their group.</summary>
+    public List<PreceptDef> wishedForBy = new();
 }

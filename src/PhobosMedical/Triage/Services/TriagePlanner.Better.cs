@@ -100,7 +100,6 @@ public static partial class TriagePlanner
     static readonly List<PartInfo> wantInfos = new();
     static readonly List<OperationCandidate> wantCandidates = new();
     static readonly List<Hediff?> wantConditions = new();
-    static readonly Dictionary<ThingDef, HashSet<RecipeDef>> raceRecipes = new();
 
     /// <summary>
     /// Failing parts cured and sound parts upgraded from stock (Medical 0.58.0; the owner's cards of 30 Dec 2026), after the pass that
@@ -208,16 +207,6 @@ public static partial class TriagePlanner
         }
     }
 
-    static bool RaceOffers(Pawn pawn, RecipeDef recipe)
-    {
-        if (!raceRecipes.TryGetValue(pawn.def, out HashSet<RecipeDef>? offered))
-        {
-            offered = new HashSet<RecipeDef>(pawn.def.AllRecipes);
-            raceRecipes[pawn.def] = offered;
-        }
-        return offered.Contains(recipe);
-    }
-
     /// <summary>
     /// Queues, for one person, every cure and upgrade the stock allows: for each part still on the body the best part of their grade
     /// the rule lets through, failing parts first. True when at least one bill was queued. Someone dying, held from surgery, under no
@@ -243,7 +232,7 @@ public static partial class TriagePlanner
             PartInfo info = stocked[s];
             RecipeDef recipe = info.Recipe;
             PartGrade grade = PartGradeRule.GradeOf(info.Efficiency, grades);
-            if (grade > layerGrade || PartStock.Free(map, recipe) <= 0 || !RaceOffers(pawn, recipe)) continue;
+            if (grade > layerGrade || PartStock.Free(map, recipe) <= 0 || !RaceRecipes.Offers(pawn, recipe)) continue;
             bool beliefObjects = false;
             if (info.Artificial && settings.partsRespectBeliefs)
             {
@@ -264,7 +253,8 @@ public static partial class TriagePlanner
                 bool violation = recipe.Worker.IsViolationOnPawn(pawn, part, Faction.OfPlayer);
                 var candidate = new OperationCandidate(true, true, BestSurgeon(map, recipe, pawn), recipe.surgerySuccessChanceFactor,
                     recipe.deathOnFailedSurgeryChance, IngredientsPresent(recipe, map), info.IngredientCost, careAllows, violation, false, grade, info.Efficiency);
-                if (OperationChoiceRule.RefusalOf(candidate, limits) != Refusal.None) continue;
+                // Nobody needs this operation to live, so a poor surgeon is refused it (Medical 0.59.0).
+                if (OperationChoiceRule.RefusalOf(candidate, limits) != Refusal.None || OperationChoiceRule.ExpectedSuccess(candidate) < settings.leastSuccess) continue;
                 int at = wantParts.IndexOf(part);
                 if (at < 0)
                 {
@@ -300,8 +290,11 @@ public static partial class TriagePlanner
         if (pawn.BillStack.Count >= rules.maxBillsPerPatient || PartStock.Free(map, recipe) <= 0) return false;
         // One bill for an arm and its hand would fit the hand and then take it out with the arm.
         if (PartPlanner.FindBill(pawn, part) != null || BetterParts.BillUnder(pawn, part)) return false;
+        int level = Surgeons.LeastLevel(map, recipe, pawn, settings.leastSuccess);
+        if (level < 0 || !MedicineInStock(map, recipe, pawn, CountBetterPatients(map, ledger))) return false;
         Bill_Medical? bill = HealthCardUtility.CreateSurgeryBill(pawn, recipe, part, null, false);
         if (bill == null) return false;
+        bill.allowedSkillRange.min = level;
         ledger?.Add(bill);
         PartStock.Take(map, recipe);
         if (entry != null && condition != null && entry.Worst == condition)
@@ -339,11 +332,11 @@ public static partial class TriagePlanner
 
     /// <summary>
     /// Whether one of our bills for a part still on the body should stay: the rule still says fit it, with the person's step, layer and
-    /// beliefs as they are now and the body as it is now. Withdrawn otherwise, so a cured eye is never replaced a second time.
+    /// beliefs as they are now and the body as it is now, their care allows it, and everything for it is still on the map. Withdrawn otherwise, so a cured eye is never replaced a second time.
     /// </summary>
-    static bool BetterBillStillWanted(Pawn pawn, Bill_Medical bill, PartInfo info, bool careOk)
+    static bool BetterBillStillWanted(Pawn pawn, Bill_Medical bill, PartInfo info)
     {
-        if (!careOk || bill.Part == null) return false;
+        if (bill.Part == null || !CareStillAllows(pawn, info.NeedsMedicine) || !ElectiveStillPossible(pawn, bill)) return false;
         TriageSettings settings = TriageMod.Settings;
         Hediff? condition = BetterParts.LastingCondition(pawn, bill.Part);
         bool beliefObjects = info.Artificial && settings.partsRespectBeliefs && PartBeliefs.ObjectsToArtificialParts(pawn);

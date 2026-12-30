@@ -9,7 +9,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.58.0, built 30 December 2026 for House D'thorga.
+Version 0.59.0, built 30 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -24,7 +24,7 @@ Version 0.58.0, built 30 December 2026 for House D'thorga.
   trolley, the field oxygen kit, the hyperbaric chamber, the electrolyser and the liquid oxygen store use its oxygen canisters and
   pipes, and exist only with it. Without it a letter says so once, and the settings window says which pieces are off.
 - **Optional, used when present:** More Injuries, Combat Extended, Search and Rescue, VFE Medical, Dubs Bad Hygiene, Rimatomics,
-  Useful Marks and Hospitality. None is needed.
+  Useful Marks, Hospitality and Altered Carbon 2. None is needed.
 - **It replaces five older mods** (D'thorga Burns and Smoke, Emergency Dosing, Triage, Medical Equipment and Medical Save Bridge).
   **Switch all five off and this one on, in the same change**, then load your colony and accept the game's warning that the mod
   list changed. Your colony and your settings carry over; RimSort warns if one is left on.
@@ -39,6 +39,8 @@ Version 0.58.0, built 30 December 2026 for House D'thorga.
   guests. Each person also has a button.
 - **Fitting parts from stock is off for everyone** until you choose a step by group (Triage settings) or with each person's
   own button: where one is gone, where one is gone or failing, or also better ones for healthy parts.
+- **With Altered Carbon 2, fitting empty neural stacks is off for everyone** until you tick a group, or set one person with their
+  button.
 - **How much to show** is Plain: no percentages or hours. Operator or Engineer show the figures.
 
 ### Adding it to a colony
@@ -91,6 +93,7 @@ Each part has a page in the settings window and a section in the [player guide](
   colonists take a preventive (potassium iodide for radiation) and put on gear at the edge.
 - **Triage**: a tag on every patient, the operation a killing condition needs queued by itself, the worst case first, and the
   nearest helper sent. Once you switch it on, parts from stock replace a missing part, cure a failing one, or better a healthy one.
+  With Altered Carbon 2 the doctors can also fit empty neural stacks in the groups you choose.
 - **Equipment**: oxygen at the bedside, in the field and in a pressure chamber; ventilator, nebuliser, anaesthesia machine,
   steriliser, burn unit bed, safety shower, gas alarm, field kits; making and keeping oxygen.
 - **Radiation**: radiation sickness in its real course, where care decides who lives; a doctor's estimate of a dose, or the exact
@@ -164,6 +167,7 @@ the bottom of a page.
 | How far the doctors may go without orders, by default: Your colonists / Your slaves / Your prisoners | For anyone not set with the button on them | To save life |
 | ... Guests | The same, for people of other factions staying with you | Never without orders |
 | Highest chance of death on the table the doctors may accept alone | Riskier operations wait for your order | 5% |
+| Lowest chance of success for operations nobody needs | Cures and upgrades with a new part, and neural stacks: ordered only with a doctor at least this sure to succeed, and asking for a doctor of that Medicine level. 85% is about Medicine 9; at 0% any doctor with the skill it asks for may do it | 85% |
 | May use rare tools | Operations that use a costly instrument | On |
 | May give a healer serum to the dying | A healer mech serum from stock for someone dying whom no operation here can save, only if it would mend that very condition; a letter says when | Off |
 | May operate where it would wrong another faction | Off: such operations wait for your order | Off |
@@ -175,7 +179,9 @@ the bottom of a page.
 | Replacement parts: Your colonists / Your slaves / Your prisoners / Guests | How far the doctors go with parts from stock: never, where one is gone, where one is gone or failing (a cataract, an old scar), also better ones for healthy parts; each person has a button too | Never |
 | The grade of part each group is given: Your colonists / Your slaves / Your prisoners / Guests | Anything that fills the gap, prosthetic, bionic or archotech. A missing part gets that grade, or a better one when you have none; a cure or an upgrade never goes above it. Colonists are served first | Prosthetic |
 | People waiting for a cure or an upgrade at once | A slider, 1 to 20, on one map; missing parts and life-saving operations are never held back | 2 |
-| Respect beliefs against artificial parts | Someone whose beliefs object (a body purist) gets only natural parts | On |
+| Respect beliefs against artificial parts | Someone whose beliefs object (a body purist) gets only natural parts, and no neural stack | On |
+| Neural stacks for the living: Your colonists / Your slaves / Your prisoners / Guests | Shown only with Altered Carbon 2. The doctors fit an empty stack from stock in everybody of the group who has none; each person without one has a button too. Someone staying for a quest counts as a guest | Off |
+| People waiting for a neural stack at once | Shown only with Altered Carbon 2. A slider, 1 to 20, on one map, counted apart from cures and upgrades | 2 |
 | ***Radiation*** | | |
 | Radiation sickness runs its real course | Off: Dubs Rimatomics' own radiation sickness | On |
 | How harsh radiation is | Gentle, Moderate, Realistic, Harsh: the dose that kills half without care, and how far care moves it | Moderate |

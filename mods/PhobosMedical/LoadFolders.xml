@@ -15,5 +15,6 @@
     <li IfModActive="Andromeda.UsefulMarks">Mods/UsefulMarks/1.7</li>
     <li IfModActive="Dubwise.Rimatomics">Mods/Rimatomics</li>
     <li IfModActive="ch4acko3.searchandrescue">Mods/SearchAndRescue</li>
+    <li IfModActive="hlx.UltratechAlteredCarbon">Mods/AlteredCarbon</li>
   </v1.7>
 </loadFolders>

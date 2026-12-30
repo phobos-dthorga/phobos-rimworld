@@ -118,7 +118,8 @@ public static class PartIndex
 }
 
 /// <summary>
-/// Whether a patient's own beliefs object to artificial parts (Medical 0.40.0). Read from what their beliefs do: a belief that makes its
+/// Whether a patient objects to artificial parts (Medical 0.40.0): by nature, the game's body purist trait (Medical 0.59.0), or by their
+/// beliefs. Those are read from what they do: a belief that makes its
 /// holder unhappy while they carry artificial parts, the game's own "has a prosthetic" thoughts, or any unhappy thought of the holder's
 /// under the game's body-modification issue (Vanilla Memes Expanded's "only biological" among them). A belief that makes someone
 /// unhappy without parts (transhumanists) wants them, and a thought about other people's parts is not about the patient.
@@ -128,8 +129,12 @@ public static class PartBeliefs
     static IssueDef? bodyModification;
     static bool looked;
 
+    /// <summary>The game's own trait: someone who hates carrying anything artificial, whatever their beliefs.</summary>
+    public static bool IsPurist(Pawn pawn) => pawn.story?.traits?.HasTrait(TraitDefOf.BodyPurist) == true;
+
     public static bool ObjectsToArtificialParts(Pawn pawn)
     {
+        if (IsPurist(pawn)) return true;
         if (!ModsConfig.IdeologyActive) return false;
         Ideo? ideo = pawn.Ideo;
         if (ideo == null) return false;

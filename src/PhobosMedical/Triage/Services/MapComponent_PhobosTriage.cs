@@ -24,6 +24,8 @@ public sealed class MapComponent_PhobosTriage : MapComponent
     internal int BetterCursor;
     /// <summary>The tick before which no new look begins.</summary>
     internal int BetterRestUntil;
+    /// <summary>The tick before which nobody is looked at for an empty stack (Medical 0.59.0).</summary>
+    internal int StackRestUntil;
 
     /// <summary>Who a far helper leaves a patient to (Medical 0.42.0).</summary>
     public NearestHelps Nearest { get; }
@@ -66,5 +68,6 @@ public sealed class MapComponent_PhobosTriage : MapComponent
         byPawn.Clear();
         for (int i = 0; i < entries.Count; i++) byPawn[entries[i].Pawn] = entries[i];
         TriagePlanner.PlanBetterParts(map, this);
+        TriagePlanner.PlanStacks(map, this);
     }
 }

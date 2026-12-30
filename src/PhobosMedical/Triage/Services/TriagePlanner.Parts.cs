@@ -69,7 +69,7 @@ public static partial class TriagePlanner
             PartInfo info = parts[i];
             RecipeDef recipe = info.Recipe;
             // Only what the health tab would offer this body: a human's bionic leg is not an animal's.
-            if (!RaceOffers(pawn, recipe) || !TryPart(pawn, recipe, missing, out BodyPartRecord? part)) continue;
+            if (!RaceRecipes.Offers(pawn, recipe) || !TryPart(pawn, recipe, missing, out BodyPartRecord? part)) continue;
             if (!PartGradeRule.Meets(info.Efficiency, minimum, grades))
             {
                 belowGrade = true;
@@ -136,9 +136,9 @@ public static partial class TriagePlanner
     /// Whether one of our part bills should stay: the part still missing, the person still set to have parts fitted, the part still of the
     /// grade set, and their beliefs not against it. Withdrawn otherwise, so a part that grew back is never cut off for a new one.
     /// </summary>
-    static bool PartBillStillWanted(Pawn pawn, Bill_Medical bill, PartInfo info, bool partsWanted, bool careOk)
+    static bool PartBillStillWanted(Pawn pawn, Bill_Medical bill, PartInfo info, bool partsWanted)
     {
-        if (!partsWanted || !careOk || bill.Part == null || !PartPlanner.StillMissing(pawn, bill.Part)) return false;
+        if (!partsWanted || !CareStillAllows(pawn, info.NeedsMedicine) || bill.Part == null || !PartPlanner.StillMissing(pawn, bill.Part)) return false;
         TriageSettings settings = TriageMod.Settings;
         if (!PartGradeRule.Meets(info.Efficiency, settings.GradeFor(TriagePreferences.LayerOf(pawn)), PhobosTriageRulesDef.Current.PartGrades)) return false;
         return !(info.Artificial && settings.partsRespectBeliefs && PartBeliefs.ObjectsToArtificialParts(pawn));

@@ -373,6 +373,23 @@ queue on their own, says so with this extension:
   condition counts when it is bad, not tendable, not fought off by immunity and not an addiction; ritual scars never count.
 - **A part with anything else fitted on it or under it is never taken out**, so your implant on an arm keeps that arm as it is.
 
+**An empty stack for the living** (Medical 0.59.0, [record](../development/medical/stacks-and-standing-care.md)): a recipe that fits an
+empty mind-keeper in somebody, from stock, is marked by hand. Altered Carbon 2's empty neural stack is marked already.
+
+```xml
+<li Class="Phobos.Triage.Defs.PhobosStackOperationExtension">
+  <buttonIcon>MyMod/UI/EmptyStack</buttonIcon>
+  <objectedToBy><li MayRequire="Ludeon.RimWorld.Ideology">MyMod_StacksDespised</li></objectedToBy>
+  <wishedForBy><li MayRequire="Ludeon.RimWorld.Ideology">MyMod_StacksWanted</li></wishedForBy>
+</li>
+```
+
+- **Never mark a recipe that fits a stack holding a mind**: it would be ordered for the living.
+- The recipe must be done on a body part (its worker's `GetPartsToApplyOn` returns one), and the person's race must list it. Its own
+  `AvailableOnNow` then says who can take one. The item is its one fixed ingredient that is not medicine.
+- `objectedToBy` leaves a belief's holders out while beliefs are respected; `wishedForBy` serves its holders first within their group.
+- The per-person choice is saved as `PhobosTriage_Stack`: 0 no, 1 yes.
+
 **Where the rest lives:**
 
 - Thresholds, bands, the part grades and the bill cap: `Common/Defs/Phobos/Triage/Rules.xml` (one `PhobosTriageRulesDef`, first

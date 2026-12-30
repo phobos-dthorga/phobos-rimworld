@@ -13,6 +13,8 @@
   <PhobosTriage_GroupGuests>Guests</PhobosTriage_GroupGuests>
   <PhobosTriage_SettingMaxDeath>Highest chance of death on the table the doctors may accept alone: {PERCENT}%</PhobosTriage_SettingMaxDeath>
   <PhobosTriage_SettingMaxDeathDesc>The chance the patient dies if the operation fails, times the chance it fails with your best doctor. Riskier operations wait for your own order.</PhobosTriage_SettingMaxDeathDesc>
+  <PhobosTriage_SettingLeastSuccess>Lowest chance of success for operations nobody needs: {PERCENT}%</PhobosTriage_SettingLeastSuccess>
+  <PhobosTriage_SettingLeastSuccessDesc>For cures and upgrades with a new part, and neural stacks where you have them. The doctors order one only while a doctor on the map is this likely to succeed, and the order then asks for that doctor's Medicine level. Somebody of that level with bad eyes or hands may still take it. The bed and the medicine are not counted. 85% is about Medicine 9 for most operations. At 0% any doctor with the skill the operation asks for may do it. Missing parts and operations for a sickness or a wound are not held to this.</PhobosTriage_SettingLeastSuccessDesc>
   <PhobosTriage_SettingHealerSerum>May give a healer serum to the dying</PhobosTriage_SettingHealerSerum>
   <PhobosTriage_SettingHealerSerumDesc>For someone dying of a condition no operation here can treat, the doctors give a healer mech serum, if one is in stock and it would mend that very condition. A letter says when. Off by default: the serum is rare and costly.</PhobosTriage_SettingHealerSerumDesc>
   <PhobosTriage_LetterSerumLabel>{ITEM} to be given</PhobosTriage_LetterSerumLabel>
@@ -43,7 +45,7 @@
   <PhobosTriage_SectionPartGrades>The grade of part each group is given</PhobosTriage_SectionPartGrades>
   <PhobosTriage_SettingPartsGradeDesc>For a part that is gone, the doctors fit the best you have of the group's grade, and a better grade only when you have none of it. A cure or an upgrade never goes above the group's grade: a failing part gets the best you have up to it, and a healthy part is swapped only for that very grade. Where two people want the same part, your colonists are served first, then slaves, prisoners and guests. Natural parts, such as a kidney in stock, count as prosthetic grade.</PhobosTriage_SettingPartsGradeDesc>
   <PhobosTriage_SettingPartsAtOnce>People waiting for a cure or an upgrade at once: {COUNT}</PhobosTriage_SettingPartsAtOnce>
-  <PhobosTriage_SettingPartsAtOnceDesc>On one map. These operations put people in bed, so the doctors start no more of them while this many people are waiting for one or having one. Parts that are gone and operations that save a life are never held back.</PhobosTriage_SettingPartsAtOnceDesc>
+  <PhobosTriage_SettingPartsAtOnceDesc>On one map. These operations put people in bed, so the doctors start no more of them while this many people are waiting for one or having one. Operations you order yourself are not counted. Parts that are gone and operations that save a life are never held back.</PhobosTriage_SettingPartsAtOnceDesc>
   <PhobosTriage_PartGradeMakeshift>Anything that fills the gap</PhobosTriage_PartGradeMakeshift>
   <PhobosTriage_PartGradeMakeshiftDesc>Any part at all, a peg leg or a wooden hand among them.</PhobosTriage_PartGradeMakeshiftDesc>
   <PhobosTriage_PartGradeProsthetic>Prosthetic</PhobosTriage_PartGradeProsthetic>
@@ -51,7 +53,7 @@
   <PhobosTriage_PartGradeArchotech>Archotech</PhobosTriage_PartGradeArchotech>
   <PhobosTriage_PartGradeDesc>A part that works at least {PERCENT}% as well as a natural one.</PhobosTriage_PartGradeDesc>
   <PhobosTriage_SettingPartsBeliefs>Respect beliefs against artificial parts</PhobosTriage_SettingPartsBeliefs>
-  <PhobosTriage_SettingPartsBeliefsDesc>Someone whose beliefs object to artificial parts, a body purist for one, is given only natural ones. Off, they get whatever qualifies, and may be unhappy with it.</PhobosTriage_SettingPartsBeliefsDesc>
+  <PhobosTriage_SettingPartsBeliefsDesc>Someone whose beliefs object to artificial parts, a body purist for one, is given only natural ones, and no neural stack. Off, they get whatever qualifies, and may be unhappy with it.</PhobosTriage_SettingPartsBeliefsDesc>
 
   <PhobosTriage_PartsLabel>Doctors fit parts: {CHOICE}</PhobosTriage_PartsLabel>
   <PhobosTriage_PartsDesc>How far the doctors go with parts for this person, from what you have in stock, without your orders. They can replace a part that is gone; also cure a failing part, one with a lasting condition such as a cataract or an old scar; and also swap a healthy part, or a worse artificial one, for a better one. A cure or an upgrade never takes out anything else fitted, and never uses a part above their grade. Bills the doctors queue appear in the operations list like any other and are withdrawn when no longer needed; bills you add are never touched.</PhobosTriage_PartsDesc>
@@ -66,6 +68,18 @@
   <PhobosTriage_LayerSlaves>your slaves</PhobosTriage_LayerSlaves>
   <PhobosTriage_LayerPrisoners>your prisoners</PhobosTriage_LayerPrisoners>
   <PhobosTriage_LayerGuests>guests</PhobosTriage_LayerGuests>
+
+  <!-- Empty stacks for the living (Medical 0.59.0). Shown only beside a mod that has them. -->
+  <PhobosTriage_SectionStacks>Neural stacks for the living</PhobosTriage_SectionStacks>
+  <PhobosTriage_SectionStacksDesc>A stack in the neck keeps a person's mind, so that they can be given a new body after a death. The doctors fit an empty one, from your stock, in everybody of the groups you tick who has none. Your colonists are served first, then slaves, prisoners and guests. Someone who is hurt is left until they are well. A stack that holds somebody's mind is never used.</PhobosTriage_SectionStacksDesc>
+  <PhobosTriage_SettingStackGroupDesc>Ticked, the doctors fit an empty stack in anyone of this group who has none, unless you set that person on their own with the button they have. Somebody with a neural receiver is left as they are, and so is anyone whose beliefs object while beliefs are respected.</PhobosTriage_SettingStackGroupDesc>
+  <PhobosTriage_SettingStackGuestDesc>Ticked, the doctors fit an empty stack in guests who have none. Somebody staying with you for a quest counts as a guest here, even while they work for you. They take the stack with them when they leave.</PhobosTriage_SettingStackGuestDesc>
+  <PhobosTriage_SettingStacksAtOnce>People waiting for a neural stack at once: {COUNT}</PhobosTriage_SettingStacksAtOnce>
+  <PhobosTriage_SettingStacksAtOnceDesc>On one map, and counted apart from cures and upgrades. The operation puts people in bed, so the doctors start no more of them while this many people are waiting for one or having one. Operations you order yourself are not counted.</PhobosTriage_SettingStacksAtOnceDesc>
+  <PhobosTriage_StackLabel>Doctors fit a neural stack: {CHOICE}</PhobosTriage_StackLabel>
+  <PhobosTriage_StackDesc>Whether the doctors may fit an empty neural stack in this person without your orders, if they have none. It keeps their mind, so that they can be given a new body after a death. The operation appears in the operations list like any other, but the game shows no list for a visitor of another faction who can walk. It is withdrawn if you change this to no, or if you add an operation of your own on the neck. Even at yes, nothing is ordered while their beliefs object and beliefs are respected, or while their medical care allows no medicine.</PhobosTriage_StackDesc>
+  <PhobosTriage_StackNo>no</PhobosTriage_StackNo>
+  <PhobosTriage_StackYes>yes</PhobosTriage_StackYes>
 
   <PhobosTriage_InspectLine>Triage: {CATEGORY}. {DETAIL}</PhobosTriage_InspectLine>
   <PhobosTriage_CategoryImmediate>immediate</PhobosTriage_CategoryImmediate>
@@ -87,6 +101,7 @@
   <PhobosTriage_MessagePartQueued>{PATIENT}: the doctors will fit a new {PART}. {OPERATION}.</PhobosTriage_MessagePartQueued>
   <PhobosTriage_MessageCureQueued>{PATIENT}: the doctors will fit a new {PART}, for {CONDITION}. {OPERATION}.</PhobosTriage_MessageCureQueued>
   <PhobosTriage_MessageUpgradeQueued>{PATIENT}: the doctors will fit a better {PART}. {OPERATION}.</PhobosTriage_MessageUpgradeQueued>
+  <PhobosTriage_MessageStackQueued>{PATIENT}: the doctors will fit a neural stack. {OPERATION}.</PhobosTriage_MessageStackQueued>
   <PhobosTriage_MessageNoOne>{PATIENT}: {CONDITION} needs an operation and no one here can do it: {WHY}.</PhobosTriage_MessageNoOne>
 
   <PhobosTriage_RefusalItem>an ingredient or tool is missing</PhobosTriage_RefusalItem>

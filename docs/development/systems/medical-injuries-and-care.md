@@ -450,6 +450,10 @@ guests never. With "any repair", a condition classed other is queued when an ope
   at or below the group's grade; a sound part is swapped only for one of exactly that grade; a part with anything else fitted on or
   under it is left. A sweep of 8 patients a pass, at most the number set waiting at once
   ([record](../medical/doctors-better-parts.md)).
+- **Empty stacks for the living** (Medical 0.59.0, `TriagePlanner.Stacks.cs`, `StackRule`, `StackOperations`): the third look, only
+  where a mod's recipe is marked for it in XML (Altered Carbon 2's empty neural stack). By group or by each person's button, colonists
+  first, at most the number set waiting at once; never an empty body, nor anyone with a bill of the player's on the same part
+  ([record](../medical/stacks-and-standing-care.md)).
 - **The choice** (`OperationChoiceRule`): the highest expected success (the recipe's factor times the best qualifying doctor's
   chance, clamped at 0.98 as the game clamps), then the cheapest. **Refusals**, nearest to fixable first, so the message names
   one thing to change: a missing item, skill, no doctor, research, too risky, care level, a violation, a rare tool, no recipe.

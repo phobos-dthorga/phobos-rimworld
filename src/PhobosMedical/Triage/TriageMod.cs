@@ -19,6 +19,10 @@ public class TriageSettings : ModSettings
     public TriageAuthority defaultGuest = TriageAuthority.None;
     /// <summary>The highest chance of death on the table a doctor may accept without orders (authored default).</summary>
     public float maxDeathOnFailureChance = 0.05f;
+    /// <summary>The least chance of success, before the bed and the medicine are counted, at which the doctors do an operation nobody
+    /// needs: a cure or an upgrade with a new part, or an empty stack (Medical 0.59.0; the owner's card of 30 Dec 2026, "A slider in
+    /// Triage's settings, for all three"). 85% is about Medicine 9; none at 0.</summary>
+    public float leastSuccess = 0.85f;
     public bool allowRareTools = true;
     public bool allowViolations;
     public bool messages = true;
@@ -49,6 +53,23 @@ public class TriageSettings : ModSettings
     public int partsAtOnce = 2;
     /// <summary>Leave out artificial parts for a patient whose beliefs object to them (the owner's card: on by default).</summary>
     public bool partsRespectBeliefs = true;
+    /// <summary>Whether the doctors fit an empty stack in the people of each group who have none (Medical 0.59.0; the owner's cards of 30 Dec
+    /// 2026). Off for everyone by default: it is an operation on somebody healthy. Read only where a mod has such an operation.</summary>
+    public bool stackColonist;
+    public bool stackSlave;
+    public bool stackPrisoner;
+    public bool stackGuest;
+    /// <summary>How many people on a map may wait for or have a stack fitted at once, apart from cures and upgrades (the owner's card: "A
+    /// number of its own, 2 to start").</summary>
+    public int stacksAtOnce = 2;
+
+    public bool StackFor(PatientGroup group) => group switch
+    {
+        PatientGroup.Slave => stackSlave,
+        PatientGroup.Prisoner => stackPrisoner,
+        PatientGroup.Guest => stackGuest,
+        _ => stackColonist,
+    };
 
     public PartsStep StepFor(PatientGroup group) => group switch
     {
@@ -83,6 +104,7 @@ public class TriageSettings : ModSettings
         Scribe_Values.Look(ref defaultPrisoner, "PhobosTriage_DefaultPrisoner", TriageAuthority.LifeSaving);
         Scribe_Values.Look(ref defaultGuest, "PhobosTriage_DefaultGuest", TriageAuthority.None);
         Scribe_Values.Look(ref maxDeathOnFailureChance, "PhobosTriage_MaxDeathOnFailureChance", 0.05f);
+        Scribe_Values.Look(ref leastSuccess, "PhobosTriage_LeastSuccess", 0.85f);
         Scribe_Values.Look(ref allowRareTools, "PhobosTriage_AllowRareTools", true);
         Scribe_Values.Look(ref allowViolations, "PhobosTriage_AllowViolations", false);
         Scribe_Values.Look(ref messages, "PhobosTriage_Messages", true);
@@ -101,6 +123,11 @@ public class TriageSettings : ModSettings
         Scribe_Values.Look(ref partsGradeGuest, "PhobosTriage_PartsGradeGuest", PartGrade.Prosthetic);
         Scribe_Values.Look(ref partsAtOnce, "PhobosTriage_PartsAtOnce", 2);
         Scribe_Values.Look(ref partsRespectBeliefs, "PhobosTriage_PartsRespectBeliefs", true);
+        Scribe_Values.Look(ref stackColonist, "PhobosTriage_StackColonist", false);
+        Scribe_Values.Look(ref stackSlave, "PhobosTriage_StackSlave", false);
+        Scribe_Values.Look(ref stackPrisoner, "PhobosTriage_StackPrisoner", false);
+        Scribe_Values.Look(ref stackGuest, "PhobosTriage_StackGuest", false);
+        Scribe_Values.Look(ref stacksAtOnce, "PhobosTriage_StacksAtOnce", 2);
         if (Scribe.mode == LoadSaveMode.LoadingVars) CarryOlderParts();
     }
 
@@ -161,13 +188,19 @@ public static class TriageMod
         if (!Settings.enabled) report.Off("parts fitted on the doctors' own", "setting");
         else report.On("parts fitted on the doctors' own: colonists " + Word(Settings.partsStepColonist, Settings.partsGradeColonist)
             + ", slaves " + Word(Settings.partsStepSlave, Settings.partsGradeSlave) + ", prisoners " + Word(Settings.partsStepPrisoner, Settings.partsGradePrisoner)
-            + ", guests " + Word(Settings.partsStepGuest, Settings.partsGradeGuest) + "; cures and upgrades for " + Settings.partsAtOnce + " at once"
+            + ", guests " + Word(Settings.partsStepGuest, Settings.partsGradeGuest) + "; cures and upgrades for " + Settings.partsAtOnce + " at once, at " + Settings.leastSuccess.ToString("0.##") + " success or better"
             + (Settings.partsRespectBeliefs ? ", beliefs respected" : ", beliefs ignored"));
         int parts = PartIndex.Count;
         report.On(parts + " operation" + (parts == 1 ? "" : "s") + " indexed that fit a replacement part");
+        if (!StackOperations.Exist) report.Off("empty stacks fitted on the doctors' own", "no such operation");
+        else if (!Settings.enabled) report.Off("empty stacks fitted on the doctors' own", "setting");
+        else report.On("empty stacks fitted on the doctors' own: colonists " + YesNo(Settings.stackColonist) + ", slaves " + YesNo(Settings.stackSlave)
+            + ", prisoners " + YesNo(Settings.stackPrisoner) + ", guests " + YesNo(Settings.stackGuest) + "; " + Settings.stacksAtOnce + " at once");
         if (Settings.messages) report.On("messages"); else report.Off("messages", "setting");
         return report;
     }
+
+    static string YesNo(bool on) => on ? "yes" : "no";
 
     static string Word(PartsStep step, PartGrade grade) => step switch
     {
@@ -201,6 +234,8 @@ public static class TriageMod
         list.Section("PhobosTriage_SectionLimits".Translate());
         list.Slider("PhobosTriage_SettingMaxDeath".Translate((s.maxDeathOnFailureChance * 100f).ToString("0").Named("PERCENT")),
             ref s.maxDeathOnFailureChance, d.maxDeathOnFailureChance, 0f, 0.5f, "PhobosTriage_SettingMaxDeathDesc".Translate());
+        list.Slider("PhobosTriage_SettingLeastSuccess".Translate((s.leastSuccess * 100f).ToString("0").Named("PERCENT")),
+            ref s.leastSuccess, d.leastSuccess, 0f, 0.95f, "PhobosTriage_SettingLeastSuccessDesc".Translate(), x => UnityEngine.Mathf.Round(x * 20f) / 20f);
         list.Check("PhobosTriage_SettingRareTools".Translate(), ref s.allowRareTools, d.allowRareTools, "PhobosTriage_SettingRareToolsDesc".Translate());
         list.Check("PhobosTriage_SettingViolations".Translate(), ref s.allowViolations, d.allowViolations, "PhobosTriage_SettingViolationsDesc".Translate());
         list.Check("PhobosTriage_SettingHealerSerum".Translate(), ref s.healerSerum, d.healerSerum, "PhobosTriage_SettingHealerSerumDesc".Translate());
@@ -226,6 +261,16 @@ public static class TriageMod
         list.SliderInt("PhobosTriage_SettingPartsAtOnce".Translate(s.partsAtOnce.Named("COUNT")), ref s.partsAtOnce, d.partsAtOnce, 1, 20,
             "PhobosTriage_SettingPartsAtOnceDesc".Translate());
         list.Check("PhobosTriage_SettingPartsBeliefs".Translate(), ref s.partsRespectBeliefs, d.partsRespectBeliefs, "PhobosTriage_SettingPartsBeliefsDesc".Translate());
+        // Hidden without a mod that has stacks: the choice cannot exist in that game.
+        if (!StackOperations.Exist) return;
+        list.Section("PhobosTriage_SectionStacks".Translate());
+        list.Note("PhobosTriage_SectionStacksDesc".Translate());
+        list.Check("PhobosTriage_GroupColonists".Translate(), ref s.stackColonist, d.stackColonist, "PhobosTriage_SettingStackGroupDesc".Translate());
+        list.Check("PhobosTriage_GroupSlaves".Translate(), ref s.stackSlave, d.stackSlave, "PhobosTriage_SettingStackGroupDesc".Translate());
+        list.Check("PhobosTriage_GroupPrisoners".Translate(), ref s.stackPrisoner, d.stackPrisoner, "PhobosTriage_SettingStackGroupDesc".Translate());
+        list.Check("PhobosTriage_GroupGuests".Translate(), ref s.stackGuest, d.stackGuest, "PhobosTriage_SettingStackGuestDesc".Translate());
+        list.SliderInt("PhobosTriage_SettingStacksAtOnce".Translate(s.stacksAtOnce.Named("COUNT")), ref s.stacksAtOnce, d.stacksAtOnce, 1, 20,
+            "PhobosTriage_SettingStacksAtOnceDesc".Translate());
     }
 
     static string GradeLabel(PartGrade grade) => grade switch

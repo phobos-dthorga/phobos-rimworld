@@ -61,6 +61,7 @@ public static partial class TriagePlanner
         ingredientsPresent.Clear();
         bestSurgeon.Clear();
         PartStock.Begin();
+        medicineFor.Clear();
         TriageSettings settings = TriageMod.Settings;
         PhobosTriageRulesDef rules = PhobosTriageRulesDef.Current;
         TriageBillLedger? ledger = TriageBillLedger.Current;
@@ -162,7 +163,7 @@ public static partial class TriagePlanner
         bool serumWanted = settings.enabled && settings.healerSerum && HealerSerum.Recipes.Count > 0 && careOk && !barred
             && AuthorityRule.Allows(authority, ConditionClass.Lethal) && entry.Worst != null && entry.WorstClass == ConditionClass.Lethal
             && HealerSerum.WouldMend(pawn, entry.Worst);
-        if (ledger != null) WithdrawStale(pawn, ledger, careOk, authority, serumWanted, partsWanted);
+        if (ledger != null) WithdrawStale(pawn, ledger, authority, serumWanted, partsWanted);
         var reading2 = new PatientReading(entry.HoursToDeath, entry.WorstClass, ConditionReader.LowestVital(pawn), entry.NeedsOperation, entry.Feasible);
         entry.Category = TriageRule.Categorise(reading2, bands);
         if (entry.Category == TriageCategory.Expectant && HealerSerum.Recipes.Count > 0)
@@ -325,12 +326,28 @@ public static partial class TriagePlanner
     }
 
     /// <summary>
+    /// Whether the person's medical care still allows an operation already ordered: never under no care, nor under no medicine when it
+    /// needs some (every kind of bill of ours since Medical 0.59.0). A bill nobody may do would only keep them in bed.
+    /// </summary>
+    static bool CareStillAllows(Pawn pawn, bool needsMedicine) => Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, needsMedicine);
+
+    static bool NeedsMedicine(RecipeDef recipe, HediffDef condition)
+    {
+        IReadOnlyList<OperationInfo> operations = OperationIndex.For(condition);
+        for (int i = 0; i < operations.Count; i++)
+        {
+            if (operations[i].Recipe == recipe) return operations[i].NeedsMedicine;
+        }
+        return false;
+    }
+
+    /// <summary>
     /// Withdraws our bills whose condition is gone, or that the player's care level or the pawn's authority no longer allows. A healer serum
     /// of ours names no condition, so it stays only while it is still wanted: the condition it would mend is still the one killing them. A
     /// replacement part of ours stays only while the part is missing and the person's settings still want it (Medical 0.40.0), and one for
-    /// a part still on the body only while the rule would still fit it (Medical 0.58.0).
+    /// a part still on the body only while the rule would still fit it (Medical 0.58.0); an empty stack of ours in the same way (0.59.0).
     /// </summary>
-    static void WithdrawStale(Pawn pawn, TriageBillLedger ledger, bool careOk, TriageAuthority authority, bool serumWanted, bool partsWanted)
+    static void WithdrawStale(Pawn pawn, TriageBillLedger ledger, TriageAuthority authority, bool serumWanted, bool partsWanted)
     {
         ledger.OnStack(pawn.BillStack, ownBills);
         for (int i = 0; i < ownBills.Count; i++)
@@ -343,8 +360,13 @@ public static partial class TriagePlanner
             }
             if (PartIndex.Of(bill.recipe) is { } part)
             {
-                bool wanted = IsBetterBill(pawn, bill) ? BetterBillStillWanted(pawn, bill, part, careOk) : PartBillStillWanted(pawn, bill, part, partsWanted, careOk);
+                bool wanted = IsBetterBill(pawn, bill) ? BetterBillStillWanted(pawn, bill, part) : PartBillStillWanted(pawn, bill, part, partsWanted);
                 if (!wanted) ledger.Withdraw(bill);
+                continue;
+            }
+            if (StackOperations.Of(bill.recipe) is { } stack)
+            {
+                if (!StackBillStillWanted(pawn, bill, stack)) ledger.Withdraw(bill);
                 continue;
             }
             Hediff? target = null;
@@ -356,7 +378,7 @@ public static partial class TriagePlanner
                     break;
                 }
             }
-            if (target == null || !careOk || !AuthorityRule.Allows(authority, classes[target])) ledger.Withdraw(bill);
+            if (target == null || !CareStillAllows(pawn, NeedsMedicine(bill.recipe, target.def)) || !AuthorityRule.Allows(authority, classes[target])) ledger.Withdraw(bill);
         }
     }
 }

@@ -1,7 +1,7 @@
 # Doctors cure failing parts and upgrade healthy ones (30 Dec 2026)
 
 **Status (30 Dec 2026):** built in D'thorga Medical 0.58.0: the four-step button, a grade for each group, cures, upgrades, the
-number at once and the order of service. Implants are a sketch with no go. Rows 3886 to 3891 wait for the owner.
+number at once and the order of service; from 0.59.0 a cure or an upgrade also waits for a good enough doctor (a slider, 85%). Implants are a sketch with no go. Rows 3886 to 3891 wait for the owner.
 
 ## Where it came from
 
@@ -126,7 +126,8 @@ not counted as stock, and its bill still is, so one part may be held back for a 
 
 Things added without replacing a part (a coagulator, a neurocalculator) are left out, by the owner's answer. There are hundreds
 across the owner's mods and many have drawbacks, so a slice for them would need a list the player ticks, by item, and a plan of
-its own.
+its own. **The shape is now built once**, for neural stacks (a mark, a tick for each group, a number at once), and a page to hold every such
+order is sketched beside it: [care that runs itself](stacks-and-standing-care.md#one-care-sheet-for-the-whole-colony-sv-s26-the-agents-lean).
 
 ## What a next game would need
 

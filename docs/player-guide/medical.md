@@ -89,8 +89,10 @@ first**.
   - **Where one is gone or failing**: a cataract, asthma, a blocked artery, a bad back or an old scar is cured with a new part.
   - **Also better ones for healthy parts**: a healthy or worse artificial part is swapped for one of the group's grade.
   - **A cure or an upgrade never goes above the group's grade**, never takes out anything else fitted, and puts only a few people in
-    bed at once (2; you set it). **Colonists are served first**, then slaves, prisoners and guests; a second button moves one person
+    bed at once (2; you set it). It takes a doctor with an 85% chance of success, about Medicine 9 (you set that too). **Colonists are served first**, then slaves, prisoners and guests; a second button moves one person
     to another group's grade and turn. **A body purist gets only natural parts**, unless you switch that off.
+- **Empty neural stacks, with Altered Carbon 2** (Settings, Triage; off for everyone): tick a group and the doctors fit one in everybody
+  there who has none, two at a time, if a doctor is good enough, as above. A button on each person makes an exception either way. Your own operation on a neck goes first.
 - **Oxygen, rest and time are not operations**: carbon monoxide or burn shock is tagged, but nothing is queued. **No surgery in a
   hyperbaric chamber.** Addictions are left to the drug, your policy and time.
 - **More Injuries' brain-damage therapy uses glitterworld medicine**, so someone set to any repair may have it queued.

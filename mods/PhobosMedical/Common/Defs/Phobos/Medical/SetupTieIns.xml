@@ -24,6 +24,12 @@
   </Phobos.Framework.Setup.PhobosTieInDef>
 
   <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_MedicalAlteredCarbon</defName>
+    <description>Our doctors can fit its empty neural stacks by themselves in the groups of people you choose. Off until you choose.</description>
+    <packageIds><li>hlx.UltratechAlteredCarbon</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_MedicalCombatExtended</defName>
     <description>Its smoke inhalation is treated with oxygen and a nebuliser, and its incendiary burns as small, deep burns.</description>
     <packageIds><li>CETeam.CombatExtended</li></packageIds>

@@ -2,7 +2,8 @@
 
 **Status (30 Dec 2026):** planned, none built. **Has its go:** sv-s2 (who a person is, first), sv-s3 (life support), sv-s4 (casts
 on our links) and sv-s6 (the stack beacon), both after sv-s2, and sv-s19 (asking a captured mind). sv-s20 (the trial sleeve) comes
-with the fine chemicals' trials, fc-s12. **Waits on:** sv-s7 (backup by link) has "not yet"; sv-s21 stays a sketch.
+with the fine chemicals' trials, fc-s12. **Waits on:** sv-s7 (backup by link) has "not yet"; sv-s21 stays a sketch. **Built elsewhere:** the doctors fit empty stacks in the living by
+themselves (sv-s23, Medical 0.59.0), and SV139 on are in [its record](../medical/stacks-and-standing-care.md).
 
 **The owner's go to plan** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **The go to build is each slice's own card**, below.
 

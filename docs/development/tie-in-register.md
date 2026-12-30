@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **132 tie-in folders across eleven mods** (recounted 30 Dec 2026: Vehicles 37, Patches 37, Factory Additions 16, Framework 16,
-  Medical 7, Farming 2, Chemistry 2, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 176 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **133 tie-in folders across eleven mods** (recounted 30 Dec 2026: Vehicles 37, Patches 37, Factory Additions 16, Framework 16,
+  Medical 8, Farming 2, Chemistry 2, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 177 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -111,6 +111,7 @@ All XML; the code is in the Framework.
 | Vanilla Gravship Expanded | The whole piped-oxygen chain (hyperbaric chamber, electrolyser, bedside stand, trolley, field kit, research); a one-time recommendation letter when it is missing | XML + C# | `Mods/VanillaGravshipExpanded`, `RecommendationService.cs` |
 | Dubs Bad Hygiene | The safety shower and electrolyser draw plumbed water; its showers and baths count as safety showers; its washing decontaminates | C# + XML | `Mods/DubsBadHygiene` |
 | Combat Extended | Its incendiary burn joins our burn care; its smoke inhalation counts as bronchospasm and needs oxygen | XML | `Mods/CombatExtended` |
+| Altered Carbon 2 (`hlx.UltratechAlteredCarbon`) | Triage fits its empty neural stack in the living people of the groups the player ticks; never a stack that holds a mind (0.59.0, SV139 to SV144) | XML mark read by C# | `Mods/AlteredCarbon`, `Triage/Services/TriagePlanner.Stacks.cs` |
 | Useful Marks (`Andromeda.UsefulMarks`) | Triage tags show as its marks; our overlay stands down | C# | `Mods/UsefulMarks/1.7` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | The radiation control line and its designators; potassium iodide taken before going in (0.16.0, SD21) | XML (+ Framework C#) | `Mods/Rimatomics` |
 | VFE Medical (`vanillaexpanded.vfemedical`) | Its intravenous drip stand keeps a burn-shock patient on fluids (0.16.0, SD23) | XML list read by C# | `BurnsAndSmoke/Rules.xml` |

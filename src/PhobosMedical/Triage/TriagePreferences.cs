@@ -39,6 +39,19 @@ public static class TriagePreferences
         new[] { "PhobosTriage_LayerOwn", "PhobosTriage_LayerColonists", "PhobosTriage_LayerSlaves", "PhobosTriage_LayerPrisoners", "PhobosTriage_LayerGuests" },
         _ => 0, pawn => StepOf(pawn) > PartsStep.Off, PartsIconPath);
 
+    /// <summary>
+    /// Whether the doctors fit an empty stack in this person (Medical 0.59.0; the owner's card of 30 Dec 2026, "By group, plus a button"):
+    /// no or yes, the default from the person's group. Shown only on someone who could be given one, so nobody keeps a button with nothing left to
+    /// decide. Registered only where a mod has such an operation. Saved by index, never reorder.
+    /// </summary>
+    public static readonly PatientPreference Stack = new(
+        "PhobosTriage_Stack", "PhobosTriage_StackLabel", "PhobosTriage_StackDesc",
+        new[] { "PhobosTriage_StackNo", "PhobosTriage_StackYes" },
+        StackDefaultFor, StackOperations.CouldHave, StackOperations.Exist ? StackOperations.All[0].Extension.buttonIcon : null);
+
+    /// <summary>Whether this person is to have a stack: their own choice, else their group's.</summary>
+    public static bool StackWanted(Pawn pawn) => TriageMod.Settings.enabled && PatientPreferences.Choice(pawn, Stack) > 0;
+
     /// <summary>How far the doctors may go with parts for this person: their own choice, else their group's.</summary>
     public static PartsStep StepOf(Pawn pawn) => TriageMod.Settings.enabled ? (PartsStep)PatientPreferences.Choice(pawn, Parts) : PartsStep.Off;
 
@@ -58,10 +71,13 @@ public static class TriagePreferences
         PatientPreferences.Register(Authority);
         PatientPreferences.Register(Parts);
         PatientPreferences.Register(Layer);
+        if (StackOperations.Exist) PatientPreferences.Register(Stack);
         PatientPreferences.RegisterInspectLine(TriageText.InspectLine);
     }
 
     static int DefaultFor(Pawn pawn) => (int)TriageMod.Settings.DefaultFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist);
+
+    static int StackDefaultFor(Pawn pawn) => StackOperations.GroupOf(pawn) is { } group && TriageMod.Settings.StackFor(group) ? 1 : 0;
 
     static int PartsDefaultFor(Pawn pawn) => (int)TriageMod.Settings.StepFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist);
 }

@@ -5,7 +5,8 @@
   "title": "Altered Carbon 2 tie-ins: minds on our links, bodies kept by our machines",
   "records": [
    "docs/development/other-mods/altered-carbon-tie-ins.md",
-   "docs/development/other-mods/altered-carbon-plans.md"
+   "docs/development/other-mods/altered-carbon-plans.md",
+   "docs/development/medical/stacks-and-standing-care.md"
   ]
  },
  "slices": [
@@ -336,6 +337,89 @@
    "rows": [
     "SV40",
     "SV116"
+   ]
+  },
+  {
+   "id": "sv-s23",
+   "name": "Empty stacks fitted in the living by the doctors, by group and by a button on each person",
+   "state": "firm",
+   "go": {
+    "date": "2026-12-30",
+    "words": "Fit empty stacks in the living though I do wish to explore the other two options"
+   },
+   "rows": [
+    "SV139-SV144"
+   ],
+   "touches": [
+    "src/PhobosMedical/Triage/",
+    "mods/PhobosMedical/Mods/AlteredCarbon/",
+    "record: docs/development/medical/stacks-and-standing-care.md"
+   ],
+   "tests": [
+    "3931",
+    "3932",
+    "3933",
+    "3934",
+    "3935",
+    "3936",
+    "3937",
+    "3950"
+   ],
+   "built": [
+    {
+     "mod": "PhobosMedical",
+     "version": "0.59.0"
+    }
+   ]
+  },
+  {
+   "id": "sv-s24",
+   "name": "The dead brought back by standing order: who, sleeves kept ready, which sleeve, never two of one person",
+   "state": "sketch",
+   "after": [
+    "sv-s2",
+    "sv-s26"
+   ],
+   "waits": [
+    "a plan of its own and the owner's go"
+   ],
+   "rows": [
+    "SV149-SV154"
+   ],
+   "touches": [
+    "record: docs/development/medical/stacks-and-standing-care.md"
+   ]
+  },
+  {
+   "id": "sv-s25",
+   "name": "Casting bodies: receivers in a share of the ready sleeves, never in people by group",
+   "state": "sketch",
+   "after": [
+    "sv-s4",
+    "sv-s24"
+   ],
+   "waits": [
+    "a plan of its own and the owner's go"
+   ],
+   "rows": [
+    "SV155-SV157"
+   ],
+   "touches": [
+    "record: docs/development/medical/stacks-and-standing-care.md"
+   ]
+  },
+  {
+   "id": "sv-s26",
+   "name": "One care sheet for the whole colony: groups by standing orders, who waits and why, a reserve of each item",
+   "state": "sketch",
+   "waits": [
+    "its plan, which the owner chose to have written next (card of 30 Dec 2026), and then their go"
+   ],
+   "rows": [
+    "SV145-SV148"
+   ],
+   "touches": [
+    "record: docs/development/medical/stacks-and-standing-care.md"
    ]
   }
  ]

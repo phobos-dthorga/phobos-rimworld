@@ -1,6 +1,7 @@
 # Altered Carbon 2 and our mods: minds on our links, bodies kept by our machines, and minds held (27 Dec 2026)
 
-**Status (30 Dec 2026):** design only. **Built:** nothing in the game; the checks (sv-s1) are done and the nine cards are
+**Status (30 Dec 2026):** nothing of this record is in the game; one later idea is, [empty stacks fitted by the
+doctors](../medical/stacks-and-standing-care.md) (sv-s23, Medical 0.59.0). The checks (sv-s1) are done and the nine cards are
 answered. The owner's picks are planned in the plans record, which is right wherever the two differ. **Not built:** all of it;
 fourteen slices are still sketches. **Waits on:** the owner's word for each sketch. The other mod has a big update coming: read it
 again before building.
