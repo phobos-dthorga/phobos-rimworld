@@ -102,13 +102,48 @@
       "id": "cc-s5",
       "name": "Start a session from the queue: a saved handoff opens as a Claude Code tab in VS Code with its words filled in, and the person presses Enter. A start with no window is not part of it",
       "state": "firm",
-      "go": {"date": "2026-12-31", "words": "By card: Go: open in VS Code, I press Enter"}
+      "go": {"date": "2026-12-31", "words": "By card: Go: open in VS Code, I press Enter"},
+      "rows": ["CC37-CC45"],
+      "tests": [{"repository": "phobos-companion", "row": "88"}, {"repository": "phobos-companion", "row": "89"}, {"repository": "phobos-companion", "row": "92"}],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/handoff_page.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_plan.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/kit_settings.py"},
+        {"repository": "phobos-modkit", "path": "docs/design-progress.md"},
+        {"repository": "phobos-companion", "path": "src/lib/sessions/"},
+        {"repository": "phobos-companion", "path": "src/lib/designs/HandoffPanel.svelte"},
+        {"repository": "phobos-companion", "path": "src-tauri/src/handoff_queue.rs"},
+        {"repository": "phobos-companion", "path": "src-tauri/core/src/session_panel.rs"},
+        {"repository": "phobos-companion", "path": "src-tauri/core/src/editors.rs"},
+        {"repository": "phobos-companion", "path": "config/editors.json"},
+        {"repository": "phobos-companion", "path": "docs/starting-and-speaking.md"},
+        {"repository": "phobos-companion", "path": "guide/task-start-handoff.md"}
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.382.0"}, {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.244.0"}]
     },
     {
       "id": "cc-s6",
       "name": "Speak to a session: the Companion keeps the words in a record of its own, and a hook hands the session one line naming the sender and where they are",
       "state": "firm",
-      "go": {"date": "2026-12-31", "words": "By card: Go: a pointer, read at its next step"}
+      "go": {"date": "2026-12-31", "words": "By card: Go: a pointer, read at its next step"},
+      "rows": ["CC46-CC59"],
+      "tests": [{"repository": "phobos-companion", "row": "90"}, {"repository": "phobos-companion", "row": "91"}, {"repository": "phobos-companion", "row": "92"}],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/messages.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/night_story.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/kit_settings.py"},
+        {"repository": "phobos-modkit", "path": "docs/messages.md"},
+        {"repository": "phobos-companion", "path": "src/lib/sessions/"},
+        {"repository": "phobos-companion", "path": "src/lib/story/"},
+        {"repository": "phobos-companion", "path": "src-tauri/src/messages_page.rs"},
+        {"repository": "phobos-companion", "path": "docs/starting-and-speaking.md"},
+        {"repository": "phobos-companion", "path": "guide/task-message-session.md"}
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.382.0"}, {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.244.0"}]
     },
     {
       "id": "cc-s7",
@@ -211,7 +246,7 @@
     },
     {
       "id": "cc-s11",
-      "name": "A third agent program, after Codex: a short trial on a real computer first. Researched 31 Dec 2026; the owner's card cc-third-program chooses which",
+      "name": "GitHub Copilot CLI as the third agent program, after Codex: a short trial on a real computer first (the owner's choice, 31 Dec 2026)",
       "state": "sketch"
     },
     {
@@ -237,7 +272,9 @@
       "id": "cc-s14",
       "name": "The first words for the new identity: the README, the installer's description, About and Home say agent sessions first. The owner's card cc-first-words says when",
       "state": "firm",
-      "go": {"date": "2026-12-31", "words": "By card: Now"}
+      "go": {"date": "2026-12-31", "words": "By card: Now"},
+      "tests": [{"repository": "phobos-companion", "row": "84"}],
+      "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.243.0"}]
     },
     {
       "id": "cc-s15",
@@ -247,30 +284,78 @@
     },
     {
       "id": "cc-s16",
-      "name": "A Linux build (the release audit's C2): a Python to carry, an AppImage that updates, and the window's no-network promise proved again. The owner's card cc-next-system says when",
-      "state": "sketch"
+      "name": "The Companion on Linux, with its window: a Python to carry, an AppImage that updates, and the promise of no network proved again (the release audit's C2)",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: Linux next, before signing; then, of the window and the records that name their PC: Both"},
+      "touches": [
+        {"repository": "phobos-companion", "path": ".github/workflows/"},
+        {"repository": "phobos-companion", "path": "src-tauri/tauri.conf.json"},
+        {"repository": "phobos-companion", "path": "scripts/"},
+        {"repository": "phobos-companion", "path": "docs/linux-and-servers.md"},
+        {"repository": "phobos-companion", "path": "docs/releases.md"}
+      ]
     },
     {
       "id": "cc-s17",
-      "name": "Being found: a winget entry, and the lines for working together as a Claude Code plugin from a marketplace of our own. The owner's card cc-marketplace",
-      "state": "sketch"
+      "name": "Being found: the lines for working together as a Claude Code plugin from a small public marketplace of our own, and later a winget entry",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: A small new repository, and go"},
+      "pieces": [
+        {
+          "id": "cc-s17.1",
+          "name": "The trial, in a settings folder of its own, and what it found. The plugin is built if the trial is clean",
+          "touches": [
+            {"repository": "phobos-companion", "path": "docs/session-plugin.md"}
+          ]
+        },
+        {
+          "id": "cc-s17.2",
+          "name": "The plugin and its marketplace, made by the kit from its own table and checked by the maker's own command",
+          "after": ["cc-s17.1"],
+          "rows": ["CC60-CC64", "CC66-CC69"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"}
+          ]
+        },
+        {
+          "id": "cc-s17.3",
+          "name": "The set-up panel shows the one command, and tells the plugin and the lines apart",
+          "after": ["cc-s17.2"],
+          "rows": ["CC65"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/sessions/"},
+            {"repository": "phobos-companion", "path": "guide/task-sessions-together.md"}
+          ]
+        },
+        {
+          "id": "cc-s17.4",
+          "name": "A winget entry, so the Companion is installed by one command. The owner is asked before it is sent in",
+          "touches": [
+            {"repository": "phobos-companion", "path": "docs/releases.md"}
+          ]
+        }
+      ]
     },
     {
       "id": "cc-s18",
       "name": "A way to give: a Sponsor link in About and the README. The owner's card cc-giving chooses where",
       "state": "firm",
-      "go": {"date": "2026-12-31", "words": "By card: GitHub Sponsors and I believe Patreon might be a good fit"}
+      "go": {"date": "2026-12-31", "words": "By card: GitHub Sponsors and I believe Patreon might be a good fit"},
+      "tests": [{"repository": "phobos-companion", "row": "86"}],
+      "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.243.0"}]
     },
     {
       "id": "cc-s19",
-      "name": "A first paid extra: written down only, and not before SignPath has answered. The owner's card cc-extra-first",
+      "name": "A first paid extra. What is built stays free; what is paid is planned in a private repository, and SignPath is asked first",
       "state": "sketch"
     },
     {
       "id": "cc-s20",
       "name": "The page list for a person with no game: the pages about games as one folded area. The owner's card cc-game-pages",
       "state": "firm",
-      "go": {"date": "2026-12-31", "words": "By card: Fold Play into one line"}
+      "go": {"date": "2026-12-31", "words": "By card: Fold Play into one line"},
+      "tests": [{"repository": "phobos-companion", "row": "85"}],
+      "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.243.0"}]
     },
     {
       "id": "cc-s21",
@@ -289,6 +374,30 @@
         {"repository": "phobos-modkit", "path": "python/__main__.py"}
       ],
       "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.381.0"}]
+    },
+    {
+      "id": "cc-s22",
+      "name": "Each of the tool kit's records names the PC that wrote it, so several PCs can be told apart later",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card, of the window on Linux and this: Both"},
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/claims_run.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/file_lock.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/night_story.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/landing.py"}
+      ]
+    },
+    {
+      "id": "cc-s23",
+      "name": "A home server that works at night: the kit tried on one Linux box by hand, with no door; then a small program with no window, always away",
+      "state": "sketch"
+    },
+    {
+      "id": "cc-s24",
+      "name": "Several PCs in one view, reading only",
+      "state": "sketch"
     }
   ]
 }

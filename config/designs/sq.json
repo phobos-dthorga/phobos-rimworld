@@ -54,17 +54,37 @@
       "state": "firm",
       "go": "waits",
       "after": ["sq-s5"],
-      "rows": ["SQ15-SQ23"],
-      "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/decisions.py"}]
+      "rows": ["SQ15-SQ23", "SQ36"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/decisions.py"}
+      ]
     },
     {
       "id": "sq-s7",
-      "name": "Notes to the phone with quiet hours, and a setting for what a locked phone may show, starting at how many",
+      "name": "Notes when something needs the person: by e-mail first, which needs no phone app, then by the app itself",
       "state": "firm",
-      "go": "waits",
-      "after": ["sq-s5"],
-      "waits": ["The owner's answer to the card sq-notes-route in phobos-companion"],
-      "rows": ["SQ31-SQ33"]
+      "go": {"date": "2026-12-31", "words": "By card, of the notes by e-mail: Yes, go"},
+      "pieces": [
+        {
+          "id": "sq-s7.1",
+          "name": "A note by e-mail from an account the person chooses: how many things wait, one an hour at most, quiet hours, off until switched on",
+          "rows": ["SQ37-SQ47"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/online.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
+            {"repository": "phobos-companion", "path": "src/lib/settings/"},
+            {"repository": "phobos-companion", "path": "docs/notes-by-mail.md"},
+            {"repository": "phobos-companion", "path": "docs/privacy.md"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"}
+          ]
+        },
+        {
+          "id": "sq-s7.2",
+          "name": "Notes by the app itself, looking every 15 minutes at best, and the setting for what a locked phone shows. Built with the app; the go was for the e-mail",
+          "after": ["sq-s5"],
+          "rows": ["SQ31-SQ33"]
+        }
+      ]
     },
     {
       "id": "sq-s8",
@@ -76,15 +96,14 @@
     },
     {
       "id": "sq-s9",
-      "name": "Handing the Android app out: a signed file on GitHub, Google's registration, the Guide and the privacy page. The owner alone makes and holds the app's key",
+      "name": "Handing the Android app out: a signed file on GitHub, the Guide and the privacy page. The relay's makers are asked first; registering with Google is not yet (the owner's answer). The owner alone makes and holds the app's key",
       "state": "firm",
       "go": "waits",
-      "after": ["sq-s6"],
-      "waits": ["The owner's answer to the card sq-android-register in phobos-companion"]
+      "after": ["sq-s6"]
     },
     {
       "id": "sq-s10",
-      "name": "The iPhone, by the way the card sq-iphone-route chooses",
+      "name": "The iPhone, looked at again after March 2027 (the owner's answer)",
       "state": "sketch"
     },
     {
@@ -100,6 +119,11 @@
     {
       "id": "sq-s13",
       "name": "Open in Claude, for talking to one session, and sending a question to the phone as a second choice while away",
+      "state": "sketch"
+    },
+    {
+      "id": "sq-s14",
+      "name": "A home server as the phone's always-on end: it keeps each PC's last summary, and an answer until that PC wakes",
       "state": "sketch"
     }
   ]
