@@ -1,0 +1,51 @@
+{
+  "file": "hot-metal-goods-two-1.png",
+  "sha256": "ee1e3415782c00533b113406c3184cdc7824c72e7b8138d0b655390f3d0be5c4",
+  "date": "2026-12-31T16:28:10",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as things lying on the ground are drawn in the game RimWorld. Image 1 is our approved stack of cement sacks from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nSquare canvas holding a SHEET OF 9 SEPARATE OBJECTS in 3 equal columns and 3 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, FURNACE SLAG: glassy, frothy, sharp-edged grey-green lumps full of small round holes. Left: two lumps. Middle: a small heap of five. Right: a large heap of about eleven.\nMIDDLE ROW, WOOD TAR: short fat wooden kegs with black iron hoops, each with thick shiny black tar dribbled down one side. Left: one keg, its lid off, full of shiny black tar. Middle: three closed kegs. Right: a pile of six closed kegs.\nBOTTOM ROW, left: one large round-bellied pale green GLASS BOTTLE with a cork, in an open wooden crate. Middle: two square tin CANS side by side, painted faded violet, with screw caps and wire handles. Right, seen from STRAIGHT ABOVE and not from the side: a small square steel FILTER BOX with a bolted lid with five even slots, and one short thick round duct with a flange coming straight out of its left side.\n\nThe things must be told apart at once when drawn only 64 pixels wide.\n\nMaterials: grey-green glassy slag, honey-coloured wood, black iron, shiny black tar, pale green glass, raw wood, faded violet painted tin, worn grey steel.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo symbols, fire, glow, sparkle or smoke. No people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 1,
+  "size": [
+    1536,
+    1536
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-wave-two-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 609,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 545
+    },
+    "output_tokens": 2511,
+    "output_tokens_details": {
+      "image_tokens": 2511,
+      "text_tokens": 0
+    },
+    "total_tokens": 3120
+  },
+  "cost_usd": 0.0786,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1536",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1536
+  ],
+  "seconds": 46.5,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+      "sha256": "f060a709786a57953448111557455df9ee783eca5621d8fe7a044b10b34966f8",
+      "role": "our approved stack of cement sacks from the same game: match its view, outline weight and shading only; do not copy its sacks"
+    }
+  ]
+}

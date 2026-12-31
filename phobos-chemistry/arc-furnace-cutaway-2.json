@@ -1,0 +1,51 @@
+{
+  "file": "arc-furnace-cutaway-2.png",
+  "sha256": "8a891198487b8df80268835f6fa850c417463c508e0d6a3b79252dade0253f2e",
+  "date": "2026-12-31T16:20:00",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's ELECTRIC ARC FURNACE, which melts scrap steel with three great sticks of carbon, cut open so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height. IN THE MIDDLE, largest: a wide round-bottomed FURNACE BOWL of thick steel lined with a thick layer of pale cream firebrick, covered by a low domed steel lid lined with cream brick; inside is one big wide empty hollow, rounded below and gently domed above. THREE straight vertical solid charcoal-black round ELECTRODES, side by side with clear gaps, come down through the lid and hang in the hollow, their flat lower ends well above its floor, drawn in front of it. Above the lid each is gripped by a dull copper clamp on a steel arm; the three arms run left to one thick upright steel MAST standing on the floor, with thick black cables hanging in smooth loops to a closed TRANSFORMER cabinet of muted dark green steel with cooling fins at the FAR LEFT. AT THE RIGHT of the bowl: an open steel POURING SPOUT lined with cream brick, sloping gently down to the right over a brick-lined pit in the floor that holds one square iron mould cut open with its own small empty hollow. FROM THE LID, near its right side, a wide steel FUME PIPE, cut open along its whole length, rises and bends right to leave at the picture's right edge, with one long empty hollow. The bowl rests on two thick curved steel rockers on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the furnace bowl behind and below the electrodes, the inside of the fume pipe, and the inside of the mould. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: worn grey steel with bolted flanges, muted dark green painted steel, pale cream firebrick, charcoal-black carbon, dull copper, pale concrete, one small faded safety-orange band on the mast. Rich, careful detail in the bricks and bolts.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparks, lightning, molten metal, smoke, steam or scrap. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-yard-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2260,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 724
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3632
+  },
+  "cost_usd": 0.0571,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 52.3,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
