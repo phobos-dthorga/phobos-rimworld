@@ -19,17 +19,20 @@
       "id": "sq-s2",
       "name": "The tool kit's phone summary: what needs the person, sessions, the line, the night and the PC, made only from reports marked reads, with a fixed size at most and no paths",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-31", "words": "By card, of what else to build in this batch: Phone summary"},
       "rows": ["SQ5-SQ8"],
-      "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/phone_summary.py"}]
+      "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/phone_summary.py"}],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.384.0"}]
     },
     {
       "id": "sq-s3",
       "name": "The Companion stays by the clock when its window is closed, by a setting, and an update still arrives. Useful with no phone",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-31", "words": "By card, of what else to build in this batch: Stay by the clock"},
       "rows": ["SQ28-SQ30"],
-      "touches": [{"repository": "phobos-companion", "path": "src-tauri/src/updates.rs"}, {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"}]
+      "touches": [{"repository": "phobos-companion", "path": "src-tauri/src/updates.rs"}, {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"}],
+      "tests": [{"repository": "phobos-companion", "row": "95"}, {"repository": "phobos-companion", "row": "96"}, {"repository": "phobos-companion", "row": "99"}, {"repository": "phobos-companion", "row": "100"}],
+      "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.246.0"}]
     },
     {
       "id": "sq-s4",
@@ -76,7 +79,9 @@
             {"repository": "phobos-companion", "path": "docs/notes-by-mail.md"},
             {"repository": "phobos-companion", "path": "docs/privacy.md"},
             {"repository": "phobos-companion", "path": "AGENTS.md"}
-          ]
+          ],
+          "tests": [{"repository": "phobos-companion", "row": "97"}, {"repository": "phobos-companion", "row": "98"}],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.246.0"}]
         },
         {
           "id": "sq-s7.2",

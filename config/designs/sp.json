@@ -220,7 +220,7 @@
       "id": "sp-s6",
       "name": "The start: the manifest kept between starts, the whole start timed, and the Follow along panel behind the page",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-31", "words": "By card, of what else to build in this batch: Faster start"},
       "after": ["sp-s1", "cg-s1", "cg-s3"],
       "rows": ["SP8", "SP27", "SP28", "SP29"],
       "pieces": [
@@ -232,7 +232,9 @@
             {"repository": "phobos-companion", "path": "src-tauri/core/src/kit.rs"},
             {"repository": "phobos-companion", "path": "src-tauri/core/src/tests/kit.rs"},
             {"repository": "phobos-companion", "path": "docs/architecture.md"}
-          ]
+          ],
+          "tests": [{"repository": "phobos-companion", "row": "102"}],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.246.0"}]
         },
         {
           "id": "sp-s6.2",
@@ -244,7 +246,9 @@
             {"repository": "phobos-companion", "path": "src/lib/shell/openings.ts"},
             {"repository": "phobos-companion", "path": "src/lib/about/"},
             {"repository": "phobos-companion", "path": "locales/"}
-          ]
+          ],
+          "tests": [{"repository": "phobos-companion", "row": "102"}],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.246.0"}]
         },
         {
           "id": "sp-s6.3",
@@ -256,7 +260,8 @@
             {"repository": "phobos-companion", "path": "src/lib/editors/FollowAlong.svelte"},
             {"repository": "phobos-companion", "path": "src/lib/connections/"},
             {"repository": "phobos-companion", "path": "src/lib/shell/openings.ts"}
-          ]
+          ],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.246.0"}]
         },
         {
           "id": "sp-s6.4",

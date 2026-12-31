@@ -1,8 +1,8 @@
 # D'thorga Companion's own speed: pages kept in memory, and where else it can be faster (22 Dec 2026)
 
 **Status (30 Dec 2026):** partly built. **Built:** every page's opening timed, pages kept in memory, more answers kept, one look
-for changes, and the tools ready before they are asked (sp-s1 to sp-s5). **Not built:** a quicker start, with the Follow along
-panel loading behind the page (sp-s6); five sketches (sp-s7 to sp-s11). **Waits on:** the owner's go for sp-s6.
+for changes, the tools ready before they are asked, and a quicker start with the Follow along panel behind the page (sp-s1 to sp-s6;
+D'thorga Companion 0.246.0). **Not built:** five sketches (sp-s7 to sp-s11).
 
 This is about **how fast D'thorga Companion itself is**. How fast the *game* runs is Companion's Performance page
 (phobos-companion's `docs/performance.md`) and [performance savings](performance-savings.md).
@@ -457,7 +457,12 @@ PC, other work running [C]. The plan's figures above were another hour's, so com
 
 ### SP8. The start (planned 23 Dec 2026)
 
-**Nothing of this is built, and `sp-s6` has no go.** Its two cards are answered ([the answers](#two-more-for-sp-s6-answered-23-dec-2026-o)). Everything marked [C] was
+**Built 31 Dec 2026** in D'thorga Companion 0.246.0 (the owner's go that day). Two things came out otherwise than planned:
+
+- **One copy of the list is shared** (SP27). Copying the whole of it for an ask took 8 to 11 ms, and 5 ms to let go of; reading it from the file takes 13 ms, once.
+- **The panel has a lane of its own** (SP29), behind the page and before readings ahead, in place of the front of the reading-ahead lane.
+
+Its two cards are answered ([the answers](#two-more-for-sp-s6-answered-23-dec-2026-o)). Everything marked [C] was
 read or timed on 23 Dec 2026.
 
 **The answer first:** both things SP8 named turn out to be small. **The start waits for something else: one kit run, the manifest, made alone

@@ -1,9 +1,9 @@
 # The Companion as a coordination centre: where its design records are (30 Dec 2026)
 
 **Status (31 Dec 2026):** **built**, and waiting for the owner to see them: the night's story, the coordinator, a first run with no game,
-handoffs that wait to be started, and messages left for a session (D'thorga Companion 0.244.0). **With a go, not built**: Linux (cc-s16),
-records that name their PC (cc-s22), and the plugin (cc-s17). **Codex's trial waits for the owner** (cc-s7.1, `K:\codex-trial`), and
-cc-s12 waits for its results. The question to SignPath (cc-s15) is the owner's to send.
+handoffs that wait to be started, messages for a session, records that name their PC, and a Claude Code plugin (D'thorga Companion 0.237.0 to
+0.246.0). **With a go, not built**: Linux (cc-s16). A winget entry (cc-s17.4) waits for the owner's word. **Codex's trial waits for the owner**
+(cc-s7.1, `K:\codex-trial`), and cc-s12 for its results. The question to SignPath (cc-s15) is theirs to send.
 
 **The records are in phobos-companion**, since the work is the Companion's and the tool kit's:
 

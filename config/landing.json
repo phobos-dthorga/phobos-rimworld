@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "description": "How a session's finished work lands on main from here: phobos-modkit's land command (its docs/landing.md; scripts/AGENTS.md says when). The gate is the one AGENTS.md names; items are lists joined by their numbers, never line by line.",
   "gate": {"run": ["{python}", "scripts/check-all.py"]},
+  "quick": {"run": ["{python}", "scripts/check-all.py", "--quick"]},
+  "adds": [{"path": "config/doc-budget.json", "line": "^ +\"[^\"]+\": (\\d+),?$"}],
   "prepare": [{"run": ["{python}", "scripts/doc-tables.py", "--write"]}],
   "lend": [".local/install-settings.json"],
   "items": [

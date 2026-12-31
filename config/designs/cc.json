@@ -306,7 +306,8 @@
           "name": "The trial, in a settings folder of its own, and what it found. The plugin is built if the trial is clean",
           "touches": [
             {"repository": "phobos-companion", "path": "docs/session-plugin.md"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.384.0"}]
         },
         {
           "id": "cc-s17.2",
@@ -315,7 +316,8 @@
           "rows": ["CC60-CC64", "CC66-CC69"],
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.384.0"}]
         },
         {
           "id": "cc-s17.3",
@@ -325,7 +327,9 @@
           "touches": [
             {"repository": "phobos-companion", "path": "src/lib/sessions/"},
             {"repository": "phobos-companion", "path": "guide/task-sessions-together.md"}
-          ]
+          ],
+          "tests": [{"repository": "phobos-companion", "row": "101"}],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.246.0"}]
         },
         {
           "id": "cc-s17.4",
@@ -387,7 +391,8 @@
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/night_story.py"},
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/landing.py"}
-      ]
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.384.0"}]
     },
     {
       "id": "cc-s23",
