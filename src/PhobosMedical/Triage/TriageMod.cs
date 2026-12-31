@@ -64,7 +64,7 @@ public class TriageSettings : ModSettings
     /// <summary>How many people on a map may wait for or have a stack fitted at once, apart from cures and upgrades (the owner's card: "A
     /// number of its own, 2 to start").</summary>
     public int stacksAtOnce = 2;
-    /// <summary>The Care button on the bottom bar, which opens the care sheet (Medical 0.64.0; the owner's card of 31 Dec 2026, "Yes, shown at first").</summary>
+    /// <summary>The Healthcare button on the bottom bar, which opens the Healthcare page (Medical 0.64.0; the owner's card of 31 Dec 2026, "Yes, shown at first").</summary>
     public bool careButton = true;
 
     public bool StackFor(PatientGroup group) => group switch
@@ -201,7 +201,7 @@ public static class TriageMod
         else if (!Settings.enabled) report.Off("empty stacks fitted on the doctors' own", "setting");
         else report.On("empty stacks fitted on the doctors' own: colonists " + YesNo(Settings.stackColonist) + ", slaves " + YesNo(Settings.stackSlave)
             + ", prisoners " + YesNo(Settings.stackPrisoner) + ", guests " + YesNo(Settings.stackGuest) + "; " + Settings.stacksAtOnce + " at once");
-        report.On("the care sheet: " + CareSheet.Orders.Count + " columns" + (Settings.careButton ? "" : ", with no button on the bottom bar"));
+        report.On("the Healthcare page: " + CareSheet.Orders.Count + " columns" + (Settings.careButton ? "" : ", with no button on the bottom bar"));
         if (Settings.messages) report.On("messages"); else report.Off("messages", "setting");
         return report;
     }

@@ -2,7 +2,7 @@
 <Defs>
 
   <!--
-    The care sheet (Medical 0.64.0; docs/development/medical/care-sheet.md): each of these is one of its columns, a thing the doctors may do
+    The Healthcare page (Medical 0.64.0; docs/development/medical/care-sheet.md): each of these is one of its columns, a thing the doctors may do
     without orders. Another mod adds a column with one of these and a CareOrderWorker of its own.
     A defName and an answer's place in its list are saved in colonies: never rename one, and add answers at the end only.
   -->
@@ -88,8 +88,8 @@
   <!-- On the bottom bar unless the setting hides it. No icon: the bar would show that in place of its name. It opens a window and has no tab of its own. -->
   <MainButtonDef>
     <defName>PhobosCare_Button</defName>
-    <label>care</label>
-    <description>The care sheet: what your doctors do without orders, for everybody, on one page, with who waits and what you are short of.</description>
+    <label>healthcare</label>
+    <description>What your doctors do without orders, for everybody, on one page, with who waits and what you are short of.</description>
     <workerClass>Phobos.Medical.Care.MainButtonWorker_PhobosCare</workerClass>
     <order>35</order>
   </MainButtonDef>
@@ -97,7 +97,7 @@
   <!-- No key at first: nearly every one is taken by the game or another mod. -->
   <KeyBindingDef>
     <defName>PhobosCare_Open</defName>
-    <label>open the care sheet</label>
+    <label>open healthcare</label>
     <category>Game</category>
   </KeyBindingDef>
 </Defs>

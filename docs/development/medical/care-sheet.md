@@ -1,8 +1,9 @@
-# The care sheet: one page for what the doctors do unasked
+# The Healthcare page (once the care sheet): what the doctors do unasked
 
-**Status (31 Dec 2026):** the sheet and groups of the player's own are built (`sv-s26.1` and `sv-s26.2`, D'thorga Medical 0.64.0), on the
+**Status (1 Jan 2027):** the sheet and groups of the player's own are built (`sv-s26.1` and `sv-s26.2`, D'thorga Medical 0.64.0), on the
 owner's card of 31 Dec 2026: "The sheet and your own groups". Not built: parts that wait, some kept back, one Care button, medicine by group
-(`sv-s26.3` to `sv-s26.6`). **Waits on:** a go for those, and the owner's word on rows 4010 to 4018. No question is open.
+(`sv-s26.3` to `sv-s26.6`). **Called Healthcare since Medical 0.65.0**
+(`sv-s26.7`). **Waits on:** a go for those, and the owner's word on rows 4010 to 4018 and 4294. No question is open.
 
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal, for the owner to revise, which is every row not marked
 otherwise; **[C]** read in the game's code or ours on 30 Dec 2026. Three plans were written apart and judged against each other; this is the
@@ -35,6 +36,17 @@ Every option offered is listed; the one chosen is in bold.
 | Nothing about the doctors' switch | With doctors' own operations switched off, the top line says that nothing here is done |
 
 **A new part is not in the waiting list yet**, so those two columns show no figure and say that nobody has counted. That is `sv-s26.3`.
+
+## The name (`sv-s26.7`, 1 Jan 2027)
+
+The owner [O]: "We might need to rename Care into Healthcare alongside it." By card the same day: **Healthcare everywhere**. Not chosen: only the
+button and the title · keep Care.
+
+- **What players see** says Healthcare: the button, the page, the menus, the setting and the guide. **This record says "care sheet" where it was
+  written before then**: the same page.
+- **What a save or a mod can hold keeps its first name**: `PhobosCare_*`, the Defs, the setting's own key, this file and the guide's page.
+- **A crowded bar says "Health"** [A]. Left alone, the game drops the vowels and says "Hlthcre" [C]. It has no field for a short name, so the button's own
+  worker puts ours where the game keeps what it made.
 
 ## In one line
 
@@ -227,6 +239,7 @@ logged once. **All of it lives in Medical**, its only user, until a second mod n
 | `sv-s26.4` | **Kept back**: a number for each order | The last one stays yours. Small |
 | `sv-s26.5` | **One Care button** on a person in place of up to four, with "Move to a group" | Fewer buttons |
 | `sv-s26.6` | **Medicine by group**: prevention, long-term care, their own pain relief | Costly drugs for the chosen |
+| `sv-s26.7`, built | **The name**: Healthcare everywhere | The page is about more than care, once the dead come back |
 
 `.3`, `.4` and `.6` need only `.1`; `.5` needs `.2`. In `.6` a cell is yes or no and starts as now; the colony-wide choice still says how.
 

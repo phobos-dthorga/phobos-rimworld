@@ -193,7 +193,7 @@ public sealed class CareSurvey
         }
         catch (System.Exception e)
         {
-            Log.ErrorOnce(MedicalMod.LogPrefix + " The care sheet could not read " + order.defName + ": " + e, order.shortHash ^ 0x43415245);
+            Log.ErrorOnce(MedicalMod.LogPrefix + " The Healthcare page could not read " + order.defName + ": " + e, order.shortHash ^ 0x43415245);
             return default;
         }
     }

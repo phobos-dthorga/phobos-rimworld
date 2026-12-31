@@ -1,23 +1,24 @@
-# The care sheet
+# Healthcare
 
 **One page for what your doctors do without orders, for everybody at once**: who is operated on, who is given new parts, who is fitted
-with a neural stack, who waits for one, and how many you are short of. Part of D'thorga Medical. [Back to Medical](medical.md).
+with a neural stack, who waits for one, and how many you are short of. Part of D'thorga Medical. It was called Care, or the care sheet, before 0.65.0. [Back to Medical](medical.md).
 
 ## Read this first (gotchas)
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#medical), for Medical.
 - **Clicking a cell changes nothing.** It opens that cell's answers below. Clicking an answer sets it, and **Undo** takes the last change back.
-- **From your first change, this colony keeps its own sheet.** The group settings on the Triage page are then for a new colony only; the
+- **From your first change, this colony keeps its own answers.** The group settings on the Triage page are then for a new colony only; the
   limits there (chance of death, chance of success, how many at once) go on for every colony.
-- **A person's own answer always wins** over the sheet. Set with the button on them, it stays until you choose **As their group**.
+- **A person's own answer always wins** over the page. Set with the button on them, it stays until you choose **As their group**.
 - **A new part or a stack goes home with somebody who is only staying a while.** They have a row of their own.
 - **Who waits for a new body part is not counted yet.** The page says so, rather than that nobody waits.
 
 ## Opening it
 
-- Press **Care** on the bottom bar. (Medical's settings, Triage: **Show the Care button on the bottom bar**.)
-- Or open a colonist's health tab, press the care button beside the medicine choice, and pick **Open the care sheet**.
-- Or give it a key: the game's Options, Controls, **open the care sheet**. It has none at first.
+- Press **Healthcare** on the bottom bar; it says **Health** where the bar is crowded. (Medical's settings, Triage: **Show the Healthcare
+  button on the bottom bar**.)
+- Or open a colonist's health tab, press the care button beside the medicine choice, and pick **Open Healthcare**.
+- Or give it a key: the game's Options, Controls, **open healthcare**. It has none at first.
 
 ## Reading it
 

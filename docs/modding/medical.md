@@ -391,7 +391,7 @@ empty mind-keeper in somebody, from stock, is marked by hand. Altered Carbon 2's
 - `objectedToBy` leaves a belief's holders out while beliefs are respected; `wishedForBy` serves its holders first within their group.
 - The per-person choice is saved as `PhobosTriage_Stack`: 0 no, 1 yes.
 
-**A column of the care sheet** (Medical 0.64.0, [record](../development/medical/care-sheet.md)): a standing order of yours, something
+**A column of the Healthcare page** (Medical 0.64.0, [record](../development/medical/care-sheet.md)): a standing order of yours, something
 doctors do unasked, stands beside ours with a Def and a small class.
 
 ```xml

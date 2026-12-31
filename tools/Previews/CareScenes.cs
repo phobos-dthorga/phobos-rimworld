@@ -9,7 +9,7 @@ using Verse;
 
 namespace Phobos.Previews;
 
-/// <summary>The care sheet (Medical 0.64.0), as its window draws it, less the window's own frame. Every person and figure is made up.</summary>
+/// <summary>The Healthcare page (Medical 0.64.0), as its window draws it, less the window's own frame. Every person and figure is made up.</summary>
 public sealed class CareScenes : IScenes
 {
     /// <summary>The window's 1200 by 820, less the game's margin.</summary>
@@ -17,7 +17,7 @@ public sealed class CareScenes : IScenes
 
     public void Add(SceneList scenes)
     {
-        scenes.Part("care-all", "The care sheet as it opens, with a group of the player's own", Size, rect => Draw(rect, Sheet() with { Lines = Everybody(true) }));
+        scenes.Part("care-all", "The Healthcare page as it opens, with a group of the player's own", Size, rect => Draw(rect, Sheet() with { Lines = Everybody(true) }));
         scenes.Part("care-cell", "One cell chosen: its answers, and who waits there", Size, rect => Draw(rect, Sheet() with
         {
             Row = 1, Column = 3,

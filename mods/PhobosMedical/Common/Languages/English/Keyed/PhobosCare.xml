@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- The care sheet (Medical 0.64.0): one page for what the doctors do unasked. -->
-  <PhobosCare_Title>Care</PhobosCare_Title>
-  <PhobosCare_Open>Open the care sheet</PhobosCare_Open>
-  <PhobosCare_NoMap>Open one of your places first. The care sheet is about the people there.</PhobosCare_NoMap>
+  <!-- The Healthcare page (Medical 0.64.0; called Care until 0.65.0): what the doctors do unasked. The keys keep their first name. -->
+  <PhobosCare_Title>Healthcare</PhobosCare_Title>
+  <!-- On the bottom bar when the whole name does not fit. -->
+  <PhobosCare_TitleShort>Health</PhobosCare_TitleShort>
+  <PhobosCare_Open>Open Healthcare</PhobosCare_Open>
+  <PhobosCare_NoMap>Open one of your places first. Healthcare is about the people there.</PhobosCare_NoMap>
   <PhobosCare_New>New group</PhobosCare_New>
   <PhobosCare_NewTip>Make a group of your own, such as your fighters or your doctors, with answers of its own. It is served before everybody else.</PhobosCare_NewTip>
   <PhobosCare_Undo>Undo</PhobosCare_Undo>
@@ -129,7 +131,7 @@
   <PhobosCare_HintStackYes>The doctors fit an empty stack, from your stock, in anyone here who has none. It keeps their mind, so that they can be given a new body after a death.</PhobosCare_HintStackYes>
 
   <!-- The settings window. -->
-  <PhobosCare_SettingButton>Show the Care button on the bottom bar</PhobosCare_SettingButton>
-  <PhobosCare_SettingButtonDesc>It opens the care sheet: what the doctors do without orders, for everybody, on one page. Without the button, a key of your choice in the game's controls opens it, and so does the care menu on anyone's health tab.</PhobosCare_SettingButtonDesc>
-  <PhobosCare_SettingsOwn>This colony keeps its own care sheet. How far the doctors go for each group below is for a new colony only; the limits below it are for every colony.</PhobosCare_SettingsOwn>
+  <PhobosCare_SettingButton>Show the Healthcare button on the bottom bar</PhobosCare_SettingButton>
+  <PhobosCare_SettingButtonDesc>It opens the Healthcare page: what the doctors do without orders, for everybody, on one page. Without the button, a key of your choice in the game's controls opens it, and so does the care menu on anyone's health tab.</PhobosCare_SettingButtonDesc>
+  <PhobosCare_SettingsOwn>This colony has its own answers on the Healthcare page. How far the doctors go for each group below is for a new colony only; the limits below it are for every colony.</PhobosCare_SettingsOwn>
 </LanguageData>

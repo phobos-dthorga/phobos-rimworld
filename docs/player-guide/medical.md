@@ -10,7 +10,7 @@ Rescue**, which handle care where a colonist falls; it handles what happens in b
 | --- | --- |
 | [Burns, smoke and gas](medical-fire-and-gas.md) | Burn shock, airways and eschar, carbon monoxide, starved fires, tox gas, acid, toxic control |
 | [Doctors who dose](medical-doses.md) | Painkillers, cures, preventives, vaccines and long-term care, given by doctors on their own |
-| [The care sheet](care-sheet.md) | What doctors do without orders, for everybody on one page; who waits; groups of your own |
+| [Healthcare](care-sheet.md) | What doctors do without orders, for everybody on one page; who waits; groups of your own |
 | [Radiation](medical-radiation.md) | Doses, radiation sickness, late effects, medicines, fallout dust, radiation control |
 
 ## The five-minute version
@@ -82,7 +82,7 @@ first**.
   bleeding to death, anyone may go. **Your own orders are never refused.** Settings, Triage, **Who goes to a patient**.
 - **Doctors queue the operation a killing condition needs**: the likeliest to succeed among those your colony can do, with a death risk
   at the table no higher than the setting (5%). **Bills you added are never withdrawn.**
-- **For everybody at once, open [the care sheet](care-sheet.md)**: **Care** on the bottom bar.
+- **For everybody at once, open [Healthcare](care-sheet.md)** on the bottom bar.
 - **Every choice below can be made for one person or many.** Select them and press a care button, or open the health tab: the **care button** beside the
   medicine choice lists them all. **As their group** takes your answer back.
 - **How much may doctors decide without your orders?** Four answers stand at the top of Settings, Triage, and in the setup wizard. Each sets the

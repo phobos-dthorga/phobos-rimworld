@@ -6,6 +6,19 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.65.0] - 2027-01-01 - Draft
+
+Care is called Healthcare: slice sv-s26.7 (docs/development/medical/care-sheet.md), on the owner's card of 1 Jan 2027, "Healthcare everywhere". One setting has a new name and keeps your choice: Show the Healthcare button on the bottom bar. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Care is now called Healthcare**, on the bottom bar, on its page and in every menu. It does what it did. Where the bar is too crowded for the whole word, the button says Health.
+- **The care menu on anyone's health tab** opens it with Open Healthcare.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Your groups, your answers and the key you chose are kept.
+
 ## [0.64.0] - 2026-12-31 - Draft
 
 The care sheet: slice sv-s26.1 and slice sv-s26.2 (docs/development/medical/care-sheet.md), on the owner's cards of 31 Dec 2026, "The sheet and your own groups", "Yes, shown at first", "Colonists and slaves" and "Missing parts as colonists, the rest as guests". The words on the page, the order of the rows and how often it reads the map are the agent's, for the owner to revise. One setting is added: Show the Care button on the bottom bar, on to start. Needs D'thorga Framework 0.1042.0.

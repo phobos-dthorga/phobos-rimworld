@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using Phobos.Framework.Debug;
 using Phobos.Framework.Health;
 using Phobos.Framework.Kit;
@@ -13,10 +14,26 @@ using Verse;
 
 namespace Phobos.Medical.Care;
 
-/// <summary>"Care" on the bottom bar (SV159): opens the care sheet, and closes it when it is open. It has no tab of its own; a setting hides it.</summary>
+/// <summary>
+/// "Healthcare" on the bottom bar (SV159; "Care" until Medical 0.65.0): opens the page, and closes it when it is open. It has no tab of its own; a setting hides it.
+/// </summary>
 public sealed class MainButtonWorker_PhobosCare : MainButtonWorker
 {
+    static readonly AccessTools.FieldRef<MainButtonDef, string> ShortName = AccessTools.FieldRefAccess<MainButtonDef, string>("cachedShortenedLabelCap");
+    bool named;
+
     public override bool Visible => TriageMod.Settings.careButton && base.Visible;
+
+    /// <summary>On a crowded bar the game drops a long name's vowels, "Hlthcre" here. It keeps what it made, so ours is put there first.</summary>
+    public override void DoButton(Rect rect)
+    {
+        if (!named)
+        {
+            ShortName(def) = "PhobosCare_TitleShort".Translate();
+            named = true;
+        }
+        base.DoButton(rect);
+    }
 
     public override void Activate() => Window_PhobosCare.Toggle("button");
 }

@@ -630,7 +630,7 @@
     "words": "The sheet and your own groups"
    },
    "waits": [
-    "the go covers sv-s26.1 and sv-s26.2 only: the other four pieces wait for a go of their own"
+    "the go covers sv-s26.1 and sv-s26.2, and the card of 1 Jan 2027 covers sv-s26.7: the other four pieces wait for a go of their own"
    ],
    "rows": [
     "SV145-SV148",
@@ -748,6 +748,26 @@
      ],
      "after": [
       "sv-s26.1"
+     ]
+    },
+    {
+     "id": "sv-s26.7",
+     "name": "The page and everything players read of it is called Healthcare",
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/care-sheet.md"
+     ],
+     "after": [
+      "sv-s26.1"
+     ],
+     "tests": [
+      "4294"
+     ],
+     "built": [
+      {
+       "mod": "PhobosMedical",
+       "version": "0.65.0"
+      }
      ]
     }
    ]

@@ -186,7 +186,7 @@ the same way; each mod's README lists its own.
 | [Medical](medical.md) | D'thorga Medical | Keeping burned, gassed or badly hurt colonists alive, triage and hospital equipment |
 | [Burns, smoke and gas](medical-fire-and-gas.md) | D'thorga Medical | Burn shock, carbon monoxide, starved fires, tox gas, acid, toxic control |
 | [Doctors who dose](medical-doses.md) | D'thorga Medical | Painkillers, cures, preventives, vaccines and long-term care |
-| [The care sheet](care-sheet.md) | D'thorga Medical | What doctors do without orders, on one page; who waits, and groups of your own |
+| [Healthcare](care-sheet.md) | D'thorga Medical | What doctors do without orders, on one page; who waits, and groups of your own |
 | [Radiation](medical-radiation.md) | D'thorga Medical | Doses, sickness, late effects, medicines, fallout dust, radiation control |
 | [Factory](factory.md) | D'thorga Factory Additions | Feeding factory machines from any storage and making bionics automatically |
 | [Farming](farming.md) | D'thorga Farming | Paddocks, tractors and the combine; testing and feeding the soil; wood chips, mulch and pulp |
