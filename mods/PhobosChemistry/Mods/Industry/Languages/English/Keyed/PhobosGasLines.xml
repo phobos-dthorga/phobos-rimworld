@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D'thorga Chemistry 0.41.0: the gas line across the world map and its end at home (docs/development/world/open-cut.md, HM382). What is not here is the kit's own (PhobosLines_, in D'thorga
+     Framework's PhobosPipeLines.xml and PhobosWorldLines.xml). -->
+<LanguageData>
+  <PhobosGasLine_PipeAmount>{COUNT} kg</PhobosGasLine_PipeAmount>
+  <PhobosGasLine_PlanDesc>Choose where a gas line should go from here. It carries town gas from the gas works beside a pit to a gas line end at a home, or between two homes with an end at each.\n\nThe route is shown with what it takes, and what it can bring in a day, before anything is decided. Then a caravan carrying the materials lays it. The pipe is buried, so a machine that digs helps most.</PhobosGasLine_PlanDesc>
+  <PhobosGasLine_PipeRouteFill>The pipe itself holds {AMOUNT}, and is filled before anything arrives. The longer it is, the less it brings in a day.</PhobosGasLine_PipeRouteFill>
+  <PhobosGasLine_PumpOff>Gas line end: off</PhobosGasLine_PumpOff>
+  <PhobosGasLine_PumpSend>Gas line end: sends</PhobosGasLine_PumpSend>
+  <PhobosGasLine_PumpTake>Gas line end: takes in</PhobosGasLine_PumpTake>
+  <PhobosGasLine_PumpModeDesc>Take in what arrives, send this home's town gas along the line, or neither.\n\nThe gas works at a pit sends by itself. One that takes in gives the gas to the town gas pipe it stands on; one that sends draws on that pipe.</PhobosGasLine_PumpModeDesc>
+  <PhobosGasLine_PumpStateNoLine>No gas line ends here yet: plan one to a pit with a gas works, and send a caravan to lay it</PhobosGasLine_PumpStateNoLine>
+  <PhobosGasLine_PumpStateNobody>Sends nothing: no end at another home takes any in, or the pipe is broken</PhobosGasLine_PumpStateNobody>
+  <PhobosGasLine_PumpStateFull>Full: lay a town gas pipe under it to something that burns or keeps the gas</PhobosGasLine_PumpStateFull>
+  <PhobosGasLine_PumpStateUnreached>No whole pipe joins it to a gas works, or to an end that sends</PhobosGasLine_PumpStateUnreached>
+</LanguageData>

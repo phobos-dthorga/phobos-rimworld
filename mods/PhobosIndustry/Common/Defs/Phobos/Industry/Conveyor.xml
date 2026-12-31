@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A conveyor across the world map, from a pit to a tipping house at home (D'thorga Industry 0.17.0; docs/development/world/open-cut.md, slice hm-s10.4, HM384 and HM385). It is a
+       world line as a power line is, with this mod's own worker. Every figure is authored [A]: what one tile takes, how fast it goes and what it carries are for play, not a belt maker's. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineDef>
+    <defName>PhobosIndustry_Conveyor</defName>
+    <label>conveyor</label>
+    <description>A rubber belt on rollers, tile after tile across the country, that carries what a pit digs.</description>
+    <texts>PhobosBelt_</texts>
+    <workerClass>Phobos.Industry.Belts.WorldBeltWorker</workerClass>
+    <researchPrerequisites><li>Electricity</li></researchPrerequisites>
+    <!-- More to carry and to raise than a power line, and little to dig. -->
+    <layHours>32</layHours>
+    <mendHours>8</mendHours>
+    <tendHours>2.5</tendHours>
+    <takeDownHours>12</takeDownHours>
+    <mendCost><Steel>30</Steel><Cloth>10</Cloth></mendCost>
+    <takeDownReturns>0.6</takeDownReturns>
+    <!-- Out in the weather, with everything on it moving: it comes to a stand as often as wire on poles. -->
+    <fallChancePerDay>0.0004</fallChancePerDay>
+    <cutEveryDays>30</cutEveryDays>
+    <enemyTiles>5</enemyTiles>
+    <pictures>
+      <window>Phobos/Industry/UI/Belt/Conveyors</window>
+      <plan>Phobos/Industry/UI/Belt/PlanConveyor</plan>
+      <lay>Phobos/Industry/UI/Belt/LayConveyor</lay>
+      <mend>Phobos/Industry/UI/Belt/MendConveyor</mend>
+      <tend>Phobos/Industry/UI/Belt/TendConveyor</tend>
+      <takeDown>Phobos/Industry/UI/Belt/TakeUpConveyor</takeDown>
+      <stop>Phobos/Industry/UI/Belt/StopConveyor</stop>
+    </pictures>
+    <look>
+      <texture>Phobos/Industry/World/ConveyorLine</texture>
+      <plannedTexture>Phobos/Industry/World/ConveyorLinePlanned</plannedTexture>
+      <standing>(0.80, 0.68, 0.52, 0.95)</standing>
+    </look>
+    <modExtensions>
+      <li Class="Phobos.Industry.Belts.PhobosWorldBelt">
+        <perDay>8000</perDay>
+        <slopes>
+          <li>1</li>
+          <li>0.8</li>
+          <li>0.6</li>
+          <li>0.35</li>
+        </slopes>
+        <mostTiles>10</mostTiles>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.WorldLines.PhobosWorldLineDef>
+
+  <Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+    <defName>PhobosIndustry_ConveyorBelt</defName>
+    <label>belt on steel rollers</label>
+    <description>Cloth and rubber on steel rollers, in a frame that keeps it off the ground.</description>
+    <line>PhobosIndustry_Conveyor</line>
+    <order>0</order>
+    <cost><Steel>100</Steel><Cloth>40</Cloth><ComponentIndustrial>1</ComponentIndustrial></cost>
+  </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosIndustry_ConveyorHead</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis TH-8 tipping house</label>
+    <description>The home end of a conveyor from a pit of yours. Its motor pulls the whole belt, and what comes off it is set down on the ground around it: eight tonnes a day over level country, with no shift change, no complaints and no funerals.\n\nPlan a conveyor from it to a finished pit, give it power, and keep the ground around it clear. Where that is full the belt stands still, and what nobody carries away waits at the pit, unpaid, like everybody else.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Phobos/Industry/Things/ConveyorHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <damageData><rect>(0.2,0.2,2.6,2.6)</rect></damageData>
+    </graphicData>
+    <size>(3,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.6</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Normal</tickerType>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <designationCategory>PhobosDthorga</designationCategory>
+    <uiOrder>2063</uiOrder>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <researchPrerequisites><li>Electricity</li></researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>800</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <costList><Steel>300</Steel><ComponentIndustrial>6</ComponentIndustrial></costList>
+    <building><destroySound>BuildingDestroyed_Metal_Big</destroySound></building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>100</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Industry.Belts.CompProperties_PhobosBeltHead">
+        <line>PhobosIndustry_Conveyor</line>
+        <idleWatts>100</idleWatts>
+        <runWatts>1000</runWatts>
+        <tileWatts>300</tileWatts>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

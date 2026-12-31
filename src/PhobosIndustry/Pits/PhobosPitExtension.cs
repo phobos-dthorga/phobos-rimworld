@@ -46,12 +46,21 @@ public class PhobosPitExtension : DefModExtension
     public int mostHired = 12;
 
     // ---- What may stand beside it (0.13.0) ----
-    /// <summary>A works that presses what is dug, and a power station that burns it. Neither, one or both.</summary>
+    /// <summary>A works that presses what is dug, a power station that burns it, and a gas works that takes what the press makes (0.17.0). Any of them, or none.</summary>
     public PitPress? press;
     public PitPower? power;
+    public PitGas? gas;
+
+    /// <summary>All of them, in the order they are offered.</summary>
+    public IEnumerable<PitWork> Works => new PitWork?[] { press, power, gas }.OfType<PitWork>();
+
+    /// <summary>Every good that could ever lie at such a pit to be carried off, the best first.</summary>
+    public IEnumerable<ThingDef> Goods => new[] { gas?.makes, press?.makes, good }.OfType<ThingDef>();
 
     /// <summary>Its mark on the world map once something stands beside it, as a texture's path (0.14.0). Without one, the last stage's mark stays.</summary>
     public string worksPicture = "";
+    /// <summary>The same with a gas works among them (0.17.0); without one, the mark above.</summary>
+    public string gasPicture = "";
 
     /// <summary>What bare faces and a fire in them go by, for a good that burns (0.14.0). None for stone or ore.</summary>
     public PitFireFigures? fire;
@@ -80,7 +89,8 @@ public class PhobosPitExtension : DefModExtension
         foreach (string error in SiteStage.Errors(stages)) yield return error;
         if (stages.Exists(static stage => stage is not PitStage)) yield return "a pit's stages need Class=\"Phobos.Industry.Pits.PitStage\"";
         else if (stages.Count > 0 && stages[^1] is PitStage { digs: <= 0f } or PitStage { holds: <= 0f }) yield return "a pit's last stage must dig and hold something";
-        foreach (string error in (press?.Errors() ?? Enumerable.Empty<string>()).Concat(power?.Errors() ?? Enumerable.Empty<string>())) yield return error;
+        foreach (string error in Works.SelectMany(static work => work.Errors())) yield return error;
+        if (gas != null && press == null) yield return "a pit's gas works needs a press, whose goods it takes";
         foreach (string error in fire?.Errors() ?? Enumerable.Empty<string>()) yield return error;
         if (!crew.Valid) yield return "crew needs shares of at least 0 that come to more than 0";
         if (payPerDay < 0f || hireTiles < 0f || handsEachTown < 0 || mostHired < 0 || hungryDays < 1) yield return "the hired hands' figures must not be below 0, and hungryDays not below 1";

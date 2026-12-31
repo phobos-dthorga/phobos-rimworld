@@ -72,7 +72,7 @@ flowchart LR
 
 Laying the pipes:
 
-- **Every gas has its own pipe**: hydrogen, nitrogen, carbon dioxide, ammonia and bottled gas. Each has one button in the Chemistry tab, which opens to its
+- **Every gas has its own pipe**: hydrogen, nitrogen, carbon dioxide, ammonia, bottled gas and town gas. Each has one button in the Chemistry tab, which opens to its
   pipe, its pipe under the floor and its valve.
 - **A pipe beside a machine, on any side, joins it.** With the machine selected, its pipe is drawn under it.
 - **A pipe joins only its own gas's pipes and machines**, so pipes of different gases can run side by side or cross on one cell.
@@ -247,7 +247,7 @@ same three levels as the tanks.
 ### The stockyard
 
 **Research stonecutting.** A concrete floor, 8 by 16, under open sky, for 200 cement and 50 steel. It keeps a hundred tonnes of stone chunks and
-borate ore in great heaps, and with D'thorga Industry brown coal and briquettes.
+borate ore in great heaps, and with D'thorga Industry brown coal, briquettes and char.
 
 - **Loose stone is not hauled by itself.** Press **Bring loose stone** in its **Heap** tab: it marks the nearest hundred for your haulers. Raise the yard's
   priority if another store gets them instead.
@@ -371,10 +371,10 @@ Waste heat is used first, and the boiler makes up the rest.
 **4 by 3, of 120 stone blocks, 100 steel and four parts** from the machining table: a boiler drum, fire tubes, a boiler burner and a feed pump.
 
 1. **Lay a high steam pipe** against it, and give it electricity for its pump. It has a shallow well; with Dubs Bad Hygiene it must be on your plumbing.
-2. **Choose its fuel** in its window: wood or chemfuel, with D'thorga Industry coal, or with Rimefeller asphalt or bottled gas by pipe. Haulers bring only what you chose.
+2. **Choose its fuel** in its window: wood or chemfuel, with D'thorga Industry coal, or [town gas](fuel-and-water-lines.md#the-gas-line) by pipe, or with Rimefeller asphalt or bottled gas by pipe. Haulers bring only what you chose.
 3. **Somebody lights it.** In about three hours it gives high steam. It must be lit again after a change of fuel.
 
-- **It burns only what is asked of it.** Giving all it can, that is about 87 logs, 58 chemfuel, 97 briquettes or 290 brown coal
+- **It burns only what is asked of it.** Giving all it can, that is about 87 logs, 58 chemfuel, 97 briquettes, 72 char, 290 brown coal or 64 kg of town gas
   a day.
 - **While nobody asks, its fire is your choice**: **banked** burns about 3 logs a day and needs up to an hour to give steam again; **steam up** burns about
   26 and gives it at once; **out** cools it for mending.
@@ -546,7 +546,7 @@ The sums are real; what you see is helped a little.
 - A hydrogen leak, and the small ammonia leak at a worn converter, harm nobody; ammonia from a holed tank does.
 - The crude column's furnace is electric, and a real one burns some of its own gas and oil.
 - A block of asphalt holds several logs' worth of heat, and burns as one.
-- **Coal keeps in a stockyard**, though it would crumble lying in the rain. No fire from outside lights a heap, and briquettes never warm.
+- **Coal keeps in a stockyard**, though it would crumble lying in the rain. No fire from outside lights a heap, and briquettes and char never warm.
 
 Where each figure comes from is in [the design record](../development/archive/building-systems.md#where-the-figures-come-from).
 

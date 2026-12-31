@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Things/ConveyorHead.png",
+  "source": "assets/phobos-industry/generated/conveyor-head/conveyor-head-2.png",
+  "source_sha256": "6ee09bdc4a2034004b43d92039ef433a379ecae99a77d74447bf284b507e3495",
+  "target_sha256": "3f78c18085ff785d33b018a8215f8630440ccd706daf5e9d239ab3d690657872",
+  "size": [
+    768,
+    768
+  ],
+  "white_threshold": 235,
+  "soft_edge": 80,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-31T17:01:35",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

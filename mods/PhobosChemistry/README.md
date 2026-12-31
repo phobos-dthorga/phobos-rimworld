@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.40.0, built 31 December 2026 for House D'thorga.
+Version 0.41.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -121,7 +121,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Urea works** | Ammonia and carbon dioxide to urea | 3 by 3 | 260 steel, 7 components | Nitrogen fixing |
 | **Leaching tank** | Borate ore and carbon dioxide to boric acid, a batch of about half a day at a time; limestone back for the kiln | 3 by 3 | 240 steel, 6 components, 20 cloth | Boron refining |
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
-| **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia and bottled gas | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |
+| **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia, bottled gas and town gas | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |
 | **Hydrogen valve**, and one for each other gas | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
 | **Chemfuel pipe**, and one **under the floor**; the same for rocket kerosene, the heavy cut and liquid oxygen | That liquid from the machines into the tanks | 1 | 3 or 4 steel | Rocket propellants |
 | **Chemfuel valve**, and one for each other liquid | Parts a liquid pipe in two, as a gas valve does | 1 | 20 steel, 1 component | Rocket propellants |
@@ -133,7 +133,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Stockyard** | Keeps 100 tonnes of up to four goods: stone chunks, borate ore, and with D'thorga Industry coal | 8 by 16 | 200 cement, 50 steel | Stonecutting |
 | **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
 | **Heated asphalt pipe**, and one **under the floor** (with Rimefeller) | Asphalt from the crude column into the heated asphalt tank, kept warm by the column's spare heat, or about 45 W a length; sets solid without power | 1 | 4 or 5 steel | Crude distillation |
-| **Works boiler** | Wood or chemfuel to high steam, about 20 kW; with D'thorga Industry coal, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
+| **Works boiler** | Wood or chemfuel to high steam, about 20 kW; with D'thorga Industry coal or town gas, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
 | **High steam pipe**, and one **under the floor**; the same for low steam and warm water | Carries heat from what gives it to what takes it | 1 | 3 or 4 steel | Heat mains |
 | **High steam valve**, and one for low steam and warm water | Parts a heat main in two, as a gas valve does | 1 | 20 steel, 1 component | Heat mains |
 | **Let-down valve** | Lets heat down from a hotter main to a cooler one, never up | 1 | 10 steel, 1 component | Heat mains |

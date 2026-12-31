@@ -25,6 +25,9 @@ public class WorldLineWorker
     /// <summary>Why a line cannot be planned from this tile now, in the player's words, or null. Asked while a caravan or a home is selected.</summary>
     public virtual string? PlanRefusal(PlanetTile from) => null;
 
+    /// <summary>Why this route will not do, in the player's words, or null (Framework 0.1044.0): it is then shown and told, and cannot be planned. One that may be only so long says so here.</summary>
+    public virtual string? RouteRefusal(WorldLineFigures figures) => null;
+
     /// <summary>What else to tell the player of a route before it is planned.</summary>
     public virtual IEnumerable<string> RouteNotes(WorldLineFigures figures) => Enumerable.Empty<string>();
 
@@ -98,6 +101,8 @@ public sealed class WorldLineNet : WorldLineNet<WorldStretch>, IExposable
 
     protected override string MaterialText(PhobosWorldLineMaterialDef material, WorldLineFigures figures) =>
         OthersCode.Ask(Kind, () => Worker.MaterialText(material, figures), null) ?? base.MaterialText(material, figures);
+
+    public override string? RouteRefusal(WorldLineFigures figures) => OthersCode.Ask(Kind, () => Worker.RouteRefusal(figures), null);
 
     protected override IEnumerable<string> RouteNotes(WorldLineFigures figures) => OthersCode.Ask(Kind, () => Worker.RouteNotes(figures).ToList(), new List<string>());
 

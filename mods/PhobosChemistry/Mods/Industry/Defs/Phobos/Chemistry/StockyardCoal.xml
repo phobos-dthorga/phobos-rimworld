@@ -23,4 +23,12 @@
     <colour>(92,88,86)</colour>
     <colourTwo>(64,62,62)</colourTwo>
   </Phobos.Framework.Plants.PhobosHeapGoodsDef>
+  <Phobos.Framework.Plants.PhobosHeapGoodsDef>
+    <defName>PhobosHeap_CoalChar</defName>
+    <label>coal char</label>
+    <things><li>PhobosCoalChar</li></things>
+    <grain>Fine</grain>
+    <colour>(112,112,116)</colour>
+    <colourTwo>(78,78,84)</colourTwo>
+  </Phobos.Framework.Plants.PhobosHeapGoodsDef>
 </Defs>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D'thorga Industry 0.17.0: conveyors across the world map (docs/development/world/open-cut.md, slice hm-s10.4). What is not here is the kit's own (PhobosLines_, in D'thorga Framework). -->
+<LanguageData>
+  <!-- Planning. -->
+  <PhobosBelt_PlanDesc>Choose where a conveyor should go from here. It joins a finished pit of yours to a tipping house at a home, 10 tiles away at most, and brings what the pit digs all day long.\n\nThe route is shown with what it takes, and what it can bring in a day, before anything is decided. Then a caravan carrying the materials lays it. It goes over land only.</PhobosBelt_PlanDesc>
+  <PhobosBelt_RouteTooLong>{TILES} tiles is too long: a belt carries over {MOST} at most.</PhobosBelt_RouteTooLong>
+  <PhobosBelt_BeltRoute>{WIRE}: {COST}. It brings up to {AMOUNT} a day.</PhobosBelt_BeltRoute>
+  <PhobosBelt_BeltRouteEnds>It wants a finished pit at one end and a powered tipping house at the other. The steepest tile on the way decides how much it brings.</PhobosBelt_BeltRouteEnds>
+
+  <!-- On its card in the window. -->
+  <PhobosBelt_BeltTile>Brings at most</PhobosBelt_BeltTile>
+  <PhobosBelt_BeltTileValue>{AMOUNT} a day</PhobosBelt_BeltTileValue>
+  <PhobosBelt_BeltTileTip>The most this length can carry in a day, by the steepest tile on it. What comes also depends on what the pit has, and on the room round the tipping house.</PhobosBelt_BeltTileTip>
+
+  <!-- The tipping house. -->
+  <PhobosBelt_HeadBrings>Brings {AMOUNT} a day, over {TILES} tiles</PhobosBelt_HeadBrings>
+  <PhobosBelt_HeadWaits>Starts within the hour</PhobosBelt_HeadWaits>
+  <PhobosBelt_HeadNoBelt>No conveyor ends here yet: plan one to a finished pit, and send a caravan to lay it</PhobosBelt_HeadNoBelt>
+  <PhobosBelt_HeadNoPit>No whole conveyor joins it to a pit of yours</PhobosBelt_HeadNoPit>
+  <PhobosBelt_HeadTooLong>The pit is too far off: a belt carries over {MOST} tiles at most</PhobosBelt_HeadTooLong>
+  <PhobosBelt_HeadNoPower>The belt stands still: no power, or broken down</PhobosBelt_HeadNoPower>
+  <PhobosBelt_HeadNothing>The belt stands still: the pit has nothing to spare</PhobosBelt_HeadNothing>
+  <PhobosBelt_HeadFull>The belt stands still: there is no room left on the ground around it</PhobosBelt_HeadFull>
+  <PhobosBelt_HeadAny>Brings the best there is</PhobosBelt_HeadAny>
+  <PhobosBelt_HeadOnly>Brings only {WHAT}</PhobosBelt_HeadOnly>
+  <PhobosBelt_HeadAskDesc>What the belt should bring from the pit.\n\nThe best there is: char first, then briquettes, and what is dug only where no briquette works wants it. Choose one to have that alone.\n\nIt always leaves the pit's power station a day's coal, and the gas works a day's briquettes.</PhobosBelt_HeadAskDesc>
+</LanguageData>

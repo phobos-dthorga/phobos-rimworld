@@ -83,6 +83,15 @@
         "world": {"def": "PhobosIndustry_Pit*"},
         "done": "PhobosPitPowerDone", "share": "PhobosPitPowerWorked", "brought": "PhobosPitPowerBrought", "paid": "PhobosPitPowerPaid"
       }
+    },
+    {
+      "id": "pit-gas",
+      "defs": "WorldObjectDef",
+      "stages": "modExtensions/li[@Class='Phobos.Industry.Pits.PhobosPitExtension']/gas/stages/li",
+      "save": {
+        "world": {"def": "PhobosIndustry_Pit*"},
+        "done": "PhobosPitGasDone", "share": "PhobosPitGasWorked", "brought": "PhobosPitGasBrought", "paid": "PhobosPitGasPaid"
+      }
     }
   ],
   "bills": {

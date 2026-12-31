@@ -1,0 +1,130 @@
+[
+ {
+  "name": "coal-marks",
+  "title": "The pit's two new marks: with the dredger at work, and with a gas works beside it (HM376, HM382)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 768,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/Pit3.png",
+    "role": "our approved mark of the full pit on the same world map: the LEFT mark is this very pit with a machine in it, the RIGHT mark this pit with buildings beside it; keep its look, colours, outline and view"
+   }
+  ],
+  "art_plan": {
+   "item": "the pit with its bucket wheel dredger, and the pit with a gas works beside it",
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World",
+   "size": "about 32 to 64 px in game",
+   "why": "part of D'thorga Industry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "note": "the belt itself is a repeating strip, drawn by script",
+   "sheet": [
+    2,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "PitDredger",
+     "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PitDredger.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "PitGasWorks",
+     "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PitGasWorks.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL map marks for a strategy game's world map: small, bold, simple pictures of a place, each seen from high above at a slight angle. Image 1 is our approved mark of an open coal pit on the same map: keep its oval of dull green grass, its wide clear steps and its brown colours, outline and view.\n\nLandscape canvas holding 2 SEPARATE MARKS in 2 equal columns. Each is centred in its own half, fills about 80 percent of it, and touches no other: wide clear white lies between them.\nLEFT: the same big stepped pit, and standing in it, very large and bold, ONE BUCKET WHEEL DREDGER: a faded safety-yellow machine with a long straight lattice arm reaching down to the left, ending in one big round wheel with square digging buckets round its rim, and a short tall mast behind with one straight stay.\nRIGHT: the same pit, a little smaller and moved to the left, and beside it on the right a GAS WORKS: one big round dull green gas holder with a domed top in a steel frame, one low brick shed, and one short thick plain chimney.\n\nEach must be understood when drawn only 32 pixels wide.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, smoke, steam, water, vehicles, people, trees, text, letters, numbers, logos or flags. No frame, grid lines or shadow outside the marks."
+ },
+ {
+  "name": "coal-char",
+  "title": "Coal char, in three sizes of stack (HM383)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 768,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+    "role": "our approved stack of cement sacks from the same game: match its view, outline weight and shading only; do not copy its sacks"
+   }
+  ],
+  "art_plan": {
+   "item": "char made from briquettes, with a small, a middling and a full stack",
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods",
+   "size": "items about 64 px in game",
+   "why": "part of D'thorga Industry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "sheet": [
+    3,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "CoalChar/CoalChar_a",
+     "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/CoalChar/CoalChar_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "CoalChar/CoalChar_b",
+     "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/CoalChar/CoalChar_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "CoalChar/CoalChar_c",
+     "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/CoalChar/CoalChar_c.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as things lying on the ground are drawn in the game RimWorld. Image 1 is our approved stack of cement sacks from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nLandscape canvas holding a SHEET OF 3 SEPARATE OBJECTS in 3 equal columns and 1 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. The subject is HARD BURNT COAL: uneven, knobbly, sharp-cornered lumps of dull grey-black with small round holes in them and a slight cold silver sheen on their upper faces, all of different shapes and sizes. LEFT: two lumps. MIDDLE: a small heap of about five lumps. RIGHT: a large heap of about eleven lumps.\n\nThey must be known at once when drawn only 64 pixels wide: rough, grey and silvery, plainly NOT neat bricks and NOT brown.\n\nMaterials: dull grey-black burnt coal with a silver sheen.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo bricks, sacks, boxes, fire, glow, sparkle or smoke. No people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "conveyor-head",
+  "title": "The belt's tipping house at home (HM385)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the end of a coal belt at home, 3 by 3",
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Things/ConveyorHead.png",
+   "size": "a 3 by 3 building; ships at 768 x 768",
+   "pixels": 768,
+   "why": "part of D'thorga Industry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "note": "one picture on a square slab, whichever way it faces",
+   "ai_off": [
+    1,
+    2
+   ],
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's CONVEYOR HEAD HOUSE, where a long rubber belt brings coal in from far away and tips it out. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 95 percent of it: a plain square slab of pale concrete with chamfered corners. (1) From the middle of the TOP edge a wide straight black rubber BELT in a steel frame with even side rollers runs down to the middle of the slab. (2) IN THE MIDDLE: a low square steel HOUSE with a flat muted dark green roof of ribbed sheet and a pale edge; the belt runs in under it. (3) BELOW it, at the bottom: one wide open steel CHUTE with sloping sides, dark and empty, down to a low square steel bin edge. (4) RIGHT of the house: a round grey electric motor with cooling ribs and a square gearbox. (5) LEFT of the house: a square grey steel cabinet with two shut doors.\n\nMaterials: black rubber, muted dark green painted steel, worn grey steel, pale concrete, one small faded safety-orange band on the gearbox.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe belt and chute are empty. No coal, dust, glow, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ }
+]

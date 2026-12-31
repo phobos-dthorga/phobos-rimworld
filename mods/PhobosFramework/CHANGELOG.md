@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1044.0] - 2026-12-31 - Draft
+
+Two openings in the kit for lines across the world map, for D'thorga Industry's conveyor and gas works: this mod's part of slice hm-s10.4 and slice hm-s10.7 (docs/development/world/open-cut.md, HM382 to HM385), on the owner's go of 31 Dec 2026. Nothing changes in play without those mods. No setting is added, removed or given a new default.
+
+### For modders
+
+- **A place on the world map can be the end of a pipe**, with no map and no pump: put IPhobosPipeEnd on its class, and the pipe finds it. The guide to world lines says how.
+- **A line may refuse a route**, as a belt does that is too long: override RouteRefusal in your WorldLineWorker. The reason shows while the route is chosen, and nothing is planned.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing saved has changed.
+
 ## [0.1043.0] - 2026-12-31 - Draft
 
 Parts too heavy for one person, and build stages that set one: slice hm-s3.1 and slice hm-s3.3 (docs/development/machines-and-chemistry/heavy-lifts.md, HM240 to HM249), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press". Nothing in the game uses them yet: the first is D'thorga Chemistry's arc furnace. The gang, its pace and the jacks' cost are authored, for the owner to revise. No setting is added, removed or given a new default.

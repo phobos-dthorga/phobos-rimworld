@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- A gas holder keeps town gas as it keeps any other (Chemistry 0.41.0): 72 kg of it, a little over a day of one works boiler at full fire. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_GasHolder"]/plant/substances</xpath>
+    <value>
+      <li>PhobosMatter_TownGas</li>
+    </value>
+  </Operation>
+</Patch>

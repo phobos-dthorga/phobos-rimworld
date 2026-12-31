@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PitGasWorks.png",
+  "source": "assets/phobos-industry/generated/coal-marks/coal-marks-1.png",
+  "source_sha256": "729a529ccbc70631992797388371df1516cddae7db10187b9a5b8f9f4be1f735",
+  "target_sha256": "28620913a8c696343c2d325a12dab9693ff0a53b91ed462566f62cbbb6ca4107",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2026-12-31T17:01:36",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

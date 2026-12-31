@@ -227,7 +227,7 @@ On 27 Dec 2026 they answered two more. Every option offered is listed, the chose
 
 The sums know no game: who helps how much (`LineCrewRule`), how often a line falls, how hard the country is and which places are joined (`WorldLineRule`), and the way itself (`TileRouteRule`). The engine is RimWorld's: caravans, tiles and saving are its own. A game with a world map and travelling crews would write its own engine and keep the rule.
 
-**Linked from [huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md#checked-against-the-other-designs)** (30 Dec 2026, design only): HM43: an overland conveyor, a line that carries solids, after far wells (wl-s6).
+**Linked from [huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md#checked-against-the-other-designs)** (30 Dec 2026): HM43, an overland conveyor, a line that carries solids. **Built 31 Dec 2026** in D'thorga Industry 0.17.0, with a gas line in D'thorga Chemistry 0.41.0: [the open cut](open-cut.md). The kit gained `RouteRefusal` and `IPhobosPipeEnd` (Framework 0.1044.0).
 
 ## Status until 30 Dec 2026
 

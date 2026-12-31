@@ -187,6 +187,11 @@ What a worker keeps:
 - A material's part is **a pump on the way**.
 - `networks` are the pipes at home it joins, by name: `Rimefeller:chemfuel`, `DubsBadHygiene:water`, or one of yours, registered with `PlantNetworks.Register`.
 
+**A place on the world map can be an end too, with no map and no pump** (from 0.1044.0). Put `IPhobosPipeEnd` on your world object's class. The pipe finds it, and asks it
+once a game hour what it has to send or room for. D'thorga Industry's pit sends town gas so (`WorldObject_PhobosPit.Gas.cs`).
+
+**To refuse a route**, as a belt does past ten tiles, override `RouteRefusal` in your worker: the reason shows on the map and in the window, and nothing is planned.
+
 ## Texts of your own
 
 Every text has a short name. **Yours is your `texts` beginning and that name; without one, the kit's is used.** The kit's are all in
@@ -227,6 +232,7 @@ Defs and their fields, and the classes in this table.
 | `WorldStretch`, `WorldLineRun<TStretch>`, `LineJob`, `LineWorkKind` | A tile's worth of line; a whole line as a list shows it; a caravan at work, and at what |
 | `WorldLineFigures`, `WorldLineRoutes`, `WorldLinePlanner` | What a route takes; where one can go; choosing it on the world map |
 | `WorldPipeWorker`, `PipeStretch`, `PhobosWorldPipe`, `CompProperties_PhobosLinePump` | A pipe and its pumps, in XML (from 0.894.0) |
+| `IPhobosPipeEnd` | A world object as an end of a pipe (from 0.1044.0) |
 | `WorldLineTexts`, `WorldLineTile`, `WorldLineCards`, `WorldLineButtons` | Its words, a figure on its card, the cards and the buttons |
 | `WorldComponent_PhobosWorldLines`, `WorldLineNets` | Your lines in the loaded world; whose lines are drawn |
 | `CaravanMachines`, `LineMachine` | A machine of yours that helps a caravan along any line: say so once at start-up with `CaravanMachines.Register` |

@@ -22,7 +22,7 @@ leave after two days without food. Without a radio you only know what your last 
 - **Machines need somebody with them.** An excavator with no miner in its caravan digs nothing, and at work it burns its fuel.
 - **While a stage can be built, your people build it** and only the hired hands dig.
 - **Coal left bare can catch fire** after weeks of heat, and burn for weeks. Keep people at the pit to cover it.
-- **The briquette works and the power station need somebody at the pit**: a camped caravan, people who live there or hired hands.
+- **What stands beside the pit needs somebody at the pit**: a camped caravan, people who live there or hired hands.
 - **Nothing raids a pit** because it is one: this adds no threat of its own.
 
 ## Where coal lies
@@ -64,8 +64,8 @@ count.
 
 ## Beside the pit
 
-Once all four stages are done, press **Build beside the pit**. One is built at a time, by your people, from what caravans hand over. Both need the
-**Electricity** research.
+Once all four stages are done, press **Build beside the pit**. One is built at a time, by your people, from what caravans hand over. These two need the
+**Electricity** research; a third, the gas works, is [below](#a-gas-works).
 
 | | Briquette works | Power station |
 | --- | --- | --- |
@@ -78,7 +78,35 @@ Once all four stages are done, press **Build beside the pit**. One is built at a
 - **Plan a power line from the pit**, or from home to it. A home takes the power with a transformer set to **Takes power in**.
 - **The station says each day what it can give** until the next, and never more than the coal lasts for, so it does not go out in the night.
 - **With both, the station's coal for a day is left alone** and the rest is pressed. Each has a switch on the pit.
-- **Both smoke**, onto their own ground and downwind, like towns' halls. A setting turns that down or off.
+- **All that stands beside a pit smokes**, onto their own ground and downwind, like towns' halls. A setting turns that down or off.
+
+### A gas works
+
+**It cooks briquettes into town gas or into char.** It wants a finished briquette works, the **Biofuel refining** research, 150 wood, 850 steel, 14
+components and Construction 7. It takes up to 800 kg of briquettes a day and **4,000 W**, from the power station here first, or from a power line.
+
+| Makes | From a kilogram of briquettes | Then |
+| --- | --- | --- |
+| **Char** | 0.5 kg, and a little gas | It waits at the pit, up to 20 t, for a caravan or a conveyor |
+| **Town gas** | 0.45 kg | It goes home by a [gas line](fuel-and-water-lines.md#the-gas-line). **It makes no more than the line takes** |
+
+- **Choose with the button on the pit.** Gas needs D'thorga Chemistry, whose [works boiler](chemistry.md#the-works-boiler) burns it; without that mod it makes char.
+- **Char is the better fuel to carry**, but some of the coal's heat is lost making it. Keep briquettes if weight does not matter.
+
+## A conveyor home
+
+**A belt across the world map brings coal, briquettes or char home all day long**, up to 10 tiles, with nobody driving.
+
+1. **Build a tipping house at home** (Architect, **D'thorga**; 300 steel, 6 components, Construction 6, 3 by 3 cells). It needs the Electricity research.
+2. **Plan the conveyor** from it, or from the finished pit. The window says what it takes and what it can bring.
+3. **Send a caravan with the materials and somebody who can build**: 100 steel, 40 cloth and a component for each tile. That is heavy: bring a truck.
+4. **Give the tipping house power**: 1,000 W and 300 W more for each tile while it brings something, 100 W while it stands still.
+
+- **The steepest tile decides how much it carries**: 8 t a day over flat land, 6.4 t over small hills, 4.8 t over large ones, 2.8 t over mountains.
+- **It sets the goods on the ground around the tipping house**, first where a stockpile, a shelf or [a stockyard](chemistry.md#the-stockyard) beside it takes them. **With no room left it stands still.**
+- **The button on the tipping house says what to bring.** At first that is the best there is; raw coal comes by itself only where no briquette works wants it.
+- **The pit keeps what it needs**: a day's coal for the power station and a day's briquettes for the gas works.
+- **It breaks as power lines do**, and enemies cut it only with the same setting. Mend a tile with 30 steel and 10 cloth. Nothing is spilled.
 
 ## Bare coal and the pit fire
 
@@ -107,14 +135,15 @@ visit, until the pit has **a radio** (**Set up a radio**: 2 components and 40 st
 
 ## What coal is for
 
-**A coal briquette burns as three pieces of wood do**, for the same weight as a piece of raw coal, so briquettes are what to carry far.
+**A coal briquette burns as three pieces of wood do**, for the same weight as a piece of raw coal, so briquettes are what to carry far. **Coal char burns as four.**
 
-Brown coal and briquettes go wherever wood is burnt: campfires, stoves and wood generators, and a [generator hall](generator-hall.md), by its heat. Outlander towns
-and bulk traders buy and sell both by the hundred, and bulk trade ships briquettes.
+Brown coal, briquettes and char go wherever wood is burnt: campfires, stoves and wood generators, and a [generator hall](generator-hall.md), by its heat. Outlander towns
+and bulk traders buy and sell coal and briquettes by the hundred, and bulk trade ships briquettes. Fewer of them have char.
 
 ## Giving it up
 
 **Give the pit up** on the pit removes it for good. People there set out as a caravan; the coal and silver that lie there are lost.
 **Do this before removing the mod**, or people who live in a pit are left without a place in your colony.
 
-<!-- guide covers: PhobosBrownCoal, PhobosCoalBriquette at what-coal-is-for -->
+<!-- guide covers: PhobosBrownCoal, PhobosCoalBriquette, PhobosCoalChar at what-coal-is-for -->
+<!-- guide covers: PhobosIndustry_ConveyorHead, PhobosIndustry_Conveyor* at a-conveyor-home -->

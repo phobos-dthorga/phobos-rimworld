@@ -159,6 +159,12 @@ With D'thorga Industry loaded, **coal** is one more fuel: a bunker, a grate of i
 - **Haulers bring only the chosen fuel**, for every plant: a hatch may name the control and option it serves. What was brought before stays.
 - **A burner may have no rating until its fuel is chosen**, so that no other fuel's option need name it, whatever mod brings either.
 
+### Town gas in both boilers (hm-s10.7, HM116 and HM131)
+
+Chemistry 0.41.0, 31 Dec 2026. With D'thorga Industry loaded, **town gas** from a pit's gas works is one more fuel, by its own pipe: about 64 kg a day at full fire
+in a works boiler, four times that in a boiler house. **Coal char** joins coal in the bunker, as 1.1 kg of dry coal a piece. The gas and its line are told in
+[the open cut](../world/open-cut.md).
+
 ## The powerhouse and the cooling tower, as built
 
 Framework 0.1040.0 and Chemistry 0.40.0, 31 Dec 2026: slices hm-s11 and hm-s1.5, HM123 to HM132. The go: "Yes, build all three in that order and buy the

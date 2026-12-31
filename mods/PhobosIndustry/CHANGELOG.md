@@ -4,6 +4,29 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1044.0. A conveyor from a pit to your home, and a gas works beside the pit: slice hm-s10.4 and slice hm-s10.7 (docs/development/world/open-cut.md, HM382 to HM386), on the owner's go of 31 Dec 2026: "Coal: belt, town gas, dredger", and their card of the same day, "Ship it now", for char. Every cost, rate and limit is the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A conveyor brings what your pit digs home by itself**, across up to 10 tiles of land, day and night. Build a tipping house at home, plan the conveyor to a finished pit, and send a caravan to lay it. It carries up to 8 tonnes a day, less over hills.
+- **You choose what it brings.** At first that is the best the pit has: char, then briquettes, then coal nobody there wants. It always leaves the pit's power station and gas works what they need for a day.
+- **A gas works beside the pit cooks briquettes into coal char or town gas.** Town gas goes home by pipe and heats your boilers, with D'thorga Chemistry. Without that mod it makes char.
+- **Coal char burns as long as four pieces of wood**, for the weight of one briquette. Towns and bulk traders deal in it.
+
+### Changed
+
+- **A pit's power station feeds the works beside it first**, and your power lines get the rest. The pit says how much goes to each. A pit with no gas works gives your lines what it did before.
+
+### For modders
+
+- A pit's Def may have a **gas** work beside its press and power, and a pipe of yours may carry its gas: give it a gasLine.
+
+### Save compatibility
+
+- Safe to update mid-game: pits keep all they hold. Before going back, take up any conveyor, take down the tipping house, and use up or sell coal char.
+
 ## [0.16.0] - 2026-12-31 - Draft
 
 This mod's part of the settings made plainer: slice wz-s3 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's card of 31 Dec 2026 ("Split and grey"). No setting is added, removed or given a new default. Needs D'thorga Framework 0.1039.0.

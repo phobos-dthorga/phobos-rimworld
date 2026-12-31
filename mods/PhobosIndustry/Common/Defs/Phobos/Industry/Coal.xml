@@ -71,4 +71,39 @@
       </li>
     </modExtensions>
   </ThingDef>
+
+  <!-- What a gas works leaves of a briquette (0.17.0; HM383, and the owner's card of 31 Dec 2026, "Ship it now"). One of it is a kilogram. Char of brown coal gives 26 to 30 MJ/kg by how much ash is in
+       it [general knowledge; no table was read]; 28 is taken [A]. So a piece burns as four of wood. Price and stack are authored. The blast furnace will want it in place of coke. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosCoalChar</defName>
+    <techLevel>Industrial</techLevel>
+    <label>coal char</label>
+    <description>What is left of a coal briquette when its gas has been cooked out: nearly pure carbon, hard and light. It burns hot with little smoke in stoves, campfires and wood generators, and one of them lasts as long as four pieces of wood.</description>
+    <graphicData>
+      <texPath>Phobos/Industry/Goods/CoalChar</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Stone_Drop</soundInteract>
+    <soundDrop>Stone_Drop</soundDrop>
+    <stackLimit>150</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>2.4</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>0.25</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension">
+        <megajoules>28</megajoules>
+      </li>
+      <li Class="Phobos.Framework.Items.PhobosFuelPerUnitExtension">
+        <fuel>4</fuel>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

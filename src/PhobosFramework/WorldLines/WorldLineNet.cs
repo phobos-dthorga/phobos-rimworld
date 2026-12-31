@@ -22,6 +22,9 @@ public interface IWorldLineNet
     /// <summary>What a route would take, laid with this.</summary>
     WorldLineFigures Figures(IReadOnlyList<PlanetTile> route, PhobosWorldLineMaterialDef material);
 
+    /// <summary>Why a route will not do, in the player's words, or null.</summary>
+    string? RouteRefusal(WorldLineFigures figures);
+
     /// <summary>The whole of a route in words, with each thing it could be laid with.</summary>
     string RouteText(IReadOnlyList<PlanetTile> route, IReadOnlyList<(PhobosWorldLineMaterialDef Material, WorldLineFigures Figures)> choices);
 
@@ -283,8 +286,11 @@ public abstract class WorldLineNet<TStretch> : WorldLineWorks<TStretch>, IWorldL
             WorldPlaces.DistanceText(route.Count - 1).Named("DISTANCE"), (first.Hours / HandsDay).ToString("0.#").Named("DAYS")));
         foreach ((PhobosWorldLineMaterialDef material, WorldLineFigures figures) in choices) text.Append("\n\n").Append(MaterialText(material, figures));
         foreach (string note in RouteNotes(first)) text.Append("\n\n").Append(note);
+        if (RouteRefusal(first) is { } why) text.Append("\n\n").Append(why);
         return text.ToString();
     }
+
+    public virtual string? RouteRefusal(WorldLineFigures figures) => null;
 
     /// <summary>What a route takes laid with one thing, in words, and what it would be worth.</summary>
     protected virtual string MaterialText(PhobosWorldLineMaterialDef material, WorldLineFigures figures) =>

@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony, and safe to remove once your own pits are given up.
 
-Version 0.16.0, built 31 December 2026 for House D'thorga.
+Version 0.17.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -26,8 +26,8 @@ Version 0.16.0, built 31 December 2026 for House D'thorga.
 
 **Dig brown coal on the world map**, in a pit your caravans open, build in four stages and empty. Survey low, wet ground to find a seam; the world's
 seed says where coal lies, how much, and whether it can be pressed into briquettes. A camped caravan digs with its machines, people of yours
-may live there, and towns nearby send hired hands. **Beside a finished pit** you can build a briquette works, where the coal will press, and a
-power station for your power lines. **Coal left bare can catch fire** after weeks of heat, unless your people cover it. **It has no map**, and with nobody there it does nothing. How to run one is in
+may live there, and towns nearby send hired hands. **Beside a finished pit** you can build a briquette works, a power station, and a gas works for
+char and town gas. **A conveyor** brings it all home, across up to 10 tiles. **Coal left bare can catch fire** after weeks of heat, unless it is covered. How to run a pit is in
 [Pits of your own](../../docs/player-guide/pits.md).
 
 ### Towns' own works
@@ -111,8 +111,7 @@ and what can stand beside it.
 Another mod adds a kind of hall with a **PhobosHallKindDef** in XML alone; this mod's
 [HallKinds.xml](Common/Defs/Phobos/Industry/HallKinds.xml) says what each field does. A kind of place on the world map (a mine, a farm) is a
 **PhobosPlaceKindDef**, in [PlaceKinds.xml](Common/Defs/Phobos/Industry/PlaceKinds.xml). A place is kept in this mod's own record and marked on the world
-map. A town opens a kind by the choice that names it, in [PlaceChoices.xml](Common/Defs/Phobos/Industry/PlaceChoices.xml): a kind with none is never opened. The
-kinds have no pictures yet, so a place's mark draws nothing. How it is planned is in the design records:
+map. A town opens a kind by the choice that names it, in [PlaceChoices.xml](Common/Defs/Phobos/Industry/PlaceChoices.xml): a kind with none is never opened. How it is planned is in the design records:
 [world industry](../../docs/development/world/world-industry.md), [its slice 3, "Towns act"](../../docs/development/archive/world-industry-slice-3.md), and
 [its slice 4, "Places"](../../docs/development/archive/world-industry-slice-4.md).
 

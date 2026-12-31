@@ -38,6 +38,8 @@ static class Chem
         // Cellulose for wood: 17.3 MJ/kg burned to liquid water gives what it is made with; its entropy and heat capacity are authored.
         new("Wood", "C6H10O5", MatterPhase.Solid, -985, 180, 0.5, new HeatRange(298, 900, 200)),
         new("Coal", "C7H6O2", MatterPhase.Solid, -364, 170, 0.75, new HeatRange(298, 900, 160)),
+        // Town gas (Chemistry 0.41.0): two of hydrogen, one of carbon monoxide and one of methane, reckoned as one gas.
+        new("TownGas", "C2H8O", MatterPhase.Gas, -185.4, 645.4, 0, new HeatRange(200, 900, 135)),
         // A fuel's three cuts, each one straight-chain hydrocarbon (Chemistry 0.3.0, FD1): each liquid is placed from its vapour to boil at its compound's
         // boiling point with its heat of boiling there (NIST Chemistry WebBook); vapour and liquid share one authored heat capacity.
         new("NaphthaVapour", "C7H16", MatterPhase.Gas, -187.6, 427.9, 0, new HeatRange(250, 800, 225)),

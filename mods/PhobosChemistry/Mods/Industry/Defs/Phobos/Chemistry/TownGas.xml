@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Town gas from the gas works beside a pit (Chemistry 0.41.0, slice hm-s10.7; docs/development/world/open-cut.md, HM382), with D'thorga Industry loaded. It is a mix: hydrogen, carbon
+       monoxide and methane, with the rest washed out. Our kit knows substances, not mixes, so it is reckoned as one: two parts of hydrogen, one of carbon monoxide and one of methane
+       together, which has their elements (C2H8O), their mass and their heat, 32.6 MJ a kilogram. Two simplifications follow. One of its moles stands for four real ones, so a tank holds
+       more of it than it would. And its carbon monoxide, which made real town gas deadly, poisons nobody here. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_TownGas</defName>
+    <label>town gas</label>
+    <description>Hydrogen, carbon monoxide and methane, cooked out of coal and reckoned here as one gas.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>The sum of its parts by the NIST Chemistry WebBook: carbon monoxide -110.53, methane -74.87, hydrogen nought</source></formation>
+      <entropy><kind>Authored</kind><source>The sum of its parts by the NIST Chemistry WebBook: two of hydrogen at 130.7, carbon monoxide 197.7, methane 186.3</source></entropy>
+      <heat><kind>Authored</kind><source>The sum of its parts between room heat and 700 K, held level</source></heat>
+    </sources>
+    <colour>(176, 132, 236)</colour>
+    <figures>
+      <formula>C2H8O</formula>
+      <phase>Gas</phase>
+      <formationKj>-185.4</formationKj>
+      <entropy>645.4</entropy>
+      <heat>
+        <li><from>200</from><to>900</to><a>135</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_TownGasBurning</defName>
+    <label>burning town gas</label>
+    <description>Town gas let into a fire with air to spare. It happens only in a burner somebody has lit.</description>
+    <source>The balance of the gas's own elements and oxygen; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_TownGas</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>7</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>4</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>8</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosGasDef>
+    <defName>PhobosGas_TownGas</defName>
+    <label>town gas</label>
+    <description>Made from coal beside a pit, and sent home by a gas line. It burns well: a works boiler or a boiler house takes it, and a gas holder keeps it.</description>
+    <colour>(176, 132, 236)</colour>
+    <substances><li>PhobosMatter_TownGas</li></substances>
+  </Phobos.Framework.Plants.PhobosGasDef>
+
+  <!-- Its pipes at home, as every good has (Common's Pipes.xml), with the works boiler's research, since a boiler is what burns it. -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesTownGas</defName>
+    <label>town gas pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_GasPipeVisible">
+    <defName>PhobosChemistry_PipeTownGas</defName>
+    <label>town gas pipe</label>
+    <description>A steel pipe for town gas, painted its colour. It joins only town gas pipes and the machines that bring, keep or burn town gas, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_HeatMains</li></researchPrerequisites>
+    <uiOrder>114.2</uiOrder>
+    <uiIconColor>(176, 132, 236)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesTownGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_TownGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_TownGas</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeHidden">
+    <defName>PhobosChemistry_PipeTownGasUnderFloor</defName>
+    <label>town gas pipe under the floor</label>
+    <description>A town gas pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_HeatMains</li></researchPrerequisites>
+    <uiOrder>114.4</uiOrder>
+    <uiIconColor>(176, 132, 236)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesTownGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_TownGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_TownGas</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasValveBase">
+    <defName>PhobosChemistry_ValveTownGas</defName>
+    <label>town gas valve</label>
+    <description>A valve in a town gas pipe, with a lever somebody must go and turn. Open, town gas goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_HeatMains</li></researchPrerequisites>
+    <uiOrder>114.6</uiOrder>
+    <uiIconColor>(176, 132, 236)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesTownGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_TownGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_TownGas</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The gas line across the world map (HM382): one more pipe of the Framework's kit, with a kilogram as its unit. The gas works at the pit is an end of it with no pump to build; at home it
+       wants the end below. Works kept the gas under pressure, so it needs no pumps on the way. Every figure is authored [A]. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineDef>
+    <defName>PhobosChemistry_TownGasLine</defName>
+    <label>gas line</label>
+    <description>A buried steel pipe that carries town gas from a pit's gas works across the country.</description>
+    <texts>PhobosGasLine_</texts>
+    <workerClass>Phobos.Framework.WorldLines.WorldPipeWorker</workerClass>
+    <stretchClass>Phobos.Framework.WorldLines.PipeStretch</stretchClass>
+    <researchPrerequisites><li>BiofuelRefining</li></researchPrerequisites>
+    <layHours>26</layHours>
+    <mendHours>7</mendHours>
+    <tendHours>1.5</tendHours>
+    <takeDownHours>14</takeDownHours>
+    <layShares><carry>0.3</carry><dig>0.5</dig><raise>0.2</raise></layShares>
+    <mendShares><carry>0.3</carry><dig>0.5</dig><raise>0.2</raise></mendShares>
+    <takeDownShares><carry>0.3</carry><dig>0.6</dig><raise>0.1</raise></takeDownShares>
+    <mendCost><Steel>20</Steel></mendCost>
+    <takeDownReturns>0.6</takeDownReturns>
+    <fallChancePerDay>0.00015</fallChancePerDay>
+    <cutEveryDays>45</cutEveryDays>
+    <enemyTiles>4</enemyTiles>
+    <pictures>
+      <window>Phobos/Chemistry/UI/TownGas/GasLines</window>
+      <plan>Phobos/Chemistry/UI/TownGas/PlanGasLine</plan>
+      <lay>Phobos/Chemistry/UI/TownGas/LayGasLine</lay>
+      <mend>Phobos/Chemistry/UI/TownGas/MendGasLine</mend>
+      <tend>Phobos/Chemistry/UI/TownGas/TendGasLine</tend>
+      <takeDown>Phobos/Chemistry/UI/TownGas/TakeUpGasLine</takeDown>
+      <stop>Phobos/Chemistry/UI/TownGas/StopGasLine</stop>
+    </pictures>
+    <look>
+      <texture>Phobos/Framework/World/PipeLine</texture>
+      <plannedTexture>Phobos/Framework/World/PipeLinePlanned</plannedTexture>
+      <standing>(0.72, 0.56, 0.95, 0.95)</standing>
+    </look>
+    <modExtensions>
+      <li Class="Phobos.Framework.WorldLines.PhobosWorldPipe">
+        <!-- 10 tiles bring about 200 kg a day: what three works boilers burn at full fire. A gas leaves no puddle, and catches more readily than fuel does. -->
+        <perDayAtOneTile>700</perDayAtOneTile>
+        <heldPerTile>2</heldPerTile>
+        <fireChance>0.2</fireChance>
+        <fireChanceCut>0.6</fireChanceCut>
+        <fireSpots>3</fireSpots>
+        <fireSize>0.8</fireSize>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.WorldLines.PhobosWorldLineDef>
+
+  <Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+    <defName>PhobosChemistry_TownGasPipeSteel</defName>
+    <label>steel gas pipe</label>
+    <description>Welded steel pipe in a trench. The gas works' own pressure drives the gas along it.</description>
+    <line>PhobosChemistry_TownGasLine</line>
+    <order>0</order>
+    <cost><Steel>80</Steel></cost>
+  </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+
+  <ThingDef ParentName="PhobosFramework_LinePumpBase">
+    <defName>PhobosChemistry_GasLineEnd</defName>
+    <graphicData><texPath>Phobos/Chemistry/TownGas/GasLineEnd</texPath></graphicData>
+    <label>gas line end</label>
+    <description>The end of a gas line at home. Town gas from a pit's gas works arrives here, and goes on into the town gas pipe the end stands on.\n\nPlan a line from it to a pit on the world map, and send a caravan with steel to lay it. Set it to take in, and lay a town gas pipe from it to a works boiler or a gas holder. A second home of yours can be fed from the first by an end at each.</description>
+    <uiOrder>2062.5</uiOrder>
+    <researchPrerequisites><li>BiofuelRefining</li></researchPrerequisites>
+    <comps>
+      <li Class="Phobos.Framework.WorldLines.CompProperties_PhobosLinePump">
+        <line>PhobosChemistry_TownGasLine</line>
+        <tank>60</tank>
+        <pipedGood>PhobosGas_TownGas</pipedGood>
+        <kilogramsPerUnit>1</kilogramsPerUnit>
+        <idleWatts>50</idleWatts>
+        <sendWatts>400</sendWatts>
+        <modeIcon>Phobos/Chemistry/UI/TownGas/GasEndMode</modeIcon>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

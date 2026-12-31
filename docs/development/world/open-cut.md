@@ -1,8 +1,9 @@
 # The open cut and its dredger: the design of slice hm-s10 (30 Dec 2026)
 
-**Status (30 Dec 2026):** the pit (hm-s10.1), a briquette works and a power station beside it (hm-s10.3) and the pit fire (hm-s10.5) are
-built: D'thorga Industry 0.12.0 to 0.14.0. **Designed, no go:** the dredger, the conveyor, a town on the coal, and town gas and char
-(hm-s10.7), which wait for something that burns them. **A sketch still:** walking the pit's floor (hm-s16).
+**Status (31 Dec 2026):** the pit, its briquette works and power station, and the pit fire are built (D'thorga Industry 0.12.0 to 0.14.0), and
+since 0.17.0 the conveyor (hm-s10.4) and the gas works (hm-s10.7), its gas with D'thorga Chemistry 0.41.0. **Next, with its go:** the
+dredger (hm-s10.2), once a forged shaft can be made. **Designed, no go:** a town on the coal (hm-s10.6). **A sketch still:** walking the pit's
+floor (hm-s16).
 
 **What this is:** the full design of "The open cut and its dredger" in
 [Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM41 to HM44 there).
@@ -21,6 +22,17 @@ They started the build from its button, saw the plan first, and answered four ca
 | Town gas and char now, or with what burns them? | "Wait for their users" | HM382 and HM383 are a piece of their own, hm-s10.7 |
 | Pictures: made here, or paid? | "Paid option, since it's technically an 'in-world' graphic." | Map marks and goods go the paid way, two tries each; buttons use the game's own icons |
 | Is the plan right? | "Yes, build all three in order" | hm-s10.1, then hm-s10.3, then hm-s10.5, each finished before the next |
+
+## The owner's answers of 31 Dec 2026
+
+The go for the conveyor, the gas works and the dredger is in [the order to build in](../machines-and-chemistry/huge-machines-and-process-machinery.md). These three
+came by card on the same day [O]. Every option offered is listed:
+
+| Asked | Their answer | Offered beside it |
+| --- | --- | --- |
+| Char: now, or with the blast furnace that will want it? | **"Ship it now"** | Wait for the furnace (the lean) |
+| A dredger digs ten times as fast, so a field would last 2 to 5 years. What of its size? | **"The dredger reaches deeper coal"**: finishing it opens a deeper seam, about three times what the field began with | Leave the fields as they are (the lean) |
+| The dredger wants 25 kW and the pit's station gives 24. Which moves? | **"The dredger wants 20 kW"** (the lean), so 4 kW are left for the gas works or home | The station gives 30; leave both |
 
 ## Read this first
 
@@ -109,6 +121,25 @@ as built it closes the weakest for a better one [code]. A player's pit must neve
 - **No nuisance**: briquettes are in nobody's bill, burn wherever wood does, come by the hundred, are sold by towns and ships from the first day, and need no
   watching.
 
+**As built (hm-s10.7, D'thorga Industry 0.17.0 and D'thorga Chemistry 0.41.0), where it differs or says more** [A unless marked]:
+
+- **Gas needs D'thorga Chemistry.** That mod brings the gas, its pipes, the line across the world map and the boilers that burn it. Without it the gas works makes char alone, and
+  the button says why.
+- **One control, char or gas.** A kilogram of briquettes gives 0.45 kg of town gas, seven tenths of its heat, or 0.5 kg of char and 0.1 kg of gas, eight tenths.
+- **Run for gas it makes no more than the pipe takes**: its holder keeps 120 kg, a few hours' worth. Run for char it goes on, and burns the gas nobody takes.
+- **The pit is an end of the pipe itself**, with no pump to build (`IPhobosPipeEnd`, Framework 0.1044.0). Any mod's place on the world map may be one.
+- **Its 4,000 W come from the pit's own station first, then from the power lines.** The station burns for the pit's works before it burns for the lines.
+- **Town gas is one substance, C2H8O**, two parts hydrogen, one carbon monoxide and one methane: 32.6 MJ/kg. A works boiler at full fire burns about 64 kg a day, so
+  a pit's gas works feeds five. Its carbon monoxide poisons nobody (simplified).
+- **Its tar is burnt in its own fires.** Nothing here wants tar yet.
+- **The lime kiln does not burn it yet**: the rotary kiln of wave two does its fuels anew (hm-s7), and gas joins there.
+- **No nuisance, for char** (the five lines): it is in nobody's bill; it replaces wood or briquettes where the player likes; it comes by the hundred; towns, bulk caravans and
+  bulk ships sell it from the first day; nothing about it needs watching. The blast furnace gives it its own use.
+
+**The four questions, for the belt and the gas works.** They let coal, char and gas come home with nobody driving. They stop the monthly road train. They change where a home and a pit
+are placed, near each other, and make steam at home from a fuel nobody carries. Raiders at the line notice, by the setting all lines share, and the land downwind does.
+**Risk** [A]: none for the belt, low for the gas, whose line may burn when it breaks, as fuel does. Neither has a setting.
+
 ## A conveyor as a world line (hm-s10.4; HM384 to HM386)
 
 | Row | What | Lets, stops, changes, who notices | Risk |
@@ -116,6 +147,19 @@ as built it closes the weakest for a better one [code]. A player's pit must neve
 | HM384 | **A belt laid tile by tile**, ten tiles at most [A], from a pit to a works or a home. Laying, mending, wear and cutting come with the kit [code]; the belt's own part is new: it carries solids, by the tonne a day, and falls off in hilly country | **Stops** a road train a day | None |
 | HM385 | **It needs power at its head**, and a loading and a tipping end. At home the tipping end feeds the stockyard ([heavy lifts](../machines-and-chemistry/heavy-lifts.md)) | **Changes** where a home and a pit are placed: near each other | None |
 | HM386 | **Enemies may cut it**, by the setting that all lines share, off at first [code] | **Noticed by** raiders | As the lines' |
+
+**As built (hm-s10.4, D'thorga Industry 0.17.0), where it differs or says more** [A unless marked]:
+
+- **The belt holds nothing.** What a tile carried and lost would be a second store to explain, so it brings or stands still, and a cut one spills nothing (simplified).
+- **What it brings in an hour** is the least of three: what its steepest tile lets over, what the pit can spare, and what there is room for at home.
+- **8 t a day over flat land**, 0.8 of it over small hills, 0.6 over large, 0.35 over mountains. That is five times what a well-manned pit digs, so one belt also serves
+  the dredger most of the way.
+- **The pit keeps what it needs**: a day's coal for its power station and a day's briquettes for its gas works. While a briquette works wants the raw coal, the belt takes
+  that only when it is asked for by name.
+- **The power is wanted at home**, at the tipping house (HM385's head): 1,000 W and 300 W for each tile. Nothing has to be built at the pit.
+- **"A works" is a works at a home**: a stockyard's loading end or a stockpile beside the tipping house takes the goods straight on. The player's own works on the
+  world map wait for hm-s9.
+- **It lives in D'thorga Industry**, not in the Framework's world part as the row had it: one mod uses it. The kit gained a way for a line to refuse a route.
 
 ## A pit on fire (hm-s10.5; HM387 to HM391)
 
@@ -189,8 +233,9 @@ first bench".
 ## Pictures
 
 **Picked by the owner on 30 Dec 2026 and in the game** (Industry 0.14.0): marks for a pit pegged out, at its first bench, full, and with works beside it, and brown
-coal and briquettes in three stack sizes. Two paid sheets, two tries each, US$0.20 (`assets/phobos-industry/requests/pit-paid.json`). A belt's mark comes
-with the conveyor. The dredger's great picture
+coal and briquettes in three stack sizes. Two paid sheets, two tries each, US$0.20 (`assets/phobos-industry/requests/pit-paid.json`). The conveyor's icons and
+the town gas's are drawn by our script (`assets/phobos-industry/draw_belt_lines.py`); the belt's strips on the
+world map are by `draw_belt_strips.py`. The tipping house, char and the mark of a pit with a gas works are paid pictures the owner picked on 31 Dec 2026. The dredger's great picture
 waits for hm-s16, and is the largest of this whole project: it is budgeted then.
 
 **hm-s16, a sketch** [O that it is its own slice]: the pit's floor as a map on a visit, its benches as terrain (HM4), the dredger at
@@ -211,10 +256,10 @@ work. It comes after the first visits to halls (wi-s7), which it shares its way 
 
 ## Thought through ahead
 
-- **Speed.** A pit is one sum a day, a belt one more. No map, no tick.
+- **Speed.** A pit is one sum a day. A belt, the gas works and its pipe are one small sum an hour each. No map, no tick.
 - **Saves.** Moving a town changes the tile of the same place in the world, so its people, deals and history stay with it; how other mods
   that keep a town by its tile take that is **to be read before it is built**.
-- **`config/works.json`** gains a row for the pit's stages, as every staged place has [code].
+- **`config/works.json`** has a row for the pit's stages and one for each work beside it, as every staged place has [code].
 - **Strangers.** Works alone. Briquettes burn in anything that takes our fuels; Dubs Bad Hygiene gives the water line.
 - **Other games.** Bare coal, dry weeks and covering hold no game; nor does "the decent way always exists and costs more".
 - **The game changing.** No patch foreseen, but for the town's move, as said.

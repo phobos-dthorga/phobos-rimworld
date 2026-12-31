@@ -14,6 +14,9 @@ using Verse;
 
 namespace Phobos.Industry.Pits;
 
+/// <summary>What is known of a pit, in kilograms: the store, the digging of late, and what its works made. <paramref name="Since"/> is when that was last heard, or null for now.</summary>
+public readonly record struct PitKnown(double Store, double Lately, double Made, double Charred, int? Since);
+
 /// <summary>
 /// A pit on the world map (D'thorga Industry 0.12.0; docs/development/world/open-cut.md, HM370 to HM375): founded by a caravan, built in stages from what caravans bring, and dug by whoever is there.
 /// It has no map. <b>Three kinds of hands</b> (the owner, 30 Dec 2026: "All three as possible options?"): a caravan that has halted there with its machines, people of the colony's who live in the pit
@@ -105,8 +108,15 @@ public partial class WorldObject_PhobosPit : WorldObject
             if (Site!.Work(Builders(camped), Days, Tile)) FinishStage(built: true);
         }
         DoWork(camped, building, Days, work: true);
-        BurnHour();
+        WorksHour();
         if (camped.Count > 0) Learn();
+    }
+
+    /// <summary>What stands beside it, for an hour: the works before the station burns for them.</summary>
+    void WorksHour()
+    {
+        GasHour();
+        BurnHour();
     }
 
     /// <summary>One day's sum: what was dug, what was paid and what was eaten. The dev button calls it too.</summary>
@@ -187,17 +197,17 @@ public partial class WorldObject_PhobosPit : WorldObject
     /// <summary>Whether what lies there can be read from home now.</summary>
     public bool Speaks => radio || OnLine || Camped().Count > 0;
 
-    void Learn() => (knownAt, knownStore, knownLately, knownMade, knownOpen) = (Find.TickManager.TicksGame, store, lately, made, open);
+    void Learn() => (knownAt, knownStore, knownLately, knownMade, knownCharred, knownOpen) = (Find.TickManager.TicksGame, store, lately, made, charred, open);
 
     /// <summary>What the colony knows of the store and the digging, and since when; null for now.</summary>
-    public (double Store, double Lately, double Made, int? Since) Known => Speaks ? (store, lately, made, null) : (knownStore, knownLately, knownMade, knownAt);
+    public PitKnown Known => Speaks ? new PitKnown(store, lately, made, charred, null) : new PitKnown(knownStore, knownLately, knownMade, knownCharred, knownAt);
 
     // ---- Goods and silver ----
 
     /// <summary>Hands a caravan so many kilograms of what lies there, in whole pieces. Returns how many pieces.</summary>
     internal int Load(Caravan caravan, ThingDef good, int pieces)
     {
-        bool raw = good == Kind.good;
+        string which = good == Kind.good ? "raw" : good == Press?.makes ? "made" : "char";
         pieces = Math.Min(pieces, Pieces(Lies(good), good));
         if (pieces <= 0) return 0;
         double before = Lies(good);
@@ -209,17 +219,38 @@ public partial class WorldObject_PhobosPit : WorldObject
             CaravanInventoryUtility.GiveThing(caravan, pile);
         }
         double left = Math.Max(0.0, before - pieces * (double)good.BaseMass);
-        if (raw) store = left;
-        else made = left;
+        SetLies(good, left);
         Learn();
         Messages.Message("PhobosPit_Loaded".Translate(caravan.LabelCap.Named("CARAVAN"), pieces.Named("COUNT"), good.label.Named("WHAT")).Resolve(), caravan, MessageTypeDefOf.TaskCompletion, historical: false);
-        if (Seen.Wants("industry.pit-loaded", null, raw ? "raw" : "made"))
-            Seen.Note("industry.pit-loaded", null, Label + ": " + pieces + " " + good.label, raw ? "raw" : "made", new[] { new KeyValuePair<string, double>("pieces", pieces), new KeyValuePair<string, double>("gone", before - left) });
+        if (Seen.Wants("industry.pit-loaded", null, which))
+            Seen.Note("industry.pit-loaded", null, Label + ": " + pieces + " " + good.label, which, new[] { new KeyValuePair<string, double>("pieces", pieces), new KeyValuePair<string, double>("gone", before - left) });
         return pieces;
     }
 
     /// <summary>What of a good lies there to be fetched, in kilograms.</summary>
-    internal double Lies(ThingDef good) => good == Kind.good ? store : good == Press?.makes ? made : 0.0;
+    internal double Lies(ThingDef good) => good == Kind.good ? store : good == Press?.makes ? made : good == Gas?.makes ? charred : 0.0;
+
+    void SetLies(ThingDef good, double kilograms)
+    {
+        if (good == Kind.good) store = kilograms;
+        else if (good == Press?.makes) made = kilograms;
+        else if (good == Gas?.makes) charred = kilograms;
+    }
+
+    /// <summary>
+    /// What a belt may carry off, the best first (0.17.0; HM384): never what the station may burn until tomorrow, nor what the gas works takes in a day, and raw coal only when it is asked for by name while
+    /// the briquette works wants it.
+    /// </summary>
+    internal IEnumerable<(ThingDef Good, double Kilograms)> ForBelt(ThingDef? asked)
+    {
+        if (!Build.Finished) yield break;
+        if (HasGas && (asked == null || asked == Gas!.makes)) yield return (Gas!.makes, charred);
+        if (HasPress && (asked == null || asked == Press!.makes)) yield return (Press!.makes, Math.Max(0.0, made - GasKeeps));
+        if (asked == Kind.good || asked == null && !Pressing) yield return (Kind.good, Math.Max(0.0, store - StationKeeps));
+    }
+
+    /// <summary>A belt has taken so many pieces.</summary>
+    internal void TakenByBelt(ThingDef good, int pieces) => SetLies(good, Math.Max(0.0, Lies(good) - pieces * (double)good.BaseMass));
 
     internal static int Pieces(double kilograms, ThingDef good) => (int)Math.Floor(kilograms / good.BaseMass + 1e-6);
 
@@ -246,6 +277,12 @@ public partial class WorldObject_PhobosPit : WorldObject
     }
 
     // For trying it.
+    internal void DevMade()
+    {
+        made = Press?.holds ?? 0.0;
+        charred = HasGas ? Gas!.holds / 2.0 : charred;
+    }
+
     internal void DevSeam(double kilograms) => held = dug + Math.Max(0.0, kilograms);
     internal void DevStore(double kilograms)
     {

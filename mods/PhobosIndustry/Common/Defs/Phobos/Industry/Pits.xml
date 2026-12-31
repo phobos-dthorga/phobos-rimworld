@@ -42,6 +42,7 @@
         </rocks>
         <!-- Its mark on the world map goes by the last stage done, and by this one once something stands beside it (0.14.0; the owner's picks of 30 Dec 2026). -->
         <worksPicture>Phobos/Industry/World/PitWorks</worksPicture>
+        <gasPicture>Phobos/Industry/World/PitGasWorks</gasPicture>
         <stages>
           <li Class="Phobos.Industry.Pits.PitStage">
             <label>survey pegs</label>
@@ -156,6 +157,44 @@
             </li>
           </stages>
         </power>
+        <!-- A gas works on the briquettes (0.17.0; HM382 and HM383). The 0.45 kg of gas from a kilogram, at the 32.6 MJ/kg D'thorga Chemistry's town gas has, is seven tenths of the
+             briquette's 21 MJ, about what such works kept [general knowledge]; the rest went to heat the retorts. Run for char it keeps a half of the briquette and gives a little gas, eight
+             tenths of the heat. Every figure is authored [A]. Its gas needs a pipe, which D'thorga Chemistry's patch gives it (gasLine): without that mod it makes char alone. -->
+        <gas>
+          <label>Amortis GW-800 gas works</label>
+          <description>A row of retorts beside the pit that cooks 800 kg of briquettes a day. Run it for char, which burns hotter than the coal it was, or for town gas, which goes home through a pipe where there is one to take it. It wants 4,000 W and somebody at the pit; a power station next door will do for the first. What is neither gas nor char goes up the chimney, where it becomes somebody else's asset.</description>
+          <research>BiofuelRefining</research>
+          <smoke>0.01</smoke>
+          <perDay>800</perDay>
+          <gasEach>0.45</gasEach>
+          <makes>PhobosCoalChar</makes>
+          <charEach>0.5</charEach>
+          <charGasEach>0.1</charGasEach>
+          <holds>20000</holds>
+          <gasHolds>120</gasHolds>
+          <watts>4000</watts>
+          <stages>
+            <li>
+              <label>the retort house</label>
+              <cost>
+                <WoodLog>150</WoodLog>
+                <Steel>450</Steel>
+                <ComponentIndustrial>4</ComponentIndustrial>
+              </cost>
+              <personDays>12</personDays>
+              <skill>6</skill>
+            </li>
+            <li>
+              <label>the scrubbers and the gas holder</label>
+              <cost>
+                <Steel>400</Steel>
+                <ComponentIndustrial>10</ComponentIndustrial>
+              </cost>
+              <personDays>10</personDays>
+              <skill>7</skill>
+            </li>
+          </stages>
+        </gas>
         <!-- Bare coal and the pit fire (0.14.0; open-cut.md, HM387 to HM391). Every figure is authored [A]; what each does is told in PitFireRule.cs. At the 1,500 kg a day a seam is sized
              by, half a year's digging leaves enough bare to catch, and four people digging by hand take nearly two. Unfought it burns for 30 to 60 days. Nothing here is a chance. -->
         <fire>

@@ -48,10 +48,11 @@ static class PitWords
     /// <summary>The short lines of its pane.</summary>
     public static IEnumerable<string> Lines(WorldObject_PhobosPit pit)
     {
-        (double store, double lately, double made, int? since) = pit.Known;
+        PitKnown known = pit.Known;
+        (double store, double lately, int? since) = (known.Store, known.Lately, known.Since);
         string good = pit.Kind.good.label;
         if (pit.Holds > 0.0) yield return "PhobosPit_LineStore".Translate(Tonnes(store).Named("TONNES"), good.Named("WHAT"), Tonnes(pit.Holds).Named("MOST")).Resolve() + Since(since);
-        foreach (string line in Beside(pit, made, since)) yield return line;
+        foreach (string line in Beside(pit, known)) yield return line;
         if (pit.Burning) yield return Fire(pit);
         else if (pit.VeryDry) yield return "PhobosPit_LineDry".Translate().Resolve();
         // What it does now is for those who can hear of it.
@@ -60,20 +61,30 @@ static class PitWords
     }
 
     /// <summary>What stands beside it, a line each (0.13.0).</summary>
-    static IEnumerable<string> Beside(WorldObject_PhobosPit pit, double made, int? since)
+    static IEnumerable<string> Beside(WorldObject_PhobosPit pit, PitKnown known)
     {
+        int? since = known.Since;
         if (pit.HasPress && pit.Press is { } press)
-            yield return (pit.PressOff ? "PhobosPit_LinePressOff" : "PhobosPit_LinePress").Translate(Tonnes(made).Named("TONNES"), Many(press.makes).Named("MADE"), Tonnes(press.holds).Named("MOST")).Resolve() + Since(since);
+            yield return (pit.PressOff ? "PhobosPit_LinePressOff" : "PhobosPit_LinePress").Translate(Tonnes(known.Made).Named("TONNES"), Many(press.makes).Named("MADE"), Tonnes(press.holds).Named("MOST")).Resolve() + Since(since);
+        if (pit.HasGas && pit.Gas is { } gas)
+        {
+            // Char only where some was ever made: a works that makes gas has none to speak of.
+            if (pit.MakesChar || known.Charred >= 1.0) yield return "PhobosPit_LineChar".Translate(Tonnes(known.Charred).Named("TONNES"), gas.makes.label.Named("CHAR"), Tonnes(gas.holds).Named("MOST")).Resolve() + Since(since);
+            if (since == null) yield return pit.GasIdle is { } idle ? "PhobosPit_LineGasIdle".Translate(idle.Named("WHY")).Resolve()
+                : (pit.MakesChar ? "PhobosPit_LineGasChar" : "PhobosPit_LineGas").Translate(Percent(pit.Powered).Named("POWER")).Resolve();
+            if (since == null && gas.gasLine != null) yield return "PhobosPit_LineGasHeld".Translate(pit.GasHeld.ToString("0").Named("HELD"), gas.gasHolds.ToString("0").Named("MOST"), pit.GasSentPerDay.ToString("0").Named("SENT")).Resolve();
+        }
         if (!pit.HasStation || since != null) yield break;
         yield return pit.StationOff ? "PhobosPit_LinePowerOff".Translate().Resolve()
-            : pit.PowerWatts <= 0f ? "PhobosPit_LinePowerNone".Translate(pit.Kind.good.label.Named("WHAT")).Resolve()
-            : "PhobosPit_LinePower".Translate(LineText.Watts(pit.PowerWatts).Named("WATTS"), LineText.Watts(pit.PowerSends).Named("SENT")).Resolve();
+            : pit.PowerWatts + pit.OwnWatts <= 0f ? "PhobosPit_LinePowerNone".Translate(pit.Kind.good.label.Named("WHAT")).Resolve()
+            : (pit.OwnWatts > 0f ? "PhobosPit_LinePowerOwn" : "PhobosPit_LinePower").Translate(LineText.Watts(pit.PowerWatts + pit.OwnWatts).Named("WATTS"), LineText.Watts(pit.PowerSends).Named("SENT"), LineText.Watts(pit.OwnWatts).Named("OWN")).Resolve();
     }
 
     /// <summary>The parts of its page (docs/development/world/open-cut.md, "Its screens"): each a heading and its lines.</summary>
     public static PitPage Page(WorldObject_PhobosPit pit)
     {
-        (double store, double lately, double made, int? since) = pit.Known;
+        PitKnown known = pit.Known;
+        (double store, double lately, int? since) = (known.Store, known.Lately, known.Since);
         PhobosPitExtension kind = pit.Kind;
         string good = kind.good.label;
         var parts = new List<PitPagePart>();
@@ -91,7 +102,7 @@ static class PitWords
                 : "PhobosPit_LineStore".Translate(Tonnes(store).Named("TONNES"), good.Named("WHAT"), Tonnes(pit.Holds).Named("MOST")).Resolve() + Since(since),
         }));
 
-        List<string> beside = Beside(pit, made, since).ToList();
+        List<string> beside = Beside(pit, known).ToList();
         if (beside.Count > 0) parts.Add(new PitPagePart("PhobosPit_PartBeside".Translate().Resolve(), beside));
 
         if (pit.CanBurn)

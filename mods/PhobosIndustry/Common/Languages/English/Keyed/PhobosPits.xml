@@ -146,6 +146,7 @@
   <PhobosPit_WorkBegun>it is being built</PhobosPit_WorkBegun>
   <PhobosPit_WorkOther>finish the {OTHER} first</PhobosPit_WorkOther>
   <PhobosPit_WorkNotThisCoal>the {WHAT} here will not press</PhobosPit_WorkNotThisCoal>
+  <PhobosPit_WorkPressFirst>it needs a {PRESS} here first</PhobosPit_WorkPressFirst>
   <PhobosPit_WorkResearch>needs {PROJECT}</PhobosPit_WorkResearch>
   <PhobosPit_WorkAsked>A {WORK} is to stand beside the {PIT}. Bring {COST} first.</PhobosPit_WorkAsked>
   <PhobosPit_WorkStageDoneLabel>{WORK}: a stage done</PhobosPit_WorkStageDoneLabel>
@@ -155,9 +156,36 @@
   <PhobosPit_PowerDone>The power station at the {PIT} is ready: up to {WATTS} for your power lines, as long as there is coal and somebody at the pit.{LINE}</PhobosPit_PowerDone>
   <PhobosPit_PowerNoLine>No finished power line reaches the pit yet. Plan one from the pit or from home.</PhobosPit_PowerNoLine>
   <PhobosPit_PressOn>Press briquettes</PhobosPit_PressOn>
-  <PhobosPit_PressOnDesc>Once a day the works presses what lies in the store, {RAW} kg of {WHAT} for a kilogram of {MADE}. It leaves the power station a day's coal. Off: what is dug stays as it is.</PhobosPit_PressOnDesc>
+  <PhobosPit_PressOnDesc>Once a day the works presses what lies in the store, {RAW} kg of {WHAT} for a kilogram of {MADE}. It leaves the power station a day's coal. Off: what is dug stays as it is, and a gas works here gets no more to work on.</PhobosPit_PressOnDesc>
   <PhobosPit_PowerOn>Run the power station</PhobosPit_PowerOn>
-  <PhobosPit_PowerOnDesc>Burn {WHAT} from the store for your power lines: {RAW} kg a day for each 1,000 W they take. Off: it burns none and gives none.</PhobosPit_PowerOnDesc>
+  <PhobosPit_PowerOnDesc>Burn {WHAT} from the store for what else stands beside the pit, then for your power lines: {RAW} kg a day for each 1,000 W taken. Off: it burns none and gives none.</PhobosPit_PowerOnDesc>
+
+  <PhobosPit_LinePowerOwn>Power station: {WATTS} at most until tomorrow. The works beside the pit take {OWN} of it, and the lines {SENT}.</PhobosPit_LinePowerOwn>
+
+  <!-- The gas works (0.17.0). -->
+  <PhobosPit_GasDone>The gas works at the {PIT} is ready. It takes {WATTS} and the {MADE} made here, and gives town gas or {CHAR}. Choose which on the pit. Gas needs a gas line from the pit to a gas line end at home; without one, choose {CHAR}.</PhobosPit_GasDone>
+  <PhobosPit_GasDoneChar>The gas works at the {PIT} is ready. It takes {WATTS} and turns the {MADE} made here into {CHAR}. A switch on the pit turns it off.</PhobosPit_GasDoneChar>
+  <PhobosPit_GasOn>Run the gas works</PhobosPit_GasOn>
+  <PhobosPit_GasOnDesc>The gas works takes up to {USES} kg of {MADE} a day, and {WATTS} from the power station here or from a power line. Off: it takes neither, and a conveyor may carry off every briquette.</PhobosPit_GasOnDesc>
+  <PhobosPit_GasMakesGas>Makes town gas</PhobosPit_GasMakesGas>
+  <PhobosPit_GasMakesChar>Makes char</PhobosPit_GasMakesChar>
+  <PhobosPit_GasModeDesc>What the gas works makes of a kilogram of {MADE}.
+
+Town gas: {GAS} kg, and no char. It makes only as much as the pipe takes away.
+Char: {CHARRED} kg, with {LITTLE} kg of gas, which goes by the pipe if there is one and is burnt off if not.</PhobosPit_GasModeDesc>
+  <PhobosPit_GasNoBurner>Only char is made here: town gas needs D'thorga Chemistry, which has the pipe for it and the boilers that burn it.</PhobosPit_GasNoBurner>
+  <!-- Each follows "Gas works:" on its line. -->
+  <PhobosPit_LineGasIdle>Gas works: {WHY}</PhobosPit_LineGasIdle>
+  <PhobosPit_GasOff>switched off.</PhobosPit_GasOff>
+  <PhobosPit_GasNobody>stands still. It needs somebody at the pit.</PhobosPit_GasNobody>
+  <PhobosPit_GasNothing>stands still. It waits for {MADE}.</PhobosPit_GasNothing>
+  <PhobosPit_GasCharFull>stands still. There is no more room for char.</PhobosPit_GasCharFull>
+  <PhobosPit_GasFull>stands still. Its gas holder is full, and no gas line takes any away.</PhobosPit_GasFull>
+  <PhobosPit_GasNoPower>stands still. It needs {WATTS}, from the power station here or from a power line.</PhobosPit_GasNoPower>
+  <PhobosPit_LineGas>Gas works: makes town gas, at {POWER} of the power it wants.</PhobosPit_LineGas>
+  <PhobosPit_LineGasChar>Gas works: makes char, at {POWER} of the power it wants.</PhobosPit_LineGasChar>
+  <PhobosPit_LineGasHeld>Town gas: {HELD} kg in the holder, room for {MOST} kg. The gas line takes {SENT} kg a day.</PhobosPit_LineGasHeld>
+  <PhobosPit_LineChar>Char: {TONNES} of {CHAR} waiting, room for {MOST}.</PhobosPit_LineChar>
 
   <!-- Bare coal and the pit fire (0.14.0). -->
   <PhobosPit_PartBare>Bare coal</PhobosPit_PartBare>

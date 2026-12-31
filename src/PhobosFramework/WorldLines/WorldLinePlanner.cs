@@ -55,7 +55,8 @@ public static class WorldLinePlanner
         leg = WorldLineRoutes.Between(net.Kind, settled[settled.Count - 1], tile);
         if (leg == null) return label = net.Kind.Texts.Of("NoRoute");
         WorldLineFigures figures = net.Figures(settled.Concat(leg.Skip(1)).ToList(), net.Materials[0]);
-        return label = net.Kind.Texts.Of("LookAt", figures.Tiles.Named("TILES"), WorldLineTexts.Cost(figures.Cost).Named("COST"));
+        label = net.Kind.Texts.Of("LookAt", figures.Tiles.Named("TILES"), WorldLineTexts.Cost(figures.Cost).Named("COST"));
+        return net.RouteRefusal(figures) is { } why ? label += "\n" + why : label;
     }
 
     static void Draw(Material line)
@@ -92,7 +93,7 @@ public static class WorldLinePlanner
         WorldLineTexts texts = net.Kind.Texts;
         List<(PhobosWorldLineMaterialDef Material, WorldLineFigures Figures)> choices = net.Materials.Select(material => (material, net.Figures(route, material))).ToList();
         var node = new DiaNode(net.RouteText(route, choices));
-        if (choices[0].Figures.Tiles > 0)
+        if (choices[0].Figures.Tiles > 0 && net.RouteRefusal(choices[0].Figures) == null)
             foreach ((PhobosWorldLineMaterialDef material, WorldLineFigures _) in choices)
                 node.options.Add(new DiaOption(texts.Of("RoutePlan", material.label.Named("WIRE"))) { resolveTree = true, action = () => Plan(net, route, material) });
         node.options.Add(new DiaOption(texts.Of("RouteGoOn"))

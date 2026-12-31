@@ -59,7 +59,7 @@ public class CompProperties_PhobosLinePump : CompProperties
 /// The end of a pipe at home (Framework 0.894.0). One that sends fills its tank from the pipes it stands on, or haulers do, and the line empties it; one that takes gives what arrives to those pipes, or sets it
 /// out beside itself where there are none. <see cref="WorldPipeWorker"/> says once an hour what flows.
 /// </summary>
-public class CompPhobosLinePump : ThingComp
+public class CompPhobosLinePump : ThingComp, IPhobosPipeEnd
 {
     LinePumpMode mode;
     int keep;
@@ -73,6 +73,7 @@ public class CompPhobosLinePump : ThingComp
 
     public CompProperties_PhobosLinePump Props => (CompProperties_PhobosLinePump)props;
     public LinePumpMode Mode => mode;
+    PhobosWorldLineDef IPhobosPipeEnd.PipeLine => Props.line;
     public PlanetTile Tile => parent.MapHeld?.Tile ?? PlanetTile.Invalid;
     bool Works => parent.Spawned && power is { PowerOn: true } && !parent.IsBrokenDown();
     public bool Sends => mode == LinePumpMode.Send && Works;
@@ -108,7 +109,7 @@ public class CompPhobosLinePump : ThingComp
     IPhobosPlantsPart? OwnPipes => !Props.pipedGood.NullOrEmpty() && PlantNetworks.Part is { } part && part.KnowsGood(Props.pipedGood) ? part : null;
 
     /// <summary>One that sends fills its tank from the pipes at home, leaving there what it was told to.</summary>
-    internal void Fetch()
+    public void Fetch()
     {
         trouble = null;
         if (!Sends) return;
@@ -127,14 +128,14 @@ public class CompPhobosLinePump : ThingComp
             Add((float)pipes.TakeFromPipes(parent, parent.OccupiedRect(), Props.pipedGood, Room * Props.kilogramsPerUnit, out _, out _) / Props.kilogramsPerUnit);
     }
 
-    internal void Sent(double units, int onTheWay)
+    public void Sent(double units, int onTheWay)
     {
         flowed = (float)units;
         Drop(flowed);
         Draw(units > 0 ? Props.idleWatts + Props.sendWatts + onTheWay * Props.onTheWayWatts : Props.idleWatts);
     }
 
-    internal void Got(double units, bool joined)
+    public void Got(double units, bool joined)
     {
         (flowed, reached) = ((float)units, joined);
         Add(flowed);
@@ -143,7 +144,7 @@ public class CompPhobosLinePump : ThingComp
 
     /// <summary>It neither sent nor took this hour (no power, broken down): nothing flowed, and it draws what it does standing by
     /// (Framework 0.958.3; before, it kept the last working hour's flow and draw).</summary>
-    internal void Stood()
+    public void Stood()
     {
         flowed = 0f;
         Draw(Props.idleWatts);
@@ -155,7 +156,7 @@ public class CompPhobosLinePump : ThingComp
     }
 
     /// <summary>Gives what it holds to the pipes at home, or sets it out beside itself where it stands on none.</summary>
-    internal void Deliver()
+    public void Deliver()
     {
         bool piped = false;
         foreach (IPlantNetwork net in Joined)

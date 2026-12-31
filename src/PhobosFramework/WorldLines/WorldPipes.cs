@@ -56,7 +56,31 @@ public class PipeStretch : WorldStretch
 }
 
 /// <summary>
-/// A pipe between places, with a <see cref="CompPhobosLinePump"/> at each end (Framework 0.894.0; docs/development/world-lines.md, WL13 to WL15). Any pipe can be written in XML with this worker, a
+/// An end of a pipe across the world map (Framework 0.1044.0). A pump at a home is one (<see cref="CompPhobosLinePump"/>); a world object of any mod's that makes or uses what a pipe carries is another, with no map
+/// and no pump: put this on its class, and the pipe finds it by itself. Asked once a game hour, in this order: <see cref="Fetch"/>, then <see cref="Sent"/> or <see cref="Got"/>, then
+/// <see cref="Deliver"/> for one that takes; <see cref="Stood"/> for one that does neither.
+/// </summary>
+public interface IPhobosPipeEnd
+{
+    /// <summary>The pipe it is an end of; null while it is none.</summary>
+    PhobosWorldLineDef? PipeLine { get; }
+    PlanetTile Tile { get; }
+    bool Sends { get; }
+    bool Takes { get; }
+    /// <summary>What it has to send, and what it has room for, in the pipe's own units.</summary>
+    float Held { get; }
+    float Room { get; }
+    void Fetch();
+    /// <param name="onTheWay">How many of the pumps along the pipe it has to power.</param>
+    void Sent(double units, int onTheWay);
+    /// <param name="joined">Whether whole pipe joins it to one that sends.</param>
+    void Got(double units, bool joined);
+    void Deliver();
+    void Stood();
+}
+
+/// <summary>
+/// A pipe between places, with a <see cref="CompPhobosLinePump"/>, or a world object that is an <see cref="IPhobosPipeEnd"/>, at each end (Framework 0.894.0; docs/development/world-lines.md, WL13 to WL15). Any pipe can be written in XML with this worker, a
 /// <see cref="PipeStretch"/> for its stretches and a <see cref="PhobosWorldPipe"/> for its figures. A stretch laid with a part has a pump on the way.
 /// <para>Cost: once a game hour, while there is any such pipe: the pumps, and one search from each that takes.</para>
 /// </summary>
@@ -69,6 +93,9 @@ public class WorldPipeWorker : WorldLineWorker
     /// <summary>Every pump of this pipe's that stands on a map.</summary>
     public IEnumerable<CompPhobosLinePump> Pumps => Find.Maps.SelectMany(static map => MapRegistry<CompPhobosLinePump>.On(map)).Where(pump => pump.Props.line == Kind);
 
+    /// <summary>Every end of it: the pumps at homes, and the places of any mod's on the world map.</summary>
+    public IEnumerable<IPhobosPipeEnd> Ends => Pumps.Concat<IPhobosPipeEnd>(Find.WorldObjects.AllWorldObjects.OfType<IPhobosPipeEnd>().Where(end => end.PipeLine == Kind));
+
     /// <summary>Spoken of once there is a pump to begin from.</summary>
     public override bool Offered => Pumps.Any();
 
@@ -80,7 +107,7 @@ public class WorldPipeWorker : WorldLineWorker
     {
         List<PipeStretch> live = Net.All.OfType<PipeStretch>().Where(static stretch => stretch.Live).ToList();
         foreach (PipeStretch stretch in live) stretch.perDay = 0f;
-        List<CompPhobosLinePump> pumps = Pumps.ToList();
+        List<IPhobosPipeEnd> pumps = Ends.ToList();
         if (pumps.Count == 0) return;
 
         var nodes = new Dictionary<PlanetTile, int>();
@@ -90,8 +117,8 @@ public class WorldPipeWorker : WorldLineWorker
             return node;
         }
         List<PipeSpan> spans = live.Select(stretch => new PipeSpan { A = Node(stretch.a), B = Node(stretch.b), Pump = stretch.part, Held = stretch.held, Holds = Figures.heldPerTile }).ToList();
-        foreach (CompPhobosLinePump pump in pumps) pump.Fetch();
-        List<(CompPhobosLinePump Pump, PipeEnd End)> senders = pumps.Where(static pump => pump.Sends).Select(pump => (pump, new PipeEnd { Node = Node(pump.Tile), Units = pump.Held })).ToList(),
+        foreach (IPhobosPipeEnd pump in pumps) pump.Fetch();
+        List<(IPhobosPipeEnd Pump, PipeEnd End)> senders = pumps.Where(static pump => pump.Sends).Select(pump => (pump, new PipeEnd { Node = Node(pump.Tile), Units = pump.Held })).ToList(),
             takers = pumps.Where(static pump => pump.Takes).Select(pump => (pump, new PipeEnd { Node = Node(pump.Tile), Units = pump.Room })).ToList();
         double before = pumps.Sum(static pump => (double)pump.Held) + live.Sum(static stretch => (double)stretch.held);
         PipeLineRule.Solve(spans, senders.Select(static one => one.End).ToList(), takers.Select(static one => one.End).ToList(), Figures.perDayAtOneTile, 1);
@@ -99,7 +126,7 @@ public class WorldPipeWorker : WorldLineWorker
         for (int i = 0; i < live.Count; i++) (live[i].held, live[i].perDay) = ((float)spans[i].Held, (float)spans[i].Flow * GenDate.HoursPerDay);
         // The pumps on the way are fed by the pumps that send into the same pipe.
         Dictionary<int, int> joined = WorldLineRule.Nets(spans.Where(static span => span.Flow > 0).Select(static span => (span.A, span.B)));
-        foreach ((CompPhobosLinePump pump, PipeEnd end) in senders)
+        foreach ((IPhobosPipeEnd pump, PipeEnd end) in senders)
         {
             int onTheWay = 0;
             if (end.Moved > 0 && joined.TryGetValue(end.Node, out int net))
@@ -110,10 +137,11 @@ public class WorldPipeWorker : WorldLineWorker
             }
             pump.Sent(end.Moved, onTheWay);
         }
-        foreach ((CompPhobosLinePump pump, PipeEnd end) in takers)
+        foreach ((IPhobosPipeEnd pump, PipeEnd end) in takers)
         {
-            if (end.Moved > 0 && Seen.Wants("framework.pipe-line", pump.parent, Kind.defName + " arrived"))
-                Seen.Note("framework.pipe-line", pump.parent, end.Moved.ToString("0.#") + " in an hour", Kind.defName + " arrived");
+            Thing? on = (pump as CompPhobosLinePump)?.parent;
+            if (end.Moved > 0 && Seen.Wants("framework.pipe-line", on, Kind.defName + " arrived"))
+                Seen.Note("framework.pipe-line", on, end.Moved.ToString("0.#") + " in an hour", Kind.defName + " arrived");
             pump.Got(end.Moved, end.Reached);
         }
         if (senders.Any(static one => one.End.Moved > 0))
@@ -124,8 +152,8 @@ public class WorldPipeWorker : WorldLineWorker
             if (Seen.WantsResult("framework.pipe-line.kept", kept, null, Kind.defName))
                 Seen.Result("framework.pipe-line.kept", kept, null, lost.ToString("0.###") + " lost in an hour", Kind.defName, new[] { new KeyValuePair<string, double>("lost", System.Math.Abs(lost)) });
         }
-        foreach ((CompPhobosLinePump pump, _) in takers) pump.Deliver();
-        foreach (CompPhobosLinePump pump in pumps)
+        foreach ((IPhobosPipeEnd pump, _) in takers) pump.Deliver();
+        foreach (IPhobosPipeEnd pump in pumps)
             if (!pump.Sends && !pump.Takes) pump.Stood();
     }
 

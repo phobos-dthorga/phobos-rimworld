@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The gas works beside a pit of D'thorga Industry's gives its gas to this mod's gas line (Chemistry 0.41.0, slice hm-s10.7). Without the line it makes char alone. A pit of another mod's
+       with a gas works is served too. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/WorldObjectDef/modExtensions/li[@Class="Phobos.Industry.Pits.PhobosPitExtension"]/gas[not(gasLine)]</xpath>
+    <value>
+      <gasLine>PhobosChemistry_TownGasLine</gasLine>
+    </value>
+  </Operation>
+</Patch>

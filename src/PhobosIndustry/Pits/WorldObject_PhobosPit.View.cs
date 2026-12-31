@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Framework.PowerLines;
+using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Industry.Rules;
 using RimWorld;
@@ -19,9 +20,11 @@ public partial class WorldObject_PhobosPit
     internal string StageLine => Site is not { } site ? "" : (site == Build ? "" : SiteLabel.CapitalizeFirst() + ": ") + site.StageText(Builders(Camped()), Tile);
 
     /// <summary>The picture for how far it has come, and for whether anything stands beside it.</summary>
-    string Mark => (HasPress || HasStation) && !Kind.worksPicture.NullOrEmpty() ? Kind.worksPicture : Build.Picture;
+    string Mark => HasGas && !Kind.gasPicture.NullOrEmpty() ? Kind.gasPicture : (HasPress || HasStation) && !Kind.worksPicture.NullOrEmpty() ? Kind.worksPicture : Build.Picture;
 
-    public override Texture2D ExpandingIcon => (Mark.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(Mark, reportFailure: false)) ?? KitIcons.Get("UI/Designators/Mine");
+    public override Texture2D ExpandingIcon => Drawn(Mark) ?? Drawn(Kind.worksPicture) ?? KitIcons.Get("UI/Designators/Mine");
+
+    static Texture2D? Drawn(string? path) => path.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(path, reportFailure: false);
 
     public override Color ExpandingIconColor => Color.white;
 
@@ -75,12 +78,16 @@ public partial class WorldObject_PhobosPit
             action = () => Find.WindowStack.Add(new FloatMenu(((PitCover[])Enum.GetValues(typeof(PitCover))).Select(order => new FloatMenuOption((order == cover ? "PhobosPit_CoverNow".Translate(PitWords.Order(order).Named("ORDER")).Resolve() : PitWords.Order(order)), () => Order(order))).ToList())),
         };
         if (WorldComponent_PhobosPowerLines.Current is { } lines) yield return LineButtons.Plan(lines, Tile);
+        // A belt from its loading place, and the pipe for its gas: from here as from a home.
+        if (Belts.WorldBeltWorker.Kinds.FirstOrDefault() is { } belt && WorldComponent_PhobosWorldLines.Of(belt) is { } belts)
+            yield return WorldLineButtons.Plan(belts, Tile, Build.Finished ? belts.PlanRefusal(Tile) : "PhobosPit_WorkPitFirst".Translate().Resolve());
+        if (HasGas && Gas!.gasLine is { } pipe && WorldComponent_PhobosWorldLines.Of(pipe) is { } pipes) yield return WorldLineButtons.Plan(pipes, Tile, pipes.PlanRefusal(Tile));
         var giveUp = new Command_Action
         {
             defaultLabel = "PhobosPit_GiveUp".Translate(),
             defaultDesc = "PhobosPit_GiveUpDesc".Translate(Label.Named("PIT")).Resolve(),
             icon = KitIcons.Get("UI/Buttons/Abandon"),
-            action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPit_GiveUpConfirm".Translate(Label.Named("PIT"), PitWords.Tonnes(store + made).Named("TONNES"), purse.Named("SILVER")), Destroy, destructive: true)),
+            action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPit_GiveUpConfirm".Translate(Label.Named("PIT"), PitWords.Tonnes(store + made + charred).Named("TONNES"), purse.Named("SILVER")), Destroy, destructive: true)),
         };
         // A fire does not end because nobody owns it: it is put out, or burns out, first.
         if (Burning) giveUp.Disable("PhobosPit_GiveUpBurning".Translate(PitWords.Days(FireLeft).Named("TIME")));
@@ -122,7 +129,7 @@ public partial class WorldObject_PhobosPit
             if (moving != null) give.Disable(moving);
             yield return give;
         }
-        yield return Asked("PhobosPit_Load", "PhobosPit_LoadDesc".Translate((HasPress ? Kind.good.label + ", " + PitWords.Many(Press!.makes) : Kind.good.label).Named("WHAT")), "UI/Designators/Haul", moving ?? (Fetched.All(good => Pieces(Lies(good), good) == 0) ? "PhobosPit_LoadNothing".Translate().Resolve() : null), () => LoadMenu(caravan));
+        yield return Asked("PhobosPit_Load", "PhobosPit_LoadDesc".Translate(Fetched.Select(PitWords.Many).ToCommaListOr().Named("WHAT")), "UI/Designators/Haul", moving ?? (Fetched.All(good => Pieces(Lies(good), good) == 0) ? "PhobosPit_LoadNothing".Translate().Resolve() : null), () => LoadMenu(caravan));
         List<Pawn> people = CaravanHands.All(caravan).ToList();
         yield return Asked("PhobosPit_Stay", "PhobosPit_StayDesc".Translate(Label.Named("PIT")), "UI/Commands/Settle", moving ?? (people.Count == 0 ? "PhobosPit_StayNobody".Translate().Resolve() : null), () => StayMenu(caravan, people));
         float food = FoodOf(caravan);
@@ -148,8 +155,8 @@ public partial class WorldObject_PhobosPit
         return command;
     }
 
-    /// <summary>What can lie here to be fetched: what the works makes first, being worth more.</summary>
-    IEnumerable<ThingDef> Fetched => HasPress ? new[] { Press!.makes, Kind.good } : new[] { Kind.good };
+    /// <summary>What can lie here to be fetched: what the works make first, being worth more.</summary>
+    IEnumerable<ThingDef> Fetched => new[] { HasGas ? Gas!.makes : null, HasPress ? Press!.makes : null, Kind.good }.OfType<ThingDef>();
 
     List<FloatMenuOption> LoadMenu(Caravan caravan) => Fetched.Where(good => Pieces(Lies(good), good) > 0).SelectMany(good => LoadMenu(caravan, good)).ToList();
 
@@ -212,12 +219,13 @@ public partial class WorldObject_PhobosPit
             {
                 (today, coverToday, fightToday) = (0.0, 0.0, 0.0);
                 DoWork(Camped(), BuildingNow, 1.0, work: false);
-                for (int hour = 0; hour < GenDate.HoursPerDay; hour++) BurnHour();
+                for (int hour = 0; hour < GenDate.HoursPerDay; hour++) WorksHour();
                 Day();
             },
         };
         yield return new Command_Action { defaultLabel = "DEV: 100 silver, 50 food", action = () => (purse, larder) = (purse + 100, larder + 50f) };
         yield return new Command_Action { defaultLabel = "DEV: Fill the store", action = () => DevStore(Holds) };
+        if (HasPress) yield return new Command_Action { defaultLabel = "DEV: Fill the works", action = DevMade };
         yield return new Command_Action { defaultLabel = "DEV: 10 t left in the ground", action = () => DevSeam(10_000) };
         if (!CanBurn) yield break;
         yield return new Command_Action { defaultLabel = "DEV: 70% bare", action = () => DevBare(0.7) };

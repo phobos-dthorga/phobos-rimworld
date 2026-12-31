@@ -1,7 +1,7 @@
 # Fuel and water lines across the world map
 
 **D'thorga Framework lets you pump chemfuel or water from one home to another** through a buried pipe, day and night, with nobody
-driving it. Water needs Dubs Bad Hygiene. [Back to the guide](README.md).
+driving it. Water needs Dubs Bad Hygiene. A third line brings [town gas](#the-gas-line) from a pit of yours. [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
@@ -44,6 +44,18 @@ driving it. Water needs Dubs Bad Hygiene. [Back to the guide](README.md).
 
 **When nothing flows**, select the pump. It says why: no power, nothing to send, nobody taking any in, or a pipe that is not whole.
 
+## The gas line
+
+**With D'thorga Industry and D'thorga Chemistry**, a gas line brings town gas home from the [gas works beside a pit](pits.md#a-gas-works).
+
+1. Build a **gas line end** at home (Architect, **D'thorga**; 120 steel, 3 components, Construction 5) and set it to **takes in**. The pit needs none: its gas works sends by itself.
+2. **Plan new gas line** from the end or from the pit, and send a caravan to lay it: 80 steel for each tile.
+3. Lay a **town gas pipe** from the end to a [works boiler](chemistry.md#the-works-boiler), a boiler house or a gas holder, and choose **town gas** in the boiler's window.
+
+- **5, 10 and 20 tiles bring 294, 202 and 139 kg a day.** One works boiler at full fire burns about 64 kg.
+- **Until something at home takes the gas, the end fills up and the gas works stands still.** That is how it is meant to be.
+- **A broken gas line may burn**, more readily than fuel. It leaves no puddles.
+
 ## When it breaks
 
 - **Pipes seldom break by themselves**: they rust slowly, and no storm reaches them. **Go over this fuel line** with a caravan makes them as good as new.
@@ -53,3 +65,4 @@ driving it. Water needs Dubs Bad Hygiene. [Back to the guide](README.md).
 
 <!-- guide covers: PhobosFramework_FuelLinePump at the-pumps-at-home -->
 <!-- guide covers: PhobosFramework_WaterLinePump at the-pumps-at-home -->
+<!-- guide covers: PhobosChemistry_GasLineEnd, PhobosChemistry_TownGas*, PhobosChemistry_PipeTownGas*, PhobosChemistry_ValveTownGas at the-gas-line -->

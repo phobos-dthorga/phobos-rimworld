@@ -101,7 +101,7 @@
           <li><key>coal</key><label>coal left, as if dry</label><kind>Kilograms</kind><vessel>coal</vessel><substance>PhobosMatter_BrownCoal</substance><least>0</least><most>500</most></li>
         </value>
       </li>
-      <!-- What a piece stands for is its dry coal by its heat, its water's own share taken off: 7 MJ for a kilogram as it is dug and 21 for a briquette, against 25.5 a
+      <!-- What a piece stands for is its dry coal by its heat, its water's own share taken off: 7 MJ for a kilogram as it is dug, 21 for a briquette and 28 for char, against 25.5 a
            kilogram dry with its steam gone up the chimney. -->
       <li Class="PatchOperationAdd">
         <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BoilerHouse"]/hatches</xpath>
@@ -110,6 +110,7 @@
             <vessel>coal</vessel><substance>PhobosMatter_BrownCoal</substance><control>fuel</control><option>coal</option>
             <goods>
               <li><thing>PhobosCoalBriquette</thing><kilograms>0.82</kilograms></li>
+              <li><thing>PhobosCoalChar</thing><kilograms>1.1</kilograms></li>
               <li><thing>PhobosBrownCoal</thing><kilograms>0.275</kilograms></li>
             </goods>
           </li>

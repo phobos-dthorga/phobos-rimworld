@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/Goods/CoalChar/CoalChar_a.png",
+  "source": "assets/phobos-industry/generated/coal-char/coal-char-2.png",
+  "source_sha256": "79f1f14c9cbc91e406d8a244ef74ac1ac2d86124475cc699f4a42f8d524d8411",
+  "target_sha256": "c23c5d6bd6236d4162053c90466540b6a0aa2111df60750b8d2dc64562573baa",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-31T17:01:36",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

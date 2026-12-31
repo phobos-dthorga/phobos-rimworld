@@ -443,7 +443,7 @@
       "name": "The open cut and its bucket-wheel dredger as a place on the world map, a briquette and gas works beside it, a conveyor as a world line, pit fires, and a town on the coal",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Yes, build all three in order"},
-      "waits": ["hm-s10.2, hm-s10.4 and hm-s10.7 have their go (31 Dec 2026, by card: \"Coal: belt, town gas, dredger\"), the dredger after heavy parts, hm-s3.1; the town on the coal (hm-s10.6) asks its own"],
+      "waits": ["hm-s10.2 has its go (31 Dec 2026, by card: \"Coal: belt, town gas, dredger\"), once a forged shaft can be made (hm-s8); the town on the coal (hm-s10.6) asks its own"],
       "rows": ["HM41-HM44", "HM370-HM399"],
       "pieces": [
         {
@@ -472,7 +472,9 @@
           "id": "hm-s10.4",
           "name": "A conveyor as a world line that carries solids (after hm-s10.1)",
           "rows": ["HM384-HM386"],
-          "touches": ["src/PhobosFramework.World/"]
+          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/", "src/PhobosFramework/WorldLines/"],
+          "tests": ["4040", "4041", "4042", "4043", "4048"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.17.0"}, {"mod": "PhobosFramework", "version": "0.1044.0"}]
         },
         {
           "id": "hm-s10.5",
@@ -492,7 +494,9 @@
           "id": "hm-s10.7",
           "name": "Town gas and char beside the pit (after hm-s10.3, and once a boiler or a blast furnace burns them)",
           "rows": ["HM382", "HM383"],
-          "touches": ["mods/PhobosIndustry/", "mods/PhobosChemistry/", "config/trade-stock.json"]
+          "touches": ["mods/PhobosIndustry/", "mods/PhobosChemistry/", "config/trade-stock.json"],
+          "tests": ["4044", "4045", "4046", "4047", "4048"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.17.0"}, {"mod": "PhobosChemistry", "version": "0.41.0"}, {"mod": "PhobosFramework", "version": "0.1044.0"}]
         }
       ]
     },

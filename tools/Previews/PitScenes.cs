@@ -17,6 +17,7 @@ public sealed class PitScenes : IScenes
     public void Add(SceneList scenes)
     {
         scenes.Part("pit-page", "A brown coal pit at work, with a briquette works, a power station, people living there and hired hands", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Working()));
+        scenes.Part("pit-page-gas", "A pit with a gas works beside it, run for town gas, and one run for char with no power", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), GasWorks()));
         scenes.Part("pit-page-fire", "A pit on fire, with bare coal and people fighting it", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Burning()));
         scenes.Part("pit-page-silent", "A pit with no radio, still being built", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Silent()));
     }
@@ -34,6 +35,16 @@ public sealed class PitScenes : IScenes
         Part("Beside", Say("LinePress", T("6.2").Named("TONNES"), "coal briquettes".Named("MADE"), T("20").Named("MOST")), Say("LinePower", "24,000 W".Named("WATTS"), "9,600 W".Named("SENT"))),
         Part("Hands", Say("PageHired", 8.Named("COUNT"), 8.Named("WANTED"), 12.Named("MOST")), Say("PagePurse", 1480.Named("SILVER"), "12 days".Named("TIME")),
             Say("PageLives", 3.Named("COUNT"), "Twik, Agnesh and Beep".Named("PEOPLE")), Say("PageLarder", "26.5".Named("DAYS"))),
+        Part("Left", Say("LineLeft", T("1,120").Named("TONNES"), "5.2 years".Named("TIME")) + " " + Say("Presses")),
+    });
+
+    static PitPage GasWorks() => new("Brown coal pit", new List<PitPagePart>
+    {
+        Part("Digging", Say("PageNow", T("3.8").Named("TONNES")), Say("PageLately", T("3.6").Named("TONNES"))),
+        Part("Store", Say("LineStore", T("22.4").Named("TONNES"), "brown coal".Named("WHAT"), T("40").Named("MOST"))),
+        Part("Beside", Say("LinePress", T("6.2").Named("TONNES"), "coal briquettes".Named("MADE"), T("20").Named("MOST")), Say("LineChar", T("1.4").Named("TONNES"), "coal char".Named("CHAR"), T("20").Named("MOST")), Say("LineGas", "100%".Named("POWER")),
+            Say("LineGasIdle", Say("GasNoPower", "4,000 W".Named("WATTS")).Named("WHY")), Say("LineGasHeld", "64".Named("HELD"), "120".Named("MOST"), "202".Named("SENT")),
+            Say("LinePowerOwn", "24,000 W".Named("WATTS"), "9,600 W".Named("SENT"), "4,000 W".Named("OWN"))),
         Part("Left", Say("LineLeft", T("1,120").Named("TONNES"), "5.2 years".Named("TIME")) + " " + Say("Presses")),
     });
 

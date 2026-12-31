@@ -4,6 +4,20 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1044.0. Town gas from a pit's gas works, with D'thorga Industry 0.17.0: slice hm-s10.7 (docs/development/world/open-cut.md, HM382), on the owner's go of 31 Dec 2026: "Coal: belt, town gas, dredger". What the gas line carries and costs, and how the gas is reckoned, are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Town gas comes home through a gas line across the world map**, from the gas works beside a pit of yours. Build a gas line end at home, plan the line from it, and send a caravan with steel to lay it.
+- **Works boilers and boiler houses burn town gas**, by a pipe of its own, with hardly any smoke. A works boiler flat out takes about 64 kg a day. A gas holder keeps some for later.
+- **The same boilers burn coal char**, beside brown coal and briquettes, and a stockyard keeps it.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, choose another fuel in your boilers, let the town gas out of any gas holder, and take down town gas pipes and gas line ends.
+
 ## [0.40.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1040.0. The power house and the cooling tower, slice hm-s11, slice hm-s1.5 and slice hm-s15.5 (docs/development/machines-and-chemistry/works-heat.md, HM123 to HM132), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". The owner picked every picture. The costs, the sizes and the shares of heat made electricity are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

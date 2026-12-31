@@ -15,6 +15,7 @@
     <value>
       <li>PhobosBrownCoal</li>
       <li>PhobosCoalBriquette</li>
+      <li>PhobosCoalChar</li>
     </value>
   </Operation>
   <!-- Who sells it, and so who buys it: a town and a bulk caravan, by the hundred. No ship carries it, for it is not worth the cartage. The game reads
@@ -69,6 +70,41 @@
       <li Class="StockGenerator_SingleDef">
         <thingDef>PhobosCoalBriquette</thingDef>
         <countRange>300~900</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- Char (0.17.0): wherever briquettes burn, and with fewer sellers, for few make it. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter/thingDefs[li="PhobosCoalBriquette" and not(li="PhobosCoalChar")]</xpath>
+    <value>
+      <li>PhobosCoalChar</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCoalChar</thingDef>
+        <countRange>-100~300</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCoalChar</thingDef>
+        <countRange>-100~250</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCoalChar</thingDef>
+        <countRange>-200~600</countRange>
       </li>
     </value>
   </Operation>

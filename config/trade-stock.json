@@ -221,6 +221,14 @@
       ],
       "note": "by the hundred, in D'thorga Industry's own patch (Patches/Coal.xml); a ship carries them, since they are pressed to travel (docs/development/world/open-cut.md, HM380; agent, 30 Dec 2026)"
     },
+    "PhobosCoalChar": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by the hundred where there is any, in D'thorga Industry's own patch (Patches/Coal.xml): fewer sell it than briquettes, for few make it (docs/development/world/open-cut.md, HM383; agent, 31 Dec 2026)"
+    },
     "PhobosCamp_Heater": {
       "sellers": [
         "Base_Outlander_Standard",
@@ -382,6 +390,20 @@
         "PhobosTrader_PartsTraderShip"
       ],
       "note": "by its trade tag VehicleParts, as the vehicles' engine parts (Framework 0.722.0; owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosChemistry_GasLineEnd": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the fuel line pump it is built on (Chemistry 0.41.0, hm-s10.7; agent, 31 Dec 2026)"
     },
     "PhobosFramework_FuelLinePump": {
       "sellers": [

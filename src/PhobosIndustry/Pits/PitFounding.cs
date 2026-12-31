@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
+using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Industry.Places;
 using Phobos.Industry.Rules;
@@ -98,6 +99,8 @@ static class PitStartup
     {
         TileLines.Register(PitGround.Line);
         PitTowns.Register();
+        // What the works beside a pit want beyond its own station is asked of the power lines (0.17.0).
+        PowerLinePlaces.Register(static place => place is WorldObject_PhobosPit pit ? pit.WantsFromLines : 0f);
         foreach (WorldObjectDef def in DefDatabase<WorldObjectDef>.AllDefsListForReading)
             if (def.worldObjectClass != null && typeof(Caravan).IsAssignableFrom(def.worldObjectClass) && !def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosPitFounder))
                 def.comps.Add(new WorldObjectCompProperties_PhobosPitFounder());
