@@ -257,12 +257,12 @@ public sealed class MapComponent_PhobosHeatMains : MapComponent_PhobosPipes
         if (port.role != PortRole.Takes)
         {
             double offers = port.main == "" ? plant.WasteOffer(port, grade) : run.HeatOffer(run.Spec.Device(port.main), grade.Kelvin, seconds);
-            givers.Add(new HeatGiver { Net = net, Offers = offers, Burns = plant.FiredMain(port), Able = port.main != "" && run.FireIn(run.Spec.Device(port.main)) });
+            givers.Add(new HeatGiver { Net = net, Offers = offers, Burns = plant.FiredMain(port), Loose = port.main == "", Able = port.main != "" && run.FireIn(run.Spec.Device(port.main)) });
             whoGives.Add((plant, port));
         }
         if (port.role == PortRole.Gives) return;
         double asks = port.main == "" ? plant.StoreAsks(port, grade) : run.HeatAsk(run.Spec.Device(port.main), grade.Kelvin, seconds);
-        takers.Add(new HeatTaker { Net = net, Asks = asks, Rank = plant.HeatRank });
+        takers.Add(new HeatTaker { Net = net, Asks = asks, Rank = plant.HeatRank, Spare = port.spare });
         whoTakes.Add((joint, port, null));
     }
 
@@ -297,6 +297,9 @@ public sealed class MapComponent_PhobosHeatMains : MapComponent_PhobosPipes
             string grade = port!.heat!.defName;
             if (taker.Got > WorthNoting && Seen.Wants("framework.heat-taken", joint!.Building, grade))
                 Seen.Note("framework.heat-taken", joint.Building, joint.Building.def.defName, grade, Figure("kilowatts", taker.Got));
+            // Seen in play (row 3976): a tower takes spare heat, with the water that carries it off.
+            if (taker.Spare && taker.Got > WorthNoting && Seen.Wants("framework.heat-shed", joint!.Building)) Seen.Note("framework.heat-shed", joint.Building, joint.Building.def.defName, null,
+                new[] { new KeyValuePair<string, double>("kilowatts", taker.Got), new KeyValuePair<string, double>("outside", joint.Building.Map.mapTemperature.OutdoorTemp) });
         }
         foreach (IPipeJoint joint in Machines) joint.Plant?.EndHeat(seconds);
         // One with no pipe left beside it is on no main, and hears that too.

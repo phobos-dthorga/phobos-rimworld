@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The turbine house (Chemistry 0.40.0, slice hm-s11; docs/development/machines-and-chemistry/works-heat.md, HM128, HM129 and HM132): the building and the four parts it
+       is built from. What it does is in Plant_TurbineHouse.xml. Costs, work, weights, values and hit points are authored. -->
+
+  <!-- The picture is 1024 by 640 px, drawn a little wider than its 8 by 5 cells, as the works boiler's is. It needs no switch of its own: its outlet has one in its
+       window. What it makes at most is what a hundred kilowatts of steam give by its best share. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_TurbineHouse</defName>
+    <!-- Built of stone too, so the stone's own building effect shows, as on the lime kiln (NF4). -->
+    <constructEffect IsNull="True" />
+    <label>turbine house</label>
+    <description>A steam turbine and its generator on one bed, with the walls and floor to hold them still. Lay a high steam pipe up to it, and it turns part of the steam's heat into electricity. The rest goes on as low steam for the works or, for more electricity, as warm water. It makes what its steam gives, whatever the grid wants, and stops when nobody takes what it leaves. It gets the steam that is left once every machine is served.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/TurbineHouse</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8.533,5.333)</drawSize>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+    </graphicData>
+    <size>(8,5)</size>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>32000</WorkToBuild>
+      <Mass>4000</Mass>
+    </statBases>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>250</costStuffCount>
+    <costList><Steel>200</Steel></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_SteamPower</li></researchPrerequisites>
+    <uiOrder>127</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>Phobos.Framework.Plants.CompPhobosTurbinePower</compClass><basePowerConsumption>-30000</basePowerConsumption><transmitsPower>true</transmitsPower><shortCircuitInRain>false</shortCircuitInRain></li>
+      <!-- Last on its main until somebody says otherwise: it runs on what the works leaves. -->
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_TurbineHouse</plant><heatRank>1</heatRank></li>
+    </comps>
+  </ThingDef>
+
+  <!-- What it is built from, by role (docs/development/parts-bills.md). -->
+  <Phobos.Framework.Bills.PhobosBillDef>
+    <defName>PhobosBill_TurbineHouse</defName>
+    <label>turbine house parts</label>
+    <target>PhobosChemistry_TurbineHouse</target>
+    <parts>
+      <TurbineRotor>1</TurbineRotor>
+      <TurbineCasing>1</TurbineCasing>
+      <TurbineGenerator>1</TurbineGenerator>
+      <TurbineGovernor>1</TurbineGovernor>
+    </parts>
+  </Phobos.Framework.Bills.PhobosBillDef>
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_TurbineRotor</defName>
+    <roles><li>TurbineRotor</li></roles>
+    <item>PhobosChemistry_TurbineRotor</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_TurbineCasing</defName>
+    <roles><li>TurbineCasing</li></roles>
+    <item>PhobosChemistry_TurbineCasing</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_TurbineGenerator</defName>
+    <roles><li>TurbineGenerator</li></roles>
+    <item>PhobosChemistry_TurbineGenerator</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSupply_TurbineGovernor</defName>
+    <roles><li>TurbineGovernor</li></roles>
+    <item>PhobosChemistry_TurbineGovernor</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <!-- The four parts, made and sold as a works boiler's are. -->
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_TurbineRotor</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/TurbineRotor</texPath>
+    </graphicData>
+    <label>turbine rotor</label>
+    <description>A steel shaft with six wheels of blades on it, each wider than the one before, balanced so that it runs true. A turbine house takes one.</description>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <MarketValue>450</MarketValue>
+      <Mass>110</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>5000</WorkToMake>
+    </statBases>
+    <costList><Steel>90</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>5000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_SteamPower</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_TurbineCasing</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/TurbineCasing</texPath>
+    </graphicData>
+    <label>turbine casing</label>
+    <description>Two halves of cast iron that bolt together round a rotor and lead the steam from wheel to wheel. A turbine house takes one.</description>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <MarketValue>340</MarketValue>
+      <Mass>160</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>3500</WorkToMake>
+    </statBases>
+    <costList><Steel>120</Steel></costList>
+    <recipeMaker>
+      <workAmount>3500</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_SteamPower</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>7</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_TurbineGenerator</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/TurbineGenerator</texPath>
+    </graphicData>
+    <label>turbine generator</label>
+    <description>Coils of wire on an iron core inside a ribbed shell. Turned fast, it makes electricity. A turbine house takes one.</description>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <MarketValue>440</MarketValue>
+      <Mass>140</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>4500</WorkToMake>
+    </statBases>
+    <costList><Steel>60</Steel><ComponentIndustrial>5</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>4500</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_SteamPower</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_TurbineGovernor</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/TurbineGovernor</texPath>
+    </graphicData>
+    <label>turbine governor</label>
+    <description>Spinning weights on a spring that open or shut a steam valve, so that a shaft keeps to one speed. A turbine house takes one.</description>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>200</MarketValue>
+      <Mass>15</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>2000</WorkToMake>
+    </statBases>
+    <costList><Steel>15</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>2000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_SteamPower</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+</Defs>

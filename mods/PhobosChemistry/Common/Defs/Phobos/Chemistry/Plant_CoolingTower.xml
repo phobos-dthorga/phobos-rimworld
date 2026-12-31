@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The cooling tower (Chemistry 0.40.0, slice hm-s1.5; docs/development/machines-and-chemistry/works-heat.md, HM123 to HM127): warm water runs down over timber
+       slats, some of it goes off as vapour and takes the heat with it, and the warm air rises by itself. It takes only heat nobody else on the pipe wants, no fire
+       is burned for it, and without water in its basin it sheds nothing.
+       A kilowatt-hour boils away 1.6 kg of water: 3,600 kJ over water's 2,257 kJ a kilogram, as if all the heat went that way, where in a real tower part of it warms
+       the air. It sheds by how much warmer its slats are than the air outside; that damp air takes up less is not modelled, nor ice in winter. Its size, its speed
+       and its wear are authored: about 75 kW at 21 degrees outside, 35 at 40, and nothing at 60. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_CoolingTower</defName>
+    <label>cooling tower</label>
+    <description>Gives heat nobody wants to the sky. It takes what is left on the warm water pipe beside it once every other machine and room is served, and boils water away with it. It sheds less the hotter it is outside.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Steam</li>
+      </substances>
+      <vessels>
+        <!-- A ton and a half of water: half a day at full work with nothing coming in. -->
+        <li><key>basin</key><label>basin</label><litres>1600</litres><store>true</store><room>83300</room></li>
+        <li><key>packing</key><label>slats</label><litres>4000</litres><wallKj>4000</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>take</key><kind>Main</kind><from>packing</from><rating>5</rating><feed>basin</feed><feedPerKwh>1.6</feedPerKwh><unpowered>true</unpowered></li>
+        <li><key>draught</key><kind>Wall</kind><from>packing</from><rating>3.5</rating><outdoors>true</outdoors></li>
+      </devices>
+      <parts>
+        <li>
+          <key>slats</key><label>slats</label><description>Rows of timber that break the warm water into drops, so that the rising air can cool it. As they rot and sag, the tower sheds less.</description>
+          <wear><perDay>0.003</perDay><device>take</device></wear>
+          <does><li><at>take</at><figure>Rating</figure><failed>0.3</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>water</key><label>water</label><description>Shut, the tower takes no heat, and what the pipe carries stays in the works.</description><start>open</start>
+          <options>
+            <li><key>shut</key><label>shut</label><off>true</off><changes><li><at>take</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>open</key><label>open</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>shed</key><label>heat given to the sky</label><kind>Kilowatts</kind><device>take</device><decimals>1</decimals><least>0</least><most>120</most></li>
+        <li><key>packing</key><label>water on the slats</label><kind>Celsius</kind><vessel>packing</vessel><least>-50</least><most>70</most></li>
+        <li>
+          <key>basin</key><label>water in the basin</label><kind>Kilograms</kind><vessel>basin</vessel><substance>PhobosMatter_Water</substance><least>0</least><most>1500</most>
+          <stages>
+            <li><to>1</to><label>none</label><level>Trouble</level></li>
+            <li><from>1</from><to>200</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/CoolingTower</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <!-- The shell narrows to its waist, so its space is a stair of boxes with their edges under the painted wall. -->
+        <li><kind>Space</kind><vessel>packing</vessel><box><x>520</x><y>50</y><w>490</w><h>230</h></box></li>
+        <li><kind>Space</kind><vessel>packing</vessel><box><x>505</x><y>280</y><w>523</w><h>80</h></box></li>
+        <li><kind>Space</kind><vessel>packing</vessel><box><x>475</x><y>360</y><w>584</w><h>80</h></box></li>
+        <li><kind>Space</kind><vessel>packing</vessel><box><x>441</x><y>440</y><w>651</w><h>80</h></box></li>
+        <li><kind>Space</kind><vessel>packing</vessel><box><x>409</x><y>520</y><w>715</w><h>80</h></box></li>
+        <li><kind>Space</kind><vessel>packing</vessel><box><x>385</x><y>600</y><w>765</w><h>230</h></box></li>
+        <li><kind>Space</kind><vessel>packing</vessel><box><x>400</x><y>830</y><w>735</w><h>110</h></box></li>
+        <li><kind>Smoke</kind><device>take</device><substance>PhobosMatter_Steam</substance><box><x>560</x><y>40</y><w>420</w><h>530</h></box></li>
+        <li><kind>Drips</kind><device>take</device><substance>PhobosMatter_Water</substance><box><x>420</x><y>604</y><w>700</w><h>336</h></box></li>
+        <li><kind>Space</kind><vessel>basin</vessel><box><x>280</x><y>950</y><w>972</w><h>52</h></box></li>
+        <li><kind>Liquid</kind><vessel>basin</vessel><box><x>280</x><y>952</y><w>972</w><h>50</h></box></li>
+        <li>
+          <kind>Flow</kind><device>take</device><substance>PhobosMatter_Water</substance><over>true</over>
+          <path><li><x>4</x><y>886</y></li><li><x>270</x><y>886</y></li><li><x>304</x><y>856</y></li><li><x>306</x><y>612</y></li><li><x>330</x><y>582</y></li><li><x>1090</x><y>580</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>take</device><substance>PhobosMatter_Water</substance><over>true</over>
+          <path><li><x>1532</x><y>886</y></li><li><x>1240</x><y>886</y></li><li><x>1210</x><y>906</y></li><li><x>1210</x><y>950</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>1240</x><y>120</y></at><reading>shed</reading></li>
+        <li><at><x>1290</x><y>620</y></at><reading>packing</reading></li>
+        <li><at><x>1310</x><y>990</y></at><reading>basin</reading></li>
+        <li><at><x>764</x><y>740</y></at><part>slats</part></li>
+      </tags>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>1280</width>
+      <height>1280</height>
+      <looks>
+        <li><kind>Steam</kind><device>take</device><puffs>420</puffs><riseMetres>60</riseMetres><box><x>446</x><y>446</y><w>380</w><h>380</h></box></li>
+      </looks>
+    </map>
+    <!-- Falling water and moving air: nothing we have a sound for yet. -->
+    <sounds />
+    <ports>
+      <li><heat>PhobosHeat_WarmWater</heat><vessel>packing</vessel><main>take</main><role>Takes</role><spare>true</spare></li>
+    </ports>
+    <!-- As much as it boils away at full work on a mild day. -->
+    <wells>
+      <li><vessel>basin</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>3000</kilogramsPerDay><unpowered>true</unpowered></li>
+    </wells>
+    <services>
+      <li>
+        <part>slats</part><costList><WoodLog>60</WoodLog></costList><work>3000</work><constructionSkill>4</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

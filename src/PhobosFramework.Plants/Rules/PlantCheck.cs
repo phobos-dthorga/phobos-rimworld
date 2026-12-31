@@ -183,6 +183,12 @@ public static class PlantCheck
                 if (!Air(device.to)) problems.Add(who + " is a heat main's join and goes to no other vessel: its port says which main");
                 if (device.feed != "" && (spec.Vessel(device.feed) is var fed && (fed < 0 || !spec.vessels[fed].store) || device.feedPerKwh <= 0)) problems.Add(who + " draws on no store of the plant, or draws nothing");
                 break;
+            case ProcessDeviceKind.Turbine:
+                if (Air(device.from) || Air(device.to) || new[] { device.from, device.to }.Any(end => spec.Vessel(end) is var at && (at < 0 || spec.vessels[at].store)))
+                    problems.Add(who + " is a turbine, and needs two vessels that keep their own heat to work between");
+                if (double.IsNaN(device.setCelsius)) problems.Add(who + " is a turbine that never stops: it has no setCelsius for what it leaves its heat in");
+                if (device.efficiency is <= 0 or >= 1) problems.Add(who + " is a turbine whose efficiency is no share between 0 and 1");
+                break;
             case ProcessDeviceKind.Heater or ProcessDeviceKind.Chiller:
                 if (double.IsNaN(device.setCelsius)) problems.Add(who + " holds no heat: it has no setCelsius");
                 if (device.kind == ProcessDeviceKind.Chiller && device.efficiency <= 0) problems.Add(who + " has no efficiency");

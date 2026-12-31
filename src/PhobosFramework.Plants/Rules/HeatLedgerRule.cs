@@ -75,6 +75,8 @@ public sealed class HeatGiver
     public double Offers;
     /// <summary>It burns fuel to give: it is asked only for what waste heat leaves (HM117).</summary>
     public bool Burns;
+    /// <summary>What it gives would only have warmed the air round it: a taker of spare heat is given it last (HM123).</summary>
+    public bool Loose;
     /// <summary>Its fire is in, so it can give before long though it may offer nothing yet: a banked boiler.</summary>
     public bool Able;
     /// <summary>Settled: what it gave, and whether anything it could serve went short of waste heat, so its fire is wanted even while it is still too cold to give.</summary>
@@ -91,6 +93,8 @@ public sealed class HeatTaker
     public double Asks;
     /// <summary>1 to 3: those of a higher rank are served first (HM107), those of one rank alike.</summary>
     public int Rank = UsualRank;
+    /// <summary>It is only there to be rid of heat: it is given what is left once everybody else is served, and no fire is ever burned for it (Framework 0.1040.0, HM123).</summary>
+    public bool Spare;
     /// <summary>Settled: what it got, and whether its main has heat for it, or soon will, though it may have asked for none.</summary>
     public double Got;
     public bool There;
@@ -108,11 +112,25 @@ public sealed class HeatStep
 /// Heat as a ledger (Framework 0.1027.0; docs/development/machines-and-chemistry/works-heat.md, HM104 to HM107): one sum for all the mains of a map at each look,
 /// with no pressure, no rate and nothing held in a pipe. Waste heat is used before any is made: each net's own, then what a let-down valve brings from the nearest
 /// hotter net; then fires, in the same order. On each net the pipes' own loss comes first, then the takers by rank, and those of one rank get the same share of what
-/// they asked. What nobody asks for stays where it was. Game-free.
+/// they asked. A cooling tower gets only what is left after all that, and never from a fire: what a machine must be rid of to go on (a turbine's) before what would
+/// have gone into the air anyway. What nobody asks for stays where it was. Game-free.
 /// </summary>
 public static class HeatLedgerRule
 {
     const double Nothing = 1e-9;
+
+    /// <summary>Where heat comes from, in one pass over the nets.</summary>
+    [Flags]
+    enum Of
+    {
+        /// <summary>A main with no fire: a machine that must be rid of it.</summary>
+        Main = 1,
+        /// <summary>What a machine loses to the air round it.</summary>
+        Losses = 2,
+        Fire = 4,
+    }
+
+    static bool Is(HeatGiver giver, Of from) => (from & (giver.Burns ? Of.Fire : giver.Loose ? Of.Losses : Of.Main)) != 0;
 
     public static void Settle(IReadOnlyList<HeatNet> nets, IReadOnlyList<HeatGiver> givers, IReadOnlyList<HeatTaker> takers, IReadOnlyList<HeatStep> steps)
     {
@@ -125,7 +143,7 @@ public static class HeatLedgerRule
         {
             taker.Got = 0;
             taker.There = false;
-            nets[taker.Net].Asked += Math.Max(0, taker.Asks);
+            if (!taker.Spare) nets[taker.Net].Asked += Math.Max(0, taker.Asks);
         }
         foreach (HeatGiver giver in givers)
         {
@@ -136,29 +154,35 @@ public static class HeatLedgerRule
         foreach (HeatStep step in steps) step.Passed = 0;
         if (takers.Count == 0) return;
         List<List<(int net, List<HeatStep> way)>> sources = Sources(nets, steps);
-        for (int tier = 0; tier < 2; tier++)
+        Pass(Of.Main | Of.Losses, spare: false, sources, nets, givers, takers);
+        // A fire is wanted by what waste heat has left short, whether or not it is hot enough to give yet.
+        for (int n = 0; n < nets.Count; n++)
         {
-            bool burns = tier == 1;
-            // A fire is wanted by what waste heat has left short, whether or not it is hot enough to give yet.
-            if (burns)
+            if (Short(n, spare: false, takers) <= Nothing) continue;
+            foreach ((int source, _) in sources[n])
             {
-                for (int n = 0; n < nets.Count; n++)
-                {
-                    if (Short(n, takers) <= Nothing) continue;
-                    foreach ((int source, _) in sources[n])
-                    {
-                        foreach (HeatGiver giver in givers) giver.Wanted |= giver.Burns && giver.Net == source;
-                    }
-                }
-            }
-            // Each net's own first, so nothing goes down a valve that its own net could use; then what comes from above.
-            for (int n = 0; n < nets.Count; n++) Serve(n, sources[n][0], burns, nets, givers, takers);
-            for (int n = 0; n < nets.Count; n++)
-            {
-                for (int s = 1; s < sources[n].Count; s++) Serve(n, sources[n][s], burns, nets, givers, takers);
+                foreach (HeatGiver giver in givers) giver.Wanted |= giver.Burns && giver.Net == source;
             }
         }
-        foreach (HeatTaker taker in takers) taker.There = Fed(sources[taker.Net], givers);
+        Pass(Of.Fire, spare: false, sources, nets, givers, takers);
+        Pass(Of.Main, spare: true, sources, nets, givers, takers);
+        Pass(Of.Losses, spare: true, sources, nets, givers, takers);
+        foreach (HeatTaker taker in takers)
+        {
+            taker.There = Fed(sources[taker.Net], givers);
+            // What a tower could take is no want of the works: it has asked for what it was given.
+            if (taker.Spare) nets[taker.Net].Asked += taker.Got;
+        }
+    }
+
+    /// <summary>Each net's own first, so nothing goes down a valve that its own net could use; then what comes from above.</summary>
+    static void Pass(Of from, bool spare, List<List<(int net, List<HeatStep> way)>> sources, IReadOnlyList<HeatNet> nets, IReadOnlyList<HeatGiver> givers, IReadOnlyList<HeatTaker> takers)
+    {
+        for (int n = 0; n < nets.Count; n++) Serve(n, sources[n][0], from, spare, nets, givers, takers);
+        for (int n = 0; n < nets.Count; n++)
+        {
+            for (int s = 1; s < sources[n].Count; s++) Serve(n, sources[n][s], from, spare, nets, givers, takers);
+        }
     }
 
     /// <summary>Whether each net has heat, or soon will: from a giver of its own or of a hotter net valves lead down from.</summary>
@@ -209,25 +233,25 @@ public static class HeatLedgerRule
         return all;
     }
 
-    static double Short(int net, IReadOnlyList<HeatTaker> takers)
+    static double Short(int net, bool spare, IReadOnlyList<HeatTaker> takers)
     {
         double left = 0;
         foreach (HeatTaker taker in takers)
         {
-            if (taker.Net == net) left += Math.Max(0, taker.Asks - taker.Got);
+            if (taker.Net == net && taker.Spare == spare) left += Math.Max(0, taker.Asks - taker.Got);
         }
         return left;
     }
 
     /// <summary>Serves one net's takers from one source, as far as that goes: first what the pipes on the way lose, then the takers, by rank.</summary>
-    static void Serve(int net, (int net, List<HeatStep> way) source, bool burns, IReadOnlyList<HeatNet> nets, IReadOnlyList<HeatGiver> givers, IReadOnlyList<HeatTaker> takers)
+    static void Serve(int net, (int net, List<HeatStep> way) source, Of from, bool spare, IReadOnlyList<HeatNet> nets, IReadOnlyList<HeatGiver> givers, IReadOnlyList<HeatTaker> takers)
     {
-        double wanted = Short(net, takers);
+        double wanted = Short(net, spare, takers);
         if (wanted <= Nothing) return;
         double there = 0;
         foreach (HeatGiver giver in givers)
         {
-            if (giver.Net == source.net && giver.Burns == burns) there += Math.Max(0, giver.Offers - giver.Gave);
+            if (giver.Net == source.net && Is(giver, from)) there += Math.Max(0, giver.Offers - giver.Gave);
         }
         if (there <= Nothing) return;
         double left = there;
@@ -240,14 +264,14 @@ public static class HeatLedgerRule
         }
         left -= Lose(nets[net], left);
         double granted = Math.Min(left, wanted);
-        Grant(net, granted, takers);
+        Grant(net, granted, spare, takers);
         nets[net].Granted += granted;
         double used = there - left + granted;
         if (used <= 0) return;
         nets[source.net].Given += used;
         foreach (HeatGiver giver in givers)
         {
-            if (giver.Net == source.net && giver.Burns == burns) giver.Gave += used * Math.Max(0, giver.Offers - giver.Gave) / there;
+            if (giver.Net == source.net && Is(giver, from)) giver.Gave += used * Math.Max(0, giver.Offers - giver.Gave) / there;
         }
     }
 
@@ -267,20 +291,20 @@ public static class HeatLedgerRule
         return lost;
     }
 
-    static void Grant(int net, double kilowatts, IReadOnlyList<HeatTaker> takers)
+    static void Grant(int net, double kilowatts, bool spare, IReadOnlyList<HeatTaker> takers)
     {
         for (int rank = HeatTaker.FirstRank; rank >= HeatTaker.LastRank && kilowatts > Nothing; rank--)
         {
             double asked = 0;
             foreach (HeatTaker taker in takers)
             {
-                if (taker.Net == net && taker.Rank == rank) asked += Math.Max(0, taker.Asks - taker.Got);
+                if (taker.Net == net && taker.Rank == rank && taker.Spare == spare) asked += Math.Max(0, taker.Asks - taker.Got);
             }
             if (asked <= 0) continue;
             double share = Math.Min(1, kilowatts / asked);
             foreach (HeatTaker taker in takers)
             {
-                if (taker.Net == net && taker.Rank == rank) taker.Got += share * Math.Max(0, taker.Asks - taker.Got);
+                if (taker.Net == net && taker.Rank == rank && taker.Spare == spare) taker.Got += share * Math.Max(0, taker.Asks - taker.Got);
             }
             kilowatts -= asked * share;
         }

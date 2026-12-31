@@ -11,7 +11,8 @@ namespace Phobos.Framework.Rules.Tests;
 public class PlantSceneTests
 {
     const string Kiln = "PhobosPlant_LimeKiln", Cell = "PhobosPlant_HydrogenCell", Separator = "PhobosPlant_AirSeparator", Converter = "PhobosPlant_AmmoniaConverter",
-        Urea = "PhobosPlant_UreaWorks", Tank = "PhobosPlant_LeachingTank", Boiler = "PhobosPlant_WorksBoiler";
+        Urea = "PhobosPlant_UreaWorks", Tank = "PhobosPlant_LeachingTank", Boiler = "PhobosPlant_WorksBoiler", House = "PhobosPlant_BoilerHouse", Turbine = "PhobosPlant_TurbineHouse",
+        Tower = "PhobosPlant_CoolingTower";
 
     static PlantRun AtWork(double hours, bool lit = true) => AtWork(Kiln, hours, lit);
 
@@ -23,7 +24,7 @@ public class PlantSceneTests
         for (double done = 0; done < hours; done += 0.1)
         {
             ShippedPlants.Feed(plant, run);
-            if (done == 0 && on && plant is Kiln or Boiler && run.WantsLighting()) run.Light();
+            if (done == 0 && on && plant is Kiln or Boiler or House && run.WantsLighting()) run.Light();
             run.Advance(0.1, air, on);
         }
         return run;
@@ -300,6 +301,8 @@ public class PlantSceneTests
             (Urea, "cold", 1.0, "", 0.0, "reactor"), (Urea, "working", 72.0, "", 1100.0, "reactor"),
             (Tank, "cold", 1.0, "", 0.0, "tank"), (Tank, "leaching", 2.3, "", 0.0, "tank"), (Tank, "filtering", 3.2, "", 0.0, "tank"), (Tank, "emptying", 5.3, "", 0.0, "tank"),
             (Boiler, "cold", 1.0, "", 0.0, "drum"), (Boiler, "working", 40.0, "", 0.0, "drum"),
+            (House, "cold", 1.0, "", 0.0, "drum"), (House, "working", 40.0, "", 0.0, "drum"), (Turbine, "cold", 0.0, "", 0.0, "chest"), (Turbine, "working", 40.0, "", 0.0, "chest"),
+            (Tower, "cold", 0.0, "", 0.0, "packing"), (Tower, "working", 40.0, "", 0.0, "packing"),
             (Kiln, "upgraded", 40.0, "", 0.0, "shaft"), (Cell, "upgraded", 40.0, "", 0.0, "cell"), (Converter, "upgraded", 72.0, "", 0.0, "bed"),
         })
         {

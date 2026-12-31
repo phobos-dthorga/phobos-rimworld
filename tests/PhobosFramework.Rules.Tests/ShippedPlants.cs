@@ -226,6 +226,21 @@ public static class ShippedPlants
                 Fill("water", "Water", 5500);
                 Take(run, 20);
                 break;
+            case "PhobosPlant_BoilerHouse":
+                Fill("wood", "Wood", 3800);
+                Fill("water", "Water", 22000);
+                Take(run, 80);
+                break;
+            case "PhobosPlant_TurbineHouse":
+                // All the high steam it asks for, and somebody to take all it gives on, whichever way.
+                Gets(run, "steamIn", 1000);
+                Take(run, 1000, on: "lowOut");
+                Take(run, 1000, on: "warmOut");
+                break;
+            case "PhobosPlant_CoolingTower":
+                Fill("basin", "Water", 80000);
+                Gets(run, "take", 1000);
+                break;
             case "PhobosPlant_CryogenicAirPlant":
                 Array.Clear(run.VesselOf("nitrogen").Moles);
                 Array.Clear(run.VesselOf("oxygen").Moles);
@@ -236,15 +251,31 @@ public static class ShippedPlants
     }
 
     /// <summary>
-    /// Settles a plant's own heat main for one look, as its net would with these kilowatts asked of it, or with nobody asking; what it gave, in kilowatts.
+    /// Settles a plant's own heat main, or the one named, for one look, as its net would with these kilowatts asked of it, or with nobody asking; what it gave,
+    /// in kilowatts.
     /// </summary>
-    public static double Take(PlantRun run, double kilowatts, double hours = 0.1)
+    public static double Take(PlantRun run, double kilowatts, double hours = 0.1, string on = "")
     {
-        (string plant, int main) = (Plants.First(each => each.Value == run.Spec).Key, run.HeatProduct);
-        double grade = PlantSpec.Kelvin(Grades[HeatPorts[plant].Single(port => port.main == run.Spec.devices[main].key).grade].celsius);
-        double given = Math.Min(kilowatts, run.HeatOffer(main, grade, hours * 3600));
+        int main = on == "" ? run.HeatProduct : run.Spec.Device(on);
+        double given = Math.Min(kilowatts, run.HeatOffer(main, Grade(run, main), hours * 3600));
         run.SettleHeat(main, given, kilowatts > 0, hours * 3600);
         return given;
+    }
+
+    /// <summary>Settles a main that takes, for one look, with so many kilowatts there for it; what it took.</summary>
+    public static double Gets(PlantRun run, string main, double kilowatts, double hours = 0.1)
+    {
+        int at = run.Spec.Device(main);
+        double taken = Math.Min(kilowatts, run.HeatAsk(at, Grade(run, at), hours * 3600));
+        run.SettleHeat(at, -taken, true, hours * 3600);
+        return taken;
+    }
+
+    /// <summary>The heat of the net a plant's main joins, kelvin.</summary>
+    static double Grade(PlantRun run, int main)
+    {
+        string plant = Plants.First(each => each.Value == run.Spec).Key;
+        return PlantSpec.Kelvin(Grades[HeatPorts[plant].Single(port => port.main == run.Spec.devices[main].key).grade].celsius);
     }
 
     /// <summary>Somebody who knows their work sees to its adjustment, where it has one.</summary>

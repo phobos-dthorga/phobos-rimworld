@@ -92,16 +92,23 @@ def split_flags(entries):
 # The key in a try's own record (the .json beside it) under which near_copy.py writes its flags against others' art, so a flag
 # outlives near-copy.json, which holds only the latest batch.
 NEAR_COPY_RECORD_KEY = 'near_copy_flags'
+# The key beside it for a flag the owner looked at and let past: {"by", "date", "reason", "sources"}. It answers only the pictures it
+# names, so a flag against any other still stops the try, and a recheck (near_copy.py), which writes the key above, leaves it alone.
+NEAR_COPY_ACCEPTED_KEY = 'near_copy_accepted'
 
 
 def flagged_in_record(picture):
-    """The flags against others' art a try's record carries, or an empty list when it has none or cannot be read."""
+    """The flags against others' art a try's record carries, or an empty list when it has none or cannot be read. A flag the owner let
+    past, with a reason, no longer counts (31 Dec 2026: a round cooling tower against two round game icons)."""
     import json
     from pathlib import Path
     sidecar = Path(picture).with_suffix('.json')
     if not sidecar.is_file():
         return []
     try:
-        return json.loads(sidecar.read_text(encoding='utf-8')).get(NEAR_COPY_RECORD_KEY) or []
-    except (OSError, ValueError, AttributeError):
+        record = json.loads(sidecar.read_text(encoding='utf-8'))
+        accepted = record.get(NEAR_COPY_ACCEPTED_KEY) or {}
+        let_past = accepted.get('sources') or [] if accepted.get('by') == 'owner' and accepted.get('reason') else []
+        return [flag for flag in record.get(NEAR_COPY_RECORD_KEY) or [] if flag['source'] not in let_past]
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
         return []

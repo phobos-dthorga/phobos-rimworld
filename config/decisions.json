@@ -62,42 +62,6 @@
    ]
   },
   {
-   "id": "hm-picture-trials",
-   "question": "May the paid trials for pictures of truly huge things begin?",
-   "context": "You set a ceiling of US$5 for three trials, each to be asked for by itself. They are the cooling tower as one picture (about US$0.25), a long kiln put together from repeating sections (about US$1), and the blast furnace both ways, side by side (about US$2).",
-   "options": [
-    {
-     "id": "tower",
-     "label": "The cooling tower first, then ask again",
-     "detail": "At most US$0.27 for two tries. If you like it, it is the tower's own picture, so nothing is wasted. Its request is ready: you can also buy it by a press in the Companion, where art waits."
-    },
-    {
-     "id": "tower-kiln",
-     "label": "The tower and the kiln",
-     "detail": "About US$1.25 together. The furnace is asked for once you have seen both."
-    },
-    {
-     "id": "all",
-     "label": "All three, cheapest first",
-     "detail": "About US$3.25, inside your ceiling. It stops if one goes badly."
-    },
-    {
-     "id": "wait",
-     "label": "Not yet",
-     "detail": "No trial runs."
-    }
-   ],
-   "lean": "tower",
-   "why": "It is the cheapest, and the power house needs that picture anyway.",
-   "from": "docs/development/machines-and-chemistry/huge-pictures.md",
-   "asked": "2026-12-30",
-   "slices": [
-    "hm-s15.4",
-    "hm-s15.5",
-    "hm-s15.6"
-   ]
-  },
-  {
    "id": "hm-coal-scale",
    "question": "How much heat should coal give in the works boiler, beside a log?",
    "context": "In our chemistry machines a log counts as 1.5 kg of dry wood, about 24 MJ. Coal has its real heat: a briquette about 21 MJ, a brown coal as it is dug about 7 MJ. So a boiler at full fire burns about 87 logs, 97 briquettes or 290 brown coal a day. In the game's stoves and generators a brown coal burns as one log does, and a briquette as three.",

@@ -32,6 +32,12 @@ public enum ProcessDeviceKind
     /// the main while it is hotter, or into it while it is cooler. It moves nothing by itself: the ledger says how much, once a look (<see cref="HeatLedgerRule"/>).
     /// </summary>
     Main,
+    /// <summary>
+    /// A turbine and its generator (Framework 0.1040.0; docs/development/machines-and-chemistry/works-heat.md, HM128): takes heat from <see cref="ProcessDevice.From"/>,
+    /// makes a share of it electricity (<see cref="ProcessDevice.Efficiency"/>) and leaves the rest in <see cref="ProcessDevice.To"/>. It eases off as that nears
+    /// <see cref="ProcessDevice.SetKelvin"/>: with nobody to take what it leaves, it stops.
+    /// </summary>
+    Turbine,
 }
 
 /// <summary>
@@ -49,7 +55,8 @@ public sealed class ProcessDevice
     public int From = Air, To = Air;
     /// <summary>Its rating. Heater: kilowatts. Wall: kilowatts for each kelvin of difference. Mover: moles an hour. Valve: moles an hour for each bar
     /// of difference. Cell: kilowatts. Burner:
-    /// kilowatts of fuel. Chiller: kilowatts of heat taken out. Neutron source: moles of neutrons an hour. Main: kilowatts for each kelvin of difference.</summary>
+    /// kilowatts of fuel. Chiller: kilowatts of heat taken out. Neutron source: moles of neutrons an hour. Main: kilowatts for each kelvin of difference.
+    /// Turbine: kilowatts of heat taken.</summary>
     public double Rating;
     /// <summary>0 to 1: the share of its rating it can do now.</summary>
     public double Working = 1;
@@ -58,7 +65,8 @@ public sealed class ProcessDevice
     /// <summary>Mover and valve: what a membrane holds back of all that would go through, and the share of it, 0 to 1.</summary>
     public int[]? HoldsBack;
     public double HeldBack;
-    /// <summary>Heater and chiller: the heat it holds. Wall: it carries heat only while the hotter side is above this (a thermostat), 0 for always.</summary>
+    /// <summary>Heater and chiller: the heat it holds. Wall: it carries heat only while the hotter side is above this (a thermostat), 0 for always. Turbine: it stops when
+    /// what it leaves its heat in is this hot.</summary>
     public double SetKelvin;
     /// <summary>Valve: what it opens at.</summary>
     public double OpensAtBar;
@@ -105,7 +113,7 @@ public sealed class ProcessDevice
     /// <summary>Movers with the same number keep their proportions: when one runs short, all slow alike, so a three to one feed stays one. 0: alone.</summary>
     public int Together;
     /// <summary>Mover: how much of its power ends as squeezing (0 for one that takes no power worth counting), for the work of compressing gas. Chiller: its
-    /// share of the best a refrigerator could do (Carnot's).</summary>
+    /// share of the best a refrigerator could do (Carnot's). Turbine: the share of the heat it takes that becomes electricity.</summary>
     public double Efficiency;
     /// <summary>Cell, burner and neutron source: the reaction it drives, its place in the plant's list.</summary>
     public int Reaction = -1;
@@ -118,8 +126,8 @@ public sealed class ProcessDevice
     public (int substance, int vessel)[] Outlets = Array.Empty<(int, int)>();
 
     /// <summary>Over the last <see cref="ProcessPlant.Advance"/>: kilowatts of electricity, moles an hour moved (or of reaction), kilowatts of heat
-    /// carried from <see cref="From"/> to <see cref="To"/> or put in.</summary>
-    public double Kilowatts, Flow, HeatKilowatts;
+    /// carried from <see cref="From"/> to <see cref="To"/> or put in. A turbine's electricity is made, not taken, so it stands by itself.</summary>
+    public double Kilowatts, Flow, HeatKilowatts, MadeKilowatts;
 
     /// <summary>The share its group may do in this step (<see cref="Together"/>).</summary>
     internal double Share = 1;
@@ -156,8 +164,10 @@ public sealed class ProcessPlant
     public readonly double[] Air;
     /// <summary>Moles sent to the open air since it was made, less those taken from it.</summary>
     public readonly double[] Sent;
-    /// <summary>Joules: electricity in, heat lost to the outside by walls, and the heat carried off with what was sent out less what came in.</summary>
+    /// <summary>Joules: electricity in less what turbines made, heat lost to the outside by walls, and the heat carried off with what was sent out less what came in.</summary>
     public double ElectricJoules, LostJoules, CarriedJoules;
+    /// <summary>Joules of electricity its turbines made since it was made.</summary>
+    public double MadeJoules;
     /// <summary>Joules given to heat mains since it was made, less those taken from them (Framework 0.1027.0).</summary>
     public double MainJoules;
     /// <summary>Joules nuclear changes gave since it was made, and how many of them left as gamma rays: the one energy that comes from the substances' mass.</summary>
@@ -185,7 +195,7 @@ public sealed class ProcessPlant
     {
         if (hours <= 0) return;
         Array.Clear(Speeds, 0, Speeds.Length);
-        foreach (ProcessDevice device in Devices) device.Kilowatts = device.Flow = device.HeatKilowatts = 0;
+        foreach (ProcessDevice device in Devices) device.Kilowatts = device.Flow = device.HeatKilowatts = device.MadeKilowatts = 0;
         foreach (ProcessVessel vessel in Vessels)
         {
             if (!vessel.Store || vessel.Kelvin == AirKelvin) continue;
@@ -222,6 +232,7 @@ public sealed class ProcessPlant
             device.Kilowatts /= hours;
             device.Flow /= hours;
             device.HeatKilowatts /= hours;
+            device.MadeKilowatts /= hours;
         }
     }
 
@@ -333,7 +344,28 @@ public sealed class ProcessPlant
             case ProcessDeviceKind.Main:
                 // The ledger moves its heat, once for the whole works at each look (PlantRun.SettleHeat).
                 break;
+            case ProcessDeviceKind.Turbine:
+                Spin(device, dt);
+                break;
         }
+    }
+
+    /// <summary>Heat through a turbine: part becomes electricity, and the rest warms what it leaves it in, never past that vessel's stop or the heat of what gives it.</summary>
+    void Spin(ProcessDevice device, double dt)
+    {
+        if (At(device.From) is not { Store: false } from || At(device.To) is not { Store: false } to) return;
+        double open = Math.Clamp((device.SetKelvin - to.Kelvin) / ProcessDevice.WatchBand, 0, 1), left = 1 - device.Efficiency;
+        double joules = device.Rating * device.Working * Watched(device) * open * dt * KilojoulesPerKilowattHour * 1000;
+        joules = Math.Min(joules, (from.Kelvin - to.Kelvin) / (1 / from.HeatCapacity() + left / to.HeatCapacity()));
+        joules = Math.Min(joules, to.HeatCapacity() * (device.SetKelvin - to.Kelvin) / left);
+        if (joules <= 0) return;
+        double made = joules * device.Efficiency;
+        from.Warm(-joules);
+        to.Warm(joules - made);
+        ElectricJoules -= made;
+        MadeJoules += made;
+        device.HeatKilowatts += joules / 1000 / KilojoulesPerKilowattHour;
+        device.MadeKilowatts += made / 1000 / KilojoulesPerKilowattHour;
     }
 
     void Heat(ProcessDevice device, double dt)

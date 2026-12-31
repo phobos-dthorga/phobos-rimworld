@@ -347,9 +347,9 @@ both on one pipeline.
 
 | Main | Heat | What gives | What takes |
 | --- | --- | --- | --- |
-| **High steam** | 250 °C | The **works boiler**, up to about 20 kW; a hot **ammonia converter**, about 0.6 kW | Let-down valves |
-| **Low steam** | 130 °C | A hot **crude column**, about 1.5 kW less what its asphalt pipe takes; a let-down valve | The **heated asphalt tank and pipe** |
-| **Warm water** | 60 °C | A let-down valve | **Radiators** |
+| **High steam** | 250 °C | The **works boiler**, up to about 20 kW, or a **boiler house**, up to 80; a hot **ammonia converter**, about 0.6 kW | Let-down valves; the **turbine house** |
+| **Low steam** | 130 °C | A hot **crude column**, about 1.5 kW less what its asphalt pipe takes; a let-down valve; a **turbine house** set to low steam | The **heated asphalt tank and pipe** |
+| **Warm water** | 60 °C | A let-down valve; a **turbine house** set to warm water | **Radiators**; the **cooling tower**, last of all |
 
 - **Lay each as you lay a gas pipe** (3 steel, or 4 under the floor), against any side of a machine. Each has its own valve, and none joins another.
 - **It holds nothing**, so breaking one lets nothing out. Each length loses a little heat, most from high steam: keep the runs short.
@@ -380,14 +380,35 @@ Waste heat is used first, and the boiler makes up the rest.
   26 and gives it at once; **out** cools it for mending.
 - **Without water or electricity it gives no steam.** It cannot burst.
 
+### Electricity from steam
+
+Research **steam power** (after heat mains) for three buildings.
+
+| Building | What it does | Mind |
+| --- | --- | --- |
+| **Boiler house**, 8 by 6 | Four works boilers under one chimney: up to 80 kW of high steam, for four of each boiler part | Flat out it burns four times as much, some 350 logs a day. Coal, or a fuel by pipe, suits it better |
+| **Turbine house**, 8 by 5 | Makes electricity from high steam, and gives the rest on. It takes up to 100 kW | It runs on steam, not on what your grid wants |
+| **Cooling tower**, 9 by 9 | Gives the sky what is left on the warm water pipe | Open sky above it, and up to 3,000 kg of water a day |
+
+- **Choose the turbine's outlet in its window.** **Low steam** makes 18% of the heat electricity, and what it gives on still serves the works. **Warm water**
+  makes 30%, but only radiators and a cooling tower can use it. A boiler house behind it gives about 14 kW or 24 kW.
+- **Somebody must take what the turbine leaves**, or it warms up and stops. Set to warm water, it wants a cooling tower in summer.
+- **It is served last**, so machines get their steam first. It keeps the boilers burning for as long as it runs: set its outlet to **stopped** to save fuel.
+- **Cold, it warms through first**: an hour or two behind a boiler house, five or six behind one works boiler.
+- **Its four parts** (rotor, casing, generator, governor) come from the machining table, or from traders who sell vehicle parts.
+- **A cooling tower takes only what nobody else wants**, and no fire is ever burned for it. It sheds about 75 kW on a mild day, 40 at 40 °C. **Dry, it
+  sheds nothing**, and the machines' alert says so. It needs no electricity. **Shut** it in winter to keep the heat in the works.
+- **Its white plume is seen from far**, as smoke is.
+
 ## Fouling and the turnaround
 
-**Two machines foul as they work**, by what passes through them and never while they stand. A **turnaround** is a planned stop that cleans one and makes every part as new.
+**Three machines foul as they work**, by what passes through them and never while they stand. A **turnaround** is a planned stop that cleans one and makes every part as new.
 
 | Machine | What builds up | Hands | Takes, beside its parts |
 | --- | --- | --- | --- |
 | **Crude column** | Coke in its furnace tubes, by the crude it takes in | Up to 6 builders (Construction 6), a little over a day | 25 steel, 1 component |
 | **Works boiler** | Scale on its fire tubes, by the steam it gives | Up to 4 builders (Construction 5), about two days | 20 steel |
+| **Boiler house** | The same, in four | Up to 8 builders (Construction 5), about three days | 80 steel |
 
 | Fouled | When | What it does |
 | --- | --- | --- |
@@ -543,6 +564,7 @@ Where each figure comes from is in [the design record](../development/archive/bu
 <!-- guide covers: window works-desk at a-control-desk -->
 <!-- guide covers: PhobosResearch_HeatMains, PhobosHeat_*, PhobosChemistry_Pipe*Steam*, PhobosChemistry_PipeWarmWater*, PhobosChemistry_ValveHighSteam, PhobosChemistry_ValveLowSteam, PhobosChemistry_ValveWarmWater, PhobosChemistry_LetDownValve, PhobosChemistry_Radiator at heat-mains -->
 <!-- guide covers: PhobosChemistry_WorksBoiler, PhobosChemistry_BoilerDrum, PhobosChemistry_FireTubes, PhobosChemistry_BoilerBurner, PhobosChemistry_FeedPump at the-works-boiler -->
+<!-- guide covers: PhobosResearch_SteamPower, PhobosChemistry_BoilerHouse, PhobosChemistry_TurbineHouse, PhobosChemistry_CoolingTower, PhobosChemistry_Turbine* at electricity-from-steam -->
 <!-- guide covers: PhobosChemistry_Stockyard at the-stockyard -->
 <!-- guide covers: PhobosChemistry_LimeKiln, PhobosQuicklime at burning-lime -->
 <!-- guide covers: PhobosChemistry_HydrogenCell, PhobosChemistry_AirSeparator, PhobosChemistry_AmmoniaConverter, PhobosChemistry_UreaWorks, PhobosUrea, PhobosChemistry_GasPipe*, PhobosChemistry_PipeHydrogen*, PhobosChemistry_PipeNitrogen*, PhobosChemistry_PipeCarbonDioxide*, PhobosChemistry_PipeAmmonia* at making-fertiliser -->

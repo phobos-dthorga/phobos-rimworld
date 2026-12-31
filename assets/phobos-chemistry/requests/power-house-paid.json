@@ -1,0 +1,218 @@
+[
+ {
+  "name": "turbine-house-map",
+  "title": "Turbine house as it stands on the map (HM128)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 960,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the turbine house, an 8 by 5 building; its lamp and any steam let go are drawn live by the game",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/TurbineHouse.png",
+   "size": "an 8 by 5 building, about 1,000 px wide in game when close; ships at 1024 x 640",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 31 Dec 2026 by card (\"Six, cap US$1.10\")",
+   "note": "open from above, so the machine is seen, as every works machine is",
+   "pixels": 640,
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's TURBINE HOUSE, where steam spins a great wheel that makes electricity. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, eight wide by five high, the building filling about 95 percent of it, a plain rectangle. A LOW WALL of warm red-brown brick, thin and even, runs all the way round the edge, with one plain gap in the middle of the bottom side. There is no roof. Inside it is a smooth floor of pale grey concrete slabs. ONE LONG MACHINE lies across the middle from left to right, all its parts in one straight line on one long dark steel bed, seen from straight above. From left to right: (1) a small round steel VALVE BLOCK with a ring of bolts; (2) the TURBINE, a smooth steel barrel painted muted dark green that starts narrow on the left and swells in four broad steps to very wide on the right, with a bolted seam running along its middle; (3) a short bare steel shaft under a small yellow guard; (4) the GENERATOR, a big plain rounded grey steel barrel as wide as the turbine, with a row of narrow cooling slots along both its long sides and a short closed cap at its right end. ABOVE the machine, near the top wall: one thick pipe wrapped in pale cream lagging with thin steel bands comes from the top edge at the left and bends down into the valve block. BELOW the machine, near the bottom wall: one very thick bare steel pipe comes out of the wide end of the turbine and runs left along the floor to the left edge, ending in a bolted flange. BOTTOM RIGHT corner: one plain grey steel cabinet with two closed doors, seen from above.\n\nMaterials: warm red-brown brick, pale grey concrete, muted dark green painted steel, worn grey steel, pale cream pipe lagging, one small faded yellow guard, one small faded safety-orange band on the lagged pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo roof, beams, fire, glow, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the building, perspective or tilt."
+ },
+ {
+  "name": "boiler-house-map",
+  "title": "Boiler house as it stands on the map (HM130)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1152,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the boiler house, an 8 by 6 building, the works boiler at four times the size; its fires' glow and its smoke are drawn live by the game",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BoilerHouse.png",
+   "size": "an 8 by 6 building, about 1,000 px wide in game when close; ships at 1024 x 768",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 31 Dec 2026 by card (\"Six, cap US$1.10\")",
+   "note": "the chimney's mouth is dark and empty: the game's smoke rises from it",
+   "pixels": 768,
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's great BOILER HOUSE, where four fires boil water so that its steam can drive a whole works. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; this is its far larger sister, with a different layout.\n\nLandscape canvas, four wide by three high, the building filling about 95 percent of it, a plain rectangle, with the top edge as its back and the bottom edge as the side people work from. A base of pale concrete slabs. Dominant shapes: (1) FOUR long STEEL DRUMS side by side, all alike, standing upright on the canvas from near the top to two thirds of the way down, evenly spaced, each seen from straight above as a smooth rounded bar with softly rounded ends, painted muted dark green, crossed by three flat steel straps. All four are half sunk in ONE great rectangle of warm red-brown brickwork that shows as an even border round each of them. (2) ACROSS the drums near their top ends: one thick straight pipe wrapped in pale cream lagging with thin steel bands, joined to the middle of each drum by a short bolted stub, running left to right and ending in a bolted flange at the right edge. (3) TOP LEFT corner, on the brickwork: the round CHIMNEY seen from straight above, large, a PERFECT CIRCLE: a thick grey steel rim with bolts round one dark empty round hole. (4) ALONG THE BOTTOM of the brickwork: four wide low black iron FIRE DOOR frames in a row, one below each drum, each with two thick hinges and one plain bar handle. Below them, along the bottom edge, a clear strip of worn concrete floor. (5) BOTTOM RIGHT corner: a square steel water tank with a flat bolted lid, and beside it two small round grey electric pumps.\n\nMaterials: muted dark green painted steel, warm red-brown brick, worn grey steel, black iron, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe chimney is empty. No roof, fire, flames, glow, smoke, steam, wood, coal, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the building, perspective or tilt."
+ },
+ {
+  "name": "turbine-house-cutaway",
+  "title": "Turbine house cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the turbine house's cutaway, shown large in its window; steam, heat and the turning wheels are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/TurbineHouse.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 31 Dec 2026 by card (\"Six, cap US$1.10\")",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's STEAM TURBINE and its generator, cut open so that the inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height. ACROSS THE UPPER MIDDLE, one straight level line of parts on one steel shaft that runs from left to right: (1) LEFT: a square steel STEAM CHEST with thick walls, cut open, with one square empty hollow; one thick pipe wrapped in pale cream lagging with thin steel bands comes down into its top from the picture's top edge. (2) MIDDLE, much the largest: the TURBINE CASING, thick steel walls painted muted dark green outside, shaped like a cone lying on its side, narrow at the left and very tall at the right, cut open, with one large empty hollow of the same cone shape. Inside the hollow, drawn in front of it, six upright narrow bladed steel WHEELS stand on the shaft in a row, each taller than the last from left to right, with clear empty gaps between them. (3) RIGHT: the GENERATOR, a big closed grey steel barrel with a row of upright cooling slots and a closed cap at its right end, not cut open. BELOW the wide right end of the turbine casing, joined to it by a short wide steel neck: the CONDENSER, a wide low steel tank with thick walls, cut open, with one wide empty hollow; five straight thin steel tubes run level through the hollow, drawn in front of it. From the condenser's left end one very thick bare steel pipe runs left and leaves at the picture's left edge, ending in a bolted flange. The turbine and the generator stand on two thick piers of warm red-brown brick, and everything stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the steam chest, the inside of the turbine casing behind and between its wheels, and the inside of the condenser behind its tubes. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: muted dark green painted steel, bright bare steel wheels, worn grey steel with bolted flanges, warm red-brown brick, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe. Rich, careful detail in the blades, bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, water, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "holes": {
+   "1": [
+    [
+     1373,
+     210
+    ]
+   ]
+  }
+ },
+ {
+  "name": "cooling-tower-cutaway",
+  "title": "Cooling tower cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the cooling tower's cutaway, shown large in its window; water, falling drops and vapour are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CoolingTower.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 31 Dec 2026 by card (\"Six, cap US$1.10\")",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a great concrete COOLING TOWER, cut open so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different thing.\n\nLandscape canvas, the tower standing in the middle and filling about 94 percent of the height; it is as wide at its foot as it is tall. Its SHELL is one smooth thin wall of pale weathered concrete, cut straight through: very wide at the bottom, drawn in at a waist two thirds of the way up, and opening a little again to a thick rim at the open top. Only the left wall and the right wall are seen, cut through as two smooth thick curved bands, with one very large tall empty hollow between them, open at the top. The shell stands on short thick slanting concrete LEGS at its left foot and its right foot, with open white gaps between them where air comes in. ACROSS the hollow, low down, just above the legs: a deep band of PACKING, three level rows of thin wooden slats set close together, drawn in front of the hollow. Just above the packing one straight level steel pipe runs right across with a row of small round nozzles under it. UNDER the legs: a wide shallow BASIN of thick pale concrete, cut open, with one wide low empty hollow that runs its whole width. On the LEFT of the basin a thick pipe wrapped in pale cream lagging, with one faded warm orange band, comes from the picture's left edge, goes up beside the leg and joins the level pipe with the nozzles. On the RIGHT of the basin a bare steel pipe with one faded blue band leaves at the picture's right edge from a small closed pump.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the shell from the packing to the open top, the gaps behind the packing's slats, and the inside of the basin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale weathered concrete, brown wooden slats, worn grey steel with bolted flanges, pale cream pipe lagging, two faded painted bands. Rich, careful detail in the concrete, slats and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo steam, cloud, smoke, water, drops, ladder lying loose, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "turbine-parts",
+  "title": "The turbine house's four parts, as goods",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+    "role": "our approved stack of cement sacks from the same game: match its view, outline weight and shading only; do not copy its sacks"
+   }
+  ],
+  "art_plan": {
+   "item": "turbine rotor, turbine casing, generator and governor, made at a bench and carried to the site",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts",
+   "size": "items about 64 px in game; each is near 550 px here",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 31 Dec 2026 by card (\"Six, cap US$1.10\")",
+   "note": "four on one sheet, to spend less",
+   "sheet": [
+    2,
+    2
+   ],
+   "pieces": [
+    {
+     "name": "Parts/TurbineRotor",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/TurbineRotor.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Parts/TurbineCasing",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/TurbineCasing.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Parts/TurbineGenerator",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/TurbineGenerator.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Parts/TurbineGovernor",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/TurbineGovernor.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as things lying on the ground are drawn in the game RimWorld. Image 1 is our approved stack of cement sacks from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nLandscape canvas holding a SHEET OF 4 SEPARATE OBJECTS in 2 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of its height, and touches no other: wide clear white lies between them all. Nothing joins them. TOP LEFT: a TURBINE ROTOR: one thick straight bare steel shaft lying on its side with five round bladed wheels on it, each wheel larger than the one before, so that the whole is shaped like a cone. TOP RIGHT: a TURBINE CASING: the lower half of a hollow steel barrel lying open side up like a trough, painted muted dark green outside, wider at one end than the other, with a flat bolted rim all round and curved ribs inside. BOTTOM LEFT: a GENERATOR: a big short round grey steel barrel lying on its side on two flat feet, with a ring of cooling slots round its middle and a thick copper-coloured band of windings showing at its open end, a short shaft sticking out. BOTTOM RIGHT: a GOVERNOR: a small upright steel stand with two heavy round brass balls hanging on two hinged arms from the top of a short upright spindle.\n\nThe four must be told apart at once when drawn only 64 pixels wide: big simple shapes, a clear outline round each.\n\nMaterials: bright bare steel, muted dark green painted steel, worn grey steel, dull copper, dull brass.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "boiler-house-cutaway",
+  "title": "Boiler house cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the boiler house's cutaway, shown large in its window; fire, smoke and water are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/BoilerHouse.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); approved by the owner on 31 Dec 2026 by card (\"Six, cap US$1.10\")",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's great BOILER HOUSE, where four fires boil water so that its steam can drive a whole works, cut open across all four boilers so that their insides can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; this is its far larger sister, with a different layout.\n\nLandscape canvas, the building filling about 94 percent of the width and height. FOUR BOILERS ALL ALIKE stand side by side in one long row of warm red-brown brickwork, evenly spaced, each seen END ON. Each boiler is two things, one above the other: ABOVE, a big round steel DRUM, a PERFECT CIRCLE with thick steel walls painted muted dark green outside, cut open, with one round empty hollow; nine small round steel tube ends, in three rows of three, stand in the lower half of the hollow, drawn in front of it. BELOW, a FIREBOX lined with pale cream firebrick, cut open, a plain rectangle with a flat top, with one wide empty hollow; a flat black iron grate crosses the hollow low down, with a clear empty gap above and below it. ABOVE all four drums: one long straight level pipe wrapped in pale cream lagging with thin steel bands, joined to the top of each drum by a short bolted steel stub, running right and leaving at the picture's right edge, ending in a bolted flange. AT THE FAR LEFT, rising from the brickwork to the picture's top edge: one tall straight wide steel CHIMNEY, cut open along its whole length, with one tall narrow empty hollow. AT THE FAR RIGHT, on the floor: a square steel WATER TANK cut open with its own empty hollow, and beside it a small round closed electric pump. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of all four drums behind their tube ends, the inside of all four fireboxes above and below their grates, the inside of the chimney, and the inside of the water tank. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: muted dark green painted steel, warm red-brown brick, pale cream firebrick, worn grey steel with bolted flanges, black iron, pale cream pipe lagging, pale concrete, one small faded safety-orange band on the lagged pipe. Rich, careful detail in the bricks, bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, flames, glow, smoke, steam, bubbles, water, wood, coal, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "holes": {
+   "1": [
+    [
+     1216,
+     895
+    ]
+   ]
+  }
+ }
+]

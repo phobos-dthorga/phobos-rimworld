@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Bad Hygiene the boiler house takes its water from the plumbing in place of its own shallow well, as the works boiler does. At full fire it uses up about 300 litres a day. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BoilerHouse"]/wells</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_BoilerHouse"]/description</xpath>
+    <value>
+      <description>Four drums of water in a row over four fires, with one tall chimney. It gives as much high steam as four works boilers, and burns and drinks as much as four: hundreds of logs a day at full fire, so coal or a piped fuel suits it better. It burns only as much as the machines on its pipe take. It takes its water from the plumbing it is joined to, and its feed pumps need electricity.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_BoilerHouse"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+        <vessel>water</vessel>
+        <substance>PhobosMatter_Water</substance>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+</Patch>

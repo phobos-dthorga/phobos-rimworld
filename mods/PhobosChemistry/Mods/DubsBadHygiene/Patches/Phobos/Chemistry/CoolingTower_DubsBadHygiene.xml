@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Bad Hygiene the cooling tower takes its water from the plumbing in place of its own well, as the works boiler does. At full work on a mild day it boils away about 3,000 litres a day. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_CoolingTower"]/wells</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_CoolingTower"]/description</xpath>
+    <value>
+      <description>A tall stone shell, open at the top and the foot. Warm water runs down slats inside it, and the air that rises past them carries the heat away as a white plume. Lay a warm water pipe up to it: it takes only the heat nobody else on that pipe wants. It needs no electricity and takes its water from the plumbing it is joined to, a great deal of it. It does less on a hot day, and nothing without water.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_CoolingTower"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+        <vessel>basin</vessel>
+        <substance>PhobosMatter_Water</substance>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+</Patch>

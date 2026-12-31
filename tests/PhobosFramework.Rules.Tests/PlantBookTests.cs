@@ -124,6 +124,7 @@ public class PlantBookTests
         book.Passed("lime", "PhobosMatter_Quicklime", -60.25, 1074, new Passage(StreamRoute.Hands));
         book.Passed("gas", "PhobosMatter_CarbonDioxide", -3, 70, Passage.Lost);
         book.Used(12.5);
+        book.Generated(7.25);
         book.Burnt(300);
         book.Heat(41);
         book.Heat(-2);
@@ -138,6 +139,7 @@ public class PlantBookTests
         BookPage page = back.Pages[0];
         Assert.Equal((12.5, 300, 41, 2, 3), (page.Power, page.Fuel, page.Given, page.Taken, page.Lost));
         Assert.Equal((18.5, 4), (page.ToMains, page.FromMains));
+        Assert.Equal(7.25, page.MadePower);
         Assert.Equal(42.5, page.AllHours());
         Assert.Equal(1234567, back.Since);
         Assert.True(back.Pages[1].Empty);
@@ -213,8 +215,9 @@ public class PlantBookTests
         foreach (KeyValuePair<string, PlantSpec> plant in ShippedPlants.Plants)
         {
             (int[] products, _) = PlantStandingRule.StoresOf(plant.Value);
-            // What makes only heat has a main in place of such a store (the works boiler, HM115).
-            Assert.True((products.Length > 0 || Make(plant.Key).HeatProduct >= 0) == plant.Value.devices.Count > 0, plant.Key);
+            // What makes only heat has a main in place of such a store (the works boiler, HM115), and so has what only sheds it (the cooling tower, HM123). A turbine makes electricity.
+            PlantRun run = Make(plant.Key);
+            Assert.True((products.Length > 0 || run.HeatProduct >= 0 || run.Sheds >= 0 || run.Turbine >= 0) == plant.Value.devices.Count > 0, plant.Key);
         }
         Assert.Equal(PlantCause.None, After(Make(Silo), 1).Cause);
     }

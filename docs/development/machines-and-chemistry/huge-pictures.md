@@ -1,9 +1,10 @@
 # Picturing gargantuan things: the design of slice hm-s15 (30 Dec 2026)
 
-**Status (30 Dec 2026):** rows HM75 to HM96, slice hm-s15 in eight pieces. **Built:** the picture budget tool, hm-s15.1
-(phobos-modkit 1.361.0), the run that takes the two measurements, hm-s15.2 (Framework 0.1016.0, phobos-modkit 1.362.0), and parts
-laid out by data, hm-s15.3 (Framework 0.1015.0). **Waits on:** the measuring run's night, for its figures (hm-s15.8); the owner's go
-for each paid trial (hm-s15.4 to hm-s15.6), inside the one ceiling they gave; hm-s15.7 follows the third trial.
+**Status (31 Dec 2026):** rows HM75 to HM96, slice hm-s15 in eight pieces. **Built:** the picture budget tool, hm-s15.1
+(phobos-modkit 1.361.0), the run that takes the two measurements, hm-s15.2 (Framework 0.1016.0, phobos-modkit 1.362.0), parts
+laid out by data, hm-s15.3 (Framework 0.1015.0), and trial two, hm-s15.5, the cooling tower (Chemistry 0.40.0). **Waits on:** the
+measuring run's night, for its figures (hm-s15.8); the owner's go for each trial left (hm-s15.4, hm-s15.6), inside the one ceiling they
+gave; hm-s15.7 follows the third trial.
 
 ## The owner's go and answers (30 Dec 2026)
 
@@ -158,8 +159,9 @@ graphics card waits for the game to be closed.
 **About US$3.25 for all three** [mine], against the US$5 ceilings the owner has given for a vehicle's pictures. The figure is an
 estimate from the current price table; a real run's `--dry-run` gives the true one.
 
-**Trial two's request is written and waits for the owner** (`assets/phobos-chemistry/requests/cooling-tower-paid.json`, under `waiting` in
-`config/art.json`; card `hm-picture-trials`): US$0.27 at most for two tries. It would ship at 1,280 x 1,280, since a canvas goes in steps of 256.
+**Trial two is done** (31 Dec 2026): the owner gave its go by card, two tries were bought, and they picked **Try 2** as the tower's own picture. The near-copy check
+had flagged both; the owner let Try 2 past it, and Try 1 stays off this repository. It ships at 1,280 x 1,280, since a canvas goes in steps of 256. **What it
+showed:** one picture serves a round thing of 9 by 9 well. How the request was worded is in `assets/phobos-chemistry/requests/cooling-tower-paid.json`.
 Picture budget (picture-budget, kit 1.375.0, RimWorld's rule): 1 piece, 1 file; 2.08 MiB packed, 8.33 MiB unpacked. Arithmetic, not read from a graphics card.
 
 ## The rule, written from the trials (hm-s15.7; HM95, HM96)

@@ -29,6 +29,7 @@ public sealed class HeatPort
     /// <summary>What it does now, for the plant's window.</summary>
     public (string words, Color colour) Words() =>
         !Joined ? ("PhobosHeat_PortUnjoined".Translate().Resolve(), PhobosWidgets.Off)
+        : Port.spare ? Got > 0 ? ("PhobosHeat_PortSheds".Translate(PlantHeatWords.Kilowatts(Got).Named("GOT")).Resolve(), PhobosWidgets.Good) : ("PhobosHeat_PortNoneSpare".Translate().Resolve(), PhobosWidgets.Off)
         : Got > 0 && AsksAny ? ("PhobosHeat_PortTakes".Translate(PlantHeatWords.Kilowatts(Got).Named("GOT"), PlantHeatWords.Kilowatts(Asks).Named("ASKED")).Resolve(),
             Got < Asks / 2 ? PhobosWidgets.Caution : PhobosWidgets.Good)
         : AsksAny ? ("PhobosHeat_PortNone".Translate(PlantHeatWords.Kilowatts(Asks).Named("ASKED")).Resolve(), PhobosWidgets.Caution)
@@ -45,7 +46,7 @@ public partial class CompPhobosPlant
 {
     [Unsaved]
     List<HeatPort>? heatPorts;
-    int heatRank = HeatTaker.UsualRank;
+    int heatRank; // 0: nobody has chosen, and it is as its kind is written
 
     ThingWithComps IPipeJoint.Building => parent;
     CompPhobosPlant? IPipeJoint.Plant => this;
@@ -64,7 +65,7 @@ public partial class CompPhobosPlant
     /// <summary>Who is served first when a main is short: 3 first, 1 last. The player's, and saved.</summary>
     public int HeatRank
     {
-        get => heatRank;
+        get => heatRank == 0 ? Props.heatRank : heatRank;
         set => heatRank = Math.Clamp(value, HeatTaker.LastRank, HeatTaker.FirstRank);
     }
 
@@ -116,7 +117,8 @@ public partial class CompPhobosPlant
     {
         if (Run is not { } plant || StateOf(port) is not { } state) return;
         (state.Joined, state.Ready, state.Asks, state.Got) = (true, there, asks, got);
-        if (asks <= 0 || got >= asks / 2) state.ShortSince = -1;
+        // A tower waits for nothing, and a turbine makes electricity of whatever share it gets.
+        if (asks <= 0 || got >= asks / 2 || port.spare || plant.Turbine >= 0) state.ShortSince = -1;
         else if (state.ShortSince < 0) state.ShortSince = Find.TickManager.TicksGame;
         if (port.main != "") return;
         plant.TookForStore(got * seconds / 3600);
@@ -161,7 +163,7 @@ public partial class CompPhobosPlant
         return null;
     }
 
-    void ExposeHeat() => Scribe_Values.Look(ref heatRank, "PhobosPlant_heatRank", HeatTaker.UsualRank);
+    void ExposeHeat() => Scribe_Values.Look(ref heatRank, "PhobosPlant_heatRank");
 }
 
 /// <summary>What the heat mains say, in the player's words (Framework 0.1027.0).</summary>

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/TurbineRotor.png",
+  "source": "assets/phobos-chemistry/generated/turbine-parts/turbine-parts-1.png",
+  "source_sha256": "63b5c75973a282eb27c2223b57ee6364618892f0c0fd615dc0d181fcc37f2d7c",
+  "target_sha256": "d6fe166ea2bc942f6f1f686a5a54d035602c841a05c0a265762169ac29e58170",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-31T09:51:29",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

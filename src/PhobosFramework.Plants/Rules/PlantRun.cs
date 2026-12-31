@@ -54,6 +54,10 @@ public sealed class PlantRun
     public readonly PlantBook Book = new();
     /// <summary>The stores its own devices make into, and those they draw from (<see cref="PlantStandingRule.StoresOf"/>).</summary>
     public readonly int[] Products, Feeds;
+    /// <summary>Its first turbine, or -1: such a plant works while it makes electricity (Framework 0.1040.0).</summary>
+    public readonly int Turbine;
+    /// <summary>The main of a plant that only takes heat, to be rid of it, or -1: a cooling tower. It makes nothing, burns nothing, and water goes with the heat.</summary>
+    public readonly int Sheds;
     /// <summary>The kilograms made over the last <see cref="Advance"/>: what came into its product stores or, for a plant with none, left its feeds.</summary>
     public double Made { get; private set; }
 
@@ -77,6 +81,8 @@ public sealed class PlantRun
         Spec = spec;
         Plant = plant;
         (Products, Feeds) = PlantStandingRule.StoresOf(spec);
+        Turbine = spec.devices.FindIndex(device => device.kind == ProcessDeviceKind.Turbine);
+        Sheds = Products.Length > 0 || HeatProduct >= 0 || Turbine >= 0 ? -1 : spec.devices.FindIndex(device => device.kind == ProcessDeviceKind.Main && device.feed != "");
         Health = new double[spec.parts.Count];
         Array.Fill(Health, 1);
         Chosen = new int[spec.controls.Count];
@@ -119,10 +125,10 @@ public sealed class PlantRun
         Tune();
     }
 
-    /// <summary>Whether a device is dead without electricity.</summary>
+    /// <summary>Whether a device is dead without electricity. A turbine counts as one: it asks for none, but what stops a works (a trip, a stage) stops it too.</summary>
     public static bool NeedsPower(DeviceSpec device) =>
         !device.unpowered && (device.kind is ProcessDeviceKind.Heater or ProcessDeviceKind.Mover or ProcessDeviceKind.Cell or ProcessDeviceKind.Chiller
-            or ProcessDeviceKind.NeutronSource || (device.kind == ProcessDeviceKind.Main && device.feed != ""));
+            or ProcessDeviceKind.NeutronSource or ProcessDeviceKind.Turbine || (device.kind == ProcessDeviceKind.Main && device.feed != ""));
 
     /// <summary>A new plant, or null with the first thing wrong with its blueprint (<see cref="PlantCheck"/> says all of them).</summary>
     public static PlantRun? Make(PlantSpec spec, Func<string, SubstanceFigures?> substance, Func<string, ReactionFigures?> reaction, double airKelvin, out string error)
@@ -476,7 +482,7 @@ public sealed class PlantRun
         {
             ProcessDeviceKind.Mover => d.Flow / d.Rating,
             ProcessDeviceKind.Heater or ProcessDeviceKind.Cell => d.Kilowatts / d.Rating,
-            ProcessDeviceKind.Chiller => d.HeatKilowatts / d.Rating,
+            ProcessDeviceKind.Chiller or ProcessDeviceKind.Turbine => d.HeatKilowatts / d.Rating,
             ProcessDeviceKind.Burner => PlantReading.BurnedKilowatts(Plant, d) / d.Rating,
             // A main has no most: its work is counted as either going or not.
             ProcessDeviceKind.Main => d.MainKilowatts != 0 ? 1 : 0,
@@ -757,7 +763,11 @@ public sealed class PlantRun
 
     /// <summary>The kilowatt-hours it gave to heat mains between the last two looks: what a plant whose only product is heat has made.</summary>
     public double HeatGiven { get; private set; }
-    double heatGivenSince;
+    /// <summary>The kilowatt-hours it took from them, likewise: what a cooling tower does (Framework 0.1040.0).</summary>
+    public double HeatTaken { get; private set; }
+    double heatGivenSince, heatTakenSince;
+    /// <summary>The kilowatts of electricity its turbines made over the last <see cref="Advance"/> (Framework 0.1040.0).</summary>
+    public double Electricity { get; private set; }
 
     /// <summary>The main a plant makes heat for by a fire of its own while it makes nothing else, or -1: a works boiler.</summary>
     public int HeatProduct
@@ -798,18 +808,20 @@ public sealed class PlantRun
         ProcessDevice main = Plant.Devices[device];
         if (main.Working <= 0 || main.Rating <= 0 || seconds <= 0) return 0;
         ProcessVessel vessel = Plant.Vessels[main.From];
-        double kilowatts = HeatMainRule.Gives(vessel.HeatCapacity(), vessel.Kelvin, gradeKelvin, main.SetKelvin, main.Rating * main.Working, seconds) / seconds / 1000;
-        return main.Feed < 0 ? kilowatts : Math.Min(kilowatts, Held(main.Feed) / main.FeedKilograms / (seconds / 3600));
+        return Fed(main, HeatMainRule.Gives(vessel.HeatCapacity(), vessel.Kelvin, gradeKelvin, main.SetKelvin, main.Rating * main.Working, seconds) / seconds / 1000, seconds);
     }
 
-    /// <summary>The kilowatts a main would take from a grade over these seconds.</summary>
+    /// <summary>The kilowatts a main would take from a grade over these seconds, no more than its feed's water carries off.</summary>
     public double HeatAsk(int device, double gradeKelvin, double seconds)
     {
         ProcessDevice main = Plant.Devices[device];
         if (main.Working <= 0 || main.Rating <= 0 || seconds <= 0) return 0;
         ProcessVessel vessel = Plant.Vessels[main.From];
-        return HeatMainRule.Takes(vessel.HeatCapacity(), vessel.Kelvin, gradeKelvin, main.SetKelvin, main.Rating * main.Working, seconds) / seconds / 1000;
+        return Fed(main, HeatMainRule.Takes(vessel.HeatCapacity(), vessel.Kelvin, gradeKelvin, main.SetKelvin, main.Rating * main.Working, seconds) / seconds / 1000, seconds);
     }
+
+    /// <summary>So many kilowatts, or as many as its feed's water goes with over these seconds.</summary>
+    double Fed(ProcessDevice main, double kilowatts, double seconds) => main.Feed < 0 ? kilowatts : Math.Min(kilowatts, Held(main.Feed) / main.FeedKilograms / (seconds / 3600));
 
     /// <summary>
     /// What the ledger settled for a main over these seconds: kilowatts given above nothing, taken below it. The heat leaves or enters its vessel, what goes with
@@ -824,8 +836,9 @@ public sealed class PlantRun
         double kilowattHours = kilowatts * seconds / 3600;
         if (kilowattHours == 0) return;
         Plant.ToMain(main, kilowattHours * 1000 * ProcessPlant.KilojoulesPerKilowattHour);
-        if (main.Feed >= 0 && kilowattHours > 0) Drain(main.Feed, main.FeedKilograms * kilowattHours, new Passage(StreamRoute.Used));
+        if (main.Feed >= 0) Drain(main.Feed, main.FeedKilograms * Math.Abs(kilowattHours), new Passage(StreamRoute.Used));
         if (kilowattHours > 0) heatGivenSince += kilowattHours;
+        else heatTakenSince -= kilowattHours;
         Book.Mains(kilowattHours);
         Touch();
     }
@@ -864,7 +877,9 @@ public sealed class PlantRun
         if (hours <= 0) return;
         Made = 0;
         JustFailed = -1;
+        Electricity = 0;
         (HeatGiven, heatGivenSince) = (heatGivenSince, 0);
+        (HeatTaken, heatTakenSince) = (heatTakenSince, 0);
         if (Resting && hasPower == powered && Math.Abs(airKelvin - ranAirKelvin) < RestDrift)
         {
             GivenOff = 0;
@@ -873,7 +888,7 @@ public sealed class PlantRun
         powered = hasPower;
         ranAirKelvin = airKelvin;
         Plant.AirKelvin = airKelvin;
-        double before = Plant.LostJoules, madeBefore = MadeSoFar();
+        double before = Plant.LostJoules, electricBefore = Plant.MadeJoules, madeBefore = MadeSoFar();
         if (Batch == null || Stopped) Work(hours);
         // A long look is caught up a quarter of an hour at a time, each step following the last.
         else for (double left = hours; left > 1e-9; left -= StepRule.LongestMove)
@@ -884,6 +899,9 @@ public sealed class PlantRun
         if (Stopped) CoolShut(hours);
         GivenOff = Plant.LostJoules - before;
         Made = MadeSoFar() - madeBefore;
+        double generated = (Plant.MadeJoules - electricBefore) / 1000 / ProcessPlant.KilojoulesPerKilowattHour;
+        Electricity = generated / hours;
+        Book.Generated(generated);
         Book.Heat(GivenOff / 1000 / ProcessPlant.KilojoulesPerKilowattHour);
         Resting = Still() && Batch is null or { Stands: true };
         if (!Resting)

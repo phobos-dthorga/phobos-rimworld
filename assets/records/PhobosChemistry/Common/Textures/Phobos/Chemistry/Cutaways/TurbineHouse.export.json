@@ -1,0 +1,80 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/TurbineHouse.png",
+  "source": "assets/phobos-chemistry/generated/turbine-house-cutaway/turbine-house-cutaway-1.png",
+  "source_sha256": "0e01ef2499238dec1b800b26b10ec27b4434cf79d409a565b5744c5527506ccd",
+  "target_sha256": "c6e1b46f6637278132d392875c9ca58f2b3557984da9fca3cf69ff6e50eeda8c",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.0794,
+      0.3281,
+      0.0892,
+      0.1475
+    ],
+    [
+      0.2201,
+      0.168,
+      0.4219,
+      0.2168
+    ],
+    [
+      0.2201,
+      0.415,
+      0.0456,
+      0.0596
+    ],
+    [
+      0.2676,
+      0.415,
+      0.054,
+      0.0801
+    ],
+    [
+      0.3034,
+      0.8584,
+      0.4199,
+      0.0264
+    ],
+    [
+      0.306,
+      0.7168,
+      0.4154,
+      0.0293
+    ],
+    [
+      0.3125,
+      0.7627,
+      0.4023,
+      0.0156
+    ],
+    [
+      0.3125,
+      0.7949,
+      0.4023,
+      0.0156
+    ],
+    [
+      0.3125,
+      0.8262,
+      0.4023,
+      0.0166
+    ],
+    [
+      0.3216,
+      0.416,
+      0.1335,
+      0.126
+    ],
+    [
+      0.459,
+      0.417,
+      0.1829,
+      0.1768
+    ]
+  ],
+  "date": "2026-12-31T09:51:26",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

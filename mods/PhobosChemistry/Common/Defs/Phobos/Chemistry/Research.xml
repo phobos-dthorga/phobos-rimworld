@@ -116,4 +116,23 @@
       </li>
     </modExtensions>
   </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_SteamPower</defName>
+    <label>steam power</label>
+    <description>Electricity from steam: a boiler house as strong as four works boilers, a turbine house that turns part of the steam's heat into electricity and hands the rest on, and a cooling tower that gives the sky the heat nobody wants.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2000</baseCost>
+    <researchViewX>12</researchViewX>
+    <researchViewY>6</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_HeatMains</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
 </Defs>

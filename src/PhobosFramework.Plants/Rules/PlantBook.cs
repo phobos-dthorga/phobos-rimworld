@@ -29,6 +29,8 @@ public enum PlantCause
     Turnaround,
     /// <summary>It turned itself off to spare the batteries on its power line (Framework 0.1029.0).</summary>
     SparesBatteries,
+    /// <summary>It works on heat from a main, or takes heat off one, and none comes (Framework 0.1040.0).</summary>
+    NoHeat,
 }
 
 /// <summary>By which way something came into a plant's store, or left it.</summary>
@@ -64,6 +66,8 @@ public sealed class BookPage
     public double Power, Fuel, Given, Taken;
     /// <summary>Kilowatt-hours it gave to heat mains, and those it took from them (Framework 0.1027.0).</summary>
     public double ToMains, FromMains;
+    /// <summary>Kilowatt-hours of electricity its turbines made (Framework 0.1040.0).</summary>
+    public double MadePower;
     /// <summary>Kilograms boiled off, leaked or let out.</summary>
     public double Lost;
     /// <summary>The hours of each cause.</summary>
@@ -80,7 +84,7 @@ public sealed class BookPage
     }
 
     /// <summary>Whether anything is written on it.</summary>
-    public bool Empty => In.Count + Out.Count == 0 && Power + Fuel + Given + Taken + ToMains + FromMains + Lost <= 0 && AllHours() <= 0;
+    public bool Empty => In.Count + Out.Count == 0 && Power + Fuel + Given + Taken + ToMains + FromMains + MadePower + Lost <= 0 && AllHours() <= 0;
 
     /// <summary>Adds another page to this one: a year from its quadrums.</summary>
     public void Add(BookPage other)
@@ -93,6 +97,7 @@ public sealed class BookPage
         Taken += other.Taken;
         ToMains += other.ToMains;
         FromMains += other.FromMains;
+        MadePower += other.MadePower;
         Lost += other.Lost;
         for (int i = 0; i < Hours.Length; i++) Hours[i] += other.Hours[i];
     }
@@ -155,7 +160,7 @@ public sealed class PlantBook
     /// <summary>What is less than this passed nowhere, kilograms.</summary>
     const double Trace = 1e-9;
     const string PageLine = "page", SinceLine = "since", InWord = "in.", OutWord = "out.", HoursWord = "hours.", PowerWord = "power", FuelWord = "fuel", GivenWord = "given",
-        TakenWord = "taken", ToMainsWord = "tomains", FromMainsWord = "frommains", LostWord = "lost";
+        TakenWord = "taken", ToMainsWord = "tomains", FromMainsWord = "frommains", MadePowerWord = "madepower", LostWord = "lost";
 
     readonly List<BookPage> pages = new();
     readonly List<PlantStream> streams = new();
@@ -218,6 +223,12 @@ public sealed class PlantBook
     public void Used(double kilowattHours)
     {
         if (Open is { } page && kilowattHours > 0) page.Power += kilowattHours;
+    }
+
+    /// <summary>Kilowatt-hours of electricity it made.</summary>
+    public void Generated(double kilowattHours)
+    {
+        if (Open is { } page && kilowattHours > 0) page.MadePower += kilowattHours;
     }
 
     /// <summary>Kilowatt-hours its fires gave.</summary>
@@ -287,6 +298,7 @@ public sealed class PlantBook
             Add(line, TakenWord, page.Taken);
             Add(line, ToMainsWord, page.ToMains);
             Add(line, FromMainsWord, page.FromMains);
+            Add(line, MadePowerWord, page.MadePower);
             Add(line, LostWord, page.Lost);
             for (int i = 0; i < page.Hours.Length; i++) Add(line, HoursWord + (PlantCause)i, page.Hours[i]);
             lines.Add(line.ToString());
@@ -327,6 +339,7 @@ public sealed class PlantBook
         else if (word == TakenWord) page.Taken = value;
         else if (word == ToMainsWord) page.ToMains = value;
         else if (word == FromMainsWord) page.FromMains = value;
+        else if (word == MadePowerWord) page.MadePower = value;
         else if (word == LostWord) page.Lost = value;
     }
 

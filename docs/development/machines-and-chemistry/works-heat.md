@@ -1,9 +1,9 @@
 # Steam and heat for a works: the design of slices hm-s1 and hm-s11 (30 Dec 2026)
 
-**Status (30 Dec 2026):** the ledger, the plants that give and take, the works boiler, the let-down valve and the radiator (hm-s1.1
-to hm-s1.4, HM100 to HM122) are built in D'thorga Framework 0.1027.0 and Chemistry 0.35.0, on the owner's go of 30 Dec 2026:
-"Yup!" ([as built](#as-built)). **Designed:** the cooling tower (hm-s1.5) and the powerhouse as a plain building (hm-s11).
-**Waits on:** the tower's picture (hm-s15.5) and a go for each.
+**Status (31 Dec 2026):** all built but HM133's inside. The ledger, its givers and takers, the works boiler, the valve and the radiator (hm-s1.1 to
+hm-s1.4) in D'thorga Framework 0.1027.0 and Chemistry 0.35.0, and coal (hm-s1.6) in Chemistry 0.36.0 ([as built](#as-built)). The cooling tower (hm-s1.5)
+and the powerhouse (hm-s11) in Framework 0.1040.0 and Chemistry 0.40.0 ([as built](#the-powerhouse-and-the-cooling-tower-as-built)).
+**Waits on:** nothing. HM133's walk-in inside is a slice of its own, for a wish.
 
 **What this is:** the full design of "Steam and heat as a ledger" and "The powerhouse" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM15 to HM20, HM27 and HM28 there). The
@@ -139,7 +139,7 @@ Framework 0.1027.0 and Chemistry 0.35.0, 30 Dec 2026. The machines' cost figures
   It is `CompPhobosPlant.GameSecond`.
 - **The flow sheet** draws a heat main in its grade's colour, with the kilowatts of the last look.
 
-**Known limits:** nothing built takes high steam directly yet, so it serves only through a valve. Dubs Bad Hygiene has a radiator of its own, for its own pipes:
+**Known limits:** Dubs Bad Hygiene has a radiator of its own, for its own pipes:
 the two never join.
 
 **Pictures**: 18 pieces in 18 files with the turnaround's scaffold; 4.04 MiB packed, 16.1 MiB unpacked, 4.24 MiB held (`picture-budget`). The three pipes share one
@@ -158,6 +158,32 @@ With D'thorga Industry loaded, **coal** is one more fuel: a bunker, a grate of i
   24 MJ, far more than the fuel model gives a wood. **Whether coal should be put on the wood's scale is the owner's**: card `hm-coal-scale`.
 - **Haulers bring only the chosen fuel**, for every plant: a hatch may name the control and option it serves. What was brought before stays.
 - **A burner may have no rating until its fuel is chosen**, so that no other fuel's option need name it, whatever mod brings either.
+
+## The powerhouse and the cooling tower, as built
+
+Framework 0.1040.0 and Chemistry 0.40.0, 31 Dec 2026: slices hm-s11 and hm-s1.5, HM123 to HM132. The go: "Yes, build all three in that order and buy the
+picture".
+
+**The owner's choices, by card, 31 Dec 2026** [O]: the tower's trial first; its map picture, Try 2, which was let past the near-copy check; "Six, cap
+US$1.10" for the rest. Picked: the turbine and the boiler house on the map, Try 1 of each; the cutaways, turbine 1, boiler 1 and tower 1; the four parts, Try 1.
+
+**What is the agent's, for the owner to revise** [A]:
+
+- **18% and 30% are more than this steam could give.** A perfect engine between 250 °C and 130 °C turns 23% to work, and between 250 °C and 60 °C 36%; a real one
+  gets about two thirds of that. The rows' shares are kept: they stand for a works' real high steam, near 400 °C.
+- **Beside the game's own generators**: a boiler house flat out burns some 350 logs a day and gives about 24,000 W on warm water, for which wood-fired generators
+  want about 530; on low steam about 14,400 W, which costs them about 320, and the heat is there to use besides. On chemfuel it wants about twice what the game's
+  chemfuel generator does. It costs far more to build than either.
+- **It turns warm before it turns**: its chest needs high steam's heat first. A turbine nobody takes from warms at its outlet, and its governor shuts the steam.
+- **Served last, by a rank it begins with** (`heatRank`), which the player may change as on any machine. The power net counts it as a generator (HM132).
+- **A tower takes spare heat alone** (`spare`, HM125): it asks after every other taker, takes only what is offered already, and wakes no fire. That includes
+  what the converter and the column would have lost to the air, so **shut it** to keep that in the works.
+- **Its shedding falls with a warm sky** by the sum of the room's heat model, not by damp air as a real tower's does. It does not freeze.
+- **The boiler house is four works boilers in every figure**: heat, fuel, water, stores, fouling and parts.
+- **No parts wear in the tower**, and nothing new sounds: the turbine and the tower borrow sounds that are ours already.
+- **Left out:** the inside to walk in (HM133), and furnace gas until a furnace gives it (HM131). No reactor [O, 15 Dec 2026].
+
+**Speed:** the look of 250 ticks as before, with one more pass for spare takers, and nothing between looks.
 
 ## The four questions, for the ledger as a whole
 

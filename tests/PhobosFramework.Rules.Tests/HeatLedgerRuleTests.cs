@@ -85,6 +85,35 @@ public class HeatLedgerRuleTests
         Assert.Equal(dead, HeatLedgerRule.Best(both, mains.Nets, new bool[3]));
     }
 
+    /// <summary>A cooling tower (HM123): it gets what everybody else leaves, a machine's own waste before what would have warmed its room, and no fire ever burns for it.</summary>
+    [Fact]
+    public void A_taker_of_spare_heat_comes_last_and_never_wakes_a_fire()
+    {
+        var mains = new Mains();
+        int low = mains.Net(Low), warm = mains.Net(Warm);
+        HeatGiver turbine = mains.Waste(warm, 50), losses = mains.Waste(warm, 10), boiler = mains.Fire(low, 100);
+        losses.Loose = true;
+        boiler.Able = true;
+        mains.Valve(low, warm);
+        HeatTaker rooms = mains.Taker(warm, 20, HeatTaker.LastRank), tower = mains.Taker(warm, 35, HeatTaker.FirstRank);
+        tower.Spare = true;
+        mains.Settle();
+        Assert.Equal(20, rooms.Got, 9);
+        Assert.Equal(35, tower.Got, 9);
+        Assert.Equal((0, false), (boiler.Gave, boiler.Wanted));
+        Assert.Equal(55, turbine.Gave + losses.Gave, 9);
+        Assert.Equal(55, mains.Nets[warm].Asked, 9);
+        // Wanting more than there is, it still leaves the fire alone; the rooms, wanting more, do not.
+        tower.Asks = 500;
+        mains.Settle();
+        Assert.Equal((20, 40), (Math.Round(rooms.Got, 9), Math.Round(tower.Got, 9)));
+        Assert.Equal((0, false), (boiler.Gave, boiler.Wanted));
+        rooms.Asks = 90;
+        mains.Settle();
+        Assert.Equal((90, 0), (Math.Round(rooms.Got, 9), Math.Round(tower.Got, 9)));
+        Assert.True(boiler is { Gave: > 29.99, Wanted: true });
+    }
+
     [Fact]
     public void Heat_goes_only_down()
     {

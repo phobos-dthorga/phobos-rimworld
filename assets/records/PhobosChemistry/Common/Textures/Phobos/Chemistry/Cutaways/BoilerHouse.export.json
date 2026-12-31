@@ -1,0 +1,98 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/BoilerHouse.png",
+  "source": "assets/phobos-chemistry/generated/boiler-house-cutaway/boiler-house-cutaway-1.png",
+  "source_sha256": "a004d7e5737c0a93df5d014d413ec8cc0bc8ceeeaeee8e05859c3fb89e19b1d6",
+  "target_sha256": "5ce46372955de04b0fba09cb96cb3780c4b62f79d74acfd84a18512e081fdcab",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.0462,
+      0.0283,
+      0.041,
+      0.5527
+    ],
+    [
+      0.1042,
+      0.7041,
+      0.1224,
+      0.125
+    ],
+    [
+      0.1042,
+      0.8477,
+      0.1224,
+      0.0449
+    ],
+    [
+      0.1146,
+      0.3428,
+      0.1283,
+      0.208
+    ],
+    [
+      0.291,
+      0.7051,
+      0.11,
+      0.124
+    ],
+    [
+      0.2917,
+      0.8477,
+      0.1087,
+      0.0449
+    ],
+    [
+      0.2975,
+      0.3428,
+      0.1276,
+      0.208
+    ],
+    [
+      0.4668,
+      0.7051,
+      0.1087,
+      0.124
+    ],
+    [
+      0.4674,
+      0.8477,
+      0.1081,
+      0.0449
+    ],
+    [
+      0.4811,
+      0.3428,
+      0.1283,
+      0.208
+    ],
+    [
+      0.6419,
+      0.7051,
+      0.1061,
+      0.124
+    ],
+    [
+      0.6426,
+      0.8477,
+      0.1055,
+      0.0449
+    ],
+    [
+      0.6634,
+      0.3438,
+      0.127,
+      0.207
+    ],
+    [
+      0.8743,
+      0.7236,
+      0.0951,
+      0.1621
+    ]
+  ],
+  "date": "2026-12-31T09:51:28",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

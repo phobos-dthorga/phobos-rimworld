@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.627.1] - 2026-12-31 - Draft
+
+A field for D'thorga Chemistry 0.40.0's new research, toward slice hm-s11 of the huge machines (docs/development/machines-and-chemistry/works-heat.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Steam power can be shared in joint research**, in the field of power and heat.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.627.0] - 2026-12-31 - Draft
 
 This mod's part of the settings pages split by subject: slice wz-s3, slice wz-s7 and slice wz-s8 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's card of 31 Dec 2026 ("Split and grey"). The page names and the order of the rows are the agent's. No setting is added, removed or given a new default. Needs D'thorga Framework 0.1039.0.

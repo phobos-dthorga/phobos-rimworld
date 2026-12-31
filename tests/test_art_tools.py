@@ -220,6 +220,23 @@ class SortingTests(unittest.TestCase):
             near_copy.mark_sidecars(pictures, [])
             self.assertEqual(sort_rules.flagged_in_record(flagged), [])
 
+    def test_the_owner_can_let_a_flag_past_with_a_reason(self):
+        # 31 Dec 2026: a round cooling tower was flagged against two round game icons, and the owner picked it.
+        import near_copy
+        with tempfile.TemporaryDirectory() as work:
+            picture = near_copy.Path(work, 'a-1.png')
+            picture.touch()
+            sidecar = picture.with_suffix('.json')
+            icon, other = ({'output': 'a-1.png', 'source': name, 'hash_distance': 5, 'ssim': 0.057} for name in ('IconMorbidA.png', 'Bed.png'))
+            accepted = {'by': 'owner', 'date': '2026-12-31', 'reason': 'both are only round', 'sources': ['IconMorbidA.png']}
+            for held, record in ((True, {}), (False, accepted), (True, {**accepted, 'reason': ''}), (True, {**accepted, 'by': 'agent'})):
+                sidecar.write_text(json.dumps({sort_rules.NEAR_COPY_ACCEPTED_KEY: record}), encoding='utf-8')
+                near_copy.mark_sidecars([picture], [icon])
+                self.assertEqual(bool(sort_rules.flagged_in_record(picture)), held, record)
+            sidecar.write_text(json.dumps({sort_rules.NEAR_COPY_ACCEPTED_KEY: accepted}), encoding='utf-8')
+            near_copy.mark_sidecars([picture], [icon, other])  # A recheck keeps the owner's word, and it answers only what it names.
+            self.assertEqual([flag['source'] for flag in sort_rules.flagged_in_record(picture)], ['Bed.png'])
+
 
 class LoraExperimentTests(unittest.TestCase):
     def test_a_square_sprite_fits_the_long_side(self):

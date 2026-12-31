@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CoolingTower.png",
+  "source": "assets/phobos-chemistry/generated/cooling-tower-map/cooling-tower-map-2.png",
+  "source_sha256": "41c4e13835926913a8e9aaeffc9f4214db0fe3b3359d9d0c7f6ec052b243770e",
+  "target_sha256": "c86fd5a4e782041a26b66ced25e6b515c9a10af6fa827b8489cec962bc6aa813",
+  "size": [
+    1280,
+    1280
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "41c4e13835926913a8e9aaeffc9f4214db0fe3b3359d9d0c7f6ec052b243770e",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-31T09:16:41",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

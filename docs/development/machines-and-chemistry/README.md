@@ -21,7 +21,7 @@ Part is built; each status says what is left.
 Each waits for the owner's go unless its status says otherwise.
 
 - [Huge machines and process machinery](huge-machines-and-process-machinery.md) (30 Dec 2026): survey and hub of list hm, HM1-HM74. Two sketches left.
-- [Steam and heat for a works](works-heat.md) (30 Dec 2026): a heat ledger, boiler, cooling tower, powerhouse: HM100-HM135. Built, but the last two.
+- [Steam and heat for a works](works-heat.md) (30 Dec 2026): a heat ledger, boiler, cooling tower, powerhouse: HM100-HM135. Built, but for HM133.
 - [The cell hall](cell-hall.md) (30 Dec 2026): chlorine, caustic and hydrogen from brine, membrane or mercury: HM140-HM179. Designed.
 - [The blast furnace chain](blast-furnace.md) (30 Dec 2026): retort, ore, furnace, campaign, two steelworks: HM180-HM229. Designed.
 - [Cranes, heavy parts and the stockyard](heavy-lifts.md) (30 Dec 2026): a gantry on rails, true heavy loads: HM230-HM259. Only the stockyard is built.

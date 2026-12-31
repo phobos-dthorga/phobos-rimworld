@@ -68,6 +68,7 @@ public static class PlantBooks
         if (page.Lost >= LeastShown) lines.Add(new Line("PhobosPlant_BookLost".Translate(), Kilograms(page.Lost), Color.white, "PhobosPlant_BookLostTip".Translate()));
         int before = lines.Count;
         Energy(lines, "PhobosPlant_BookPower".Translate(), page.Power, null);
+        Energy(lines, "PhobosPlant_BookMadePower".Translate(), page.MadePower, null);
         Energy(lines, "PhobosPlant_BookFuel".Translate(), page.Fuel, null);
         Energy(lines, "PhobosPlant_BookGiven".Translate(), page.Given, "PhobosPlant_BookGivenTip".Translate());
         Energy(lines, "PhobosPlant_BookTaken".Translate(), page.Taken, null);

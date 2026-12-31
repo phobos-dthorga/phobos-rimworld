@@ -94,7 +94,7 @@ def export(original: Path, out: Path, entry: dict, size: int | None = None) -> P
     elif cut == 'painted_cutaway':
         import painted_cutaway
         with Image.open(original) as master:
-            picture, _ = painted_cutaway.picture_of(master, painted_cutaway.width_for(entry, master.size, size), painted_cutaway.shut_in_of(entry))
+            picture, _ = painted_cutaway.picture_of(master, painted_cutaway.width_for(entry, master.size, size), painted_cutaway.shut_in_of(entry), entry.get('holes', {}).get(original.stem.rsplit('-', 1)[-1], ()))
         picture.save(out, optimize=True)
     else:
         ship_picks.cut_out(entry, try_of(original), original, out, size)

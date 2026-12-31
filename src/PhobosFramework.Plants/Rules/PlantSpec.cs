@@ -132,7 +132,7 @@ public class DeviceSpec
     public ProcessDeviceKind kind;
     /// <summary>The vessels it works between; none is the open air.</summary>
     public string from = "", to = "";
-    /// <summary>Kilowatts for a heater, cell, burner or chiller; kilowatts a kelvin for a wall or a heat main; moles an hour for a mover; moles an hour a bar for a valve;
+    /// <summary>Kilowatts for a heater, cell, burner or chiller; kilowatts of heat for a turbine; kilowatts a kelvin for a wall or a heat main; moles an hour for a mover; moles an hour a bar for a valve;
     /// moles of neutrons an hour for a neutron source.</summary>
     public double rating;
     /// <summary>

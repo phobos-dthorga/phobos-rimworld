@@ -6,9 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": [
-    "assets/phobos-chemistry/requests/cooling-tower-paid.json"
-  ],
+  "waiting": [],
   "sets": [
     {
       "id": "phobos-radio",

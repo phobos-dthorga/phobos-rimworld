@@ -25,7 +25,7 @@
       "name": "How a gargantuan thing is pictured: a picture budget tool, two measurements, parts laid out by data, three trials, and the rule written from them; the 3D method on paper only",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "The three free pieces"},
-      "waits": ["the go covers hm-s15.1 to hm-s15.3 only: each paid trial (hm-s15.4 to hm-s15.6) asks its own go, inside the owner's ceiling of US$5 for all three; hm-s15.8 waits for the night run of the measurements, once Framework 0.1016.0 is installed"],
+      "waits": ["the go covers hm-s15.1 to hm-s15.3 only: hm-s15.5 had its go by card on 31 Dec 2026; each paid trial left (hm-s15.4 and hm-s15.6) asks its own go, inside the owner's ceiling of US$5 for all three; hm-s15.8 waits for the night run of the measurements, once Framework 0.1016.0 is installed"],
       "rows": ["HM1-HM14", "HM75-HM96"],
       "pieces": [
         {
@@ -65,7 +65,9 @@
           "id": "hm-s15.5",
           "name": "Trial two: the cooling tower as one picture, the control",
           "rows": ["HM90"],
-          "touches": ["assets/phobos-chemistry/"]
+          "touches": ["assets/phobos-chemistry/"],
+          "tests": ["3976"],
+          "built": [{"mod": "PhobosChemistry", "version": "0.40.0"}]
         },
         {
           "id": "hm-s15.6",
@@ -93,7 +95,7 @@
       "state": "firm",
       "after": ["ms-s6"],
       "go": {"date": "2026-12-30", "words": "Yup!"},
-      "waits": ["the go covers hm-s1.1 to hm-s1.4, and the owner's word for the night of 30 Dec 2026 (\"Proceed as far as you can with what you have\") hm-s1.6, and that of 31 Dec 2026 (\"Yes, build all three in that order and buy the picture\") hm-s1.5; the cooling tower's picture, trial hm-s15.5 (for hm-s1.5)"],
+      "waits": ["the go covers hm-s1.1 to hm-s1.4, and the owner's word for the night of 30 Dec 2026 (\"Proceed as far as you can with what you have\") hm-s1.6, and that of 31 Dec 2026 (\"Yes, build all three in that order and buy the picture\") hm-s1.5"],
       "rows": ["HM15-HM20", "HM100-HM127"],
       "pieces": [
         {
@@ -132,7 +134,9 @@
           "id": "hm-s1.5",
           "name": "The cooling tower: it sheds to the sky, drinks water, and shows a plume",
           "rows": ["HM123-HM127"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["3976", "3977", "3978"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1040.0"}, {"mod": "PhobosChemistry", "version": "0.40.0"}]
         },
         {
           "id": "hm-s1.6",
@@ -494,9 +498,10 @@
       "state": "firm",
       "after": ["hm-s1"],
       "go": {"date": "2026-12-31", "words": "Yes, build all three in that order and buy the picture"},
-      "waits": ["pictures of the two houses"],
       "rows": ["HM27", "HM28", "HM128-HM133"],
-      "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+      "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+      "tests": ["3972", "3973", "3974", "3975"],
+      "built": [{"mod": "PhobosFramework", "version": "0.1040.0"}, {"mod": "PhobosChemistry", "version": "0.40.0"}]
     },
     {
       "id": "hm-s12",

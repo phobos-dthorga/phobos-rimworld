@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.39.0, built 31 December 2026 for House D'thorga.
+Version 0.40.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -35,15 +35,17 @@ chapter](../../docs/player-guide/chemistry.md).
   Machines and power).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
   under a roof.
-- **With Dubs Bad Hygiene, the hydrogen cell, the leaching tank and the works boiler need plumbing** joined to a water tower. Without
+- **With Dubs Bad Hygiene, the hydrogen cell, the leaching tank, the works boiler, the boiler house and the cooling tower need plumbing** joined to a water tower. Without
   it, each has a shallow well of its own.
 - **Heat mains carry steam and warm water** from what is hot to what wants heat: high steam, low steam and warm water, each with a pipe of
   its own. **Heat goes only from a hotter main to a cooler one, and only through a let-down valve.**
 - **A works boiler burns only what is asked of it.** While nobody asks, choose **banked** (little fuel, up to an hour to give steam again) or
   **steam up** (far more fuel, steam at once). Its feed pump needs electricity, so a power cut stops the steam.
+- **A turbine house makes electricity from high steam, and stops when nobody takes the heat it leaves.** Set to warm water, it wants a
+  **cooling tower**, which drinks up to 3,000 kg of water a day. It is served after every machine, and boilers burn for it until you stop it.
 - **The hydrogen cell, air plant, still, urea works and crude column turn themselves down before your batteries run flat**, and come back as
   they charge. **Turn down on low batteries**, a switch in each one's window, starts on.
-- **The works boiler and the crude column foul as they work.** A **turnaround** is due after about two years at full work: plan it in the
+- **The works boiler, the boiler house and the crude column foul as they work.** A **turnaround** is due after about two years at full work: plan it in the
   machine's window. Put off for twice as long, the machine makes about 30% less and its tubes fail. A letter comes 15 days before.
 - **A radiator gives its room about three times the heat it takes** from warm water: a kindness of the game, not physics.
 - **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.

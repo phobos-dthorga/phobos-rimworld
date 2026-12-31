@@ -312,6 +312,14 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
 - **Waste heat is always used first**: a main with such a burner is asked only for the rest. A `Wall` with `<outdoors>true</outdoors>` is a blow-off that warms no room.
 - **A reading of the kind `Kilowatts`** on a `Main` shows the heat it gives or takes.
 
+**A `Turbine` makes electricity of heat** (Framework 0.1040.0): it takes up to `rating` kilowatts from the vessel `from`, makes the share `efficiency` of it electricity, and
+leaves the rest in the vessel `to`. It stops when that is as hot as `setCelsius`. Neither vessel is a store.
+
+- **Its building needs `CompProperties_Power`** with the `compClass` `Phobos.Framework.Plants.CompPhobosTurbinePower`, and `basePowerConsumption` below 0: what it makes at most. Without it is an error.
+- **`<heatRank>1</heatRank>`** in `CompProperties_PhobosPlant` has a plant served last until the player says otherwise (3 is first).
+- **`<spare>true</spare>`** on a port that `Takes` through a `Main` makes a cooling tower: it gets what everybody else leaves, no fire burns for it, and getting none is no trouble. With a `feed`, water
+  goes with the heat it takes; give the `Main` `unpowered` if it needs no electricity.
+
 ## Fouling and the turnaround
 
 **A large plant may foul as it works, and be made good by a planned stop** (Framework 0.1027.0). Small ones are better left alone. The crude column's:

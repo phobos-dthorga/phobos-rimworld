@@ -24,6 +24,9 @@ public class CompProperties_PhobosPlant : CompProperties
     /// </summary>
     public float roomHeatPerWattSecond = RoomHeatPerWattSecond;
 
+    /// <summary>Who it is among those a heat main serves, until its player chooses (Framework 0.1040.0): 3 first, 1 last. A turbine is last, so it runs on what the works leaves.</summary>
+    public int heatRank = Rules.HeatTaker.UsualRank;
+
     /// <summary>The default of <see cref="roomHeatPerWattSecond"/>, which the heated pipes use too (Framework 0.771.0, TF9), so one figure sets both.</summary>
     public const float RoomHeatPerWattSecond = (float)(9 / 700.0 / GameSecond);
     /// <summary>
@@ -37,6 +40,9 @@ public class CompProperties_PhobosPlant : CompProperties
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
     {
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
+        if (heatRank is < Rules.HeatTaker.LastRank or > Rules.HeatTaker.FirstRank) yield return parentDef.defName + ": CompProperties_PhobosPlant has a heat rank that is not 1, 2 or 3";
+        if (plant != null && plant.plant.devices.Exists(device => device.kind == Rules.ProcessDeviceKind.Turbine) && !parentDef.comps.Exists(comp => typeof(CompPhobosTurbinePower).IsAssignableFrom(comp.compClass)))
+            yield return parentDef.defName + ": its plant has a turbine, and no CompPhobosTurbinePower gives its electricity to the grid";
         if (plant == null) yield return parentDef.defName + ": CompProperties_PhobosPlant names no plant";
         // Framework 0.1015.0 (HM86): a picture laid out in parts may say which vessel each part is, so a drawing of the works can find it.
         else if (parentDef.GetModExtension<PhobosPictureLayoutExtension>() is { } picture)
@@ -214,8 +220,11 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     /// </summary>
     public bool Tripped => trip is { Tripped: true } && Props.plant is { plant.devices.Count: > 0 };
 
-    /// <summary>A works is at work while it draws electricity of its own: one that needs none has nothing to trip.</summary>
-    bool ITrippable.AtWork => HasPower && demandKilowatts > 0;
+    /// <summary>The electricity its turbine makes, in the game's watts, at the last look: none while it stands (Framework 0.1040.0).</summary>
+    public float TurbineWatts => (float)PowerUnits.ToGameWatts((Run?.Electricity ?? 0) * 1000);
+
+    /// <summary>A works is at work while it draws electricity of its own, or makes some: one that does neither has nothing to trip.</summary>
+    bool ITrippable.AtWork => HasPower && (demandKilowatts > 0 || TurbineWatts > 0);
 
     void ITrippable.TripChanged(bool tripped)
     {

@@ -453,6 +453,11 @@ public class PlantPort
     /// enough: what goes to a main then warms no room. Nothing in the plant itself changes.
     /// </summary>
     public float ofLosses;
+    /// <summary>
+    /// It is only there to be rid of heat (Framework 0.1040.0; docs/development/machines-and-chemistry/works-heat.md, HM123): a cooling tower. It gets what is left
+    /// once everybody else on the main is served, no fire is burned for it, and getting none is no trouble.
+    /// </summary>
+    public bool spare;
     /// <summary>Which pipe a holder joins when it names no good: the gas pipe unless it says otherwise.</summary>
     public PipeKind pipe;
     public PortRole role;
@@ -476,6 +481,7 @@ public class PlantPort
         int at = plant.Vessel(vessel);
         if (at < 0) yield return where + " is on no vessel of the plant";
         if (gas != null || liquid != null) yield return where + " names a gas or a liquid too, and a port joins one pipe";
+        if (spare && (main == "" || role != PortRole.Takes)) yield return where + " takes spare heat only, so its role must be Takes and it goes through a Main";
         if (main != "")
         {
             int device = plant.Device(main);

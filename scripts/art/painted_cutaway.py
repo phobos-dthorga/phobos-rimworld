@@ -43,8 +43,9 @@ def spaces_in(clear, least):
     return sorted(boxes)
 
 
-def cut(master, shut_in=True):
-    """The picture with its spaces and its outside clear, and the spaces' boxes. With shut_in False, white the thing shuts in is its own."""
+def cut(master, shut_in=True, holes=()):
+    """The picture with its spaces and its outside clear, and the spaces' boxes. With shut_in False, white the thing shuts in is its own.
+    `holes` are points of the master in white it shuts in that is background all the same, though too grey or too small to tell."""
     a = np.asarray(master.convert('RGB')).astype(np.float32)
     count = a.shape[0] * a.shape[1]
     magenta = np.clip((np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) / 235, 0, 1)
@@ -54,7 +55,8 @@ def cut(master, shut_in=True):
     edge = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
     sizes = ndimage.sum_labels(white, labels, range(patches + 1))
     pale = ndimage.mean(a.mean(axis=2), labels, range(patches + 1))
-    outside = np.isin(labels, [n for n in range(1, patches + 1) if n in edge or (shut_in and sizes[n] >= SHUT_IN_SHARE * count and pale[n] >= SHUT_IN_WHITE)])
+    named = {labels[y, x] for x, y in holes}
+    outside = np.isin(labels, [n for n in range(1, patches + 1) if n in edge or n in named or (shut_in and sizes[n] >= SHUT_IN_SHARE * count and pale[n] >= SHUT_IN_WHITE)])
     # The rim beside white is the dark outline mixed with white: clear by how light it is, with the white taken out of what stays.
     rim = ndimage.binary_dilation(outside, iterations=2) & ~outside
     alpha = (1 - space) * np.where(outside, 0, np.where(rim, 1 - a.min(axis=2) / 255, 1))
@@ -72,10 +74,10 @@ def shares(box, size):
     return [round(left / size[0], 4), round(top / size[1], 4), round((right - left) / size[0], 4), round((bottom - top) / size[1], 4)]
 
 
-def picture_of(master, width=None, shut_in=True):
+def picture_of(master, width=None, shut_in=True, holes=()):
     """The cut picture shrunk to `width` (none: as drawn), and its spaces' boxes in shares of the master. Shrunk premultiplied, so no
     magenta or white bleeds into an edge. The Picks page's card and the shipped picture are both made here, so they are one picture."""
-    picture, boxes = cut(master, shut_in)
+    picture, boxes = cut(master, shut_in, holes)
     if width and width < picture.width:
         height = round(picture.height * width / picture.width)
         picture = picture.convert('RGBa').resize((width, height), Image.LANCZOS).convert('RGBA')
@@ -102,7 +104,7 @@ def ship(entry, pick, request, source, size=None, width=None):
     landed = art_paths.landing(target)
     with Image.open(source) as master:
         width = width or width_for(entry, master.size, size)
-        picture, found = picture_of(master, width, shut_in_of(entry))
+        picture, found = picture_of(master, width, shut_in_of(entry), entry.get('holes', {}).get(str(pick), ()))
     landed.parent.mkdir(parents=True, exist_ok=True)
     picture.save(landed, optimize=True)
     record = {

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The boiler house (Chemistry 0.40.0, slice hm-s11; docs/development/machines-and-chemistry/works-heat.md, HM130 and HM131): the building, built from four times the
+       works boiler's own parts, whose Defs and supplies are in WorksBoiler.xml. What it does is in Plant_BoilerHouse.xml. Costs, work, weight and hit points are authored: its shell costs a
+       little less than four works boilers', and it takes a third less ground than four with room to walk between them. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_BoilerHouse</defName>
+    <!-- Built of stone too, so the stone's own building effect shows, as on the lime kiln (NF4). -->
+    <constructEffect IsNull="True" />
+    <label>boiler house</label>
+    <description>Four drums of water in a row over four fires, with one tall chimney. It gives as much high steam as four works boilers, and burns and drinks as much as four: hundreds of logs a day at full fire, so coal or a piped fuel suits it better. It burns only as much as the machines on its pipe take. It draws its water from its own shallow well, and its feed pumps need electricity.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/BoilerHouse</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8.533,6.4)</drawSize>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+    </graphicData>
+    <size>(8,6)</size>
+    <statBases>
+      <MaxHitPoints>1400</MaxHitPoints>
+      <WorkToBuild>45000</WorkToBuild>
+      <Mass>5500</Mass>
+    </statBases>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>400</costStuffCount>
+    <costList><Steel>350</Steel></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_SteamPower</li></researchPrerequisites>
+    <!-- Among the works' heat machines, beside the works boiler (126) and the turbine house (127). -->
+    <uiOrder>126.5</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>160</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_BoilerHouse</plant></li>
+      <!-- Firelight while it is hot, whatever its electricity does. -->
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>8</glowRadius><glowColor>(255,146,64,0)</glowColor></li>
+      <!-- Its own chimney (HM410), twice the works boiler's: still too low for red lights. -->
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>20</metres></li>
+    </comps>
+  </ThingDef>
+
+  <Phobos.Framework.Bills.PhobosBillDef>
+    <defName>PhobosBill_BoilerHouse</defName>
+    <label>boiler house parts</label>
+    <target>PhobosChemistry_BoilerHouse</target>
+    <parts>
+      <WorksBoilerDrum>4</WorksBoilerDrum>
+      <WorksFireTubes>4</WorksFireTubes>
+      <WorksBurner>4</WorksBurner>
+      <WorksFeedPump>4</WorksFeedPump>
+    </parts>
+  </Phobos.Framework.Bills.PhobosBillDef>
+</Defs>

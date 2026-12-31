@@ -21,6 +21,8 @@
   <PhobosHeat_PortTakes>takes {GOT} of {ASKED}</PhobosHeat_PortTakes>
   <PhobosHeat_PortNone>asks {ASKED}, gets none</PhobosHeat_PortNone>
   <PhobosHeat_PortGives>gives {GAVE} of {OFFERS}</PhobosHeat_PortGives>
+  <PhobosHeat_PortSheds>takes {GOT} nobody else wants</PhobosHeat_PortSheds>
+  <PhobosHeat_PortNoneSpare>no heat to spare now</PhobosHeat_PortNoneSpare>
   <PhobosHeat_PortNothing>nothing now</PhobosHeat_PortNothing>
   <PhobosHeat_PortReady>warm enough, steam ready</PhobosHeat_PortReady>
   <PhobosHeat_PortTip>Its {GRADE} main, at {HEAT}. It gives only what is asked for, and heat goes only to what is cooler.</PhobosHeat_PortTip>

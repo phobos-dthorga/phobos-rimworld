@@ -113,6 +113,7 @@
   <PhobosPlant_BookLostTip>Boiled off, leaked, let out or drained away.</PhobosPlant_BookLostTip>
   <PhobosPlant_BookEnergy>Power and heat</PhobosPlant_BookEnergy>
   <PhobosPlant_BookPower>Electricity used</PhobosPlant_BookPower>
+  <PhobosPlant_BookMadePower>Electricity made</PhobosPlant_BookMadePower>
   <PhobosPlant_BookFuel>Heat from its fire</PhobosPlant_BookFuel>
   <PhobosPlant_BookGiven>Heat given off</PhobosPlant_BookGiven>
   <PhobosPlant_BookGivenTip>What its walls, coolers and motors gave to the room or the open air. What went up a flue is not counted.</PhobosPlant_BookGivenTip>
@@ -131,6 +132,7 @@
   <PhobosPlant_CauseNoFeed>nothing to work with</PhobosPlant_CauseNoFeed>
   <PhobosPlant_CauseWarming>warming up or running out</PhobosPlant_CauseWarming>
   <PhobosPlant_CauseNoTakers>nobody wanted its heat</PhobosPlant_CauseNoTakers>
+  <PhobosPlant_CauseNoHeat>no heat came to it</PhobosPlant_CauseNoHeat>
   <PhobosPlant_CauseTurnaround>at its turnaround</PhobosPlant_CauseTurnaround>
   <PhobosPlant_CauseSparesBatteries>off to spare the batteries</PhobosPlant_CauseSparesBatteries>
   <PhobosPlant_CauseStore>a store</PhobosPlant_CauseStore>
@@ -172,6 +174,7 @@
   <PhobosWorks_WhyFull>the {UNIT} has been full for {TIME}, with nowhere to put what it makes</PhobosWorks_WhyFull>
   <PhobosWorks_WhyNoFeed>the {UNIT} has had nothing to work with for {TIME}</PhobosWorks_WhyNoFeed>
   <PhobosWorks_WhyWarming>the {UNIT} has been warming up, or running out, for {TIME}</PhobosWorks_WhyWarming>
+  <PhobosWorks_WhyNoHeat>no heat has come to the {UNIT} for {TIME}</PhobosWorks_WhyNoHeat>
   <PhobosWorks_WhyNoTakers>the {UNIT} has been hot for {TIME} with nobody asking for its heat</PhobosWorks_WhyNoTakers>
   <PhobosWorks_WhyTurnaround>the {UNIT} has been shut for its turnaround for {TIME}</PhobosWorks_WhyTurnaround>
   <PhobosWorks_WhySparesBatteries>the {UNIT} has been off for {TIME} to spare the batteries</PhobosWorks_WhySparesBatteries>
@@ -185,6 +188,7 @@
   <PhobosWorks_NowWaitsFor>waits for {GOOD}</PhobosWorks_NowWaitsFor>
   <PhobosWorks_NowWarming>warming or running out</PhobosWorks_NowWarming>
   <PhobosWorks_NowNoTakers>nobody wants its heat</PhobosWorks_NowNoTakers>
+  <PhobosWorks_NowNoHeat>no heat comes to it</PhobosWorks_NowNoHeat>
   <PhobosWorks_NowTurnaround>at its turnaround</PhobosWorks_NowTurnaround>
   <PhobosWorks_NowSparesBatteries>off to spare the batteries</PhobosWorks_NowSparesBatteries>
   <PhobosWorks_NowStore>a store</PhobosWorks_NowStore>

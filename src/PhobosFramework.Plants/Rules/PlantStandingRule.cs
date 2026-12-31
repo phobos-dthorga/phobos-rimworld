@@ -50,9 +50,10 @@ public static class PlantStandingRule
     {
         if (run.Plant.Devices.Count == 0) return new PlantStanding(PlantCause.None);
         if (run.Stopped) return new PlantStanding(PlantCause.Turnaround);
-        // A plant that makes only heat works while its main gives some: a fire kept in with nobody asking is no work (HM117).
-        int heat = run.HeatProduct;
-        if (heat >= 0 ? run.HeatGiven > LeastHeat * hours : run.Made > LeastMade * hours) return new PlantStanding(PlantCause.Working);
+        // A plant that makes only heat works while its main gives some: a fire kept in with nobody asking is no work (HM117). A turbine works while it makes
+        // electricity, and a cooling tower while it takes heat (HM123, HM128).
+        int heat = run.HeatProduct, turbine = run.Turbine, sheds = run.Sheds;
+        if (turbine >= 0 ? run.Electricity > LeastHeat : sheds >= 0 ? run.HeatTaken > LeastHeat * hours : heat >= 0 ? run.HeatGiven > LeastHeat * hours : run.Made > LeastMade * hours) return new PlantStanding(PlantCause.Working);
         if (stopped) return new PlantStanding(PlantCause.Broken);
         if (run.EasedOff) return new PlantStanding(powered ? PlantCause.SparesBatteries : PlantCause.NoPower);
         if (run.ShutOff) return new PlantStanding(PlantCause.SwitchedOff);
@@ -82,7 +83,16 @@ public static class PlantStandingRule
         {
             if (run.HealthOf(p) <= 0) return new PlantStanding(PlantCause.Broken);
         }
+        if (sheds >= 0) return new PlantStanding(PlantCause.NoHeat);
+        if (turbine >= 0) return new PlantStanding(WhyStill(run, run.Plant.Devices[turbine]));
         return new PlantStanding(heat >= 0 && Rests(run, heat) ? PlantCause.NoTakers : PlantCause.Warming);
+    }
+
+    /// <summary>Why a sound turbine that is switched on makes nothing: what it leaves its heat in is full of it, or its steam is not hot enough yet, or none comes.</summary>
+    static PlantCause WhyStill(PlantRun run, ProcessDevice turbine)
+    {
+        if (run.Plant.Vessels[turbine.To].Kelvin >= turbine.SetKelvin - 1) return PlantCause.NoTakers;
+        return run.HeatTaken > 0 ? PlantCause.Warming : PlantCause.NoHeat;
     }
 
     /// <summary>Whether a main nobody asks is as hot as its fire keeps it meanwhile: hot enough to give, or banked.</summary>

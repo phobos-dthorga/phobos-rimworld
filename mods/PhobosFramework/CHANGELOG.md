@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1040.0] - 2026-12-31 - Draft
+
+What a turbine and a cooling tower need of the machines and the heat mains, slice hm-s11 and slice hm-s1.5 (docs/development/machines-and-chemistry/works-heat.md, HM123 to HM132), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". The shares and ranks are authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A machine can make electricity from steam.** D'thorga Chemistry's turbine house is the first. The grid counts it as a generator, and its book says what it made.
+- **A cooling tower takes only the heat that nobody else wants**, so no fire is ever burned for it. The machine's window says so beside its pipe.
+- **A machine can begin last in line for heat.** You can still move it up in its window, as you can any other.
+
+### For modders
+
+- **A turbine is a device of a plant**: the kind Turbine, with the vessel it takes heat from, the vessel it leaves the rest in, and the share it makes electricity. Give the building CompPhobosTurbinePower for its power.
+- **A port of a plant may be spare**: it takes only heat that is offered already, after every other taker.
+- **CompProperties_PhobosPlant has heatRank**, the place in line a new building begins with.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, take down any turbine house, boiler house and cooling tower.
+
 ## [0.1039.0] - 2026-12-31 - Draft
 
 The long settings pages split by subject, a setting that needs another greyed, lessons about our machines in the game's Learning Helper, a guide page for everything a player meets, and what is different from vanilla: slice wz-s3, slice wz-s6, slice wz-s7 and slice wz-s8 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026 ("Split and grey"; "A check for things with no page"; "A report of out-of-date pages"; "Lessons in the Learning Helper"; "Different from vanilla sections"). The lessons, their words and which machines have one are the agent's. The page names, the order of the rows and the round figures offered are the agent's, for the owner to revise. No setting is added, removed or given a new default.

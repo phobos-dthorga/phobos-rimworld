@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/TurbineGovernor.png",
+  "source": "assets/phobos-chemistry/generated/turbine-parts/turbine-parts-1.png",
+  "source_sha256": "63b5c75973a282eb27c2223b57ee6364618892f0c0fd615dc0d181fcc37f2d7c",
+  "target_sha256": "7571215b2e0efb3ba3991c71460bc47a3a735edc5493cfd1bfe0eaf5da3f3049",
+  "size": [
+    128,
+    128
+  ],
+  "square": 4,
+  "date": "2026-12-31T09:51:29",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

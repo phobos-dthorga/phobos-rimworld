@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The cooling tower (Chemistry 0.40.0, slice hm-s1.5; docs/development/machines-and-chemistry/works-heat.md, HM123 to HM127): the building. What it does is in
+       Plant_CoolingTower.xml. It has no machine in it, so it is built from a heap of stone, steel and timber, and takes no part of its own. Costs, work, weight and hit points are
+       authored. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_CoolingTower</defName>
+    <!-- Built of stone too, so the stone's own building effect shows, as on the lime kiln (NF4). -->
+    <constructEffect IsNull="True" />
+    <label>cooling tower</label>
+    <description>A tall stone shell, open at the top and the foot. Warm water runs down slats inside it, and the air that rises past them carries the heat away as a white plume. Lay a warm water pipe up to it: it takes only the heat nobody else on that pipe wants. It needs no electricity and draws its water from a well of its own, a great deal of it. It does less on a hot day, and nothing without water.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/CoolingTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(9,9)</drawSize>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+    </graphicData>
+    <size>(9,9)</size>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <WorkToBuild>40000</WorkToBuild>
+      <Mass>20000</Mass>
+    </statBases>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>500</costStuffCount>
+    <costList><Steel>150</Steel><WoodLog>150</WoodLog></costList>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_SteamPower</li></researchPrerequisites>
+    <uiOrder>128</uiOrder>
+    <!-- Its plume needs the open sky. -->
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <comps>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_CoolingTower</plant></li>
+      <!-- As tall as a small one of its kind (HM410): too low for red lights. -->
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>25</metres></li>
+    </comps>
+  </ThingDef>
+</Defs>

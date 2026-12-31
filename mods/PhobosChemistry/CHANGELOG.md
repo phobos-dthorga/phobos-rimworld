@@ -4,6 +4,23 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1040.0. The power house and the cooling tower, slice hm-s11, slice hm-s1.5 and slice hm-s15.5 (docs/development/machines-and-chemistry/works-heat.md, HM123 to HM132), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". The owner picked every picture. The costs, the sizes and the shares of heat made electricity are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A turbine house makes electricity from the steam of your works.** Join it to high steam and to your grid. It takes up to 100 kW of heat. It needs the new research, steam power, which comes after heat mains.
+- **Choose where its heat goes.** On low steam, 18% of the heat becomes electricity and the rest still serves the works. On warm water it is 30%, and radiators or a cooling tower take the rest. With nobody to take it, the turbine stops.
+- **A boiler house gives four times a works boiler's steam** under one chimney, for four of each boiler part. It burns wood, and coal or piped fuels with the mods that bring them.
+- **A cooling tower gives the sky the heat nobody wants**, some 75 kW on a mild day, with a white plume that is seen from far. It drinks up to 3,000 kg of water a day and needs no electricity. Shut it in winter, or it takes heat that your machines would have kept.
+- **Four new parts: a turbine rotor, casing, generator and governor.** Make them at the machining table, or buy them from traders who sell vehicle parts.
+- **All three can be looked into**, with a picture of the inside that moves as they work.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, take the three buildings down and sell or scrap their parts.
+
 ## [0.39.0] - 2026-12-31 - Draft
 
 A lesson on running a chemical works, and more of the guide: this mod's part of slice wz-s6, slice wz-s7 and slice wz-s8 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

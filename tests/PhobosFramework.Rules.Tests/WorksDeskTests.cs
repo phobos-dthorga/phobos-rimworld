@@ -94,7 +94,7 @@ public class WorksDeskTests
     [Fact]
     public void WhatMustNotGoColdIsKeptWarm()
     {
-        foreach (string name in new[] { "PhobosPlant_LimeKiln", "PhobosPlant_WorksBoiler", "PhobosPlant_UreaWorks" })
+        foreach (string name in new[] { "PhobosPlant_LimeKiln", "PhobosPlant_WorksBoiler", "PhobosPlant_BoilerHouse", "PhobosPlant_UreaWorks" })
         {
             PlantSpec plant = ShippedPlants.Plants[name];
             ControlSpec control = plant.controls[WorksOrderRule.Switch(plant)];

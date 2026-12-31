@@ -29,12 +29,12 @@ public class FoulingRuleTests
     static double MadeOf(string plant, PlantRun run) => plant switch
     {
         "PhobosPlant_CrudeColumn" => run.Plant.Substances.Select((_, s) => PlantReading.FlowPerDay(run, run.Spec.Device("feedPump"), s)).Sum(),
-        "PhobosPlant_WorksBoiler" => run.DeviceOf("steam").MainKilowatts,
+        "PhobosPlant_WorksBoiler" or "PhobosPlant_BoilerHouse" => run.DeviceOf("steam").MainKilowatts,
         _ => throw new InvalidOperationException("nobody has said what is made by " + plant),
     };
 
     /// <summary>The heat it takes: kilowatts, or for the boiler the wood it burns, kilograms a day.</summary>
-    static double HeatOf(string plant, PlantRun run) => plant == "PhobosPlant_WorksBoiler"
+    static double HeatOf(string plant, PlantRun run) => plant is "PhobosPlant_WorksBoiler" or "PhobosPlant_BoilerHouse"
         ? PlantReading.FlowPerDay(run, run.Spec.Device("burner"), run.SubstanceOf("PhobosMatter_Wood"))
         : run.Plant.Kilowatts();
 
