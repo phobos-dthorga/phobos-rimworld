@@ -1,8 +1,8 @@
 # Cranes, heavy parts and the stockyard: the design of slices hm-s5 and hm-s3 (30 Dec 2026)
 
-**Status (31 Dec 2026):** built: the stockyard (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1), and heavy parts with their gang and heavy stages (hm-s3.1 and
-hm-s3.3: Framework 0.1043.0). Rows HM230 to HM259. **Designed only:** a carriage on rails, a gantry crane, a travelling hoist and a stacker over the stockyard (hm-s5), and the low
-loader's deck (hm-s3.2). **Has its go** (1 Jan 2027): the carriage and the gantry, with its pictures. **Waits on:** the low loader (ll-s1), and the owner's go for the rest.
+**Status (1 Jan 2027):** built: the stockyard (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1), heavy parts with their gang and heavy stages (hm-s3.1 and
+hm-s3.3: Framework 0.1043.0), and the carriage on rails with the gantry crane (hm-s5.1 and hm-s5.2: Framework 0.1054.0, Chemistry 0.48.0). Rows HM230 to HM259. **Designed only:** a
+travelling hoist and a stacker over the stockyard (hm-s5.3, hm-s5.5), and the low loader's deck (hm-s3.2). **Waits on:** the low loader (ll-s1), and the owner's go for the rest.
 
 **What this is:** the full design of "Machines on rails" and "Plants that go up in stages, with heavy lifts" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM23, HM24 and HM29 to HM32 there). They are
@@ -20,7 +20,7 @@ unsourced; **[mine]** the agent's arithmetic.
   also have that yet to be programmed low loader trailer"]. Everything else is carried as now.
 - **"Too heavy to carry" is a new rule** [code]. The game counts the room a thing takes, not its weight: a 130 kg hull section
   goes in one trip, and a 2,300 kg missile is only an item. No item of ours changes; the rule is for new parts alone (HM240).
-- **The carriage and the gantry (hm-s5.1, hm-s5.2) have their go** [O, 1 Jan 2027, by card: "Yes, up to US$2" for its pictures], and the gantry is
+- **The carriage and the gantry are built** (hm-s5.1, hm-s5.2) [O, 1 Jan 2027, by card: "Yes, up to US$2" for its pictures], and the gantry is
   [the dry dock's crane](../boats-and-submarines/dock-looks.md) (DL30). Ring stages of a submarine begun from then on count as heavy ("Heavy for new boats", HM248).
 - **In a storm the crane stops and pins itself** [O, by card]. The map's own weather decides. **A crane without power running away in a
   storm is on the back bench** [O, 30 Dec 2026: "The only one I wish to keep on a back bench"]: HM239 keeps the idea, as the sketch
@@ -51,6 +51,31 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM239 | **On the back bench: not built with the crane** (hm-s17). Until then a crane without power stays where it stopped, and comes to no harm. **The idea: caught without power, it can run.** If a storm comes while it is unpowered or broken, it cannot reach its pins: it runs down the rails to its buffers, and the crane, and a part it carried, are damaged. In Guam a port crane broke from its place and rolled about 300 m [S] | **Stops** leaving a crane dead in the storm season. **Noticed by** the alert, hours ahead, since the game knows the weather only as it comes: the alert is "not pinned, and no power" on any day | **Moderate**: a costly repair, never a loss of the crane or a person |
 
 **A tower crane, a jib that lifts and a mobile crane** are not designed here. The mobile crane stays the Fossor record's sketch.
+
+### The gantry crane as built (hm-s5.1 and hm-s5.2, 1 Jan 2027)
+
+**Amortis GC-15 gantry crane** (`PhobosChemistry_GantryCrane`), with `CompPhobosGantryCrane` in the Framework's plants' part. Every figure is [A] unless it says otherwise.
+
+- **The owner's answers by card, 1 Jan 2027** [O]: "No, it needs open sky" for a roof over the dock (the other choices: it works under a roof; it works slower there), and "They go on
+  slowly with jacks" while the wind stops it (the other choices: they wait for the wind; they are asked each time).
+- **Two rails 14 cells apart from middle to middle**, so 13 clear cells between them: a dock's basin of 11 and its two walls. The rails must run side by side for 10 cells or more, and 60 are used at most.
+  A wall, a machine or a roof on a rail ends the track there. While rails are laid the partner's place is outlined.
+- **What a track is** is looked at every 250 ticks, by `CraneTrackRule`; one crane runs on a pair of rails. The crane's place is two numbers, along and across, each from two saved ticks
+  (`CarriageRule`).
+- **It finds its own work**, the nearest first: a heavy part ordered somewhere, a build that waits for one, and what an unloaded vehicle still carries. A part it takes is no gang's business.
+- **By itself it goes at half the pace of a manned crane** [HM236]. Each level of the operator's Construction adds a twentieth. An operator sits there only while it has something to lift.
+- **3 kW while it moves and 100 W while it stands**, through the shared hydraulics: they heat, their filter fills and their hoses wear.
+- **Wind**: it lifts below 11 m/s, and above 14 it goes to its pins. It begins again only when the wind is 15 % under its limit, so a gusty day does not have it start and stop. Real port cranes work to about 22 m/s [S,
+  unverified]; the game's winds seldom reach that, so ours is lower.
+- **If the power fails it holds**: it stops where it is, load and all, and goes on afterwards from there. A crane that is taken down sets its load on the ground beneath it.
+- **It draws nothing that anybody bumps into.** Its load hangs a little south of the winch, larger than on the ground, with its shadow below it.
+- **Signs and sound together** (DL32): an amber lamp at each end of each carriage flashes while it moves, beside a quiet rumble.
+- **Bought or made nowhere**: it is built, so no trader has one.
+
+**Pictures**: the owner's picks by card, bridge 2 and parts 1, AI-generated with OpenAI gpt-image-2 for US$0.31 of the US$2. The rails are drawn by `scripts/art/draw_crane_rail.py`.
+Picture budget (picture-budget, kit 1.387.0, RimWorld's rule): 6 pieces, 6 files; 4.42 MiB packed, 17.7 MiB unpacked. Arithmetic, not read from a graphics card.
+
+**Left out**: HM239's runaway, on the back bench, and the repeating beam of [Pictures](#pictures): the span is always 15 cells, so one picture serves.
 
 ## The travelling hoist (hm-s5.3; HM250, HM251)
 
@@ -142,8 +167,10 @@ The owner's go is the card of 31 Dec 2026. No part ships with the rule: **each c
 - **A stage says `heavy`**, and the frame's pane shows both ways with their days before anybody lifts a hand.
 - **The jacks' 60 wood is brought like any other good**, and is used up with the stage. If a crane comes within reach before work begins, the wood already there stays for a later stage or
   comes back with the rest.
-- **No crane exists yet**: `IPhobosHeavyCrane` is where one will answer (hm-s5.2).
+- **The gantry crane answers through `IPhobosHeavyCrane`** (hm-s5.2, Framework 0.1054.0). Stopped by wind or without power it does not reach, and the stage goes on by jacks [O].
 - **The arc furnace's shell ring is the first heavy stage** (Chemistry 0.42.0); the submarine's stages do not change for a boat already begun (HM248).
+- **Two of the submarine's stages are heavy for boats begun from Submarines 0.50.0 on** [O, by card: "Pressure hulls and outer hull"; the other choices: every stage, or the pressure hulls alone]: 50 and
+  40 person-days with a crane, 125 and 100 without. A stage says so with `heavyForNew`, and the build remembers which it was begun as. In a game where no crane can be built, none is heavy [A].
 
 ## The four questions, for the whole
 
@@ -176,8 +203,8 @@ item picture**, drawn large.
 
 | Piece | What | After |
 | --- | --- | --- |
-| hm-s5.1 | The carriage and its rails | - |
-| hm-s5.2 | The gantry crane, the wind and its pins | hm-s5.1, and its pictures |
+| hm-s5.1 | The carriage and its rails | -; built |
+| hm-s5.2 | The gantry crane, the wind and its pins | hm-s5.1; built |
 | hm-s5.3 | The travelling hoist | hm-s5.1 |
 | hm-s5.4 | The stockyard, its loading end, and coal that warms in the heap | -; built |
 | hm-s5.5 | The stacker and its crusher over the stockyard | hm-s5.1 |

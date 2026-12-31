@@ -7,6 +7,10 @@
   <PhobosHeavy_Stop>Leave it here</PhobosHeavy_Stop>
   <PhobosHeavy_StopDesc>It stays where it is until you order it moved again, even if a building waits for it.</PhobosHeavy_StopDesc>
   <PhobosHeavy_Ordered>{PART}: haulers will roll it there, once {GANG} of them are free.</PhobosHeavy_Ordered>
+  <PhobosHeavy_OrderedCrane>{PART}: the crane will take it there.</PhobosHeavy_OrderedCrane>
+  <PhobosHeavy_ByCrane>the crane takes it</PhobosHeavy_ByCrane>
+  <PhobosHeavy_InspectByCrane>Bound for {GOAL}: the crane takes it there.</PhobosHeavy_InspectByCrane>
+  <PhobosHeavy_InspectNoCrane>Bound for {GOAL}: only the crane can take it there, and the crane is not working.</PhobosHeavy_InspectNoCrane>
   <PhobosHeavy_NoRoomThere>There is no clear ground there for it to stand on.</PhobosHeavy_NoRoomThere>
   <PhobosHeavy_NoWay>{PART}: there is no way to roll it there.</PhobosHeavy_NoWay>
   <PhobosHeavy_Stands>{PART} stands where you wanted it.</PhobosHeavy_Stands>

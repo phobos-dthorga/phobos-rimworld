@@ -4,6 +4,23 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.50.0] - 2027-01-01 - Draft
+
+Her two great lifts: this mod's part of slice dl-s5 (docs/development/boats-and-submarines/dock-looks.md, DL30) and of HM248 (docs/development/machines-and-chemistry/heavy-lifts.md), on the owner's cards of 1 Jan 2027: "Pressure hulls and outer hull", for boats begun from now on. The two and a half times and the 60 wood are the agent's, as for every heavy stage. Needs D'thorga Framework 0.1054.0. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Her pressure hulls and her outer hull are heavy stages, for a boat you lay down from now on.** With a gantry crane over the dock, from D'thorga Chemistry, they take the 50 and 40 days they always took. By jacks and timber they take 125 and 100, and 60 wood each.
+- **A boat you had begun keeps her work.** So does every boat in a game without D'thorga Chemistry, where there is no crane to build.
+
+### Added
+
+- **The crane holds each ring of her over its place** while people weld, and lets it down as the work goes on.
+
+### Save compatibility
+
+- Safe to update mid-game. If you go back, a boat begun since asks for the ordinary work again.
+
 ## [0.49.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1045.0. The great boat with forged rings and shafts: this mod's part of slice hm-s8.4 (docs/development/machines-and-chemistry/arc-furnace-and-press.md), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press". The figures are the agent's, for the owner to revise: by the bills tool her person-days fall from 293 to 271, of which benches from 123 to 101, and her steel from 10,280 to 10,160. No setting is added, removed or given a new default.

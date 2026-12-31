@@ -34,6 +34,7 @@ public sealed class StagedWork
     bool other; // the player's choice, for the stages still to come (Framework 0.1045.0)
     List<int> builtOther = new(); // the finished stages that were built the other way, for what taking it down gives back
     List<int> builders = new(); // the numbers (Persons.Of) of everybody who has worked at it (Framework 0.1052.0): their hands made it, whatever becomes of them
+    bool heavyRings; // begun since a crane could be built: the stages that are heavy for new builds are (Framework 0.1054.0)
     bool jacked; // the heavy stage under way was begun by jacks and timber, so their wood is used up with it
 
     /// <param name="stages">The stages, read each time, so a changed Def is met at once.</param>
@@ -67,7 +68,10 @@ public sealed class StagedWork
 
     float WorkOf(PhobosMapStage stage) => WorkOf(stage, craneReaches());
 
-    float WorkOf(PhobosMapStage stage, bool crane) => StagedBuildRule.StageWork(HeavyPartRule.PersonDays(stage.personDays, stage.heavy, crane), workScale());
+    float WorkOf(PhobosMapStage stage, bool crane) => StagedBuildRule.StageWork(HeavyPartRule.PersonDays(stage.personDays, Heavy(stage), crane), workScale());
+
+    /// <summary>Whether a stage is a heavy one here: always, or since this build was begun when a crane could be had (HM248).</summary>
+    public bool Heavy(PhobosMapStage stage) => stage.heavy || (stage.heavyForNew && heavyRings);
 
     /// <summary>The numbers (<see cref="Persons.Of"/>) of everybody who has worked at this build since that was kept (Framework 0.1052.0); none of those who had before.</summary>
     public IReadOnlyList<int> Builders => builders;
@@ -100,8 +104,12 @@ public sealed class StagedWork
     List<ThingDefCountClass> GoodsOf(int at) => (at < done ? builtOther.Contains(at) : other) && stages()[at].otherCost is { } second ? second : stages()[at].cost;
 
     /// <summary>A build laid down now goes the other way, where what that takes can be made in this game; an older one never comes here and keeps the first.</summary>
-    public void LaidDown() => other = stages().Any(static stage => stage.otherCost != null) && Enumerable.Range(0, Count).All(at => New(stages()[at]).All(static good => DefDatabase<RecipeDef>.AllDefsListForReading.Exists(
-        recipe => recipe.products.Exists(made => made.thingDef == good))));
+    public void LaidDown()
+    {
+        heavyRings = HeavyCranes.InGame;
+        other = stages().Any(static stage => stage.otherCost != null) && Enumerable.Range(0, Count).All(at => New(stages()[at]).All(static good => DefDatabase<RecipeDef>.AllDefsListForReading.Exists(
+            recipe => recipe.products.Exists(made => made.thingDef == good))));
+    }
 
     /// <summary>It carries on a frame that went the other way.</summary>
     public void GoTheOtherWay() => other = true;
@@ -147,7 +155,7 @@ public sealed class StagedWork
     IEnumerable<(ThingDef what, int count)> CostOf(int at, bool crane)
     {
         PhobosMapStage stage = stages()[at];
-        int wood = HeavyPartRule.Wood(stage.heavy, crane, begun: at == done && share > 0f);
+        int wood = HeavyPartRule.Wood(Heavy(stage), crane, begun: at == done && share > 0f);
         foreach (ThingDefCountClass cost in GoodsOf(at))
         {
             bool timber = cost.thingDef == ThingDefOf.WoodLog;
@@ -162,7 +170,7 @@ public sealed class StagedWork
     {
         done = 0;
         share = 0f;
-        jacked = other = false;
+        jacked = other = heavyRings = false;
         builders.Clear();
         builtOther.Clear();
         brought.Clear();
@@ -174,6 +182,7 @@ public sealed class StagedWork
         Scribe_Values.Look(ref done, saveAs + "_Done");
         Scribe_Values.Look(ref share, saveAs + "_Share");
         Scribe_Values.Look(ref jacked, saveAs + "_Jacked");
+        Scribe_Values.Look(ref heavyRings, saveAs + "_HeavyRings");
         Scribe_Values.Look(ref other, saveAs + "_Other");
         Scribe_Collections.Look(ref builtOther, saveAs + "_BuiltOther", LookMode.Value);
         Scribe_Collections.Look(ref brought, saveAs + "_Brought", LookMode.Def, LookMode.Value);
@@ -218,7 +227,7 @@ public sealed class StagedWork
     {
         if (Stage is not { } stage) return true;
         bool crane = craneReaches();
-        if (stage.heavy && !crane) jacked = true;
+        if (Heavy(stage) && !crane) jacked = true;
         share = StagedBuildRule.Advance(share, amount, WorkOf(stage, crane));
         return Finished;
     }
@@ -342,7 +351,7 @@ public sealed class StagedWork
             ? "PhobosStagedBuild_InspectWants".Translate(label, number, all, missing.Select(static m => m.count + " " + m.what.label).ToCommaList(useAnd: true).Named("MISSING")).Resolve()
             : "PhobosStagedBuild_InspectWorking".Translate(label, number, all, share.ToStringPercent().Named("DONE"),
                 (WorkOf(stage) * (1f - share) / StagedBuildRule.WorkPerPersonDay).ToString("0.#").Named("DAYS")).Resolve();
-        if (stage.heavy) yield return HeavyLine(stage);
+        if (Heavy(stage)) yield return HeavyLine(stage);
         yield return "PhobosStagedBuild_InspectHands".Translate(hands.Named("HANDS"), stage.skill.Named("SKILL")).Resolve();
     }
 

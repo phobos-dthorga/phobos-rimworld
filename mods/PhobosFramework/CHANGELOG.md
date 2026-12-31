@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1054.0] - 2027-01-01 - Draft
+
+What a gantry crane runs on, for D'thorga Chemistry 0.48.0 and the dry dock: slice hm-s5.1 and slice hm-s5.2 (docs/development/machines-and-chemistry/heavy-lifts.md, HM230 to HM238) and slice dl-s5 (docs/development/boats-and-submarines/dock-looks.md, DL30), on the owner's cards of 1 Jan 2027: the gantry is the dock's crane, it needs open sky, and work goes on slowly with jacks while the wind stops it. The figures and words are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A crane on rails can move heavy parts.** Where one stands ready, **Move it** sends a part anywhere between its rails, even where no gang has a way, and nobody is called to roll it.
+- **It holds the next ring over a hull while people weld**, and lets it down as their work goes on.
+
+### Changed
+
+- **A stage can be heavy for builds begun from now on.** One you had begun keeps the work it had. Where no mod you have brings a crane, no such stage is heavy.
+
+### For modders
+
+- **A stage takes heavyForNew**, for a build that is in people's games already.
+- **IPhobosHeavyCrane has three new members**, each with an answer of its own if you leave it out: Spans, Takes and Bringing. A crane of your own keeps working.
+- **CompProperties_PhobosGantryCrane** makes a control post of yours a gantry crane, over any linked building it names as its rail.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, let every crane set down what it carries, and take down its post and rails. A submarine begun since this version asks for the ordinary work again if you go back.
+
 ## [0.1053.0] - 2027-01-01 - Draft
 
 What a blast furnace needs of this mod: a hearth that must not go cold, work a machine needs from people, and ore laid by the world's seed: this mod's part of slice hm-s14.1, slice hm-s14.3, slice hm-s14.4 and slice hm-s14.5 (docs/development/machines-and-chemistry/blast-furnace.md, HM191 to HM213), on the owner's go of 31 Dec 2026. Figures and words are the agent's, for the owner to revise. Setting added: A furnace gone cold loses its lining, on (mod settings, D'thorga Framework, Machines and power). The setup wizard asks about it with D'thorga Chemistry loaded.

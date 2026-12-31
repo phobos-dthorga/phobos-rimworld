@@ -59,6 +59,12 @@ public interface IPhobosHeavyCrane
 {
     /// <summary>Whether it can work over this site now.</summary>
     bool Reaches(Thing site);
+    /// <summary>Whether it could take this part from where it lies to there, once it works (Framework 0.1054.0): the order stands though no gang has a way.</summary>
+    bool Spans(PhobosHeavyPart part, LocalTargetInfo goal) => false;
+    /// <summary>Whether it takes this part where it is bound now, so that no gang is asked.</summary>
+    bool Takes(PhobosHeavyPart part) => false;
+    /// <summary>How many of these it has hanging for this build.</summary>
+    int Bringing(ThingDef what, Thing site) => 0;
 }
 
 public static class HeavyCranes
@@ -70,6 +76,33 @@ public static class HeavyCranes
         for (int i = 0; i < cranes.Count; i++) if (cranes[i].Reaches(site)) return true;
         return false;
     }
+
+    public static bool Span(PhobosHeavyPart part, LocalTargetInfo goal)
+    {
+        IReadOnlyList<IPhobosHeavyCrane> cranes = MapRegistry<IPhobosHeavyCrane>.On(part.Map);
+        for (int i = 0; i < cranes.Count; i++) if (cranes[i].Spans(part, goal)) return true;
+        return false;
+    }
+
+    public static bool Take(PhobosHeavyPart part)
+    {
+        IReadOnlyList<IPhobosHeavyCrane> cranes = MapRegistry<IPhobosHeavyCrane>.On(part.Map);
+        for (int i = 0; i < cranes.Count; i++) if (cranes[i].Takes(part)) return true;
+        return false;
+    }
+
+    public static int Bring(ThingDef what, Thing site)
+    {
+        IReadOnlyList<IPhobosHeavyCrane> cranes = MapRegistry<IPhobosHeavyCrane>.On(site.Map);
+        int bringing = 0;
+        for (int i = 0; i < cranes.Count; i++) bringing += cranes[i].Bringing(what, site);
+        return bringing;
+    }
+
+    /// <summary>Whether this game has any crane to build, with the mods that are on: a build asks nothing heavy of a colony that could never have one (Framework 0.1054.0).</summary>
+    public static bool InGame => inGame ??= DefDatabase<ThingDef>.AllDefsListForReading.Exists(static def =>
+        def.BuildableByPlayer && def.comps.Exists(static comp => comp.compClass != null && typeof(IPhobosHeavyCrane).IsAssignableFrom(comp.compClass)));
+    static bool? inGame;
 }
 
 /// <summary>What carries heavy parts away (HM242): the vehicle tie-in fills it, so the core names no vehicle.</summary>
@@ -81,6 +114,10 @@ public interface IPhobosHeavyCarriers
     AcceptanceReport Takes(Thing carrier, Thing part);
     /// <summary>Puts it aboard. False where it could not.</summary>
     bool Load(Thing carrier, Thing part);
+    /// <summary>The heavy parts it has aboard, while it stands still to be unloaded (Framework 0.1054.0).</summary>
+    IEnumerable<PhobosHeavyPart> Aboard(Thing carrier) => Enumerable.Empty<PhobosHeavyPart>();
+    /// <summary>One has just been lifted out of it, so what it weighs has changed (Framework 0.1054.0).</summary>
+    void Unloaded(Thing carrier) { }
 }
 
 /// <summary>
@@ -137,6 +174,7 @@ public class PhobosHeavyPart : ThingWithComps
     Thing? into;
     float share;
     bool stays;
+    bool noGround; // no gang has a way there, only a crane
 
     [Unsaved] readonly Dictionary<Pawn, int> here = new();
     [Unsaved] readonly List<IntVec3> route = new();
@@ -149,6 +187,10 @@ public class PhobosHeavyPart : ThingWithComps
     /// <summary>The build or the carrier it is bound for, if it is bound for one.</summary>
     public Thing? Into => into;
     public bool Ordered => into != null || to.IsValid;
+    /// <summary>What it is bound for: the build or carrier, or the cell.</summary>
+    public LocalTargetInfo Goal => into != null ? into : to;
+    /// <summary>Whether only a crane can take it where it is bound.</summary>
+    public bool NoGround => noGround;
 
     // ---- Being on the map ----
 
@@ -172,6 +214,7 @@ public class PhobosHeavyPart : ThingWithComps
         Scribe_References.Look(ref into, "PhobosHeavy_Into");
         Scribe_Values.Look(ref share, "PhobosHeavy_Share");
         Scribe_Values.Look(ref stays, "PhobosHeavy_Stays");
+        Scribe_Values.Look(ref noGround, "PhobosHeavy_NoGround");
     }
 
     /// <summary>Between two cells it is drawn between them.</summary>
@@ -193,21 +236,24 @@ public class PhobosHeavyPart : ThingWithComps
         into = null;
         route.Clear();
         share = 0f;
+        noGround = false;
     }
 
     /// <summary>Orders it moved to a cell, or to a build that wants it, or onto a carrier. Says why when it cannot be.</summary>
     public AcceptanceReport Order(LocalTargetInfo target)
     {
-        Thing? goal = target.Thing is { } thing && (Wants(thing) || HeavyLifters.Carriers?.IsCarrier(thing) == true) ? thing : null;
-        if (goal != null && !Wants(goal))
+        Thing? goal = target.Thing is { } thing && (Wants(thing, Map) || HeavyLifters.Carriers?.IsCarrier(thing) == true) ? thing : null;
+        if (goal != null && !Wants(goal, Map))
         {
             AcceptanceReport takes = HeavyLifters.Carriers!.Takes(goal, this);
             if (!takes.Accepted) return takes;
         }
-        else if (goal == null && !FreeCell(target.Cell)) return "PhobosHeavy_NoRoomThere".Translate().Resolve();
-        if (!FindRoute(goal ?? (LocalTargetInfo)target.Cell, out List<IntVec3> found)) return "PhobosHeavy_NoWay".Translate(LabelShort.Named("PART")).Resolve();
+        else if (goal == null && !FreeCell(target.Cell, Map)) return "PhobosHeavy_NoRoomThere".Translate().Resolve();
+        bool ground = FindRoute(goal ?? (LocalTargetInfo)target.Cell, out List<IntVec3> found);
+        if (!ground && !HeavyCranes.Span(this, goal ?? (LocalTargetInfo)target.Cell)) return "PhobosHeavy_NoWay".Translate(LabelShort.Named("PART")).Resolve();
         Forget();
         stays = false;
+        noGround = !ground;
         askAgainAt = 0;
         if (goal != null) into = goal;
         else to = target.Cell;
@@ -223,35 +269,37 @@ public class PhobosHeavyPart : ThingWithComps
         stays = true;
     }
 
-    bool FreeCell(IntVec3 cell) => cell.InBounds(Map) && !cell.Fogged(Map) && cell.Standable(Map)
-        && !cell.GetThingList(Map).Exists(one => one != this && (one.def.category == ThingCategory.Item || one is Building && one.def.passability != Traversability.Standable || one is Building_Door));
+    /// <summary>Whether it could stand on this cell: clear ground, with nothing else lying there.</summary>
+    public bool FreeCell(IntVec3 cell, Map map) => cell.InBounds(map) && !cell.Fogged(map) && cell.Standable(map)
+        && !cell.GetThingList(map).Exists(one => one != this && (one.def.category == ThingCategory.Item || one is Building && one.def.passability != Traversability.Standable || one is Building_Door));
 
-    /// <summary>Whether a build waits for one of these beyond those already on their way to it.</summary>
-    bool Wants(Thing site)
+    /// <summary>Whether a build waits for one of these beyond those already on their way to it. It may be asked of one that hangs from a crane over that map.</summary>
+    public bool Wants(Thing site, Map map)
     {
         int wanted = 0;
-        IReadOnlyList<IBuildingWork> works = MapRegistry<IBuildingWork>.On(Map);
+        IReadOnlyList<IBuildingWork> works = MapRegistry<IBuildingWork>.On(map);
         for (int i = 0; i < works.Count; i++)
         {
             if (works[i].Building != site || site.Faction != Faction.OfPlayer) continue;
             foreach ((ThingDef what, int count) in works[i].Missing()) if (what == def) wanted += count;
         }
         if (wanted == 0) return false;
-        foreach (PhobosHeavyPart other in MapRegistry<PhobosHeavyPart>.On(Map)) if (other != this && other.def == def && other.into == site) wanted--;
+        foreach (PhobosHeavyPart other in MapRegistry<PhobosHeavyPart>.On(map)) if (other != this && other.def == def && other.into == site) wanted--;
+        if (Spawned) wanted -= HeavyCranes.Bring(def, site);
         return wanted > 0;
     }
 
     /// <summary>Whether there is anywhere to take it. With no order it looks now and then for a build that waits for it, as builders fetch their other goods.</summary>
     public bool Wanted()
     {
-        if (into != null && (!into.Spawned || into.Map != Map || !(Wants(into) || HeavyLifters.Carriers?.IsCarrier(into) == true))) Forget();
+        if (into != null && (!into.Spawned || into.Map != Map || !(Wants(into, Map) || HeavyLifters.Carriers?.IsCarrier(into) == true))) Forget();
         if (Ordered) return true;
         int now = Find.TickManager.TicksGame;
         if (stays || now < lookAt || this.IsForbidden(Faction.OfPlayer)) return false;
         lookAt = now + LookTicks;
         Thing? site = null;
         foreach (IBuildingWork work in MapRegistry<IBuildingWork>.On(Map))
-            if (work.WantsMaterials && Wants(work.Building) && (site == null || work.Building.Position.DistanceToSquared(Position) < site.Position.DistanceToSquared(Position)))
+            if (work.WantsMaterials && Wants(work.Building, Map) && (site == null || work.Building.Position.DistanceToSquared(Position) < site.Position.DistanceToSquared(Position)))
                 site = work.Building;
         return site != null && Order(site).Accepted;
     }
@@ -349,21 +397,30 @@ public class PhobosHeavyPart : ThingWithComps
         Thing? goal = into;
         Forget();
         here.Clear();
+        HandOver(goal, Map);
+    }
+
+    /// <summary>
+    /// It is where it was bound for, rolled there or set down by a crane: built into the build that waits for it, put aboard its carrier, or left standing where
+    /// it is. A crane's load that neither takes is still the crane's: false.
+    /// </summary>
+    public bool HandOver(Thing? goal, Map map)
+    {
         if (goal == null)
         {
             stays = true;
             NoteArrival("placed", this, LabelShort);
             Messages.Message("PhobosHeavy_Stands".Translate(LabelShort.Named("PART")), this, MessageTypeDefOf.TaskCompletion, historical: false);
-            return;
+            return true;
         }
-        if (Wants(goal))
+        if (Wants(goal, map))
         {
-            IBuildingWork work = MapRegistry<IBuildingWork>.On(Map).First(one => one.Building == goal && one.Missing().Exists(line => line.what == def));
+            IBuildingWork work = MapRegistry<IBuildingWork>.On(map).First(one => one.Building == goal && one.Missing().Exists(line => line.what == def));
             NoteArrival("set", goal, LabelShort);
             Messages.Message("PhobosHeavy_Set".Translate(LabelShort.Named("PART"), goal.LabelShort.Named("BUILD")), goal, MessageTypeDefOf.TaskCompletion, historical: false);
             Destroy();
             work.Brought(def, 1);
-            return;
+            return true;
         }
         AcceptanceReport takes = HeavyLifters.Carriers?.Takes(goal, this) ?? false;
         string part = LabelShort;
@@ -371,13 +428,12 @@ public class PhobosHeavyPart : ThingWithComps
         {
             NoteArrival("aboard", goal, part);
             Messages.Message("PhobosHeavy_Aboard".Translate(part.Named("PART"), goal.LabelShort.Named("CARRIER")), goal, MessageTypeDefOf.TaskCompletion, historical: false);
+            return true;
         }
-        else
-        {
-            stays = true;
-            Messages.Message(takes.Reason.NullOrEmpty() ? "PhobosHeavy_NotTaken".Translate(part.Named("PART"), goal.LabelShort.Named("CARRIER")).Resolve() : takes.Reason,
-                this, MessageTypeDefOf.RejectInput, historical: false);
-        }
+        stays = true;
+        Messages.Message(takes.Reason.NullOrEmpty() ? "PhobosHeavy_NotTaken".Translate(part.Named("PART"), goal.LabelShort.Named("CARRIER")).Resolve() : takes.Reason,
+            Spawned ? this : goal, MessageTypeDefOf.RejectInput, historical: false);
+        return false;
     }
 
     /// <summary>The cells still to roll over, the next one first: the way people walk, through doors too.</summary>
@@ -409,7 +465,9 @@ public class PhobosHeavyPart : ThingWithComps
         if (!Ordered) return text.ToString();
         string goal = into?.LabelShort ?? "PhobosHeavy_ThePlace".Translate().Resolve();
         int at = Here;
-        if (at >= Figures.gang)
+        if (at < Figures.gang && (noGround || HeavyCranes.Take(this)))
+            Line((HeavyCranes.Take(this) ? "PhobosHeavy_InspectByCrane" : "PhobosHeavy_InspectNoCrane").Translate(goal.Named("GOAL")).Resolve());
+        else if (at >= Figures.gang)
             Line("PhobosHeavy_InspectRolling".Translate(goal.Named("GOAL"), at.Named("HERE"),
                 HeavyPartRule.Hours(route.Count, at, Figures.gang, Figures.mostHands, Figures.ticksPerCell, GenDate.TicksPerHour).ToString("0.#").Named("HOURS")).Resolve());
         else if (FreeHands < Figures.gang) Line("PhobosHeavy_InspectTooFew".Translate(goal.Named("GOAL"), gang, FreeHands.Named("FREE")).Resolve());
@@ -430,7 +488,7 @@ public class PhobosHeavyPart : ThingWithComps
             action = target =>
             {
                 AcceptanceReport report = Order(target);
-                if (report.Accepted) Messages.Message("PhobosHeavy_Ordered".Translate(LabelShort.Named("PART"), Figures.gang.Named("GANG")), this, MessageTypeDefOf.TaskCompletion, historical: false);
+                if (report.Accepted) Messages.Message((noGround || HeavyCranes.Take(this) ? "PhobosHeavy_OrderedCrane" : "PhobosHeavy_Ordered").Translate(LabelShort.Named("PART"), Figures.gang.Named("GANG")), this, MessageTypeDefOf.TaskCompletion, historical: false);
                 else Messages.Message(report.Reason, this, MessageTypeDefOf.RejectInput, historical: false);
             },
         };
@@ -461,6 +519,12 @@ public class WorkGiver_PhobosHeavyPart : WorkGiver_Scanner
     {
         if (pawn.Faction != Faction.OfPlayer || thing is not PhobosHeavyPart part || part.IsForbidden(pawn) || !part.Wanted() || (part.Resting && !forced)) return null;
         int gang = part.Figures.gang;
+        // What a crane takes no gang is asked for (Framework 0.1054.0), nor what only a crane could: it waits for the wind or the power.
+        if (part.NoGround || (part.Here == 0 && HeavyCranes.Take(part)))
+        {
+            JobFailReason.Is("PhobosHeavy_ByCrane".Translate());
+            return null;
+        }
         if (part.FreeHands < gang)
         {
             JobFailReason.Is("PhobosHeavy_TooFew".Translate(gang.Named("GANG"), part.FreeHands.Named("FREE")));

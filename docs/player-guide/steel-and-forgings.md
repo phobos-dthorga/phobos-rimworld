@@ -90,6 +90,7 @@ A furnace shell ring weighs 300 kg, a hull ring 190 and a great shaft 140.
 - **It goes by itself to a building that waits for it.** **Move it** sends it anywhere else, or onto a vehicle with the weight to spare.
 - **It stops where it is** if they are called away, and nobody has to start again. It keeps for ever, out of doors too.
 - **A stage that sets one goes up by jacks and timber**: two and a half times the work, and 60 wood. The building shows both beforehand.
+- **A [gantry crane](gantry-crane.md) does all of this by itself** between its two rails, and a heavy stage there needs no jacks.
 - **Bought from a caravan**, it is set down beside the traders. Parts traders and bulk traders have them; hull rings come from shipyards alone.
 
 ## Honest exaggerations

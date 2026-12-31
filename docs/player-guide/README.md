@@ -205,6 +205,7 @@ the same way; each mod's README lists its own.
 | [The Market](market.md) | D'thorga Signals and Society | Shares in towns, and what war does to them |
 | [Cement](cement.md) | D'thorga Framework | Making and buying it, and what takes it in place of steel |
 | [Billets, forgings and heavy parts](steel-and-forgings.md) | D'thorga Chemistry | The arc furnace, the forging press, and parts a gang must roll |
+| [A gantry crane](gantry-crane.md) | D'thorga Chemistry | Rails, heavy lifts, a crane over the dry dock |
 | [The rotary kiln, cement by the ton, and charcoal](kiln-and-charcoal.md) | D'thorga Chemistry | A great kiln, its mill, and a retort for charcoal |
 | [The blast furnace, and two ways to steel](blast-furnace-and-steel.md) | D'thorga Chemistry | Iron from ore, a hearth that must not go cold, and steel from pig iron and scrap |
 | [Stacks, smoke and the bone works](stacks-and-bone-works.md) | D'thorga Chemistry | Haze at home, stacks and scrubbers, tallow and bone meal |

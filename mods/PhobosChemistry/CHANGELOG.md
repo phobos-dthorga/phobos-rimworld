@@ -4,6 +4,24 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.48.0] - 2027-01-01 - Draft
+
+A gantry crane for the yard and the dry dock: slice hm-s5.1 and slice hm-s5.2 (docs/development/machines-and-chemistry/heavy-lifts.md, HM230 to HM238) and slice dl-s5 (docs/development/boats-and-submarines/dock-looks.md, DL30), on the owner's go of 1 Jan 2027. Its costs, reach, pace and wind limits are the agent's, authored, for the owner to revise. The owner picked its pictures, which are AI-generated. Needs D'thorga Framework 0.1054.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **The Amortis GC-15 gantry crane** runs on two rails, 15 cells apart, across a yard or a dry dock. It moves heavy parts, lifts them off vehicles, and sets them into whatever waits for one.
+- **A heavy stage it reaches takes two days where jacks and timber take five**, and no wood: a furnace's shell, or a submarine's hulls.
+- **It works by itself, slowly.** A builder at the levers doubles its pace, more with skill.
+- **It stops above 11 m/s of wind and goes to its pins above 14.** If the power fails it holds its load. Nothing falls on anybody.
+- **Crane rail**, 4 steel a cell, laid 10 to 60 cells long. People and vehicles cross it freely. The second rail's place is outlined while you build the first.
+- **A research project, gantry cranes**, after Machining.
+- **You hear it rumble along**, quietly, and its amber lamps flash while it moves.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, let the crane set down what it carries, and take down its post and rails.
+
 ## [0.47.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1053.0. Iron from ore and steel from iron: slice hm-s14.1, slice hm-s14.3, slice hm-s14.4, slice hm-s14.5, slice hm-s14.6, slice hm-s14.7, slice hm-s14.8 and slice hm-s14.9 (docs/development/machines-and-chemistry/blast-furnace.md), slag in the cement mill, slice hm-s6.6 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM293), and the machines' names, slice hm-s18 (docs/development/machines-and-chemistry/amortis.md), on the owner's go of 31 Dec 2026 and their cards of 1 Jan 2027 on the names and the tapping. Costs, times, yields and every text are the agent's, for the owner to revise. The owner picked the pictures, which are AI-generated. The one setting this brings is in D'thorga Framework.

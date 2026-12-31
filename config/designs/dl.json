@@ -79,8 +79,9 @@
       ],
       "go": {"date": "2027-01-01", "words": "By card: The gantry crane"},
       "after": ["dl-s1"],
-      "waits": ["the gantry crane, hm-s5.1 and hm-s5.2, which have their go (1 Jan 2027, pictures up to US$2)"],
-      "rows": ["DL30-DL32"]
+      "rows": ["DL30-DL32"],
+      "tests": ["4207", "4208", "4209"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.1054.0"}, {"mod": "D'thorga Chemistry", "version": "0.48.0"}, {"mod": "D'thorga Submarines", "version": "0.50.0"}]
     }
   ]
 }

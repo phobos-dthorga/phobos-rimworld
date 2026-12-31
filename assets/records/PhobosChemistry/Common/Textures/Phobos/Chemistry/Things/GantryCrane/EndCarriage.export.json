@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GantryCrane/EndCarriage.png",
+  "source": "assets/phobos-chemistry/generated/gantry-crane-parts/gantry-crane-parts-1.png",
+  "source_sha256": "99606af9046502dd92918764b4ce8246d6f57b123e4ec26d5271cfcd0dc1b230",
+  "target_sha256": "951d0acd18c5e1803679478d8f8ebde608eb9337aa9ea1ebd7de6db94fe52694",
+  "size": [
+    512,
+    512
+  ],
+  "square": 2,
+  "date": "2027-01-01T01:43:19",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

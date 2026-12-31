@@ -245,20 +245,24 @@
       "name": "Machines on rails: a carriage on one line, as a gantry crane, a travelling hoist in a hall, and a stacker over a stockyard",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
-      "waits": ["the carriage and the crane, hm-s5.1 and hm-s5.2, have their go (1 Jan 2027, by card: \"Yes, up to US$2\" for the pictures) and are built with the dry dock's crane, dl-s5; the hoist and the stacker ask their own", "the stacker's picture"],
+      "waits": ["the hoist and the stacker, hm-s5.3 and hm-s5.5, ask their own go", "the stacker's picture"],
       "rows": ["HM29-HM32", "HM230-HM238", "HM250-HM256"],
       "pieces": [
         {
           "id": "hm-s5.1",
           "name": "A carriage on rails, whose place along them is one number",
           "rows": ["HM230-HM233"],
-          "touches": ["src/PhobosFramework/Buildings/"]
+          "touches": ["src/PhobosFramework/Buildings/"],
+          "tests": ["4198"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1054.0"}, {"mod": "PhobosChemistry", "version": "0.48.0"}]
         },
         {
           "id": "hm-s5.2",
           "name": "The gantry crane, the wind and its pins (after hm-s5.1)",
           "rows": ["HM234-HM238"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Buildings/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Buildings/"],
+          "tests": ["4199", "4200", "4201", "4202", "4203", "4204", "4205", "4206"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1054.0"}, {"mod": "PhobosChemistry", "version": "0.48.0"}]
         },
         {
           "id": "hm-s5.3",

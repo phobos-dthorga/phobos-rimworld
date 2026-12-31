@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.630.2] - 2027-01-01 - Draft
+
+Gantry cranes in joint research: toward slice hm-s5.2 (docs/development/machines-and-chemistry/heavy-lifts.md). No setting is added, removed or given a new default.
+
+### Added
+
+- **Gantry cranes, D'thorga Chemistry's new research, belong to the field of making things** in joint research with towns.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.630.1] - 2027-01-01 - Draft
 
 This mod's part of slice hm-s14.1 (docs/development/machines-and-chemistry/blast-furnace.md), on the owner's go of 31 Dec 2026. No setting is added, removed or given a new default.

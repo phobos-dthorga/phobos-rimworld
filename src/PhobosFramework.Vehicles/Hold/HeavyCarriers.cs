@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Buildings;
 using RimWorld;
 using Vehicles;
@@ -29,4 +31,12 @@ public sealed class HeavyCarriers : IPhobosHeavyCarriers
     }
 
     public bool Load(Thing carrier, Thing part) => carrier is VehiclePawn vehicle && vehicle.AddOrTransfer(part, 1) > 0;
+
+    public void Unloaded(Thing carrier)
+    {
+        if (carrier is VehiclePawn vehicle) vehicle.EventRegistry[VehicleEventDefOf.CargoRemoved].ExecuteEvents();
+    }
+
+    public IEnumerable<PhobosHeavyPart> Aboard(Thing carrier) =>
+        carrier is VehiclePawn vehicle && IsCarrier(carrier) && VehicleMotion.AtRest(vehicle) ? vehicle.inventory.innerContainer.OfType<PhobosHeavyPart>() : Enumerable.Empty<PhobosHeavyPart>();
 }

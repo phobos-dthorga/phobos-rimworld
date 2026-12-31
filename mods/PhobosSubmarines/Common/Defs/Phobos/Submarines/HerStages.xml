@@ -70,6 +70,8 @@
             <personDays>50</personDays>
             <skill>8</skill>
             <hitPoints>4000</hitPoints>
+            <!-- A heavy stage for a boat laid down since Submarines 0.50.0, where a crane can be built (HM248): by a crane that spans her, these days; without one, two and a half times as many. -->
+            <heavyForNew>true</heavyForNew>
             <cost>
               <Steel>200</Steel>
               <ComponentIndustrial>10</ComponentIndustrial>
@@ -90,6 +92,7 @@
             <personDays>40</personDays>
             <skill>8</skill>
             <hitPoints>3000</hitPoints>
+            <heavyForNew>true</heavyForNew>
             <cost>
               <Steel>200</Steel>
             </cost>

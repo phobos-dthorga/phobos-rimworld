@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A gantry crane on two rails (Chemistry 0.48.0, slices hm-s5.1 and hm-s5.2; docs/development/machines-and-chemistry/heavy-lifts.md, HM230 to HM238). What stands on the map is its control
+       post and the rails the player lays; the crane itself is drawn over the yard by D'thorga Framework (CompPhobosGantryCrane), which does all its work. 15 cells from rail to rail, 13 clear
+       between, for a dry dock's basin and its walls. Costs, work, pace, power, wind limits and weights are authored. -->
+  <ResearchProjectDef>
+    <defName>PhobosResearch_GantryCranes</defName>
+    <label>gantry cranes</label>
+    <description>A crane on rails across a whole yard: it sets furnace rings and a ship's great sections in one lift, moves heavy parts, and takes them off vehicles, so no gang need roll them on timber.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>1500</baseCost>
+    <researchViewX>10</researchViewX>
+    <researchViewY>5</researchViewY>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosChemistry_CraneRail</defName>
+    <label>crane rail</label>
+    <description>A flat steel rail for a gantry crane, which people and vehicles cross freely. Lay two lines of it side by side with 13 clear cells between them, 10 to 60 cells long, under open sky. Once one line is planned, the place of the other is outlined in yellow.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Linked/CraneRail_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <li>Custom6</li>
+      </linkFlags>
+      <damageData>
+        <rect>(0,0.3,1,0.4)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/UI/CraneRail</uiIconPath>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <isInert>true</isInert>
+      <isEdifice>false</isEdifice>
+      <canConstructInCorner>true</canConstructInCorner>
+      <blueprintGraphicData>
+        <texPath>Phobos/Chemistry/Linked/CraneRail_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <drawStyleCategory>Conduits</drawStyleCategory>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Never</tickerType>
+    <techLevel>Industrial</techLevel>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <clearBuildingArea>false</clearBuildingArea>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>151</uiOrder>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>200</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-1</Beauty>
+      <Mass>60</Mass>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>PhobosResearch_GantryCranes</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosCrane</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_GantryCrane</defName>
+    <label>Amortis GC-15 gantry crane</label>
+    <description>A steel bridge 15 cells wide on legs with wheels, worked from this post. Stand the post against the end of a crane rail that has a second rail beside it, and it takes every heavy part between them where you order it: into a furnace, into a ship, off a lorry. A heavy stage it reaches takes two days where jacks and timber take five. It runs alone; a builder at the levers doubles its pace, and is the only part of it that eats. It works on 3 kW in a moderate wind, and pins itself before a gale. If the power fails it holds its load until you have paid. Nothing has ever been dropped. People have been underneath.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/GantryCrane/Post</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <drawPlaceWorkersWhileSelected>false</drawPlaceWorkersWhileSelected>
+    <techLevel>Industrial</techLevel>
+    <uiOrder>150</uiOrder>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>30000</WorkToBuild>
+      <Mass>9000</Mass>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>700</Steel>
+      <PhobosCement>60</PhobosCement>
+      <ComponentIndustrial>14</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>PhobosResearch_GantryCranes</li>
+    </researchPrerequisites>
+    <placeWorkers Inherit="False">
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosCrane</li>
+    </placeWorkers>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <!-- The whole draw while anything of it moves; the lamps and brakes (idlePower) while it stands. -->
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>3000</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>gantry crane</costKind>
+        <systems>
+          <li>PhobosChemistry_CraneHydraulics</li>
+        </systems>
+      </li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosGantryCrane">
+        <rail>PhobosChemistry_CraneRail</rail>
+        <ticksPerCell>45</ticksPerCell>
+        <hoistTicks>300</hoistTicks>
+        <idlePower>100</idlePower>
+        <!-- 11 m/s and 14 m/s. The game's wind tops out near 31 knots by D'thorga Framework's reading, so a real port crane's 22 m/s would never come. -->
+        <worksKnots>21</worksKnots>
+        <standsKnots>27</standsKnots>
+        <bridge>
+          <texPath>Phobos/Chemistry/Things/GantryCrane/Bridge</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(15,3.75)</drawSize>
+        </bridge>
+        <trolley>
+          <texPath>Phobos/Chemistry/Things/GantryCrane/Trolley</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(2.4,2.4)</drawSize>
+        </trolley>
+        <carriage>
+          <texPath>Phobos/Chemistry/Things/GantryCrane/EndCarriage</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(4,4)</drawSize>
+        </carriage>
+        <hook>
+          <texPath>Phobos/Chemistry/Things/GantryCrane/Hook</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(1.3,1.3)</drawSize>
+        </hook>
+        <travelSound>PhobosChemistry_GantryTravel</travelSound>
+        <setSound>PhobosFramework_YardRingSet</setSound>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- The shared hydraulics, with a builder's services, as the forging press has. -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosMachineBody_Hydraulics">
+    <defName>PhobosChemistry_CraneHydraulics</defName>
+    <label>crane hydraulics</label>
+    <description>The oil, pumps and hoses that turn the crane's wheels and winches. The oil heats while the crane moves and cools when it stands; it dirties the filter over time, and the hoses age, faster when run hot. The brakes hold without any of it.</description>
+    <services>
+      <li>
+        <quantity>hydraulicDirt</quantity><above>0.7</above><value>0</value><label>change the crane's hydraulic filter</label><work>600</work><constructionSkill>4</constructionSkill>
+        <costList><ComponentIndustrial>1</ComponentIndustrial></costList>
+      </li>
+      <li>
+        <quantity>hydraulicHoseWear</quantity><above>0.7</above><value>0</value>
+        <alsoRestores><li><quantity>hydraulicFluid</quantity><value>1</value></li></alsoRestores>
+        <label>replace the crane's hydraulic hoses</label><work>1500</work><constructionSkill>5</constructionSkill>
+        <costList><Steel>10</Steel><Chemfuel>8</Chemfuel></costList>
+      </li>
+      <li>
+        <quantity>hydraulicFluid</quantity><below>0.6</below><value>1</value><label>top up the crane's hydraulic oil</label><work>300</work><constructionSkill>2</constructionSkill>
+        <costList><Chemfuel>8</Chemfuel></costList>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <!-- Its wheels and winches while it moves; its amber lamps flash for as long. Agent-made with Stable Audio 3 Small SFX and picked by the owner (assets/phobos-sounds/exports.json). -->
+  <SoundDef>
+    <defName>PhobosChemistry_GantryTravel</defName>
+    <sustain>True</sustain>
+    <sustainFadeoutTime>0.8</sustainFadeoutTime>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/Chemistry/GantryTravel</clipPath></li>
+        </grains>
+        <volumeRange>14</volumeRange>
+        <distRange>18~55</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+</Defs>

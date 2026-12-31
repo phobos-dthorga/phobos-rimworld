@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.47.0, built 1 January 2027 for House D'thorga.
+Version 0.48.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.1053.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.1054.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **A works with no working kiln makes no urea**: the kiln's carbon dioxide is the urea works' feed, and only its blower, which
   needs electricity, draws it off.
@@ -51,6 +51,7 @@ chapter](../../docs/player-guide/chemistry.md).
 - **Boilers, the arc furnace and the bone works smoke**: stand them 10 cells from beds, or build a stack.
 - **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.
 - **Boric acid is only sold**, for now.
+- **A [gantry crane](../../docs/player-guide/gantry-crane.md) needs open sky**, and stops above 11 m/s of wind.
 
 ### Pipes
 

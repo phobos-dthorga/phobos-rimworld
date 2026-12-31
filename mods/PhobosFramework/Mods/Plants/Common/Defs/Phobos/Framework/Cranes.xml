@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A builder at a gantry crane's levers (Framework 0.1054.0; docs/development/machines-and-chemistry/heavy-lifts.md, HM236): the crane works without one, at half the pace. -->
+  <JobDef>
+    <defName>PhobosFramework_OperateCrane</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosOperateCrane</driverClass>
+    <reportString>working TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>PhobosFramework_OperateCrane</defName>
+    <label>work gantry cranes</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosCraneOperator</giverClass>
+    <workType>Construction</workType>
+    <verb>work</verb>
+    <gerund>working</gerund>
+    <priorityInType>45</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

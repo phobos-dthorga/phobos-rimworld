@@ -69,7 +69,8 @@ Each stage also takes some plain steel, plasteel or components; the inspect pane
 - **A hit undoes only some of the stage being worked on**, never a finished stage, and she cannot be destroyed.
 - **The dock will not flood while she lies in it unfinished.** Taking her frame down gives back what was brought for the stage under
   way, and part of what the finished stages used.
-- **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine
+- **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included, with a
+  [gantry crane](gantry-crane.md) over her, and about three by jacks and timber. The setting **Submarine
   build work** halves or doubles the work in the dock.
 - **Once the fourth stage stands she becomes the strategic submarine**, her own boat, lying in the drained dock where the frame was.
   Name her, go aboard and fit her out there while builders put her machinery in. [Her upgrades](#her-upgrades) can go in then too.

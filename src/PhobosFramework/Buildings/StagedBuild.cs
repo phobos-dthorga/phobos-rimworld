@@ -108,6 +108,8 @@ public class PhobosMapStage : SiteStage
     /// <summary>A great piece is set in this stage (HM246): with a crane that reaches the site it takes its written work, and without one two and a half times that and 60 wood,
     /// by jacks and timber.</summary>
     public bool heavy;
+    /// <summary>The same, but only for a build laid down since (Framework 0.1054.0, HM248), and only in a game with a crane to build: one begun before keeps its written work.</summary>
+    public bool heavyForNew;
     /// <summary>
     /// A second way to build this stage (Framework 0.1045.0; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM321 to HM323): what it takes in place of its
     /// cost, such as a few great forgings for many welded pieces. A build laid down since takes it where its goods can be made here; one begun before keeps the first; the
@@ -167,6 +169,10 @@ public class PhobosStagedBuildExtension : DefModExtension, IPhobosStages
     public int TotalHitPoints => stages.Sum(static stage => stage.hitPoints);
 }
 
+/// <summary>The next ring of a build whose picture grows: where it goes, how large it is, what of which picture it shows, how the build is turned, how far its work has come (0 to 1)
+/// and a number that changes with each ring.</summary>
+public readonly record struct ComingRing(Vector3 At, Vector2 Size, Material Material, Rect Region, float Turned, float Share, int Number);
+
 /// <summary>
 /// A frame built in stages on a map (YD3): each stage's goods are brought, then its work is done by up to <see cref="Hands"/> builders at once (YD7),
 /// and a hit takes work back off the stage under way, never a finished one (YD10). It is never destroyed by damage: what is built stays built. Its
@@ -180,6 +186,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     int tilesPrinted = -1; // not saved: a cache of what the map's mesh shows
     GraphicData? picturePrinted; // not saved: a cache of what the map's mesh shows
     int ringsPrinted; // not saved: a cache of what the map's mesh shows
+    int workedTick = -1; // not saved: when somebody last worked at it, for the crane that stands by
     int ringsStood = -1; // not saved: the rings at the last look, so a new one is known from one that stood before a load
     bool failedToGiveWay; // not saved: only keeps a try that fails again each hour out of the log's errors
     bool justFinished; // not saved: whether this try comes as the last stage finished, for the seen-in-play note of a later one
@@ -274,6 +281,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     {
         if (Stage is not { } stage) return true;
         work.WorkedBy(pawn);
+        workedTick = Find.TickManager.TicksGame;
         if (stage.welded) BuildingFx.Weld(this, pawn);
         return Worked(stage, work.Work(amount));
     }
@@ -468,6 +476,27 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         Vector3 offset = Quaternion.AngleAxis(turned, Vector3.up) * (along ? new Vector3(m * size.x, 0f, 0f) : new Vector3(0f, 0f, m * size.y));
         BuildingPlanes.Print(layer, this, offset + graphic.DrawOffset(Rotation), along ? new Vector2(size.x * l, size.y) : new Vector2(size.x, size.y * l),
             graphic.MatAt(Rotation, this), turned, region: along ? new Rect(low, 0f, l, 1f) : new Rect(0f, low, 1f, l));
+    }
+
+    /// <summary>
+    /// The ring that comes next (Framework 0.1054.0; slice dl-s5, DL30 of docs/development/boats-and-submarines/dock-looks.md), for a crane that hangs it over its
+    /// place while the builders work. False where nobody has worked within <paramref name="withinTicks"/>, or its picture does not grow in rings.
+    /// </summary>
+    public bool NextRing(int withinTicks, out ComingRing ring)
+    {
+        ring = default;
+        if (workedTick < 0 || Find.TickManager.TicksGame - workedTick > withinTicks || !work.Ready || PictureComing is not { } coming) return false;
+        int rings = RingsOf(coming), standing = StageGrowthRule.Standing(work.Share, rings);
+        if (rings < 2 || standing >= rings) return false;
+        Vector2 size = coming.drawSize;
+        bool along = size.x > size.y;
+        (double middle, double length) = StageGrowthRule.Stretch(standing, standing + 1, rings);
+        float m = (float)middle, l = (float)length, low = m - l / 2f + 0.5f;
+        Vector3 offset = Quaternion.AngleAxis(Rotation.AsAngle, Vector3.up) * (along ? new Vector3(m * size.x, 0f, 0f) : new Vector3(0f, 0f, m * size.y));
+        ring = new ComingRing(DrawPos + offset + coming.Graphic.DrawOffset(Rotation), along ? new Vector2(size.x * l, size.y) : new Vector2(size.x, size.y * l),
+            coming.Graphic.MatAt(Rotation, this), along ? new Rect(low, 0f, l, 1f) : new Rect(0f, low, 1f, l), Rotation.AsAngle, Mathf.Clamp01(work.Share * rings - standing),
+            standing + 100 * Done);
+        return true;
     }
 
     /// <summary>The rings that stand show the coming stage; the rest of the picture is still the last one, or the bare frame's ground.</summary>

@@ -2966,6 +2966,19 @@
       "offset_db": -1,
       "volume": 20,
       "why": "The agent's lean, picked from its measured level, hiss and clicks; the owner took it by card, 1 Jan 2027. About level with the game's dropped metal, with the hiss above 9 kHz taken off (agent's choice)."
+    },
+    {
+      "name": "GantryTravel",
+      "use": "Gantry crane: its bridge or trolley moving",
+      "picked": "2027-01-01",
+      "candidate": "gantry-travel/gantry-travel-601.flac",
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "kind": "loop",
+      "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/GantryTravel.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -4,
+      "volume": 14,
+      "why": "The agent's lean, picked from its measured level, hiss and clicks; the owner took it by card, 1 Jan 2027. Quieter than the game's chemfuel generator, with the hiss above 9 kHz taken off (agent's choice)."
     }
   ]
 }

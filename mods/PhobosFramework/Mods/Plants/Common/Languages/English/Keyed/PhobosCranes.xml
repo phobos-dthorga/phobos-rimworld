@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A gantry crane's post. The first line is how it stands. -->
+  <PhobosCrane_StateNoRail>Crane: none yet. Stand this post against the end of a crane rail.</PhobosCrane_StateNoRail>
+  <PhobosCrane_StateNoPartner>Crane: none yet. Lay a second rail beside the first, with {CLEAR} clear cells between them. Its place is outlined in yellow while you lay rails.</PhobosCrane_StateNoPartner>
+  <PhobosCrane_StateShort>Crane: none yet. Its two rails must run side by side for {SHORTEST} cells or more, with no roof, wall, door or machine on them.</PhobosCrane_StateShort>
+  <PhobosCrane_StateTaken>Crane: none of its own. Another post works these rails already.</PhobosCrane_StateTaken>
+  <PhobosCrane_StateNoPower>Crane: no power. It holds where it stopped.</PhobosCrane_StateNoPower>
+  <PhobosCrane_StateResting>Crane: waits for its hydraulics.</PhobosCrane_StateResting>
+  <PhobosCrane_StatePinned>Crane: going to its pins, as you asked.</PhobosCrane_StatePinned>
+  <PhobosCrane_StatePinnedThere>Crane: pinned, as you asked. It lifts nothing until you let it go.</PhobosCrane_StatePinnedThere>
+  <PhobosCrane_StateWind>Crane: stopped by the wind. It goes on when the wind drops.</PhobosCrane_StateWind>
+  <PhobosCrane_StateStorm>Crane: going to its pins, out of the storm.</PhobosCrane_StateStorm>
+  <PhobosCrane_StateStormThere>Crane: pinned against the storm.</PhobosCrane_StateStormThere>
+  <PhobosCrane_StateReady>Crane: ready. Order a heavy part moved between its rails, or build a heavy stage there.</PhobosCrane_StateReady>
+  <PhobosCrane_StateAlone>Crane: working by itself. Somebody at the post makes it twice as quick.</PhobosCrane_StateAlone>
+  <PhobosCrane_StateManned>Crane: working, with somebody at the levers.</PhobosCrane_StateManned>
+  <PhobosCrane_Load>Load: {PART}, {KILOGRAMS} kg</PhobosCrane_Load>
+  <PhobosCrane_OrdersCarries>Orders: takes {PART} to {GOAL}</PhobosCrane_OrdersCarries>
+  <PhobosCrane_OrdersFetches>Orders: goes to lift {PART}</PhobosCrane_OrdersFetches>
+  <PhobosCrane_OrdersRing>Orders: holds the next ring over {BUILD} while the builders work</PhobosCrane_OrdersRing>
+  <PhobosCrane_Wind>Wind: {WIND} m/s. It lifts in less than {LIMIT} m/s.</PhobosCrane_Wind>
+  <PhobosCrane_Pin>Pin the crane</PhobosCrane_Pin>
+  <PhobosCrane_PinDesc>It sets down what it carries, goes to its pins at this end of its rails and stays there. Gangs roll heavy parts as if there were no crane. Press again to let it work.</PhobosCrane_PinDesc>
+  <PhobosCrane_Unload>Unload a vehicle</PhobosCrane_Unload>
+  <PhobosCrane_UnloadDesc>Choose a vehicle standing between the rails. The crane lifts every heavy part off it, straight into a building that waits for one, or onto clear ground near by.</PhobosCrane_UnloadDesc>
+  <PhobosCrane_StopUnloading>Stop unloading</PhobosCrane_StopUnloading>
+  <PhobosCrane_StopUnloadingDesc>The crane finishes the lift it has begun and leaves the rest aboard {CARRIER}.</PhobosCrane_StopUnloadingDesc>
+  <PhobosCrane_WillUnload>{CARRIER}: the crane will take the heavy parts off.</PhobosCrane_WillUnload>
+  <PhobosCrane_NoTrackYet>It has no rails to run on yet.</PhobosCrane_NoTrackYet>
+  <PhobosCrane_NothingAboard>{CARRIER} has no heavy part aboard, or is moving.</PhobosCrane_NothingAboard>
+  <PhobosCrane_OutOfReach>{CARRIER} does not stand between the crane's rails, under open sky.</PhobosCrane_OutOfReach>
+  <PhobosCrane_NoGround>There is no clear ground in the crane's reach to set {PART} down on.</PhobosCrane_NoGround>
+  <PhobosCrane_WindMessage>{CRANE}: too much wind to lift in. It goes on when the wind drops.</PhobosCrane_WindMessage>
+  <PhobosCrane_StormMessage>{CRANE}: a gale is rising, so it goes to its pins.</PhobosCrane_StormMessage>
+</LanguageData>

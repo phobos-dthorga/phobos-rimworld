@@ -122,7 +122,7 @@ comes true, with a message, and goes on once it is put right. Draining needs onl
 **Ships are built in it too**: the gate has a **Lay down** button for each ship your mods let you build in stages, such as
 [the strategic submarine](strategic-submarine.md). The button is grey, and says why, where the dock is too small or the research is not done. One
 ship is built at a time. She grows ring by ring as the work is done, with sparks and a quiet crackle where people weld, and a heavy knock as each
-ring is set.
+ring is set. A [gantry crane](gantry-crane.md) can span the dock.
 
 ### Launch day
 

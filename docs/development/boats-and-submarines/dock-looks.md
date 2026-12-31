@@ -1,8 +1,7 @@
 # A livelier dock: hulls that grow, water that runs, and what comes after (1 Jan 2027)
 
-**Status (1 Jan 2027):** part built. **Built:** a build in stages grows ring by ring, with welding (`dl-s1`), and the dry dock's water runs in and
-out (`dl-s2`), both in Framework 0.1051.0; the dock's sounds (`dl-s3`) and launch day (`dl-s4`), in Framework 0.1052.0. **Has its go, not built:** the dock's
-crane (`dl-s5`), given on 1 Jan 2027. **Waits on:** the gantry crane of `hm-s5.2`, which has its go too.
+**Status (1 Jan 2027):** all built. A build in stages grows ring by ring, with welding (`dl-s1`), and the dry dock's water runs in and out (`dl-s2`), both in Framework 0.1051.0; the
+dock's sounds (`dl-s3`) and launch day (`dl-s4`), in Framework 0.1052.0; the gantry crane over the dock (`dl-s5`), in Framework 0.1054.0, Chemistry 0.48.0 and Submarines 0.50.0.
 
 **The answer first.** Weeks of work on a hull showed nothing until a stage ended, and the dock filled in blocks. Now both move as the work does, the yard is
 heard, and the day a hull first floats can be a gathering. No setting is added, and no picture was drawn: it is code, the pictures there were, and the game's own flecks.
@@ -149,10 +148,10 @@ left out, and one temperature stands for the whole basin. **A floor that was wet
 - **The lift** (DL26) is drawn, 1 % larger as the water passes her, and settles over 1,500 ticks. Any boat on the floor does it, not only a new one.
 - **A hull of an older save** is asked about once if she lies in a drained dock with no trial begun, though she may have been out before.
 
-## Part 5: a crane over the dock (`dl-s5`, has its go, last)
+## Part 5: a crane over the dock (`dl-s5`, built)
 
 **Read this first: a crane that spans the dock is designed already.** The gantry crane of [heavy lifts](../machines-and-chemistry/heavy-lifts.md) (`hm-s5.2`, HM234 to HM239)
-is 15 cells wide "enough for the dry dock's basin of 11", sets heavy stages, and waits for its go and its pictures. A second crane that does the same work would be a
+is 15 cells wide "enough for the dry dock's basin of 11", and sets heavy stages. A second crane that does the same work would be a
 second price for one thing.
 
 | Row | What | Notes |
@@ -163,6 +162,16 @@ second price for one thing.
 
 Picture budget for DL31 (picture-budget, kit 1.387.0, RimWorld's rule): 2 pieces, 2 files; 2.67 MiB packed, 10.7 MiB unpacked. Arithmetic, not read from a graphics card. DL30 costs none
 of its own.
+
+**As built (Framework 0.1054.0, Chemistry 0.48.0, Submarines 0.50.0)**, [A] but where it says otherwise:
+
+- **The rails run outside the dock's walls**, one along each: 13 clear cells between them hold the basin and both walls.
+- **The next ring hangs a little above its place**, cut from the stage's own picture, and comes down as the builders' work on it goes on. The bridge stands 2.8 cells aside, so it hides
+  neither the ring nor the welding. When the ring is set, with its knock and its bright seam (DL8), the crane goes to the next.
+- **Only while people work.** An hour after the last of them stops it lets the ring be, and any heavy part to lift comes first.
+- **It does it over any build that grows by rings**, in a dock or not.
+- **A dock under a roof has no crane** [O]: hide her or lift her.
+- **DL32's lamps are on the carriages**, one at each end, with the sound.
 
 ## Risks and settings
 
@@ -189,6 +198,6 @@ of its own.
 | `dl-s2` | The dock's water | Built: Framework 0.1051.0 |
 | `dl-s3` | Sounds | Built: Framework 0.1052.0 |
 | `dl-s4` | Launch day | Built: Framework 0.1052.0 |
-| `dl-s5` | The crane | `hm-s5.1` and `hm-s5.2`, built in the same work |
+| `dl-s5` | The crane | Built: Framework 0.1054.0, with `hm-s5.1` and `hm-s5.2` |
 
 The list with its go and versions is `config/designs/dl.json`.
