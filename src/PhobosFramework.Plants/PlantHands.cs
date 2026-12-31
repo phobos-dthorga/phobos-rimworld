@@ -109,7 +109,7 @@ public static class PlantHands
             int count = TwoWayHatchRule.ToBring(held + coming, room - coming, good.Kilograms, levels.fillTo, Outside(pawn.Map, good.thing!) - fetching, levels.keepOut, forced);
             if (count <= 0) continue;
             Thing? found = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForDef(good.thing), PathEndMode.ClosestTouch, TraverseParms.For(pawn), 9999f,
-                x => !x.IsForbidden(pawn) && pawn.CanReserve(x));
+                x => MayCarry(pawn, x));
             if (found == null)
             {
                 lacking ??= good.thing!.label;
@@ -157,7 +157,7 @@ public static class PlantHands
                 int fits = Wants(pawn, comp, hatch, good, forced);
                 if (fits <= 0) continue;
                 Thing? found = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForDef(good.thing), PathEndMode.ClosestTouch, TraverseParms.For(pawn), 9999f,
-                    x => !x.IsForbidden(pawn) && pawn.CanReserve(x));
+                    x => MayCarry(pawn, x));
                 if (found == null)
                 {
                     lacking ??= good.thing!.label;
@@ -170,6 +170,27 @@ public static class PlantHands
         }
         if (lacking != null) JobFailReason.Is("PhobosUpgrade_NoMaterial".Translate(lacking.Named("MATERIAL")));
         return null;
+    }
+
+    /// <summary>
+    /// Whether somebody may carry these to a machine: not forbidden, and nobody else's. A prisoner heeds no forbidding by themselves, so for one kept at a machine the colony's is asked
+    /// (Framework 0.1056.0).
+    /// </summary>
+    static bool MayCarry(Pawn pawn, Thing goods) => !goods.IsForbidden(pawn) && !(pawn.IsPrisoner && goods.IsForbidden(Faction.OfPlayer)) && pawn.CanReserve(goods);
+
+    /// <summary>Whether any inlet wants goods that lie about the map for the colony to use (Framework 0.1056.0): worth a walk, before anybody's way there is looked for.</summary>
+    public static bool AnyToBring(CompPhobosPlant comp)
+    {
+        foreach (PlantHatch hatch in comp.Hatches)
+        {
+            if (hatch.gives || hatch.both || !comp.Keeps(hatch) || comp.Emptying(hatch)) continue;
+            (double held, double room) = Stock(comp, hatch);
+            foreach (PlantGood good in hatch.goods)
+            {
+                if (comp.Uses(hatch, good) && good.thing != null && PlantGoodsRule.WorthBringing(held, room, good.Kilograms, hatch.askBelow, false) && Outside(comp.parent.Map, good.thing) > 0) return true;
+            }
+        }
+        return false;
     }
 
     /// <summary>How many of a good an inlet (a hatch that only takes) wants brought now, beside what others are already bringing; 0 for none.</summary>

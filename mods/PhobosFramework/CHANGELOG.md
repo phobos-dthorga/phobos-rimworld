@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1056.0] - 2027-01-01 - Draft
+
+People kept at a machine, and what a mercury hall does, for D'thorga Chemistry 0.50.0: this mod's part of slice hm-s7.5 (docs/development/machines-and-chemistry/cell-hall.md, HM168 to HM176), on the owner's cards of 1 Jan 2027: the setting is on at first, and slaves and prisoners may be kept at it now. Figures and words are the agent's, for the owner to revise. One setting is added: **Mercury cells may be built**, under Machines and power, on.
+
+### Added
+
+- **Keep one person at a machine that wants hands**: a blast furnace to tap, a mercury hall to skim. In its window, choose Done by: a colonist, a slave or a prisoner.
+- **A prisoner leaves the cell for it by themselves and walks back after.** Keep a colonist within 30 cells. You are warned after half an hour with nobody near, and after an hour they run.
+- **A prisoner lights the machine and brings what it lacks**, while your own people fight or sleep.
+- **People notice.** A prisoner minds being made to work. A colonist who sees one worked sick thinks worse of it. One who gets home tells their people, and you lose goodwill.
+- **A setting, Mercury cells may be built**, on at first. Off, the mercury hall is not on the build menu.
+- **Mercury** counts as a chemical in the world's trade.
+
+### For modders
+
+- **A comp that harms whoever works at a plant implements IPlantHarmsWorkers**, and its words stand beside each name in the choice. CompProperties_PhobosMercuryHall is one.
+- **MapComponent_PhobosGroundTally keeps what a works lost to the ground**, by place, substance and quadrum. Nothing reads it yet. The page is docs/modding/kilns-and-zones.md.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, choose anybody again at each machine where somebody is kept, and wait until no prisoner is out at one.
+
 ## [0.1055.0] - 2027-01-01 - Draft
 
 What a cell hall needs of this mod, for D'thorga Chemistry 0.49.0: this mod's part of slice hm-s7.2, slice hm-s7.3 and slice hm-s7.4 (docs/development/machines-and-chemistry/cell-hall.md, HM141 to HM167), on the owner's go of 31 Dec 2026. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

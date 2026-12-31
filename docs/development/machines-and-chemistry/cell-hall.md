@@ -1,8 +1,8 @@
 # The cell hall: the design of slice hm-s7 (30 Dec 2026)
 
-**Status (1 Jan 2027):** built, but for the mercury hall: salt and brine, the membrane hall in two sizes, its evaporator, chlorine's leaks, the absorber, the acid burner and the
-chlorine store (Chemistry 0.49.0, Framework 0.1055.0; [as built](#as-built-the-membrane-hall-1-jan-2027)). **Not built:** the mercury hall (hm-s7.5, HM168 to HM176), which has its go and its two cards.
-**Waits on:** nothing.
+**Status (1 Jan 2027):** **built, every piece:** salt and brine, the membrane hall in two sizes, its evaporator, chlorine's leaks, the absorber, the acid burner and the
+chlorine store (Chemistry 0.49.0, Framework 0.1055.0; [as built](#as-built-the-membrane-hall-1-jan-2027)), and the mercury hall with people kept at a machine (Chemistry
+0.50.0, Framework 0.1056.0; [as built](#as-built-the-mercury-hall-1-jan-2027)). **Waits on:** nothing; its tally waits for the ground model.
 
 **What this is:** the full design of the cell hall in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM50 to HM61 and HM72 there). A hall of
@@ -174,6 +174,24 @@ Chemistry 0.49.0 and Framework 0.1055.0, hm-s7.1 to s7.4. The rows above hold bu
 
 - **Not made yet**: a window picture for the saturator, the absorber and the burner, whose windows show their readings alone, and a sound for the cells, which borrow the hydrogen cell's.
 - **The tests** are `CellHallTests.cs`: what each machine makes in a day, its strengths, the room as a third of the hall, both membranes' lives and a caught leak.
+
+## As built: the mercury hall (1 Jan 2027)
+
+Chemistry 0.50.0 and Framework 0.1056.0, hm-s7.5. The rows above hold but for this. The two cards of 1 Jan 2027 are the owner's; every figure is the agent's, for the owner to revise [A].
+
+| Row | As built |
+| --- | --- |
+| HM168 | The Amortis HG-12, 8 by 5, one size: 84.7 kg of chlorine, 95.6 of caustic soda at half strength and 2.4 of hydrogen a day at 12 kW, by the tests. The caustic goes by pipe or straight into drums. Hard brine leaves with the spent water |
+| HM169 | 40 kg to build it, and 2 kg about every hundred and sixty days in a hall kept as well as people keep one. Sold by towns, bulk caravans and bulk ships, not by the chemicals tag: the tag may leave a trader without any for years |
+| HM170 | 75 g a tonne with its skimming and its covers whole, 300 with both gone; 150 at two thirds |
+| HM171 | A hundredth an hour within two cells and in sight of the cells, a quarter of that while they stand warm; half a hundredth a day goes by itself. Stages at 0.2, 0.45 and 0.7; past 0.7 a tremor stays, which a healer mech serum mends. It does not kill |
+| HM172 | **Any machine with hands' work takes it**: the blast furnace too, where a prisoner lights it and brings what it lacks. One person at a machine. No dice: a prisoner runs after an hour with no colonist within 30 cells, warned at half. Nobody has to walk them there |
+| HM172 | **Who notices:** the prisoner (-5, a day); a colonist who sees a slave or prisoner at it with trembling hands (-4, two days; no psychopath); and their own faction, 15 goodwill once, only if that person gets home alive [O, FC42] |
+| HM173 | By place, substance and quadrum, not by day: a hall of ten years keeps forty numbers. A hall that is destroyed, not taken down, leaves 10 kg at once |
+| HM175 | Off, a hall that stands goes on |
+
+- **Not made**: a colonist talking of it to visitors, a precept or an ideology's view of it, a window picture (its window shows its readings alone), and a sound of its own.
+- **The tests** are `MercuryHallTests.cs`.
 
 ## As built: turning down before flat (hm-s7.7, HM152)
 

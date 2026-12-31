@@ -68,6 +68,9 @@ it goes up, and its pane says who knows. No raid comes for it.
 **Anybody who does basic work taps it**, about every seven hours, in a quarter of an hour. Iron runs to the pig bed and slag to its pit, and haulers do
 the rest. **Nobody taps it for eight hours?** It blows softly and takes no more ore until somebody does. No harm comes to it.
 
+**One person can be kept at it**, a colonist, a slave or a prisoner: in the furnace's window, under **tap hole**, choose **Done by**. A prisoner also lights it
+and brings it charcoal and ore, so it stays alight while your own people fight. [Keep somebody near them](salt-and-chlorine.md#who-skims-it), or they run.
+
 ### Keeping it hot
 
 | What happens | How long until its iron sets |

@@ -145,7 +145,20 @@ Since Framework 0.1055.0, for works on salt water and poison gas. At work in
 | `PhobosPicklingExtension` on a good | A forging press uses one for each `kilogramsEach` of steel, and the smith counts as three levels better |
 | `CompProperties_PhobosWaterDosing` (`Phobos.Framework.Hygiene.`) | On a water tower of Dubs Bad Hygiene: one `chemical` keeps its water safe for `daysEach` |
 
+## Somebody kept at a machine, and air that harms
+
+Since Framework 0.1056.0. At work in [`MercuryHall.xml`](../../mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/MercuryHall.xml) and
+[`Plant_MercuryHall.xml`](../../mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Plant_MercuryHall.xml).
+
+- **Any plant whose `care` is `hands` gets the choice of one person**, with nothing more to write: a **Done by** button under that part in its window. A prisoner
+  is taken out to it by `LordJob_PhobosKeptAtWork`, which opens doors for them with no Harmony patch.
+- **A comp of yours that harms whoever works there** implements `IPlantHarmsWorkers` (`Phobos.Framework.Plants.`): `StateOf` is the words beside each name in that
+  choice, and `ShowsOn` says when others see it.
+- **`CompProperties_PhobosMercuryHall`** takes a plant's mercury out of its `pool` part by what its `device` makes of `product`: 75 g a tonne while the parts in
+  `keptBy` are whole, 300 when they are gone. It `gives` a condition, `perHour`, to whoever is within `reach`; a sealed helmet and toxic resistance count.
+- **`MapComponent_PhobosGroundTally`** keeps what was lost, by place, substance and quadrum, after the building is gone. `Lose` adds to it. Nothing reads it yet.
+
 ## Checks done
 
 A device in no group, a flue through a vessel that is not there, a fan on something that is no burner, and a kiln that names what its plant has not are all said in red
-when the game starts. The rules are tested without the game in `tests/PhobosFramework.Rules.Tests/RotaryKilnTests.cs`, `CharcoalRetortTests.cs`, `BlastFurnaceTests.cs` and `CellHallTests.cs`.
+when the game starts. The rules are tested without the game in `tests/PhobosFramework.Rules.Tests/RotaryKilnTests.cs`, `CharcoalRetortTests.cs`, `BlastFurnaceTests.cs`, `CellHallTests.cs` and `MercuryHallTests.cs`.

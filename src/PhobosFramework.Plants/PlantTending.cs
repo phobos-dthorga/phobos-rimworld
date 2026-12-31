@@ -51,7 +51,10 @@ public sealed class PlantTending
     bool left;
     float workDone;
 
-    public PlantTending(CompPhobosPlant comp) => this.comp = comp;
+    /// <summary>Who alone sees to it, by the player's order (Framework 0.1056.0).</summary>
+    public readonly PlantKeeper Keeping;
+
+    public PlantTending(CompPhobosPlant comp) => (this.comp, Keeping) = (comp, new PlantKeeper(comp));
 
     PlantCare? Care => comp.Props.plant?.care;
     int Part => comp.Run!.Spec.Part(Care!.part);
@@ -76,9 +79,9 @@ public sealed class PlantTending
     /// <summary>The job for somebody who could set it better, or null (with a reason for the right-click menu).</summary>
     public Job? JobFor(Pawn pawn, bool forced)
     {
-        if (Care is not { } care || comp.Run is not { } run || !Open(run) || (left && !forced) || (run.Resting && !care.hands)) return null;
+        if (Care is not { } care || comp.Run is not { } run || !Open(run) || (left && !forced) || (run.Resting && !care.hands) || (!forced && !Keeping.Allows(pawn))) return null;
         double health = run.HealthOf(Part);
-        if (!forced && health > (care.hands && run.ShutOff ? care.askBelowOff : care.askBelow)) return null;
+        if (!forced && health > AskAt(run)) return null;
         if (!Betters(health, pawn))
         {
             if (!care.hands) JobFailReason.Is("PhobosPlant_CareNoBetter".Translate());
@@ -86,6 +89,12 @@ public sealed class PlantTending
         }
         return pawn.CanReserve(comp.parent, 1, -1, null, forced) ? JobMaker.MakeJob(PlantJobDefOf.PhobosFramework_TendPlant, comp.parent) : null;
     }
+
+    /// <summary>The health at which somebody comes by themselves.</summary>
+    float AskAt(PlantRun run) => Care!.hands && run.ShutOff ? Care.askBelowOff : Care.askBelow;
+
+    /// <summary>Whether its hand work wants doing now, whoever does it.</summary>
+    public bool Due(PlantRun run) => ByHand && !left && Open(run) && run.HealthOf(Part) <= AskAt(run) && PlantCareRule.WantsHands(run.HealthOf(Part));
 
     public bool WantedBy(Pawn pawn) => Care != null && comp.Run is { } run && Open(run) && Betters(run.HealthOf(Part), pawn);
 
@@ -116,5 +125,6 @@ public sealed class PlantTending
     {
         Scribe_Values.Look(ref left, "PhobosPlant_careLeft");
         Scribe_Values.Look(ref workDone, "PhobosPlant_careWork", 0f);
+        Keeping.ExposeData();
     }
 }

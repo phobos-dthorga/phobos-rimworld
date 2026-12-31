@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What a hall of mercury cells does (Chemistry 0.50.0, slice hm-s7.5; docs/development/machines-and-chemistry/cell-hall.md, HM168 to HM176). The same parting of brine as in the membrane hall,
+       at 0.241 kWh a mole in place of 0.199. The sodium goes into flowing mercury and is washed out of it with little water, so the liquor leaves half caustic soda by weight, with no evaporator.
+       It does not mind hard brine. What it loses, and what its air does to people, is CompPhobosMercuryHall's (MercuryHall.xml). Sizes, rates and wear are authored. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_MercuryHall</defName>
+    <label>mercury cells</label>
+    <description>Long troughs where mercury runs under brine. The current puts the sodium into the mercury, and water takes it out again as strong caustic liquor.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Salt</li>
+        <li>PhobosMatter_Hardness</li>
+        <li>PhobosMatter_Chlorine</li>
+        <li>PhobosMatter_Hydrogen</li>
+        <li>PhobosMatter_CausticSoda</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_BrineSplitting</li>
+      </reactions>
+      <vessels>
+        <li><key>brine</key><label>brine tank</label><litres>400</litres><store>true</store><room>13500</room></li>
+        <li>
+          <key>chlorine</key><label>chlorine receiver</label><litres>65</litres><store>true</store><room>1200</room>
+          <!-- As the membrane hall's: always, with no setting (HM158). -->
+          <breach><kind>Vents</kind><below>0.5</below><fullPerHour>0.25</fullPerHour><seals>seals</seals><sealsBelow>0.4</sealsBelow><sealsPerHour>0.1</sealsPerHour><feeds><li>PhobosMatter_Hydrogen</li></feeds></breach>
+        </li>
+        <li><key>hydrogen</key><label>hydrogen outlet</label><litres>420</litres><store>true</store><room>200</room><fullBar>12</fullBar></li>
+        <li><key>liquor</key><label>liquor tank</label><litres>130</litres><store>true</store><room>7000</room></li>
+        <li><key>cells</key><label>cells</label><litres>500</litres><wallKj>500</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>brineIn</key><kind>Mover</kind><from>brine</from><to>cells</to><rating>3400</rating><only><li>PhobosMatter_Water</li><li>PhobosMatter_Salt</li><li>PhobosMatter_Hardness</li></only><mostMoles>11000</mostMoles></li>
+        <li>
+          <key>stack</key><group>current</group><kind>Cell</kind><from>cells</from><rating>12</rating><reaction>PhobosReaction_BrineSplitting</reaction><kilowattHoursPerMole>0.241</kilowattHoursPerMole>
+          <watch>cells</watch><watchBelow>98</watchBelow>
+          <outlets>
+            <li><substance>PhobosMatter_Chlorine</substance><vessel>chlorine</vessel></li>
+            <li><substance>PhobosMatter_Hydrogen</substance><vessel>hydrogen</vessel></li>
+            <li><substance>PhobosMatter_CausticSoda</substance><vessel>liquor</vessel></li>
+          </outlets>
+        </li>
+        <!-- 2.22 water with each caustic: half and half by weight. It keeps step with the cells. -->
+        <li><key>carry</key><group>current</group><kind>Mover</kind><from>cells</from><to>liquor</to><rating>221</rating><only><li>PhobosMatter_Water</li></only><pacedBy>stack</pacedBy></li>
+        <!-- Whatever water is over once the salt is used, and the hardness with it: there is no membrane for it to settle in. -->
+        <li><key>spent</key><kind>Mover</kind><from>cells</from><rating>2000</rating><only><li>PhobosMatter_Water</li><li>PhobosMatter_Hardness</li></only><leastMoles>9900</leastMoles></li>
+        <li><key>cooler</key><kind>Wall</kind><from>cells</from><rating>0.22</rating><setCelsius>80</setCelsius></li>
+        <li><key>lagging</key><kind>Wall</kind><from>cells</from><rating>0.008</rating></li>
+        <li><key>vent</key><kind>Valve</kind><from>hydrogen</from><rating>2000</rating><only><li>PhobosMatter_Hydrogen</li></only><opensAtBar>11</opensAtBar></li>
+      </devices>
+      <parts>
+        <!-- It wears by what it loses and by nothing else (CompPhobosMercuryHall). -->
+        <li>
+          <key>mercury</key><label>mercury in the cells</label><description>What runs under the brine and carries the sodium off. Some of it leaves with every kilogram of chlorine: into the drains, the air, the floor. Short of it, each kilogram costs more electricity, and at last the cells stand still.</description>
+          <does>
+            <li><at>stack</at><figure>Working</figure><from>0.1</from></li>
+            <li><at>stack</at><figure>KilowattHoursPerMole</figure><from>0.4</from><to>0</to><failed>1.3</failed></li>
+          </does>
+        </li>
+        <li>
+          <key>skimming</key><label>skimming</label><description>A scum of iron and salt gathers on the mercury, and mercury gathers on the floor. Somebody has to skim the one and sweep up the other, bending over the cells. Left alone, each kilogram costs more electricity, and more mercury goes missing.</description>
+          <wear><perDay>1.2</perDay><device>stack</device></wear>
+          <does><li><at>stack</at><figure>KilowattHoursPerMole</figure><from>0.4</from><to>0</to><failed>1.2</failed></li></does>
+        </li>
+        <li>
+          <key>anodes</key><label>anodes</label><description>Blocks of charcoal pressed hard, where the chlorine is born. They burn away, and as they go each kilogram costs more electricity.</description>
+          <wear><perDay>0.008</perDay><device>stack</device></wear>
+          <does><li><at>stack</at><figure>KilowattHoursPerMole</figure><from>1</from><to>0</to><sound>1</sound><failed>1.25</failed></li></does>
+        </li>
+        <li>
+          <key>pumps</key><label>brine pumps</label><description>Bring the brine to the cells, take the spent water away and lift the mercury back to the top of its slope.</description>
+          <wear><perDay>0.006</perDay><device>stack</device></wear>
+          <does><li><at>brineIn</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>rectifier</key><label>rectifier</label><description>Turns the power line's current into the steady one the cells need. Worn, it gives less of it.</description>
+          <wear><perDay>0.004</perDay><device>stack</device></wear>
+          <does><li><at>current</at><figure>Rating</figure><failed>0.3</failed></li></does>
+        </li>
+        <li>
+          <key>seals</key><label>cell covers</label><description>The lids over the troughs and their gaskets. Worn, they let more mercury into the air, and they leak chlorine, slowly at first, which poisons whoever breathes it. An absorber on the same chlorine pipe takes the chlorine in. Nothing takes the mercury in.</description>
+          <wear><perDay>0.008</perDay><device>stack</device></wear>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>current</key><label>current</label><description>How hard the cells are driven. Less current makes less, and each kilogram costs a little less electricity.</description><start>full</start>
+          <easesTo><li>twoThirds</li><li>third</li><li>off</li></easesTo>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off><changes><li><at>stack</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>third</key><label>a third</label><changes><li><at>current</at><figure>Rating</figure><times>0.3333</times></li><li><at>stack</at><figure>KilowattHoursPerMole</figure><times>0.9</times></li></changes></li>
+            <li><key>twoThirds</key><label>two thirds</label><changes><li><at>current</at><figure>Rating</figure><times>0.6667</times></li><li><at>stack</at><figure>KilowattHoursPerMole</figure><times>0.95</times></li></changes></li>
+            <li><key>full</key><label>full</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>power</key><label>current drawn</label><kind>Kilowatts</kind><device>stack</device><decimals>1</decimals><least>0</least><most>12</most></li>
+        <li><key>perKilogram</key><label>power for a kilogram of chlorine</label><kind>KilowattHoursPerKilogram</kind><device>stack</device><substance>PhobosMatter_Chlorine</substance><decimals>1</decimals><least>0</least><most>7</most></li>
+        <li><key>chlorineMade</key><label>chlorine made</label><kind>FlowPerDay</kind><device>stack</device><substance>PhobosMatter_Chlorine</substance><least>0</least><most>90</most></li>
+        <li><key>causticMade</key><label>caustic soda made</label><kind>FlowPerDay</kind><device>stack</device><substance>PhobosMatter_CausticSoda</substance><least>0</least><most>100</most></li>
+        <li><key>hydrogenMade</key><label>hydrogen made</label><kind>FlowPerDay</kind><device>stack</device><substance>PhobosMatter_Hydrogen</substance><decimals>1</decimals><least>0</least><most>3</most></li>
+        <li>
+          <key>brine</key><label>salt in the brine tank</label><kind>Kilograms</kind><vessel>brine</vessel><substance>PhobosMatter_Salt</substance><least>0</least><most>80</most>
+          <stages>
+            <li><to>1</to><label>no brine: lay a brine pipe to a saturator</label><level>Trouble</level></li>
+            <li><from>1</from><to>8</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <li>
+          <key>chlorine</key><label>chlorine receiver</label><kind>Full</kind><vessel>chlorine</vessel><least>0</least><most>100</most>
+          <stages><li><from>98</from><label>full, so the cells wait: somebody must take chlorine</label><level>Watch</level></li></stages>
+        </li>
+        <li>
+          <key>liquor</key><label>liquor tank</label><kind>Full</kind><vessel>liquor</vessel><least>0</least><most>100</most>
+          <stages><li><from>98</from><label>full, so the cells wait: somebody must take caustic liquor</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>hydrogen</key><label>hydrogen outlet</label><kind>Full</kind><vessel>hydrogen</vessel><least>0</least><most>100</most></li>
+        <li><key>cells</key><label>cells</label><kind>Celsius</kind><vessel>cells</vessel><least>-20</least><most>110</most></li>
+      </readings>
+    </plant>
+    <map><looks /></map>
+    <!-- No sound of its own yet: it borrows the hydrogen cell's hum. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>stack</li></devices><sound>PhobosChemistry_HydrogenCell</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <ports>
+      <li><vessel>brine</vessel><liquid>PhobosLiquid_Brine</liquid><role>Takes</role></li>
+      <li><vessel>chlorine</vessel><gas>PhobosGas_Chlorine</gas><role>Gives</role></li>
+      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Gives</role></li>
+      <li><vessel>liquor</vessel><liquid>PhobosLiquid_Caustic</liquid><role>Gives</role></li>
+    </ports>
+    <hatches>
+      <!-- Off at first: the chlorine is the pipe's, until the player wants it in cylinders. -->
+      <li><vessel>chlorine</vessel><substance>PhobosMatter_Chlorine</substance><gives>true</gives><load>10</load><goods><li><thing>PhobosChlorine</thing><startOff>true</startOff></li></goods></li>
+      <li>
+        <vessel>liquor</vessel><substance>PhobosMatter_CausticSoda</substance><with><li>PhobosMatter_Water</li></with><gives>true</gives><load>25</load>
+        <goods>
+          <li>
+            <thing>PhobosCausticSoda</thing>
+            <mixture>
+              <li><substance>PhobosMatter_CausticSoda</substance><share>0.5</share></li>
+              <li><substance>PhobosMatter_Water</substance><share>0.5</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+    <services>
+      <li>
+        <part>mercury</part><costList><PhobosMercury>2</PhobosMercury></costList><work>900</work><constructionSkill>4</constructionSkill>
+      </li>
+      <li>
+        <part>anodes</part><costList><PhobosCharcoal>30</PhobosCharcoal><Steel>10</Steel></costList><work>1800</work><constructionSkill>5</constructionSkill><coolVessel>cells</coolVessel><coolBelow>50</coolBelow>
+      </li>
+      <li>
+        <part>pumps</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>rectifier</part><costList><Steel>20</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1800</work><constructionSkill>7</constructionSkill>
+      </li>
+      <li>
+        <part>seals</part><costList><PhobosPlasticFilm>10</PhobosPlasticFilm><Steel>10</Steel></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+    </services>
+    <care>
+      <part>skimming</part><work>3000</work><askBelow>0.4</askBelow><hands>true</hands><askBelowOff>0.2</askBelowOff>
+      <keep>Keep skimmed</keep>
+      <keepTip>Anybody who does basic work skims the cells about twice a day by themselves, for an hour or more each time. Off, they do it only when told: right-click the hall with one of them chosen. Below, choose one person who alone does it.</keepTip>
+      <tip>It takes no materials, only somebody to bend over the cells, and that is where the mercury gets into them. It falls again as the cells work.</tip>
+      <longLeft>Nobody has skimmed its cells for most of a day: more mercury goes missing</longLeft>
+      <done>Somebody skimmed the cells.</done>
+      <report>skimming the mercury.</report>
+    </care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

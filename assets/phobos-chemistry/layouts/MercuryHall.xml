@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by assets/phobos-chemistry/draw_huge_sheets.py: CellHall's parts, to copy into its Def. -->
+<Defs>
+  <ThingDef>
+    <defName>PhobosChemistry_MercuryHall</defName>
+    <graphicData><texPath>Phobos/Chemistry/Things/MercuryHall</texPath><drawSize>(8,5)</drawSize></graphicData>
+    <size>(8,5)</size>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/CellHallParts</texPath>
+        <sheetSize>(984,1300)</sheetSize>
+        <parts>
+          <li><name>header</name><region>(8,8,768,215)</region><size>(4,1.121)</size></li>
+          <li><name>busbar</name><region>(8,240,768,60)</region><size>(4,0.312)</size></li>
+          <li><name>membraneCell</name><region>(8,316,180,384)</region><size>(0.939,2)</size></li>
+          <li><name>mercuryCell</name><region>(206,316,144,576)</region><size>(0.748,3)</size></li>
+          <li><name>rectifier</name><region>(368,316,384,307)</region><size>(2,1.6)</size></li>
+          <li><name>paving</name><region>(8,908,576,384)</region><size>(3,2)</size></li>
+          <li><name>evaporator</name><region>(602,908,365,365)</region><size>(1.9,1.9)</size></li>
+        </parts>
+        <pieces>
+          <li><part>paving</part><at>(-2.5,1.5)</at><count>2</count><step>(5,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(-2.5,-1.5)</at><count>2</count><step>(5,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(0,1.5)</at><order>0</order></li>
+          <li><part>paving</part><at>(0,-1.5)</at><order>0</order></li>
+          <li><part>paving</part><at>(-2.5,0)</at><count>2</count><step>(5,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(0,0)</at><order>0</order></li>
+          <li><part>busbar</part><at>(1.05,-2)</at><order>1</order></li>
+          <li><part>rectifier</part><at>(-2.85,1.35)</at><order>2</order></li>
+          <li><part>rectifier</part><at>(-2.85,-1.25)</at><order>2</order></li>
+          <li><part>mercuryCell</part><at>(-1.25,-0.25)</at><count>6</count><step>(0.92,0)</step><order>2</order></li>
+          <li><part>header</part><at>(1.05,1.8)</at><order>3</order></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

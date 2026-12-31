@@ -184,6 +184,9 @@ public class FrameworkSettings : ModSettings
     /// risk, on at first). Off, it only loses its charge.</summary>
     public bool coldFurnaceLosesLining = true;
 
+    /// <summary>Whether a hall of mercury cells is on the build menu (Framework 0.1056.0; HM175, cell-hall.md; the owner's card of 1 Jan 2027: on at first).</summary>
+    public bool mercuryCellsMayBeBuilt = true;
+
     /// <summary>Whether a bone works may take the human dead at all (Framework 0.1047.0; HM481, works-grim-side.md). On: the tick on a bill is still off until the player sets it.</summary>
     public bool boneWorksTakesHumanDead = true;
 
@@ -397,6 +400,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref hotKilnBends, "PhobosFramework_HotKilnBends", true);
         Scribe_Values.Look(ref coldFurnaceLosesLining, "PhobosFramework_ColdFurnaceLosesLining", true);
+        Scribe_Values.Look(ref mercuryCellsMayBeBuilt, "PhobosFramework_MercuryCellsMayBeBuilt", true);
         Scribe_Values.Look(ref desksRunWorks, "PhobosFramework_DesksRunWorks", true);
         Scribe_Values.Look(ref boneWorksTakesHumanDead, "PhobosFramework_BoneWorksTakesHumanDead", true);
         Scribe_Values.Look(ref worksSmokeMakesIll, "PhobosFramework_WorksSmokeMakesIll");
@@ -466,7 +470,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1055.0";
+    public const string ModVersion = "0.1056.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -543,6 +547,8 @@ public class FrameworkMod : SettingsBookMod
             () => "PhobosFramework_SettingHotKilnBendsDesc".Translate(), () => Settings.hotKilnBends, v => Settings.hotKilnBends = v, Defaults.hotKilnBends);
         Setup.SetupSettings.Tick("framework.coldFurnaceLosesLining", this, () => "PhobosFramework_SettingColdFurnace".Translate(),
             () => "PhobosFramework_SettingColdFurnaceDesc".Translate(), () => Settings.coldFurnaceLosesLining, v => Settings.coldFurnaceLosesLining = v, Defaults.coldFurnaceLosesLining);
+        Setup.SetupSettings.Tick("framework.mercuryCellsMayBeBuilt", this, () => "PhobosFramework_SettingMercuryCells".Translate(),
+            () => "PhobosFramework_SettingMercuryCellsDesc".Translate(), () => Settings.mercuryCellsMayBeBuilt, v => Settings.mercuryCellsMayBeBuilt = v, Defaults.mercuryCellsMayBeBuilt);
         Setup.SetupSettings.Tick("framework.boneWorksTakesHumanDead", this, () => "PhobosFramework_SettingBoneWorksHumanDead".Translate(),
             () => "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate(), () => Settings.boneWorksTakesHumanDead, v => Settings.boneWorksTakesHumanDead = v, Defaults.boneWorksTakesHumanDead);
         Setup.SetupSettings.Tick("framework.worksSmokeMakesIll", this, () => "PhobosFramework_SettingWorksSmokeIll".Translate(),
@@ -881,6 +887,7 @@ public class FrameworkMod : SettingsBookMod
             // Framework 0.1053.0 (HM213): only where there is a blast furnace.
             if (Plants.PlantNetworks.Part is { AnyBlastFurnace: true })
                 list.Check("PhobosFramework_SettingColdFurnace".Translate(), ref s.coldFurnaceLosesLining, Defaults.coldFurnaceLosesLining, "PhobosFramework_SettingColdFurnaceDesc".Translate());
+                list.Check("PhobosFramework_SettingMercuryCells".Translate(), ref s.mercuryCellsMayBeBuilt, Defaults.mercuryCellsMayBeBuilt, "PhobosFramework_SettingMercuryCellsDesc".Translate());
             // Framework 0.1047.0 (HM481): only where there is a bone works.
             if (Plants.PlantNetworks.Part is { AnyBoneWorks: true })
                 list.Check("PhobosFramework_SettingBoneWorksHumanDead".Translate(), ref s.boneWorksTakesHumanDead, Defaults.boneWorksTakesHumanDead, "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate());

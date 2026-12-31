@@ -253,6 +253,13 @@ public static class ShippedPlants
                 if (run.DeviceOf("panIn").Working <= 0) Array.Clear(run.VesselOf("liquor").Moles);
                 Gets(run, "steamIn", 1000);
                 break;
+            case "PhobosPlant_MercuryHall":
+                // As the membrane hall's, on brine as hard as it comes.
+                Fill("brine", "Salt", 1500);
+                Fill("brine", "Water", 11900);
+                Fill("brine", "Hardness", 6);
+                foreach (string store in new[] { "chlorine", "hydrogen", "liquor" }) Array.Clear(run.VesselOf(store).Moles);
+                break;
             case "PhobosPlant_BrineSaturator":
                 Fill("salt", "Salt", 9000);
                 Fill("salt", "Hardness", 19);

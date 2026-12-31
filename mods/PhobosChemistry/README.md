@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.49.0, built 1 January 2027 for House D'thorga.
+Version 0.50.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -52,6 +52,7 @@ chapter](../../docs/player-guide/chemistry.md).
 - **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.
 - **Boric acid is only sold**, for now.
 - **A cell hall's worn seals always leak chlorine, a poison gas**: keep a **chlorine absorber**, with power, on its pipe.
+- **A mercury hall slowly poisons whoever works beside it.** The setting **Mercury cells may be built** takes it off the build menu.
 - **A [gantry crane](../../docs/player-guide/gantry-crane.md) needs open sky**, and stops above 11 m/s of wind.
 
 ### Pipes
@@ -142,6 +143,7 @@ In the game each machine's name begins with its maker's, **Amortis**: the Amorti
 | **[Blast furnace](../../docs/player-guide/blast-furnace-and-steel.md)** | Iron ore or mined steel, limestone and charcoal to pig iron, about 250 kg a day, with furnace gas to spare | 16 by 12 | In stages | Iron smelting |
 | **Steel converter**, **open hearth** | Pig iron and scrap to steel billets, ten to a heat: on liquid oxygen, or on furnace gas | 5 by 5, 10 by 6 | In stages | Steelmaking |
 | **[Cell room, cell hall](../../docs/player-guide/salt-and-chlorine.md)** | Brine and electricity to chlorine, caustic soda and hydrogen | 6 by 4, 12 by 6 | 280 or 760 steel, cement, cell membranes, feed pumps, components | Cell halls |
+| **Mercury hall** | A cell hall with mercury for membranes | 8 by 5 | 420 steel, 90 cement, 40 mercury, 1 feed pump, 7 components | Cell halls |
 | **Salt pan**, **brine saturator** | Salt from the sea by the sun; salt and water to brine | 7 by 7, 3 by 3 | 60 wood; 180 steel, 30 cement, 3 components | Cell halls |
 | **Chlorine absorber**, **acid burner** | Chlorine to bleach, catching leaks; chlorine and hydrogen to hydrochloric acid | 2 by 2 each | 120 steel, 3 components; 90 steel, 60 charcoal, 3 components | Cell halls |
 | **Works boiler** | Wood, charcoal or chemfuel to high steam, about 20 kW; with D'thorga Industry coal or town gas, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |

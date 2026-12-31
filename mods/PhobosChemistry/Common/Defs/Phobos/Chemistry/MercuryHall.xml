@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The mercury hall and what its air does (Chemistry 0.50.0, slice hm-s7.5; docs/development/machines-and-chemistry/cell-hall.md, HM168 to HM176). What it makes is in Plant_MercuryHall.xml.
+       On the build menu only while the setting "Mercury cells may be built" is on. Costs, work, weights and hit points are authored. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_MercuryHall</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis HG-12 mercury hall</label>
+    <description>Six long cells where mercury does the work of a membrane: about 85 kg of chlorine, 96 kg of caustic soda and 2.4 kg of hydrogen a day, out of 140 kg of salt and 12 kW. The caustic leaves strong enough for drums, hard brine does no harm, and there is no membrane to buy.\n\nIt loses some 13 g of mercury a day into the ground, where it stays. Whoever works beside the cells breathes it: first their hands tremble, then worse, and it takes months to clear. A sealed helmet keeps it out, a mask does not. You choose who works here. In our experience the choice says a great deal about a company.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/MercuryHall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8,5)</drawSize>
+    </graphicData>
+    <size>(8,5)</size>
+    <placeWorkers><li>Phobos.Framework.Plants.PlaceWorker_PhobosMercuryCells</li></placeWorkers>
+    <statBases>
+      <MaxHitPoints>700</MaxHitPoints>
+      <WorkToBuild>22000</WorkToBuild>
+      <Mass>4200</Mass>
+    </statBases>
+    <costList><Steel>420</Steel><PhobosCement>90</PhobosCement><PhobosMercury>40</PhobosMercury><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump><ComponentIndustrial>7</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>164.5</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>100</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_MercuryHall</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosMercuryHall">
+        <keptBy><li>skimming</li><li>seals</li></keptBy>
+        <poolKilograms>2</poolKilograms>
+        <spillKilograms>10</spillKilograms>
+        <gives>PhobosChemistry_Mercurialism</gives>
+        <perHour>0.01</perHour>
+        <reach>2</reach>
+      </li>
+    </comps>
+    <modExtensions>
+      <!-- Between the cell room's rectifier and the great hall's: judged, not measured (HM157). -->
+      <li Class="Phobos.Radio.RadioNoiseExtension" MayRequire="PhobosDthorga.RadioFramework">
+        <noiseDbmAt1m>-64</noiseDbmAt1m>
+        <kind>SteadyHash</kind>
+        <why>its rectifiers</why>
+        <noiseWhen>PowerOn</noiseWhen>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/CellHallParts</texPath>
+        <sheetSize>(984,1300)</sheetSize>
+        <parts>
+          <li><name>header</name><region>(8,8,768,215)</region><size>(4,1.121)</size></li>
+          <li><name>busbar</name><region>(8,240,768,60)</region><size>(4,0.312)</size></li>
+          <li><name>membraneCell</name><region>(8,316,180,384)</region><size>(0.939,2)</size></li>
+          <li><name>mercuryCell</name><region>(206,316,144,576)</region><size>(0.748,3)</size></li>
+          <li><name>rectifier</name><region>(368,316,384,307)</region><size>(2,1.6)</size></li>
+          <li><name>paving</name><region>(8,908,576,384)</region><size>(3,2)</size></li>
+          <li><name>evaporator</name><region>(602,908,365,365)</region><size>(1.9,1.9)</size></li>
+        </parts>
+        <pieces>
+          <li><part>paving</part><at>(-2.5,1.5)</at><count>2</count><step>(5,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(-2.5,-1.5)</at><count>2</count><step>(5,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(0,1.5)</at><order>0</order></li>
+          <li><part>paving</part><at>(0,-1.5)</at><order>0</order></li>
+          <li><part>paving</part><at>(-2.5,0)</at><count>2</count><step>(5,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(0,0)</at><order>0</order></li>
+          <li><part>busbar</part><at>(1.05,-2)</at><order>1</order></li>
+          <li><part>rectifier</part><at>(-2.85,1.35)</at><order>2</order></li>
+          <li><part>rectifier</part><at>(-2.85,-1.25)</at><order>2</order></li>
+          <li><part>mercuryCell</part><at>(-1.25,-0.25)</at><count>6</count><step>(0.92,0)</step><order>2</order></li>
+          <li><part>header</part><at>(1.05,1.8)</at><order>3</order></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- HM171. A slow poisoning by hours spent beside the cells. The stages say the same figures as MercuryRule. It comes at a hundredth an hour and goes at half a hundredth a day, a little faster under
+       a doctor's care. Tremor, shyness and temper are the real illness's signs; every rate and strength here is authored. -->
+  <HediffDef>
+    <defName>PhobosChemistry_Mercurialism</defName>
+    <label>mercury poisoning</label>
+    <labelNoun>mercury poisoning</labelNoun>
+    <description>Mercury breathed in over many hours beside open cells. First the hands tremble, then the whole body shakes and the temper goes. It leaves by itself, over months, once the person is kept away from it. A doctor's care helps a little. Somebody who gets very ill keeps a tremor for good.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.78, 0.85)</defaultLabelColor>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <tendable>true</tendable>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.005</severityPerDay></li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>72</baseTendDurationHours>
+        <severityPerDayTended>-0.005</severityPerDayTended>
+      </li>
+      <li Class="Phobos.Framework.Plants.HediffCompProperties_PhobosMercury"><clearsPerDay>0.005</clearsPerDay></li>
+      <li Class="Phobos.Framework.Health.HediffCompProperties_PhobosLeavesLasting">
+        <lasting>PhobosChemistry_MercuryTremor</lasting>
+        <fromSeverity>0.7</fromSeverity>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>trace</label>
+        <becomeVisible>false</becomeVisible>
+      </li>
+      <li>
+        <minSeverity>0.2</minSeverity>
+        <label>trembling hands</label>
+        <capMods><li><capacity>Manipulation</capacity><offset>-0.08</offset></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.45</minSeverity>
+        <label>shakes and temper</label>
+        <capMods>
+          <li><capacity>Manipulation</capacity><offset>-0.2</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.05</offset></li>
+        </capMods>
+        <statOffsets><MentalBreakThreshold>0.06</MentalBreakThreshold></statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.7</minSeverity>
+        <label>badly poisoned</label>
+        <capMods>
+          <li><capacity>Manipulation</capacity><offset>-0.4</offset></li>
+          <li><capacity>Talking</capacity><offset>-0.25</offset></li>
+          <li><capacity>Consciousness</capacity><offset>-0.15</offset></li>
+        </capMods>
+        <statOffsets><MentalBreakThreshold>0.12</MentalBreakThreshold></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PhobosChemistry_MercuryTremor</defName>
+    <label>lasting tremor</label>
+    <labelNoun>a lasting tremor</labelNoun>
+    <description>The mercury is long gone. The hands never quite stopped shaking. A healer mech serum puts it right.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.7, 0.75)</defaultLabelColor>
+    <initialSeverity>0.1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>true</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods><li><capacity>Manipulation</capacity><offset>-0.08</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

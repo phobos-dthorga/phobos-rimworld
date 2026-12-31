@@ -449,5 +449,8 @@ public sealed class Window_PhobosPlant : KitPanel
             TooltipHandler.TipRegion(row, line == null ? tip : line + "\n\n" + tip);
         }
         y += row.height + 2f;
+        if (!tended || !comp.Tending.ByHand) return;
+        comp.Tending.Keeping.Draw(new Rect(8f, y, width - 14f, 24f));
+        y += 28f;
     }
 }

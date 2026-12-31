@@ -348,7 +348,6 @@
       "name": "The cell hall: chlorine, caustic soda and hydrogen from brine, by membrane or mercury cells, with salt and brine of our own, bleach and hydrochloric acid",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
-      "waits": ["the mercury hall alone (hm-s7.5) is not built; it has its go and its two cards"],
       "rows": ["HM50-HM61", "HM72", "HM140-HM176"],
       "pieces": [
         {
@@ -387,7 +386,9 @@
           "id": "hm-s7.5",
           "name": "The mercury hall: cheaper, harm to its workers from the first day, a tally of mercury for the ground, and its setting",
           "rows": ["HM72", "HM168-HM176"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/", "record: docs/development/systems/health-layer.md"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/", "record: docs/development/systems/health-layer.md"],
+          "tests": ["4247", "4248", "4249", "4250", "4251", "4252", "4253", "4254"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1056.0"}, {"mod": "PhobosChemistry", "version": "0.50.0"}]
         },
         {
           "id": "hm-s7.6",

@@ -779,6 +779,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         // Lifted to be set down again, mending under way goes along (Framework 0.959.0).
         if (!BuildingWorks.GoesAlong(parent)) Mending.StopWork(map);
         Turnaround.Despawned(map);
+        Tending.Keeping.Gone();
         sounds?.End();
         foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(map, kind).Remove(this);
         MapComponent_PhobosFx.For(map)?.RemoveSource(parent);
@@ -853,6 +854,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         TroubleLamp();
         sounds?.Look(hours);
         if (!plant.Stopped) Mending.Look();
+        Tending.Keeping.Look((int)(hours * GenDate.TicksPerHour));
         if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
     }
 
@@ -1183,6 +1185,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         if (Turnaround.StageLine() is { } turnaround) text.AppendLine(turnaround);
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (Tending.InspectLine() is { } tending) text.AppendLine(tending);
+        if (Tending.Keeping.InspectLine() is { } keeper) text.AppendLine(keeper);
         foreach (string? trouble in linkTrouble)
         {
             if (trouble != null) text.AppendLine(trouble);

@@ -4,6 +4,23 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.50.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1056.0. The mercury hall, the last of the cell halls: this mod's part of slice hm-s7.5 (docs/development/machines-and-chemistry/cell-hall.md, HM168 to HM176), on the owner's go of 31 Dec 2026 and their two cards of 1 Jan 2027. Costs, rates, the illness and every text are the agent's, for the owner to revise. The owner picked its painted parts, which are AI-generated. Its setting is D'thorga Framework's.
+
+### Added
+
+- **A mercury hall makes chlorine and caustic soda cheaply, and poisons whoever works beside it.** The Amortis HG-12 needs no membranes and no soda ash, and fills drums of caustic soda with no evaporator. It takes 12 kW.
+- **Mercury poisoning**: trembling hands, then shakes and a short temper, then worse. It comes with hours beside the cells and takes months to clear. A sealed helmet stops it, a mask does not.
+- **It loses mercury into the ground**, about 13 g a day, and its line counts every gram. Good care halves it.
+- **Mercury**, sold by towns, bulk goods caravans and bulk goods ships.
+- **A blast furnace can have one person kept at it too**, a colonist, a slave or a prisoner, so that it stays alight through a siege.
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before going back, take down mercury halls and sell or use up mercury. Mercury poisoning goes with this version.
+
 ## [0.49.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1055.0. A cell hall that parts salt water into chlorine, caustic soda and hydrogen, its salt and brine, and what its chlorine becomes: slice hm-s7.1, slice hm-s7.2, slice hm-s7.3 and slice hm-s7.4, with the words of slice hm-s7.6 (docs/development/machines-and-chemistry/cell-hall.md, HM140 to HM167), on the owner's go of 31 Dec 2026 and their card that bleach, acid and chlorine each have a use from the first day. Costs, rates, wear and every text are the agent's, for the owner to revise. The owner picked the painted pictures, which are AI-generated; the salt pan, the brine bore and the evaporator were put together by script. No setting is added, removed or given a new default.

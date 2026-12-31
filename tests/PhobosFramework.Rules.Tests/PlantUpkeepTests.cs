@@ -203,6 +203,7 @@ public class PlantUpkeepTests
         ["PhobosPlant_LimeKiln"] = ("draw", "PhobosMatter_Quicklime", "burner"),
         ["PhobosPlant_HydrogenCell"] = ("stack", "PhobosMatter_Hydrogen", ""),
         ["PhobosPlant_CellHall"] = ("stack", "PhobosMatter_Chlorine", ""),
+        ["PhobosPlant_MercuryHall"] = ("stack", "PhobosMatter_Chlorine", ""),
         ["PhobosPlant_AirSeparator"] = ("beds", "PhobosMatter_Nitrogen", ""),
         ["PhobosPlant_AmmoniaConverter"] = ("drain", "PhobosMatter_LiquidAmmonia", ""),
         ["PhobosPlant_UreaWorks"] = ("pour", "PhobosMatter_Urea", ""),

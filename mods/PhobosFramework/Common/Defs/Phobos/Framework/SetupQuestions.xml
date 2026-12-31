@@ -460,6 +460,17 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MercuryCells</defName>
+    <label>May mercury cells be built?</label>
+    <description>A mercury hall is the cheap way to chlorine and caustic soda. It slowly poisons whoever works at it, colonist, slave or prisoner, and it loses mercury into the ground for good. Nothing happens unless you build one. Off, it is not on the build menu.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>84.7</order>
+    <gentle>false</gentle>
+    <whenMods><li>PhobosDthorga.Chemistry</li></whenMods>
+    <setting>framework.mercuryCellsMayBeBuilt</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_WorksSmokeIll</defName>
     <label>Should a works' smoke make people ill?</label>
     <description>Boiler houses, arc furnaces and other smoky works leave smoke at home until a stack lifts it away. If you want it harsher, people who spend weeks in it cough, and in the end have asthma. Off, they only dislike it.</description>

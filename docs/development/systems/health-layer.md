@@ -199,7 +199,7 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
 
 - **[`HediffCompProperties_PhobosTreatment`][r1]**: `lingerTicks`. Given through [`MedicalTreatment`][r2].
 - **[`HediffCompProperties_PhobosLeavesLasting`][r3]**: `lasting`, `fromSeverity`, `flag`. Its `ConfigErrors` refuses a missing
-  `lasting`.
+  `lasting`. Medical's burned eye and, since Chemistry 0.50.0, mercury poisoning's tremor use it.
 - **`PhobosFieldCare`**, a `ReservationLayerDef` (`Defs/Phobos/Framework/FieldCare.xml`), used through [`FieldCare`][r4].
 - **[`CompPhobosPatient`][r5]**: never written in XML; put on by the start-up sweep.
 - **C# services, no XML**: [`Patients`][r6], [`Doctors`][r7], [`ConditionDanger`][r8] and [`ConditionDangerRule`][r9],

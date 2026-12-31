@@ -88,6 +88,16 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- Bought, never made: towns and bulk traders sell it by lines of its own (Patches/Traders_CellHall.xml; HM169). -->
+  <ThingDef ParentName="PhobosChemistry_CellGoodBase">
+    <defName>PhobosMercury</defName>
+    <label>mercury</label>
+    <tradeTags Inherit="False" />
+    <description>A kilogram of liquid metal in a small iron flask: three good spoonfuls. A mercury hall is filled with it, and loses it, and buys more. Shut in its flask it harms nobody.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/Mercury</texPath></graphicData>
+    <statBases><MarketValue>8</MarketValue></statBases>
+  </ThingDef>
+
   <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
     <defName>PhobosChemistry_CellMembrane</defName>
     <graphicData>

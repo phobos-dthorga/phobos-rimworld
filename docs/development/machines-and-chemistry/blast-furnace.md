@@ -185,7 +185,7 @@ The owner's go is of 31 Dec 2026, by card. **Their card on tapping** [O, 1 Jan 2
 | HM221 | No radio noise of their own: they are motors and fire, and no arc | - |
 | HM222 | Char, with D'thorga Industry | **Not briquettes** [A]: they crumble, and could not hold the charge up |
 
-**Left open:** another mod's coal (HM223); and a prisoner kept at the hearth, which comes with the mercury hall's order for prisoners (hm-s7.5, by card of 1 Jan 2027).
+**Left open:** another mod's coal (HM223). A prisoner kept at the hearth came with the mercury hall (Framework 0.1056.0; HM172 in [the cell hall](cell-hall.md#as-built-the-mercury-hall-1-jan-2027)).
 
 ## The four questions, for the chain as a whole
 

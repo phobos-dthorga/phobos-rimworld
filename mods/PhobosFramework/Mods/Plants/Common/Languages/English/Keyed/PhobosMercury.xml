@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Somebody kept at a machine, and a hall of mercury cells (Framework 0.1056.0; docs/development/machines-and-chemistry/cell-hall.md, HM168 to HM176). -->
+  <PhobosKept_Report>kept at {MACHINE}.</PhobosKept_Report>
+  <PhobosKept_Anybody>Anybody who does basic work</PhobosKept_Anybody>
+  <PhobosKept_Prisoner>prisoner</PhobosKept_Prisoner>
+  <PhobosKept_Slave>slave</PhobosKept_Slave>
+  <PhobosKept_Colonist>colonist</PhobosKept_Colonist>
+  <PhobosKept_Option>{NAME} ({KIND})</PhobosKept_Option>
+  <PhobosKept_RowAnybody>Done by: anybody</PhobosKept_RowAnybody>
+  <PhobosKept_Row>Done by: {NAME} alone</PhobosKept_Row>
+  <PhobosKept_Tip>Who does this work. Choose one person, and nobody else does it unless you tell them to.
+
+A colonist or a slave comes to it with their other basic work. A prisoner is let out of the cell when it wants doing, between 6 and 22 o'clock, and walks back when it is done. A prisoner also lights the machine and brings what it lacks.
+
+Keep a colonist within 30 cells of a prisoner who is out. After half an hour with nobody near you get a warning. After an hour they run.</PhobosKept_Tip>
+  <PhobosKept_Inspect>Kept at it: {NAME}</PhobosKept_Inspect>
+  <PhobosKept_Unwatched>Nobody is watching {NAME} at the {MACHINE}. In another half hour they will run.</PhobosKept_Unwatched>
+  <PhobosMercury_Lost>Mercury lost to the ground: {ALL} g in all, {YESTERDAY} g yesterday.</PhobosMercury_Lost>
+  <PhobosMercury_tremor>{NAME}'s hands have begun to tremble. It is the mercury in the air by the {HALL}. Kept away from it, they recover, slowly.</PhobosMercury_tremor>
+  <PhobosMercury_shakes>{NAME} shakes and flies into a temper over nothing. The mercury from the {HALL} is getting to them. Keep them away from it.</PhobosMercury_shakes>
+  <PhobosMercury_severe>{NAME} is badly poisoned with mercury from the {HALL}. From here on some of the tremor stays for good.</PhobosMercury_severe>
+  <PhobosMercury_Clears>Gone after about {DAYS} days away from the mercury.</PhobosMercury_Clears>
+</LanguageData>

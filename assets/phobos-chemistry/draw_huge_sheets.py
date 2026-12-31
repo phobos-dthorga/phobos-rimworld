@@ -136,6 +136,11 @@ def hall(wide, high):
     if wide == 6:
         return pieces + [("busbar", (3.9, 3.55), 1, 1, None), ("rectifier", (1.1, 2.75), 2, 1, None), ("membraneCell", (2.65, 2.45), 2, 4, (0.92, 0)), ("header", (3.95, 0.75), 3, 1, None),
                          ("evaporator", (1.1, 1), 2, 1, None, "PhobosChemistry_UpgradeEvaporator")]
+    if wide == 8:
+        # The mercury hall: its own cells, on slabs that lie over one another under them.
+        slabs = [("paving", (1.5, middle), 0, 2, (5, 0)) for middle in (1, 4)] + [("paving", (4, middle), 0, 1, None) for middle in (1, 4)] + [("paving", (1.5, 2.5), 0, 2, (5, 0)), ("paving", (4, 2.5), 0, 1, None)]
+        return slabs + [("busbar", (5.05, 4.5), 1, 1, None), ("rectifier", (1.15, 1.15), 2, 1, None), ("rectifier", (1.15, 3.75), 2, 1, None),
+                        ("mercuryCell", (2.75, 2.75), 2, 6, (0.92, 0)), ("header", (5.05, 0.7), 3, 1, None)]
     return pieces + [("busbar", (5.2, 0.3), 1, 2, (4, 0)), ("busbar", (5.2, 5.7), 1, 2, (4, 0)), ("rectifier", (1.15, 1.05), 2, 1, None), ("rectifier", (1.15, 4.95), 2, 1, None),
                      ("membraneCell", (2.95, 1.45), 2, 10, (0.94, 0)), ("membraneCell", (2.95, 4.55), 2, 10, (0.94, 0)), ("header", (5.2, 3), 3, 2, (4, 0)),
                      ("evaporator", (1.1, 3), 2, 1, None, "PhobosChemistry_UpgradeEvaporator")]
@@ -197,7 +202,7 @@ SHEETS = {
             "evaporator": ((602, 908), evaporator, (1.9, 1.9)),
         },
         "pieces": hall(12, 6),
-        "smaller": {"CellRoom": (6, 4)},
+        "smaller": {"CellRoom": (6, 4), "MercuryHall": (8, 5)},
     },
 }
 
@@ -292,7 +297,7 @@ def main(argv=None):
             if not args.out:
                 record(whole, painted.format(what="The whole machine, put together from its parts, for its blueprint and icon."), spec["sources"])
             others = [(f"{name}{length}", (length, spec["footprint"][1]), pieces, f"{length} cells long", CALLED.get(f"{name}{length}")) for length, pieces in spec.get("lengths", {}).items()]
-            others += [(other, size, hall(*size), f"at {size[0]} cells by {size[1]}", None) for other, size in spec.get("smaller", {}).items()]
+            others += [(other, size, hall(*size), ("with mercury cells in place of the membrane cells, " if other == "MercuryHall" else "") + f"at {size[0]} cells by {size[1]}", None) for other, size in spec.get("smaller", {}).items()]
             for other, size, pieces, how, called in others:
                 shorter = {**spec, "footprint": size, "pieces": pieces}
                 (layouts / f"{other}.xml").write_text(build(name, shorter)[1].replace(f"PhobosChemistry_{name}<", f"PhobosChemistry_{called or other}<").replace(

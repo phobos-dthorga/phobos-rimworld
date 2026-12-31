@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Somebody kept at a machine by the player's order (Framework 0.1056.0, slice hm-s7.5; docs/development/machines-and-chemistry/cell-hall.md, HM172). What each feels about it is authored. -->
+  <DutyDef>
+    <defName>PhobosFramework_KeptAtWork</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="Phobos.Framework.Plants.JobGiver_PhobosKeptAtWork" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- A prisoner's own, each time they come back to the cell. -->
+  <ThoughtDef>
+    <defName>PhobosFramework_MadeToWork</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>made to work</label>
+        <description>They take me out of the cell, stand me in front of their machine and wait. Nobody asked me.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- A colonist's, who saw it with their own eyes. -->
+  <ThoughtDef>
+    <defName>PhobosFramework_SawPoisonedPrisoner</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+    <nullifyingHediffs>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
+    </nullifyingHediffs>
+    <stages>
+      <li>
+        <label>saw somebody worked sick</label>
+        <description>Their hands were shaking so much they could hardly hold the tool. We sent them back in anyway.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HistoryEventDef>
+    <defName>PhobosFramework_PoisonedOurPeople</defName>
+    <label>worked one of our people sick</label>
+  </HistoryEventDef>
+</Defs>

@@ -3777,6 +3777,14 @@
       ],
       "note": "towns, bulk caravans and bulk goods ships (Chemistry 0.49.0, HM167; Traders_CellHall.xml)"
     },
+    "PhobosMercury": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "towns, bulk caravans and bulk goods ships (Chemistry 0.50.0, HM169; Traders_CellHall.xml): nobody makes it at home, so a mercury hall lives by trade"
+    },
     "PhobosChlorine": {
       "sellers": [
         "Base_Outlander_Standard",

@@ -19,6 +19,7 @@ makes forged parts better, and water nobody falls ill from. It comes with **D'th
 - **Chlorine always leaks from worn seals, and from a hall that is badly hit.** No setting stops it. You are told first.
 - **Untreated brine spoils membranes three times as fast.** Keep the saturator in soda ash.
 - **The great hall draws 18 kW**, more than one large generator hall gives. Start with the cell room.
+- **A mercury hall poisons whoever works beside it, slowly.** It needs no membranes and it stands on your choice alone.
 - **Caustic soda comes in drums only with an evaporator**, which needs low steam. Without one it goes by pipe alone.
 - **With Dubs Bad Hygiene**, the saturator, the absorber and the burner must be on your plumbing. Without it each has a well.
 
@@ -74,6 +75,48 @@ Worn membranes and anodes make each kilogram cost more electricity. Its **adjust
 [low steam](chemistry.md#heat-mains) and fills half-strength caustic soda into drums: about 350 kg a day from a great hall. It takes about 6 kW of steam
 there, and 2 kW in a cell room.
 
+## The mercury hall
+
+**The cheap way, and the grim one.** Mercury does the work of a membrane, so there is no membrane to buy and no soda ash to bring. Somebody pays for that.
+
+| | |
+| --- | --- |
+| **Size and power** | 8 by 5, 12 kW |
+| **It makes a day** | 85 kg of chlorine, 96 kg of caustic soda and 2.4 kg of hydrogen, from 140 kg of salt |
+| **Costs** | 420 steel, 90 cement, 40 mercury, 1 feed pump, 7 components |
+
+- **Its caustic soda goes straight into drums.** It needs no evaporator.
+- **Each kilogram takes a fifth more electricity** than in a cell hall.
+- **Mercury** comes from traders only: towns, bulk goods caravans and bulk goods ships.
+- **It loses about 13 g of mercury a day into the ground**, half as much if kept perfectly and twice if nobody cares for it. Its line counts every gram, and
+  the count stays when you take the hall down. Nothing grows worse from it yet.
+- **It takes 2 kg of fresh mercury** about every 150 days. A builder adds it.
+
+### What it does to people
+
+Whoever stands within two cells of a working hall breathes mercury. Every hour adds a little, and it leaves very slowly.
+
+| How far | What you see | Away from it, gone in |
+| --- | --- | --- |
+| **Trembling hands** | Handiwork a little worse. After about ten days of being the only one who skims | 40 days |
+| **Shakes and temper** | Handiwork much worse, and closer to a breakdown | 90 days |
+| **Badly poisoned** | Speech goes too. A slight tremor then stays for good | 140 days or more |
+
+- **A sealed helmet stops it. An ordinary mask does not.**
+- **It kills nobody by itself**, and a doctor's care clears it somewhat faster.
+- **Let people take turns.** Two people take three times as long to begin trembling as one alone. Five who share the skimming never do.
+- **It is not on your build menu?** Mod settings, D'thorga Framework, **Mercury cells may be built**. It starts on.
+
+### Who skims it
+
+The cells want skimming about twice a day, an hour or more each time, by anybody who does basic work. In the hall's window, under **skimming**, choose
+**Done by** and one person to have them alone do it: a colonist, a slave or a **prisoner**.
+
+- **A prisoner walks out of the cell when there is something to do**, between 6 and 22 o'clock, and back when it is done.
+- **Keep a colonist within 30 cells of them.** After half an hour with nobody near you are warned, and after an hour they run.
+- **People notice.** The prisoner minds it for a day. A colonist who sees a slave or prisoner at it with shaking hands thinks worse of the colony for two days.
+- **A prisoner who was made ill there and gets home tells their own people.** You lose 15 goodwill, once.
+
 ## Chlorine gets out
 
 - **Seals below two fifths leak a little**, and more as they go. The hall's line says how much, and an alert names it.
@@ -109,6 +152,7 @@ Nobody has to order any of this. It is taken from your stockpiles, and none of i
 - Hydrogen and chlorine together can explode. Ours do not.
 
 <!-- guide covers: PhobosChemistry_CellRoom, PhobosChemistry_CellHall, PhobosChemistry_CellMembrane, PhobosResearch_CellHalls, PhobosCausticSoda at the-cell-hall -->
+<!-- guide covers: PhobosChemistry_MercuryHall, PhobosMercury at the-mercury-hall -->
 <!-- guide covers: PhobosSalt, PhobosChemistry_SaltPan at salt -->
 <!-- guide covers: PhobosChemistry_BrineSaturator, PhobosChemistry_UpgradeBrineBore, PhobosChemistry_PipeBrine*, PhobosChemistry_PipesBrine, PhobosChemistry_ValveBrine, PhobosLiquid_Brine at the-brine-saturator -->
 <!-- guide covers: PhobosChemistry_UpgradeEvaporator, PhobosChemistry_PipeCaustic*, PhobosChemistry_PipesCaustic, PhobosChemistry_ValveCaustic, PhobosLiquid_Caustic at the-evaporator -->
