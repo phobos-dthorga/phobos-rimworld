@@ -59,4 +59,18 @@
     <label>shares struck out</label>
     <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosSharesStruckOut</workerClass>
   </IncidentDef>
+
+  <!-- What holders of the colony ask for (Radio 0.631.0; SX24): an ordinary small event any storyteller may pick for a home, and only while somebody holds a tenth
+       or more of the colony and is truly short of something, or at war. Its chance is an ask's [A]. -->
+  <IncidentDef ParentName="PhobosRadio_ShareFateBase">
+    <defName>PhobosRadio_HolderAsksIncident</defName>
+    <label>a holder of the colony asks for something</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosHolderAsks</workerClass>
+    <minRefireDays>10</minRefireDays>
+  </IncidentDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_HolderAsks</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosHolderAsks</letterClass>
+  </LetterDef>
 </Defs>

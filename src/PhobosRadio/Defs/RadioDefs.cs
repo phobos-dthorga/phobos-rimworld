@@ -1553,6 +1553,9 @@ public class RadioRulesDef : Def
     public EconomyFigures economy = new();
     /// <summary>The share market's figures (Radio 0.630.0; docs/development/world/stock-market.md, SX2 to SX13), every one the agent's [A] for the owner to tune.</summary>
     public ShareFigures shares = new();
+    /// <summary>The figures of shares in the colony itself (Radio 0.631.0, SX21 to SX25) and of betting and its habit (SX26 to SX36), the agent's [A] but where they say so.</summary>
+    public ColonyShareFigures colonyShares = new();
+    public BetFigures bets = new();
     /// <summary>World industry's town sums and deals (Radio 0.518.0; docs/development/world-industry.md, slice 1, watch only), every one the agent's [A]
     /// for the owner to tune, as the Framework's rules default them.</summary>
     public Phobos.Framework.Rules.GoodsTownFigures industryTowns = new();

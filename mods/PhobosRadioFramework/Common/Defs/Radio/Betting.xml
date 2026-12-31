@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Betting and the habit it can grow into (Radio 0.631.0; docs/development/world/stock-market.md, slices sx-s8 and sx-s9). Colonists fill a slip as recreation, at a
+       table or at the board; the habit, the talk that helps and the break are SX34 to SX36. Every figure is authored [A] but those the owner picked by card. -->
+
+  <JoyKindDef>
+    <defName>PhobosRadio_Betting</defName>
+    <label>betting</label>
+  </JoyKindDef>
+
+  <JobDef>
+    <defName>PhobosRadio_FillSlip</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosFillSlip</driverClass>
+    <reportString>filling in a betting slip.</reportString>
+    <joyDuration>1500</joyDuration>
+    <joyMaxParticipants>8</joyMaxParticipants>
+    <joyGainRate>1</joyGainRate>
+    <joyKind>PhobosRadio_Betting</joyKind>
+    <casualInterruptible>true</casualInterruptible>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_FillSlip</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosFillSlip</giverClass>
+    <baseChance>1.5</baseChance>
+    <jobDef>PhobosRadio_FillSlip</jobDef>
+    <joyKind>PhobosRadio_Betting</joyKind>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_BettingBoard</defName>
+    <label>betting board</label>
+    <description>A board of ivory flaps in a dark wooden frame, under a green lamp: the questions people are betting on, and how much silver is on each side. Slips are tucked behind a brass rail along its foot. Colonists gather before it in the first five days of a quadrum, while the books are open. Betting is better fun here than at a table, and several can do it together. Needs an account at a town with an exchange.</description>
+    <thingClass>Building</thingClass>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_RadioGoods</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/BettingBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
+      <shadowData>
+        <volume>(1.8,0.6,0.3)</volume>
+        <offset>(0,0,-0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>14</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>1</Beauty>
+      <JoyGainFactor>1.25</JoyGainFactor>
+    </statBases>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Steel>15</Steel>
+    </costList>
+    <building>
+      <joyKind>PhobosRadio_Betting</joyKind>
+      <paintable>false</paintable>
+    </building>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <!-- A win or a loss is felt for a day (SX33). -->
+  <ThoughtDef>
+    <defName>PhobosRadio_WonBet</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>won a bet</label>
+        <description>I said so, didn't I? I put silver on it and I was right.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_LostBet</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>lost a bet</label>
+        <description>I was so sure of it. That silver is gone.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_TalkedBetting</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>sat with me when I couldn't stop</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- The habit wants its bet (SX35). A stage milder for three days after a talk. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_WantsToBet</defName>
+    <workerClass>Phobos.Radio.Services.ThoughtWorker_PhobosWantsToBet</workerClass>
+    <stages>
+      <li>
+        <label>thinking about a bet</label>
+        <description>I keep working out what I would put silver on. One more, a small one, and I'd be square.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>wants to bet</label>
+        <description>I can't settle to anything. If I could put something down I'd feel right again, I know I would.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>has to bet</label>
+        <description>It's all I think of. I lie awake counting what I've lost and how I could win it back.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>PhobosRadio_BettingHabit</defName>
+    <label>betting habit</label>
+    <description>Betting has stopped being only fun. It grew from how often they bet and how much they lost. It makes them low when they can't bet, and at a breakdown they may take silver from the store to stake it.\n\nTime away from betting helps, and so does somebody who sits with them, best of all a friend. You can keep them from betting in the Market, under Betting, on the page Your people.</description>
+    <hediffClass>Hediff</hediffClass>
+    <defaultLabelColor>(0.85, 0.70, 0.45)</defaultLabelColor>
+    <initialSeverity>0.2</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <makesSickThought>false</makesSickThought>
+    <stages>
+      <li>
+        <label>bets more than they meant to</label>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity>
+        <label>can't leave it alone</label>
+      </li>
+      <li>
+        <minSeverity>0.8</minSeverity>
+        <label>it rules their days</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Somebody to talk to (SX36): any doctor, and friends among their hauling. -->
+  <JobDef>
+    <defName>PhobosRadio_TalkBetting</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosTalkBetting</driverClass>
+    <reportString>talking with TargetA about betting.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_TalkBettingDoctor</defName>
+    <label>talk with somebody about their betting</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosTalkBetting</giverClass>
+    <workType>Doctor</workType>
+    <verb>talk with</verb>
+    <gerund>talking with</gerund>
+    <priorityInType>24</priorityInType>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_TalkBettingFriend</defName>
+    <label>talk with a friend about their betting</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosTalkBetting</giverClass>
+    <workType>Hauling</workType>
+    <verb>talk with</verb>
+    <gerund>talking with</gerund>
+    <priorityInType>119</priorityInType>
+  </WorkGiverDef>
+
+  <!-- One more kind of the game's own major breaks (SX35). -->
+  <JobDef>
+    <defName>PhobosRadio_TakeStake</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosTakeStake</driverClass>
+    <reportString>taking silver to bet with.</reportString>
+    <playerInterruptible>false</playerInterruptible>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <MentalBreakDef>
+    <defName>PhobosRadio_TakeStake</defName>
+    <label>take silver to bet</label>
+    <mentalState>Wander_Sad</mentalState>
+    <workerClass>Phobos.Radio.Work.MentalBreakWorker_PhobosTakeStake</workerClass>
+    <baseCommonality>0.8</baseCommonality>
+    <intensity>Major</intensity>
+  </MentalBreakDef>
+</Defs>

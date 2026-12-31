@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.630.2, built 1 January 2027 for House D'thorga.
+Version 0.631.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -83,7 +83,8 @@ settings.** Start at [Radio](../../docs/player-guide/radio.md).
 | [Radio](../../docs/player-guide/radio.md) | Hand-helds on VHF and UHF, the base station and the radio terminal, coax and hardline, whip, ground-plane and mast antennas, linear amplifiers, station batteries and solar, and a remote gun turret watched from a station. A link budget for every contact, both ways; coverage painted on the map; the Net and Waterfall tabs; the "In touch with home" mood |
 | [Talking on the radio](../../docs/player-guide/radio-people.md) | Calling factions for a trader, military aid, peace or a check-in; radio watch and standing orders; calls for help and sightings, passed on by whoever hears them; advice by radio from your own people or another faction's doctor or mechanic; trading by radio and the evening trade net; chats, a radio friend, callsigns and School of the Air (Biotech); guests and prisoners on the air; pirate and propaganda stations (Ideology); strange signals at night (Anomaly, off); a machine mind that keeps the watch |
 | [Towns and neighbours](../../docs/player-guide/radio-towns.md) | Each town's own radios, its past and its years; towns that save up, lose masts and change hands; neighbours who ask for your doctor or mechanic, by radio or by runner; favours owed to you |
-| [The Market](../../docs/player-guide/market.md) | Shares in towns and papers of factions, bought through your credit union at prices that follow what each town really had left over; a board of flaps, a map of markets, and what war and conquest do to what you hold |
+| [The Market](../../docs/player-guide/market.md) | Shares in towns and papers of factions, bought through your credit union at prices that follow what each town really had left over; a board of flaps, a map of markets, and what war and conquest do to what you hold. **Shares in your colony** sells a part of your own, and **Holders can rule you** (off) gives those holders power |
+| [Betting](../../docs/player-guide/betting.md) | Bets on harvests, wars and your own colony, from one pool that what truly happens decides; slips and a betting board for your people. **A betting habit** can grow from it, and there is a way out |
 | [Radio on the road](../../docs/player-guide/radio-convoys.md) | A caravan's, convoy's or aircraft's reach home on the world map, where a tile counts as 1 km for radio and hills between tiles cost signal; repeaters, repeater masts and repeater sites; microwave links, troposcatter and laser heads; road cameras; the slow-scan console; the air and marine bands; calling a loop vehicle for a load |
 | [HF radio](../../docs/player-guide/radio-hf.md) | The HF station on every band from 160 m to 10 m; dipoles, verticals, a long wire, an inverted L, a Yagi beam and a manpack; bands that open by the hour, the season and the sun, and close in a solar flare; HF sets and antennas in vehicles; the Morse key; weak-signal digital; the beacon chain |
 | [Radar, missiles and jamming](../../docs/player-guide/radar.md) | Radar upgrades and passive radar; other factions' flights, and their wars over your region, never at you; the radar's memory; over-the-horizon radar; jamming radios and enemy uplinks |

@@ -2529,6 +2529,21 @@
       ],
       "note": "as the game's combat suppliers sell mortar shells (owner, 14 Dec 2026, card ts-weapons)"
     },
+    "PhobosRadio_BettingBoard": {
+      "sellers": [
+        "Base_Empire_Standard",
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "HB_Station_Hub",
+        "HB_Station_MilitaryPicket",
+        "Orbital_Exotic",
+        "PhobosTrader_RadioDealerCaravan",
+        "PhobosTrader_RadioDealerShop"
+      ],
+      "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
     "PhobosRadio_NewsRack": {
       "sellers": [
         "Base_Empire_Standard",

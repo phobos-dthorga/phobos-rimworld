@@ -1,8 +1,7 @@
 # A stock market, and betting on the world (31 Dec 2026)
 
-**Status (1 Jan 2027):** slices sx-s1 to sx-s4 are built (Signals and Society 0.630.0): prices, buying and selling, what war does to shares, news and exchanges.
-Shares in your own colony, betting and the betting habit (sx-s7 to sx-s9) have the owner's go and come next. **Waits on:** a go for being found out (sx-s5) and for
-betting against a town (sx-s6). Two sketches are left.
+**Status (1 Jan 2027):** built are the market (sx-s1 to sx-s4, Signals and Society 0.630.0), and shares in your own colony, betting and the betting habit (sx-s7 to sx-s9,
+0.631.0). Their test rows, 4130 to 4164, wait for the owner. **Waits on:** a go for being found out (sx-s5) and for betting against a town (sx-s6). Two sketches are left.
 
 **Where it came from:** the living economy's row [EC14](living-economy.md#the-rows), from the owner's words of 9 Dec 2026, "perhaps a stock market even", and
 their card the same day, "yes, ours, a later slice". On 31 Dec 2026 they asked for the full design with question cards.
@@ -32,6 +31,20 @@ replay of the owner's newest save; **[S]** a source says so ([sources](#real-par
 - **Blood** (SX12) is, within a year: a settlement or a caravan of theirs attacked, or one of theirs killed, by the game's own record; or a strike you were known for.
 - **A payout under one silver waits** until it is a whole one. All of a quadrum's payouts into one account are one entry, so one statement.
 - **An old game has prices at once**: the economy's kept outputs give each town up to eight quadrums of past.
+
+**The colony, betting and the habit** (0.631.0), each [A]:
+
+- **An old game has books at once too**: the game's own history of its wealth gives the growth of the last quadrums. Its trade and its dead are not known, so no bet counts those.
+- **A whole faction puts in at most a fourth** of what its towns had left over, so a town's own silver stays the better offer.
+- **What a holder asks is met as any call for supplies is.** Goods are paid for in full; help after a strike is a gift.
+- **A breach ends early** once half the colony is its own again.
+- **Which questions**: at most six an exchange, those whose past says least (nearest a chance of 0.35), one a town, at most two of a kind. The same world always asks the same.
+- **What anybody wins goes to the account it was staked from**, also a colonist's.
+- **Settled slips stay up for a quadrum.** Switching betting off gives open stakes back.
+- **Which question a colonist backs** goes by who they are; which side, by their mood.
+- **The one who sits with them** is a doctor, or a friend among their hauling: the same shape as our other care, and no new work type.
+- **At a break the silver goes on the longest odds open.** With no book open they hold it for the next one.
+- **Not in it**: the trace a bet against yourself leaves (SX31), which comes with sx-s5.
 
 ## What was measured
 
@@ -193,9 +206,13 @@ lives", in "Its own big window (Recommended)". So one window, 1,560 by 920 at th
 - **The board**: dark wood and brass, letters on split flaps that turn over in a wave, and a paper tape along the top.
 - **The map**: the land at night. Each town is a light by its fortunes, its trade runs as lines, news spreads as rings, and the traders and ships you know of move. **Nothing on it is made up.**
 - **On the right, always**: the town picked, its graph with a letter for each cause, what you hold, and the order, whose button says all of it in one sentence.
-- **Drawn with no pictures**: boxes, letters and the kit's soft dot. The scenes `market-board`, `market-frozen` and `market-none` draw the board with the game closed.
+- **Three pages along the head**: Shares, Betting, Your colony.
+- **Betting is a tote board** [O]: the questions, the odds each way on flaps, bars for the silver on each side and a clock to the close. On the right the bet, your slips and your people.
+- **Your colony** is its price, what it earns and owes, a bar of who holds it, and one sentence to sell or buy back.
+- **Drawn with no pictures**: boxes, letters and the kit's soft dot. The scenes `market-board`, `market-frozen`, `market-none`, `market-betting`, `market-slips`, `market-people` and
+  `market-colony` draw it with the game closed.
 
-As first designed, a page in the Ledger; the parts below still hold, and Bets and You come with their slices:
+As first designed, a page in the Ledger; the parts below still hold:
 
 - **Prices**: a row for each town you have heard of, with its price, its date, a small line of its past, and what last moved it. Click for the whole graph, with a mark for each cause.
 - **Yours**: what you hold, what you paid, what it would fetch now, what has been set aside.
@@ -237,7 +254,7 @@ As first designed, a page in the Ledger; the parts below still hold, and Bets an
 - **While the window is open** [A, by hand]: about two hundred letters and sixty strips a frame for the board; two or three soft dots a town in view for the map.
 - To be measured in the game, on the owner's word.
 
-**Pictures: none needed.** The page is drawn from the UI kit, so nothing is added to graphics memory.
+**Pictures: one**, the betting board, 384 px square, about 0.2 MB in graphics memory packed [A, by hand]. The windows are drawn from the UI kit and add nothing.
 
 ## Checked against the other designs
 
@@ -264,9 +281,9 @@ As first designed, a page in the Ledger; the parts below still hold, and Bets an
 | `sx-s4` | **News and exchanges**: SX3's news, SX6, SX15 | s2 | **Built**, 0.630.0 |
 | `sx-s5` | **Found out**: SX16 to SX18 | s4 | Planned |
 | `sx-s6` | **Bet against a town**: SX19, SX20 | s5 | Planned |
-| `sx-s7` | **Shares in your colony**: SX21 to SX24; then SX25 behind its setting | s2 | Has its go |
-| `sx-s8` | **Betting**: SX26 to SX31. The trace of a bet against yourself comes with s5 | s1 | Has its go |
-| `sx-s9` | **The betting habit**: SX33 to SX36 | s8 | Has its go |
+| `sx-s7` | **Shares in your colony**: SX21 to SX24; then SX25 behind its setting | s2 | **Built**, 0.631.0 |
+| `sx-s8` | **Betting**: SX26 to SX31. The trace of a bet against yourself comes with s5 | s1 | **Built**, 0.631.0 |
+| `sx-s9` | **The betting habit**: SX33 to SX36 | s8 | **Built**, 0.631.0 |
 | `sx-s10` | **Bets on lives**: SX32 | s5, s8 | Sketch: whose lives the game truly follows |
 | `sx-s11` | **Others invest too**: factions hold shares in one another and in halls, Amortis first | s2 | Sketch: whether it makes war dearer to start |
 
@@ -305,6 +322,11 @@ Each as put; the chosen option first where one was chosen, else the owner's word
 | How much to build now | **The market, then the colony and betting** (lean) | The market and your colony only; just the market; only prices to watch |
 | The Market's look | "Trading Hall (Recommended) buuuut I fell a Map of Markets would be right at home as an alternative overlay, too! Give a real feel to how the world breathes and lives. Thoughts?" | A trading hall (lean); a night terminal; a map of markets |
 | Where it opens | **Its own big window** (lean) | A page inside the Ledger; its own button on the bottom bar |
+| Betting's look | **A race-day tote board** (lean) | A chalkboard in a back room; on the map of markets |
+| Where colonists bet | **Both**: a slip at any table, and a board you can build that is more fun and lets several bet together | A slip at any table (lean); only at a board you build |
+| What each may bet in a quadrum | **10 silver** (lean), with a button for none, 5, 10, 25 or 50 | None, until you allow it; asked once, by letter |
+| The most a breakdown takes | **By how bad the habit is** (lean): about 50 silver at first, 500 at worst, if it lies where they can get at it | At most 100; all they can carry |
+| The board's picture | **Number 1** (lean): brighter bars, a larger lamp, slips behind a brass rail | Number 2: quieter, more used |
 
 ## Real parallels and their sources
 

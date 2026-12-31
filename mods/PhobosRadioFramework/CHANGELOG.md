@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.631.0] - 2027-01-01 - Draft
+
+Shares in your own colony, betting, and the habit it can become: slice sx-s7.1, slice sx-s7.2, slice sx-s8 and slice sx-s9 of the design in docs/development/world/stock-market.md, on the owner's go and cards of 1 Jan 2027. Settings added, all in the mod settings under The living economy: Shares in your colony, on; Holders can rule you, off; Betting, on; A betting habit, on. The setup wizard asks about all but the second.
+
+### Added
+
+- **Sell a part of your own colony** in the Market, for silver at once. Towns and factions buy it. Each quadrum they are paid their part of a tenth of what you earn, and never more than their part of the silver you took in. You can buy it back.
+- **Holders with a tenth or more may ask for things**: goods they are short of, help after a strike, or no weapons for their enemy. You can always refuse, for some goodwill and a lower price.
+- **Holders can rule you**, a harder game that starts off. Once more than half of the colony is in other hands, what they ask must be done, or payouts double for a year and the faction you refused stops trading with you.
+- **Bet on what happens in the world**: harvests, hard times, wars, peace, and how your own colony will do. Exchanges take bets in the first five days of each quadrum. All the silver goes into one pool, and what truly happens decides it, never a roll.
+- **A tote board to bet at** in the Market: the questions, odds that turn over on flaps, bars for the silver on each side, and a clock to the close.
+- **Your people bet a little for fun**, with a slip at any table or at the new betting board. Each may bet 10 silver a quadrum until you change it: none, 5, 10, 25 or 50. You can keep anybody out.
+- **Betting can grow into a habit**, slowly, from how much somebody really bet and lost. It shows on their health card and lowers their mood. At a breakdown they may take 50 to 500 silver from the store and stake it.
+- **There is a way out of it**: time away from betting, and a friend or a doctor who sits with them every few days.
+- **The habit is the mind's**: with Altered Carbon 2, it goes with somebody into a new body.
+- **A new page of the guide**, Betting, and a new part of The Market's page.
+- **A dev-mode button** that gives a chosen colonist a betting habit, for trying it out without a year of play.
+
+### Save compatibility
+
+- Safe to add mid-game. The colony's own wealth history gives its shares a price at once. Before you go back to an older version, let open bets settle, or the silver in them is lost. The older version forgets who held shares in your colony.
+
 ## [0.630.2] - 2027-01-01 - Draft
 
 Gantry cranes in joint research: toward slice hm-s5.2 (docs/development/machines-and-chemistry/heavy-lifts.md). No setting is added, removed or given a new default.

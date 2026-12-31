@@ -35,6 +35,7 @@ public static class PeopleFollow
         Tell(SeaLetters.Follow, move);
         Tell(VlfTimetable.Follow, move);
         Tell(ClientStates.Follow, move);
+        Tell(Betting.Follow, move);
     }
 
     static void Tell(Action<PersonMove> told, PersonMove move)

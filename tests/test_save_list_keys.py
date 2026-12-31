@@ -11,12 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src'
 LISTS = json.loads((ROOT / 'config' / 'save-lists.json').read_text(encoding='utf-8'))['lists']
 # The file that saves each list's items, and the one that saves the list itself.
-ITEMS = {'shares': 'PhobosRadio/Services/Market/Market.Orders.cs', 'care-groups': 'PhobosMedical/CareSheet/GameComponent_PhobosCareSheet.cs', 'waits': 'PhobosRadio/Services/WorldAffair.cs', 'letters': 'PhobosRadio/Services/WorldAffair.cs', 'maydays': 'PhobosRadio/Services/Maydays.cs',
+ITEMS = {'shares': 'PhobosRadio/Services/Market/Market.Orders.cs', 'colony-holders': 'PhobosRadio/Services/Market/ColonyShares.cs',
+         'bets': 'PhobosRadio/Services/Market/Betting.cs', 'bettors': 'PhobosRadio/Services/Market/BettingPeople.cs', 'care-groups': 'PhobosMedical/CareSheet/GameComponent_PhobosCareSheet.cs', 'waits': 'PhobosRadio/Services/WorldAffair.cs', 'letters': 'PhobosRadio/Services/WorldAffair.cs', 'maydays': 'PhobosRadio/Services/Maydays.cs',
          'boats-bought': 'PhobosSubmarines/Orders/VesselSaleDefs.cs', 'traffic': 'PhobosRadio/Traffic/GameComponent_PhobosTraffic.cs',
          'intercepts': 'PhobosRadio/Traffic/PhobosIntercept.cs', 'nets-heard': 'PhobosRadio/Traffic/PhobosIntercept.cs', 'listened': 'PhobosRadio/Traffic/NetReadings.cs', 'raid-radios': 'PhobosRadio/Services/RaidOperators.cs',
          'town-papers': 'PhobosRadio/Services/TownPapers/TownPapers.cs', 'paper-deeds': 'PhobosRadio/Services/TownPapers/TownPapers.cs'}
 SAVED = re.compile(r'Scribe_\w+\.Look\(ref [\w.]+, "(\w+)"')
-LIST = re.compile(r'Scribe_Collections\.Look\(ref [\w.]+, "(\w+)"')
+LIST = re.compile(r'Scribe_Collections\.Look\(ref [\w.]+!?, "(\w+)"')
 
 
 class SaveListKeys(unittest.TestCase):

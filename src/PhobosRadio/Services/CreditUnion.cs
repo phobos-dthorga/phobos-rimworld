@@ -913,10 +913,11 @@ public static partial class CreditUnion
 public sealed class CreditUnionEntry : IExposable
 {
     public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4, Paid = 5, TransferOut = 6, TransferIn = 7, Refund = 8, Loan = 9, LoanRepaid = 10,
-        Premium = 11, CoverPaid = 12, Supplied = 13, SharesBought = 14, SharesSold = 15, Payout = 16;
+        Premium = 11, CoverPaid = 12, Supplied = 13, SharesBought = 14, SharesSold = 15, Payout = 16, BetStaked = 17, BetWon = 18, OwnSharesSold = 19, HoldersPaid = 20,
+        OwnSharesBought = 21;
 
     /// <summary>Whether this kind of entry is silver coming into the account.</summary>
-    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund or Loan or CoverPaid or Supplied or SharesSold or Payout;
+    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund or Loan or CoverPaid or Supplied or SharesSold or Payout or BetWon or OwnSharesSold;
 
     public int tick, amount, kind;
 

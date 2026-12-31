@@ -656,6 +656,9 @@ public static partial class LivingEconomy
         }
         // The share market's prices and payouts follow from the turn (Radio 0.630.0, SX2, SX8).
         Market.Turn(store);
+        // The colony's own books and its holders (Radio 0.631.0, SX22), then the bets that ask about them (SX28).
+        ColonyShares.Turn();
+        Betting.Turn(store);
         if (Seen.Wants("radio.economy-quadrum", null))
             Seen.Note("radio.economy-quadrum", null, World?.run.Verdict.ToString() ?? "-", null, new[] { new KeyValuePair<string, double>("factions", factions.Count) });
     }

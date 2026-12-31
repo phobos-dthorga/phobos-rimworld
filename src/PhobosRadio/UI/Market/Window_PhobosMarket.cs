@@ -24,6 +24,9 @@ public sealed class Window_PhobosMarket : KitPanel
 
     enum Sort { Near, Moves, Price, Yours, Papers }
 
+    /// <summary>The hall's rooms: the board of shares, the betting, and the colony's own shares (Radio 0.631.0).</summary>
+    public enum Room { Shares, Betting, Colony }
+
     static readonly int[] BuyAmounts = { 100, 250, 500, 1000 };
     static readonly int[] SellShares = { 25, 50, 75, 100 };
     static readonly float[] Worst = { 0.02f, 0.05f, 0.10f, 0f };
@@ -45,9 +48,16 @@ public sealed class Window_PhobosMarket : KitPanel
     float rightHigh;
     GuidePlaceOfWindow? guide;
 
-    public Window_PhobosMarket(IMarketDesk desk, string? show = null, bool onMap = false)
+    Room room;
+    readonly BetRoom? bets;
+    readonly ColonyRoom? colony;
+
+    public Window_PhobosMarket(IMarketDesk desk, string? show = null, bool onMap = false, Room room = Room.Shares, string? side = null)
     {
         this.desk = desk;
+        bets = desk.Bets is { } betting ? new BetRoom(betting, side) : null;
+        colony = desk.Colony is { } own ? new ColonyRoom(own) : null;
+        this.room = room == Room.Betting && bets != null || room == Room.Colony && colony != null ? room : desk.Closed != null && bets != null ? Room.Betting : Room.Shares;
         chosen = show;
         map = onMap && desk.HasMap;
         resizeable = true;
@@ -55,6 +65,9 @@ public sealed class Window_PhobosMarket : KitPanel
 
     /// <summary>Opens it over the running game, at a town or a faction's papers if one is named.</summary>
     public static void Show(string? key = null) => Open(new Window_PhobosMarket(new LiveMarketDesk(), key));
+
+    /// <summary>Opens it at one of its rooms.</summary>
+    public static void ShowRoom(Room room) => Open(new Window_PhobosMarket(new LiveMarketDesk(), room: room));
 
     /// <summary>The guide's page for it; its own head draws the mark, beside the hall's name.</summary>
     protected override string? GuideName => "market";
@@ -73,6 +86,25 @@ public sealed class Window_PhobosMarket : KitPanel
         MarketHall.Panel(whole.ExpandedBy(6f));
         Head(new Rect(whole.x + 8f, whole.y, whole.width - 16f, HeadHigh));
         float y = whole.y + HeadHigh;
+        if (room != Room.Shares)
+        {
+            // The tape runs through every room; a name on it leads back to its shares.
+            if (tape.Count > 0)
+            {
+                if (MarketHall.Tape(new Rect(whole.x, y, whole.width, TapeHigh), tape) is { } named)
+                {
+                    room = Room.Shares;
+                    Pick(named);
+                }
+                y += TapeHigh + Gap;
+            }
+            var hall = new Rect(whole.x + 6f, y, whole.width - 12f, whole.yMax - y - 6f);
+            if (room == Room.Colony) colony?.Draw(hall);
+            else bets?.Draw(hall);
+            if (room == Room.Betting && Event.current.type == EventType.KeyDown && bets?.Key(Event.current.keyCode) == true) Event.current.Use();
+            if (bets is { Stale: true } || colony is { Stale: true }) stale = true;
+            return;
+        }
         if (desk.Closed is { } closed)
         {
             using (new TextBlock(GameFont.Medium, TextAnchor.MiddleCenter, MarketHall.Ivory)) Widgets.Label(new Rect(whole.x + 60f, y, whole.width - 120f, whole.yMax - y), closed);
@@ -101,6 +133,8 @@ public sealed class Window_PhobosMarket : KitPanel
         lines = desk.Closed == null ? desk.Lines().ToList() : new List<MarketLine>();
         tape = desk.Closed == null ? desk.Tape() : Array.Empty<MarketTapeItem>();
         orders = desk.Orders();
+        bets?.Read();
+        colony?.Read();
         Order();
         if (chosen == null || lines.All(each => each.Key != chosen)) chosen = (sorted.FirstOrDefault(static each => each.Held > 0) ?? sorted.FirstOrDefault(static each => each.Sold) ?? sorted.FirstOrDefault())?.Key;
         ReadSheet();
@@ -161,9 +195,20 @@ public sealed class Window_PhobosMarket : KitPanel
             if (GuideMark.Button(new Rect(rect.x + wide + 8f, rect.center.y - GuideMark.Size / 2f, GuideMark.Size, GuideMark.Size))) ModGuide.Open(guide.Value.Page, guide.Value.Section);
             wide += GuideMark.Size + 8f;
         }
+        if (bets != null || colony != null)
+        {
+            wide += 24f;
+            const float RoomWide = 124f;
+            foreach (Room one in new[] { Room.Shares, Room.Betting, Room.Colony })
+            {
+                if (one == Room.Betting && bets == null || one == Room.Colony && colony == null) continue;
+                if (MarketHall.Button(new Rect(rect.x + wide, rect.y + 5f, RoomWide, BarHigh + 4f), ("PhobosMarket_Room" + one).Translate(), room == one, tip: ("PhobosMarket_Room" + one + "Tip").Translate().Resolve())) room = one;
+                wide += RoomWide + 6f;
+            }
+        }
         const float ViewWide = 96f;
         float right = rect.xMax - KitText.CloseXRoom;
-        if (desk.HasMap)
+        if (desk.HasMap && room == Room.Shares)
         {
             if (MarketHall.Button(new Rect(right - ViewWide, rect.y + 7f, ViewWide, BarHigh), "PhobosMarket_ViewMap".Translate(), map, tip: "PhobosMarket_ViewMapTip".Translate().Resolve())) map = true;
             if (MarketHall.Button(new Rect(right - ViewWide * 2f - 6f, rect.y + 7f, ViewWide, BarHigh), "PhobosMarket_ViewBoard".Translate(), !map, tip: "PhobosMarket_ViewBoardTip".Translate().Resolve())) map = false;
@@ -360,15 +405,7 @@ public sealed class Window_PhobosMarket : KitPanel
         return y;
     }
 
-    static float Words(string text, float x, float y, float wide, Color colour)
-    {
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, colour))
-        {
-            float high = Text.CalcHeight(text, wide);
-            Widgets.Label(new Rect(x, y, wide, high), text);
-            return high;
-        }
-    }
+    static float Words(string text, float x, float y, float wide, Color colour) => MarketHall.Words(text, x, y, wide, colour);
 
     static List<KitKeyEntry> MapKey() => new()
     {
@@ -425,7 +462,7 @@ static class MarketSorts
 static class MarketPage
 {
     static MarketPage() => LedgerPages.Register(new LedgerPage("market", static () => "PhobosMarket_PageLabel".Translate().Resolve(), static () => "PhobosMarket_PageTip".Translate().Resolve(), Draw,
-        static () => Verse.Current.Game != null && Market.On));
+        static () => Verse.Current.Game != null && (Market.On || Betting.On)));
 
     static void Draw(Rect area)
     {
@@ -446,5 +483,6 @@ static class MarketPage
             y += high + 12f;
         }
         if (Widgets.ButtonText(new Rect(area.x, y, 280f, 44f), "PhobosMarket_Open".Translate())) Window_PhobosMarket.Show();
+        if (Betting.On && Widgets.ButtonText(new Rect(area.x + 290f, y, 280f, 44f), "PhobosMarket_OpenBetting".Translate())) Window_PhobosMarket.ShowRoom(Window_PhobosMarket.Room.Betting);
     }
 }

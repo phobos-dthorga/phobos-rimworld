@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Shares in the colony itself (Radio 0.631.0; docs/development/world/stock-market.md, slice sx-s7). -->
+
+  <PhobosRadio_SettingColonyShares>Shares in your colony</PhobosRadio_SettingColonyShares>
+  <PhobosRadio_SettingColonySharesDesc>Sell a part of your own colony to towns and factions for silver at once. From then on they are paid their part of a tenth of what your colony earns, every quadrum, and never more than their part of the silver you took in. Whoever holds a tenth or more may ask you for things. You can always refuse, for some goodwill and a lower price. Nothing happens until you sell. Needs shares in towns.</PhobosRadio_SettingColonySharesDesc>
+  <PhobosRadio_SettingHoldersRule>Holders can rule you</PhobosRadio_SettingHoldersRule>
+  <PhobosRadio_SettingHoldersRuleDesc>A harder game. You can sell more than half of your colony, and once more than half is in other hands, what the holders ask must be done. If you refuse, for a year your payouts double, the faction you refused stops trading with you, and it is one more reason a raid of theirs may give. It never causes a raid.</PhobosRadio_SettingHoldersRuleDesc>
+
+  <PhobosMarket_RoomShares>Shares</PhobosMarket_RoomShares>
+  <PhobosMarket_RoomSharesTip>Shares in towns and the papers of factions.</PhobosMarket_RoomSharesTip>
+  <PhobosMarket_RoomBetting>Betting</PhobosMarket_RoomBetting>
+  <PhobosMarket_RoomBettingTip>Bet on what happens this quadrum, and say who of your people may.</PhobosMarket_RoomBettingTip>
+  <PhobosMarket_RoomColony>Your colony</PhobosMarket_RoomColony>
+  <PhobosMarket_RoomColonyTip>Sell a part of your own colony, buy it back, and see who holds it.</PhobosMarket_RoomColonyTip>
+  <PhobosMarket_OpenBetting>Open the betting</PhobosMarket_OpenBetting>
+
+  <PhobosColony_Off>Shares in your colony are switched off.</PhobosColony_Off>
+  <PhobosColony_You>Your colony</PhobosColony_You>
+  <PhobosColony_Intro>Your colony is a thousand shares. Sell some for silver now, and their holders are paid their part of a tenth of what you earn, every quadrum after.</PhobosColony_Intro>
+  <PhobosColony_WarnRuled>More than half of your colony is in other hands. What its holders ask must be done.</PhobosColony_WarnRuled>
+  <PhobosColony_WarnBreach>You refused what your holders asked. For now their payouts are {TIMES} times as much, and the faction you refused doesn't trade with you.</PhobosColony_WarnBreach>
+
+  <PhobosColony_TilePrice>A share</PhobosColony_TilePrice>
+  <PhobosColony_TilePriceTip>Silver one share of your colony is worth now. It follows what you earned in the last year. Each thing you refuse a holder lowers it for a time.</PhobosColony_TilePriceTip>
+  <PhobosColony_TileEarns>Earned in a year</PhobosColony_TileEarns>
+  <PhobosColony_TileEarnsTip>The average of two figures over your last four quadrums: silver taken in by trade less silver spent, and how much your goods and buildings grew. Neither counts below nothing. Your people are never counted.</PhobosColony_TileEarnsTip>
+  <PhobosColony_TileOthers>In other hands</PhobosColony_TileOthers>
+  <PhobosColony_TileOthersTip>Shares that others hold, of {ALL} in all.</PhobosColony_TileOthersTip>
+  <PhobosColony_TilePays>Due a quadrum</PhobosColony_TilePays>
+  <PhobosColony_TilePaysTip>About what your holders will be paid when the quadrum ends, from your accounts. Never more than their part of the silver you really took in, so a quadrum with no trade costs nothing.</PhobosColony_TilePaysTip>
+  <PhobosColony_TileOwed>Owed now</PhobosColony_TileOwed>
+  <PhobosColony_TileOwedTip>Payouts your accounts were too short for. Still owed when the next quadrum ends, they cost you goodwill.</PhobosColony_TileOwedTip>
+
+  <PhobosColony_WhoHolds>Who holds your colony</PhobosColony_WhoHolds>
+  <PhobosColony_BarPart>{NAME}: {COUNT}</PhobosColony_BarPart>
+  <PhobosColony_TabSell>Sell a part</PhobosColony_TabSell>
+  <PhobosColony_TabBack>Buy back</PhobosColony_TabBack>
+  <PhobosColony_ListBuyers>Who would buy, by what they can spare</PhobosColony_ListBuyers>
+  <PhobosColony_ListHolders>Who holds shares</PhobosColony_ListHolders>
+  <PhobosColony_NoBuyers>Nobody can buy now. Buyers are friendly towns, and factions, that one of your accounts deals with, and that had silver left over in the last year. Open an account at a town that prints a paper to reach the towns around it.</PhobosColony_NoBuyers>
+  <PhobosColony_NoHolders>All of your colony is your own.</PhobosColony_NoHolders>
+  <PhobosColony_Holds>{COUNT} shares</PhobosColony_Holds>
+  <PhobosColony_CouldBuy>up to {COUNT}</PhobosColony_CouldBuy>
+  <PhobosColony_BuyerLine>Can spare {SILVER} silver. Pays into your account at {TOWN}</PhobosColony_BuyerLine>
+  <PhobosColony_HolderLine>Paid {PAID} a share. You have paid them {PAYOUTS} so far, and owe {OWED}</PhobosColony_HolderLine>
+  <PhobosColony_Count>{COUNT} shares</PhobosColony_Count>
+  <PhobosColony_CountMost>The most</PhobosColony_CountMost>
+  <PhobosColony_Nobody>nobody</PhobosColony_Nobody>
+  <PhobosColony_SentenceSell>Sell {COUNT} shares to {NAME} for {SILVER} silver</PhobosColony_SentenceSell>
+  <PhobosColony_SentenceBack>Buy {COUNT} shares back from {NAME} for {SILVER} silver</PhobosColony_SentenceBack>
+  <PhobosColony_AfterSell>That is {PART}% of your colony. A holder with 10% or more may ask you for things.</PhobosColony_AfterSell>
+  <PhobosColony_AfterBack>That is {PART}% of your colony. A twentieth on top goes to the exchange.</PhobosColony_AfterBack>
+  <PhobosColony_PayButton>Pay the {SILVER} silver you owe your holders</PhobosColony_PayButton>
+
+  <PhobosColony_RefusedWorthless>Your colony has no price yet: it earned nothing in the last year that its books can show. Sell goods or build, and it will have one when the quadrum ends.</PhobosColony_RefusedWorthless>
+  <PhobosColony_RefusedMost>{MOST} of your colony is the most that others may hold.</PhobosColony_RefusedMost>
+  <PhobosColony_RefusedNobody>Pick who is to buy.</PhobosColony_RefusedNobody>
+  <PhobosColony_RefusedPoor>{NAME} can spare {SILVER} silver, less than the {PRICE} one share costs.</PhobosColony_RefusedPoor>
+  <PhobosColony_BackWar>{NAME} doesn't deal with you while you are enemies.</PhobosColony_BackWar>
+  <PhobosColony_BackWont>{NAME} won't sell for less than the {PAID} silver a share they paid, unless hard times make them.</PhobosColony_BackWont>
+  <PhobosColony_BackShort>None of your accounts has {SILVER} silver free.</PhobosColony_BackShort>
+  <PhobosColony_NothingOwed>You owe your holders nothing.</PhobosColony_NothingOwed>
+  <PhobosColony_NoSilver>None of your accounts has silver free.</PhobosColony_NoSilver>
+
+  <PhobosColony_Sold>{NAME} bought {COUNT} shares of your colony. {SILVER} silver is in your account at {TOWN}.</PhobosColony_Sold>
+  <PhobosColony_NowRuled>More than half of it is in other hands now.</PhobosColony_NowRuled>
+  <PhobosColony_Back>You bought {COUNT} shares of your colony back from {NAME} for {SILVER} silver, from your account at {TOWN}.</PhobosColony_Back>
+  <PhobosColony_Paid>Your colony's holders were paid {SILVER} silver for the quadrum.</PhobosColony_Paid>
+  <PhobosColony_PaidShort>You still owe them {LEFT}: your accounts were short.</PhobosColony_PaidShort>
+  <PhobosColony_PaidPart>Paid {SILVER} silver. You still owe {LEFT}.</PhobosColony_PaidPart>
+  <PhobosColony_PaidAll>Paid {SILVER} silver. You owe your holders nothing now.</PhobosColony_PaidAll>
+  <PhobosColony_HolderGone>{NAME} is no more. Its {COUNT} shares of your colony are yours again.</PhobosColony_HolderGone>
+
+  <!-- What a holder asks. -->
+  <PhobosColony_AskLabel>{NAME} asks a favour</PhobosColony_AskLabel>
+  <PhobosColony_AskOpening>{NAME} holds {PART} of your colony, and writes as one of its owners.</PhobosColony_AskOpening>
+  <PhobosColony_AskGoods>{TOWN} is short of {NEED}. They ask you to sell them some before anybody else: {WORTH} silver's worth within 15 days, paid for in full. Such as {EXAMPLES}.</PhobosColony_AskGoods>
+  <PhobosColony_AskHelp>{TOWN} was struck, and people are hurt. They ask you to send {NEED} worth {WORTH} silver within 15 days, as a gift. Such as {EXAMPLES}.</PhobosColony_AskHelp>
+  <PhobosColony_AskNoArms>They are at war with {ENEMY}. They ask you to sell {ENEMY} no weapons for {DAYS} days.</PhobosColony_AskNoArms>
+  <PhobosColony_AskMay>You may refuse. Goodwill with {NAME} would fall by {GOODWILL}, and your colony's shares by a twentieth for a time. No answer counts as a refusal.</PhobosColony_AskMay>
+  <PhobosColony_AskMust>More than half of your colony is in other hands, so this must be done. If you refuse, or don't answer, for a year your payouts double, their traders stay away, and {NAME} thinks less of you.</PhobosColony_AskMust>
+  <PhobosColony_AskYes>Agree</PhobosColony_AskYes>
+  <PhobosColony_AskNo>Refuse</PhobosColony_AskNo>
+  <PhobosColony_PromisedArms>You promised {NAME} to sell {ENEMY} no weapons for {DAYS} days.</PhobosColony_PromisedArms>
+  <PhobosColony_Refused>You refused {NAME}. A share of your colony is worth {PRICE} silver now.</PhobosColony_Refused>
+  <PhobosColony_Broke>You sold weapons to those {NAME} is at war with, after you promised not to. They have heard of it. A share of your colony is worth {PRICE} silver now.</PhobosColony_Broke>
+  <PhobosColony_BreachLabel>Your holders were refused</PhobosColony_BreachLabel>
+  <PhobosColony_Breach>More than half of your colony is in other hands, and you refused what {NAME} asked.\n\nFor {DAYS} days, payouts to all your holders are {TIMES} times as much, and {FACTION} doesn't trade with you.\n\nYou can end their hold on you by buying shares back until half or more is your own.</PhobosColony_Breach>
+</LanguageData>

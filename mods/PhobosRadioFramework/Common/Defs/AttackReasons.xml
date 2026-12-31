@@ -69,4 +69,15 @@
     <lastsDays>20</lastsDays>
     <byRaiders>true</byRaiders>
   </Phobos.Framework.Operations.PhobosAttackReasonDef>
+
+  <!-- Radio 0.631.0 (docs/development/world/stock-market.md, SX25): only with "Holders can rule you" on. More than half the colony is theirs and others', and it refused what they
+       asked. It stands while the breach does. -->
+  <Phobos.Framework.Operations.PhobosAttackReasonDef>
+    <defName>PhobosRadio_ReasonBreach</defName>
+    <label>a broken bargain</label>
+    <description>They hold a part of the colony, and it refused what its holders asked.</description>
+    <workerClass>Phobos.Radio.Services.AttackReasonWorker_Breach</workerClass>
+    <strength>1.5</strength>
+    <lastsDays>-1</lastsDays>
+  </Phobos.Framework.Operations.PhobosAttackReasonDef>
 </Defs>

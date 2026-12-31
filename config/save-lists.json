@@ -27,6 +27,47 @@
         {"label": "What the storyteller decided", "read": "PhobosFate"}
       ]
     },
+    "colony-holders": {
+      "question": "Who holds shares in the colony itself, what did they pay, and what are they owed?",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosColonyShares", "list": "PhobosColonyShares_Holders"},
+      "defaults": {"PhobosPaid": 0, "PhobosOwed": 0, "PhobosPayouts": 0},
+      "columns": [
+        {"label": "Who", "read": "PhobosName"},
+        {"label": "How many of the thousand", "read": "PhobosCount"},
+        {"label": "Paid the colony", "read": "PhobosPaid"},
+        {"label": "Has been paid", "read": "PhobosPayouts"},
+        {"label": "Still owed", "read": "PhobosOwed"}
+      ]
+    },
+    "bets": {
+      "question": "Which questions do the exchanges have, by their number, and how did those that are settled end? (0 no, 1 yes, 2 nobody can say, -1 open.)",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosBetting", "list": "PhobosBetting_Questions"},
+      "defaults": {"PhobosKind": "HarvestFails", "PhobosName": "", "PhobosOther": "", "PhobosHappened": 0, "PhobosOf": 0, "PhobosResult": -1},
+      "columns": [
+        {"label": "Number", "read": "PhobosId"},
+        {"label": "Kind", "read": "PhobosKind"},
+        {"label": "About", "read": "PhobosName"},
+        {"label": "And", "read": "PhobosOther"},
+        {"label": "Exchange", "read": "PhobosExchangeName"},
+        {"label": "Quadrum", "read": "PhobosQuadrum"},
+        {"label": "So before", "read": "PhobosHappened"},
+        {"label": "Of", "read": "PhobosOf"},
+        {"label": "Result", "read": "PhobosResult"}
+      ]
+    },
+    "bettors": {
+      "question": "Who of the colony has bet, what did they win and lose, and how strong is their habit, from 0 to 1? (It shows from 0.2.)",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosBetting", "list": "PhobosBetting_People"},
+      "defaults": {"PhobosHabit": 0, "PhobosBarred": false, "PhobosWon": 0, "PhobosLost": 0, "PhobosHolding": 0},
+      "columns": [
+        {"label": "Who", "read": "PhobosPawn"},
+        {"label": "Habit", "read": "PhobosHabit"},
+        {"label": "Kept from betting", "read": "PhobosBarred"},
+        {"label": "Won in all", "read": "PhobosWon"},
+        {"label": "Lost in all", "read": "PhobosLost"},
+        {"label": "Silver taken and not staked yet", "read": "PhobosHolding"}
+      ]
+    },
     "waits": {
       "question": "Which letters wait for something to come true, and since when?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},

@@ -770,6 +770,52 @@
       <orderDays>30</orderDays>
       <newsDays>5</newsDays>
     </shares>
+    <!-- Shares in the colony itself (Radio 0.631.0, SX21 to SX25) [authored]: a tenth of a year's earnings is shared out among a thousand shares. -->
+    <colonyShares>
+      <shares>1000</shares>
+      <mostSold>0.5</mostSold>
+      <sharedOut>0.1</sharedOut>
+      <askFrom>0.1</askFrom>
+      <refusedPrice>0.05</refusedPrice>
+      <refusedMost>0.3</refusedMost>
+      <refusedGoodwill>6</refusedGoodwill>
+      <brokenGoodwill>15</brokenGoodwill>
+      <metGoodwill>8</metGoodwill>
+      <promiseDays>15</promiseDays>
+      <askDays>5</askDays>
+      <askLeast>100</askLeast>
+      <askMost>500</askMost>
+      <breachQuadrums>4</breachQuadrums>
+      <breachTimes>2</breachTimes>
+    </colonyShares>
+    <!-- Betting and its habit (Radio 0.631.0, SX26 to SX36) [authored]. The allowance, 10 silver a person each quadrum, and what a breakdown takes, 50 to
+         500 by how bad the habit is, are the owner's, by card (1 Jan 2027). -->
+    <bets>
+      <houseShare>0.15</houseShare>
+      <openDays>5</openDays>
+      <mostStake>200</mostStake>
+      <questionsEach>6</questionsEach>
+      <crowdPerHead>0.2</crowdPerHead>
+      <crowdOwnPast>0.3</crowdOwnPast>
+      <slip>5</slip>
+      <allowance>10</allowance>
+      <allowances><li>0</li><li>5</li><li>10</li><li>25</li><li>50</li></allowances>
+      <slipsMost>5</slipsMost>
+      <habitBet>0.05</habitBet>
+      <habitSilver>0.001</habitSilver>
+      <habitFade>0.004</habitFade>
+      <habitTalk>0.04</habitTalk>
+      <habitFriend>1.75</habitFriend>
+      <habitQuietDays>3</habitQuietDays>
+      <habitAgain>1.5</habitAgain>
+      <habitShows>0.2</habitShows>
+      <habitStrong>0.5</habitStrong>
+      <habitWorst>0.8</habitWorst>
+      <habitWantsDays>3</habitWantsDays>
+      <habitTalkDays>3</habitTalkDays>
+      <breakLeast>50</breakLeast>
+      <breakMost>500</breakMost>
+    </bets>
 
     <!-- The VLF band (Radio 0.496.0; docs/development/submarine-signals.md). The sky's noise as ITU-R P.372's Fa, authored: its figure for VLF was
          not read. The duct's height and loss [S: Wikipedia's Very low frequency, 60 to 90 km and 2 to 3 dB per 1,000 km, the middles taken]. Sea

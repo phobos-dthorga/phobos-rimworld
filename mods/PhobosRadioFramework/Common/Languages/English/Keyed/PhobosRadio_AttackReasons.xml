@@ -8,4 +8,5 @@
   <PhobosRadioAttackReason_Prisoner>{PRISONER}, whom you hold prisoner</PhobosRadioAttackReason_Prisoner>
   <PhobosRadioAttackReason_ReadFew>easy prey, as your own mail told them how few live at {PLACE}</PhobosRadioAttackReason_ReadFew>
   <PhobosRadioAttackReason_ReadTrouble>easy prey, as your own mail told them of trouble at {PLACE}</PhobosRadioAttackReason_ReadTrouble>
+  <PhobosRadioAttackReason_Breach>their part of your colony, and what you refused them</PhobosRadioAttackReason_Breach>
 </LanguageData>

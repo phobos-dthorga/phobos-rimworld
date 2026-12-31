@@ -86,9 +86,34 @@ their payouts are set aside.
 
 A letter tells you which. Nothing decides it but the storyteller, from what is true at the time.
 
+## Shares in your own colony
+
+**You can sell a part of your colony for silver at once.** In the Market, press **Your colony**. It is a thousand shares, and nothing happens until
+you sell some.
+
+- **A share's price follows what you earned in the last year**: the average of silver from trade less what you spent, and how much your goods and
+  buildings grew. Your people are never counted.
+- **Who buys** is listed with what they can spare: friendly towns one of your accounts reaches, and their factions.
+- **Others may hold up to half of it.**
+- **Each quadrum your holders are paid** from your accounts: their part of a tenth of what you earn, and never more than their part of the silver
+  you took in. **A quadrum with no trade costs nothing.** What your accounts can't pay is owed. Owed for a whole quadrum, it costs goodwill.
+- **You can buy shares back**, for a twentieth on top. A holder won't sell for less than they paid, unless they are in hard times.
+- **A holder with a tenth or more may ask for something**: goods they are short of, paid for in full; medicine after a strike; or that you sell no
+  weapons to their enemy. **You may refuse.** It costs 6 goodwill, and a twentieth of your price for a time. No answer in five days is a refusal.
+
+**Holders can rule you** is a harder game, and starts off. With it you may sell all of the colony. Once more than half is in other hands, what they
+ask must be done. If you refuse, for a year your payouts double, the faction you refused doesn't trade with you, and a raid of theirs may give it
+as a reason. It never causes a raid. Buy back until half is yours again, and their hold on you ends.
+
+## Betting
+
+The Market's third page is betting on what happens in the world: [Betting](betting.md).
+
 ## Settings
 
-**Shares in towns**, on. It needs **Town credit unions** and **The living economy**, both on. If you switch it off while you hold shares, they are
-bought back at their last price.
+- **Shares in towns**, on. It needs **Town credit unions** and **The living economy**, both on. If you switch it off while you hold shares, they are
+  bought back at their last price.
+- **Shares in your colony**, on. Nothing happens until you sell.
+- **Holders can rule you**, off.
 
 <!-- guide covers: window market at the-board -->

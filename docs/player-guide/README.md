@@ -202,7 +202,8 @@ the same way; each mod's README lists its own.
 | [Radio](radio.md) | D'thorga Signals and Society | The first station: what to build, noise, antennas and reach |
 | [Talking on the radio](radio-people.md) | D'thorga Signals and Society | Calls to factions, advice, radio watch, calls for help, chats and school |
 | [Towns and neighbours](radio-towns.md) | D'thorga Signals and Society | Which radios each town has, what it remembers, how it changes, favours |
-| [The Market](market.md) | D'thorga Signals and Society | Shares in towns, and what war does to them |
+| [The Market](market.md) | D'thorga Signals and Society | Shares in towns and in your own colony |
+| [Betting](betting.md) | D'thorga Signals and Society | Bets on the world, and the habit they can become |
 | [Cement](cement.md) | D'thorga Framework | Making and buying it, and what takes it in place of steel |
 | [Billets, forgings and heavy parts](steel-and-forgings.md) | D'thorga Chemistry | The arc furnace, the forging press, and parts a gang must roll |
 | [A gantry crane](gantry-crane.md) | D'thorga Chemistry | Rails, heavy lifts, a crane over the dry dock |

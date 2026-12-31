@@ -1,0 +1,28 @@
+[
+ {
+  "name": "betting-board",
+  "title": "Betting board: a board of odds with paper slips, for the rec room (PhobosRadio_BettingBoard)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardChalk_north.png",
+    "role": "our approved harbour board from the same game: match its camera, outline weight, shading and finish; do not copy its shape or its instruments"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_BettingBoard: a standing 2 by 1 board for small bets (docs/development/world/stock-market.md, SX33; the owner's card of 1 Jan 2027: \"Both\")",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BettingBoard.png",
+   "pixels": 384,
+   "size": "a 2 by 1 building drawn about 2.1 cells wide and tall; requested at 1024",
+   "why": "stands in the game world, so the paid service; two tries, a few cents (the owner's card of 1 Jan 2027)"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a race-day board of odds for a common room. Image 1 is our approved harbour board from the same game: match its camera, outline weight, shading and finish only; draw a completely different object with no roof and no round instruments.\n\nSquare canvas, plain pure white background, the object centred and filling about 92 percent of the width. A wide board stands on two short turned dark wooden legs with crossbar feet. Its frame is dark polished wood with small brass corner plates. Inside the frame the face is near-black, divided into three wide rows by thin brass strips; in each row, on the left, a line of six small blank ivory flap tiles, some with a dark line across the middle, and on the right a solid horizontal bar, amber in the first row, green in the second, amber in the third, each of a different length. Along the bottom edge of the frame runs a narrow brass rail with a handful of small cream and pale green paper slips tucked behind it at different heights and one short pencil. On top of the frame, in the middle, one small round green glass lamp shade, lit softly.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or coins. No wall, floor, ground or shadow outside the object."
+ }
+]

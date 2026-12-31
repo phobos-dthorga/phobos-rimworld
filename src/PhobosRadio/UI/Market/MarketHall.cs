@@ -66,6 +66,40 @@ static class MarketHall
         return able && Widgets.ButtonInvisible(rect);
     }
 
+    /// <summary>Words that wrap, and how high they came out.</summary>
+    public static float Words(string text, float x, float y, float wide, Color colour)
+    {
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, colour))
+        {
+            float high = Text.CalcHeight(text, wide);
+            Widgets.Label(new Rect(x, y, wide, high), text);
+            return high;
+        }
+    }
+
+    /// <summary>A paper betting slip under a brass pin, stamped once it is settled: 1 won, 0 lost, 2 given back.</summary>
+    public static void Slip(Rect rect, string question, string stake, string stamp, int result)
+    {
+        Widgets.DrawBoxSolid(new Rect(rect.x + 3f, rect.y + 4f, rect.width, rect.height), new Color(0f, 0f, 0f, 0.35f));
+        Widgets.DrawBoxSolid(rect, result == 0 ? new Color(0.76f, 0.72f, 0.62f) : Paper);
+        // The torn edge.
+        for (float y = rect.y + 3f; y < rect.yMax - 3f; y += 8f) Widgets.DrawBoxSolid(new Rect(rect.x, y, 3f, 4f), PaperShade);
+        GUI.color = Brass;
+        GUI.DrawTexture(new Rect(rect.center.x - 7f, rect.y - 6f, 14f, 14f), KitGlobe.SoftDot);
+        GUI.color = Color.white;
+        float room = rect.width - 24f - (stamp.Length > 0 ? 130f : 0f);
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, Ink)) Widgets.Label(new Rect(rect.x + 14f, rect.y + 7f, rect.width - 24f, 24f), question.Truncate(rect.width - 24f));
+        using (new TextBlock(GameFont.Small, TextAnchor.LowerLeft, Ink)) Widgets.Label(new Rect(rect.x + 14f, rect.yMax - 29f, room, 24f), stake.Truncate(room));
+        if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, question);
+        if (stamp.Length == 0) return;
+        var box = new Rect(rect.xMax - 134f, rect.yMax - 32f, 126f, 26f);
+        Color ink = result == 1 ? InkUp : result == 0 ? InkDown : Ink;
+        GUI.color = ink;
+        Widgets.DrawBox(box, 2);
+        GUI.color = Color.white;
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, ink)) Widgets.Label(box, stamp.Truncate(box.width - 6f));
+    }
+
     // ---- The ticker tape ----
 
     const float TapeSpeed = 46f, TapeGap = 44f;
@@ -173,14 +207,14 @@ public sealed class MarketFlaps
 
     /// <summary>One field of a row: <paramref name="text"/> in <paramref name="count"/> flaps, cut or filled with blanks. <paramref name="slot"/> is the row's place on the board and
     /// <paramref name="first"/> the field's first column, which together say whose letters these are.</summary>
-    public void Field(float x, float y, int slot, int first, int count, string text, Color colour, bool right = false)
+    public void Field(float x, float y, int slot, int first, int count, string text, Color colour, bool right = false, float scale = 1f)
     {
         if (Event.current.type != EventType.Repaint) return;
-        float now = MarketHall.Clock, high = CellHigh;
+        float now = MarketHall.Clock, high = CellHigh * scale, cellWide = CellWide * scale;
         text = text.ToUpperInvariant();
         int shift = right ? Math.Max(0, count - text.Length) : 0;
         GUI.color = Color.white;
-        var field = new Rect(x, y, count * CellWide, high);
+        var field = new Rect(x, y, count * cellWide, high);
         GUI.DrawTextureWithTexCoords(field, flap ??= Tile(false), new Rect(0f, 0f, count, 1f));
         for (int i = 0; i < count; i++)
         {
@@ -207,11 +241,11 @@ public sealed class MarketFlaps
             }
             else cell.Now = cell.Next;
             cells[id] = cell;
-            var box = new Rect(x + i * CellWide, y, CellWide - 1f, high);
+            var box = new Rect(x + i * cellWide, y, cellWide - scale, high);
             if (shown != ' ')
             {
                 if (!Drawn.TryGetValue(shown, out string? letter)) Drawn[shown] = letter = shown.ToString();
-                using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, colour)) Widgets.Label(new Rect(box.x - 3f, box.y, box.width + 6f, high), letter);
+                using (new TextBlock(scale > 1.3f ? GameFont.Medium : GameFont.Small, TextAnchor.MiddleCenter, colour)) Widgets.Label(new Rect(box.x - 3f, box.y, box.width + 6f, high), letter);
             }
             if (turned < 1f) Widgets.DrawBoxSolid(new Rect(box.x, box.y, box.width, high / 2f * (1f - turned)), Turning);
         }

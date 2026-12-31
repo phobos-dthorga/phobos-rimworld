@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Betting and the betting habit (Radio 0.631.0; docs/development/world/stock-market.md, slices sx-s8 and sx-s9). -->
+
+  <PhobosRadio_SettingBetting>Betting</PhobosRadio_SettingBetting>
+  <PhobosRadio_SettingBettingDesc>Exchanges take bets in the first five days of each quadrum: on harvests, hard times, wars and your own colony. All the silver goes into one pool, and what truly happens decides who shares it, never a roll. You need an account at the credit union of a town that prints a paper. You can stake up to 200 silver on a question, and your people bet a little for fun, 10 silver each a quadrum unless you change it. Switched off, every open stake is given back.</PhobosRadio_SettingBettingDesc>
+  <PhobosRadio_SettingBettingHabit>A betting habit</PhobosRadio_SettingBettingHabit>
+  <PhobosRadio_SettingBettingHabitDesc>Somebody who bets and loses often can come to need it. It grows slowly, from what they really did, and shows on their health card. They feel low when they can't bet, and at a breakdown may take 50 to 500 silver from the store to stake it. Time away from betting helps, and so does a talk every few days, best from a friend. Switched off, nobody gets a habit and those who have one lose it.</PhobosRadio_SettingBettingHabitDesc>
+
+  <PhobosBet_Off>Betting is switched off, or something it needs is: credit unions and the living economy.</PhobosBet_Off>
+  <PhobosBet_NoneYet>No book is open. The exchanges open the next ones in {TIME}, when the quadrum turns, and take bets for five days.</PhobosBet_NoneYet>
+  <PhobosBet_JoinExchange>To bet, you need an account at the credit union of a town that prints a paper. The nearest to you: {TOWNS}.\n\nJoin by caravan, or send your share in from another account.</PhobosBet_JoinExchange>
+  <PhobosBet_NoExchange>To bet, you need an account at the credit union of a town that prints a paper. No friendly town in the world does now.</PhobosBet_NoExchange>
+
+  <!-- The questions. {HOLDER} has the town named now. -->
+  <PhobosBet_AskHarvestFails>Will the harvest fail at {NAME}?</PhobosBet_AskHarvestFails>
+  <PhobosBet_ByHarvestFails>Yes, if frost or a poor harvest is what moved {NAME}'s output most when the quadrum is counted up.</PhobosBet_ByHarvestFails>
+  <PhobosBet_AskHardTimes>Will {NAME} be in hard times?</PhobosBet_AskHardTimes>
+  <PhobosBet_ByHardTimes>Yes, if {NAME} is in hard times when the quadrum is counted up.</PhobosBet_ByHardTimes>
+  <PhobosBet_AskBetterThanUsual>Will {NAME} have a better quadrum than usual?</PhobosBet_AskBetterThanUsual>
+  <PhobosBet_ByBetterThanUsual>Yes, if {NAME} makes more this quadrum than it usually does.</PhobosBet_ByBetterThanUsual>
+  <PhobosBet_AskHolds>Will {HOLDER} still hold {NAME}?</PhobosBet_AskHolds>
+  <PhobosBet_ByHolds>Yes, if {HOLDER} has {NAME} when the quadrum ends. No, if anybody has taken it or it is destroyed.</PhobosBet_ByHolds>
+  <PhobosBet_AskPeace>Will {NAME} and {OTHER} make peace?</PhobosBet_AskPeace>
+  <PhobosBet_ByPeace>Yes, if {NAME} and {OTHER} are no longer at war when the quadrum ends.</PhobosBet_ByPeace>
+  <PhobosBet_AskColonyLoses>Will your colony lose anybody?</PhobosBet_AskColonyLoses>
+  <PhobosBet_ByColonyLoses>Yes, if any of your colonists is killed before the quadrum ends.</PhobosBet_ByColonyLoses>
+  <PhobosBet_AskColonyPoorer>Will your colony earn less than usual?</PhobosBet_AskColonyPoorer>
+  <PhobosBet_ByColonyPoorer>Yes, if your colony earns less this quadrum than in an ordinary one of the year before. What it earns is silver from trade, less what you spend, and how much its goods and buildings grew: the average of the two.</PhobosBet_ByColonyPoorer>
+
+  <PhobosBet_Yes>Yes</PhobosBet_Yes>
+  <PhobosBet_No>No</PhobosBet_No>
+  <PhobosBet_Void>nobody can say</PhobosBet_Void>
+  <PhobosBet_Waiting>not known yet</PhobosBet_Waiting>
+  <PhobosBet_Past>so in {COUNT} of the last {OF} quadrums</PhobosBet_Past>
+  <PhobosBet_PastWar>by this year's wars, {PART} likely</PhobosBet_PastWar>
+  <PhobosBet_PastNone>nobody has anything to go by yet</PhobosBet_PastNone>
+  <PhobosBet_PastLine>What people go by: {PAST}. Know more than that, and the pool pays you for it.</PhobosBet_PastLine>
+
+  <!-- The tote board. -->
+  <PhobosBet_ExchangeTip>The questions {TOWN}'s exchange takes bets on. Your stakes come from your account there.</PhobosBet_ExchangeTip>
+  <PhobosBet_ClockCloses>Books close in</PhobosBet_ClockCloses>
+  <PhobosBet_ClockSettled>Closed. Settled in</PhobosBet_ClockSettled>
+  <!-- On flaps: capital letters, digits and spaces only. -->
+  <PhobosBet_ClockFlaps>{DAYS}D {HOURS}H</PhobosBet_ClockFlaps>
+  <PhobosBet_Silver>{SILVER} silver</PhobosBet_Silver>
+  <PhobosBet_RowYours>You: {YES} silver on yes, {NO} on no</PhobosBet_RowYours>
+  <PhobosBet_RowClosed>Closed</PhobosBet_RowClosed>
+  <PhobosBet_SideBet>The bet</PhobosBet_SideBet>
+  <PhobosBet_SideSlips>Your slips</PhobosBet_SideSlips>
+  <PhobosBet_SidePeople>Your people</PhobosBet_SidePeople>
+  <PhobosBet_PickOne>Pick a question on the board.</PhobosBet_PickOne>
+  <PhobosBet_BackYes>Yes, pays {ODDS} for 1</PhobosBet_BackYes>
+  <PhobosBet_BackNo>No, pays {ODDS} for 1</PhobosBet_BackNo>
+  <PhobosBet_Sentence>Put {SILVER} silver on {SIDE}: brings back about {BACK} if you are right</PhobosBet_Sentence>
+  <PhobosBet_How>Everybody's silver goes into one pool. The house keeps 15 in every 100, and those who were right share the rest by what they staked. So what you win still changes until the book closes, and a large stake lowers your own odds. A stake can't be taken back.</PhobosBet_How>
+  <PhobosBet_Laid>{SILVER} silver on {SIDE}: {QUESTION}</PhobosBet_Laid>
+  <PhobosBet_RefusedClosed>The book is closed: it takes bets in the first five days of a quadrum.</PhobosBet_RefusedClosed>
+  <PhobosBet_RefusedNoAccount>You have no account at {TOWN} any more.</PhobosBet_RefusedNoAccount>
+  <PhobosBet_RefusedMost>The most the colony may stake on one question is {MOST} silver. You have {ROOM} left.</PhobosBet_RefusedMost>
+  <PhobosBet_RefusedShort>Your account at {TOWN} has {FREE} silver free.</PhobosBet_RefusedShort>
+
+  <PhobosBet_NoSlips>Nothing staked. Your own stakes and your people's slips are pinned here, and stay a quadrum after they are settled.</PhobosBet_NoSlips>
+  <PhobosBet_SlipYours>{SILVER} silver on {SIDE}</PhobosBet_SlipYours>
+  <PhobosBet_SlipOf>{NAME}: {SILVER} silver on {SIDE}</PhobosBet_SlipOf>
+  <PhobosBet_StampWon>Paid {BACK}</PhobosBet_StampWon>
+  <PhobosBet_StampLost>Lost</PhobosBet_StampLost>
+  <PhobosBet_StampVoid>Given back</PhobosBet_StampVoid>
+
+  <PhobosBet_AllowanceWords>Silver each of your people may bet in a quadrum. It comes from your account at the exchange, and what they win goes back there. They bet for fun while the books are open: at a table, or better at a betting board.</PhobosBet_AllowanceWords>
+  <PhobosBet_AllowanceNone>None</PhobosBet_AllowanceNone>
+  <PhobosBet_NoPeople>Nobody in your colony is grown and free to bet.</PhobosBet_NoPeople>
+  <PhobosBet_PersonNever>has never bet</PhobosBet_PersonNever>
+  <PhobosBet_PersonLine>{STAKED} silver this quadrum. In all, won {WON} and lost {LOST}</PhobosBet_PersonLine>
+  <PhobosBet_May>May bet</PhobosBet_May>
+  <PhobosBet_Barred>Kept out</PhobosBet_Barred>
+  <PhobosBet_MayTip>{NAME} may bet. Click to keep them from it.</PhobosBet_MayTip>
+  <PhobosBet_BarredTip>{NAME} doesn't bet because you said so. Click to let them.</PhobosBet_BarredTip>
+
+  <!-- The turn's letter. -->
+  <PhobosBet_LetterWon>Bets settled: {SILVER} silver won</PhobosBet_LetterWon>
+  <PhobosBet_LetterLost>Bets settled: {SILVER} silver lost</PhobosBet_LetterLost>
+  <PhobosBet_Letter>The quadrum is over and the bets are settled. You and your people had staked {STAKED} silver, and {BACK} came back.</PhobosBet_Letter>
+  <PhobosBet_ResultLine>{QUESTION} {RESULT}. Staked {STAKED}, back {BACK}.</PhobosBet_ResultLine>
+
+  <!-- The habit. What it is like for them; never a joke. -->
+  <PhobosBet_HabitLabel>{NAME}: betting habit</PhobosBet_HabitLabel>
+  <PhobosBet_HabitText1>{NAME} bets more than they meant to. It has stopped being only fun: when the books are shut, they still think about them.</PhobosBet_HabitText1>
+  <PhobosBet_HabitText2>{NAME} can't leave betting alone. Each loss has to be won back, and they are low on every day without a bet.</PhobosBet_HabitText2>
+  <PhobosBet_HabitText3>Betting rules {NAME}'s days. They lie awake counting what is gone. If they break down, they may take silver from the store and stake it all.</PhobosBet_HabitText3>
+  <PhobosBet_HabitHelp>What helps {NAME}: time away from betting, and somebody who sits with them every few days. Friends do it among their hauling, and doctors among their work. You can keep {NAME} from betting in the Market, under Betting, on the page "Your people".</PhobosBet_HabitHelp>
+  <PhobosBet_HabitOver>{NAME} has their betting behind them. It would come back sooner than it first came.</PhobosBet_HabitOver>
+  <PhobosBet_AsksMore>{NAME} asks if they could bet a little more this quadrum. Theirs is spent.</PhobosBet_AsksMore>
+  <PhobosBet_AsksBarred>{NAME} asks if they could bet again, just once. You have kept them from it.</PhobosBet_AsksBarred>
+  <PhobosBet_BreakLabel>{NAME} took silver to bet</PhobosBet_BreakLabel>
+  <PhobosBet_BreakStaked>{NAME} broke down, took {SILVER} silver from the store and staked all of it where it would pay most, to win everything back at once. What it brings, if they are right, goes to your account.</PhobosBet_BreakStaked>
+  <PhobosBet_BreakHolds>{NAME} broke down and took {SILVER} silver from the store. No book is open, so they have put it by for the next one.</PhobosBet_BreakHolds>
+</LanguageData>

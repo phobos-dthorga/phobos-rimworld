@@ -189,6 +189,19 @@
           "name": "Selling a part of the colony, what its holders are paid, and what they ask",
           "rows": [
             "SX21-SX24"
+          ],
+          "built": [
+            {
+              "mod": "PhobosRadioFramework",
+              "version": "0.631.0"
+            }
+          ],
+          "tests": [
+            "4146",
+            "4147",
+            "4148",
+            "4149",
+            "4150"
           ]
         },
         {
@@ -196,6 +209,16 @@
           "name": "Holders with real power over the colony, behind a setting that starts off",
           "rows": [
             "SX25"
+          ],
+          "built": [
+            {
+              "mod": "PhobosRadioFramework",
+              "version": "0.631.0"
+            }
+          ],
+          "tests": [
+            "4151",
+            "4152"
           ]
         }
       ],
@@ -221,6 +244,21 @@
       "touches": [
         "src/PhobosRadio/Services/CreditUnion.cs",
         "record: docs/development/world/stock-market.md"
+      ],
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.631.0"
+        }
+      ],
+      "tests": [
+        "4153",
+        "4154",
+        "4155",
+        "4156",
+        "4157",
+        "4158",
+        "4159"
       ]
     },
     {
@@ -239,6 +277,19 @@
       ],
       "touches": [
         "record: docs/development/world/stock-market.md"
+      ],
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.631.0"
+        }
+      ],
+      "tests": [
+        "4160",
+        "4161",
+        "4162",
+        "4163",
+        "4164"
       ]
     },
     {

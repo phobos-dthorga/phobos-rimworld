@@ -558,6 +558,36 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeColonyShares</defName>
+    <label>Should you be able to sell shares in your own colony?</label>
+    <description>Towns and factions pay silver at once for a part of your colony, and are paid their part of what it earns every quadrum after. Those with a tenth or more may ask for things: you can always refuse, for a little goodwill. Nothing happens until you sell some.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>22</order>
+    <whenAnswers><li><question>PhobosSetupQ_TradeShares</question><answers><li>true</li></answers></li></whenAnswers>
+    <setting>radio.colonyShares</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeBetting</defName>
+    <label>Should there be betting on what happens in the world?</label>
+    <description>Exchanges take bets for five days each quadrum: will a harvest fail, will a town hold, will your colony lose anybody? Everybody's silver goes into one pool, and what truly happens decides it. You can stake up to 200 silver on a question, and your people bet a little for fun, 10 silver each unless you change it.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>23</order>
+    <whenAnswers><li><question>PhobosSetupQ_TradeLivingEconomy</question><answers><li>true</li></answers></li></whenAnswers>
+    <setting>radio.betting</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeBettingHabit</defName>
+    <label>Can betting grow into a habit?</label>
+    <description>Somebody who bets and loses often can come to need it. It comes on slowly and shows on their health card. They feel low without a bet, and at a breakdown they may take 50 to 500 silver from the store. Time away from it helps, and so does somebody who sits with them.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>24</order>
+    <whenAnswers><li><question>PhobosSetupQ_TradeBetting</question><answers><li>true</li></answers></li></whenAnswers>
+    <setting>radio.bettingHabit</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_TradeCropInsurance</defName>
     <label>Should harvests be insured?</label>
     <description>Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account.</description>

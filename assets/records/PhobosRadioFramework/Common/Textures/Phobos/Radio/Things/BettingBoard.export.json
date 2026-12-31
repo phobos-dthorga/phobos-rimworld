@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BettingBoard.png",
+  "source": "assets/phobos-radio/generated/betting-board/betting-board-1.png",
+  "source_sha256": "9a72d181f2674964152324cd786b7a660f366cd15b78e7fc0c5b836795b7c0a9",
+  "target_sha256": "1985602e008209270a61c38e5c392f36d51a33cc39b7b091b86a1b1e93980110",
+  "size": [
+    384,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "9a72d181f2674964152324cd786b7a660f366cd15b78e7fc0c5b836795b7c0a9",
+  "holes": [],
+  "white_left": [],
+  "date": "2027-01-01T02:06:48",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

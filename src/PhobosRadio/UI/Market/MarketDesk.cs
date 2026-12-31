@@ -83,6 +83,9 @@ public interface IMarketDesk
     /// <summary>Whether the way to the map is shown; and the map of markets, or null where there is no planet to draw.</summary>
     bool HasMap { get; }
     MarketMap? Map { get; }
+    /// <summary>The betting room and the colony's own page, or null where that setting is off.</summary>
+    IBetDesk? Bets { get; }
+    IColonyDesk? Colony { get; }
 }
 
 /// <summary>The desk over the running game. Presentation only: it words what <see cref="Market"/> and the living economy say, and hands every click to them.</summary>
@@ -90,7 +93,14 @@ public sealed class LiveMarketDesk : IMarketDesk
 {
     MarketMap? map;
 
-    public int Version => Gen.HashCombineInt(Gen.HashCombineInt(Market.Store?.Version ?? 0, GameComponent_PhobosCreditUnion.Current?.Version ?? 0),
+    readonly LiveBetDesk bets = new();
+    readonly LiveColonyDesk colony = new();
+
+    public IBetDesk? Bets => Betting.On ? bets : null;
+
+    public IColonyDesk? Colony => ColonyShares.On ? colony : null;
+
+    public int Version => Gen.HashCombineInt(Gen.HashCombineInt(Market.Store?.Version ?? 0, Gen.HashCombineInt(GameComponent_PhobosCreditUnion.Current?.Version ?? 0, GameComponent_PhobosBetting.Current?.Version ?? 0)),
         Gen.HashCombineInt(GameComponent_PhobosEconomy.Current?.Version ?? 0, Find.TickManager.TicksGame / GenDate.TicksPerHour));
 
     public string? Closed => !Market.On ? "PhobosMarket_Off".Translate().Resolve() : Market.Rows.Count == 0 ? "PhobosMarket_NonePriced".Translate().Resolve() : null;

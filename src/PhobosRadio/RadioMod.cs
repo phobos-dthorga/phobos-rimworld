@@ -457,6 +457,14 @@ public class RadioSettings : ModSettings
     /// through credit unions, priced by what each town really had left over. Risk moderate (silver lost in a bad year, seen coming): on. Switched off with shares held, they are
     /// bought back at their last price.</summary>
     public bool shares = true;
+    /// <summary>Shares in the colony itself (Radio 0.631.0, SX21 to SX24): risk moderate and only for a colony that sells some: on.</summary>
+    public bool colonyShares = true;
+    /// <summary>Those who hold more than half of the colony can make demands that must be met (SX25). Risk high: off.</summary>
+    public bool holdersRule;
+    /// <summary>Betting on what happens (Radio 0.631.0, SX26 to SX31, SX33): risk moderate, at most 200 silver a question and a sum each person is allowed: on.</summary>
+    public bool betting = true;
+    /// <summary>A betting habit (SX34 to SX36): risk moderate, slow and seen coming: on.</summary>
+    public bool bettingHabit = true;
     /// <summary>EC6: every town's economy shown on the Ledger, not only those heard on the radio or told of (the owner's card 9). Off.</summary>
     public bool economyAllKnown;
     /// <summary>World industry (Radio 0.518.0; docs/development/world-industry.md, slice 1): each quadrum, every town's goods made and lacked by family,
@@ -634,6 +642,10 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref marketsRemember, "marketsRemember", true);
         Scribe_Values.Look(ref livingEconomy, "livingEconomy", true);
         Scribe_Values.Look(ref shares, "shares", true);
+        Scribe_Values.Look(ref colonyShares, "colonyShares", true);
+        Scribe_Values.Look(ref holdersRule, "holdersRule", false);
+        Scribe_Values.Look(ref betting, "betting", true);
+        Scribe_Values.Look(ref bettingHabit, "bettingHabit", true);
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
         Scribe_Values.Look(ref worldIndustry, "worldIndustry", true);
         Scribe_Values.Look(ref worldIndustryReach, "worldIndustryReach", IndustryReach.Everywhere);
@@ -832,6 +844,10 @@ public class RadioMod : SettingsBookMod
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
         Tick("radio.shares", "PhobosRadio_SettingShares", () => Settings.shares, x => Settings.shares = x, defaults.shares);
+        Tick("radio.colonyShares", "PhobosRadio_SettingColonyShares", () => Settings.colonyShares, x => Settings.colonyShares = x, defaults.colonyShares);
+        Tick("radio.holdersRule", "PhobosRadio_SettingHoldersRule", () => Settings.holdersRule, x => Settings.holdersRule = x, defaults.holdersRule);
+        Tick("radio.betting", "PhobosRadio_SettingBetting", () => Settings.betting, x => Settings.betting = x, defaults.betting);
+        Tick("radio.bettingHabit", "PhobosRadio_SettingBettingHabit", () => Settings.bettingHabit, x => Settings.bettingHabit = x, defaults.bettingHabit);
         Tick("radio.worldIndustry", "PhobosRadio_SettingWorldIndustry", () => Settings.worldIndustry, x => Settings.worldIndustry = x, defaults.worldIndustry);
         Phobos.Framework.Setup.SetupSettings.Choice("radio.worldIndustryReach", this, () => "PhobosRadio_SettingWorldIndustryReach".Translate(),
             () => "PhobosRadio_SettingWorldIndustryReachDesc".Translate(), () => Settings.worldIndustryReach, x => Settings.worldIndustryReach = x,
@@ -1167,6 +1183,17 @@ public class RadioMod : SettingsBookMod
             list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
             // Radio 0.630.0: the share market (sx-s1 to s4), on.
             list.Check("PhobosRadio_SettingShares".Translate(), ref s.shares, Defaults.shares, "PhobosRadio_SettingSharesDesc".Translate());
+            // Radio 0.631.0: shares in the colony itself (sx-s7), on; its holders' power over it, off.
+            using (list.Needs(s.shares, "PhobosRadio_SettingShares".Translate()))
+            {
+                list.Check("PhobosRadio_SettingColonyShares".Translate(), ref s.colonyShares, Defaults.colonyShares, "PhobosRadio_SettingColonySharesDesc".Translate());
+                using (list.Needs(s.colonyShares, "PhobosRadio_SettingColonyShares".Translate()))
+                    list.Check("PhobosRadio_SettingHoldersRule".Translate(), ref s.holdersRule, Defaults.holdersRule, "PhobosRadio_SettingHoldersRuleDesc".Translate());
+            }
+            // Radio 0.631.0: betting (sx-s8) and its habit (sx-s9), both on.
+            list.Check("PhobosRadio_SettingBetting".Translate(), ref s.betting, Defaults.betting, "PhobosRadio_SettingBettingDesc".Translate());
+            using (list.Needs(s.betting, "PhobosRadio_SettingBetting".Translate()))
+                list.Check("PhobosRadio_SettingBettingHabit".Translate(), ref s.bettingHabit, Defaults.bettingHabit, "PhobosRadio_SettingBettingHabitDesc".Translate());
             // Radio 0.518.0: world industry (slice 1), on; since 0.520.0 it moves towns' fortunes (slice 2, piece 6), no longer "watch only".
             list.Check("PhobosRadio_SettingWorldIndustry".Translate(), ref s.worldIndustry, Defaults.worldIndustry, "PhobosRadio_SettingWorldIndustryDesc".Translate());
             using (list.Needs(s.worldIndustry, "PhobosRadio_SettingWorldIndustry".Translate()))
