@@ -1,9 +1,26 @@
 # Huge machines and process machinery: how to have more of both (30 Dec 2026)
 
-**Status (30 Dec 2026):** the survey and hub of list `hm` (rows HM1 to HM74); only how tall a thing stands (hm-s12.1) is built. **Designed in full, in twelve
-records of their own:** slices hm-s1 to hm-s15, every one. **Still sketches:** walking the pit's floor (hm-s16), and a crane that runs away (hm-s17), on the back bench.
-**Waits on:** the owner's go, slice by slice.
-**Has its go (30 Dec 2026):** hm-s15.1 to hm-s15.3, hm-s12.1 and hm-s12.3.
+**Status (31 Dec 2026):** the survey and hub of list `hm`. **Designed in full, in twelve records of their own:** slices hm-s1 to hm-s15; what is built is in
+each record and in `config/designs/hm.json`. **Has its go and is not built:** the two waves [below](#the-order-to-build-in-31-dec-2026). **Asks its own go still:** hm-s3.2, hm-s5.1
+to s5.3, hm-s5.5, hm-s9, hm-s10.6, hm-s12.4 and hm-s13.4. **Sketches:** hm-s16, and hm-s17 on the back bench.
+
+## The order to build in (31 Dec 2026)
+
+The owner asked for "quite a number of parts of it done as rapidly as achievable", with few sessions competing for the check, and gave these goes by card the same day [O].
+The order and the split are the agent's [A]. **At most three sessions at once, each with its own mods; several pieces to one landing.**
+
+| Wave | Session | Pieces, in order | Its own files | After |
+| --- | --- | --- | --- | --- |
+| 1 | Pictures | Every picture of both waves in one order, the trials hm-s15.4 and hm-s15.6, then the rule, hm-s15.7 | `assets/` | - |
+| 1 | The yard | hm-s3.1, s3.3; hm-s8.1 to s8.4; hm-s12.2; hm-s13.1; then hm-s13.2 | D'thorga Chemistry, `PhobosFramework.Plants`, `PhobosFramework/Buildings` | Its pictures, but for heavy parts |
+| 1 | Coal | hm-s10.4, hm-s10.7, then hm-s10.2 | D'thorga Industry, `PhobosFramework.World` | Heavy parts for hm-s10.2 alone |
+| 2 | Cell hall | hm-s7.1 to s7.6 | D'thorga Chemistry, `PhobosFramework.Plants` | The yard |
+| 2 | Hot metal | hm-s6.3 to s6.5, then hm-s14.1 to s14.9 | D'thorga Chemistry, `PhobosFramework.Plants` | The yard, and the owner's picks of both trials |
+
+- **The money** [O, by card]: "Up to US$8, all at once", for every picture of both waves. It replaces the US$5 for the three trials. The estimate was about 38 pictures at two tries
+  each, roughly US$7 [mine].
+- **The human dead** [O, by card] has its go, after the bone works. Its rules stand: a tick that is off on every bill, the witnesses, and its setting.
+- **A good ships with its first use**: no billet before the arc furnace, no salt before the hall (card `hm-salt-first`), no heavy part before a stage that wants it.
 
 ## The twelve full designs (30 Dec 2026)
 

@@ -25,7 +25,7 @@
       "name": "How a gargantuan thing is pictured: a picture budget tool, two measurements, parts laid out by data, three trials, and the rule written from them; the 3D method on paper only",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "The three free pieces"},
-      "waits": ["the go covers hm-s15.1 to hm-s15.3 only: hm-s15.5 had its go by card on 31 Dec 2026; each paid trial left (hm-s15.4 and hm-s15.6) asks its own go, inside the owner's ceiling of US$5 for all three; hm-s15.8 waits for the night run of the measurements, which any session may start on a night with RimWorld closed (card hm-measure-night, 31 Dec 2026: \"Yes, any night the game is closed\")"],
+      "waits": ["hm-s15.4 and hm-s15.6 have their go (31 Dec 2026, by card: \"Up to US$8, all at once\", one cap for every picture of the two waves, in place of the US$5 for the trials alone); hm-s15.7 follows the owner's pick; hm-s15.8 waits for the night run of the measurements, which any session may start on a night with RimWorld closed (card hm-measure-night: \"Yes, any night the game is closed\")"],
       "rows": ["HM1-HM14", "HM75-HM96"],
       "pieces": [
         {
@@ -186,7 +186,8 @@
       "id": "hm-s3",
       "name": "Plants built in stages, with a few true heavy parts carried by a gang, a lifter or the low loader and set by a crane",
       "state": "firm",
-      "waits": ["the low loader, ll-s1, for hm-s3.2 alone"],
+      "go": {"date": "2026-12-31", "words": "By card: Heavy parts, arc furnace, press"},
+      "waits": ["the go covers hm-s3.1 and hm-s3.3; hm-s3.2 waits for the low loader, ll-s1, and asks its own"],
       "rows": ["HM23", "HM24", "HM240-HM249"],
       "pieces": [
         {
@@ -281,7 +282,7 @@
       "name": "Long machines by zone: cement for everybody and what takes it in place of steel, the rotary kiln, and a mill that takes slag",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "All three, with the flow sheet"},
-      "waits": ["the go covers hm-s6.1 and hm-s6.2 only, beside hm-s2.1 and hm-s2.2; the kiln's picture, trial hm-s15.4 (for hm-s6.3 to hm-s6.5)"],
+      "waits": ["every piece has its go (31 Dec 2026, by card: \"Rotary kiln\", second wave); the kiln waits for the owner's pick of its trial pictures, hm-s15.4"],
       "rows": ["HM33-HM36", "HM270-HM294"],
       "pieces": [
         {
@@ -325,7 +326,7 @@
       "name": "The cell hall: chlorine, caustic soda and hydrogen from brine, by membrane or mercury cells, with salt and brine of our own, bleach and hydrochloric acid",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
-      "waits": ["the go covers hm-s7.7 only; the hall itself, hm-s7.1 to hm-s7.6, asks its own", "paid pictures of one cell of each kind, a rectifier, a header and two small towers"],
+      "waits": ["every piece has its go (31 Dec 2026, by card: \"Cell hall\", second wave); its six pictures are in the one picture order"],
       "rows": ["HM50-HM61", "HM72", "HM140-HM176"],
       "pieces": [
         {
@@ -378,7 +379,8 @@
       "id": "hm-s8",
       "name": "The arc furnace and the forging press: scrap melted by the arc, and forgings as a better second way and as fewer, greater pieces",
       "state": "firm",
-      "waits": ["heavy parts, hm-s3.1, for the great forgings of hm-s8.4 alone", "pictures of the furnace, the press and its reheating furnace"],
+      "go": {"date": "2026-12-31", "words": "By card: Heavy parts, arc furnace, press"},
+      "waits": ["heavy parts, hm-s3.1, for the great forgings of hm-s8.4 alone", "pictures of the furnace, the press and its reheating furnace, in the one picture order"],
       "rows": ["HM62-HM64", "HM300-HM323"],
       "pieces": [
         {
@@ -439,7 +441,7 @@
       "name": "The open cut and its bucket-wheel dredger as a place on the world map, a briquette and gas works beside it, a conveyor as a world line, pit fires, and a town on the coal",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Yes, build all three in order"},
-      "waits": ["the go covers hm-s10.1, hm-s10.3 and hm-s10.5 only: the dredger, the conveyor and the town on the coal (hm-s10.2, hm-s10.4, hm-s10.6) ask their own; hm-s10.7 waits for a building that uses its gas or char (hm-s1.3 or hm-s14)"],
+      "waits": ["hm-s10.2, hm-s10.4 and hm-s10.7 have their go (31 Dec 2026, by card: \"Coal: belt, town gas, dredger\"), the dredger after heavy parts, hm-s3.1; the town on the coal (hm-s10.6) asks its own"],
       "rows": ["HM41-HM44", "HM370-HM399"],
       "pieces": [
         {
@@ -508,7 +510,7 @@
       "name": "Tall things have height: a stack lifts smoke off the yard, pilots steer round it, a plume is seen from far, and it may carry an aerial",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Build slices hm-s12.1 and hm-s12.3 of \"Huge machines and process machinery\" in phobos-rimworld, in that order"},
-      "waits": ["the go covers hm-s12.1 and hm-s12.3 only: the stack (hm-s12.2) and the aerial (hm-s12.4) each ask their own", "pictures of two stacks (for hm-s12.2)"],
+      "waits": ["the stack, hm-s12.2, has its go (31 Dec 2026, by card: \"Stack and bone works\"); its pictures are in the one picture order; the aerial (hm-s12.4) asks its own"],
       "rows": ["HM45-HM49", "HM410-HM428"],
       "pieces": [
         {
@@ -552,7 +554,7 @@
       "name": "The grim side, by the dealings rules: a rendering and bone works, the human dead by the player's own order, and the works as a prize and a target",
       "state": "firm",
       "go": {"date": "2026-12-31", "words": "Yes, build all three in that order and buy the picture"},
-      "waits": ["the go covers hm-s13.3 only; the bone works and the human dead ask their own", "a picture of the works and two goods", "attacks on far places, fa-s7, for hm-s13.4 alone"],
+      "waits": ["the bone works, hm-s13.1, and the human dead, hm-s13.2, have their go (31 Dec 2026, by card: \"Stack and bone works\", and \"The human dead at the bone works\" after it)", "a picture of the works and two goods, in the one picture order", "attacks on far places, fa-s7, for hm-s13.4 alone, which asks its own go"],
       "rows": ["HM71", "HM74", "HM470-HM486"],
       "pieces": [
         {
@@ -587,8 +589,9 @@
       "id": "hm-s14",
       "name": "The blast furnace chain: a charcoal retort, iron ore three ways, the furnace with its stoves and cast house, a campaign that must not go cold, supporting fuels, and two steelworks",
       "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: Blast furnace chain (second wave)"},
       "after": ["hm-s15", "hm-s1"],
-      "waits": ["the furnace's picture, trial hm-s15.6 (for hm-s14.4)", "the open cut, hm-s10 (for hm-s14.9 only)"],
+      "waits": ["the furnace's picture, trial hm-s15.6 (for hm-s14.4)", "char from the open cut, hm-s10.7 (for hm-s14.9 only)"],
       "rows": ["HM65-HM70", "HM73", "HM180-HM224"],
       "pieces": [
         {

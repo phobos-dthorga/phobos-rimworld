@@ -2,7 +2,7 @@
 
 **Status (30 Dec 2026):** sc-s1 to sc-s8 and sc-s10 are **built** (phobos-modkit 1.363.0 to 1.372.0, D'thorga Companion 0.235.0 and 0.236.0): claims
 that know their session, a line for the PC's heavy run, whose each changed file is, questions turned back while the owner is away, landing
-as one command, the Sessions page with Put next, and a failed check that names what it needs. **Left:** sc-s11 and sc-s12 wait for a go, sc-s13 to sc-s15 are sketches; sc-s9 is now cc-s7 of [the coordination centre](coordination-centre.md).
+as one command, the Sessions page with Put next, and a failed check that names what it needs. **Left:** sc-s11 and sc-s12 have their go, sc-s13 to sc-s15 are sketches; sc-s9 is now cc-s7 of [the coordination centre](coordination-centre.md).
 
 **The record is in phobos-companion**, `docs/session-coordination.md` (SC1 to SC66), since the work is the Companion's and the tool kit's:
 [read it there](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/session-coordination.md).

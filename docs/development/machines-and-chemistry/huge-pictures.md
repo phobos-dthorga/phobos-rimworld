@@ -3,8 +3,8 @@
 **Status (31 Dec 2026):** rows HM75 to HM96, slice hm-s15 in eight pieces. **Built:** the picture budget tool, hm-s15.1
 (phobos-modkit 1.361.0), the run that takes the two measurements, hm-s15.2 (Framework 0.1016.0, phobos-modkit 1.362.0), parts
 laid out by data, hm-s15.3 (Framework 0.1015.0), and trial two, hm-s15.5, the cooling tower (Chemistry 0.40.0). **Waits on:** the
-measuring run's night, for its figures (hm-s15.8); the owner's go for each trial left (hm-s15.4, hm-s15.6), inside the one ceiling they
-gave; hm-s15.7 follows the third trial.
+measuring run's night, for its figures (hm-s15.8); the last two trials (hm-s15.4, hm-s15.6), which have their go
+(31 Dec 2026), and hm-s15.7 after them.
 
 ## The owner's go and answers (30 Dec 2026)
 
@@ -14,6 +14,7 @@ Asked by card in the session that checked this plan; the plan itself was not cha
 | --- | --- | --- |
 | Which pieces get the go to build | "The three free pieces" | hm-s15.1 (the budget tool), hm-s15.2 (the two measurements) and hm-s15.3 (the layout of parts) may be built. No trial is drawn and no money is spent on this go |
 | The ceiling for the three paid trials, now or later | "US$5 in all" | One ceiling across hm-s15.4, hm-s15.5 and hm-s15.6 together, against the estimate of about US$3.25. Each trial still asks its own go, with its budget from HM75 in front of the owner (HM94) |
+| The most that may be spent on every picture of the two waves, the trials among them (31 Dec 2026) | "Up to US$8, all at once" | In place of the US$5 above; hm-s15.4 and hm-s15.6 have their go. [The order](huge-machines-and-process-machinery.md#the-order-to-build-in-31-dec-2026) |
 | When the two measurements may run | "In the night queue" | HM78 to HM80 run overnight with the other queued work, never while the owner plays |
 | Whether they may be taken one night (card `hm-measure-night`, 31 Dec 2026) | "Yes, any night the game is closed" | Any session may start night 50 on a night with RimWorld closed; no further word is needed |
 

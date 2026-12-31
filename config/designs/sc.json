@@ -257,7 +257,7 @@
       "id": "sc-s11",
       "name": "The quick checks run before the wait: a landing with a small fault in its texts stops in seconds, before it joins the line",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-31", "words": "By card: Yes, both"},
       "after": ["sc-s6"],
       "rows": ["SC67"],
       "touches": [
@@ -274,7 +274,7 @@
       "id": "sc-s12",
       "name": "The Companion's slow checks name the files they read, so a landing of documents alone runs only the text checks",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-31", "words": "By card: Yes, both"},
       "rows": ["SC68-SC69"],
       "touches": [
         {"repository": "phobos-companion", "path": "config/gate.json"},
