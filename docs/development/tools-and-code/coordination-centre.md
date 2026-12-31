@@ -1,9 +1,9 @@
 # The Companion as a coordination centre: where its design records are (30 Dec 2026)
 
-**Status (31 Dec 2026):** **built**, and waiting for the owner to see them: the night's story, the coordinator, a first run with no game,
+**Status (31 Dec 2026):** **built**: the night's story, the coordinator, a first run with no game,
 handoffs that wait to be started, messages for a session, records that name their PC, and a Claude Code plugin (D'thorga Companion 0.237.0 to
 0.246.0). **With a go, not built**: Linux (cc-s16). A winget entry (cc-s17.4) is held until signing is settled. **Codex's trial waits for the owner**
-(cc-s7.1, `K:\codex-trial`), and cc-s12 for its results. The question to SignPath (cc-s15) is theirs to send.
+(cc-s7.1, `K:\codex-trial`), and cc-s12 for its results. The question to SignPath (cc-s15) is theirs to send. **Designed, no go**: what next (cc-s25 to cc-s29).
 
 **The records are in phobos-companion**, since the work is the Companion's and the tool kit's:
 
@@ -17,6 +17,8 @@ handoffs that wait to be started, messages for a session, records that name thei
 - [`docs/first-run-with-agents.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/first-run-with-agents.md) (CC29 to CC36).
 - [`docs/starting-and-speaking.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/starting-and-speaking.md) (CC37 to CC59, cc-s5 and cc-s6).
 - [`docs/session-plugin.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/session-plugin.md) (CC60 to CC69, cc-s17).
+- [`docs/what-next.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/what-next.md) (CC70 to CC90, cc-s25 to cc-s29): what to do
+  next, how sessions are related, notices, and what plain code does and an AI may suggest.
 - [`docs/linux-and-servers.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/linux-and-servers.md): Linux, and a home server (cc-s16, cc-s22 to cc-s24).
 - [`docs/codex-research.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/codex-research.md): what Codex lets a coordinator do.
 - [`docs/other-tools.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/other-tools.md): about 65 other tools for many agents.

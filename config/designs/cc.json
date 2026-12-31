@@ -405,6 +405,71 @@
       "id": "cc-s24",
       "name": "Several PCs in one view, reading only",
       "state": "sketch"
+    },
+    {
+      "id": "cc-s25",
+      "name": "What next, in plain code: what needs the person, what is ready to start and in which groups, what is held back and why; and how far the Companion goes, as levels each drawn with its danger and its uncertainty",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["CC70-CC72"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_plan.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"},
+        {"repository": "phobos-companion", "path": "src/lib/sessions/"},
+        {"repository": "phobos-companion", "path": "src/lib/settings/"},
+        {"repository": "phobos-companion", "path": "docs/what-next.md"}
+      ]
+    },
+    {
+      "id": "cc-s26",
+      "name": "Who came from whom: a handoff keeps the session that wrote it and the one that took it, and Sessions draws the family tree",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["CC81-CC83"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
+        {"repository": "phobos-companion", "path": "src/lib/sessions/"}
+      ]
+    },
+    {
+      "id": "cc-s27",
+      "name": "Notices, each said once by plain code: a session grown long, one that waits, a landing stopped twice, a file changed and not named, a low drive, a handoff never started",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["CC84-CC90"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/landing.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/session_records.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
+        {"repository": "phobos-companion", "path": "src/lib/sessions/"},
+        {"repository": "phobos-companion", "path": "src/lib/home/"}
+      ]
+    },
+    {
+      "id": "cc-s28",
+      "name": "Prepare several slices as one handoff with the person's own words first, and on a press an AI sorts them, its answer checked by code",
+      "state": "firm",
+      "go": "waits",
+      "after": ["cc-s25"],
+      "rows": ["CC73-CC76"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/handoff_page.py"},
+        {"repository": "phobos-companion", "path": "src/lib/sessions/"}
+      ]
+    },
+    {
+      "id": "cc-s29",
+      "name": "Unlisted ideas: one a session may leave as it ends, or on a press; never started by itself",
+      "state": "firm",
+      "go": "waits",
+      "after": ["cc-s25"],
+      "rows": ["CC77-CC80"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"},
+        {"repository": "phobos-companion", "path": "src/lib/sessions/"}
+      ]
     }
   ]
 }
