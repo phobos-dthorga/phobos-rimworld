@@ -9,7 +9,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.63.0, built 31 December 2026 for House D'thorga.
+Version 0.64.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -93,7 +93,8 @@ Each part has a page in the settings window and a section in the [player guide](
   colonists take a preventive (potassium iodide for radiation) and put on gear at the edge.
 - **Triage**: a tag on every patient, the operation a killing condition needs queued by itself, the worst case first, and the
   nearest helper sent. Once you switch it on, parts from stock replace a missing part, cure a failing one, or better a healthy one.
-  With Altered Carbon 2 the doctors can also fit empty neural stacks in the groups you choose.
+  With Altered Carbon 2 the doctors can also fit empty neural stacks in the groups you choose. **The care sheet** sets all of it on one
+  page, with groups of your own, and says who waits and what you are short of.
 - **Equipment**: oxygen at the bedside, in the field and in a pressure chamber; ventilator, nebuliser, anaesthesia machine,
   steriliser, burn unit bed, safety shower, gas alarm, field kits; making and keeping oxygen.
 - **Radiation**: radiation sickness in its real course, where care decides who lives; a doctor's estimate of a dose, or the exact
@@ -163,6 +164,7 @@ the bottom of a page.
 | Slaves may take medicine from your stock | Painkillers, preventives, vaccines and protection from toxins, by their own drug policy; never while rebelling or escaping | Off |
 | Guests may take medicine from your stock | The same, but medical painkillers only | Off |
 | ***Triage*** | | |
+| Show the Care button on the bottom bar | It opens [the care sheet](../../docs/player-guide/care-sheet.md): what the doctors do without orders, for everybody, on one page. A key and the health tab open it too | On |
 | Doctors queue operations on their own | Off: only the tags and the order of work remain | On |
 | How much may doctors decide without your orders? | Four presets over the settings below: only on my orders, to save a life, keep people whole, take care of everything. The setup wizard asks it too | To save a life |
 | How far the doctors may go without orders, by default: Your colonists / Your slaves / Your prisoners | For anyone not set with the button on them | To save life |

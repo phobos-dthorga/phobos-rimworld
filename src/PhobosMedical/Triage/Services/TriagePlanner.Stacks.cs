@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Health;
+using Phobos.Medical.Care;
 using Phobos.Triage.Defs;
 using Phobos.Triage.Rules;
 using RimWorld;
@@ -9,7 +10,7 @@ namespace Phobos.Triage.Services;
 
 public static partial class TriagePlanner
 {
-    static readonly List<(Pawn Pawn, int Group, bool Wishes)> stackless = new();
+    static readonly List<(Pawn Pawn, int Place, bool Wishes)> stackless = new();
 
     /// <summary>
     /// Empty stacks fitted in living people from stock (Medical 0.59.0; the owner's cards of 30 Dec 2026), after the passes for conditions
@@ -36,7 +37,7 @@ public static partial class TriagePlanner
             for (int i = 0; i < stackless.Count && BetterPartRule.RoomFor(busy, settings.stacksAtOnce); i++)
             {
                 Pawn pawn = stackless[i].Pawn;
-                if (!TryQueueStack(pawn, map, operation, comp.EntryOf(pawn), settings, rules, ledger, limits, busy)) continue;
+                if (!TryQueueStack(pawn, map, operation, comp.EntryOf(pawn), settings, ledger, limits, busy)) continue;
                 busy++;
                 any = true;
             }
@@ -53,10 +54,10 @@ public static partial class TriagePlanner
         for (int i = 0; i < pawns.Count; i++)
         {
             Pawn pawn = pawns[i];
-            if (pawn.BillStack == null || StackOperations.GroupOf(pawn) is not { } group || !TriagePreferences.StackWanted(pawn)) continue;
-            stackless.Add((pawn, (int)group, StackOperations.Wishes(pawn, operation)));
+            if (pawn.BillStack == null || CareSheet.StandingOf(pawn) == null || !TriagePreferences.StackWanted(pawn)) continue;
+            stackless.Add((pawn, CareSheet.PlaceOf(pawn), StackOperations.Wishes(pawn, operation)));
         }
-        if (stackless.Count > 1) stackless.Sort((a, b) => StackRule.Order(a.Group, a.Wishes, a.Pawn.thingIDNumber, b.Group, b.Wishes, b.Pawn.thingIDNumber));
+        if (stackless.Count > 1) stackless.Sort((a, b) => StackRule.Order(a.Place, a.Wishes, a.Pawn.thingIDNumber, b.Place, b.Wishes, b.Pawn.thingIDNumber));
     }
 
     /// <summary>Someone with a wound to tend or still healing: the doctors wait until they are well. So nobody is operated on again at once
@@ -125,21 +126,14 @@ public static partial class TriagePlanner
         return JudgeStack(pawn, operation, StackOperations.PartFor(pawn, operation.Recipe), ours, ours == null && Hurt(pawn));
     }
 
-    static bool TryQueueStack(Pawn pawn, Map map, StackOperation operation, TriageEntry? entry, TriageSettings settings, PhobosTriageRulesDef rules,
-        TriageBillLedger? ledger, in OperationLimits limits, int othersWaiting)
+    static bool TryQueueStack(Pawn pawn, Map map, StackOperation operation, TriageEntry? entry, TriageSettings settings, TriageBillLedger? ledger,
+        in OperationLimits limits, int othersWaiting)
     {
         RecipeDef recipe = operation.Recipe;
-        if (entry != null && entry.WorstClass == ConditionClass.Lethal) return false;
-        if (PartStock.Free(map, recipe) <= 0 || pawn.BillStack.Count >= rules.maxBillsPerPatient) return false;
-        if (!Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, operation.NeedsMedicine) || Patients.SurgeryBarred(pawn, out _) || !Doctors.AnyAvailableFor(pawn)) return false;
+        // What is here just now comes first; everything about the person is one judgement, which the care sheet asks too.
+        if (PartStock.Free(map, recipe) <= 0 || !Doctors.AnyAvailableFor(pawn) || !IngredientsPresent(recipe, map)) return false;
         BodyPartRecord? part = StackOperations.PartFor(pawn, recipe);
-        if (JudgeStack(pawn, operation, part, null, Hurt(pawn)) != StackVerdict.Fit || !MedicineInStock(map, recipe, pawn, othersWaiting)) return false;
-        // Nobody needs this operation, so a poor surgeon is refused it and the bill asks for a good one.
-        int level = Surgeons.LeastLevel(map, recipe, pawn, settings.leastSuccess);
-        if (level < 0) return false;
-        var candidate = new OperationCandidate(true, true, BestSurgeon(map, recipe, pawn), recipe.surgerySuccessChanceFactor, recipe.deathOnFailedSurgeryChance,
-            IngredientsPresent(recipe, map), operation.IngredientCost, true, recipe.Worker.IsViolationOnPawn(pawn, part, Faction.OfPlayer), false);
-        if (OperationChoiceRule.RefusalOf(candidate, limits) != Refusal.None) return false;
+        if (HoldOnStack(pawn, map, operation, part, entry, limits, othersWaiting) is not { Hold: StackHold.None, Level: var level }) return false;
         Bill_Medical? bill = HealthCardUtility.CreateSurgeryBill(pawn, recipe, part, null, false);
         if (bill == null) return false;
         bill.allowedSkillRange.min = level;
@@ -153,8 +147,8 @@ public static partial class TriagePlanner
         if (Medical.Seen.On)
         {
             // Read back from the person and the bill, never from what was just decided.
-            PatientGroup group = StackOperations.GroupOf(pawn) ?? PatientGroup.Guest;
-            bool groupOn = settings.StackFor(group);
+            CareStanding group = CareSheet.StandingOf(pawn) ?? CareStanding.Guest;
+            bool groupOn = CareSheet.AnswerWithoutOwn(pawn, CareDefOf.PhobosCare_Stack) > 0;
             bool objects = StackOperations.Objects(pawn, operation);
             string variant = objects ? "beliefs object" : groupOn ? group.ToString() : group + " by button";
             int waiting = CountStackPatients(map, ledger);

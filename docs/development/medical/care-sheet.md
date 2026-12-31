@@ -1,12 +1,40 @@
 # The care sheet: one page for what the doctors do unasked
 
-**Status (31 Dec 2026):** planned, nothing built (`sv-s26` in `config/designs/sv.json`, in six slices). The owner chose it to be planned
-next by card on 30 Dec 2026. **Waits on:** the owner's go (card `sv-care-go`), and four choices, each with a lean, so none holds the
-others up: `sv-care-bar`, `sv-care-who`, `sv-care-back`, `sv-care-one-button`. The open card `sv-staying-parts` settles one row of the sheet.
+**Status (31 Dec 2026):** the sheet and groups of the player's own are built (`sv-s26.1` and `sv-s26.2`, D'thorga Medical 0.64.0), on the
+owner's card of 31 Dec 2026: "The sheet and your own groups". Not built: parts that wait, some kept back, one Care button, medicine by group
+(`sv-s26.3` to `sv-s26.6`). **Waits on:** a go for those, and the owner's word on rows 4010 to 4018. No question is open.
 
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal, for the owner to revise, which is every row not marked
-otherwise; **[C]** read in the game's code or ours on 30 Dec 2026. **Nothing here was built, run or measured.** Three plans were written
-apart and judged against each other; this is the best of them with the others' good parts put in.
+otherwise; **[C]** read in the game's code or ours on 30 Dec 2026. Three plans were written apart and judged against each other; this is the
+best of them with the others' good parts put in.
+
+## The owner's answers (31 Dec 2026)
+
+Every option offered is listed; the one chosen is in bold.
+
+| Question | Answer |
+| --- | --- |
+| The care sheet is planned: shall I build it, and how far in the first go? (`sv-care-go`) | **The sheet and your own groups** · The sheet only · All six slices · Not now |
+| Should the bottom bar have a Care button from the start? (`sv-care-bar`) | **Yes, shown at first** · No, hidden at first |
+| Who may be in a care group of your own? (`sv-care-who`) | Colonists only · **Colonists and slaves** · Anyone on the map |
+| When you keep some parts back for yourself, does that also hold back a part for somebody who has lost one? (`sv-care-back`) | No, a lost part is always replaced · Yes, those are mine to give. In their own words: **"Make this a main menu setting."** So a setting in the mod's settings, not a rule: whether what is kept back also holds back a part for somebody who has lost one. It starts at no, the agent's lean. Built with `sv-s26.4` |
+| Should each person's care buttons become one Care button? (`sv-care-one-button`) | **One Care button** · Keep them apart · None, health tab only. Built with `sv-s26.5` |
+| Should people who are only staying with you be given cures and upgraded parts as guests, not as colonists? (`sv-staying-parts`) | As guests, for parts as well · **Missing parts as colonists, the rest as guests** · Leave it as it is |
+
+## What was built differently from the plan
+
+| Planned | Built, and why |
+| --- | --- |
+| A "best part" column | **Grade of part**, the words the settings already use |
+| The table scrolls sideways past five columns | The columns narrow instead, and a long answer is cut with its whole text on hover. There are four today |
+| `safeAnswer` in the Def | Left out. A saved number an order does not know counts as no answer, so the next in line decides |
+| The staying row starts as today | It starts as the owner's answer: colonists' answer for a part that is gone, guests' for the rest. **One grade serves both**: guests' once guests are given cures, else colonists' |
+| An icon on the bottom bar's button | None: the bar would show it in place of the word Care |
+| A cell whose people differ | A group of both colonists and slaves with no answer set says "each as their own row" |
+| A removed group's people | They keep its number, which is never given again, so Undo brings them all back |
+| Nothing about the doctors' switch | With doctors' own operations switched off, the top line says that nothing here is done |
+
+**A new part is not in the waiting list yet**, so those two columns show no figure and say that nobody has counted. That is `sv-s26.3`.
 
 ## In one line
 
@@ -67,7 +95,7 @@ window, sixteen separate settings of them, with up to four buttons on every pers
 the map closes the page and drops the selection. So it is a window of our kit, opened by a button there, as the guide is. It must keep Enter
 from closing it and the arrows from moving the map. The number keys are the game's speeds, so it uses none.
 
-**Three ways in:** a Care button on the bottom bar (card `sv-care-bar`), "Open the care sheet" in the health tab's care menu, and a key,
+**Three ways in:** a Care button on the bottom bar, which a setting hides, "Open the care sheet" in the health tab's care menu, and a key,
 unset at first.
 
 **The seven lines every screen answers:** its parts are named; every cell is a word; a figure names its map and hour; making a group ends
@@ -91,7 +119,7 @@ with "Fighters: 14 people"; names are those the mod already uses; the keys are s
   while, Needs you, Goes on without you, Left out, Keep back for your own orders, next in line, must heal first, has an answer of their own, short of.
 
 **"Staying a while" (SV161)** is a new row for people who will go home: a quest's guest, or somebody a client state lends. Today they count as
-colonists for operations and parts and as guests for stacks [C]. The row starts exactly so, and the answer to `sv-staying-parts` becomes its cell.
+colonists for operations and parts and as guests for stacks [C]. The row starts at the owner's answer above.
 
 ## Groups of the player's own (SV162)
 
@@ -139,7 +167,7 @@ people appear ticked, one wide line each. Press **Make it**. The group is named 
 `free to the doctors = on this map - our orders - the larger of (kept back, the player's own orders)`
 
 - **At 0 it is today's sum** [C]. The player's own orders use what was kept back first.
-- **It holds back** upgrades, cures and stacks, and **never** a part that is gone (card `sv-care-back`).
+- **It holds back** upgrades, cures and stacks, and a part that is gone only where a setting says so (the owner's answer above).
 - Operations already ordered stay. Preventive doses keep the number they have.
 
 ## Saving, and the day it arrives (SV165)
@@ -165,21 +193,22 @@ public class PhobosCareOrderDef : Def            // defName is saved: never rena
     public Type workerClass = null!;
     public float order;                          // place from the left
     public List<string> answerKeys = new();      // saved by number: add at the end only
-    public int safeAnswer;                       // what an unknown number reads as
+    public List<string> hintKeys = new();        // what each answer means
+    public bool countsWaiting = true;            // false: no figure of who waits
 }
 public abstract class CareOrderWorker
 {
     public PhobosCareOrderDef def = null!;
     public virtual bool Exists => true;                      // false: no column
     public abstract int StartFor(CareStanding standing);     // today's setting
-    public virtual string? Barred(CareStanding s) => null;   // greyed, with why
+    public virtual string? Barred(Func<PhobosCareOrderDef, int> answers) => null;   // greyed, with why
     public virtual PatientPreference? Person => null;        // a person's own answer
-    public virtual CareLook Look(Pawn pawn, int answer) => default;   // reads only
+    public virtual CareLook Look(Pawn pawn, int answer, CareSource from) => default;   // reads only
     public virtual ThingDef? OneItem => null;                // set: "short of" is exact
     public virtual void Changed(Map map) { }                 // ends a rest
 }
 public enum CareStanding { Colonist, Staying, Slave, Prisoner, Guest }
-public enum CareState { None, InHand, Waits, NeedsYou, CouldImprove, LeftOut }
+public enum CareState { None, InHand, Waits, NeedsYou, LeftOut }   // .3 adds CouldImprove
 public readonly record struct CareLook(CareState State, string? Why = null);
 
 int answer = CareSheet.AnswerFor(pawn, order);   // the one question a worker asks
@@ -192,8 +221,8 @@ logged once. **All of it lives in Medical**, its only user, until a second mod n
 
 | Slice | What | What it is worth |
 | --- | --- | --- |
-| `sv-s26.1` | **The sheet**: table, answers, undo, the ways in, saving; who waits for operations and stacks; the needs-you line | **Sixteen settings on one page**, and "how many stacks must I make?" at a glance |
-| `sv-s26.2` | **Groups of your own**: the chooser and the serving order | **The most for 60 people** |
+| `sv-s26.1`, built | **The sheet**: table, answers, undo, the ways in, saving; who waits for operations and stacks; the needs-you line | **Sixteen settings on one page**, and "how many stacks must I make?" at a glance |
+| `sv-s26.2`, built | **Groups of your own**: the chooser and the serving order | **The most for 60 people** |
 | `sv-s26.3` | **Parts that wait**: missing parts, and who could improve | Finds people waiting for a part nobody has, which goes unseen today |
 | `sv-s26.4` | **Kept back**: a number for each order | The last one stays yours. Small |
 | `sv-s26.5` | **One Care button** on a person in place of up to four, with "Move to a group" | Fewer buttons |
@@ -201,8 +230,8 @@ logged once. **All of it lives in Medical**, its only user, until a second mod n
 
 `.3`, `.4` and `.6` need only `.1`; `.5` needs `.2`. In `.6` a cell is yes or no and starts as now; the colony-wide choice still says how.
 
-**Files for `.1`.** New, in `src/PhobosMedical/CareSheet/`: `Window_PhobosCare.cs`, `CareTable.cs`, `CareSheet.cs`,
-`GameComponent_PhobosCareSheet.cs`, `CareSurvey.cs`, `CareOrders.cs` and `Rules/CareAnswerRule.cs`; with `CareOrders.xml`, a button and a key,
+**Files for `.1` and `.2`.** New, in `src/PhobosMedical/CareSheet/`: `Window_PhobosCare.cs`, `CareTable.cs`, `CareSheet.cs`,
+`GameComponent_PhobosCareSheet.cs`, `CareSurvey.cs`, `CareOrders.cs`, `CareBoard.cs`, `CareChooser.cs` and three rule files in `Rules/`; with `CareOrders.xml`, a button and a key,
 `Keyed/PhobosCare.xml` and `tools/Previews/CareScenes.cs`. Changed: `TriagePreferences.cs`, `TriageMod.cs`, `MedicalMod.cs`,
 `HealthTabChoices.cs`, the `TriagePlanner` files, `PartStock.cs`, the Framework's `PatientPreferences.cs`, and in `config/`
 `screen-previews.json` (Medical is not in it yet), `save-lists.json` and `setup-coverage.json`.
@@ -232,7 +261,7 @@ logged once. **All of it lives in Medical**, its only user, until a second mod n
 | Groups that follow an outfit by themselves | People would be moved without the player seeing |
 | Orders in XML alone | Nothing needs it yet |
 
-**Not checked:** any cost; how often people in the owner's save have an answer of their own; the page at the owner's own screen scale; what
+**Not checked:** any cost, though the reading and the words each have a timing section of their own; how often people in the owner's save have an answer of their own; the page at the owner's own screen scale; what
 Medical Tab's table does beside it.
 
 ## What a next game would need

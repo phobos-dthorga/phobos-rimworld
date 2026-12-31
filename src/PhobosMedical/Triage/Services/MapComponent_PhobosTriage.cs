@@ -27,6 +27,17 @@ public sealed class MapComponent_PhobosTriage : MapComponent
     /// <summary>The tick before which nobody is looked at for an empty stack (Medical 0.59.0).</summary>
     internal int StackRestUntil;
 
+    /// <summary>An answer about parts has changed: the round under way was gathered with the old ones, and the next begins at once.</summary>
+    internal void EndBetterRest()
+    {
+        BetterSweep.Clear();
+        BetterCursor = 0;
+        BetterRestUntil = 0;
+    }
+
+    /// <summary>An answer about stacks has changed.</summary>
+    internal void EndStackRest() => StackRestUntil = 0;
+
     /// <summary>Who a far helper leaves a patient to (Medical 0.42.0).</summary>
     public NearestHelps Nearest { get; }
 

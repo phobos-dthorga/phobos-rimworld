@@ -21,5 +21,5 @@ Part is built; each status says what is left.
 
 Each waits for the owner's go unless its status says otherwise.
 
-- [The care sheet](care-sheet.md) (31 Dec 2026): one page for what the doctors do unasked, by group, and who waits for what. Design only.
+- [The care sheet](care-sheet.md) (31 Dec 2026): one page for what the doctors do unasked, by group, and who waits. Sheet and groups built; four slices left.
 - [D'thorga Genomes](genomes.md) (29 Dec 2026): a new mod: genomes read, kept, sent and written, and a House's line. Design only; checks done, cards answered.

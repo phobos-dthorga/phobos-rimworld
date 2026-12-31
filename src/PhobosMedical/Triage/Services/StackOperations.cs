@@ -96,17 +96,6 @@ public static class StackOperations
         return false;
     }
 
-    /// <summary>
-    /// Whose doctors' choice a person follows for a stack: their group's, but somebody who is here only for a while (a quest's guest, one
-    /// lent by a client state) counts as a guest though the game puts them in the colony, since they leave with the stack. Null for
-    /// anyone the doctors do not look after.
-    /// </summary>
-    public static PatientGroup? GroupOf(Pawn pawn)
-    {
-        PatientGroup? group = Patients.GroupOf(pawn);
-        return group == PatientGroup.Colonist && PeopleStaying.ForAWhile(pawn) ? PatientGroup.Guest : group;
-    }
-
     /// <summary>Whether the person's beliefs ask for a stack.</summary>
     public static bool Wishes(Pawn pawn, StackOperation operation) => Holds(pawn, operation.Extension.wishedForBy);
 

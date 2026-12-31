@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1042.0] - 2026-12-31 - Draft
+
+A small mend for D'thorga Medical's care sheet, slice sv-s26.1 (docs/development/medical/care-sheet.md). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A care choice from another version is no longer read as the strongest one.** Where a person's saved answer was a number the mod did not know, their doctors took it as the last answer on the list, which for body parts is upgrading healthy ones. It now counts as no answer, so the person goes by their group.
+
+### Save compatibility
+
+- Safe to add to or take out of a save in progress. Nothing saved has changed.
+
 ## [0.1041.0] - 2026-12-31 - Draft
 
 A stockyard whose coal smoulders shows it, slice hm-s5.4 (docs/development/machines-and-chemistry/heavy-lifts.md, HM256), on the owner's answer of 31 Dec 2026: "It smoulders slowly away", with "Add some neat SFX too! ^ ^". How much smoke there is and where the embers lie are authored by eye, for the owner to revise. No setting is added, removed or given a new default.

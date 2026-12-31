@@ -43,11 +43,6 @@ public static class HealthTabChoices
             var button = new Rect(rect.x - Gap - size, rect.y, size, size);
             if (Mouse.IsOver(button)) TooltipHandler.TipRegion(button, Tip(pawn, offered));
             if (!Widgets.ButtonImage(button.ContractedBy(1f), PatientPreferences.IconFor(offered[0]))) return;
-            if (offered.Count == 1)
-            {
-                Open(pawn, offered[0]);
-                return;
-            }
             var lines = new List<FloatMenuOption>();
             for (int i = 0; i < offered.Count; i++)
             {
@@ -56,6 +51,8 @@ public static class HealthTabChoices
                 line.tooltip = new TipSignal(preference.DescKey.Translate());
                 lines.Add(line);
             }
+            // The whole colony's, for whoever came here to set somebody else as well (Medical 0.64.0).
+            lines.Add(new FloatMenuOption("PhobosCare_Open".Translate(), () => Care.Window_PhobosCare.Open("health tab")));
             Find.WindowStack.Add(new FloatMenu(lines));
         }
 

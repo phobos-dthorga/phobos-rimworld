@@ -35,7 +35,10 @@
    "id": "sv-s2",
    "name": "One answer to 'who is this person' in the Framework, so a person's records follow the mind to a new body; a copied mind read as a duplicate",
    "state": "firm",
-   "go": {"date": "2026-12-28", "words": "Go, build it (card sv-go-s2)"},
+   "go": {
+    "date": "2026-12-28",
+    "words": "Go, build it (card sv-go-s2)"
+   },
    "after": [
     "sv-s1"
    ],
@@ -162,7 +165,10 @@
    "id": "sv-s3",
    "name": "A standby battery that holds a gestator's sleeve and a casket's sleeper, a battery bank for the matrix, a casket bay on a vehicle, and radiation that reaches people inside containers",
    "state": "firm",
-   "go": {"date": "2026-12-28", "words": "Go, build it (card sv-go-s3)"},
+   "go": {
+    "date": "2026-12-28",
+    "words": "Go, build it (card sv-go-s3)"
+   },
    "rows": [
     "SV25",
     "SV36",
@@ -183,7 +189,10 @@
    "id": "sv-s4",
    "name": "A cast on our links: the second road, three grades by speed, delay felt in the hands, and an hour's grace when the link drops",
    "state": "firm",
-   "go": {"date": "2026-12-28", "words": "Go, build it (card sv-go-s4)"},
+   "go": {
+    "date": "2026-12-28",
+    "words": "Go, build it (card sv-go-s4)"
+   },
    "after": [
     "sv-s2"
    ],
@@ -216,7 +225,10 @@
    "id": "sv-s6",
    "name": "The stack beacon: a left-behind stack becomes a place on the world, calls for thirty days, and is found by satellite and bearing and fetched; one distress beacon for every design; the pilot as the black box",
    "state": "firm",
-   "go": {"date": "2026-12-28", "words": "Go, build it (card sv-go-s6)"},
+   "go": {
+    "date": "2026-12-28",
+    "words": "Go, build it (card sv-go-s6)"
+   },
    "after": [
     "sv-s2"
    ],
@@ -384,7 +396,10 @@
    "id": "sv-s19",
    "name": "Asking what a person truly knew: a prisoner over days, or a captured mind in a night, with a mark left on it",
    "state": "firm",
-   "go": {"date": "2026-12-28", "words": "Go, build it (card sv-go-s19)"},
+   "go": {
+    "date": "2026-12-28",
+    "words": "Go, build it (card sv-go-s19)"
+   },
    "rows": [
     "SV65",
     "SV130-SV134"
@@ -399,7 +414,10 @@
    "id": "sv-s20",
    "name": "The trial sleeve: a body with nobody in it as a rung on the trial ladder and as a living host",
    "state": "firm",
-   "go": {"date": "2026-12-28", "words": "Yes, with the trials (card sv-go-s20)"},
+   "go": {
+    "date": "2026-12-28",
+    "words": "Yes, with the trials (card sv-go-s20)"
+   },
    "after": [
     "fc-s12"
    ],
@@ -517,8 +535,12 @@
    "id": "sv-s26",
    "name": "The care sheet: one page of groups by standing orders, who waits and for what, and some of each item kept back",
    "state": "firm",
+   "go": {
+    "date": "2026-12-31",
+    "words": "The sheet and your own groups"
+   },
    "waits": [
-    "the owner's go (card sv-care-go)"
+    "the go covers sv-s26.1 and sv-s26.2 only: the other four pieces wait for a go of their own"
    ],
    "rows": [
     "SV145-SV148",
@@ -537,6 +559,25 @@
      "touches": [
       "src/PhobosMedical/",
       "record: docs/development/medical/care-sheet.md"
+     ],
+     "tests": [
+      "4010",
+      "4011",
+      "4014",
+      "4015",
+      "4016",
+      "4017",
+      "4018"
+     ],
+     "built": [
+      {
+       "mod": "PhobosMedical",
+       "version": "0.64.0"
+      },
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1042.0"
+      }
      ]
     },
     {
@@ -551,6 +592,16 @@
      ],
      "after": [
       "sv-s26.1"
+     ],
+     "tests": [
+      "4012",
+      "4013"
+     ],
+     "built": [
+      {
+       "mod": "PhobosMedical",
+       "version": "0.64.0"
+      }
      ]
     },
     {

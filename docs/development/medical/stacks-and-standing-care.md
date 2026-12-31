@@ -2,8 +2,8 @@
 
 **Status (30 Dec 2026):** `sv-s23` is built in D'thorga Medical 0.59.0: the doctors fit empty neural stacks from Altered Carbon 2 in the
 living people of the groups the player ticks. Medical 0.60.0 lets one care button set many people.
-[The care sheet](care-sheet.md) (`sv-s26`) is planned in its own record. **Two sketches, none with a go:** the
-dead brought back by standing order (`sv-s24`), and casting bodies (`sv-s25`). **Waits on:** the card `sv-staying-parts`. Rows 3931 to 3937 and 3950 to 3953 wait for the owner.
+[The care sheet](care-sheet.md) (`sv-s26`) has its own record. **Two sketches, none with a go:** the dead brought back by standing
+order (`sv-s24`), and casting bodies (`sv-s25`). Rows 3931 to 3937 and 3950 to 3953 wait for the owner.
 
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal, for the owner to revise; **[C]** read in the code or Defs
 of ours or of the other mod on 30 Dec 2026. The rows follow [the Altered Carbon 2 plans](../other-mods/altered-carbon-plans.md) (SV138).
@@ -100,7 +100,7 @@ plan comes next: **the care sheet** [O]. Not chosen now: the dead brought back Â
 
 ### One care sheet for the whole colony (`sv-s26`)
 
-**Planned in full in a record of its own: [the care sheet](care-sheet.md)** (31 Dec 2026), which waits for the owner's go. The four ideas it
+**Planned in full in a record of its own: [the care sheet](care-sheet.md)** (31 Dec 2026); its first two slices are built. The four ideas it
 began from: a page in the game with groups down and standing orders across (SV145), groups of the player's own (SV146), who waits and for
 what (SV147), and a number kept back for the player's own use (SV148). It comes first because the two sketches below need its page and list.
 

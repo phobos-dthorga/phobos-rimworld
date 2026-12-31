@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Health;
 using Phobos.Medical;
+using Phobos.Medical.Care;
 using Phobos.Triage.Defs;
 using Phobos.Triage.Rules;
 using Phobos.Triage.Services;
@@ -63,6 +64,8 @@ public class TriageSettings : ModSettings
     /// <summary>How many people on a map may wait for or have a stack fitted at once, apart from cures and upgrades (the owner's card: "A
     /// number of its own, 2 to start").</summary>
     public int stacksAtOnce = 2;
+    /// <summary>The Care button on the bottom bar, which opens the care sheet (Medical 0.64.0; the owner's card of 31 Dec 2026, "Yes, shown at first").</summary>
+    public bool careButton = true;
 
     public bool StackFor(PatientGroup group) => group switch
     {
@@ -129,6 +132,7 @@ public class TriageSettings : ModSettings
         Scribe_Values.Look(ref stackPrisoner, "PhobosTriage_StackPrisoner", false);
         Scribe_Values.Look(ref stackGuest, "PhobosTriage_StackGuest", false);
         Scribe_Values.Look(ref stacksAtOnce, "PhobosTriage_StacksAtOnce", 2);
+        Scribe_Values.Look(ref careButton, "PhobosTriage_CareButton", true);
         if (Scribe.mode == LoadSaveMode.LoadingVars) CarryOlderParts();
     }
 
@@ -197,6 +201,7 @@ public static class TriageMod
         else if (!Settings.enabled) report.Off("empty stacks fitted on the doctors' own", "setting");
         else report.On("empty stacks fitted on the doctors' own: colonists " + YesNo(Settings.stackColonist) + ", slaves " + YesNo(Settings.stackSlave)
             + ", prisoners " + YesNo(Settings.stackPrisoner) + ", guests " + YesNo(Settings.stackGuest) + "; " + Settings.stacksAtOnce + " at once");
+        report.On("the care sheet: " + CareSheet.Orders.Count + " columns" + (Settings.careButton ? "" : ", with no button on the bottom bar"));
         if (Settings.messages) report.On("messages"); else report.Off("messages", "setting");
         return report;
     }
@@ -225,6 +230,12 @@ public static class TriageMod
     internal static void DrawSettings(SettingsList list)
     {
         TriageSettings s = Settings, d = Defaults;
+        if (CareSheet.KeepsOwn)
+        {
+            list.Note("PhobosCare_SettingsOwn".Translate());
+            if (list.Button("PhobosCare_Open".Translate())) Window_PhobosCare.OpenOverSettings();
+        }
+        list.Check("PhobosCare_SettingButton".Translate(), ref s.careButton, d.careButton, "PhobosCare_SettingButtonDesc".Translate());
         list.Check("PhobosTriage_SettingEnabled".Translate(), ref s.enabled, d.enabled, "PhobosTriage_SettingEnabledDesc".Translate());
         // While the doctors order nothing, everything they would order by is greyed (Medical 0.63.0, slice wz-s3); the tags and the order of work go on.
         using (list.Needs(s.enabled, "PhobosTriage_SettingEnabled".Translate())) DrawOrders(list);

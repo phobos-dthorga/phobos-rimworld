@@ -20,11 +20,17 @@ public static class Surgeons
     /// such an operation themself does not: two good doctors would each lie in bed waiting for the other. The bed and the medicine are left
     /// out, as in every planning estimate here.
     /// </summary>
-    public static int LeastLevel(Map map, RecipeDef recipe, Pawn patient, float leastSuccess)
+    public static int LeastLevel(Map map, RecipeDef recipe, Pawn patient, float leastSuccess) => LeastLevel(map, recipe, patient, leastSuccess, out _);
+
+    /// <summary>The same, with the best chance among them all, asleep or not, before the operation's own factor; negative where there is no doctor.</summary>
+    public static int LeastLevel(Map map, RecipeDef recipe, Pawn patient, float leastSuccess, out float best)
     {
+        best = -1f;
         doctors.Clear();
         Gather(map.mapPawns.FreeColonistsSpawned, recipe, patient);
         if (ModsConfig.BiotechActive) Gather(map.mapPawns.SpawnedColonyMechs, recipe, patient);
+        for (int i = 0; i < doctors.Count; i++) best = System.Math.Max(best, doctors[i].Success);
+        if (best > 0f && recipe.surgerySuccessChanceFactor > 0f) best /= recipe.surgerySuccessChanceFactor;
         return SurgeonRule.LeastLevel(doctors, leastSuccess);
     }
 
@@ -37,6 +43,9 @@ public static class Surgeons
             doctors.Add((Doctors.MedicineLevel(doctor), recipe.surgerySuccessChanceFactor * doctor.GetStatValue(StatDefOf.MedicalSurgerySuccessChance)));
         }
     }
+
+    /// <summary>Whether this person is one of the map's own doctors, so that who may operate on them must be asked for them alone.</summary>
+    public static bool MightDo(Pawn pawn) => (pawn.IsFreeColonist || pawn.IsColonyMech) && HasTheWork(pawn);
 
     /// <summary>Doctor work switched on; for a mechanoid, also one the player controls and has set to work.</summary>
     static bool HasTheWork(Pawn doctor)

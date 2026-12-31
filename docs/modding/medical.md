@@ -367,7 +367,8 @@ queue on their own, says so with this extension:
 - **Its grade** is the added part's `partEfficiency` (a natural part counts as 1).
 - A part recipe with `neverAutoQueue` set is never fitted by the doctors on their own.
 - The per-person choice is saved as `PhobosTriage_Parts`, by its place in the list: 0 never, 1 where one is gone, 2 where one is gone
-  or failing, 3 also better ones for healthy parts. `PhobosTriage_PartsLayer` holds whose grade and turn the person takes.
+  or failing, 3 also better ones for healthy parts. `PhobosTriage_PartsLayer` holds whose grade and turn the person
+  takes, on people who had it before Medical 0.64.0; a group of the player's own is saved as `PhobosCare_Group`.
 - **A failing part is cured by the same recipes** (Medical 0.58.0, [record](../development/medical/doctors-better-parts.md)): a lasting
   condition on a part, with no operation that removes it, is cured by fitting a better part there. Nothing is read by name: a
   condition counts when it is bad, not tendable, not fought off by immunity and not an addiction; ritual scars never count.
@@ -389,6 +390,38 @@ empty mind-keeper in somebody, from stock, is marked by hand. Altered Carbon 2's
   `AvailableOnNow` then says who can take one. The item is its one fixed ingredient that is not medicine.
 - `objectedToBy` leaves a belief's holders out while beliefs are respected; `wishedForBy` serves its holders first within their group.
 - The per-person choice is saved as `PhobosTriage_Stack`: 0 no, 1 yes.
+
+**A column of the care sheet** (Medical 0.64.0, [record](../development/medical/care-sheet.md)): a standing order of yours, something
+doctors do unasked, stands beside ours with a Def and a small class.
+
+```xml
+<Phobos.Medical.Care.PhobosCareOrderDef>
+  <defName>MyMod_CareVaccines</defName>
+  <label>vaccines</label>
+  <description>Whether the doctors vaccinate them without your orders.</description>
+  <workerClass>MyMod.CareOrder_Vaccines</workerClass>
+  <order>50</order>
+  <answerKeys><li>MyMod_No</li><li>MyMod_Yes</li></answerKeys>
+</Phobos.Medical.Care.PhobosCareOrderDef>
+```
+
+```csharp
+public sealed class CareOrder_Vaccines : Phobos.Medical.Care.CareOrderWorker
+{
+    // What a colony starts with, until the player sets a cell.
+    public override int StartFor(CareStanding standing) => 0;
+
+    // Who waits, and why. It only reads: your own pass does the work.
+    public override CareLook Look(Pawn pawn, int answer, CareSource from) =>
+        answer > 0 && Needs(pawn) ? new CareLook(CareState.Waits, "MyMod_NextInLine".Translate()) : default;
+}
+```
+
+- **Your own pass asks the same question**: `CareSheet.AnswerFor(pawn, order).Answer`, and `CareSheet.PlaceOf(pawn)` for whose turn comes first.
+- **The defName and each answer's place in the list are saved**: never rename one, and add answers at the end.
+- `Exists` false: no column. `Barred`: why it does nothing now. `Person`: a person's own choice, a Framework `PatientPreference`. `OneItem` and
+  `Free`: with these the page can say how many are short. `Changed`: end any rest between your looks.
+- With `<countsWaiting>false</countsWaiting>` the page says that waiting is not counted, rather than that nobody waits.
 
 **Where the rest lives:**
 

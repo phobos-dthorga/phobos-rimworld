@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "description": "Lists our mods keep in a save, for phobos-modkit's rimworld-save lists (external/phobos-modkit/docs/rimworld-save.md, \"Lists\"): python scripts/query-save.py lists NAME. The paths are saved keys, held by tests/test_save_lists_keys.py; defaults are what the game leaves out of a save when a value equals its default. A new list is an entry here, never code.",
   "lists": {
+    "care-groups": {
+      "question": "Which care groups of the player's own does the colony have, first served first, and what is set for each? (Who is in one is saved on the person, as PhobosCare_Group.)",
+      "select": {"component": "Phobos.Medical.Care.GameComponent_PhobosCareSheet", "list": "PhobosCare_Groups"},
+      "columns": [
+        {"label": "Number", "read": "PhobosCare_Number"},
+        {"label": "Name", "read": "PhobosCare_Name"},
+        {"label": "Answers", "read": "PhobosCare_Answers"}
+      ]
+    },
     "waits": {
       "question": "Which letters wait for something to come true, and since when?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},

@@ -11,12 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src'
 LISTS = json.loads((ROOT / 'config' / 'save-lists.json').read_text(encoding='utf-8'))['lists']
 # The file that saves each list's items, and the one that saves the list itself.
-ITEMS = {'waits': 'PhobosRadio/Services/WorldAffair.cs', 'letters': 'PhobosRadio/Services/WorldAffair.cs', 'maydays': 'PhobosRadio/Services/Maydays.cs',
+ITEMS = {'care-groups': 'PhobosMedical/CareSheet/GameComponent_PhobosCareSheet.cs', 'waits': 'PhobosRadio/Services/WorldAffair.cs', 'letters': 'PhobosRadio/Services/WorldAffair.cs', 'maydays': 'PhobosRadio/Services/Maydays.cs',
          'boats-bought': 'PhobosSubmarines/Orders/VesselSaleDefs.cs', 'traffic': 'PhobosRadio/Traffic/GameComponent_PhobosTraffic.cs',
          'intercepts': 'PhobosRadio/Traffic/PhobosIntercept.cs', 'nets-heard': 'PhobosRadio/Traffic/PhobosIntercept.cs', 'listened': 'PhobosRadio/Traffic/NetReadings.cs', 'raid-radios': 'PhobosRadio/Services/RaidOperators.cs',
          'town-papers': 'PhobosRadio/Services/TownPapers/TownPapers.cs', 'paper-deeds': 'PhobosRadio/Services/TownPapers/TownPapers.cs'}
-SAVED = re.compile(r'Scribe_\w+\.Look\(ref \w+, "(\w+)"')
-LIST = re.compile(r'Scribe_Collections\.Look\(ref \w+, "(\w+)"')
+SAVED = re.compile(r'Scribe_\w+\.Look\(ref [\w.]+, "(\w+)"')
+LIST = re.compile(r'Scribe_Collections\.Look\(ref [\w.]+, "(\w+)"')
 
 
 class SaveListKeys(unittest.TestCase):
@@ -33,7 +33,7 @@ class SaveListKeys(unittest.TestCase):
         for name, one in LISTS.items():
             self.assertIn(one['select']['list'], lists, name)
             space, _, cls = one['select']['component'].rpartition('.')
-            self.assertTrue(any(re.search(rf'^namespace {re.escape(space)};', text, re.M) and f'class {cls} ' in text for text in code.values()), name)
+            self.assertTrue(any(re.search(rf'^namespace {re.escape(space)}(;|\s*$)', text, re.M) and f'class {cls} ' in text for text in code.values()), name)
 
     def test_a_stage_a_list_asks_for_is_one_there_is(self):
         text = (SRC / 'PhobosRadio' / 'Services' / 'WorldAffair.cs').read_text(encoding='utf-8')

@@ -58,10 +58,7 @@ public static partial class TriagePlanner
     {
         entries.Clear();
         patientsWithBills.Clear();
-        ingredientsPresent.Clear();
-        bestSurgeon.Clear();
-        PartStock.Begin();
-        medicineFor.Clear();
+        ReadAfresh(map);
         TriageSettings settings = TriageMod.Settings;
         PhobosTriageRulesDef rules = PhobosTriageRulesDef.Current;
         TriageBillLedger? ledger = TriageBillLedger.Current;
@@ -79,7 +76,7 @@ public static partial class TriagePlanner
             if (Patients.GroupOf(pawn) != null) patients.Add(pawn);
         }
         // The top layer first (Medical 0.58.0), so where two people want the one part in stock it goes to the higher layer.
-        if (settings.enabled && patients.Count > 1) patients.Sort(ByLayer);
+        if (settings.enabled) InTurn(patients);
         for (int i = 0; i < patients.Count; i++) entries.Add(Assess(patients[i], map, settings, rules, ledger, limits, thresholds, bands));
         patients.Clear();
     }

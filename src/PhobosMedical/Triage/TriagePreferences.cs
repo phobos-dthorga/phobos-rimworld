@@ -1,5 +1,6 @@
 using Phobos.Framework;
 using Phobos.Framework.Health;
+using Phobos.Medical.Care;
 using Phobos.Triage.Rules;
 using Phobos.Triage.Services;
 using Verse;
@@ -20,7 +21,7 @@ public static class TriagePreferences
 
     /// <summary>
     /// How far the doctors go with parts for a person: off, a missing part replaced (Medical 0.40.0), a failing part cured too, sound
-    /// parts upgraded too (Medical 0.58.0), the default from the person's group. The saved value is <see cref="PartsStep"/>'s index, and
+    /// parts upgraded too (Medical 0.58.0), the default from the care sheet. The saved value is <see cref="PartsStep"/>'s index, and
     /// 1 was "on" before 0.58.0, so nobody's saved answer changes. On every patient (Medical 0.44.0, the owner's answer "Always, on every patient"), so someone can be set before they lose one.
     /// </summary>
     public static readonly PatientPreference Parts = new(
@@ -30,14 +31,14 @@ public static class TriagePreferences
 
     /// <summary>
     /// Whose layer a person is served in for parts (Medical 0.58.0; the owner's card of 30 Dec 2026: "A person can be moved to another
-    /// layer with their button"): their own group's, or another group's grade and place in the order. Shown only on someone whose parts
-    /// are switched on, so nobody gains a button they have no use for. The first choice is "their own group", then the groups in
+    /// layer with their button"): their own group's, or another group's grade and place in the order. Since Medical 0.64.0 a group of the
+    /// player's own does this better, so the button shows only on somebody who has such an answer. The first choice is "their own group", then the groups in
     /// <see cref="PatientGroup"/>'s order: saved by index, never reorder.
     /// </summary>
     public static readonly PatientPreference Layer = new(
         "PhobosTriage_PartsLayer", "PhobosTriage_LayerLabel", "PhobosTriage_LayerDesc",
         new[] { "PhobosTriage_LayerOwn", "PhobosTriage_LayerColonists", "PhobosTriage_LayerSlaves", "PhobosTriage_LayerPrisoners", "PhobosTriage_LayerGuests" },
-        _ => 0, pawn => StepOf(pawn) > PartsStep.Off, PartsIconPath)
+        _ => 0, pawn => LayerChoice(pawn) > 0, PartsIconPath)
     {
         // Its first choice is already their own group.
         OffersGroupAnswer = false,
@@ -59,12 +60,17 @@ public static class TriagePreferences
     /// <summary>How far the doctors may go with parts for this person: their own choice, else their group's.</summary>
     public static PartsStep StepOf(Pawn pawn) => TriageMod.Settings.enabled ? (PartsStep)PatientPreferences.Choice(pawn, Parts) : PartsStep.Off;
 
-    /// <summary>The group whose grade and place in the order this person has for parts.</summary>
-    public static PatientGroup LayerOf(Pawn pawn)
-    {
-        int choice = PatientPreferences.Choice(pawn, Layer);
-        return choice > 0 ? (PatientGroup)(choice - 1) : Patients.GroupOf(pawn) ?? PatientGroup.Colonist;
-    }
+    static int LayerChoice(Pawn pawn) => PatientPreferences.Choice(pawn, Layer);
+
+    /// <summary>The standing this person is served as for parts: another's by their own old answer, else theirs. For a note only: what they are given and when is <see cref="GradeOf"/>'s and <see cref="PlaceOf"/>'s.</summary>
+    public static PatientGroup LayerOf(Pawn pawn) => LayerChoice(pawn) is > 0 and var choice ? (PatientGroup)(choice - 1) : Patients.GroupOf(pawn) ?? PatientGroup.Colonist;
+
+    /// <summary>The grade of part this person is given: by the care sheet, or as another standing's row says where they are served as one of those.</summary>
+    public static PartGrade GradeOf(Pawn pawn) => (PartGrade)(LayerChoice(pawn) is > 0 and var choice
+        ? CareSheet.CellOf((PatientGroup)(choice - 1), CareDefOf.PhobosCare_BestPart) : CareSheet.AnswerWithoutOwn(pawn, CareDefOf.PhobosCare_BestPart));
+
+    /// <summary>Whose turn comes first for parts, the lowest first: the sheet's order, or another standing's place where they are served as one of those.</summary>
+    public static int PlaceOf(Pawn pawn) => LayerChoice(pawn) is > 0 and var choice ? CareSheet.PlaceOf((PatientGroup)(choice - 1)) : CareSheet.PlaceOf(pawn);
 
     /// <summary>The game's own picture of a body part in its case, as on every prosthetic and bionic item; a missing texture falls back to
     /// the framework's default.</summary>
@@ -79,11 +85,11 @@ public static class TriagePreferences
         PatientPreferences.RegisterInspectLine(TriageText.InspectLine);
     }
 
-    static int DefaultFor(Pawn pawn) => (int)TriageMod.Settings.DefaultFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist);
+    static int DefaultFor(Pawn pawn) => CareSheet.AnswerWithoutOwn(pawn, CareDefOf.PhobosCare_Operations);
 
-    static int StackDefaultFor(Pawn pawn) => StackOperations.GroupOf(pawn) is { } group && TriageMod.Settings.StackFor(group) ? 1 : 0;
+    static int StackDefaultFor(Pawn pawn) => CareSheet.StandingOf(pawn) == null ? 0 : CareSheet.AnswerWithoutOwn(pawn, CareDefOf.PhobosCare_Stack);
 
-    static int PartsDefaultFor(Pawn pawn) => (int)TriageMod.Settings.StepFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist);
+    static int PartsDefaultFor(Pawn pawn) => CareSheet.AnswerWithoutOwn(pawn, CareDefOf.PhobosCare_NewParts);
 }
 
 /// <summary>The words a player reads: the triage line and the reasons. Everything comes from Keyed strings; nothing names a mod.</summary>

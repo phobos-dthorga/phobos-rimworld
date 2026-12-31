@@ -153,13 +153,11 @@ public static class PatientPreferences
         return null;
     }
 
-    /// <summary>The pawn's choice for a preference: saved on the pawn, else the preference's default for them.</summary>
-    public static int Choice(Pawn pawn, PatientPreference preference)
-    {
-        CompPhobosPatient? comp = pawn.TryGetComp<CompPhobosPatient>();
-        int? saved = comp?.SavedChoice(preference.Key);
-        return Within(saved ?? preference.DefaultFor(pawn), preference);
-    }
+    /// <summary>The pawn's choice for a preference: saved on the pawn, else the preference's default for them. A saved number the preference does not know
+    /// (another version's answer) counts as none, never as the last answer (Framework 0.1042.0).</summary>
+    public static int Choice(Pawn pawn, PatientPreference preference) =>
+        pawn.TryGetComp<CompPhobosPatient>()?.SavedChoice(preference.Key) is { } saved && saved >= 0 && saved < preference.OptionKeys.Count
+            ? saved : DefaultChoice(pawn, preference);
 
     /// <summary>What the pawn would follow with no answer of their own: their group's.</summary>
     static int DefaultChoice(Pawn pawn, PatientPreference preference) => Within(preference.DefaultFor(pawn), preference);

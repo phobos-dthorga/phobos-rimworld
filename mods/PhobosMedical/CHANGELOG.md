@@ -6,6 +6,33 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.64.0] - 2026-12-31 - Draft
+
+The care sheet: slice sv-s26.1 and slice sv-s26.2 (docs/development/medical/care-sheet.md), on the owner's cards of 31 Dec 2026, "The sheet and your own groups", "Yes, shown at first", "Colonists and slaves" and "Missing parts as colonists, the rest as guests". The words on the page, the order of the rows and how often it reads the map are the agent's, for the owner to revise. One setting is added: Show the Care button on the bottom bar, on to start. Needs D'thorga Framework 0.1042.0.
+
+### Added
+
+- **One page for what your doctors do without orders.** Press Care on the bottom bar. Operations, new parts, the grade of part and, with Altered Carbon 2, neural stacks are there for everybody at once. Click a cell to see its answers, click an answer to set it, and Undo takes the last change back.
+- **Who waits, and what you are short of.** The page says how many neural stacks are missing, who waits for an operation or a stack, and why: next in line, still healing, no doctor good enough. Click a line to select those people on the map.
+- **Groups of your own.** Make one from the people you have selected or drafted, those in one apparel policy or kept to one area, your doctors, or everyone. A group is served first and can have answers of its own; where you give none, its people go by the colonists' or slaves' row.
+- **A row for people staying a while**, a quest's guests and people lent to you.
+- **More ways in**: Open the care sheet in the care menu on anyone's health tab, and a key you can set in the game's controls.
+
+### Changed
+
+- **People who are only staying with you no longer take your upgrades home.** The doctors still replace a part they have lost as they would for a colonist, but cures and better parts now follow what you chose for guests. Change it on the care sheet, or with the button on the person.
+- **"Parts as for" on a person is now shown only where you used it already.** A group of your own does the same for many people, and what you had chosen still counts.
+
+### For modders
+
+- **A new column is a PhobosCareOrderDef and a small class**, a CareOrderWorker: docs/modding/medical.md shows one. Its answers are saved by number and its defName by name.
+- CareSheet.AnswerFor says what is to be done for a person and who decided it: they themselves, their group, or the row of what they are.
+
+### Save compatibility
+
+- Safe to add to a save in progress. Nothing is saved and your settings rule, as before, until your first change on the page; from then on that colony keeps its own sheet, and the settings are for new colonies.
+- Safe to take out as before: the sheet and its groups go with the mod.
+
 ## [0.63.0] - 2026-12-31 - Draft
 
 This mod's part of the settings pages made plainer: slice wz-s3 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's card of 31 Dec 2026 ("Split and grey"). No setting is added, removed or given a new default. Needs D'thorga Framework 0.1039.0.

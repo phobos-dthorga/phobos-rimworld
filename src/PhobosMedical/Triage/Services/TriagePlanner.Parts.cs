@@ -61,7 +61,7 @@ public static partial class TriagePlanner
         IReadOnlyList<PartInfo> parts = PartIndex.For(missing.Part.def);
         PartGradeThresholds grades = rules.PartGrades;
         // The grade of the layer the person is served in (Medical 0.58.0); one grade for everybody before.
-        PartGrade minimum = settings.GradeFor(TriagePreferences.LayerOf(pawn));
+        PartGrade minimum = TriagePreferences.GradeOf(pawn);
         bool belowGrade = false, objected = false;
         int beliefs = -1;
         for (int i = 0; i < parts.Count; i++)
@@ -140,7 +140,7 @@ public static partial class TriagePlanner
     {
         if (!partsWanted || !CareStillAllows(pawn, info.NeedsMedicine) || bill.Part == null || !PartPlanner.StillMissing(pawn, bill.Part)) return false;
         TriageSettings settings = TriageMod.Settings;
-        if (!PartGradeRule.Meets(info.Efficiency, settings.GradeFor(TriagePreferences.LayerOf(pawn)), PhobosTriageRulesDef.Current.PartGrades)) return false;
+        if (!PartGradeRule.Meets(info.Efficiency, TriagePreferences.GradeOf(pawn), PhobosTriageRulesDef.Current.PartGrades)) return false;
         return !(info.Artificial && settings.partsRespectBeliefs && PartBeliefs.ObjectsToArtificialParts(pawn));
     }
 }

@@ -157,14 +157,20 @@ public static partial class TriagePlanner
             if (Patients.GroupOf(pawn) == null || TriagePreferences.StepOf(pawn) < PartsStep.Failing) continue;
             comp.BetterSweep.Add(pawn);
         }
-        if (comp.BetterSweep.Count > 1) comp.BetterSweep.Sort(ByLayer);
+        InTurn(comp.BetterSweep);
     }
 
-    /// <summary>The order people are served in: colonists' layer, then slaves', prisoners' and guests' (the owner's card, "top served first").</summary>
-    internal static int ByLayer(Pawn a, Pawn b)
+    static readonly List<(int Place, Pawn Pawn)> turns = new();
+
+    /// <summary>Puts people in the order they are served: the care sheet's rows from the top (the owner's card, "top served first"), then a fixed order. Each is asked once.</summary>
+    static void InTurn(List<Pawn> people)
     {
-        int layer = ((int)TriagePreferences.LayerOf(a)).CompareTo((int)TriagePreferences.LayerOf(b));
-        return layer != 0 ? layer : a.thingIDNumber.CompareTo(b.thingIDNumber);
+        if (people.Count < 2) return;
+        turns.Clear();
+        for (int i = 0; i < people.Count; i++) turns.Add((TriagePreferences.PlaceOf(people[i]), people[i]));
+        turns.Sort(static (a, b) => a.Place != b.Place ? a.Place.CompareTo(b.Place) : a.Pawn.thingIDNumber.CompareTo(b.Pawn.thingIDNumber));
+        for (int i = 0; i < turns.Count; i++) people[i] = turns[i].Pawn;
+        turns.Clear();
     }
 
     /// <summary>Whether a part bill is for a part still on the body: a cure or an upgrade, never a missing part's.</summary>
@@ -220,7 +226,7 @@ public static partial class TriagePlanner
         if (entry != null && entry.WorstClass == ConditionClass.Lethal) return false;
         if (ledger != null && HasBetterBill(pawn, ledger)) return false;
         if (!Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, false) || Patients.SurgeryBarred(pawn, out _) || !Doctors.AnyAvailableFor(pawn)) return false;
-        PartGrade layerGrade = settings.GradeFor(TriagePreferences.LayerOf(pawn));
+        PartGrade layerGrade = TriagePreferences.GradeOf(pawn);
         PartGradeThresholds grades = rules.PartGrades;
         int beliefs = -1;
         wantParts.Clear();
@@ -340,7 +346,7 @@ public static partial class TriagePlanner
         TriageSettings settings = TriageMod.Settings;
         Hediff? condition = BetterParts.LastingCondition(pawn, bill.Part);
         bool beliefObjects = info.Artificial && settings.partsRespectBeliefs && PartBeliefs.ObjectsToArtificialParts(pawn);
-        var reading = new BetterPartReading(TriagePreferences.StepOf(pawn), condition != null, settings.GradeFor(TriagePreferences.LayerOf(pawn)),
+        var reading = new BetterPartReading(TriagePreferences.StepOf(pawn), condition != null, TriagePreferences.GradeOf(pawn),
             PartGradeRule.GradeOf(info.Efficiency, PhobosTriageRulesDef.Current.PartGrades), info.Efficiency, BetterParts.CurrentEfficiency(pawn, bill.Part),
             BetterParts.LosesFittings(pawn, bill.Part), beliefObjects);
         return BetterPartRule.Judge(reading) == BetterPartVerdict.Fit;

@@ -1,0 +1,62 @@
+# The care sheet
+
+**One page for what your doctors do without orders, for everybody at once**: who is operated on, who is given new parts, who is fitted
+with a neural stack, who waits for one, and how many you are short of. Part of D'thorga Medical. [Back to Medical](medical.md).
+
+## Read this first (gotchas)
+
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#medical), for Medical.
+- **Clicking a cell changes nothing.** It opens that cell's answers below. Clicking an answer sets it, and **Undo** takes the last change back.
+- **From your first change, this colony keeps its own sheet.** The group settings on the Triage page are then for a new colony only; the
+  limits there (chance of death, chance of success, how many at once) go on for every colony.
+- **A person's own answer always wins** over the sheet. Set with the button on them, it stays until you choose **As their group**.
+- **A new part or a stack goes home with somebody who is only staying a while.** They have a row of their own.
+- **Who waits for a new body part is not counted yet.** The page says so, rather than that nobody waits.
+
+## Opening it
+
+- Press **Care** on the bottom bar. (Medical's settings, Triage: **Show the Care button on the bottom bar**.)
+- Or open a colonist's health tab, press the care button beside the medicine choice, and pick **Open the care sheet**.
+- Or give it a key: the game's Options, Controls, **open the care sheet**. It has none at first.
+
+## Reading it
+
+| Part | What it tells you |
+| --- | --- |
+| **The line at the top** | What needs you: how many of an item you are short of, and how many people wait for something only you can do |
+| **The rows** | Who: groups of your own first, then colonists, people staying a while, slaves, prisoners and guests. **The higher row is served first** |
+| **The columns** | What the doctors may do unasked: operations, new parts, the grade of part, and a neural stack where a mod has them |
+| **Under a column's name** | How many wait, and how many of its item the doctors may still take from this map |
+| **A dim cell** | It follows another row ("as colonists: to save life"), or does nothing now and says why |
+| **The lower half** | Everybody who waits, and what for. **Click a line to select those people on the map** |
+
+The list is in four parts:
+
+- **Needs you**: nothing happens until you do something, such as finding medicine or a better doctor.
+- **Goes on without you**: next in line, still healing, or the doctors are asleep.
+- **Being seen to**: the operation is ordered.
+- **Left out**: their beliefs, their medical care setting or an answer of their own says no.
+
+**"Short of 24 neural stacks"** counts everybody who should have one and has none, less those in stock that no operation has claimed.
+
+## A group of your own
+
+**For your fighters, your doctors, or anyone who should be treated differently.** Colonists and slaves can be in one.
+
+1. Press **New group**.
+2. Press the people it should hold: those selected on the map, those drafted, everybody in one apparel policy or kept to one area, those who
+   do Doctor work, or everyone.
+3. Untick whoever does not belong, and press **Make it**.
+4. Click a cell of its row, and give it an answer. **A cell you leave alone goes by the colonists' or the slaves' row.**
+
+- **A new group is served first.** Click its name to serve it sooner or later, rename it, change its people or remove it.
+- **A person is in one group at a time.** Joining another moves them.
+- **Nobody joins by themselves**: a new colonist who puts on the same clothes is not added.
+- **Somebody imprisoned or lent out goes by the other rows** until they are back, and is still in the group then. The row counts them as away.
+
+## With the keyboard
+
+With the mouse over the page, the **arrows** move between the cells, **Enter** steps into the answers and then sets one, and **Esc** steps
+back and then closes the page. With the mouse elsewhere, the arrows move the map as ever.
+
+<!-- guide covers: PhobosCare_*, window care-sheet at reading-it -->

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The care sheet (Medical 0.64.0): one page for what the doctors do unasked. -->
+  <PhobosCare_Title>Care</PhobosCare_Title>
+  <PhobosCare_Open>Open the care sheet</PhobosCare_Open>
+  <PhobosCare_NoMap>Open one of your places first. The care sheet is about the people there.</PhobosCare_NoMap>
+  <PhobosCare_New>New group</PhobosCare_New>
+  <PhobosCare_NewTip>Make a group of your own, such as your fighters or your doctors, with answers of its own. It is served before everybody else.</PhobosCare_NewTip>
+  <PhobosCare_Undo>Undo</PhobosCare_Undo>
+  <!-- {WHAT} names the last change, such as "Your slaves, new parts". -->
+  <PhobosCare_UndoWhat>Undo: {WHAT}</PhobosCare_UndoWhat>
+  <PhobosCare_UndoNothing>Nothing has been changed since you started playing, or the last change was taken back already.</PhobosCare_UndoNothing>
+  <PhobosCare_Reading>{MAP}, being read</PhobosCare_Reading>
+  <PhobosCare_Read>{MAP}, read at {HOUR}h</PhobosCare_Read>
+  <PhobosCare_Keys>Arrows, with the mouse over this page: move.   Enter: choose.   Esc: back.   A click on a cell changes nothing.</PhobosCare_Keys>
+  <PhobosCare_KeysBack>Esc: back.</PhobosCare_KeysBack>
+
+  <!-- The line at the top. -->
+  <PhobosCare_Off>The doctors do none of this now: "{SETTING}" is off in the mod settings.</PhobosCare_Off>
+  <PhobosCare_ShortOf>Short of {COUNT} {ITEM}.</PhobosCare_ShortOf>
+  <PhobosCare_NeedsOne>1 person needs something from you.</PhobosCare_NeedsOne>
+  <PhobosCare_NeedsMany>{COUNT} people need something from you.</PhobosCare_NeedsMany>
+  <PhobosCare_NeedsNone>Nothing here needs you.</PhobosCare_NeedsNone>
+
+  <!-- The table. -->
+  <PhobosCare_Who>Who</PhobosCare_Who>
+  <PhobosCare_WhoOrder>first served first</PhobosCare_WhoOrder>
+  <PhobosCare_Staying>Staying a while</PhobosCare_Staying>
+  <PhobosCare_Counting>counting</PhobosCare_Counting>
+  <PhobosCare_WaitsNone>nobody waits</PhobosCare_WaitsNone>
+  <PhobosCare_WaitsOne>1 waits</PhobosCare_WaitsOne>
+  <PhobosCare_WaitsMany>{COUNT} wait</PhobosCare_WaitsMany>
+  <!-- {WAITS} is one of the three lines above; {COUNT} how many of the item the doctors may still take from this map. -->
+  <PhobosCare_StandsStock>{WAITS}, {COUNT} free here</PhobosCare_StandsStock>
+  <PhobosCare_CountAway>{COUNT}, {AWAY} away</PhobosCare_CountAway>
+  <PhobosCare_AsColonists>as colonists: {ANSWER}</PhobosCare_AsColonists>
+  <PhobosCare_AsSlaves>as slaves: {ANSWER}</PhobosCare_AsSlaves>
+  <PhobosCare_AsOwnRows>each as their own row</PhobosCare_AsOwnRows>
+  <PhobosCare_BarredNoParts>no new parts</PhobosCare_BarredNoParts>
+  <PhobosCare_BarredNow>Does nothing now: {WHY}.</PhobosCare_BarredNow>
+
+  <!-- What is chosen. -->
+  <PhobosCare_CellTitle>{WHO}, {ORDER}</PhobosCare_CellTitle>
+  <PhobosCare_UnsetHint>This group has no answer of its own here. Each person goes by the row of what they are, a colonist or a slave.</PhobosCare_UnsetHint>
+  <PhobosCare_HintGroup>A group of your own, served in its place from the top. Where a cell of it says "as colonists", its people go by that row. Somebody imprisoned or lent to others goes by the other rows until they are back.</PhobosCare_HintGroup>
+  <PhobosCare_HintColonist>Your colonists who are in none of your own groups.</PhobosCare_HintColonist>
+  <PhobosCare_HintStaying>People who work for you now and will go home: a quest's guest, or somebody lent to you. A new part or a stack goes home with them.</PhobosCare_HintStaying>
+  <PhobosCare_HintSlave>Your slaves who are in none of your own groups.</PhobosCare_HintSlave>
+  <PhobosCare_HintPrisoner>Everybody you hold prisoner.</PhobosCare_HintPrisoner>
+  <PhobosCare_HintGuest>People of other factions who are visiting or being looked after here.</PhobosCare_HintGuest>
+  <PhobosCare_SelectPeople>Select them on the map</PhobosCare_SelectPeople>
+  <PhobosCare_NobodyHere>None of them is here.</PhobosCare_NobodyHere>
+  <PhobosCare_ChangePeople>Change people</PhobosCare_ChangePeople>
+  <PhobosCare_Rename>Rename</PhobosCare_Rename>
+  <PhobosCare_NameTaken>Another group has that name.</PhobosCare_NameTaken>
+  <PhobosCare_Sooner>Serve sooner</PhobosCare_Sooner>
+  <PhobosCare_Later>Serve later</PhobosCare_Later>
+  <PhobosCare_AlreadyFirst>It is served first already.</PhobosCare_AlreadyFirst>
+  <PhobosCare_AlreadyLast>It is the last of your own groups already.</PhobosCare_AlreadyLast>
+  <PhobosCare_Remove>Remove group</PhobosCare_Remove>
+  <PhobosCare_RemoveTip>Its people go by the rows of what they are again. Undo brings it back.</PhobosCare_RemoveTip>
+
+  <!-- What a change is called on the undo button. -->
+  <PhobosCare_DidNew>{GROUP}, new group</PhobosCare_DidNew>
+  <PhobosCare_DidPeople>{GROUP}, its people</PhobosCare_DidPeople>
+  <PhobosCare_DidMove>{GROUP}, its turn</PhobosCare_DidMove>
+  <PhobosCare_DidRemove>{GROUP}, removed</PhobosCare_DidRemove>
+
+  <!-- Who waits, and for what. -->
+  <PhobosCare_ListAll>Everybody here who waits, or cannot be helped yet</PhobosCare_ListAll>
+  <PhobosCare_ListHere>Who waits here</PhobosCare_ListHere>
+  <PhobosCare_StateNeedsYou>Needs you</PhobosCare_StateNeedsYou>
+  <PhobosCare_StateWaits>Goes on without you</PhobosCare_StateWaits>
+  <PhobosCare_StateInHand>Being seen to</PhobosCare_StateInHand>
+  <PhobosCare_StateLeftOut>Left out</PhobosCare_StateLeftOut>
+  <!-- {WHY} is one of the reasons below; {ORDER} a column's name. -->
+  <PhobosCare_LineOrder>{ORDER}: {WHY}</PhobosCare_LineOrder>
+  <PhobosCare_LineTip>Click to select these people on the map.</PhobosCare_LineTip>
+  <PhobosCare_Nobody>Nobody waits. The doctors have nothing left to do here.</PhobosCare_Nobody>
+  <PhobosCare_NotCounted>Who waits for a part is not counted here yet.</PhobosCare_NotCounted>
+  <PhobosCare_WhyOrdered>the operation is ordered</PhobosCare_WhyOrdered>
+  <PhobosCare_WhyNext>next in line, {COUNT} at a time</PhobosCare_WhyNext>
+  <PhobosCare_WhyDoctorsBusy>the doctors are asleep or busy</PhobosCare_WhyDoctorsBusy>
+  <PhobosCare_WhyHealing>must heal first</PhobosCare_WhyHealing>
+  <PhobosCare_WhyDying>something is killing them, and comes first</PhobosCare_WhyDying>
+  <PhobosCare_WhyOrdersFull>other operations come first</PhobosCare_WhyOrdersFull>
+  <PhobosCare_WhyYourOrder>an operation you ordered comes first</PhobosCare_WhyYourOrder>
+  <PhobosCare_WhyMedicine>not enough medicine that their care level allows</PhobosCare_WhyMedicine>
+  <PhobosCare_WhyNoOtherDoctor>no other doctor is skilled enough</PhobosCare_WhyNoOtherDoctor>
+  <PhobosCare_WhyBelief>their beliefs forbid it</PhobosCare_WhyBelief>
+  <PhobosCare_WhyOwnAnswer>an answer of their own says no</PhobosCare_WhyOwnAnswer>
+
+  <!-- Making a group. -->
+  <PhobosCare_PickTitle>Who is in the new group? Press one, then untick whoever does not belong.</PhobosCare_PickTitle>
+  <PhobosCare_PickNobody>Nobody here can be in a group. Colonists and slaves can.</PhobosCare_PickNobody>
+  <PhobosCare_PickSelected>Selected on the map ({COUNT})</PhobosCare_PickSelected>
+  <PhobosCare_PickDrafted>Drafted now ({COUNT})</PhobosCare_PickDrafted>
+  <PhobosCare_PickDoctors>Do Doctor work ({COUNT})</PhobosCare_PickDoctors>
+  <!-- {NAME} is an apparel policy's name, then an allowed area's. -->
+  <PhobosCare_PickWears>Wear "{NAME}" ({COUNT})</PhobosCare_PickWears>
+  <PhobosCare_PickKeptTo>Kept to "{NAME}" ({COUNT})</PhobosCare_PickKeptTo>
+  <PhobosCare_PickEveryone>Everyone ({COUNT})</PhobosCare_PickEveryone>
+  <PhobosCare_NameSelected>Chosen people</PhobosCare_NameSelected>
+  <PhobosCare_NameDrafted>Fighters</PhobosCare_NameDrafted>
+  <PhobosCare_NameDoctors>Doctors</PhobosCare_NameDoctors>
+  <PhobosCare_NameEveryone>Everyone</PhobosCare_NameEveryone>
+  <PhobosCare_TickNew>New group: {GROUP}. Untick whoever does not belong.</PhobosCare_TickNew>
+  <PhobosCare_TickChange>{GROUP}: tick who belongs</PhobosCare_TickChange>
+  <PhobosCare_FromGroup>now in {GROUP}</PhobosCare_FromGroup>
+  <PhobosCare_NoteSlave>slave</PhobosCare_NoteSlave>
+  <PhobosCare_NobodyTicked>Nobody is ticked.</PhobosCare_NobodyTicked>
+  <PhobosCare_Make>Make it</PhobosCare_Make>
+  <PhobosCare_Done>Done</PhobosCare_Done>
+  <PhobosCare_Back>Back</PhobosCare_Back>
+  <PhobosCare_MessageGroup>{GROUP}: {COUNT} people.</PhobosCare_MessageGroup>
+
+  <!-- What each answer means, under it while it is chosen. -->
+  <PhobosCare_HintOpNone>The doctors order no operation for them. You order each one yourself.</PhobosCare_HintOpNone>
+  <PhobosCare_HintOpLife>The doctors operate when something is killing them.</PhobosCare_HintOpLife>
+  <PhobosCare_HintOpLimb>The doctors operate when something is killing them or taking the use of a limb or an organ.</PhobosCare_HintOpLimb>
+  <PhobosCare_HintOpAny>The doctors treat any condition an operation can mend, however small.</PhobosCare_HintOpAny>
+  <PhobosCare_HintPartsNone>The doctors fit no part from your stock by themselves.</PhobosCare_HintPartsNone>
+  <PhobosCare_HintPartsMissing>The doctors fit a part from your stock where one is gone.</PhobosCare_HintPartsMissing>
+  <PhobosCare_HintPartsFailing>They also put a new part in place of one with a lasting condition, such as a cataract or an old scar.</PhobosCare_HintPartsFailing>
+  <PhobosCare_HintPartsBetter>They also take out healthy parts, and worse artificial ones, for better ones. This uses a great many parts.</PhobosCare_HintPartsBetter>
+  <PhobosCare_HintGrade>Where a part is gone, they are given the best you have of this grade, and a better one only when you have none of it. A cure or an upgrade never goes above it.</PhobosCare_HintGrade>
+  <PhobosCare_HintStackNo>The doctors fit no stack by themselves.</PhobosCare_HintStackNo>
+  <PhobosCare_HintStackYes>The doctors fit an empty stack, from your stock, in anyone here who has none. It keeps their mind, so that they can be given a new body after a death.</PhobosCare_HintStackYes>
+
+  <!-- The settings window. -->
+  <PhobosCare_SettingButton>Show the Care button on the bottom bar</PhobosCare_SettingButton>
+  <PhobosCare_SettingButtonDesc>It opens the care sheet: what the doctors do without orders, for everybody, on one page. Without the button, a key of your choice in the game's controls opens it, and so does the care menu on anyone's health tab.</PhobosCare_SettingButtonDesc>
+  <PhobosCare_SettingsOwn>This colony keeps its own care sheet. How far the doctors go for each group below is for a new colony only; the limits below it are for every colony.</PhobosCare_SettingsOwn>
+</LanguageData>
