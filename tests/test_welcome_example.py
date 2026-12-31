@@ -3,7 +3,7 @@ guide's examples are its files (docs/modding/welcome-kit.md).
 
 The guide marks each example with the file it is from, and every one must stand in that file word for word. The news is checked by the
 same one file a modder downloads (the kit's dthorga-welcome.py, bundled here as the reference site bundles it), run alone. The gate's
-"welcome kit example" step checks the Defs' fields against D'thorga Framework's classes, and its build step the code; this looks at what
+"check examples/DthorgaWelcomeExample" step checks the Defs' fields against D'thorga Framework's classes, and its build step the code; this looks at what
 those do not.
 """
 

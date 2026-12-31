@@ -302,6 +302,23 @@
       "id": "sc-s15",
       "name": "A session's second piece may be landed on its first, before the first is on main",
       "state": "sketch"
+    },
+    {
+      "id": "sc-s16",
+      "name": "The builds, C# tests and checks of built files here name all they read, so a landing of documents alone runs none of them",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "Yes please, create a session for documents-only landings too"},
+      "after": ["sc-s12"],
+      "rows": ["SC74-SC77"],
+      "touches": [
+        "config/gate.json",
+        "scripts/gate-state.py",
+        "scripts/AGENTS.md",
+        "tests/test_gate_inputs.py",
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/gate/"},
+        {"repository": "phobos-modkit", "path": "docs/gate.md"}
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.386.0"}]
     }
   ]
 }

@@ -1,7 +1,7 @@
 """The news example mod (examples/DthorgaNewsExample) is whole, has no code, and the guide's examples are its files (docs/modding/news.md).
 
 The guide marks each example with the file it is from, and every one must stand in that file word for word, so the guide cannot go out of date
-unseen. The gate's "news example" step checks the Defs' fields against D'thorga Framework's classes; this looks at what that does not.
+unseen. The gate's "check examples/DthorgaNewsExample" step checks the Defs' fields against D'thorga Framework's classes; this looks at what that does not.
 """
 
 import re

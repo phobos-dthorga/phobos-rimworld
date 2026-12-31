@@ -317,9 +317,16 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   Python tests run through the kit's `python-tests`, a test file to a process and several at once, so **a test file must pass on
   its own** (`python -m unittest discover -s tests -p test_x.py`); the run lasts as long as the slowest file, so `python -m
   phobos_modkit python-tests --root ../../.. --json` (from `external/phobos-modkit/python`) names the slowest five to speed up
-  first. The reference site step names its `inputs` and is not run again while they are unchanged since its last pass: **a new
-  file it reads goes into that list in `config/gate.json`**, or a change to it goes unseen; `check-all.py --fresh` runs everything. When it
-  does run, it reads the C# again only if that changed (`docs/development/reference-site.md`, "What the gate's step costs").
+  first. When the reference site step runs, it reads the C# again only if that changed (`docs/development/reference-site.md`, "What the
+  gate's step costs").
+- **A landing of documents alone runs no build, no C# test and no check of built files** (slice sc-s16, kit 1.386.0; the owner's go of
+  31 Dec 2026: "Yes please, create a session for documents-only landings too"). Each of those steps in `config/gate.json` names what it
+  reads, and is left out while none of it changed since its last pass: `inputs` (files git keeps), `builtInputs` (DLLs other steps made) and
+  `state` (`scripts/gate-state.py`: the .NET SDK, the other mods' DLLs, the installed game and mods). A build also names its `outputs`, so a
+  DLL cleaned away, or built since from other code, is built again. **Whatever new a build, a C# test or one of those checks reads goes into
+  its list in the same change**: a file left out is a fault the gate passes unseen. `tests/test_gate_inputs.py` holds the lists to the
+  project files, the C# tests and the scripts. **A step that reads documents names no inputs**, and always runs. `check-all.py --fresh` runs
+  everything, as GitHub does; `--verbose` names each step left out. Each checkout, and the clean copy `land` uses, remembers its own passes.
 - **A gate step that opens our built DLLs goes in the stage after the builds** (28 Dec 2026), never beside them: there it met a DLL half
   replaced, and failed at random or passed without having seen it. `tests/test_gate_order.py` holds the steps we have to it, and
   holds `DebugType` in `Directory.Build.props`: set in the targets file, it made every build replace every DLL, changed or not.

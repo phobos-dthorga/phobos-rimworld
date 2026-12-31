@@ -790,7 +790,8 @@ Every HarmonyPatch attribute was read.
 (`python scripts/check-all.py && git commit ...`), as AGENTS.md requires. It is phobos-modkit's gate: it builds every project, runs
 every rule-test project and the Python tests, and checks links, mod layout, text keys, vehicle schemas, the research tree, version
 copies and changelogs, printing only what failed. Its steps are in `config/gate.json`, found by glob, so a new project is never left
-out. **It builds first, and only then runs what reads the built DLLs** (28 Dec 2026). `--only` and `--skip` narrow it while iterating. The commands below are some of its steps, for running one alone:
+out. **It builds first, and only then runs what reads the built DLLs** (28 Dec 2026). **A build, a C# test or a check of built files is
+left out while nothing it reads has changed** (31 Dec 2026, [how](tools-and-code/session-coordination.md)); `--fresh` runs all. `--only` and `--skip` narrow it while iterating. The commands below are some of its steps, for running one alone:
 
 ```text
 python scripts/check-doc-links.py
