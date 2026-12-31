@@ -8,6 +8,7 @@ factions and the world would have been in a boom or a recession, when, and how o
     python scripts/economy-replay.py --save PG19                      one save
     python scripts/economy-replay.py --set recessionGap=-0.08         with a figure changed (the names are EconomyFigures' fields)
     python scripts/economy-replay.py --sweep boomGap=0.03,0.05,0.1    one line of results for each value
+    python scripts/economy-replay.py --set shares.livingShare=0.7     the same for the share market's figures (ShareFigures)
     python scripts/economy-replay.py --keep K:/what-if.json           also keep the history, to change by hand
     python scripts/economy-replay.py --inputs K:/what-if.json         run a kept history: what if a town were hit, or trade grew
     python scripts/economy-replay.py inputs --save PG19               only print the history, as JSON

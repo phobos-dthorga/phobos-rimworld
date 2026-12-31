@@ -220,6 +220,8 @@ Setting: **Markets remember**, on.
 **The Ledger**, on the bottom bar, shows every account: its balance as last heard, its last 60 days and where the silver came from. Click
 an account to go to its town.
 
+**With an account you can also [buy shares in towns](market.md)**.
+
 Setting: **Town credit unions**, on.
 
 ## Good times and hard times: the living economy

@@ -118,6 +118,10 @@
       "src/PhobosRadio/Services/*Radar*.cs",
       "src/PhobosRadio/Services/AirZones.cs"
     ],
+    "market": [
+      "src/PhobosRadio/Services/Market",
+      "src/PhobosRadio/UI/Market"
+    ],
     "radio-mail": [
       "src/PhobosRadio/Services/*Mail*.cs"
     ],

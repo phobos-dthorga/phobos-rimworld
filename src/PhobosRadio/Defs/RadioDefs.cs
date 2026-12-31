@@ -1551,6 +1551,8 @@ public class RadioRulesDef : Def
     public int creditUnionCoverMost = 2000;
     /// <summary>The living economy's figures (Radio 0.367.0; docs/development/living-economy.md), every one the agent's [A] for the owner to tune.</summary>
     public EconomyFigures economy = new();
+    /// <summary>The share market's figures (Radio 0.630.0; docs/development/world/stock-market.md, SX2 to SX13), every one the agent's [A] for the owner to tune.</summary>
+    public ShareFigures shares = new();
     /// <summary>World industry's town sums and deals (Radio 0.518.0; docs/development/world-industry.md, slice 1, watch only), every one the agent's [A]
     /// for the owner to tune, as the Framework's rules default them.</summary>
     public Phobos.Framework.Rules.GoodsTownFigures industryTowns = new();

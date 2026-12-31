@@ -11,6 +11,22 @@
         {"label": "Answers", "read": "PhobosCare_Answers"}
       ]
     },
+    "shares": {
+      "question": "Which shares in towns and papers of factions does the colony hold, what did it pay, and are they frozen?",
+      "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosMarket", "list": "PhobosMarket_Holdings"},
+      "defaults": {"PhobosPaid": 0, "PhobosPayouts": 0, "PhobosOwed": 0, "PhobosSetAside": 0, "PhobosFreeze": "None", "PhobosFate": "Held", "PhobosLastPrice": 0},
+      "columns": [
+        {"label": "In", "read": "PhobosName"},
+        {"label": "How many", "read": "PhobosCount"},
+        {"label": "Paid for them", "read": "PhobosPaid"},
+        {"label": "Price when last looked at", "read": "PhobosLastPrice"},
+        {"label": "Has paid the colony", "read": "PhobosPayouts"},
+        {"label": "Still owed", "read": "PhobosOwed"},
+        {"label": "Set aside while frozen", "read": "PhobosSetAside"},
+        {"label": "Frozen by", "read": "PhobosFreeze"},
+        {"label": "What the storyteller decided", "read": "PhobosFate"}
+      ]
+    },
     "waits": {
       "question": "Which letters wait for something to come true, and since when?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosSatelliteMail", "list": "PhobosRadioWorldAffairs"},

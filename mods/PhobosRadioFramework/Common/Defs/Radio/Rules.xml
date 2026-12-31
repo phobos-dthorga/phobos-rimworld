@@ -751,6 +751,25 @@
       <historyQuadrums>40</historyQuadrums>
       <neighbourTiles>12</neighbourTiles>
     </economy>
+    <!-- The share market (Radio 0.630.0; docs/development/world/stock-market.md) [authored, the agent's figures for the owner to tune]: a town lives on
+         0.8 of its usual output, the rest is its holders'; a price is a year of that at a yearly payout of 4 in 100. -->
+    <shares>
+      <livingShare>0.8</livingShare>
+      <payoutYearly>0.04</payoutYearly>
+      <startPrice>10</startPrice>
+      <buyCost>0.05</buyCost>
+      <sellCost>0.05</sellCost>
+      <mostTown>1000</mostTown>
+      <mostPapers>5000</mostPapers>
+      <exchangeTiles>40</exchangeTiles>
+      <keepPrices>24</keepPrices>
+      <leavingShare>0.5</leavingShare>
+      <halfHonoured>0.5</halfHonoured>
+      <badlyDamaged>0.35</badlyDamaged>
+      <honourAfterQuadrums>4</honourAfterQuadrums>
+      <orderDays>30</orderDays>
+      <newsDays>5</newsDays>
+    </shares>
 
     <!-- The VLF band (Radio 0.496.0; docs/development/submarine-signals.md). The sky's noise as ITU-R P.372's Fa, authored: its figure for VLF was
          not read. The duct's height and loss [S: Wikipedia's Very low frequency, 60 to 90 km and 2 to 3 dB per 1,000 km, the middles taken]. Sea

@@ -1,7 +1,8 @@
 # A stock market, and betting on the world (31 Dec 2026)
 
-**Status (31 Dec 2026):** designed, nothing built. The owner's eleven cards are answered. Eleven slices, list `sx`: nine planned, two sketches.
-**Waits on:** the owner's go, slice by slice, starting with prices to watch (sx-s1).
+**Status (1 Jan 2027):** slices sx-s1 to sx-s4 are built (Signals and Society 0.630.0): prices, buying and selling, what war does to shares, news and exchanges.
+Shares in your own colony, betting and the betting habit (sx-s7 to sx-s9) have the owner's go and come next. **Waits on:** a go for being found out (sx-s5) and for
+betting against a town (sx-s6). Two sketches are left.
 
 **Where it came from:** the living economy's row [EC14](living-economy.md#the-rows), from the owner's words of 9 Dec 2026, "perhaps a stock market even", and
 their card the same day, "yes, ours, a later slice". On 31 Dec 2026 they asked for the full design with question cards.
@@ -20,6 +21,17 @@ replay of the owner's newest save; **[S]** a source says so ([sources](#real-par
 - **You may profit from harm you cause, and be found out** [O].
 - **Three things start switched off**: betting against a town, bets on people's lives, and holders with real power over your colony.
 - **RimPacts and Vanilla Trading Expanded are off** in the owner's list. Vanilla Trading Expanded has a stock market of its own, moved by dice: EC15 covers it if it is ever switched on.
+
+## What was built, where it differs (1 Jan 2027)
+
+- **A window of its own, the Market**, not a page [O]: the Ledger's Market tab has four figures and the way in. See [the screen](#the-screen-the-market).
+- **News takes at most one quadrum's leftovers off a price** [A]. SX3 took the event's whole cost, which could take a year's from one strike, and then give most of it back at the turn.
+- **On the tape at once**: a strike, a conquest, a nuclear burst. War days and a neighbour's fall count in the price as they add up, with no line of their own.
+- **A faction's papers are worth the sum of its towns' shares as it holds them now**, so a conquest moves both sides' papers by itself.
+- **"Can pay" is any credit union you belong to** that works and has the silver, since your enemy's own is closed to you (SX12).
+- **Blood** (SX12) is, within a year: a settlement or a caravan of theirs attacked, or one of theirs killed, by the game's own record; or a strike you were known for.
+- **A payout under one silver waits** until it is a whole one. All of a quadrum's payouts into one account are one entry, so one statement.
+- **An old game has prices at once**: the economy's kept outputs give each town up to eight quadrums of past.
 
 ## What was measured
 
@@ -173,9 +185,17 @@ And Britain banned insuring the life of somebody you had no interest in, in 1774
 **Four questions.** **Lets** a small bet be a good evening. **Stops** nobody. **Changes** what silver left lying about means. **Noticed by** the person, their friends and whoever helps them.
 **Risk: moderate**, slow and seen coming. **Setting "A betting habit", on.**
 
-## The screen: a Market page in the Ledger
+## The screen: the Market
 
-The Ledger already lets a part of the mod add its own page [C: `LedgerPages`], so its window is not changed.
+**The owner, by card, 1 Jan 2027:** "Trading Hall (Recommended) buuuut I fell a Map of Markets would be right at home as an alternative overlay, too! Give a real feel to how the world breathes and
+lives", in "Its own big window (Recommended)". So one window, 1,560 by 920 at the most, with a switch between two views [A: one window, since both answer "where do I put my silver"]:
+
+- **The board**: dark wood and brass, letters on split flaps that turn over in a wave, and a paper tape along the top.
+- **The map**: the land at night. Each town is a light by its fortunes, its trade runs as lines, news spreads as rings, and the traders and ships you know of move. **Nothing on it is made up.**
+- **On the right, always**: the town picked, its graph with a letter for each cause, what you hold, and the order, whose button says all of it in one sentence.
+- **Drawn with no pictures**: boxes, letters and the kit's soft dot. The scenes `market-board`, `market-frozen` and `market-none` draw the board with the game closed.
+
+As first designed, a page in the Ledger; the parts below still hold, and Bets and You come with their slices:
 
 - **Prices**: a row for each town you have heard of, with its price, its date, a small line of its past, and what last moved it. Click for the whole graph, with a mark for each cause.
 - **Yours**: what you hold, what you paid, what it would fetch now, what has been set aside.
@@ -189,7 +209,7 @@ The Ledger already lets a part of the mod add its own page [C: `LedgerPages`], s
 | A figure says its time and unit | "11.4 silver, heard 6 days ago" |
 | The last step says it all | "Buy 40 shares in Evene for at most 480 silver, with 24 to the exchange" |
 | One name everywhere | A share, a paper, a payout. Never "stock", which the game uses for goods |
-| Keys shown | The Ledger's own |
+| Keys shown | Along the foot: Up and Down, Page Up and Page Down, M |
 | An empty page says what next | "Join a town's credit union to buy a share in the town" |
 
 **A button that can't be used stays in view with its reason**: "Frozen: Evene is at war with you."
@@ -214,7 +234,8 @@ The Ledger already lets a part of the mod add its own page [C: `LedgerPages`], s
 - **Betting**: a handful of questions in each exchange you deal with, made when the page or a colonist first asks, settled at the turn.
 - **Saved**: a line for each holding, open order, bet and holder of yours. For each town, its starting share count, its last four leftovers, and one price a quadrum for its graph. The economy keeps only
   8 quadrums of a town's output [C], too few to work old prices out again. Ten years of prices is about 200 bytes a town, so about 100 KB in the owner's world [A, by hand].
-- To be measured once built, on the owner's word.
+- **While the window is open** [A, by hand]: about two hundred letters and sixty strips a frame for the board; two or three soft dots a town in view for the map.
+- To be measured in the game, on the owner's word.
 
 **Pictures: none needed.** The page is drawn from the UI kit, so nothing is added to graphics memory.
 
@@ -237,19 +258,19 @@ The Ledger already lets a part of the mod add its own page [C: `LedgerPages`], s
 
 | Slice | What | After | State |
 | --- | --- | --- | --- |
-| `sx-s1` | **Prices to watch**: SX1 to SX4's sums, in the replay tool too, and the Prices page. Nothing can be bought, so it can be watched for a while | - | Planned |
-| `sx-s2` | **Buy, sell and be paid**, with the freeze: SX5, SX7 to SX11, SX13, SX14 | s1 | Planned |
-| `sx-s3` | **What becomes of them**: SX12's fates | s2 | Planned |
-| `sx-s4` | **News and exchanges**: SX3's news, SX6, SX15 | s2 | Planned |
+| `sx-s1` | **Prices to watch**: SX1, SX2 and SX4's sums, in the replay tool too, with the board and the map | - | **Built**, 0.630.0 |
+| `sx-s2` | **Buy, sell and be paid**, with the freeze: SX5, SX7 to SX11, SX13, SX14 | s1 | **Built**, 0.630.0 |
+| `sx-s3` | **What becomes of them**: SX12's fates | s2 | **Built**, 0.630.0 |
+| `sx-s4` | **News and exchanges**: SX3's news, SX6, SX15 | s2 | **Built**, 0.630.0 |
 | `sx-s5` | **Found out**: SX16 to SX18 | s4 | Planned |
 | `sx-s6` | **Bet against a town**: SX19, SX20 | s5 | Planned |
-| `sx-s7` | **Shares in your colony**: SX21 to SX24; then SX25 behind its setting | s2 | Planned |
-| `sx-s8` | **Betting**: SX26 to SX31. The trace of a bet against yourself comes with s5 | s1 | Planned |
-| `sx-s9` | **The betting habit**: SX33 to SX36 | s8 | Planned |
+| `sx-s7` | **Shares in your colony**: SX21 to SX24; then SX25 behind its setting | s2 | Has its go |
+| `sx-s8` | **Betting**: SX26 to SX31. The trace of a bet against yourself comes with s5 | s1 | Has its go |
+| `sx-s9` | **The betting habit**: SX33 to SX36 | s8 | Has its go |
 | `sx-s10` | **Bets on lives**: SX32 | s5, s8 | Sketch: whose lives the game truly follows |
 | `sx-s11` | **Others invest too**: factions hold shares in one another and in halls, Amortis first | s2 | Sketch: whether it makes war dearer to start |
 
-**The order that suits "soon"** [A]: s1, s2, s7, then s3 and s4. s8 can go beside any of them after s1.
+**The order** [O, 1 Jan 2027]: s1 to s4 in one landing, then s7 to s9 in the next.
 
 ## Where the code goes, and what a next game needs
 
@@ -276,6 +297,14 @@ Each as put; the chosen option first where one was chosen, else the owner's word
 | What your holders may do | "Ask, with a price for refusing, and for those who really want to amp up the challenges, a setting to enable having real power over you." | Ask (lean); only be paid; real power |
 
 **The owner set no default for betting against a town.** It starts off by the shared rule for high risks [A].
+
+## The cards, 1 Jan 2027
+
+| Asked | The owner's answer | Offered |
+| --- | --- | --- |
+| How much to build now | **The market, then the colony and betting** (lean) | The market and your colony only; just the market; only prices to watch |
+| The Market's look | "Trading Hall (Recommended) buuuut I fell a Map of Markets would be right at home as an alternative overlay, too! Give a real feel to how the world breathes and lives. Thoughts?" | A trading hall (lean); a night terminal; a map of markets |
+| Where it opens | **Its own big window** (lean) | A page inside the Ledger; its own button on the bottom bar |
 
 ## Real parallels and their sources
 

@@ -378,6 +378,7 @@ public static partial class LivingEconomy
             // The colony's paper (GZ1): a town fallen is news everywhere; it has no name to give any more.
             Gazette.Gone("", at, RadioMod.Settings.economyAllKnown || store.Get("t" + gone) is { heardTo: >= 0 });
             store.Forget("t" + gone);
+            Market.Store?.Forget("t" + gone);
             store.ForgetDoor(gone);
             store.AlmanacFor(store.Quadrum < 0 ? GameComponent_PhobosEconomy.QuadrumNow : store.Quadrum).fallen++;
             foreach (Settlement near in Verse.Find.WorldObjects.Settlements)
@@ -546,6 +547,7 @@ public static partial class LivingEconomy
         place.now.hits++;
         place.lastHit = Verse.Find.TickManager.TicksGame;
         Gazette.Town(town!, GazetteKind.TownHit);
+        Market.Heard(town!, EconomyCause.Hit);
     }
 
     /// <summary>A town is another faction's now (LR30).</summary>
@@ -554,6 +556,7 @@ public static partial class LivingEconomy
         if (Measured(town) is not { } place) return;
         place.now.newOwner = true;
         Gazette.Town(town, GazetteKind.NewOwner);
+        Market.Heard(town, EconomyCause.NewOwner);
     }
 
     /// <summary>A beaten raid cost a town its people (LM3).</summary>
@@ -581,6 +584,7 @@ public static partial class LivingEconomy
             {
                 Store.Place(KeyOf(town)).now.nuclear = true;
                 Gazette.Town(town, GazetteKind.Nuclear);
+                Market.Heard(town, EconomyCause.Nuclear);
             }
     }
 
@@ -650,6 +654,8 @@ public static partial class LivingEconomy
                 SeaForecasts.YearTurned(store, year.year);
             }
         }
+        // The share market's prices and payouts follow from the turn (Radio 0.630.0, SX2, SX8).
+        Market.Turn(store);
         if (Seen.Wants("radio.economy-quadrum", null))
             Seen.Note("radio.economy-quadrum", null, World?.run.Verdict.ToString() ?? "-", null, new[] { new KeyValuePair<string, double>("factions", factions.Count) });
     }

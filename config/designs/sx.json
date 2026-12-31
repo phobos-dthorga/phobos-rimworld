@@ -10,9 +10,12 @@
   "slices": [
     {
       "id": "sx-s1",
-      "name": "Prices to watch: what a share in each town and faction is worth, in the replay tool and on a Market page in the Ledger; nothing can be bought yet",
+      "name": "Prices to watch: what a share in each town and faction is worth, in the replay tool and in a trading hall with a map of markets",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2027-01-01",
+        "words": "By card: \"Market, then colony and betting (Recommended)\""
+      },
       "rows": [
         "SX1",
         "SX2",
@@ -23,13 +26,27 @@
         "tools/EconomyReplay/Program.cs",
         "src/PhobosRadio/RadioMod.cs",
         "record: docs/development/world/stock-market.md"
+      ],
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.630.0"
+        }
+      ],
+      "tests": [
+        "4130",
+        "4131",
+        "4132"
       ]
     },
     {
       "id": "sx-s2",
       "name": "Buy, sell and be paid through a credit union, with shares frozen in a war or a conquest and lost with a destroyed town",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2027-01-01",
+        "words": "By card: \"Market, then colony and betting (Recommended)\""
+      },
       "after": [
         "sx-s1"
       ],
@@ -43,13 +60,31 @@
         "src/PhobosRadio/Services/CreditUnion.cs",
         "src/PhobosRadio/RadioMod.cs",
         "record: docs/development/world/stock-market.md"
+      ],
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.630.0"
+        }
+      ],
+      "tests": [
+        "4133",
+        "4134",
+        "4135",
+        "4136",
+        "4138",
+        "4144",
+        "4145"
       ]
     },
     {
       "id": "sx-s3",
       "name": "What becomes of frozen shares: each fate an incident any storyteller may pick while its facts hold",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2027-01-01",
+        "words": "By card: \"Market, then colony and betting (Recommended)\""
+      },
       "after": [
         "sx-s2"
       ],
@@ -59,13 +94,27 @@
       "touches": [
         "mods/PhobosRadioFramework/Common/Defs/Radio/",
         "record: docs/development/world/stock-market.md"
+      ],
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.630.0"
+        }
+      ],
+      "tests": [
+        "4139",
+        "4140",
+        "4141"
       ]
     },
     {
       "id": "sx-s4",
       "name": "Prices move on public news between quadrums, and large towns run exchanges for the towns round them",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2027-01-01",
+        "words": "By card: \"Market, then colony and betting (Recommended)\""
+      },
       "after": [
         "sx-s2"
       ],
@@ -78,6 +127,17 @@
         "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs",
         "src/PhobosRadio/Services/TownPapers/",
         "record: docs/development/world/stock-market.md"
+      ],
+      "built": [
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.630.0"
+        }
+      ],
+      "tests": [
+        "4137",
+        "4142",
+        "4143"
       ]
     },
     {
@@ -116,7 +176,10 @@
       "id": "sx-s7",
       "name": "Shares in your own colony",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2027-01-01",
+        "words": "By card: \"Market, then colony and betting (Recommended)\""
+      },
       "after": [
         "sx-s2"
       ],
@@ -145,7 +208,10 @@
       "id": "sx-s8",
       "name": "Betting on the world's fortunes, on wars and sieges, and on your own colony, from a shared pool",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2027-01-01",
+        "words": "By card: \"Market, then colony and betting (Recommended)\""
+      },
       "after": [
         "sx-s1"
       ],
@@ -161,7 +227,10 @@
       "id": "sx-s9",
       "name": "The betting habit: colonists bet a little, some come to harm, and they can be helped",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2027-01-01",
+        "words": "By card: \"Market, then colony and betting (Recommended)\""
+      },
       "after": [
         "sx-s8"
       ],

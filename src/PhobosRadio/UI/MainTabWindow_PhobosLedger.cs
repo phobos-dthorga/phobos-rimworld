@@ -242,8 +242,8 @@ public sealed partial class MainTabWindow_PhobosLedger : KitMainTab
 
     static Color ColourOf(int kind) => kind switch
     {
-        CreditUnionEntry.TakenOut or CreditUnionEntry.Paid or CreditUnionEntry.LoanRepaid or CreditUnionEntry.Premium => TakenOut,
-        CreditUnionEntry.CoverPaid or CreditUnionEntry.Supplied => Dividend,
+        CreditUnionEntry.TakenOut or CreditUnionEntry.Paid or CreditUnionEntry.LoanRepaid or CreditUnionEntry.Premium or CreditUnionEntry.SharesBought => TakenOut,
+        CreditUnionEntry.CoverPaid or CreditUnionEntry.Supplied or CreditUnionEntry.SharesSold or CreditUnionEntry.Payout => Dividend,
         CreditUnionEntry.Loan => KitColours.Caution,
         CreditUnionEntry.TransferOut or CreditUnionEntry.TransferIn or CreditUnionEntry.Refund => Transfer,
         CreditUnionEntry.Dividend => Dividend,

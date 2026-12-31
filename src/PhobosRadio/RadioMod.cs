@@ -453,6 +453,10 @@ public class RadioSettings : ModSettings
     /// <summary>The living economy (Radio 0.367.0; docs/development/living-economy.md, EC1): every town measured, booms and recessions from what
     /// happened, never dice; it sets what loans cost. Low risk (dearer loans in hard times, shown before taking): on.</summary>
     public bool livingEconomy = true;
+    /// <summary>The share market (Radio 0.630.0; docs/development/world/stock-market.md, slices sx-s1 to sx-s4): shares in towns and papers of factions, bought and sold
+    /// through credit unions, priced by what each town really had left over. Risk moderate (silver lost in a bad year, seen coming): on. Switched off with shares held, they are
+    /// bought back at their last price.</summary>
+    public bool shares = true;
     /// <summary>EC6: every town's economy shown on the Ledger, not only those heard on the radio or told of (the owner's card 9). Off.</summary>
     public bool economyAllKnown;
     /// <summary>World industry (Radio 0.518.0; docs/development/world-industry.md, slice 1): each quadrum, every town's goods made and lacked by family,
@@ -629,6 +633,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref debtCollectors, "debtCollectors", true);
         Scribe_Values.Look(ref marketsRemember, "marketsRemember", true);
         Scribe_Values.Look(ref livingEconomy, "livingEconomy", true);
+        Scribe_Values.Look(ref shares, "shares", true);
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
         Scribe_Values.Look(ref worldIndustry, "worldIndustry", true);
         Scribe_Values.Look(ref worldIndustryReach, "worldIndustryReach", IndustryReach.Everywhere);
@@ -826,6 +831,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.debtCollectors", "PhobosRadio_SettingDebtCollectors", () => Settings.debtCollectors, x => Settings.debtCollectors = x, defaults.debtCollectors);
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
+        Tick("radio.shares", "PhobosRadio_SettingShares", () => Settings.shares, x => Settings.shares = x, defaults.shares);
         Tick("radio.worldIndustry", "PhobosRadio_SettingWorldIndustry", () => Settings.worldIndustry, x => Settings.worldIndustry = x, defaults.worldIndustry);
         Phobos.Framework.Setup.SetupSettings.Choice("radio.worldIndustryReach", this, () => "PhobosRadio_SettingWorldIndustryReach".Translate(),
             () => "PhobosRadio_SettingWorldIndustryReachDesc".Translate(), () => Settings.worldIndustryReach, x => Settings.worldIndustryReach = x,
@@ -1159,6 +1165,8 @@ public class RadioMod : SettingsBookMod
         using (list.Needs(s.livingEconomy, "PhobosRadio_SettingLivingEconomy".Translate()))
         {
             list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
+            // Radio 0.630.0: the share market (sx-s1 to s4), on.
+            list.Check("PhobosRadio_SettingShares".Translate(), ref s.shares, Defaults.shares, "PhobosRadio_SettingSharesDesc".Translate());
             // Radio 0.518.0: world industry (slice 1), on; since 0.520.0 it moves towns' fortunes (slice 2, piece 6), no longer "watch only".
             list.Check("PhobosRadio_SettingWorldIndustry".Translate(), ref s.worldIndustry, Defaults.worldIndustry, "PhobosRadio_SettingWorldIndustryDesc".Translate());
             using (list.Needs(s.worldIndustry, "PhobosRadio_SettingWorldIndustry".Translate()))

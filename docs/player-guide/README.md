@@ -202,9 +202,10 @@ the same way; each mod's README lists its own.
 | [Radio](radio.md) | D'thorga Signals and Society | The first station: what to build, noise, antennas and reach |
 | [Talking on the radio](radio-people.md) | D'thorga Signals and Society | Calls to factions, advice, radio watch, calls for help, chats and school |
 | [Towns and neighbours](radio-towns.md) | D'thorga Signals and Society | Which radios each town has, what it remembers, how it changes, favours |
+| [The Market](market.md) | D'thorga Signals and Society | Shares in towns, and what war does to them |
 | [Cement](cement.md) | D'thorga Framework | Making and buying it, and what takes it in place of steel |
 | [Billets, forgings and heavy parts](steel-and-forgings.md) | D'thorga Chemistry | The arc furnace, the forging press, and parts a gang must roll |
-| [The rotary kiln, cement by the ton, and charcoal](kiln-and-charcoal.md) | D'thorga Chemistry | A great kiln in three lengths, the mill beside it, and a retort for charcoal, tar and acid |
+| [The rotary kiln, cement by the ton, and charcoal](kiln-and-charcoal.md) | D'thorga Chemistry | A great kiln, its mill, and a retort for charcoal |
 | [Stacks, smoke and the bone works](stacks-and-bone-works.md) | D'thorga Chemistry | Haze at home, stacks and scrubbers, tallow and bone meal |
 | [Pits of your own](pits.md) | D'thorga Industry | Digging brown coal on the world map: finding it, building the pit, who digs, fetching it |
 | [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; repeaters, microwave links, road cameras |

@@ -15,6 +15,7 @@
     <Compile Include="../../src/PhobosFramework/Rules/EconomyRule.cs" Link="Rules/EconomyRule.cs" />
     <Compile Include="../../src/PhobosRadio/Rules/PeopleLeavingRule.cs" Link="Rules/PeopleLeavingRule.cs" />
     <Compile Include="../../src/PhobosRadio/Rules/InsuranceRule.cs" Link="Rules/InsuranceRule.cs" />
+    <Compile Include="../../src/PhobosRadio/Rules/ShareRule.cs" Link="Rules/ShareRule.cs" />
     <!-- World industry, watch only (Framework 0.772.0): the goods families' town sums and the deals, run after each quadrum's turn as the game runs them. -->
     <Compile Include="../../src/PhobosFramework/Rules/CargoRule.cs" Link="Rules/CargoRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/GoodsFamilyRule.cs" Link="Rules/GoodsFamilyRule.cs" />

@@ -549,6 +549,15 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeShares</defName>
+    <label>Should you be able to buy shares in towns?</label>
+    <description>A share is a part of what a town has left over, bought and sold through a credit union where you have an account. Its price follows the town's real harvests, trade and troubles, never chance. A bad year, a war or a conquest can cost you the silver.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>21</order>
+    <setting>radio.shares</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_TradeCropInsurance</defName>
     <label>Should harvests be insured?</label>
     <description>Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account.</description>

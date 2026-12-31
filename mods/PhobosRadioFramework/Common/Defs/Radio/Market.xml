@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The share market (Radio 0.630.0; docs/development/world/stock-market.md). An order to buy or sell, sent to an exchange as mail and answered, as a credit
+       union's transfer is: only from the Market window, uncounted, and bringing no town closer. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_ShareOrder</defName>
+    <label>share order</label>
+    <description>Your order to buy or sell shares, and the exchange's answer.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailShareOrder</workerClass>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <uncounted>true</uncounted>
+    <bringsCloser>false</bringsCloser>
+    <order>202</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <requestKilobytes>0.5</requestKilobytes>
+    <replyKilobytes>0.5</replyKilobytes>
+    <answerHours>1~1</answerHours>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- What becomes of frozen shares (SX12): each an ordinary small event any storyteller may pick for a home, and only while its facts hold for something the
+       colony holds. The chances are authored [A]: about an ask's (Asks.xml), so a colony with frozen shares hears within a season or two. -->
+  <IncidentDef Abstract="True" Name="PhobosRadio_ShareFateBase">
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <minRefireDays>5</minRefireDays>
+    <baseChance>1.5</baseChance>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_ShareFateBase">
+    <defName>PhobosRadio_SharesMayLeave</defName>
+    <label>leave to sell at half price</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosSharesMayLeave</workerClass>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_ShareFateBase">
+    <defName>PhobosRadio_SharesSeized</defName>
+    <label>shares taken for good</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosSharesSeized</workerClass>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_ShareFateBase">
+    <defName>PhobosRadio_SharesHonoured</defName>
+    <label>shares honoured by the new owners</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosSharesHonoured</workerClass>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_ShareFateBase">
+    <defName>PhobosRadio_SharesHalfHonoured</defName>
+    <label>half the shares honoured</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosSharesHalfHonoured</workerClass>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_ShareFateBase">
+    <defName>PhobosRadio_SharesStruckOut</defName>
+    <label>shares struck out</label>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosSharesStruckOut</workerClass>
+  </IncidentDef>
+</Defs>

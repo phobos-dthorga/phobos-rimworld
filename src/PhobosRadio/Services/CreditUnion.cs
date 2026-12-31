@@ -820,6 +820,12 @@ public static partial class CreditUnion
     public static int Holds(CreditUnionAccount account) => account.vault + (account.town is { Destroyed: false } town ? ShopSilver(town) : 0);
 
     /// <summary>
+    /// The silver the town holds beyond what this account may already take out (Radio 0.630.0, SX9): what it can still promise the colony for shares sold and
+    /// payouts, so neither makes silver from nothing.
+    /// </summary>
+    public static int Room(CreditUnionAccount account) => Mathf.Max(0, Holds(account) - account.balance);
+
+    /// <summary>
     /// Takes up to <paramref name="amount"/> from the town's silver, the vault first, then the shop's silver things (counted from the things,
     /// never from the game's answer). Returns what it could take.
     /// </summary>
@@ -907,10 +913,10 @@ public static partial class CreditUnion
 public sealed class CreditUnionEntry : IExposable
 {
     public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4, Paid = 5, TransferOut = 6, TransferIn = 7, Refund = 8, Loan = 9, LoanRepaid = 10,
-        Premium = 11, CoverPaid = 12, Supplied = 13;
+        Premium = 11, CoverPaid = 12, Supplied = 13, SharesBought = 14, SharesSold = 15, Payout = 16;
 
     /// <summary>Whether this kind of entry is silver coming into the account.</summary>
-    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund or Loan or CoverPaid or Supplied;
+    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund or Loan or CoverPaid or Supplied or SharesSold or Payout;
 
     public int tick, amount, kind;
 

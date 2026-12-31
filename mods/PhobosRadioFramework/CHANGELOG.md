@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.630.0] - 2027-01-01 - Draft
+
+The Market: slice sx-s1, slice sx-s2, slice sx-s3 and slice sx-s4 of the design in docs/development/world/stock-market.md, on the owner's go and cards of 1 Jan 2027 (a trading hall in a window of its own, with a map of markets). Setting added: Shares in towns, on (mod settings, D'thorga Signals and Society, under The living economy). The setup wizard asks about it.
+
+### Added
+
+- **Buy shares in towns, and be paid when they do well.** Open the Ledger's Market tab, then the Market. A share is a part of what a town has left over. Its price follows the town's real harvests, trade and troubles, never chance, and each quadrum it pays you into your credit union account.
+- **Papers of a whole faction** hardly move: a quiet place to keep silver, outside your colony's wealth.
+- **A trading hall to do it in**: a board whose letters turn over on flaps, a paper tape with the week's news, and each town's last six years as a lit graph that says what moved it.
+- **A map of markets in the board's place**: every town a light that fares as the town does, its trade as lines, the news as spreading rings, and the traders and ships you know of on their way.
+- **Large towns that print newspapers are exchanges**, and sell shares in every friendly town within 40 tiles.
+- **Hear it first, and trade on it.** The Market lists what you have heard of a town that its price does not show yet.
+- **War and conquest freeze your shares.** Peace gives them back. Before that, you may be let go at half price, or lose them for good if there is blood between you. New owners of a town may honour them, honour half, or strike them out.
+- **A new page of the guide**, The Market.
+
+### Save compatibility
+
+- Safe to add mid-game: the towns' last quadrums give the shares a past at once. Sell your shares before you go back to an older version, or the silver in them is lost.
+
 ## [0.628.1] - 2027-01-01 - Draft
 
 A field for D'thorga Chemistry 0.46.0's two new research projects (docs/development/machines-and-chemistry/kiln-and-cement.md). No setting is added, removed or given a new default.

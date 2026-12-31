@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The share market (Radio 0.630.0; docs/development/world/stock-market.md). One name for each thing everywhere: a share, a faction's papers, a payout, an exchange. -->
+
+  <!-- Settings. -->
+  <PhobosRadio_SettingShares>Shares in towns</PhobosRadio_SettingShares>
+  <PhobosRadio_SettingSharesDesc>Buy and sell shares in towns, and the papers of whole factions, through a credit union where you have an account. A share's price follows what the town really had left over, never chance, and each quadrum you are paid your part of it. A bad year, a war or a conquest can cost you the silver. Needs credit unions and the living economy. If you switch this off while you hold shares, they are bought back at their last price.</PhobosRadio_SettingSharesDesc>
+
+  <!-- The window. -->
+  <PhobosMarket_Title>The Market</PhobosMarket_Title>
+  <PhobosMarket_HeadLine>{DATE}.  {TURNS}</PhobosMarket_HeadLine>
+  <PhobosMarket_Turns>Prices are counted anew in {TIME}.</PhobosMarket_Turns>
+  <PhobosMarket_ViewBoard>Board</PhobosMarket_ViewBoard>
+  <PhobosMarket_ViewBoardTip>The board of prices. The M key changes between the board and the map.</PhobosMarket_ViewBoardTip>
+  <PhobosMarket_ViewMap>Map</PhobosMarket_ViewMap>
+  <PhobosMarket_ViewMapTip>The same towns on the land: how each one fares, and what travels between them. The M key changes between the board and the map.</PhobosMarket_ViewMapTip>
+  <PhobosMarket_Off>The market needs three settings on: shares in towns, credit unions and the living economy.</PhobosMarket_Off>
+  <PhobosMarket_NonePriced>No town has a price yet. Prices come once a quadrum has been counted: come back when the season turns.</PhobosMarket_NonePriced>
+  <PhobosMarket_NoneFound>Nothing on the board has that name.</PhobosMarket_NoneFound>
+  <PhobosMarket_NoneYours>You hold no shares. Pick a town marked "for sale to you", choose how much silver, and press the green button.</PhobosMarket_NoneYours>
+  <PhobosMarket_SortNear>Nearest</PhobosMarket_SortNear>
+  <PhobosMarket_SortNearTip>Towns whose shares you can buy now come first, then the others, the nearest first.</PhobosMarket_SortNearTip>
+  <PhobosMarket_SortMoves>Moves</PhobosMarket_SortMoves>
+  <PhobosMarket_SortMovesTip>The biggest changes in price first, up or down.</PhobosMarket_SortMovesTip>
+  <PhobosMarket_SortPrice>Price</PhobosMarket_SortPrice>
+  <PhobosMarket_SortPriceTip>The dearest shares first. Every town's shares started at 10 silver, so a high price is a town that has done well since.</PhobosMarket_SortPriceTip>
+  <PhobosMarket_SortYours>Yours</PhobosMarket_SortYours>
+  <PhobosMarket_SortYoursTip>Only what you hold, the most valuable first.</PhobosMarket_SortYoursTip>
+  <PhobosMarket_SortPapers>Papers</PhobosMarket_SortPapers>
+  <PhobosMarket_SortPapersTip>The papers of whole factions. They move little: a place to keep silver.</PhobosMarket_SortPapersTip>
+  <PhobosMarket_Find>Find a town</PhobosMarket_Find>
+  <PhobosMarket_ColumnName>Town</PhobosMarket_ColumnName>
+  <PhobosMarket_ColumnPrice>Silver a share</PhobosMarket_ColumnPrice>
+  <PhobosMarket_ColumnMove>Move</PhobosMarket_ColumnMove>
+  <PhobosMarket_ColumnWhy>What moved it</PhobosMarket_ColumnWhy>
+  <PhobosMarket_RowHeld>You hold {COUNT}</PhobosMarket_RowHeld>
+  <PhobosMarket_RowFrozen>Frozen: you hold {COUNT}</PhobosMarket_RowFrozen>
+  <PhobosMarket_RowSold>For sale to you</PhobosMarket_RowSold>
+  <PhobosMarket_RowNotSold>None of your credit unions sells it</PhobosMarket_RowNotSold>
+  <PhobosMarket_RowTip>{NAME}, {FACTION}. {HEARD}.</PhobosMarket_RowTip>
+  <PhobosMarket_PageBack>Page back</PhobosMarket_PageBack>
+  <PhobosMarket_PageOn>Page on</PhobosMarket_PageOn>
+  <PhobosMarket_PageFirst>This is the first page.</PhobosMarket_PageFirst>
+  <PhobosMarket_PageLast>This is the last page.</PhobosMarket_PageLast>
+  <PhobosMarket_Page>Page {PAGE} of {PAGES}</PhobosMarket_Page>
+  <PhobosMarket_FootMarks>On the graph: F frost, H harvest, T trade, S the sea, W war and ruin, A your supplies.</PhobosMarket_FootMarks>
+  <PhobosMarket_FootKeys>Up and Down: pick.  Page Up and Page Down: turn the page.  M: board or map</PhobosMarket_FootKeys>
+  <PhobosMarket_MarkHarvest>H</PhobosMarket_MarkHarvest>
+  <PhobosMarket_MarkFrost>F</PhobosMarket_MarkFrost>
+  <PhobosMarket_MarkTrade>T</PhobosMarket_MarkTrade>
+  <PhobosMarket_MarkSea>S</PhobosMarket_MarkSea>
+  <PhobosMarket_MarkHelp>A</PhobosMarket_MarkHelp>
+  <PhobosMarket_MarkWar>W</PhobosMarket_MarkWar>
+
+  <!-- How old a price is, and what moved it. -->
+  <PhobosMarket_NotHeard>No price from there has reached you</PhobosMarket_NotHeard>
+  <PhobosMarket_HeardToday>Today's price</PhobosMarket_HeardToday>
+  <PhobosMarket_HeardOld>The price of {COUNT} quadrums ago, the last to reach you</PhobosMarket_HeardOld>
+  <PhobosMarket_WhyPapers>all its towns together</PhobosMarket_WhyPapers>
+  <PhobosMarket_Tape>{NAME}  {PRICE}  {MOVE}</PhobosMarket_Tape>
+  <PhobosMarket_TapeWhy>{NAME}  {PRICE}  {MOVE}  {WHY}</PhobosMarket_TapeWhy>
+
+  <!-- The town picked. -->
+  <PhobosMarket_SheetTown>A town of {FACTION}. {HEARD}.</PhobosMarket_SheetTown>
+  <PhobosMarket_SheetPapers>The papers of {FACTION}. {HEARD}.</PhobosMarket_SheetPapers>
+  <PhobosMarket_GraphNone>No price from {NAME} has reached you. A letter, a trader or its radio brings one.</PhobosMarket_GraphNone>
+  <PhobosMarket_GraphPaid>You paid {PRICE} a share</PhobosMarket_GraphPaid>
+  <PhobosMarket_GraphNow>Today</PhobosMarket_GraphNow>
+  <PhobosMarket_GraphHover>{DATE}: {PRICE} silver</PhobosMarket_GraphHover>
+  <PhobosMarket_TilePrice>Price</PhobosMarket_TilePrice>
+  <PhobosMarket_TilePriceTip>Silver for one share. {HEARD}.\n\nA town lives on most of what it makes, and what is left over belongs to those who hold its shares. The price is what a year of that is worth, so a small fall in what a town makes is a large fall in its price.</PhobosMarket_TilePriceTip>
+  <PhobosMarket_TileYield>Last payout</PhobosMarket_TileYield>
+  <PhobosMarket_TileYieldTip>What each share paid for the last quadrum, as a part of its price. Four such quadrums make a year. A bad quadrum pays nothing.</PhobosMarket_TileYieldTip>
+  <PhobosMarket_TileHeld>You hold</PhobosMarket_TileHeld>
+  <PhobosMarket_TileHeldTip>Shares of yours. You may have at most {MOST} silver paid into it at a time.</PhobosMarket_TileHeldTip>
+  <PhobosMarket_TileWorth>Would bring</PhobosMarket_TileWorth>
+  <PhobosMarket_TileWorthTip>Silver you would get if you sold them all now, the exchange's part taken off. You paid {PAID}.</PhobosMarket_TileWorthTip>
+  <PhobosMarket_TilePaidOut>Paid you</PhobosMarket_TilePaidOut>
+  <PhobosMarket_TilePaidOutTip>Silver these shares have paid into your account so far. Still owed or set aside for you: {OWED}.</PhobosMarket_TilePaidOutTip>
+  <PhobosMarket_HeardFirst>You have heard, and the price has not</PhobosMarket_HeardFirst>
+  <PhobosMarket_HeardFrost>Frost took {SHARE} more of its crop than it usually does.</PhobosMarket_HeardFrost>
+  <PhobosMarket_HeardFallout>Fallout spoils {SHARE} of its fields.</PhobosMarket_HeardFallout>
+  <PhobosMarket_HeardRobbed>Its traders were robbed of {SILVER} silver of goods.</PhobosMarket_HeardRobbed>
+  <PhobosMarket_HeardSea>The sea has cost it {SILVER} silver.</PhobosMarket_HeardSea>
+  <PhobosMarket_HeardPeople>It lost {COUNT} people in a raid.</PhobosMarket_HeardPeople>
+  <PhobosMarket_HeardShort>It is short of goods worth {SILVER} silver.</PhobosMarket_HeardShort>
+  <PhobosMarket_HeardPlenty>It has {SILVER} silver more of goods than usual.</PhobosMarket_HeardPlenty>
+  <PhobosMarket_HeardSupplied>Your supplies are worth {SILVER} silver to it.</PhobosMarket_HeardSupplied>
+  <PhobosMarket_NoteHostile>Frozen for {TIME}, since {FACTION} is your enemy. They can't be sold, and their payouts are set aside: {SILVER} silver so far. Peace gives them back.</PhobosMarket_NoteHostile>
+  <PhobosMarket_NoteTaken>Frozen for {TIME}, since {FACTION} took the town. They can't be sold, and their payouts are set aside: {SILVER} silver so far. New owners who are no enemy of yours honour them within a year.</PhobosMarket_NoteTaken>
+  <PhobosMarket_NoteJoin>To buy a share in {NAME}, open an account at the credit union in {TOWNS}.</PhobosMarket_NoteJoin>
+  <PhobosMarket_NoteNobody>No credit union you could join sells shares in {NAME}.</PhobosMarket_NoteNobody>
+  <PhobosMarket_LeaveButton>Leave: give up all {COUNT} shares for {SILVER} silver, half their price</PhobosMarket_LeaveButton>
+
+  <!-- Buying and selling. -->
+  <PhobosMarket_TabBuy>Buy</PhobosMarket_TabBuy>
+  <PhobosMarket_TabSell>Sell</PhobosMarket_TabSell>
+  <PhobosMarket_LabelSilver>Silver</PhobosMarket_LabelSilver>
+  <PhobosMarket_LabelShares>Of yours</PhobosMarket_LabelShares>
+  <PhobosMarket_LabelWorst>If it moves</PhobosMarket_LabelWorst>
+  <PhobosMarket_LabelAccount>Through</PhobosMarket_LabelAccount>
+  <PhobosMarket_All>All</PhobosMarket_All>
+  <PhobosMarket_WorstAny>Any price</PhobosMarket_WorstAny>
+  <PhobosMarket_WorstWithin>Within {PART}%</PhobosMarket_WorstWithin>
+  <PhobosMarket_Account>{TOWN}: {FREE} silver free</PhobosMarket_Account>
+  <PhobosMarket_AccountTip>The credit union that carries out your order. The silver leaves this account, or comes into it. Press to choose another.</PhobosMarket_AccountTip>
+  <PhobosMarket_SentenceBuy>Buy {COUNT} shares in {NAME} for {SILVER} silver, {FEE} of it to the exchange</PhobosMarket_SentenceBuy>
+  <PhobosMarket_SentenceSell>Sell {COUNT} shares in {NAME} for {SILVER} silver, after {FEE} to the exchange</PhobosMarket_SentenceSell>
+  <PhobosMarket_Orders>Orders under way</PhobosMarket_Orders>
+  <PhobosMarket_LineBuy>Buy {COUNT} in {NAME}: its letter is on its way</PhobosMarket_LineBuy>
+  <PhobosMarket_LineSell>Sell {COUNT} in {NAME}: its letter is on its way</PhobosMarket_LineSell>
+  <PhobosMarket_LineBuyThere>Buy {COUNT} in {NAME}: waits at the exchange</PhobosMarket_LineBuyThere>
+  <PhobosMarket_LineSellThere>Sell {COUNT} in {NAME}: waits for the town to have silver</PhobosMarket_LineSellThere>
+  <PhobosMarket_Cancel>Take back</PhobosMarket_Cancel>
+  <PhobosMarket_CancelTip>Takes the order back. Nothing has been paid for it yet.</PhobosMarket_CancelTip>
+  <PhobosMarket_Cancelled>The order is taken back.</PhobosMarket_Cancelled>
+  <PhobosMarket_RefusedWar>{NAME} is with your enemies: its shares can't be bought or sold.</PhobosMarket_RefusedWar>
+  <PhobosMarket_RefusedFrozen>Your shares in {NAME} are frozen.</PhobosMarket_RefusedFrozen>
+  <PhobosMarket_RefusedNoSeller>None of your credit unions sells shares in {NAME}.</PhobosMarket_RefusedNoSeller>
+  <PhobosMarket_RefusedWorthless>{NAME} has had nothing left over for a year, so its shares are worth nothing and none are sold.</PhobosMarket_RefusedWorthless>
+  <PhobosMarket_RefusedCap>You already have the most allowed in {NAME}: {MOST} silver.</PhobosMarket_RefusedCap>
+  <PhobosMarket_RefusedCapPart>You may put {ROOM} silver more into it: {MOST} at most.</PhobosMarket_RefusedCapPart>
+  <PhobosMarket_RefusedTooLittle>One share costs {COST} silver.</PhobosMarket_RefusedTooLittle>
+  <PhobosMarket_RefusedShort>Your account in {TOWN} has {FREE} silver free.</PhobosMarket_RefusedShort>
+  <PhobosMarket_RefusedNone>You hold no shares in {NAME} that you could sell.</PhobosMarket_RefusedNone>
+  <PhobosMarket_RefusedNoLeave>Your shares in {NAME} are held, and nobody has offered to let you leave.</PhobosMarket_RefusedNoLeave>
+  <PhobosMarket_RefusedNoPayer>None of your credit unions can pay you now.</PhobosMarket_RefusedNoPayer>
+  <PhobosMarket_RefusedPayerShort>{TOWN} can pay only {ROOM} silver now. Wait until it has more.</PhobosMarket_RefusedPayerShort>
+  <PhobosMarket_OrderSentBuy>Your order to buy {COUNT} shares in {NAME} is on its way to {TOWN}.</PhobosMarket_OrderSentBuy>
+  <PhobosMarket_OrderSentSell>Your order to sell {COUNT} shares in {NAME} is on its way to {TOWN}.</PhobosMarket_OrderSentSell>
+  <PhobosMarket_OrderWaits>Your order for {NAME} waits at the exchange.</PhobosMarket_OrderWaits>
+  <PhobosMarket_WordBuy>buy</PhobosMarket_WordBuy>
+  <PhobosMarket_WordSell>sell</PhobosMarket_WordSell>
+  <PhobosMarket_DropGone>Your order to {WHAT} {COUNT} shares in {NAME} came back: there is nobody left to carry it out.</PhobosMarket_DropGone>
+  <PhobosMarket_DropOld>Your order to {WHAT} {COUNT} shares in {NAME} came back: it waited too long.</PhobosMarket_DropOld>
+  <PhobosMarket_DropDear>Your order to {WHAT} {COUNT} shares in {NAME} came back: the price had risen past what you would pay.</PhobosMarket_DropDear>
+  <PhobosMarket_DropCheap>Your order to {WHAT} {COUNT} shares in {NAME} came back: the price had fallen below what you would take.</PhobosMarket_DropCheap>
+  <PhobosMarket_DropShort>Your order to {WHAT} {COUNT} shares in {NAME} came back: your account had too little silver when it arrived.</PhobosMarket_DropShort>
+  <PhobosMarket_Bought>You bought {COUNT} shares in {NAME} at {PRICE} each: {SILVER} silver from your account in {TOWN}.</PhobosMarket_Bought>
+  <PhobosMarket_BoughtPart>You had asked for {ASKED}; the silver went no further.</PhobosMarket_BoughtPart>
+  <PhobosMarket_Sold>You sold {COUNT} shares in {NAME} at {PRICE} each: {SILVER} silver into your account in {TOWN}.</PhobosMarket_Sold>
+  <PhobosMarket_SoldPart>{TOWN} had no silver for more. The other {LEFT} wait there until it has.</PhobosMarket_SoldPart>
+  <PhobosMarket_SellWaits>{TOWN} has no silver to buy back your shares in {NAME} now. Your order waits there until it has.</PhobosMarket_SellWaits>
+  <PhobosMarket_PaidOut>Your shares paid {SILVER} silver for the quadrum.</PhobosMarket_PaidOut>
+  <PhobosMarket_PaidOutShort>{COUNT} of the towns you hold shares in still owe you some: their credit union was short of silver.</PhobosMarket_PaidOutShort>
+  <PhobosMarket_NewsMoved>Shares in {TOWN} went from {BEFORE} to {AFTER} silver on the news: {CAUSE}.</PhobosMarket_NewsMoved>
+  <PhobosMarket_ClosedAll>The market has closed. All your shares were bought back at their last price: {SILVER} silver into your account in {TOWN}.</PhobosMarket_ClosedAll>
+  <PhobosMarket_ClosedAllHome>The market has closed. All your shares were bought back at their last price: {SILVER} silver, brought to your trade spot.</PhobosMarket_ClosedAllHome>
+  <PhobosMarket_LeftHalf>You gave up {COUNT} shares in {NAME} for half their price: {SILVER} silver into your account in {TOWN}.</PhobosMarket_LeftHalf>
+
+  <!-- Frozen, gone and what became of them. -->
+  <PhobosMarket_FrozenLabel>Shares frozen: {NAME}</PhobosMarket_FrozenLabel>
+  <PhobosMarket_FrozenHostile>{FACTION} is your enemy now, and your {COUNT} shares in {NAME} are frozen.\n\nYou can't sell them, and what they earn is set aside in the town's books. If you make peace, you get back the shares and all that was set aside. Until then, {FACTION} may decide something else about them.</PhobosMarket_FrozenHostile>
+  <PhobosMarket_FrozenTaken>{FACTION} has taken {NAME}, and your {COUNT} shares in the town are frozen while its new owners decide what the old ones' promises are worth.\n\nYou can't sell them, and what they earn is set aside. If the new owners are no enemy of yours, they honour the shares within a year at the latest.</PhobosMarket_FrozenTaken>
+  <PhobosMarket_ThawedLabel>Shares given back: {NAME}</PhobosMarket_ThawedLabel>
+  <PhobosMarket_Thawed>Your {COUNT} shares in {NAME} are yours to use again, with all that was set aside while they were frozen.</PhobosMarket_Thawed>
+  <PhobosMarket_ThawedYear>{FACTION} has held {NAME} for a year, and honours your {COUNT} shares in it. You get all that was set aside while they were frozen.</PhobosMarket_ThawedYear>
+  <PhobosMarket_LostLabel>Shares gone: {NAME}</PhobosMarket_LostLabel>
+  <PhobosMarket_LostTown>{NAME} is no more, and your {COUNT} shares went with it. You had paid {SILVER} silver for them.</PhobosMarket_LostTown>
+  <PhobosMarket_LostPapers>{NAME} has no town left, and your {COUNT} papers of theirs are worth nothing. You had paid {SILVER} silver for them.</PhobosMarket_LostPapers>
+  <PhobosMarket_LostOurs>{NAME} is your own town now, so your {COUNT} shares in it are no more: all of it is yours.</PhobosMarket_LostOurs>
+  <PhobosMarket_FateEach>{COUNT} in {NAME}</PhobosMarket_FateEach>
+  <PhobosMarket_FateLabelMayLeave>An offer for your frozen shares</PhobosMarket_FateLabelMayLeave>
+  <PhobosMarket_FateMayLeave>{FACTION} lets you leave. You may give up your frozen shares for half their price: {SHARES}.\n\nThe offer stands while you are enemies. You may also keep the shares and wait for peace. Take it on the Market, at the town's own page.</PhobosMarket_FateMayLeave>
+  <PhobosMarket_FateLabelSeized>Your shares are taken</PhobosMarket_FateLabelSeized>
+  <PhobosMarket_FateSeized>There is blood between you and {FACTION}, and they have taken your frozen shares for good: {SHARES}.\n\nYou had paid {SILVER} silver for them. Peace will not bring them back.</PhobosMarket_FateSeized>
+  <PhobosMarket_FateLabelHonouredFull>Your shares are honoured</PhobosMarket_FateLabelHonouredFull>
+  <PhobosMarket_FateHonouredFull>{FACTION} honours the shares you held before the town was taken: {SHARES}.\n\nThey are yours to use again, with all that was set aside.</PhobosMarket_FateHonouredFull>
+  <PhobosMarket_FateLabelHonouredHalf>Half your shares are honoured</PhobosMarket_FateLabelHonouredHalf>
+  <PhobosMarket_FateHonouredHalf>{FACTION} has settled with those who held shares before the town was taken. The town is in a poor way, and they honour half: of {SHARES}.\n\nThat half is yours to use again, with half of what was set aside.</PhobosMarket_FateHonouredHalf>
+  <PhobosMarket_FateLabelStruckOut>Your shares are struck out</PhobosMarket_FateLabelStruckOut>
+  <PhobosMarket_FateStruckOut>{FACTION} says the old owners' promises are not theirs, and has struck out your shares: {SHARES}.\n\nYou had paid {SILVER} silver for them.</PhobosMarket_FateStruckOut>
+
+  <!-- The map. -->
+  <PhobosMarket_MapFitTip>Back to your homes and the towns nearest them.</PhobosMarket_MapFitTip>
+  <PhobosMarket_MapParty>From {FROM} to {TO}, there in {TIME}.</PhobosMarket_MapParty>
+  <PhobosMarket_MapCard>{PRICE} silver a share, {MOVE}. {HEARD}.</PhobosMarket_MapCard>
+  <PhobosMarket_KeyUp>Rose</PhobosMarket_KeyUp>
+  <PhobosMarket_KeyDown>Fell</PhobosMarket_KeyDown>
+  <PhobosMarket_KeySteady>As before</PhobosMarket_KeySteady>
+  <PhobosMarket_KeyHeld>You hold shares</PhobosMarket_KeyHeld>
+
+  <!-- The Ledger's page. -->
+  <PhobosMarket_PageLabel>Market</PhobosMarket_PageLabel>
+  <PhobosMarket_PageTip>Shares in towns and the papers of factions: how yours stand, and the way to the Market.</PhobosMarket_PageTip>
+  <PhobosMarket_PageHeld>Towns and factions held</PhobosMarket_PageHeld>
+  <PhobosMarket_PageWorth>Would bring now</PhobosMarket_PageWorth>
+  <PhobosMarket_PageWorthTip>Silver you would get for everything that isn't frozen, the exchanges' part taken off. You paid {PAID} for all you hold.</PhobosMarket_PageWorthTip>
+  <PhobosMarket_PagePayouts>Paid you so far</PhobosMarket_PagePayouts>
+  <PhobosMarket_PagePayoutsTip>Silver paid into your accounts by the shares you hold now.</PhobosMarket_PagePayoutsTip>
+  <PhobosMarket_PageFrozen>Frozen</PhobosMarket_PageFrozen>
+  <PhobosMarket_PageFrozenTip>Held in towns that are with your enemies, or that changed hands.</PhobosMarket_PageFrozenTip>
+  <PhobosMarket_PageNone>You hold no shares. A share is a part of what a town has left over: a good harvest pays you, and a frost or a war costs you. Open the Market, pick a town marked "for sale to you", and buy with the silver in your account. Prices are counted anew in {TIME}.</PhobosMarket_PageNone>
+  <PhobosMarket_PageSome>Every quadrum each town's shares are priced anew from what it had left over, and you are paid your part. The next time is in {TIME}.</PhobosMarket_PageSome>
+  <PhobosMarket_Open>Open the Market</PhobosMarket_Open>
+</LanguageData>

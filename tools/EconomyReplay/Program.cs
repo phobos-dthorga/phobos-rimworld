@@ -32,6 +32,9 @@ public static class Program
         public readonly List<int> States = new(), Causes = new();
         // World industry's figures a period (goodsMet, goodsFall, dealsBought, dealsSold), NaN where the town was not measured.
         public readonly Dictionary<string, List<double>> Industry = new();
+        // Its shares (stock-market.md, sx-s1), and their price and payout a share each period.
+        public readonly ShareListing Shares = new();
+        public readonly List<double> SharePrice = new(), SharePayout = new();
     }
 
     sealed class Sum
@@ -58,9 +61,18 @@ public static class Program
         var defaults = Figures(figures);
         var industry = new IndustryReplay();
         defaults.AddRange(industry.Figures());
+        var shares = new ShareFigures();
+        defaults.AddRange(ShareSet(shares));
         foreach (KeyValuePair<string, JsonNode?> set in root?["figures"]?.AsObject() ?? new JsonObject())
         {
             if (set.Key.StartsWith(IndustryReplay.Prefix, StringComparison.Ordinal) && set.Value != null && industry.Set(set.Key, set.Value.GetValue<double>())) continue;
+            if (set.Key.StartsWith(SharePrefix, StringComparison.Ordinal) && set.Value != null
+                && typeof(ShareFigures).GetField(set.Key.Substring(SharePrefix.Length)) is { } own)
+            {
+                double asked = set.Value.GetValue<double>();
+                own.SetValue(shares, own.FieldType == typeof(int) ? (object)(int)Math.Round(asked) : (float)asked);
+                continue;
+            }
             if (typeof(EconomyFigures).GetField(set.Key) is not { } field || set.Value == null)
             {
                 Console.Error.WriteLine("No figure is named " + set.Key + ". The figures: " + string.Join(", ", defaults.Select(static pair => pair.Key)) + ".");
@@ -171,6 +183,7 @@ public static class Program
             Insure(towns, groups, period, figures, insurance);
             Move(towns, period, figures);
             if (industryOn) Industry(industry, towns, period, figures);
+            Share(towns, period, figures, shares);
             foreach (KeyValuePair<string, double> each in sums)
             {
                 if (!groups.TryGetValue(each.Key, out Sum? group)) groups[each.Key] = group = new Sum { Key = each.Key, Name = each.Key };
@@ -192,7 +205,7 @@ public static class Program
         {
             ["states"] = new JsonArray(Enum.GetNames<EconomyVerdict>().Select(static name => (JsonNode)name).ToArray()),
             ["causes"] = new JsonArray(Enum.GetNames<EconomyCause>().Select(static name => (JsonNode)name).ToArray()),
-            ["figures"] = Object(Figures(figures).Concat(industry.Figures()).ToList()),
+            ["figures"] = Object(Figures(figures).Concat(industry.Figures()).Concat(ShareSet(shares)).ToList()),
             ["defaults"] = Object(defaults),
             ["places"] = new JsonArray(towns.Select(static town => (JsonNode)new JsonObject
             {
@@ -248,6 +261,31 @@ public static class Program
         }
     }
 
+    const string SharePrefix = "shares.";
+
+    /// <summary>The share market's figures, named with <see cref="SharePrefix"/> before them (<c>--set shares.livingShare=0.7</c>).</summary>
+    static List<KeyValuePair<string, double>> ShareSet(ShareFigures f) =>
+        typeof(ShareFigures).GetFields(BindingFlags.Public | BindingFlags.Instance).OrderBy(static field => field.MetadataToken)
+            .Select(field => new KeyValuePair<string, double>(SharePrefix + field.Name, Math.Round(Convert.ToDouble(field.GetValue(f), CultureInfo.InvariantCulture), 6))).ToList();
+
+    /// <summary>The share market's turn at the quadrum's end (Market.Turn), through the rule's own <see cref="ShareListing.Turn"/>: what each measured town
+    /// had left over, its price, and what one share was paid. Public news between turns is not replayed: each price here is the one the turn wrote.</summary>
+    static void Share(List<Town> towns, int period, EconomyFigures economy, ShareFigures f)
+    {
+        foreach (Town town in towns)
+        {
+            if (town.Values.Count <= period || double.IsNaN(town.Values[period]))
+            {
+                town.SharePrice.Add(double.NaN);
+                town.SharePayout.Add(double.NaN);
+                continue;
+            }
+            town.Shares.Turn(town.Place.Output, town.Place.Trend(economy), town.Causes[period], f);
+            town.SharePrice.Add(town.Shares.Last);
+            town.SharePayout.Add(ShareRule.Payout(1, town.Shares.Leftover, town.Shares.shares));
+        }
+    }
+
     static void Add(Town town, string name, double value)
     {
         if (!town.Industry.TryGetValue(name, out List<double>? list)) town.Industry[name] = list = new List<double>();
@@ -257,7 +295,8 @@ public static class Program
     /// <summary>A town's series: the economy's, and world industry's where it ran.</summary>
     static JsonObject Series(Town town)
     {
-        var series = new JsonObject { ["hardship"] = Numbers(town.Hardship), ["people"] = Numbers(town.People), ["cover"] = Numbers(town.Cover) };
+        var series = new JsonObject { ["hardship"] = Numbers(town.Hardship), ["people"] = Numbers(town.People), ["cover"] = Numbers(town.Cover),
+            ["sharePrice"] = Numbers(town.SharePrice), ["sharePayout"] = Numbers(town.SharePayout) };
         foreach (var pair in town.Industry) series[pair.Key] = Numbers(pair.Value);
         return series;
     }
