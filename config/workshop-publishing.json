@@ -26,7 +26,7 @@
         "PhobosRadioFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held); D'thorga Industry 0.1.0 is its frame only, and its preview picture waits for the owner's pick",
-      "uploadedVersion": "0.16.0",
+      "uploadedVersion": "0.19.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -73,9 +73,14 @@
           "version": "0.16.0",
           "date": "2026-12-31",
           "visibility": "private"
+        },
+        {
+          "version": "0.19.0",
+          "date": "2026-12-31",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "4c85d9549fe048a3"
+      "uploadedPage": "47cbbd5e8b0479d8"
     },
     "PhobosSubmarines": {
       "itemId": "3857568467",
@@ -85,7 +90,7 @@
         "PhobosRadioFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held); D'thorga Submarines 0.1.0 holds only a measuring hull",
-      "uploadedVersion": "0.48.0",
+      "uploadedVersion": "0.49.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -197,9 +202,14 @@
           "version": "0.48.0",
           "date": "2026-12-31",
           "visibility": "private"
+        },
+        {
+          "version": "0.49.0",
+          "date": "2026-12-31",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "161d599611bdc4fd",
+      "uploadedPage": "2def53469cd80b65",
       "pageUploads": [
         {
           "version": "0.28.0",
@@ -269,7 +279,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.40.0",
+      "uploadedVersion": "0.45.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -382,9 +392,14 @@
           "version": "0.40.0",
           "date": "2026-12-31",
           "visibility": "private"
+        },
+        {
+          "version": "0.45.0",
+          "date": "2026-12-31",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "2330f9629f0220c6",
+      "uploadedPage": "12b2d22ea3003309",
       "pageUploads": [
         {
           "version": "0.27.0",
@@ -596,7 +611,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.1042.0",
+      "uploadedVersion": "0.1048.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1028,9 +1043,14 @@
           "version": "0.1042.0",
           "date": "2026-12-31",
           "visibility": "private"
+        },
+        {
+          "version": "0.1048.0",
+          "date": "2026-12-31",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "e7ce73f32e0c6675"
+      "uploadedPage": "014adbee1fe6d988"
     },
     "PhobosMedical": {
       "itemId": "3852218178",
@@ -1156,7 +1176,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.73.0",
+      "uploadedVersion": "0.74.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1226,9 +1246,14 @@
           "version": "0.73.0",
           "date": "2026-12-31",
           "visibility": "private"
+        },
+        {
+          "version": "0.74.0",
+          "date": "2026-12-31",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "9a412dd7999978b0",
+      "uploadedPage": "463d05633f00d1f9",
       "pageUploads": [
         {
           "version": "0.67.1",
@@ -1244,7 +1269,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.627.1",
+      "uploadedVersion": "0.628.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1634,9 +1659,14 @@
           "version": "0.627.1",
           "date": "2026-12-31",
           "visibility": "private"
+        },
+        {
+          "version": "0.628.0",
+          "date": "2026-12-31",
+          "visibility": "private"
         }
       ],
-      "uploadedPage": "dc98f5ef3d103119"
+      "uploadedPage": "068b9151916ce27d"
     },
     "PhobosVehicles": {
       "itemId": "3852218563",
