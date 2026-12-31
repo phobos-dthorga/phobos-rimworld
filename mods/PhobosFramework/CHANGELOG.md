@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1038.0] - 2026-12-31 - Draft
+
+Every setting read against what it really does, and a guide page for everything of ours: slice wz-s2 and slice wz-s5 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's request of 31 Dec 2026 and the cards of the same day ("Replace with one tick"; "Missile losses always count"; "Change the words"). They land together because both change the same guide pages and README. Settings: **Where gases come from** (General) is gone, and **Fires give off carbon monoxide** (General, Gases; on) takes its place; **Power points have the larger socket** (Display, sound and stories; off) is gone. The new names of settings and all their words are the agent's, for the owner to revise.
+
+### Added
+
+- **The D'thorga Guide opens at almost everything of ours.** Select a building, a machine or a vehicle, press the guide's key, and its page opens at the right heading. About a hundred things had a page of their own before, and now nearly four hundred do.
+- **Four new guide pages**: the colony's newspaper, places that rest and places left open, long wave radio, and home power and machines.
+- **What the guide never told**: how a boat's crew lives, tall towers, the aircraft load screen, what other towns' newspapers leave out, and more on some forty pages.
+
+### Changed
+
+- **Fires give off carbon monoxide is a plain tick**, on, where a list of gas sources stood. If you had chosen that our own gases are never used, it starts off for you. With it off, a starved fire cannot flare up either.
+- **People killed by a missile always count as their town's losses**, whatever you choose for raids and battles.
+- **Settings say what they really do.** About twenty have new words, and some a new name: Towns feel their losses, Lines across the world map wear and fall, Enemies cut your lines and cables, and Figures only.
+- **Settings that could do nothing are not shown**: the two on drones only with a mod that has such drones, and promises by mail only with Signals and Society.
+
+### Removed
+
+- **The larger socket for a truck's power point.** It changed one picture. A power point already standing keeps its look.
+
+### Fixed
+
+- **The guide had several things wrong**, among them sonar on the world map, how war fronts are measured and where the care buttons are.
+
+### For modders
+
+- **The gas source setting is gone from code**: SourceRule takes no mode, and a gas of your own is always there unless an existing one covers it. PhobosGases.FromFires says whether fires add carbon monoxide.
+- **powerPointLargeDef is no longer read.** A vehicle that names one still loads clean.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.1037.0] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole for the first time: slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's request of 31 Dec 2026 and twelve cards the same day ("Short or full"; "Two new topics"; "One question, three answers"; the play styles). Which questions are on the short way, which are no longer asked, and every word are the agent's, for the owner to revise. One default changes: **Rain soaks open fields** is on for a colony that never chose it (it was off); a choice already saved stays. No setting is added or removed.

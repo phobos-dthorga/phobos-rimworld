@@ -4,6 +4,18 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.24.2] - 2026-12-31 - Draft
+
+The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The soil rules' Off says that mulch still helps** any growing zone.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.24.1] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

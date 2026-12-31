@@ -26,8 +26,8 @@
   <PhobosRaidAccount_Knew>They knew of {WHAT}.</PhobosRaidAccount_Knew>
   <PhobosRaidAccount_KnewOne>{WHAT} ({HOW})</PhobosRaidAccount_KnewOne>
   <PhobosRaidNet_VehiclesBehind>The vehicles of {FACTION} have lost touch under our jamming: they hold back for now.</PhobosRaidNet_VehiclesBehind>
-  <PhobosTownLosses_PaneOne>Lost a fighter to a beaten raid lately; at full strength again in about {DAYS} days.</PhobosTownLosses_PaneOne>
-  <PhobosTownLosses_Pane>Lost about {COUNT} fighters to beaten raids lately; at full strength again in about {DAYS} days.</PhobosTownLosses_Pane>
+  <PhobosTownLosses_PaneOne>Lost a fighter lately; at full strength again in about {DAYS} days.</PhobosTownLosses_PaneOne>
+  <PhobosTownLosses_Pane>Lost about {COUNT} fighters lately; at full strength again in about {DAYS} days.</PhobosTownLosses_Pane>
   <PhobosRaidReach_Tab>Who may raid</PhobosRaidReach_Tab>
   <PhobosRaidReach_Title>Who may raid {COLONY}</PhobosRaidReach_Title>
   <PhobosRaidReach_Hint>The towns of your enemies whose raids may come here, most likely first. A raid sets out from a town of its faction: bigger towns and nearer ones send more. When raids come, and who sends them, is still your storyteller's choice.</PhobosRaidReach_Hint>

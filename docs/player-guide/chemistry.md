@@ -37,7 +37,7 @@ urea works to **idling**: do not switch them off. Rain spoils quicklime and urea
 4. **Somebody lights it** (Basic work) once it has wood. After some hours the shaft is hot enough, and lime comes out and is hauled away.
 
 At full fire it burns some **20 logs and a chunk and a quarter of limestone a day, for about 15 kg of quicklime**. About 10 kg sweetens
-a hundred sour squares: see [Caring for the soil](farming.md#using-it). **Indoors it warms its room** a little less than an electric heater does.
+a hundred sour squares: see [Caring for the soil](farming.md#caring-for-the-soil). **Indoors it warms its room** a little less than an electric heater does.
 
 ## Making fertiliser
 
@@ -536,4 +536,14 @@ Where each figure comes from is in [the design record](../development/archive/bu
 <!-- guide covers: PhobosResearch_HeatMains, PhobosHeat_*, PhobosChemistry_Pipe*Steam*, PhobosChemistry_PipeWarmWater*, PhobosChemistry_ValveHighSteam, PhobosChemistry_ValveLowSteam, PhobosChemistry_ValveWarmWater, PhobosChemistry_LetDownValve, PhobosChemistry_Radiator at heat-mains -->
 <!-- guide covers: PhobosChemistry_WorksBoiler, PhobosChemistry_BoilerDrum, PhobosChemistry_FireTubes, PhobosChemistry_BoilerBurner, PhobosChemistry_FeedPump at the-works-boiler -->
 <!-- guide covers: PhobosChemistry_Stockyard at the-stockyard -->
+<!-- guide covers: PhobosChemistry_LimeKiln, PhobosQuicklime at burning-lime -->
+<!-- guide covers: PhobosChemistry_HydrogenCell, PhobosChemistry_AirSeparator, PhobosChemistry_AmmoniaConverter, PhobosChemistry_UreaWorks, PhobosUrea, PhobosChemistry_GasPipe*, PhobosChemistry_PipeHydrogen*, PhobosChemistry_PipeNitrogen*, PhobosChemistry_PipeCarbonDioxide*, PhobosChemistry_PipeAmmonia* at making-fertiliser -->
+<!-- guide covers: PhobosChemistry_GasHolder, PhobosChemistry_GasValve at a-gas-holder-and-a-valve -->
+<!-- guide covers: PhobosChemistry_KeroseneStill, PhobosChemistry_CryogenicAirPlant, PhobosRocketKerosene, PhobosLiquidOxygen at rocket-propellants -->
+<!-- guide covers: PhobosChemistry_FuelTank, PhobosChemistry_ColdSphere at keeping-fuel-in-bulk -->
+<!-- guide covers: PhobosChemistry_LiquidPipe*, PhobosChemistry_PipeRocketKerosene*, PhobosChemistry_PipeLiquidOxygen*, PhobosChemistry_PipeChemfuel*, PhobosChemistry_PipeHeavyCut* at the-liquid-pipe -->
+<!-- guide covers: PhobosChemistry_BulkSilo at the-bulk-silo -->
+<!-- guide covers: PhobosChemistry_AsphaltTank at the-heated-asphalt-tank-with-rimefeller -->
+<!-- guide covers: PhobosChemistry_HeatedPipe* at the-heated-asphalt-pipe-with-rimefeller -->
+<!-- guide covers: PhobosChemistry_CrudeColumn, PhobosAsphalt, PhobosChemistry_PipeBottledGas* at the-crude-column-with-rimefeller -->
 <!-- guide covers: PhobosChemistry_* -->

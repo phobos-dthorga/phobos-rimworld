@@ -82,7 +82,7 @@ for it. [Back to the guide](README.md).
 - **A submersible makes it go much faster**: it digs the cable into the bed.
 - **It loses half as much as aluminium wire.** No storm wears it, nobody taps it, and no town minds it.
 - **It cannot cross sea ice or a lake.**
-- With **Enemies cut power lines** on, a hostile town within 3 tiles may haul it up, about once in 90 days. A boat with 30 steel and a component mends it.
+- With **Enemies cut your lines and cables** on, a hostile town within 3 tiles may haul it up, about once in 90 days. A boat with 30 steel and a component mends it.
 
 For calls and mail there is the [telephone cable](telephone-cables.md), with D'thorga Signals and Society.
 
@@ -122,7 +122,7 @@ For calls and mail there is the [telephone cable](telephone-cables.md), with D't
 
 ## Lines that come down
 
-**Power lines wear, and storms bring them down** is on the General page of **D'thorga Framework**'s settings, under **Power lines**, and starts **on**. Off, no line falls by itself.
+**Lines across the world map wear and fall** is on the General page of **D'thorga Framework**'s settings, under **Power lines**, and starts **on**. Off, no line falls by itself.
 
 - **A new line falls seldom**: one of 20 tiles about once in two years, where it rains a metre a year. Age, more rain and forest make it sooner.
 - **Nothing goes through a fallen piece.** A letter and an alert say where it is. Send a caravan with **10 steel** for each piece and press **Mend fallen lines**.
@@ -136,7 +136,7 @@ Three settings beside it, all **off** until you turn them on:
 | Setting | What it does | What you can do |
 | --- | --- | --- |
 | **Fallen power lines start fires** | A live line that falls in hot, dry country may burn: up to 3 more tiles of it, a fire at the edge of a home it ends at, and 15 goodwill less with a town close by | Go over lines before the summer. Switch the transformer **off** on the worst days: a line that carries nothing starts no fire |
-| **Enemies cut power lines** | A hostile town within **5 tiles** cuts one about once in 30 days, or pulls down a power place nobody is at | Plan the line farther off. People on the spot keep them away |
+| **Enemies cut your lines and cables** | A hostile town within **5 tiles** cuts one about once in 30 days, or pulls down a power place nobody is at | Plan the line farther off. People on the spot keep them away |
 | **Enemies tap power lines** | They take 500 to 2,000 W, and **nobody tells you** | In the **Power lines** window, **Lost on the way** turns amber when the wire cannot explain it. **Go over this line** finds it |
 
 **Your storyteller has a say in what enemies do:**

@@ -93,3 +93,5 @@ it never lifts towards you.
 | **Tool rack** | Carries two spare tools; needs the coupler. On a dig the Fossor takes the racked tool each job wants by itself, a breaker for rock and then the bucket to load what fell. Not drawn on the machine |
 
 <!-- guide covers: Phobos_Fossor -->
+<!-- guide covers: PhobosEarthwork_* at earthworks-for-defence -->
+<!-- guide covers: PhobosTool_* at its-tools -->

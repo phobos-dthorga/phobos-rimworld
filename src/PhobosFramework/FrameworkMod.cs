@@ -13,7 +13,9 @@ namespace Phobos.Framework;
 public class FrameworkSettings : ModSettings
 {
     /// <summary>The owner's gas rule and its manual override: see <see cref="SourceRule"/>.</summary>
-    public GasSourceMode gasSourceMode = GasSourceMode.Automatic;
+    /// <summary>Whether a fire under a roof fills its room with carbon monoxide (Gases/MapComponent_PhobosFireSmoke). In place of "Where gases come
+    /// from" since Framework 0.1038.0 (slice wz-s2, the owner's card of 31 Dec 2026). Changes at once.</summary>
+    public bool firesGiveCarbonMonoxide = true;
     /// <summary>Dev mode only: a tooltip at the mouse cell naming every gas the framework can see there.</summary>
     public bool showGasOverlay;
     /// <summary>Dev mode only, one-shot: write every Def with all patches applied at the next start (Debug/PatchedDefsDump).</summary>
@@ -312,7 +314,10 @@ public class FrameworkSettings : ModSettings
         if (Scribe.mode == LoadSaveMode.LoadingVars && defaultsRound < 1 && Scribe.loader.curXmlParent?["PhobosFramework_WriteColonyMoodFile"] == null) writeColonyMoodFile = true;
         Scribe_Values.Look(ref noticePickUpLoops, "PhobosFramework_NoticePickUpLoops", true);
         Scribe_Values.Look(ref duplicatesNotice, "PhobosFramework_DuplicatesNotice", true);
-        Scribe_Values.Look(ref gasSourceMode, "PhobosFramework_GasSourceMode", GasSourceMode.Automatic);
+        Scribe_Values.Look(ref firesGiveCarbonMonoxide, "PhobosFramework_FiresGiveCarbonMonoxide", true);
+        // Whoever had chosen "Never the framework's own gases" gets it off (Framework 0.1038.0, the owner's card of 31 Dec 2026).
+        if (Scribe.mode == LoadSaveMode.LoadingVars && Scribe.loader.curXmlParent?["PhobosFramework_GasSourceMode"]?.InnerText == "ExistingOnly"
+            && Scribe.loader.curXmlParent["PhobosFramework_FiresGiveCarbonMonoxide"] == null) firesGiveCarbonMonoxide = false;
         Scribe_Values.Look(ref showGasOverlay, "PhobosFramework_ShowGasOverlay", false);
         Scribe_Values.Look(ref writePatchedDefsOnce, "PhobosFramework_WritePatchedDefsOnce", false);
         Scribe_Values.Look(ref keepGameLogAlive, "PhobosFramework_KeepGameLogAlive", true);
@@ -437,7 +442,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1037.0";
+    public const string ModVersion = "0.1038.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -498,9 +503,6 @@ public class FrameworkMod : SettingsBookMod
         Setup.SetupSettings.Choice("framework.nuclearTown", this, () => "PhobosFramework_SettingNuclearTown".Translate(),
             () => "PhobosFramework_SettingNuclearTownDesc".Translate(), () => Settings.nuclearTown, v => Settings.nuclearTown = v,
             Defaults.nuclearTown, (Strikes.NuclearTownEnd[])System.Enum.GetValues(typeof(Strikes.NuclearTownEnd)), v => ("PhobosFramework_NuclearTown" + v).Translate());
-        Setup.SetupSettings.Choice("framework.gasSourceMode", this, () => "PhobosFramework_SettingGasSourceMode".Translate(),
-            () => "PhobosFramework_SettingGasSourceModeDesc".Translate(), () => Settings.gasSourceMode, v => Settings.gasSourceMode = v,
-            Defaults.gasSourceMode, (GasSourceMode[])System.Enum.GetValues(typeof(GasSourceMode)), v => ("PhobosFramework_GasSourceMode" + v).Translate());
         Setup.SetupSettings.Tick("framework.standbyPower", this, () => "PhobosFramework_SettingStandbyPower".Translate(),
             () => "PhobosFramework_SettingStandbyPowerDesc".Translate(Rules.StandbyPowerRule.DefaultStandbyPercent.Named("PERCENT")),
             () => Settings.standbyPower, v => Settings.standbyPower = v, Defaults.standbyPower);
@@ -630,7 +632,7 @@ public class FrameworkMod : SettingsBookMod
         if (MapComponent_PhobosFlareUps.On) report.On(flareUps);
         else report.Off(flareUps, "setting");
         int ownGases = DefDatabase<PhobosGasDef>.AllDefsListForReading.Count;
-        report.On("own room gases: " + ownGases + " Def" + (ownGases == 1 ? "" : "s") + ", source mode " + Settings.gasSourceMode);
+        report.On("own room gases: " + ownGases + " Def" + (ownGases == 1 ? "" : "s") + (Settings.firesGiveCarbonMonoxide ? "" : ", none from fires (setting)"));
         // Mods register their care choices after this line is written, so it names only the comp; each mod's own line names its choice.
         report.On("patient comp on " + PatientCompInjector.Added + " pawn race" + (PatientCompInjector.Added == 1 ? "" : "s"));
         if (Seen.Wants("framework.patient-races")) NotePatientRaces();
@@ -767,15 +769,14 @@ public class FrameworkMod : SettingsBookMod
         list.Check("PhobosFramework_SettingFirstStepsLetter".Translate(), ref s.firstStepsLetter, Defaults.firstStepsLetter,
             "PhobosFramework_SettingFirstStepsLetterDesc".Translate());
         list.Section("PhobosFramework_SectionGases".Translate());
-        list.Radio("PhobosFramework_SettingGasSourceMode".Translate(), ref s.gasSourceMode, Defaults.gasSourceMode,
-            (GasSourceMode[])System.Enum.GetValues(typeof(GasSourceMode)), mode => ("PhobosFramework_GasSourceMode" + mode).Translate(),
-            mode => ("PhobosFramework_GasSourceMode" + mode + "Desc").Translate(), "PhobosFramework_SettingGasSourceModeDesc".Translate());
+        list.Check("PhobosFramework_SettingFiresGiveCarbonMonoxide".Translate(), ref s.firesGiveCarbonMonoxide, Defaults.firesGiveCarbonMonoxide,
+            "PhobosFramework_SettingFiresGiveCarbonMonoxideDesc".Translate());
         list.Check("PhobosFramework_SettingKeepOutOfBadAir".Translate(), ref s.keepOutOfBadAir, Defaults.keepOutOfBadAir,
             "PhobosFramework_SettingKeepOutOfBadAirDesc".Translate());
         list.Check("PhobosFramework_SettingFiresNeedAir".Translate(), ref s.firesNeedAir, Defaults.firesNeedAir,
             "PhobosFramework_SettingFiresNeedAirDesc".Translate());
         list.Check("PhobosFramework_SettingFlareUps".Translate(), ref s.flareUps, Defaults.flareUps,
-            "PhobosFramework_SettingFlareUpsDesc".Translate(), enabled: s.firesNeedAir);
+            "PhobosFramework_SettingFlareUpsDesc".Translate(), enabled: s.firesNeedAir && s.firesGiveCarbonMonoxide);
 
         list.Section("PhobosFramework_SectionBuildCosts".Translate());
         list.Radio("PhobosFramework_SettingBillParts".Translate(), ref s.billPartsSource, Defaults.billPartsSource,
@@ -794,8 +795,12 @@ public class FrameworkMod : SettingsBookMod
                 level => ("PhobosFramework_TopUpLevel" + level + "Desc").Translate(), "PhobosFramework_SettingTopUpLevelDesc".Translate());
             list.Outdent();
         }
-        list.Check("PhobosFramework_SettingRecallInTime".Translate(), ref s.recallInTime, Defaults.recallInTime, "PhobosFramework_SettingRecallInTimeDesc".Translate());
-        list.Check("PhobosFramework_SettingReclaimWrecks".Translate(), ref s.reclaimWrecks, Defaults.reclaimWrecks, "PhobosFramework_SettingReclaimWrecksDesc".Translate());
+        // Only with a mod whose drones have a recall (Framework 0.1038.0): without one, neither row does anything.
+        if (Recall.Recalls.KindCount > 0)
+        {
+            list.Check("PhobosFramework_SettingRecallInTime".Translate(), ref s.recallInTime, Defaults.recallInTime, "PhobosFramework_SettingRecallInTimeDesc".Translate());
+            list.Check("PhobosFramework_SettingReclaimWrecks".Translate(), ref s.reclaimWrecks, Defaults.reclaimWrecks, "PhobosFramework_SettingReclaimWrecksDesc".Translate());
+        }
 
         // Always shown: the Framework's own line transformer breaks down.
         list.Check("PhobosFramework_SettingBreakdownsByUse".Translate(), ref s.breakdownsByUse, Defaults.breakdownsByUse, "PhobosFramework_SettingBreakdownsByUseDesc".Translate());
@@ -1038,7 +1043,9 @@ public class FrameworkMod : SettingsBookMod
         list.Section("PhobosFramework_SectionMail".Translate());
         list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,
             most => "PhobosFramework_MostMailKeptOption".Translate(most.ToString("N0").Named("MOST")), null, "PhobosFramework_SettingMostMailKeptDesc".Translate());
-        list.Check("PhobosFramework_SettingMailPromisesBreak".Translate(), ref s.mailPromisesBreak, Defaults.mailPromisesBreak, "PhobosFramework_SettingMailPromisesBreakDesc".Translate());
+        // Every promise is made in Signals and Society's letters.
+        if (OptionalMods.IsActive(OptionalMods.RadioFramework))
+            list.Check("PhobosFramework_SettingMailPromisesBreak".Translate(), ref s.mailPromisesBreak, Defaults.mailPromisesBreak, "PhobosFramework_SettingMailPromisesBreakDesc".Translate());
         if (!Correspondence.CorrespondenceSwitches.ShownElsewhere) Correspondence.CorrespondenceSwitches.Draw(list);
 
         // Framework 0.806.0 (slice fx-s6): how buildings' visual effects are drawn, as "Vehicle effects" is for vehicles.

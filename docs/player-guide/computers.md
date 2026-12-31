@@ -221,3 +221,4 @@ How it works: [the computers record](../development/mail-and-data/computers-kit.
 
 <!-- guide covers: PhobosRadio_Desktop, PhobosRadio_ServerRack -->
 <!-- guide covers: PhobosRadio_Part* at the-parts -->
+<!-- guide covers: PhobosRadio_DataCable*, PhobosRadio_DataSwitch at join-them-up -->

@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.625.0, built 31 December 2026 for House D'thorga.
+Version 0.626.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -22,7 +22,7 @@ Version 0.625.0, built 31 December 2026 for House D'thorga.
   whistles. **Site antennas away from the workshop and the solar field**; a selected antenna names its noisiest neighbour. HF hears
   machines far worse, **about 36 dB on 40 m against 2 m**: put HF antennas well away, fit a noise blanker for engines and motors, or
   turn on *Gentler machine noise on HF*.
-- **The radio terminal's own computer drowns antennas within a few cells**, its stub included (*Radio terminals make radio noise*
+- **The radio terminal's own computer drowns antennas within a few cells**, its stub included (*Computers make radio noise*
   turns it off). **Linear amplifiers only help antennas whose coax passes through them.**
 - **A call from outside is heard only while somebody listens**: a neighbour asking for help or an ally's raid warning is missed when
   nobody is at a desk and no awake colonist has a hand-held in touch. Keep **Radio watch** ticked for someone, or fit the
@@ -227,7 +227,7 @@ An upgrade can be taken off again for about half its materials back.
 
 ## Settings
 
-In **Options > Mod settings > D'thorga Radio Framework**, laid out like the other D'thorga mods' settings: pages down the left
+In **Options > Mod settings > D'thorga Signals and Society**, laid out like the other D'thorga mods' settings: pages down the left
 (General, Colonists on the air, Stations and noise, Calling other people, World map pictures, Radar), a search box over every page, a
 **Changed only** tick, and a button that puts one page back to its defaults.
 
@@ -269,7 +269,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Wars may begin among the world's factions | Two neighbouring factions whose tension passes the line below go to war, when the stronger is a quarter stronger along their border, no truce holds and it is losing no war of its own. Shown under Tensions between neighbours on the Ledger's Client states page. Off: none begins between other factions; wars already begun go on until they end. Never while RimPacts is active. Low risk (it changes the world around your colony, never your homes) | On |
 | Factions may declare war on the colony | A faction whose tension with your colony passes the line below, a quarter stronger along your border, warns you by radio at one quadrum's turn and declares war at the next if it still stands. Off: only your colony declares, from Your colony's wars on the Ledger's Client states page; wars already begun go on until a peace. Moderate risk (a war with your colony brings that faction's goodwill to -100) | On |
 | How warlike the world is | The tension two neighbours must reach before the stronger goes to war: Quiet (0.6, almost only where towns were taken from each other), Grudges and hard borders (0.5: old losses, and long hostile borders where a faith of conquest presses) or Restless (0.4: any long border pressing on another). Hover over each choice for what it brings | Grudges and hard borders |
-| Years the almanac keeps | How many years the Ledger's almanac keeps: 10, 20, 40 or 100. Fewer lets the oldest go at the next year's end | 20 |
+| Years the almanac and the newspaper keep | How many years the Ledger's almanac and the newspaper's old issues are kept: 10, 20, 40 or 100. Fewer lets the oldest go at the next year's end | 20 |
 | The duplicator prints from typed stencils | On: an editor types the newspaper onto a waxed stencil at the typewriter desk, and the duplicator prints from it. Off: the duplicator prints the newest issue with no stencil, and the stencil bills are not offered. Takes effect after a restart | On |
 | Show every town's economy | Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with | Off |
 | World industry | Each quadrum every town works out what it makes and lacks of twenty kinds of goods, and strikes deals with partners near enough to carry them. Shown on the Ledger's Industry page. When a town's deals bring more or less than usual, its fortunes rise or fall a quadrum later, and a shortage passes along the deals to its partners. Towns and their caravans price and stock goods by it, and trading parties near you travel by the deals. With D'thorga Industry, towns' own halls work in it too. Needs the living economy. Low risk | On |
@@ -285,7 +285,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Neighbours and strangers call ahead | A neighbour in reach warns of a cold snap, heat wave, fallout, flashstorm or solar flare 2 to 6 hours ahead (a flare also by your own HF station), and a stranger coming to the colony calls first; someone must be listening. The event is only later, never different | On |
 | Radio advice during surgery | A more skilled colonist in radio touch can talk a surgeon through an operation, raising its chance of success; a dropped call leaves the surgeon at their own skill | On |
 | Which machines make radio noise | How far the radio guesses: **only machines it knows by name**, **and machines by what they do** (solar panels, lamps, workbenches, heaters, turrets, consoles), **and machines by their build menu**, or **every powered machine**, the rest counted by power alone at a low level. A narrower choice makes a busy colony quieter to its radios | Every powered machine |
-| Radio terminals make radio noise | A terminal's computer makes noise, as real computers do, so an antenna close to it, its own stub included, hears colonists less well | On |
+| Computers make radio noise | Radio terminals, desktop computers and server racks make electrical noise, so an antenna close to one hears less well | On |
 | Gentler machine noise on HF | Machines are far noisier on HF than on VHF and UHF (about 36 dB on 40 m, as measured in real towns); on, that difference is halved | Off |
 | Over-the-horizon radar fills HF with noise | An over-the-horizon radar of yours has a switch: on clear channels it sees a little less; on any frequency it sees its best and makes far HF calls and mail harder, for others and **for you**, and people may complain. Off, nobody hears it, there is no switch and it sees its best | On |
 | Over-the-horizon receivers hear towns near them | A receiver with a town beside it, anyone's, your own homes included, hears the town's electrical noise and sees less far, most of all by day. Off, every receiver listens as in open country | On |

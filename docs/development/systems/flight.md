@@ -840,7 +840,7 @@ generated [settings reference](../settings-reference.md#dthorga-framework-and-dt
 | Thin air at height | On | Engines and driving, Fuel and power |
 | Realistic handling (Close Air Support; EA-6B Prowler) | Off, needs a restart | D'thorga Patches |
 
-"How engines and drivetrains work" below Full turns every flight limit off (see the gotchas). "Figures only, no consequences"
+"How engines and drivetrains work" below Full turns every flight limit off (see the gotchas). "Figures only"
 stops raiders by air and the limits' consequences. People slowed beneath a hover have no setting.
 
 ## Saved data and removal

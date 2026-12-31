@@ -14,6 +14,7 @@ when asked. Part of D'thorga Signals and Society. [Back to Radio](radio.md).
   be called home.
 - **With RimPacts installed, a beaten town is never taken for a client of ours**: RimPacts keeps its own. Founding works with or without it.
   RimPacts may also treat our clients as factions to war or trade with.
+- **Fronts follow the land**: a town far from the enemy, with others' land between, is on no front ([territory](#territory)).
 - **Joining a side in a world war makes half the world your enemy** ([below](#a-world-war)), and **ending a treaty early is a break of your
   word** that every faction you have met hears of ([below](#treaties-and-trust)).
 
@@ -172,7 +173,7 @@ Each answered or ignored call counts for two years.
 **How one begins.**
 
 - **It grows out of a war between neighbours**: two hostile factions that could ever make peace (not pirates or other sworn enemies), with
-  towns within about 40 tiles of each other.
+  [towns that face each other](#territory).
 - **Their friends are drawn in**: a faction with goodwill of 75 or more towards one side, or allied to it, joins that side. One friendly to
   both stays out.
 - When the two sides rule more than two in five of the world's towns, **a letter says a world war looms**. It begins **seven days later**.
@@ -214,12 +215,14 @@ one already looming or fought goes on.
 
 ## Tensions between neighbours
 
-**Only without RimPacts, or once you have moved off it** (below). Each quadrum, every two factions whose towns lie within 40 tiles of each
+**Only without RimPacts, or once you have moved off it** (below). Each quadrum, every two factions with towns that face each
 other have a **tension** from 0 to 1. There are no dice: it is made of things you can see.
+
+**Two towns face each other when their land touches**, or nearly. With **Factions hold land** off, it is any two within 40 tiles.
 
 | Part | What counts | Worth up to |
 | --- | --- | --- |
-| **Border** | How many of their towns face each other, both sides counted: full at 12 | 0.3 |
+| **Border** | How long the border between their land is. With **Factions hold land** off, how many of their towns lie near each other | 0.3 |
 | **Hunger** | One side's border towns in hard times beside the other's doing well | 0.2 |
 | **Losses** | Towns they took from each other, each counting less every year, gone after three: full at 4 | 0.3 |
 | **Faith** | Two different faiths, one of them a faith of conquest (supremacist or raider) | 0.1 |
@@ -273,7 +276,7 @@ RimPacts already worked this way.
 
 Each quadrum, every war moves as a world war does.
 
-- **A front** is the towns of the two sides within 40 tiles of each other.
+- **A front** is the towns of the two sides whose land touches, or nearly. With **Factions hold land** off, it is those within 40 tiles of each other.
 - **A town falls** when the enemy near it is **half again as strong** as the town and its own side's help near it.
 - **A town won is held by its taker until the peace**; nothing is razed, and its people stay.
 - **A faction at several wars splits its strength**, the world war among them, by how many of its towns face each.
@@ -489,4 +492,4 @@ land in its own colour. Sites, camps and caravans hold none.
 
 ## What is coming
 
-Fronts and tension read from territory, towns that ask to join, breaking away and independence are designed in [the client states record](../development/world/client-states-wars-diplomacy.md), each built in turn.
+Towns that ask to join, breaking away and independence are designed in [the client states record](../development/world/client-states-wars-diplomacy.md), each built in turn.

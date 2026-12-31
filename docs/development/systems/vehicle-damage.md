@@ -33,7 +33,7 @@ built](../architecture.md).
 - **Fire is the game's attached fire; the zones are ours.** The fire read is the biggest attached fire on the vehicle's own map.
 - **Every rules Def is "first loaded wins"**, so another mod may patch it: knock-outs, spall, glass, fire wear, fire fighting and
   blasts, with cook-off and EMP figures in the vehicle rules. The C# defaults are fallbacks; the XML is what ships.
-- **"Figures only, no consequences" is not honoured everywhere**: fire wear, cook-off, leak fires, short circuits and large blasts
+- **"Figures only" is not honoured everywhere**: fire wear, cook-off, leak fires, short circuits and large blasts
   check it; spall, glass, tyre fires, suppression and bail-out do not (inferred from the code).
 - **The player's crews leave only a burning vehicle**, never one that is merely stuck; other factions' crews leave both.
 - **Every figure is authored unless the Def or rule names a source.** The armour classes' threats, the fire zones' spread and the
@@ -129,7 +129,7 @@ can leave a hull (a setting of the vehicle stories), marked burnt out when it di
   saved by tank, and the tank leaks that much later. Repair takes it away; a liner taken off opens the holes.
 - **Leaks**: a holed tank tells Vehicle Framework to look again at each hit under CE, which raises no health event. A sound tank beside a
   leaking one no longer leaks (`LeakOnlyWhereHoledPatch`, a fix for Vehicle Framework).
-- **"Figures only, no consequences"** leaves every tank as its maker made it, without the burst.
+- **"Figures only"** leaves every tank as its maker made it, without the burst.
 
 ### Glass
 

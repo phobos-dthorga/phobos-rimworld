@@ -13,6 +13,9 @@ storage, or gathers loose things by itself.** Part of D'thorga Vehicles. [Back t
 - **The survey truck's large battery starts the engine by itself at 30%**, burning fuel with nobody at the wheel.
 - **Spare parts in the tipper's cargo come off with a manual Tip.** Deliver and Gather leave them aboard.
 
+- **Hard work heats the hydraulics.** Hot oil, a clogged filter or low oil slow the work; too far, it rests until the oil cools or a mechanic services it
+  ([more](vehicle-systems.md#hydraulics-that-work)).
+
 ## Datum survey truck
 
 ![The survey truck driving, and set up with outriggers down and its arrays fitted](images/survey-truck-fitted.png)
@@ -58,6 +61,7 @@ last (one and a half times, up to eight times).
 - **Fuel**: drilling takes half its engine, so close to 100 chemfuel a day, nearly twice that in overdrive (a flat 40 a day with
   **Fuel use follows engine load** off). The **electric power pack** and a grid within 6 cells drill without fuel.
 - **At night, without work lights, it drills at 80%.**
+- **A blunt bit drills slower**: three quarters of its speed below half its health, half below a quarter.
 - **With Rimefeller**, the **oil well kit** sinks a well where no ore is in reach, from steel in the rig's cargo and with what a
   derrick needs (a working console, or a scanner or set-up survey truck for deep oil). **Build a derrick over the well head.**
 - **With Vanilla Chemfuel Expanded**, the **deepchem head** raises deepchem into a 300-unit buffer at ten times a pumpjack's rate.

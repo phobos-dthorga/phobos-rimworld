@@ -28,20 +28,21 @@ requirements and every setting and figure; its changelog says what changed and w
 
 ## The mods
 
-Eleven mods. **Needs** is what must be switched on with it, or the mod does not work.
+Twelve mods. **Needs** is what must be switched on with it, or the mod does not work.
 
 | Mod | What it does | Needs | Chapter |
 | --- | --- | --- | --- |
-| [D'thorga Framework] | The shared library; with Vehicle Framework, every vehicle needs looking after | Harmony | [Vehicles] (five chapters), [Camping], [Identity] |
+| [D'thorga Framework] | The shared library; with Vehicle Framework, every vehicle needs looking after | Harmony | [Home power and machines](home-power-and-machines.md), [Vehicles] (five chapters), [Camping], [Identity] |
 | [D'thorga Vehicles] | Working trucks, trailers and aircraft; real figures for other mods' vehicles | VF, D'thorga Framework | [Working vehicles] (fourteen chapters) |
 | [D'thorga Medical] | Burns and smoke, doctors who act on their own, hospital kit, radiation control | Harmony, D'thorga Framework, VEF | [Medical] (four chapters) |
 | [D'thorga Factory Additions] | Belts from any storage, an automated fabrication bay, new bills | Harmony, D'thorga Framework, VEF, VFE - Factory | [Factory] |
 | [D'thorga Patches] | Fixes and honest costs for other authors' mods, each only while that mod is on | Harmony, D'thorga Framework | [Patches] (four chapters) |
-| [D'thorga Farming] | Paddocks that tractors plough and sow, a combine that harvests them, a chaser bin for the grain | VF, D'thorga Framework | [Farming] |
+| [D'thorga Submarines](../../mods/PhobosSubmarines/README.md) | A great missile submarine you build in a dry dock or buy, and what the world makes of her | VF, D'thorga Framework, D'thorga Vehicles, D'thorga Signals and Society | [The strategic submarine](strategic-submarine.md) (three chapters) |
+| [D'thorga Farming] | Paddocks that tractors plough and sow, a combine that harvests them, soil you test and feed, wood chips and pulp | VF, D'thorga Framework | [Farming] |
 | [D'thorga Chemistry] | A works that makes lime and fertiliser from stone, wood, water and air, by the real chemistry | D'thorga Framework | [Chemistry] |
 | [D'thorga Weather] | A barometer and a weather screen that tell the days ahead with honest odds, and frost the evening before | D'thorga Framework | [Weather] |
 | [D'thorga Water Tap] | Bottled water kept ready, refilled from your water towers | D'thorga Framework, Dubs Bad Hygiene | [Water tap] |
-| [D'thorga Signals and Society] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio] (twelve chapters) |
+| [D'thorga Signals and Society] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio], and every chapter below with its name |
 | [D'thorga Industry](../../mods/PhobosIndustry/README.md) | The world's towns build, enlarge and close halls of their own, for reasons you can read; you dig brown coal in pits of your own | D'thorga Framework, D'thorga Signals and Society | [Towns' own halls](radio-towns.md#towns-own-halls), [pits](pits.md) |
 
 VF is Vehicle Framework, VEF Vanilla Expanded Framework and VFE - Factory Vanilla Furniture Expanded - Factory. **The full
@@ -63,6 +64,8 @@ flowchart LR
         Weather["D'thorga Weather"]
         Tap["Water Tap"]
         Radio["Signals and Society"]
+        Industry["D'thorga Industry"]
+        Submarines["D'thorga Submarines"]
     end
     subgraph theirs["Other authors' mods"]
         Harmony["Harmony"]
@@ -90,6 +93,12 @@ flowchart LR
     Factory --> VEF
     Radio --> Framework
     Radio --> VEF
+    Industry --> Framework
+    Industry --> Radio
+    Submarines --> Framework
+    Submarines --> Vehicles
+    Submarines --> Radio
+    Submarines --> VF
     Factory --> VFEF
     Tap --> DBH
     Framework -. "tie-in" .-> DBH
@@ -135,6 +144,8 @@ the same way; each mod's README lists its own.
 | --- | --- | --- |
 | [Tested in game](tested-in-game.md) | Every mod | What the owner has passed in a real colony, chapter by chapter |
 | [Getting started](getting-started.md) | Every mod | Installing, load order, settings to decide first, research, adding and removing a mod |
+| [Home power and machines](home-power-and-machines.md) | D'thorga Framework | Idle buildings that use less power, radioisotope generators, breakdowns by use, and what a machine's lamps and smoke mean |
+| [Places that rest, and places left open](places-that-rest.md) | D'thorga Framework | Letting quiet homes and camps stand still to save time, what is made up when they wake, and closing a place left open |
 | [Vehicle systems](vehicle-systems.md) | D'thorga Framework, with VF | Any mod's vehicles: the tabs, lamps, wear, services, batteries and jump-starts |
 | [Vehicle damage and repairs](vehicle-damage-and-repairs.md) | D'thorga Framework, with VF | Hits, knocked-out weapons, glass, fire, replacing parts, hulls |
 | [The vehicle workshop](vehicle-workshop.md) | D'thorga Framework, with VF | The parts bench and dyno bay, parts and kits, fittings, tunes, grades |
@@ -177,7 +188,7 @@ the same way; each mod's README lists its own.
 | [Doctors who dose](medical-doses.md) | D'thorga Medical | Painkillers, cures, preventives, vaccines and long-term care |
 | [Radiation](medical-radiation.md) | D'thorga Medical | Doses, sickness, late effects, medicines, fallout dust, radiation control |
 | [Factory](factory.md) | D'thorga Factory Additions | Feeding factory machines from any storage and making bionics automatically |
-| [Farming](farming.md) | D'thorga Farming | A combine that harvests a paddock row by row, and a chaser bin for its grain |
+| [Farming](farming.md) | D'thorga Farming | Paddocks, tractors and the combine; testing and feeding the soil; wood chips, mulch and pulp |
 | [Farm machine upgrades](farming-upgrades.md) | D'thorga Farming | Every upgrade of the combine, tractors, implements and farm machines, with pictures |
 | [Chemistry](chemistry.md) | D'thorga Chemistry | Building a fertiliser works, what each machine needs, and reading its window |
 | [Chemistry upgrades](chemistry-upgrades.md) | D'thorga Chemistry | Every upgrade of the chemical machines, with pictures |
@@ -194,6 +205,7 @@ the same way; each mod's README lists its own.
 | [Pits of your own](pits.md) | D'thorga Industry | Digging brown coal on the world map: finding it, building the pit, who digs, fetching it |
 | [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; repeaters, microwave links, road cameras |
 | [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |
+| [Long wave: VLF and ELF](radio-long-wave.md) | D'thorga Signals and Society | Stations heard across the world and under the sea: sending one way to homes, caravans and submarines |
 | [Radar, missiles and jamming](radar.md) | D'thorga Signals and Society | Early warning, missile batteries, the over-the-horizon radar, jammers |
 | [Satellites and orbit](radio-satellites.md) | D'thorga Signals and Society | Satellites, antennas for the sky, ships overhead, bouncing off orbit |
 | [Reading launch control](reading-launch-control.md) | D'thorga Signals and Society | What each part of the launch control screen means |
@@ -201,6 +213,7 @@ the same way; each mod's README lists its own.
 | [Computers](computers.md) | D'thorga Signals and Society | A desktop computer and a server rack, the parts you make and fit in them, their heat and wear |
 | [Mail and data](radio-mail.md) | D'thorga Signals and Society | The inbox, writing and asking, reports from your own people, code books |
 | [Research together](joint-research.md) | D'thorga Signals and Society | Sharing research projects with towns' researchers |
+| [The colony's newspaper](gazette.md) | D'thorga Signals and Society | Making paper, writing an issue, printing it by hand or by the hundred, and other towns' newspapers |
 | [Client states](client-states.md) | D'thorga Signals and Society | Founding or taking towns for clients of yours, their loyalty, asks and tiers |
 | [Care letters and tapes](care-and-tapes.md) | D'thorga Signals and Society | A far doctor's letter, and tapes for a bad day |
 | [Friends by letter](friends-by-letter.md) | D'thorga Signals and Society | Pen pals, gifts, visits, love, somebody who asks to live with you, and frenemies |

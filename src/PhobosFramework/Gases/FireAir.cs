@@ -4,7 +4,7 @@ using Verse;
 namespace Phobos.Framework.Gases;
 
 /// <summary>How short of air a fire at a cell is (<see cref="FireAirRule"/>): the carbon monoxide its room holds stands for the air the fires
-/// have used, or, where the Framework carries none of its own, the smoke at the cell and how enclosed it is.</summary>
+/// have used, or, where fires give off none, the smoke at the cell and how enclosed it is.</summary>
 public static class FireAir
 {
     public static float StarvedAt(IntVec3 cell, Map map)
@@ -33,8 +33,7 @@ public static class FireAir
 
     static float SpentInRoom(IntVec3 cell, Map map)
     {
-        PhobosGasDef? gas = PhobosGasRulesDef.Current.fireCarbonMonoxideGas;
-        if (gas != null && PhobosGases.Source(gas) == GasSource.Own) return PhobosGases.Concentration(cell, map, gas);
+        if (PhobosGases.FromFires is { } gas) return PhobosGases.Concentration(cell, map, gas);
         float smoke = PhobosGases.Density(cell, map, GasKind.Smoke);
         return smoke <= 0f ? 0f : smoke * PhobosGases.Enclosure(cell, map);
     }

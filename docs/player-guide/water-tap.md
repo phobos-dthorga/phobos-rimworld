@@ -97,3 +97,5 @@ delivered; bottles still on the belt aren't counted.
 
 The figures and the safe-removal steps are in [D'thorga Water Tap's README](../../mods/PhobosWaterTap/README.md); the notes for
 modders are in [Water Tap for modders](../modding/water-tap.md).
+
+<!-- guide covers: PhobosWaterTap_BottleTap at using-it -->

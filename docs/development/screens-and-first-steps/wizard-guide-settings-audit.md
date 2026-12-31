@@ -1,7 +1,7 @@
 # The setup wizard, the in-game guide and every setting, audited (31 Dec 2026)
 
-**Status (31 Dec 2026):** audited; the wizard (wz-s1) is built in D'thorga Framework 0.1037.0 and ten other mods; the rest is not. The owner answered twelve cards the same day (below); the slices are `config/designs/wz.json`.
-**Waits on:** nothing for wz-s2, wz-s4 and wz-s5; wz-s3 waits for the command bar's build to land in `VehicleSystemsMod.cs`.
+**Status (31 Dec 2026):** audited; the wizard (wz-s1) is built in D'thorga Framework 0.1037.0 and ten other mods, and the settings' words and faults (wz-s2) and the guide's pages (wz-s5) in 0.1038.0 and seven others; the rest is not. The owner answered twelve cards the same day (below); the slices are `config/designs/wz.json`.
+**Waits on:** nothing: wz-s3, wz-s4, wz-s6, wz-s7 and wz-s8 can be built.
 
 ## Read this first
 
@@ -62,8 +62,8 @@ Every answer was the agent's lean. The other options offered are beside it.
 | WZ14 | **Tensions and Your colony's wars** open from the Diplomacy page too, so switching client states off no longer takes away the only way to ask for peace. |
 | WZ15 | **"Fires give off carbon monoxide"**, on, replaces the gas source; a player who had chosen Never gets it off. |
 | WZ16 | **Words that were wrong**, setting by setting ([the list](#words-to-change)). |
-| WZ17 | **Shown where they work**: missile radiation with D'thorga Medical as well as Dubs Rimatomics; close-in guns against aircraft without Combat Extended; the sortie setting only with RimPacts; tox gas only with Biotech; drone rows only with a mod that has such drones. |
-| WZ18 | **Removed**: the larger power point socket (a picture swap only) and the Harrier page's leftover note. |
+| WZ17 | **Shown where they work**: missile radiation with D'thorga Medical as well as Dubs Rimatomics; close-in guns against aircraft without Combat Extended; the sortie setting only with RimPacts; tox gas only with Biotech; drone rows only with a mod that has such drones; the mail promise row only with Signals and Society. |
+| WZ18 | **Removed**: the larger power point socket (a picture swap only; `Phobos_PowerPointLarge` stays for those standing in a save) and the Harrier page's leftover note. |
 | WZ19 | **Reasons in `config/setup-coverage.json` that were untrue** are rewritten. |
 
 ### Doctors, pages and greying (wz-s3, wz-s4)
@@ -156,7 +156,7 @@ vehicles its town has). Altered Carbon's waits for the last step of `sv-s2`.
 | **The long-wave stations** (since 0.496.0) are on no page | A new page, `radio-long-wave.md` |
 | Vitamin D; the field laptop; meteor scatter and showers; a missile strike's cost in trust; radio trade with a travelling guild; the station battery's Machine tab; the gas alarm's flashes; painkillers for guests and slaves setting out | `medical-doses.md`, `radio-mail.md`, `radio-log.md`, `radar.md`, `radio-people.md`, `radio.md`, `medical.md`, `medical-doses.md` |
 | Wrong: fronts by distance and "only designed" (`client-states.md`), the care buttons (`medical.md`), the old name and version history (`radio-satellites.md`), one line in `factory.md` | Each page |
-| **A covers line works only for a thing that can be selected**: the guide's key reads the selection, and an information card gives a thing or a Def. Lines for conditions, research, events and world objects open nothing (`GuideDoors.cs`) | wz-s5, a small fix |
+| **A covers line works only for a thing that can be selected**: the guide's key reads the selection, and an information card gives a thing or a Def. Lines for conditions, research, events and world objects open nothing (`GuideDoors.cs`) | wz-s5 covers things only; its page's text still tells the rest |
 
 ## What a next game would need
 

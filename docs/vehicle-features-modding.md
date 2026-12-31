@@ -1413,14 +1413,13 @@ every field below.
 
 - **Give the vehicle `Phobos_RigStability` and `Phobos_RigControl`** in `vehicleStats` (both start at 1) and list them in the
   `categories` of the outriggers and the valves or wiring, as the shipped rigs do. The floors in the table stop the set-up and the work.
-- **`powerPointDef` makes it a real load on a grid.** Use the Framework's `Phobos_PowerPoint` and `Phobos_PowerPointLarge`; left out,
+- **`powerPointDef` makes it a real load on a grid.** Use the Framework's `Phobos_PowerPoint`; left out,
   it never joins a grid.
 - **Overdrive** is a player switch: faster work for more fuel and wear on the working parts.
 
 | Field | What it does (default) |
 | --- | --- |
 | `powerPointDef` | The small building that plugs the set-up vehicle into a grid (none). |
-| `powerPointLargeDef` | The same with the larger socket, used when the player's setting asks for it (none). |
 | `setUpOverlay` | A picture drawn over the vehicle while it is set up: outriggers down (none). |
 | `movingParts` | Parts that swing out on set-up, each its own picture: `key`, `label`, `look`, the hinge `pivotX` and `pivotZ` (cells from the picture's centre, facing north), `reach` (3 cells, must be clear), `angle` (90), `seconds` (2), and `extras`, pictures riding on it while a node is fitted (empty). |
 | `stabilityFloor` | Below this `Phobos_RigStability`, it will not set up (0.5, authored). |
@@ -1458,7 +1457,6 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/DrillRig/Vehicle_DrillRig.xml` an
 <comps>
   <li Class="Phobos.VehicleSystems.CompProperties_PhobosDrillRig">
     <powerPointDef>Phobos_PowerPoint</powerPointDef>
-    <powerPointLargeDef>Phobos_PowerPointLarge</powerPointLargeDef>
     <vitalParts>
       <li>Mast</li>
       <li>RotaryHead</li>

@@ -140,6 +140,18 @@ says when it is not the aircraft's best, and why:
 - **A jet flown low is slower and thirstier**: a Harrier with its oxygen set out flies at about 84% and burns about 40% more.
 - **An engine lost on the way**: a twin flies on lower if it can, or turns back to where it last stopped, and says why.
 
+## The load screen
+
+An aircraft with places for bombs, missiles or pods has a **Stores...** button on the ground. **Nothing is moved until you order the load.**
+
+1. **Pick a station, then a store.** A store that does not fit says why.
+2. **Drag the fuel and the distance.** The sentence at the foot says how it leaves, how far it reaches and back, and how it lands.
+3. **Press Order this load.** Haulers take off what is in the way, bring the rest and fill the tank to that much. **The order stands**: what was used is
+   brought again after a flight.
+
+- **Fewer bombs or less fuel** shortens the run it needs. **Least fuel for it** finds the smallest tank for the distance.
+- The keys: 1 to 9, 0 and - pick a station, the arrows a store, **Enter** fits it, **Delete** clears it, **B** does both sides at once.
+
 ## Flying a mission
 
 For **aircraft that fly over the map**, as [ours](osprey-and-spartan.md) do. **Fly a mission...** sends one to work over a place and brings it back.
@@ -162,6 +174,9 @@ For **aircraft that fly over the map**.
 - **A stand under a roof is fine**: it lands outside and taxis in.
 - **Come home when out of ammunition** (on, for each armed aircraft): with every gun empty and no rounds in the hold, it comes home and a letter says so. **It leaves people
   you landed behind**: turn it off when it is their way out.
+- **It climbs over tall towers** near its own height, such as a radar's 60 m tower. It never strikes one.
+- **A low run through a tall tower is refused**, with the tower outlined in red: turn the run, or move it.
+- **Something 20 m or taller within 15 cells makes a landing steeper and slower.** The stand, or the strip you are placing, says so.
 - **Turn on the spot**, on the ground: click for clockwise, right-click for the other way. It needs room for its length.
 - **Stand...**, on the ground, taxis it to its stand or gives it another.
 
@@ -325,6 +340,8 @@ and can hurt people in its seats. **It comes down at a crash site only if it can
   launches, and **sound a tone** when a guided missile is launched at your aircraft.
 - **Launch warners** (the Osprey, Spartan, C-17, Hercules and Black Hawk) still see a launch while that receiver is jammed or shot out.
 - **Low flyers are seen later**: helicopters and the low cruise stay under the radar's horizon longer.
+- **What hangs outside makes it easier to see.** An aircraft that carries bombs or missiles shows its **radar cross-section** in square metres, and how
+  far off a town's radar sees it; the load screen shows both as you choose.
 - **The transponder** (button **Transponder answers everyone**, on the map and in flight) comes switched off. **Turn it on through
   neutral skies, and off over enemy ground**:
 
@@ -395,3 +412,8 @@ answers claims to be flying for another faction, one the enemy is not at war wit
 How flight works underneath: [flight](../development/systems/flight.md).
 
 <!-- guide covers: PhobosVehicles_AircraftStand at stands-and-coming-home -->
+<!-- guide covers: PhobosVehicleSystems_SlingSet, PhobosSlingWreck at carrying-on-a-sling -->
+<!-- guide covers: PhobosVehicleSystems_CargoNet at hulls-packed-buildings-stacks-and-cargo-nets -->
+<!-- guide covers: PhobosVehicleSystems_CountermeasureCartridge at air-defence-chaff-and-flares -->
+<!-- guide covers: PhobosVehicleSystems_EarlyWarningDomeKit at avionics -->
+<!-- guide covers: window PhobosStores at the-load-screen -->

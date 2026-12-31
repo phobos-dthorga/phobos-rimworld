@@ -85,9 +85,7 @@ Nothing is lost for good. A town you work with is silent for a week at most, and
   <PhobosRadio_TownChangingOften>Often</PhobosRadio_TownChangingOften>
   <PhobosRadio_TownChangingOftenDesc>Most years, in every town.</PhobosRadio_TownChangingOftenDesc>
   <PhobosRadio_SettingFollowTownOwners>Follow towns that change hands</PhobosRadio_SettingFollowTownOwners>
-  <PhobosRadio_SettingFollowTownOwnersDesc>Where another mod lets factions conquer each other's towns, you hear of it on the air. The set and the people stay, but new owners may take the best radio home, and the voice you knew may be as open as before, careful, or gone.
-
-This only tells what happened: nothing here hands a town over. While it is off, a town simply has its new owner.</PhobosRadio_SettingFollowTownOwnersDesc>
+  <PhobosRadio_SettingFollowTownOwnersDesc>When a town is taken in a war, or another mod gives it a new owner, you hear of it on the air. The set and the people stay, but the new owners may take the best radio home, and the voice you knew may be as open as before, careful, or gone. This only tells what happened: nothing here hands a town over. Off, a town simply has its new owner.</PhobosRadio_SettingFollowTownOwnersDesc>
   <PhobosRadio_SettingTownRadioMix>How much towns' radios differ</PhobosRadio_SettingTownRadioMix>
   <PhobosRadio_SettingTownRadioMixDesc>Whether each town has radios of its own: one only VHF, another HF and no VHF, a harbour marine VHF, a small village perhaps only a receiver. Its size, its land, its neighbours and its beliefs decide, and the same town always gives the same answer.\n\nA faction's main town always has everything, and the Empire's towns are always alike. Changing this in a colony never takes away a link in use: towns you have worked, written to or shared research with keep what they had.</PhobosRadio_SettingTownRadioMixDesc>
   <PhobosRadio_TownMixingAlike>Alike</PhobosRadio_TownMixingAlike>

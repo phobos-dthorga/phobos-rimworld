@@ -472,7 +472,6 @@
       </li>
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosSurveyTruck">
         <powerPointDef>Phobos_PowerPoint</powerPointDef>
-        <powerPointLargeDef>Phobos_PowerPointLarge</powerPointLargeDef>
         <!-- Outriggers down while set up (12 Nov 2026). -->
         <setUpOverlay>
           <graphicData>

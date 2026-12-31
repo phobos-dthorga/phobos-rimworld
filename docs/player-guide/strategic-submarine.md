@@ -22,6 +22,8 @@ build her in a [dry dock](harbour.md#the-dry-dock), stage by stage. How any subm
 - **Her generators burn fuel, so they run only at the surface or with her snorkel up.** Below that she lives on her batteries.
 - **Hulls can flood and be lost below their depth** is on by default ([when she is holed](#when-she-is-holed-and-lost)).
 - **Stay down kills the crew if you leave it on**, as in [any submarine](submarines.md#read-this-first-gotchas).
+- **As built, her air serves six people.** Take more below only once her [air plant](#her-air) is in.
+- **Batteries charging in a closed room give off hydrogen**, and a spark sets it off. Run an air burner there.
 
 ## Building her
 
@@ -142,6 +144,10 @@ development mode makes, for testing.)
 - **She cannot launch under ice too thick for her to break**, with **Boats can be trapped under ice** on. Her tubes say so.
 - What the missile does when it lands, and the missile defence, are in [radar and air defence](radar.md#silos-our-own-missile-and-a-missile-defence).
 
+**Her tubes take more than ballistic missiles**: seven **cruise missiles** to a tube, a **decoy**, a small **satellite**, or a **lockout
+chamber**, by which people **Land a party** and **Take a party aboard** while she stays below. What each does is in
+[radar and air defence](radar.md#silos-our-own-missile-and-a-missile-defence).
+
 **Standing order** (her button, on a map or at sea) is the sealed order she carries for a silent home. It opens only once her crew
 has heard nothing from home by radio for 3 days (home's ELF bell and long-wave traffic, with D'thorga Signals and Society). A letter
 tells you when she opens it; when she hears home again it is sealed once more. Choose one:
@@ -182,6 +188,47 @@ With D'thorga Signals and Society, press **Launch control** among her buttons an
 
 **Fill the watches** splits whoever is aboard into three watches of eight hours, fewer and longer with too few hands. **Name her captain** picks who
 commands her and stands no watch. She will not go deeper with nobody able to stand her helm or her ballast panel.
+
+## Air, comforts and her crew
+
+### Her air
+
+**As built she makes air for six.** For more, build an air plant in her closed rooms (**Misc** menu, after Electricity; nowhere else):
+
+| Machine | What it does |
+| --- | --- |
+| **Electrolyser** | Oxygen for 12 people, from fresh water. It draws the most power |
+| **Carbon dioxide scrubber** | Cleans the air of 12 people |
+| **Air burner** | Burns off carbon monoxide and hydrogen. **Without one, the other two serve a fifth fewer** |
+| **Fresh water still** | 400 litres a day: enough for 12 people and an electrolyser |
+| **Air monitor** | Says how many days of food, air, water, fuel and charge are left, and which runs out first |
+| **Oxygen candle furnace**, **lithium hydroxide bed** | The reserve: no power at all, used only when the plant falls short |
+
+- **Fill the reserve before you sail.** The furnace burns **chlorate candles**: one is a person's oxygen for six or seven hours. The bed takes
+  **lithium hydroxide canisters**: one is a person's day and a half. Traders in chemicals sell both.
+- **The alert Hydrogen gathering** means that batteries are charging in a closed room with nothing to clear it. Any running machine or fire there can
+  set it off. **Run an air burner in that room**, or stop the charging.
+
+### Comforts
+
+| Comfort | What it is for |
+| --- | --- |
+| **Sauna**, **gym corner** | Two kinds of recreation. The sauna heats its room and draws a great deal of power |
+| **Forest panel** | Beauty in a mess or a lounge |
+| **Daylight panel** | Eases the longing for open sky, for people in its light |
+| **Deck plating, rubber mats, wood deck** | Floors of her own, all under one button in the **Floors** menu; right-click it to choose |
+
+The sauna, the gym corner and the panels can be built at home too.
+
+### What months below do to her crew
+
+- **They miss the open sky**, and come out as rested as their watches left them. More kinds of recreation keep them less bored.
+- **Two watches where three are needed tire them.** Give her enough hands, or fewer duties.
+- **Everybody breathes one air**: someone with flu or plague passes it on in about a day together. **Put the sick ashore**, or keep them apart.
+- **A room is not closed on the bleeding or the sick.** Her text says when nobody aboard can tend wounds.
+
+**Settings** (D'thorga Submarines, all on to start): **Months below weigh on her crew**, **A short watch tires her crew** and **Sickness spreads in
+her shared air**.
 
 ## Keeping her
 
@@ -256,3 +303,10 @@ easiest to find while she charges.**
 What changed in each version is in [D'thorga Submarines' changelog](../../mods/PhobosSubmarines/CHANGELOG.md).
 
 <!-- guide covers: PhobosSubmarines_StrategicSubmarine, PhobosSubmarines_SisterBoat, PhobosSubmarines_HerFrame, PhobosSubmarines_HullShop -->
+<!-- guide covers: PhobosSubmarines_KeelBlock, PhobosSubmarines_HullSection, PhobosSubmarines_BulkheadRing, PhobosSubmarines_OuterPanel, PhobosSubmarines_SailSection, PhobosSubmarines_TubeSection, PhobosSubmarines_DoorSet, PhobosSubmarines_ShaftSet, PhobosSubmarines_StationConsole, PhobosSubmarines_SwitchboardSet, PhobosSubmarines_BallastPump, PhobosSubmarines_BatteryCell, PhobosSubmarines_MastSet at making-her-parts -->
+<!-- guide covers: PhobosSubmarines_Helm, PhobosSubmarines_BallastPanel, PhobosSubmarines_SonarStation, PhobosSubmarines_PlotTable, PhobosSubmarines_FireControl, PhobosSubmarines_SignalsStation, PhobosSubmarines_PlantPanel, PhobosSubmarines_Switchboard at her-window -->
+<!-- guide covers: PhobosSubmarines_Tube, PhobosSubmarines_LockoutChamber at her-tubes -->
+<!-- guide covers: PhobosSubmarines_WatertightDoor at when-she-is-holed-and-lost -->
+<!-- guide covers: PhobosSubmarines_Electrolyser, PhobosSubmarines_Scrubber, PhobosSubmarines_AirBurner, PhobosSubmarines_Still, PhobosSubmarines_CandleFurnace, PhobosSubmarines_CanisterBed, PhobosSubmarines_AirMonitor, PhobosSubmarines_ChlorateCandle, PhobosSubmarines_LithiumHydroxideCanister at her-air -->
+<!-- guide covers: PhobosSubmarines_Sauna, PhobosSubmarines_Gym, PhobosSubmarines_LoungeWall, PhobosSubmarines_DaylightPanel, PhobosSubmarines_DeckPlating*, PhobosSubmarines_PlantDeckPlating, PhobosSubmarines_RubberMat*, PhobosSubmarines_WoodDeck* at comforts -->
+<!-- guide covers: PhobosSubmarines_HullWall, PhobosSubmarines_PlantRoomWall, PhobosSubmarines_Bulkhead, PhobosSubmarines_Hatch, PhobosSubmarines_PlantRoomHatch at her-window -->

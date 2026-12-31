@@ -287,3 +287,8 @@ message says when it reaches the crew.
   road](vehicles-on-the-road.md#recovering-a-stuck-vehicle).
 
 How damage works underneath is in the reference page on [vehicle damage](../development/systems/vehicle-damage.md).
+
+<!-- guide covers: PhobosGlassSand, PhobosPotash, PhobosSodaAsh, PhobosGlassPane, PhobosPlasticFilm, PhobosLaminatedPane, PhobosArmouredPane, PhobosVisionBlock at the-glass-chain -->
+<!-- guide covers: PhobosVehicleSystems_ExtinguisherKit, PhobosVehicleSystems_ExtinguisherRefill, PhobosVehicleSystems_SuppressantBottle at putting-it-out -->
+<!-- guide covers: PhobosVehicleSystems_TankLiner, PhobosVehicleSystems_TankFoam at fuel-tanks -->
+<!-- guide covers: PhobosVehicleSystems_SalvagedParts at a-destroyed-part -->

@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.208.2] - 2026-12-31 - Draft
+
+The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting of this mod changes.
+
+### Changed
+
+- **The drill rig and the survey truck set out one kind of power point.** A choice of a larger socket, which changed one picture, is gone from D'thorga Framework.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.208.1] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

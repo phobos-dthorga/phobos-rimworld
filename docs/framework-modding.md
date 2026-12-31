@@ -40,12 +40,12 @@ every D'thorga mod shares (settings, logging, long jobs, rules Defs).
 float smoke = PhobosGases.Breathed(pawn, GasKind.Smoke);          // 0..1, Combat Extended's condition or the game's smoke through the mask
 float co = PhobosGases.Breathed(pawn, myGasDef);                   // a framework gas, through its own mask rule
 float enclosure = PhobosGases.Enclosure(pawn.Position, pawn.Map); // 0 open air .. 1 sealed roofed room
-GasSource where = PhobosGases.Source(myGasDef);                    // Own, Existing or None under the rule and the player's setting
+GasSource where = PhobosGases.Source(myGasDef);                    // Own or Existing, by the rule
 ```
 
-`GasKind` names the gases the game (or Combat Extended) already carries: smoke, tox gas, rot stink, deadlife dust. The player's
-**Where gases come from** setting (Automatic, always the framework's own gases, or never) can switch a framework gas off: read
-`Source` and fall back to a simpler estimate when it says `None`.
+`GasKind` names the gases the game (or Combat Extended) already carries: smoke, tox gas, rot stink, deadlife dust. Where one of
+them covers your gas, `Source` says `Existing`: read that one, or fall back to a simpler estimate. The player's **Fires give off
+carbon monoxide** tick stops fires alone; ask `PhobosGases.FromFires` before adding carbon monoxide for a fire of your own.
 
 | Gas | Who carries it | What the framework does with it |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ flowchart LR
     Fire["A fire under a roof<br/>(fires in the open add no gas)"] --> Pass["Every 60 ticks"]
     Pass -- "Combat Extended's smoke not running" --> GameSmoke["The game's smoke in the cell<br/>(spreads and fades by the game's rules)"]
     Pass -- "Combat Extended's smoke running" --> CESmoke["Combat Extended's own smoke"]
-    Pass -- "source mode lets the framework carry it" --> CO["Carbon monoxide in the room<br/>(doors, vents, roof gaps; halves every 12 hours)"]
+    Pass -- "Fires give off carbon monoxide is on" --> CO["Carbon monoxide in the room<br/>(doors, vents, roof gaps; halves every 12 hours)"]
     GameSmoke --> Breathed["What a colonist breathes"]
     CESmoke --> Breathed
     CO --> Breathed

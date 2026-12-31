@@ -73,7 +73,7 @@ public sealed class MapComponent_PhobosFlareUps : MapComponent
         rooms.Clear();
         PhobosGasRulesDef rules = PhobosGasRulesDef.Current;
         MapComponent_PhobosRoomGases? gases = MapComponent_PhobosRoomGases.For(map);
-        if (gases is { RoomsWithGas: > 0 } && On && Gas(rules) is { } gas)
+        if (gases is { RoomsWithGas: > 0 } && On && PhobosGases.FromFires is { } gas)
         {
             FlareUpFigures figures = rules.FlareUp;
             gases.RoomsHolding(gas, figures.From, rooms);
@@ -85,10 +85,6 @@ public sealed class MapComponent_PhobosFlareUps : MapComponent
         }
         (warnings, next) = (next, warnings);
     }
-
-    /// <summary>The carbon monoxide that stands for a room's used-up air, or null where the Framework carries none of its own.</summary>
-    static PhobosGasDef? Gas(PhobosGasRulesDef rules) =>
-        rules.fireCarbonMonoxideGas is { } gas && PhobosGases.Source(gas) == GasSource.Own ? gas : null;
 
     void AddDoors(Room room, MapComponent_PhobosRoomGases gases, PhobosGasDef gas, in FlareUpFigures figures)
     {
@@ -132,7 +128,7 @@ public sealed class MapComponent_PhobosFlareUps : MapComponent
         if (warnings.Count == 0 || !warnings.Remove(door, out Warning warning) || !On) return;
         PhobosGasRulesDef rules = PhobosGasRulesDef.Current;
         if (Find.TickManager.TicksGame - warning.SinceTick < rules.flareUpWarningTicks) return;
-        if (Gas(rules) is not { } gas || MapComponent_PhobosRoomGases.For(map) is not { } gases || warning.Inside.GetRoom(map) is not { } room) return;
+        if (PhobosGases.FromFires is not { } gas || MapComponent_PhobosRoomGases.For(map) is not { } gases || warning.Inside.GetRoom(map) is not { } room) return;
         FlareUpFigures figures = rules.FlareUp;
         float spent = gases.Concentration(warning.Inside, gas);
         if (!FlareUpRule.Ready(spent, room.Temperature, figures) || !Rand.Chance(FlareUpRule.Chance(spent, figures))) return;

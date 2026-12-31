@@ -11,7 +11,7 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.208.1, built 31 December 2026 for House D'thorga.
+Version 0.208.2, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -145,7 +145,6 @@ This mod has no settings of its own. Its vehicles use **D'thorga Framework's** v
 | Flammable tank loads explode | On | Off, a destroyed tank only spills its load |
 | A tank needs upgrades for compartments | On | Off, every liquid tank has its compartments free |
 | Fuel thickens in deep cold | Off | On, chemfuel and deepchem pump slowly in deep cold |
-| Power points have the larger socket | Off | Changes only the picture of the drill rig's and survey truck's power point |
 | Vehicles without the drivetrain model can tow | Off | Lets them pull a Pintle trailer |
 | When an aircraft is too heavy or too hot to lift off, hover onto its pad or land at a journey's end | Refuse it: use the runway, or lighten it | Allow it at a cost to the engine, or warn only |
 | The Lightning runs on batteries | Off | The Lightning charges from the grid instead of taking chemfuel. Needs a restart |

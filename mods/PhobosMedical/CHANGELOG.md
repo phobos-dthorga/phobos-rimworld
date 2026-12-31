@@ -6,6 +6,23 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.61.1] - 2026-12-31 - Draft
+
+The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default. Slaves and Guests may take painkillers are now named **may take medicine from your stock**, which is what they always did.
+
+### Changed
+
+- **The page on tox gas is shown only with Biotech**, which brings the gas.
+
+### Fixed
+
+- **Settings say what they really do.** Doctors giving medication covers cures, vaccines and preventives as well as painkillers; tox gas in the lungs and throat says what else it needs; and a rare tool is one worth 300 silver or more.
+- **The setup wizard's list of settings names whose they are**: how far doctors may go for slaves, for prisoners, and parts for colonists.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.61.0] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

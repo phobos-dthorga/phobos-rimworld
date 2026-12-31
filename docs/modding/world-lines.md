@@ -17,7 +17,7 @@ homes: copy it, rename it, build it, and see it in the game. Every example below
 - **A line needs at least one material Def** that names it in `<line>`. Without one the game says so in red at load.
 - **A line that can fall or be cut needs a `mendCost`**, or the game says so in red at load: the letter tells the player what to bring.
 - **It never falls and is never cut unless you say so**: `fallChancePerDay` and `cutEveryDays` start at 0. With them set, the player's
-  own settings still decide: **Power lines wear, and storms bring them down**, and **Enemies cut power lines**, which starts off.
+  own settings still decide: **Lines across the world map wear and fall**, and **Enemies cut your lines and cables**, which starts off.
 - **It is laid over land only.**
 
 ## The line

@@ -147,7 +147,7 @@ nothing yet.
 - **Repair worn machines.** Below half its hit points a machine arcs, and can be heard four times as far.
 - **The worst neighbours** are spark gaps (Tesla coils, high-voltage fishing gear), railguns, shield generators and sun lamps.
 - **Noise is far worse on HF.** Put HF antennas well away from everything.
-- **Settings**: **Which machines make radio noise**, **Radio terminals make radio noise** and **Gentler machine noise on HF**.
+- **Settings**: **Which machines make radio noise**, **Computers make radio noise** and **Gentler machine noise on HF**.
 - **On HF, a thunderstorm is louder than any machine**: [storms](radio-hf.md#thunderstorms).
 
 ## Making it reach further
@@ -256,10 +256,11 @@ coloured by what holds it, and the radios are in three lists: on a channel, in r
 | **Lead-acid station battery** | About 7.5 hours on the HF station, 10 on the desk | Wears when drawn deep or left run down. **Run down in a freezing room, it cracks** |
 | **Lithium station battery** (after Microelectronics) | About 13.5 hours on HF | **Takes no charge in a room below 0 °C** |
 | **Station solar panel** (after Solar panel) | Charges the battery by day, with no power line | Does nothing without a battery |
-| **Radioisotope cell** (after Fabrication) | 70 watts for good: **a desk needs nothing else, ever** | 15 plasteel, 40 uranium and 2 components (7 plutonium in place of the uranium with Dubs Rimatomics). It warms its room. **A blast that wrecks the station can crack it** and leave [radioactive dust](getting-started.md#radioisotope-generators) |
+| **Radioisotope cell** (after Fabrication) | 70 watts for good: **a desk needs nothing else, ever** | 15 plasteel, 40 uranium and 2 components (7 plutonium in place of the uranium with Dubs Rimatomics). It warms its room. **A blast that wrecks the station can crack it** and leave [radioactive dust](home-power-and-machines.md#radioisotope-generators) |
 
 - **Battery and solar together need no generator**, so a far repeater passes calls on all night.
 - **The cell alone is too little for the HF station (80 W) and the terminal (150 W).** Give those a battery as well.
+- **The station's Machine tab shows the battery**: its charge, how much it holds of new, frost and cracking.
 - **A battery that has cut out gathers some charge before it starts the station again.**
 - Two settings switch off the lead-acid battery's wear and freezing.
 
@@ -289,5 +290,8 @@ coloured by what holds it, and the radios are in three lists: on a channel, in r
 
 Every figure and setting is in [the mod's README](../../mods/PhobosRadioFramework/README.md). Modders: [Signals and Society for modders](../modding/radio-framework.md).
 
-<!-- guide covers: PhobosRadio_BaseStation, PhobosRadio_Handheld*, PhobosRadio_Whip*, PhobosRadio_Mast, PhobosRadio_Coax -->
+<!-- guide covers: PhobosRadio_BaseStation, PhobosRadio_Handheld*, PhobosRadio_Whip*, PhobosRadio_Mast -->
 <!-- guide covers: PhobosRadio_LinearAmplifier, PhobosRadio_HeavyLinearAmplifier at making-it-reach-further -->
+<!-- guide covers: PhobosRadio_RadioTerminal at what-to-build -->
+<!-- guide covers: PhobosRadio_Coax* at which-coax-to-lay -->
+<!-- guide covers: PhobosRadio_RemoteTurret at a-gun-watched-from-the-radio -->

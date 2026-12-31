@@ -159,7 +159,7 @@ public sealed class PhobosMotorPool : IExposable
 /// <para>Framework 0.856.0 (card fa-pool-new-kinds): what comes back is picked from the list as it is today, and now and then a town trades one old
 /// vehicle for a kind it does not keep, so a vehicle mod added to a running colony reaches every town in time and one taken out leaves them. What a
 /// town may pick fits the room its place leaves in the town's budget (<see cref="MotorPoolRule.Room"/>), so a pool never grows stronger by trading.</para>
-/// <para>Behind "A beaten raid weakens the town it came from", which already sizes a town's vehicles by its losses: with it off, the guess is made as before.</para>
+/// <para>Behind "Towns feel their losses", which already sizes a town's vehicles by its losses: with it off, the guess is made as before.</para>
 /// <para>Cost: when a pool is read, a look along the few pools; when a vehicle of another faction is lost from a group, the same. Once a day, the
 /// pools of towns gone are dropped. Nothing per tick.</para>
 /// </summary>

@@ -192,8 +192,8 @@ public static class BurnsAndSmokeMod
         list.Check("PhobosBurns_SettingCausticFast".Translate(), ref s.causticFastActing, d.causticFastActing, "PhobosBurns_SettingCausticFastDesc".Translate());
         list.Section("PhobosBurns_SectionCausticBody".Translate());
         list.Check("PhobosBurns_SettingCausticEyes".Translate(), ref s.causticEyes, d.causticEyes);
-        list.Check("PhobosBurns_SettingCausticThroat".Translate(), ref s.causticThroat, d.causticThroat);
-        list.Check("PhobosBurns_SettingCausticLungs".Translate(), ref s.causticLungs, d.causticLungs);
+        list.Check("PhobosBurns_SettingCausticThroat".Translate(), ref s.causticThroat, d.causticThroat, "PhobosBurns_SettingCausticThroatDesc".Translate());
+        list.Check("PhobosBurns_SettingCausticLungs".Translate(), ref s.causticLungs, d.causticLungs, "PhobosBurns_SettingCausticLungsDesc".Translate());
         list.Check("PhobosBurns_SettingCausticSkin".Translate(), ref s.causticSkin, d.causticSkin);
         list.Check("PhobosBurns_SettingCausticImmunity".Translate(), ref s.causticImmunity, d.causticImmunity, "PhobosBurns_SettingCausticImmunityDesc".Translate());
         list.Check("PhobosBurns_SettingCausticAftermath".Translate(), ref s.causticAftermath, d.causticAftermath);

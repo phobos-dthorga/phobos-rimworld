@@ -90,8 +90,12 @@ public class VehiclePatchesMod : SettingsBookMod
     static readonly VehiclePatchesSettings Defaults = new();
     protected override SettingsBook Book => SettingsPages;
 
-    void AddSettingsPages() =>
-        SettingsPages.Join(this).Add(new SettingsPage("harrier", 20f, () => "PhobosVehiclePatches_Page".Translate(), DrawSettings));
+    /// <summary>One page, only with RimPacts, whose rule its one setting lifts (Patches 0.72.2).</summary>
+    void AddSettingsPages()
+    {
+        if (OptionalMods.IsActive(RimPactsGate.PackageId))
+            SettingsPages.Join(this).Add(new SettingsPage("harrier", 20f, () => "PhobosVehiclePatches_Page".Translate(), DrawSettings));
+    }
 
     static void DrawSettings(SettingsList list)
     {
@@ -102,7 +106,5 @@ public class VehiclePatchesMod : SettingsBookMod
         list.Warning(!s.sortieOverUnjoinedBattle ? null
             : RimPactsSortieExemption.OffBecause != null ? "PhobosVehiclePatches_OverflightNoEffect".Translate().ToString()
             : "PhobosVehiclePatches_OverflightWarning".Translate().ToString());
-        list.Section("PhobosVehiclePatches_SectionDiagnostics".Translate());
-        list.Note("PhobosVehiclePatches_TraceMoved".Translate());
     }
 }

@@ -106,3 +106,5 @@ burn or a collision. It hits people and machines in its way with its full weight
 - **You are warned**: an alert names loose vehicles while a fight is on, and the launch window lists them. **Click the alert** to chain them all.
 - **Hard Burn's bulkheads stay open on a vehicle** that stands in the doorway, so air escapes. Park clear.
 - **To leave this out**: Options, Mod settings, D'thorga Framework's vehicle settings, **Dangers and raids**, "Loose vehicles slide on a ship's deck".
+
+<!-- guide covers: PhobosFleetBoard at the-fleet-board -->

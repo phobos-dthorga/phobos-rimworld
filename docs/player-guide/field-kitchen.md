@@ -80,3 +80,6 @@ Drinking and washing from the caravan's tanks: [camping, food and water on the r
   Colonists eat from it as from a dispenser, no power needed, and it packs up with the paste in it.
 
 <!-- guide covers: Phobos_FieldKitchen -->
+<!-- guide covers: Phobos_BillyRange, Phobos_BillyKettle, Phobos_BillyColdBox, Phobos_BillyTentHeater, Phobos_BillyLamp at at-camp -->
+<!-- guide covers: Phobos_BillyPasteTap, PhobosMeal_PasteBake* at paste -->
+<!-- guide covers: Phobos_BillyWaterTank* at at-camp -->

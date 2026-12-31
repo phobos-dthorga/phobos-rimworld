@@ -142,3 +142,7 @@ nearer than their bed, until every litter is taken.
 - **It touches down beside the convoy**, takes the downed aboard (the worst bleeding first), flies home and lands where it was. The
   patients are set down beside it for your doctors.
 - **A convoy that moves on before it arrives is missed.**
+
+<!-- guide covers: Phobos_PersonnelParachute, Phobos_CargoParachute, Phobos_GuidedCargoParachute, Phobos_HeavyDropRig, Phobos_AnkleBraces, Phobos_RiggersTable, Phobos_DropZoneMarker at dropping-by-parachute -->
+<!-- guide covers: Phobos_Spent*, Phobos_LandedCargoBundle at landing -->
+<!-- guide covers: PhobosVehicleSystems_FireBucket at fighting-a-fire-from-the-air -->

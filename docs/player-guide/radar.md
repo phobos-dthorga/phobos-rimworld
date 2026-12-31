@@ -308,7 +308,9 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
    reach. Over each tile the pointer says why not, or how far and how long. A camp can be struck only while your people have its map open.
 2. **Striking a faction you are not at war with may start a war**: when the missile lands they become your enemy, if they
    [can tell that it was yours](missile-boat-and-the-world.md#after-a-strike). The pointer warns you.
-3. **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, General page, on by default): pressing Fire calls the two
+3. **Everybody who hears that it was yours trusts you less.** The faction struck: 15 less for a plain warhead, 40 for a nuclear one. Every other faction you
+   have met: a fifth of that. **Your first nuclear strike costs 20 more with all of them.**
+4. **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, General page, on by default): pressing Fire calls the two
    nearest colonists who are awake, calm and willing to do violence. The missile goes once both have turned their keys; **Stand down**
    calls it off. With the setting off, a strike fires on your order alone.
 
@@ -556,3 +558,5 @@ With Hard Burn, a radar or jammer of yours built aboard a gravship counts in its
 <!-- guide covers: PhobosRadio_Radar* -->
 <!-- guide covers: PhobosRadio_FireControl*, PhobosRadio_Launcher*, PhobosRadio_Missile* at missile-batteries -->
 <!-- guide covers: PhobosRadio_BarrageJammer*, PhobosRadio_BandJammer*, PhobosRadio_JammerConsole at jammers-you-build -->
+<!-- guide covers: PhobosRadio_RadarSiteHf at seeing-over-the-horizon -->
+<!-- guide covers: PhobosRadio_PenetratorMissile, PhobosRadio_SubmunitionMissile, PhobosRadio_HighBurstMissile, PhobosRadio_NuclearMissile, PhobosRadio_DecoyMissile, PhobosRadio_Interceptor, PhobosRadio_TubeSatellite at silos-our-own-missile-and-a-missile-defence -->

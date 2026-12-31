@@ -28,9 +28,9 @@ built](../architecture.md).
 - **Only roofed fires add anything.** A fire in the open adds no smoke and no carbon monoxide of ours.
 - **A filter mask stops smoke and tox gas but not carbon monoxide.** Only sealed headgear with its own air stops that. The mask
   is judged by effect: the game's toxic environment resistance, or an item tagged `GasMask`.
-- **The source mode is a live switch.** "Where gases come from" decides per gas, at each call, whether a consumer reads an
-  existing gas, the Framework's own, or nothing (and infers). Set to "Never the framework's own gases", fires add no carbon
-  monoxide, and D'thorga Medical infers it from smoke and enclosure instead.
+- **Which gas is read is a rule, not a choice** (since 0.1038.0): `SourceRule` decides per gas, at each call, whether a consumer
+  reads an existing gas or the Framework's own. The player's one tick, "Fires give off carbon monoxide", stops fires adding any
+  (`PhobosGases.FromFires`); other sources of it, such as an engine's exhaust, go on.
 - **No Combat Extended reference.** Its smoke setting, its `SmokeInhalation` condition and its `SmokeSensitivity` stat are read
   by name. Its black smoke is read the same way (0.403.0), and nothing here adds to it.
 - **People keep out of bad air, and fires starve in it** (0.403.0): `BadAir` and `FireAir`; **a starved, hot room can flare up when
@@ -158,7 +158,7 @@ its preventive (Medicines+' AntiTox, 0.6 by itself). Both figures are authored.
 Named here so the boundary is clear; Medical's own page covers them.
 
 - **Smoke inhalation, carbon monoxide poisoning and airway burns** read `Breathed` for smoke and carbon monoxide. When carbon
-  monoxide is not the Framework's (source mode "Never"), Medical infers it from breathed smoke and `Enclosure`.
+  monoxide is not the Framework's (an existing gas covers it), Medical infers it from breathed smoke and `Enclosure`.
 - **Caustic gas** reads tox gas through `Density` for eyes and skin and `Breathed` for the lungs.
 - **Fire heat**, the heat a fire throws at nearby cells, is Medical's own map component and patch, not the Framework's.
 - **The gas alarm** reads smoke density at its cell; **oxygen equipment** gives the supplied-oxygen conditions.
@@ -172,7 +172,8 @@ flowchart TB
   EXH["Vehicle exhaust indoors<br/>(Effect_PushGas, grams)"] -->|GasMassRule| ROOMS
   EMIT["CompPhobosGasEmitter<br/>(rare tick)"] --> GRID
   EMIT --> ROOMS
-  SET["Setting: where gases come from<br/>+ Def pin"] --> SRC["SourceRule"]
+  SET["Setting: fires give off<br/>carbon monoxide"] --> FIRE
+  PIN["The Def's preferExisting,<br/>alwaysOwn"] --> SRC["SourceRule"]
   SRC --> FIRE
   SRC --> CONS
   GRID --> PG["PhobosGases:<br/>Density, Concentration,<br/>Breathed, Enclosure"]
@@ -235,7 +236,7 @@ All under `src/PhobosFramework/` unless named.
 | `Gases/MaskFactor.cs`, `Gases/CombatExtendedSmoke.cs` | What a pawn wears; Combat Extended's smoke by name |
 | `Gases/CompPhobosGasEmitter.cs` | The XML gas emitter |
 | `Breathing/PhobosBreathing.cs` | The two oxygen marks and `PhobosBreathing` |
-| `Rules/GasMixRule.cs`, `GasMassRule.cs`, `SourceRule.cs`, `SignalRule.cs` | Exchange and fading; grams to cells; the source mode; the smoke signal |
+| `Rules/GasMixRule.cs`, `GasMassRule.cs`, `SourceRule.cs`, `SignalRule.cs` | Exchange and fading; grams to cells; which gas is read; the smoke signal |
 | `Rules/MaskRule.cs`, `EnclosureRule.cs`, `FireSmokeRule.cs`, `BreathingRule.cs` | Masks; enclosure; fire amounts; oxygen's half-life and healing |
 | `src/PhobosMedical/Protection/ProtectionZoneDef.cs`, `ProtectionZones.cs` (D'thorga Medical's since Framework 0.948.0) | The line's Def; a map's painted areas, control points and gear being taken off |
 | `src/PhobosMedical/Protection/ProtectionLine.cs`, `Rules/ProtectionRule.cs` | What a step across a line does; the gear choice |
@@ -288,16 +289,16 @@ reference](../settings-reference.md#dthorga-framework-and-dthorga-vehicle-system
 
 | Label | Default | Page, section |
 | --- | --- | --- |
-| Where gases come from (Automatic; Always the framework's own gases; Never the framework's own gases) | Automatic | General, Gases |
+| Fires give off carbon monoxide | On | General, Gases |
 | People keep out of smoke and carbon monoxide | On | General, Gases |
 | Fires in closed rooms run out of air | On | General, Gases |
 | Opening the door on a starved fire can make it flare up | On | General, Gases |
 | Show gases at the mouse (dev mode) | Off | Log and reports, Developer (dev mode only) |
 | Exhaust in closed rooms | Off | Vehicle systems: Display, sound and stories, Stories |
 
-**Automatic** reads an existing gas where one covers the Def's `preferExisting` kind and the Framework's own otherwise;
-**Always** runs every own gas even where an existing one covers it; **Never** turns own gases off, and consumers infer. A gas
-with `alwaysOwn` ignores the setting. All take effect at once. The protective-gear lines and supplied oxygen have no setting of
+An existing gas is read where one covers the Def's `preferExisting` kind, and the Framework's own otherwise; a gas with
+`alwaysOwn` is always the Framework's. With fires' carbon monoxide off, a starved fire cannot flare up, and that tick is greyed.
+A player who had set the old gas source to "Never" starts with it off. All take effect at once. The protective-gear lines and supplied oxygen have no setting of
 their own.
 
 ## Saved data and removal
@@ -310,7 +311,7 @@ their own.
   spawn; turn-back times, suit-up tallies and dose tries are not saved.
 - **Nothing else is saved**: the fire source, masks, supplied oxygen and the smoke signal are derived each time.
 - **Removal** follows the Framework's sweep ([How the code is built, Saves and removal](../architecture.md#saves-and-removal)).
-  Switching the source mode to "Never" stops new carbon monoxide at once; what a room holds fades or vents as usual.
+  Switching "Fires give off carbon monoxide" off stops new gas from fires at once; what a room holds fades or vents as usual.
 
 ## Tie-ins
 

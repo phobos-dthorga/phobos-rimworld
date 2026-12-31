@@ -6,6 +6,22 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.72.2] - 2026-12-31 - Draft
+
+The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Nuclear winter only laid radioactive fallout too** with D'thorga Medical. It now brings the winter alone.
+- **Radiation from a missile can be switched off with D'thorga Medical alone.** The tick was shown only with Dubs Rimatomics, and worked all the same.
+- **Whether close-in guns fire at enemy aircraft can be chosen without Combat Extended.**
+- **The Harrier's page is shown only with RimPacts**, whose rule its one setting lifts, and an old note there is gone.
+- **The missile pages say that they also govern D'thorga's own nuclear missile.**
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.72.1] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

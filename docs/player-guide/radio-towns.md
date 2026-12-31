@@ -76,7 +76,7 @@ The **Radio** tab lists them by year, and the station's Log keeps them. These ol
 
 - **It saves up.** The tab says for what, and how far along it is. **A gift counts for all its worth**; a twentieth of your trade there counts too. Once you have helped, **Gifts are for** chooses what.
 - **Or bring it a set**, by caravan, pods or airdrop. It is on the air at once.
-- **A raid you beat costs its town 15 silver of its savings for each fighter it lost**, those your missiles shoot down on the way in too (with the Framework's setting **A beaten raid weakens the town it came from** on).
+- **A raid you beat costs its town 15 silver of its savings for each fighter it lost**, those your missiles shoot down on the way in too (with the Framework's setting **Towns feel their losses** on).
 
 | You bring | They have from then on |
 | --- | --- |
@@ -370,3 +370,5 @@ Settings: **Traders call ahead by radio**, on; **Traders ask for help on the roa
 - **Pen friends**: a colonist who gets on with a visitor gets a **letter** with their people's next caravan (**+3**), or the **friend in person** (**+5**).
 - **Ask a caravan to send another**: select a colonist and **right-click the trader**. An ally, 15 goodwill, about two days.
 - **A visiting healer**: right-click a visitor with Medicine 6 or more and ask them to **stay by your doctors**. They then give advice as another faction's doctor does, free for an ally once a day.
+
+<!-- guide covers: PhobosRadio_AlmanacBook at good-times-and-hard-times-the-living-economy -->

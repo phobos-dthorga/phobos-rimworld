@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PhobosVehiclePatches_Page>Harrier jump jet</PhobosVehiclePatches_Page>
-  <PhobosVehiclePatches_TraceMoved>The temporary trace of each step when a vehicle is taken apart (to find why the Harrier cannot be) is now a detailed log: tick "D'thorga Patches: Harrier disassembly" in D'thorga Framework's settings, on its "Detailed logs" page, before you try to take a Harrier apart.</PhobosVehiclePatches_TraceMoved>
   <PhobosVehiclePatches_SectionSorties>Sorties</PhobosVehiclePatches_SectionSorties>
   <PhobosVehiclePatches_SettingOverflight>Sorties may fly over a battle you have not joined</PhobosVehiclePatches_SettingOverflight>
   <PhobosVehiclePatches_SettingOverflightDesc>Off (the default): when an ally of yours is attacking or defending a town and you have not yet joined that battle from the town's own button, aircraft cannot fly a sortie there, and the targeter says so. On, aircraft may fly there anyway.</PhobosVehiclePatches_SettingOverflightDesc>
   <PhobosVehiclePatches_OverflightWarning>A crew flying over a battle you have not joined counts as your forces there: the battle may not end while they are over it, and its outcome is weighed with them in it.</PhobosVehiclePatches_OverflightWarning>
   <PhobosVehiclePatches_OverflightNoEffect>This has no effect right now: the mod that runs these battles has changed how it decides who may land there. A sortie it refuses is still refused.</PhobosVehiclePatches_OverflightNoEffect>
-  <PhobosVehiclePatches_SectionDiagnostics>Finding faults (temporary)</PhobosVehiclePatches_SectionDiagnostics>
   <PhobosVehiclePatches_JoinBattleFirst>You have not joined the battle at {PLACE}. Select the town and join it first, then fly the sortie.</PhobosVehiclePatches_JoinBattleFirst>
 </LanguageData>

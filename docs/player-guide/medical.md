@@ -59,6 +59,7 @@ flowchart TD
 
 - **Stock decides everything**: medicine, painkillers, oxygen and kits have to be made or bought.
 - **Our doctors never hold someone on the ground against a carrier**: what they started goes on at the bed.
+- **Weeks without sun can run people down**, with the setting **Vitamin D without sun** on ([vitamin D](medical-doses.md#vitamin-d)).
 
 ## Triage
 
@@ -80,7 +81,9 @@ first**.
   bleeding to death, anyone may go. **Your own orders are never refused.** Settings, Triage, **Who goes to a patient**.
 - **Doctors queue the operation a killing condition needs**: the likeliest to succeed among those your colony can do, with a death risk
   at the table no higher than the setting (5%). **Bills you added are never withdrawn.**
-- **How far the doctors may go**, a button on each person and beside the medicine setting: never without orders; to save life (the
+- **Every choice below can be made for one person or many.** Select them and press a care button, or open the health tab: the **care button** beside the
+  medicine choice lists them all. **As their group** takes your answer back.
+- **How far the doctors may go**, a button on each person: never without orders; to save life (the
   default for colonists, slaves and prisoners); to save life or a limb; any repair. Guests start at never.
 - **A healer mech serum for the dying** (Settings, Triage; off): for an expectant patient whose killing condition it would mend. A letter
   tells you.
@@ -105,6 +108,7 @@ first**.
 - **Nobody has to be told**: a patient who needs oxygen gets it, and doctors use the kits as Doctor work. A patient set to no care is
   left alone.
 - **The research is on the D'thorga tab.**
+- **An alarm flashes as well as sounds**: red for carbon monoxide, white for smoke.
 - **What to build first**: an **oxygen concentrator** by your hospital beds, a **smoke and carbon monoxide alarm** in each bedroom and
   hospital, a **burn unit bed** if fire is a threat, and a **safety shower** if you fight with acid or gas.
 

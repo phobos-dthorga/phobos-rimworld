@@ -9,7 +9,7 @@ using Verse;
 namespace Phobos.Framework.WorldLines;
 
 /// <summary>
-/// Hostile towns that cut a line which passes close to them (Framework 0.457.0 for power lines, 0.853.0 for any), with the setting "Enemies cut power lines" on. The storyteller has a say in how often
+/// Hostile towns that cut a line which passes close to them (Framework 0.457.0 for power lines, 0.853.0 for any), with the setting "Enemies cut your lines and cables" on. The storyteller has a say in how often
 /// (<see cref="StoryMercy"/>), and nobody touches what the colony's people stand beside.
 /// <para>Cost: nothing with the setting off, or for a kind of line nobody cuts. Otherwise once a day, each hostile town against each stretch.</para>
 /// </summary>

@@ -51,7 +51,7 @@ public class MedicalMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Medical";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.61.0";
+    public const string ModVersion = "0.61.1";
     public const string LogPrefix = "[D'thorga Medical]";
 
     /// <summary>The five mods this one replaced: package ID, name, settings folder and Mod class (for the one-time import).</summary>
@@ -132,13 +132,13 @@ public class MedicalMod : SettingsBookMod
         // The radiation part is reached through RadiationPart, whose name the coverage test does not take for another mod's field.
         var rd = new Phobos.Radiation.RadiationSettings();
         var authorities = (Phobos.Triage.Rules.TriageAuthority[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.TriageAuthority));
-        Phobos.Framework.Setup.SetupSettings.Choice("medical.triageSlaves", this, () => "PhobosTriage_GroupSlaves".Translate(),
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.triageSlaves", this, () => "PhobosMedical_SetupTriageSlaves".Translate(),
             () => "PhobosTriage_SettingDefaultsDesc".Translate(), () => Settings.triage.defaultSlave, x => Settings.triage.defaultSlave = x,
             d.triage.defaultSlave, authorities, x => ("PhobosTriage_Authority" + x).Translate().Resolve());
-        Phobos.Framework.Setup.SetupSettings.Choice("medical.triagePrisoners", this, () => "PhobosTriage_GroupPrisoners".Translate(),
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.triagePrisoners", this, () => "PhobosMedical_SetupTriagePrisoners".Translate(),
             () => "PhobosTriage_SettingDefaultsDesc".Translate(), () => Settings.triage.defaultPrisoner, x => Settings.triage.defaultPrisoner = x,
             d.triage.defaultPrisoner, authorities, x => ("PhobosTriage_Authority" + x).Translate().Resolve());
-        Phobos.Framework.Setup.SetupSettings.Choice("medical.partsColonists", this, () => "PhobosTriage_GroupColonists".Translate(),
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.partsColonists", this, () => "PhobosMedical_SetupPartsColonists".Translate(),
             () => "PhobosTriage_SettingPartsGroupDesc".Translate(), () => Settings.triage.partsStepColonist, x => Settings.triage.partsStepColonist = x,
             d.triage.partsStepColonist, (Phobos.Triage.Rules.PartsStep[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.PartsStep)), TriageMod.StepLabel);
         Phobos.Framework.Setup.SetupSettings.Tick("medical.nearestHelps", this, () => "PhobosTriage_SettingNearest".Translate(),
@@ -201,12 +201,14 @@ public class MedicalMod : SettingsBookMod
         SettingsPages.Join(this)
             .Add(new SettingsPage("general", 0f, () => "PhobosMedical_PageGeneral".Translate(), DrawGeneral))
             .Add(new SettingsPage("burns", 10f, () => "PhobosMedical_SectionBurns".Translate(), BurnsAndSmokeMod.DrawSettings))
-            .Add(new SettingsPage("caustic", 20f, () => "PhobosMedical_PageCaustic".Translate(), BurnsAndSmokeMod.DrawCausticSettings))
             .Add(new SettingsPage("dosing", 30f, () => "PhobosMedical_SectionDosing".Translate(), DosingMod.DrawSettings))
             .Add(new SettingsPage("triage", 40f, () => "PhobosMedical_SectionTriage".Translate(), TriageMod.DrawSettings))
             .Add(new SettingsPage("radiation", 45f, () => "PhobosMedical_PageRadiation".Translate(), Phobos.Radiation.RadiationPart.DrawSettings))
             .Add(new SettingsPage("bridge", 50f, () => "PhobosMedical_SectionSaveBridge".Translate(), MedicalSaveBridgeMod.DrawSettings))
             .Add(new SettingsPage("removing", 60f, () => "PhobosMedical_SectionRemoving".Translate(), DrawRemoving));
+        // Only Biotech brings tox gas (Medical 0.61.1): without it the page held ten rows that did nothing.
+        if (ModsConfig.BiotechActive)
+            SettingsPages.Add(new SettingsPage("caustic", 20f, () => "PhobosMedical_PageCaustic".Translate(), BurnsAndSmokeMod.DrawCausticSettings));
     }
 
     static void DrawGeneral(SettingsList list)

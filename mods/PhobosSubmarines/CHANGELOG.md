@@ -4,6 +4,18 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.47.1] - 2026-12-31 - Draft
+
+The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Submarine build work says what it changes**: the dock's work and her overhauls, not the work at benches. Half is about one and a half quadrums for ten builders, and Double about three.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.47.0] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. The mod had no card in the wizard at all, and its description still said that it held no boat. No setting is added, removed or given a new default.

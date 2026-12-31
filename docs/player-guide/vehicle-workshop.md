@@ -213,7 +213,7 @@ heavy-duty air filter, a deep-cycle battery or a battery warmer.
 | **House battery**, **lithium house battery** | house battery tray | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
 | **Vehicle solar panel** | solar panel mount | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
 | **Power outlet** | outlet panel | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
-| **Radioisotope generator cradle** | radioisotope cradle mount (road vehicles) | [Radioisotope generators](getting-started.md#radioisotope-generators) |
+| **Radioisotope generator cradle** | radioisotope cradle mount (road vehicles) | [Radioisotope generators](home-power-and-machines.md#radioisotope-generators) |
 | **12-volt fridge** | fridge bay | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
 | **Crew water tank** | water tank bay | [Food and water](camping.md#food-and-water-on-the-road) |
 | **Cab reading light** | cab light mount | [Camping](camping.md) |
@@ -391,3 +391,6 @@ below.
 How fittings and upgrades work underneath is in the reference page on [upgrades and
 fittings](../development/systems/upgrades-and-fittings.md), and the buildings in [stations, the yard and
 depots](../development/systems/stations-yard-and-depots.md).
+
+<!-- guide covers: PhobosVehicles_PartsBench, PhobosVehicles_InspectionPit, PhobosVehicles_TuningRig, PhobosVehicles_DepotBay, PhobosVehicles_FuelPump at the-workshop-buildings -->
+<!-- guide covers: PhobosVehicles_EngineAssembly, PhobosVehicles_DrivetrainKit, PhobosVehicles_ElectricalKit, PhobosVehicles_Transmission, PhobosVehicles_TurbineAssembly, PhobosVehicles_TurbineBlades, PhobosVehicles_ReductionGearbox, PhobosVehicles_FlightComputer, PhobosVehicles_HydraulicActuator, PhobosVehicles_ElectricMotor at parts-and-kits -->

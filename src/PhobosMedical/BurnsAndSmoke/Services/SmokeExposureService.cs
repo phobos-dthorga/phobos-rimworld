@@ -9,7 +9,7 @@ namespace Phobos.BurnsAndSmoke.Services;
 
 /// <summary>
 /// What breathing smoke does: lasting lung injury, the acute smoke condition when Combat Extended's is not running, and carbon
-/// monoxide from the framework's room gas (or inferred from smoke in an enclosed space when that gas is switched off). Smoke
+/// monoxide from the framework's room gas (or inferred from smoke in an enclosed space where another gas stands in for it). Smoke
 /// itself is read from the framework, which reuses Combat Extended's condition or the game's smoke.
 /// </summary>
 public static class SmokeExposureService

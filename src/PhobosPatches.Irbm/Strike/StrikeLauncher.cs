@@ -44,8 +44,8 @@ public static class StrikeLauncher
             // Our own fallout, dosing by its age and each person's cover (Patches 0.50.0; the owner's choice of 28 Nov 2026): Rimatomics' gave
             // about 3 Gy a day in the open and nothing under a roof. Its sky and plants stay; its dose stands down where ours lies. On the
             // ground from Patches 0.52.0: round ground zero (the map's middle, as the strike's own) and downwind, or drifting in from the
-            // struck tile's side on a neighbouring map.
-            if (settings.fallout != FalloutMode.None && settings.radiation && zones.fallout && !InSpace(map.Tile))
+            // struck tile's side on a neighbouring map. Not with "Nuclear winter only" (Patches 0.72.2): that choice laid it too.
+            if (settings.fallout == FalloutMode.Automatic && settings.radiation && zones.fallout && !InSpace(map.Tile))
             {
                 string source = label ?? "a nuclear strike";
                 if (isTarget)

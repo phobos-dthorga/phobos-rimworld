@@ -97,7 +97,6 @@ public class VehicleSystemsSettings : ModSettings
     /// <summary>A vehicle driven from afar prefers ground where its link holds (Framework 0.279.0; autonomous-vehicles.md, step 8: risk low,
     /// so on by default, an agent default for the owner to revise). Live.</summary>
     public bool remoteKeepToCover = true;
-    public bool powerPointLargeSocket;
     /// <summary>Another faction's vehicle may be found with fittings and a tune.</summary>
     public bool enemyFitSets = true;
     public DisplayMode displayMode = DisplayMode.Plain;
@@ -591,7 +590,6 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref remoteGunsFireAlone, "PhobosVehicleSystems_RemoteGunsFireAlone", false);
         Scribe_Values.Look(ref routeControl, "PhobosVehicleSystems_RouteControl", true);
         Scribe_Values.Look(ref mechControl, "PhobosVehicleSystems_MechControl", true);
-        Scribe_Values.Look(ref powerPointLargeSocket, "PhobosVehicleSystems_PowerPointLargeSocket", false);
         Scribe_Values.Look(ref enemyFitSets, "PhobosVehicleSystems_EnemyFitSets", true);
         Scribe_Values.Look(ref displayMode, "PhobosVehicleSystems_DisplayMode", DisplayMode.Plain);
         Scribe_Values.Look(ref schematicFlowMarks, "PhobosVehicleSystems_SchematicFlowMarks", false);
@@ -1383,7 +1381,6 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosVehicleSystems_SettingFleetButton".Translate(), ref s.fleetBoardButton, d.fleetBoardButton, "PhobosVehicleSystems_SettingFleetButtonDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingSchematicFlowMarks".Translate(), ref s.schematicFlowMarks, d.schematicFlowMarks,
             "PhobosVehicleSystems_SettingSchematicFlowMarksDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingPowerPointLarge".Translate(), ref s.powerPointLargeSocket, d.powerPointLargeSocket, "PhobosVehicleSystems_SettingPowerPointLargeDesc".Translate());
         list.Section("PhobosFramework_SectionSound".Translate());
         list.Check("PhobosFramework_SettingSystemSoundsOnOtherVehicles".Translate(), ref FrameworkMod.Settings.systemSoundsOnOtherVehicles,
             FrameworkDefaults.systemSoundsOnOtherVehicles, "PhobosFramework_SettingSystemSoundsOnOtherVehiclesDesc".Translate());

@@ -815,7 +815,7 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 - **Who reads it**: the town's card in Signals and Society says "Has 2 of its 3 vehicles at home" once the town is known by letters, with the
   kinds at home once familiar; its truck (MD17) and its traders' vehicle on the road (LR38) are a road vehicle at home, and the road party
   takes it whenever one is at home, in place of VehicleRaid's settlement chance each time.
-- **Setting**: none new. It sits under **A beaten raid weakens the town it came from**, on; with it off a town's vehicles are the guess they were.
+- **Setting**: none new. It sits under **Towns feel their losses**, on; with it off a town's vehicles are the guess they were.
 - **Limits** [A]: a truck left parked by a road party's goods and taken does not come off the pool (it rides in no group); vehicles out on a
   raid are not marked away. Boats come with the sea's side (slice 5, FA55).
 - **Cost**: when a pool is read, a look along the pools kept; when a vehicle of another faction leaves its group, the same; once a day,
@@ -857,7 +857,7 @@ Built in Framework 0.800.0 (`src/PhobosFramework.World/WorldMap/MotorPoolPicks.c
   nothing is patched. Watched as `vehicleraid-pool-picks` in `config/patch-watch.json`.
 - **Not in step 2**: a vehicle sent is not marked away from home while the raid lasts; it is back as soon as the raid is over, unless it
   was destroyed or taken (step 1 counts that). Marking vehicles away waits until it is needed (the hand-off's left-out list).
-- **Settings**: none new. It needs **Enemies plan their raids** (the way in from real means) and **A beaten raid weakens the town it came from** (the
+- **Settings**: none new. It needs **Enemies plan their raids** (the way in from real means) and **Towns feel their losses** (the
   pools), both on to start.
 - **Cost**: once per raid or town map, the home is asked; once per vehicle VehicleRaid prepares, one look along that town's pool.
 - **Test rows**: 2782 (a raid brings only what is at home; seen `world.motor-pool-sent` raid, `world.motor-pool-refused`) and 2783 (a town's
@@ -902,7 +902,7 @@ Built in Framework 0.802.0 (`src/PhobosFramework.World/Operations/AttackPlans.cs
   off), the interim stands, so row 2580 holds there.
 - **A town's own people lost on its own map** now count as its losses (LM3; `TownLosses.Left`), so a town's defenders killed or taken are
   fighters it no longer has, here and in its next defence.
-- **Settings**: none new. It needs **Enemies plan their raids** and **A beaten raid weakens the town it came from**, both on to start.
+- **Settings**: none new. It needs **Enemies plan their raids** and **Towns feel their losses**, both on to start.
 - **Limits** [A]: fuel and stores are not counted as means (the hand-off's left-out list). A vehicle out on another raid is not marked away.
 - **Cost**: once a day for each plan gathering or ripe, its town's felt losses and pool read; once each time a town's map is made, a walk along
   the few plans. Nothing per tick.

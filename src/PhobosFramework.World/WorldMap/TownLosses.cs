@@ -18,7 +18,8 @@ namespace Phobos.Framework.WorldMap;
 /// their way in (<see cref="ShotDown"/>), and the Radio Framework reads <see cref="Weakened"/> for its news (LM5). The losses fade over <see cref="TownLossRule.RecoverDays"/>, worked out from the time,
 /// never ticked. While they last, the town's pane says so, and a town whose map is made in that time (the player attacks or visits) has fewer
 /// defenders (<see cref="ThinDefenders"/>). Others hear of each loss through <see cref="Lost"/>: the Radio Framework takes a share of the town's
-/// radio savings. Behind the setting "A beaten raid weakens the town it came from", on by default.
+/// radio savings. The setting "Towns feel the losses of their raids and battles", on by default, decides whether raids and battles are counted; what is
+/// already counted, and every missile's dead, are felt whatever it says.
 /// <para>It changes nothing about a raid: the storyteller chose it, and this deals with what follows (src/AGENTS.md). Saved in the Framework's part
 /// store by world object and thing ID, so a save keeps no reference to a raider long gone.</para>
 /// <para>Cost: once per raid, one note per raider; once per raider lost or gone, one look along a short list; when a town's map is made, one sum.
@@ -172,12 +173,12 @@ public static class TownLosses
 
     /// <summary>
     /// A town struck by a missile while no map of it is open, settled by sums (Framework 0.747.0; docs/development/strategic-submarine-tubes.md,
-    /// TB7): the people its warhead's figures say, lost as a beaten raid's are. Others hear of it through <see cref="Lost"/>. The town, or
-    /// null when the setting is off.
+    /// TB7): the people its warhead's figures say, lost as a beaten raid's are. Others hear of it through <see cref="Lost"/>. It counts whatever
+    /// the setting says (Framework 0.1038.0, the owner's card of 31 Dec 2026): that one is about raids and battles. The town, or null with nobody lost.
     /// </summary>
     public static Settlement? Struck(Settlement town, int count)
     {
-        if (!On || count <= 0 || town == null || Read() is not { } lists) return null;
+        if (count <= 0 || town == null || Read() is not { } lists) return null;
         Add(lists, town, count);
         if (Seen.Wants("world.town-losses-struck", null))
             Seen.Note("world.town-losses-struck", null, town.LabelCap + ": " + count, null,
@@ -261,12 +262,12 @@ public static class TownLosses
 
     /// <summary>
     /// Every town still weakened, with what it feels, when it last lost anyone and the days until it is whole (Framework 0.498.0, for the Radio
-    /// Framework's news, LM5). Towns that are over it, or gone, are forgotten on the way. Empty with the setting off. Cost: one pass over a short list.
+    /// Framework's news, LM5). Towns that are over it, or gone, are forgotten on the way. Cost: one pass over a short list.
     /// </summary>
     public static void Weakened(List<TownLoss> into)
     {
         into.Clear();
-        if (!On || Read() is not { towns.Count: > 0 } lists) return;
+        if (Read() is not { towns.Count: > 0 } lists) return;
         for (int i = lists.towns.Count - 1; i >= 0; i--)
         {
             double since = DaysSince(lists.ticks[i]);
@@ -280,8 +281,8 @@ public static class TownLosses
         }
     }
 
-    /// <summary>The losses a town still feels; 0 with none, or with the setting off.</summary>
-    public static double Felt(Settlement town) => On ? Of(town).Felt : 0.0;
+    /// <summary>The losses a town still feels; 0 with none.</summary>
+    public static double Felt(Settlement town) => Of(town).Felt;
 
     /// <summary>The share of its usual defenders a town has now, 1 at full strength.</summary>
     public static double DefenderShare(Settlement town) =>
@@ -290,7 +291,6 @@ public static class TownLosses
     /// <summary>A town's line on its pane while it is weakened; empty when it is not.</summary>
     public static string PaneLine(Settlement town)
     {
-        if (!On) return "";
         (double felt, double since) = Of(town);
         if (felt < 0.5) return "";
         int count = (int)Math.Round(felt), days = TownLossRule.DaysToFull(since);
@@ -306,7 +306,7 @@ public static class TownLosses
     /// </summary>
     internal static void ThinDefenders(Settlement town, PawnGroupMakerParms parms)
     {
-        if (!On || !parms.inhabitants || parms.faction == null || parms.faction != town.Faction || town.Faction.IsPlayer || parms.tile != town.Tile
+        if (!parms.inhabitants || parms.faction == null || parms.faction != town.Faction || town.Faction.IsPlayer || parms.tile != town.Tile
             || parms.points <= 0f || thinned.TryGetValue(parms, out _)) return;
         double share = DefenderShare(town);
         if (share >= 1.0) return;

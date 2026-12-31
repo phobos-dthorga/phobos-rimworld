@@ -166,3 +166,5 @@ How well a part is built, chosen when it is replaced or refitted.
 - [Vehicle systems](vehicle-systems.md): what wears out, batteries, cold starts and services.
 - [Camping](camping.md): setting up a camp from the vehicle.
 - [Aircraft and sling loads](aircraft-and-sling-loads.md#avionics): what each instrument changes in the air.
+
+<!-- guide covers: PhobosVehicleSystems_GroundRadarMastKit at radars-on-trucks-and-boats -->

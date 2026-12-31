@@ -2,11 +2,14 @@
 <LanguageData>
 
   <PhobosTriage_SettingEnabled>Doctors queue operations on their own</PhobosTriage_SettingEnabled>
-  <PhobosTriage_SettingEnabledDesc>Off, the doctors queue nothing and only the triage tags and the order of work remain.</PhobosTriage_SettingEnabledDesc>
+  <PhobosTriage_SettingEnabledDesc>Off, the doctors order no operation, new part, neural stack or healer serum by themselves. The triage tags and the order of work remain.</PhobosTriage_SettingEnabledDesc>
   <PhobosTriage_SettingDefaults>How far the doctors may go without orders, by default</PhobosTriage_SettingDefaults>
   <PhobosTriage_SettingDefaultsDesc>Each person can be set on their own with the button on them; these are the defaults for anyone you have not set. Guests are people of other factions staying with you.</PhobosTriage_SettingDefaultsDesc>
   <!-- Medical 0.36.0: D'thorga Framework's setup wizard. -->
   <PhobosMedical_SetupTriageColonists>How far the doctors may go without orders, for your colonists</PhobosMedical_SetupTriageColonists>
+  <PhobosMedical_SetupTriageSlaves>How far the doctors may go without orders, for your slaves</PhobosMedical_SetupTriageSlaves>
+  <PhobosMedical_SetupTriagePrisoners>How far the doctors may go without orders, for your prisoners</PhobosMedical_SetupTriagePrisoners>
+  <PhobosMedical_SetupPartsColonists>Replacement parts for your colonists without orders</PhobosMedical_SetupPartsColonists>
   <PhobosTriage_GroupColonists>Your colonists</PhobosTriage_GroupColonists>
   <PhobosTriage_GroupSlaves>Your slaves</PhobosTriage_GroupSlaves>
   <PhobosTriage_GroupPrisoners>Your prisoners</PhobosTriage_GroupPrisoners>
@@ -20,11 +23,11 @@
   <PhobosTriage_LetterSerumLabel>{ITEM} to be given</PhobosTriage_LetterSerumLabel>
   <PhobosTriage_LetterSerum>Nothing else here can save {PATIENT} from {CONDITION}. The doctors will give the {ITEM} from stock.</PhobosTriage_LetterSerum>
   <PhobosTriage_SettingRareTools>May use rare tools</PhobosTriage_SettingRareTools>
-  <PhobosTriage_SettingRareToolsDesc>Some operations consume or risk a costly instrument. Off, those wait for your own order.</PhobosTriage_SettingRareToolsDesc>
+  <PhobosTriage_SettingRareToolsDesc>Some operations use a tool worth 300 silver or more. Off, those wait for your own order.</PhobosTriage_SettingRareToolsDesc>
   <PhobosTriage_SettingViolations>May operate where it would wrong another faction</PhobosTriage_SettingViolations>
   <PhobosTriage_SettingViolationsDesc>Off, an operation that counts as a violation on a guest or prisoner of another faction waits for your own order.</PhobosTriage_SettingViolationsDesc>
   <PhobosTriage_SettingMessages>Tell me when an operation is queued, or when no one can do one</PhobosTriage_SettingMessages>
-  <PhobosTriage_SettingMessagesDesc>A message when the doctors queue an operation, and one when a condition needs an operation nobody here can do, saying what is missing.</PhobosTriage_SettingMessagesDesc>
+  <PhobosTriage_SettingMessagesDesc>A message when the doctors queue an operation, and one when somebody is dying of a condition nobody here can operate on, saying what is missing.</PhobosTriage_SettingMessagesDesc>
   <PhobosTriage_SettingOrdering>Doctors take the worst case first</PhobosTriage_SettingOrdering>
   <PhobosTriage_SettingOrderingDesc>With several patients waiting for operations, a doctor goes to the one in the gravest danger rather than the nearest. Off, the game's own order: the nearest.</PhobosTriage_SettingOrderingDesc>
   <PhobosTriage_SettingNearest>The nearest helper goes</PhobosTriage_SettingNearest>

@@ -159,8 +159,8 @@ A factory machine that makes by itself what these benches make:
 
 1. **Research Complex factories and Fabrication.**
 2. **Build it** under Architect, Factories, on factory floor: **300 steel, 150 plasteel, 12 components and 10 advanced components**,
-   7,000 work (the machining bay: 440 steel, 18 components, 5 advanced components). **It looks exactly like the automated machining
-   bay**: select it to tell them apart.
+   7,000 work (the machining bay: 440 steel, 18 components, 5 advanced components). **At rest it looks like the automated machining
+   bay**: select it to tell them apart. At work, sparks fly at its working end.
 3. **Put deep factory hoppers on its input cells.** Many spacer items need four to six ingredients and the bay has three input cells.
 4. **Run a belt out of the output hopper.** Bionics, weapons and armour leave one at a time: the bay waits while anything
    is still in an ordinary output hopper ("Output factory hopper too full (max 1 units)").
@@ -389,3 +389,6 @@ water can poison food**, are under **Options, Mod settings, D'thorga Factory Add
 ## Where to read more
 
 The settings and the links for modders are in [D'thorga Factory Additions' README](../../mods/PhobosFactoryAdditions/README.md).
+
+<!-- guide covers: PhobosFactory_AutomatedFabricationBay at the-automated-fabrication-bay -->
+<!-- guide covers: PhobosFactory_DeepFactoryHopper at the-deep-factory-hopper -->

@@ -87,3 +87,5 @@ Ring 120 kg, guns 40 to 110 kg, shield 180 kg. **Other mods' guns fit it too**, 
 - **The logbook** records when a liner wore through, and who was hurt by spall.
 - **Raiders' crews take spall exactly as yours do.** Settings (D'thorga Framework, Dangers, all on): *Beaten armour throws spall
   inside*, *Also on other mods' vehicles* and *Heavy hits shake spall loose*.
+
+<!-- guide covers: PhobosVehicles_SpallLinerPanel at spall -->

@@ -87,3 +87,6 @@ taken first.
 
 Drafted colonists, prisoners, guests and animals cross as they are. With no gear in reach, a colonist keeps clear for an hour. **For
 fallout where your people live and work, schedule iodide in a drug policy instead.**
+
+<!-- guide covers: PhobosRadiation_Antiemetic, PhobosRadiation_PrussianBlue, PhobosRadiation_MarrowStimulant at medicines -->
+<!-- guide covers: PhobosMedical_RadiationControlPoint at radiation-control-with-rimatomics -->

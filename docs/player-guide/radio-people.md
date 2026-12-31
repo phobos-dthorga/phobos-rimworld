@@ -91,7 +91,7 @@ where they stand.
 - **The bars show when a net can be heard** over the next day. Shortwave comes and goes with the hour, so try another band or the night watch.
 - **Follow** keeps the watch on one net from band to band, and off all others.
 - **Numbers stations** are voices that read out figures to spies. Nobody can break them, but one that reads more than usual means trouble.
-- **Towns read their front pages out in the evening**, enemies too: **Towns' papers** opens [what was taken down](farming.md).
+- **Towns read their front pages out in the evening**, enemies too: **Towns' papers** opens [what was taken down](gazette.md#other-towns-newspapers).
 - **A colonist may turn the dial for fun** at any shortwave desk, and writes down what goes by.
 
 ### Where they send from
@@ -183,6 +183,7 @@ Settings: **Radio advice during surgery** and **Other factions' doctors and mech
 - **What does not fit the vehicle waits in a depot at the town.** People and animals are not traded this way.
 - **One colonist speaks for every convoy of yours there**, for up to a day. **End the call** lets them go.
 - They can also ask the townsfolk for [help with your vehicles](journeys.md#help-from-a-friendly-town).
+- **A travelling Merchant's Guild** (Vanilla Factions Expanded - Medieval 2) trades this way too, with a convoy standing beside it.
 - **Nobody reaches it?** The vehicle goes on after its wait and says why. A repeater is the first answer.
 - **Sending a crewless truck on its way works the same**: right-click a place for it ([more](convoys-and-remote.md#sending-a-truck-with-nobody-aboard)).
 
@@ -241,3 +242,6 @@ town of theirs. **While you hold them, their people have a cause to come**: a ra
 **Strange signals at night** (needs Anomaly; a setting, off): now and then at 02:00 somebody who listens hears what should not be there. Mood only: **-3** for a day, or **-8** for three for the voice of one of your own dead.
 
 **Found radios**: about one map in four with ruins holds an old hand-held by a wall. Whoever picks it up reads its last log, and that leads to a stash.
+
+<!-- guide covers: PhobosRadio_MedicalChest at advice-by-radio -->
+<!-- guide covers: window Window_PhobosInterceptDesk at the-intercept-desk -->

@@ -525,7 +525,7 @@
       }
     },
     {
-      "doc": "docs/player-guide/getting-started.md",
+      "doc": "docs/player-guide/home-power-and-machines.md",
       "kind": "fact-cells",
       "name": "radioisotope-generators",
       "options": {
@@ -543,6 +543,30 @@
           "Small, 300 W": "PhobosFramework_Radioisotope300W",
           "Large, 600 W": "PhobosFramework_Radioisotope600W",
           "Large, 1,200 W": "PhobosFramework_Radioisotope1200W"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio-long-wave.md",
+      "kind": "fact-cells",
+      "name": "long-wave-stations",
+      "options": {
+        "game": "rimworld",
+        "find": "Building | Size | Cost",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Cost": "cost",
+          "After": "research"
+        },
+        "rows": {
+          "VLF station": "PhobosRadio_VlfStationHall",
+          "VLF station towers": "PhobosRadio_VlfStationTowers",
+          "Great VLF station": "PhobosRadio_VlfGreatStationHall",
+          "Great VLF station arrays": "PhobosRadio_VlfGreatStationTowers",
+          "ELF transmitter": "PhobosRadio_ElfTransmitter",
+          "ELF transmitter, fuelled": "PhobosRadio_ElfTransmitterFuelled"
         }
       }
     },

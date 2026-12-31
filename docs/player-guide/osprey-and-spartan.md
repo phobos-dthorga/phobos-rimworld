@@ -120,7 +120,7 @@ the aft cabin (nose gun: cockpit) is wrecked.
 **Raiders may come in by Osprey**, up to three, landing beyond your turrets or roping in close.
 Down one whole and [claim it](aircraft-and-sling-loads.md#shot-down-over-a-map). Setting: **Raiders may arrive by aircraft** (D'thorga Framework).
 
-**Only a town that keeps aircraft raids by air**, while **Enemies plan their raids** and **A beaten raid weakens the town it came from**
+**Only a town that keeps aircraft raids by air**, while **Enemies plan their raids** and **Towns feel their losses**
 are on (both start on). A large town has one to three; **one you shoot down is gone** for about fifteen days.
 
 ## C-27J Spartan
@@ -178,3 +178,6 @@ first, then **heavy aircraft armour** for the three marked \*. **Weigh it agains
 
 <!-- guide covers: Phobos_Osprey at v-22-osprey -->
 <!-- guide covers: Phobos_C27J at c-27j-spartan -->
+<!-- guide covers: PhobosVehicles_CeramicArmourTile, PhobosVehicles_HoldMat, PhobosVehicles_TitaniumPlate at c-27j-spartan -->
+<!-- guide covers: PhobosCabinSeat, PhobosCabinLitter, PhobosCabinTank at the-cabin-ropes-and-hoist -->
+<!-- guide covers: PhobosCabinWall, PhobosCabinWayOut at the-cabin-ropes-and-hoist -->

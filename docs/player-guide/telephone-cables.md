@@ -50,7 +50,7 @@
 
 ## When it breaks
 
-**Nothing wears it.** With **Enemies cut power lines** on in D'thorga Framework's settings, a hostile town within 3 tiles may dig it up, about once in 60 days. Send a caravan with 10 steel, or a boat where it lies under water, and press **Mend the telephone cable**.
+**Nothing wears it.** With **Enemies cut your lines and cables** on in D'thorga Framework's settings, a hostile town within 3 tiles may dig it up, about once in 60 days. Send a caravan with 10 steel, or a boat where it lies under water, and press **Mend the telephone cable**.
 
 **At home it is the hut that raiders can reach.** Repair it as any building, or build it again.
 

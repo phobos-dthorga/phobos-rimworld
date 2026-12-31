@@ -128,19 +128,17 @@ public class GasMixRuleTests
 public class SourceRuleTests
 {
     [Fact]
-    public void AutomaticReusesAnExistingGasAndOtherwiseUsesOurs()
+    public void AnExistingGasIsReusedAndOtherwiseOursCarriesIt()
     {
-        Assert.Equal(GasSource.Existing, SourceRule.Decide(GasSourceMode.Automatic, existingPresent: true, alwaysOwn: false));
-        Assert.Equal(GasSource.Own, SourceRule.Decide(GasSourceMode.Automatic, existingPresent: false, alwaysOwn: false));
+        Assert.Equal(GasSource.Existing, SourceRule.Decide(existingPresent: true, alwaysOwn: false));
+        Assert.Equal(GasSource.Own, SourceRule.Decide(existingPresent: false, alwaysOwn: false));
     }
 
     [Fact]
-    public void TheOverridesWinAndThePinBeatsTheMode()
+    public void AGasPinnedAsOursIsOursWhateverElseIsThere()
     {
-        Assert.Equal(GasSource.Own, SourceRule.Decide(GasSourceMode.AlwaysOwn, existingPresent: true, alwaysOwn: false));
-        Assert.Equal(GasSource.Existing, SourceRule.Decide(GasSourceMode.ExistingOnly, existingPresent: true, alwaysOwn: false));
-        Assert.Equal(GasSource.None, SourceRule.Decide(GasSourceMode.ExistingOnly, existingPresent: false, alwaysOwn: false));
-        Assert.Equal(GasSource.Own, SourceRule.Decide(GasSourceMode.ExistingOnly, existingPresent: true, alwaysOwn: true));
+        Assert.Equal(GasSource.Own, SourceRule.Decide(existingPresent: true, alwaysOwn: true));
+        Assert.Equal(GasSource.Own, SourceRule.Decide(existingPresent: false, alwaysOwn: true));
     }
 }
 

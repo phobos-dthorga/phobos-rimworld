@@ -50,7 +50,7 @@ Everything is a Def. **"The rules Def" below is the one `Phobos.Radio.RadioRules
 - Three `DefModExtension`s:
   - `RadioObstructionExtension` (`lossDb` per crossing), on a stuff or building Def.
   - `RadioCoaxExtension` (`lossDbPer100m` at `referenceMHz`), on a coax Def listed in the `PhobosRadio_FeedlineNet` pipe net.
-  - `RadioNoiseExtension` (`noiseDbmAt1m`, `radiusCells`, `noiseWhen` = PowerOn, Connected or Always, and `computerNoise`, true for a computer the setting *Radio terminals make radio noise* may silence), on a building Def.
+  - `RadioNoiseExtension` (`noiseDbmAt1m`, `radiusCells`, `noiseWhen` = PowerOn, Connected or Always, and `computerNoise`, true for a computer the setting *Computers make radio noise* may silence), on a building Def.
 - **What to give a `RadioNoiseExtension`**:
   - **Leave `radiusCells` out**: the noise is then counted to where it falls to a quiet receiver's own.
   - `noiseDbmAt1m` is the noise in **12.5 kHz**, one voice channel. Each mode hears it scaled to its own bandwidth (Morse 14 dB less, a picture 6 dB more).

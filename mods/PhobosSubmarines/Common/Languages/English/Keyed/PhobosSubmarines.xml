@@ -5,7 +5,7 @@
   <PhobosSubmarines_PageGeneral>General</PhobosSubmarines_PageGeneral>
   <PhobosSubmarines_SectionYard>Her yard</PhobosSubmarines_SectionYard>
   <PhobosSubmarines_SettingBuildPace>Submarine build work</PhobosSubmarines_SettingBuildPace>
-  <PhobosSubmarines_SettingBuildPaceDesc>How much work each stage of building her takes. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do.</PhobosSubmarines_SettingBuildPaceDesc>
+  <PhobosSubmarines_SettingBuildPaceDesc>How much work the dock takes, for each stage of building her and for her overhauls. The work at benches for her parts stays the same. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do.</PhobosSubmarines_SettingBuildPaceDesc>
   <PhobosSubmarines_SettingDivesTire>Dives tire her hull</PhobosSubmarines_SettingDivesTire>
   <PhobosSubmarines_SettingDivesTireDesc>Each dive uses up some of what her last inspection allows, a deep one far more than a shallow one: about twenty-five to her test depth. Past that she is held one step above her deepest until her pressure hulls are inspected in a drained dry dock. Off, her systems still wear, but her hull never needs inspecting.</PhobosSubmarines_SettingDivesTireDesc>
   <PhobosSubmarines_SectionBuying>Buying one</PhobosSubmarines_SectionBuying>
@@ -19,11 +19,11 @@
   <PhobosSubmarines_SettingSharedAir>Sickness spreads in her shared air</PhobosSubmarines_SettingSharedAir>
   <PhobosSubmarines_SettingSharedAirDesc>Everyone aboard her breathes the same air. Someone with flu or plague passes it on to the others by the hours they share it: about a day of it, less for someone who catches things easily, and none for someone immune. Each person's exposure shows in their Health tab, and keeping the sick apart, or off the boat, stops it. Off, nothing spreads aboard.</PhobosSubmarines_SettingSharedAirDesc>
   <PhobosSubmarines_BuildPaceHalf>Half</PhobosSubmarines_BuildPaceHalf>
-  <PhobosSubmarines_BuildPaceHalfDesc>Half the work: about one quadrum for ten builders.</PhobosSubmarines_BuildPaceHalfDesc>
+  <PhobosSubmarines_BuildPaceHalfDesc>Half the dock's work: about one and a half quadrums for ten builders, benches included.</PhobosSubmarines_BuildPaceHalfDesc>
   <PhobosSubmarines_BuildPaceNormal>Normal</PhobosSubmarines_BuildPaceNormal>
   <PhobosSubmarines_BuildPaceNormalDesc>The work as designed: about two quadrums for ten builders.</PhobosSubmarines_BuildPaceNormalDesc>
   <PhobosSubmarines_BuildPaceDouble>Double</PhobosSubmarines_BuildPaceDouble>
-  <PhobosSubmarines_BuildPaceDoubleDesc>Twice the work: about four quadrums for ten builders.</PhobosSubmarines_BuildPaceDoubleDesc>
+  <PhobosSubmarines_BuildPaceDoubleDesc>Twice the dock's work: about three quadrums for ten builders, benches included.</PhobosSubmarines_BuildPaceDoubleDesc>
   <PhobosSubmarines_MsgOldBoat>{VEHICLE} is an old boat now. A refit leaves some of her wear behind; a long overhaul in a dry dock would make her new.</PhobosSubmarines_MsgOldBoat>
   <!-- Her class's name (0.12.0; docs/development/strategic-submarine-hull.md, "As built: her class's name"): the name the colony gives its first boat. -->
   <PhobosSubmarines_ClassLabel>{NAME}-class submarine</PhobosSubmarines_ClassLabel>

@@ -130,7 +130,7 @@ The owner's go is of 24 Dec 2026, for slices 3 to 5: "I want you to go through, 
 - **Each stretch is worked at from land or from the water.** One with water at either end wants a boat. A crew takes only what it can reach, so a truck convoy and a boat can lay the two halves of one cable at once.
 - **The power cable lies only in the sea.** It ends on a tile beside it, where a power line ends too, and what flows knows no difference. It is a second net beside the lines, saved apart, so an old save loads as it was.
 - **The telephone cable goes over land and sea alike.** A home or a town inland can have one with no second kind of line. It also works with no boats at all, over land.
-- **No storm wears either of them.** Only an enemy within 3 tiles brings one down, with the setting "Enemies cut power lines" on. There is no going over them.
+- **No storm wears either of them.** Only an enemy within 3 tiles brings one down, with the setting "Enemies cut your lines and cables" on. There is no going over them.
 - **A home needs no building for a telephone cable**: its radio station is the end of it. **Slice 8 changed that**: a new cable ends at a hut [O, card `wl-cable-hut`, 27 Dec 2026].
 - **A call by cable is always the clearest**, costs the least goodwill, is never overheard and goes before every radio way. A hand-held talks to the station by radio first, so that call can still be overheard. No QSL card is earned: nobody was on the air.
 - **Data by cable goes at 64,000 bits a second**, one digital telephone channel. Mail, radar pictures and own post take it as they take wire.

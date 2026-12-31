@@ -9,7 +9,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.61.0, built 31 December 2026 for House D'thorga.
+Version 0.61.1, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -160,8 +160,8 @@ the bottom of a page.
 | Alert when nothing in stock answers a need | Names anyone who needs something your colony can make and has none of | On |
 | A medicine is rare, and kept for saving a life, from | A slider, 0 to 2,000 silver; at zero no medicine is kept back | 300 silver |
 | People in pain fetch their own painkillers | By their drug policy | On |
-| Slaves may take painkillers from your stock | By their own drug policy; never while rebelling or escaping | Off |
-| Guests may take painkillers from your stock | Medical painkillers only | Off |
+| Slaves may take medicine from your stock | Painkillers, preventives, vaccines and protection from toxins, by their own drug policy; never while rebelling or escaping | Off |
+| Guests may take medicine from your stock | The same, but medical painkillers only | Off |
 | ***Triage*** | | |
 | Doctors queue operations on their own | Off: only the tags and the order of work remain | On |
 | How far the doctors may go without orders, by default: Your colonists / Your slaves / Your prisoners | For anyone not set with the button on them | To save life |

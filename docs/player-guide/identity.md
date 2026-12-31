@@ -1,8 +1,8 @@
 # Identity
 
 **Every person carries a row of cards, drawn like the radio's QSL cards: who they are, their radio licence, the people they write to.**
-Select anybody, a body or a grave, and open the **Identity** tab. Part of D'thorga Framework; the radio licence comes with D'thorga Radio
-Framework. [Back to the guide](README.md).
+Select anybody, a body or a grave, and open the **Identity** tab. Part of D'thorga Framework; the radio licence comes with D'thorga Signals
+and Society. [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
@@ -93,3 +93,5 @@ A person copied by the corrupted obelisk shows it on paper:
 
 Removing D'thorga Signals and Society drops the stored licences harmlessly. The Identity tab and personal effects are part of D'thorga
 Framework: removing it removes any effects lying about, as it removes everything of ours.
+
+<!-- guide covers: PhobosIdentity_Effects at keeping-someones-effects -->

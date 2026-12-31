@@ -130,7 +130,7 @@ public class MissilePatchesMod : SettingsBookMod
             fragments = s.fragments,
             fires = s.fires,
             radiation = s.radiation && (Phobos.Framework.Health.RadiationDoses.Active || rimatomics),
-            fallout = s.fallout != Strike.FalloutMode.None,
+            fallout = s.fallout == Strike.FalloutMode.Automatic,
             emp = s.emp,
             pollution = s.pollution,
             vehicles = s.vehiclesInStrike,
@@ -257,18 +257,17 @@ public class MissilePatchesMod : SettingsBookMod
             list.Warning(s.fires >= StrikeFireMode.Moderate ? "PhobosMissilePatches_WarnFires".Translate().ToString() : null);
             list.Choice("PhobosMissilePatches_SettingFallout".Translate(), s.fallout, d.fallout, (FalloutMode[])Enum.GetValues(typeof(FalloutMode)),
                 mode => ("PhobosMissilePatches_Fallout" + mode).Translate(), mode => Settings.fallout = mode, "PhobosMissilePatches_SettingFalloutDesc".Translate());
-            if (s.fallout == FalloutMode.Automatic && RimatomicsTieIn.Active)
-            {
-                list.Indent();
+            bool rimatomics = s.fallout == FalloutMode.Automatic && RimatomicsTieIn.Active;
+            list.Indent();
+            if (rimatomics)
                 list.SliderInt("PhobosMissilePatches_SettingClouds".Translate(s.falloutClouds.Named("COUNT")), ref s.falloutClouds, d.falloutClouds, 0,
                     MissilePatchesSettings.MaxFalloutClouds, "PhobosMissilePatches_SettingCloudsDesc".Translate());
+            // D'thorga Medical's model takes the dose too (Patches 0.72.2): the tick was hidden without Dubs Rimatomics, and worked all the same.
+            if (rimatomics || Phobos.Framework.Health.RadiationDoses.Active)
                 list.Check("PhobosMissilePatches_SettingRadiation".Translate(), ref s.radiation, d.radiation, "PhobosMissilePatches_SettingRadiationDesc".Translate());
-                list.Outdent();
-            }
-            else if (s.fallout == FalloutMode.Automatic)
-            {
+            list.Outdent();
+            if (s.fallout == FalloutMode.Automatic && !rimatomics && !Phobos.Framework.Health.RadiationDoses.Active)
                 list.Note("PhobosMissilePatches_RimatomicsAbsent".Translate());
-            }
             if (ModsConfig.BiotechActive)
                 list.Check("PhobosMissilePatches_SettingPollution".Translate(), ref s.pollution, d.pollution, "PhobosMissilePatches_SettingPollutionDesc".Translate());
             list.Check("PhobosMissilePatches_SettingEmp".Translate(), ref s.emp, d.emp, "PhobosMissilePatches_SettingEmpDesc".Translate());
@@ -277,12 +276,11 @@ public class MissilePatchesMod : SettingsBookMod
             list.Warning(s.vehiclesInStrike ? null : "PhobosMissilePatches_WarnVehiclesOff".Translate().ToString());
             list.Check("PhobosMissilePatches_SettingShadow".Translate(), ref s.shadowAndShelter, d.shadowAndShelter, "PhobosMissilePatches_SettingShadowDesc".Translate());
         }
+        list.Section("PhobosMissilePatches_SectionDefence".Translate());
+        // Aircraft are fired at with or without Combat Extended (Patches 0.72.2); only the shells are its own kind.
+        list.Check("PhobosMissilePatches_SettingCiwsAircraft".Translate(), ref s.ciwsAircraft, d.ciwsAircraft, "PhobosMissilePatches_SettingCiwsAircraftDesc".Translate());
         if (ModsConfig.IsActive(Patches.CiwsShells.CombatExtended))
-        {
-            list.Section("PhobosMissilePatches_SectionDefence".Translate());
             list.Check("PhobosMissilePatches_SettingCiwsShells".Translate(), ref s.ciwsShells, d.ciwsShells, "PhobosMissilePatches_SettingCiwsShellsDesc".Translate());
-            list.Check("PhobosMissilePatches_SettingCiwsAircraft".Translate(), ref s.ciwsAircraft, d.ciwsAircraft, "PhobosMissilePatches_SettingCiwsAircraftDesc".Translate());
-        }
     }
 
 

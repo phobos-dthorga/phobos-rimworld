@@ -7,6 +7,7 @@ by what it does, never by its name. Part of D'thorga Medical. [Back to Medical](
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#medical), for Medical.
 - **People in pain fetch their own painkillers by default. Check your drug policies first**: addiction and overdose are real.
+- **Slaves and guests on their feet wait for a doctor**: two settings let them fetch painkillers, both off to start.
 - **Long-term care is off until you turn it on** (Settings, Emergency dosing): steadying moods, easing addictions, healing old wounds,
   regrowing parts.
 - **A rare medicine is kept for saving a life**: anything worth 300 silver or more, unless you move the mark.
@@ -66,11 +67,22 @@ Toxin protection, preventives and vaccines: a doctor gives them to those in bed,
   game, so a preventive taken when plague strikes protects against the next time.
 - **With Dubs Bad Hygiene, clean people catch worms less**: up to half the chance at full hygiene.
 
+## Vitamin D
+
+With **Vitamin D without sun** on (Settings, General; off to start), a person who goes weeks without sun runs low. For mountain homes, long winters and
+submarines.
+
+- **After about four weeks they tire faster**; after about six and a half they move a little slower. It never kills.
+- **An hour a day under open sky in daylight** puts it right in about a week. No lamp helps, not even a daylight panel.
+- **Fish counts**: raw, or in a meal, it holds them level for that day.
+- **Vitamin D tablets** do the same: ten from one neutroamine at a drug lab, or from medical traders. **Schedule one a day in their drug policy.**
+
 ## Who doses whom
 
 - **Colonists up and about fetch their own painkiller** at 40% pain, by their drug policy. Teetotalers, children and masochists never
   do; nobody takes a dose that would knock them out. Colonists without a flesh body don't.
-- **Guests have no drug policy**: with the guests setting on, they take medical painkillers from your stock.
+- **Slaves in pain wait for a doctor**, unless **Slaves may take painkillers from your stock** is on (off to start).
+- **Guests have no drug policy**: with **Guests may take painkillers from your stock** on (off to start), they take medical painkillers only.
 - **Bonded animals, and those with a master, are cared for too**: cures, drugs against a winning disease, protection from toxins, and
   pain relief only when extreme. Never anything addictive.
 - **Mechanoids with Doctor work do all of this**: doses, kits, rinsing, the pressure chamber and triage's operations. Where a kit asks
@@ -85,3 +97,6 @@ Toxin protection, preventives and vaccines: a doctor gives them to those in bed,
 - **To stop someone's habit, untick the drug "for addiction"** in their policy: that is how addiction treatment knows they are quitting.
   The addiction remover clears every addiction at once.
 - **Clozapine can be scheduled** in a policy, only when mood is low.
+
+<!-- guide covers: PhobosMedical_Vaccine* at vaccines-and-disease -->
+<!-- guide covers: PhobosMedical_VitaminDTablet at vitamin-d -->

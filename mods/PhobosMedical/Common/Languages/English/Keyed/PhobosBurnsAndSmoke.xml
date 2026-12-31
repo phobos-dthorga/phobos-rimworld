@@ -30,7 +30,9 @@
   <PhobosBurns_SettingCausticFastDesc>Off (the default): the gas stings, then seems to pass, and the real harm comes on hours later, over the next days. On, closer to the game's own feel: it hurts at once, so you know who was hit, skin burns only in the thickest gas, and immunity is not weakened.</PhobosBurns_SettingCausticFastDesc>
   <PhobosBurns_SettingCausticEyes>Tox gas: injures the eyes</PhobosBurns_SettingCausticEyes>
   <PhobosBurns_SettingCausticThroat>Tox gas: can swell the throat</PhobosBurns_SettingCausticThroat>
+  <PhobosBurns_SettingCausticThroatDesc>Needs airway burns switched on, on the burns and smoke page.</PhobosBurns_SettingCausticThroatDesc>
   <PhobosBurns_SettingCausticLungs>Tox gas: injures the lungs</PhobosBurns_SettingCausticLungs>
+  <PhobosBurns_SettingCausticLungsDesc>Needs smoke inhalation switched on, on the burns and smoke page.</PhobosBurns_SettingCausticLungsDesc>
   <PhobosBurns_SettingCausticSkin>Tox gas: burns the skin</PhobosBurns_SettingCausticSkin>
   <PhobosBurns_SettingCausticImmunity>Tox gas: a heavy dose weakens immunity</PhobosBurns_SettingCausticImmunity>
   <PhobosBurns_SettingCausticImmunityDesc>Only when tox gas is slow-acting.</PhobosBurns_SettingCausticImmunityDesc>

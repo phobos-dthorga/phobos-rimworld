@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.626.0] - 2026-12-31 - Draft
+
+The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default. Radio terminals make radio noise is now named **Computers make radio noise**, and Years the almanac keeps is **Years the almanac and the newspaper keep**; what you chose stays.
+
+### Added
+
+- **Tensions between neighbours and Your colony's wars open from the Diplomacy page too.** They stood on Client states alone, so a colony that had switched client states off had no way to ask for peace.
+
+### Fixed
+
+- **Settings say what they really do**, among them the noise of computers, which desktop computers and server racks make too, what hostile satellites still learn with their raids off, and what a world war grows from.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.625.0] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. How much war there is in the world is asked by the owner's card "Yes, four answers", and only without RimPacts. No setting is added, removed or given a new default.

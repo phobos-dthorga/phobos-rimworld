@@ -11,37 +11,15 @@ public enum GasSource
     Own,
 }
 
-/// <summary>The player's override on the owner's rule.</summary>
-public enum GasSourceMode
-{
-    /// <summary>Existing effects where present, own gases where nothing exists (the owner's rule).</summary>
-    Automatic,
-    /// <summary>Every framework gas runs, even where an existing effect covers it.</summary>
-    AlwaysOwn,
-    /// <summary>Own gases off; consumers fall back to inference.</summary>
-    ExistingOnly,
-}
-
 /// <summary>
 /// The owner's rule (4 Nov 2026): reuse an existing gas or effect where one is present; add our own only where its value is
-/// greater than inference could give or nothing exists to infer from; keep a manual override. Game-free.
+/// greater than inference could give or nothing exists to infer from. The player's override went in Framework 0.1038.0 (the owner's card of
+/// 31 Dec 2026): of all the gases, only a fire's carbon monoxide is a choice, and it has its own setting. Game-free.
 /// </summary>
 public static class SourceRule
 {
-    /// <param name="mode">The player's setting.</param>
     /// <param name="existingPresent">Whether an existing gas or effect covers this gas right now.</param>
-    /// <param name="alwaysOwn">The gas Def's pin: this gas is always ours, whatever the mode.</param>
-    public static GasSource Decide(GasSourceMode mode, bool existingPresent, bool alwaysOwn)
-    {
-        if (alwaysOwn) return GasSource.Own;
-        switch (mode)
-        {
-            case GasSourceMode.AlwaysOwn:
-                return GasSource.Own;
-            case GasSourceMode.ExistingOnly:
-                return existingPresent ? GasSource.Existing : GasSource.None;
-            default:
-                return existingPresent ? GasSource.Existing : GasSource.Own;
-        }
-    }
+    /// <param name="alwaysOwn">The gas Def's pin: this gas is always ours.</param>
+    public static GasSource Decide(bool existingPresent, bool alwaysOwn) =>
+        existingPresent && !alwaysOwn ? GasSource.Existing : GasSource.Own;
 }

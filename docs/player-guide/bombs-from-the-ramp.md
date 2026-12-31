@@ -66,3 +66,4 @@ cluster bombs at most.
 <!-- guide covers: PhobosRampRack_FireBomb, PhobosRampRack_ClusterBomb at fire-bombs-and-cluster-bombs -->
 <!-- guide covers: PhobosRampLoad_DrumPallet at fuel-drums -->
 <!-- guide covers: PhobosRampBomb_MediumCase, PhobosRampBomb_HeavyCase, PhobosRampBomb_MassiveCase at very-large-bombs -->
+<!-- guide covers: PhobosUnexplodedBomblet at fire-bombs-and-cluster-bombs -->

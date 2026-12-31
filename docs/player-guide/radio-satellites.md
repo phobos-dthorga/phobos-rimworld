@@ -8,7 +8,7 @@
 - **A tall mast hears worst straight overhead.** Build one antenna for the ground and one for the sky, on the same coax.
 - **A geostationary satellite needs a tracking beam or a dish at home**, not a mast, a whip or a sky antenna.
 - **A satellite must be over both ends at that moment.** Press **Show passes**.
-- **The planet turns under a satellite** (from Radio 0.235.0): its path moves west each lap and repeats each day, so a place sees it a few times a day, not every lap. Unbroken cover takes several. A place nearer a pole than its orbit tilts never sees it.
+- **The planet turns under a satellite**: its path moves west each lap and repeats each day, so a place sees it a few times a day, not every lap. Unbroken cover takes several. A place nearer a pole than its orbit tilts never sees it.
 - **Satellites age**, and what one holds when its battery fails is lost (a setting, on).
 - **Without power or under a roof**, a beam or dish hears next to nothing.
 
@@ -21,7 +21,7 @@
      bring only that kind. On **any satellite**, as every silo starts, they bring whichever is nearest to them.
    - **A satellite with upgrades still in its queue is not loaded.** Finish them, or take them out of the queue; the silo says when it waits for this.
    - One already inside stays until it is launched or unloaded.
-   - **Unload satellite** on the silo takes it out and sets it down beside it, with everything fitted to it (from Radio 0.549.0). Colonists then
+   - **Unload satellite** on the silo takes it out and sets it down beside it, with everything fitted to it. Colonists then
      load nothing there until you pick a load again under **Load**, or switch automatic refuelling back on.
    - **Unload fuel** is a button of its own, where the rocket needs propellant (with [D'thorga Chemistry](chemistry.md)). Haulers carry the
      flasks out. **While it is on, nothing comes in and nothing launches from that silo.** Switch it off to fill it again.
@@ -35,7 +35,7 @@ open launch control, and the numbers show over the silos on the map.
 
 ### Launch control
 
-**Launch control** (from Radio 0.538.0, in place of the planner) is one panel for every pad and silo, and every launch you plan. Open it
+**Launch control** is one panel for every pad and silo, and every launch you plan. Open it
 with **Launch control** on a satellite, a silo or the passes window, with **the launch button among the small buttons at the foot of the
 world map**, or from a home's **Launch** tab on the world map.
 
@@ -45,7 +45,7 @@ world map**, or from a home's **Launch** tab on the world map.
   satellite is over the chosen place; and a lane for each satellite, marked with **the day its battery will be worn**. Launch its
   replacement before then. Other factions' satellites you know of have lanes too, in red. On the world map, each satellite's track for its
   next two laps and its footprint now are drawn on the globe.
-- **Choose which satellites you see** (from Radio 0.540.0) at the right of the day buttons. **Show: 10 of 17** says how many are drawn on the
+- **Choose which satellites you see** at the right of the day buttons. **Show: 10 of 17** says how many are drawn on the
   globe, the flat map and the timeline; it is amber while a satellite that still works is hidden. Press it for every choice, and hold the
   mouse over any of them to read what it does.
   - **Worn-out satellites are hidden at first.** One that starts to work again comes back by itself.
@@ -62,7 +62,7 @@ world map**, or from a home's **Launch** tab on the world map.
   loaded, fuelled, powered and under open sky, with the first problem in words; what it holds, or **empty**; and the time to its next launch.
   **Click a pad to unload it**: under the board are **Unload satellite** (or **Take out its load**, for a missile or a boat's tube) and **Unload fuel**.
 - **The weather can hold a satellite's launch**: lightning over the map, a flashstorm's too, and for 30 minutes after it; wind over 30 knots; or a hard frost.
-- **Strike and interceptor silos are there too** (from Radio 0.539.0). An interceptor silo's tile names the radar it fires on, and says **no
+- **Strike and interceptor silos are there too.** An interceptor silo's tile names the radar it fires on, and says **no
   radar** when nothing watches your sky. It fires by itself, so there is nothing to plan.
 - **Boat**: a page for [a boat with launch tubes](strategic-submarine.md#her-page-in-launch-control), while you have one.
 - **The Launch tab** on the world map lists a home's pads, or a boat's tubes, with their worst light and the time to the next launch. A satellite's tab gives
@@ -320,4 +320,7 @@ satellite may carry all three, and its picture shows the radar first, then the i
 
 <!-- guide covers: PhobosRadio_Satellite*, PhobosRadio_LaunchSilo, PhobosRadio_RocketTelemetryRadio -->
 <!-- guide covers: PhobosRadio_SatelliteRecon* at recon-pictures -->
-<!-- guide covers: PhobosRadio_HandBeam, PhobosRadio_TrackingBeam* at antennas-for-the-sky -->
+<!-- guide covers: PhobosRadio_TrackingBeam* at antennas-for-the-sky -->
+<!-- guide covers: PhobosRadio_SkyAntenna*, PhobosRadio_BounceArray, PhobosRadio_SatelliteDish at antennas-for-the-sky -->
+<!-- guide covers: PhobosRadio_SatelliteManpack, PhobosRadio_HandBeam at on-the-road -->
+<!-- guide covers: PhobosRadio_SatelliteDazzler, PhobosRadio_SatelliteMissile, PhobosRadio_SatelliteMissileLauncher at other-factions-satellites -->

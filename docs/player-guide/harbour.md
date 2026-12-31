@@ -190,3 +190,7 @@ Every figure here (the work, the costs, the power and the rates) is a first choi
   **left on a far shore**, cargo by sea **taken aboard** and **delivered**, a **gale** a board warned of, a boat **lost**, and the boats that
   **called**, **sailed for home** or **turned back**.
 - Moving about the harbour unmoored writes nothing.
+
+<!-- guide covers: PhobosVehicles_DryDockGate, PhobosVehicles_DockPumpSet, PhobosVehicles_DockGateSection, PhobosVehicles_DockBasin, PhobosVehicles_DockFloor at the-dry-dock -->
+<!-- guide covers: PhobosVehicles_MooringPost at the-mooring-post -->
+<!-- guide covers: PhobosVehicles_HarbourBoard at the-harbour-board -->

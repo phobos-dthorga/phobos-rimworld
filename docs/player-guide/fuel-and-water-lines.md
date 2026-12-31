@@ -47,7 +47,7 @@ driving it. Water needs Dubs Bad Hygiene. [Back to the guide](README.md).
 ## When it breaks
 
 - **Pipes seldom break by themselves**: they rust slowly, and no storm reaches them. **Go over this fuel line** with a caravan makes them as good as new.
-- **Enemies near it may cut it**, if you have switched on **Enemies cut power lines** in D'thorga Framework's settings. Their fires are the ones to fear.
+- **Enemies near it may cut it**, if you have switched on **Enemies cut your lines and cables** in D'thorga Framework's settings. Their fires are the ones to fear.
 - **What was in the broken tile runs out**, with some from either side. Clean the puddles at home before anything lights them.
 - **Mend it** with a caravan: 20 steel for a tile.
 

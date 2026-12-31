@@ -144,7 +144,7 @@ Its parts: **Its land**, **On the air**, **What it saves for**, **With us**, **I
 | Put a satellite over us | You have a satellite silo. It is a town you order mail from, with no ground way between you, that gets your news. At most every 60 days | **Launch one that passes over the town within 60 days**: 500 silver by drop pod, +5 goodwill, and it **holds your mail from then on**, whatever its people think of you. [Launch control](radio-satellites.md#planning-a-launch)'s What for step shows which towns are short, and its trial whether a launch would pass over them |
 | A notice: **somebody missing**, **goods lost on the road** or **outlaws wanted** | Friendly, within 20 tiles of a home. Every 8 days at most | **We will look** makes it one of the game's own quests (a downed refugee, an item stash or a bandit camp). **If it ends well, +5 goodwill** |
 | Its doctor asks yours for advice | Friendly, within 30 tiles of a home, and your best doctor knows **at least 3 levels more** of Medicine. Every 12 days at most | **Send our advice**: your doctor **learns 800 Medicine experience**, and the reply shows the patient's chance. **3 to 6 days later** the town writes how they fared: **if they lived, 4 goodwill**; if not, nothing lost |
-| It asks for its people back | 1 to 10 days after you beat its raid, while you hold any of them prisoner. Needs D'thorga Framework's setting **A beaten raid weakens the town it came from** (on by default) | You answer by doing, not by letter. **For silver**: they walk out, and the town sends **half their worth** by drop pod. **For goodwill**: **4 goodwill each, 15 at most**, beside what setting a prisoner free brings. **One for one**, only when that faction holds one of yours: theirs walk out and **yours comes home** |
+| It asks for its people back | 1 to 10 days after you beat its raid, while you hold any of them prisoner. Needs D'thorga Framework's setting **Towns feel their losses** (on by default) | You answer by doing, not by letter. **For silver**: they walk out, and the town sends **half their worth** by drop pod. **For goodwill**: **4 goodwill each, 15 at most**, beside what setting a prisoner free brings. **One for one**, only when that faction holds one of yours: theirs walk out and **yours comes home** |
 | It would hire your vehicles: a load of chemfuel, water or stone, spare parts, or hours of work on site | Friendly, within 32 tiles of a home. Every 10 days at most. **Never without a vehicle that can do the work**, or with **How often settlements offer contracts** at **never** (Vehicle Systems settings, Cabs, camps and caravans) | **Yes** takes the work, as accepting it in the Quests tab would, and the pay is shown there. **No** costs nothing |
 | A city or large town offers to teach one of yours a trade (crafting, construction, medicine, cooking, plants, intellectual or artistic) | It knows you. At most every 60 days | **We will send someone** promises a caravan there within **20 days**. **Each day a caravan of yours stays at the town**, its colonist keenest on that trade (the least able first) learns it, for up to **15 days**. Nobody coming breaks the promise |
 | A village asks to send a youngster to learn here | The same | **Yes, send them** brings friendly visitors from the village, and **+6 goodwill** |
@@ -304,6 +304,17 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **A round letter** goes from home to home | Every 15 days, with two or more homes with stations. The home the others report to starts it | Each home adds a line and everyone there reads it (+2 for 4 days). Back whole where it started: +3 for 4 days. It follows **Who writes** for the home that starts it |
 | **News of a life**: a baby, a wedding or a death at a home with a station | By itself, to the partner, family and friends at your other homes with a station | A birth: +5 mood for 6 days to each who reads it. A wedding: +4. A death: **two or more who read it together grieve with company**, +3 for 6 days; one alone gets nothing more. Births need Biotech |
 
+## The field laptop: your mail at camp
+
+**One person carries the colony's whole mail with them.** Make a **field laptop** at the fabrication bench (after Fabrication and local radio) and put it in
+a colonist's inventory, together with a **hand-held or manpack radio**.
+
+- **At a camp**, or any place of yours without a working station, select them and press **Open the mail**: read, write, and ask the towns ahead for prices.
+- **On the move the button is greyed**: make camp first.
+- **The mail goes by their own radio**, so its reach is theirs. It keeps going with the laptop shut.
+- **The battery lasts about a day and a half of use.** Set the laptop down beside a power conduit, or anything powered, and it charges in about four hours.
+- **It needs neither hearing nor speech**, so a colonist who cannot talk can do it.
+
 ## How fast data runs
 
 **The link window's "Data, sending" and "Data, receiving" say how fast files would move, each way.** A clearer signal is faster.
@@ -380,7 +391,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 
 **A [power line](power-lines.md) is a slow data link too**, 1,200 bits a second at any length, for a home with a transformer, a radar site, a repeater on its way and a town that takes your power.
 
-**An old line hums on HF** where it ends or passes: 3 dB more each year nobody has seen to it, 12 at most. A caravan's **Go over this line** silences it. It never hums with **Power lines wear, and storms bring them down** off.
+**An old line hums on HF** where it ends or passes: 3 dB more each year nobody has seen to it, 12 at most. A caravan's **Go over this line** silences it. It never hums with **Lines across the world map wear and fall** off.
 
 ## Between your own homes
 
@@ -459,3 +470,8 @@ A town that gets one is 4 goodwill happier, once. **It works only once it is the
 - **To another home** (in **Write**): the bag is packed beside your station. Take it there. **Unpack** takes it all out again while still at home.
 
 **A mailbag that is lost is lost with what is in it.**
+
+<!-- guide covers: PhobosRadio_BookCopy, PhobosRadio_RecordedLesson, PhobosRadio_WorkedDrawings at between-your-own-homes -->
+<!-- guide covers: PhobosRadio_CodeBook at sealed-letters-and-false-ones -->
+<!-- guide covers: PhobosRadio_Mailbag at mailbags -->
+<!-- guide covers: PhobosRadio_Laptop at the-field-laptop-your-mail-at-camp -->

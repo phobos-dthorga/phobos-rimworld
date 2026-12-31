@@ -74,6 +74,16 @@ Its mark on the world map and the Quests tab show the time left; an alert at the
 
 Settings: **DX expeditions a year**, **Contest weekends a year**, and **Contests crowd the HF bands**. An HF antenna busy with a contest cannot carry another call.
 
+### Off the trails of meteors
+
+**A station that sends weak-signal digital on 2 metres can reach towns 400 to about 2,240 km away**, by bouncing short pings off meteor trails.
+
+1. **Right-click the station with a colonist**: **Work meteor scatter with** the best town open now.
+2. Let them work: 15 minutes to an hour. The card says **By meteor scatter**.
+
+- **The station's pane says how many far stations are open.** Dawn brings about four times as many meteors as dusk. A beam and an amplifier open more.
+- **Three meteor showers a year**, on days of your world's own, bring ten times as many. A letter comes the evening before: **be at the radio for it.**
+
 ## SSTV pictures
 
 **Swap pictures over the radio, as slow-scan television.** The station needs the **digital interface**.
@@ -85,3 +95,7 @@ Settings: **DX expeditions a year**, **Contest weekends a year**, and **Contests
 - **A swap with a faction gives 1 goodwill**, once a day. Friends send pictures too.
 
 **The picture album** (Log tab, **Pictures**) keeps 60. **Print and frame** has somebody with Radio watch print one: a **framed SSTV picture**, beauty 12.
+
+<!-- guide covers: PhobosRadio_QslWall, PhobosRadio_QslCard at qsl-cards -->
+<!-- guide covers: PhobosRadio_AwardPaper, PhobosRadio_QslCertificate at awards -->
+<!-- guide covers: PhobosRadio_SstvPrint at sstv-pictures -->

@@ -21,6 +21,8 @@ road](vehicles-on-the-road.md).
   where it is going.
 - **Run engines**, on a stopped caravan held back by its air brakes or hydraulics, idles every engine until the air is up; a convoy
   with somewhere to go then sets off by itself.
+- **Another faction's land slows you by a fifth, and holds you for 2 hours at its border**, without a passage treaty or an alliance
+  ([territory](client-states.md#territory)). The route is not planned round it.
 - **The vehicle's systems keep running**: the three tabs work on a caravan, wear goes on, and a night heater keeps an engine warm at
   camp ([cold starts](vehicle-systems.md#cold-starts)).
 - **Repair**, in a stopped caravan with a mechanic: the parts can be anywhere in the convoy's cargo.
@@ -157,7 +159,7 @@ away from towns, one job a vehicle at a time; driving on ends it.**
 **The people of a friendly town work on your vehicles there, for nothing but time.**
 
 1. **Somebody must ask**: anyone aboard who can talk. With nobody aboard, press **Call** first (D'thorga Signals and Society).
-2. Select the convoy there and press **Ask the townsfolk**, then pick a job. The list says why a job cannot be done now.
+2. Select the convoy there and press **Ask the people here**, then pick a job. The list says why a job cannot be done now.
 3. **Keep the vehicles there until it is done**: driving one off stops the work with nothing done. The same button stops work in hand.
 
 | Job | How long |
@@ -169,3 +171,6 @@ away from towns, one job a vehicle at a time; driving on ends it.**
 | **Repair** the first job whose parts are aboard, by a mechanic with Construction 10 (not tuning-rig work) | A game hour; ask again for the next |
 
 A supply run waits by itself.
+
+**A travelling merchants' guild** (Vanilla Factions Expanded - Medieval 2) does all of this too. A convoy there can also trade by radio and
+offer gifts, and buy or sell a tanker's load at the guild's own prices.

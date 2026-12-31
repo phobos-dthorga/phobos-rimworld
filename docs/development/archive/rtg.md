@@ -69,7 +69,7 @@ picture. Every figure is authored [A].
 ## The generators, as built
 
 **D'thorga Framework 0.441.0** [O: in the Framework, so that no mod is needed for it], rows 1291 to 1296. How to use them is in the
-[player guide](../../player-guide/getting-started.md#radioisotope-generators).
+[player guide](../../player-guide/home-power-and-machines.md#radioisotope-generators).
 
 ### What the owner chose, 4 Dec 2026
 

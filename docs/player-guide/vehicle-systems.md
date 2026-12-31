@@ -164,6 +164,10 @@ A vehicle with a fault shows it on the map too. **The colour of its smoke says w
 - **Moving vehicles show how hard they work**: exhaust that grows with the load (white from a cold engine on a freezing morning),
   dust, mud, snow or spray behind the wheels, ruts on soft ground and snow, and their lamps.
 - **Paving, floors and bare rock throw up nothing**, so a paved yard or helipad stays clear.
+- **Hazard lamps flash on a broken-down vehicle** in the open: a fault stops it, its tank is dry, or it will not start. They are never switched off to
+  save the battery; if it runs low, you are told once to get it going or tow it home.
+- **It signals before a sharp turn**, and a crewed vehicle's cab glows at night.
+- **An aircraft with a failed engine trails grey smoke**, and a burning one thick black.
 - **The setting Vehicle effects** (vehicle settings, Effects section) is **Full** to start; **Light** keeps every fault's sign but
   thins the rest; **Off** draws nothing.
 
@@ -208,6 +212,17 @@ More on some of these:
   deep cold** on.
 - **Running hours.** The engine counts as running while the vehicle is drafted, moving in a caravan or flying, with fuel aboard.
   Idling counts as half the work.
+
+### Hydraulics that work
+
+The [Talus, Kelly and Datum](ore-trucks.md), the [excavator](excavator.md) and the dry dock's gate work by hydraulics:
+
+- **The oil warms as they work** and cools at rest. The filter clogs over the hours, and the hoses age, faster when hot.
+- **Hot oil, a clogged filter or low oil slow the work.** Too hot or blocked, it rests until the oil cools or a mechanic services it.
+- **A worn hose weeps, then bursts.** The oil puddles beside the machine **and can catch fire**.
+- **A hydraulic service does the whole job**: oil, filter and hoses.
+- Two settings (D'thorga Framework, General): **How hard hydraulics run** (as built, half or twice) and **Oil from a burst hose** (a puddle that burns,
+  one only to clean up, or none).
 
 ## Services and top-ups
 
@@ -433,3 +448,8 @@ single tower fills a 4-8-4.
 How the systems work underneath, for the curious, is in the reference pages: [engines and
 drivetrain](../development/systems/engines-and-drivetrain.md), [power and machines](../development/systems/power-and-machines.md)
 and [vehicle damage](../development/systems/vehicle-damage.md).
+
+<!-- guide covers: PhobosVehicles_TyreSet, PhobosVehicles_TrackSet, PhobosVehicles_BrakePadSet, PhobosVehicles_ClutchKit, PhobosVehicles_ServiceKit, PhobosVehicles_DriveBelt, PhobosVehicles_HotSectionKit at services-and-top-ups -->
+<!-- guide covers: PhobosVehicleSystems_JumpStartKit at jump-starting -->
+<!-- guide covers: PhobosVehicleSystems_BoosterPack at booster-packs -->
+<!-- guide covers: PhobosVehicleHookUp at charging-from-the-grid -->

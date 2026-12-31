@@ -14,6 +14,7 @@ less. The page also covers raids: where one came from, why, who warns you, and m
 - **Any comms console will do**, a gravship's own too. A gravship needs no vehicle and no radio of ours built, only one of those
   three mods active.
 - **It costs goodwill, never silver.** The price is shown before you choose.
+- **Raiders who get home remember where your stores are**: see [a raid being planned](#a-raid-being-planned).
 - **Two ways to be helped.** They **send a mechanic**, who costs more and does it for you, or they send the parts alone: then keep
   somebody who can do construction work for a breakdown, and a hauler for fuel.
 - **Parts you already have on that map are not brought.** Parts you have **forbidden** do not count as yours, so unforbid them first.
@@ -253,6 +254,21 @@ letter: a radar's count, a radio's name for them.
 - **You know who they are from the start** when you had already heard that town gather for this very raid.
 - **Raids by air or drop pod** are [the radars' work](radar.md).
 
+## A raid being planned
+
+With **Enemies plan their raids** on (the default), an enemy town with something against you gathers for a raid over some days. The world map's
+pane of that town says so once you know, and a quiet message tells you if it breaks up.
+
+**You can spoil it:**
+
+- **Attack the town.** What you destroy or take there sets the gathering back, and with less than half left it disperses. They count your
+  attack as a wrong done to them.
+- **Beat their raids and destroy their vehicles**: that slows it too.
+- **End the cause**, such as a town of theirs you hold.
+
+**Do not let raiders go home.** Those who get away tell their people what you own, for sixty days: how rich your home is, and where its food,
+fuel and best stores lie. **Pirates may come back for it, and a planned raid then makes for those stores.** Down them, capture them, or hide little.
+
 ## Meeting a raid on the road
 
 **A raid you were warned of that comes on foot from a town is on the world map while you wait for it.** With **Enemies plan their raids** on
@@ -300,7 +316,7 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | --- | --- | --- |
 | **Other factions can be asked to help with a breakdown** | Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it | On |
 | **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
-| **A beaten raid weakens the town it came from** | Off, a town's losses are not counted, its defenders stay whole, and the vehicles it keeps are not counted either. On, with VehicleRaid Framework, a raid brings only vehicles its town has at home, and towns take up the vehicles of a mod you add little by little: when one lost is replaced, and by trading one, each about every 15 days; with **Enemies plan their raids** too, what a town loses while it gathers for a raid sets that raid back, or ends it with less than half left | On |
+| **Towns feel their losses** | Off, a town's losses are not counted, its defenders stay whole, and the vehicles it keeps are not counted either. On, with VehicleRaid Framework, a raid brings only vehicles its town has at home, and towns take up the vehicles of a mod you add little by little: when one lost is replaced, and by trading one, each about every 15 days; with **Enemies plan their raids** too, what a town loses while it gathers for a raid sets that raid back, or ends it with less than half left | On |
 | **Enemies plan their raids** | An enemy with a grudge and a town plans a raid from that town over some days, and you may hear of it, meet it or spoil it. Off, raids come as the storyteller sends them | On |
 | **Land shapes town sizes** | In a world started with it on, towns on good land are more often big, and on poor land small. Off, sizes are drawn as before | On |
 | **Also in worlds already under way** (under it) | The same in a world you were already playing: towns you know may grow or shrink. Off again, their sizes are back | Off |

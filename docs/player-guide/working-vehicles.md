@@ -128,3 +128,5 @@ vehicle, is in [D'thorga Vehicles' README](../../mods/PhobosVehicles/README.md#o
 ## Where to read more
 
 What changed in each version is in [D'thorga Vehicles' changelog](../../mods/PhobosVehicles/CHANGELOG.md).
+
+<!-- guide covers: Phobos_PowerPoint, Phobos_PowerPointLarge at buttons-the-trucks-share -->

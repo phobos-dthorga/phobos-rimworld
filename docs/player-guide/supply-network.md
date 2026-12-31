@@ -28,7 +28,7 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
 
 - **A depot is any tile where goods are left on the world map.** A convoy leaves one by **Tip the load here** (a tipper), by a supply
   run's **deliver** at a bare tile, or by a helicopter's **leave its load here**. Caravans can collect from it.
-- *More:* [Vehicles on the road](vehicles-on-the-road.md), depots.
+- *More:* [depots](journeys.md#depots).
 
 ### 2. A truck that runs the route
 
@@ -39,7 +39,7 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
    while it waits; it leaves as soon as all is loaded, or with part of it when its time is up.**
 5. **Where it parks**: beside the things on its list, or **Where it parks here** for a spot of your own, so the haulers' walk is short.
 6. **Start the run.** It drives to the map's edge, out across the world map, delivers, and comes home again, round and round.
-- *More:* [Vehicles on the road](vehicles-on-the-road.md), supply runs.
+- *More:* [supply runs](convoys-and-remote.md#supply-runs).
 
 ### 3. Radio reach for a crewless truck
 

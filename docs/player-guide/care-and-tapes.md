@@ -157,3 +157,6 @@ All three are built or fitted from the radio's own build menu.
 - **To another home**: **Mail and data**, your home, then **A tape** (90 kB, free). **A tape with pictures** is 22 MB, and HF never carries it.
 
 In a game already begun, bookcases that take all the game's own books take tapes too.
+
+<!-- guide covers: PhobosRadio_TapeShelf, PhobosRadio_TapeRecorder at the-shelf-the-recorder-and-its-camera -->
+<!-- guide covers: Phobos_Tape, Phobos_TapeWallet at keeping-tapes -->

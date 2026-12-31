@@ -71,6 +71,20 @@ Both turn to fit a room. Build them from the **D'thorga** tab of the Architect m
 **Its line says what it gives, how much of that is in use and what it burns**, for example "Giving 5,000 W of 5,000 W; 40% of it in
 use; burning 9 fuel a day".
 
+### Stores by the hatch
+
+**Spares and fuel can wait inside for the next repair.** A stores rack of three stacks stands inside, beside the hatch.
+
+| Way in | How it works |
+| --- | --- |
+| **Load through hatch** (the hall's button) | Choose goods from a list; haulers put them through. **Cancel loading** stops it |
+| **Stores trunk** | A small shelf built against the hall. Set what it takes, as on any shelf: what is stored on it is passed inside |
+| **Fuel feeder** | Built against the hall, it keeps every tank touching it topped up from the fuel stowed inside. A tank you do not let refuel by itself is left alone |
+
+- **A full rack takes no more**: a message or the trunk's own line says so.
+- **What lies on the rack stays there** when the last person leaves. Taking the hall down sets it on the ground.
+- The trunk and the feeder need the generator hall's research.
+
 ## How it reads your power
 
 **The hall reads your whole power line once a look**: what every generator on it gives, what everything draws and what the batteries
@@ -159,3 +173,6 @@ The job keeps its progress when people come and go, and through a save and load.
 - **Removing D'thorga Framework with a hall built** leaves what any removed building leaves. Bring everyone out first.
 
 <!-- guide covers: PhobosFramework_GeneratorHall, PhobosFramework_GeneratorHallLarge, PhobosFramework_GeneratorEngineBlock, PhobosFramework_GeneratorCrankshaft, PhobosFramework_GeneratorAlternator -->
+<!-- guide covers: PhobosFramework_StoresTrunk, PhobosWalkInRack at going-inside-for-a-repair -->
+<!-- guide covers: PhobosFramework_FuelFeeder at its-fuel-by-its-energy -->
+<!-- guide covers: PhobosFramework_HallEngineFlank, PhobosFramework_HallAlternatorEnd, PhobosFramework_HallSwitchPanel, PhobosWalkInWayOut at going-inside-for-a-repair -->

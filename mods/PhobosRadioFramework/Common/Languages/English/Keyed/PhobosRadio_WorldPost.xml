@@ -3,7 +3,7 @@
   <!-- The world writes (Radio 0.196.0; docs/development/radio-mail.md, slice 5). The letters themselves are rule packs, in Defs/Radio/WorldMail.xml. -->
   <PhobosRadio_SectionMail>Mail</PhobosRadio_SectionMail>
   <PhobosRadio_SettingStrangersWrite>Strangers write to you</PhobosRadio_SettingStrangersWrite>
-  <PhobosRadio_SettingStrangersWriteDesc>Now and then somebody you have never heard of writes: a prince with silver to move, a seller of oil for the knees, a newsletter, a parent whose child is ill. Most of it is nonsense, and some of it is true, and it reads the same. Silver is lost only if you send it. Off, only towns, your own people's families and people you have met write to you.</PhobosRadio_SettingStrangersWriteDesc>
+  <PhobosRadio_SettingStrangersWriteDesc>Now and then somebody you have never heard of writes: a prince with silver to move, a seller of oil for the knees, a newsletter, a parent whose child is ill. Most of it is nonsense, and some of it is true, and it reads the same; the postmark is a clue. Silver is lost only if you send it. Off, only towns, your own people's families and people you have met write to you.</PhobosRadio_SettingStrangersWriteDesc>
 
   <PhobosRadioWorldPost_HandedInAt>handed in at {TOWN}</PhobosRadioWorldPost_HandedInAt>
   <PhobosRadioWorldPost_LivesAt>living at {TOWN}</PhobosRadioWorldPost_LivesAt>

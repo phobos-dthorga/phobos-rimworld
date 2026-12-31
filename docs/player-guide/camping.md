@@ -268,3 +268,16 @@ it changes, and it costs the game nothing.
 
 Every setting, with its default, is listed in [D'thorga Framework's README](../../mods/PhobosFramework/README.md#settings); what changed
 in each version is in [its changelog](../../mods/PhobosFramework/CHANGELOG.md).
+
+<!-- guide covers: PhobosVehicleSystems_FridgeUnit, PhobosVehicleSystems_HouseBattery*, PhobosVehicleSystems_SolarPanelKit, PhobosVehicleSystems_PowerInverter at camp-accessories-fridge-house-battery-and-power-outlet -->
+<!-- guide covers: PhobosVehicleSystems_RoofTentKit, PhobosCamp_RoofTent, PhobosVehicleSystems_AwningRoll, PhobosCamp_Swag at camping-awning-roof-tent-and-swags -->
+<!-- guide covers: PhobosVehicleSystems_SideFlyKit, PhobosVehicleSystems_AwningWallKit, PhobosVehicleSystems_RearTentKit, PhobosVehicleSystems_CamperKit, PhobosCamp_CamperBed*, PhobosCamp_Heater at more-tents -->
+<!-- guide covers: PhobosVehicleSystems_CabStereoKit, PhobosVehicleSystems_ReadingLightKit at life-aboard -->
+<!-- guide covers: PhobosVehicleSystems_CrewWaterTankKit at crew-water-tank -->
+<!-- guide covers: PhobosCamp_Lantern, PhobosCamp_PoleLight at camp-lights -->
+<!-- guide covers: PhobosCamp_KitchenBox, PhobosCamp_Table, PhobosCamp_Stool at kitchen-box-table-and-stools -->
+<!-- guide covers: PhobosVehicleSystems_DeckTentKit, PhobosCabinBed* at the-deck-tent -->
+<!-- guide covers: PhobosCamp_CabBunk at sleeping-on-the-road-cab-bunks-and-driving-through-the-night -->
+<!-- guide covers: PhobosCamp_SleepInducer at a-sleep-machine-at-camp -->
+<!-- guide covers: PhobosCamp_AwningPole at camping-awning-roof-tent-and-swags -->
+<!-- guide covers: Phobos_CanvasWall, Phobos_CanvasDoor at more-tents -->

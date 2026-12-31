@@ -63,6 +63,9 @@ static class DiplomacyPage
         if (chosen != null && !factions.Contains(chosen)) chosen = null;
         chosen ??= factions.FirstOrDefault();
         var list = new Rect(area.x, area.y, ListWidth, area.height);
+        // The world's tensions and the colony's own wars (Radio 0.626.0): here too, since the Client states page goes with its setting and peace is
+        // asked for in the second.
+        list.yMin = ClientsPage.WarButtons(list, list.y);
         if (factions.Count == 0)
             using (new TextBlock(GameFont.Small, KitColours.Quiet)) Widgets.Label(list, "PhobosRadioDiplomacy_NoFactions".Translate());
         else

@@ -164,3 +164,4 @@ The fittings other aircraft take go on it too: [safer fuel tanks](vehicle-damage
 <!-- guide covers: Phobos_AC130U at read-this-first-gotchas -->
 <!-- guide covers: PhobosHung_BombSmallGuided at its-bombs -->
 <!-- guide covers: PhobosHung_MissileGriffin at its-missiles -->
+<!-- guide covers: window aircraft-sales at getting-one -->

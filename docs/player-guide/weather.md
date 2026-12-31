@@ -134,3 +134,5 @@ midwinter**, before it says anything; until then the station's page says it is s
 a colony's first eight days still have no storms. Taking an instrument down and setting it up again does not change what comes.
 
 **Something unnatural holds the weather as it is** means that something forces the sky, such as a weather controller. There is no forecast until it lets go.
+
+<!-- guide covers: PhobosWeather_Barometer, PhobosWeather_Screen at setting-it-up -->

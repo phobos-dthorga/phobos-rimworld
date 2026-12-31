@@ -131,3 +131,6 @@ Intellectual and is in a better mood.
 **A researcher in trouble may send you a sealed envelope**, once: [open it if their town falls](radio-mail.md#the-world-writes-to-you), and you find them again.
 
 **To put papers in a folder**: select one, press **Papers**, tick two or more, then **New folder**. A folder holds 24 and takes one place on a shelf. **If it burns, its papers burn with it.**
+
+<!-- guide covers: PhobosRadio_JointCase at how-to-begin -->
+<!-- guide covers: PhobosRadio_JointPaper, PhobosRadio_PaperFolder at papers-and-folders-to-keep-them-in -->

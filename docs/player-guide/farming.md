@@ -1,7 +1,8 @@
 # Farming
 
 **D'thorga Farming** adds machines that work your fields: mark a growing zone as a paddock, and tractors plough and sow it while a
-combine harvester cuts it, row by row by themselves, emptying its grain into a chaser bin. [Back to the guide](README.md).
+combine harvester cuts it, row by row by themselves, emptying its grain into a chaser bin. Fields can be tested, limed and fed
+whether or not you have a machine. [Back to the guide](README.md).
 
 ![A combine harvester and a tractor in a golden wheat field at dusk, a farmer at the fence](../../mods/PhobosFarming/About/Preview.png)
 
@@ -37,7 +38,7 @@ grain fronts cut cereals, pulses and oilseeds only: potatoes, hay and cotton sta
 
 ## Using it
 
-**Ploughing and sowing**
+### Ploughing and sowing
 
 1. **Research tillage and sowing** (D'thorga tab), and **articulated tractors** for the T400. Build a **Thane** tractor and an
    implement under **Architect > D'thorga > Farming**: every Thane and the cultivator come in two models, under one button.
@@ -54,7 +55,7 @@ grain fronts cut cereals, pulses and oilseeds only: potatoes, hay and cotton sta
 **Hands use seed too** (a setting, off by default): on, a colonist sowing grain, peas, oilseeds or corn by hand first takes a handful
 from a stockpile, and will not sow that crop without it. Keep some of each harvest back.
 
-**Harvesting**
+### Harvesting
 
 1. **Research mechanised harvesting** (D'thorga tab), and **grain storage** for the silo. Build the **Reaper combine harvester** and a
    **Garner chaser bin** under **Architect > D'thorga > Farming**.
@@ -80,7 +81,9 @@ from a stockpile, and will not sow that crop without it. Keep some of each harve
 | Thane T60, T130, T400 | Tractors, small to large; the T400 bends in the middle | Implements on the linkage, carts on the drawbar |
 | Sillion plough, Tillman cultivators, Coulter drill | Implements, 1 to 4 cells wide, wider with wing extensions | The drill holds 1.5 tonnes of seed |
 
-**Caring for the soil** (up to three tenths more from a harvest)
+## Caring for the soil
+
+Cared for in full, a field gives up to three tenths more from a harvest.
 
 **Field care is on by default and never takes anything away**: a paddock nobody cares for gives what the plain game does. Each step
 wants goods in a stockpile and growers with time, and **nothing happens until you press its button**.
@@ -116,6 +119,8 @@ within the hour, and wet soil makes crops grow faster, never slower. Any growing
 Hygiene it fills Dubs' own irrigation (its **Rain irrigation** option must be on too), which dries as Dubs dries it; without it, our
 own figure dries over the following hours.
 
+### Straw and hay
+
 **Straw**, where a crop leaves any, lies in heaps where each row ends; fit the **straw chopper** to chop it into the field instead.
 Only straw is chopped: a second product people can eat is always kept.
 
@@ -123,7 +128,7 @@ Only straw is chopped: a second product people can eat is always kept.
 default): grains, peas, chickpeas, canola, corn, sunflowers and haygrass. Cabbages, fruit, potatoes and flowers give none. Turn it off
 for hay from every plant, as its author made it.
 
-**The wood chipper and its chips**
+## The wood chipper and its chips
 
 1. **Research electricity** and build a **wood chipper** under **Architect > D'thorga > Farming**. It is 3 by 2 cells, and its
    colonist stands in front of the feed tray, bottom left. It needs 1.5 kW while it works, and a little at rest.
@@ -141,7 +146,7 @@ for hay from every plant, as its author made it.
 6. **The wood chipper is very loud.** Sleepers in the rooms near it wake, and colonists working right beside it get a small bad mood.
    Another room hears much less of it.
 
-**Mulch**
+## Mulch
 
 **Select a growing zone and press Mulch** (on its Soil tab too, with field care on). Growers spread wood chips over the field, a
 log's chips to a square, and top them up when half have rotted away. The button's tooltip says how much of the field is covered and
@@ -152,99 +157,21 @@ what a full cover adds there.
   earns most in dry country and nothing where rain is plenty. As the chips rot over a few seasons they become humus; while fresh
   they hold back a little nitrogen, which they give back as they rot.
 
-**Pulp and paper** (with D'thorga Framework and Signals and Society; the colony gazette's paper)
+## Pulp for paper
 
-1. **Make wood pulp.** With nothing built, add **Beat pulp by hand** at a **crafting spot** or a **stonecutter's table**: 10 logs make 6
-   units of **wood pulp**, slowly. Or build a **pulp vat** under **Architect > D'thorga > Farming** (no research, no power): its
-   **Beat pulp** bill grinds 10 units of wood chips into 9 of pulp. A colonist turns its crank; the **vat motor** upgrade (after
-   Electricity) turns it two and a half times as fast while it has power, and the crank takes over when the power goes. **With Dubs Bad
-   Hygiene the vat needs plumbing with a water tower**, beneath it or against its side: its bills wait without water. The vat can be
-   heard too: build it away from bedrooms, or with a wall between. **Its roll wears**: after about 60 hours of work it grinds slower, and a
-   builder fits new ribs (10 steel).
-2. **Press it.** Build a **paper press** under **Architect > D'thorga > Radio**: **Press paper** turns 10 units of pulp into 10 of
-   **wet paper**.
-3. **Hang it to dry.** Build a **drying rack** (3 by 1). Haulers bring wet paper to it and take the newsprint to storage by
-   themselves. It dries into **newsprint** in about a day in a mild room, faster where it is warm, slowly in the cold, and **never in
-   the rain** on an unroofed rack. Select a stack to see how dry it is and how long is left.
-4. **Keep it moving.** Pulp goes mouldy in about ten days and wet paper in about six unless kept cold, and wet paper left in a heap
-   never dries.
-5. **Newsprint** burns wherever logs do, a unit as long as a log.
+**A pulp vat** turns wood chips into the pulp that paper is made of. Build it under **Architect > D'thorga > Farming**: no research, no power.
 
-**The colony's newspaper** (Signals and Society; the colony gazette)
+- **Beat pulp** grinds 10 units of wood chips into 9 of **wood pulp**. A colonist turns its crank; the **vat motor** upgrade (after
+  Electricity) turns it two and a half times as fast while it has power, and the crank takes over when the power goes.
+- **With Dubs Bad Hygiene the vat needs plumbing with a water tower**, beneath it or against its side: its bills wait without water.
+- **It can be heard**: build it away from bedrooms, or with a wall between.
+- **Its roll wears**: after about 60 hours of work it grinds slower, and a builder fits new ribs (10 steel).
+- **Pulp goes mouldy in about ten days** unless kept cold.
 
-1. **Research Typewriting** (after Smithing), then build a **typewriter desk** under **Architect > D'thorga > Radio**. An issue is due
-   every **five days**; the desk's inspect text says when. Its bills wait until then.
-2. **Make carbon paper**: one newsprint and one log make 4 sheets at a **crafting spot**, slowly, or 5 at a powered **coating bench**
-   (after Electricity), faster.
-3. **Type the issue.** Add **Type an issue with carbons** (one newsprint and one carbon paper: **five copies**) or **Type an issue** (one
-   newsprint: one copy). The editor's **Intellectual** skill decides how many stories fit: three for a novice, up to thirteen for a
-   master. It carries the colony's news, the region's from towns your radio hears, the sky's, and a few notices off
-   [the towns' boards](radio-mail.md#the-towns-boards). The first issue asks you to **name
-   the paper**.
-4. **Read it.** Colonists read copies for recreation: fresh news is a real pleasure **once**; news they have read, or an old copy, gives
-   little. Someone on the front page for a deed, a big kill or a wedding is pleased once it is read, and so are their friends. Select a
-   copy and press **Read the page**, or open the Ledger's **Gazette** page for every issue.
-5. **Old copies** are those two issues on. Copies of one issue stack, up to 25.
+What the pulp is for, from paper to a newspaper of your own, is in [the colony's newspaper](gazette.md) (D'thorga Signals and Society).
 
-| Old copies | What happens |
-| --- | --- |
-| On a **news rack** | It holds the five newest issues only; haulers take older copies away from it |
-| In a stockpile | In its storage tab, under Books, **allow old newspapers** keeps them in or out |
-| As fuel | They **burn as kindling**, a fifth of a log each. Fresh ones are never burnt |
-| **Pulp old newspapers** (pulp vat, with D'thorga Farming) | Turns 25 into 4 wood pulp |
-| **File old copies** | Puts one copy of each old issue in a **newspaper file**, one book on a shelf |
-
-**Other towns' newspapers** (Signals and Society)
-
-Large towns, cities and each faction's main town print papers of their own, if they have industry. **Nothing in them is untrue, but a paper chooses what to print.** Read them in the Ledger's **Towns' papers** page, or from the
-intercept desk's button. No letter tells you that one has come.
-
-| How they come | What you get |
-| --- | --- |
-| **Read on the air**, 18:00 to 22:00 | The front page, friend's or enemy's, if somebody at home is listening |
-| **Swapped** | The whole paper, from each town that takes yours, once for each issue you read out |
-| **From traders** | A copy to buy: the nearest towns', and an enemy's |
-| **From raiders** | A copy on whoever carries their radio |
-
-- **The line under the page says what the paper leaves out**, where your colony knows better. A proud town won't print its losses.
-- **They write about you**: a raid you beat off, a missile of yours, help you gave, a line from your own paper. A colonist named there is proud, and those who read it think a point better or worse of you, once a quadrum at most.
-- Copies are read, racked, burnt and pulped as your own are.
-
-**Printing dozens and hundreds** (Signals and Society; the colony gazette)
-
-1. **Research Duplicating** (after Typewriting and Electricity). The powered **ink and coating bench** makes the supplies:
-
-| Bill | Takes | Makes |
-| --- | --- | --- |
-| **Make lampblack** | 10 chemfuel | 2 lampblack |
-| **Make paraffin wax** | 5 chemfuel | 1 wax |
-| **Grind printing ink** | 1 lampblack and 4 chemfuel | 5 tins |
-| **Wax stencil sheets** | 1 newsprint and 1 wax | 10 sheets |
-
-2. **Type a stencil** at the typewriter desk: when an issue is due it is written onto the stencil; otherwise the stencil is of the newest
-   issue.
-3. **Build a stencil duplicator** under **Architect > D'thorga > Radio** and add **Print copies**. **The bill's count is copies**, up to
-   25 a batch: each batch takes a stencil, a newsprint for each five copies and a tin of ink for each 25. It is cranked by hand; the
-   **duplicator motor** upgrade (after Electricity) turns it two and a half times as fast while it has power. Stencils of issues two newer
-   ones have overtaken are left alone unless you tick **allow stencils of old issues** in the bill.
-4. **Research Rotary printing** (after Duplicating and Machining) for the **rotary press** (3 by 2, 2 kW): up to **200 copies** of the
-   newest issue a batch, on the same paper and ink. **It must stand in a room**, it is **loud**, and it wants **two colonists**: one at
-   the bill, and a second who comes to help by themselves (Crafting work); one alone prints at half the pace.
-   **Printers want looking after**: a duplicator prints slower after about 20 hours of work until a builder cleans its drum, and a press after
-   about 40 until its rollers are covered again (15 cloth, 5 steel).
-5. **Setting**: **The duplicator prints from typed stencils** (on). Off, the duplicator prints the newest issue with no stencil, and the
-   stencil bills are not offered; it takes effect after a restart.
-
-**Selling the paper, and what towns learn from it** (Signals and Society; the colony gazette)
-
-1. **Read it on the evening air**: when a broadcast evening ends, the newest issue was read on it. The colonist on its front page gets
-   their pride, and every friendly town your stations reach by voice (repeaters included) learns the issue.
-2. **Subscribers**: a town that heard it may write asking for the paper. Say yes, and each evening an issue is read on the air while your
-   radio reaches it, it pays **5 to 15 silver** by its size: to your caravan there, into your account with its people, or owed until one
-   of those exists. Each six issues it pays for, its goodwill rises by 1. The Ledger's Gazette page lists them, and stops one.
-3. **Copies to traders**: a town's traders buy **2 to 6 copies of each issue** by the town's size, counted across visits; an old issue
-   sells for a tenth.
-4. **Wanted and for sale**: each issue prints up to three goods you are short of (medicine, food, components, steel, chemfuel, cloth,
-   wood, by what your homes have stored against your people) and your three most valuable stocks. **What the paper asks for**, on the
-   Ledger's Gazette page, sets each good to when short, always or never. A caravan from a town that knows a recent issue brings **a
-   quarter of what its town's shop holds** of each good asked for, and its traders pay **a tenth more** for the goods listed for sale.
+<!-- guide covers: PhobosFarming_WoodChipper, PhobosFarming_WoodChips at the-wood-chipper-and-its-chips -->
+<!-- guide covers: PhobosFarming_PulpVat, PhobosFramework_WoodPulp at pulp-for-paper -->
+<!-- guide covers: Phobos_Tractor*, Phobos_PloughSillion, Phobos_Cultivator*, Phobos_SeedDrillCoulter, PhobosFarming_Seed at ploughing-and-sowing -->
+<!-- guide covers: Phobos_Combine, Phobos_ChaserBin, PhobosFarming_FieldBin, PhobosFarming_Silo at harvesting -->
+<!-- guide covers: PhobosSoilTestKit at caring-for-the-soil -->

@@ -1135,7 +1135,7 @@ public class BuildingContext : MachineContext
 
 /// <summary>
 /// Whether the player chose figures only (Framework 0.629.0; the owner's card of 12 Dec 2026, "Cover buildings too"): the vehicles' setting
-/// "Figures only, no consequences", read by our buildings' machines too. The vehicles fill it; without them there is no such setting.
+/// "Figures only", read by our buildings' machines too. The vehicles fill it; without them there is no such setting.
 /// </summary>
 public static class MachineFiguresOnly
 {

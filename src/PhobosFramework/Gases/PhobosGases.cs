@@ -5,8 +5,7 @@ namespace Phobos.Framework.Gases;
 
 /// <summary>
 /// The one door for every mod that reads or adds a gas. Existing gases and effects come first (the game's gas grid, Combat
-/// Extended's smoke inhalation); the framework's own room gases carry what nothing else does, or everything when the player
-/// overrides. Nothing here mutates a pawn: consumers decide what breathed gas does.
+/// Extended's smoke inhalation); the framework's own room gases carry what nothing else does. Nothing here mutates a pawn: consumers decide what breathed gas does.
 /// </summary>
 public static class PhobosGases
 {
@@ -68,12 +67,17 @@ public static class PhobosGases
     public static void AddOwn(IntVec3 cell, Map map, PhobosGasDef gas, float cells) =>
         MapComponent_PhobosRoomGases.For(map)?.AddGas(cell, gas, cells);
 
-    /// <summary>Where a consumer should read this gas from, under the owner's rule and the player's override.</summary>
+    /// <summary>Where a consumer should read this gas from, under the owner's rule.</summary>
     public static GasSource Source(PhobosGasDef gas)
     {
         bool existing = gas.preferExisting != GasKind.None && ExistingPresent(gas.preferExisting);
-        return SourceRule.Decide(FrameworkMod.Settings.gasSourceMode, existing, gas.alwaysOwn);
+        return SourceRule.Decide(existing, gas.alwaysOwn);
     }
+
+    /// <summary>The gas fires fill a closed room with, or null: none is named, another mod's stands in for it, or the player has switched it off
+    /// (Framework 0.1038.0, "Fires give off carbon monoxide"). It also stands for the air a room's fires have used up.</summary>
+    public static PhobosGasDef? FromFires =>
+        FrameworkMod.Settings.firesGiveCarbonMonoxide && PhobosGasRulesDef.Current.fireCarbonMonoxideGas is { } gas && Source(gas) == GasSource.Own ? gas : null;
 
     /// <summary>Whether an existing carrier or effect covers a gas kind in this game.</summary>
     public static bool ExistingPresent(GasKind kind)

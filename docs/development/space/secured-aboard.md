@@ -144,7 +144,7 @@ comp, the reset job) and `src/PhobosFramework.Plants/TankJolts.cs` (the tanks). 
   building's log. A works' window and the Machine tab say it too.
 - **The one alert moved to the core.** "Machine needs seeing to" and a home's reports of its machines were loaded only with D'thorga Chemistry, since the plants
   became a part of their own (0.958.0). A generator hall or a computer in a game without it was named by nobody.
-- **"Figures only, no consequences" stands trips down too**, as it does every stop. Switched off in a fight, the setting brings a tripped machine back within a
+- **"Figures only" stands trips down too**, as it does every stop. Switched off in a fight, the setting brings a tripped machine back within a
   few seconds.
 - **A tank's damage is dealt as a blow**, so a tank already nearly gone may be destroyed by it, and then bursts by the rule that was there.
 - **For testing**: the dev action "Machine: trip it", anywhere, and "Ship: a ramming of 4 g at the pointer", which is felt as up to 12 g beside it.

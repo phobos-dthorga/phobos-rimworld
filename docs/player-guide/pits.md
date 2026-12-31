@@ -116,3 +116,5 @@ and bulk traders buy and sell both by the hundred, and bulk trade ships briquett
 
 **Give the pit up** on the pit removes it for good. People there set out as a caravan; the coal and silver that lie there are lost.
 **Do this before removing the mod**, or people who live in a pit are left without a place in your colony.
+
+<!-- guide covers: PhobosBrownCoal, PhobosCoalBriquette at what-coal-is-for -->

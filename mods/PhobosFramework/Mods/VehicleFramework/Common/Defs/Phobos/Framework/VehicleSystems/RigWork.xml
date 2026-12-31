@@ -292,7 +292,7 @@
     </comps>
   </ThingDef>
 
-  <!-- The same power point with the larger socket: which one a truck uses is the player's setting (owner, 9 Nov 2026). -->
+  <!-- The same power point with the larger socket: no truck sets it out since Framework 0.1038.0; kept for those standing in a save. -->
   <ThingDef ParentName="PhobosPowerPointBase">
     <defName>Phobos_PowerPointLarge</defName>
     <graphicData>
