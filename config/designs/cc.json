@@ -426,10 +426,21 @@
       "state": "firm",
       "go": "waits",
       "rows": ["CC81-CC83"],
-      "touches": [
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
-        {"repository": "phobos-companion", "path": "src/lib/sessions/"}
+      "pieces": [
+        {
+          "id": "cc-s26.1",
+          "name": "In the tool kit: both sessions' IDs in a handoff, and the report that joins sessions by them",
+          "go": {"date": "2027-01-01", "words": "By card: The parts with no screen now"},
+          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/session_family.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"}],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.388.0"}]
+        },
+        {
+          "id": "cc-s26.2",
+          "name": "The family tree on the Sessions page",
+          "after": ["cc-s26.1"],
+          "go": "waits",
+          "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}]
+        }
       ]
     },
     {
@@ -438,12 +449,21 @@
       "state": "firm",
       "go": "waits",
       "rows": ["CC84-CC90"],
-      "touches": [
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/landing.py"},
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/session_records.py"},
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"},
-        {"repository": "phobos-companion", "path": "src/lib/sessions/"},
-        {"repository": "phobos-companion", "path": "src/lib/home/"}
+      "pieces": [
+        {
+          "id": "cc-s27.1",
+          "name": "In the tool kit: the notices reckoned, the word about a file changed and not named, and every stop of a landing kept",
+          "go": {"date": "2027-01-01", "words": "By card: The parts with no screen now"},
+          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/landing.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/session_notices.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/session_records.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/sessions_report.py"}],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.388.0"}]
+        },
+        {
+          "id": "cc-s27.2",
+          "name": "The notices on Sessions and Home, each with its setting and Not now",
+          "after": ["cc-s27.1"],
+          "go": "waits",
+          "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}, {"repository": "phobos-companion", "path": "src/lib/home/"}]
+        }
       ]
     },
     {
@@ -470,6 +490,23 @@
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"},
         {"repository": "phobos-companion", "path": "src/lib/sessions/"}
       ]
+    },
+    {
+      "id": "cc-s30",
+      "name": "A question left in a session's last words stands under Needs you, with that one sentence and Not now; its reckoning is in the tool kit already",
+      "state": "firm",
+      "go": "waits",
+      "after": ["cc-s25"],
+      "rows": ["CC91-CC95"],
+      "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}]
+    },
+    {
+      "id": "cc-s31",
+      "name": "Asked before: a session whose first message was asked earlier is told so, with the record that answers it; tried on past sessions before it is built",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["CC96-CC99"],
+      "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/asked_before.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"}]
     }
   ]
 }
