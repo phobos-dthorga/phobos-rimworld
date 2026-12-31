@@ -1,0 +1,51 @@
+{
+  "file": "gantry-crane-parts-1.png",
+  "sha256": "99606af9046502dd92918764b4ce8246d6f57b123e4ec26d5271cfcd0dc1b230",
+  "date": "2027-01-01T01:18:39",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate FOUR ORIGINAL game sprites on one sheet, FOUR separate parts of one large yard crane, each seen from straight above. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading and steel only; draw completely different things.\n\nSquare canvas in 2 equal columns and 2 equal rows, one object centred in each, filling about 85 percent of it, with wide clear white between them. Nothing joins them.\nTOP LEFT, a WINCH CART: a square flat steel frame painted a strong warm yellow with four small dark wheels, one half under each corner; on it, side by side, two fat dark grey drums lying from left to right, wound with bright steel wire in neat even turns, and a rounded grey electric motor with cooling fins at the right of them; in its middle a square opening with four steel wires going down.\nTOP RIGHT, a WHEELED BEAM: an upright narrow rectangle twice as high as wide: a heavy straight steel box beam painted the same yellow, with rounded ends; at its upper end and at its lower end a pair of dark steel wheels in a line shows on it through a cut-out; in its middle a wide square bolted plate where a leg stands; a band of slanting black and yellow stripes at each end; a small amber lamp dome near each end.\nBOTTOM LEFT, a HOOK BLOCK: a compact block of two thick yellow steel cheeks, side by side, with three grooved bright steel pulley wheels between them, and one massive dark forged steel hook lying flat below it, its point turned to the right.\nBOTTOM RIGHT, a CONTROL POST: a square concrete base with a bevelled edge; on it a small square steel cabin with a flat muted dark green roof, one small round vent and a short mast with an amber lamp dome on the roof; beside the cabin, at its lower side, an open steel desk with two levers and a stool.\n\nMaterials: strong warm yellow painted steel, dark grey steel, bright steel wire, muted dark green paint, pale worn concrete.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Worn paint, a little rust at the bolts. Not a photograph, not a 3D render, not pixel art.\n\nNo loose cable. No people, text, letters, numbers, logos, dials, gauges, screens or tools. No grass, ground, rails, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    2048,
+    2048
+  ],
+  "request_file": "assets/phobos-chemistry/requests/gantry-crane-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1398,
+    "input_tokens_details": {
+      "image_tokens": 768,
+      "text_tokens": 630
+    },
+    "output_tokens": 3568,
+    "output_tokens_details": {
+      "image_tokens": 3568,
+      "text_tokens": 0
+    },
+    "total_tokens": 4966
+  },
+  "cost_usd": 0.1163,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "2048x2048",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    2048,
+    2048
+  ],
+  "seconds": 62.8,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+      "sha256": "56420e78ff1ac7241a19aedffc697d0a11bfc9b88c30c9c80e6425a49e8321f8",
+      "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading and steel only; do not copy its shape"
+    }
+  ]
+}
