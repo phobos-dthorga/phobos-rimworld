@@ -348,32 +348,40 @@
       "name": "The cell hall: chlorine, caustic soda and hydrogen from brine, by membrane or mercury cells, with salt and brine of our own, bleach and hydrochloric acid",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
-      "waits": ["every piece has its go (31 Dec 2026, by card: \"Cell hall\", second wave); its six pictures are in the one picture order"],
+      "waits": ["the mercury hall alone (hm-s7.5) is not built; it has its go and its two cards"],
       "rows": ["HM50-HM61", "HM72", "HM140-HM176"],
       "pieces": [
         {
           "id": "hm-s7.1",
           "name": "The new substances and goods, each figure through substance-estimate, their pipes and their trade rows",
           "rows": ["HM140", "HM164", "HM167"],
-          "touches": ["mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/", "config/trade-stock.json"]
+          "touches": ["mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/", "config/trade-stock.json"],
+          "tests": ["4246"],
+          "built": [{"mod": "PhobosChemistry", "version": "0.49.0"}]
         },
         {
           "id": "hm-s7.2",
           "name": "Salt and brine: salt pans, a brine well, salt by trade, the saturator and brine treatment, another mod's salt",
           "rows": ["HM141-HM146"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["4230", "4231", "4232"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1055.0"}, {"mod": "PhobosChemistry", "version": "0.49.0"}]
         },
         {
           "id": "hm-s7.3",
           "name": "The membrane hall in two sizes: its cells, current, wear, parts bill and evaporator; its shedding by steps is built, as hm-s7.7 (after hm-s15.3)",
           "rows": ["HM147-HM157"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Machines/", "record: docs/development/machines-and-chemistry/machine-systems.md"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework/Machines/", "record: docs/development/machines-and-chemistry/machine-systems.md"],
+          "tests": ["4233", "4234", "4235", "4236", "4237", "4245"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1055.0"}, {"mod": "PhobosChemistry", "version": "0.49.0"}]
         },
         {
           "id": "hm-s7.4",
           "name": "Chlorine: leaks, vents and bursts always; the absorber and bleach, the acid burner, a chlorine store",
           "rows": ["HM158-HM163", "HM165", "HM166"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["4238", "4239", "4240", "4241", "4242", "4243", "4244"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1055.0"}, {"mod": "PhobosChemistry", "version": "0.49.0"}]
         },
         {
           "id": "hm-s7.5",
@@ -385,7 +393,8 @@
           "id": "hm-s7.6",
           "name": "The words of the four designs the hall supplies, read again: the chlorate cell, the boron refining, the pulp mill and the soap kettle",
           "rows": ["HM165", "HM166"],
-          "touches": ["docs/development/outstanding-work.md"]
+          "touches": ["docs/development/outstanding-work.md"],
+          "built": [{"mod": "PhobosChemistry", "version": "0.49.0"}]
         },
         {
           "id": "hm-s7.7",

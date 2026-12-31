@@ -82,6 +82,8 @@ public sealed class ProcessDevice
     public double MostFull = double.PositiveInfinity;
     /// <summary>Mover: it leaves this many moles of what it takes behind: an overflow pipe at that level.</summary>
     public double LeastMoles;
+    /// <summary>The store that stops it while full, or -1 (Framework 0.1055.0).</summary>
+    public int StopsFull = -1;
     /// <summary>Burner: whether it is alight. Someone lights it; it goes out when its fuel runs out or it is shut off, not when it has banked itself by what it
     /// watches.</summary>
     public bool Lit;
@@ -309,9 +311,13 @@ public sealed class ProcessPlant
         return Math.Min(wanted * Math.Clamp(left / (device.MostBar * PressureBand), 0, 1), Math.Max(0, left / to.BarPerMole()));
     }
 
+    /// <summary>The share of its room at which a store stops what it <see cref="ProcessDevice.StopsFull"/>: short of the brim, for what is still on its way.</summary>
+    const double FullEnough = 0.95;
+
     /// <summary>The share of its rating a device may do by what it watches.</summary>
     double Watched(ProcessDevice device)
     {
+        if (device.StopsFull >= 0 && Vessels[device.StopsFull] is var full && full.AllMoles() >= full.Room * FullEnough) return 0;
         if (device.Watch < 0) return 1;
         double kelvin = Vessels[device.Watch].Kelvin, below = device.WatchBelow;
         if (device.Follows >= 0 && !Devices[device.Follows].Wanted) below = Math.Min(below, device.RestBelow);
@@ -554,11 +560,14 @@ public sealed class ProcessPlant
 
     void Drive(ProcessDevice device, double dt)
     {
+        device.Moved = 0;
         ProcessVessel? from = At(device.From);
         if (from == null || device.Reaction < 0 || device.KilowattHoursPerMole <= 0) return;
         Reaction reaction = Reactions[device.Reaction];
         double extent = Supplied(device, from, reaction, device.Rating * device.Working * Watched(device) * dt / device.KilowattHoursPerMole);
         if (extent <= 0) return;
+        // What keeps step with it (Framework 0.1055.0): the water that goes through a cell's membranes with the sodium.
+        device.Moved = device.Rating > 0 && dt > 0 ? extent * device.KilowattHoursPerMole / (device.Rating * dt) : 0;
         double kilowattHours = extent * device.KilowattHoursPerMole, joules = kilowattHours * KilojoulesPerKilowattHour * 1000;
         ElectricJoules += joules;
         Convert(device, from, reaction, extent, joules);

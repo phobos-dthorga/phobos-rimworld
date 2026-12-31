@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A cell hall's surroundings (Framework 0.1055.0; docs/development/machines-and-chemistry/cell-hall.md): salt dried by the sun, chlorine caught by an absorber, worn seals, bleach. -->
+  <PhobosDrying_Stands>Nothing dries now. The pan needs daylight, warmth and no rain or snow.</PhobosDrying_Stands>
+  <PhobosDrying_Pace>Drying at {SHARE} of a hot clear noon.</PhobosDrying_Pace>
+  <PhobosDrying_NoSaltWater>Needs salt water within {CELLS} cells.</PhobosDrying_NoSaltWater>
+  <PhobosChlorine_CatcherReady>Ready to take in leaking chlorine.</PhobosChlorine_CatcherReady>
+  <PhobosChlorine_CatcherIdle>Cannot take in leaking chlorine now: it needs power and caustic liquor.</PhobosChlorine_CatcherIdle>
+  <PhobosChlorine_SealsLeak>Leaking about {KG} kg of {GOOD} an hour through worn parts: {PART}. Mend them. The gas poisons whoever breathes it.</PhobosChlorine_SealsLeak>
+  <PhobosChlorine_SealsCaught>Leaking about {KG} kg of {GOOD} an hour through worn parts: {PART}. The absorber takes it all in. Mend them soon.</PhobosChlorine_SealsCaught>
+  <PhobosBleach_Faster>{BLEACH} in stock</PhobosBleach_Faster>
+</LanguageData>

@@ -224,6 +224,12 @@
       <li>PhobosPlasticFilm</li>
       <li>PhobosQuicklime</li>
       <li>PhobosUrea</li>
+      <!-- A cell hall's salt and what comes of it (D'thorga Chemistry 0.49.0, HM143). -->
+      <li>PhobosSalt</li>
+      <li>PhobosChlorine</li>
+      <li>PhobosCausticSoda</li>
+      <li>PhobosBleach</li>
+      <li>PhobosHydrochloricAcid</li>
       <li>PhobosRadio_Lampblack</li>
       <li>PhobosRadio_ParaffinWax</li>
       <li>PhobosRadio_PrintingInk</li>

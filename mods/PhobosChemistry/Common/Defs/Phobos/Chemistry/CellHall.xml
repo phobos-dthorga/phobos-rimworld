@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The cell hall in two sizes, its brine works, and the two side works for its chlorine (Chemistry 0.49.0, slices hm-s7.2 to hm-s7.4; docs/development/machines-and-chemistry/cell-hall.md,
+       HM140 to HM167). What each does is in Plant_CellHall.xml, Plant_BrineWorks.xml and Plant_ChlorineWorks.xml. The hall's picture is laid out from parts
+       (assets/phobos-chemistry/draw_huge_sheets.py writes the layout). Costs, work, weights and hit points are authored. -->
+  <!-- It lies flat: people walk over it, slowly. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_SaltPan</defName>
+    <techLevel>Industrial</techLevel>
+    <label>salt pan</label>
+    <description>Six shallow basins of trodden clay beside salt water. The sun dries the water away, and somebody rakes up what is left. A hot clear day gives about 20 kg of salt; rain, snow, frost and night give none. It needs no electricity and no roof, and it must lie within eight cells of the sea or a salt lake.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/SaltPan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(7,7)</drawSize>
+    </graphicData>
+    <size>(7,7)</size>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <placeWorkers Inherit="False"><li>Phobos.Framework.Plants.PlaceWorker_PhobosSaltWater</li></placeWorkers>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>2000</Mass>
+    </statBases>
+    <costList><WoodLog>60</WoodLog></costList>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>161</uiOrder>
+    <comps>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_SaltPan</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosDryingPan"><reach>8</reach></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_BrineSaturator</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis BS-340 brine saturator</label>
+    <description>Runs water through a bed of salt and sends it out by pipe as strong brine, up to 340 kg of salt a day: enough for a cell hall and more. The water comes from its own shallow well. Soda ash takes the hardness out of it, about 6 kg a day at that pace, and the chalk goes down the drain. Leave the ash out and the brine flows just as well, but membranes fed on it last a third as long. We sell membranes.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/BrineSaturator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.1,3.1)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>900</Mass>
+    </statBases>
+    <costList><Steel>180</Steel><PhobosCement>30</PhobosCement><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>162</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>150</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_BrineSaturator</plant></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li><with><li>PhobosChemistry_UpgradeBrineBore</li></with><texPath>Phobos/Chemistry/Upgrades/Map/BrineBore</texPath><turns>true</turns><drawSize>(0.8,0.8)</drawSize><drawOffset>(1.12,0,-0.2)</drawOffset><altitude>0.03</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_CellRoom</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis MC-6 cell room</label>
+    <description>Four membrane cells that part brine by electric current: about 51 kg of chlorine, 58 kg of caustic soda in liquor and 1.5 kg of hydrogen a day, out of 85 kg of salt and 6 kW. You always get all three. When nobody takes the chlorine or the liquor, the cells wait. Its seals wear, and a worn seal leaks chlorine, which is heavy, green and unkind to lungs: keep an absorber on the pipe, and the bedrooms elsewhere. Our own offices are upwind.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/CellRoom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,4)</drawSize>
+    </graphicData>
+    <size>(6,4)</size>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>2600</Mass>
+    </statBases>
+    <costList><Steel>280</Steel><PhobosCement>60</PhobosCement><PhobosChemistry_CellMembrane>4</PhobosChemistry_CellMembrane><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump><ComponentIndustrial>6</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>163</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>60</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <!-- A third of the great hall in everything (HM147). -->
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant">
+        <plant>PhobosPlant_CellHall</plant>
+        <changes>
+          <li><at>brine</at><figure>Room</figure><times>0.33333</times></li>
+          <li><at>chlorine</at><figure>Room</figure><times>0.33333</times></li>
+          <li><at>hydrogen</at><figure>Room</figure><times>0.33333</times></li>
+          <li><at>liquor</at><figure>Room</figure><times>0.33333</times></li>
+          <li><at>strong</at><figure>Room</figure><times>0.33333</times></li>
+          <li><at>cells</at><figure>Litres</figure><times>0.33333</times></li>
+          <li><at>pan</at><figure>Litres</figure><times>0.33333</times></li>
+          <li><at>brineIn</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>brineIn</at><figure>MostMoles</figure><times>0.33333</times></li>
+          <li><at>stack</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>carry</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>spent</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>spent</at><figure>LeastMoles</figure><times>0.33333</times></li>
+          <li><at>cooler</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>lagging</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>vent</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>steamIn</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>panIn</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>panIn</at><figure>MostMoles</figure><times>0.33333</times></li>
+          <li><at>draw</at><figure>Rating</figure><times>0.33333</times></li>
+          <li><at>draw</at><figure>LeastMoles</figure><times>0.33333</times></li>
+          <li><at>drawWater</at><figure>Rating</figure><times>0.33333</times></li>
+        </changes>
+      </li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <!-- A rectifier of kilowatts hisses as a bank of power converters does, a little more: judged, not measured (HM157). -->
+      <li Class="Phobos.Radio.RadioNoiseExtension" MayRequire="PhobosDthorga.RadioFramework">
+        <noiseDbmAt1m>-68</noiseDbmAt1m>
+        <kind>SteadyHash</kind>
+        <why>its rectifier</why>
+        <noiseWhen>PowerOn</noiseWhen>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/CellHallParts</texPath>
+        <sheetSize>(984,1300)</sheetSize>
+        <parts>
+          <li><name>header</name><region>(8,8,768,215)</region><size>(4,1.121)</size></li>
+          <li><name>busbar</name><region>(8,240,768,60)</region><size>(4,0.312)</size></li>
+          <li><name>membraneCell</name><region>(8,316,180,384)</region><size>(0.939,2)</size></li>
+          <li><name>mercuryCell</name><region>(206,316,144,576)</region><size>(0.748,3)</size></li>
+          <li><name>rectifier</name><region>(368,316,384,307)</region><size>(2,1.6)</size></li>
+          <li><name>paving</name><region>(8,908,576,384)</region><size>(3,2)</size></li>
+          <li><name>evaporator</name><region>(602,908,365,365)</region><size>(1.9,1.9)</size></li>
+        </parts>
+        <pieces>
+          <li><part>paving</part><at>(-1.5,1)</at><count>2</count><step>(3,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(-1.5,-1)</at><count>2</count><step>(3,0)</step><order>0</order></li>
+          <li><part>busbar</part><at>(0.9,-1.55)</at><order>1</order></li>
+          <li><part>rectifier</part><at>(-1.9,-0.75)</at><order>2</order></li>
+          <li><part>membraneCell</part><at>(-0.35,-0.45)</at><count>4</count><step>(0.92,0)</step><order>2</order></li>
+          <li><part>header</part><at>(0.95,1.25)</at><order>3</order></li>
+          <li><part>evaporator</part><at>(-1.9,1)</at><with><li>PhobosChemistry_UpgradeEvaporator</li></with><order>2</order></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_CellHall</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis MC-18 cell hall</label>
+    <description>Twenty membrane cells in two rows: about 153 kg of chlorine, 173 kg of caustic soda in liquor and 4.4 kg of hydrogen a day, out of 255 kg of salt and 18 kW. Few generator halls carry one alone. It turns itself down by steps before your batteries run flat. When nobody takes the chlorine or the liquor, the cells wait. Its seals wear, and a worn seal leaks chlorine at three times the scale of our smaller model. Growth is like that.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/CellHall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(12,6)</drawSize>
+    </graphicData>
+    <size>(12,6)</size>
+    <statBases>
+      <MaxHitPoints>1100</MaxHitPoints>
+      <WorkToBuild>42000</WorkToBuild>
+      <Mass>7500</Mass>
+    </statBases>
+    <costList><Steel>760</Steel><PhobosCement>170</PhobosCement><PhobosChemistry_CellMembrane>12</PhobosChemistry_CellMembrane><PhobosChemistry_FeedPump>2</PhobosChemistry_FeedPump><ComponentIndustrial>16</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>164</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>120</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_CellHall</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <!-- A rectifier of kilowatts hisses as a bank of power converters does, a little more: judged, not measured (HM157). -->
+      <li Class="Phobos.Radio.RadioNoiseExtension" MayRequire="PhobosDthorga.RadioFramework">
+        <noiseDbmAt1m>-62</noiseDbmAt1m>
+        <kind>SteadyHash</kind>
+        <why>its rectifier</why>
+        <noiseWhen>PowerOn</noiseWhen>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/CellHallParts</texPath>
+        <sheetSize>(984,1300)</sheetSize>
+        <parts>
+          <li><name>header</name><region>(8,8,768,215)</region><size>(4,1.121)</size></li>
+          <li><name>busbar</name><region>(8,240,768,60)</region><size>(4,0.312)</size></li>
+          <li><name>membraneCell</name><region>(8,316,180,384)</region><size>(0.939,2)</size></li>
+          <li><name>mercuryCell</name><region>(206,316,144,576)</region><size>(0.748,3)</size></li>
+          <li><name>rectifier</name><region>(368,316,384,307)</region><size>(2,1.6)</size></li>
+          <li><name>paving</name><region>(8,908,576,384)</region><size>(3,2)</size></li>
+          <li><name>evaporator</name><region>(602,908,365,365)</region><size>(1.9,1.9)</size></li>
+        </parts>
+        <pieces>
+          <li><part>paving</part><at>(-4.5,2)</at><count>4</count><step>(3,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(-4.5,0)</at><count>4</count><step>(3,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(-4.5,-2)</at><count>4</count><step>(3,0)</step><order>0</order></li>
+          <li><part>busbar</part><at>(-0.8,2.7)</at><count>2</count><step>(4,0)</step><order>1</order></li>
+          <li><part>busbar</part><at>(-0.8,-2.7)</at><count>2</count><step>(4,0)</step><order>1</order></li>
+          <li><part>rectifier</part><at>(-4.85,1.95)</at><order>2</order></li>
+          <li><part>rectifier</part><at>(-4.85,-1.95)</at><order>2</order></li>
+          <li><part>membraneCell</part><at>(-3.05,1.55)</at><count>10</count><step>(0.94,0)</step><order>2</order></li>
+          <li><part>membraneCell</part><at>(-3.05,-1.55)</at><count>10</count><step>(0.94,0)</step><order>2</order></li>
+          <li><part>header</part><at>(-0.8,0)</at><count>2</count><step>(4,0)</step><order>3</order></li>
+          <li><part>evaporator</part><at>(-4.9,0)</at><with><li>PhobosChemistry_UpgradeEvaporator</li></with><order>2</order></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_ChlorineAbsorber</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis CA-17 chlorine absorber</label>
+    <description>A tower with caustic liquor running down it. It turns 17 kg of chlorine a day into about 118 kg of bleach, with water from its own shallow well. Whatever leaks from a machine on the same chlorine pipe it takes in before anybody breathes it, as long as it has power, liquor and room in its tank. A hall may stand without one. The regulations we wrote are quite clear on that.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/ChlorineAbsorber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.1,2.1)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>7000</WorkToBuild>
+      <Mass>500</Mass>
+    </statBases>
+    <costList><Steel>120</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>165</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>120</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_ChlorineAbsorber</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosLeakCatcher"><vessel>caught</vessel><substance>PhobosMatter_Chlorine</substance><needs>caustic</needs><needsKilograms>5</needsKilograms></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_AcidBurner</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis HB-17 acid burner</label>
+    <description>Burns hydrogen in chlorine and catches what the flame makes in water: about 54 kg of hydrochloric acid a day out of 17 kg of chlorine and half a kilogram of hydrogen. It needs both gases by pipe and little electricity, and has its own shallow well. It is how a hall is rid of chlorine nobody wants, by turning it into acid somebody might.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/AcidBurner</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.1,2.1)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>7000</WorkToBuild>
+      <Mass>500</Mass>
+    </statBases>
+    <costList><Steel>90</Steel><PhobosCharcoal>60</PhobosCharcoal><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>166</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>60</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_AcidBurner</plant></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>5</metres></li>
+    </comps>
+  </ThingDef>
+
+  <!-- HM156. In both sizes: the smaller one's changes take a third of these too. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeEvaporator</defName>
+    <label>evaporator</label>
+    <description>A steam-heated pan that boils the caustic liquor down from a third strong to half, and fills it into drums. Nobody carries weak liquor, so without this the caustic soda goes no further than its pipe. It needs low steam from a heat main: about 6 kW for a cell hall at full current, 2 kW for a cell room.</description>
+    <buildings><li>PhobosChemistry_CellRoom</li><li>PhobosChemistry_CellHall</li></buildings>
+    <costList><Steel>140</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <work>3600</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosResearch_HeatMains</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_CellHall</li></plants>
+        <changes>
+          <li><at>steamIn</at><figure>Working</figure><set>1</set></li>
+          <li><at>panIn</at><figure>Working</figure><set>1</set></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- HM142. What it brings is the saturator's wells that need it (Plant_BrineWorks.xml). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeBrineBore</defName>
+    <label>brine bore</label>
+    <description>A deep bore into old salt, with a pump. It brings up weak brine day and night, 34 kg of salt in 190 of water each day, on any map. It is slow, and it never has to be hauled: enough for a cell room at a third of its current.</description>
+    <buildings><li>PhobosChemistry_BrineSaturator</li></buildings>
+    <costList><Steel>150</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <work>4800</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosResearch_CellHalls</researchPrerequisite>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

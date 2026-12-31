@@ -123,7 +123,29 @@ first** button. The player's setting **A furnace gone cold loses its lining** ho
 **`GenStep_PhobosSeedOre`** (`Phobos.Framework.Plants.`) lays a rock of yours on new maps where the world's own ground has its metal: `forcedDefToScatter` is the mineable
 Def, and the ore it gives says whose it is by `PhobosOreOf` (`Phobos.Framework.Environment.`), with the metal in `metal`.
 
+## Salt, worn seals and leaks caught
+
+Since Framework 0.1055.0, for works on salt water and poison gas. At work in
+[`Plant_CellHall.xml`](../../mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Plant_CellHall.xml),
+[`Plant_BrineWorks.xml`](../../mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Plant_BrineWorks.xml) and
+[`Plant_ChlorineWorks.xml`](../../mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Plant_ChlorineWorks.xml).
+
+| Where | Field | What it does |
+| --- | --- | --- |
+| A device | `stopsFull` | A store: at 95% full the device stands, before what it makes has nowhere to go |
+| A part's `wear` | `harmedBy` | A substance that settles in the part's vessel. At this many moles in each litre the part wears twice as fast; a new part takes it away |
+| A store's `breach` | `seals`, `sealsBelow`, `sealsPerHour` | A part that lets the store leak once it is worn below this, with no blow struck |
+| A well | `needs`, `drying` | It comes with an upgrade; or it fills as fast as the weather dries a pan, and never under a roof |
+
+| Comp or extension | What it does |
+| --- | --- |
+| `CompProperties_PhobosDryingPan`, with `PlaceWorker_PhobosSaltWater` | A pan that must lie within `reach` cells of salt water, and says how fast it dries |
+| `CompProperties_PhobosLeakCatcher` | Takes in what worn seals leak on any pipe it shares: `substance` into `vessel`, while it has power and `needsKilograms` of `needs` |
+| `PhobosBleachExtension` on a good | Cleaning goes `faster` while it is stored; one does `messes`; a hospital room stays `cleaner` for `hours`. Add `StatPart_PhobosBleach` to the stat |
+| `PhobosPicklingExtension` on a good | A forging press uses one for each `kilogramsEach` of steel, and the smith counts as three levels better |
+| `CompProperties_PhobosWaterDosing` (`Phobos.Framework.Hygiene.`) | On a water tower of Dubs Bad Hygiene: one `chemical` keeps its water safe for `daysEach` |
+
 ## Checks done
 
 A device in no group, a flue through a vessel that is not there, a fan on something that is no burner, and a kiln that names what its plant has not are all said in red
-when the game starts. The rules are tested without the game in `tests/PhobosFramework.Rules.Tests/RotaryKilnTests.cs`, `CharcoalRetortTests.cs` and `BlastFurnaceTests.cs`.
+when the game starts. The rules are tested without the game in `tests/PhobosFramework.Rules.Tests/RotaryKilnTests.cs`, `CharcoalRetortTests.cs`, `BlastFurnaceTests.cs` and `CellHallTests.cs`.

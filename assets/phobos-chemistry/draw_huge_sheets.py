@@ -17,6 +17,7 @@ The masters are never changed, and --out writes everything in a folder for looki
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,8 @@ import painted_cutaway  # noqa: E402
 
 THINGS = ROOT / "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things"
 MADE = HERE / "generated"
+# What a shorter kiln is called in its Def, where that is not its picture's name.
+CALLED = {"RotaryKiln24": "RotaryKilnMedium", "RotaryKiln18": "RotaryKilnShort"}
 GAP = 16  # Pixels between parts on a sheet: zoomed far out, the game blends neighbours.
 
 
@@ -71,6 +74,46 @@ def busbar():
     return big.resize((wide, high), Image.LANCZOS)
 
 
+DARK, STEEL, LIGHT = (18, 16, 14), (128, 130, 134), (186, 188, 192)
+
+
+def paving():
+    """Three cells by two of the pale paving the towers beside the hall stand on, drawn by script: it meets itself at every edge."""
+    fine, cell = 4, 192
+    big = Image.new("RGBA", (3 * cell * fine, 2 * cell * fine), (176, 168, 156, 255))
+    d = ImageDraw.Draw(big)
+    shades = ((178, 170, 158), (171, 163, 151), (182, 174, 162), (174, 167, 155))
+    for row in range(2):
+        for column in range(-1, 3):
+            left, top = (column + row * 0.5) * cell * fine, row * cell * fine
+            d.rectangle((left, top, left + cell * fine, top + cell * fine), fill=(*shades[(column * 3 + row * 2 + 4) % 4], 255), outline=(112, 104, 94, 255), width=2 * fine)
+    return big.resize((3 * cell, 2 * cell), Image.LANCZOS)
+
+
+def evaporator():
+    """The evaporator from above: a flanged steel pan of liquor with a dome over its steam, and the pipe that takes the steam off, drawn by script."""
+    fine, across = 4, 364
+    big = Image.new("RGBA", (across * fine, across * fine), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+
+    def ring(radius, colour, at=(182, 182)):
+        d.ellipse([c * fine for c in (at[0] - radius, at[1] - radius, at[0] + radius, at[1] + radius)], fill=(*colour, 255))
+    for radius, colour in ((178, DARK), (173, STEEL), (150, DARK), (146, (150, 146, 190)), (128, (168, 163, 208))):
+        ring(radius, colour)
+    for turn in range(16):
+        angle = 2 * math.pi * turn / 16
+        at = (182 + 161 * math.cos(angle), 182 + 161 * math.sin(angle))
+        ring(7, DARK, at)
+        ring(4.5, LIGHT, at)
+    for grow, colour in ((5, DARK), (0, STEEL)):
+        d.rectangle([c * fine for c in (168 - grow, 182, 196 + grow, 338 + grow)], fill=(*colour, 255))
+        d.rounded_rectangle([c * fine for c in (156 - grow, 300 - grow, 208 + grow, 322 + grow)], 5 * fine, fill=(*colour, 255))
+    d.rectangle([c * fine for c in (172, 182, 178, 336)], fill=(*LIGHT, 255))
+    for radius, colour in ((64, DARK), (59, STEEL), (46, DARK), (42, (156, 158, 162)), (26, (186, 188, 192))):
+        ring(radius, colour)
+    return big.resize((across, across), Image.LANCZOS)
+
+
 def standby():
     """The kiln's standby drive: the engine with its red tank that the wood chipper has, our own art, seen from above."""
     with Image.open(ROOT / "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/Engine.png") as engine:
@@ -84,6 +127,18 @@ def kiln(shells, tyres, gear):
         return [("shell", (4.7, 2), 1, shells, (3, 0)), ("tyre", (middle - tyres[0], 2), 2, tyres[1], (2 * tyres[0] / (tyres[1] - 1), 0)), ("gear", (middle + gear, 2), 2, 1, None),
                 ("standby", (middle + gear + 1.76, 3.55), 2, 1, None, "PhobosChemistry_UpgradeKilnStandby"), ("coldEnd", (2, 2), 3, 1, None), ("hotEnd", (length - 2, 2), 3, 1, None)]
     return pieces
+
+
+def hall(wide, high):
+    """The membrane hall's pieces at one of its two sizes, on paving to its edges."""
+    across, down = wide // 3, high // 2
+    pieces = [("paving", (1.5, 1 + 2 * row), 0, across, (3, 0)) for row in range(down)]
+    if wide == 6:
+        return pieces + [("busbar", (3.9, 3.55), 1, 1, None), ("rectifier", (1.1, 2.75), 2, 1, None), ("membraneCell", (2.65, 2.45), 2, 4, (0.92, 0)), ("header", (3.95, 0.75), 3, 1, None),
+                         ("evaporator", (1.1, 1), 2, 1, None, "PhobosChemistry_UpgradeEvaporator")]
+    return pieces + [("busbar", (5.2, 0.3), 1, 2, (4, 0)), ("busbar", (5.2, 5.7), 1, 2, (4, 0)), ("rectifier", (1.15, 1.05), 2, 1, None), ("rectifier", (1.15, 4.95), 2, 1, None),
+                     ("membraneCell", (2.95, 1.45), 2, 10, (0.94, 0)), ("membraneCell", (2.95, 4.55), 2, 10, (0.94, 0)), ("header", (5.2, 3), 3, 2, (4, 0)),
+                     ("evaporator", (1.1, 3), 2, 1, None, "PhobosChemistry_UpgradeEvaporator")]
 
 
 def shine():
@@ -130,7 +185,7 @@ SHEETS = {
                    ("stove", (1.5, 1.93), 3, 3, (3, 0)), ("gasPipe", (11.8, 4.4), 4, 1, None), ("skip", (13.7, 8), 4, 1, None)],
     },
     "CellHall": {
-        "footprint": None, "cell": 192, "sheet": (832, 896), "whole": None,
+        "footprint": (12, 6), "cell": 192, "sheet": (984, 1300), "whole": 96,
         "sources": ("cell-hall-pieces-1",),
         "parts": {
             "header": ((8, 8), lambda: cut("cell-hall-pieces", 1, 3), (4, None)),
@@ -138,8 +193,11 @@ SHEETS = {
             "membraneCell": ((8, 316), lambda: cut("cell-hall-pieces", 1, 0), (None, 2)),
             "mercuryCell": ((206, 316), lambda: cut("cell-hall-pieces", 1, 1), (None, 3)),
             "rectifier": ((368, 316), lambda: cut("cell-hall-pieces", 1, 2), (2, None)),
+            "paving": ((8, 908), paving, (3, 2)),
+            "evaporator": ((602, 908), evaporator, (1.9, 1.9)),
         },
-        "pieces": [],
+        "pieces": hall(12, 6),
+        "smaller": {"CellRoom": (6, 4)},
     },
 }
 
@@ -223,7 +281,7 @@ def main(argv=None):
         target, layout = things / f"{name}Parts.png", layouts / f"{name}.xml"
         sheet.save(target, optimize=True)
         layout.write_text(xml, encoding="utf-8", newline="\n")
-        drawn = {"CellHall": " Its busbar is drawn by script.", "RotaryKiln": " Its standby drive is the wood chipper's engine, our own art."}.get(name, "")
+        drawn = {"CellHall": " Its busbar, paving and evaporator are drawn by script.", "RotaryKiln": " Its standby drive is the wood chipper's engine, our own art."}.get(name, "")
         flagged = (" The copy check marked both tries of the shell as like the game's nutrient paste dispenser; the owner looked and called it \"absolutely a false alarm\"."
                    if name == "RotaryKiln" else "")
         if not args.out:
@@ -233,14 +291,15 @@ def main(argv=None):
             compose(name, layout, target, whole, spec["whole"])
             if not args.out:
                 record(whole, painted.format(what="The whole machine, put together from its parts, for its blueprint and icon."), spec["sources"])
-            for length, pieces in spec.get("lengths", {}).items():
-                other = f"{name}{length}"
-                shorter = {**spec, "footprint": (length, spec["footprint"][1]), "pieces": pieces}
-                (layouts / f"{other}.xml").write_text(build(name, shorter)[1].replace(f"PhobosChemistry_{name}<", f"PhobosChemistry_{other}<").replace(
+            others = [(f"{name}{length}", (length, spec["footprint"][1]), pieces, f"{length} cells long", CALLED.get(f"{name}{length}")) for length, pieces in spec.get("lengths", {}).items()]
+            others += [(other, size, hall(*size), f"at {size[0]} cells by {size[1]}", None) for other, size in spec.get("smaller", {}).items()]
+            for other, size, pieces, how, called in others:
+                shorter = {**spec, "footprint": size, "pieces": pieces}
+                (layouts / f"{other}.xml").write_text(build(name, shorter)[1].replace(f"PhobosChemistry_{name}<", f"PhobosChemistry_{called or other}<").replace(
                     f"Things/{name}<", f"Things/{other}<"), encoding="utf-8", newline="\n")
-                compose(other, layouts / f"{other}.xml", target, things / f"{other}.png", spec["whole"])
+                compose(called or other, layouts / f"{other}.xml", target, things / f"{other}.png", spec["whole"])
                 if not args.out:
-                    record(things / f"{other}.png", painted.format(what=f"The same machine {length} cells long, put together from the same parts, for its blueprint and icon."), spec["sources"])
+                    record(things / f"{other}.png", painted.format(what=f"The same machine {how}, put together from the same parts, for its blueprint and icon."), spec["sources"])
         print(json.dumps({"sheet": name, "size": sheet.size}))
     target = things / "TurningShine.png"
     shine().save(target, optimize=True)

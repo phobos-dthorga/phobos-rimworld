@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.631.1] - 2027-01-01 - Draft
+
+Cell halls in joint research: toward slice hm-s7.3 (docs/development/machines-and-chemistry/cell-hall.md). No setting is added, removed or given a new default.
+
+### Added
+
+- **Cell halls, D'thorga Chemistry's new research, belong to the field of making things** in joint research with towns.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.631.0] - 2027-01-01 - Draft
 
 Shares in your own colony, betting, and the habit it can become: slice sx-s7.1, slice sx-s7.2, slice sx-s8 and slice sx-s9 of the design in docs/development/world/stock-market.md, on the owner's go and cards of 1 Jan 2027. Settings added, all in the mod settings under The living economy: Shares in your colony, on; Holders can rule you, off; Betting, on; A betting habit, on. The setup wizard asks about all but the second.

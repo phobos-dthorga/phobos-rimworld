@@ -45,6 +45,7 @@ public static class PlantCheck
             }
             foreach (string feeds in vessel.breach?.feeds ?? new List<string>()) CheckSubstance(spec, feeds, "the breach of " + vessel.key, problems);
             if (StoreBreachRule.Problem(vessel) is { } breach) problems.Add("the vessel " + vessel.key + " " + breach);
+            if (vessel.breach is { seals: not "" } worn && spec.Part(worn.seals) < 0) problems.Add("the vessel " + vessel.key + " leaks by the wear of " + worn.seals + ", which is no part of the plant");
             if (HeatedStoreRule.Problem(vessel) is { } heating) problems.Add("the vessel " + vessel.key + " " + heating);
             foreach (SubstanceAmount held in vessel.holds) CheckSubstance(spec, held.substance, "the vessel " + vessel.key, problems);
         }
@@ -179,8 +180,10 @@ public static class PlantCheck
         if (device.follows != "" && (device.kind != ProcessDeviceKind.Burner || device.watch == "" || spec.Device(device.follows) is var main && (main < 0 || spec.devices[main].kind != ProcessDeviceKind.Main)))
             problems.Add(who + " follows no heat main of the plant, or is no burner that watches a vessel");
         else if (device.follows != "" && double.IsNaN(spec.devices[spec.Device(device.follows)].setCelsius)) problems.Add(who + " follows a heat main that never says at what heat it gives");
-        if (device.pacedBy != "" && (device.kind != ProcessDeviceKind.Mover || spec.Device(device.pacedBy) is var pace && (pace < 0 || spec.devices[pace].kind != ProcessDeviceKind.Mover || pace >= spec.devices.IndexOf(device))))
-            problems.Add(who + " keeps step with no mover above it in the plant's list");
+        if (device.pacedBy != "" && (device.kind != ProcessDeviceKind.Mover || spec.Device(device.pacedBy) is var pace && (pace < 0 || spec.devices[pace].kind is not (ProcessDeviceKind.Mover or ProcessDeviceKind.Cell) || pace >= spec.devices.IndexOf(device))))
+            problems.Add(who + " keeps step with no mover or cell above it in the plant's list");
+        if (device.stopsFull != "" && (spec.Vessel(device.stopsFull) is var full && (full < 0 || !spec.vessels[full].store) || device.kind is ProcessDeviceKind.Wall or ProcessDeviceKind.Valve || device.together > 0))
+            problems.Add(who + " stops for a full " + device.stopsFull + ", which is no store of the plant, or is of a kind that cannot");
         if (device.airFrom != "" && (device.kind != ProcessDeviceKind.Burner || spec.Device(device.airFrom) is var fan && (fan < 0 || spec.devices[fan].kind != ProcessDeviceKind.Mover || spec.devices[fan].from != "")))
             problems.Add(who + " burns with the air of " + device.airFrom + ", which is no mover that brings air in");
         if (device.least is < 0 or > 1) problems.Add(who + " burns a least share that is not between 0 and 1");
@@ -219,7 +222,7 @@ public static class PlantCheck
     static void CheckPart(PlantSpec spec, PartSpec part, List<string> problems)
     {
         string who = "the part " + part.key;
-        if (part.does.Count == 0 && part.catalyst == "") problems.Add(who + " drives nothing");
+        if (part.does.Count == 0 && part.catalyst == "" && !spec.vessels.Exists(vessel => vessel.breach?.seals == part.key)) problems.Add(who + " drives nothing");
         if (part.catalyst != "" && spec.Vessel(part.catalyst) < 0) problems.Add(who + " is a catalyst in no vessel");
         foreach (PartEffect effect in part.does)
         {
@@ -228,6 +231,11 @@ public static class PlantCheck
         }
         if (part.wear.device != "" && spec.DevicesAt(part.wear.device).Count == 0) problems.Add(who + " wears with no device of the plant");
         if (part.wear.vessel != "" && spec.Vessel(part.wear.vessel) < 0) problems.Add(who + " wears by no vessel of the plant");
+        if (part.wear.harmedBy is { } harm)
+        {
+            CheckSubstance(spec, harm.substance, who + "'s wear", problems);
+            if (spec.Vessel(part.wear.vessel) is var held && (held < 0 || spec.vessels[held].store) || harm.amount <= 0) problems.Add(who + " is harmed by what settles in no working vessel of the plant, or by none of it");
+        }
     }
 
     /// <summary>A batch's steps (Framework 0.1022.0): each ends some day, says what it waits for, tests readings the plant has and changes what it has.</summary>

@@ -208,7 +208,7 @@ public sealed class PlantRun
             From = Place(plant, spec.from), To = Place(plant, spec.to), Rating = spec.rating, OpensAtBar = spec.opensAtBar, OneWay = spec.oneWay,
             InletBar = spec.inletBar, MostBar = spec.mostBar > 0 ? spec.mostBar : double.PositiveInfinity,
             MostMoles = spec.mostMoles > 0 ? spec.mostMoles : double.PositiveInfinity, MostFull = spec.mostFull > 0 ? spec.mostFull : double.PositiveInfinity,
-            LeastMoles = spec.leastMoles, ExcessAir = spec.excessAir,
+            LeastMoles = spec.leastMoles, StopsFull = spec.stopsFull == "" ? -1 : plant.Vessel(spec.stopsFull), ExcessAir = spec.excessAir,
             FlueRecovery = spec.flueRecovery, HeldBack = spec.heldBack, Together = spec.together, PacedBy = spec.pacedBy == "" ? -1 : plant.Device(spec.pacedBy), Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
             SetKelvin = double.IsNaN(spec.setCelsius) ? 0 : PlantSpec.Kelvin(spec.setCelsius), Watch = spec.watch == "" ? -1 : plant.Vessel(spec.watch),
             Reaction = spec.reaction == "" ? -1 : plant.reactions.IndexOf(spec.reaction), OwnHeat = NeutronSourceRule.OwnHeat(spec, out _),
@@ -450,7 +450,11 @@ public sealed class PlantRun
         for (int p = 0; p < Health.Length; p++)
         {
             if (partCatalyst[p] >= 0) Plant.Vessels[partCatalyst[p]].CatalystActivity = 1;
-            else Health[p] = 1;
+            else
+            {
+                CarryOff(p, 1);
+                Health[p] = 1;
+            }
         }
         Runs = 0;
         Failures = 0;
@@ -499,8 +503,25 @@ public sealed class PlantRun
     {
         health = Math.Clamp(health, 0, 1);
         if (partCatalyst[part] >= 0) Plant.Vessels[partCatalyst[part]].CatalystActivity = health;
-        else Health[part] = health;
+        else
+        {
+            // What had settled in the old part goes with as much of it as is made new.
+            if (health > Health[part]) CarryOff(part, (health - Health[part]) / (1 - Health[part]));
+            Health[part] = health;
+        }
         Tune();
+    }
+
+    /// <summary>What harms a part that has settled in its vessel, moles (Framework 0.1055.0, <see cref="WearSpec.harmedBy"/>).</summary>
+    double Settled(int part) => Spec.parts[part].wear.harmedBy is { } harm && wearVessel[part] >= 0 ? Plant.Vessels[wearVessel[part]].Moles[SubstanceOf(harm.substance)] : 0;
+
+    void CarryOff(int part, double share)
+    {
+        double settled = Settled(part);
+        if (settled <= 0) return;
+        int substance = SubstanceOf(Spec.parts[part].wear.harmedBy!.substance);
+        double gone = Plant.Vessels[wearVessel[part]].Take(substance, settled * Math.Clamp(share, 0, 1));
+        Booked(wearVessel[part], substance, -Plant.Substances[substance].Kilograms(gone), Passage.Lost);
     }
 
     /// <summary>Notes which vessels are already past their parts' starting heat, so loading a save is not a start.</summary>
@@ -554,6 +575,7 @@ public sealed class PlantRun
             {
                 double celsius = Plant.Vessels[wearVessel[p]].Kelvin - PlantSpec.ZeroCelsius;
                 if (!double.IsNaN(wear.hardAbove) && celsius > wear.hardAbove) lost *= Math.Pow(2, (celsius - wear.hardAbove) / wear.doublesEvery);
+                if (wear.harmedBy != null) lost *= 1 + Settled(p) / (wear.harmedBy.amount * Plant.Vessels[wearVessel[p]].Litres);
                 if (!double.IsNaN(wear.startAbove)) lost += Start(p, celsius, wear);
             }
             if (partCatalyst[p] < 0) Health[p] = Math.Max(0, Health[p] - lost * WearFactor);
@@ -741,12 +763,18 @@ public sealed class PlantRun
     {
         VesselSpec spec = Spec.vessels[vessel];
         if (!spec.store || spec.breach is not { } breach) return 0;
-        double holed = StoreBreachRule.Holed(hitPointShare, breach.below);
-        if (holed <= 0) return 0;
+        double holed = StoreBreachRule.Holed(hitPointShare, breach.below), worn = SealsWorn(breach);
+        if (holed <= 0 && worn <= 0) return 0;
         ProcessVessel store = Plant.Vessels[vessel];
         double full = double.IsInfinity(store.Room) || store.Room <= 0 ? 0 : store.AllMoles() / store.Room;
-        return StoreBreachRule.KilogramsPerHour(Held(vessel), full, holed, breach.fullPerHour, breach.dry);
+        return StoreBreachRule.KilogramsPerHour(Held(vessel), full, holed, breach.fullPerHour, breach.dry) + StoreBreachRule.KilogramsPerHour(Held(vessel), full, worn, breach.sealsPerHour, breach.dry);
     }
+
+    /// <summary>How far a store's seals let it leak, 0 sound to 1 gone (Framework 0.1055.0, HM158).</summary>
+    double SealsWorn(BreachSpec breach) => breach.seals == "" ? 0 : StoreBreachRule.Holed(HealthOf(Spec.Part(breach.seals)), breach.sealsBelow);
+
+    /// <summary>Whether a store leaks by its worn seals while the building itself is whole enough to hold.</summary>
+    public bool LeaksBySeals(int vessel, double hitPointShare) => Spec.vessels[vessel].breach is { } breach && SealsWorn(breach) > 0 && StoreBreachRule.Holed(hitPointShare, breach.below) <= 0;
 
     /// <summary>
     /// The share by weight of what a store holds that makes fires near it fiercer once it is let out (Framework 0.858.0, <see cref="BreachSpec.feeds"/>): all of

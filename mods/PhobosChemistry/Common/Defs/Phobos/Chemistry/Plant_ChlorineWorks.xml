@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Two side works for a hall's chlorine (Chemistry 0.49.0, slice hm-s7.4; docs/development/machines-and-chemistry/cell-hall.md, HM161 and HM162). Sizes and rates are authored; what comes
+       of them is the reactions' own (Reactions_CellHall.xml). -->
+
+  <!-- 17 kg of chlorine a day into about 118 kg of bleach, 15 parts in a hundred. What leaks on its pipe goes into a vessel of its own (Framework's LeakCatchers), and through the tower first. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_ChlorineAbsorber</defName>
+    <label>chlorine absorber</label>
+    <description>A tower of wet rings with caustic liquor running down it. Chlorine goes in at the foot and none comes out at the top: it stays in the liquor, as bleach.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Salt</li>
+        <li>PhobosMatter_Chlorine</li>
+        <li>PhobosMatter_CausticSoda</li>
+        <li>PhobosMatter_Bleach</li>
+      </substances>
+      <reactions><li>PhobosReaction_BleachMaking</li></reactions>
+      <vessels>
+        <!-- 90 kg of liquor, 7 kg of chlorine from the pipe, room for 50 kg of a leak, 200 kg of bleach. -->
+        <li><key>caustic</key><label>liquor tank</label><litres>80</litres><store>true</store><room>4000</room></li>
+        <li><key>chlorine</key><label>chlorine inlet</label><litres>8</litres><store>true</store><room>100</room></li>
+        <li><key>caught</key><label>caught gas</label><litres>50</litres><store>true</store><room>700</room></li>
+        <li><key>water</key><label>water tank</label><litres>120</litres><store>true</store><room>6000</room></li>
+        <li><key>bleach</key><label>bleach tank</label><litres>200</litres><store>true</store><room>9000</room></li>
+        <li><key>tower</key><label>tower</label><litres>150</litres><wallKj>60</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>caughtIn</key><kind>Mover</kind><from>caught</from><to>tower</to><rating>60</rating><only><li>PhobosMatter_Chlorine</li></only><mostMoles>12</mostMoles><stopsFull>bleach</stopsFull></li>
+        <li><key>chlorineIn</key><kind>Mover</kind><from>chlorine</from><to>tower</to><rating>10</rating><only><li>PhobosMatter_Chlorine</li></only><mostMoles>4</mostMoles><stopsFull>bleach</stopsFull></li>
+        <li><key>causticIn</key><kind>Mover</kind><from>caustic</from><to>tower</to><rating>900</rating><only><li>PhobosMatter_Water</li><li>PhobosMatter_CausticSoda</li></only><mostMoles>80</mostMoles></li>
+        <li><key>waterIn</key><kind>Mover</kind><from>water</from><to>tower</to><rating>765</rating><only><li>PhobosMatter_Water</li></only><pacedBy>causticIn</pacedBy></li>
+        <li><key>bleachOut</key><kind>Mover</kind><from>tower</from><to>bleach</to><rating>6000</rating><only><li>PhobosMatter_Bleach</li><li>PhobosMatter_Salt</li><li>PhobosMatter_Water</li></only></li>
+        <li><key>cooler</key><kind>Wall</kind><from>tower</from><rating>0.15</rating><setCelsius>30</setCelsius></li>
+        <li><key>walls</key><kind>Wall</kind><from>tower</from><rating>0.005</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>rings</key><label>tower rings</label><description>Wet rings the gas must find its way between. Clogged with salt, they let less through.</description>
+          <wear><perDay>0.008</perDay><device>causticIn</device></wear>
+          <does><li><at>chlorineIn</at><figure>Working</figure></li><li><at>caughtIn</at><figure>Working</figure><failed>0.1</failed></li></does>
+        </li>
+        <li>
+          <key>pump</key><label>liquor pump</label><description>Lifts the liquor to the top of the tower.</description>
+          <wear><perDay>0.006</perDay><device>causticIn</device></wear>
+          <does><li><at>causticIn</at><figure>Working</figure></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>making</key><label>bleach</label><description>On, it makes bleach out of the pipe's chlorine all the time. On guard, it draws none and only stands ready: whatever leaks on its pipe it takes in either way.</description><start>on</start>
+          <options>
+            <li><key>guard</key><label>on guard</label><rests>true</rests><changes><li><at>chlorineIn</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>on</key><label>makes bleach</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>chlorineUsed</key><label>chlorine taken from the pipe</label><kind>FlowPerDay</kind><device>chlorineIn</device><substance>PhobosMatter_Chlorine</substance><decimals>1</decimals><least>0</least><most>18</most></li>
+        <li><key>caught</key><label>leaked chlorine waiting</label><kind>Kilograms</kind><vessel>caught</vessel><decimals>1</decimals><least>0</least><most>50</most></li>
+        <li>
+          <key>caustic</key><label>caustic liquor left</label><kind>Kilograms</kind><vessel>caustic</vessel><least>0</least><most>90</most>
+          <stages><li><to>5</to><label>too little: lay a caustic liquor pipe. A leak would get past it</label><level>Trouble</level></li></stages>
+        </li>
+        <li>
+          <key>bleach</key><label>bleach tank</label><kind>Full</kind><vessel>bleach</vessel><least>0</least><most>100</most>
+          <stages><li><from>95</from><label>full: empty it, or a leak soon gets past it</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>tower</key><label>tower</label><kind>Celsius</kind><vessel>tower</vessel><least>-20</least><most>100</most></li>
+      </readings>
+    </plant>
+    <map><looks /></map>
+    <sounds />
+    <ports>
+      <li><vessel>chlorine</vessel><gas>PhobosGas_Chlorine</gas><role>Takes</role></li>
+      <li><vessel>caustic</vessel><liquid>PhobosLiquid_Caustic</liquid><role>Takes</role></li>
+    </ports>
+    <wells>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>120</kilogramsPerDay></li>
+    </wells>
+    <hatches>
+      <li>
+        <vessel>bleach</vessel><substance>PhobosMatter_Bleach</substance><with><li>PhobosMatter_Salt</li><li>PhobosMatter_Water</li></with><gives>true</gives><load>20</load>
+        <goods>
+          <li>
+            <thing>PhobosBleach</thing>
+            <mixture>
+              <li><substance>PhobosMatter_Bleach</substance><share>0.15</share></li>
+              <li><substance>PhobosMatter_Salt</substance><share>0.12</share></li>
+              <li><substance>PhobosMatter_Water</substance><share>0.73</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+    <services>
+      <li>
+        <part>rings</part><costList><Steel>20</Steel><PhobosPlasticFilm>5</PhobosPlasticFilm></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>pump</part><costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>900</work><constructionSkill>5</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+
+  <!-- Hydrogen burnt in 17 kg of chlorine a day, and the acid taken up at once in water: about 54 kg of it at 32 parts in a hundred. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_AcidBurner</defName>
+    <label>acid burner</label>
+    <description>Hydrogen burns in chlorine at the top of a cooled graphite shell, and what the flame makes runs down its walls in water, as hydrochloric acid.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Hydrogen</li>
+        <li>PhobosMatter_Chlorine</li>
+        <li>PhobosMatter_HydrogenChloride</li>
+      </substances>
+      <reactions><li>PhobosReaction_AcidBurning</li></reactions>
+      <vessels>
+        <li><key>hydrogen</key><label>hydrogen inlet</label><litres>60</litres><store>true</store><room>40</room><fullBar>4</fullBar></li>
+        <li><key>chlorine</key><label>chlorine inlet</label><litres>4</litres><store>true</store><room>40</room></li>
+        <li><key>water</key><label>water tank</label><litres>60</litres><store>true</store><room>3000</room></li>
+        <li><key>acid</key><label>acid tank</label><litres>180</litres><store>true</store><room>9300</room></li>
+        <li><key>shell</key><label>burner shell</label><litres>80</litres><wallKj>60</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>hydrogenIn</key><kind>Mover</kind><from>hydrogen</from><to>shell</to><rating>12</rating><only><li>PhobosMatter_Hydrogen</li></only><mostMoles>2</mostMoles><stopsFull>acid</stopsFull></li>
+        <li><key>chlorineIn</key><kind>Mover</kind><from>chlorine</from><to>shell</to><rating>10</rating><only><li>PhobosMatter_Chlorine</li></only><mostMoles>2</mostMoles><stopsFull>acid</stopsFull></li>
+        <li><key>waterIn</key><kind>Mover</kind><from>water</from><to>shell</to><rating>86</rating><only><li>PhobosMatter_Water</li></only><pacedBy>chlorineIn</pacedBy></li>
+        <li><key>acidOut</key><kind>Mover</kind><from>shell</from><to>acid</to><rating>3000</rating><only><li>PhobosMatter_HydrogenChloride</li><li>PhobosMatter_Water</li></only></li>
+        <li><key>cooler</key><kind>Wall</kind><from>shell</from><rating>0.1</rating><setCelsius>40</setCelsius></li>
+        <li><key>walls</key><kind>Wall</kind><from>shell</from><rating>0.004</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>nozzle</key><label>burner nozzle</label><description>Brings the two gases together where they burn. Eaten away, it lets less through.</description>
+          <wear><perDay>0.01</perDay><device>chlorineIn</device></wear>
+          <does><li><at>chlorineIn</at><figure>Working</figure></li><li><at>hydrogenIn</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>graphite</key><label>graphite blocks</label><description>The only lining the acid does not eat, and cold water runs behind it. Fouled, it carries less of the flame's heat away.</description>
+          <wear><perDay>0.005</perDay><device>chlorineIn</device></wear>
+          <does><li><at>cooler</at><figure>Rating</figure><failed>0.1</failed></li><li><at>chlorineIn</at><figure>Rating</figure><failed>0.3</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>burner</label><description>Burns whenever both gases come to it.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off><changes><li><at>chlorineIn</at><figure>Working</figure><set>0</set></li><li><at>hydrogenIn</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>chlorineUsed</key><label>chlorine burnt</label><kind>FlowPerDay</kind><device>chlorineIn</device><substance>PhobosMatter_Chlorine</substance><decimals>1</decimals><least>0</least><most>18</most></li>
+        <li>
+          <key>hydrogen</key><label>hydrogen inlet</label><kind>Full</kind><vessel>hydrogen</vessel><least>0</least><most>100</most>
+          <stages><li><to>1</to><label>no hydrogen: lay a hydrogen pipe</label><level>Watch</level></li></stages>
+        </li>
+        <li>
+          <key>chlorine</key><label>chlorine inlet</label><kind>Full</kind><vessel>chlorine</vessel><least>0</least><most>100</most>
+          <stages><li><to>1</to><label>no chlorine: lay a chlorine pipe</label><level>Watch</level></li></stages>
+        </li>
+        <li>
+          <key>acid</key><label>acid tank</label><kind>Full</kind><vessel>acid</vessel><least>0</least><most>100</most>
+          <stages><li><from>95</from><label>full: somebody must empty it</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>shell</key><label>burner shell</label><kind>Celsius</kind><vessel>shell</vessel><least>-20</least><most>120</most></li>
+      </readings>
+    </plant>
+    <map><looks /></map>
+    <sounds />
+    <ports>
+      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role></li>
+      <li><vessel>chlorine</vessel><gas>PhobosGas_Chlorine</gas><role>Takes</role></li>
+    </ports>
+    <wells>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>60</kilogramsPerDay></li>
+    </wells>
+    <hatches>
+      <li>
+        <vessel>acid</vessel><substance>PhobosMatter_HydrogenChloride</substance><with><li>PhobosMatter_Water</li></with><gives>true</gives><load>20</load>
+        <goods>
+          <li>
+            <thing>PhobosHydrochloricAcid</thing>
+            <mixture>
+              <li><substance>PhobosMatter_HydrogenChloride</substance><share>0.32</share></li>
+              <li><substance>PhobosMatter_Water</substance><share>0.68</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+    <services>
+      <li>
+        <part>nozzle</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>900</work><constructionSkill>6</constructionSkill><coolVessel>shell</coolVessel><coolBelow>50</coolBelow>
+      </li>
+      <li>
+        <part>graphite</part><costList><PhobosCharcoal>40</PhobosCharcoal><Steel>10</Steel></costList><work>1800</work><constructionSkill>6</constructionSkill><coolVessel>shell</coolVessel><coolBelow>50</coolBelow>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

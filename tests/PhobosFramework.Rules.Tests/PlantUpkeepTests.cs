@@ -135,8 +135,10 @@ public class PlantUpkeepTests
     [Fact]
     public void Every_plant_that_can_be_stopped_says_which_option_stops_it()
     {
-        // A tank whose control only says what it is kept for (Framework 0.858.0, the cold sphere) has nothing at work to stop.
-        Assert.All(ShippedPlants.Plants.Where(plant => plant.Value.controls.Count > 0 && plant.Value.devices.Count > 0), plant =>
+        // A tank whose control only says what it is kept for (Framework 0.858.0, the cold sphere) has nothing at work to stop. A saturator stops when its brine is full, and an absorber stands
+        // guard at least: only their switches stop them.
+        string[] never = { "PhobosPlant_BrineSaturator", "PhobosPlant_ChlorineAbsorber" };
+        Assert.All(ShippedPlants.Plants.Where(plant => plant.Value.controls.Count > 0 && plant.Value.devices.Count > 0 && !never.Contains(plant.Key)), plant =>
         {
             PlantRun run = ShippedPlants.Make(plant.Key);
             Assert.False(run.ShutOff);
@@ -200,6 +202,7 @@ public class PlantUpkeepTests
     {
         ["PhobosPlant_LimeKiln"] = ("draw", "PhobosMatter_Quicklime", "burner"),
         ["PhobosPlant_HydrogenCell"] = ("stack", "PhobosMatter_Hydrogen", ""),
+        ["PhobosPlant_CellHall"] = ("stack", "PhobosMatter_Chlorine", ""),
         ["PhobosPlant_AirSeparator"] = ("beds", "PhobosMatter_Nitrogen", ""),
         ["PhobosPlant_AmmoniaConverter"] = ("drain", "PhobosMatter_LiquidAmmonia", ""),
         ["PhobosPlant_UreaWorks"] = ("pour", "PhobosMatter_Urea", ""),

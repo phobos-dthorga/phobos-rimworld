@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What a cell hall is fed and gives (Chemistry 0.49.0, slice hm-s7.1; docs/development/machines-and-chemistry/cell-hall.md, HM140 and HM164). Salt is one thing, dry or in brine: its
+       heat of dissolving is 3.9 kJ/mol, and left out. Caustic soda, hydrochloric acid and bleach are only ever met in water here, so each has the figures it has there. Chlorine goes through
+       its pipe pressed to a liquid, as ammonia does. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Salt</defName>
+    <label>salt</label>
+    <description>Table salt, by the ton. A cell parts it, in water, with nothing but electricity.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, as the NIST Chemistry WebBook prints it</source></formation>
+      <entropy><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, as the NIST Chemistry WebBook prints it</source></entropy>
+      <density><kind>Measured</kind><source>The usual figure for halite</source></density>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, as the NIST Chemistry WebBook prints it</source></heat>
+    </sources>
+    <colour>(232, 232, 226)</colour>
+    <figures>
+      <formula>NaCl</formula>
+      <phase>Solid</phase>
+      <formationKj>-411.12</formationKj>
+      <entropy>72.11</entropy>
+      <density>2.165</density>
+      <heat>
+        <li><from>298</from><to>1073</to><a>50.72389</a><b>6.672267</b><c>-2.517167</c><d>10.15934</d><e>-0.200675</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Hardness</defName>
+    <label>hardness</label>
+    <description>Calcium chloride: what makes well water hard. It settles in a cell's membranes, and never leaves them.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>From the ions' own figures: CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>From the ions' own figures: CODATA Key Values, 1989</source></entropy>
+      <density><kind>Authored</kind><source>What it adds to its water's volume at the strength it is sold at</source></density>
+      <heat><kind>Authored</kind><source>Near its water's, held level</source></heat>
+    </sources>
+    <colour>(196, 204, 190)</colour>
+    <figures>
+      <formula>CaCl2</formula>
+      <phase>Liquid</phase>
+      <formationKj>-877.16</formationKj>
+      <entropy>57.0</entropy>
+      <density>2.15</density>
+      <heat>
+        <li><from>200</from><to>1200</to><a>75</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_SodaAsh</defName>
+    <label>soda ash</label>
+    <description>Sodium carbonate. Hard brine and soda ash make chalk, and the chalk sinks.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></formation>
+      <entropy><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998</source></entropy>
+      <density><kind>Measured</kind><source>The usual figure</source></density>
+      <heat><kind>Authored</kind><source>Near the published one at 25 °C, held level</source></heat>
+    </sources>
+    <colour>(222, 220, 208)</colour>
+    <figures>
+      <formula>Na2CO3</formula>
+      <phase>Solid</phase>
+      <formationKj>-1130.77</formationKj>
+      <entropy>138.80</entropy>
+      <density>2.54</density>
+      <heat>
+        <li><from>200</from><to>1200</to><a>112</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Chlorine</defName>
+    <label>chlorine</label>
+    <description>A heavy green gas, here pressed to a liquid. It bleaches, it kills germs, and it does both to lungs.</description>
+    <toxicKilogramsPerCell>1.5</toxicKilogramsPerCell>
+    <sources>
+      <formation><kind>Authored</kind><source>From the gas, 0 and 223.08 (CODATA, 1989), and about 20.4 kJ/mol of boiling</source></formation>
+      <entropy><kind>Authored</kind><source>From the gas, 0 and 223.08 (CODATA, 1989), and its boiling at 239 K</source></entropy>
+      <density><kind>Authored</kind><source>Near the published one at 0 °C</source></density>
+      <heat><kind>Authored</kind><source>Near the published one, held level</source></heat>
+    </sources>
+    <colour>(178, 206, 92)</colour>
+    <figures>
+      <formula>Cl2</formula>
+      <phase>Liquid</phase>
+      <formationKj>-23.0</formationKj>
+      <entropy>152</entropy>
+      <density>1.47</density>
+      <heat>
+        <li><from>200</from><to>1200</to><a>67</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_CausticSoda</defName>
+    <label>caustic soda</label>
+    <description>Sodium hydroxide, in water. It feels like soap, because it is making some out of whoever touches it.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>From the ions' own figures: CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>From the ions' own figures: CODATA Key Values, 1989</source></entropy>
+      <density><kind>Authored</kind><source>What it adds to its water's volume at the strength it is sold at</source></density>
+      <heat><kind>Authored</kind><source>Near its water's, held level</source></heat>
+    </sources>
+    <colour>(206, 214, 232)</colour>
+    <figures>
+      <formula>NaOH</formula>
+      <phase>Liquid</phase>
+      <formationKj>-470.36</formationKj>
+      <entropy>47.55</entropy>
+      <density>2.1</density>
+      <heat>
+        <li><from>200</from><to>1200</to><a>75</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_HydrogenChloride</defName>
+    <label>hydrochloric acid</label>
+    <description>Hydrogen chloride, in water. It eats rust, scale and steel, in that order.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>From the ions' own figures: CODATA Key Values, 1989</source></formation>
+      <entropy><kind>Measured</kind><source>From the ions' own figures: CODATA Key Values, 1989</source></entropy>
+      <density><kind>Authored</kind><source>What it adds to its water's volume at the strength it is sold at</source></density>
+      <heat><kind>Authored</kind><source>Near its water's, held level</source></heat>
+    </sources>
+    <colour>(214, 222, 150)</colour>
+    <figures>
+      <formula>HCl</formula>
+      <phase>Liquid</phase>
+      <formationKj>-167.08</formationKj>
+      <entropy>56.60</entropy>
+      <density>1.7</density>
+      <heat>
+        <li><from>200</from><to>1200</to><a>75</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Bleach</defName>
+    <label>bleach</label>
+    <description>Sodium hypochlorite, in water: chlorine that waits until it is needed.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>From the ions' own figures: CODATA, 1989, and the National Bureau of Standards tables, 1982, for hypochlorite</source></formation>
+      <entropy><kind>Measured</kind><source>As its formation</source></entropy>
+      <density><kind>Authored</kind><source>What it adds to its water's volume at the strength it is sold at</source></density>
+      <heat><kind>Authored</kind><source>Near its water's, held level</source></heat>
+    </sources>
+    <colour>(214, 232, 190)</colour>
+    <figures>
+      <formula>NaOCl</formula>
+      <phase>Liquid</phase>
+      <formationKj>-347.44</formationKj>
+      <entropy>100</entropy>
+      <density>1.6</density>
+      <heat>
+        <li><from>200</from><to>1200</to><a>75</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Mercury</defName>
+    <label>mercury</label>
+    <description>A metal that runs. It takes sodium out of brine and carries it off, and some of it always goes missing.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>An element's own state</source></formation>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989</source></entropy>
+      <density><kind>Measured</kind><source>The usual figure at 25 °C</source></density>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, held level</source></heat>
+    </sources>
+    <colour>(196, 200, 210)</colour>
+    <figures>
+      <formula>Hg</formula>
+      <phase>Liquid</phase>
+      <formationKj>0</formationKj>
+      <entropy>75.90</entropy>
+      <density>13.53</density>
+      <heat>
+        <li><from>200</from><to>1200</to><a>28</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+</Defs>

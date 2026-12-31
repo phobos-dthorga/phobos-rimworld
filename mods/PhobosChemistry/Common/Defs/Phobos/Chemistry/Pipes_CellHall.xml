@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What a cell hall's pipes carry, and the pipes (Chemistry 0.49.0, slice hm-s7.1; docs/development/machines-and-chemistry/cell-hall.md, HM140 and HM153). Brine takes its hardness along
+       with it. Chlorine goes pressed to a liquid, in a pipe among the gases', and poisons nobody from there, as no gas in our pipes does. -->
+  <Phobos.Framework.Plants.PhobosLiquidDef>
+    <defName>PhobosLiquid_Brine</defName>
+    <label>brine</label>
+    <description>Salt in water, weak from a well or strong from a saturator, with whatever hardness came along.</description>
+    <colour>(150, 196, 190)</colour>
+    <substances><li>PhobosMatter_Water</li><li>PhobosMatter_Salt</li><li>PhobosMatter_Hardness</li></substances>
+  </Phobos.Framework.Plants.PhobosLiquidDef>
+  <Phobos.Framework.Plants.PhobosLiquidDef>
+    <defName>PhobosLiquid_Caustic</defName>
+    <label>caustic liquor</label>
+    <description>Caustic soda in water, as a cell hall leaves it.</description>
+    <colour>(176, 170, 226)</colour>
+    <substances><li>PhobosMatter_Water</li><li>PhobosMatter_CausticSoda</li></substances>
+  </Phobos.Framework.Plants.PhobosLiquidDef>
+  <Phobos.Framework.Plants.PhobosGasDef>
+    <defName>PhobosGas_Chlorine</defName>
+    <label>chlorine</label>
+    <description>Green, heavy and poisonous. It goes through the pipe pressed to a liquid.</description>
+    <colour>(178, 206, 92)</colour>
+    <substances><li>PhobosMatter_Chlorine</li></substances>
+  </Phobos.Framework.Plants.PhobosGasDef>
+
+  <!-- chlorine -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesChlorine</defName>
+    <label>chlorine pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_GasPipeVisible">
+    <defName>PhobosChemistry_PipeChlorine</defName>
+    <label>chlorine pipe</label>
+    <description>A steel pipe for chlorine, painted its colour. It joins only chlorine pipes and the machines that make, keep or use chlorine, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>114.2</uiOrder>
+    <uiIconColor>(178, 206, 92)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesChlorine</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Chlorine</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Chlorine</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeHidden">
+    <defName>PhobosChemistry_PipeChlorineUnderFloor</defName>
+    <label>chlorine pipe under the floor</label>
+    <description>A chlorine pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>114.22</uiOrder>
+    <uiIconColor>(178, 206, 92)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesChlorine</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Chlorine</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Chlorine</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasValveBase">
+    <defName>PhobosChemistry_ValveChlorine</defName>
+    <label>chlorine valve</label>
+    <description>A valve in a chlorine pipe, with a lever somebody must go and turn. Open, chlorine goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>114.24000000000001</uiOrder>
+    <uiIconColor>(178, 206, 92)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesChlorine</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Chlorine</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Chlorine</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- brine -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesBrine</defName>
+    <label>brine pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeVisible">
+    <defName>PhobosChemistry_PipeBrine</defName>
+    <label>brine pipe</label>
+    <description>A thick steel pipe for brine, painted its colour. It joins only brine pipes and the machines that make, keep or use brine, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one spills nothing.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>126.2</uiOrder>
+    <uiIconColor>(150, 196, 190)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesBrine</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Brine</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Brine</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeHidden">
+    <defName>PhobosChemistry_PipeBrineUnderFloor</defName>
+    <label>brine pipe under the floor</label>
+    <description>A brine pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>126.22</uiOrder>
+    <uiIconColor>(150, 196, 190)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesBrine</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Brine</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Brine</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidValveBase">
+    <defName>PhobosChemistry_ValveBrine</defName>
+    <label>brine valve</label>
+    <description>A valve in a brine pipe, with a lever somebody must go and turn. Open, brine goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>126.24000000000001</uiOrder>
+    <uiIconColor>(150, 196, 190)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesBrine</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Brine</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Brine</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- caustic liquor -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesCaustic</defName>
+    <label>caustic liquor pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeVisible">
+    <defName>PhobosChemistry_PipeCaustic</defName>
+    <label>caustic liquor pipe</label>
+    <description>A thick steel pipe for caustic liquor, painted its colour. It joins only caustic liquor pipes and the machines that make, keep or use caustic liquor, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one spills nothing.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>126.4</uiOrder>
+    <uiIconColor>(176, 170, 226)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesCaustic</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Caustic</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Caustic</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeHidden">
+    <defName>PhobosChemistry_PipeCausticUnderFloor</defName>
+    <label>caustic liquor pipe under the floor</label>
+    <description>A caustic liquor pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>126.42</uiOrder>
+    <uiIconColor>(176, 170, 226)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesCaustic</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Caustic</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Caustic</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidValveBase">
+    <defName>PhobosChemistry_ValveCaustic</defName>
+    <label>caustic liquor valve</label>
+    <description>A valve in a caustic liquor pipe, with a lever somebody must go and turn. Open, caustic liquor goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_CellHalls</li></researchPrerequisites>
+    <uiOrder>126.44000000000001</uiOrder>
+    <uiIconColor>(176, 170, 226)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesCaustic</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Caustic</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Caustic</good></li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

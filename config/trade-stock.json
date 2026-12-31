@@ -3761,6 +3761,75 @@
       ],
       "note": "towns, bulk caravans and bulk goods ships, by the hundred (Chemistry 0.47.0, HM194; Traders_IronOre.xml): the furnace's ore for a map that has none"
     },
+    "PhobosSalt": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "towns, bulk caravans and bulk goods ships, by the hundred (Chemistry 0.49.0, HM143 and HM167; Traders_CellHall.xml): a hall inland is fed by road"
+    },
+    "PhobosCausticSoda": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "towns, bulk caravans and bulk goods ships (Chemistry 0.49.0, HM167; Traders_CellHall.xml)"
+    },
+    "PhobosChlorine": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (Chemistry 0.49.0, HM167): a hall's chlorine in cylinders"
+    },
+    "PhobosBleach": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (Chemistry 0.49.0, HM167): an absorber's bleach"
+    },
+    "PhobosHydrochloricAcid": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (Chemistry 0.49.0, HM167): an acid burner's acid"
+    },
+    "PhobosChemistry_CellMembrane": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the other machine parts are (Chemistry 0.49.0)"
+    },
     "PhobosFurnaceSlag": {
       "nobody": "waste of the colony's own furnace (Chemistry 0.47.0, HM203): it is tipped, or ground into cement, and no trader deals in it"
     },

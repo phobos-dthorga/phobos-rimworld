@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Who sells salt and caustic soda, and so who buys them: towns, bulk caravans and bulk goods ships (cell-hall.md, HM143 and HM167). A great hall eats 255 kg of salt a day. Chlorine, bleach and
+       the acid reach traders by their tag. Counts are authored [A]. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosSalt</thingDef>
+        <countRange>300~900</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCausticSoda</thingDef>
+        <countRange>40~150</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosSalt</thingDef>
+        <countRange>300~700</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCausticSoda</thingDef>
+        <countRange>40~120</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosSalt</thingDef>
+        <countRange>600~1800</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosCausticSoda</thingDef>
+        <countRange>100~300</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

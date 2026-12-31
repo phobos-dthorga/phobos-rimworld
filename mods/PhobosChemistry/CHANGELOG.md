@@ -4,6 +4,28 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.49.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1055.0. A cell hall that parts salt water into chlorine, caustic soda and hydrogen, its salt and brine, and what its chlorine becomes: slice hm-s7.1, slice hm-s7.2, slice hm-s7.3 and slice hm-s7.4, with the words of slice hm-s7.6 (docs/development/machines-and-chemistry/cell-hall.md, HM140 to HM167), on the owner's go of 31 Dec 2026 and their card that bleach, acid and chlorine each have a use from the first day. Costs, rates, wear and every text are the agent's, for the owner to revise. The owner picked the painted pictures, which are AI-generated; the salt pan, the brine bore and the evaporator were put together by script. No setting is added, removed or given a new default.
+
+### Added
+
+- **A cell hall parts salt water into chlorine, caustic soda and hydrogen** with electricity. The Amortis MC-6 cell room takes 6 kW, and the great MC-18 cell hall 18.
+- **Salt from the sea**: a salt pan beside salt water, dried by the weather you really have. Traders sell salt too, and a bore brings it up on any map.
+- **A brine saturator** makes strong brine of it. Soda ash keeps the membranes alive three times as long.
+- **Worn seals leak chlorine, and it is poisonous.** You are told first. A chlorine absorber on the same pipe takes the leak in.
+- **Bleach**, which the absorber makes: whoever cleans is a third faster while there is some in store, and a hospital cleaned with it stays cleaner for a day.
+- **Hydrochloric acid**, from the Amortis HB-17 acid burner: a forging press dips its steel in it, and a smith works as if three levels more skilled.
+- **Chlorine in cylinders** makes the water of Dubs Bad Hygiene's water towers safe, one every five days.
+- **A cold sphere can be kept for chlorine**, about ten tonnes. A gas holder takes it too.
+- **Two upgrades**: an evaporator that fills drums of strong caustic soda on low steam, and the brine bore.
+- **Pipes and valves** for chlorine, brine and caustic liquor, and a research project, cell halls.
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before going back, take down cell rooms, cell halls, salt pans, saturators, absorbers, burners and their pipes, empty any sphere or holder of chlorine, and sell or use up salt, chlorine, caustic soda, bleach, acid and cell membranes.
+
 ## [0.48.0] - 2027-01-01 - Draft
 
 A gantry crane for the yard and the dry dock: slice hm-s5.1 and slice hm-s5.2 (docs/development/machines-and-chemistry/heavy-lifts.md, HM230 to HM238) and slice dl-s5 (docs/development/boats-and-submarines/dock-looks.md, DL30), on the owner's go of 1 Jan 2027. Its costs, reach, pace and wind limits are the agent's, authored, for the owner to revise. The owner picked its pictures, which are AI-generated. Needs D'thorga Framework 0.1054.0. No setting is added, removed or given a new default.

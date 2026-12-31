@@ -270,4 +270,23 @@
       </li>
     </modExtensions>
   </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_CellHalls</defName>
+    <label>cell halls</label>
+    <description>Chlorine, caustic soda and hydrogen out of salt, by electricity: the cells in two sizes, the salt pan and the saturator that feed them, and the absorber and the burner that make bleach and acid of the chlorine.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2800</baseCost>
+    <researchViewX>12</researchViewX>
+    <researchViewY>2.3</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_NitrogenFixing</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
 </Defs>

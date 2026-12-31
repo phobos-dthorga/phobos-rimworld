@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Cleaning goes faster on a map with bleach in store (Chemistry 0.49.0; cell-hall.md, the owner's card "Bleach cleans"). The game's stat has no parts of its own; another mod may have given it some. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="CleaningSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="CleaningSpeed"]/parts</xpath>
+      <value><li Class="Phobos.Framework.Plants.StatPart_PhobosBleach" /></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="CleaningSpeed"]</xpath>
+      <value><parts><li Class="Phobos.Framework.Plants.StatPart_PhobosBleach" /></parts></value>
+    </nomatch>
+  </Operation>
+</Patch>

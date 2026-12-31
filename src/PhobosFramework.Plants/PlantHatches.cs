@@ -152,6 +152,13 @@ public class PlantWell
     public float kilogramsPerDay;
     /// <summary>A bucket on a rope needs no electricity.</summary>
     public bool unpowered;
+    /// <summary>The upgrade that brings this well, by its defName (Framework 0.1055.0): a saturator's brine bore. None, and it comes with the building.</summary>
+    [NoTranslate] public string needs = "";
+    /// <summary>
+    /// It fills by drying in the sun (Framework 0.1055.0, <see cref="SunDryingRule"/>): <see cref="kilogramsPerDay"/> is what a whole day of hot clear noon would leave. The building needs
+    /// CompProperties_PhobosDryingPan, which says its pace.
+    /// </summary>
+    public bool drying;
 
     public IEnumerable<string> ConfigErrors(PlantSpec plant)
     {
@@ -159,6 +166,7 @@ public class PlantWell
         if (at < 0 || !plant.vessels[at].store) yield return "the well on " + vessel + " is on no store of the plant";
         if (!plant.substances.Contains(substance)) yield return "the well on " + vessel + " is for " + substance + ", which the plant has not";
         if (kilogramsPerDay <= 0f) yield return "the well on " + vessel + " gives nothing";
+        if (needs != "" && DefDatabase<Upgrades.PhobosBuildingUpgradeDef>.GetNamedSilentFail(needs) == null) yield return "the well on " + vessel + " needs an upgrade no Def is called: " + needs;
     }
 }
 

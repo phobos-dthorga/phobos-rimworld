@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Bad Hygiene the brine saturator, the chlorine absorber and the acid burner take their water from the plumbing in place of their own shallow wells, and its water towers are kept safe
+       by stored chlorine (Chemistry 0.49.0; cell-hall.md). The saturator's brine bore, a fitting, stays a well of its own. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BrineSaturator"]/wells/li[kilogramsPerDay="1000"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_BrineSaturator"]/description</xpath>
+    <value>
+      <description>Runs water through a bed of salt and sends it out by pipe as strong brine, up to 340 kg of salt a day: enough for a cell hall and more. It takes its water from the plumbing it is joined to, about 970 litres a day at that pace. Soda ash takes the hardness out of it, about 6 kg a day at that pace, and the chalk goes down the drain. Leave the ash out and the brine flows just as well, but membranes fed on it last a third as long. We sell membranes.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_BrineSaturator"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+        <vessel>water</vessel>
+        <substance>PhobosMatter_Water</substance>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_ChlorineAbsorber"]/wells/li[kilogramsPerDay="120"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_ChlorineAbsorber"]/description</xpath>
+    <value>
+      <description>A tower with caustic liquor running down it. It turns 17 kg of chlorine a day into about 118 kg of bleach, with water from the plumbing it is joined to. Whatever leaks from a machine on the same chlorine pipe it takes in before anybody breathes it, as long as it has power, liquor and room in its tank. A hall may stand without one. The regulations we wrote are quite clear on that.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_ChlorineAbsorber"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+        <vessel>water</vessel>
+        <substance>PhobosMatter_Water</substance>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_AcidBurner"]/wells/li[kilogramsPerDay="60"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_AcidBurner"]/description</xpath>
+    <value>
+      <description>Burns hydrogen in chlorine and catches what the flame makes in water: about 54 kg of hydrochloric acid a day out of 17 kg of chlorine and half a kilogram of hydrogen. It needs both gases by pipe and little electricity, and takes its water from the plumbing it is joined to. It is how a hall is rid of chlorine nobody wants, by turning it into acid somebody might.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_AcidBurner"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+        <vessel>water</vessel>
+        <substance>PhobosMatter_Water</substance>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="WaterTowerS" or defName="WaterTowerL"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosWaterDosing">
+        <chemical>PhobosChlorine</chemical>
+        <daysEach>5</daysEach>
+      </li>
+    </value>
+  </Operation>
+</Patch>

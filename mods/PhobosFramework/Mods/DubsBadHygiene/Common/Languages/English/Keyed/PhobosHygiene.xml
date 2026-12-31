@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A water tower kept safe with a chemical (Framework 0.1055.0). -->
+  <PhobosHygiene_Dosed>Water made safe with {CHEMICAL} for {TIME} more.</PhobosHygiene_Dosed>
+</LanguageData>

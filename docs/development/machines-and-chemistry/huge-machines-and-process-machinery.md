@@ -1,7 +1,7 @@
 # Huge machines and process machinery: how to have more of both (30 Dec 2026)
 
 **Status (1 Jan 2027):** the survey and hub of list `hm`. **Designed in full, in twelve records of their own:** slices hm-s1 to hm-s15; what is built is in
-each record and in `config/designs/hm.json`. **Has its go and is not built:** the cell hall (hm-s7), the last of the two waves [below](#the-order-to-build-in-31-dec-2026), and the gantry (hm-s5.1, s5.2). **Asks its own go still:** hm-s3.2,
+each record and in `config/designs/hm.json`. **Has its go and is not built:** the mercury hall (hm-s7.5), the last of the two waves [below](#the-order-to-build-in-31-dec-2026). **Asks its own go still:** hm-s3.2,
 hm-s5.3, hm-s5.5, hm-s9, hm-s10.6, hm-s12.4 and hm-s13.4. **Sketches:** hm-s16, and hm-s17 on the back bench.
 
 ## The order to build in (31 Dec 2026)

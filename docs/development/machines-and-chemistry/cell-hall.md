@@ -1,8 +1,8 @@
 # The cell hall: the design of slice hm-s7 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM140 to HM179, slice hm-s7 in six pieces. **Designed:** salt and brine of
-our own, a membrane hall in two sizes, chlorine's handling and its two side works (bleach and hydrochloric acid), and the mercury
-hall with its harm to workers and its tally. **Waits on:** nothing but its turn; the owner's go is of 31 Dec 2026, and the pictures are made.
+**Status (1 Jan 2027):** built, but for the mercury hall: salt and brine, the membrane hall in two sizes, its evaporator, chlorine's leaks, the absorber, the acid burner and the
+chlorine store (Chemistry 0.49.0, Framework 0.1055.0; [as built](#as-built-the-membrane-hall-1-jan-2027)). **Not built:** the mercury hall (hm-s7.5, HM168 to HM176), which has its go and its two cards.
+**Waits on:** nothing.
 
 **What this is:** the full design of the cell hall in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM50 to HM61 and HM72 there). A hall of
@@ -151,10 +151,34 @@ script, with their places on the sheet in `assets/phobos-chemistry/layouts/CellH
 `Things/BrineSaturator` 3 by 3, and `Cutaways/CellHall` is the window's. The goods are under `Goods/`, the spare membrane is `Things/Parts/CellMembrane`.
 Budget: [huge-pictures.md](huge-pictures.md).
 
+## As built: the membrane hall (1 Jan 2027)
+
+Chemistry 0.49.0 and Framework 0.1055.0, hm-s7.1 to s7.4. The rows above hold but for this. All of it is the agent's, for the owner to revise [A], but the three uses.
+
+| Row | As built |
+| --- | --- |
+| HM141 | The pan is a building, 7 by 7, not terrain: people walk over it. About 20 kg on a hot clear day, twice what so small a pan gives [C] |
+| HM142 | The brine well is a fitting of the saturator, the brine bore: 34 kg of salt a day. As a building of its own it would have been a pump that only feeds the one beside it |
+| HM144 | Soda ash alone takes the hardness out, over 99 parts in 100. The hall's own caustic is not asked for |
+| HM145 | On hard brine a membrane lasts 27 days in place of 89, by the engine's own sums. The hardness lies in the cells until the membranes are changed |
+| HM149 | 152 kg of chlorine, 172 of caustic soda and 4.3 of hydrogen, by the tests, at 18 kW |
+| HM154 | Five parts wear, and an adjustment drifts. The seals are the fifth: they are what leaks |
+| HM156 | It asks 5.5 kW of low steam at full current, and has its own drum tank |
+| HM157 | Judged at -62 dBm for the great hall and -68 for the room, a steady hiss: a little over a bank of power converters. Not measured |
+| HM158 | Seals leak below two fifths, up to a tenth of a full receiver an hour. A hall below half its hit points vents faster. It does not burst: the receiver is small, and a blast would have been the ammonia sphere's rule for a tenth of the gas |
+| HM160 | A poison gas on the map, as ammonia is. Weight is not shown |
+| HM161 | The absorber needs power, against what "Power cuts" below says. Its leak store holds 50 kg while it stands |
+| HM163 | The cold sphere's third choice: 10,280 kg, losing 0.028 % a day |
+| HM165 | **Each good has a use from the first day** [O, by card, 31 Dec 2026: "Bleach cleans", "Acid pickles steel", "Chlorine makes water safe"]. None is ever needed |
+| HM167 | Salt and caustic soda by towns, bulk caravans and bulk ships; chlorine, bleach and acid by the laboratory chemicals tag; membranes with the machine parts |
+
+- **Not made yet**: a window picture for the saturator, the absorber and the burner, whose windows show their readings alone, and a sound for the cells, which borrow the hydrogen cell's.
+- **The tests** are `CellHallTests.cs`: what each machine makes in a day, its strengths, the room as a third of the hall, both membranes' lives and a caught leak.
+
 ## As built: turning down before flat (hm-s7.7, HM152)
 
 Framework 0.1029.0 and Chemistry 0.36.0, 30 Dec 2026, on the owner's word for the night: "Proceed as far as you can with what you have".
-The rest of the hall is a design still. All of this is the agent's, for the owner to revise [A].
+All of this is the agent's, for the owner to revise [A].
 
 - **A machine goes down its own setting, a step at a time**: to half at four tenths of its power line's charge, off at a quarter, and back at a twentieth more
   while they charge. HM152 asked for a third; every machine built today has half.

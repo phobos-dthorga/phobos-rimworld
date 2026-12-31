@@ -243,6 +243,36 @@ public static class ShippedPlants
                 Fill("gas", "CarbonMonoxide", 185);
                 Array.Clear(run.VesselOf("billets").Moles);
                 break;
+            case "PhobosPlant_CellHall":
+                // Full brine, and everything it makes taken away. Its evaporator has steam once it is fitted.
+                Fill("brine", "Salt", 2300);
+                Fill("brine", "Water", 21000);
+                Fill("brine", "Hardness", 0.5);
+                foreach (string store in new[] { "chlorine", "hydrogen", "strong" }) Array.Clear(run.VesselOf(store).Moles);
+                // The evaporator is before the pipe.
+                if (run.DeviceOf("panIn").Working <= 0) Array.Clear(run.VesselOf("liquor").Moles);
+                Gets(run, "steamIn", 1000);
+                break;
+            case "PhobosPlant_BrineSaturator":
+                Fill("salt", "Salt", 9000);
+                Fill("salt", "Hardness", 19);
+                Fill("ash", "SodaAsh", 370);
+                Fill("water", "Water", 15000);
+                Array.Clear(run.VesselOf("brine").Moles);
+                break;
+            case "PhobosPlant_ChlorineAbsorber":
+                Fill("caustic", "CausticSoda", 690);
+                Fill("caustic", "Water", 3250);
+                Fill("chlorine", "Chlorine", 95);
+                Fill("water", "Water", 5500);
+                Array.Clear(run.VesselOf("bleach").Moles);
+                break;
+            case "PhobosPlant_AcidBurner":
+                Fill("hydrogen", "Hydrogen", 38);
+                Fill("chlorine", "Chlorine", 38);
+                Fill("water", "Water", 2900);
+                Array.Clear(run.VesselOf("acid").Moles);
+                break;
             case "PhobosPlant_CementMill":
                 Fill("clinker", "Clinker", 620);
                 Array.Clear(run.VesselOf("cement").Moles);

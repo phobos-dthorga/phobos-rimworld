@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by assets/phobos-chemistry/draw_huge_sheets.py: CellHall's parts, to copy into its Def. -->
+<Defs>
+  <ThingDef>
+    <defName>PhobosChemistry_CellRoom</defName>
+    <graphicData><texPath>Phobos/Chemistry/Things/CellRoom</texPath><drawSize>(6,4)</drawSize></graphicData>
+    <size>(6,4)</size>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/CellHallParts</texPath>
+        <sheetSize>(984,1300)</sheetSize>
+        <parts>
+          <li><name>header</name><region>(8,8,768,215)</region><size>(4,1.121)</size></li>
+          <li><name>busbar</name><region>(8,240,768,60)</region><size>(4,0.312)</size></li>
+          <li><name>membraneCell</name><region>(8,316,180,384)</region><size>(0.939,2)</size></li>
+          <li><name>mercuryCell</name><region>(206,316,144,576)</region><size>(0.748,3)</size></li>
+          <li><name>rectifier</name><region>(368,316,384,307)</region><size>(2,1.6)</size></li>
+          <li><name>paving</name><region>(8,908,576,384)</region><size>(3,2)</size></li>
+          <li><name>evaporator</name><region>(602,908,365,365)</region><size>(1.9,1.9)</size></li>
+        </parts>
+        <pieces>
+          <li><part>paving</part><at>(-1.5,1)</at><count>2</count><step>(3,0)</step><order>0</order></li>
+          <li><part>paving</part><at>(-1.5,-1)</at><count>2</count><step>(3,0)</step><order>0</order></li>
+          <li><part>busbar</part><at>(0.9,-1.55)</at><order>1</order></li>
+          <li><part>rectifier</part><at>(-1.9,-0.75)</at><order>2</order></li>
+          <li><part>membraneCell</part><at>(-0.35,-0.45)</at><count>4</count><step>(0.92,0)</step><order>2</order></li>
+          <li><part>header</part><at>(0.95,1.25)</at><order>3</order></li>
+          <li><part>evaporator</part><at>(-1.9,1)</at><with><li>PhobosChemistry_UpgradeEvaporator</li></with><order>2</order></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

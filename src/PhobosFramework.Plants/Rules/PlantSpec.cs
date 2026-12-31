@@ -179,10 +179,12 @@ public class DeviceSpec
     public double watchBelow = double.NaN, watchAbove = double.NaN;
     public int together;
     /// <summary>
-    /// Mover: another mover, above it in the list, that it keeps step with (Framework 0.1053.0): in each step it moves the same share of its rating as that one did of its
+    /// Mover: another mover, or a cell (0.1055.0), above it in the list, that it keeps step with (Framework 0.1053.0): in each step it moves the same share of its rating as that one did of its
     /// own, and nothing while that one stands. Where it has nothing to move the other goes on alone. Slag that goes to the mill with clinker and never without it.
     /// </summary>
     public string pacedBy = "";
+    /// <summary>A store that stops it while full (Framework 0.1055.0): the steam to an evaporator whose drum tank nobody has emptied, the gas to a burner whose acid tank is full.</summary>
+    public string stopsFull = "";
     public double efficiency;
     public string reaction = "";
     public double kilowattHoursPerMole;
@@ -283,6 +285,11 @@ public class WearSpec
     /// <summary>It wears faster when this vessel is hotter than <see cref="hardAbove"/>, twice as fast for every <see cref="doublesEvery"/> °C.</summary>
     public string vessel = "";
     public double hardAbove = double.NaN, doublesEvery = 50;
+    /// <summary>
+    /// Something that settles in it out of that vessel and never leaves (Framework 0.1055.0; docs/development/machines-and-chemistry/cell-hall.md, HM145): it wears twice as fast with this many
+    /// moles in each litre of the vessel, three times with twice as many. It goes with the old part when that is mended or changed. The hardness of brine in a cell's membranes.
+    /// </summary>
+    public SubstanceAmount? harmedBy;
     /// <summary>The share lost each time that vessel heats past <see cref="startAbove"/> from cold.</summary>
     public double perStart;
     public double startAbove = double.NaN;

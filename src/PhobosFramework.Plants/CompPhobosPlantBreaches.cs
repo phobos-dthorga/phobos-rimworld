@@ -40,6 +40,8 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
     CompPhobosPlant? comp;
     /// <summary>What each vessel leaks now, kilograms an hour: worked out again at each look, so not saved.</summary>
     double[] rates = Array.Empty<double>();
+    /// <summary>Whether an absorber took in all of each vessel's leak at the last look: worked out again at each, so not saved.</summary>
+    bool[] caught = Array.Empty<bool>();
     /// <summary>Kilograms spilt that have not yet made a whole puddle, and how many puddles it has made, which says where the next goes.</summary>
     double owed;
     int puddles;
@@ -125,7 +127,7 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
     public void Look(PlantRun plant, double hours)
     {
         List<VesselSpec> vessels = plant.Spec.vessels;
-        if (rates.Length != vessels.Count) rates = new double[vessels.Count];
+        if (rates.Length != vessels.Count) (rates, caught) = (new double[vessels.Count], new bool[vessels.Count]);
         double share = HitPointShare;
         for (int v = 0; v < vessels.Count; v++)
         {
@@ -136,16 +138,34 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
             // Only what feeds fires does (Framework 0.858.0): oxygen, not ammonia.
             double feeding = plant.FeedsFires(v) * rates[v];
             double toxic = ToxicRelease.CellsOf(plant, v, rates[v] * hours);
+            // What an absorber on the same pipe takes in never reaches the air (Framework 0.1055.0, HM161).
+            double caught = toxic > 0 ? LeakCatchers(plant, v, rates[v] * hours) : 0;
+            toxic *= 1 - caught;
             double lost = plant.Drain(v, rates[v] * hours);
+            this.caught[v] = caught > 0.99;
             // Ammonia poisons the air round it (Framework 0.859.0).
             ToxicRelease.Let(Parent, Parent.Map, toxic, atOnce: false);
             if (breach.kind == BreachKind.Spills) Spill(breach, lost);
             else if (feeding > 0) Feed(StoreBreachRule.FireRadius(feeding, breach), StoreBreachRule.FireGrowth(feeding, hours, breach));
-            string kind = breach.kind == BreachKind.Spills ? "spills" : "vents";
+            string kind = breach.kind == BreachKind.Spills ? "spills" : plant.LeaksBySeals(v, share) ? "seals" : "vents";
             // Seen in play (row 2642): a holed store leaking, with its rate.
             if (Seen.Wants("framework.tank-leak", Parent, kind))
                 Seen.Note("framework.tank-leak", Parent, Parent.def.defName, kind, new[] { new KeyValuePair<string, double>("kgPerHour", rates[v]) });
         }
+    }
+
+    /// <summary>The share of a leak the catchers on its pipe take in, by weight.</summary>
+    double LeakCatchers(PlantRun plant, int vessel, double kilograms)
+    {
+        double held = plant.Held(vessel);
+        if (held <= 0 || kilograms <= 0) return 0;
+        double took = 0;
+        ProcessVessel store = plant.Plant.Vessels[vessel];
+        for (int i = 0; i < store.Moles.Length; i++)
+        {
+            if (store.Moles[i] > 0) took += CompPhobosLeakCatcher.Catch(comp!, plant.Spec.vessels[vessel].key, plant.Spec.substances[i], store.Substances[i].Kilograms(store.Moles[i]) / held * kilograms);
+        }
+        return Math.Clamp(took / kilograms, 0, 1);
     }
 
     /// <summary>Puddles round the building's foot, one cell after the next, so a long leak spreads along its side.</summary>
@@ -305,6 +325,12 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
         {
             if (rates[v] <= 0 || plant.Spec.vessels[v].breach is not { } breach) continue;
             string rate = rates[v].ToString(rates[v] < 10 ? "0.0" : "N0");
+            if (plant.LeaksBySeals(v, HitPointShare))
+            {
+                yield return (caught[v] ? "PhobosChlorine_SealsCaught" : "PhobosChlorine_SealsLeak").Translate(rate.Named("KG"), Holding(plant, v).Named("GOOD"),
+                    plant.Spec.parts[plant.Spec.Part(breach.seals)].label.Named("PART")).Resolve();
+                continue;
+            }
             yield return LineKey(breach, plant.Spec.vessels[v], plant.FeedsFires(v) > 0, ToxicRelease.CellsOf(plant, v, rates[v]) > 0).Translate(rate.Named("KG"), Holding(plant, v).Named("GOOD")).Resolve();
         }
     }

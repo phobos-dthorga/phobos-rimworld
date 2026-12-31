@@ -74,7 +74,7 @@ flowchart LR
 
 Laying the pipes:
 
-- **Every gas has its own pipe**: hydrogen, nitrogen, carbon dioxide, ammonia, bottled gas, town gas and furnace gas. Each has one button in the Chemistry tab, which opens to its
+- **Every gas has its own pipe**: hydrogen, nitrogen, carbon dioxide, ammonia, bottled gas, town gas, furnace gas and [chlorine](salt-and-chlorine.md). Each has one button in the Chemistry tab, which opens to its
   pipe, its pipe under the floor and its valve.
 - **A pipe beside a machine, on any side, joins it.** With the machine selected, its pipe is drawn under it.
 - **A pipe joins only its own gas's pipes and machines**, so pipes of different gases can run side by side or cross on one cell.
@@ -159,7 +159,7 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 | Tank | Keeps | Size | Costs |
 | --- | --- | --- | --- |
 | **Fuel tank** | About 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel | 4 by 4 | 400 steel, 2 components |
-| **Cold sphere** | About 8,000 kg of liquid oxygen, losing 0.2 % a day, or about 4,260 kg of ammonia, losing 0.014 % | 4 by 4 | 450 steel, 4 components |
+| **Cold sphere** | About 8,000 kg of liquid oxygen, losing 0.2 % a day, or about 4,260 kg of ammonia, losing 0.014 %, or about 10,280 kg of chlorine, losing 0.028 % | 4 by 4 | 450 steel, 4 components |
 
 - **A tank holds one thing at a time**, until it is empty: a fuel tank of kerosene takes no chemfuel.
 - **Choose what it takes with the switches in its window**, one for each good beside **Keep by levels**. Haulers bring, and pipes send, only what is lit.
@@ -177,24 +177,24 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
   meanwhile. Once empty, the button switches itself off and the tank takes any of its goods again: **this is how to switch a tank from one fuel to
   another.** One hauler works at its hatch at a time, so a full tank takes a while.
 
-### Storing ammonia in a cold sphere
+### Storing ammonia or chlorine in a cold sphere
 
-1. **Choose under Keep for in the sphere's window**: **oxygen** (how every sphere starts) or **ammonia**.
-2. **Lay an ammonia pipe** from the ammonia converter to the sphere, and on to the urea works, against any side of each. Ammonia comes
-   and goes by pipe alone: there is no flask of it to carry.
+1. **Choose under Keep for in its window**: **oxygen** (as every sphere starts), **ammonia** or **chlorine**.
+2. **Lay its pipe** to the sphere: ammonia from the converter and on to the urea works, or chlorine from a
+   [cell hall](salt-and-chlorine.md). Both come and go by pipe alone.
 
-- **It keeps the urea works full**, however little is in the sphere, but never goes below its **Keep at least**. A gas holder keeps only
+- **Ammonia keeps the urea works full**, however little is in the sphere, but never goes below its **Keep at least**. A gas holder keeps only
   25 kg of ammonia; the sphere keeps about 4,260 kg.
 - **To change a sphere that is not empty**, press the other choice. It takes nothing more, and goes on giving what it holds to its pipe.
   **Empty out** has haulers carry oxygen away.
-- **Let the gas out sends ammonia to the open air at once, as poisonous gas: clear people away first.** A gas holder's ammonia is the
+- **Let the gas out sends either to the open air at once: clear people away first.** A gas holder's ammonia is the
   same, in a smaller puff.
 
 ### The liquid pipe
 
 - **Each liquid has its own pipe** (rocket propellants; 3 steel, or 4 under the floor): a **rocket kerosene pipe** from the kerosene
   still's blue drum and the crude column, a **chemfuel pipe** from the still's red drum, a **liquid oxygen pipe** from the cryogenic
-  air plant, and a **heavy cut pipe**, which no machine fills yet, into a fuel tank or a cold sphere. A pipe against any side of a tank or a machine joins it.
+  air plant, and a **heavy cut pipe**, which no machine fills yet, into a fuel tank or a cold sphere. [Brine and caustic liquor](salt-and-chlorine.md) have theirs. One against any side of a tank or a machine joins it.
   Each liquid has a **valve** too.
 - **Pipes of different goods never join**, so they may run side by side or cross on one cell. Asphalt goes along a heated pipe of
   its own (below), and bottled gas along the bottled gas pipe.
@@ -221,14 +221,14 @@ Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burn
   the **Tank leaking** alert names it.
 - **Aboard a gravship**, a ramming damages a full tank, and a hard hit trips a running works: [what to do](generator-hall.md#aboard-a-gravship).
 - **You can see a holed tank or silo**: its shell shows tears, bullet holes and soot.
-- **Ammonia poisons the air. Gas masks help; walls and shut doors stop it.** Build an ammonia sphere away from bedrooms, and clear
+- **Ammonia and chlorine poison the air. Gas masks help; walls and shut doors stop them.** Build such a sphere away from bedrooms, and clear
   people off before mending. With D'thorga Medical it also burns eyes, lungs and skin.
 
 | Tank | Holed below half its hit points | Destroyed |
 | --- | --- | --- |
 | **Fuel tank** | Full and at a quarter of its hit points, it loses about 40 kg of fuel an hour. The leak lies beside it as fuel puddles, which can catch fire | It bursts into flame, wider the more it held: about 9 cells round full, 4.5 at 1,000 kg |
 | **Cold sphere** of oxygen | It vents fast, about 1,000 kg an hour full and at a quarter of its hit points, and **fires near it burn fiercer** while it does. It never burns by itself | It lets all its oxygen go at once, and any fire near it flares up |
-| **Cold sphere** of ammonia | It vents as fast, and feeds no fire. It lets out tox gas until it is repaired: near full and badly holed, a cloud about 8 or 9 cells round | It lets it all go at once, and a full one fills a wide stretch of the map |
+| **Cold sphere** of ammonia or chlorine | It vents as fast, and feeds no fire. It lets out tox gas until it is repaired: near full and badly holed, a cloud about 8 or 9 cells round | It lets it all go at once, and a full one fills a wide stretch of the map |
 
 These are gameplay figures. A real tank's leak also depends on where it is holed, which is not counted.
 
@@ -537,6 +537,7 @@ urea works to idle), at 25% they go off, and they come back by themselves as the
 | **Cold separator refrigerator** (converter) | Once there is hydrogen to spare, or in a hot country | A third more ammonia |
 | **Longer iron bed** (converter) | Once there is hydrogen to spare | A seventh more |
 | **Gas recovery pack** (converter) | With the purge wide and one cell | A fifth more; little otherwise |
+| **Evaporator**, **brine bore** | With a [cell hall](salt-and-chlorine.md) | Drums of caustic soda; salt from the ground |
 
 The kiln's three need lime burning; the others need **works refinement**. **The oil burner takes asphalt only once fitted**: lay a heated
 asphalt pipe against any side of the kiln, and light it when asked.

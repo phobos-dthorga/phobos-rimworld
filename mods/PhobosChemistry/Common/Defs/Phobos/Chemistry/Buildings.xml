@@ -388,7 +388,7 @@
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_ColdSphere</defName>
     <label>Amortis SP-8 cold sphere</label>
-    <description>A lagged steel sphere for liquid oxygen or ammonia: choose which in its window. Its shape gives the heat little surface to come in by, so oxygen boils away far more slowly than in flasks, and ammonia hardly at all. We keep some of our directors in one. Haulers bring flasks of oxygen in and take them out again by the levels set in its window; ammonia comes and goes by the ammonia pipe, from the converters to the urea works. The gauge on its top shows how full it is. If the sphere is holed, its ammonia is poisonous.</description>
+    <description>A lagged steel sphere for liquid oxygen, ammonia or chlorine: choose which in its window. Its shape gives the heat little surface to come in by, so oxygen boils away far more slowly than in flasks, and the other two hardly at all. We keep some of our directors in one. Haulers bring flasks of oxygen in and take them out again by the levels set in its window; ammonia and chlorine come and go by their own pipes. The gauge on its top shows how full it is. If the sphere is holed, its ammonia or its chlorine poisons the air.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/ColdSphere</texPath>
       <graphicClass>Graphic_Single</graphicClass>

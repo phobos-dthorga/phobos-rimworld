@@ -812,8 +812,9 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         LookAtBatteries(plant, stopped);
         foreach (PlantWell well in Props.plant!.wells)
         {
-            if (hasPower || well.unpowered) plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * hours / 24,
-                new Passage(StreamRoute.Well, well.substance));
+            if (!hasPower && !well.unpowered || well.needs != "" && !Fitted(well.needs)) continue;
+            double share = well.drying ? CompPhobosDryingPan.Share(parent) : 1;
+            plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * share * hours / 24, new Passage(StreamRoute.Well, well.substance));
         }
         List<PlantLink> links = Props.plant.links;
         if (linkTrouble.Length != links.Count) linkTrouble = new string?[links.Count];

@@ -23,6 +23,12 @@ public class BreachSpec
     public double below = 0.5;
     /// <summary>The share of a full store lost in an hour with no hit points left. Less holed, or less full, it loses less.</summary>
     public double fullPerHour;
+    /// <summary>
+    /// A part of the plant whose wear lets it leak though nothing has hit the building (Framework 0.1055.0; docs/development/machines-and-chemistry/cell-hall.md, HM158): the seals of a chlorine
+    /// header. It leaks once that part's health is below <see cref="sealsBelow"/>, and loses <see cref="sealsPerHour"/> of a full store in an hour with the part gone. None, and only blows hole it.
+    /// </summary>
+    public string seals = "";
+    public double sealsBelow = 0.4, sealsPerHour = 0.05;
     /// <summary>For a store that spills: the filth its spill leaves, by defName, and how many kilograms make one puddle.</summary>
     public string spill = "";
     public double kilogramsPerPuddle = 10;
@@ -102,6 +108,7 @@ public static class StoreBreachRule
         if (!vessel.store) return "is no store, so it cannot be holed";
         if (spec.below <= 0 || spec.below > 1) return "leaks below a share of its hit points that is not one";
         if (spec.fullPerHour <= 0 || spec.fullPerHour > 1) return "loses a share an hour when holed that is not one";
+        if (spec.seals != "" && (spec.sealsBelow is <= 0 or > 1 || spec.sealsPerHour is <= 0 or > 1)) return "leaks by its seals at figures that are not shares";
         if (spec.kind == BreachKind.Spills && (spec.spill == "" || spec.kilogramsPerPuddle <= 0)) return "spills, but names no filth or no kilograms a puddle";
         if (spec.kind == BreachKind.Vents && spec.bursts) return "vents, and so never bursts into flame";
         if (spec.dry && (spec.kind != BreachKind.Spills || spec.bursts)) return "is dry, and so only spills: it neither vents nor bursts into flame";

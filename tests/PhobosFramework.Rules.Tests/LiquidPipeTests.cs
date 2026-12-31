@@ -14,7 +14,7 @@ public class LiquidPipeTests
     [Fact]
     public void Every_liquid_port_names_a_liquid_its_plant_knows_and_every_tank_knows_one()
     {
-        Assert.Equal(new[] { "PhobosLiquid_Asphalt", "PhobosLiquid_Chemfuel", "PhobosLiquid_HeavyCut", "PhobosLiquid_LiquidOxygen", "PhobosLiquid_RocketKerosene" }, ShippedPlants.Liquids.Keys.OrderBy(name => name));
+        Assert.Equal(new[] { "PhobosLiquid_Asphalt", "PhobosLiquid_Brine", "PhobosLiquid_Caustic", "PhobosLiquid_Chemfuel", "PhobosLiquid_HeavyCut", "PhobosLiquid_LiquidOxygen", "PhobosLiquid_RocketKerosene" }, ShippedPlants.Liquids.Keys.OrderBy(name => name));
         foreach ((string plant, List<(string vessel, string liquid, PortRole role)> ports) in ShippedPlants.LiquidPorts)
         {
             List<string> knows = ShippedPlants.Plants[plant].substances;

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Where a cell hall's brine comes from (Chemistry 0.49.0, slice hm-s7.2; docs/development/machines-and-chemistry/cell-hall.md, HM141 to HM146): a pan the sun dries, and a saturator. -->
+
+  <!-- Seven cells by seven of seawater, 35 grams of salt in each litre. A hot clear day draws off 6 to 8 mm of it, some 10 kg of salt from 49 square metres [C]; the pan gives about twice
+       that, which is authored for play. What is drawn off besides salt is a little hardness, 4 parts in a thousand. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_SaltPan</defName>
+    <label>salt pan</label>
+    <description>Shallow basins of salt water that the sun dries. What is left is raked up as salt.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Salt</li>
+        <li>PhobosMatter_Hardness</li>
+      </substances>
+      <vessels>
+        <li><key>salt</key><label>salt</label><litres>200</litres><store>true</store><room>3440</room></li>
+      </vessels>
+      <readings>
+        <li><key>held</key><label>salt to rake up</label><kind>Kilograms</kind><vessel>salt</vessel><least>0</least><most>200</most></li>
+      </readings>
+    </plant>
+    <map>
+      <width>896</width>
+      <height>896</height>
+      <looks>
+        <li><kind>Heap</kind><vessel>salt</vessel><picture>Phobos/Chemistry/Things/SaltPan_Crust</picture><box><x>30</x><y>30</y><w>836</w><h>836</h></box></li>
+      </looks>
+    </map>
+    <sounds />
+    <wells>
+      <li><vessel>salt</vessel><substance>PhobosMatter_Salt</substance><kilogramsPerDay>44.8</kilogramsPerDay><unpowered>true</unpowered><drying>true</drying></li>
+      <li><vessel>salt</vessel><substance>PhobosMatter_Hardness</substance><kilogramsPerDay>0.18</kilogramsPerDay><unpowered>true</unpowered><drying>true</drying></li>
+    </wells>
+    <hatches>
+      <li>
+        <vessel>salt</vessel><substance>PhobosMatter_Salt</substance><with><li>PhobosMatter_Hardness</li></with><gives>true</gives><load>25</load>
+        <goods>
+          <li>
+            <thing>PhobosSalt</thing>
+            <mixture>
+              <li><substance>PhobosMatter_Salt</substance><share>0.996</share></li>
+              <li><substance>PhobosMatter_Hardness</substance><share>0.004</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+
+  <!-- 9.2 water to each salt is a full brine, 26 parts in a hundred by weight. It makes up to 340 kg of salt's worth a day: a great hall takes 255. The bore of its upgrade brings weak brine,
+       34 kg of salt in 190 of water, which is counted as salt in the hopper and water in the tank. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_BrineSaturator</defName>
+    <label>brine saturator</label>
+    <description>Water runs up through a bed of salt and leaves as strong brine. Soda ash then takes its hardness out, as chalk that sinks and is flushed away.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Salt</li>
+        <li>PhobosMatter_Hardness</li>
+        <li>PhobosMatter_SodaAsh</li>
+        <li>PhobosMatter_Limestone</li>
+      </substances>
+      <reactions><li>PhobosReaction_BrineSoftening</li></reactions>
+      <vessels>
+        <!-- 600 kg of salt, two days of a great hall. 40 kg of soda ash. -->
+        <li><key>salt</key><label>salt hopper</label><litres>600</litres><store>true</store><room>10300</room></li>
+        <li><key>ash</key><label>soda ash hopper</label><litres>40</litres><store>true</store><room>380</room></li>
+        <li><key>water</key><label>water tank</label><litres>300</litres><store>true</store><room>16000</room></li>
+        <li><key>brine</key><label>brine tank</label><litres>800</litres><store>true</store><room>30000</room></li>
+        <li><key>tank</key><label>settling tank</label><litres>700</litres><wallKj>100</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>saltIn</key><kind>Mover</kind><from>salt</from><to>tank</to><rating>244</rating><only><li>PhobosMatter_Salt</li><li>PhobosMatter_Hardness</li></only><stopsFull>brine</stopsFull></li>
+        <li><key>waterIn</key><kind>Mover</kind><from>water</from><to>tank</to><rating>2240</rating><only><li>PhobosMatter_Water</li></only><pacedBy>saltIn</pacedBy></li>
+        <li><key>ashIn</key><kind>Mover</kind><from>ash</from><to>tank</to><rating>3</rating><only><li>PhobosMatter_SodaAsh</li></only><mostMoles>8</mostMoles></li>
+        <li><key>brineOut</key><kind>Mover</kind><from>tank</from><to>brine</to><rating>4000</rating><only><li>PhobosMatter_Water</li><li>PhobosMatter_Salt</li><li>PhobosMatter_Hardness</li></only><leastMoles>16000</leastMoles></li>
+        <li><key>chalkOut</key><kind>Mover</kind><from>tank</from><rating>20</rating><only><li>PhobosMatter_Limestone</li></only></li>
+        <li><key>walls</key><kind>Wall</kind><from>tank</from><rating>0.02</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>pump</key><label>brine pump</label><description>Lifts the brine to the hall. Salt eats it slowly.</description>
+          <wear><perDay>0.006</perDay><device>saltIn</device></wear>
+          <does><li><at>brineOut</at><figure>Working</figure></li><li><at>saltIn</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>rake</key><label>chalk rake</label><description>Turns at the foot of the settling tank and pushes the chalk out. Clogged, the soda ash reaches less of the brine.</description>
+          <wear><perDay>0.01</perDay><device>ashIn</device></wear>
+          <does><li><at>ashIn</at><figure>Working</figure></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>treatment</key><label>brine treatment</label><description>With soda ash the hardness leaves as chalk, and a hall's membranes last about three times as long. Without it the brine is only strong, and nobody has to bring any ash.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>no soda ash</label><changes><li><at>ashIn</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>on</key><label>with soda ash</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>salt</key><label>salt left</label><kind>Kilograms</kind><vessel>salt</vessel><substance>PhobosMatter_Salt</substance><least>0</least><most>600</most>
+          <stages><li><to>1</to><label>no salt</label><level>Trouble</level></li><li><from>1</from><to>60</to><label>low</label><level>Watch</level></li></stages>
+        </li>
+        <li>
+          <key>ash</key><label>soda ash left</label><kind>Kilograms</kind><vessel>ash</vessel><substance>PhobosMatter_SodaAsh</substance><decimals>1</decimals><least>0</least><most>40</most>
+          <stages><li><to>0.1</to><label>none: the brine goes out hard</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>water</key><label>water left</label><kind>Kilograms</kind><vessel>water</vessel><substance>PhobosMatter_Water</substance><least>0</least><most>290</most></li>
+        <li><key>brine</key><label>brine tank</label><kind>Full</kind><vessel>brine</vessel><least>0</least><most>100</most></li>
+        <li><key>hard</key><label>hardness left in the brine tank</label><kind>MassShare</kind><vessel>brine</vessel><substance>PhobosMatter_Hardness</substance><decimals>3</decimals><least>0</least><most>0.2</most></li>
+      </readings>
+    </plant>
+    <map><width>576</width><height>576</height><looks /></map>
+    <sounds />
+    <ports>
+      <li><vessel>brine</vessel><liquid>PhobosLiquid_Brine</liquid><role>Gives</role></li>
+    </ports>
+    <wells>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>1000</kilogramsPerDay></li>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>190</kilogramsPerDay><needs>PhobosChemistry_UpgradeBrineBore</needs></li>
+      <li><vessel>salt</vessel><substance>PhobosMatter_Salt</substance><kilogramsPerDay>34</kilogramsPerDay><needs>PhobosChemistry_UpgradeBrineBore</needs></li>
+      <li><vessel>salt</vessel><substance>PhobosMatter_Hardness</substance><kilogramsPerDay>0.14</kilogramsPerDay><needs>PhobosChemistry_UpgradeBrineBore</needs></li>
+    </wells>
+    <hatches>
+      <li>
+        <vessel>salt</vessel><substance>PhobosMatter_Salt</substance><with><li>PhobosMatter_Hardness</li></with>
+        <goods>
+          <li>
+            <thing>PhobosSalt</thing>
+            <mixture>
+              <li><substance>PhobosMatter_Salt</substance><share>0.996</share></li>
+              <li><substance>PhobosMatter_Hardness</substance><share>0.004</share></li>
+            </mixture>
+          </li>
+          <!-- Kitchen salt is cleaner, and worth more. -->
+          <li MayRequire="vanillaexpanded.vcooke"><thing>VCE_Salt</thing><startOff>true</startOff></li>
+        </goods>
+      </li>
+      <li><vessel>ash</vessel><substance>PhobosMatter_SodaAsh</substance><control>treatment</control><option>on</option><goods><li><thing>PhobosSodaAsh</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>pump</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>rake</part><costList><Steel>20</Steel></costList><work>900</work><constructionSkill>4</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

@@ -64,6 +64,7 @@ The **shell ring** is 600 steel at a machining table, or bought. The **electrode
 
 - **A smith and one helper** work a bill together, on the Smithing work type. The piece is heated, pressed, heated again and pressed to size.
 - **It then cools in a covered pit**: 9 hours for a billet's worth, 30 for a hull ring. The pit takes a tonne. Nothing can fail there.
+- **[Hydrochloric acid](salt-and-chlorine.md#what-they-are-for) in your stockpiles** pickles the steel first: the smith's work comes out as if they were three levels more skilled.
 - **What you can press depends on your mods.**
 
 | Bill | Billets | Against making it at a bench |

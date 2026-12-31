@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What a cell hall is fed with and what comes of it, a kilogram each, and the sheet its cells are parted by (Chemistry 0.49.0, slice hm-s7.1; docs/development/machines-and-chemistry/
+       cell-hall.md, HM140 and HM164 to HM167). Three have a use from the first day, by the owner's cards of 31 Dec 2026: bleach cleans, the acid pickles steel, chlorine makes water safe.
+       Prices are authored: all a cell room makes in a day sells for some 150 silver, for 6 kW and 85 kg of salt. -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosSalt</defName>
+    <techLevel>Neolithic</techLevel>
+    <label>salt</label>
+    <description>Coarse grey salt by the kilogram, raked from a pan or dug out of a dry lake. It is not clean enough for the table. A brine saturator is less particular.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/Salt</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Stone_Drop</soundInteract>
+    <soundDrop>Stone_Drop</soundDrop>
+    <stackLimit>150</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>0.35</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase" Name="PhobosChemistry_CellGoodBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_LabChemicals</li></tradeTags>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_CellGoodBase">
+    <defName>PhobosChlorine</defName>
+    <label>chlorine</label>
+    <description>A kilogram of chlorine, pressed to a liquid in a steel cylinder. A little of it kills whatever lives in water. It does not ask what else does.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/Chlorine</texPath></graphicData>
+    <statBases><MarketValue>1.6</MarketValue></statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_CellGoodBase">
+    <defName>PhobosCausticSoda</defName>
+    <label>caustic soda</label>
+    <!-- Bulk traders sell it by a line of its own (Patches/Traders_CellHall.xml). -->
+    <tradeTags Inherit="False" />
+    <description>Half caustic soda and half water, by the kilogram, in a sealed drum. Soap, paper and glass all begin with it, and so do some very bad burns.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/CausticSoda</texPath></graphicData>
+    <statBases><MarketValue>0.9</MarketValue></statBases>
+  </ThingDef>
+
+  <!-- 30 messes to a kilogram; a third faster; a hospital room cleaned with it stays 0.3 cleaner for a day: all authored. -->
+  <ThingDef ParentName="PhobosChemistry_CellGoodBase">
+    <defName>PhobosBleach</defName>
+    <label>bleach</label>
+    <description>Chlorine held in caustic soda, for floors, sheets and walls. Whoever cleans takes it from the stockpile by themselves: filth goes about a third faster, one kilogram does some thirty messes, and a hospital room cleaned with it stays cleaner for a day.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/Bleach</texPath></graphicData>
+    <statBases><MarketValue>0.6</MarketValue></statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosBleachExtension"><faster>1.3</faster><messes>30</messes><cleaner>0.3</cleaner><hours>24</hours></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- A kilogram for 60 of steel, near what a pickling line uses [gen]; what clean steel is worth to a smith is authored. -->
+  <ThingDef ParentName="PhobosChemistry_CellGoodBase">
+    <defName>PhobosHydrochloricAcid</defName>
+    <label>hydrochloric acid</label>
+    <description>A kilogram of strong acid in a crated glass bottle. It takes the scale off steel, so what a forging press makes of it comes out better: a smith works as if they were three levels more skilled. The press takes it from the stockpile by itself, one for each 60 kg of steel.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/HydrochloricAcid</texPath></graphicData>
+    <statBases><MarketValue>0.8</MarketValue></statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPicklingExtension"><kilogramsEach>60</kilogramsEach></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_CellMembrane</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/CellMembrane</texPath>
+    </graphicData>
+    <label>cell membrane</label>
+    <description>A sheet no thicker than paper, stretched in a frame. Sodium goes through it and chlorine does not, which is all the difference between a cell hall and an accident. Membrane cells take a few, and take fresh ones when they wear.</description>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>85</MarketValue>
+      <Mass>3</Mass>
+      <Flammability>0.6</Flammability>
+      <WorkToMake>2400</WorkToMake>
+    </statBases>
+    <costList><PhobosPlasticFilm>15</PhobosPlasticFilm><Steel>8</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <recipeMaker>
+      <workAmount>2400</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_CellHalls</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>7</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+</Defs>

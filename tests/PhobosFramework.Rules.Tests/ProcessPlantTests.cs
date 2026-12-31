@@ -80,6 +80,16 @@ static class Chem
             new HeatRange(1050, 2500, 110.9362, 32.04714, -9.192333, 0.901506, 5.433677)),
         new("PigIron", "Fe5C", MatterPhase.Solid, 25, 150, 7, new HeatRange(298, 2200, 250)),
         new("Slag", "CaSiO3", MatterPhase.Solid, -1634.8, 81.69, 2.911, new HeatRange(298, 1821, 92.559, 54.0355, -28.6403, 5.81757, -1.65021)),
+        // A cell hall's (Chemistry 0.49.0): NIST-JANAF, 1998, for salt, soda ash and mercury; for what is met in water, its ions' own figures (CODATA, 1989, and the NBS tables, 1982, for
+        // hypochlorite): Na+ -240.34 and 58.45, OH- -230.02 and -10.90, Cl- -167.08 and 56.60, Ca2+ -543.0 and -56.2, ClO- -107.1 and 42.
+        new("Salt", "NaCl", MatterPhase.Solid, -411.12, 72.11, 2.165, new HeatRange(298, 1073, 50.72389, 6.672267, -2.517167, 10.15934, -0.200675)),
+        new("Hardness", "CaCl2", MatterPhase.Liquid, -543.0 - 2 * 167.08, -56.2 + 2 * 56.6, 2.15, new HeatRange(200, 1200, 75)),
+        new("SodaAsh", "Na2CO3", MatterPhase.Solid, -1130.77, 138.80, 2.54, new HeatRange(200, 1200, 112)),
+        new("Chlorine", "Cl2", MatterPhase.Liquid, -23.0, 152, 1.47, new HeatRange(200, 1200, 67)),
+        new("CausticSoda", "NaOH", MatterPhase.Liquid, -240.34 - 230.02, 58.45 - 10.90, 2.1, new HeatRange(200, 1200, 75)),
+        new("HydrogenChloride", "HCl", MatterPhase.Liquid, -167.08, 56.60, 1.7, new HeatRange(200, 1200, 75)),
+        new("Bleach", "NaOCl", MatterPhase.Liquid, -240.34 - 107.1, 100, 1.6, new HeatRange(200, 1200, 75)),
+        new("Mercury", "Hg", MatterPhase.Liquid, 0, 75.90, 13.53, new HeatRange(200, 1200, 28)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

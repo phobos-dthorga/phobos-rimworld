@@ -69,21 +69,24 @@
        Ammonia (Chemistry 0.26.0; the owner's proposal of 22 Dec 2026): kept for one or the other, by the player's choice. The same 250,000 mol is 4,258 kg of
        it, 6,980 L at the 0.61 kg/L our pipes carry it at, so the sphere needs no other size. It comes and goes by the ammonia pipe alone, as no flask of it exists. It
        boils at -33 °C, not -183, so on a 15 °C day a quarter of the heat comes in, and a mole takes 3.4 times as much heat to boil (23.3 against 6.8 kJ):
-       0.07 of the oxygen's loss, 0.014 % a day [C, worked out]. That the lagging alone keeps it, with no refrigerator, is a simplification. -->
+       0.07 of the oxygen's loss, 0.014 % a day [C, worked out]. That the lagging alone keeps it, with no refrigerator, is a simplification.
+       Chlorine (Chemistry 0.49.0; docs/development/machines-and-chemistry/cell-hall.md, HM163): a third choice. 145,000 mol fill the sphere at 1.47 kg/L: 10,280 kg. It boils at -34 °C and takes
+       20.4 kJ a mole, as ammonia nearly does, in fewer moles: 0.028 % a day. It comes and goes by the chlorine pipe. -->
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_ColdSphere</defName>
     <label>cold sphere</label>
-    <description>A lagged sphere for one cold liquid: oxygen, which loses far less to boiling here than in its flasks, or ammonia.</description>
+    <description>A lagged sphere for one cold liquid: oxygen, which loses far less to boiling here than in its flasks, ammonia, or chlorine.</description>
     <plant>
       <substances>
         <li>PhobosMatter_LiquidOxygen</li>
         <li>PhobosMatter_LiquidNitrogen</li>
         <li>PhobosMatter_LiquidAmmonia</li>
+        <li>PhobosMatter_Chlorine</li>
       </substances>
       <vessels>
         <li>
           <key>cold</key><label>sphere</label><litres>7011</litres><store>true</store><room>250000</room><lossPerDay>0.002</lossPerDay>
-          <lossOf><li><substance>PhobosMatter_LiquidAmmonia</substance><amount>0.00014</amount></li></lossOf>
+          <lossOf><li><substance>PhobosMatter_LiquidAmmonia</substance><amount>0.00014</amount></li><li><substance>PhobosMatter_Chlorine</substance><amount>0.00028</amount></li></lossOf>
           <!-- Holed (TF4; Framework 0.742.0), it vents fast and never burns by itself. All authored: below half its hit points, up to 25 % of a full sphere an
                hour with none left (a quarter of its hit points, full: about 1,000 kg an hour). Air rich in oxygen makes fire fiercer [C]: fires within 4 cells
                at a tonne an hour (as the cube root of the rate, 8 at most) grow by half a size an hour for each tonne. Destroyed, all it held goes at once. Ammonia vents as fast and feeds no fire, and
@@ -93,16 +96,17 @@
       </vessels>
       <controls>
         <li>
-          <key>keeps</key><label>keep for</label><description>What this sphere is for. Oxygen comes in flasks or by the liquid oxygen pipe, ammonia by the ammonia pipe alone. If it still holds the other, it takes nothing more until that is used, carried out or let out.</description>
+          <key>keeps</key><label>keep for</label><description>What this sphere is for. Oxygen comes in flasks or by the liquid oxygen pipe, ammonia and chlorine each by their own pipe alone. If it still holds something else, it takes nothing more until that is used, carried out or let out.</description>
           <start>oxygen</start>
           <options>
             <li><key>oxygen</key><label>oxygen</label><keeps>cold</keeps><keepsFor><li>PhobosMatter_LiquidOxygen</li><li>PhobosMatter_LiquidNitrogen</li></keepsFor></li>
             <li><key>ammonia</key><label>ammonia</label><keeps>cold</keeps><keepsFor><li>PhobosMatter_LiquidAmmonia</li></keepsFor></li>
+            <li><key>chlorine</key><label>chlorine</label><keeps>cold</keeps><keepsFor><li>PhobosMatter_Chlorine</li></keepsFor><changes><li><at>cold</at><figure>Room</figure><set>145000</set></li></changes></li>
           </options>
         </li>
       </controls>
       <readings>
-        <li><key>held</key><label>liquid held</label><kind>Kilograms</kind><vessel>cold</vessel><least>0</least><most>8000</most></li>
+        <li><key>held</key><label>liquid held</label><kind>Kilograms</kind><vessel>cold</vessel><least>0</least><most>10500</most></li>
       </readings>
     </plant>
     <!-- The gauge window as painted_cutaway.py printed it (0.2998, 0.6465, 0.3848, 0.0312), in pixels of the 512 px picture. -->

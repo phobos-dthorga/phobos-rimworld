@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1055.0] - 2027-01-01 - Draft
+
+What a cell hall needs of this mod, for D'thorga Chemistry 0.49.0: this mod's part of slice hm-s7.2, slice hm-s7.3 and slice hm-s7.4 (docs/development/machines-and-chemistry/cell-hall.md, HM141 to HM167), on the owner's go of 31 Dec 2026. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A machine's worn seals can leak what it holds**, and its pane says how much. A machine that catches leaks takes it in from any pipe they share.
+- **Salt, chlorine, caustic soda, bleach and hydrochloric acid** count as chemicals in the world's trade.
+
+### For modders
+
+- **A device takes stopsFull**, the store whose fullness stops it, and **a part's wear takes harmedBy**, a substance that settles in it and wears it faster.
+- **A store's breach takes seals**: the part that lets it leak once worn, with no blow struck.
+- **A well takes needs and drying**: it comes with an upgrade, or fills as the weather dries it.
+- **Goods with a use in store**: PhobosBleachExtension for cleaning, PhobosPicklingExtension for the forging press, and CompProperties_PhobosWaterDosing for Dubs Bad Hygiene's water towers. The page is docs/modding/kilns-and-zones.md.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
 ## [0.1054.0] - 2027-01-01 - Draft
 
 What a gantry crane runs on, for D'thorga Chemistry 0.48.0 and the dry dock: slice hm-s5.1 and slice hm-s5.2 (docs/development/machines-and-chemistry/heavy-lifts.md, HM230 to HM238) and slice dl-s5 (docs/development/boats-and-submarines/dock-looks.md, DL30), on the owner's cards of 1 Jan 2027: the gantry is the dock's crane, it needs open sky, and work goes on slowly with jacks while the wind stops it. The figures and words are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

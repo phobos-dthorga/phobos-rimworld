@@ -34,6 +34,13 @@
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/StandbyBlower.png" width="48" alt=""> | **Standby blower** | When the electricity fails it starts by itself and blows at half blast, so the furnace goes on making iron at half its rate and its hearth stays hot |
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/FurnaceLances.png" width="48" alt=""> | **Oil and gas lances** (with Rimefeller) | They blow hot asphalt or bottled gas in with the blast, whichever is chosen in the furnace's window and piped to it, and that takes the place of about a fifth of the charcoal |
 
+## The cell hall
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/Evaporator.png" height="96" alt=""> | **Evaporator** | Nobody carries weak liquor, so without this the caustic soda goes no further than its pipe |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/BrineBore.png" width="48" alt=""> | **Brine bore** | It brings up weak brine day and night, 34 kg of salt in 190 of water each day, on any map |
+
 ## The hydrogen cell
 
 | Picture | Upgrade | What it does |

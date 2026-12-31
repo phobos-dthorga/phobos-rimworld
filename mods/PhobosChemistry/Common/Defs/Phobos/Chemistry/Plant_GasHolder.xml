@@ -16,6 +16,7 @@
         <li>PhobosMatter_LiquidAmmonia</li>
         <li>PhobosMatter_Propane</li>
         <li>PhobosMatter_CarbonMonoxide</li>
+        <li>PhobosMatter_Chlorine</li>
       </substances>
       <vessels>
         <li><key>gas</key><label>tank</label><litres>4000</litres><store>true</store><room>1500</room></li>

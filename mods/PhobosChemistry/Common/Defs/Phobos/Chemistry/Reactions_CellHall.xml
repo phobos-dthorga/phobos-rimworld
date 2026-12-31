@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What happens in and round a cell hall (Chemistry 0.49.0, slices hm-s7.2 to hm-s7.4; docs/development/machines-and-chemistry/cell-hall.md). -->
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_BrineSplitting</defName>
+    <label>parting brine</label>
+    <description>Electric current parts salt and water into chlorine, hydrogen and caustic soda: always all three.</description>
+    <source>The balance of the chloralkali process. It happens only where a cell drives it.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Salt</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Water</substance><amount>2</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Chlorine</substance></li>
+        <li><substance>PhobosMatter_Hydrogen</substance></li>
+        <li><substance>PhobosMatter_CausticSoda</substance><amount>2</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>0</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_BrineSoftening</defName>
+    <label>softening brine</label>
+    <description>Soda ash takes the hardness out of brine as chalk, and leaves salt in its place.</description>
+    <source>The balance of calcium chloride and sodium carbonate. Its speed is authored: about a quarter of an hour in a stirred tank.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Hardness</substance></li>
+        <li><substance>PhobosMatter_SodaAsh</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Limestone</substance></li>
+        <li><substance>PhobosMatter_Salt</substance><amount>2</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>0.6</rate>
+      <rateCelsius>25</rateCelsius>
+      <activationKj>20</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_BleachMaking</defName>
+    <label>making bleach</label>
+    <description>Chlorine goes into caustic soda and stays there as bleach, with a little salt.</description>
+    <source>The balance of chlorine and caustic soda. Its speed is authored: as fast as the gas is brought.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Chlorine</substance></li>
+        <li><substance>PhobosMatter_CausticSoda</substance><amount>2</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Bleach</substance></li>
+        <li><substance>PhobosMatter_Salt</substance></li>
+        <li><substance>PhobosMatter_Water</substance></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>4</rate>
+      <rateCelsius>25</rateCelsius>
+      <activationKj>20</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_AcidBurning</defName>
+    <label>burning hydrogen in chlorine</label>
+    <description>A pale flame that burns with no air at all. What it makes goes into water at once, as hydrochloric acid.</description>
+    <source>The balance of hydrogen and chlorine, with the acid counted as it is in water. Its speed is authored: a burner's own.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Hydrogen</substance></li>
+        <li><substance>PhobosMatter_Chlorine</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_HydrogenChloride</substance><amount>2</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>6</rate>
+      <rateCelsius>25</rateCelsius>
+      <activationKj>20</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+</Defs>

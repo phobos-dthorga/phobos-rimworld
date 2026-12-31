@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.48.0, built 1 January 2027 for House D'thorga.
+Version 0.49.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.1054.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.1055.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **A works with no working kiln makes no urea**: the kiln's carbon dioxide is the urea works' feed, and only its blower, which
   needs electricity, draws it off.
@@ -51,6 +51,7 @@ chapter](../../docs/player-guide/chemistry.md).
 - **Boilers, the arc furnace and the bone works smoke**: stand them 10 cells from beds, or build a stack.
 - **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.
 - **Boric acid is only sold**, for now.
+- **A cell hall's worn seals always leak chlorine, a poison gas**: keep a **chlorine absorber**, with power, on its pipe.
 - **A [gantry crane](../../docs/player-guide/gantry-crane.md) needs open sky**, and stops above 11 m/s of wind.
 
 ### Pipes
@@ -65,7 +66,7 @@ chapter](../../docs/player-guide/chemistry.md).
   sphere, against any side of the silo, and it fills itself again after every launch.
 - **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps, and in a
   **cold sphere** it loses 0.2 % a day.
-- **A cold sphere holds oxygen or ammonia, never both**: choose under **Keep for** in its window (oxygen to start). **Ammonia is
+- **A cold sphere holds oxygen, ammonia or chlorine, one at a time**: choose under **Keep for** in its window (oxygen to start). **Ammonia and chlorine are
   poisonous if the sphere is holed, destroyed or let out**: build it away from bedrooms.
 - **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty.
 - **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks.
@@ -121,14 +122,14 @@ In the game each machine's name begins with its maker's, **Amortis**: the Amorti
 | **Urea works** | Ammonia and carbon dioxide to urea | 3 by 3 | 260 steel, 7 components | Nitrogen fixing |
 | **Leaching tank** | Borate ore and carbon dioxide to boric acid, a batch of about half a day at a time; limestone back for the kiln | 3 by 3 | 240 steel, 6 components, 20 cloth | Boron refining |
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
-| **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia, bottled gas, town gas and furnace gas | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |
+| **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia, bottled gas, town gas, furnace gas and chlorine | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |
 | **Hydrogen valve**, and one for each other gas | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
-| **Chemfuel pipe**, and one **under the floor**; the same for rocket kerosene, the heavy cut and liquid oxygen | That liquid from the machines into the tanks | 1 | 3 or 4 steel | Rocket propellants |
+| **Chemfuel pipe**, and one **under the floor**; the same for rocket kerosene, the heavy cut, liquid oxygen, brine and caustic liquor | That liquid from the machines into the tanks | 1 | 3 or 4 steel | Rocket propellants |
 | **Chemfuel valve**, and one for each other liquid | Parts a liquid pipe in two, as a gas valve does | 1 | 20 steel, 1 component | Rocket propellants |
 | **Kerosene still** | Chemfuel to rocket kerosene, about 21 kg a day; the rest back as chemfuel | 3 by 2 | 160 steel, 3 components | Rocket propellants |
 | **Cryogenic air plant** | Air to liquid oxygen, about 31 kg a day; its nitrogen to its pipe | 3 by 3 | 280 steel, 8 components | Rocket propellants |
 | **Fuel tank** | Keeps about 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel; haulers fill it and take it out by its levels | 4 by 4 | 400 steel, 2 components | Rocket propellants |
-| **Cold sphere** | Keeps about 8,000 kg of liquid oxygen, losing 0.2 % a day, or about 4,260 kg of ammonia, by your choice | 4 by 4 | 450 steel, 4 components | Rocket propellants |
+| **Cold sphere** | Keeps about 8,000 kg of liquid oxygen, losing 0.2 % a day, about 4,260 kg of ammonia or about 10,280 kg of chlorine, by your choice | 4 by 4 | 450 steel, 4 components | Rocket propellants |
 | **Bulk silo** | Keeps about 8,000 kg of limestone or marble, as blocks or chunks, or about 4,500 kg of quicklime or 4,800 kg of urea | 3 by 3 | 250 steel | Lime burning |
 | **Stockyard** | Keeps 100 tonnes of up to four goods: stone chunks, borate ore, and with D'thorga Industry coal | 8 by 16 | 200 cement, 50 steel | Stonecutting |
 | **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
@@ -140,6 +141,9 @@ In the game each machine's name begins with its maker's, **Amortis**: the Amorti
 | **Charcoal retort** | Wood to charcoal, tar, acetic acid and methanol | 3 by 5 | 260 steel, 50 cement, 4 components | Wood distilling |
 | **[Blast furnace](../../docs/player-guide/blast-furnace-and-steel.md)** | Iron ore or mined steel, limestone and charcoal to pig iron, about 250 kg a day, with furnace gas to spare | 16 by 12 | In stages | Iron smelting |
 | **Steel converter**, **open hearth** | Pig iron and scrap to steel billets, ten to a heat: on liquid oxygen, or on furnace gas | 5 by 5, 10 by 6 | In stages | Steelmaking |
+| **[Cell room, cell hall](../../docs/player-guide/salt-and-chlorine.md)** | Brine and electricity to chlorine, caustic soda and hydrogen | 6 by 4, 12 by 6 | 280 or 760 steel, cement, cell membranes, feed pumps, components | Cell halls |
+| **Salt pan**, **brine saturator** | Salt from the sea by the sun; salt and water to brine | 7 by 7, 3 by 3 | 60 wood; 180 steel, 30 cement, 3 components | Cell halls |
+| **Chlorine absorber**, **acid burner** | Chlorine to bleach, catching leaks; chlorine and hydrogen to hydrochloric acid | 2 by 2 each | 120 steel, 3 components; 90 steel, 60 charcoal, 3 components | Cell halls |
 | **Works boiler** | Wood, charcoal or chemfuel to high steam, about 20 kW; with D'thorga Industry coal or town gas, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
 | **High steam pipe**, and one **under the floor**; the same for low steam and warm water | Carries heat from what gives it to what takes it | 1 | 3 or 4 steel | Heat mains |
 | **High steam valve**, and one for low steam and warm water | Parts a heat main in two, as a gas valve does | 1 | 20 steel, 1 component | Heat mains |
@@ -154,6 +158,8 @@ In the game each machine's name begins with its maker's, **Amortis**: the Amorti
 | **Standby drive** | Rotary kiln | Keeps it turning when the power fails | Rotary kilns |
 | **Standby blower** | Blast furnace | Half blast when the power fails | Iron smelting |
 | **Oil and gas lances** (with Rimefeller) | Blast furnace | A fifth less charcoal, for asphalt or bottled gas | Iron smelting |
+| **Evaporator** | Cell room, cell hall | Half-strength caustic soda in drums, on low steam | Heat mains |
+| **Brine bore** | Brine saturator | Salt from the ground, about 34 kg a day | Cell halls |
 | **Second cell stack** | Hydrogen cell | Twice the hydrogen for twice the power | Works refinement |
 | **Cold separator refrigerator** | Ammonia converter | A third more ammonia, where there is hydrogen to spare | Works refinement |
 | **Longer iron bed** | Ammonia converter | A seventh more, under the same condition | Works refinement |

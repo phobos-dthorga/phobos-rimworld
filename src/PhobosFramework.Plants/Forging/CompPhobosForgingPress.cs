@@ -93,9 +93,10 @@ public class CompPhobosForgingPress : ThingComp, IPhobosBillGate, IPhobosWorkUse
     /// <summary>Lays what a job made in the pit, marked as forged by whoever made it.</summary>
     internal void Lay(Pawn smith, List<Thing> made)
     {
-        ForgeMark mark = ForgedRule.Of(smith.skills?.GetSkill(SkillDefOf.Crafting).Level ?? 0);
         var laid = made.Select(static thing => new CoolingForging { thing = thing }).ToList();
         float kilograms = laid.Sum(static piece => piece.Kilograms), hours = ForgingRule.CoolingHours(kilograms);
+        bool pickled = PhobosPicklingExtension.Pickle(parent, kilograms);
+        ForgeMark mark = ForgedRule.Of((smith.skills?.GetSkill(SkillDefOf.Crafting).Level ?? 0) + (pickled ? PhobosPicklingExtension.SkillWorth : 0));
         foreach (CoolingForging piece in laid)
         {
             piece.readyTick = Find.TickManager.TicksGame + (int)(hours * GenDate.TicksPerHour);
