@@ -168,11 +168,21 @@ public class DeviceSpec
     /// <summary>Burner: a vessel the air it draws comes through first (Framework 0.1050.0), and the share of that vessel's heat above the air's that it brings back: a clinker cooler, a hot-blast stove.</summary>
     public string airThrough = "";
     public double airShare = 0.5;
+    /// <summary>
+    /// Burner: a mover that blows in air from outside, whose air it burns with (Framework 0.1053.0): that one brings in so much less, so nothing is blown twice. Oil at a blast
+    /// furnace's tuyeres, which takes oxygen the charcoal would have had. None, and it draws its own.
+    /// </summary>
+    public string airFrom = "";
     /// <summary>Burner: it has a fan, so with the electricity gone it goes out (Framework 0.1050.0). Left out, a burner needs none.</summary>
     public bool fan;
     public string watch = "";
     public double watchBelow = double.NaN, watchAbove = double.NaN;
     public int together;
+    /// <summary>
+    /// Mover: another mover, above it in the list, that it keeps step with (Framework 0.1053.0): in each step it moves the same share of its rating as that one did of its
+    /// own, and nothing while that one stands. Where it has nothing to move the other goes on alone. Slag that goes to the mill with clinker and never without it.
+    /// </summary>
+    public string pacedBy = "";
     public double efficiency;
     public string reaction = "";
     public double kilowattHoursPerMole;
@@ -193,6 +203,8 @@ public class DeviceSpec
     public double least;
     /// <summary>Burner: another burner in the same fire box that sets it alight while it burns (Framework 0.1046.0): the leavings a bone works throws on its wood fire.</summary>
     public string kindledBy = "";
+    /// <summary>Burner: it keeps a small flame of its own and needs nobody to light it (Framework 0.1053.0): a stove fired by the gas of the furnace it warms.</summary>
+    public bool pilot;
     /// <summary>Main: the store it draws on for what goes with the heat (a boiler's water), and the kilograms with each kilowatt-hour. Such a main has a pump, so it needs electricity.</summary>
     public string feed = "";
     public double feedPerKwh;

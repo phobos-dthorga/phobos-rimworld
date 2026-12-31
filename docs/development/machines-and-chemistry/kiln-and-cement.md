@@ -1,9 +1,8 @@
 # The rotary kiln and cement: the design of slice hm-s6 (30 Dec 2026)
 
-**Status (1 Jan 2027):** built: cement and what takes it (hm-s6.1, hm-s6.2: D'thorga Framework 0.1024.0, D'thorga Vehicles 0.208.0,
-Signals and Society 0.621.0), and the rotary kiln in three lengths, its standby drive and the cement mill (hm-s6.3 to hm-s6.5: Framework
-0.1050.0, D'thorga Chemistry 0.46.0), as [built](#as-built-1-jan-2027). **Not built:** slag in the mill and the kiln, hm-s6.6. **It waits on**
-the blast furnace, hm-s14.4, which makes the slag.
+**Status (1 Jan 2027):** built, every piece: cement and what takes it (hm-s6.1, hm-s6.2: D'thorga Framework 0.1024.0, D'thorga Vehicles 0.208.0,
+Signals and Society 0.621.0); the rotary kiln in three lengths, its standby drive and the cement mill (hm-s6.3 to hm-s6.5: Framework
+0.1050.0, D'thorga Chemistry 0.46.0); and slag in the mill (hm-s6.6: Chemistry 0.47.0), as [built](#as-built-1-jan-2027).
 
 **What this is:** the full design of "Long machines by zone" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM33 to HM36 there).
@@ -140,13 +139,14 @@ blocks of sandstone and slate, and our glass sand; no granite.
 | HM281 | Drying, calcining, burning and cooling, each fed from the one before | - |
 | HM282 | `flueThrough` on a burner, and `airThrough` for the air it draws through the cooler: [kilns and zones](../../modding/kilns-and-zones.md) | The air's way was added: without it no kiln this short reaches white heat |
 | HM283, HM284 | Clinker a day and heat a ton: RK-30 299 kg at 5.8 GJ, RK-24 234 kg at 6.8, RK-18 192 kg at 7.8 [measured in our own tests, not in play] | - |
-| HM285 | Chemfuel, charcoal, wood tar and methanol; briquettes, char and town gas with D'thorga Industry; asphalt and bottled gas with Rimefeller | Furnace gas comes with the furnace |
+| HM285 | Chemfuel, charcoal, wood tar and methanol; briquettes, char and town gas with D'thorga Industry; asphalt and bottled gas with Rimefeller | Furnace gas does not reach white heat, so the kiln never takes it |
 | HM286 | Some 3 kW of high steam | - |
 | HM287 | Due for relining after about three years; twice that, it makes a quarter less from a quarter more fuel, and the brick fails | - |
 | HM289 | Four hours above 400 °C. Shut for a turnaround it is turned by hand, so it never bends then | - |
 | HM290 | It tries itself each quadrum | - |
 | HM291 | 150 steel and ten builder-days, for every length | A flat figure, not a third of each shell's steel |
 | HM292 | 3 kW, 600 kg of cement a day; it takes clinker from any kiln it touches (`CompProperties_PhobosChute`) | No cutaway view, and nothing from the stockyard: clinker is not an item |
+| HM293 | The mill grinds slag in with its clinker, up to half: each kilogram is two cement, about 100 cement more a day from one furnace | **In the mill alone.** Slag as the kiln's silica would save sand worth less than the slag |
 
 **Two more, by the agent** [A]. **Fire set to out keeps it turning** until its burning zone is below 380 °C, and the chimney's draught cools it in about a day: a kiln
 left still stayed hot for three. **Banked** burns about a tenth and takes no stone. **Clinker becomes cement kilogram for

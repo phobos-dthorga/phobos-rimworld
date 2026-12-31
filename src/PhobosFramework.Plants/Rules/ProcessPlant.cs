@@ -95,6 +95,9 @@ public sealed class ProcessDevice
     /// <summary>Burner: the vessel the air it draws comes through, or -1, and the share of that vessel's heat above the air's that comes with it (Framework 0.1050.0).</summary>
     public int AirThrough = -1;
     public double AirShare;
+    /// <summary>Burner: the mover whose air it burns with, or -1; and for that mover, the moles its burners have had of it since it last moved (Framework 0.1053.0).</summary>
+    public int AirFrom = -1;
+    public double Lent;
     /// <summary>Burner: the heat its flue gas reached the open air at in the last step, kelvin.</summary>
     public double StackKelvin;
     /// <summary>It works only while this vessel is below, or above, a temperature; it eases over <see cref="WatchBand"/>. -1 watches nothing.</summary>
@@ -108,6 +111,8 @@ public sealed class ProcessDevice
     public double RestBelow = double.PositiveInfinity;
     /// <summary>Burner: another burner that sets it alight while lit itself, its place in the plant's list, or -1 (Framework 0.1046.0).</summary>
     public int KindledBy = -1;
+    /// <summary>Burner: it lights by itself whenever there is fuel for it.</summary>
+    public bool Pilot;
     /// <summary>Burner: the least share of its rating it burns while lit, whatever it watches; 0 for a fire that may be banked right down.</summary>
     public double Least;
     /// <summary>Main: the store it draws on for what goes with the heat, steam's own water, and how many kilograms with each kilowatt-hour; -1 for none.</summary>
@@ -122,6 +127,8 @@ public sealed class ProcessDevice
     public const double WatchBand = 10;
     /// <summary>Movers with the same number keep their proportions: when one runs short, all slow alike, so a three to one feed stays one. 0: alone.</summary>
     public int Together;
+    /// <summary>Mover: the one above it that it keeps step with, or -1 (Framework 0.1053.0).</summary>
+    public int PacedBy = -1;
     /// <summary>Mover: how much of its power ends as squeezing (0 for one that takes no power worth counting), for the work of compressing gas. Chiller: its
     /// share of the best a refrigerator could do (Carnot's). Turbine: the share of the heat it takes that becomes electricity.</summary>
     public double Efficiency;
@@ -141,6 +148,8 @@ public sealed class ProcessDevice
 
     /// <summary>The share its group may do in this step (<see cref="Together"/>).</summary>
     internal double Share = 1;
+    /// <summary>Mover: the share of its rating it moved in this step, for one that keeps step with it.</summary>
+    internal double Moved;
 
     public ProcessDevice(string key, ProcessDeviceKind kind) => (Key, Kind) = (key, kind);
 }
@@ -438,6 +447,7 @@ public sealed class ProcessPlant
 
     void Move(ProcessDevice device, double dt)
     {
+        device.Moved = 0;
         ProcessVessel? from = At(device.From), to = At(device.To);
         double there = 0;
         for (int i = 0; i < Substances.Count; i++)
@@ -445,12 +455,14 @@ public sealed class ProcessPlant
             if (Takes(device, i)) there += from?.Moles[i] ?? Air[i];
         }
         if (there <= 0) return;
-        double moles = device.Rating * (device.Together == 0 ? device.Working * Watched(device) : device.Share) * dt;
+        double moles = device.Rating * (device.Together == 0 ? device.Working * Watched(device) : device.Share) * (device.PacedBy < 0 ? 1 : Devices[device.PacedBy].Moved) * dt;
         if (from != null)
         {
             if (device.InletBar > 0) moles *= Math.Min(1, from.Bar() / device.InletBar);
             moles = Math.Min(moles, Offered(device, there));
         }
+        double lent = Math.Min(moles, device.Lent);
+        (moles, device.Lent) = (moles - lent, 0);
         double work = device.KilowattHoursPerMole * KilojoulesPerKilowattHour * 1000;
         if (to != null)
         {
@@ -472,9 +484,11 @@ public sealed class ProcessPlant
         }
         if (moles <= 0) return;
         moles = Shift(device, from, to, moles / there);
+        device.Moved = device.Rating > 0 && dt > 0 ? moles / (device.Rating * dt) : 0;
         device.Flow += moles;
         // The motor's work ends as heat in what it squeezed; a real machine sheds it through its own cooler, so it goes to the outside here.
-        double joules = work * moles;
+        // It squeezed what a burner had of its air too.
+        double joules = work * (moles + lent);
         ElectricJoules += joules;
         LostJoules += joules;
         device.Kilowatts += joules / 1000 / KilojoulesPerKilowattHour;
@@ -630,7 +644,7 @@ public sealed class ProcessPlant
     void Burn(ProcessDevice device, double dt)
     {
         ProcessVessel? fuel = At(device.From), to = At(device.To);
-        if (!device.Lit && device.KindledBy >= 0 && Devices[device.KindledBy].Lit) device.Lit = true;
+        if (!device.Lit && (device.Pilot || (device.KindledBy >= 0 && Devices[device.KindledBy].Lit))) device.Lit = true;
         if (fuel == null || to == null || device.Reaction < 0 || !device.Lit) return;
         Reaction reaction = Reactions[device.Reaction];
         double perMole = -reaction.Heat(Substance.Standard);
@@ -649,6 +663,7 @@ public sealed class ProcessPlant
         }
         if (extent <= 0) return;
         air *= extent * Math.Max(1, device.ExcessAir);
+        if (device.AirFrom >= 0) Devices[device.AirFrom].Lent += air;
         // The air comes in warmer for having passed something hot, which cools by as much; its books are kept as heat moved from one vessel to the other.
         double joules = 0, flueKelvin = to.Kelvin + (AirKelvin - to.Kelvin) * Math.Clamp(device.FlueRecovery, 0, 1), brought = 0;
         ProcessVessel? warmer = device.AirThrough < 0 ? null : Vessels[device.AirThrough];

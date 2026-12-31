@@ -176,8 +176,16 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     public IReadOnlyList<PlantHatch> Hatches => Props.plant?.hatches ?? (IReadOnlyList<PlantHatch>)Array.Empty<PlantHatch>();
     /// <summary>How often the plant has been looked at since the game was loaded: what is shown need be made again only when this changes.</summary>
     public int Looks { get; private set; }
-    /// <summary>Whether it has its electricity; a building that takes none always has.</summary>
-    public bool HasPower => power == null || power.PowerOn;
+    /// <summary>What it is in plain words, by its plant's own label and not the maker's name on the building (Framework 0.1053.0): for lists and boxes, where a long name is
+    /// cut short and loses the one word that says what it is.</summary>
+    public string PlainName => Props.plant?.label ?? parent.def.label;
+    /// <summary>Whether it has its electricity, or an engine of its own that stands in for it; a building that takes none always has.</summary>
+    public bool HasPower => power == null || power.PowerOn || StandbyDrives;
+    bool StandbyDrives => (standby ??= parent.AllComps.OfType<IPlantStandby>().ToArray()) is { Length: > 0 } && standby[0].Drives;
+    [Unsaved]
+    IPlantStandby[]? standby;
+    /// <summary>What it draws while it works, kilowatts, as it last reckoned it.</summary>
+    internal double DemandKilowatts => demandKilowatts;
 
     /// <summary>The timing report counts a works as working or at rest (the core asks every steady look, Framework 0.958.0).</summary>
     string? ISteadyLook.TimingLabel => Run is { Resting: false } ? MachineTiming.PlantWorking : MachineTiming.PlantResting;
@@ -866,7 +874,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         standing = now;
         plant.Book.Stood(now.Cause, hours);
         // All it draws: its own devices, a heated store's heater, its share of a heated line, and what it draws idle.
-        if (power != null && hasPower) plant.Book.Used(PowerUnits.FromGameWatts(-power.PowerOutput) / 1000 * hours);
+        if (power is { PowerOn: true } && hasPower) plant.Book.Used(PowerUnits.FromGameWatts(-power.PowerOutput) / 1000 * hours);
         // Seen in play (row 3900): a plant's hours written in its book, once for each cause.
         if (now.Cause != PlantCause.None && Seen.Wants("framework.plant-book", parent, now.Cause.ToString()))
             Seen.Note("framework.plant-book", parent, parent.def.defName, now.Cause.ToString());
@@ -979,7 +987,8 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         else if (EasedWords(spec, line.quantity) is { } eased) words = eased;
         else if (DeskWords(line.quantity) is { } fromDesk) words = fromDesk;
         int part = spec.Part(line.quantity);
-        if (part >= 0) words = (Tending.Is(line.quantity) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
+        if (part >= 0) words = Tending.ByHand && Tending.Is(line.quantity) ? Tending.Words(static care => care.done, "PhobosPlant_LogTended")
+            : (Tending.Is(line.quantity) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
         return true;
     }
 

@@ -98,8 +98,8 @@
         <!-- Dried on a part of the coal itself and pressed with no binder: 2.6 t dug for 1 t (Yallourn's own figures; open-cut.md, Sources). The game's
              costs and rates are authored. -->
         <press>
-          <label>briquette works</label>
-          <description>A drying house and a press beside the pit. It dries the coal on a part of what is dug and presses the rest into briquettes: 2.6 kg of coal for each kilogram. They are worth taking a long way. It needs somebody at the pit.</description>
+          <label>Amortis BQ-3 briquette works</label>
+          <description>A drying house and a press beside the pit, for up to 3,000 kg of coal a day. It dries the coal on a part of what is dug and presses the rest into briquettes: 2.6 kg of coal for each kilogram. They are worth taking a long way, which we would not say of most things found at a pit. It needs somebody there, and is not particular who.</description>
           <research>Electricity</research>
           <smoke>0.01</smoke>
           <makes>PhobosCoalBriquette</makes>
@@ -130,8 +130,8 @@
         <!-- 22 kg a day for each kilowatt: what the game's own wood generator burns in wood of the same heat, so a station here is no better and no worse than
              a row of those at home, but that nobody hauls for it. -->
         <power>
-          <label>pit power station</label>
-          <description>A boiler house and a turbine beside the pit, fed straight from the store: up to 24,000 W for your power lines. It burns coal only for what the lines take, never promises more than the store lasts a day for, and needs somebody at the pit. Its smoke goes downwind.</description>
+          <label>Amortis PS-24 pit power station</label>
+          <description>A boiler house and a turbine beside the pit, fed straight from the store: up to 24,000 W for your power lines. It burns coal only for what the lines take, never promises more than the store lasts a day for, and needs somebody at the pit. Its smoke goes downwind, where we have no customers.</description>
           <research>Electricity</research>
           <smoke>0.02</smoke>
           <watts>24000</watts>

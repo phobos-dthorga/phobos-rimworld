@@ -2,22 +2,27 @@
 <Defs>
   <!-- What the cement mill does (Chemistry 0.46.0, slice hm-s6.5; docs/development/machines-and-chemistry/kiln-and-cement.md, HM292 to HM294). Cement is ground clinker, so the two are one
        substance here: what is made is the fineness, and that is the mill's electricity. 3 kW for 600 kg a day is about 120 kWh a tonne, about three times what a great modern mill takes
-       [gen: 30 to 45]: a small one, and an old one. Gypsum, about a twentieth of real cement, is left out (HM294). Rates and sizes are authored. -->
+       [gen: 30 to 45]: a small one, and an old one. Gypsum, about a twentieth of real cement, is left out (HM294). A blast furnace's slag goes in with the clinker, as much again and
+       never more (HM293, Chemistry 0.47.0); without any the mill is as it was. Its chemistry in the wall is left out: slag cement sets slower and as hard. Rates and sizes are authored. -->
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_CementMill</defName>
-    <label>cement mill works</label>
+    <label>cement mill</label>
     <description>Grinds clinker to cement between falling iron balls. The clinker comes down a chute from the kiln beside it.</description>
     <plant>
       <substances>
         <li>PhobosMatter_Clinker</li>
+        <li>PhobosMatter_Slag</li>
       </substances>
       <vessels>
         <li><key>clinker</key><label>clinker hopper</label><litres>150</litres><store>true</store><room>620</room></li>
-        <li><key>cement</key><label>cement bin</label><litres>450</litres><store>true</store><room>1500</room></li>
+        <li><key>cement</key><label>cement bin</label><litres>450</litres><store>true</store><room>3000</room></li>
+        <li><key>slag</key><label>slag hopper</label><litres>70</litres><store>true</store><room>1300</room></li>
       </vessels>
       <devices>
         <!-- 62.4 moles of clinker are 25 kg, an hour's work. -->
         <li><key>grind</key><kind>Mover</kind><from>clinker</from><to>cement</to><rating>62.4</rating><only><li>PhobosMatter_Clinker</li></only><kilowattHoursPerMole>0.0481</kilowattHoursPerMole></li>
+        <!-- 215 moles of slag are 25 kg, as much as the clinker beside it, and each kilogram takes the same grinding. -->
+        <li><key>grindSlag</key><kind>Mover</kind><from>slag</from><to>cement</to><rating>215</rating><only><li>PhobosMatter_Slag</li></only><pacedBy>grind</pacedBy><kilowattHoursPerMole>0.01395</kilowattHoursPerMole></li>
       </devices>
       <parts>
         <li>
@@ -33,7 +38,9 @@
       </parts>
       <readings>
         <li><key>clinkerHeld</key><label>clinker held</label><kind>Kilograms</kind><vessel>clinker</vessel><least>0</least><most>250</most></li>
-        <li><key>made</key><label>cement ground</label><kind>FlowPerDay</kind><device>grind</device><least>0</least><most>700</most></li>
+        <li><key>slagLeft</key><label>slag left</label><kind>Kilograms</kind><vessel>slag</vessel><least>0</least><most>150</most></li>
+        <li><key>slagGround</key><label>slag ground</label><kind>FlowPerDay</kind><device>grindSlag</device><least>0</least><most>700</most></li>
+        <li><key>made</key><label>clinker ground</label><kind>FlowPerDay</kind><device>grind</device><least>0</least><most>700</most></li>
         <li>
           <key>cementHeld</key><label>cement held</label><kind>Kilograms</kind><vessel>cement</vessel><least>0</least><most>600</most>
           <stages>
@@ -50,7 +57,8 @@
       <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
     </sounds>
     <hatches>
-      <li><vessel>cement</vessel><substance>PhobosMatter_Clinker</substance><gives>true</gives><load>50</load><goods><li><thing>PhobosCement</thing></li></goods></li>
+      <li><vessel>slag</vessel><substance>PhobosMatter_Slag</substance><goods><li><thing>PhobosFurnaceSlag</thing></li></goods></li>
+      <li><vessel>cement</vessel><substance>PhobosMatter_Clinker</substance><with><li>PhobosMatter_Slag</li></with><gives>true</gives><load>50</load><goods><li><thing>PhobosCement</thing></li></goods></li>
     </hatches>
     <services>
       <li>

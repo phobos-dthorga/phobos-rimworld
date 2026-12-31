@@ -180,6 +180,10 @@ public class FrameworkSettings : ModSettings
     /// first). Off, it only cools.</summary>
     public bool hotKilnBends = true;
 
+    /// <summary>Whether a blast furnace that goes cold with iron in its hearth loses its lining (Framework 0.1053.0; HM213, blast-furnace.md; the owner's card: moderate
+    /// risk, on at first). Off, it only loses its charge.</summary>
+    public bool coldFurnaceLosesLining = true;
+
     /// <summary>Whether a bone works may take the human dead at all (Framework 0.1047.0; HM481, works-grim-side.md). On: the tick on a bill is still off until the player sets it.</summary>
     public bool boneWorksTakesHumanDead = true;
 
@@ -392,6 +396,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref guideSaid, "PhobosFramework_GuideSaid", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref hotKilnBends, "PhobosFramework_HotKilnBends", true);
+        Scribe_Values.Look(ref coldFurnaceLosesLining, "PhobosFramework_ColdFurnaceLosesLining", true);
         Scribe_Values.Look(ref desksRunWorks, "PhobosFramework_DesksRunWorks", true);
         Scribe_Values.Look(ref boneWorksTakesHumanDead, "PhobosFramework_BoneWorksTakesHumanDead", true);
         Scribe_Values.Look(ref worksSmokeMakesIll, "PhobosFramework_WorksSmokeMakesIll");
@@ -444,6 +449,11 @@ public interface IPhobosWorldPart
     float WayLossMost { get; }
     /// <summary>Whether anything flies the world's skies in this game: air defences have something to mistake.</summary>
     bool SkiesInUse { get; }
+    /// <summary>
+    /// The lumps of ore for every 10,000 cells a tile's ground holds, and the share of them that is this ore, by the defName of the thing dug (Framework 0.1053.0; a
+    /// ground sheet's own figures, IN26). Null where the tile has no ground sheet.
+    /// </summary>
+    (double lumps, double share)? OreAt(RimWorld.Planet.PlanetTile tile, string ore);
 }
 
 /// <summary>
@@ -456,7 +466,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1052.0";
+    public const string ModVersion = "0.1053.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -531,6 +541,8 @@ public class FrameworkMod : SettingsBookMod
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
         Setup.SetupSettings.Tick("framework.hotKilnBends", this, () => "PhobosFramework_SettingHotKilnBends".Translate(),
             () => "PhobosFramework_SettingHotKilnBendsDesc".Translate(), () => Settings.hotKilnBends, v => Settings.hotKilnBends = v, Defaults.hotKilnBends);
+        Setup.SetupSettings.Tick("framework.coldFurnaceLosesLining", this, () => "PhobosFramework_SettingColdFurnace".Translate(),
+            () => "PhobosFramework_SettingColdFurnaceDesc".Translate(), () => Settings.coldFurnaceLosesLining, v => Settings.coldFurnaceLosesLining = v, Defaults.coldFurnaceLosesLining);
         Setup.SetupSettings.Tick("framework.boneWorksTakesHumanDead", this, () => "PhobosFramework_SettingBoneWorksHumanDead".Translate(),
             () => "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate(), () => Settings.boneWorksTakesHumanDead, v => Settings.boneWorksTakesHumanDead = v, Defaults.boneWorksTakesHumanDead);
         Setup.SetupSettings.Tick("framework.worksSmokeMakesIll", this, () => "PhobosFramework_SettingWorksSmokeIll".Translate(),
@@ -866,6 +878,9 @@ public class FrameworkMod : SettingsBookMod
             // Framework 0.1050.0 (HM289): only where there is a rotary kiln.
             if (Plants.PlantNetworks.Part is { AnyRotaryKiln: true })
                 list.Check("PhobosFramework_SettingHotKilnBends".Translate(), ref s.hotKilnBends, Defaults.hotKilnBends, "PhobosFramework_SettingHotKilnBendsDesc".Translate());
+            // Framework 0.1053.0 (HM213): only where there is a blast furnace.
+            if (Plants.PlantNetworks.Part is { AnyBlastFurnace: true })
+                list.Check("PhobosFramework_SettingColdFurnace".Translate(), ref s.coldFurnaceLosesLining, Defaults.coldFurnaceLosesLining, "PhobosFramework_SettingColdFurnaceDesc".Translate());
             // Framework 0.1047.0 (HM481): only where there is a bone works.
             if (Plants.PlantNetworks.Part is { AnyBoneWorks: true })
                 list.Check("PhobosFramework_SettingBoneWorksHumanDead".Translate(), ref s.boneWorksTakesHumanDead, Defaults.boneWorksTakesHumanDead, "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate());

@@ -32,7 +32,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="PhobosChemistry_FuelTank"]/description</xpath>
     <value>
-      <description>A big steel tank for one liquid fuel at a time: rocket kerosene or chemfuel. It takes the first that comes, and is then for that fuel until it is empty. Haulers bring the fuel in and take it out again by the levels set in its window, leaving some about the colony for whoever burns it. Laid on the oil pipeline, a tank of chemfuel shares with the pipeline's own tanks as its window says: evening out with them, keeping their overflow, or only giving to them. A tank of rocket kerosene keeps apart. The gauge in its roof shows how full it is, in the colour of the fuel.</description>
+      <description>A big steel tank for one liquid fuel at a time: about 8,000 kg of rocket kerosene, or 7,000 kg of chemfuel. It takes the first that comes, and is then for that fuel until it is empty. Haulers bring the fuel in and take it out again by the levels set in its window, leaving some about the colony for whoever burns it. Laid on the oil pipeline, a tank of chemfuel shares with the pipeline's own tanks as its window says: evening out with them, keeping their overflow, or only giving to them. A tank of rocket kerosene keeps apart. It has one duty and has never asked for another, which is all we look for in anybody. The gauge in its roof shows how full it is, in the colour of the fuel.</description>
     </value>
   </Operation>
 </Patch>

@@ -70,7 +70,7 @@ public class CompPhobosStack : ThingComp
         if (Serves.Count == 0) text.Append("PhobosStack_ServesNone".Translate(StackRule.Reach.Named("CELLS")).Resolve());
         else
         {
-            text.Append("PhobosStack_Serves".Translate(Serves.Select(static unit => unit.Unit.LabelShort).ToCommaList(useAnd: true).Named("UNITS")).Resolve());
+            text.Append("PhobosStack_Serves".Translate(Serves.Select(static unit => unit.PlainName).ToCommaList(useAnd: true).Named("UNITS")).Resolve());
             double at = Serves.Average(unit => unit.GroundShare);
             text.AppendLine();
             text.Append(Plumes.Watch?.CarriedTo(parent.Map.Tile) is { } way

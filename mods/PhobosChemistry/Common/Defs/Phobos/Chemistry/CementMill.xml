@@ -6,7 +6,7 @@
     <defName>PhobosChemistry_CementMill</defName>
     <techLevel>Industrial</techLevel>
     <label>Amortis CM-3 cement mill</label>
-    <description>A steel drum half full of iron balls, turning day and night. Stand it against a rotary kiln: it takes the clinker straight out of the kiln's hopper and grinds it to cement, up to 600 kg a day, for 3 kW and nobody's trouble. It is as loud as it sounds. Amortis recommends placing it near people you were going to replace.</description>
+    <description>A steel drum half full of iron balls, turning day and night. Stand it against a rotary kiln: it takes the clinker straight out of the kiln's hopper and grinds it to cement, up to 600 kg a day, for 3 kW and nobody's trouble. A blast furnace's slag goes in with it, as much again for as much again in power. It is as loud as it sounds. Amortis recommends placing it near people you were going to replace.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/CementMill</texPath>
       <graphicClass>Graphic_Single</graphicClass>

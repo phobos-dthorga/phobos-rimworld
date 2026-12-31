@@ -7,7 +7,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="PhobosChemistry_LeachingTank"]/description</xpath>
     <value>
-      <description>A stirred steel tank under pressure, with a filter press beside it. Bring it borate ore and join it to a lime kiln's gas: a batch at a time, the carbon dioxide takes the calcium out of the ore as limestone, which can go back to the kiln, and leaves boric acid. It takes its water from the plumbing it is joined to. A batch takes about half a day.</description>
+      <description>A stirred steel tank under pressure that takes boric acid out of borate ore, 15 kg of ore and about half a day to a batch. Bring it ore and join it to a lime kiln's gas: the calcium comes out as limestone, which can go back to the kiln, and the boric acid stays. It takes its water from the plumbing it is joined to. With enough pressure and enough time anything will yield, as our staff appraisals have shown.</description>
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">

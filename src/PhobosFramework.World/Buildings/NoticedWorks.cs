@@ -30,6 +30,8 @@ public class PhobosNoticedWorkExtension : DefModExtension
     /// <summary>The worth bought within <see cref="boughtDays"/> days, in silver, at which they begin to talk.</summary>
     public float boughtWorth = 4000f;
     public int boughtDays = ColonyTradeBook.KeptDays;
+    /// <summary>Whether raiders who pictured it lately may go for it first (Framework 0.1053.0). Off, others only know of it, as of the blast furnace [O, 1 Jan 2027].</summary>
+    public bool raidersGoForIt = true;
 
     public override IEnumerable<string> ConfigErrors()
     {

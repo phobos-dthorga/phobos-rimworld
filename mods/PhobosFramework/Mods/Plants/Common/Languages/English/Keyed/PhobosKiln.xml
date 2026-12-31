@@ -12,5 +12,5 @@
   <PhobosKiln_StandbyStarts>The standby drive of {KILN} has started, and is creeping it round.</PhobosKiln_StandbyStarts>
   <PhobosKiln_StandbyDry>The standby drive of {KILN} was tried and would not start: its tank is dry.</PhobosKiln_StandbyDry>
   <PhobosKiln_BentLabel>kiln bent</PhobosKiln_BentLabel>
-  <PhobosKiln_BentText>A {KILN} stood still too long while it was hot, and its shell has sagged between its tyres. It cannot turn or burn until builders straighten it.\n\nThat needs {MATERIALS}, about ten days of one builder's work, and a kiln that has cooled. Set its fire to out, and it cools in about a day; they begin by themselves once it has.\n\nA standby drive with fuel in its tank keeps a kiln turning when the electricity fails.</PhobosKiln_BentText>
+  <PhobosKiln_BentText>The {KILN} stood still too long while it was hot, and its shell has sagged between its tyres. It cannot turn or burn until builders straighten it.\n\nThat needs {MATERIALS}, about ten days of one builder's work, and a kiln that has cooled. Set its fire to out, and it cools in about a day; they begin by themselves once it has.\n\nA standby drive with fuel in its tank keeps a kiln turning when the electricity fails.</PhobosKiln_BentText>
 </LanguageData>

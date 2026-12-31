@@ -62,7 +62,7 @@ public class PlantEaseRuleTests
     public void The_machines_that_draw_the_most_have_it() =>
         Assert.Superset(new HashSet<string> { "PhobosPlant_HydrogenCell", "PhobosPlant_CryogenicAirPlant", "PhobosPlant_UreaWorks" }, Easing.Select(row => (string)row[0]).ToHashSet());
 
-    /// <summary>Each step is an option lower than the one before, the last is off, and the player's own choice stands all the while.</summary>
+    /// <summary>Each step is an option lower than the one before, the last is off or at rest, and the player's own choice stands all the while.</summary>
     [Theory]
     [MemberData(nameof(Easing))]
     public void Each_plants_steps_go_down_to_off_and_leave_the_players_choice(string plant)
@@ -72,7 +72,9 @@ public class PlantEaseRuleTests
         ControlSpec setting = run.Spec.controls[control];
         int chosen = setting.Start;
         run.Choose(control, chosen);
-        Assert.Equal("off", setting.easesTo[^1]);
+        // Off, or where standing cold would spoil it, hot and at rest: a blast furnace is banked, and an open hearth finishes its heat and holds (Framework 0.1053.0).
+        ControlOption lowest = setting.options.First(option => option.key == setting.easesTo[^1]);
+        Assert.True(lowest.off || lowest.rests, lowest.key + " still works");
         int last = chosen;
         for (int steps = 1; steps <= setting.easesTo.Count; steps++)
         {
@@ -82,8 +84,8 @@ public class PlantEaseRuleTests
             Assert.True(run.Eased);
             Assert.Equal(chosen, run.Chosen[control]);
         }
-        Assert.True(run.EasedOff && run.ShutOff);
-        Assert.Equal(PlantCause.SparesBatteries, PlantStandingRule.Of(run, 0.1, true, false).Cause);
+        Assert.Equal(lowest.off, run.EasedOff && run.ShutOff);
+        if (lowest.off) Assert.Equal(PlantCause.SparesBatteries, PlantStandingRule.Of(run, 0.1, true, false).Cause);
         // A line gone flat is a power cut, whatever it had done before.
         Assert.Equal(PlantCause.NoPower, PlantStandingRule.Of(run, 0.1, false, false).Cause);
         run.EaseTo(0);

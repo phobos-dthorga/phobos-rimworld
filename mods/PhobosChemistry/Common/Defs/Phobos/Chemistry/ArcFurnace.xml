@@ -9,7 +9,7 @@
     <techLevel>Industrial</techLevel>
     <tradeTags><li>DThorga_VehicleParts</li></tradeTags>
     <label>steel billet</label>
-    <description>A square bar of sound steel, 25 kg, poured in one piece. A forging press makes great parts from it. A smithy has no use for it: it is too thick to work by hand.</description>
+    <description>A square bar of sound steel, 25 kg, poured in one piece. A forging press makes great parts from it. It is too thick to work by hand: a machining table can saw it into 50 steel.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Goods/SteelBillet</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -128,9 +128,9 @@
         <mostHands>6</mostHands>
         <becomes>PhobosChemistry_ArcFurnace</becomes>
         <stages>
-          <li><label>foundation</label><personDays>1.5</personDays><skill>4</skill><hitPoints>200</hitPoints><cost><PhobosCement>60</PhobosCement><Steel>50</Steel></cost></li>
+          <li><label>foundation</label><personDays>1.5</personDays><skill>4</skill><hitPoints>200</hitPoints><welded>false</welded><cost><PhobosCement>60</PhobosCement><Steel>50</Steel></cost></li>
           <li><label>shell ring</label><personDays>1</personDays><skill>6</skill><hitPoints>300</hitPoints><heavy>true</heavy><cost><PhobosHeavy_ShellRing>1</PhobosHeavy_ShellRing></cost></li>
-          <li><label>lining, roof and electrodes</label><personDays>2</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><PhobosCement>40</PhobosCement><Steel>100</Steel><PhobosChemistry_ArcElectrodes>1</PhobosChemistry_ArcElectrodes></cost></li>
+          <li><label>lining, roof and electrodes</label><personDays>2</personDays><skill>6</skill><hitPoints>200</hitPoints><welded>false</welded><cost><PhobosCement>40</PhobosCement><Steel>100</Steel><PhobosChemistry_ArcElectrodes>1</PhobosChemistry_ArcElectrodes></cost></li>
           <li><label>transformer and cooling water</label><personDays>1.5</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>100</Steel><ComponentIndustrial>12</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
         </stages>
       </li>

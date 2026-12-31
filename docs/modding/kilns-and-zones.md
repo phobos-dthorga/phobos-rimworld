@@ -99,7 +99,31 @@ that stop the drive, the movers and the fires at no health, and a service that m
 | A `turnaround` | `cleaner`, `cleanerCount`, `cleanerSaves` | A good that shortens the cleaning where the colony has it, how many, and the share of the work saved (half, if left out) |
 | The building's comps | `CompProperties_PhobosLoud` (`Phobos.Framework.Sounds.`) | Loud only while the plant works, with nothing more to write |
 
+## A furnace that must not go cold
+
+Since Framework 0.1053.0, for a machine that is tapped by hand and never let out. The whole of it at work is
+[`Plant_BlastFurnace.xml`](../../mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Plant_BlastFurnace.xml), with its building in
+[`BlastFurnace.xml`](../../mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/BlastFurnace.xml).
+
+| Where | Field | What it does |
+| --- | --- | --- |
+| A `Burner` | `pilot` | It lights again by itself, and nobody is asked to |
+| A `Burner` | `airFrom` | It burns with the air of this mover, which brings in so much less for the rest. An oil lance is one: what it saves is what its oil burns |
+| A `Mover` | `pacedBy` | It moves at the share of its rate that this other mover did: slag never ground without clinker |
+| A plant's `care` | `hands` | Basic work does it, wholly and with no skill. It needs all its own words: `keep`, `keepTip`, `tip`, `longLeft`, `done`, `report` |
+| The same | `hotVessel`, `hotAbove`, `askBelowOff` | Only while that vessel is this hot, and sooner once the plant is shut off |
+| A map `Glow` | `device` | It glows only while that device works |
+| A plant's `easesTo` | a last option that `rests` | A machine that saves the batteries by standing hot, where going off would spoil it |
+
+**`CompProperties_PhobosFurnaceHearth`** (`Phobos.Framework.Plants.`), beside the plant's comp, watches the hearth: `hearth` and `lining` are the vessel and the part, `irons` and
+`dross` what sets solid in it, and `pig` the good broken out again. `standby` and `standbyTank` are the upgrade that drives the blower in a power cut and its tank; `ore`,
+`oreControl`, `oreOption` and `oreRock` let it say where ore can come from on this map. It counts down from a day, spoils the lining below 1,100 °C, and gives the building its **Power it
+first** button. The player's setting **A furnace gone cold loses its lining** holds for it.
+
+**`GenStep_PhobosSeedOre`** (`Phobos.Framework.Plants.`) lays a rock of yours on new maps where the world's own ground has its metal: `forcedDefToScatter` is the mineable
+Def, and the ore it gives says whose it is by `PhobosOreOf` (`Phobos.Framework.Environment.`), with the metal in `metal`.
+
 ## Checks done
 
 A device in no group, a flue through a vessel that is not there, a fan on something that is no burner, and a kiln that names what its plant has not are all said in red
-when the game starts. The rules are tested without the game in `tests/PhobosFramework.Rules.Tests/RotaryKilnTests.cs` and `CharcoalRetortTests.cs`.
+when the game starts. The rules are tested without the game in `tests/PhobosFramework.Rules.Tests/RotaryKilnTests.cs`, `CharcoalRetortTests.cs` and `BlastFurnaceTests.cs`.

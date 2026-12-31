@@ -111,14 +111,14 @@ public static class WatcherSightings
     /// <summary>The great works being built there that lie open to the sky: their owners know of them now, and how far along each was.</summary>
     static void Works(WorldObject_PhobosWatcherSatellite satellite, Faction faction, Map map)
     {
-        foreach ((IPhobosNoticedWork work, _) in NoticedWorks.On(map))
+        foreach ((IPhobosNoticedWork work, PhobosNoticedWorkExtension rules) in NoticedWorks.On(map))
         {
             Thing thing = work.Building;
             bool open = NoticedWorks.SeenFromAbove(thing);
             if (open && NoticedWorks.Learn(faction, thing, RadioKnowledgeDefOf.PhobosRadio_WayWorkPictured, work.StagesStanding, told: satellite.KnownToPlayer))
             {
                 NamedArgument by = satellite.Label.Named("SATELLITE"), what = thing.LabelShort.Named("WORK"), who = faction.Name.Named("FACTION");
-                Messages.Message(FreshSince != null && faction.HostileTo(Faction.OfPlayer) ? "PhobosRadioWork_PicturedHostile".Translate(by, what, who)
+                Messages.Message(rules.raidersGoForIt && FreshSince != null && faction.HostileTo(Faction.OfPlayer) ? "PhobosRadioWork_PicturedHostile".Translate(by, what, who)
                     : "PhobosRadioWork_Pictured".Translate(by, what, who), thing, MessageTypeDefOf.CautionInput, historical: true);
             }
             string how = open ? "seen" : "hidden";
@@ -142,13 +142,13 @@ public static class WatcherSightings
     static int? FreshSince => RadioMod.Settings.betterAimedRaids && PhobosReconWatchersDef.Only is { } rules
         ? Find.TickManager.TicksGame - (int)(rules.freshDays * GenDate.TicksPerDay) : null;
 
-    /// <summary>The great works still being built on a map that a faction pictured within the days it keeps a picture for (Radio 0.573.0), each with when.</summary>
+    /// <summary>The great works still being built on a map that a faction pictured within the days it keeps a picture for (Radio 0.573.0), each with when: those raiders go for, not one that others only know of (0.630.1).</summary>
     internal static List<(Thing Work, int Taken)> FreshWorks(Faction faction, Map map)
     {
         var works = new List<(Thing, int)>();
         if (FreshSince is not { } since || GameComponent_PhobosKnowledge.Current is not { } kit) return works;
-        foreach ((IPhobosNoticedWork work, _) in NoticedWorks.On(map))
-            if (kit.Known(Known.Of(faction), Known.Of(work.Building), RadioKnowledgeDefOf.PhobosRadio_WayWorkPictured) is { } fact && fact.learned >= since)
+        foreach ((IPhobosNoticedWork work, PhobosNoticedWorkExtension rules) in NoticedWorks.On(map))
+            if (rules.raidersGoForIt && kit.Known(Known.Of(faction), Known.Of(work.Building), RadioKnowledgeDefOf.PhobosRadio_WayWorkPictured) is { } fact && fact.learned >= since)
                 works.Add((work.Building, fact.learned));
         return works;
     }

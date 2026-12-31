@@ -43,8 +43,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_CrudeColumn</defName>
-    <label>crude column</label>
-    <description>A small refinery on Rimefeller's oil pipeline. A furnace heats the crude, and a tall column splits it as it boils: the light cuts go back into the pipeline as chemfuel, a side stripper cleans the middle cut into rocket kerosene, the gas goes out by pipe or is flared, and the black residue that never boils comes out as asphalt. While its furnace is hot, a low steam pipe beside it takes up some of the heat it would lose.</description>
+    <label>Amortis CC-5 crude column</label>
+    <description>A small refinery that stands on your oil pipeline. A furnace heats the crude, on about 5 kW, and a tall column splits it as it boils: the light cuts go back into the pipeline as chemfuel, a side stripper cleans the middle cut into rocket kerosene, and the black residue that never boils comes out as asphalt. The gas goes out by pipe, or is flared, for the view. While its furnace is hot, a low steam pipe beside it takes up some of the heat it would lose.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/CrudeColumn</texPath>
       <graphicClass>Graphic_Single</graphicClass>

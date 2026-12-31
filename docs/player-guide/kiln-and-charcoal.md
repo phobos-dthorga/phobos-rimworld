@@ -7,8 +7,8 @@ A **rotary kiln** burns limestone and sand to clinker, and a **cement mill** aga
 ## The five-minute version
 
 1. Research **lime burning**, then **rotary kilns**. Make three **kiln tyres** at a machining table, or buy them.
-2. Put up the **Amortis RK-30 rotary kiln** and let builders work through its five stages. A gang rolls the tyres in.
-3. Stand an **Amortis CM-3 cement mill** against any side of it.
+2. Put up the **RK-30 rotary kiln** and let builders work through its five stages. A gang rolls the tyres in.
+3. Stand a **cement mill** against any side of it.
 4. In its window choose its **fuel**, have it lit, and wait most of a day.
 5. Haulers bring stone, sand and fuel, and carry the cement away. Nobody touches the clinker.
 
@@ -88,6 +88,9 @@ brick falls in.
 
 **3 by 6, for 380 steel, 60 cement and 6 components.** It takes 3 kW and nobody's time, and grinds up to 600 kg a day: two kilns can share one.
 **It is very loud**, so keep it from bedrooms. Two or three mills by one kiln take their clinker in turn.
+
+**Slag from a [blast furnace](blast-furnace-and-steel.md) makes cement too.** Haulers bring it to the mill, which grinds it in with the clinker, as much again
+and never more. Each slag is 2 cement: one furnace's are about 100 more a day.
 
 ## The charcoal retort
 

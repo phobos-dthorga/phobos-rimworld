@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the blast furnace does (Chemistry 0.47.0, slices hm-s14.4 and hm-s14.5; docs/development/machines-and-chemistry/blast-furnace.md, HM198 to HM213). The shaft is three spaces, one over
+       the other: solids sink through them and gas climbs. The stoves warm the blast and burn the furnace's own gas to do it. On ore it makes about 250 kg of pig iron a day from about
+       370 kg of ore, 43 kg of limestone and 209 kg of charcoal. Its gas is reckoned as carbon monoxide alone, with the nitrogen and the spent gas let go at the top, since a pipe carries one
+       good and not a mix. Sizes, rates and losses are authored; what comes of them is the reactions' own. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_BlastFurnace</defName>
+    <label>blast furnace</label>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_Steam</li>
+        <li>PhobosMatter_CarbonMonoxide</li>
+        <li>PhobosMatter_Haematite</li>
+        <li>PhobosMatter_Silica</li>
+        <li>PhobosMatter_Limestone</li>
+        <li>PhobosMatter_Quicklime</li>
+        <li>PhobosMatter_Charcoal</li>
+        <li>PhobosMatter_PigIron</li>
+        <li>PhobosMatter_Slag</li>
+        <li>PhobosMatter_Steel</li>
+        <li>PhobosMatter_Naphtha</li>
+        <li>PhobosMatter_Kerosene</li>
+        <li>PhobosMatter_GasOil</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_CharcoalGasifying</li>
+        <li>PhobosReaction_CharcoalAndCarbonDioxide</li>
+        <li>PhobosReaction_OreReducing</li>
+        <li>PhobosReaction_SteelCarburising</li>
+        <li>PhobosReaction_LimeBurning</li>
+        <li>PhobosReaction_SlagForming</li>
+        <li>PhobosReaction_CharcoalBurning</li>
+        <li>PhobosReaction_FurnaceGasBurning</li>
+      </reactions>
+      <vessels>
+        <!-- About three days of ore, stone and charcoal, and two days of iron. -->
+        <li><key>ore</key><label>ore bin</label><litres>400</litres><store>true</store><room>8000</room></li>
+        <li><key>steel</key><label>steel bin</label><litres>300</litres><store>true</store><room>18000</room></li>
+        <li><key>flux</key><label>limestone bin</label><litres>100</litres><store>true</store><room>1500</room></li>
+        <li><key>charcoal</key><label>charcoal bin</label><litres>1700</litres><store>true</store><room>5600</room></li>
+        <li><key>pigs</key><label>pig bed</label><litres>120</litres><store>true</store><room>2600</room></li>
+        <li><key>slag</key><label>slag pit</label><litres>120</litres><store>true</store><room>1800</room></li>
+        <!-- 32 kg of chemfuel, two days of the standby blower (its upgrade's). -->
+        <li><key>standby</key><label>standby blower's tank</label><litres>42</litres><store>true</store><room>200</room></li>
+        <li><key>gas</key><label>gas main</label><litres>20000</litres><store>true</store><room>900</room><fullBar>1.1</fullBar></li>
+        <li><key>stoves</key><label>stoves</label><litres>12000</litres><wallKj>250</wallKj></li>
+        <li><key>throat</key><label>throat</label><litres>14000</litres><wallKj>60</wallKj></li>
+        <li><key>stack</key><label>stack</label><litres>20000</litres><wallKj>250</wallKj></li>
+        <li><key>hearth</key><label>hearth</label><litres>16000</litres><wallKj>500</wallKj></li>
+      </vessels>
+      <devices>
+        <!-- Burns charcoal at the foot of the furnace to heat it from cold, and keeps it hot while it is banked. -->
+        <li>
+          <key>kindler</key><kind>Burner</kind><from>charcoal</from><to>hearth</to><rating>30</rating><fan>true</fan><reaction>PhobosReaction_CharcoalBurning</reaction>
+          <excessAir>1.2</excessAir><flueThrough><li>stack</li><li>throat</li></flueThrough><flueShare>0.8</flueShare><watch>hearth</watch><watchBelow>1250</watchBelow>
+        </li>
+        <li>
+          <key>stoveFire</key><kind>Burner</kind><from>gas</from><to>stoves</to><rating>14</rating><pilot>true</pilot><reaction>PhobosReaction_FurnaceGasBurning</reaction>
+          <excessAir>1.15</excessAir><flueRecovery>0.6</flueRecovery><watch>stoves</watch><watchBelow>950</watchBelow>
+        </li>
+        <!-- About 32 cubic metres of air an hour. It waits until the hearth can light what it blows on. -->
+        <li>
+          <key>blower</key><kind>Mover</kind><to>stoves</to><rating>1345</rating><only><li>PhobosMatter_Oxygen</li><li>PhobosMatter_Nitrogen</li></only><mostBar>2</mostBar><efficiency>0.55</efficiency>
+          <kilowattHoursPerMole>0.0035</kilowattHoursPerMole><watch>hearth</watch><watchAbove>650</watchAbove>
+        </li>
+        <li><key>tuyeres</key><kind>Valve</kind><from>stoves</from><to>hearth</to><rating>40000</rating></li>
+        <!-- Banked, the little air that finds its own way in keeps the charcoal glowing. -->
+        <li><key>draught</key><kind>Mover</kind><to>hearth</to><rating>300</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_Oxygen</li><li>PhobosMatter_Nitrogen</li></only></li>
+        <!-- The skip: ore and stone together, while the hearth is hot enough to melt them; charcoal as fast as the shaft sinks. -->
+        <li><key>oreIn</key><group>charge</group><kind>Mover</kind><from>ore</from><to>throat</to><rating>108</rating><together>1</together><only><li>PhobosMatter_Haematite</li><li>PhobosMatter_Silica</li></only><watch>hearth</watch><watchAbove>1400</watchAbove></li>
+        <li><key>fluxIn</key><group>charge</group><kind>Mover</kind><from>flux</from><to>throat</to><rating>18</rating><together>1</together><only><li>PhobosMatter_Limestone</li></only><watch>hearth</watch><watchAbove>1400</watchAbove></li>
+        <li><key>steelIn</key><group>charge</group><kind>Mover</kind><from>steel</from><to>throat</to><rating>0</rating><only><li>PhobosMatter_Steel</li></only><watch>hearth</watch><watchAbove>1400</watchAbove></li>
+        <li><key>charcoalIn</key><kind>Mover</kind><from>charcoal</from><to>throat</to><rating>600</rating><only><li>PhobosMatter_Charcoal</li></only><mostFull>0.01</mostFull></li>
+        <li>
+          <key>downOne</key><kind>Mover</kind><from>throat</from><to>stack</to><rating>3000</rating><unpowered>true</unpowered><mostFull>0.015</mostFull>
+          <only><li>PhobosMatter_Haematite</li><li>PhobosMatter_Silica</li><li>PhobosMatter_Limestone</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Charcoal</li><li>PhobosMatter_PigIron</li><li>PhobosMatter_Slag</li><li>PhobosMatter_Steel</li></only>
+        </li>
+        <li>
+          <key>downTwo</key><kind>Mover</kind><from>stack</from><to>hearth</to><rating>3000</rating><unpowered>true</unpowered><mostFull>0.02</mostFull>
+          <only><li>PhobosMatter_Haematite</li><li>PhobosMatter_Silica</li><li>PhobosMatter_Limestone</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Charcoal</li><li>PhobosMatter_PigIron</li><li>PhobosMatter_Slag</li><li>PhobosMatter_Steel</li></only>
+        </li>
+        <li><key>tapIron</key><group>taps</group><kind>Mover</kind><from>hearth</from><to>pigs</to><rating>1500</rating><unpowered>true</unpowered><only><li>PhobosMatter_PigIron</li></only><watch>hearth</watch><watchAbove>1200</watchAbove></li>
+        <li><key>tapSlag</key><group>taps</group><kind>Mover</kind><from>hearth</from><to>slag</to><rating>1500</rating><unpowered>true</unpowered><only><li>PhobosMatter_Slag</li></only><watch>hearth</watch><watchAbove>1200</watchAbove></li>
+        <!-- Lime and sand that never met run off with the slag, and are nobody's. -->
+        <li><key>tapDross</key><group>taps</group><kind>Mover</kind><from>hearth</from><rating>400</rating><unpowered>true</unpowered><only><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Silica</li></only><watch>hearth</watch><watchAbove>1200</watchAbove></li>
+        <!-- The slag tip: it takes all of it, or only what the pit has no room for. -->
+        <li><key>slagTip</key><kind>Mover</kind><from>slag</from><rating>600</rating><unpowered>true</unpowered><only><li>PhobosMatter_Slag</li></only></li>
+        <li><key>gasOne</key><kind>Valve</kind><from>hearth</from><to>stack</to><rating>40000</rating></li>
+        <li><key>gasTwo</key><kind>Valve</kind><from>stack</from><to>throat</to><rating>40000</rating></li>
+        <li><key>gasOut</key><kind>Valve</kind><from>throat</from><to>gas</to><rating>40000</rating><only><li>PhobosMatter_CarbonMonoxide</li></only><opensAtBar>1.02</opensAtBar></li>
+        <li><key>topVent</key><kind>Valve</kind><from>throat</from><rating>40000</rating><only><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Oxygen</li><li>PhobosMatter_CarbonDioxide</li><li>PhobosMatter_Steam</li></only><opensAtBar>1.02</opensAtBar></li>
+        <li><key>relief</key><kind>Valve</kind><from>throat</from><rating>60000</rating><opensAtBar>1.4</opensAtBar></li>
+        <li><key>flare</key><kind>Valve</kind><from>gas</from><rating>60000</rating><only><li>PhobosMatter_CarbonMonoxide</li></only><opensAtBar>1.05</opensAtBar></li>
+        <li><key>throatShell</key><kind>Wall</kind><from>throat</from><rating>0.0008</rating></li>
+        <li><key>stackShell</key><kind>Wall</kind><from>stack</from><rating>0.0016</rating></li>
+        <li><key>hearthShell</key><kind>Wall</kind><from>hearth</from><rating>0.0022</rating></li>
+        <li><key>stoveShell</key><kind>Wall</kind><from>stoves</from><rating>0.0012</rating></li>
+      </devices>
+      <parts>
+        <!-- Its health is the time since it was last tapped (HM203): it stands open for an hour after, asks for a hand after about seven hours, and past eight the furnace slows itself. -->
+        <li>
+          <key>taphole</key><label>tap hole</label><description>A hole at the foot of the hearth, stopped with clay. Every few hours somebody drills it open, and the iron runs out to the pig bed and the slag to its pit. A furnace nobody taps blows softly and takes no more ore until somebody does.</description>
+          <wear><perDay>2.4</perDay><device>blower</device></wear>
+          <does>
+            <li><at>taps</at><figure>Working</figure><from>1</from><to>0.9</to></li>
+            <li><at>blower</at><figure>Rating</figure><from>0.2</from><to>0</to><failed>0.5</failed></li>
+            <li><at>charge</at><figure>Working</figure><from>0.2</from><to>0</to></li>
+          </does>
+        </li>
+        <li>
+          <key>tuyeres</key><label>tuyeres</label><description>Copper noses that blow the hot blast into the hearth, with water inside them so that they do not melt. They burn away all the same.</description>
+          <wear><perDay>0.012</perDay><device>blower</device></wear>
+          <does><li><at>blower</at><figure>Working</figure><failed>0.4</failed></li><li><at>charge</at><figure>Working</figure><failed>0.4</failed></li></does>
+        </li>
+        <li>
+          <key>bell</key><label>bell</label><description>A steel cone that stops the furnace's mouth, and drops to let each load in. When it no longer sits true the gas goes past it and burns at the top for nobody.</description>
+          <wear><perDay>0.006</perDay><device>charcoalIn</device></wear>
+          <does><li><at>gasOut</at><figure>Rating</figure><failed>0.002</failed></li></does>
+        </li>
+        <li>
+          <key>stoveBrick</key><label>stove brick</label><description>Tons of brick with flues through it, heated by the furnace's own gas and cooled by its blast, turn about. It cracks and chokes, and then the blast comes cooler.</description>
+          <wear><perDay>0.004</perDay><device>stoveFire</device></wear>
+          <does><li><at>stoveFire</at><figure>Working</figure><failed>0.25</failed></li></does>
+        </li>
+        <!-- It never wears of itself: its campaign ends it (the fouling below), or going cold with its charge in it does (HM210, CompPhobosBlastFurnace). -->
+        <li>
+          <key>lining</key><label>hearth lining</label><description>The brick that holds the iron in. It lasts one campaign of about four years, and is then renewed with the furnace blown out. Let the hearth go cold with iron in it, and it is lost at once.</description>
+          <wear><perDay>0</perDay></wear>
+          <does>
+            <li><at>kindler</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+            <li><at>blower</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+            <li><at>charge</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+            <li><at>charcoalIn</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+          </does>
+        </li>
+      </parts>
+      <!-- A campaign: four years of play at full blast (HM208), and its relining is its turnaround. -->
+      <fouling>
+        <label>worn brick</label><device>blower</device><runDays>240</runDays><fails>lining</fails><makesLess>0.1</makesLess><burnsMore>0.08</burnsMore>
+        <does>
+          <li><at>charge</at><figure>Rating</figure><times>0.9</times></li>
+          <li><at>hearthShell</at><figure>Rating</figure><times>1.8</times></li>
+          <li><at>stackShell</at><figure>Rating</figure><times>1.5</times></li>
+        </does>
+      </fouling>
+      <controls>
+        <li>
+          <key>charge</key><label>charge</label><description>Iron ore needs limestone with it and the most charcoal. Mined steel needs no stone and about two thirds of the charcoal, and comes out as the same weight of pig iron and no more. What is in the shaft comes out first.</description><start>ore</start>
+          <options>
+            <li><key>ore</key><label>iron ore</label></li>
+            <li>
+              <key>steel</key><label>mined steel</label>
+              <changes>
+                <li><at>oreIn</at><figure>Rating</figure><set>0</set></li>
+                <li><at>fluxIn</at><figure>Rating</figure><set>0</set></li>
+                <li><at>steelIn</at><figure>Rating</figure><set>250</set></li>
+              </changes>
+            </li>
+          </options>
+        </li>
+        <li>
+          <key>slag</key><label>slag</label><description>Tipped, it is carted off and gone. Kept, haulers take it away for a cement mill; when the pit is full the rest is tipped.</description><start>tipped</start>
+          <options>
+            <li><key>tipped</key><label>tipped</label></li>
+            <li><key>kept</key><label>kept</label><changes><li><at>slagTip</at><figure>LeastMoles</figure><set>1600</set></li></changes></li>
+          </options>
+        </li>
+        <!-- Last, so what it says of the blast holds whatever is charged. -->
+        <li>
+          <key>blast</key><label>blast</label><description>Banked, it makes nothing and stays hot on a little charcoal, for days even with no electricity. Out, it takes no more in and burns itself empty, so that its lining may be renewed: tap it to the last first. A hearth that goes cold with iron in it loses its lining.</description><start>full</start>
+          <options>
+            <li>
+              <key>out</key><label>out</label><off>true</off>
+              <changes>
+                <li><at>charge</at><figure>Rating</figure><set>0</set></li>
+                <li><at>charcoalIn</at><figure>Rating</figure><set>0</set></li>
+                <li><at>kindler</at><figure>Working</figure><set>0</set></li>
+              </changes>
+            </li>
+            <li>
+              <key>banked</key><label>banked</label><rests>true</rests>
+              <changes>
+                <li><at>blower</at><figure>Rating</figure><set>0</set></li>
+                <li><at>charge</at><figure>Rating</figure><set>0</set></li>
+                <li><at>draught</at><figure>Working</figure><set>1</set></li>
+                <li><at>hearthShell</at><figure>Rating</figure><times>0.3</times></li>
+                <li><at>stackShell</at><figure>Rating</figure><times>0.5</times></li>
+              </changes>
+            </li>
+            <li>
+              <key>half</key><label>half</label>
+              <changes>
+                <li><at>blower</at><figure>Rating</figure><times>0.5</times></li>
+                <li><at>charge</at><figure>Rating</figure><times>0.5</times></li>
+              </changes>
+            </li>
+            <li><key>full</key><label>full</label></li>
+          </options>
+          <easesTo><li>half</li><li>banked</li></easesTo>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>hearth</key><label>hearth</label><kind>Celsius</kind><vessel>hearth</vessel><least>-50</least><most>1800</most>
+          <stages>
+            <li><to>100</to><label>cold</label><level>Trouble</level></li>
+            <li><from>100</from><to>650</to><label>warming: too cool for the blast</label></li>
+            <li><from>650</from><to>1250</to><label>too cool for iron to run</label><level>Watch</level></li>
+            <li><from>1250</from><label>iron runs</label><entered>The hearth is hot enough for iron to run.</entered></li>
+          </stages>
+        </li>
+        <li><key>stack</key><label>stack</label><kind>Celsius</kind><vessel>stack</vessel><least>-50</least><most>1800</most></li>
+        <li><key>blastHeat</key><label>blast</label><kind>Celsius</kind><vessel>stoves</vessel><least>-50</least><most>1200</most></li>
+        <li><key>ironHeld</key><label>iron in the hearth</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_PigIron</substance><least>0</least><most>200</most></li>
+        <li><key>slagHeld</key><label>slag in the hearth</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_Slag</substance><least>0</least><most>100</most></li>
+        <li><key>oreTaken</key><label>ore taken in</label><kind>FlowPerDay</kind><device>oreIn</device><least>0</least><most>500</most></li>
+        <li><key>charcoalUsed</key><label>charcoal burnt</label><kind>FlowPerDay</kind><device>charcoalIn</device><least>0</least><most>400</most></li>
+        <li>
+          <key>pigs</key><label>iron on the pig bed</label><kind>Kilograms</kind><vessel>pigs</vessel><substance>PhobosMatter_PigIron</substance><least>0</least><most>800</most>
+          <stages>
+            <li><to>690</to><label>room for more</label></li>
+            <li><from>690</from><label>full: somebody must carry it away</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <li><key>slag</key><label>slag in the pit</label><kind>Kilograms</kind><vessel>slag</vessel><substance>PhobosMatter_Slag</substance><least>0</least><most>220</most></li>
+        <li><key>ore</key><label>iron ore left</label><kind>Kilograms</kind><vessel>ore</vessel><least>0</least><most>1150</most></li>
+        <li><key>steel</key><label>mined steel left</label><kind>Kilograms</kind><vessel>steel</vessel><least>0</least><most>1010</most></li>
+        <li><key>flux</key><label>limestone left</label><kind>Kilograms</kind><vessel>flux</vessel><least>0</least><most>155</most></li>
+        <li>
+          <key>charcoal</key><label>charcoal left</label><kind>Kilograms</kind><vessel>charcoal</vessel><least>0</least><most>660</most>
+          <stages>
+            <li><to>1</to><label>none</label><level>Trouble</level></li>
+            <li><from>1</from><to>100</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <li><key>standby</key><label>standby blower's fuel</label><kind>Kilograms</kind><vessel>standby</vessel><least>0</least><most>35</most></li>
+        <li><key>gas</key><label>gas held</label><kind>Kilograms</kind><vessel>gas</vessel><decimals>1</decimals><least>0</least><most>26</most></li>
+        <li><key>flared</key><label>gas flared</label><kind>FlowPerDay</kind><device>flare</device><least>0</least><most>600</most></li>
+        <li>
+          <key>fouled</key><label>campaign</label><kind>Fouled</kind><least>0</least><most>100</most>
+          <stages>
+            <li><to>10</to><label>new</label></li>
+            <li><from>10</from><to>50</to><label>wearing</label></li>
+            <li><from>50</from><label>due for relining</label><level>Watch</level><entered>The furnace has come to the end of its campaign. Plan its relining.</entered></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+    <!-- Places are pixels of the painting, from its top left. -->
+    <view>
+      <picture>Phobos/Chemistry/Cutaways/BlastFurnace</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>stoves</vessel><box><x>160</x><y>308</y><w>110</w><h>512</h></box></li>
+        <li><kind>Space</kind><vessel>stoves</vessel><box><x>284</x><y>383</y><w>106</w><h>437</h></box></li>
+        <li><kind>Smoke</kind><device>stoveFire</device><box><x>300</x><y>390</y><w>76</w><h>420</h></box></li>
+        <li><kind>Space</kind><vessel>throat</vessel><box><x>700</x><y>140</y><w>290</w><h>190</h></box></li>
+        <li><kind>Space</kind><vessel>stack</vessel><box><x>700</x><y>326</y><w>290</w><h>284</h></box></li>
+        <li><kind>Space</kind><vessel>hearth</vessel><box><x>660</x><y>606</y><w>360</w><h>210</h></box></li>
+        <li><kind>Lumps</kind><vessel>throat</vessel><device>charcoalIn</device><fullMoles>460</fullMoles><box><x>790</x><y>200</y><w>110</w><h>130</h></box></li>
+        <li><kind>Lumps</kind><vessel>stack</vessel><device>downOne</device><fullMoles>1000</fullMoles><box><x>730</x><y>326</y><w>230</w><h>284</h></box></li>
+        <li><kind>Lumps</kind><vessel>hearth</vessel><device>downTwo</device><fullMoles>1000</fullMoles><box><x>700</x><y>606</y><w>286</w><h>100</h></box></li>
+        <li><kind>Liquid</kind><vessel>hearth</vessel><device>blower</device><fullMoles>1500</fullMoles><box><x>690</x><y>690</y><w>306</w><h>120</h></box></li>
+        <li><kind>Smoke</kind><device>blower</device><box><x>770</x><y>150</y><w>140</w><h>400</h></box></li>
+        <li><kind>Flow</kind><device>tuyeres</device><substance>PhobosMatter_Oxygen</substance><over>true</over><path><li><x>450</x><y>815</y></li><li><x>690</x><y>815</y></li><li><x>700</x><y>760</y></li><li><x>716</x><y>690</y></li></path></li>
+        <li><kind>Flow</kind><device>tapIron</device><substance>PhobosMatter_PigIron</substance><over>true</over><path><li><x>960</x><y>770</y></li><li><x>1060</x><y>776</y></li><li><x>1168</x><y>796</y></li></path></li>
+        <li><kind>Drips</kind><device>tapIron</device><substance>PhobosMatter_PigIron</substance><box><x>1150</x><y>800</y><w>60</w><h>60</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>hearth</vessel><over>true</over><box><x>684</x><y>690</y><w>30</w><h>110</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>hearth</vessel><over>true</over><box><x>976</x><y>690</y><w>30</w><h>100</h></box></li>
+        <li><kind>Cracks</kind><part>stoveBrick</part><vessel>stoves</vessel><over>true</over><box><x>168</x><y>500</y><w>90</w><h>40</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>840</x><y>740</y></at><reading>hearth</reading></li>
+        <li><at><x>840</x><y>470</y></at><reading>stack</reading></li>
+        <li><at><x>274</x><y>560</y></at><reading>blastHeat</reading></li>
+        <li><at><x>1187</x><y>955</y></at><reading>ironHeld</reading></li>
+        <li><at><x>1300</x><y>790</y></at><reading>slagHeld</reading></li>
+        <li><at><x>1190</x><y>120</y></at><reading>charcoal</reading></li>
+        <li><at><x>560</x><y>860</y></at><reading>flared</reading></li>
+        <li><at><x>1010</x><y>830</y></at><part>taphole</part></li>
+        <li><at><x>610</x><y>690</y></at><part>tuyeres</part></li>
+        <li><at><x>960</x><y>120</y></at><part>bell</part></li>
+        <li><at><x>274</x><y>870</y></at><part>stoveBrick</part></li>
+        <li><at><x>840</x><y>860</y></at><part>lining</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>hearth</vessel><label>hearth</label></li>
+        <li><vessel>stack</vessel><label>stack</label></li>
+        <li><vessel>throat</vessel><label>throat</label></li>
+        <li><vessel>stoves</vessel><label>stoves</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>1024</width>
+      <height>768</height>
+      <smoky>true</smoky>
+      <looks>
+        <li><kind>Glow</kind><vessel>stack</vessel><box><x>712</x><y>482</y><w>56</w><h>56</h></box></li>
+        <!-- A tap lights the cast house: the runner and the moulds glow while iron runs. -->
+        <li><kind>Glow</kind><vessel>hearth</vessel><device>tapIron</device><box><x>110</x><y>500</y><w>360</w><h>24</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><device>tapIron</device><box><x>262</x><y>520</y><w>24</w><h>170</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><device>tapIron</device><box><x>60</x><y>560</y><w>150</w><h>150</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><device>tapSlag</device><box><x>360</x><y>620</y><w>80</w><h>70</h></box></li>
+        <li><kind>Smoke</kind><device>blower</device><vessel>stack</vessel><puffs>120</puffs><riseMetres>45</riseMetres><box><x>708</x><y>478</y><w>64</w><h>64</h></box></li>
+        <li><kind>Smoke</kind><device>stoveFire</device><vessel>stoves</vessel><puffs>40</puffs><box><x>268</x><y>80</y><w>40</w><h>40</h></box></li>
+        <li><kind>Steam</kind><device>tapSlag</device><puffs>140</puffs><riseMetres>8</riseMetres><box><x>360</x><y>610</y><w>90</w><h>90</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the lime kiln's fire. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>blower</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+    </sounds>
+    <lightSound>PhobosChemistry_KilnLight</lightSound>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_FurnaceGas</gas><role>Gives</role></li>
+    </ports>
+    <!-- Iron ore is 93 parts iron oxide and 7 sand by weight, as good ore is (authored). -->
+    <hatches>
+      <li>
+        <vessel>ore</vessel><substance>PhobosMatter_Haematite</substance><with><li>PhobosMatter_Silica</li></with><control>charge</control><option>ore</option><sound>PhobosChemistry_KilnCharge</sound>
+        <goods>
+          <li>
+            <thing>PhobosIronOre</thing>
+            <mixture>
+              <li><substance>PhobosMatter_Haematite</substance><share>0.93</share></li>
+              <li><substance>PhobosMatter_Silica</substance><share>0.07</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+      <li>
+        <vessel>steel</vessel><substance>PhobosMatter_Steel</substance><control>charge</control><option>steel</option><sound>PhobosChemistry_KilnCharge</sound>
+        <goods>
+          <li><thing>Steel</thing></li>
+        </goods>
+      </li>
+      <li>
+        <vessel>flux</vessel><substance>PhobosMatter_Limestone</substance><control>charge</control><option>ore</option><sound>PhobosChemistry_KilnCharge</sound>
+        <goods>
+          <li><thing>ChunkLimestone</thing></li>
+          <li><thing>BlocksLimestone</thing></li>
+          <li><thing>ChunkMarble</thing><startOff>true</startOff></li>
+          <li><thing>BlocksMarble</thing><startOff>true</startOff></li>
+        </goods>
+      </li>
+      <li>
+        <vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><sound>PhobosChemistry_KilnCharge</sound>
+        <goods>
+          <li><thing>PhobosCharcoal</thing></li>
+        </goods>
+      </li>
+      <li>
+        <vessel>pigs</vessel><substance>PhobosMatter_PigIron</substance><gives>true</gives><load>15</load><sound>PhobosChemistry_KilnDraw</sound>
+        <goods>
+          <li><thing>PhobosPigIron</thing></li>
+        </goods>
+      </li>
+      <li>
+        <vessel>slag</vessel><substance>PhobosMatter_Slag</substance><gives>true</gives><load>40</load><sound>PhobosChemistry_KilnDraw</sound>
+        <goods>
+          <li><thing>PhobosFurnaceSlag</thing></li>
+        </goods>
+      </li>
+      <li>
+        <vessel>standby</vessel><substance>PhobosMatter_Kerosene</substance><needs>PhobosChemistry_UpgradeFurnaceStandby</needs><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with>
+        <goods>
+          <li>
+            <thing>Chemfuel</thing><kilograms>0.8</kilograms>
+            <mixture>
+              <li><substance>PhobosMatter_Naphtha</substance><share>0.30</share></li>
+              <li><substance>PhobosMatter_Kerosene</substance><share>0.45</share></li>
+              <li><substance>PhobosMatter_GasOil</substance><share>0.25</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+    <!-- The relining of HM208, the largest job on it (authored): thirty-six builder-days, and new brick on the lining's own bill. -->
+    <turnaround>
+      <openDays>5</openDays><cleanDays>22</cleanDays><closeDays>9</closeDays><hands>8</hands><constructionSkill>7</constructionSkill>
+      <costList><Steel>120</Steel></costList>
+      <scaffold>Phobos/Chemistry/Turnaround</scaffold>
+    </turnaround>
+    <!-- Gone cold with iron in it, its lining is twelve builder-days (HM210). -->
+    <services>
+      <li>
+        <part>lining</part><costList><PhobosGlassSand>180</PhobosGlassSand><PhobosCement>160</PhobosCement></costList><work>612000</work><constructionSkill>7</constructionSkill><coolVessel>hearth</coolVessel>
+      </li>
+      <li>
+        <part>tuyeres</part><costList><Steel>40</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1800</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>bell</part><costList><Steel>60</Steel></costList><work>2400</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>stoveBrick</part><costList><PhobosGlassSand>60</PhobosGlassSand><PhobosCement>50</PhobosCement></costList><work>6000</work><constructionSkill>6</constructionSkill><coolVessel>stoves</coolVessel>
+      </li>
+    </services>
+    <care>
+      <part>taphole</part><work>900</work><askBelow>0.35</askBelow><hands>true</hands><hotVessel>hearth</hotVessel><hotAbove>1200</hotAbove><askBelowOff>0.7</askBelowOff>
+      <keep>Keep tapped</keep>
+      <keepTip>Anybody who does basic work taps it about every seven hours by themselves. Off, they tap it only when told: right-click the furnace with one of them chosen.</keepTip>
+      <tip>It takes no materials: they drill the clay out, let the iron and slag run, and stop the hole again. It falls again as the furnace blows. Under a fifth, the furnace blows softly and takes no more ore until somebody taps it.</tip>
+      <longLeft>Nobody has tapped it for eight hours: it blows softly and takes no more ore</longLeft>
+      <done>Somebody tapped it.</done>
+      <report>tapping the furnace.</report>
+    </care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

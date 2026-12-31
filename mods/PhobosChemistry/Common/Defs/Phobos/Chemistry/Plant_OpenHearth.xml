@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the open hearth does (Chemistry 0.47.0, slice hm-s14.8; docs/development/machines-and-chemistry/blast-furnace.md, HM218 and HM219). It burns the blast furnace's gas over a long shallow
+       bath, and its air comes in through brick the smoke has heated: without that it could not melt steel at all. The carbon is burnt out slowly by the air that crosses the bath, so a
+       heat takes most of a day. Charge, rates and wear are authored. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_OpenHearth</defName>
+    <label>open hearth</label>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_CarbonMonoxide</li>
+        <li>PhobosMatter_PigIron</li>
+        <li>PhobosMatter_Steel</li>
+        <li>PhobosMatter_MoltenSteel</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_SteelBlowing</li>
+        <li>PhobosReaction_SteelMelting</li>
+        <li>PhobosReaction_FurnaceGasBurning</li>
+      </reactions>
+      <vessels>
+        <li><key>pigs</key><label>pig iron rack</label><litres>130</litres><store>true</store><room>2700</room></li>
+        <li><key>scrap</key><label>scrap rack</label><litres>200</litres><store>true</store><room>9000</room></li>
+        <li><key>gas</key><label>gas inlet</label><litres>4000</litres><store>true</store><room>500</room><fullBar>1.1</fullBar></li>
+        <li><key>billets</key><label>billet rack</label><litres>130</litres><store>true</store><room>17910</room></li>
+        <li><key>hearth</key><label>hearth</label><litres>9000</litres><wallKj>60</wallKj></li>
+        <li><key>checkers</key><label>checkers</label><litres>6000</litres><wallKj>200</wallKj></li>
+        <li><key>mould</key><label>moulds</label><litres>45</litres><wallKj>25</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>chargePigs</key><kind>Mover</kind><from>pigs</from><to>hearth</to><rating>3000</rating><working>0</working><only><li>PhobosMatter_PigIron</li></only><mostMoles>448</mostMoles></li>
+        <li><key>chargeScrap</key><kind>Mover</kind><from>scrap</from><to>hearth</to><rating>9000</rating><working>0</working><only><li>PhobosMatter_Steel</li></only><mostMoles>2238</mostMoles></li>
+        <li>
+          <key>fire</key><kind>Burner</kind><from>gas</from><to>hearth</to><rating>16</rating><fan>true</fan><reaction>PhobosReaction_FurnaceGasBurning</reaction>
+          <excessAir>1.1</excessAir><airThrough>checkers</airThrough><airShare>0.8</airShare><flueThrough><li>checkers</li></flueThrough><flueShare>0.8</flueShare><watch>hearth</watch><watchBelow>1640</watchBelow>
+        </li>
+        <!-- What of the air's oxygen finds its way into the bath. -->
+        <li><key>bathAir</key><kind>Mover</kind><to>hearth</to><rating>45</rating><working>0</working><only><li>PhobosMatter_Oxygen</li></only><watch>hearth</watch><watchAbove>1300</watchAbove></li>
+        <li><key>gasOut</key><kind>Valve</kind><from>hearth</from><rating>20000</rating><opensAtBar>1.02</opensAtBar></li>
+        <li><key>pour</key><kind>Mover</kind><from>hearth</from><to>mould</to><rating>9000</rating><working>0</working><only><li>PhobosMatter_MoltenSteel</li></only></li>
+        <li><key>cooling</key><kind>Wall</kind><from>mould</from><rating>0.25</rating><working>0</working><outdoors>true</outdoors></li>
+        <li><key>draw</key><kind>Mover</kind><from>mould</from><to>billets</to><rating>18000</rating><working>0</working><only><li>PhobosMatter_Steel</li></only></li>
+        <li><key>hearthShell</key><kind>Wall</kind><from>hearth</from><rating>0.0022</rating></li>
+        <li><key>checkerShell</key><kind>Wall</kind><from>checkers</from><rating>0.0012</rating></li>
+        <li><key>mouldWall</key><kind>Wall</kind><from>mould</from><rating>0.004</rating></li>
+      </devices>
+      <batch>
+        <needs>
+          <li><reading>pigs</reading><atLeast>194</atLeast><waits>It waits for pig iron: a heat may take 195 kg, 39 pigs.</waits></li>
+          <li><reading>scrap</reading><atLeast>124.5</atLeast><waits>It waits for scrap: a heat may take 125 kg of steel.</waits></li>
+          <li><reading>rack</reading><atMost>750.5</atMost><waits>It waits for somebody to take the billets away.</waits></li>
+        </needs>
+        <steps>
+          <li>
+            <key>charging</key><label>charge</label><hours>0.5</hours><entered>Pigs and scrap are pushed in through the doors.</entered>
+            <changes><li><at>chargePigs</at><figure>Working</figure><set>1</set></li><li><at>chargeScrap</at><figure>Working</figure><set>1</set></li></changes>
+          </li>
+          <li>
+            <key>melting</key><label>melt and work</label><entered>The flame goes over the charge, and it begins to sink.</entered>
+            <changes><li><at>bathAir</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>iron</reading><atMost>0.5</atMost></li><li><reading>unmelted</reading><atMost>1</atMost></li><li><reading>hearth</reading><atLeast>1580</atLeast></li></until>
+          </li>
+          <li>
+            <key>pouring</key><label>tap</label><hours>0.5</hours><entered>The tap hole is opened, and the steel runs into the moulds.</entered>
+            <changes><li><at>pour</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>molten</reading><atMost>1</atMost></li></until>
+          </li>
+          <li>
+            <key>setting</key><label>set</label><entered>The billets set in their moulds, and the cooling water goes off as steam.</entered>
+            <changes><li><at>cooling</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>mould</reading><atMost>60</atMost></li></until>
+          </li>
+          <li>
+            <key>drawing</key><label>draw</label><hours>0.25</hours><entered>Ten billets are drawn from the moulds.</entered>
+            <changes><li><at>draw</at><figure>Working</figure><set>1</set></li><li><at>cooling</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>setting</reading><atMost>0.5</atMost></li></until>
+          </li>
+        </steps>
+      </batch>
+      <parts>
+        <li>
+          <key>roof</key><label>roof brick</label><description>The low arch that throws the flame's heat down on the steel. It drips and thins, and lets more heat past it.</description>
+          <wear><perDay>0.012</perDay><vessel>hearth</vessel><hardAbove>1620</hardAbove><doublesEvery>60</doublesEvery><perStart>0.03</perStart><startAbove>900</startAbove></wear>
+          <does><li><at>hearthShell</at><figure>Rating</figure><failed>3</failed></li></does>
+        </li>
+        <li>
+          <key>checkers</key><label>checker brick</label><description>Stacks of open brick under the hearth. The smoke heats one while the air is heated by the other, and every half hour they change about. Dust chokes them, and then the flame is not hot enough to melt steel.</description>
+          <wear><perDay>0.006</perDay><device>fire</device></wear>
+          <does><li><at>fire</at><figure>AirShare</figure><failed>0.4</failed></li><li><at>fire</at><figure>FlueShare</figure><failed>0.4</failed></li></does>
+        </li>
+        <li>
+          <key>valve</key><label>reversing valve</label><description>Turns the smoke and the air about, from one stack of brick to the other. When it sticks, the fire burns low.</description>
+          <wear><perDay>0.01</perDay><device>fire</device></wear>
+          <does><li><at>fire</at><figure>Working</figure><failed>0.3</failed></li></does>
+        </li>
+        <li>
+          <key>pumps</key><label>cooling pumps</label><description>Send water round the moulds. As they wear, the billets take longer to set.</description>
+          <wear><perDay>0.09</perDay><device>cooling</device></wear>
+          <does><li><at>cooling</at><figure>Working</figure><failed>0.1</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>charge</key><label>charge</label><description>Half and half melts the most scrap. Mostly pig iron takes a quarter scrap, and longer, since there is more carbon to burn out.</description><start>half</start>
+          <options>
+            <li><key>half</key><label>half scrap</label></li>
+            <li>
+              <key>pigs</key><label>mostly pig iron</label>
+              <changes>
+                <li><at>chargePigs</at><figure>MostMoles</figure><set>671</set></li>
+                <li><at>chargeScrap</at><figure>MostMoles</figure><set>1122</set></li>
+              </changes>
+            </li>
+          </options>
+        </li>
+        <li>
+          <key>work</key><label>works</label><description>Heats follow one another while there is iron, scrap and furnace gas. Hold keeps the brick hot and starts no new heat. Out lets it cool: somebody must light it again.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>out</label><off>true</off><changes><li><at>fire</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>hold</key><label>hold</label><rests>true</rests><lastBatch>true</lastBatch></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+          <easesTo><li>hold</li></easesTo>
+        </li>
+      </controls>
+      <readings>
+        <li><key>step</key><label>heat</label><kind>Step</kind></li>
+        <li><key>hearth</key><label>hearth</label><kind>Celsius</kind><vessel>hearth</vessel><least>-50</least><most>1800</most></li>
+        <li><key>checkers</key><label>checkers</label><kind>Celsius</kind><vessel>checkers</vessel><least>-50</least><most>1600</most></li>
+        <li><key>iron</key><label>pig iron in the hearth</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_PigIron</substance><least>0</least><most>200</most></li>
+        <li><key>unmelted</key><label>scrap still to melt</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_Steel</substance><least>0</least><most>260</most></li>
+        <li><key>molten</key><label>molten steel</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_MoltenSteel</substance><least>0</least><most>260</most></li>
+        <li>
+          <key>pigs</key><label>pig iron on the rack</label><kind>Kilograms</kind><vessel>pigs</vessel><substance>PhobosMatter_PigIron</substance><least>0</least><most>790</most>
+          <stages><li><to>194</to><label>less than a heat</label><level>Watch</level></li></stages>
+        </li>
+        <li>
+          <key>scrap</key><label>scrap on the rack</label><kind>Kilograms</kind><vessel>scrap</vessel><substance>PhobosMatter_Steel</substance><least>0</least><most>510</most>
+          <stages><li><to>124.5</to><label>less than a heat</label><level>Watch</level></li></stages>
+        </li>
+        <li>
+          <key>gas</key><label>furnace gas held</label><kind>Kilograms</kind><vessel>gas</vessel><substance>PhobosMatter_CarbonMonoxide</substance><decimals>1</decimals><least>0</least><most>14</most>
+          <stages><li><to>0.2</to><label>none</label><level>Trouble</level></li></stages>
+        </li>
+        <li><key>fire</key><label>share of the fire's heat kept</label><kind>HeatKept</kind></li>
+        <li><key>mould</key><label>moulds</label><kind>Celsius</kind><vessel>mould</vessel><least>0</least><most>1700</most></li>
+        <li><key>setting</key><label>steel in the moulds</label><kind>Kilograms</kind><vessel>mould</vessel><least>0</least><most>260</most></li>
+        <li><key>rack</key><label>billets on the rack</label><kind>Kilograms</kind><vessel>billets</vessel><substance>PhobosMatter_Steel</substance><least>0</least><most>1000</most></li>
+      </readings>
+    </plant>
+    <!-- Places are pixels of the painting, from its top left. -->
+    <view>
+      <picture>Phobos/Chemistry/Cutaways/OpenHearth</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>checkers</vessel><box><x>1386</x><y>30</y><w>76</w><h>838</h></box></li>
+        <li><kind>Smoke</kind><device>fire</device><box><x>1392</x><y>20</y><w>64</w><h>840</h></box></li>
+        <li><kind>Space</kind><vessel>hearth</vessel><box><x>122</x><y>372</y><w>1126</w><h>180</h></box></li>
+        <li><kind>Lumps</kind><vessel>hearth</vessel><device>chargePigs</device><fullMoles>5000</fullMoles><box><x>150</x><y>450</y><w>1070</w><h>96</h></box></li>
+        <li><kind>Liquid</kind><vessel>hearth</vessel><device>bathAir</device><fullMoles>4700</fullMoles><box><x>150</x><y>480</y><w>1070</w><h>66</h></box></li>
+        <li><kind>Flow</kind><device>fire</device><path><li><x>170</x><y>425</y></li><li><x>500</x><y>415</y></li><li><x>900</x><y>415</y></li><li><x>1200</x><y>425</y></li></path></li>
+        <li><kind>Space</kind><vessel>checkers</vessel><box><x>140</x><y>528</y><w>28</w><h>154</h></box></li>
+        <li><kind>Space</kind><vessel>checkers</vessel><box><x>1206</x><y>528</y><w>28</w><h>154</h></box></li>
+        <li><kind>Space</kind><vessel>checkers</vessel><box><x>123</x><y>683</y><w>264</w><h>216</h></box></li>
+        <li><kind>Space</kind><vessel>checkers</vessel><box><x>983</x><y>683</y><w>264</w><h>216</h></box></li>
+        <li><kind>Smoke</kind><device>fire</device><box><x>990</x><y>690</y><w>250</w><h>200</h></box></li>
+        <li><kind>Flow</kind><device>fire</device><substance>PhobosMatter_Oxygen</substance><over>true</over><path><li><x>200</x><y>880</y></li><li><x>220</x><y>700</y></li><li><x>154</x><y>660</y></li><li><x>154</x><y>560</y></li></path></li>
+        <li><kind>Flow</kind><device>fire</device><substance>PhobosMatter_CarbonMonoxide</substance><over>true</over><path><li><x>1365</x><y>205</y></li><li><x>1330</x><y>212</y></li><li><x>340</x><y>212</y></li><li><x>335</x><y>240</y></li></path></li>
+        <li><kind>Cracks</kind><part>roof</part><vessel>hearth</vessel><over>true</over><box><x>360</x><y>366</y><w>660</w><h>24</h></box></li>
+        <li><kind>Drips</kind><device>pour</device><substance>PhobosMatter_MoltenSteel</substance><box><x>660</x><y>650</y><w>50</w><h>68</h></box></li>
+        <li><kind>Space</kind><vessel>mould</vessel><box><x>595</x><y>716</y><w>184</w><h>151</h></box></li>
+        <li><kind>Lumps</kind><vessel>mould</vessel><device>draw</device><fullMoles>4477</fullMoles><box><x>600</x><y>722</y><w>174</w><h>140</h></box></li>
+        <li><kind>Liquid</kind><vessel>mould</vessel><device>pour</device><fullMoles>4477</fullMoles><box><x>600</x><y>722</y><w>174</w><h>140</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>690</x><y>330</y></at><reading>hearth</reading></li>
+        <li><at><x>1115</x><y>940</y></at><reading>checkers</reading></li>
+        <li><at><x>900</x><y>600</y></at><reading>molten</reading></li>
+        <li><at><x>690</x><y>920</y></at><reading>mould</reading></li>
+        <li><at><x>1300</x><y>160</y></at><reading>gas</reading></li>
+        <li><at><x>500</x><y>160</y></at><reading>fire</reading></li>
+        <li><at><x>1000</x><y>330</y></at><part>roof</part></li>
+        <li><at><x>255</x><y>940</y></at><part>checkers</part></li>
+        <li><at><x>1330</x><y>940</y></at><part>valve</part></li>
+        <li><at><x>860</x><y>920</y></at><part>pumps</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>hearth</vessel><label>hearth</label></li>
+        <li><vessel>checkers</vessel><label>checkers</label></li>
+        <li><vessel>mould</vessel><label>moulds</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>1920</width>
+      <height>1152</height>
+      <smoky>true</smoky>
+      <looks>
+        <li><kind>Glow</kind><vessel>hearth</vessel><box><x>365</x><y>840</y><w>90</w><h>80</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><box><x>648</x><y>840</y><w>90</w><h>80</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><box><x>920</x><y>840</y><w>90</w><h>80</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><box><x>1190</x><y>840</y><w>90</w><h>80</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><box><x>1470</x><y>840</y><w>90</w><h>80</h></box></li>
+        <li><kind>Smoke</kind><device>fire</device><vessel>checkers</vessel><puffs>130</puffs><riseMetres>40</riseMetres><box><x>104</x><y>112</y><w>120</w><h>120</h></box></li>
+        <li><kind>Steam</kind><device>cooling</device><puffs>160</puffs><riseMetres>4</riseMetres><box><x>910</x><y>240</y><w>100</w><h>100</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the lime kiln's fire. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>fire</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+    </sounds>
+    <lightSound>PhobosChemistry_KilnLight</lightSound>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_FurnaceGas</gas><role>Takes</role></li>
+    </ports>
+    <!-- Its scrap comes by its own intake (CompProperties_PhobosScrapIntake), which takes any steel thing. -->
+    <hatches>
+      <li>
+        <vessel>pigs</vessel><substance>PhobosMatter_PigIron</substance>
+        <goods>
+          <li><thing>PhobosPigIron</thing></li>
+        </goods>
+      </li>
+      <li>
+        <vessel>billets</vessel><substance>PhobosMatter_Steel</substance><gives>true</gives><load>10</load>
+        <goods>
+          <li><thing>PhobosSteelBillet</thing></li>
+        </goods>
+      </li>
+    </hatches>
+    <services>
+      <li>
+        <part>roof</part><costList><PhobosGlassSand>40</PhobosGlassSand><PhobosCement>30</PhobosCement></costList><work>3600</work><constructionSkill>6</constructionSkill><coolVessel>hearth</coolVessel>
+      </li>
+      <li>
+        <part>checkers</part><costList><PhobosGlassSand>60</PhobosGlassSand><PhobosCement>40</PhobosCement></costList><work>6000</work><constructionSkill>6</constructionSkill><coolVessel>checkers</coolVessel>
+      </li>
+      <li>
+        <part>valve</part><costList><Steel>25</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>pumps</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

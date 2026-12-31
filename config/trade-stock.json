@@ -3710,6 +3710,45 @@
       ],
       "note": "by its trade tag VehicleParts, as the works boiler's parts (Chemistry 0.40.0, HM128: a turbine house's part; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
+    "PhobosHeavy_FurnaceBell": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the shell rings (Chemistry 0.47.0, HM202: the blast furnace's bell); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosPigIron": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as steel billet (Chemistry 0.47.0, HM216: iron for a colony with a converter and no furnace); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosIronOre": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "towns, bulk caravans and bulk goods ships, by the hundred (Chemistry 0.47.0, HM194; Traders_IronOre.xml): the furnace's ore for a map that has none"
+    },
+    "PhobosFurnaceSlag": {
+      "nobody": "waste of the colony's own furnace (Chemistry 0.47.0, HM203): it is tipped, or ground into cement, and no trader deals in it"
+    },
     "PhobosSteelBillet": {
       "sellers": [
         "Base_Outlander_Standard",

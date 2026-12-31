@@ -27,6 +27,13 @@
 | --- | --- |
 | **Standby drive** | When the electricity fails while the kiln is hot, it starts by itself and creeps the shell round, so that it does not bend |
 
+## The blast furnace
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/StandbyBlower.png" width="48" alt=""> | **Standby blower** | When the electricity fails it starts by itself and blows at half blast, so the furnace goes on making iron at half its rate and its hearth stays hot |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/FurnaceLances.png" width="48" alt=""> | **Oil and gas lances** (with Rimefeller) | They blow hot asphalt or bottled gas in with the blast, whichever is chosen in the furnace's window and piped to it, and that takes the place of about a fifth of the charcoal |
+
 ## The hydrogen cell
 
 | Picture | Upgrade | What it does |

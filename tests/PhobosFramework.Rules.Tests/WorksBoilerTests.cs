@@ -25,6 +25,7 @@ public class WorksBoilerTests
         ["coal"] = ("coal", "coalBurner", new[] { ("BrownCoal", 950.0) }),
         ["gas"] = ("gas", "gasBurner", new[] { ("Propane", 110.0) }),
         ["townGas"] = ("townGas", "townGasBurner", new[] { ("TownGas", 110.0) }),
+        ["furnaceGas"] = ("furnaceGas", "furnaceGasBurner", new[] { ("CarbonMonoxide", 600.0) }),
     };
 
     static void Choose(PlantRun run, string control, string option)
@@ -86,6 +87,7 @@ public class WorksBoilerTests
     [InlineData("asphalt", 42, 52)]
     [InlineData("gas", 40, 50)]
     [InlineData("townGas", 58, 70)]
+    [InlineData("furnaceGas", 190, 225)]
     public void Each_fuel_gives_about_twenty_kilowatts_for_twenty_four_burned(string fuel, double least, double most)
     {
         PlantRun run = Make(fuel);

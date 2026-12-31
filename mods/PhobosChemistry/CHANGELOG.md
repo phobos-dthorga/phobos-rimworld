@@ -4,6 +4,34 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.47.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1053.0. Iron from ore and steel from iron: slice hm-s14.1, slice hm-s14.3, slice hm-s14.4, slice hm-s14.5, slice hm-s14.6, slice hm-s14.7, slice hm-s14.8 and slice hm-s14.9 (docs/development/machines-and-chemistry/blast-furnace.md), slag in the cement mill, slice hm-s6.6 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM293), and the machines' names, slice hm-s18 (docs/development/machines-and-chemistry/amortis.md), on the owner's go of 31 Dec 2026 and their cards of 1 Jan 2027 on the names and the tapping. Costs, times, yields and every text are the agent's, for the owner to revise. The owner picked the pictures, which are AI-generated. The one setting this brings is in D'thorga Framework.
+
+### Added
+
+- **A blast furnace turns iron ore into about 50 pigs of iron a day**, on limestone and charcoal. The Amortis BF-250 fills 16 by 12 cells and goes up in seven stages, two of them with heavy parts a gang rolls in. It runs for years, and takes five days to come to its best.
+- **Other factions hear of the furnace while it is built**, from visitors, traders and satellites. It changes no raid.
+- **Somebody taps it about every seven hours**, anybody who does basic work. Untapped it blows softly and waits.
+- **It must not go cold with iron in it, or its lining is lost.** You are warned a day and six hours before. Bank it and it stays hot for about a week with no power at all.
+- **Three guards for a power cut**: banking, a button that has other machines go out first, and a standby blower on a tank of chemfuel, an upgrade.
+- **Iron ore**, in the rock of new maps where the world has iron, and from traders. Mined steel will do in place of ore, weight for weight.
+- **Furnace gas**, with a pipe and a holder of its own, heats works boilers, boiler houses and the open hearth.
+- **The Amortis SC-10 steel converter** blows ten steel billets in about four hours, on liquid oxygen. It is loud, and its plume is red.
+- **The Amortis OH-10 open hearth** takes about 14 hours for ten billets, on nothing but the blast furnace's gas, and half of what it melts is scrap.
+- **Slag from the furnace goes into the cement mill**: about 100 more cement a day.
+- **Oil and gas lances, an upgrade with Rimefeller**, save a fifth of the furnace's charcoal for a little asphalt or bottled gas. With D'thorga Industry the furnace burns coal char too.
+- **Two research projects**, iron smelting and steelmaking. Traders deal in iron ore, pig iron and furnace bells.
+
+### Changed
+
+- **Every huge and process machine has its maker's name, Amortis, and a new description.** The lime kiln is now the Amortis LK-15 lime kiln. The plain word always comes last, so searching for it still finds the machine. What each takes and gives is as it was.
+
+### Save compatibility
+
+- Safe to update mid-game. Iron ore lies only in maps made after this update; on older ones buy it, or charge mined steel.
+- Before going back, take down blast furnaces, converters, open hearths, furnace gas pipes and holders, sell or use up iron ore, pig iron and slag, and choose another fuel in boilers set to furnace gas. Iron ore still in the rock is then gone, and leaves gaps.
+
 ## [0.46.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1050.0. A rotary kiln that burns stone to cement by the ton, the mill that grinds it, and a retort that makes the charcoal to fire it: slice hm-s6.3, slice hm-s6.4 and slice hm-s6.5 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM280 to HM294) and slice hm-s14.2 (docs/development/machines-and-chemistry/blast-furnace.md, HM185 to HM190), on the owner's go of 31 Dec 2026 and their cards on its stone and the retort's goods. Costs, times and yields are the agent's, for the owner to revise. The owner picked the pictures, which are AI-generated. The one setting this brings is in D'thorga Framework.

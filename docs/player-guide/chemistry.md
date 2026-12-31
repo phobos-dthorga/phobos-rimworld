@@ -7,6 +7,8 @@ look inside and watch. [Back to the guide](README.md).
 
 ![The six buildings seen from above: lime kiln, hydrogen cell, air separator, ammonia converter, urea works and gas holder](images/chemistry-machines.png)
 
+In the game each machine's name begins with its maker's, **Amortis**: this guide calls the **Amortis LK-15 lime kiln** the lime kiln.
+
 ## The five-minute version
 
 **What it is**: a works that makes lime and fertiliser from stone, wood, water and air, and a rocket's propellants from chemfuel and air.
@@ -72,7 +74,7 @@ flowchart LR
 
 Laying the pipes:
 
-- **Every gas has its own pipe**: hydrogen, nitrogen, carbon dioxide, ammonia, bottled gas and town gas. Each has one button in the Chemistry tab, which opens to its
+- **Every gas has its own pipe**: hydrogen, nitrogen, carbon dioxide, ammonia, bottled gas, town gas and furnace gas. Each has one button in the Chemistry tab, which opens to its
   pipe, its pipe under the floor and its valve.
 - **A pipe beside a machine, on any side, joins it.** With the machine selected, its pipe is drawn under it.
 - **A pipe joins only its own gas's pipes and machines**, so pipes of different gases can run side by side or cross on one cell.
@@ -402,7 +404,7 @@ Research **steam power** (after heat mains) for three buildings.
 
 ## Fouling and the turnaround
 
-**Four machines foul as they work**, by what passes through them and never while they stand. A **turnaround** is a planned stop that cleans one and makes every part as new.
+**Five machines foul as they work**, by what passes through them and never while they stand. A **turnaround** is a planned stop that cleans one and makes every part as new.
 
 | Machine | What builds up | Hands | Takes, beside its parts |
 | --- | --- | --- | --- |
@@ -410,6 +412,7 @@ Research **steam power** (after heat mains) for three buildings.
 | **Works boiler** | Scale on its fire tubes, by the steam it gives | Up to 4 builders (Construction 5), about two days | 20 steel |
 | **Boiler house** | The same, in four | Up to 8 builders (Construction 5), about three days | 80 steel |
 | **[Rotary kiln](kiln-and-charcoal.md#relining)** | Worn brick, by the stone it takes | Up to 6 builders (Construction 6), about three days | 40 steel |
+| **[Blast furnace](blast-furnace-and-steel.md#its-campaign)** | Worn brick, over about four years of blast | Up to 8 builders (Construction 7), about five days | 120 steel |
 
 | Fouled | When | What it does |
 | --- | --- | --- |

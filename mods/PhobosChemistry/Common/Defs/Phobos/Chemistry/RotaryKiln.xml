@@ -96,10 +96,10 @@
         <mostHands>8</mostHands>
         <becomes>PhobosChemistry_RotaryKiln</becomes>
         <stages>
-          <li><label>piers</label><personDays>3</personDays><skill>4</skill><hitPoints>300</hitPoints><cost><PhobosCement>240</PhobosCement><Steel>80</Steel></cost></li>
+          <li><label>piers</label><personDays>3</personDays><skill>4</skill><hitPoints>300</hitPoints><welded>false</welded><cost><PhobosCement>240</PhobosCement><Steel>80</Steel></cost></li>
           <li><label>shell</label><personDays>3</personDays><skill>6</skill><hitPoints>700</hitPoints><cost><Steel>450</Steel></cost></li>
           <li><label>tyres</label><personDays>1.5</personDays><skill>6</skill><hitPoints>200</hitPoints><heavy>true</heavy><cost><PhobosHeavy_KilnTyre>3</PhobosHeavy_KilnTyre></cost></li>
-          <li><label>brick lining and the two ends</label><personDays>3</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><PhobosGlassSand>160</PhobosGlassSand><PhobosCement>120</PhobosCement></cost></li>
+          <li><label>brick lining and the two ends</label><personDays>3</personDays><skill>6</skill><hitPoints>200</hitPoints><welded>false</welded><cost><PhobosGlassSand>160</PhobosGlassSand><PhobosCement>120</PhobosCement></cost></li>
           <li><label>drive, fan and burner</label><personDays>2</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>120</Steel><ComponentIndustrial>10</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
         </stages>
       </li>
@@ -190,10 +190,10 @@
         <mostHands>8</mostHands>
         <becomes>PhobosChemistry_RotaryKilnMedium</becomes>
         <stages>
-          <li><label>piers</label><personDays>2.4</personDays><skill>4</skill><hitPoints>300</hitPoints><cost><PhobosCement>190</PhobosCement><Steel>65</Steel></cost></li>
+          <li><label>piers</label><personDays>2.4</personDays><skill>4</skill><hitPoints>300</hitPoints><welded>false</welded><cost><PhobosCement>190</PhobosCement><Steel>65</Steel></cost></li>
           <li><label>shell</label><personDays>2.4</personDays><skill>6</skill><hitPoints>450</hitPoints><cost><Steel>360</Steel></cost></li>
           <li><label>tyres</label><personDays>1</personDays><skill>6</skill><hitPoints>200</hitPoints><heavy>true</heavy><cost><PhobosHeavy_KilnTyre>2</PhobosHeavy_KilnTyre></cost></li>
-          <li><label>brick lining and the two ends</label><personDays>2.4</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><PhobosGlassSand>130</PhobosGlassSand><PhobosCement>95</PhobosCement></cost></li>
+          <li><label>brick lining and the two ends</label><personDays>2.4</personDays><skill>6</skill><hitPoints>200</hitPoints><welded>false</welded><cost><PhobosGlassSand>130</PhobosGlassSand><PhobosCement>95</PhobosCement></cost></li>
           <li><label>drive, fan and burner</label><personDays>2</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>120</Steel><ComponentIndustrial>10</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
         </stages>
       </li>
@@ -290,10 +290,10 @@
         <mostHands>8</mostHands>
         <becomes>PhobosChemistry_RotaryKilnShort</becomes>
         <stages>
-          <li><label>piers</label><personDays>1.8</personDays><skill>4</skill><hitPoints>300</hitPoints><cost><PhobosCement>145</PhobosCement><Steel>50</Steel></cost></li>
+          <li><label>piers</label><personDays>1.8</personDays><skill>4</skill><hitPoints>300</hitPoints><welded>false</welded><cost><PhobosCement>145</PhobosCement><Steel>50</Steel></cost></li>
           <li><label>shell</label><personDays>1.8</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><Steel>270</Steel></cost></li>
           <li><label>tyres</label><personDays>1</personDays><skill>6</skill><hitPoints>200</hitPoints><heavy>true</heavy><cost><PhobosHeavy_KilnTyre>2</PhobosHeavy_KilnTyre></cost></li>
-          <li><label>brick lining and the two ends</label><personDays>1.8</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><PhobosGlassSand>95</PhobosGlassSand><PhobosCement>70</PhobosCement></cost></li>
+          <li><label>brick lining and the two ends</label><personDays>1.8</personDays><skill>6</skill><hitPoints>200</hitPoints><welded>false</welded><cost><PhobosGlassSand>95</PhobosGlassSand><PhobosCement>70</PhobosCement></cost></li>
           <li><label>drive, fan and burner</label><personDays>2</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>120</Steel><ComponentIndustrial>10</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
         </stages>
       </li>

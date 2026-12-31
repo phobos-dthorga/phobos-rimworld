@@ -64,7 +64,13 @@ public class WorkGiver_PhobosLightPlant : WorkGiver_PhobosPlant
 /// <summary>Research work, before the bench: puts right a machine whose adjustment has drifted.</summary>
 public class WorkGiver_PhobosTendPlant : WorkGiver_PhobosPlant
 {
-    protected override Job? JobAt(Pawn pawn, CompPhobosPlant comp, bool forced) => comp.Tending.JobFor(pawn, forced);
+    protected override Job? JobAt(Pawn pawn, CompPhobosPlant comp, bool forced) => comp.Tending.ByHand ? null : comp.Tending.JobFor(pawn, forced);
+}
+
+/// <summary>Basic work: what a machine needs doing by hand every few hours (Framework 0.1053.0, HM203): a blast furnace tapped.</summary>
+public class WorkGiver_PhobosHandsAtPlant : WorkGiver_PhobosPlant
+{
+    protected override Job? JobAt(Pawn pawn, CompPhobosPlant comp, bool forced) => comp.Tending.ByHand ? comp.Tending.JobFor(pawn, forced) : null;
 }
 
 /// <summary>Fetches one stack and puts it into the plant.</summary>
@@ -141,33 +147,37 @@ public class JobDriver_PhobosLightPlant : JobDriver_PhobosAtPlant
 /// <summary>Reads a machine's gauges and sets its valves and feeds right, at the colonist's research speed. Work begun and left is gone on with by whoever comes next.</summary>
 public class JobDriver_PhobosTendPlant : JobDriver
 {
-    /// <summary>Intellectual experience a tick, as the game's research gives.</summary>
+    /// <summary>Experience a tick in what the work asks for, as the game's research gives.</summary>
     const float LearnPerTick = 0.1f;
 
     CompPhobosPlant? Comp => TargetA.Thing?.TryGetComp<CompPhobosPlant>();
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(TargetA, job, 1, -1, null, errorOnFailed);
 
+    /// <summary>What they are doing, in the machine's own words where it has some.</summary>
+    public override string GetReport() => Comp is { Tending.ByHand: true } comp ? comp.Tending.Words(static care => care.report, "PhobosPlant_CareKept") : base.GetReport();
+
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOnBurningImmobile(TargetIndex.A);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        SkillDef skill = Comp?.Tending.Skill ?? SkillDefOf.Intellectual;
         Toil tend = ToilMaker.MakeToil("PhobosTendPlant");
         bool finished = false;
         tend.tickIntervalAction = delta =>
         {
             if (Comp is not { Run: not null } comp) return;
             tend.actor.rotationTracker.FaceTarget(TargetA);
-            tend.actor.skills?.Learn(SkillDefOf.Intellectual, LearnPerTick * delta);
-            if (!comp.Tending.Work(tend.actor, tend.actor.GetStatValue(StatDefOf.ResearchSpeed) * delta)) return;
+            tend.actor.skills?.Learn(skill, LearnPerTick * delta);
+            if (!comp.Tending.Work(tend.actor, comp.Tending.Speed(tend.actor) * delta)) return;
             finished = true;
             ReadyForNextToil();
         };
         tend.FailOn(() => !finished && Comp?.Tending.WantedBy(pawn) != true);
         tend.defaultCompleteMode = ToilCompleteMode.Never;
         tend.WithProgressBar(TargetIndex.A, () => Comp?.Tending.Progress ?? 1f);
-        tend.activeSkill = () => SkillDefOf.Intellectual;
+        tend.activeSkill = () => skill;
         yield return tend;
     }
 }

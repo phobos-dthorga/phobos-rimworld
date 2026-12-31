@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Furnace gas (Chemistry 0.47.0, slices hm-s14.1 and hm-s14.4; docs/development/machines-and-chemistry/blast-furnace.md, HM182 and HM204): what a blast furnace has left once its stoves are
+       fired. Real gas of its kind is a quarter carbon monoxide in nitrogen; a pipe here carries one good, so only the part that burns is piped and the rest leaves at the furnace's top.
+       It poisons nobody from a pipe, as no gas in our pipes does; its substance is the room gas of the same name. -->
+  <Phobos.Framework.Plants.PhobosGasDef>
+    <defName>PhobosGas_FurnaceGas</defName>
+    <label>furnace gas</label>
+    <description>What a blast furnace breathes out: carbon monoxide, which still burns. An open hearth is fired by it, a works boiler and a boiler house take it, and a gas holder keeps it.</description>
+    <colour>(206, 116, 92)</colour>
+    <substances><li>PhobosMatter_CarbonMonoxide</li></substances>
+  </Phobos.Framework.Plants.PhobosGasDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesFurnaceGas</defName>
+    <label>furnace gas pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_GasPipeVisible">
+    <defName>PhobosChemistry_PipeFurnaceGas</defName>
+    <label>furnace gas pipe</label>
+    <description>A steel pipe for furnace gas, painted its colour. It joins only furnace gas pipes and the machines that make, keep or burn furnace gas, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_IronSmelting</li></researchPrerequisites>
+    <uiOrder>114.1</uiOrder>
+    <uiIconColor>(206, 116, 92)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesFurnaceGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_FurnaceGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_FurnaceGas</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeHidden">
+    <defName>PhobosChemistry_PipeFurnaceGasUnderFloor</defName>
+    <label>furnace gas pipe under the floor</label>
+    <description>A furnace gas pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_IronSmelting</li></researchPrerequisites>
+    <uiOrder>114.12</uiOrder>
+    <uiIconColor>(206, 116, 92)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesFurnaceGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_FurnaceGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_FurnaceGas</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasValveBase">
+    <defName>PhobosChemistry_ValveFurnaceGas</defName>
+    <label>furnace gas valve</label>
+    <description>A valve in a furnace gas pipe, with a lever somebody must go and turn. Open, furnace gas goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <researchPrerequisites Inherit="False"><li>PhobosResearch_IronSmelting</li></researchPrerequisites>
+    <uiOrder>114.14</uiOrder>
+    <uiIconColor>(206, 116, 92)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesFurnaceGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_FurnaceGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_FurnaceGas</good></li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

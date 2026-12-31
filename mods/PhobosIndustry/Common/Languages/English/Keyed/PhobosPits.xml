@@ -138,7 +138,7 @@
   <PhobosPit_LinePowerOff>Power station: switched off.</PhobosPit_LinePowerOff>
   <PhobosPit_LinePowerNone>Power station: no power. It needs {WHAT} in the store and somebody at the pit, and starts with the next day.</PhobosPit_LinePowerNone>
   <PhobosPit_Beside>Build beside the pit</PhobosPit_Beside>
-  <PhobosPit_BesideDesc>Build a {WORKS} beside the pit, in stages, from what your caravans bring. One is built at a time. Your people build it; hired hands do not.</PhobosPit_BesideDesc>
+  <PhobosPit_BesideDesc>Build one of these beside the pit, in stages, from what your caravans bring: {WORKS}. One is built at a time. Your people build it; hired hands do not.</PhobosPit_BesideDesc>
   <PhobosPit_WorkPitFirst>Finish the pit first.</PhobosPit_WorkPitFirst>
   <PhobosPit_WorkStages>What it takes, stage by stage:</PhobosPit_WorkStages>
   <!-- Each follows a work's name and a colon. -->
@@ -146,9 +146,9 @@
   <PhobosPit_WorkBegun>it is being built</PhobosPit_WorkBegun>
   <PhobosPit_WorkOther>finish the {OTHER} first</PhobosPit_WorkOther>
   <PhobosPit_WorkNotThisCoal>the {WHAT} here will not press</PhobosPit_WorkNotThisCoal>
-  <PhobosPit_WorkPressFirst>it needs a {PRESS} here first</PhobosPit_WorkPressFirst>
+  <PhobosPit_WorkPressFirst>it needs the {PRESS} here first</PhobosPit_WorkPressFirst>
   <PhobosPit_WorkResearch>needs {PROJECT}</PhobosPit_WorkResearch>
-  <PhobosPit_WorkAsked>A {WORK} is to stand beside the {PIT}. Bring {COST} first.</PhobosPit_WorkAsked>
+  <PhobosPit_WorkAsked>The {WORK} is to stand beside the {PIT}. Bring {COST} first.</PhobosPit_WorkAsked>
   <PhobosPit_WorkStageDoneLabel>{WORK}: a stage done</PhobosPit_WorkStageDoneLabel>
   <PhobosPit_WorkStageDone>At the {PIT}, {STAGE} of the {WORK} is done.\n\nNext comes {NEXT}. Bring {COST}.</PhobosPit_WorkStageDone>
   <PhobosPit_WorkDoneLabel>{WORK} finished</PhobosPit_WorkDoneLabel>

@@ -1,7 +1,7 @@
 # Pits of your own
 
-An open cut on the world map: your people, their machines and hired hands dig **brown coal** out of the ground, day after day, far from
-home. It comes from **D'thorga Industry**. A pit has no map to walk; you run it from the world map. [Back to the guide](README.md).
+An open cut on the world map: your people, their machines and hired hands dig **brown coal**, day after day, far from
+home. It comes from **D'thorga Industry**. You run it from the world map. The works beside it are made by **Amortis**. [Back to the guide](README.md).
 
 ## The five-minute version
 

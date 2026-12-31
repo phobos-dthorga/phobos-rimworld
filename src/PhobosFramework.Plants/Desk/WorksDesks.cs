@@ -103,7 +103,7 @@ public static class WorksDesks
     /// <summary>A works by its machines: "lime kiln and 6 more".</summary>
     public static string Name(List<CompPhobosPlant> works)
     {
-        string first = (works.Find(plant => plant.HasSwitch) ?? works[0]).parent.def.label.CapitalizeFirst();
+        string first = (works.Find(plant => plant.HasSwitch) ?? works[0]).PlainName.CapitalizeFirst();
         return works.Count == 1 ? first : "PhobosDesk_WorksName".Translate(first.Named("UNIT"), (works.Count - 1).Named("MORE")).Resolve();
     }
 

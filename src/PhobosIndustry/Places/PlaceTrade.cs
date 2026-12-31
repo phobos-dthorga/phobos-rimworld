@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Environment;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Trade;
@@ -219,7 +220,7 @@ public static class PlaceTrade
     /// <summary>What a place sells, each with its weight: what it digs; else the goods its kind's Def names for its family; else a few of the family's common goods.</summary>
     static List<(ThingDef Thing, double Weight)> Sells(IndustryPlace place, int kinds)
     {
-        if (place.digs.Length > 0 && DefDatabase<ThingDef>.GetNamedSilentFail(place.digs) is { } dug && Won(dug) is { } won) return new List<(ThingDef, double)> { (won, 1.0) };
+        if (place.digs.Length > 0 && DefDatabase<ThingDef>.GetNamedSilentFail(place.digs) is { } dug && Won(dug) is { } won) return Dug(won).ToList();
         if (place.Kind?.works.Find(work => work.family?.defName == place.family) is { sells.Count: > 0 } named)
             return named.sells.Where(static good => good.thing != null).Select(static good => (good.thing!, (double)good.share)).ToList();
         TechLevel most = GameComponent_PhobosIndustryPlaces.TownOf(place)?.Faction?.def.techLevel is { } level and > TechLevel.Industrial ? level : TechLevel.Industrial;
@@ -232,6 +233,18 @@ public static class PlaceTrade
         }
         return picked;
     }
+
+    /// <summary>What a mine sells: what it digs, and with it the same metal's ore where an installed mod has one (0.20.0; HM191 and HM192 of
+    /// docs/development/machines-and-chemistry/blast-furnace.md). The mine keeps its name and its metal; the ore is one more good of its.</summary>
+    static IEnumerable<(ThingDef Thing, double Weight)> Dug(ThingDef won)
+    {
+        List<ThingDef> ores = PhobosOreOf.Of(won).Where(static ore => ore.tradeability.TraderCanSell()).ToList();
+        yield return (won, ores.Count == 0 ? 1.0 : 1.0 - OreShare);
+        foreach (ThingDef ore in ores) yield return (ore, OreShare / ores.Count);
+    }
+
+    /// <summary>The share by worth of a mine's goods that is ore. Authored: at the usual prices, a few hundred kilograms of ore beside its steel.</summary>
+    const double OreShare = 0.4;
 
     /// <summary>What digging a thing out gives to sell: an ore as it is named; a rock's own blocks, or its chunks where it has none.</summary>
     static ThingDef? Won(ThingDef dug)
@@ -351,7 +364,7 @@ public static class PlaceTrade
     /// <summary>The goods its kind's Def names for its family, or what it digs, for the words of what it sells; null for one that sells its family's.</summary>
     internal static IReadOnlyList<ThingDef>? Named(IndustryPlace place)
     {
-        if (place.digs.Length > 0 && DefDatabase<ThingDef>.GetNamedSilentFail(place.digs) is { } dug && Won(dug) is { } won) return new[] { won };
+        if (place.digs.Length > 0 && DefDatabase<ThingDef>.GetNamedSilentFail(place.digs) is { } dug && Won(dug) is { } won) return Dug(won).Select(static good => good.Thing).ToList();
         return place.Kind?.works.Find(work => work.family?.defName == place.family) is { sells.Count: > 0 } named
             ? named.sells.Where(static good => good.thing != null).Select(static good => good.thing!).ToList() : null;
     }

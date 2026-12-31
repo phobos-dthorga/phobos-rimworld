@@ -58,6 +58,8 @@ public partial class CompPhobosPlant
         // Whether it was the batteries that said so, not the player's order or a power line that has none.
         bool read = false;
         if (keepOn || power.PowerNet == null || !SwitchedOn) easedSteps = 0;
+        // Its own engine turns it, at the first step down.
+        else if (!power.PowerOn && StandbyDrives) easedSteps = 1;
         // Without power there is nothing to read: a line that went flat is looked at again when it comes back.
         else if (power.PowerOn)
         {

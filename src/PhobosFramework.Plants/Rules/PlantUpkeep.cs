@@ -163,11 +163,16 @@ public static class PlantCareRule
     const double Unskilled = 0.75, PerLevel = 0.025, WorthIt = 0.05;
     /// <summary>The setting below which the machine plainly wants somebody.</summary>
     public const double LongLeft = 0.35;
+    /// <summary>For hands' work (Framework 0.1053.0), which is due often: overdue below this, and nothing to do above that.</summary>
+    public const double HandsLate = 0.2, HandsDone = 0.95;
 
     /// <summary>How well it is set by somebody of this skill: perfectly from level 10.</summary>
     public static double Set(int level) => Math.Min(1, Unskilled + PerLevel * Math.Max(0, level));
 
     public static double After(double health, int level) => Math.Max(health, Set(level));
+
+    /// <summary>Whether hands' work has anything to do: a tap hole just opened has not.</summary>
+    public static bool WantsHands(double health) => health < HandsDone;
 
     public static bool Betters(double health, int level) => Set(level) - health >= WorthIt;
 }

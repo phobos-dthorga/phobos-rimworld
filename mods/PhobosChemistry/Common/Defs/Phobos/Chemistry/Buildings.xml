@@ -37,8 +37,8 @@
     <defName>PhobosChemistry_LimeKiln</defName>
     <!-- Built of stone, so the stone's own building effect shows; the machines' metal one only drew a config error (NF4). -->
     <constructEffect IsNull="True" />
-    <label>lime kiln</label>
-    <description>A brick shaft with a fire box at its foot. Bring it wood, and limestone or marble, and light it: after some hours the stone gives up its gas and comes out as quicklime, which sweetens sour soil. A blower can draw the gas off for a urea works; without power the gas blows away and the lime is made all the same.</description>
+    <label>Amortis LK-15 lime kiln</label>
+    <description>A brick shaft with a fire at its foot that turns limestone or marble into quicklime, which sweetens sour soil. Bring it stone and wood, and light it: after some hours it begins, and at full fire it makes about 15 kg a day. It needs no electricity, but with some its blower saves the stone's gas for a urea works. It is the first machine most operators buy, while they still believe they can stop.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/LimeKiln</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -83,8 +83,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_HydrogenCell</defName>
-    <label>hydrogen cell</label>
-    <description>A stack of metal plates in hot lye. A strong current parts water into hydrogen, which goes down the pipe, and oxygen, which goes into the air. It draws its water from its own shallow well. Give it all the power you can spare: it sets the pace of the whole works.</description>
+    <label>Amortis HC-3 hydrogen cell</label>
+    <description>Parts water into hydrogen, which goes down the pipe, and oxygen, which goes into the air, with a strong current through metal plates in hot lye. It draws its water from its own shallow well. Give it all the power you can spare: it sets the pace of the whole works. The oxygen is free of charge, and we would like that remembered.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/HydrogenCell</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -121,8 +121,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_AirSeparator</defName>
-    <label>air separator</label>
-    <description>A compressor and two towers of charcoal pellets that take turns. The charcoal holds the oxygen of the air back, and nitrogen with a little argon comes through. Change the charcoal when it tires: oxygen that slips past it blocks the iron of an ammonia converter.</description>
+    <label>Amortis AS-2 air separator</label>
+    <description>Takes the nitrogen out of the air, which nobody has yet thought to charge you for. A compressor feeds two towers of charcoal pellets that take turns: the charcoal holds the oxygen back, and nitrogen comes through with a little argon. Change the charcoal when it tires: oxygen that slips past it blocks the iron of an ammonia converter.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/AirSeparator</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -151,8 +151,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_AmmoniaConverter</defName>
-    <label>ammonia converter</label>
-    <description>Hydrogen and nitrogen go round and round at a great pressure, over hot iron and through a cold separator. Each time a little more turns to ammonia. It takes some hours to heat, and it dislikes oxygen. Choose how hot to run it and how much to let go with the argon. While its bed is hot, a high steam pipe beside it takes up some of the heat it would lose.</description>
+    <label>Amortis AC-150 ammonia converter</label>
+    <description>Sends hydrogen and nitrogen round and round over hot iron, at 150 times the air's pressure, and each time a little more turns to ammonia. It takes some hours to heat, and it dislikes oxygen. Choose how hot to run it and how much gas to let go with the argon: hotter is quicker, and kills the iron sooner. The iron can be replaced, and so can whoever chose. While its bed is hot, a high steam pipe beside it takes up some of the heat it would lose.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/AmmoniaConverter</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -191,8 +191,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_UreaWorks</defName>
-    <label>urea works</label>
-    <description>Squeezes ammonia and carbon dioxide together until they turn to urea, then dries it and drops it as white pellets in a bin. Urea is the strongest solid feed there is for a crop. What has not turned is sent round again.</description>
+    <label>Amortis UW-10 urea works</label>
+    <description>Squeezes ammonia and carbon dioxide together until they turn to urea, then dries it and drops it in a bin as white pellets, about 10 kg a day. Urea is the strongest solid feed there is for a crop. What has not turned is sent round again, as our own staff are.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/UreaWorks</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -222,8 +222,8 @@
   <!-- The first of the boron line's machines (Chemistry 0.34.0, slice fc-s20.3; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67). -->
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_LeachingTank</defName>
-    <label>leaching tank</label>
-    <description>A stirred steel tank under pressure, with a filter press beside it. Bring it borate ore and join it to a lime kiln's gas: a batch at a time, the carbon dioxide takes the calcium out of the ore as limestone, which can go back to the kiln, and leaves boric acid. It draws its water from its own shallow well. A batch takes about half a day.</description>
+    <label>Amortis LT-15 leaching tank</label>
+    <description>A stirred steel tank under pressure that takes boric acid out of borate ore, 15 kg of ore and about half a day to a batch. Bring it ore and join it to a lime kiln's gas: the calcium comes out as limestone, which can go back to the kiln, and the boric acid stays. It draws its water from its own shallow well. With enough pressure and enough time anything will yield, as our staff appraisals have shown.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/LeachingTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -252,8 +252,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_GasHolder</defName>
-    <label>gas holder</label>
-    <description>A wide steel tank between the machine that makes a gas and the machine that uses it, so that one can rest while the other works. It takes the first gas that comes along its pipe, and is then for that gas until it is empty. The gauge in its roof shows how full it is, in the colour of the gas.</description>
+    <label>Amortis GH-4 gas holder</label>
+    <description>A wide steel tank that keeps gas between the machine that makes it and the machine that uses it, so that one can rest while the other works. Your people have no such arrangement. It takes the first gas that comes along its pipe, and is then for that gas until it is empty. The gauge in its roof shows how full it is, in the colour of the gas.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/GasHolder</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -281,8 +281,8 @@
   <!-- The rocket's propellants (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD1 and FD2). -->
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_KeroseneStill</defName>
-    <label>kerosene still</label>
-    <description>A heated kettle under a short column. Chemfuel goes in and boils; the column sends the heavy cut back down, a side stripper boils the light cut out of what comes over, and what is left runs off as rocket kerosene. The light and heavy cuts come back out as chemfuel, so nothing is lost but a little of the whole.</description>
+    <label>Amortis KS-21 kerosene still</label>
+    <description>Boils chemfuel and keeps the middle of it as rocket kerosene, about 21 kg a day. The light and heavy cuts come back out as chemfuel, so nothing is lost but a little of the whole. It needs electricity for its heat. Amortis has sorted workforces the same way, and gave back less.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/KeroseneStill</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -307,8 +307,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_CryogenicAirPlant</defName>
-    <label>cryogenic air plant</label>
-    <description>A compressor, a heat exchanger and two columns in a cold box. The air is squeezed, chilled until it runs, and boiled again: nitrogen boils first and goes out of its pipe, and liquid oxygen stays behind for the flasks. It takes some hours to grow cold, and a great deal of power.</description>
+    <label>Amortis CA-31 cryogenic air plant</label>
+    <description>Squeezes air, chills it until it runs, and boils it again: nitrogen goes out of its pipe, and liquid oxygen stays behind for the flasks, about 31 kg a day. It takes some hours to grow cold, and a great deal of power, about 4.2 kW. You are standing in the raw material. Until now you were only breathing it.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/CryogenicAirPlant</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -339,8 +339,8 @@
        holder's is; costs, work and hit points are authored. Neither takes power: its hatch is worked by hand. -->
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_FuelTank</defName>
-    <label>fuel tank</label>
-    <description>A big steel tank for one liquid fuel at a time: rocket kerosene or chemfuel. It takes the first that comes, and is then for that fuel until it is empty. Haulers bring the fuel in and take it out again by the levels set in its window, leaving some about the colony for whoever burns it. The gauge in its roof shows how full it is, in the colour of the fuel.</description>
+    <label>Amortis FT-8 fuel tank</label>
+    <description>A big steel tank for one liquid fuel at a time: about 8,000 kg of rocket kerosene, or 7,000 kg of chemfuel. It takes the first that comes, and is then for that fuel until it is empty. Haulers bring the fuel in and take it out again by the levels set in its window, leaving some about the colony for whoever burns it. It has one duty and has never asked for another, which is all we look for in anybody. The gauge in its roof shows how full it is, in the colour of the fuel.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/FuelTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -387,8 +387,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_ColdSphere</defName>
-    <label>cold sphere</label>
-    <description>A lagged steel sphere for liquid oxygen or ammonia: choose which in its window. Its shape gives the heat little surface to come in by, so oxygen boils away far more slowly than in flasks, and ammonia hardly at all. Haulers bring flasks of oxygen in and take them out again by the levels set in its window. Ammonia comes and goes by the ammonia pipe, from the converters to the urea works, and is poisonous if the sphere is holed. The gauge on its top shows how full it is.</description>
+    <label>Amortis SP-8 cold sphere</label>
+    <description>A lagged steel sphere for liquid oxygen or ammonia: choose which in its window. Its shape gives the heat little surface to come in by, so oxygen boils away far more slowly than in flasks, and ammonia hardly at all. We keep some of our directors in one. Haulers bring flasks of oxygen in and take them out again by the levels set in its window; ammonia comes and goes by the ammonia pipe, from the converters to the urea works. The gauge on its top shows how full it is. If the sphere is holed, its ammonia is poisonous.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/ColdSphere</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -437,8 +437,8 @@
        work and hit points are authored. It takes no power: its hatch is worked by hand. -->
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_BulkSilo</defName>
-    <label>bulk silo</label>
-    <description>A tall steel silo for one dry good at a time: quicklime, urea, or limestone or marble as blocks or chunks. It takes the first that comes, and is then for that good until it is empty, so what goes in as blocks comes out as blocks. Haulers bring it in and take it out again by the levels set in its window, and what the colony runs short of is carried straight to a lime kiln that wants it. Nothing keeps going off in it. Holed, it spills what it holds as dust. The gauge on its side shows how full it is.</description>
+    <label>Amortis SL-8 bulk silo</label>
+    <description>A tall steel silo for one dry good at a time: quicklime, urea, or limestone or marble as blocks or chunks. It takes the first that comes, and is then for that good until it is empty, so what goes in as blocks comes out as blocks. Haulers bring it in and take it out again by the levels set in its window, and what the colony runs short of is carried straight to a lime kiln that wants it. Nothing in it spoils, or asks where it is being sent. Holed, it spills what it holds as dust. The gauge on its side shows how full it is.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/BulkSilo</texPath>
       <graphicClass>Graphic_Single</graphicClass>

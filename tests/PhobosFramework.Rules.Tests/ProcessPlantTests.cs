@@ -75,6 +75,11 @@ static class Chem
         new("AceticAcid", "C2H4O2", MatterPhase.Liquid, -483.52, 158.0, 1.05, new HeatRange(289, 900, 123.1)),
         new("CarbonMonoxide", "CO", MatterPhase.Gas, -110.53, 197.66, 0, new HeatRange(298, 1300, 25.56759, 6.096130, 4.054656, -2.671301, 0.131021), new HeatRange(1300, 6000, 35.15070, 1.300095, -0.205921, 0.013550, -3.282780)),
         new("Methane", "CH4", MatterPhase.Gas, -74.87, 186.25, 0, new HeatRange(298, 1300, -0.703029, 108.4773, -42.52157, 5.862788, 0.678565), new HeatRange(1300, 6000, 85.81217, 11.26467, -2.114146, 0.138190, -26.42221)),
+        // An iron works' (Chemistry 0.47.0): the oxide's figures are NIST-JANAF's, the slag's Robie and Hemingway's for wollastonite, and pig iron is one authored formula.
+        new("Haematite", "Fe2O3", MatterPhase.Solid, -825.50, 87.40, 5.276, new HeatRange(298, 950, 93.43834, 108.3577, -50.86447, 25.58683, -1.611330), new HeatRange(950, 1050, 150.6240),
+            new HeatRange(1050, 2500, 110.9362, 32.04714, -9.192333, 0.901506, 5.433677)),
+        new("PigIron", "Fe5C", MatterPhase.Solid, 25, 150, 7, new HeatRange(298, 2200, 250)),
+        new("Slag", "CaSiO3", MatterPhase.Solid, -1634.8, 81.69, 2.911, new HeatRange(298, 1821, 92.559, 54.0355, -28.6403, 5.81757, -1.65021)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

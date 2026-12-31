@@ -51,5 +51,13 @@ public class WorldPartMod : Mod
         public bool TerritoryStandsDown => WorldMap.Territory.StandsDown;
         public float WayLossMost => PhobosWayFindingRulesDef.Current.maxLoss;
         public bool SkiesInUse => Skies.WorldComponent_PhobosSkies.InUse;
+
+        public (double lumps, double share)? OreAt(RimWorld.Planet.PlanetTile tile, string ore)
+        {
+            if (GroundSheets.Of(tile) is not { } sheet) return null;
+            foreach (GroundOreShare each in sheet.Ores)
+                if (each.Ore == ore) return (sheet.OreRichness.Value, each.Share);
+            return (sheet.OreRichness.Value, 0);
+        }
     }
 }

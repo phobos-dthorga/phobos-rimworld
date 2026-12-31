@@ -7,8 +7,8 @@
     <defName>PhobosChemistry_CoolingTower</defName>
     <!-- Built of stone too, so the stone's own building effect shows, as on the lime kiln (NF4). -->
     <constructEffect IsNull="True" />
-    <label>cooling tower</label>
-    <description>A tall stone shell, open at the top and the foot. Warm water runs down slats inside it, and the air that rises past them carries the heat away as a white plume. Lay a warm water pipe up to it: it takes only the heat nobody else on that pipe wants. It needs no electricity and draws its water from a well of its own, a great deal of it. It does less on a hot day, and nothing without water.</description>
+    <label>Amortis CT-75 cooling tower</label>
+    <description>Heat you cannot sell is heat you should not keep. Warm water runs down slats inside this tall stone shell, the air takes the warmth up and away, and the sky has never sent an invoice. Lay a warm water pipe up to it: it takes only the heat nobody else on that pipe wants. It needs no electricity, but draws a great deal of water from a well of its own. It does less on a hot day, and nothing without water.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/CoolingTower</texPath>
       <graphicClass>Graphic_Single</graphicClass>

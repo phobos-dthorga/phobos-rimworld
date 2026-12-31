@@ -193,7 +193,7 @@ public class PlantUpkeepTests
         }
     }
 
-    public static TheoryData<string> Tended => new(ShippedPlants.Cares.Keys.ToArray());
+    public static TheoryData<string> Tended => new(ShippedPlants.Cares.Keys.Where(plant => plant != ShippedPlants.Furnace).ToArray());
 
     /// <summary>For each machine, the device and the good that show what it makes, and what it makes it from: a fuel, or electricity.</summary>
     static readonly Dictionary<string, (string device, string makes, string burner)> Makes = new()

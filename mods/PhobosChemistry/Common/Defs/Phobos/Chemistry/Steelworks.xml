@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The two ways from pig iron to steel (Chemistry 0.47.0, slices hm-s14.7 and hm-s14.8; docs/development/machines-and-chemistry/blast-furnace.md, HM214 to HM221; the owner's choice of
+       30 Dec 2026: "Both, by choice"). What they do is in Plant_SteelConverter.xml and Plant_OpenHearth.xml. Costs, work, weights and hit points are authored. -->
+
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <defName>PhobosChemistry_SteelConverterFrame</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis SC-10 steel converter</label>
+    <description>Blows oxygen into melted pig iron until the carbon is gone, and pours ten steel billets about four hours later. A heat takes 195 kg of pig iron, 63 kg of scrap, 26 kg of liquid oxygen and 23 kg of charcoal. The gas it throws off raises high steam for the pipe beside it. A red plume stands over it at every blow; the neighbours have called it unforgettable, and we have asked them to try.\n\nIt is built in four stages. The second sets its shell ring, a 300 kg part made at a machining table or bought.</description>
+    <graphicData>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/Things/SteelConverter</uiIconPath>
+    <size>(5,5)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>148</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_Steelmaking</li></researchPrerequisites>
+    <costList><WoodLog>10</WoodLog></costList>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <WorkToBuild>300</WorkToBuild>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <mostHands>6</mostHands>
+        <becomes>PhobosChemistry_SteelConverter</becomes>
+        <stages>
+          <li><label>foundation</label><personDays>1.5</personDays><skill>4</skill><hitPoints>250</hitPoints><welded>false</welded><cost><PhobosCement>70</PhobosCement><Steel>60</Steel></cost></li>
+          <li><label>shell ring</label><personDays>1</personDays><skill>6</skill><hitPoints>300</hitPoints><heavy>true</heavy><cost><PhobosHeavy_ShellRing>1</PhobosHeavy_ShellRing></cost></li>
+          <li><label>brick lining</label><personDays>1.5</personDays><skill>6</skill><hitPoints>200</hitPoints><welded>false</welded><cost><PhobosGlassSand>60</PhobosGlassSand><PhobosCement>50</PhobosCement></cost></li>
+          <li><label>trunnions, lance and hood</label><personDays>2</personDays><skill>7</skill><hitPoints>250</hitPoints><cost><Steel>220</Steel><ComponentIndustrial>10</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
+        </stages>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_SteelConverter</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis SC-10 steel converter</label>
+    <description>Blows oxygen into melted pig iron until the carbon is gone, and pours ten steel billets about four hours later. A heat takes 195 kg of pig iron, 63 kg of scrap, 26 kg of liquid oxygen and 23 kg of charcoal. The gas it throws off raises high steam for the pipe beside it. A red plume stands over it at every blow; the neighbours have called it unforgettable, and we have asked them to try.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/SteelConverter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <size>(5,5)</size>
+    <!-- Not on the build menu: its frame is, and gives way to it. This is what taking it down gives half of. -->
+    <designationCategory IsNull="True" />
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <WorkToBuild>20000</WorkToBuild>
+      <Mass>4500</Mass>
+    </statBases>
+    <costList><Steel>700</Steel><ComponentIndustrial>10</ComponentIndustrial></costList>
+    <inspectorTabs><li>Phobos.Framework.Plants.ITab_PhobosScrap</li></inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>40</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_SteelConverter</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosScrapIntake"><vessel>scrap</vessel><substance>PhobosMatter_Steel</substance></li>
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>9</glowRadius><glowColor>(255,170,96,0)</glowColor></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>12</metres></li>
+      <!-- Oxygen through a lance, faster than sound (authored). -->
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud"><decibels>105</decibels></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <defName>PhobosChemistry_OpenHearthFrame</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis OH-10 open hearth</label>
+    <description>Melts pig iron and scrap together in a long brick bath, under a flame of furnace gas, and pours ten steel billets. A heat takes about fourteen hours with half of it scrap, and longer with less. It needs a blast furnace's gas by pipe, a little electricity and no oxygen at all. It is the slow way to make steel, for operators with more wreckage than ambition.\n\nIt is built in four stages, and none of them needs a heavy part.</description>
+    <graphicData>
+      <drawSize>(10,6)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/Things/OpenHearth</uiIconPath>
+    <size>(10,6)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>149</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_Steelmaking</li></researchPrerequisites>
+    <costList><WoodLog>16</WoodLog></costList>
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <WorkToBuild>480</WorkToBuild>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <mostHands>8</mostHands>
+        <becomes>PhobosChemistry_OpenHearth</becomes>
+        <stages>
+          <li><label>foundation</label><personDays>2</personDays><skill>4</skill><hitPoints>300</hitPoints><welded>false</welded><cost><PhobosCement>110</PhobosCement><Steel>60</Steel></cost></li>
+          <li><label>checkers and bath</label><personDays>4</personDays><skill>6</skill><hitPoints>300</hitPoints><welded>false</welded><cost><PhobosGlassSand>180</PhobosGlassSand><PhobosCement>140</PhobosCement></cost></li>
+          <li><label>steelwork and roof</label><personDays>2.5</personDays><skill>6</skill><hitPoints>400</hitPoints><cost><Steel>420</Steel><PhobosGlassSand>60</PhobosGlassSand></cost></li>
+          <li><label>gas valves, charging gear and moulds</label><personDays>2</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>140</Steel><ComponentIndustrial>8</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
+        </stages>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_OpenHearth</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis OH-10 open hearth</label>
+    <description>Melts pig iron and scrap together in a long brick bath, under a flame of furnace gas, and pours ten steel billets. A heat takes about fourteen hours with half of it scrap, and longer with less. It needs a blast furnace's gas by pipe, a little electricity and no oxygen at all. It is the slow way to make steel, for operators with more wreckage than ambition.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/OpenHearth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(10,6)</drawSize>
+    </graphicData>
+    <size>(10,6)</size>
+    <!-- Not on the build menu: its frame is, and gives way to it. This is what taking it down gives half of. -->
+    <designationCategory IsNull="True" />
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <WorkToBuild>28000</WorkToBuild>
+      <Mass>9000</Mass>
+    </statBases>
+    <costList><Steel>560</Steel><ComponentIndustrial>8</ComponentIndustrial></costList>
+    <inspectorTabs><li>Phobos.Framework.Plants.ITab_PhobosScrap</li></inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>40</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_OpenHearth</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosScrapIntake"><vessel>scrap</vessel><substance>PhobosMatter_Steel</substance></li>
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>8</glowRadius><glowColor>(255,170,96,0)</glowColor></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>9</metres></li>
+    </comps>
+  </ThingDef>
+</Defs>

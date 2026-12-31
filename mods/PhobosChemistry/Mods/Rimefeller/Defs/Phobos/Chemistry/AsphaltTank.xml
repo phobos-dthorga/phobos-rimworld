@@ -60,8 +60,8 @@
   <!-- 4 by 4, its 512 px picture drawn a little wider, as the fuel tank's is. Costs, work and hit points are authored. Its power is its heater's alone. -->
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_AsphaltTank</defName>
-    <label>heated asphalt tank</label>
-    <description>A lagged steel tank for asphalt, kept hot by an electric heater, since asphalt runs only while it is hot. Haulers bring blocks in and take them out again by the levels set in its window, and a heated asphalt pipe laid beside it joins it on any side. A low steam pipe beside it keeps the asphalt hot enough to run, and saves its heater's power. Without power or steam it cools over days, and once it is too cold to run nothing can be drawn off until it has been warmed again, which takes days for a full tank: its line says how long. Holed, it leaks slowly, and the spill sets hard. The gauge in its roof shows how full it is.</description>
+    <label>Amortis AT-8 heated asphalt tank</label>
+    <description>A lagged steel tank for asphalt, kept hot by an electric heater of 2 kW, since asphalt runs only while it is hot. It is the only thing we have ever promised to keep warm. Haulers bring blocks in and take them out again by the levels set in its window, and a heated asphalt pipe laid beside it joins it on any side. A low steam pipe beside it keeps the asphalt hot enough to run, and saves its heater's power. Without power or steam it cools over days, and once it is too cold to run nothing can be drawn off until it has been warmed again, which takes days for a full tank: its line says how long. Holed, it leaks slowly, and the spill sets hard. The gauge in its roof shows how full it is.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/AsphaltTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>

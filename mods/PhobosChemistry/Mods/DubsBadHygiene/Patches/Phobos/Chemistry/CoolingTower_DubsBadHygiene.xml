@@ -7,7 +7,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="PhobosChemistry_CoolingTower"]/description</xpath>
     <value>
-      <description>A tall stone shell, open at the top and the foot. Warm water runs down slats inside it, and the air that rises past them carries the heat away as a white plume. Lay a warm water pipe up to it: it takes only the heat nobody else on that pipe wants. It needs no electricity and takes its water from the plumbing it is joined to, a great deal of it. It does less on a hot day, and nothing without water.</description>
+      <description>Heat you cannot sell is heat you should not keep. Warm water runs down slats inside this tall stone shell, the air takes the warmth up and away, and the sky has never sent an invoice. Lay a warm water pipe up to it: it takes only the heat nobody else on that pipe wants. It needs no electricity, but takes a great deal of water from the plumbing it is joined to. It does less on a hot day, and nothing without water.</description>
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">

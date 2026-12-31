@@ -221,6 +221,28 @@ public static class ShippedPlants
                 foreach (string store in new[] { "clinker", "lime" }) Array.Clear(run.VesselOf(store).Moles);
                 Take(run, 10, on: "steam");
                 break;
+            case "PhobosPlant_BlastFurnace":
+                // Its bins kept full, and everything it makes carried off. Tapping it is Tap's.
+                Fill("ore", "Haematite", 5800);
+                Fill("ore", "Silica", 1160);
+                Fill("flux", "Limestone", 1450);
+                Fill("charcoal", "Charcoal", 5400);
+                foreach (string store in new[] { "pigs", "slag", "gas" }) Array.Clear(run.VesselOf(store).Moles);
+                break;
+            case "PhobosPlant_SteelConverter":
+                Fill("pigs", "PigIron", 2600);
+                Fill("scrap", "Steel", 4500);
+                Fill("charcoal", "Charcoal", 850);
+                Fill("oxygen", "LiquidOxygen", 5000);
+                Array.Clear(run.VesselOf("billets").Moles);
+                Take(run, 20, on: "steam");
+                break;
+            case "PhobosPlant_OpenHearth":
+                Fill("pigs", "PigIron", 2600);
+                Fill("scrap", "Steel", 8800);
+                Fill("gas", "CarbonMonoxide", 185);
+                Array.Clear(run.VesselOf("billets").Moles);
+                break;
             case "PhobosPlant_CementMill":
                 Fill("clinker", "Clinker", 620);
                 Array.Clear(run.VesselOf("cement").Moles);
@@ -284,6 +306,17 @@ public static class ShippedPlants
                 throw new InvalidOperationException("nobody has said how to feed " + plant);
         }
     }
+
+    /// <summary>Taps a blast furnace once it asks for it, as whoever does basic work would (Framework 0.1053.0); nothing on any other plant.</summary>
+    public static void Tap(PlantRun run)
+    {
+        if (run.Spec != Plants[Furnace]) return;
+        int hole = run.Spec.Part(Cares[Furnace]);
+        if (run.HealthOf(hole) <= 0.35) run.SetHealth(hole, 1);
+    }
+
+    /// <summary>The one machine whose care is hands' work (Framework 0.1053.0): left alone it stops, where the others only cost a little more.</summary>
+    public const string Furnace = "PhobosPlant_BlastFurnace";
 
     /// <summary>So many kilograms of bodies on a bone works' loading floor, lean ones unless said otherwise, in place of what lay there.</summary>
     public static void Bodies(PlantRun run, double kilograms, double fat = BodyRule.UsualFat, double bone = BodyRule.UsualBone, bool dried = false)

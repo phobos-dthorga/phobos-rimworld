@@ -112,6 +112,20 @@
     </requiredCapacities>
   </WorkGiverDef>
 
+  <!-- A machine that wants hands and not a head (Framework 0.1053.0): a blast furnace is tapped every seven hours or so, after the fires are lit. -->
+  <WorkGiverDef>
+    <defName>PhobosFramework_HandsAtPlant</defName>
+    <label>tap furnaces</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosHandsAtPlant</giverClass>
+    <workType>BasicWorker</workType>
+    <verb>tap</verb>
+    <gerund>tapping</gerund>
+    <priorityInType>61</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
   <!-- Before research at a bench (100): a few minutes every day or two, and the bench is there all day. -->
   <WorkGiverDef>
     <defName>PhobosFramework_TendPlant</defName>

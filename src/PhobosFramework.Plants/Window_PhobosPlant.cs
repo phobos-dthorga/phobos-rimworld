@@ -431,7 +431,7 @@ public sealed class Window_PhobosPlant : KitPanel
         var button = new Rect(width - MendWidth - 6f, row.y, MendWidth, 20f);
         if (tended)
         {
-            if (KitRows.Switch(button, "PhobosPlant_CareKept".Translate(), comp.Tending.Kept, "PhobosPlant_CareKeptTip".Translate())) comp.Tending.SwitchKeeping();
+            if (KitRows.Switch(button, comp.Tending.Words(static care => care.keep, "PhobosPlant_CareKept"), comp.Tending.Kept, comp.Tending.Words(static care => care.keepTip, "PhobosPlant_CareKeptTip"))) comp.Tending.SwitchKeeping();
         }
         else if (health < 1f && comp.Run is { Stopped: false } && KitRows.Switch(button, (wanted ? "PhobosPlant_MendLeave" : "PhobosPlant_Mend").Translate(), wanted))
         {
@@ -445,7 +445,7 @@ public sealed class Window_PhobosPlant : KitPanel
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faint)) Widgets.Label(new Rect(8f, row.y + PartHeight - 4f, width - 14f, 18f), line.Truncate(width - 14f));
         if (Mouse.IsOver(row))
         {
-            string tip = PartTip(part, health) + "\n\n" + (tended ? "PhobosPlant_CareTip".Translate().Resolve() : comp.Mending.CostLine(part.key, health));
+            string tip = PartTip(part, health) + "\n\n" + (tended ? comp.Tending.Words(static care => care.tip, "PhobosPlant_CareTip") : comp.Mending.CostLine(part.key, health));
             TooltipHandler.TipRegion(row, line == null ? tip : line + "\n\n" + tip);
         }
         y += row.height + 2f;

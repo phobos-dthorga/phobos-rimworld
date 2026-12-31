@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The blast furnace's lances (Chemistry 0.47.0, slice hm-s14.6; docs/development/machines-and-chemistry/blast-furnace.md, HM205 to HM207), with Rimefeller loaded, since only the crude column
+       makes either fuel. What they do is in Patches/BlastFurnace_Lances.xml. Cost and work are authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeFurnaceLances</defName>
+    <label>oil and gas lances</label>
+    <description>Steel lances through the furnace's tuyeres, with a pump and a valve. They blow hot asphalt or bottled gas in with the blast, whichever is chosen in the furnace's window and piped to it, and that takes the place of about a fifth of the charcoal. It cannot take the place of more: the charcoal also holds up the charge and takes the oxygen out of the ore.</description>
+    <buildings><li>PhobosChemistry_BlastFurnace</li></buildings>
+    <costList><Steel>120</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <work>2800</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosResearch_IronSmelting</researchPrerequisite>
+    <!-- Kilowatts of fuel in each; the furnace's window says which of the two blows. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_BlastFurnace</li></plants>
+        <changes>
+          <li><at>asphaltLance</at><figure>Rating</figure><set>14</set></li>
+          <li><at>gasLance</at><figure>Rating</figure><set>14</set></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

@@ -74,7 +74,7 @@ public sealed class Window_PhobosWorksDesk : KitPanel
             (string words, Color colour) = PlantWords.State(plant, plant.Run!);
             ControlOption? stop = plant.DeskStop, start = plant.DeskStart;
             string setting = plant.SettingWords ?? "";
-            made.Units.Add(new WorksDeskSheet.Unit(plant.parent.LabelCap, words, colour, setting, stop != null ? 1 : start != null ? -1 : 0,
+            made.Units.Add(new WorksDeskSheet.Unit(plant.PlainName.CapitalizeFirst(), words, colour, setting, stop != null ? 1 : start != null ? -1 : 0,
                 (stop ?? start) is { } to ? "PhobosDesk_RunTip".Translate(to.label.Named("SETTING")).Resolve() : null, plant.HasWindow));
         }
         return made;
@@ -92,14 +92,14 @@ public sealed class Window_PhobosWorksDesk : KitPanel
         foreach (CompPhobosPlant plant in now)
         {
             foreach ((int reading, Drift drift) in plant.Drifts)
-                made.Drifts.Add("PhobosDesk_DriftAt".Translate(plant.parent.LabelShortCap.Named("UNIT"), plant.DriftWords(reading, drift).UncapitalizeFirst().Named("DRIFT")).Resolve());
+                made.Drifts.Add("PhobosDesk_DriftAt".Translate(plant.PlainName.CapitalizeFirst().Named("UNIT"), plant.DriftWords(reading, drift).UncapitalizeFirst().Named("DRIFT")).Resolve());
         }
         CompPhobosPlant? next = now.Where(plant => plant.Turnaround.Spec != null && !plant.Turnaround.Holds).OrderBy(plant => PlantTurnaround.DaysToDue(plant.Run!)).FirstOrDefault();
         double days = next == null ? double.PositiveInfinity : PlantTurnaround.DaysToDue(next.Run!);
         made.Quiet = (last == null ? "PhobosDesk_NothingSeenYet".Translate() : "PhobosDesk_NothingDrifting".Translate()).Resolve();
         if (double.IsFinite(days))
-            made.Quiet += " " + (days <= 0 ? "PhobosDesk_TurnaroundNow".Translate(next!.parent.LabelShort.Named("UNIT"))
-                : "PhobosDesk_NextTurnaround".Translate(next!.parent.LabelShort.Named("UNIT"), PlantTurnaround.DaysWords(days).Named("TIME"))).Resolve();
+            made.Quiet += " " + (days <= 0 ? "PhobosDesk_TurnaroundNow".Translate(next!.PlainName.Named("UNIT"))
+                : "PhobosDesk_NextTurnaround".Translate(next!.PlainName.Named("UNIT"), PlantTurnaround.DaysWords(days).Named("TIME"))).Resolve();
     }
 
     void AddWhole(WorksDeskSheet made, List<CompPhobosPlant> now)
@@ -107,7 +107,7 @@ public sealed class Window_PhobosWorksDesk : KitPanel
         if (Desks?.OrderAt(now) is { } order)
         {
             string words = (order.starts ? "PhobosDesk_Starting" : "PhobosDesk_Stopping").Translate(order.done.Named("DONE"), order.steps.Count.Named("STEPS")).Resolve();
-            string next = WorksDesks.StepWords(order.steps[Mathf.Min(order.done, order.steps.Count - 1)].Plants.Select(plant => plant.parent.LabelShort));
+            string next = WorksDesks.StepWords(order.steps[Mathf.Min(order.done, order.steps.Count - 1)].Plants.Select(plant => plant.PlainName));
             int left = Mathf.Max(0, order.nextAt - Find.TickManager.TicksGame);
             made.UnderWay = new WorksDeskSheet.Order(words, order.done / (float)order.steps.Count, order.waits is { } why ? "PhobosDesk_Waits".Translate(why.Named("WHY")).Resolve()
                 : "PhobosDesk_NextStep".Translate(next.Named("UNITS"), left.ToStringTicksToPeriod(allowSeconds: false).Named("TIME")).Resolve(), order.waits != null);
@@ -122,7 +122,7 @@ public sealed class Window_PhobosWorksDesk : KitPanel
     {
         List<List<CompPhobosPlant>> steps = WorksDesks.Steps(now, starts);
         if (steps.Count == 0) return ((starts ? "PhobosDesk_NothingToStart" : "PhobosDesk_NothingToStop").Translate().Resolve(), false);
-        return (OrderWords(steps.ConvertAll(step => WorksDesks.StepWords(step.Select(plant => plant.parent.LabelShort)))), true);
+        return (OrderWords(steps.ConvertAll(step => WorksDesks.StepWords(step.Select(plant => plant.PlainName)))), true);
     }
 
     /// <summary>"In order: hydrogen cell; ammonia converter; lime kiln. It takes 2 hours."</summary>

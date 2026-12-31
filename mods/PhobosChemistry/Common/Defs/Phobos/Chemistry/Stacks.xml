@@ -107,7 +107,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosChemistry_UpgradeScrubber</defName>
     <label>scrubber</label>
-    <description>A steel box of sprays and grates at the foot of the stack, which washes nine tenths of the soot out before the smoke goes up. What is washed out lands on nobody, near or far. The thin plume that is left stands half as high.</description>
+    <description>A steel box of sprays and grates at the foot of the stack, which washes nine tenths of the soot out before the smoke goes up. What is washed out lands on nobody, near or far. The thin plume that is left stands half as high. We list it because some operators ask.</description>
     <buildings><li>PhobosChemistry_StackBrick</li><li>PhobosChemistry_StackGreat</li></buildings>
     <costList><Steel>180</Steel><ComponentIndustrial>4</ComponentIndustrial><Cloth>40</Cloth></costList>
     <work>6000</work>

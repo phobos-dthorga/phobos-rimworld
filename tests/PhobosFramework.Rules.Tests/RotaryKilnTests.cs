@@ -274,4 +274,28 @@ public class RotaryKilnTests
         mill.Advance(1, PlantSpec.Kelvin(15), false);
         Assert.Equal(0, PlantReading.Kilograms(mill.VesselOf("cement"), clinker));
     }
+
+    /// <summary>A blast furnace's slag goes in with the clinker, as much again and never more, and none of it alone (HM293).</summary>
+    [Theory]
+    [InlineData(620, 1)]
+    [InlineData(0, 0)]
+    public void Slag_makes_as_much_cement_again_and_none_without_clinker(double clinkerMoles, double times)
+    {
+        PlantRun mill = ShippedPlants.Make("PhobosPlant_CementMill");
+        mill.WearFactor = 0;
+        int clinker = mill.SubstanceOf("PhobosMatter_Clinker"), slag = mill.SubstanceOf("PhobosMatter_Slag");
+        double ground = 0, beside = 0;
+        for (int look = 0; look < 240; look++)
+        {
+            ShippedPlants.Feed("PhobosPlant_CementMill", mill);
+            mill.VesselOf("clinker").Moles[clinker] = clinkerMoles;
+            mill.VesselOf("slag").Moles[slag] = 1200;
+            mill.Advance(Look, PlantSpec.Kelvin(15), true);
+            ground += PlantReading.Kilograms(mill.VesselOf("cement"), clinker);
+            beside += PlantReading.Kilograms(mill.VesselOf("cement"), slag);
+        }
+        output.WriteLine($"{ground:F0} kg of clinker and {beside:F0} kg of slag a day");
+        Assert.InRange(beside, 0, ground * 1.03 + 0.01);
+        if (times > 0) Assert.InRange(beside / ground, 0.95, 1.03);
+    }
 }

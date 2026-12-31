@@ -64,6 +64,7 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
     /// <summary>The stack its smoke goes up now, set by <see cref="MapComponent_PhobosStacks"/>; null for its own flue.</summary>
     internal CompPhobosStack? Stack;
     internal ThingWithComps Unit => comp.parent;
+    internal string PlainName => comp.PlainName;
     /// <summary>Whether anything on it smokes at some time, so that a stack may serve it.</summary>
     internal bool Smokes => spec.looks.Exists(static look => look.kind == MapLookKind.Smoke);
     internal bool Smoky => spec.smoky;

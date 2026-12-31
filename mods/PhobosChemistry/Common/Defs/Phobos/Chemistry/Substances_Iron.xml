@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What an iron works is made of (Chemistry 0.47.0, slice hm-s14.1; docs/development/machines-and-chemistry/blast-furnace.md, HM180). Pig iron stands as one thing, five irons to a
+       carbon, which is the 4.1% of carbon real pig iron holds. Neither it nor slag has a molten form of its own here: the heat that melts them is left out, and what runs from the tap
+       hole is drawn as running. Written on one line each where the figures allow. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Haematite</defName>
+    <label>iron oxide</label>
+    <description>Rust, more or less, by the ton. It is what the red in iron ore is, and carbon monoxide takes the oxygen out of it above about 700 °C.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Haematite: Chase, NIST-JANAF tables, 1998, as the NIST Chemistry WebBook prints it</source></formation>
+      <entropy><kind>Measured</kind><source>Haematite: Chase, NIST-JANAF tables, 1998</source></entropy>
+      <density><kind>Measured</kind><source>Robie and Hemingway, US Geological Survey Bulletin 2131, 1995</source></density>
+      <heat><kind>Measured</kind><source>Haematite: Chase, NIST-JANAF tables, 1998, as the NIST Chemistry WebBook prints it</source></heat>
+    </sources>
+    <colour>(150, 74, 58)</colour>
+    <figures>
+      <formula>Fe2O3</formula>
+      <phase>Solid</phase>
+      <formationKj>-825.50</formationKj>
+      <entropy>87.40</entropy>
+      <density>5.276</density>
+      <heat>
+        <li><from>298</from><to>950</to><a>93.43834</a><b>108.3577</b><c>-50.86447</c><d>25.58683</d><e>-1.611330</e></li>
+        <li><from>950</from><to>1050</to><a>150.6240</a></li>
+        <li><from>1050</from><to>2500</to><a>110.9362</a><b>32.04714</b><c>-9.192333</c><d>0.901506</d><e>5.433677</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_PigIron</defName>
+    <label>pig iron</label>
+    <description>Iron with all the carbon it can hold, one part in twenty-five. It melts 400 °C sooner than steel does, and is as brittle as a plate.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>Set to cementite's own, 25 kJ, for the carbon it holds</source></formation>
+      <entropy><kind>Authored</kind><source>Five irons and a little for the carbon</source></entropy>
+      <density><kind>Authored</kind><source>Ours, near cast iron's</source></density>
+      <heat><kind>Authored</kind><source>Ours: about 0.86 kJ for a kilogram and a kelvin, held level, which counts most of its melting too</source></heat>
+    </sources>
+    <colour>(120, 122, 128)</colour>
+    <figures>
+      <formula>Fe5C</formula>
+      <phase>Solid</phase>
+      <formationKj>25</formationKj>
+      <entropy>150</entropy>
+      <density>7</density>
+      <heat>
+        <li><from>298</from><to>2200</to><a>250</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Slag</defName>
+    <label>furnace slag</label>
+    <description>The ore's sand and the lime that took it up, run together. It floats on the iron, and sets like bad glass.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Wollastonite: Robie and Hemingway, US Geological Survey Bulletin 2131, 1995</source></formation>
+      <entropy><kind>Measured</kind><source>Wollastonite: Robie and Hemingway, 1995</source></entropy>
+      <density><kind>Measured</kind><source>Wollastonite: Robie and Hemingway, 1995</source></density>
+      <heat><kind>Measured</kind><source>Our own fit of the form used here to the heat capacity given for pseudowollastonite, Robie and Hemingway, 1995</source></heat>
+    </sources>
+    <colour>(112, 116, 106)</colour>
+    <figures>
+      <formula>CaSiO3</formula>
+      <phase>Solid</phase>
+      <formationKj>-1634.8</formationKj>
+      <entropy>81.69</entropy>
+      <density>2.911</density>
+      <heat>
+        <li><from>298</from><to>1821</to><a>92.559</a><b>54.0355</b><c>-28.6403</c><d>5.81757</d><e>-1.65021</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+</Defs>

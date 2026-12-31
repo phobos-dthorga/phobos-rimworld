@@ -9,8 +9,8 @@
     <defName>PhobosChemistry_TurbineHouse</defName>
     <!-- Built of stone too, so the stone's own building effect shows, as on the lime kiln (NF4). -->
     <constructEffect IsNull="True" />
-    <label>turbine house</label>
-    <description>A steam turbine and its generator on one bed, with the walls and floor to hold them still. Lay a high steam pipe up to it, and it turns part of the steam's heat into electricity. The rest goes on as low steam for the works or, for more electricity, as warm water. It makes what its steam gives, whatever the grid wants, and stops when nobody takes what it leaves. It gets the steam that is left once every machine is served.</description>
+    <label>Amortis TB-30 turbine house</label>
+    <description>A steam turbine and its generator, which turn part of the heat in high steam into electricity, up to 30,000 W. Lay a high steam pipe up to it. The rest of the heat goes on as low steam for the works or, for more electricity, as warm water. It makes what its steam gives, whatever the grid wants, and stops when nobody takes what it leaves. It gets only the steam that is left once every machine is served. We encourage the same table manners in staff.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/TurbineHouse</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -76,7 +76,7 @@
       <texPath>Phobos/Chemistry/Things/Parts/TurbineRotor</texPath>
     </graphicData>
     <label>turbine rotor</label>
-    <description>A steel shaft with six wheels of blades on it, each wider than the one before, balanced so that it runs true. A turbine house takes one.</description>
+    <description>A steel shaft with six wheels of blades on it, each wider than the one before, balanced so that it runs true. It is the only kind of balance we offer. A turbine house takes one.</description>
     <statBases>
       <MaxHitPoints>180</MaxHitPoints>
       <MarketValue>450</MarketValue>
@@ -138,7 +138,7 @@
       <texPath>Phobos/Chemistry/Things/Parts/TurbineGenerator</texPath>
     </graphicData>
     <label>turbine generator</label>
-    <description>Coils of wire on an iron core inside a ribbed shell. Turned fast, it makes electricity. A turbine house takes one.</description>
+    <description>Coils of wire on an iron core inside a ribbed shell. Turned fast, it makes electricity. Turned slowly, it is reported. A turbine house takes one.</description>
     <statBases>
       <MaxHitPoints>180</MaxHitPoints>
       <MarketValue>440</MarketValue>
@@ -169,7 +169,7 @@
       <texPath>Phobos/Chemistry/Things/Parts/TurbineGovernor</texPath>
     </graphicData>
     <label>turbine governor</label>
-    <description>Spinning weights on a spring that open or shut a steam valve, so that a shaft keeps to one speed. A turbine house takes one.</description>
+    <description>Spinning weights on a spring that open or shut a steam valve, so that a shaft keeps to one speed. It is the only governor we have never had to pay. A turbine house takes one.</description>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
       <MarketValue>200</MarketValue>

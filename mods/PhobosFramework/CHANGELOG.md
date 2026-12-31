@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1053.0] - 2027-01-01 - Draft
+
+What a blast furnace needs of this mod: a hearth that must not go cold, work a machine needs from people, and ore laid by the world's seed: this mod's part of slice hm-s14.1, slice hm-s14.3, slice hm-s14.4 and slice hm-s14.5 (docs/development/machines-and-chemistry/blast-furnace.md, HM191 to HM213), on the owner's go of 31 Dec 2026. Figures and words are the agent's, for the owner to revise. Setting added: A furnace gone cold loses its lining, on (mod settings, D'thorga Framework, Machines and power). The setup wizard asks about it with D'thorga Chemistry loaded.
+
+### Added
+
+- **A furnace gone cold loses its lining**, a setting for D'thorga Chemistry's blast furnace. Off, such a furnace loses only the iron in it.
+- **A new job under basic work, tap furnaces**, for machines that need a hand every few hours.
+- **The control desk, the works sheet and messages use a machine's short name**, so a long one no longer takes the room.
+
+### Changed
+
+- **Iron ore and pig iron count as metals** in the world's trade.
+
+### For modders
+
+- **A plant's part may be work rather than wear**: a care with hands true is done by basic workers, and the machine eases off while it waits.
+- **A mover may be paced by another device** (pacedBy), **a pilot lights a burner by itself**, and **a burner may take its air from a vessel** (airFrom).
+- **A hearth that sets when it cools** is CompProperties_PhobosFurnaceHearth, with a standby blower and a button to power it first.
+- **GenStep_PhobosSeedOre lays your ore on new maps where the world's ground has its metal.** PhobosOreOf on the ore says which, and a town's mine of that metal then deals in it.
+- **A noticed work may have raidersGoForIt false** in its PhobosNoticedWorkExtension: others know of it, and no raid changes.
+- **The label of a plant's own Def is its short name.** Give the building the long one.
+
+### Save compatibility
+
+- Safe to update mid-game. Going back is safe once D'thorga Chemistry's furnaces are taken down.
+
 ## [0.1052.0] - 2027-01-01 - Draft
 
 A dry dock you can hear, a launch day for a ship you built, and a dock floor that stands in shallow water: slice dl-s3 and slice dl-s4 (docs/development/boats-and-submarines/dock-looks.md, DL18 to DL29), and this mod's part of slice sub-yd-s11 (docs/development/archive/strategic-submarine-yard.md, YD36), on the owner's cards of 1 Jan 2027. The launch day's moods and goodwill are the owner's; the other figures and every word are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A blast furnace's hearth, which must not go cold with iron in it (Framework 0.1053.0; src/PhobosFramework.Plants/Furnaces/). -->
+  <PhobosHearth_AlertCooling>Hearth: cooling, and its iron sets solid in {TIME} at this rate</PhobosHearth_AlertCooling>
+  <PhobosHearth_AlertSet>Hearth: gone cold, with its iron set solid. It needs a new lining</PhobosHearth_AlertSet>
+  <PhobosHearth_Cooling>{FURNACE} is cooling. In {TIME} its iron sets solid in the hearth and its lining is lost. Give it electricity, charcoal and somebody to light it, bank it, or tap it to the last.</PhobosHearth_Cooling>
+  <PhobosHearth_CoolingLoses>{FURNACE} is cooling. In {TIME} its iron sets solid in the hearth and is lost. Give it electricity, charcoal and somebody to light it, bank it, or tap it to the last.</PhobosHearth_CoolingLoses>
+  <PhobosHearth_ChargeLost>{FURNACE} went cold with {KG} kg of iron and slag in it. That is lost, and the furnace takes days to warm again.</PhobosHearth_ChargeLost>
+  <PhobosHearth_BrokenOut>{FURNACE} has a new lining. {COUNT} pigs of iron were broken out of the old one.</PhobosHearth_BrokenOut>
+  <PhobosHearth_SetLabel>furnace gone cold</PhobosHearth_SetLabel>
+  <PhobosHearth_SetText>The fire in the {FURNACE} died down too far. {KG} kg of iron and slag have set solid in its hearth, in one block with the brick, and nothing will melt it out again.\n\nIt needs a new lining before it can be lit: {MATERIALS}, and about twelve days of one builder's work. They begin by themselves once it has cooled, and break the old iron out as they go, so that is not lost.\n\nNext time: a banked furnace stays hot for most of a week on a little charcoal, even with no electricity, and a standby blower with fuel in its tank starts by itself.</PhobosHearth_SetText>
+  <PhobosHearth_FirstLabel>Power it first</PhobosHearth_FirstLabel>
+  <PhobosHearth_FirstDesc>When electricity runs short, other machines on the same power line go out before this furnace does. As few of them as will do go out, and you are told. Off, it takes its chance with the rest.\n\nIt helps only where the line still gives enough for the furnace alone, and not in a solar flare.</PhobosHearth_FirstDesc>
+  <PhobosHearth_First>Electricity is short. {COUNT} other machines went out so that {FURNACE} can go on blowing.</PhobosHearth_First>
+  <PhobosHearth_StandbyStarts>The electricity has failed. The standby blower of {FURNACE} has started, at half blast.</PhobosHearth_StandbyStarts>
+  <PhobosHearth_StandbyRuns>Standby blower: running, with fuel for {TIME}</PhobosHearth_StandbyRuns>
+  <PhobosHearth_StandbyReady>Standby blower: ready, with fuel for {TIME}</PhobosHearth_StandbyReady>
+  <PhobosHearth_StandbyEmpty>Standby blower: out of fuel</PhobosHearth_StandbyEmpty>
+  <PhobosHearth_OreHere>No iron ore in it. There is some to dig on this map</PhobosHearth_OreHere>
+  <PhobosHearth_OreNone>No iron ore in it, and none to dig on this map: buy it from traders, or charge it with mined steel</PhobosHearth_OreNone>
+</LanguageData>

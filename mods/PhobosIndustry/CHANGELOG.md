@@ -4,6 +4,22 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.20.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1053.0. Iron ore from towns' mines, and the pit works' names: this mod's part of slice hm-s14.3 (docs/development/machines-and-chemistry/blast-furnace.md, HM191 and HM192) and of slice hm-s18 (docs/development/machines-and-chemistry/amortis.md), on the owner's go of 31 Dec 2026. The names are drafts of the agent's that the owner took as they were on 1 Jan 2027; every other word is the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A town's iron mine deals in iron ore as well as steel**, with D'thorga Chemistry loaded, for its blast furnace.
+
+### Changed
+
+- **The works beside a pit have their maker's name, Amortis, and new descriptions.** What they take and give is as it was.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.19.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1046.0. Your own smoke lands on somebody: this mod's part of slice hm-s12.2 (docs/development/machines-and-chemistry/tall-things.md, HM416), on the owner's go of 31 Dec 2026. The shares are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default: the one that covers it is Halls and places pollute.

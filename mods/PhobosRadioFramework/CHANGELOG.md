@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.630.1] - 2027-01-01 - Draft
+
+This mod's part of slice hm-s14.1 (docs/development/machines-and-chemistry/blast-furnace.md), on the owner's go of 31 Dec 2026. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A satellite that pictures a work raiders do not go for says only who knows of it**, as with D'thorga Chemistry's blast furnace.
+- **Allies can now research iron smelting and steelmaking with you**, as they can D'thorga Chemistry's other projects.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.630.0] - 2027-01-01 - Draft
 
 The Market: slice sx-s1, slice sx-s2, slice sx-s3 and slice sx-s4 of the design in docs/development/world/stock-market.md, on the owner's go and cards of 1 Jan 2027 (a trading hall in a window of its own, with a map of markets). Setting added: Shares in towns, on (mod settings, D'thorga Signals and Society, under The living economy). The setup wizard asks about it.

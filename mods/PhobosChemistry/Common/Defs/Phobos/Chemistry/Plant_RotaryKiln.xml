@@ -6,7 +6,7 @@
        Rates, sizes and losses are authored; what comes of them is the reactions' own. -->
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_RotaryKiln</defName>
-    <label>rotary kiln works</label>
+    <label>rotary kiln</label>
     <plant>
       <substances>
         <li>PhobosMatter_Nitrogen</li>

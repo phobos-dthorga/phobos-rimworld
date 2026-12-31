@@ -139,6 +139,11 @@
     <stuffCategories>
       <li>Metallic</li>
     </stuffCategories>
+    <!-- An iron works' ore and its pigs (D'thorga Chemistry 0.47.0, HM184). -->
+    <claims>
+      <li>PhobosIronOre</li>
+      <li>PhobosPigIron</li>
+    </claims>
     <standIns>
       <li>
         <stuff>Metallic</stuff>

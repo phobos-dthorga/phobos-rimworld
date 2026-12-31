@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The blast furnace takes char of brown coal in its charcoal's place (Chemistry 0.47.0, slice hm-s14.9; blast-furnace.md, HM222 to HM224). Char is carbon with a tenth or so of ash in it,
+       so a kilogram goes in as 0.86 of charcoal, by its carbon (authored; its ash is left out of the slag). Briquettes are not taken: they still hold their water and their gas, and
+       would crumble under the charge. The works beside the pit bakes them to char. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/hatches/li[vessel="charcoal"]/goods</xpath>
+    <value>
+      <li><thing>PhobosCoalChar</thing><kilograms>0.86</kilograms></li>
+    </value>
+  </Operation>
+</Patch>

@@ -25,29 +25,35 @@ public class FoulingRuleTests
         return run;
     }
 
-    /// <summary>What it makes: for the column, the crude it takes in, kilograms a day, as every cut follows that; for the boiler, the heat it gives, kilowatts; for the kiln, its clinker, kilograms a day.</summary>
+    /// <summary>What it makes: for the column, the crude it takes in, kilograms a day, as every cut follows that; for the boiler, the heat it gives, kilowatts; for the kiln, its clinker, kilograms a day; for the blast
+    /// furnace the ore it takes in, as its iron follows that and is tapped only now and then.</summary>
     static double MadeOf(string plant, PlantRun run) => plant switch
     {
         "PhobosPlant_CrudeColumn" => run.Plant.Substances.Select((_, s) => PlantReading.FlowPerDay(run, run.Spec.Device("feedPump"), s)).Sum(),
         "PhobosPlant_WorksBoiler" or "PhobosPlant_BoilerHouse" => run.DeviceOf("steam").MainKilowatts,
         "PhobosPlant_RotaryKiln" => PlantReading.FlowPerDay(run, run.Spec.Device("clinkerOut"), run.SubstanceOf("PhobosMatter_Clinker")),
+        ShippedPlants.Furnace => OreOf(run),
         _ => throw new InvalidOperationException("nobody has said what is made by " + plant),
     };
 
-    /// <summary>The heat it takes: kilowatts, for the boiler the wood it burns, kilograms a day, and for the kiln its fire, kilowatts.</summary>
+    static double OreOf(PlantRun run) => PlantReading.FlowPerDay(run, run.Spec.Device("oreIn"), run.SubstanceOf("PhobosMatter_Haematite"));
+
+    /// <summary>The heat it takes: kilowatts, for the boiler the wood it burns, kilograms a day, for the kiln its fire, kilowatts, and for the furnace its charcoal.</summary>
     static double HeatOf(string plant, PlantRun run) => plant is "PhobosPlant_WorksBoiler" or "PhobosPlant_BoilerHouse"
         ? PlantReading.FlowPerDay(run, run.Spec.Device("burner"), run.SubstanceOf("PhobosMatter_Wood"))
         : plant == "PhobosPlant_RotaryKiln" ? PlantReading.BurnedKilowatts(run.Plant, run.DeviceOf("chemfuelBurner"))
+        : plant == ShippedPlants.Furnace ? PlantReading.FlowPerDay(run, run.Spec.Device("charcoalIn"), run.SubstanceOf("PhobosMatter_Charcoal"))
         : run.Plant.Kilowatts();
 
     /// <summary>The days until it is at its steady work: a kiln takes most of the first to come to white heat.</summary>
-    static double Settles(string plant) => plant == "PhobosPlant_RotaryKiln" ? 4 : 2;
+    static double Settles(string plant) => plant == ShippedPlants.Furnace ? 7 : plant == "PhobosPlant_RotaryKiln" ? 4 : 2;
 
     static void Keep(string plant, PlantRun run, double days, Action<PlantRun>? each = null)
     {
         for (int look = 0; look < Math.Round(days * 240); look++)
         {
             ShippedPlants.Feed(plant, run);
+            ShippedPlants.Tap(run);
             if (run.WantsLighting()) run.Light();
             run.Advance(0.1, PlantSpec.Kelvin(15), true);
             each?.Invoke(run);

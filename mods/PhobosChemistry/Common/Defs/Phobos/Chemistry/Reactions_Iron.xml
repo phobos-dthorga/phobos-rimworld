@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What an iron works does with its ore, its air and its charcoal, and a steelworks with its iron (Chemistry 0.47.0, slice hm-s14.1; docs/development/machines-and-chemistry/
+       blast-furnace.md, HM180 and HM201). Every balance is exact; how far each can go at any heat is worked out from its substances. -->
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CharcoalGasifying</defName>
+    <label>charcoal burning short of air</label>
+    <description>Charcoal at the foot of a furnace has more carbon about it than air, so it burns to carbon monoxide and not past it.</description>
+    <source>The balance of our charcoal. The step through carbon dioxide and back is taken at once, as it is over within a few hand's breadths of the blast. Its speed is authored: as fast as the blast comes.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Charcoal</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>4.5</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>8</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>2</amount></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>60</rate>
+      <rateCelsius>1000</rateCelsius>
+      <activationKj>90</activationKj>
+      <leansOn><li><substance>PhobosMatter_Oxygen</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CharcoalAndCarbonDioxide</defName>
+    <label>carbon dioxide taking up charcoal</label>
+    <description>Above about 900 °C hot charcoal turns the spent gas back into carbon monoxide, which can take oxygen out of more ore. It costs heat.</description>
+    <source>The balance of our charcoal with carbon dioxide (Boudouard's reaction, with the charcoal's own hydrogen leaving as steam). Its speed is authored: slow below 900 °C, quick at the hearth, as in a real shaft.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Charcoal</substance></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>9</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>17</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>2</amount></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>1</rate>
+      <rateCelsius>1000</rateCelsius>
+      <activationKj>210</activationKj>
+      <leansOn><li><substance>PhobosMatter_CarbonDioxide</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_OreReducing</defName>
+    <label>iron ore giving up its oxygen</label>
+    <description>Carbon monoxide climbs past the ore and takes its oxygen, and the iron takes up carbon as it goes.</description>
+    <source>The balance of haematite, carbon monoxide and iron holding 4.1% of carbon: several steps in life, one here. Its speed is authored: over within some hours at 900 °C.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Haematite</substance><amount>5</amount></li>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>19</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_PigIron</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>17</amount></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>1</rate>
+      <rateCelsius>900</rateCelsius>
+      <activationKj>70</activationKj>
+      <leansOn><li><substance>PhobosMatter_CarbonMonoxide</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_SteelCarburising</defName>
+    <label>steel taking up carbon</label>
+    <description>Steel in a furnace full of carbon monoxide drinks carbon until it is pig iron again.</description>
+    <source>The balance of iron, carbon monoxide and pig iron. Its speed is authored, the same as the ore's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Steel</substance><amount>5</amount></li>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>2</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_PigIron</substance></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>1</rate>
+      <rateCelsius>900</rateCelsius>
+      <activationKj>70</activationKj>
+      <leansOn><li><substance>PhobosMatter_CarbonMonoxide</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_SlagForming</defName>
+    <label>slag running together</label>
+    <description>Lime takes up the ore's sand, and the two run as one glassy melt that iron sinks through.</description>
+    <source>The balance of lime, silica and wollastonite. Its speed is authored: quick at 1,300 °C.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Quicklime</substance></li>
+        <li><substance>PhobosMatter_Silica</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Slag</substance></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>3</rate>
+      <rateCelsius>1300</rateCelsius>
+      <activationKj>200</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_FurnaceGasBurning</defName>
+    <label>furnace gas burning</label>
+    <description>The carbon monoxide that leaves the top of the furnace burns blue and clean.</description>
+    <source>The balance of carbon monoxide and oxygen.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Oxygen</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>2</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_SteelBlowing</defName>
+    <label>iron blown to steel</label>
+    <description>Oxygen blown into liquid iron takes the carbon out of it as gas. The iron needs no other fire while it lasts.</description>
+    <source>The balance of pig iron, oxygen, molten iron and carbon monoxide. Real iron loses a little of itself as red dust, which is left out. Its speed is authored: as fast as the oxygen comes.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_PigIron</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Oxygen</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_MoltenSteel</substance><amount>10</amount></li>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>2</amount></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>60</rate>
+      <rateCelsius>1200</rateCelsius>
+      <activationKj>60</activationKj>
+      <leansOn><li><substance>PhobosMatter_Oxygen</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_VesselGasBurning</defName>
+    <label>gas burning over the bath</label>
+    <description>Some of the carbon monoxide burns again before it leaves the vessel, and gives its heat to the steel.</description>
+    <source>The balance of carbon monoxide and oxygen, let go only as fast as a jet of oxygen meets the gas over a bath: its speed is authored.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Oxygen</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>2</amount></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>4</rate>
+      <rateCelsius>1500</rateCelsius>
+      <activationKj>40</activationKj>
+      <leansOn><li><substance>PhobosMatter_Oxygen</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+</Defs>

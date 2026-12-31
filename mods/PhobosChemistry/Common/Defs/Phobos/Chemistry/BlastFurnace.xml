@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The blast furnace with its stoves and its cast house, in one building of 16 by 12, and its bell (Chemistry 0.47.0, slices hm-s14.4 and hm-s14.5; docs/development/machines-and-chemistry/
+       blast-furnace.md, HM198 to HM213). What it does is in Plant_BlastFurnace.xml. Its picture is laid out from parts (assets/phobos-chemistry/draw_huge_sheets.py writes the layout; the stages
+       are added here). Costs, work, weights, values and hit points are authored. -->
+
+  <!-- 220 kg: the cone that stops a furnace's mouth. -->
+  <ThingDef ParentName="PhobosHeavyPartBase">
+    <defName>PhobosHeavy_FurnaceBell</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_VehicleParts</li></tradeTags>
+    <label>furnace bell</label>
+    <description>A cone of thick steel, 220 kg, turned true at its rim. It hangs in a blast furnace's mouth and stops it, and drops for a moment to let each load of ore and charcoal in. It keeps the gas in and the crew out, in that order of importance.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/HeavyParts/FurnaceBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>220</Mass>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>PhobosChemistry_MakeFurnaceBell</defName>
+    <label>make furnace bell</label>
+    <description>Weld thick plate into a cone and turn its rim true. It weighs 220 kg: a gang of haulers rolls it away.</description>
+    <jobString>Making a furnace bell.</jobString>
+    <workAmount>20000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>460</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosHeavy_FurnaceBell>1</PhobosHeavy_FurnaceBell></products>
+    <researchPrerequisites><li>PhobosResearch_IronSmelting</li></researchPrerequisites>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+    </recipeUsers>
+    <skillRequirements><Crafting>7</Crafting></skillRequirements>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>PhobosChemistry_ForgeFurnaceBell</defName>
+    <label>forge furnace bell</label>
+    <description>Press nine billets into one cone of 220 kg. It cools for most of a day, and a gang rolls it away.</description>
+    <jobString>Forging a furnace bell.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+    <workAmount>35000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>9</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosHeavy_FurnaceBell>1</PhobosHeavy_FurnaceBell></products>
+    <researchPrerequisites><li>PhobosResearch_IronSmelting</li><li>PhobosResearch_Forging</li></researchPrerequisites>
+    <recipeUsers>
+      <li>PhobosChemistry_ForgingPress</li>
+    </recipeUsers>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+  </RecipeDef>
+
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <defName>PhobosChemistry_BlastFurnaceFrame</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis BF-250 blast furnace</label>
+    <description>Turns stone into iron. About 370 kg of ore, 43 kg of limestone and 210 kg of charcoal go in at the top each day, and 250 kg of pig iron runs out at the foot; mined steel will do in place of the ore. It needs electricity for its blast, somebody to tap it about every seven hours, and five days from cold to its full output. Its gas heats its own blast, with plenty left for a boiler or an open hearth. Light it once and keep it lit: gone cold with iron in it, it loses its lining. It will not sleep for four years. Plan your staff accordingly.\n\nIt is built in seven stages. The second sets three furnace shell rings of 300 kg, and the sixth its bell of 220 kg: parts made at a machining table or a forging press, or bought.</description>
+    <graphicData>
+      <drawSize>(16,12)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/Things/BlastFurnace</uiIconPath>
+    <size>(16,12)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>147</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_IronSmelting</li></researchPrerequisites>
+    <costList><WoodLog>30</WoodLog></costList>
+    <statBases>
+      <MaxHitPoints>2700</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <mostHands>10</mostHands>
+        <becomes>PhobosChemistry_BlastFurnace</becomes>
+        <stages>
+          <li><label>foundations</label><personDays>5</personDays><skill>4</skill><hitPoints>500</hitPoints><welded>false</welded><cost><PhobosCement>420</PhobosCement><Steel>160</Steel></cost></li>
+          <li><label>shell</label><personDays>2.5</personDays><skill>6</skill><hitPoints>700</hitPoints><heavy>true</heavy><cost><PhobosHeavy_ShellRing>3</PhobosHeavy_ShellRing></cost></li>
+          <li><label>brick lining</label><personDays>5</personDays><skill>6</skill><hitPoints>300</hitPoints><welded>false</welded><cost><PhobosGlassSand>280</PhobosGlassSand><PhobosCement>220</PhobosCement></cost></li>
+          <li><label>stoves, dust catcher and gas mains</label><personDays>5</personDays><skill>6</skill><hitPoints>500</hitPoints><cost><Steel>420</Steel><PhobosGlassSand>140</PhobosGlassSand><PhobosCement>110</PhobosCement></cost></li>
+          <li><label>cast house</label><personDays>2.5</personDays><skill>5</skill><hitPoints>300</hitPoints><cost><Steel>260</Steel><PhobosCement>80</PhobosCement></cost></li>
+          <li><label>bell</label><personDays>1</personDays><skill>6</skill><hitPoints>100</hitPoints><heavy>true</heavy><cost><PhobosHeavy_FurnaceBell>1</PhobosHeavy_FurnaceBell></cost></li>
+          <li><label>skip hoist, blower and cooling water</label><personDays>3</personDays><skill>7</skill><hitPoints>300</hitPoints><cost><Steel>180</Steel><ComponentIndustrial>16</ComponentIndustrial><PhobosChemistry_FeedPump>2</PhobosChemistry_FeedPump></cost></li>
+        </stages>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension"><sameAs>PhobosChemistry_BlastFurnace</sameAs></li>
+      <!-- Others hear of it while it goes up, and no raid changes for it [O, 1 Jan 2027]. The class is in the Framework's world part, which loads with any one of these. -->
+      <li Class="Phobos.Framework.Buildings.PhobosNoticedWorkExtension" MayRequireAnyOf="SmashPhil.VehicleFramework,PhobosDthorga.RadioFramework,PhobosDthorga.Industry">
+        <seenCells>30</seenCells>
+        <boughtFamily>PhobosGoods_Metals</boughtFamily>
+        <boughtWorth>2500</boughtWorth>
+        <raidersGoForIt>false</raidersGoForIt>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_BlastFurnace</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis BF-250 blast furnace</label>
+    <description>Turns stone into iron. About 370 kg of ore, 43 kg of limestone and 210 kg of charcoal go in at the top each day, and 250 kg of pig iron runs out at the foot; mined steel will do in place of the ore. It needs electricity for its blast, somebody to tap it about every seven hours, and five days from cold to its full output. Its gas heats its own blast, with plenty left for a boiler or an open hearth. Light it once and keep it lit: gone cold with iron in it, it loses its lining. It will not sleep for four years. Plan your staff accordingly.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/BlastFurnace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(16,12)</drawSize>
+    </graphicData>
+    <size>(16,12)</size>
+    <!-- Not on the build menu: its frame is, and gives way to it. This is what taking it down gives half of. -->
+    <designationCategory IsNull="True" />
+    <statBases>
+      <MaxHitPoints>2700</MaxHitPoints>
+      <WorkToBuild>40000</WorkToBuild>
+      <Mass>24000</Mass>
+    </statBases>
+    <costList><Steel>1400</Steel><ComponentIndustrial>16</ComponentIndustrial></costList>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>80</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_BlastFurnace</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosFurnaceHearth">
+        <hearth>hearth</hearth><lining>lining</lining>
+        <irons><li>PhobosMatter_PigIron</li><li>PhobosMatter_Steel</li></irons>
+        <dross><li>PhobosMatter_Slag</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Silica</li></dross>
+        <pig>PhobosPigIron</pig>
+        <ore>ore</ore><oreControl>charge</oreControl><oreOption>ore</oreOption><oreRock>PhobosMineableIronOre</oreRock>
+        <standby>PhobosChemistry_UpgradeFurnaceStandby</standby><standbyTank>standby</standbyTank>
+      </li>
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>12</glowRadius><glowColor>(255,160,84,0)</glowColor></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>28</metres></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- The blast through its tuyeres (authored). -->
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud"><decibels>95</decibels></li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/BlastFurnaceParts</texPath>
+        <sheetSize>(3008,1856)</sheetSize>
+        <parts>
+          <li><name>furnace</name><region>(8,8,1480,1480)</region><size>(8,8)</size></li>
+          <li><name>castHouse</name><region>(1504,8,1480,1110)</region><size>(8,6)</size></li>
+          <li><name>stove</name><region>(1504,1134,555,712)</region><size>(3,3.85)</size></li>
+          <li><name>dustCatcher</name><region>(2075,1134,648,648)</region><size>(3.5,3.5)</size></li>
+          <li><name>gasPipe</name><region>(2740,1134,222,666)</region><size>(1.2,3.6)</size></li>
+          <li><name>skip</name><region>(8,1504,851,278)</region><size>(4.6,1.5)</size></li>
+          <li><name>hotMain</name><region>(875,1504,551,194)</region><size>(2.98,1.05)</size></li>
+        </parts>
+        <pieces>
+          <li><part>castHouse</part><at>(-4,-3)</at><order>1</order><stage>5</stage></li>
+          <li><part>furnace</part><at>(4,-2)</at><order>1</order><stage>2</stage></li>
+          <li><part>dustCatcher</part><at>(3.75,4.05)</at><order>1</order><stage>4</stage></li>
+          <li><part>hotMain</part><at>(-5.05,1.75)</at><count>3</count><step>(2.98,0)</step><order>2</order><stage>4</stage></li>
+          <li><part>stove</part><at>(-6.5,4.07)</at><count>3</count><step>(3,0)</step><order>3</order><stage>4</stage></li>
+          <li><part>gasPipe</part><at>(3.8,1.6)</at><order>4</order><stage>4</stage></li>
+          <li><part>skip</part><at>(5.7,-2)</at><order>4</order><stage>7</stage></li>
+        </pieces>
+      </li>
+      <!-- The rotary kiln's standby drive, on the bare ground between the stoves and the cast house. -->
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li><with><li>PhobosChemistry_UpgradeFurnaceStandby</li></with><texPath>Phobos/Chemistry/Upgrades/Map/StandbyBlower</texPath><turns>true</turns><drawSize>(1.32,1.32)</drawSize><drawOffset>(-1.75,0,0.66)</drawOffset><altitude>0.03</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- HM211, the owner's choice of 30 Dec 2026: standby power for the blower. What it does is CompPhobosFurnaceHearth's: it burns from the plant's own tank for it. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeFurnaceStandby</defName>
+    <label>standby blower</label>
+    <description>An engine with a tank of its own, coupled to the furnace's blower. When the electricity fails it starts by itself and blows at half blast, so the furnace goes on making iron at half its rate and its hearth stays hot. A day of that takes about 16 kg of chemfuel, and the tank holds two days of it.</description>
+    <buildings><li>PhobosChemistry_BlastFurnace</li></buildings>
+    <costList><Steel>90</Steel><ComponentIndustrial>5</ComponentIndustrial></costList>
+    <work>3000</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosResearch_IronSmelting</researchPrerequisite>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

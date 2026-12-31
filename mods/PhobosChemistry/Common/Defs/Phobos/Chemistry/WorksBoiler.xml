@@ -30,8 +30,8 @@
     <defName>PhobosChemistry_WorksBoiler</defName>
     <!-- Built of stone too, so the stone's own building effect shows, as on the lime kiln (NF4). -->
     <constructEffect IsNull="True" />
-    <label>works boiler</label>
-    <description>A riveted drum of water over a fire box, with its own chimney. Bring it wood, chemfuel or tallow, light it, and lay a high steam pipe up to it: after about three hours it gives heat to every machine on that pipe. It burns only as much as they take. While nobody takes any, its fire is banked or kept up, as you choose. It draws its water from its own shallow well, and its feed pump needs electricity.</description>
+    <label>Amortis WB-20 works boiler</label>
+    <description>A riveted drum of water over a fire, and the hardest worker you will ever own. The WB-20 turns 24 kW of fire into 20 kW of steam for every machine on its high steam pipe, and has never asked for a day off. It burns wood, charcoal, chemfuel, tallow, wood tar, methanol or furnace gas, as you choose in its window, and only as much as the steam taken needs: flat out, about 87 logs a day. Your stokers eat too, and give no steam at all. Light it three hours before you need it; while nobody takes steam, its fire is banked or kept up, as you choose. It draws its water from its own shallow well, and its feed pump needs electricity.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/WorksBoiler</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -121,7 +121,7 @@
       <texPath>Phobos/Chemistry/Things/Parts/BoilerDrum</texPath>
     </graphicData>
     <label>boiler drum</label>
-    <description>The steel drum of a works boiler, rolled from plate and riveted, with its dome and its water gauge. A works boiler takes one.</description>
+    <description>The steel drum of a works boiler, rolled from plate and riveted, with its dome and its water gauge. The rivets are guaranteed for as long as nobody asks. A works boiler takes one.</description>
     <statBases>
       <MaxHitPoints>220</MaxHitPoints>
       <MarketValue>300</MarketValue>
@@ -214,7 +214,7 @@
       <texPath>Phobos/Chemistry/Things/Parts/FeedPump</texPath>
     </graphicData>
     <label>feed pump</label>
-    <description>A small, strong pump that presses water into a boiler already hot. A works boiler takes one.</description>
+    <description>A small, strong pump that presses water into a boiler already hot. Nobody has told it how hot. A works boiler takes one.</description>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <MarketValue>150</MarketValue>

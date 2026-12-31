@@ -6,8 +6,8 @@
        clears such buildings away by itself. Flat, so it is no cover. No MarketValue in its statBases: the heap's worth is added to the worked-out value, and would be added twice. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosChemistry_Stockyard</defName>
-    <label>stockyard</label>
-    <description>A wide concrete floor with low kerbs, open to the sky, where stone, ore and coal lie in great heaps instead of a thousand small ones. It holds a hundred tonnes of up to four goods, each in a bay of its own. Everything comes and goes at the loading end, the marked strip along its back, where a few stacks of each good always lie ready for haulers and for work nearby. Its storage settings say what it takes: untick a good and it is put out again. It cannot be taken down while anything lies on it.</description>
+    <label>Amortis SY-100 stockyard</label>
+    <description>A wide concrete floor with low kerbs, open to the sky, where stone, ore and coal lie in great heaps instead of a thousand small ones. It holds a hundred tonnes of up to four goods, each in a bay of its own. Everything comes and goes at the loading end, the marked strip along its back, where a few stacks of each good always lie ready for haulers and for work nearby. Its storage settings say what it takes: untick a good and it is put out again. We let people go the same way. It cannot be taken down while anything lies on it.</description>
     <techLevel>Industrial</techLevel>
     <thingClass>Phobos.Framework.Plants.Building_PhobosStockyard</thingClass>
     <graphicData>

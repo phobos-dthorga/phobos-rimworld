@@ -7,7 +7,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="PhobosChemistry_BoilerHouse"]/description</xpath>
     <value>
-      <description>Four drums of water in a row over four fires, with one tall chimney. It gives as much high steam as four works boilers, and burns and drinks as much as four: hundreds of logs a day at full fire, so coal or a piped fuel suits it better. It burns only as much as the machines on its pipe take. It takes its water from the plumbing it is joined to, and its feed pumps need electricity.</description>
+      <description>Four boilers, four fires, one chimney: the work of four crews, in a building that needs only one to blame. It gives as much high steam as four WB-20s and burns as much as four, about 350 logs a day flat out, so coal or a piped fuel suits it better where you have one. It burns only as much as the machines on its pipe take. It takes its water from the plumbing it is joined to. Its pumps need electricity. They are the only part that will complain if you stop paying.</description>
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">

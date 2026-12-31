@@ -449,6 +449,17 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_ColdFurnace</defName>
+    <label>Should a blast furnace gone cold lose its lining?</label>
+    <description>A blast furnace that goes cold with iron in it, as in a long power cut or a siege, needs a new lining: days of building, sand and cement. You are warned a day before, and banking it keeps it hot for most of a week. Off, it only loses the iron in it.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>84.5</order>
+    <gentle>false</gentle>
+    <whenMods><li>PhobosDthorga.Chemistry</li></whenMods>
+    <setting>framework.coldFurnaceLosesLining</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_WorksSmokeIll</defName>
     <label>Should a works' smoke make people ill?</label>
     <description>Boiler houses, arc furnaces and other smoky works leave smoke at home until a stack lifts it away. If you want it harsher, people who spend weeks in it cough, and in the end have asthma. Off, they only dislike it.</description>

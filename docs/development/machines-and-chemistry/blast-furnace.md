@@ -1,8 +1,8 @@
 # The blast furnace chain: the design of slice hm-s14 (30 Dec 2026)
 
-**Status (1 Jan 2027):** **built:** the charcoal retort with its goods, hm-s14.2 (D'thorga Framework 0.1050.0, D'thorga Chemistry
-0.46.0), as [built](#as-built-the-retort-1-jan-2027), and with it the wood half of hm-s14.1. **Designed, with the owner's go:** iron ore three ways,
-the furnace with its stoves and cast house, a campaign that must not go cold, supporting fuels, and two steelworks. **They wait on** nothing but their turn.
+**Status (1 Jan 2027):** **built, every piece:** the retort (hm-s14.2: D'thorga Framework 0.1050.0, D'thorga Chemistry 0.46.0), and iron ore, the
+furnace, its campaign, its lances and both steelworks (Framework 0.1053.0, Chemistry 0.47.0, D'thorga Industry 0.20.0), as
+[built](#as-built-iron-and-steel-1-jan-2027). **Not built:** another mod's coal, which waits for the owner to name a mod.
 
 **What this is:** the full design of the blast furnace chain in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM65 to HM70 and HM73 there). The owner
@@ -158,6 +158,35 @@ built before.
 | HM223 | **Another mod's coal**, taken where such a mod is loaded, by a tie-in with `MayRequire` [O]. None is in the owner's game today [code], so the first is chosen when one is | With the first such mod the owner names |
 | HM224 | **The furnace does not change for either**: each is one more fuel by its carbon and its energy | By design |
 
+## As built: iron and steel (1 Jan 2027)
+
+The owner's go is of 31 Dec 2026, by card. **Their card on tapping** [O, 1 Jan 2027]: "Anybody who does basic work (Recommended)". The figures below were measured in our own tests, not in play.
+
+| Row | As built | Differs from the design |
+| --- | --- | --- |
+| HM180, HM182 | Carbon, carbon monoxide, iron, its oxide, sand and slag; furnace gas on a pipe and in a holder of its own | No wood gas, methanol or acid pipe: the retort has none to sell |
+| HM183 | Iron ore and pig iron: towns, bulk goods caravans and ships. The furnace bell: as the other heavy parts. Slag: nobody | - |
+| HM191, HM192 | With D'thorga Industry, a town's mine whose metal is steel deals in iron ore as well | - |
+| HM193, HM194 | `GenStep_PhobosSeedOre`, by the world part's ground sheets; without them, by the hills | - |
+| HM195 | **Charge: mined steel** in the furnace's window: no limestone, a third less charcoal, 349 kg of iron a day | - |
+| HM198, HM201 | **One building of 16 by 12**, with the stoves and the cast house inside it | **Changed** [A]: three that adjoin could be placed where no pipe or cart joins them, and asked for three windows |
+| HM199, HM200 | Seven stages. Three shell rings and a bell are rolled in by a gang | No stage asks for a crane, so no dearer way round one is needed |
+| HM199 | **Others notice it while it is built, and no raid changes for it** [O, by card, 1 Jan 2027: "They know, and it changes no raid (Recommended)"]: visitors, satellites and traders tell of it, and its pane says who knows | Offered beside it: raiders may aim at it, as at the submarine; nobody notices |
+| HM202 | 250 kg of iron from 370 kg of ore, 43 of limestone and **210 of charcoal**, with 4.7 kW and about 50 kg of slag; full on the fifth day | **Charcoal was 130.** The hearth's heat and the gas both come from it, and the sum does not close on less |
+| HM203 | A quarter of an hour, about every seven hours; after eight hours untapped it blows softly and takes no ore | - |
+| HM204 | About 25 kW of fire in gas is left for others, after the stoves | - |
+| HM205 to HM207 | **One fitting, the lances, for either fuel**, chosen in the window: charcoal falls to 161 to 165 a day | One fitting, not one for each [A]: nobody would build both |
+| HM208, HM209 | About four years at full blast, then a turnaround of about five days with up to eight builders | - |
+| HM210, HM213 | The hearth sets below 1,100 °C. Its iron is broken out over the repair. The setting as designed | - |
+| HM211 | "Power it first" on the furnace; a standby blower, an upgrade; banking | **From full blast the hearth lasts about 30 hours without power**; banked, about seven days; banked with power, for as long as there is charcoal, 42 kg a day |
+| HM212 | A message at a day and at six hours, a letter once it has set, and the machines' alert | - |
+| HM214 to HM217 | The converter: ten billets in **about four hours**, on 26 kg of oxygen, with 63 kg of scrap | **Longer than the hour designed**, with the pouring and a warming on 23 kg of charcoal: our iron is carried in cold |
+| HM218 | The open hearth: ten billets in about 14 hours, half of it scrap, on furnace gas alone | - |
+| HM221 | No radio noise of their own: they are motors and fire, and no arc | - |
+| HM222 | Char, with D'thorga Industry | **Not briquettes** [A]: they crumble, and could not hold the charge up |
+
+**Left open:** another mod's coal (HM223); and a prisoner kept at the hearth, which comes with the mercury hall's order for prisoners (hm-s7.5, by card of 1 Jan 2027).
+
 ## The four questions, for the chain as a whole
 
 - **Lets:** make iron from ore and steel from iron, by the tonne; turn wood into fuel and four chemicals; give every other
@@ -171,7 +200,7 @@ built before.
 
 ## Screens
 
-No new window. Each of the three buildings and each steelworks has the plant's own pane [code]. The furnace's names these parts:
+No new window. The furnace and each steelworks has the plant's own pane [code]. The furnace's names these parts:
 **Charge** (ore, fuel, flux, each in kilograms an hour), **Blast** (which stove is on, and its heat), **Hearth** (heat, iron
 and slag held, time to the next tap), **Lining** (worn share, days left in the campaign at this rate), **Gas** (made, to the
 stoves, to the main, flared). A figure says its unit and its time; state is a word beside any colour; an unlit furnace says

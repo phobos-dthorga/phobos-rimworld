@@ -60,7 +60,7 @@ public static class WorksWatch
                 foreach ((int named, Drift drift) in plant.Drifts)
                 {
                     if (named != reading) continue;
-                    lines.Add("PhobosDesk_DriftAt".Translate(plant.parent.LabelShortCap.Named("UNIT"), plant.DriftWords(reading, drift).UncapitalizeFirst().Named("DRIFT")).Resolve());
+                    lines.Add("PhobosDesk_DriftAt".Translate(plant.PlainName.CapitalizeFirst().Named("UNIT"), plant.DriftWords(reading, drift).UncapitalizeFirst().Named("DRIFT")).Resolve());
                     if (Seen.Wants("framework.works-drift", plant.parent, plant.Readings[reading].key))
                         Seen.Note("framework.works-drift", plant.parent, plant.parent.def.defName, plant.Readings[reading].key, new[] { new KeyValuePair<string, double>("hours", drift.Hours), new KeyValuePair<string, double>("ahead", ahead) });
                 }
@@ -136,7 +136,7 @@ public class Alert_PhobosDrift : Alert_PhobosNamed
             {
                 if (plants[i].Drifts.Count == 0 || plants[i].parent.Faction != Faction.OfPlayer) continue;
                 foreach ((int reading, Drift drift) in plants[i].Drifts)
-                    Name(plants[i].parent, "PhobosDesk_DriftAt".Translate(plants[i].parent.LabelShortCap.Named("UNIT"), plants[i].DriftWords(reading, drift).UncapitalizeFirst().Named("DRIFT")).Resolve());
+                    Name(plants[i].parent, "PhobosDesk_DriftAt".Translate(plants[i].PlainName.CapitalizeFirst().Named("UNIT"), plants[i].DriftWords(reading, drift).UncapitalizeFirst().Named("DRIFT")).Resolve());
             }
         }
     }

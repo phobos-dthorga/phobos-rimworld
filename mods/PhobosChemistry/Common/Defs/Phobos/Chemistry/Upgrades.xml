@@ -6,7 +6,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosChemistry_UpgradeKilnBrick</defName>
     <label>firebrick coat</label>
-    <description>A thick coat of pale insulating brick round the shaft and the fire box, held by a steel hoop. Half as much heat gets out through the walls, so less wood is burned for the same lime, and a banked fire keeps the kiln hot far longer.</description>
+    <description>A thick coat of pale insulating brick round the shaft and the fire box, held by a steel hoop. Half as much heat gets out through the walls, so less wood is burned for the same lime, and a banked fire keeps the kiln hot far longer. No coat is offered for the operator.</description>
     <buildings><li>PhobosChemistry_LimeKiln</li></buildings>
     <costList><PhobosGlassSand>60</PhobosGlassSand><Steel>30</Steel></costList>
     <work>2400</work>
@@ -109,7 +109,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosChemistry_UpgradeGasRecovery</defName>
     <label>gas recovery pack</label>
-    <description>Bundles of fine hollow threads in three steel tubes. Hydrogen slips through their walls and goes back to the loop; the argon goes on and out. It is worth most with the purge wide open, when hydrogen is scarce.</description>
+    <description>Bundles of fine hollow threads in three steel tubes. Hydrogen slips through their walls and goes back to the loop; the argon goes on and out. It is worth most with the purge wide open, when hydrogen is scarce. The argon was never on the books.</description>
     <buildings><li>PhobosChemistry_AmmoniaConverter</li></buildings>
     <costList><Steel>40</Steel><PhobosPlasticFilm>20</PhobosPlasticFilm><ComponentIndustrial>2</ComponentIndustrial></costList>
     <work>2000</work>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Iron ore on every new map that the game's common steps make (Goods_Iron.xml; HM193). The step itself lays none where the world's seed says there is no iron. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/MapGeneratorDef[@Name="MapCommonBase"]/genSteps</xpath>
+    <value>
+      <li>PhobosChemistry_IronOre</li>
+    </value>
+  </Operation>
+</Patch>

@@ -170,7 +170,7 @@ public static class PlantCheck
         }
         if (device.kindledBy != "" && (device.kind != ProcessDeviceKind.Burner || spec.Device(device.kindledBy) is var other && (other < 0 || spec.devices[other].kind != ProcessDeviceKind.Burner || spec.devices[other].to != device.to)))
             problems.Add(who + " is set alight by no burner in the same fire box");
-        if (device.kind != ProcessDeviceKind.Burner && (device.flueThrough.Count > 0 || device.airThrough != "" || device.fan)) problems.Add(who + " is no burner, and has a flue, an air duct or a fan");
+        if (device.kind != ProcessDeviceKind.Burner && (device.flueThrough.Count > 0 || device.airThrough != "" || device.fan || device.pilot)) problems.Add(who + " is no burner, and has a flue, an air duct, a fan or a pilot flame");
         foreach (string through in device.airThrough == "" ? device.flueThrough : device.flueThrough.Append(device.airThrough))
         {
             if (spec.Vessel(through) is var way && (way < 0 || spec.vessels[way].store)) problems.Add(who + " sends its gas or draws its air through " + through + ", which is no vessel that keeps its own heat");
@@ -179,6 +179,10 @@ public static class PlantCheck
         if (device.follows != "" && (device.kind != ProcessDeviceKind.Burner || device.watch == "" || spec.Device(device.follows) is var main && (main < 0 || spec.devices[main].kind != ProcessDeviceKind.Main)))
             problems.Add(who + " follows no heat main of the plant, or is no burner that watches a vessel");
         else if (device.follows != "" && double.IsNaN(spec.devices[spec.Device(device.follows)].setCelsius)) problems.Add(who + " follows a heat main that never says at what heat it gives");
+        if (device.pacedBy != "" && (device.kind != ProcessDeviceKind.Mover || spec.Device(device.pacedBy) is var pace && (pace < 0 || spec.devices[pace].kind != ProcessDeviceKind.Mover || pace >= spec.devices.IndexOf(device))))
+            problems.Add(who + " keeps step with no mover above it in the plant's list");
+        if (device.airFrom != "" && (device.kind != ProcessDeviceKind.Burner || spec.Device(device.airFrom) is var fan && (fan < 0 || spec.devices[fan].kind != ProcessDeviceKind.Mover || spec.devices[fan].from != "")))
+            problems.Add(who + " burns with the air of " + device.airFrom + ", which is no mover that brings air in");
         if (device.least is < 0 or > 1) problems.Add(who + " burns a least share that is not between 0 and 1");
         // A flame's oxygen comes with the rest of the air, whose heat goes up the flue: with no nitrogen in the plant it would burn far too hot.
         if (device.kind == ProcessDeviceKind.Burner && air < 0.9) problems.Add(who + " burns with air, but the plant's list holds only " + air.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " of what air is");

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What goes into a blast furnace and what runs out of it, and the ore's own rock (Chemistry 0.47.0, slices hm-s14.1 and hm-s14.3; docs/development/machines-and-chemistry/blast-furnace.md,
+       HM181, HM183 and HM191 to HM195). Prices, yields and lumps are authored. -->
+
+  <!-- One is a kilogram: 93 parts of iron oxide to 7 of sand. PhobosOreOf says whose ore it is: the world's seed lays it where steel's metal lies, and a mine of that metal sells it. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosIronOre</defName>
+    <techLevel>Medieval</techLevel>
+    <label>iron ore</label>
+    <description>Heavy red-brown stone that is seven tenths iron, joined to oxygen. A blast furnace parts the two with charcoal; nothing else here can. Three kilograms of it make about two of iron.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/IronOre</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>ChunkRock_Drop</soundInteract>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>0.6</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>false</smeltable>
+    <modExtensions>
+      <li Class="Phobos.Framework.Environment.PhobosOreOf"><metal>Steel</metal></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Scattered by no other step (its own commonality is 0): only where the seed says iron lies. -->
+  <ThingDef ParentName="RockBase">
+    <defName>PhobosMineableIronOre</defName>
+    <label>iron ore</label>
+    <description>Rust-red rock, heavy with iron ore. A blast furnace makes iron of it.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RockFlecked_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(86,62,54)</color>
+      <colorTwo>(168,78,48)</colorTwo>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+    </statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>PhobosIronOre</mineableThing>
+      <mineableYield>60</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>12~30</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+    </building>
+  </ThingDef>
+
+  <GenStepDef>
+    <defName>PhobosChemistry_IronOre</defName>
+    <order>205</order>
+    <genStep Class="Phobos.Framework.Plants.GenStep_PhobosSeedOre">
+      <forcedDefToScatter>PhobosMineableIronOre</forcedDefToScatter>
+    </genStep>
+  </GenStepDef>
+
+  <!-- 5 kg to a pig. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosPigIron</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_VehicleParts</li></tradeTags>
+    <label>pig iron</label>
+    <description>A short, rough bar of iron, 5 kg, as it ran out of a blast furnace. It holds so much carbon that a hammer shatters it. A steel converter or an open hearth burns the carbon out and pours it as steel.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/PigIron</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <stackLimit>30</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <MarketValue>10</MarketValue>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+  </ThingDef>
+
+  <!-- Nobody buys it: a cement mill is its one use (HM183, HM293). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosFurnaceSlag</defName>
+    <techLevel>Industrial</techLevel>
+    <label>furnace slag</label>
+    <description>What ran off a blast furnace's iron: the ore's sand and the limestone's lime, melted together and quenched to a grey grit. A cement mill grinds it in with its clinker, up to half and half, and gets twice the cement. Nobody will pay for it.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/FurnaceSlag</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>ChunkRock_Drop</soundInteract>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>0.1</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>false</smeltable>
+  </ThingDef>
+
+  <!-- HM214: weight for weight, 25 kg of billet is 50 steel. -->
+  <RecipeDef>
+    <defName>PhobosChemistry_CutBillet</defName>
+    <label>cut billet into steel</label>
+    <description>Saw a steel billet into 50 steel, which everything else is built from. Nothing is lost.</description>
+    <jobString>Cutting a billet.</jobString>
+    <workAmount>700</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <targetCountAdjustment>50</targetCountAdjustment>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li></thingDefs></fixedIngredientFilter>
+    <products><Steel>50</Steel></products>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+    </recipeUsers>
+  </RecipeDef>
+</Defs>

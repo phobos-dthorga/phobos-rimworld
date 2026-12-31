@@ -67,7 +67,7 @@
     <techLevel>Industrial</techLevel>
     <baseCost>1600</baseCost>
     <researchViewX>12</researchViewX>
-    <researchViewY>5</researchViewY>
+    <researchViewY>4.4</researchViewY>
     <prerequisites>
       <li>PhobosResearch_NitrogenFixing</li>
     </prerequisites>
@@ -86,7 +86,7 @@
     <techLevel>Industrial</techLevel>
     <baseCost>1200</baseCost>
     <researchViewX>11</researchViewX>
-    <researchViewY>5</researchViewY>
+    <researchViewY>4.6</researchViewY>
     <prerequisites>
       <li>PhobosResearch_LimeBurning</li>
       <li>Machining</li>
@@ -106,7 +106,7 @@
     <techLevel>Industrial</techLevel>
     <baseCost>2400</baseCost>
     <researchViewX>12</researchViewX>
-    <researchViewY>4</researchViewY>
+    <researchViewY>3.7</researchViewY>
     <prerequisites>
       <li>PhobosResearch_NitrogenFixing</li>
     </prerequisites>
@@ -125,7 +125,7 @@
     <techLevel>Industrial</techLevel>
     <baseCost>2000</baseCost>
     <researchViewX>12</researchViewX>
-    <researchViewY>6</researchViewY>
+    <researchViewY>5.2</researchViewY>
     <prerequisites>
       <li>PhobosResearch_HeatMains</li>
     </prerequisites>
@@ -220,10 +220,49 @@
     <techLevel>Industrial</techLevel>
     <baseCost>2000</baseCost>
     <researchViewX>11</researchViewX>
-    <researchViewY>4</researchViewY>
+    <researchViewY>3.8</researchViewY>
     <prerequisites>
       <li>PhobosResearch_LimeBurning</li>
       <li>Machining</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_IronSmelting</defName>
+    <label>iron smelting</label>
+    <description>Iron out of the ground: a blast furnace with its stoves and cast house, built in stages, the bell that shuts its mouth, and pipes for the gas it has to spare.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>3000</baseCost>
+    <researchViewX>11</researchViewX>
+    <researchViewY>5.3</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_WoodDistilling</li>
+      <li>PhobosResearch_ElectricSteel</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_Steelmaking</defName>
+    <label>steelmaking</label>
+    <description>Pig iron into steel, two ways: a converter that blows oxygen through it in a few hours, and an open hearth that burns furnace gas over it for most of a day and takes far more scrap.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2400</baseCost>
+    <researchViewX>12</researchViewX>
+    <researchViewY>6</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_IronSmelting</li>
     </prerequisites>
     <modExtensions>
       <li Class="Phobos.Framework.Research.ResearchReplacesExtension">

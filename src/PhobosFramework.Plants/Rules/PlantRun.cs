@@ -209,10 +209,10 @@ public sealed class PlantRun
             InletBar = spec.inletBar, MostBar = spec.mostBar > 0 ? spec.mostBar : double.PositiveInfinity,
             MostMoles = spec.mostMoles > 0 ? spec.mostMoles : double.PositiveInfinity, MostFull = spec.mostFull > 0 ? spec.mostFull : double.PositiveInfinity,
             LeastMoles = spec.leastMoles, ExcessAir = spec.excessAir,
-            FlueRecovery = spec.flueRecovery, HeldBack = spec.heldBack, Together = spec.together, Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
+            FlueRecovery = spec.flueRecovery, HeldBack = spec.heldBack, Together = spec.together, PacedBy = spec.pacedBy == "" ? -1 : plant.Device(spec.pacedBy), Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
             SetKelvin = double.IsNaN(spec.setCelsius) ? 0 : PlantSpec.Kelvin(spec.setCelsius), Watch = spec.watch == "" ? -1 : plant.Vessel(spec.watch),
             Reaction = spec.reaction == "" ? -1 : plant.reactions.IndexOf(spec.reaction), OwnHeat = NeutronSourceRule.OwnHeat(spec, out _),
-            Follows = spec.follows == "" ? -1 : plant.Device(spec.follows), KindledBy = spec.kindledBy == "" ? -1 : plant.Device(spec.kindledBy), Least = spec.least, Outdoors = spec.outdoors,
+            Follows = spec.follows == "" ? -1 : plant.Device(spec.follows), KindledBy = spec.kindledBy == "" ? -1 : plant.Device(spec.kindledBy), Pilot = spec.pilot, AirFrom = spec.airFrom == "" ? -1 : plant.Device(spec.airFrom), Least = spec.least, Outdoors = spec.outdoors,
             Feed = spec.feed == "" ? -1 : plant.Vessel(spec.feed), FeedKilograms = spec.feedPerKwh,
         };
         device.FlueThrough = spec.flueThrough.ConvertAll(plant.Vessel).ToArray();
@@ -596,7 +596,7 @@ public sealed class PlantRun
     bool Lightable(ProcessDevice device)
     {
         // A burner with no size is not there yet (an upgrade gives the lime kiln's oil burner its size, Framework 0.774.0), so nobody is asked to light it.
-        if (device.Kind != ProcessDeviceKind.Burner || device.Working <= 0 || device.Rating <= 0) return false;
+        if (device.Kind != ProcessDeviceKind.Burner || device.Pilot || device.Working <= 0 || device.Rating <= 0) return false;
         foreach (ReactionTerm term in Plant.Reactions[device.Reaction].Terms)
         {
             if (term.Count < 0 && Plant.Air[term.Substance] <= 0 && Plant.Vessels[device.From].Moles[term.Substance] <= 0) return false;

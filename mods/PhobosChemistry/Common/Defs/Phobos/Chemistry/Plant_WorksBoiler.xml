@@ -25,6 +25,7 @@
         <li>PhobosMatter_Charcoal</li>
         <li>PhobosMatter_WoodTar</li>
         <li>PhobosMatter_Methanol</li>
+        <li>PhobosMatter_CarbonMonoxide</li>
       </substances>
       <reactions>
         <li>PhobosReaction_WoodBurning</li>
@@ -33,6 +34,7 @@
         <li>PhobosReaction_CharcoalBurning</li>
         <li>PhobosReaction_WoodTarBurning</li>
         <li>PhobosReaction_MethanolBurning</li>
+        <li>PhobosReaction_FurnaceGasBurning</li>
       </reactions>
       <vessels>
         <!-- About 160 kg of wood, a day and a quarter at full fire; 44 kg of chemfuel, near a day; 108 kg of water, more than a day. -->
@@ -44,6 +46,8 @@
         <li><key>charcoal</key><label>charcoal bunker</label><litres>210</litres><store>true</store><room>700</room></li>
         <li><key>tar</key><label>tar tank</label><litres>75</litres><store>true</store><room>560</room></li>
         <li><key>methanol</key><label>methanol tank</label><litres>135</litres><store>true</store><room>3300</room></li>
+        <!-- 17 kg of furnace gas, two hours at full fire, so it follows its pipe. -->
+        <li><key>furnaceGas</key><label>furnace gas inlet</label><litres>1800</litres><store>true</store><room>610</room><fullBar>8</fullBar></li>
         <li><key>water</key><label>feed water tank</label><litres>120</litres><store>true</store><room>6000</room></li>
         <li><key>fire</key><label>fire box</label><litres>200</litres><wallKj>12</wallKj></li>
         <!-- 100 kg of water in 400 kJ/K of steel and brick: about three hours from cold. -->
@@ -77,6 +81,11 @@
         <li>
           <key>methanolBurner</key><group>fires</group><kind>Burner</kind><from>methanol</from><to>fire</to><rating>0</rating><reaction>PhobosReaction_MethanolBurning</reaction>
           <excessAir>1.15</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
+        </li>
+        <!-- A gas mixes with its air best of all: 1.1, as the piped gases have. -->
+        <li>
+          <key>furnaceGasBurner</key><group>fires</group><kind>Burner</kind><from>furnaceGas</from><to>fire</to><rating>0</rating><reaction>PhobosReaction_FurnaceGasBurning</reaction>
+          <excessAir>1.1</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
         </li>
         <li><key>tubes</key><kind>Wall</kind><from>fire</from><to>drum</to><rating>0.0335</rating></li>
         <li><key>lagging</key><kind>Wall</kind><from>drum</from><rating>0.004</rating></li>
@@ -153,6 +162,7 @@
             <li><key>charcoal</key><label>charcoal</label><changes><li><at>charcoalBurner</at><figure>Rating</figure><set>24</set></li></changes></li>
             <li><key>tar</key><label>wood tar</label><changes><li><at>tarBurner</at><figure>Rating</figure><set>24</set></li></changes></li>
             <li><key>methanol</key><label>methanol</label><changes><li><at>methanolBurner</at><figure>Rating</figure><set>24</set></li></changes></li>
+            <li><key>furnaceGas</key><label>furnace gas</label><changes><li><at>furnaceGasBurner</at><figure>Rating</figure><set>24</set></li></changes></li>
           </options>
         </li>
       </controls>
@@ -189,6 +199,7 @@
         <li><key>charcoal</key><label>charcoal left</label><kind>Kilograms</kind><vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><least>0</least><most>80</most></li>
         <li><key>tar</key><label>wood tar left</label><kind>Kilograms</kind><vessel>tar</vessel><substance>PhobosMatter_WoodTar</substance><least>0</least><most>90</most></li>
         <li><key>methanol</key><label>methanol left</label><kind>Kilograms</kind><vessel>methanol</vessel><substance>PhobosMatter_Methanol</substance><least>0</least><most>110</most></li>
+        <li><key>furnaceGas</key><label>furnace gas left</label><kind>Kilograms</kind><vessel>furnaceGas</vessel><substance>PhobosMatter_CarbonMonoxide</substance><decimals>1</decimals><least>0</least><most>18</most></li>
         <li><key>heatKept</key><label>share of the fire's heat kept</label><kind>HeatKept</kind></li>
         <li>
           <key>fouled</key><label>fouled</label><kind>Fouled</kind><least>0</least><most>100</most>
@@ -257,6 +268,7 @@
         <li><kind>Smoke</kind><device>charcoalBurner</device><vessel>fire</vessel><puffs>80</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
         <li><kind>Smoke</kind><device>tarBurner</device><vessel>fire</vessel><puffs>240</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
         <li><kind>Smoke</kind><device>methanolBurner</device><vessel>fire</vessel><puffs>40</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
+        <li><kind>Smoke</kind><device>furnaceGasBurner</device><vessel>fire</vessel><puffs>60</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
         <li><kind>Steam</kind><device>blowOff</device><puffs>90</puffs><riseMetres>8</riseMetres><box><x>481</x><y>323</y><w>64</w><h>64</h></box></li>
       </looks>
     </map>
@@ -267,6 +279,7 @@
     </sounds>
     <lightSound>PhobosChemistry_KilnLight</lightSound>
     <ports>
+      <li><vessel>furnaceGas</vessel><gas>PhobosGas_FurnaceGas</gas><role>Takes</role></li>
       <li><heat>PhobosHeat_HighSteam</heat><vessel>drum</vessel><main>steam</main><role>Gives</role></li>
     </ports>
     <!-- A log stands for 1.5 kg of dry wood, as in the lime kiln, and chemfuel for the three cuts the kerosene still takes it as (authored). Chemfuel comes by hand

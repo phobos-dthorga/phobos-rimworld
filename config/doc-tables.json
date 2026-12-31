@@ -764,6 +764,12 @@
         ],
         "columns": {
           "Costs": "cost"
+        },
+        "rows": {
+          "Hydrogen cell": "PhobosChemistry_HydrogenCell",
+          "Air separator": "PhobosChemistry_AirSeparator",
+          "Ammonia converter": "PhobosChemistry_AmmoniaConverter",
+          "Urea works": "PhobosChemistry_UreaWorks"
         }
       }
     },
@@ -1765,10 +1771,12 @@
         "sentence": 2,
         "notes": {
           "PhobosChemistry_UpgradeOilBurner": "with Rimefeller",
-          "PhobosChemistry_UpgradeTallerColumn": "with Rimefeller"
+          "PhobosChemistry_UpgradeTallerColumn": "with Rimefeller",
+          "PhobosChemistry_UpgradeFurnaceLances": "with Rimefeller"
         },
         "pictures": {
-          "PhobosChemistry_UpgradeOilBurner": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/OilBurner.png"
+          "PhobosChemistry_UpgradeOilBurner": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/OilBurner.png",
+          "PhobosChemistry_UpgradeFurnaceLances": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/FurnaceLances.png"
         },
         "groups": [
           {
@@ -1783,6 +1791,13 @@
             "title": "The rotary kiln",
             "things": [
               "PhobosChemistry_UpgradeKilnStandby"
+            ]
+          },
+          {
+            "title": "The blast furnace",
+            "things": [
+              "PhobosChemistry_UpgradeFurnaceStandby",
+              "PhobosChemistry_UpgradeFurnaceLances"
             ]
           },
           {

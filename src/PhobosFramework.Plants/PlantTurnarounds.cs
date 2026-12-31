@@ -154,7 +154,7 @@ public static class PlantTurnarounds
             lost += MadePerDay(plant.Run!) * takes;
         }
         string when = (days == 0 ? "PhobosTurnaround_AskNow".Translate() : "PhobosTurnaround_AskIn".Translate(PlantTurnaround.DaysWords(days).Named("TIME"))).Resolve();
-        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosTurnaround_Ask".Translate(plants.Select(plant => plant.parent.LabelNoParenthesis).ToCommaList(useAnd: true).Named("BUILDS"), when.Named("WHEN"),
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosTurnaround_Ask".Translate(plants.Select(plant => plant.PlainName).ToCommaList(useAnd: true).Named("BUILDS"), when.Named("WHEN"),
             PlantTurnaround.DaysWords(stands).Named("TIME"), PlantTurnaround.Listed(goods).Named("GOODS"), PlantBooks.Kilograms(lost).Named("LOST")), () =>
         {
             foreach (CompPhobosPlant plant in plants) plant.Turnaround.Plan(days, harvest);

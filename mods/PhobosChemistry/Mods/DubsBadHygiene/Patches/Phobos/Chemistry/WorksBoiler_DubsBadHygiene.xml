@@ -7,7 +7,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="PhobosChemistry_WorksBoiler"]/description</xpath>
     <value>
-      <description>A riveted drum of water over a fire box, with its own chimney. Bring it wood or chemfuel, light it, and lay a high steam pipe up to it: after about three hours it gives heat to every machine on that pipe. It burns only as much as they take. While nobody takes any, its fire is banked or kept up, as you choose. It takes its water from the plumbing it is joined to, and its feed pump needs electricity.</description>
+      <description>A riveted drum of water over a fire, and the hardest worker you will ever own. The WB-20 turns 24 kW of fire into 20 kW of steam for every machine on its high steam pipe, and has never asked for a day off. It burns wood, charcoal, chemfuel, tallow, wood tar, methanol or furnace gas, as you choose in its window, and only as much as the steam taken needs: flat out, about 87 logs a day. Your stokers eat too, and give no steam at all. Light it three hours before you need it; while nobody takes steam, its fire is banked or kept up, as you choose. It takes its water from the plumbing it is joined to, and its feed pump needs electricity.</description>
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">

@@ -1,7 +1,7 @@
 # Amortis: the company that makes the huge machines (31 Dec 2026)
 
-**Status (31 Dec 2026):** the name, the scope and the voice are the owner's; no text in the game carries them yet. **Has its go:** the machines that exist (slice hm-s18), and
-every new machine of both waves, by the session that builds it. **To be designed, then shown to the owner before anything
+**Status (1 Jan 2027):** the name, the scope and the voice are the owner's. **Built (slice hm-s18):** every huge and process machine of D'thorga Chemistry 0.47.0 and D'thorga Industry
+0.20.0 has its Amortis name and text. Each new machine gets its own from the session that builds it. **To be designed, then shown to the owner before anything
 is built:** the company in play, as a faction in orbit with five loops (hm-s20), and its letters with it (hm-s19).
 
 **The marks:** **[O]** the owner's words or choice; **[A]** the agent's, for the owner to revise.
@@ -70,10 +70,10 @@ kind towards the world.**
 
 ## Samples
 
-**Amortis WB-20 works boiler** (24 kW of fire gives about 20 kW of steam; three hours from cold; about 26 logs a day at full fire):
+**Amortis WB-20 works boiler** (24 kW of fire gives about 20 kW of steam; three hours from cold; about 87 logs a day flat out):
 
-> A riveted drum of water over a fire, and the hardest worker you will ever own. The WB-20 turns 24 kW of fire into 20 kW of steam for every machine on its pipe, on wood or chemfuel, and
-> has never asked for a day off. Light it three hours before you need it. Flat out it eats about 26 logs a day; your stokers eat more, and give no steam at all.
+> A riveted drum of water over a fire, and the hardest worker you will ever own. The WB-20 turns 24 kW of fire into 20 kW of steam for every machine on its pipe, on wood or whatever else burns, and
+> has never asked for a day off. Light it three hours before you need it. Flat out it eats about 87 logs a day; your stokers eat too, and give no steam at all.
 
 **Amortis BH-4 boiler house** (four boilers' steam and appetite; its own well; its pumps need electricity):
 
@@ -90,6 +90,9 @@ kind towards the world.**
 > before it will strike, and the lights flicker while it melts, which your people will come to find reassuring.
 
 ## Slice hm-s18: the machines that exist
+
+**Built on 1 Jan 2027.** The owner saw the table of names first, by card: "All of them, as drafted (Recommended)" [O]. Short names (a plant's own label) stay plain in the control desk, the works sheet and
+messages, where the maker's name would only take room.
 
 - **D'thorga Chemistry**: every machine and tank, with its parts' and upgrades' descriptions. **D'thorga Industry**: the briquette works and the power station beside a pit.
 - **Texts that name a machine are read again** (`words list --shown-by`): longer names must fit in windows and buttons, looked at in the drawn previews. The guide, the READMEs and the Workshop

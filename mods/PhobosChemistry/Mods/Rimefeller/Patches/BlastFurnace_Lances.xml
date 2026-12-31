@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Asphalt and bottled gas at the blast furnace's tuyeres (Chemistry 0.47.0, slice hm-s14.6; blast-furnace.md, HM205 to HM207; the owner's fuels). Each burns in the
+       hearth with air out of the blast, so the charcoal has less of it to burn and the furnace makes the same iron on less charcoal, with less gas to spare. More of either would leave too little
+       gas to reduce the ore, and too little charcoal to hold it up.
+       The blast's own control, which comes after this one, stops them when the furnace is banked or out. The asphalt's tank is taken never to set, as at the works boiler. -->
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/substances</xpath>
+        <value>
+          <li>PhobosMatter_Residue</li>
+          <li>PhobosMatter_Propane</li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/reactions</xpath>
+        <value>
+          <li>PhobosReaction_ResidueBurning</li>
+          <li>PhobosReaction_PropaneBurning</li>
+        </value>
+      </li>
+      <!-- About three days of asphalt, and five hours of gas, so that follows its pipe. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/vessels</xpath>
+        <value>
+          <li><key>asphalt</key><label>asphalt tank</label><litres>110</litres><store>true</store><room>200</room></li>
+          <li><key>lanceGas</key><label>bottled gas inlet</label><litres>350</litres><store>true</store><room>120</room><fullBar>8</fullBar></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/devices</xpath>
+        <value>
+          <li>
+            <key>asphaltLance</key><group>lances</group><kind>Burner</kind><from>asphalt</from><to>hearth</to><rating>0</rating><pilot>true</pilot><needs>PhobosChemistry_UpgradeFurnaceLances</needs><fan>true</fan><reaction>PhobosReaction_ResidueBurning</reaction>
+            <excessAir>1.05</excessAir><airFrom>blower</airFrom><flueThrough><li>stack</li><li>throat</li></flueThrough><watch>hearth</watch><watchAbove>1300</watchAbove>
+          </li>
+          <li>
+            <key>gasLance</key><group>lances</group><kind>Burner</kind><from>lanceGas</from><to>hearth</to><rating>0</rating><pilot>true</pilot><needs>PhobosChemistry_UpgradeFurnaceLances</needs><fan>true</fan><reaction>PhobosReaction_PropaneBurning</reaction>
+            <excessAir>1.05</excessAir><airFrom>blower</airFrom><flueThrough><li>stack</li><li>throat</li></flueThrough><watch>hearth</watch><watchAbove>1300</watchAbove>
+          </li>
+        </value>
+      </li>
+      <!-- Before the slag's, and so before the blast's, whose word is the last. -->
+      <li Class="PatchOperationInsert">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/controls/li[key="slag"]</xpath>
+        <value>
+          <li>
+            <key>lances</key><label>lances</label><description>What the lances blow in beside the blast, in the place of about a fifth of the charcoal. They work only while the hearth is hot enough for iron to run, and their fuel comes by pipe. With none piped in, the furnace burns charcoal alone.</description><start>none</start>
+            <options>
+              <li><key>none</key><label>charcoal alone</label><changes><li><at>lances</at><figure>Working</figure><set>0</set></li></changes></li>
+              <li><key>asphalt</key><label>asphalt</label><needs>PhobosChemistry_UpgradeFurnaceLances</needs><changes><li><at>gasLance</at><figure>Working</figure><set>0</set></li></changes></li>
+              <li><key>gas</key><label>bottled gas</label><needs>PhobosChemistry_UpgradeFurnaceLances</needs><changes><li><at>asphaltLance</at><figure>Working</figure><set>0</set></li></changes></li>
+            </options>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/controls/li[key="blast"]/options/li[key="out"]/changes</xpath>
+        <value>
+          <li><at>lances</at><figure>Working</figure><set>0</set></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/controls/li[key="blast"]/options/li[key="banked"]/changes</xpath>
+        <value>
+          <li><at>lances</at><figure>Working</figure><set>0</set></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/controls/li[key="blast"]/options/li[key="half"]/changes</xpath>
+        <value>
+          <li><at>lances</at><figure>Rating</figure><times>0.5</times></li>
+        </value>
+      </li>
+      <li Class="PatchOperationInsert">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/plant/readings/li[key="standby"]</xpath>
+        <value>
+          <li><key>asphalt</key><label>asphalt left</label><kind>Kilograms</kind><vessel>asphalt</vessel><substance>PhobosMatter_Residue</substance><least>0</least><most>90</most></li>
+          <li><key>lanceGas</key><label>bottled gas left</label><kind>Kilograms</kind><vessel>lanceGas</vessel><substance>PhobosMatter_Propane</substance><decimals>1</decimals><least>0</least><most>6</most></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/ports</xpath>
+        <value>
+          <li><vessel>asphalt</vessel><liquid>PhobosLiquid_Asphalt</liquid><role>Takes</role><needs>PhobosChemistry_UpgradeFurnaceLances</needs></li>
+          <li><vessel>lanceGas</vessel><gas>PhobosGas_BottledGas</gas><role>Takes</role><needs>PhobosChemistry_UpgradeFurnaceLances</needs></li>
+        </value>
+      </li>
+      <!-- In the window: the lances on the right-hand blast pipe. On the map: beside the ring of blast pipe. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_BlastFurnace"]/view/layers</xpath>
+        <value>
+          <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/FurnaceLances</picture><with>PhobosChemistry_UpgradeFurnaceLances</with><over>true</over><box><x>1130</x><y>560</y><w>200</w><h>200</h></box></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="PhobosChemistry_BlastFurnace"]/modExtensions/li[@Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension"]/looks</xpath>
+        <value>
+          <li><with><li>PhobosChemistry_UpgradeFurnaceLances</li></with><texPath>Phobos/Chemistry/Upgrades/Map/OilBurner</texPath><turns>true</turns><drawSize>(1.66,1.66)</drawSize><drawOffset>(1.1,0,-4.9)</drawOffset><altitude>0.03</altitude></li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

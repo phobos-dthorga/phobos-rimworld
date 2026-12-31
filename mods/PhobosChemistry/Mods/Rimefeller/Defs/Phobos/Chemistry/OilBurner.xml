@@ -26,7 +26,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosChemistry_UpgradeOilBurner</defName>
     <label>oil burner</label>
-    <description>A burner bolted over the fire door, with its own blower. It sprays hot asphalt from a heated pipe into the fire box, so the kiln can be fired without wood. It burns beside the wood fire when there is wood too.</description>
+    <description>A burner bolted over the fire door, with its own blower. It sprays hot asphalt from a heated pipe into the fire box, so the kiln can be fired without wood. It burns beside the wood fire when there is wood too. It has never once complained about the smell.</description>
     <buildings><li>PhobosChemistry_LimeKiln</li></buildings>
     <costList><Steel>50</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
     <work>1800</work>

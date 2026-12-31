@@ -241,7 +241,7 @@ has the rest.
 With `Phobos.Framework.Buildings.PhobosNoticedWorkExtension` on the frame, and on the ship for its last stages, visitors, satellites and traders of
 other factions can learn that it is being built. `seenCells` is how near a visitor must come; `boughtFamily`, `boughtWorth` and `boughtDays` say how much
 buying gives it away. It adds no raid. With D'thorga Signals and Society, a hostile faction whose satellite pictured your ship lately spends the first three
-hours of its next raid on her.
+hours of its next raid on her. `raidersGoForIt` set to false leaves that out: others know, and no raid changes.
 
 **A hit never destroys a ship being built**, as a frame or in her last stages: it takes work off the stage under way, by that stage's `hitPoints`.
 

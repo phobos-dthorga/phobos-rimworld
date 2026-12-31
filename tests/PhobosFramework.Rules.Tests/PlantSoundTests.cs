@@ -25,7 +25,7 @@ public class PlantSoundTests
         for (double done = 0; done < hours; done += Look)
         {
             if (plant != Holder) ShippedPlants.Feed(plant, run);
-            if (plant is Kiln or Boiler or House or "PhobosPlant_RotaryKiln" or "PhobosPlant_CharcoalRetort" && run.WantsLighting()) run.Light();
+            if (plant is Kiln or Boiler or House or "PhobosPlant_RotaryKiln" or "PhobosPlant_CharcoalRetort" or ShippedPlants.Furnace or "PhobosPlant_OpenHearth" && run.WantsLighting()) run.Light();
             run.Advance(Look, PlantSpec.Kelvin(15), power);
             sounds.Look(Look, heard);
         }

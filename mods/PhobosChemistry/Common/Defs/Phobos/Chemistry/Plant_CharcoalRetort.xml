@@ -6,7 +6,7 @@
        the reactions' own (Reactions_Fire.xml). -->
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_CharcoalRetort</defName>
-    <label>charcoal retort works</label>
+    <label>charcoal retort</label>
     <description>Bakes wood in a closed iron pot until only charcoal is left. The gas that comes off burns under the pot, and what drips out of it is kept or burnt, as you choose.</description>
     <plant>
       <substances>

@@ -31,7 +31,7 @@ public class MapLook
     public ViewBox box = new();
     /// <summary>The vessel it shows.</summary>
     public string vessel = "";
-    /// <summary>The device whose work moves it.</summary>
+    /// <summary>The device whose work moves it. On a glow (Framework 0.1053.0), it glows only while that device works: iron running from a furnace somebody has tapped.</summary>
     public string device = "";
     /// <summary>A heap's texture.</summary>
     public string picture = "";
@@ -60,12 +60,14 @@ public class MapLook
 
     /// <summary>Authored: how much of its smoke a hot fire burns, and how a fire's glow counts toward a hot one (as its smoke's colour does on the map).</summary>
     const double CleanShare = 0.5, HotFire = 1.6;
+    /// <summary>Authored: a runner glows as bright as it can from a quarter of its most.</summary>
+    const double FullGlowFrom = 4;
 
     /// <summary>How much of it there is to see now, 0 to 1.</summary>
     public double Shown(PlantRun run) => kind switch
     {
         MapLookKind.Gauge or MapLookKind.Heap => Math.Clamp(PlantReading.Full(run.VesselOf(vessel)), 0, 1),
-        MapLookKind.Glow => PlantScene.Glow(run.VesselOf(vessel).Kelvin),
+        MapLookKind.Glow => PlantScene.Glow(run.VesselOf(vessel).Kelvin) * (device == "" ? 1 : Math.Clamp(run.Duty(run.Busiest(device)) * FullGlowFrom, 0, 1)),
         MapLookKind.Frost => PlantScene.Frosted(run.VesselOf(vessel).Kelvin),
         _ => Math.Clamp(run.Duty(run.Busiest(device)), 0, 1),
     };

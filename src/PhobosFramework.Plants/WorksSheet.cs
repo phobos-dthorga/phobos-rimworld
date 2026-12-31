@@ -123,7 +123,7 @@ public sealed class WorksSheet
             else (kilogramsOut, molesOut) = (kilogramsOut + book.PerDay(stream, false), molesOut + book.PerDay(stream, true));
         }
         bool gives = kilogramsOut > 0;
-        Faces.Add(new Face(plant.parent.def.label, gives, gives ? kilogramsOut : kilogramsIn, gives ? molesOut : molesIn, plant.HasWindow, plant));
+        Faces.Add(new Face(plant.PlainName, gives, gives ? kilogramsOut : kilogramsIn, gives ? molesOut : molesIn, plant.HasWindow, plant));
     }
 
     /// <summary>Whether a stream is the one that should fill the store a plant waits for.</summary>

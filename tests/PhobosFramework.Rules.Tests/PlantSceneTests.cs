@@ -24,7 +24,7 @@ public class PlantSceneTests
         for (double done = 0; done < hours; done += 0.1)
         {
             ShippedPlants.Feed(plant, run);
-            if (done == 0 && on && plant is Kiln or Boiler or House or "PhobosPlant_RotaryKiln" && run.WantsLighting()) run.Light();
+            if (done == 0 && on && plant is Kiln or Boiler or House or "PhobosPlant_RotaryKiln" or ShippedPlants.Furnace && run.WantsLighting()) run.Light();
             run.Advance(0.1, air, on);
         }
         return run;
@@ -153,7 +153,7 @@ public class PlantSceneTests
         foreach (string plant in ShippedPlants.Views.Keys)
         {
             // One that goes in batches is looked at in a step that moves something.
-            PlantScene scene = Scene(ShippedPlants.Plants[plant].batch == null ? AtWork(plant, 60) : AtStep(plant, plant is "PhobosPlant_BoneWorks" or "PhobosPlant_CharcoalRetort" ? 3 : 2, 0.2), plant);
+            PlantScene scene = Scene(ShippedPlants.Plants[plant].batch == null ? AtWork(plant, 60) : AtStep(plant, plant is "PhobosPlant_BoneWorks" or "PhobosPlant_CharcoalRetort" or "PhobosPlant_SteelConverter" ? 3 : 2, 0.2), plant);
             for (int i = 0; i < 20; i++)
             {
                 scene.Draw(0.5);
