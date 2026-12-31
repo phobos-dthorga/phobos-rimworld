@@ -1,8 +1,8 @@
 # The open cut and its dredger: the design of slice hm-s10 (30 Dec 2026)
 
 **Status (31 Dec 2026):** the pit, its briquette works and power station, and the pit fire are built (D'thorga Industry 0.12.0 to 0.14.0), and
-since 0.17.0 the conveyor (hm-s10.4) and the gas works (hm-s10.7), its gas with D'thorga Chemistry 0.41.0. **Next, with its go:** the
-dredger (hm-s10.2), once a forged shaft can be made. **Designed, no go:** a town on the coal (hm-s10.6). **A sketch still:** walking the pit's
+since 0.17.0 the conveyor (hm-s10.4) and the gas works (hm-s10.7), its gas with D'thorga Chemistry 0.41.0. **The dredger** (hm-s10.2) is built in
+0.18.0. **Designed, no go:** a town on the coal (hm-s10.6). **A sketch still:** walking the pit's
 floor (hm-s16).
 
 **What this is:** the full design of "The open cut and its dredger" in
@@ -94,9 +94,24 @@ as built it closes the weakest for a better one [code]. A player's pit must neve
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
-| HM376 | **A bucket-wheel dredger as the last stage**: steel, cement, and three heavy parts brought by road: the wheel, its shaft and the slewing ring (HM240). It multiplies the pit's output by ten [A], with six people | **Lets** one pit feed a works. **Changes** the roads for a season. **Noticed by** the towns it passes | None |
-| HM377 | **It needs power**, 25 kW [A], by a power line or a power place near it. **The pit's own station gives 24** [code], so one of the two figures moves when it is built. Without, the pit digs by hand | **Stops** a dredger in a far wood with no line. **Changes** what a power line is for | None |
+| HM376 | **A bucket-wheel dredger as the last stage**: steel, cement, and three heavy parts brought by road: the wheel and two forged shafts (HM240). It multiplies the pit's output by ten [A], with six people | **Lets** one pit feed a works. **Changes** the roads for a season. **Noticed by** the towns it passes | None |
+| HM377 | **It needs power**, 20 kW [O, by card, 31 Dec 2026], from the pit's own station, which gives 24 [code], or by a power line. Without, the pit digs by hand | **Stops** a dredger in a far wood with no line. **Changes** what a power line is for | None |
 | HM378 | **It wears by what it digs**, and its teeth are its tools, by the tool wear the Fossor uses [code]. A turnaround (hm-s4) when long due | **Noticed by** the pit's output | Low |
+
+**As built (hm-s10.2, D'thorga Industry 0.18.0), where it differs or says more** [A unless marked]:
+
+- **It is a work of its own, begun like those beside the pit**, and no fifth stage: a pit finished before this version stays finished, and a dug-out one may still have it.
+- **Deeper coal** [O, by card]: the day it is finished the field comes to three times what the seed laid there, less what was ever dug of it. At 6 t a day 720 to 1,800 t become 6 to
+  15 years. Given up, the deep coal is out of reach again, and the question says so.
+- **Six people's digging, ten times over**: 6 t a day. Anybody more digs by hand or with the caravan's machines, and nobody digs with two. With part of the power it digs
+  that part. It covers bare coal at the same pace, and is no use against a fire.
+- **The turnaround and the teeth are one job** (HM378): 200 steel, 2 components and three days, after 600 t at most. How teeth blunt is `ToolWearRule`, as built for digging vehicles, and the
+  player's own setting for wear counts.
+- **Two forged shafts for the shaft and the slewing ring**: a ring would be a part with one use. The wheel's 600 kg are its 1,200 steel. The shaft comes from D'thorga Chemistry's press or from a trader, so
+  the dredger needs no other mod of ours than Industry's own two.
+- **The four questions.** It lets one pit feed a works. It stops the pit being a crowd's work. It changes the roads for a season, and what the power station is for. Towns notice no smoke of
+  its own, but the coal it digs is pressed and burnt. **Risk** [A]: none. It has no setting.
+- **No nuisance, for the wheel**: it is in one bill, once; it replaces loose steel; it is bought ready; nothing about it needs watching.
 
 ## Briquettes and gas beside the pit (hm-s10.3; HM379 to HM383)
 
@@ -234,8 +249,8 @@ first bench".
 
 **Picked by the owner on 30 Dec 2026 and in the game** (Industry 0.14.0): marks for a pit pegged out, at its first bench, full, and with works beside it, and brown
 coal and briquettes in three stack sizes. Two paid sheets, two tries each, US$0.20 (`assets/phobos-industry/requests/pit-paid.json`). The conveyor's icons and
-the town gas's are drawn by our script (`assets/phobos-industry/draw_belt_lines.py`); the belt's strips on the
-world map are by `draw_belt_strips.py`. The tipping house, char and the mark of a pit with a gas works are paid pictures the owner picked on 31 Dec 2026. The dredger's great picture
+the town gas's are drawn by our script (`assets/phobos-industry/draw_belt_lines.py`); so are the dredger's. The belt's strips on the
+world map are by `draw_belt_strips.py`. The tipping house, char, the marks of a pit with a gas works and with a dredger, and the bucket wheel are paid pictures the owner picked on 31 Dec 2026. The dredger's great picture
 waits for hm-s16, and is the largest of this whole project: it is budgeted then.
 
 **hm-s16, a sketch** [O that it is its own slice]: the pit's floor as a map on a visit, its benches as terrain (HM4), the dredger at

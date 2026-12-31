@@ -93,7 +93,10 @@ public static class PitRule
     /// each get the use of one excavator.
     /// </summary>
     /// <param name="others">Hands with no machines of their own: those who live there, and the hired.</param>
-    public static double Hands(IEnumerable<PitCrew> crews, double others, PitFigures f)
+    public static double Hands(IEnumerable<PitCrew> crews, double others, PitFigures f) => Hands(crews, others, f, default).All;
+
+    /// <summary>The same with a dredger, which has its people before any other machine does: nobody digs with two.</summary>
+    public static PitHands Hands(IEnumerable<PitCrew> crews, double others, PitFigures f, PitDredge dredge)
     {
         double byHand = Math.Max(0.0, others), gained = 0.0;
         var machines = new List<double>();
@@ -104,13 +107,16 @@ public static class PitRule
         }
         machines.Sort(static (a, b) => b.CompareTo(a));
         double free = byHand;
+        double aboard = dredge.Share > 0.0 && dredge.Times > 1.0 ? Math.Min(free, Math.Max(0.0, dredge.Crew)) : 0.0;
+        double dredged = aboard * (dredge.Times - 1.0) * Math.Min(1.0, dredge.Share);
+        free -= aboard;
         foreach (double machine in machines)
         {
             double helped = Math.Min(free, f.machineHands);
             gained += helped * machine;
             free -= helped;
         }
-        return byHand + gained;
+        return new PitHands(byHand + gained + dredged, dredged);
     }
 
     /// <summary>A day's digging in kilograms: no more than there is room for in the store, or than is left in the seam.</summary>

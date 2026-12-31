@@ -64,7 +64,7 @@ public partial class WorldObject_PhobosPit
     public bool VeryDry => CanBurn && PitFireRule.Warns(dry, Bare, FireFigures!);
 
     /// <summary>How many days it has yet to burn at the pace of the last day's work; no more than it would with nobody there.</summary>
-    public double FireLeft => FireFigures is { } f && Burning ? Math.Max(0.0, fireTakes - fireDone) / PitFireRule.Fought(Hands(Camped(), BuildingNow, work: false), Water, f) : 0.0;
+    public double FireLeft => FireFigures is { } f && Burning ? Math.Max(0.0, fireTakes - fireDone) / PitFireRule.Fought(Hands(Camped(), BuildingNow, work: false, fighting: true).All, Water, f) : 0.0;
 
     /// <summary>Whether there is water to fight it with: a river through the tile, or standing water line from here to a pump of the colony's that sends.</summary>
     public bool Water => river || WorldComponent_PhobosWorldLines.Current is { } lines && lines.Nets.Any(net => net.Kind.HasModExtension<PhobosPitWater>()
@@ -80,7 +80,7 @@ public partial class WorldObject_PhobosPit
     {
         bool digs = Digs && Room > 0.0;
         if (!digs && !Burning && !(CanBurn && open > 0.0 && cover != PitCover.Never)) return;
-        double hands = Hands(here, building, work);
+        (double hands, double dredged) = Hands(here, building, work, fighting: Burning);
         if (Burning)
         {
             fightToday += hands * days;
@@ -88,7 +88,9 @@ public partial class WorldObject_PhobosPit
         }
         double part = CoverPart(hands);
         coverToday += hands * part * days;
-        if (digs) today += hands * (1.0 - part) * days;
+        if (!digs) return;
+        today += hands * (1.0 - part) * days;
+        dredgedToday += dredged * (1.0 - part) * days;
     }
 
     /// <summary>The day's sum of bare faces, dry weather and fire, after the digging.</summary>

@@ -20,7 +20,7 @@ public partial class WorldObject_PhobosPit
     internal string StageLine => Site is not { } site ? "" : (site == Build ? "" : SiteLabel.CapitalizeFirst() + ": ") + site.StageText(Builders(Camped()), Tile);
 
     /// <summary>The picture for how far it has come, and for whether anything stands beside it.</summary>
-    string Mark => HasGas && !Kind.gasPicture.NullOrEmpty() ? Kind.gasPicture : (HasPress || HasStation) && !Kind.worksPicture.NullOrEmpty() ? Kind.worksPicture : Build.Picture;
+    string Mark => HasDredger && !Kind.dredgerPicture.NullOrEmpty() ? Kind.dredgerPicture : HasGas && !Kind.gasPicture.NullOrEmpty() ? Kind.gasPicture : (HasPress || HasStation) && !Kind.worksPicture.NullOrEmpty() ? Kind.worksPicture : Build.Picture;
 
     public override Texture2D ExpandingIcon => Drawn(Mark) ?? Drawn(Kind.worksPicture) ?? KitIcons.Get("UI/Designators/Mine");
 
@@ -87,7 +87,7 @@ public partial class WorldObject_PhobosPit
             defaultLabel = "PhobosPit_GiveUp".Translate(),
             defaultDesc = "PhobosPit_GiveUpDesc".Translate(Label.Named("PIT")).Resolve(),
             icon = KitIcons.Get("UI/Buttons/Abandon"),
-            action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPit_GiveUpConfirm".Translate(Label.Named("PIT"), PitWords.Tonnes(store + made + charred).Named("TONNES"), purse.Named("SILVER")), Destroy, destructive: true)),
+            action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPit_GiveUpConfirm".Translate(Label.Named("PIT"), PitWords.Tonnes(store + made + charred).Named("TONNES"), purse.Named("SILVER")) + (HasDredger ? "\n\n" + "PhobosPit_GiveUpDredger".Translate().Resolve() : ""), Destroy, destructive: true)),
         };
         // A fire does not end because nobody owns it: it is put out, or burns out, first.
         if (Burning) giveUp.Disable("PhobosPit_GiveUpBurning".Translate(PitWords.Days(FireLeft).Named("TIME")));
@@ -217,7 +217,7 @@ public partial class WorldObject_PhobosPit
             defaultLabel = "DEV: A day goes by",
             action = () =>
             {
-                (today, coverToday, fightToday) = (0.0, 0.0, 0.0);
+                (today, dredgedToday, coverToday, fightToday) = (0.0, 0.0, 0.0, 0.0);
                 DoWork(Camped(), BuildingNow, 1.0, work: false);
                 for (int hour = 0; hour < GenDate.HoursPerDay; hour++) WorksHour();
                 Day();
@@ -226,6 +226,8 @@ public partial class WorldObject_PhobosPit
         yield return new Command_Action { defaultLabel = "DEV: 100 silver, 50 food", action = () => (purse, larder) = (purse + 100, larder + 50f) };
         yield return new Command_Action { defaultLabel = "DEV: Fill the store", action = () => DevStore(Holds) };
         if (HasPress) yield return new Command_Action { defaultLabel = "DEV: Fill the works", action = DevMade };
+        if (HasDredger) yield return new Command_Action { defaultLabel = "DEV: Teeth at 51%", action = () => DevTeeth(0.51) };
+        if (HasDredger) yield return new Command_Action { defaultLabel = "DEV: Teeth at 1%", action = () => DevTeeth(0.01) };
         yield return new Command_Action { defaultLabel = "DEV: 10 t left in the ground", action = () => DevSeam(10_000) };
         if (!CanBurn) yield break;
         yield return new Command_Action { defaultLabel = "DEV: 70% bare", action = () => DevBare(0.7) };

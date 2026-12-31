@@ -31,7 +31,7 @@ Low, wet country with sandstone or limestone under it, not mountains. The world 
 the same. Select a tile: **"may lie under country like this"** means that a survey is worth the day. How to survey is in
 [Towns and neighbours](radio-towns.md#towns-mines-farms-mills-and-salvage-yards).
 
-A seam lasts 8 to 20 years for a well-manned pit. A letter tells you when about a year is left at your pace, and another when it is dug out.
+A seam lasts 8 to 20 years for a well-manned pit; [a dredger](#a-dredger) reaches more. A letter tells you when about a year is left at your pace, and another when it is dug out.
 Give a pit up and open one there again, and you find what was left.
 
 ## Building it
@@ -93,6 +93,22 @@ components and Construction 7. It takes up to 800 kg of briquettes a day and **4
 - **Choose with the button on the pit.** Gas needs D'thorga Chemistry, whose [works boiler](chemistry.md#the-works-boiler) burns it; without that mod it makes char.
 - **Char is the better fuel to carry**, but some of the coal's heat is lost making it. Keep briquettes if weight does not matter.
 
+### A dredger
+
+**A bucket-wheel dredger digs ten times what its crew of six could by hand**, about 6 t a day, and **opens deeper coal**: three times what the field
+began with in all, for 6 to 15 years. A pit that is dug out can still have one. It wants the **Fabrication** research and Construction 9.
+
+| Stage | Takes |
+| --- | --- |
+| The footing and the crawlers | 300 cement, 500 steel, 6 components |
+| The frame and the boom | 1,100 steel, 14 components |
+| The wheel | **A bucket wheel**, **2 forged great shafts**, 150 steel, 4 components |
+
+- **The wheel (600 kg) and shafts are too heavy to haul.** Make the wheel at a machining table, or buy it. Have each loaded onto a standing vehicle, then
+  bring that to the pit.
+- **It needs 20,000 W**, from the power station here first. Without, everybody digs by hand.
+- **Its teeth wear.** At half they dig more slowly; gone, it stands still. **New teeth for the dredger** takes 200 steel and 2 components.
+
 ## A conveyor home
 
 **A belt across the world map brings coal, briquettes or char home all day long**, up to 10 tiles, with nobody driving.
@@ -146,4 +162,5 @@ and bulk traders buy and sell coal and briquettes by the hundred, and bulk trade
 **Do this before removing the mod**, or people who live in a pit are left without a place in your colony.
 
 <!-- guide covers: PhobosBrownCoal, PhobosCoalBriquette, PhobosCoalChar at what-coal-is-for -->
+<!-- guide covers: PhobosIndustry_DredgerWheel at a-dredger -->
 <!-- guide covers: PhobosIndustry_ConveyorHead, PhobosIndustry_Conveyor* at a-conveyor-home -->

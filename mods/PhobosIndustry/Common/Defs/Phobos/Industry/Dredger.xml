@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The wheel of the pit's dredger (0.18.0; docs/development/world/open-cut.md, HM376): a heavy part, as heavy-lifts.md has them. 1,200 steel weigh its 600 kg. Its two shafts are
+       the Framework's PhobosHeavy_ForgedShaft. All authored [A]. -->
+  <ThingDef ParentName="PhobosHeavyPartBase">
+    <defName>PhobosIndustry_DredgerWheel</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_VehicleParts</li></tradeTags>
+    <label>dredger's bucket wheel</label>
+    <description>A steel wheel with a ring of toothed buckets, taller than two people, for the arm of a coal pit's dredger. It weighs 600 kg. A gang rolls it to where it is wanted; to send it to a pit, have it loaded onto a vehicle that stands still, then send that out.</description>
+    <graphicData>
+      <texPath>Phobos/Industry/HeavyParts/DredgerWheel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>600</Mass>
+      <MarketValue>3000</MarketValue>
+    </statBases>
+  </ThingDef>
+  <RecipeDef>
+    <defName>PhobosIndustry_MakeDredgerWheel</defName>
+    <label>make dredger's bucket wheel</label>
+    <description>Cut, weld and balance the wheel of a coal pit's dredger. It weighs 600 kg: a gang of haulers rolls it away.</description>
+    <jobString>Making a dredger's bucket wheel.</jobString>
+    <workAmount>32000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>1200</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosIndustry_DredgerWheel>1</PhobosIndustry_DredgerWheel></products>
+    <researchPrerequisite>Fabrication</researchPrerequisite>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+    </recipeUsers>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+  </RecipeDef>
+</Defs>

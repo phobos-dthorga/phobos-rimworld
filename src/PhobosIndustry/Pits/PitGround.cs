@@ -50,6 +50,9 @@ public static class PitGround
         return (PitRule.Seam(ground, f), PitRule.Country(ground, f) >= f.leastGround);
     }
 
+    /// <summary>What the seed laid under a tile, whatever was dug of it since, in kilograms.</summary>
+    internal static double Whole(WorldObjectDef kind, PlanetTile tile) => Look(kind, tile).Seam.Kilograms;
+
     /// <summary>What still lies under a tile: the seed's seam, less what was dug by a pit that was given up here.</summary>
     public static PitSeam Seam(WorldObjectDef kind, PlanetTile tile)
     {

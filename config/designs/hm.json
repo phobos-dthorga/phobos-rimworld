@@ -451,7 +451,7 @@
       "name": "The open cut and its bucket-wheel dredger as a place on the world map, a briquette and gas works beside it, a conveyor as a world line, pit fires, and a town on the coal",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Yes, build all three in order"},
-      "waits": ["hm-s10.2 has its go (31 Dec 2026, by card: \"Coal: belt, town gas, dredger\"), once a forged shaft can be made (hm-s8); the town on the coal (hm-s10.6) asks its own"],
+      "waits": ["the town on the coal (hm-s10.6) asks its own go"],
       "rows": ["HM41-HM44", "HM370-HM399"],
       "pieces": [
         {
@@ -464,9 +464,11 @@
         },
         {
           "id": "hm-s10.2",
-          "name": "The dredger as its last stage, on power from a line (after hm-s10.1 and hm-s3.1)",
+          "name": "The dredger on the pit's floor, on power from its station or a line (after hm-s10.1 and hm-s3.1)",
           "rows": ["HM376-HM378"],
-          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/"]
+          "touches": ["src/PhobosIndustry/", "mods/PhobosIndustry/"],
+          "tests": ["4049", "4050", "4051", "4052", "4053"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.18.0"}]
         },
         {
           "id": "hm-s10.3",

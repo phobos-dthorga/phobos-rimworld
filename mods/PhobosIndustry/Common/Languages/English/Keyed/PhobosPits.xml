@@ -162,6 +162,33 @@
 
   <PhobosPit_LinePowerOwn>Power station: {WATTS} at most until tomorrow. The works beside the pit take {OWN} of it, and the lines {SENT}.</PhobosPit_LinePowerOwn>
 
+  <!-- The dredger (0.18.0). -->
+  <PhobosPit_DredgerDone>The dredger at the {PIT} is ready, and with it deeper coal lies open: {TONNES} in all. With {WATTS} and {CREW} people it digs {TIMES} times what they could by hand. Without power they dig by hand. Its wheel blunts as it digs, and wants new teeth from time to time.</PhobosPit_DredgerDone>
+  <PhobosPit_DredgerOn>Dig with the dredger</PhobosPit_DredgerOn>
+  <PhobosPit_DredgerOnDesc>The dredger takes {WATTS} from the power station here or from a power line, and {CREW} of the people here. Each digs {TIMES} times as fast with it, and covers bare coal as fast. Off: everybody digs by hand, and its teeth last.</PhobosPit_DredgerOnDesc>
+  <PhobosPit_LineDredger>Dredger: {TIMES} times the digging of up to {CREW} people, at {POWER} of the power it wants. Its teeth have {TEETH} left.</PhobosPit_LineDredger>
+  <!-- Each follows "Dredger:" on its line. -->
+  <PhobosPit_LineDredgerIdle>Dredger: {WHY}</PhobosPit_LineDredgerIdle>
+  <PhobosPit_DredgerOff>switched off.</PhobosPit_DredgerOff>
+  <PhobosPit_DredgerNoTeeth>stands still. Its teeth are worn away, and it needs new ones.</PhobosPit_DredgerNoTeeth>
+  <PhobosPit_DredgerNobody>stands still. It takes up to {CREW} people, and nobody is here.</PhobosPit_DredgerNobody>
+  <PhobosPit_DredgerWaits>stands still, as there is no digging to be done now.</PhobosPit_DredgerWaits>
+  <PhobosPit_DredgerNoPower>stands still. It needs {WATTS}, from the power station here or from a power line.</PhobosPit_DredgerNoPower>
+  <PhobosPit_TeethAsk>New teeth for the dredger</PhobosPit_TeethAsk>
+  <PhobosPit_TeethCallOff>Leave the teeth for now</PhobosPit_TeethCallOff>
+  <PhobosPit_TeethDesc>Have new teeth put on the dredger's wheel, and what else is worn looked after. Its teeth have {TEETH} left. A set lasts for about {TONNES}. Below half they dig three quarters as fast, below a quarter half as fast, and with none left the dredger stands still.
+
+A caravan brings {COST}, and your own people do the work.</PhobosPit_TeethDesc>
+  <PhobosPit_TeethSharp>Its teeth are still sharp: they have {TEETH} left.</PhobosPit_TeethSharp>
+  <PhobosPit_TeethBegun>The work has begun.</PhobosPit_TeethBegun>
+  <PhobosPit_TeethAsked>The dredger at the {PIT} is to have new teeth. Bring {COST}. It digs on until then.</PhobosPit_TeethAsked>
+  <PhobosPit_TeethWork>new teeth for the dredger</PhobosPit_TeethWork>
+  <PhobosPit_TeethNew>The dredger at the {PIT} has new teeth.</PhobosPit_TeethNew>
+  <PhobosPit_TeethBlunt>The dredger at the {PIT} digs more slowly: its teeth are half gone. New ones take {COST}.</PhobosPit_TeethBlunt>
+  <PhobosPit_TeethGone>The dredger at the {PIT} stands still: its teeth are worn away. New ones take {COST}. Your people dig by hand until then.</PhobosPit_TeethGone>
+  <PhobosPit_EndDeeper>There is more, too deep to dig by hand. A {DREDGER} here would reach it.</PhobosPit_EndDeeper>
+  <PhobosPit_GiveUpDredger>The dredger is lost with it, and so is the deep coal: a new pit here finds only what people can reach by hand.</PhobosPit_GiveUpDredger>
+
   <!-- The gas works (0.17.0). -->
   <PhobosPit_GasDone>The gas works at the {PIT} is ready. It takes {WATTS} and the {MADE} made here, and gives town gas or {CHAR}. Choose which on the pit. Gas needs a gas line from the pit to a gas line end at home; without one, choose {CHAR}.</PhobosPit_GasDone>
   <PhobosPit_GasDoneChar>The gas works at the {PIT} is ready. It takes {WATTS} and turns the {MADE} made here into {CHAR}. A switch on the pit turns it off.</PhobosPit_GasDoneChar>
@@ -173,7 +200,7 @@
 
 Town gas: {GAS} kg, and no char. It makes only as much as the pipe takes away.
 Char: {CHARRED} kg, with {LITTLE} kg of gas, which goes by the pipe if there is one and is burnt off if not.</PhobosPit_GasModeDesc>
-  <PhobosPit_GasNoBurner>Only char is made here: town gas needs D'thorga Chemistry, which has the pipe for it and the boilers that burn it.</PhobosPit_GasNoBurner>
+  <PhobosPit_GasNoBurner>Only char is made here: nobody has a pipe for town gas yet, or a boiler that burns it.</PhobosPit_GasNoBurner>
   <!-- Each follows "Gas works:" on its line. -->
   <PhobosPit_LineGasIdle>Gas works: {WHY}</PhobosPit_LineGasIdle>
   <PhobosPit_GasOff>switched off.</PhobosPit_GasOff>

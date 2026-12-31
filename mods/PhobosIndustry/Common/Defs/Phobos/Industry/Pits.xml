@@ -43,6 +43,7 @@
         <!-- Its mark on the world map goes by the last stage done, and by this one once something stands beside it (0.14.0; the owner's picks of 30 Dec 2026). -->
         <worksPicture>Phobos/Industry/World/PitWorks</worksPicture>
         <gasPicture>Phobos/Industry/World/PitGasWorks</gasPicture>
+        <dredgerPicture>Phobos/Industry/World/PitDredger</dredgerPicture>
         <stages>
           <li Class="Phobos.Industry.Pits.PitStage">
             <label>survey pegs</label>
@@ -195,6 +196,61 @@
             </li>
           </stages>
         </gas>
+        <!-- The dredger (0.18.0; open-cut.md, HM376 to HM378). The 20,000 W and the deeper coal are the owner's cards of 31 Dec 2026; the pace, the teeth and the costs are authored [A].
+             Six people dig 6 t a day with it. Loy Yang's biggest, about 190 m long, dig that in a few seconds; this is a small one. -->
+        <dredger>
+          <label>Amortis BW-6 bucket-wheel dredger</label>
+          <description>A wheel of buckets on a long steel arm that eats its way along the coal face and never looks up. With 20,000 W and a crew of six it digs six tonnes a day, ten times what they could by hand, and it reaches coal that lies too deep for people: about three times what the field began with. Its teeth wear and are replaced. So is the crew, in the brochure's experience.\n\nIts wheel and its two great shafts are heavy parts. Have them loaded onto a vehicle at home, and bring them in its caravan.</description>
+          <research>Fabrication</research>
+          <watts>20000</watts>
+          <crew>6</crew>
+          <times>10</times>
+          <deeper>3</deeper>
+          <teethLast>600000</teethLast>
+          <refit>
+            <li>
+              <label>new teeth</label>
+              <cost>
+                <Steel>200</Steel>
+                <ComponentIndustrial>2</ComponentIndustrial>
+              </cost>
+              <personDays>3</personDays>
+              <skill>6</skill>
+            </li>
+          </refit>
+          <stages>
+            <li>
+              <label>the footing and the crawlers</label>
+              <cost>
+                <PhobosCement>300</PhobosCement>
+                <Steel>500</Steel>
+                <ComponentIndustrial>6</ComponentIndustrial>
+              </cost>
+              <personDays>14</personDays>
+              <skill>6</skill>
+            </li>
+            <li>
+              <label>the frame and the boom</label>
+              <cost>
+                <Steel>1100</Steel>
+                <ComponentIndustrial>14</ComponentIndustrial>
+              </cost>
+              <personDays>20</personDays>
+              <skill>8</skill>
+            </li>
+            <li>
+              <label>the wheel, hung on its shafts</label>
+              <cost>
+                <PhobosIndustry_DredgerWheel>1</PhobosIndustry_DredgerWheel>
+                <PhobosHeavy_ForgedShaft>2</PhobosHeavy_ForgedShaft>
+                <Steel>150</Steel>
+                <ComponentIndustrial>4</ComponentIndustrial>
+              </cost>
+              <personDays>12</personDays>
+              <skill>9</skill>
+            </li>
+          </stages>
+        </dredger>
         <!-- Bare coal and the pit fire (0.14.0; open-cut.md, HM387 to HM391). Every figure is authored [A]; what each does is told in PitFireRule.cs. At the 1,500 kg a day a seam is sized
              by, half a year's digging leaves enough bare to catch, and four people digging by hand take nearly two. Unfought it burns for 30 to 60 days. Nothing here is a chance. -->
         <fire>

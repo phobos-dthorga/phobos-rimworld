@@ -47,12 +47,12 @@ public partial class WorldObject_PhobosPit : IPhobosPowerMaker
     double MadeRoom => Math.Max(0.0, (Press?.holds ?? 0f) - made);
 
     /// <summary>What is being built now: the pit itself, then whatever was begun beside it. Null with nothing to build.</summary>
-    internal SiteBuild? Site => !Build.Finished ? Build : Sites.Find(static site => site.Open)?.Build;
+    internal SiteBuild? Site => !Build.Finished ? Build : Sites.Find(static site => site.Open)?.Build ?? (refitting ? Refit : null);
 
     PitWork? WorkOf(SiteBuild site) => Sites.Find(one => one.Build == site)?.Work;
 
     /// <summary>What <see cref="Site"/> is called.</summary>
-    internal string SiteLabel => Site is { } site && WorkOf(site) is { } work ? work.label : Label;
+    internal string SiteLabel => Site is not { } site ? Label : WorkOf(site) is { } work ? work.label : site == Refit ? "PhobosPit_TeethWork".Translate().Resolve() : Label;
 
     /// <summary>Whether anybody is there to run what stands beside it.</summary>
     public bool Manned => hired > 0 || lodgers.Count > 0 || Camped().Any(static caravan => CaravanHands.All(caravan).Any());
@@ -84,6 +84,7 @@ public partial class WorldObject_PhobosPit : IPhobosPowerMaker
         site.Finish();
         if (site.Finished)
         {
+            if (work is PitDredger dredger) OpenDeeper(dredger);
             StationChanged();
             PromisePower();
         }
@@ -98,6 +99,7 @@ public partial class WorldObject_PhobosPit : IPhobosPowerMaker
     {
         PitPress press => "PhobosPit_PressDone".Translate(Label.Named("PIT"), PitWords.Many(press.makes).Named("MADE")),
         PitGas gas => (gas.gasLine != null ? "PhobosPit_GasDone" : "PhobosPit_GasDoneChar").Translate(Label.Named("PIT"), PitWords.Many(Press!.makes).Named("MADE"), gas.makes.label.Named("CHAR"), LineText.Watts(gas.watts).Named("WATTS")),
+        PitDredger dredger => "PhobosPit_DredgerDone".Translate(Label.Named("PIT"), PitWords.Tonnes(Left).Named("TONNES"), LineText.Watts(dredger.watts).Named("WATTS"), dredger.crew.ToString("0").Named("CREW"), dredger.times.ToString("0.#").Named("TIMES")),
         _ => "PhobosPit_PowerDone".Translate(Label.Named("PIT"), LineText.Watts(Station!.watts).Named("WATTS"), (OnLine ? "" : " " + "PhobosPit_PowerNoLine".Translate().Resolve()).Named("LINE")),
     };
 
@@ -121,7 +123,7 @@ public partial class WorldObject_PhobosPit : IPhobosPowerMaker
     float StationWatts => HasStation && !StationOff ? promised : 0f;
 
     /// <summary>What the works beside the pit want now, in watts, whether they get it or not.</summary>
-    public float WorksWant => GasReady ? Gas!.watts : 0f;
+    public float WorksWant => (GasReady ? Gas!.watts : 0f) + (DredgerReady ? Dredger!.watts : 0f);
 
     PitCurrent Current => PitGasRule.Current(StationWatts, WorksWant);
 
@@ -228,6 +230,7 @@ public partial class WorldObject_PhobosPit : IPhobosPowerMaker
         if (HasPress) yield return Switch(Press!, "PhobosPit_PressOnDesc".Translate(Press!.rawPerKilogram.ToString("0.#").Named("RAW"), Kind.good.label.Named("WHAT"), PitWords.Many(Press.makes).Named("MADE")), KitIcons.Or(Press.makes.uiIcon), Press.makes.uiIconColor);
         if (HasStation) yield return Switch(Station!, "PhobosPit_PowerOnDesc".Translate(Kind.good.label.Named("WHAT"), Station!.rawPerKilowattDay.ToString("0").Named("RAW")), KitIcons.Get("UI/Commands/DesirePower"), Color.white);
         foreach (Gizmo gizmo in GasGizmos()) yield return gizmo;
+        foreach (Gizmo gizmo in DredgerGizmos()) yield return gizmo;
     }
 
     Command_Toggle Switch(PitWork work, TaggedString desc, Texture2D icon, Color colour) => new()

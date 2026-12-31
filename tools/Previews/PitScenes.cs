@@ -18,6 +18,7 @@ public sealed class PitScenes : IScenes
     {
         scenes.Part("pit-page", "A brown coal pit at work, with a briquette works, a power station, people living there and hired hands", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Working()));
         scenes.Part("pit-page-gas", "A pit with a gas works beside it, run for town gas, and one run for char with no power", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), GasWorks()));
+        scenes.Part("pit-page-dredger", "A pit with a dredger at work, and one whose teeth are gone", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Dredger()));
         scenes.Part("pit-page-fire", "A pit on fire, with bare coal and people fighting it", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Burning()));
         scenes.Part("pit-page-silent", "A pit with no radio, still being built", new Vector2(Width, 440f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Silent()));
     }
@@ -46,6 +47,15 @@ public sealed class PitScenes : IScenes
             Say("LineGasIdle", Say("GasNoPower", "4,000 W".Named("WATTS")).Named("WHY")), Say("LineGasHeld", "64".Named("HELD"), "120".Named("MOST"), "202".Named("SENT")),
             Say("LinePowerOwn", "24,000 W".Named("WATTS"), "9,600 W".Named("SENT"), "4,000 W".Named("OWN"))),
         Part("Left", Say("LineLeft", T("1,120").Named("TONNES"), "5.2 years".Named("TIME")) + " " + Say("Presses")),
+    });
+
+    static PitPage Dredger() => new("Brown coal pit", new List<PitPagePart>
+    {
+        Part("Digging", Say("PageNow", T("6.0").Named("TONNES")), Say("PageLately", T("5.7").Named("TONNES"))),
+        Part("Store", Say("LineStore", T("31.5").Named("TONNES"), "brown coal".Named("WHAT"), T("40").Named("MOST"))),
+        Part("Beside", Say("LinePress", T("14.2").Named("TONNES"), "coal briquettes".Named("MADE"), T("20").Named("MOST")), Say("LineDredger", "6".Named("CREW"), "10".Named("TIMES"), "100%".Named("POWER"), "64%".Named("TEETH")),
+            Say("LineDredgerIdle", Say("DredgerNoTeeth").Named("WHY")), Say("LinePowerOwn", "24,000 W".Named("WATTS"), "0 W".Named("SENT"), "20,000 W".Named("OWN"))),
+        Part("Left", Say("LineLeft", T("3,240").Named("TONNES"), "9.4 years".Named("TIME")) + " " + Say("Presses")),
     });
 
     static PitPage Burning() => new("Brown coal pit", new List<PitPagePart>

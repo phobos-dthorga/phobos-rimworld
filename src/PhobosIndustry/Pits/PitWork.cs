@@ -96,6 +96,32 @@ public class PitGas : PitWork
     }
 }
 
+/// <summary>
+/// A bucket-wheel dredger on the pit's floor (0.18.0; HM376 to HM378): with its power and its crew it digs many times what they could, in deeper coal than anybody reaches by hand. Without power they dig by hand.
+/// </summary>
+public class PitDredger : PitWork
+{
+    public float watts = 20000f;
+    /// <summary>How many people it takes, and how many times as fast each digs with it.</summary>
+    public float crew = 6f;
+    public float times = 10f;
+    /// <summary>How many times what the field began with lies open to it (the owner's card, 31 Dec 2026).</summary>
+    public float deeper = 3f;
+    /// <summary>The kilograms its teeth last, and what putting on new ones takes, as a stage of building.</summary>
+    public float teethLast = 600000f;
+    public List<SiteStage> refit = new();
+
+    public override string Key => "Dredger";
+
+    public override IEnumerable<string> Errors()
+    {
+        foreach (string error in base.Errors()) yield return error;
+        if (watts < 0f || crew <= 0f || times < 1f || deeper < 1f || teethLast <= 0f) yield return "a pit's dredger needs crew and teethLast above 0, times and deeper of at least 1, and watts not below 0";
+        if (refit.Count != 1) yield return "a pit's dredger needs a refit of one stage, for its new teeth";
+        foreach (string error in SiteStage.Errors(refit)) yield return error;
+    }
+}
+
 /// <summary>How a work beside one pit stands: whether it was begun, its stages, and whether the player has switched it off.</summary>
 sealed class PitSite
 {

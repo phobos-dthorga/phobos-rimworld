@@ -92,6 +92,26 @@
         "world": {"def": "PhobosIndustry_Pit*"},
         "done": "PhobosPitGasDone", "share": "PhobosPitGasWorked", "brought": "PhobosPitGasBrought", "paid": "PhobosPitGasPaid"
       }
+    },
+    {
+      "id": "pit-dredger",
+      "defs": "WorldObjectDef",
+      "stages": "modExtensions/li[@Class='Phobos.Industry.Pits.PhobosPitExtension']/dredger/stages/li",
+      "save": {
+        "world": {"def": "PhobosIndustry_Pit*"},
+        "done": "PhobosPitDredgerDone", "share": "PhobosPitDredgerWorked", "brought": "PhobosPitDredgerBrought", "paid": "PhobosPitDredgerPaid"
+      }
+    },
+    {
+      "id": "pit-teeth",
+      "name": "new teeth for the dredger",
+      "defs": "WorldObjectDef",
+      "billed": false,
+      "stages": "modExtensions/li[@Class='Phobos.Industry.Pits.PhobosPitExtension']/dredger/refit/li",
+      "save": {
+        "world": {"def": "PhobosIndustry_Pit*"}, "when": "PhobosPit_Refitting",
+        "done": "PhobosPitTeethDone", "share": "PhobosPitTeethWorked", "brought": "PhobosPitTeethBrought", "paid": "PhobosPitTeethPaid"
+      }
     }
   ],
   "bills": {

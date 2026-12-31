@@ -4,6 +4,21 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1045.0. The bucket-wheel dredger: slice hm-s10.2 (docs/development/world/open-cut.md, HM376 to HM378), on the owner's go of 31 Dec 2026: "Coal: belt, town gas, dredger", and their two cards of the same day, "The dredger reaches deeper coal" and "The dredger wants 20 kW". Its pace, costs and wear are the agent's, authored, for the owner to revise. The bucket wheel and the pit's mark are painted ones the owner picked. No setting is added, removed or given a new default.
+
+### Added
+
+- **A bucket-wheel dredger digs ten times what its crew of six could by hand**, about 6 tonnes a day, once a pit is finished and has 20,000 watts to spare. The pit's own power station is enough for it.
+- **It reaches deeper coal**: the field then holds three times what it began with. A pit that is dug out can still have one.
+- **Its bucket wheel is a heavy part**, 600 kg, made at a machining table or bought. With two forged great shafts it goes to the pit in a vehicle.
+- **Its teeth wear as it digs.** A button on the pit asks for new ones, and a caravan brings 200 steel and 2 components.
+
+### Save compatibility
+
+- Safe to update mid-game: finished pits stay finished. Before going back, know that a pit's dredger is lost, and that a pit with nothing left but deep coal keeps that coal for digging by hand.
+
 ## [0.17.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1044.0. A conveyor from a pit to your home, and a gas works beside the pit: slice hm-s10.4 and slice hm-s10.7 (docs/development/world/open-cut.md, HM382 to HM386), on the owner's go of 31 Dec 2026: "Coal: belt, town gas, dredger", and their card of the same day, "Ship it now", for char. Every cost, rate and limit is the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

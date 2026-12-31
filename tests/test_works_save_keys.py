@@ -30,6 +30,8 @@ OWNERS = {
     'pit-press': (PIT_WORKS, r'(?s)class PitPress :.*?Key => "(\w+)"', SITE, 'PhobosPit'),
     'pit-power': (PIT_WORKS, r'(?s)class PitPower :.*?Key => "(\w+)"', SITE, 'PhobosPit'),
     'pit-gas': (PIT_WORKS, r'(?s)class PitGas :.*?Key => "(\w+)"', SITE, 'PhobosPit'),
+    'pit-dredger': (PIT_WORKS, r'(?s)class PitDredger :.*?Key => "(\w+)"', SITE, 'PhobosPit'),
+    'pit-teeth': (SRC / 'PhobosIndustry' / 'Pits' / 'WorldObject_PhobosPit.Dredger.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
 }
 SAVED = ('done', 'share', 'brought', 'paid')
 ENDING = re.compile(r'Scribe_\w+\.Look\(ref (\w+), saveAs \+ "(\w+)"')
@@ -49,7 +51,8 @@ class WorksSaveKeys(unittest.TestCase):
                 self.assertEqual(endings.get(key), work['save'].get(key), f"{work['id']}: {key}")
 
     def test_the_flags_a_hull_is_chosen_by_are_saved(self):
-        saved = {key for file in YARD.glob('HullYard*.cs') for key in FLAG.findall(file.read_text(encoding='utf-8'))}
+        files = [*YARD.glob('HullYard*.cs'), *(SRC / 'PhobosIndustry' / 'Pits').glob('WorldObject_PhobosPit*.cs')]
+        saved = {key for file in files for key in FLAG.findall(file.read_text(encoding='utf-8'))}
         flags = {w['save']['when'] for w in WORKS['works'] if w['save'].get('when')}
         flags |= {path for check in ('hull-unbuilt-on-dock-water', 'hull-built-and-overhauled') for path in CHECKS[check]['read'].values()}
         self.assertEqual(set(), flags - saved)

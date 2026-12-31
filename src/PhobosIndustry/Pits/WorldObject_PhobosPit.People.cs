@@ -71,10 +71,12 @@ public partial class WorldObject_PhobosPit
     /// <summary>How many people's digging those here come to now.</summary>
     /// <param name="building">The colony's own are building the next stage, so only the hired dig.</param>
     /// <param name="work">Whether an hour of it is done now, so that the machines use their fuel.</param>
-    double Hands(List<Caravan> here, bool building, bool work)
+    /// <param name="fighting">At a fire, where the dredger is no help.</param>
+    PitHands Hands(List<Caravan> here, bool building, bool work, bool fighting = false)
     {
+        PitDredge dredge = fighting ? default : Dredge;
         double paid = hired * F.hiredPace;
-        if (building && Builders(here).Any()) return paid;
+        if (building && Builders(here).Any()) return PitRule.Hands(Enumerable.Empty<PitCrew>(), paid, F, dredge);
         var crews = new List<PitCrew>();
         foreach (Caravan caravan in here)
         {
@@ -88,7 +90,7 @@ public partial class WorldObject_PhobosPit
         }
         double neighbours = Neighbours().Sum(Pace) * F.neighbourShare;
         if (work && neighbours > 0.0 && Seen.Wants("industry.pit-neighbours")) Seen.Note("industry.pit-neighbours", null, Label, null, new[] { new KeyValuePair<string, double>("hands", neighbours) });
-        return PitRule.Hands(crews, lodgers.Sum(Pace) + paid + neighbours, F);
+        return PitRule.Hands(crews, lodgers.Sum(Pace) + paid + neighbours, F, dredge);
     }
 
     /// <summary>What a day would bring at this moment's hands, in kilograms.</summary>
@@ -97,13 +99,13 @@ public partial class WorldObject_PhobosPit
         get
         {
             if (!Digs || Burning) return 0.0;
-            double hands = Hands(Camped(), BuildingNow, work: false);
+            double hands = Hands(Camped(), BuildingNow, work: false).All;
             return PitRule.Dig(hands * (1.0 - CoverPart(hands)), Standing!.digs, Room, Left, F);
         }
     }
 
     /// <summary>Whether everybody here has left the digging to cover bare faces.</summary>
-    public bool OnlyCovering => Digs && Room > 0.0 && !Burning && Hands(Camped(), BuildingNow, work: false) is > 0.0 and double hands && CoverPart(hands) >= 1.0;
+    public bool OnlyCovering => Digs && Room > 0.0 && !Burning && Hands(Camped(), BuildingNow, work: false).All is > 0.0 and double hands && CoverPart(hands) >= 1.0;
 
     List<Pawn> Builders(List<Caravan> here) => here.SelectMany(CaravanHands.All).Concat(lodgers.Where(CaravanHands.CanWork)).Concat(Neighbours()).Distinct().ToList();
 

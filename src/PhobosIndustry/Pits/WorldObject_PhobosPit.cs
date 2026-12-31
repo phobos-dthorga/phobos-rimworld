@@ -123,12 +123,13 @@ public partial class WorldObject_PhobosPit : WorldObject
     internal void Day()
     {
         double brought = Digs ? PitRule.Dig(today, Standing!.digs, Room, Left, F) : 0.0;
-        double before = store, leftBefore = Left;
+        double before = store, leftBefore = Left, hands = today;
         today = 0.0;
         dug += brought;
         store += brought;
         if (Digs || daysDug > 0) lately = PitRule.Lately(lately, brought, daysDug++);
         bool held = Math.Abs(store - before - brought) < 0.01 && Math.Abs(leftBefore - Left - brought) < 0.01;
+        DredgerDay(brought, hands);
         FireDay(brought);
         WorksDay();
         PayDay();
@@ -149,7 +150,7 @@ public partial class WorldObject_PhobosPit : WorldObject
         {
             if (Build.Done == 0 || held <= 0.0 || Left > 0.0 || toldEnd) return;
             toldEnd = true;
-            PitWords.Letter("PhobosPit_EndLabel", "PhobosPit_End".Translate(Label.Named("PIT"), Good), LetterDefOf.NeutralEvent, this);
+            PitWords.Letter("PhobosPit_EndLabel", "PhobosPit_End".Translate(Label.Named("PIT"), Good) + DeeperYet, LetterDefOf.NeutralEvent, this);
             if (Seen.Wants("industry.pit-end", null, "ended")) Seen.Note("industry.pit-end", null, Label, "ended", new[] { new KeyValuePair<string, double>("dug", dug), new KeyValuePair<string, double>("held", held) });
             return;
         }
@@ -161,10 +162,13 @@ public partial class WorldObject_PhobosPit : WorldObject
         }
         if (warned || daysDug < 15 || !PitRule.Ending(Left, lately, F)) return;
         warned = true;
-        PitWords.Letter("PhobosPit_EndingLabel", "PhobosPit_Ending".Translate(Label.Named("PIT"), Good, PitWords.Tonnes(Left).Named("TONNES"), PitWords.Lasts(Left, lately).Named("TIME")), LetterDefOf.NeutralEvent, this);
+        PitWords.Letter("PhobosPit_EndingLabel", "PhobosPit_Ending".Translate(Label.Named("PIT"), Good, PitWords.Tonnes(Left).Named("TONNES"), PitWords.Lasts(Left, lately).Named("TIME")) + DeeperYet, LetterDefOf.NeutralEvent, this);
         if (Seen.Wants("industry.pit-end", null, "warned"))
             Seen.Note("industry.pit-end", null, Label, "warned", new[] { new KeyValuePair<string, double>("days", PitRule.DaysLeft(Left, lately) ?? -1.0) });
     }
+
+    /// <summary>That a dredger would find more here, where one could and none does.</summary>
+    string DeeperYet => Dredger == null || HasDredger ? "" : "\n\n" + "PhobosPit_EndDeeper".Translate(Dredger.label.Named("DREDGER")).Resolve();
 
     NamedArgument Good => Kind.good.label.Named("WHAT");
 
@@ -172,6 +176,11 @@ public partial class WorldObject_PhobosPit : WorldObject
     {
         if (Site is { } site && site != Build)
         {
+            if (site == Refit)
+            {
+                FinishRefit(built);
+                return;
+            }
             FinishWorkStage(site, built);
             return;
         }
@@ -312,6 +321,7 @@ public partial class WorldObject_PhobosPit : WorldObject
         Scribe_Values.Look(ref knownLately, "PhobosPit_KnownLately");
         ExposePeople();
         ExposeWorks();
+        ExposeDredger();
         ExposeFire();
     }
 }

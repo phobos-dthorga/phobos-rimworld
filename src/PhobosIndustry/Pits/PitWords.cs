@@ -74,6 +74,9 @@ static class PitWords
                 : (pit.MakesChar ? "PhobosPit_LineGasChar" : "PhobosPit_LineGas").Translate(Percent(pit.Powered).Named("POWER")).Resolve();
             if (since == null && gas.gasLine != null) yield return "PhobosPit_LineGasHeld".Translate(pit.GasHeld.ToString("0").Named("HELD"), gas.gasHolds.ToString("0").Named("MOST"), pit.GasSentPerDay.ToString("0").Named("SENT")).Resolve();
         }
+        if (pit.HasDredger && since == null && pit.Dredger is { } dredger)
+            yield return pit.DredgerIdle is { } still ? "PhobosPit_LineDredgerIdle".Translate(still.Named("WHY")).Resolve()
+                : "PhobosPit_LineDredger".Translate(dredger.crew.ToString("0").Named("CREW"), dredger.times.ToString("0.#").Named("TIMES"), Percent(pit.Powered).Named("POWER"), Percent(pit.Teeth).Named("TEETH")).Resolve();
         if (!pit.HasStation || since != null) yield break;
         yield return pit.StationOff ? "PhobosPit_LinePowerOff".Translate().Resolve()
             : pit.PowerWatts + pit.OwnWatts <= 0f ? "PhobosPit_LinePowerNone".Translate(pit.Kind.good.label.Named("WHAT")).Resolve()

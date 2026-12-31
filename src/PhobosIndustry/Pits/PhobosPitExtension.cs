@@ -50,9 +50,11 @@ public class PhobosPitExtension : DefModExtension
     public PitPress? press;
     public PitPower? power;
     public PitGas? gas;
+    /// <summary>A dredger on its floor, which digs in place of people's hands (0.18.0).</summary>
+    public PitDredger? dredger;
 
     /// <summary>All of them, in the order they are offered.</summary>
-    public IEnumerable<PitWork> Works => new PitWork?[] { press, power, gas }.OfType<PitWork>();
+    public IEnumerable<PitWork> Works => new PitWork?[] { press, power, gas, dredger }.OfType<PitWork>();
 
     /// <summary>Every good that could ever lie at such a pit to be carried off, the best first.</summary>
     public IEnumerable<ThingDef> Goods => new[] { gas?.makes, press?.makes, good }.OfType<ThingDef>();
@@ -61,6 +63,8 @@ public class PhobosPitExtension : DefModExtension
     public string worksPicture = "";
     /// <summary>The same with a gas works among them (0.17.0); without one, the mark above.</summary>
     public string gasPicture = "";
+    /// <summary>The same with a dredger in it (0.18.0), whatever else stands there.</summary>
+    public string dredgerPicture = "";
 
     /// <summary>What bare faces and a fire in them go by, for a good that burns (0.14.0). None for stone or ore.</summary>
     public PitFireFigures? fire;
