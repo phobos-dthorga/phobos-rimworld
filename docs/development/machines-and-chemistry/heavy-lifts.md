@@ -1,8 +1,8 @@
 # Cranes, heavy parts and the stockyard: the design of slices hm-s5 and hm-s3 (30 Dec 2026)
 
-**Status (31 Dec 2026):** the stockyard is built (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1); the rest is designed; rows HM230 to HM259. **Designed:** a carriage on rails, a gantry crane, a
-travelling hoist, a stacker over the stockyard (hm-s5, five pieces); true heavy parts, and heavy stages in a build (hm-s3, three
-pieces). **Waits on:** the crane's pictures, the low loader (ll-s1) for one piece, and the owner's go.
+**Status (31 Dec 2026):** built: the stockyard (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1), and heavy parts with their gang and heavy stages (hm-s3.1 and
+hm-s3.3: Framework 0.1043.0). Rows HM230 to HM259. **Designed only:** a carriage on rails, a gantry crane, a travelling hoist and a stacker over the stockyard (hm-s5), and the low
+loader's deck (hm-s3.2). **Waits on:** the crane's pictures, the low loader (ll-s1), and the owner's go for each.
 
 **What this is:** the full design of "Machines on rails" and "Plants that go up in stages, with heavy lifts" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM23, HM24 and HM29 to HM32 there). They are
@@ -110,6 +110,22 @@ Built without its stacker, as HM254 allows: "without one, hands work the loading
 | HM244 | **Bought, it comes to the map's edge** and stays there until moved. The trader's own beasts brought it that far | **Stops** a rotor appearing in a storeroom | None |
 | HM245 | **It weathers nothing and is hard to destroy** [A]. A part left in the yard for a year is still good | **Stops** it being a thing to babysit: the fifth line of the "no factory floors" test ([cement](kiln-and-cement.md#the-no-factory-floors-test)) | None |
 
+### Heavy parts as built (hm-s3.1, 31 Dec 2026)
+
+The owner's go is the card of 31 Dec 2026. No part ships with the rule: **each comes with the first thing that wants it**, the arc furnace's shell ring first. Every figure is [A].
+
+- **Four people, up to eight**: four move it a cell in 3 seconds, eight in half that. They wait an hour for the rest to come, then rest an hour before they are asked again. It is
+  hauling, ahead of ordinary hauling, or a gang would never gather on a map with stacks lying about.
+- **It goes by itself to a build in stages that waits for it**, as builders fetch other goods. "Move it" sends it anywhere else, and "Leave it here" keeps it where it is.
+- **It stops where it is when they leave**, between two cells if need be, and goes on from there.
+- **On a vehicle (HM242)**: a gang rolls it to any standing vehicle of the colony with the weight to spare. This came now, not with hm-s3.2, since the dredger's parts travel by
+  road; hm-s3.2 keeps the low loader's own deck. **Unloading is the vehicle's own**, so one person sets it down beside the vehicle.
+- **Another mod's lifter (HM243)**: somebody in a walker of the Exosuit Framework counts as a whole gang. The flat car waits for Trains of the Rim to reach 1.7.
+- **Bought (HM244)**, a trader's beast sets it down beside the caravan, wherever that has stopped, because the game does so with everything bought [code]. The design said the map's
+  edge; no patch of ours moves it there.
+- **The game's own caravan window does not list it**, as it lists only what one person can haul [code]. A vehicle is the way to take one across the world.
+- **It has no storage category**, or the game would call it storable and one person would carry it to a stockpile [code].
+
 ## Heavy stages in a build (hm-s3.3; HM246 to HM249)
 
 | Row | What | Lets, stops, changes, who notices | Risk |
@@ -118,6 +134,14 @@ Built without its stacker, as HM254 allows: "without one, hands work the loading
 | HM247 | **Without one: jacks and timber.** Two and a half times the work, and 60 wood [A]. The pane shows both ways and their days before the first hand is lifted | **Lets** a colony with no crane still build, and feel what it lacks [O] | None |
 | HM248 | **Who uses it first**: the blast furnace (HM199, HM200), then the rotary kiln, the cooling tower and the arc furnace. **The submarine's stages gain it only for boats begun after it ships** | **Changes** the yard's days. A build under way keeps its terms | None |
 | HM249 | **Others know of it while it is built**, as they learn of the submarine [code, `NoticedWorks`] | **Noticed by** visitors with a line of sight, and from orbit | None |
+
+### Heavy stages as built (hm-s3.3, 31 Dec 2026)
+
+- **A stage says `heavy`**, and the frame's pane shows both ways with their days before anybody lifts a hand.
+- **The jacks' 60 wood is brought like any other good**, and is used up with the stage. If a crane comes within reach before work begins, the wood already there stays for a later stage or
+  comes back with the rest.
+- **No crane exists yet**: `IPhobosHeavyCrane` is where one will answer (hm-s5.2).
+- **No stage of ours is heavy yet.** The arc furnace's is the first; the submarine's stages do not change for a boat already begun (HM248).
 
 ## The four questions, for the whole
 
@@ -155,9 +179,9 @@ item picture**, drawn large.
 | hm-s5.3 | The travelling hoist | hm-s5.1 |
 | hm-s5.4 | The stockyard, its loading end, and coal that warms in the heap | -; built |
 | hm-s5.5 | The stacker and its crusher over the stockyard | hm-s5.1 |
-| hm-s3.1 | Heavy parts, the gang, other mods' lifters | - |
+| hm-s3.1 | Heavy parts, the gang, other mods' lifters | -; built |
 | hm-s3.2 | Heavy parts on the low loader's deck | hm-s3.1, ll-s1 |
-| hm-s3.3 | Heavy stages in a build | hm-s3.1; useful before the crane, by jacks and timber |
+| hm-s3.3 | Heavy stages in a build | hm-s3.1; useful before the crane, by jacks and timber; built |
 
 **hm-s3 no longer waits for ll-s1 as a whole**: only hm-s3.2 does. Neither slice waits for hm-s15's paid trials, since the parts by
 data are built (Framework 0.1015.0).

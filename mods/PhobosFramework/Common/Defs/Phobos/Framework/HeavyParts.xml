@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Heavy parts (docs/development/machines-and-chemistry/heavy-lifts.md, HM240 to HM245). A part of yours takes this parent and gives its name, its picture (drawn large:
+       its own item picture), its Mass in kilograms, its MarketValue and its techLevel. It is an item with no category and on no hauling list, so nobody stores it or
+       carries it alone. No part is here: each comes with the first thing that wants it. Gang and pace are HeavyPartRule's, authored. -->
+  <ThingDef Name="PhobosHeavyPartBase" Abstract="True">
+    <thingClass>Phobos.Framework.Buildings.PhobosHeavyPart</thingClass>
+    <category>Item</category>
+    <!-- Drawn each frame while on screen, since it slides from cell to cell; there are few. -->
+    <drawerType>RealtimeOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <useHitPoints>true</useHitPoints>
+    <rotatable>false</rotatable>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <resourceReadoutPriority>Uncounted</resourceReadoutPriority>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <Beauty>-4</Beauty>
+      <Flammability>0</Flammability>
+      <!-- A part left out for a year is still good (HM245). -->
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeavyPart" />
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>PhobosFramework_RollHeavyPart</defName>
+    <driverClass>Phobos.Framework.Buildings.JobDriver_PhobosHeavyPart</driverClass>
+    <reportString>rolling TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <!-- Hauling, before general hauling: a gang never gathers if each first clears every stack on the map. Skipped at once on a map with no part. -->
+  <WorkGiverDef>
+    <defName>PhobosFramework_RollHeavyPart</defName>
+    <label>roll heavy parts</label>
+    <giverClass>Phobos.Framework.Buildings.WorkGiver_PhobosHeavyPart</giverClass>
+    <workType>Hauling</workType>
+    <verb>roll</verb>
+    <gerund>rolling</gerund>
+    <priorityInType>90</priorityInType>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

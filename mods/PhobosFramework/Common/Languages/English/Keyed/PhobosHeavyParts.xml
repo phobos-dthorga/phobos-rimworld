@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Heavy parts and the gang that rolls them (docs/development/machines-and-chemistry/heavy-lifts.md, HM240 to HM245). -->
+  <PhobosHeavy_Move>Move it</PhobosHeavy_Move>
+  <PhobosHeavy_MoveDesc>Choose a place, or a building being built in stages that waits for this. {GANG} people or more roll it there together on timber, a few seconds for each square. Haulers do it, and stop where they are if they are called away.</PhobosHeavy_MoveDesc>
+  <PhobosHeavy_MoveDescCarrier>Choose a place, a vehicle to load it on, or a building being built in stages that waits for this. {GANG} people or more roll it there together on timber, a few seconds for each square. Haulers do it, and stop where they are if they are called away.</PhobosHeavy_MoveDescCarrier>
+  <PhobosHeavy_Stop>Leave it here</PhobosHeavy_Stop>
+  <PhobosHeavy_StopDesc>It stays where it is until you order it moved again, even if a building waits for it.</PhobosHeavy_StopDesc>
+  <PhobosHeavy_Ordered>{PART}: haulers will roll it there, once {GANG} of them are free.</PhobosHeavy_Ordered>
+  <PhobosHeavy_NoRoomThere>There is no clear ground there for it to stand on.</PhobosHeavy_NoRoomThere>
+  <PhobosHeavy_NoWay>{PART}: there is no way to roll it there.</PhobosHeavy_NoWay>
+  <PhobosHeavy_Stands>{PART} stands where you wanted it.</PhobosHeavy_Stands>
+  <PhobosHeavy_Set>{PART} has reached {BUILD}.</PhobosHeavy_Set>
+  <PhobosHeavy_Aboard>{PART} is aboard {CARRIER}.</PhobosHeavy_Aboard>
+  <PhobosHeavy_NotTaken>{CARRIER} could not take {PART}.</PhobosHeavy_NotTaken>
+  <PhobosHeavy_TooFew>needs {GANG} haulers together, and {FREE} could come</PhobosHeavy_TooFew>
+  <PhobosHeavy_ComesWithGang>waits for {PART}, which a gang of haulers must roll here</PhobosHeavy_ComesWithGang>
+  <PhobosHeavy_ThePlace>the place you chose</PhobosHeavy_ThePlace>
+  <PhobosHeavy_InspectWeight>{KILOGRAMS} kg: too heavy to carry. {GANG} people roll it on timber.</PhobosHeavy_InspectWeight>
+  <PhobosHeavy_InspectRolling>Rolling to {GOAL}: {HERE} people at it, about {HOURS} hours left.</PhobosHeavy_InspectRolling>
+  <PhobosHeavy_InspectWaits>Bound for {GOAL}: {HERE} of {GANG} people are here.</PhobosHeavy_InspectWaits>
+  <PhobosHeavy_InspectTooFew>Bound for {GOAL}: needs {GANG} haulers who are awake and free, and there are {FREE}.</PhobosHeavy_InspectTooFew>
+  <PhobosHeavy_CardLabel>Weight</PhobosHeavy_CardLabel>
+  <PhobosHeavy_CardValue>{KILOGRAMS} kg, moved by {GANG} or more</PhobosHeavy_CardValue>
+  <PhobosHeavy_CardDesc>Too heavy for one person to lift. At least {GANG} people roll it together on timber, and more of them roll it faster.</PhobosHeavy_CardDesc>
+</LanguageData>

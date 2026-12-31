@@ -24,20 +24,24 @@ public sealed class StagedWork
     readonly Func<IReadOnlyList<PhobosMapStage>> stages;
     readonly Func<float> workScale;
     readonly Func<int> before, whole;
+    readonly Func<bool> craneReaches;
 
     int done;
     float share;
     Dictionary<ThingDef, int> brought = new();
+    bool jacked; // the heavy stage under way was begun by jacks and timber, so their wood is used up with it
 
     /// <param name="stages">The stages, read each time, so a changed Def is met at once.</param>
     /// <param name="workScale">The pace the player set.</param>
     /// <param name="before">How many stages of the same build stood before these, for the player's count; none by default.</param>
     /// <param name="whole">How many stages the whole build has; by default those before and these.</param>
-    public StagedWork(Func<IReadOnlyList<PhobosMapStage>> stages, Func<float> workScale, Func<int>? before = null, Func<int>? whole = null)
+    /// <param name="craneReaches">Whether a crane can work over it now (HM246); by default none does.</param>
+    public StagedWork(Func<IReadOnlyList<PhobosMapStage>> stages, Func<float> workScale, Func<int>? before = null, Func<int>? whole = null, Func<bool>? craneReaches = null)
     {
         this.stages = stages;
         this.workScale = workScale;
         this.before = before ?? (static () => 0);
+        this.craneReaches = craneReaches ?? (static () => false);
         this.whole = whole ?? (() => this.before() + Count);
     }
 
@@ -56,13 +60,30 @@ public sealed class StagedWork
     public bool Ready => Stage != null && Missing().Count == 0;
     public bool Finished => StagedBuildRule.Finished(share);
 
-    float WorkOf(PhobosMapStage stage) => StagedBuildRule.StageWork(stage.personDays, workScale());
+    float WorkOf(PhobosMapStage stage) => WorkOf(stage, craneReaches());
+
+    float WorkOf(PhobosMapStage stage, bool crane) => StagedBuildRule.StageWork(HeavyPartRule.PersonDays(stage.personDays, stage.heavy, crane), workScale());
+
+    /// <summary>What a stage takes as it would be built now: its own goods, and the wood of its jacks where it is heavy and no crane reaches (HM247).</summary>
+    IEnumerable<(ThingDef what, int count)> CostOf(int at, bool crane)
+    {
+        PhobosMapStage stage = stages()[at];
+        int wood = HeavyPartRule.Wood(stage.heavy, crane, begun: at == done && share > 0f);
+        foreach (ThingDefCountClass cost in stage.cost)
+        {
+            bool timber = cost.thingDef == ThingDefOf.WoodLog;
+            yield return (cost.thingDef, cost.count + (timber ? wood : 0));
+            if (timber) wood = 0;
+        }
+        if (wood > 0) yield return (ThingDefOf.WoodLog, wood);
+    }
 
     /// <summary>Starts again from the first stage, with nothing brought.</summary>
     public void Restart()
     {
         done = 0;
         share = 0f;
+        jacked = false;
         brought.Clear();
     }
 
@@ -71,6 +92,7 @@ public sealed class StagedWork
     {
         Scribe_Values.Look(ref done, saveAs + "_Done");
         Scribe_Values.Look(ref share, saveAs + "_Share");
+        Scribe_Values.Look(ref jacked, saveAs + "_Jacked");
         Scribe_Collections.Look(ref brought, saveAs + "_Brought", LookMode.Def, LookMode.Value);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         brought ??= new Dictionary<ThingDef, int>();
@@ -83,11 +105,11 @@ public sealed class StagedWork
     public List<(ThingDef what, int count)> Missing()
     {
         var missing = new List<(ThingDef, int)>();
-        if (Stage is not { } stage) return missing;
-        foreach (ThingDefCountClass cost in stage.cost)
+        if (Stage == null) return missing;
+        foreach ((ThingDef what, int count) in CostOf(done, craneReaches()))
         {
-            int left = cost.count - Has(cost.thingDef);
-            if (left > 0) missing.Add((cost.thingDef, left));
+            int left = count - Has(what);
+            if (left > 0) missing.Add((what, left));
         }
         return missing;
     }
@@ -96,9 +118,10 @@ public sealed class StagedWork
     public List<(ThingDef What, int Count)> StillWanted()
     {
         var wanted = new Dictionary<ThingDef, int>();
+        bool crane = craneReaches();
         for (int i = done; i < Count; i++)
-            foreach (ThingDefCountClass cost in stages()[i].cost)
-                wanted[cost.thingDef] = (wanted.TryGetValue(cost.thingDef, out int n) ? n : 0) + cost.count - (i == done ? Mathf.Min(cost.count, Has(cost.thingDef)) : 0);
+            foreach ((ThingDef what, int count) in CostOf(i, crane))
+                wanted[what] = (wanted.TryGetValue(what, out int n) ? n : 0) + count - (i == done ? Mathf.Min(count, Has(what)) : 0);
         return wanted.Where(static each => each.Value > 0).Select(static each => (each.Key, each.Value)).ToList();
     }
 
@@ -110,7 +133,9 @@ public sealed class StagedWork
     public bool Work(float amount)
     {
         if (Stage is not { } stage) return true;
-        share = StagedBuildRule.Advance(share, amount, WorkOf(stage));
+        bool crane = craneReaches();
+        if (stage.heavy && !crane) jacked = true;
+        share = StagedBuildRule.Advance(share, amount, WorkOf(stage, crane));
         return Finished;
     }
 
@@ -150,6 +175,13 @@ public sealed class StagedWork
             int left = Has(cost.thingDef) - cost.count;
             if (left > 0) brought[cost.thingDef] = left;
             else brought.Remove(cost.thingDef);
+        }
+        if (jacked)
+        {
+            int left = Has(ThingDefOf.WoodLog) - HeavyPartRule.JacksWood;
+            if (left > 0) brought[ThingDefOf.WoodLog] = left;
+            else brought.Remove(ThingDefOf.WoodLog);
+            jacked = false;
         }
         done++;
         share = 0f;
@@ -222,6 +254,15 @@ public sealed class StagedWork
             ? "PhobosStagedBuild_InspectWants".Translate(label, number, all, missing.Select(static m => m.count + " " + m.what.label).ToCommaList(useAnd: true).Named("MISSING")).Resolve()
             : "PhobosStagedBuild_InspectWorking".Translate(label, number, all, share.ToStringPercent().Named("DONE"),
                 (WorkOf(stage) * (1f - share) / StagedBuildRule.WorkPerPersonDay).ToString("0.#").Named("DAYS")).Resolve();
+        if (stage.heavy) yield return HeavyLine(stage);
         yield return "PhobosStagedBuild_InspectHands".Translate(hands.Named("HANDS"), stage.skill.Named("SKILL")).Resolve();
+    }
+
+    /// <summary>Both ways of setting a heavy stage, with what each costs, before anybody lifts a hand (HM247).</summary>
+    string HeavyLine(PhobosMapStage stage)
+    {
+        static string Days(float work) => (work / StagedBuildRule.WorkPerPersonDay).ToString("0.#");
+        NamedArgument with = Days(WorkOf(stage, crane: true)).Named("CRANE"), without = Days(WorkOf(stage, crane: false)).Named("JACKS"), wood = HeavyPartRule.JacksWood.Named("WOOD");
+        return (craneReaches() ? "PhobosStagedBuild_HeavyByCrane".Translate(with, without, wood) : "PhobosStagedBuild_HeavyByJacks".Translate(with, without, wood)).Resolve();
     }
 }

@@ -194,7 +194,8 @@
           "id": "hm-s3.1",
           "name": "Heavy parts, the gang that moves them, and other mods' lifters",
           "rows": ["HM240", "HM241", "HM243-HM245"],
-          "touches": ["src/PhobosFramework/Buildings/", "mods/PhobosChemistry/", "config/trade-stock.json"]
+          "touches": ["src/PhobosFramework/Buildings/", "mods/PhobosChemistry/", "config/trade-stock.json"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1043.0"}]
         },
         {
           "id": "hm-s3.2",
@@ -206,7 +207,8 @@
           "id": "hm-s3.3",
           "name": "Heavy stages in a build, set by a crane or by jacks and timber (after hm-s3.1)",
           "rows": ["HM246-HM249"],
-          "touches": ["src/PhobosFramework/Buildings/"]
+          "touches": ["src/PhobosFramework/Buildings/"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1043.0"}]
         }
       ]
     },

@@ -24,7 +24,7 @@ Each waits for the owner's go unless its status says otherwise.
 - [Steam and heat for a works](works-heat.md) (30 Dec 2026): a heat ledger, boiler, cooling tower, powerhouse: HM100-HM135. Built, but for HM133.
 - [The cell hall](cell-hall.md) (30 Dec 2026): chlorine, caustic and hydrogen from brine, membrane or mercury: HM140-HM179. Designed.
 - [The blast furnace chain](blast-furnace.md) (30 Dec 2026): retort, ore, furnace, campaign, two steelworks: HM180-HM229. Designed.
-- [Cranes, heavy parts and the stockyard](heavy-lifts.md) (30 Dec 2026): a gantry on rails, true heavy loads: HM230-HM259. Only the stockyard is built.
+- [Cranes, heavy parts and the stockyard](heavy-lifts.md) (30 Dec 2026): a gantry on rails, heavy loads: HM230-HM259. Yard, heavy parts and stages built.
 - [The rotary kiln and cement](kiln-and-cement.md) (30 Dec 2026): cement in place of steel, the factory floors test: HM270-HM297. Designed.
 - [The arc furnace and the forging press](arc-furnace-and-press.md) (30 Dec 2026): scrap to billet to forgings: HM300-HM325. Designed.
 - [Running a works](running-a-works.md) (30 Dec 2026): each plant's book, a flow sheet, control room, turnarounds: HM330-HM358. Built, the control desk last.

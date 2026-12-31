@@ -80,12 +80,42 @@ Each stage:
 | `cost` | The goods it takes, brought before its work begins |
 | `personDays` | Its work, in days of one ordinary builder who works half of each day (6) |
 | `skill` | The Construction skill its builders need (0) |
+| `heavy` | `true` where a great piece is set in this stage. With a crane that reaches the site it takes its written work; without one, two and a half times that and 60 wood (false) |
 | `hitPoints` | How hard it is to undo (500). A hit takes work off the stage under way, never off a finished one |
 | `graphicData` | A picture from the moment the stage stands, in place of the game's frame look, until a later stage's picture. **The last stage's is never seen**: the frame has turned into the ship by then |
 
 `picture` and `makes` are for places on the world map. Leave them out.
 
 **A frame needs no dock.** Give one a `designationCategory` and `becomes`, and it is a building built in stages anywhere, such as a power station.
+
+## A part too heavy to carry
+
+**One person carries anything the game calls an item, whatever it weighs.** A part with the parent `PhobosHeavyPartBase` (Framework 0.1043.0) is different: four haulers or more
+roll it together, to a place you choose, onto a vehicle, or by themselves to a build in stages whose `cost` names it.
+
+```xml
+<ThingDef ParentName="PhobosHeavyPartBase">
+  <defName>YourMod_BoilerDrum</defName>
+  <label>boiler drum</label>
+  <description>A drum of riveted plate, too heavy for one person to lift.</description>
+  <graphicData>
+    <texPath>YourMod/BoilerDrum</texPath>
+    <graphicClass>Graphic_Single</graphicClass>
+    <drawSize>(2, 2)</drawSize>
+  </graphicData>
+  <techLevel>Industrial</techLevel>
+  <statBases>
+    <Mass>1800</Mass>
+    <MarketValue>900</MarketValue>
+  </statBases>
+</ThingDef>
+```
+
+- **Give it no `thingCategories`, and never make it haulable**: either would let one person carry it off. The log says so at every start if you do.
+- **It takes up one cell**, however large it is drawn.
+- **Its gang and pace** are fields of `Phobos.Framework.Buildings.CompProperties_PhobosHeavyPart`: `gang` (4), `mostHands` (8) and `ticksPerCell` (180).
+- **Made at a bench**, it is left beside the bench. Bought from a caravan, it is set down beside the trader.
+- **A crane of your own** is a building whose class or comp implements `IPhobosHeavyCrane` and is entered in `MapRegistry<IPhobosHeavyCrane>`. No mod of ours has one yet.
 
 ## The ship
 

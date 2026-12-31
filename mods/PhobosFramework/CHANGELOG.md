@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1043.0] - 2026-12-31 - Draft
+
+Parts too heavy for one person, and build stages that set one: slice hm-s3.1 and slice hm-s3.3 (docs/development/machines-and-chemistry/heavy-lifts.md, HM240 to HM249), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press". Nothing in the game uses them yet: the first is D'thorga Chemistry's arc furnace. The gang, its pace and the jacks' cost are authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A heavy part is rolled by a gang.** Four haulers or more move it together on timber, a few seconds for each square, and up to eight make it quicker. It goes by itself to a building that waits for it, and "Move it" sends it anywhere else.
+- **A vehicle with weight to spare carries one across the world.** The gang rolls the part up to it. Somebody in a walker of the Exosuit Framework moves a part alone.
+- **A heavy stage of a building goes up by jacks and timber.** That takes two and a half times the work and 60 wood. The building says so, with the days, before anybody starts. A crane will spare both, once there is one.
+
+### For modders
+
+- **PhobosHeavyPartBase** is the parent of a part too heavy to carry, and a stage in PhobosStagedBuildExtension takes **heavy**. The guide to ships in a dock shows both. IPhobosHeavyCrane is for a crane of your own.
+
+### Save compatibility
+
+- Safe to update mid-game. A building already begun keeps its stages and what was brought. Before going back to an older version, use up or sell any heavy parts.
+
 ## [0.1042.0] - 2026-12-31 - Draft
 
 A small mend for D'thorga Medical's care sheet, slice sv-s26.1 (docs/development/medical/care-sheet.md). No setting is added, removed or given a new default.

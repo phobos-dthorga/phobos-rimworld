@@ -96,6 +96,9 @@ public class PhobosMapStage : SiteStage
     /// <summary>The stage's own picture once it stands, drawn in place of the game's frame look until a later stage's takes over; none until its art is drawn.
     /// A frame whose picture is a layout of parts (<see cref="PhobosPictureLayoutExtension"/>) needs none: its pieces wait for their stages.</summary>
     public GraphicData? graphicData;
+    /// <summary>A great piece is set in this stage (HM246): with a crane that reaches the site it takes its written work, and without one two and a half times that and 60 wood,
+    /// by jacks and timber.</summary>
+    public bool heavy;
 }
 
 /// <summary>
@@ -168,7 +171,8 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     static readonly PhobosStagedBuildExtension Fallback = new();
 
     public Building_PhobosStagedBuild() =>
-        work = new StagedWork(() => Stages.stages, () => Stages.workScale, whole: () => Stages.stages.Count + Stages.stagesAfter);
+        work = new StagedWork(() => Stages.stages, () => Stages.workScale, whole: () => Stages.stages.Count + Stages.stagesAfter,
+            craneReaches: () => HeavyCranes.Reach(this));
 
     /// <summary>How many stages stand.</summary>
     public int Done => work.Done;

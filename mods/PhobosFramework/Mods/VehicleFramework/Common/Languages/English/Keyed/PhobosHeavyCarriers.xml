@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Loading a heavy part on a vehicle (docs/development/machines-and-chemistry/heavy-lifts.md, HM242). -->
+  <PhobosHeavy_CarrierMoving>{CARRIER} must stand still to be loaded.</PhobosHeavy_CarrierMoving>
+  <PhobosHeavy_CarrierFull>{CARRIER} can take {ROOM} kg more, and {PART} weighs {KILOGRAMS} kg.</PhobosHeavy_CarrierFull>
+</LanguageData>

@@ -1131,6 +1131,14 @@
         "vehicle part"
       ],
       "why": "lessons in the game's Learning Helper with a button to their guide page (Framework 0.1039.0): six mods' lessons are data, so the one place that offers them must be here. Unused, it costs one look over at most twelve short lists every few seconds, none with the game's Learning helper off, and it draws only under a lesson the player chose"
+    },
+    {
+      "path": "Buildings/HeavyParts.cs",
+      "mods": [
+        "plants part",
+        "vehicle part"
+      ],
+      "why": "parts too heavy for one person, and the gang that rolls them (Framework 0.1043.0): the builds in stages that want them are the core's, vehicles carry them away, and D'thorga Chemistry's arc furnace, D'thorga Industry's dredger and D'thorga Submarines' next hull each bring a part. Unused, it costs one look by a hauler at an empty list"
     }
   ]
 }

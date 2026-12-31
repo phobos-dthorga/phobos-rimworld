@@ -36,10 +36,17 @@ public class WorkGiver_PhobosDeliverUpgradeMaterials : WorkGiver_Scanner
         if (BuildingWorks.At(thing, ready: false) is not { } work || thing.IsForbidden(pawn) || !pawn.CanReach(thing, PathEndMode.Touch, Danger.Some)) return null;
         List<(ThingDef what, int count)> missing = work.Missing();
         bool coming = false;
+        ThingDef? heavy = null;
         foreach ((ThingDef what, int count) in missing)
         {
             // Framework 0.958.3: less what others already carry here or have set out for. Before, three colonists each fetched the whole
             // amount, and two of them dropped theirs on the way. Several still bring a load too big for one.
+            // A heavy part comes with a gang (Buildings/HeavyParts.cs), never in one builder's arms.
+            if (Buildings.HeavyParts.IsHeavy(what))
+            {
+                heavy ??= what;
+                continue;
+            }
             int left = count - BuildingWorks.AlreadyComing(thing, pawn, what);
             if (left <= 0)
             {
@@ -55,7 +62,8 @@ public class WorkGiver_PhobosDeliverUpgradeMaterials : WorkGiver_Scanner
         }
         // Everything still missing is on its way in other hands: nothing to say, and nothing to do.
         if (coming) return null;
-        JobFailReason.Is("PhobosUpgrade_NoMaterial".Translate(missing[0].what.label.Named("MATERIAL")));
+        ThingDef lacks = missing.Find(line => line.what != heavy).what ?? heavy!;
+        JobFailReason.Is(lacks == heavy ? "PhobosHeavy_ComesWithGang".Translate(lacks.label.Named("PART")) : "PhobosUpgrade_NoMaterial".Translate(lacks.label.Named("MATERIAL")));
         return null;
     }
 }

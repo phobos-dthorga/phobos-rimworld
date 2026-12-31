@@ -11,6 +11,8 @@
   <PhobosStagedBuild_InspectWants>Stage {NUMBER} of {ALL}, {STAGE}: waits for {MISSING}.</PhobosStagedBuild_InspectWants>
   <PhobosStagedBuild_InspectWorking>Stage {NUMBER} of {ALL}, {STAGE}: {DONE} built, about {DAYS} days of one builder's work left.</PhobosStagedBuild_InspectWorking>
   <PhobosStagedBuild_InspectHands>Up to {HANDS} builders at once, Construction {SKILL} or better.</PhobosStagedBuild_InspectHands>
+  <PhobosStagedBuild_HeavyByJacks>A heavy stage. With no crane it goes up by jacks and timber: {JACKS} days of one builder's work and {WOOD} wood. A crane that reaches it makes that {CRANE} days and no wood.</PhobosStagedBuild_HeavyByJacks>
+  <PhobosStagedBuild_HeavyByCrane>A heavy stage, set by the crane: {CRANE} days of one builder's work. By jacks and timber it would be {JACKS} days and {WOOD} wood.</PhobosStagedBuild_HeavyByCrane>
 
   <!-- A great work that others notice (Framework 0.937.0; YD29). -->
 </LanguageData>
