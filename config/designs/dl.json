@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "dl",
+    "title": "A livelier dock: hulls that grow and water that runs",
+    "records": [
+      "docs/development/boats-and-submarines/dock-looks.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "dl-s1",
+      "name": "A build in stages grows ring by ring or part by part as its work is done, with an arc and sparks where its builders weld",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework/Buildings/",
+        "src/PhobosFramework/Effects/",
+        "src/PhobosFramework/Upgrades/PictureLayout.cs",
+        "src/PhobosFramework.Vehicles/Hulls/HullYard.cs",
+        "record: docs/development/boats-and-submarines/dock-looks.md"
+      ],
+      "go": {"date": "2026-12-31", "words": "The owner's go, 31 Dec 2026: parts 1 and 2 now"},
+      "rows": ["DL1-DL9"],
+      "tests": ["4121", "4122", "4123", "4124"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.1051.0"}]
+    },
+    {
+      "id": "dl-s2",
+      "name": "The dry dock's water: white water at the gate, a front of foam that moves smoothly, whirls over the pumps, and a wet floor that dries by warmth and wind",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Harbour/",
+        "src/PhobosFramework.Vehicles/Rules/",
+        "src/PhobosFramework/Effects/PhobosFx.cs",
+        "record: docs/development/boats-and-submarines/dock-looks.md"
+      ],
+      "go": {"date": "2026-12-31", "words": "The owner's go, 31 Dec 2026: parts 1 and 2 now"},
+      "rows": ["DL10-DL17"],
+      "tests": ["4125", "4126", "4127", "4128"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.1051.0"}]
+    },
+    {
+      "id": "dl-s3",
+      "name": "The dock's sounds, each with a sign you can see: horn, rushing water, pumps, welding and a ring set",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Harbour/",
+        "src/PhobosFramework/Effects/",
+        "record: docs/development/boats-and-submarines/dock-looks.md"
+      ],
+      "go": "waits",
+      "after": ["dl-s1", "dl-s2"],
+      "waits": ["the owner's go, card dl-dock-sounds", "a time when the graphics card is free, and the owner's picks"],
+      "rows": ["DL18-DL22"]
+    },
+    {
+      "id": "dl-s4",
+      "name": "Launch day: she lifts off the dock's floor as it fills, with the horn and a gathering at her side",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Harbour/",
+        "src/PhobosFramework.Vehicles/Hulls/",
+        "record: docs/development/boats-and-submarines/dock-looks.md"
+      ],
+      "go": "waits",
+      "after": ["dl-s2"],
+      "waits": ["the owner's go, card dl-launch-day"],
+      "rows": ["DL23-DL29"]
+    },
+    {
+      "id": "dl-s5",
+      "name": "A crane over the dock that hangs each ring over its seam",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Harbour/",
+        "record: docs/development/boats-and-submarines/dock-looks.md"
+      ],
+      "go": "waits",
+      "after": ["dl-s1"],
+      "waits": ["the owner's go, card dl-dock-crane", "the gantry crane, hm-s5.2, for the lean", "paid pictures"],
+      "rows": ["DL30-DL32"]
+    }
+  ]
+}

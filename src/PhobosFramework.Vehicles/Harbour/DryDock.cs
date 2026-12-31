@@ -182,6 +182,7 @@ public sealed class CompPhobosDryDock : ThingComp
     DockFacts facts; // not saved: a cache
     Thing? blocker; // not saved: a cache
     VehiclePawn? unbuilt; // not saved: a cache; the hull whose build is not finished
+    DockWaterLook? water; // not saved: looks only (Framework 0.1051.0); a floor that was wet as the game was saved is dry after a load
 
     public PhobosDryDockExtension Shape => parent.def.GetModExtension<PhobosDryDockExtension>() ?? Fallback;
     static readonly PhobosDryDockExtension Fallback = new();
@@ -225,6 +226,8 @@ public sealed class CompPhobosDryDock : ThingComp
         // With no gate to hold it the dock cannot stay full: its water is taken off at once [A, a simplification: the sea is not modelled running
         // out], and the player is told, so a stranded boat is never a silent surprise.
         int drained = DrainAtOnce(map);
+        water?.Gone(map);
+        water = null;
         if (drained > 0)
             Messages.Message("PhobosDryDock_GateLost".Translate(parent.LabelShort.Named("DOCK")), new TargetInfo(parent.Position, map), MessageTypeDefOf.NegativeEvent);
         MapRegistry<CompPhobosDryDock>.Remove(map, this);
@@ -365,7 +368,11 @@ public sealed class CompPhobosDryDock : ThingComp
     public override void CompTickRare()
     {
         base.CompTickRare();
-        if (pumping == DockPumping.Still || !parent.Spawned) return;
+        if (!parent.Spawned) return;
+        // It is told below of what the pumps move; until then it holds them for still, and its floor dries whatever they do.
+        water?.Rest();
+        water?.Look();
+        if (pumping == DockPumping.Still) return;
         Beacons();
         Forget();
         DockFacts f = Look();
@@ -405,11 +412,16 @@ public sealed class CompPhobosDryDock : ThingComp
         held = DockRefusal.None;
         bool flooding = pumping == DockPumping.Flooding;
         // Framework 0.785.0 (card wm-flow-sharing): the pace is what one job gets of the pump's flow; the gate runs one job, so it is the whole.
-        int cells = DryDockRule.Step((flooding ? FloodRate : DrainRate) * MachineWorkPower.Each(machine), GenTicks.TickRareInterval, ref carry);
+        float cellsPerHour = (flooding ? FloodRate : DrainRate) * MachineWorkPower.Each(machine);
+        int cells = DryDockRule.Step(cellsPerHour, GenTicks.TickRareInterval, ref carry);
         if (cells <= 0) return;
-        Move(cells, flooding);
+        int moved = Move(cells, flooding);
         Forget();
         DockFacts after = Look();
+        // While filling, the front runs on to where the next look's cells will be; the part of a cell carried over says how many those are.
+        float next = carry;
+        (water ??= new DockWaterLook(this)).Moved(flooding, after.FloodedCells,
+            flooding ? DryDockRule.Step(cellsPerHour, GenTicks.TickRareInterval, ref next) : moved, cellsPerHour, flooding ? Shape.floodCellsPerHour : Shape.drainCellsPerHour);
         if (rested) NoteCarriedOn(System.Math.Abs(after.FloodedCells - f.FloodedCells), flooding, powerToWork);
         if (flooding ? after.FloodedCells >= after.BasinCells : after.FloodedCells == 0) Finish();
     }
@@ -454,15 +466,17 @@ public sealed class CompPhobosDryDock : ThingComp
             if (changed >= cells) break;
             IntVec3 c = basin.At(row, column);
             if (!c.InBounds(map)) continue;
-            bool water = map.terrainGrid.TerrainAt(c) == shape.waterTerrain;
-            if (flooding && !water)
+            bool under = map.terrainGrid.TerrainAt(c) == shape.waterTerrain;
+            if (flooding && !under)
             {
                 map.terrainGrid.SetTempTerrain(c, shape.waterTerrain);
+                water?.Covered(row, column);
                 changed++;
             }
-            else if (!flooding && water)
+            else if (!flooding && under)
             {
                 map.terrainGrid.RemoveTempTerrain(c);
+                (water ??= new DockWaterLook(this)).Bared(row, column);
                 changed++;
             }
         }
@@ -479,6 +493,7 @@ public sealed class CompPhobosDryDock : ThingComp
         Forget();
         SetDraw();
         DockFacts f = Look();
+        water?.Settled(f.FloodedCells);
         if (flooding)
         {
             Messages.Message("PhobosDryDock_Flooded".Translate(parent.LabelShort.Named("DOCK")), parent, MessageTypeDefOf.PositiveEvent);

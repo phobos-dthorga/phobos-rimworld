@@ -32,8 +32,8 @@ public sealed partial class VehicleMotionFx
 
     static FleckDef? wakeLine;
     static FleckDef? waterRipple;
-    static FleckDef WakeLine => wakeLine ??= DefDatabase<FleckDef>.GetNamedSilentFail("PhobosFleck_WakeLine") ?? Rut;
-    static FleckDef WaterRipple => waterRipple ??= DefDatabase<FleckDef>.GetNamedSilentFail("WaterRipple") ?? FleckDefOf.DustPuff;
+    internal static FleckDef WakeLine => wakeLine ??= DefDatabase<FleckDef>.GetNamedSilentFail("PhobosFleck_WakeLine") ?? Rut;
+    internal static FleckDef WaterRipple => waterRipple ??= DefDatabase<FleckDef>.GetNamedSilentFail("WaterRipple") ?? FleckDefOf.DustPuff;
     static PhobosWakeFxRulesDef Wake => PhobosWakeFxRulesDef.Rules;
 
     /// <summary>The look a dev action chose for this session, over the rules' own; null keeps the rules'.</summary>

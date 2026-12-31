@@ -93,6 +93,15 @@ public interface IFxDrawn
 }
 
 /// <summary>
+/// A source that shows itself over more ground than its own cell (Framework 0.1051.0: a dry dock's basin, 49 cells from its gate): it is worked and drawn while
+/// any of that ground is on screen. A source without this is, while its own cell is.
+/// </summary>
+public interface IFxCovers
+{
+    CellRect Covers { get; }
+}
+
+/// <summary>
 /// A soft glow drawn straight to the screen for one frame (Framework 0.326.0, slice 3: lamps, beacons, flares): the game's own fire glow
 /// picture, tinted, through its additive glow shader, on the layer above the night's darkness, so a lamp shines at night as a lamp does.
 /// No picture of ours.
@@ -248,6 +257,28 @@ public sealed class MapComponent_PhobosFx : MapComponent
         lamps.Remove(thing);
     }
 
+    /// <summary>Takes a thing's source away and leaves the lamps and puffs held on it (Framework 0.1051.0: a dock whose water is still, its beacons its own).</summary>
+    public void DropSource(Thing thing)
+    {
+        sources.Remove(thing);
+        drawn.Remove(thing);
+    }
+
+    readonly HeldWelds welds = new();
+
+    /// <summary>Keeps a weld burning where a worker is at a building (<see cref="WeldLook"/>); true when it was not burning already.</summary>
+    public bool HoldWeld(Thing welder, Vector3 at, int ticks) => welds.Hold(welder, at, ticks);
+
+    /// <summary>A weld that burns by itself for a while, as along a seam.</summary>
+    public void FlashWeld(Vector3 at, float seed, int after, int ticks) => welds.Flash(at, seed, after, ticks);
+
+    /// <summary>Whether a source is on screen: any of the ground it covers, or its thing's own cell.</summary>
+    static bool OnScreen(CellRect view, Thing thing, object source) =>
+        source is IFxCovers wide ? view.Overlaps(wide.Covers) : view.Contains(thing.Position);
+
+    /// <summary>Whether a point of this map is on screen now.</summary>
+    public bool Visible(Vector3 at) => map == Find.CurrentMap && Find.CameraDriver.CurrentViewRect.ExpandedBy(4).Contains(at.ToIntVec3());
+
     sealed class HeldLamp
     {
         public object key = null!;
@@ -317,7 +348,7 @@ public sealed class MapComponent_PhobosFx : MapComponent
     /// <summary>Makes <paramref name="count"/> flecks at once at a point on the map (a chipper's chute, a vent), if it is on screen.</summary>
     public void BurstAt(Vector3 at, FxEmission emission, int count)
     {
-        if (count <= 0 || emission.def == null || map != Find.CurrentMap || !Find.CameraDriver.CurrentViewRect.ExpandedBy(4).Contains(at.ToIntVec3())) return;
+        if (count <= 0 || emission.def == null || !Visible(at)) return;
         downwind = PhobosWind.Downwind(map);
         for (int i = 0; i < count; i++) MakeAt(at, 0f, emission);
     }
@@ -333,6 +364,7 @@ public sealed class MapComponent_PhobosFx : MapComponent
     {
         if (map != Find.CurrentMap) return;
         if (lamps.Count > 0) DrawLamps();
+        if (welds.Any) welds.Draw(Find.CameraDriver.CurrentViewRect.ExpandedBy(4));
         if (drawn.Count == 0) return;
         CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(4);
         drawScratch.Clear();
@@ -344,7 +376,7 @@ public sealed class MapComponent_PhobosFx : MapComponent
                 drawn.Remove(thing);
                 continue;
             }
-            if (!view.Contains(thing.Position)) continue;
+            if (!OnScreen(view, thing, drawn[thing])) continue;
             try
             {
                 drawn[thing].Draw(map);
@@ -364,7 +396,7 @@ public sealed class MapComponent_PhobosFx : MapComponent
 
     public override void MapComponentTick()
     {
-        if (Find.TickManager.TicksGame % PassTicks != 0 || map != Find.CurrentMap || (holds.Count == 0 && sources.Count == 0)) return;
+        if (Find.TickManager.TicksGame % PassTicks != 0 || map != Find.CurrentMap || (holds.Count == 0 && sources.Count == 0 && !welds.Any)) return;
         madeThisPass = 0;
         inPass = true;
         try
@@ -394,6 +426,7 @@ public sealed class MapComponent_PhobosFx : MapComponent
         downwind = PhobosWind.Downwind(map);
         CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(4);
         int now = Find.TickManager.TicksGame;
+        if (welds.Any) welds.Throw(this, view);
         if (holds.Count > 0)
         {
             scratch.Clear();
@@ -426,7 +459,7 @@ public sealed class MapComponent_PhobosFx : MapComponent
                     sources.Remove(thing);
                     continue;
                 }
-                if (!view.Contains(thing.Position)) continue;
+                if (!OnScreen(view, thing, sources[thing])) continue;
                 try
                 {
                     sources[thing].Emit(map, PassTicks);

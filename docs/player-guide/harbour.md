@@ -94,6 +94,8 @@ with a shipyard (D'thorga Industry).
 - **Close the gate and drain**: the pumps empty it from the head toward the gate, about **45 cells an hour**, so about 12 hours, drawing
   **2,000 W** while they work. A boat left in the dock settles on the floor, and **cannot move until it is flooded again**.
 - **Stop the pumps**: the water stays as it is.
+- **You can see which way it goes**: amber beacons at the gate, white water and a front of foam as it fills, two whirls inside the gate as it empties. If the
+  water lies still, the pumps are held: select the gate to read why. The bare floor stays dark until it dries, fastest in warm wind and never in rain.
 
 **It will not flood**, and the button says why, while any of these is so:
 
@@ -110,7 +112,7 @@ comes true, with a message, and goes on once it is put right. Draining needs onl
 
 **Ships are built in it too**: the gate has a **Lay down** button for each ship your mods let you build in stages, such as
 [the strategic submarine](strategic-submarine.md). The button is grey, and says why, where the dock is too small or the research is not done. One
-ship is built at a time.
+ship is built at a time. She grows ring by ring as the work is done, with sparks where people weld.
 
 **The gate's hydraulics** work its sluices and rams. While the pumps work, the oil warms (it runs hot only in
 weather over about 37 °C), dirties its filter and ages its hoses.

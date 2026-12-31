@@ -25,9 +25,6 @@ public sealed partial class VehicleMotionFx
     /// <summary>Where mechanics weld it now, and each one's flicker seed (FX31). Derived at each pass.</summary>
     readonly List<(Vector3 at, float seed)> welds = new();
 
-    static FleckDef? sparks;
-    static FleckDef Sparks => sparks ??= DefDatabase<FleckDef>.GetNamedSilentFail("MicroSparks") ?? FleckDefOf.DustPuff;
-
     // ---- FX29: indicators on a turn ----
 
     void LookAtIndicators(VehiclePawn v, bool onGround)
@@ -105,34 +102,19 @@ public sealed partial class VehicleMotionFx
             Vector3 toward = v.DrawPos - pawn.DrawPos;
             toward.y = 0f;
             Vector3 at = pawn.DrawPos + Vector3.ClampMagnitude(toward, 0.6f);
-            welds.Add((at, pawn.thingIDNumber % 97 * 1.37f));
+            welds.Add((at, WeldLook.SeedOf(pawn)));
         }
         if (welds.Count == 0 || MapComponent_PhobosFx.For(map) is not { } fx) return;
         PhobosVehicleFxRulesDef r = Rules;
         double density = FxRule.Density(VehicleFx.Level, false, r.lightShare);
-        foreach ((Vector3 at, float _) in welds)
-        {
-            int count = Mathf.Min(6, FxRule.Count(r.weldSparksPerHour * density, MapComponent_PhobosFx.PassTicks, Rand.Value));
-            FxEmission e = FxEmission.Of(Sparks, 0f, 0.8f);
-            e.spread = 0.1f;
-            e.speed = 1.2f;
-            for (int k = 0; k < count; k++) fx.MakeAt(at, 0f, e);
-        }
+        foreach ((Vector3 at, float _) in welds) WeldLook.Sparks(fx, at, r.weldSparksPerHour * density, FxRank.Motion);
         if (Seen.Wants("vehicles.fx-welding", v)) Seen.Note("vehicles.fx-welding", v, next?.props.label);
     }
 
     void DrawWelds(int now)
     {
         PhobosVehicleFxRulesDef r = Rules;
-        foreach ((Vector3 at, float seed) in welds)
-        {
-            // The arc's flicker comes from noise along the game's clock, never its random numbers: honest data, not dice.
-            float flicker = 0.35f + 0.65f * Mathf.PerlinNoise(now * 0.35f, seed);
-            Color colour = r.weldArc;
-            colour.a *= flicker;
-            PhobosGlow.DrawCore(at, r.weldArcSize * (0.6f + 0.4f * flicker), colour);
-            colour.a *= 0.4f;
-            PhobosGlow.DrawHalo(at, r.weldArcSize * 3f, colour);
-        }
+        // The arc is the one builders' welding shows too (Framework 0.1051.0).
+        foreach ((Vector3 at, float seed) in welds) WeldLook.DrawArc(at, seed, now, r.weldArcSize, r.weldArc);
     }
 }

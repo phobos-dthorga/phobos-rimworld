@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- How a dry dock's water looks as it comes and goes (D'thorga Framework 0.1051.0; docs/development/boats-and-submarines/dock-looks.md, DL10 to
+       DL17): white water at the gate, a line of foam along the water's front, whirls over the pumps, and a wet floor. Every figure is authored, a
+       look to tune by eye; rates are flecks a game hour. The flecks are the game's own. Unset fields keep the defaults in PhobosDockFxRulesDef. -->
+  <Phobos.VehicleSystems.PhobosDockFxRulesDef>
+    <defName>PhobosDockFxRules</defName>
+    <foam>(1, 1, 1, 0.55)</foam>
+    <shallows>(0.13, 0.2, 0.24, 0.6)</shallows>
+    <wet>(0.03, 0.05, 0.07, 0.42)</wet>
+    <edgeWidth>0.5</edgeWidth>
+    <edgePuffsPerHour>1600</edgePuffsPerHour>
+    <gatePuffsPerHour>2600</gatePuffsPerHour>
+    <gateSpeed>1.6</gateSpeed>
+    <ripplesPerHour>500</ripplesPerHour>
+    <whirls>2</whirls>
+    <whirlRadius>1</whirlRadius>
+    <whirlTurn>4</whirlTurn>
+  </Phobos.VehicleSystems.PhobosDockFxRulesDef>
+</Defs>

@@ -52,6 +52,98 @@
    "why": "Your decks are mostly heavy or concrete bridge already, so it works for you today. The shallows would need a second floor or a change to the game's water, for a saving few would notice.",
    "from": "docs/development/archive/strategic-submarine-yard.md",
    "asked": "2026-12-31"
+  },
+  {
+   "id": "dl-dock-sounds",
+   "question": "Shall the dry dock and the builders get their sounds?",
+   "context": "Five new sounds, made on this PC and picked by you: the dock's horn, rushing water, the pumps, welding, and a clang as a ring of a hull is set. Each one has a sign you can see, and those signs are built already: the amber beacons, the white water, the whirls, the arcs and the seam. They are quiet and heard only near by.",
+   "options": [
+    {
+     "id": "all",
+     "label": "Yes, all five",
+     "detail": "Made in one batch when you say the graphics card is free. You pick from three or four tries of each."
+    },
+    {
+     "id": "dock",
+     "label": "The dock's three only",
+     "detail": "Horn, water and pumps. Welding and the clang stay silent, so a yard that works for weeks is quiet."
+    },
+    {
+     "id": "not-now",
+     "label": "Not now",
+     "detail": "The looks stay as they are, without sound."
+    }
+   ],
+   "lean": "all",
+   "why": "Every sign is built, so the sounds are a small piece of work. The welding is the one that could wear on people over weeks, so it would be the quietest.",
+   "from": "docs/development/boats-and-submarines/dock-looks.md",
+   "asked": "2027-01-01",
+   "slices": [
+    "dl-s3"
+   ]
+  },
+  {
+   "id": "dl-launch-day",
+   "question": "Shall the day a hull first floats be a gathering?",
+   "context": "A button on the dock's gate, beside Open the gate: \"Launch her with a gathering\". People come to the dock's side as to a party while it fills, about three hours. She lifts off the floor with foam round her and the horn sounds. Her builders remember it well. Friendly visitors come too, and take word of her home. Flooding without it stays as it is.",
+   "options": [
+    {
+     "id": "as-designed",
+     "label": "Yes, with guests",
+     "detail": "Visitors on the map come and may think a little better of you, but their factions then know of her."
+    },
+    {
+     "id": "own-people",
+     "label": "Yes, your own people only",
+     "detail": "No guests, so nobody new learns of her by it."
+    },
+    {
+     "id": "looks",
+     "label": "Only the looks",
+     "detail": "She lifts off with foam and the horn. Nobody gathers."
+    },
+    {
+     "id": "not-now",
+     "label": "Not now",
+     "detail": "She floats as she does today."
+    }
+   ],
+   "lean": "as-designed",
+   "why": "Guests make it a choice and not only a show: a secret boat is launched with nobody there. It asks nothing of a player who does not press the button.",
+   "from": "docs/development/boats-and-submarines/dock-looks.md",
+   "asked": "2027-01-01",
+   "slices": [
+    "dl-s4"
+   ]
+  },
+  {
+   "id": "dl-dock-crane",
+   "question": "Which crane shall stand over the dry dock?",
+   "context": "A gantry crane 15 cells wide is designed already with the huge machines. It spans the dock, sets heavy pieces, and waits for its own go and its paid pictures. The dock's crane can be that one, or a smaller one of its own.",
+   "options": [
+    {
+     "id": "gantry",
+     "label": "The gantry crane",
+     "detail": "One crane for the dock and the yard. This part then only makes it hang each ring over the hull. No pictures of its own, but it waits until the gantry is built."
+    },
+    {
+     "id": "own",
+     "label": "A small crane of the dock's own",
+     "detail": "A jib crane on a 4 by 4 stand beside the dock, reaching 12 cells: about a third of the hull. Two paid pictures. It can come sooner."
+    },
+    {
+     "id": "none",
+     "label": "No crane at the dock",
+     "detail": "The builders set the rings by hand, as now."
+    }
+   ],
+   "lean": "gantry",
+   "why": "Two cranes that do the same work would be two prices for one thing, and the gantry reaches the whole hull.",
+   "from": "docs/development/boats-and-submarines/dock-looks.md",
+   "asked": "2027-01-01",
+   "slices": [
+    "dl-s5"
+   ]
   }
  ]
 }

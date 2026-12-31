@@ -257,8 +257,15 @@ public sealed class CompPhobosPictureLayout : ThingComp, ISteadyLook
 
     PhobosPictureLayoutExtension? Layout => layout ??= parent.def.GetModExtension<PhobosPictureLayoutExtension>()?.Source;
 
+    /// <summary>The parts of the stage under way, by their place among the pieces laid out, in the order they come, and how many of them stand (Framework 0.1051.0):
+    /// worked out again from the build, so not saved.</summary>
+    List<int> coming = new();
+    int arrived; // not saved, as above
+
     /// <summary>Whether any of it shows: while none does, the building draws what it would without a layout.</summary>
-    public bool AnyShown => shown.Any;
+    public bool AnyShown => shown.Any || arrived > 0;
+    /// <summary>Whether all that shows is what has come of a build's first stage with parts.</summary>
+    public bool FirstComing => !shown.Any && arrived > 0;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
@@ -266,14 +273,14 @@ public sealed class CompPhobosPictureLayout : ThingComp, ISteadyLook
         atWork = BuildingAtWork.On(parent);
         watchesState = Layout?.pieces.Exists(static piece => piece.when.Length > 0) == true;
         if (watchesState) MapRegistry<ISteadyLook>.Add(parent.Map, this);
-        shown.Clear();
+        Forget();
         Look();
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         if (watchesState) MapRegistry<ISteadyLook>.Remove(map, this);
-        shown.Clear();
+        Forget();
         base.PostDeSpawn(map, mode);
     }
 
@@ -294,7 +301,50 @@ public sealed class CompPhobosPictureLayout : ThingComp, ISteadyLook
         int standing = StagesStanding;
         bool changed = false;
         for (int i = 0; i < laid.pieces.Count; i++) changed |= shown.Set(i, laid.pieces.Count, laid.pieces[i].Shows(view, standing, InState));
+        List<int> next = Coming(laid, view, standing);
+        int stand = StageGrowthRule.Standing(ShareOfStage, next.Count);
+        changed |= stand != arrived || (stand > 0 && !next.SequenceEqual(coming));
+        coming = next;
+        arrived = stand;
         if (changed) parent.DirtyMapMesh(parent.Map);
+    }
+
+    void Forget()
+    {
+        shown.Clear();
+        coming.Clear();
+        arrived = 0;
+    }
+
+    float ShareOfStage => parent is Building_PhobosStagedBuild { AllBuilt: false } build ? build.StageShare : 0f;
+
+    /// <summary>The parts the stage under way brings, in the order they come; none on anything but a build in stages.</summary>
+    List<int> Coming(PhobosPictureLayoutExtension laid, UpgradeView view, int standing)
+    {
+        if (parent is not Building_PhobosStagedBuild { AllBuilt: false }) return new List<int>();
+        List<PlacedPiece> placed = laid.For(parent.Rotation).Placed;
+        IntVec2 size = parent.RotatedSize;
+        return StageGrowthRule.Order(placed, i => laid.pieces[placed[i].Piece] is { } line && line.stage == standing + 1 && line.Shows(view, standing + 1, InState), size.x > size.z);
+    }
+
+    /// <summary>After a bit of work: when another part of the stage under way is due, or a hit took one back, has the mesh made again.</summary>
+    /// <returns>The part that has just come, or null.</returns>
+    public PlacedPiece? Grow()
+    {
+        if (coming.Count == 0 || !parent.Spawned || Layout is not { } laid) return null;
+        int stand = StageGrowthRule.Standing(ShareOfStage, coming.Count);
+        if (stand == arrived) return null;
+        bool more = stand > arrived;
+        arrived = stand;
+        parent.DirtyMapMesh(parent.Map);
+        return more ? laid.For(parent.Rotation).Placed[coming[stand - 1]] : null;
+    }
+
+    bool HasCome(int placed)
+    {
+        for (int i = 0; i < arrived; i++)
+            if (coming[i] == placed) return true;
+        return false;
     }
 
     /// <summary>The stages that stand of a build in stages; of anything else, all there could be.</summary>
@@ -323,9 +373,10 @@ public sealed class CompPhobosPictureLayout : ThingComp, ISteadyLook
         PhobosPictureLayoutExtension.Laid whole = laid.For(parent.Rotation);
         Material sheet = laid.Sheet;
         int before = layer.GetSubMesh(sheet).verts.Count, due = 0;
-        foreach (PlacedPiece piece in whole.Placed)
+        for (int i = 0; i < whole.Placed.Count; i++)
         {
-            if (!shown.IsShown(piece.Piece)) continue;
+            PlacedPiece piece = whole.Placed[i];
+            if (!shown.IsShown(piece.Piece) && !HasCome(i)) continue;
             due++;
             // The game turns a plane clockwise by its angle; the layout's angles run anticlockwise.
             BuildingPlanes.Print(layer, parent, new Vector3((float)piece.X, 0f, (float)piece.Z), new Vector2((float)piece.Width, (float)piece.Height), sheet,
@@ -339,7 +390,7 @@ public sealed class CompPhobosPictureLayout : ThingComp, ISteadyLook
     /// what a player could tell apart: the stage, or the state.</summary>
     void NoteSeen(LayerSubMesh mesh, int before, int due, PhobosPictureLayoutExtension laid)
     {
-        string variant = parent is Building_PhobosStagedBuild build ? "stage " + build.Done
+        string variant = parent is Building_PhobosStagedBuild build ? "stage " + build.Done + (arrived > 0 ? " growing" : "")
             : laid.pieces.Where((piece, i) => piece.when.Length > 0 && shown.IsShown(i)).Select(static piece => piece.when).FirstOrDefault() ?? "plain";
         int printed = (mesh.verts.Count - before) / 4;
         float rise = 0f;

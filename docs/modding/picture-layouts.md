@@ -114,8 +114,8 @@ upgrade look with `replaces`**: use `with` and `without` on the pieces.
 
 ## Built in stages
 
-A [frame built in stages](ships-in-a-dock.md#the-frame) can show the layout of what it becomes. Each piece appears once its `stage` stands, so
-no stage needs a picture of its own:
+A [frame built in stages](ships-in-a-dock.md#the-frame) can show the layout of what it becomes. No stage needs a picture of its
+own. **A stage's pieces come one by one as it is worked**, along the building's long side, and all of them stand once it does (Framework 0.1051.0):
 
 <!-- from examples/DthorgaPictureExample/Defs/KilnFrame.xml -->
 ```xml

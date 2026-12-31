@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1051.0] - 2027-01-01 - Draft
+
+Livelier looks for hulls built in stages and for the dry dock: slice dl-s1 and slice dl-s2 (docs/development/boats-and-submarines/dock-looks.md, DL1 to DL17), on the owner's go of 31 Dec 2026. Every figure is the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A hull grows ring by ring while your people build it**, where its picture used to come all at once when a stage ended. So does anything else built in stages with a picture for each, and a machine drawn from parts gets them one by one.
+- **Builders weld at it**: a flickering arc and sparks where each one works, and along the seam as a new ring is set.
+- **A dry dock's water runs in and out.** White water bursts in at the gate and a front of foam moves up the dock. As the pumps empty it, two whirls turn inside the gate.
+- **The dock's floor stays wet for a while** once the water has gone. It dries fastest in warm wind, and not at all in rain.
+
+### Changed
+
+- **A bad hit on a hull being built takes a ring back**, so you can see what was lost.
+- **Building effects sets how much of this shows**, but for the rings, which always do.
+
+### For modders
+
+- **A stage's graphicData grows by itself**, a ring for each 3 cells of its length. Say welded false on a stage of brick or timber, and its builders show no sparks.
+- **A picture layout's pieces come one by one as their stage is worked.**
+- **An effect source may cover more ground than its own cell**, by IFxCovers, and is then drawn while any of it is on screen.
+- **BuildingFx.Weld and BuildingFx.Seam show welding at any building.** The dock's looks are in PhobosDockFxRulesDef.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Nothing new is saved. A dock saved half full goes on from where it was.
+
 ## [0.1050.0] - 2027-01-01 - Draft
 
 What D'thorga Chemistry 0.46.0's rotary kiln, cement mill and charcoal retort are made with: this mod's part of slice hm-s6.3, slice hm-s6.4, slice hm-s6.5 and slice hm-s14.2 (docs/development/machines-and-chemistry/kiln-and-cement.md and docs/development/machines-and-chemistry/blast-furnace.md), on the owner's go of 31 Dec 2026. One setting is added.

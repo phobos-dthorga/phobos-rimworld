@@ -83,7 +83,8 @@ Each stage:
 | `skill` | The Construction skill its builders need (0) |
 | `heavy` | `true` where a great piece is set in this stage. With a crane that reaches the site it takes its written work; without one, two and a half times that and 60 wood (false) |
 | `hitPoints` | How hard it is to undo (500). A hit takes work off the stage under way, never off a finished one |
-| `graphicData` | A picture from the moment the stage stands, in place of the game's frame look, until a later stage's picture. **The last stage's is never seen**: the frame has turned into the ship by then |
+| `welded` | `false` for a stage of brick, stone or timber: its builders then show no arc or sparks (true; Framework 0.1051.0) |
+| `graphicData` | The stage's picture, in place of the game's frame look, until a later stage's. It grows as the stage is worked, a ring for each 3 cells of its length, from its foot to its top (Framework 0.1051.0), so draw all stages at one `drawSize`. A `Graphic_Multi` comes whole at the end. **The last stage's is never seen**: the frame has turned into the ship by then |
 
 `picture` and `makes` are for places on the world map. Leave them out.
 

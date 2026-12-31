@@ -149,6 +149,35 @@ public static class BuildingFx
         Lamp(thing, key, lamp);
     }
 
+    /// <summary>How long a weld burns on after the last work at it, in ticks: past the longest wait between two looks at a builder far off (15).</summary>
+    const int WeldTicks = 40;
+
+    /// <summary>
+    /// A builder welding at a work built in stages (Framework 0.1051.0, DL7 of docs/development/boats-and-submarines/dock-looks.md): an arc where they meet it
+    /// and its sparks, for as long as this is asked again with each bit of work. Light thins the sparks and keeps the arc, Off shows neither.
+    /// </summary>
+    public static void Weld(Thing work, Pawn welder)
+    {
+        if (!Shown || !work.Spawned || !welder.Spawned || work.Map != Find.CurrentMap || MapComponent_PhobosFx.For(work.Map) is not { } fx) return;
+        Vector3 at = WeldLook.Meets(work, welder);
+        if (!fx.HoldWeld(welder, at, WeldTicks) || !fx.Visible(at)) return;
+        if (Seen.Wants("framework.weld", work, work.def.defName))
+            Seen.Note("framework.weld", work, welder.LabelShort, work.def.defName, new[] { new System.Collections.Generic.KeyValuePair<string, double>("full", Level == FxLevel.Full ? 1 : 0) });
+    }
+
+    /// <summary>The most arcs that run along a seam, how far apart they stand in cells, how long each burns and how long after the last, in ticks [A].</summary>
+    const int MostSeamArcs = 8, SeamArcTicks = 50, SeamArcEvery = 10;
+    const float SeamArcApart = 1.4f;
+
+    /// <summary>A seam welded from one point to another (DL8): arcs run along it, one after another. For a new ring or part of a work built in stages.</summary>
+    public static void Seam(Thing work, Vector3 from, Vector3 to)
+    {
+        if (!Shown || !work.Spawned || work.Map != Find.CurrentMap || MapComponent_PhobosFx.For(work.Map) is not { } fx) return;
+        int arcs = Mathf.Clamp(Mathf.RoundToInt((to - from).magnitude / SeamArcApart) + 1, 2, MostSeamArcs);
+        for (int i = 0; i < arcs; i++)
+            fx.FlashWeld(Vector3.Lerp(from, to, i / (arcs - 1f)), i * 7.3f + work.thingIDNumber % 31, i * SeamArcEvery, SeamArcTicks);
+    }
+
     /// <summary>White fog of the air's own water, carried slowly downwind (cold gas, liquid oxygen boiling off).</summary>
     public static FxEmission Fog(float perHour, float scale, FxRank rank)
     {
@@ -264,6 +293,11 @@ public class PhobosBuildingFxRulesDef : PhobosRulesDef
     // FX15 (0.811.0): a machine switched off to keep charge.
     public Color shedLamp = new(1f, 0.55f, 0.1f, 0.7f);
     public float shedSize = 0.28f;
+
+    // DL7 (0.1051.0): the arc and sparks where builders weld at a work built in stages, as the vehicles' own are (FX31).
+    public float weldSparksPerHour = 1500f;
+    public Color weldArc = new(0.75f, 0.85f, 1f, 0.9f);
+    public float weldArcSize = 0.9f;
 
     /// <summary>How far in from a building's edge its corner lamps stand, in cells.</summary>
     public float lampInset = 0.35f;

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework.Effects;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Upgrades;
@@ -21,6 +22,8 @@ namespace Phobos.Framework.Buildings;
 // - Its goods are hauled and its work is done by the Framework's own building-work jobs (IBuildingWork): several haulers bring goods and several
 //   builders share the one figure of work, as building upgrades do. The work is kept on the frame, not in ResumableWork, which forgets work left a
 //   day untouched: a stage's work must keep for a season.
+// - A stage's own picture grows ring by ring as its work is done, and builders weld at it (Framework 0.1051.0; StageGrowthRule, WeldLook;
+//   docs/development/boats-and-submarines/dock-looks.md). The map's mesh is made again once a ring, never once a tick.
 // - It draws as the game's own frames do (their underfield, corners and tiles, by how much of the whole build stands), printed into the map's mesh
 //   once and again only when another tile is due, so it costs nothing a frame. Once a stage with a picture of its own stands, that picture is drawn
 //   in place of the frame look (Framework 0.945.0: until then the tiles lay over it).
@@ -98,6 +101,8 @@ public class PhobosMapStage : SiteStage
     /// <summary>The stage's own picture once it stands, drawn in place of the game's frame look until a later stage's takes over; none until its art is drawn.
     /// A frame whose picture is a layout of parts (<see cref="PhobosPictureLayoutExtension"/>) needs none: its pieces wait for their stages.</summary>
     public GraphicData? graphicData;
+    /// <summary>Whether its builders weld at it (Framework 0.1051.0): an arc and sparks where they stand. False for a stage of brick, stone or timber.</summary>
+    public bool welded = true;
     /// <summary>A great piece is set in this stage (HM246): with a crane that reaches the site it takes its written work, and without one two and a half times that and 60 wood,
     /// by jacks and timber.</summary>
     public bool heavy;
@@ -172,6 +177,8 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
 
     int tilesPrinted = -1; // not saved: a cache of what the map's mesh shows
     GraphicData? picturePrinted; // not saved: a cache of what the map's mesh shows
+    int ringsPrinted; // not saved: a cache of what the map's mesh shows
+    int ringsStood = -1; // not saved: the rings at the last look, so a new one is known from one that stood before a load
     bool failedToGiveWay; // not saved: only keeps a try that fails again each hour out of the log's errors
     bool justFinished; // not saved: whether this try comes as the last stage finished, for the seen-in-play note of a later one
 
@@ -262,10 +269,17 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
 
     public bool Work(Pawn pawn, float amount)
     {
-        if (Stage == null) return true;
-        bool finished = work.Work(amount);
+        if (Stage is not { } stage) return true;
+        if (stage.welded) BuildingFx.Weld(this, pawn);
+        return Worked(stage, work.Work(amount));
+    }
+
+    /// <summary>After a bit of the stage's work: what of its picture is due comes, and the stage stands once it is done.</summary>
+    bool Worked(PhobosMapStage stage, bool finished)
+    {
         SetHitPoints();
         Redraw();
+        Grown(stage.welded);
         if (!finished) return false;
         FinishStage();
         return true;
@@ -277,6 +291,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         if (work.FinishStage() is not { } stage) return;
         SetHitPoints();
         Layout?.Look();
+        ringsStood = 0;
         Redraw();
         Messages.Message(work.StoodMessage(LabelShort, stage, last: AllBuilt && Stages.stagesAfter == 0),
             this, MessageTypeDefOf.PositiveEvent);
@@ -387,6 +402,8 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
         if (Stage is not { } stage || dinfo.Amount <= 0f) return;
         float lost = work.Hit(dinfo.Amount), share = work.Share;
         SetHitPoints();
+        // A hit that takes enough work back takes the last ring, or the last part of a layout, with it.
+        Layout?.Grow();
         Redraw();
         if (lost <= 0f) return;
         work.TellHit(this, lost);
@@ -422,13 +439,76 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     /// <summary>Its picture as a layout of parts, some of which wait for a stage (Framework 0.1015.0), where its Def has one: it has its own mesh made again.</summary>
     CompPhobosPictureLayout? Layout => GetComp<CompPhobosPictureLayout>();
 
-    /// <summary>The tiles of the frame look due now; none while a stage's own picture, or any part of its layout, is drawn in their place.</summary>
-    int TilesDue => PictureDue != null || Layout is { AnyShown: true } ? 0 : Mathf.CeilToInt(WholeShare * def.size.x * def.size.z * StagedFrameLook.TilesPerCell);
+    // ---- A stage's picture grows as it is worked (Framework 0.1051.0; docs/development/boats-and-submarines/dock-looks.md, DL1 to DL8) ----
 
-    /// <summary>Asks for the map's mesh again only when another of the frame's tiles is due, or its stage's picture changed.</summary>
+    /// <summary>The picture of the stage under way, where it has one that can be cut in rings: one picture that turns with the frame. Others come whole, as their
+    /// stage ends.</summary>
+    GraphicData? PictureComing => Layout == null && Stage?.graphicData is { } coming && coming.Graphic.ShouldDrawRotated ? coming : null;
+
+    static int RingsOf(GraphicData picture) => StageGrowthRule.Rings(Mathf.Max(picture.drawSize.x, picture.drawSize.y));
+
+    /// <summary>How many rings of the coming picture stand now.</summary>
+    int RingsDue => PictureComing is { } coming ? StageGrowthRule.Standing(work.Share, RingsOf(coming)) : 0;
+
+    /// <summary>A stretch of a picture between two of its rings, printed where the whole picture would have it.</summary>
+    void PrintRings(SectionLayer layer, GraphicData picture, int from, int to, int rings)
+    {
+        Graphic graphic = picture.Graphic;
+        Vector2 size = graphic.drawSize;
+        bool along = size.x > size.y;
+        (double middle, double length) = StageGrowthRule.Stretch(from, to, rings);
+        float m = (float)middle, l = (float)length, low = m - l / 2f + 0.5f;
+        float turned = Rotation.AsAngle;
+        Vector3 offset = Quaternion.AngleAxis(turned, Vector3.up) * (along ? new Vector3(m * size.x, 0f, 0f) : new Vector3(0f, 0f, m * size.y));
+        BuildingPlanes.Print(layer, this, offset + graphic.DrawOffset(Rotation), along ? new Vector2(size.x * l, size.y) : new Vector2(size.x, size.y * l),
+            graphic.MatAt(Rotation, this), turned, region: along ? new Rect(low, 0f, l, 1f) : new Rect(0f, low, 1f, l));
+    }
+
+    /// <summary>The rings that stand show the coming stage; the rest of the picture is still the last one, or the bare frame's ground.</summary>
+    void PrintGrowing(SectionLayer layer, GraphicData coming)
+    {
+        int rings = RingsOf(coming);
+        if (picturePrinted is not { } last) StagedFrameLook.PrintGround(layer, this);
+        else if (last.Graphic.ShouldDrawRotated) PrintRings(layer, last, ringsPrinted, rings, rings);
+        PrintRings(layer, coming, 0, ringsPrinted, rings);
+        if (Seen.Wants("framework.staged-build.ring", this, NumberOfStage))
+            Seen.Note("framework.staged-build.ring", this, Stage?.label, NumberOfStage, new[]
+                { new KeyValuePair<string, double>("rings", ringsPrinted), new KeyValuePair<string, double>("of", rings), new KeyValuePair<string, double>("share", work.Share) });
+    }
+
+    string NumberOfStage => (Done + 1).ToString();
+
+    /// <summary>After a bit of work: a part of its layout that is due comes, and the seam of what has just come is welded.</summary>
+    void Grown(bool welded)
+    {
+        if (Layout is { } layout)
+        {
+            if (layout.Grow() is not { } part || !welded) return;
+            bool wide = part.Box.Right - part.Box.Left >= part.Box.High - part.Box.Low;
+            var from = new Vector3((float)(wide ? part.Box.Left : part.X), 0f, (float)(wide ? part.Z : part.Box.Low));
+            var to = new Vector3((float)(wide ? part.Box.Right : part.X), 0f, (float)(wide ? part.Z : part.Box.High));
+            BuildingFx.Seam(this, DrawPos + from, DrawPos + to);
+            return;
+        }
+        int rings = RingsDue, before = ringsStood;
+        ringsStood = rings;
+        if (!welded || before < 0 || rings <= before || PictureComing is not { } coming) return;
+        Vector2 size = coming.drawSize;
+        bool along = size.x > size.y;
+        // Where the new ring meets the one before it.
+        float seam = (rings - 1f) / RingsOf(coming) - 0.5f, half = (along ? size.y : size.x) * 0.42f;
+        Quaternion turn = Quaternion.AngleAxis(Rotation.AsAngle, Vector3.up);
+        Vector3 At(float across) => DrawPos + turn * (along ? new Vector3(seam * size.x, 0f, across) : new Vector3(across, 0f, seam * size.y));
+        BuildingFx.Seam(this, At(-half), At(half));
+    }
+
+    /// <summary>The tiles of the frame look due now; none while a stage's own picture, or any part of its layout, is drawn in their place.</summary>
+    int TilesDue => PictureDue != null || RingsDue > 0 || Layout is { AnyShown: true } ? 0 : Mathf.CeilToInt(WholeShare * def.size.x * def.size.z * StagedFrameLook.TilesPerCell);
+
+    /// <summary>Asks for the map's mesh again only when another of the frame's tiles or of its picture's rings is due, or its stage's picture changed.</summary>
     void Redraw()
     {
-        if (!Spawned || (TilesDue == tilesPrinted && PictureDue == picturePrinted)) return;
+        if (!Spawned || (TilesDue == tilesPrinted && PictureDue == picturePrinted && RingsDue == ringsPrinted)) return;
         Map.mapDrawer.MapMeshDirty(Position, MapMeshFlagDefOf.Things);
     }
 
@@ -436,8 +516,14 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     {
         tilesPrinted = TilesDue;
         picturePrinted = PictureDue;
+        ringsPrinted = RingsDue;
         // In place of the frame look, never under it (Framework 0.945.0): the look's tiles are drawn above everything built, so they hid the picture.
-        if (Layout is { AnyShown: true } layout) layout.PostPrintOnto(layer);
+        if (Layout is { AnyShown: true } layout)
+        {
+            if (layout.FirstComing) StagedFrameLook.PrintGround(layer, this);
+            layout.PostPrintOnto(layer);
+        }
+        else if (ringsPrinted > 0 && PictureComing is { } coming) PrintGrowing(layer, coming);
         else if (picturePrinted is { } picture) picture.Graphic.Print(layer, this, 0f);
         else StagedFrameLook.Print(layer, this, tilesPrinted, Stages.color);
     }
@@ -463,8 +549,9 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     {
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
         if (work.WayButton(this) is { } way) yield return way;
-        if (DebugSettings.ShowDevGizmos && !AllBuilt)
-            yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = FinishStage };
+        if (!DebugSettings.ShowDevGizmos || Stage is not { } stage) yield break;
+        yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = FinishStage };
+        yield return new Command_Action { defaultLabel = "DEV: Do a tenth of this stage", action = () => Worked(stage, work.WorkShare(0.1f)) };
     }
 }
 
@@ -487,6 +574,16 @@ public static class StagedFrameLook
         if (!ByColour.TryGetValue(colour, out (Material, Material) mats))
             ByColour[colour] = mats = (MaterialPool.MatFrom(Corner, ShaderDatabase.MetaOverlay, colour), MaterialPool.MatFrom(Tile, ShaderDatabase.MetaOverlay, colour));
         return mats;
+    }
+
+    /// <summary>How far under the building's own height the bare ground of a frame lies, so that what grows on it is never lost in it.</summary>
+    const float GroundBelow = 0.02f;
+
+    /// <summary>Only the ground the game marks out under a frame, for a build whose first picture is still growing on it (Framework 0.1051.0).</summary>
+    public static void PrintGround(SectionLayer layer, Thing thing)
+    {
+        IntVec2 size = thing.RotatedSize;
+        Printer_Plane.PrintPlane(layer, thing.TrueCenter() + new Vector3(0f, -GroundBelow, 0f), new Vector2(size.x * 1.15f, size.z * 1.15f), Underfield);
     }
 
     public static void Print(SectionLayer layer, Thing thing, int tiles, Color colour)

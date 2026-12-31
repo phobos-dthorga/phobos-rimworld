@@ -115,10 +115,12 @@ public class DryDockRuleTests
         var flood = DryDockRule.FloodOrder(3, 4).ToList();
         var drain = DryDockRule.DrainOrder(3, 4).ToList();
         Assert.Equal(12, flood.Count);
-        Assert.Equal((0, 0), flood[0]);
+        // Each row from its middle outward, so the water comes in as a tongue and goes out as one.
+        Assert.Equal((0, 1), flood[0]);
+        Assert.Equal(0, flood[2].row);
         Assert.Equal((3, 2), flood[^1]);
-        Assert.Equal(3, drain[0].row);
-        Assert.Equal(0, drain[^1].row);
+        Assert.Equal((3, 2), drain[0]);
+        Assert.Equal((0, 1), drain[^1]);
         Assert.Equal(flood.OrderBy(c => c).ToList(), drain.OrderBy(c => c).ToList());
     }
 }

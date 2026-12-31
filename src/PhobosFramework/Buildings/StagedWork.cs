@@ -196,6 +196,9 @@ public sealed class StagedWork
         return Finished;
     }
 
+    /// <summary>Dev mode only (Framework 0.1051.0): this share of the stage's work at once, so its picture can be watched growing. True once it is finished.</summary>
+    internal bool WorkShare(float part) => Stage is not { } stage || Work(part * WorkOf(stage));
+
     /// <summary>For a picture alone (Framework 0.938.0): this many stages stand, with no goods brought, no message and no note.</summary>
     internal void StandAt(int stages)
     {

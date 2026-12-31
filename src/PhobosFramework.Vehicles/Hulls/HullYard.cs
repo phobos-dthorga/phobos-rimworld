@@ -138,6 +138,8 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
     public bool Work(Pawn pawn, float amount)
     {
         if (!AtWork) return true;
+        // She is drawn as a vehicle by now, so no ring of hers grows here: only the welding shows (Framework 0.1051.0).
+        if (Current.Stage is { welded: true }) Phobos.Framework.Effects.BuildingFx.Weld(parent, pawn);
         if (!Current.Work(amount)) return false;
         FinishStage();
         return true;

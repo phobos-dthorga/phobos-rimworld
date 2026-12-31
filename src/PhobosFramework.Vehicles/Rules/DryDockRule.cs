@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Phobos.Framework.Vehicles.Rules;
 
@@ -123,19 +124,26 @@ public static class DryDockRule
         cellsLeft <= 0 ? 0f : cellsPerHour <= 0f ? float.PositiveInfinity : cellsLeft / cellsPerHour;
 
     /// <summary>
-    /// The basin's cells in the order the water reaches them while flooding, as (row, column): the gate's rows first, then inward to the head.
-    /// Draining takes them in the reverse order.
+    /// The basin's cells in the order the water reaches them while flooding, as (row, column): the gate's rows first, then inward to the head, and each
+    /// row from its middle outward (Framework 0.1051.0; from one side to the other until then), as water runs ahead down the middle of a channel.
+    /// Draining takes them in the reverse order. Both only ever pass over cells already done, so a save made half way through goes on from where it is.
     /// </summary>
     public static IEnumerable<(int row, int column)> FloodOrder(int width, int length)
     {
+        int[] columns = FromTheMiddle(width);
         for (int row = 0; row < length; row++)
-            for (int column = 0; column < width; column++) yield return (row, column);
+            foreach (int column in columns) yield return (row, column);
     }
+
+    /// <summary>The columns of a row, the middle one first and then outward by turns.</summary>
+    public static int[] FromTheMiddle(int width) =>
+        Enumerable.Range(0, Math.Max(0, width)).OrderBy(column => Math.Abs(2 * column - (width - 1))).ThenBy(static column => column).ToArray();
 
     /// <summary>The same cells in the order they dry while draining: from the head toward the gate.</summary>
     public static IEnumerable<(int row, int column)> DrainOrder(int width, int length)
     {
+        int[] columns = FromTheMiddle(width);
         for (int row = length - 1; row >= 0; row--)
-            for (int column = 0; column < width; column++) yield return (row, column);
+            for (int i = columns.Length - 1; i >= 0; i--) yield return (row, columns[i]);
     }
 }
