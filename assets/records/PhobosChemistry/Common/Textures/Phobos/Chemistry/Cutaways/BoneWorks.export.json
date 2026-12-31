@@ -1,0 +1,50 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/BoneWorks.png",
+  "source": "assets/phobos-chemistry/generated/bone-works-cutaway/bone-works-cutaway-1.png",
+  "source_sha256": "8b92079db86bff3da8650361a9d605327c8c48fd9e7b15e76c3a7ed7bd06b360",
+  "target_sha256": "98d2e190ae1519165b4d9afbee7f1f763b04bfa9e5734d6a9d103494654072e9",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.0573,
+      0.0332,
+      0.0339,
+      0.5664
+    ],
+    [
+      0.1185,
+      0.7314,
+      0.3535,
+      0.1514
+    ],
+    [
+      0.1309,
+      0.3193,
+      0.4688,
+      0.125
+    ],
+    [
+      0.1315,
+      0.4697,
+      0.4674,
+      0.1201
+    ],
+    [
+      0.6536,
+      0.7061,
+      0.123,
+      0.1787
+    ],
+    [
+      0.8353,
+      0.7188,
+      0.1328,
+      0.1787
+    ]
+  ],
+  "date": "2026-12-31T17:03:26",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

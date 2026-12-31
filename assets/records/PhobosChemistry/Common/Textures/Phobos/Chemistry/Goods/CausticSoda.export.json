@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/CausticSoda.png",
+  "source": "assets/phobos-chemistry/generated/cell-hall-goods/cell-hall-goods-1.png",
+  "source_sha256": "d3f365ebf38a883c31f6d25dcfbeb07025adc2a4c8b1b5763bbd4b9e4160a19a",
+  "target_sha256": "5ee11c5dcd8951aa6e033d6a436dcddba132a99a8aedae6bc989a06314a7a55a",
+  "size": [
+    128,
+    128
+  ],
+  "square": 4,
+  "date": "2026-12-31T17:03:27",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

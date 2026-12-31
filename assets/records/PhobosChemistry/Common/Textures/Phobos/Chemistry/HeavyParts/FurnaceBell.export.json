@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/HeavyParts/FurnaceBell.png",
+  "source": "assets/phobos-chemistry/generated/heavy-parts-one/heavy-parts-one-1.png",
+  "source_sha256": "1dfa1fac52c2fee3af166f25983822da0a1428eab3c3a34078c758f7ad304c6a",
+  "target_sha256": "93f1cb2b2ff0a8b61e91944cbb4a9f5888b61880685b74326eff87e1fa4683b6",
+  "size": [
+    384,
+    384
+  ],
+  "square": 2,
+  "date": "2026-12-31T17:03:26",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/PigIron/PigIron_a.png",
+  "source": "assets/phobos-chemistry/generated/hot-metal-goods/hot-metal-goods-2.png",
+  "source_sha256": "476f932e6257782b9044d557751532580411c139b252fa7bc330b4ef89ee7fa3",
+  "target_sha256": "9d854b57b8b86defd0cb81c1023fa80303f154501d0d3055f7b3611c99e0afd2",
+  "size": [
+    128,
+    128
+  ],
+  "square": 7,
+  "date": "2026-12-31T17:03:29",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

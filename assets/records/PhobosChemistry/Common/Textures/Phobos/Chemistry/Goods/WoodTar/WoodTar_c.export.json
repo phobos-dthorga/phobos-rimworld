@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/WoodTar/WoodTar_c.png",
+  "source": "assets/phobos-chemistry/generated/hot-metal-goods-two/hot-metal-goods-two-1.png",
+  "source_sha256": "ee1e3415782c00533b113406c3184cdc7824c72e7b8138d0b655390f3d0be5c4",
+  "target_sha256": "d2de99e0d414f486aed2953b58bc052904f2fb0ce0a337c82ed5313ef6c77474",
+  "size": [
+    128,
+    128
+  ],
+  "square": 6,
+  "date": "2026-12-31T17:03:29",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

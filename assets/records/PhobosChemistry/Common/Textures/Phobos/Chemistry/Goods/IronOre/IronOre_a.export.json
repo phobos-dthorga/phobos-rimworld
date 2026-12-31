@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/IronOre/IronOre_a.png",
+  "source": "assets/phobos-chemistry/generated/hot-metal-goods/hot-metal-goods-2.png",
+  "source_sha256": "476f932e6257782b9044d557751532580411c139b252fa7bc330b4ef89ee7fa3",
+  "target_sha256": "243e8f70b12e275266ce057b17ccd6c9b3390befab658b9dc3996b7bc206571c",
+  "size": [
+    128,
+    128
+  ],
+  "square": 4,
+  "date": "2026-12-31T17:03:29",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

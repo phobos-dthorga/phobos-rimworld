@@ -1,0 +1,50 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CharcoalRetort.png",
+  "source": "assets/phobos-chemistry/generated/charcoal-retort-cutaway/charcoal-retort-cutaway-1.png",
+  "source_sha256": "c828e1b027f0382d76600f28c24948102c5bc9ea909a0650a346360e6db3acbf",
+  "target_sha256": "eb5e643b5206e3c55907fb603dfe192d03e95b3676f7f0aac40b32c4a15e9ca9",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.082,
+      0.0293,
+      0.0384,
+      0.5918
+    ],
+    [
+      0.1263,
+      0.791,
+      0.4844,
+      0.1094
+    ],
+    [
+      0.2376,
+      0.3818,
+      0.4486,
+      0.2031
+    ],
+    [
+      0.7064,
+      0.7578,
+      0.1029,
+      0.1445
+    ],
+    [
+      0.8268,
+      0.2686,
+      0.0924,
+      0.3096
+    ],
+    [
+      0.8581,
+      0.7578,
+      0.1016,
+      0.1445
+    ]
+  ],
+  "date": "2026-12-31T17:03:31",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

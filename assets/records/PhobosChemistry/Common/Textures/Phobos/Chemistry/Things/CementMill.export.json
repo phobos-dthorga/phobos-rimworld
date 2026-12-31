@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CementMill.png",
+  "source": "assets/phobos-chemistry/generated/ball-mill-map/ball-mill-map-1.png",
+  "source_sha256": "2f2f307525c093fbb4db1a3613ce507d386c72c7cecc17be69f53b78ae52202c",
+  "target_sha256": "38c82074be6ef4c681f482deebfbee13218b4e5cfbc7d31f0a0ced8c9f6b87ad",
+  "size": [
+    512,
+    1024
+  ],
+  "white_threshold": 235,
+  "soft_edge": 80,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-31T17:03:28",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

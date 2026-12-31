@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/FurnaceSlag/FurnaceSlag_b.png",
+  "source": "assets/phobos-chemistry/generated/hot-metal-goods-two/hot-metal-goods-two-1.png",
+  "source_sha256": "ee1e3415782c00533b113406c3184cdc7824c72e7b8138d0b655390f3d0be5c4",
+  "target_sha256": "6a4020b5e20b4a920c5c1bdb20b398b68f4c56980697a3976aa7237700510d58",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2026-12-31T17:03:29",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

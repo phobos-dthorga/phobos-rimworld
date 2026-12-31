@@ -1,0 +1,26 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/BlastFurnace.png",
+  "source": "assets/phobos-chemistry/generated/blast-furnace-cutaway/blast-furnace-cutaway-2.png",
+  "source_sha256": "60e494ab58c0e8109a00807f389ba02ef485e1578afdf4c57818281f89c1285e",
+  "target_sha256": "e83475315a82c7f3d3f6bb25ad7ad81497b23949dfe157485620d58e3a9c7bdb",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.1061,
+      0.3018,
+      0.1458,
+      0.498
+    ],
+    [
+      0.4583,
+      0.1543,
+      0.3568,
+      0.7402
+    ]
+  ],
+  "date": "2026-12-31T17:03:31",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

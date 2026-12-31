@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/HeavyParts/ForgedShaft.png",
+  "source": "assets/phobos-chemistry/generated/heavy-parts-two/heavy-parts-two-2.png",
+  "source_sha256": "8134e467cc4b6e292c2ed8b9dc4ba593a11f0a36bb8fe787743e407598448bb6",
+  "target_sha256": "66ba542f5419162f3a73f8600aa0b9b8b455148f1eaee5c59e1b596f5ac6a8cd",
+  "size": [
+    384,
+    384
+  ],
+  "square": 4,
+  "date": "2026-12-31T17:03:45",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

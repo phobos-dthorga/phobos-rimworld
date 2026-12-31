@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoneMeal/BoneMeal_a.png",
+  "source": "assets/phobos-chemistry/generated/yard-goods/yard-goods-1.png",
+  "source_sha256": "32d6aa3442db98c2c26775c8997bc529c42dabf2e32be40ca074b9ab788e4a58",
+  "target_sha256": "8c9c1f842a6c56a360620976b79cb7913184772f9ca50f783831fad5cc9e0586",
+  "size": [
+    128,
+    128
+  ],
+  "square": 7,
+  "date": "2026-12-31T17:03:25",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

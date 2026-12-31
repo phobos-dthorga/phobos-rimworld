@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CharcoalRetort.png",
+  "source": "assets/phobos-chemistry/generated/charcoal-retort-map/charcoal-retort-map-1.png",
+  "source_sha256": "3011f5480eece35f88ff42eaf50338d758c98e688bbe9084bddec8880adfae79",
+  "target_sha256": "a3926c77dc383b607a3dfaa7ccbba6dfaf7363143ab1a2501cbe955ae6a8b1e3",
+  "size": [
+    768,
+    1280
+  ],
+  "white_threshold": 235,
+  "soft_edge": 80,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-31T17:03:29",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

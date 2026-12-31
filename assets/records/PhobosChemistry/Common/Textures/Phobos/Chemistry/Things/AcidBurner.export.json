@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AcidBurner.png",
+  "source": "assets/phobos-chemistry/generated/cell-hall-towers/cell-hall-towers-2.png",
+  "source_sha256": "1647293c9d60cc5d535a64565967e7281cfc8e5247d4dea99fbaccd0c19371f9",
+  "target_sha256": "1b06430f2ae40ea469769f088d45ee7dac933361eb47c518907d7e0b68443210",
+  "size": [
+    512,
+    512
+  ],
+  "square": 2,
+  "date": "2026-12-31T17:03:27",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

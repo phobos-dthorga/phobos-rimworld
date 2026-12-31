@@ -1,0 +1,50 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CellHall.png",
+  "source": "assets/phobos-chemistry/generated/cell-hall-cutaway/cell-hall-cutaway-2.png",
+  "source_sha256": "cc05fd0a06fbd514332695fe5e4c5765f35412493b57c3d9f762272c6c7fef88",
+  "target_sha256": "65c89ad4e4f64bc0c2667669df3c3d625fc371a23f531bf6b4046ac34cf6cc0a",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.0475,
+      0.2598,
+      0.1139,
+      0.4424
+    ],
+    [
+      0.263,
+      0.3691,
+      0.1836,
+      0.4883
+    ],
+    [
+      0.4557,
+      0.3691,
+      0.1842,
+      0.4883
+    ],
+    [
+      0.7559,
+      0.7559,
+      0.194,
+      0.0996
+    ],
+    [
+      0.7865,
+      0.4375,
+      0.0924,
+      0.1758
+    ],
+    [
+      0.7871,
+      0.1299,
+      0.0918,
+      0.168
+    ]
+  ],
+  "date": "2026-12-31T17:03:28",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

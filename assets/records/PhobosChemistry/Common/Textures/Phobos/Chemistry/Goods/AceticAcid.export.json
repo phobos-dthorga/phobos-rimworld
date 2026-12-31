@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/AceticAcid.png",
+  "source": "assets/phobos-chemistry/generated/hot-metal-goods-two/hot-metal-goods-two-1.png",
+  "source_sha256": "ee1e3415782c00533b113406c3184cdc7824c72e7b8138d0b655390f3d0be5c4",
+  "target_sha256": "1da213c15aad373a5ceda2bb41fec0567d1e9ef310bec9a107660291774ab8a1",
+  "size": [
+    128,
+    128
+  ],
+  "square": 7,
+  "date": "2026-12-31T17:03:29",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

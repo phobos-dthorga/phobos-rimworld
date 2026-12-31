@@ -1,0 +1,677 @@
+[
+ {
+  "name": "cell-hall-pieces",
+  "title": "The cell hall's pieces: membrane cell, mercury cell, rectifier, header (HM147, HM168)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 2048,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "one membrane cell and one mercury cell, each repeated in rows by the layout (HM82), a rectifier, and the chlorine header",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CellHall",
+   "size": "1 by 2, 1 by 3, 2 by 2 and 4 by 1 cells",
+   "note": "parts of a layout; the busbars are a strip drawn by script",
+   "sheet": [
+    2,
+    2
+   ],
+   "pieces": [
+    {
+     "name": "CellHall/MembraneCell",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CellHall/MembraneCell.png",
+     "size": 512
+    },
+    {
+     "name": "CellHall/MercuryCell",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CellHall/MercuryCell.png",
+     "size": 768
+    },
+    {
+     "name": "CellHall/Rectifier",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CellHall/Rectifier.png",
+     "size": 512
+    },
+    {
+     "name": "CellHall/Header",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CellHall/Header.png",
+     "size": 768
+    }
+   ],
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate FOUR ORIGINAL game sprites on one sheet, FOUR machines of a chemical works, each seen from straight above. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, steel and concrete only; draw completely different things.\n\nLandscape canvas in 2 equal columns and 2 equal rows, one object centred in each, filling about 85 percent of it, with wide clear white between them. Nothing joins them.\nTOP LEFT, a MEMBRANE CELL: an upright narrow rectangle twice as high as wide: a tight stack of about fourteen thin flat square plates standing on edge, seen from above as even straight horizontal bars in turn pale cream and dull bluish grey, squeezed between two thick dark green steel end plates, at the top and the bottom, by two long bright steel tie rods along its left and right sides; one thin pipe runs down each long side.\nTOP RIGHT, a MERCURY CELL: an upright very narrow rectangle three times as high as wide: a long shallow closed steel trough with a flat black rubber cover held by a row of small clamps along both long sides, seven dull copper bars crossing it from side to side at even distances, each with two bolts, and a small round grey pump at its bottom end.\nBOTTOM LEFT, a RECTIFIER: a plain square cabinet of muted dark green steel seen from above, with a wide row of cooling fins, two round grilles over fans, and three thick flat copper bars coming out of its right side.\nBOTTOM RIGHT, a HEADER: a long straight level pipe four times as long as it is wide, painted faded pale yellow-green, with a dark bolted flange at each dead straight end and at its middle, and five short bolted stubs along its lower side.\n\nMaterials: muted dark green painted steel, pale cream plastic plates, bright steel, dull copper, black rubber, worn grey steel, faded pale yellow-green paint.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo liquid, gas, glow, sparks, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "cell-hall-towers",
+  "title": "The cell hall's two small towers and its brine unit (HM144, HM161, HM162)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 2304,
+  "height": 768,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the chlorine absorber (2 by 2), the acid burner (2 by 2) and the brine saturator (3 by 3)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things",
+   "size": "2 by 2, 2 by 2 and 3 by 3 cells",
+   "note": "three on one sheet",
+   "sheet": [
+    3,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "ChlorineAbsorber",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/ChlorineAbsorber.png",
+     "size": 512,
+     "square": true
+    },
+    {
+     "name": "AcidBurner",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AcidBurner.png",
+     "size": 512,
+     "square": true
+    },
+    {
+     "name": "BrineSaturator",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BrineSaturator.png",
+     "size": 512,
+     "square": true
+    }
+   ],
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "white_goods": true,
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate THREE ORIGINAL game sprites on one sheet, THREE machines of a chemical works, each seen from straight above. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, steel and concrete only; draw completely different things.\n\nLandscape canvas in 3 equal columns and 1 equal rows, one object centred in each, filling about 85 percent of it, with wide clear white between them. Nothing joins them.\nEach stands on its own plain square slab of pale concrete.\nLEFT, an ABSORBER TOWER seen from its top: one large PERFECT CIRCLE of faded pale yellow-green painted steel with a bolted rim, a smaller pale domed cap in its middle with a short pipe, a small round grey pump at the slab's lower right corner and one thick pipe between them.\nMIDDLE, an ACID BURNER seen from its top: one large PERFECT CIRCLE of smooth black graphite blocks held by two bright steel hoops, a smaller round bolted steel burner head in its middle with TWO thin pipes coming to it from the top edge, one faded blue and one faded pale yellow-green, and a square cream plastic tank at the slab's lower left corner.\nRIGHT, a BRINE UNIT: two round open steel tanks side by side in the upper half, the left one heaped with coarse white salt, the right one full of still pale blue-green water with one straight bar across it; below them a long flat closed grey steel filter box with a row of bolts, and one small round pump.\n\nMaterials: pale concrete, faded pale yellow-green painted steel, black graphite, bright steel, cream plastic, worn grey steel, coarse white salt.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo glow, fire, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "cell-hall-goods",
+  "title": "Salt, and the goods of the cell hall in their containers (HM140, HM164, HM169)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+    "role": "our approved stack of cement sacks from the same game: match its view, outline weight and shading only; do not copy its sacks"
+   }
+  ],
+  "art_plan": {
+   "item": "salt in three sizes of stack, and one picture each of caustic soda in a drum, chlorine in a cylinder, bleach and acid in carboys, and mercury in flasks",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+   "size": "items about 64 px in game",
+   "note": "nine on one sheet; the ninth is the spare membrane",
+   "sheet": [
+    3,
+    3
+   ],
+   "white_goods": true,
+   "pieces": [
+    {
+     "name": "Salt/Salt_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Salt/Salt_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Salt/Salt_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Salt/Salt_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Salt/Salt_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Salt/Salt_c.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "CausticSoda",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/CausticSoda.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Chlorine",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Chlorine.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Bleach",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Bleach.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "HydrochloricAcid",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/HydrochloricAcid.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Mercury",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Mercury.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "CellMembrane",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/CellMembrane.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as things lying on the ground are drawn in the game RimWorld. Image 1 is our approved stack of cement sacks from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nSquare canvas holding a SHEET OF 9 SEPARATE OBJECTS in 3 equal columns and 3 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, COARSE WHITE SALT: Left: a small low heap of bright white crystals with a few loose ones. Middle: a larger heap. Right: a big pointed heap in front of a stack of three stout pale blue cloth sacks.\nMIDDLE ROW, left: two steel DRUMS standing side by side, painted slate blue with a broad white band. Middle: two tall slim steel GAS CYLINDERS standing side by side, painted pale yellow-green, with domed shoulders and brass valve caps. Right: one large round-bellied pale translucent plastic BOTTLE full of pale straw-yellow liquid, in an open wooden crate.\nBOTTOM ROW, left: one large round-bellied dark brown GLASS BOTTLE with a black stopper, in an open wooden crate packed with straw. Middle: three small squat grey iron FLASKS with screw stoppers, standing close together, and a small bright silver bead of liquid metal before them. Right: a flat square thin sheet of milky white film stretched in a stout black frame, leaning on a second one.\n\nThe things must be told apart at once when drawn only 64 pixels wide: white crystals, blue drums, yellow-green cylinders, a pale bottle, a brown bottle, small iron flasks, a white framed sheet.\n\nMaterials: bright white salt, slate blue painted steel, pale yellow-green painted steel, dull brass, pale plastic, dark brown glass, raw wood, grey iron, bright silver.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo symbols, warning signs, fire, glow or smoke. No people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "cell-hall-cutaway",
+  "title": "Cell hall cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the membrane hall's cutaway, shown large in its window; the brine, the bubbles and the levels are drawn live (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CellHall.png",
+   "size": "ships at 1536 x 1024",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "note": "the mercury hall may use it too, with its own words; no second one is bought",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's CELL HALL, where electricity splits salt water into three useful things, with its cells and tanks cut open so that their insides can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the works filling about 94 percent of the width and height, on one thick pale concrete slab. IN THE MIDDLE, largest: ONE BIG CELL seen from its side: a wide rectangular box with thick walls of pale cream plastic and bolted dark green steel ends, cut open, divided down its middle by one thin straight upright white MEMBRANE, so that it has TWO equal tall empty hollows side by side; one flat dark metal plate hangs upright in each hollow close to the membrane, drawn in front of it, and a thick dull copper bar joins each plate to the top. AT THE FAR LEFT: a tall round steel BRINE TANK cut open with its own empty hollow, joined to the cell's foot by one closed pipe with a small pump. AT THE RIGHT, in a row: a tall steel tank painted faded pale yellow-green, a tall steel tank painted faded red, and a lower wide steel tank painted slate blue, each cut open with its own empty hollow, each joined to the cell by one closed pipe of its own colour. ABOVE THE CELL: a closed muted dark green RECTIFIER cabinet with cooling fins, with two thick copper bars down to the cell.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the left half of the cell, the right half of the cell, the inside of the brine tank, and the inside of each of the three tanks at the right. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale cream plastic, muted dark green painted steel, dull copper, worn grey steel with bolted flanges, faded pale yellow-green, faded red and slate blue paint, pale concrete. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo liquid, bubbles, gas, glow, sparks, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "ball-mill-map",
+  "title": "Cement mill as it stands on the map (HM292)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 768,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the ball mill, 3 by 6",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CementMill.png",
+   "size": "a 3 by 6 building; ships at 512 x 1024",
+   "pixels": 512,
+   "note": "its turning is a strip of light, drawn by script",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "ai_off": [
+    1,
+    2
+   ],
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's BALL MILL, a great turning steel drum that grinds stone to cement. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nTall portrait canvas, one wide by two high, the machine filling about 95 percent of it, a base of pale concrete slabs with straight sides. (1) TOP: a square open steel feed HOPPER with sloping sides, dark and empty. (2) MIDDLE, by far the largest: one long fat steel DRUM lying up and down the canvas, a plain rectangle with dead straight ends, its curved side covered by even rows of big bolts, shaded as a long cylinder, pale along a line a little left of its middle and darker along both long sides; a broad smooth bright steel ring crosses it near its top end and another near its bottom end, each resting on a dark bearing block at either side. (3) A dark toothed GEAR band crosses the drum just above the lower ring; at its right side a small pinion, a muted dark green gearbox and a round grey electric motor. (4) BOTTOM: a square closed steel outlet box with a short round spout over a plain steel bin with a shut lid.\n\nMaterials: worn grey steel, bright steel, dark bare steel, muted dark green painted steel, pale concrete, one small faded safety-orange band on the gearbox.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo powder, dust, stone, glow or smoke. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "charcoal-retort-map",
+  "title": "Charcoal retort as it stands on the map (HM185)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1664,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the retort, 3 by 5; its smoke and glow are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CharcoalRetort.png",
+   "size": "a 3 by 5 building; ships at 768 x 1280",
+   "pixels": 768,
+   "aspect": "3:5",
+   "note": "the chimney's mouth is empty",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "ai_off": [
+    1,
+    2
+   ],
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's CHARCOAL RETORT, a sealed iron oven where wood is cooked to charcoal without air. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nPortrait canvas, three wide by five high, the machine filling about 95 percent of it, with the bottom edge as the side people work from. A base of pale concrete slabs. (1) The upper two thirds: a great low rectangle of warm red-brown brick; sunk in it lie TWO long black iron RETORT DRUMS side by side, upright on the canvas, each seen as a smooth rounded bar crossed by three flat iron straps, each ending at the bottom in one big round black iron door edge with clamps, shut. (2) TOP LEFT corner, on the brick: the round CHIMNEY, a PERFECT CIRCLE: a thick grey steel rim round one dark empty round hole. (3) From the top end of both drums thick grey pipes join into one and run down the right side to (4) LOWER RIGHT: a tall round CONDENSER seen from its top, dull copper with a bolted rim, and beside it two wooden barrels with iron hoops, closed. (5) LOWER LEFT: a wide shallow steel tray with a low rim, empty, before the doors.\n\nMaterials: warm red-brown brick, black iron, worn grey steel, dull copper, honey-coloured wood, pale concrete, one small faded safety-orange band on the pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo wood logs, charcoal, fire, glow, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "steel-converter-map",
+  "title": "Oxygen converter as it stands on the map (HM215)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the oxygen converter, 5 by 5; its blow and its plume are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/SteelConverter.png",
+   "size": "a 5 by 5 building; ships at 1024 x 1024",
+   "pixels": 1024,
+   "note": "drawn cold and empty",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "ai_off": [
+    1,
+    2
+   ],
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's OXYGEN STEEL CONVERTER, a huge round pot of iron on two pivots, into which oxygen is blown. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 95 percent of it, with the bottom edge as the side people work from. A square base of pale concrete slabs. (1) IN THE MIDDLE, largest: the round POT seen from straight above, PERFECT CIRCLES, one inside another: a wide dark riveted steel shell sloping up and inward, a thick ring of pale cream firebrick, and one round dark empty mouth. (2) A very thick bright steel RING goes round the pot, and from its left and right sides two short fat round PIVOTS reach out to two massive square bearing stands of muted dark green cast steel; at the right one a big dark gear and two round electric motors. (3) ABOVE the mouth, from the top edge down to its centre: one long straight slim bright steel LANCE pipe on a dark steel travelling beam, with a faded pale blue band. (4) TOP LEFT corner: a round closed steel drum painted faded pale blue, joined to the lance by a pipe. (5) BOTTOM: a brick-edged pit with two straight rails running from left to right across it, and on them one flat dark steel car carrying one big round empty LADLE lined with cream brick.\n\nMaterials: dark riveted steel plate, pale cream firebrick, bright steel, muted dark green cast steel, faded pale blue paint, warm red-brown brick, pale concrete.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, sparks, molten metal, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "open-hearth-map",
+  "title": "Open hearth as it stands on the map (HM218)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 2048,
+  "height": 1232,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the open hearth, 6 by 10, drawn lying: 10 wide and 6 high; its glow and smoke are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/OpenHearth.png",
+   "size": "a 10 by 6 building; ships at 1280 x 768",
+   "pixels": 768,
+   "aspect": "5:3",
+   "note": "the chimney's mouth is empty",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "ai_off": [
+    1,
+    2
+   ],
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's OPEN HEARTH STEEL FURNACE, a long low brick furnace fired by gas. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, five wide by three high, the machine filling about 95 percent of it, a plain rectangle, with the bottom edge as the side people work from. A base of pale concrete slabs. (1) ACROSS THE MIDDLE, by far the largest: the long low FURNACE, a rectangle of warm red-brown brick with a gently arched roof of pale cream firebrick seen from above as one long smooth panel with even brick courses, crossed by nine straight thick grey steel tie beams with bolted ends. (2) ALONG ITS BOTTOM SIDE: five square black iron charging DOORS in a row, all shut, each with a thick bar handle, and before them a clear strip of worn steel floor plates with two straight rails along it. (3) AT ITS LEFT END and AT ITS RIGHT END, matching each other: a big square low block of darker brick with four round bolted iron lids in a square. (4) ALONG THE TOP EDGE: one long straight thick pipe in pale cream lagging that turns down into each end block. (5) TOP LEFT corner: the round CHIMNEY, large, a PERFECT CIRCLE: a thick grey steel rim round one dark empty round hole. (6) TOP MIDDLE, behind the furnace: one short open steel pouring spout lined with cream brick, over a brick-edged pit holding one round empty ladle.\n\nMaterials: warm red-brown brick, darker brown brick, pale cream firebrick, black iron, worn grey steel, pale cream lagging, pale concrete, one small faded safety-orange band on the pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, molten metal, scrap, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "hot-metal-goods",
+  "title": "Charcoal, iron ore and pig iron, in three sizes of stack each (HM181)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+    "role": "our approved stack of cement sacks from the same game: match its view, outline weight and shading only; do not copy its sacks"
+   }
+  ],
+  "art_plan": {
+   "item": "charcoal, iron ore and pig iron, each with a small, a middling and a full stack",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+   "size": "items about 64 px in game",
+   "note": "nine on one sheet",
+   "sheet": [
+    3,
+    3
+   ],
+   "pieces": [
+    {
+     "name": "Charcoal/Charcoal_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Charcoal/Charcoal_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Charcoal/Charcoal_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Charcoal/Charcoal_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Charcoal/Charcoal_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Charcoal/Charcoal_c.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "IronOre/IronOre_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/IronOre/IronOre_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "IronOre/IronOre_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/IronOre/IronOre_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "IronOre/IronOre_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/IronOre/IronOre_c.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "PigIron/PigIron_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/PigIron/PigIron_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "PigIron/PigIron_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/PigIron/PigIron_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "PigIron/PigIron_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/PigIron/PigIron_c.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as things lying on the ground are drawn in the game RimWorld. Image 1 is our approved stack of cement sacks from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nSquare canvas holding a SHEET OF 9 SEPARATE OBJECTS in 3 equal columns and 3 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, CHARCOAL: short broken black sticks of burnt branch, round in section, with fine cracks and a cold grey shine, clearly once wood. Left: three sticks. Middle: a small heap. Right: a large heap in a wide low open wicker basket.\nMIDDLE ROW, IRON ORE: heavy rough angular lumps of deep rust-red stone with darker purple-grey faces. Left: two lumps. Middle: a small heap of five. Right: a large heap of about eleven.\nBOTTOM ROW, PIG IRON: short thick rough cast bars of dull dark grey iron with rounded backs and a notch across the middle, like loaves. Left: one bar. Middle: three, two with one on top. Right: a neat stack of eight, laid crosswise.\n\nThe three goods must be told apart at once when drawn only 64 pixels wide: black sticks, rust-red angular stones, dark grey rounded loaves of iron.\n\nMaterials: black charcoal, wicker, rust-red ore, purple-grey stone, dull dark grey cast iron.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparkle or smoke. No people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "hot-metal-goods-two",
+  "title": "Furnace slag and wood tar, in three sizes of stack each, and small parts (HM181)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+    "role": "our approved stack of cement sacks from the same game: match its view, outline weight and shading only; do not copy its sacks"
+   }
+  ],
+  "art_plan": {
+   "item": "furnace slag and wood tar in three sizes of stack, vinegar-sharp wood acid in a carboy, wood spirit in a can, and the filter box fitted to the arc furnace and the bone works",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+   "size": "items about 64 px in game",
+   "note": "the last is the scrubber the yard asked for",
+   "sheet": [
+    3,
+    3
+   ],
+   "pieces": [
+    {
+     "name": "FurnaceSlag/FurnaceSlag_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/FurnaceSlag/FurnaceSlag_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "FurnaceSlag/FurnaceSlag_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/FurnaceSlag/FurnaceSlag_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "FurnaceSlag/FurnaceSlag_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/FurnaceSlag/FurnaceSlag_c.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "WoodTar/WoodTar_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/WoodTar/WoodTar_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "WoodTar/WoodTar_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/WoodTar/WoodTar_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "WoodTar/WoodTar_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/WoodTar/WoodTar_c.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "AceticAcid",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/AceticAcid.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Methanol",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Methanol.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Scrubber",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/Scrubber.png",
+     "size": 256,
+     "square": true
+    }
+   ],
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as things lying on the ground are drawn in the game RimWorld. Image 1 is our approved stack of cement sacks from the same game: match its view, outline weight and shading only; draw completely different objects.\n\nSquare canvas holding a SHEET OF 9 SEPARATE OBJECTS in 3 equal columns and 3 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, FURNACE SLAG: glassy, frothy, sharp-edged grey-green lumps full of small round holes. Left: two lumps. Middle: a small heap of five. Right: a large heap of about eleven.\nMIDDLE ROW, WOOD TAR: short fat wooden kegs with black iron hoops, each with thick shiny black tar dribbled down one side. Left: one keg, its lid off, full of shiny black tar. Middle: three closed kegs. Right: a pile of six closed kegs.\nBOTTOM ROW, left: one large round-bellied pale green GLASS BOTTLE with a cork, in an open wooden crate. Middle: two square tin CANS side by side, painted faded violet, with screw caps and wire handles. Right, seen from STRAIGHT ABOVE and not from the side: a small square steel FILTER BOX with a bolted lid with five even slots, and one short thick round duct with a flange coming straight out of its left side.\n\nThe things must be told apart at once when drawn only 64 pixels wide.\n\nMaterials: grey-green glassy slag, honey-coloured wood, black iron, shiny black tar, pale green glass, raw wood, faded violet painted tin, worn grey steel.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo symbols, fire, glow, sparkle or smoke. No people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "blast-furnace-cutaway",
+  "title": "Blast furnace cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the blast furnace's cutaway; what is in its hollow spaces is drawn live (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/BlastFurnace.png",
+   "size": "ships at 1536 x 1024",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "note": "the hollows are flat magenta, for a script to clear",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's BLAST FURNACE with one of its stoves, cut open so that their insides can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. RIGHT OF THE MIDDLE, tallest: the FURNACE, a tall bottle-shaped tower, narrow at the top, widening gently down to two thirds of the way, then narrowing to a round-bottomed hearth: a thick dark riveted steel shell lined with thick pale cream firebrick, cut open along its whole height, with one tall empty hollow of that same shape. At its top a steel funnel with one solid grey iron bell hanging in it. Low down, a thick lagged pipe goes round it, seen as one round closed pipe end at each side, each with a short bent blowpipe into the hollow. At the foot, on the right, an open brick-lined runner slopes down to one steel ladle cut open with its own empty hollow. LEFT: one STOVE, a tall round-topped steel tower lined with cream brick, cut open, with two tall empty hollows side by side parted by one thin brick wall that stops short of the domed top, so that they join there. One thick lagged closed pipe joins the stove's foot to the furnace. FAR RIGHT: a straight steel skip bridge slopes from the ground up to the furnace's top with one small closed ore car on it.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the furnace, the inside of the stove, and the inside of the ladle. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark riveted steel plate, pale cream firebrick, pale cream lagging, worn grey steel, rust-red painted steel, pale concrete, one small faded safety-orange band. Rich, careful detail in the bricks and rivets.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, ore, coal, molten metal, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "rotary-kiln-cutaway",
+  "title": "Rotary kiln cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the kiln's cutaway, its four zones in a row; what is in its hollow spaces is drawn live (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/RotaryKiln.png",
+   "size": "ships at 1536 x 1024",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "note": "the hollows are flat magenta, for a script to clear",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's long ROTARY KILN, which burns limestone to cement, cut open along its whole length so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. ACROSS THE MIDDLE, from side to side and by far the largest: one very long straight steel TUBE lying almost level, its right end a little lower than its left, lined with pale cream firebrick, cut open along its whole length, with one long empty hollow; three thin upright brick lips stand up from its floor at even distances and part it into FOUR equal lengths, open above. Two thick bright steel rings go round it, each on a dark roller on a concrete pier, and one dark gear ring with a closed motor. AT THE LEFT: a warm red-brown brick feed house with a steel hopper on top and one tall straight steel CHIMNEY to the picture's top edge, the chimney cut open with one tall narrow empty hollow. AT THE RIGHT: a steel hood lined with cream brick, with one straight bright burner pipe pointing left into the tube, and under it a steel BIN cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the long tube, the inside of the chimney, and the inside of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: weathered grey steel plate, pale cream firebrick, bright steel, dark steel, warm red-brown brick, muted dark green painted steel, pale concrete, one small faded safety-orange band. Rich, careful detail in the bricks and bolts.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, stone, powder, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "charcoal-retort-cutaway",
+  "title": "Charcoal retort cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the retort's cutaway; what is in its hollow spaces is drawn live (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CharcoalRetort.png",
+   "size": "ships at 1536 x 1024",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "note": "the hollows are flat magenta, for a script to clear",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's CHARCOAL RETORT, a sealed iron oven where wood is cooked without air, cut open so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. LEFT AND MIDDLE, largest: one long black iron RETORT DRUM lying level in warm red-brown brickwork, cut open along its length, with one long empty hollow with rounded ends and a big clamped iron door at its left end. BELOW it, along its whole length: a low FIREBOX lined with cream firebrick, cut open, with one long low empty hollow. AT THE FAR LEFT, a tall straight steel CHIMNEY from the firebox to the picture's top edge, cut open, with one tall narrow empty hollow. From the drum's right end one closed grey pipe rises and bends right to a tall round dull copper CONDENSER, cut open, with one tall empty hollow with a plain copper coil drawn in front of it. AT THE FAR RIGHT, below the condenser: two steel tanks side by side, each cut open with its own empty hollow. One thin closed pipe runs back left from the condenser's top to the firebox.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the retort drum, the inside of the firebox, the inside of the chimney, the inside of the condenser, and the inside of each of the two tanks. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: black iron, warm red-brown brick, pale cream firebrick, dull copper, worn grey steel, pale concrete, one small faded safety-orange band. Rich, careful detail in the bricks and bolts.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No wood, charcoal, fire, glow, liquid, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "steel-converter-cutaway",
+  "title": "Oxygen converter cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the converter's cutaway; what is in its hollow spaces is drawn live (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/SteelConverter.png",
+   "size": "ships at 1536 x 1024",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "note": "the hollows are flat magenta, for a script to clear",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's OXYGEN STEEL CONVERTER, a huge pot into which oxygen is blown, cut open so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. IN THE MIDDLE, by far the largest: the POT, pear-shaped, round below and narrowing to an open mouth at the top: a thick dark riveted steel shell lined with very thick pale cream firebrick, cut open, with one big empty hollow of the same shape; a thick bright steel ring goes round its middle and rests on a heavy pivot at each side on two tall muted dark green cast steel stands. From above, one straight slim bright steel LANCE pipe hangs down through the mouth into the upper half of the hollow, drawn in front of it. OVER the mouth, not touching it, a wide steel HOOD narrows into a FUME PIPE that bends right to the picture's right edge, cut open, with one long empty hollow. AT THE LEFT: a round-ended upright steel oxygen TANK painted faded pale blue, cut open with its own empty hollow, joined to the lance by a closed pipe. BELOW THE POT at the right: a steel LADLE lined with cream brick on a flat rail car, cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the pot, the inside of the hood and fume pipe, the inside of the oxygen tank, and the inside of the ladle. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark riveted steel plate, pale cream firebrick, bright steel, muted dark green cast steel, faded pale blue paint, worn grey steel, pale concrete. Rich, careful detail in the bricks and rivets.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, sparks, molten metal, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "open-hearth-cutaway",
+  "title": "Open hearth cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+    "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the open hearth's cutaway; what is in its hollow spaces is drawn live (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/OpenHearth.png",
+   "size": "ships at 1536 x 1024",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "note": "the hollows are flat magenta, for a script to clear",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
+   "picked": "by card in the session, 31 Dec 2026"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's OPEN HEARTH STEEL FURNACE, a long low brick furnace fired by gas, cut open along its length so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. ACROSS THE UPPER HALF, largest: the long low FURNACE of warm red-brown brick with a shallow dish-shaped floor and a gently arched roof, both of thick pale cream firebrick, cut open, with one long low empty hollow, held by upright steel beams. BELOW it, to the left and to the right, matching each other: TWO square brick HEAT CHAMBERS, each cut open with its own empty hollow, crossed by four rows of cream bricks laid with even gaps, drawn in front of it; one upright brick passage joins each chamber to its own end of the furnace, cut open as part of the same hollow. BETWEEN the two chambers, under the furnace: an arched brick space holding one steel LADLE lined with cream brick, cut open with its own empty hollow. AT THE FAR RIGHT: one tall straight steel CHIMNEY to the picture's top edge, cut open, with one tall narrow empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the furnace, the inside of the left chamber and its passage, the inside of the right chamber and its passage, the inside of the ladle, and the inside of the chimney. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: warm red-brown brick, pale cream firebrick, worn grey steel, black iron, pale concrete, one small faded safety-orange band. Rich, careful detail in the bricks.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, molten metal, scrap, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ }
+]

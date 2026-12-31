@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Charcoal/Charcoal_c.png",
+  "source": "assets/phobos-chemistry/generated/hot-metal-goods/hot-metal-goods-2.png",
+  "source_sha256": "476f932e6257782b9044d557751532580411c139b252fa7bc330b4ef89ee7fa3",
+  "target_sha256": "4e12181f92e52a246d2654072708ced981f2a6aab90e6e698e76d087fa43f431",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-31T17:03:29",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}
