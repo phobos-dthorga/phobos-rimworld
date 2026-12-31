@@ -22,7 +22,8 @@ public static class SmokeThoughtDefOf
 
 /// <summary>
 /// Smoke at home (Framework 0.1046.0, slice hm-s12.2, HM413 to HM416): which stack serves which unit, the flues on the ground between them, and the haze of a unit
-/// whose Def says it is smoky. People who sleep or eat outdoors in it mind it a little, and soot comes in at the doors; nobody falls ill of it.
+/// whose Def says it is smoky. People who sleep or eat outdoors in it mind it a little, and soot comes in at the doors; nobody falls ill of it unless the player
+/// has asked for that (<see cref="SmokeIllness"/>, off by default).
 /// <para><b>Cost</b>: every 250 ticks, each smoking unit against each stack, and each colonist against each haze, of which there are a few; once an hour, the colony's doors.
 /// A map where nothing smokes costs one count. <b>Saved</b>: two figures, what the works sent up since the land round about last took it. Never rename a key.</para>
 /// </summary>
@@ -155,7 +156,8 @@ public sealed class MapComponent_PhobosStacks : MapComponent
     internal static string? InspectLine(PlantMapLooks unit)
     {
         if (unit.Stack is { } stack) return "PhobosStack_UnitServed".Translate(stack.parent.LabelShort.Named("STACK")).Resolve();
-        return unit.Smoky && StackRule.Haze(StackRule.Smoke(unit.SmokePuffs), 1, 1) >= StackRule.Minded ? "PhobosStack_UnitHaze".Translate(StackRule.HazeReach.Named("CELLS")).Resolve() : null;
+        return unit.Smoky && StackRule.Haze(StackRule.Smoke(unit.SmokePuffs), 1, 1) >= StackRule.Minded 
+            ? (SmokeIllness.On ? "PhobosStack_UnitHazeIll" : "PhobosStack_UnitHaze").Translate(StackRule.HazeReach.Named("CELLS")).Resolve() : null;
     }
 
     /// <summary>The haze at a cell now, 0 where the air is clear.</summary>
@@ -169,9 +171,11 @@ public sealed class MapComponent_PhobosStacks : MapComponent
     void People()
     {
         List<Pawn> people = map.mapPawns.FreeColonistsAndPrisonersSpawned;
+        bool ill = SmokeIllness.On;
         for (int i = 0; i < people.Count; i++)
         {
             Pawn pawn = people[i];
+            if (ill && !pawn.Position.Roofed(map) && HazeAt(pawn.Position) is >= StackRule.Minded and var breathed) SmokeIllness.Breathe(pawn, breathed, LookTicks);
             if (pawn.needs?.mood?.thoughts?.memories is not { } memories) continue;
             bool asleep = !pawn.Awake() && !pawn.Downed, eating = !asleep && pawn.CurJobDef == JobDefOf.Ingest && !pawn.pather.Moving;
             if (!asleep && !eating || pawn.Position.Roofed(map) || HazeAt(pawn.Position) is not (>= StackRule.Minded and var haze)) continue;

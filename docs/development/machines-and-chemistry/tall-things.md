@@ -1,8 +1,9 @@
 # Tall things have height: the design of slice hm-s12 (30 Dec 2026)
 
-**Status (31 Dec 2026):** rows HM410 to HM431, slice hm-s12 in four pieces. **Built:** hm-s12.1, a height in metres and red lights from
+**Status (31 Dec 2026):** rows HM410 to HM431 and HM500 to HM503, slice hm-s12 in five pieces. **Built:** hm-s12.1, a height in metres and red lights from
 30 m (Framework 0.1020.0, Signals and Society 0.618.0, Chemistry 0.32.0); hm-s12.3, pilots who steer round and a plume others learn from
-(Framework 0.1021.0); hm-s12.2, stacks, haze and scrubbers (Framework 0.1046.0, Chemistry 0.43.0, Industry 0.19.0). **Designed, no go:** an aerial on
+(Framework 0.1021.0); hm-s12.2, stacks, haze and scrubbers (Framework 0.1046.0, Chemistry 0.43.0, Industry 0.19.0); hm-s12.5, smoke that makes
+people ill, off by default (Framework 0.1048.0). **Designed, no go:** an aerial on
 a stack (hm-s12.4).
 
 **What this is:** the full design of "Tall things have height" in
@@ -46,7 +47,7 @@ unsourced; **[mine]** the agent's arithmetic.
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM413 | **A stack is a building that serves the smoky units near it**, 2 x 2 for the brick one, 3 x 3 for the great one [A]: within 12 cells, by a flue drawn on the ground. **No duct is laid by hand**: it is not another pipe | **Lets** one stack serve a yard. **Stops** a chore | None |
-| HM414 | **What smoke does at home**, new and small [A]: a smoky unit with no stack leaves haze within 10 cells, outdoors; people who sleep or eat in it are a little unhappy, and clean rooms with a window on it dirty faster. Nobody falls ill of it | **Changes** where the kitchen goes. **Stops** nothing. A small works with a lime kiln is as it is today: only units our Defs call smoky, all of them new or large, make haze | Low |
+| HM414 | **What smoke does at home**, new and small [A]: a smoky unit with no stack leaves haze within 10 cells, outdoors; people who sleep or eat in it are a little unhappy, and clean rooms with a window on it dirty faster. Nobody falls ill of it, unless the player asks for that (HM500) | **Changes** where the kitchen goes. **Stops** nothing. A small works with a lime kiln is as it is today: only units our Defs call smoky, all of them new or large, make haze | Low |
 | HM415 | **A stack lifts it away.** What reaches the ground falls with the square of the height the smoke reaches, a relation Bosanquet and Pearson showed in 1936 [S]: a stack twice as tall leaves a quarter [mine]. Hot smoke rises further by itself [S] | **Lets** a dirty unit stand near people | None |
 | HM416 | **It does not vanish: it lands on somebody else.** With D'thorga Industry loaded and world pollution in the game, a works at home joins the smoke that is already carried downwind for towns' halls [code], by the wind and the height: a tall stack spreads it thinner and further. **A filter or a scrubber stops it instead**, at a cost: the decent route | **Changes** a stack from a cure into a choice. **Noticed by** the land downwind and those who live on it, as their own halls' smoke is | Low |
 
@@ -63,6 +64,21 @@ unsourced; **[mine]** the agent's arithmetic.
   smoke, once a quadrum. What stays lies down beside the works, with no letter.
 - **Pictures** are drawn standing, 4 cells tall for the brick stack, 6.4 for the great one and 8 for the taller, and never turn. The flue on the ground
   is drawn by script, `assets/phobos-chemistry/draw_flue.py`.
+
+## Smoke that makes people ill (hm-s12.5; HM500 to HM503)
+
+**Asked for by the owner, 31 Dec 2026** [O]: "Add the harsher version behind a setting ^ ^ Your people might be unhappier but the Amortis execs couldn't be
+anymore otherwise." Everything else here is the agent's [A], authored.
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM500 | **A setting, off by default**: "Works' smoke at home makes people ill". Off, HM414 stands as it was, so no older save begins to cough by surprise | **Lets** a player who wants it have it | High when on |
+| HM501 | **Counted, never rolled.** Every hour out of doors in haze puts smoke on the chest, by how thick it is: a whole day in whole haze is a fifth of the way. Lungs clear a fiftieth of the way a day. So a meal outdoors never does it. Half of each day beside a boiler is a cough within about a week and lasting harm in about three; a bed in thin haze takes weeks to give a cough | **Changes** where people sleep and work, and what a stack is worth. Bystanders, not only sleepers, count | - |
+| HM502 | **A warning long before the harm**: a cough from three tenths (breathing 5 points down, mood 4), a bad one from six tenths (15 points, mood 8). An alert names each person who coughs and is still in it, and every way out. A cough clears in clean air in at most about five weeks | **Lets** the player act in time | - |
+| HM503 | **The end of it is the game's own asthma**, in each lung, with one letter: doctors know it already, and new lungs or a healer's serum cure it. No lung illness of our own is added. **Spared**: whoever wears a gas mask, by how much it stops; a detoxifier lung, or any that lung rot cannot touch; those who do not breathe; anybody under a roof | **Stops** nothing. **Noticed by** the people themselves; the neighbours downwind have HM416 | - |
+
+**The decent way** is the one there was: a stack, a scrubber, or a bed further off. **Prisoners breathe it as colonists do**; animals and visitors
+are left out. **With D'thorga Medical** the cough is heard, by Medical's own setting; without it, it is only read.
 
 ## Aircraft (hm-s12.3; HM417 to HM419)
 

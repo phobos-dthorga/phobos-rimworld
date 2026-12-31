@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Smoke at home (Framework 0.1046.0, slice hm-s12.2; docs/development/machines-and-chemistry/tall-things.md, HM414): small, outdoors only, and nobody falls ill of it. Authored. -->
+  <!-- Smoke at home (Framework 0.1046.0, slice hm-s12.2; docs/development/machines-and-chemistry/tall-things.md, HM414): small, outdoors only, and nobody falls ill of it but by the setting below. Authored. -->
   <ThoughtDef>
     <defName>PhobosFramework_SleptInSmoke</defName>
     <durationDays>0.6</durationDays>
@@ -23,6 +23,61 @@
         <label>ate in smoke</label>
         <description>Everything tasted of the furnace.</description>
         <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Smoke that makes people ill (Framework 0.1048.0, slice hm-s12.5; HM500 to HM503), given only with the setting "Works' smoke at home makes people ill", off by default. The stages and
+       the clearing say the same figures as SmokeIllRule. Past the end of it the game's own asthma takes over. The cough is heard with D'thorga Medical, by its own setting. Authored. -->
+  <HediffDef>
+    <defName>PhobosFramework_SmokeOnChest</defName>
+    <label>smoke on the chest</label>
+    <description>Weeks of breathing the smoke of a works. It clears by itself in clean air. If it goes on instead, it ends in asthma.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.72, 0.68)</defaultLabelColor>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>-0.02</severityPerDay></li>
+      <li Class="Phobos.Framework.Plants.HediffCompProperties_PhobosSmokeChest" />
+      <li Class="Phobos.BurnsAndSmoke.Comps.HediffCompProperties_PhobosCough" MayRequire="PhobosDthorga.Medical">
+        <sound>PhobosMedical_CoughSmoke</sound>
+        <mtbHoursAtFull>2</mtbHoursAtFull>
+        <minSeverity>0.3</minSeverity>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+      <li>
+        <minSeverity>0.3</minSeverity>
+        <label>a cough</label>
+        <capMods><li><capacity>Breathing</capacity><offset>-0.05</offset></li></capMods>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>a bad cough</label>
+        <capMods><li><capacity>Breathing</capacity><offset>-0.15</offset></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>PhobosFramework_SmokeCough</defName>
+    <workerClass>Phobos.Framework.Plants.ThoughtWorker_PhobosSmokeCough</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>cough from the works</label>
+        <description>I cough all day. It is the smoke from the works, and everybody knows it.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>bad cough from the works</label>
+        <description>I can't sleep for coughing. What are we making over there that is worth this?</description>
+        <baseMoodEffect>-8</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

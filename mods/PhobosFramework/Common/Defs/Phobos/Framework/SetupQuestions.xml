@@ -438,6 +438,17 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_WorksSmokeIll</defName>
+    <label>Should a works' smoke make people ill?</label>
+    <description>Boiler houses, arc furnaces and other smoky works leave smoke at home until a stack lifts it away. If you want it harsher, people who spend weeks in it cough, and in the end have asthma. Off, they only dislike it.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>86</order>
+    <gentle>false</gentle>
+    <whenMods><li>PhobosDthorga.Chemistry</li></whenMods>
+    <setting>framework.worksSmokeMakesIll</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_RadiationFromBlasts</defName>
     <label>Should nuclear and antimatter blasts give a dose of radiation?</label>
     <description>Everyone near the flash of another mod's small nuclear weapon, or of an antigrain shell, trap or warhead, takes a dose. Walls, rock and distance cut it.</description>

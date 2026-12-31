@@ -42,11 +42,11 @@ for more of them, and chose all ten that were left. Each record works out its ro
 | [The arc furnace and the forging press](arc-furnace-and-press.md) | hm-s8 | HM62 to HM64 | HM300 to HM325 |
 | [Running a works](running-a-works.md) | hm-s2, hm-s4 | HM21, HM22, HM25, HM26 | HM330 to HM358 |
 | [The open cut and its dredger](../world/open-cut.md) | hm-s10; hm-s16 as a sketch | HM41 to HM44 | HM370 to HM399 |
-| [Tall things have height](tall-things.md) | hm-s12 | HM45 to HM49 | HM410 to HM431 |
+| [Tall things have height](tall-things.md) | hm-s12 | HM45 to HM49 | HM410 to HM431, HM500 to HM503 |
 | [From a pilot plant to a world works](../world/scale-up.md) | hm-s9 | HM37 to HM40 | HM440 to HM459 |
 | [The bone works, and the works as a prize](works-grim-side.md) | hm-s13 | HM71, HM74 | HM470 to HM488 |
 
-**The next free row is HM500.**
+**The next free row is HM504.**
 
 **What the eight later records put right in the rows below:** the submarine has no `PhobosStagedBuildDef` and her dock's gate does not
 move in the picture (HM23, HM30); the sling's drawing needs a vehicle, so a crane needs its own (HM29 to HM32); the lime kiln's oil burner is an upgrade

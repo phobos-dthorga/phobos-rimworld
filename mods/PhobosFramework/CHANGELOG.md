@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1048.0] - 2026-12-31 - Draft
+
+Smoke at home that makes people ill, for players who want it harsher: slice hm-s12.5 (docs/development/machines-and-chemistry/tall-things.md, HM500 to HM503), on the owner's word of 31 Dec 2026, "Add the harsher version behind a setting". Times, moods and harm are the agent's, authored, for the owner to revise. One setting is added.
+
+### Added
+
+- **A setting, Works' smoke at home makes people ill**, off by default, under Machines and power, shown while a mod has a smoky works. The setup wizard asks about it.
+- **With it on, weeks out of doors in a works' smoke give people a cough, then a bad one, and in the end asthma for life.** About a week of half days beside a boiler brings the cough, and about three the asthma. A meal outdoors does nothing.
+- **An alert names whoever coughs and is still in the smoke**, and says what ends it: a stack, a scrubber, a gas mask, or a bed further off. A cough clears by itself in clean air.
+- **The cough is heard with D'thorga Medical**, and its setting for coughing switches it off.
+
+### For modders
+
+- **A lung part that lung rot cannot touch is spared**, and a gas mask counts by how much smoke it stops. The condition is called PhobosFramework_SmokeOnChest.
+
+### Save compatibility
+
+- Safe to update mid-game: nothing changes until you switch the setting on. Going back drops any cough; asthma stays, since it is the game's own.
+
 ## [0.1047.0] - 2026-12-31 - Draft
 
 The human dead in a bone works, and the setting that rules it out: this mod's part of slice hm-s13.2 (docs/development/machines-and-chemistry/works-grim-side.md, HM481 to HM484), on the owner's go of 31 Dec 2026. What it does in play is in D'thorga Chemistry 0.44.0. Moods, distances and what a side thinks of it are the agent's, authored, for the owner to revise. One setting is added.

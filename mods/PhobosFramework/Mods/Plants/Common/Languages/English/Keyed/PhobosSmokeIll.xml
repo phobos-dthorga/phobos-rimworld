@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PhobosSmokeIll_Clears>Gone after about {DAYS} days in clean air.</PhobosSmokeIll_Clears>
+  <PhobosSmokeIll_Alert>Coughing from smoke</PhobosSmokeIll_Alert>
+  <PhobosSmokeIll_AlertDesc>These people cough, and still spend time in the smoke of your works. If it goes on, they will have asthma for the rest of their lives.\n\nAny of these ends it: a stack within 12 cells of the works, a scrubber on it, beds and work further off, or a gas mask. Under a roof the air is clean.</PhobosSmokeIll_AlertDesc>
+  <PhobosSmokeIll_AlertLine>{NAME}: {COUGH}</PhobosSmokeIll_AlertLine>
+  <PhobosSmokeIll_AlertMore>and {COUNT} more</PhobosSmokeIll_AlertMore>
+  <PhobosSmokeIll_AsthmaLabel>{NAME} has asthma</PhobosSmokeIll_AsthmaLabel>
+  <PhobosSmokeIll_AsthmaText>{NAME} has breathed the smoke of your works for too long, and now has asthma. It will not go away by itself. A doctor can keep it down by tending it about once a week, and new lungs or a healer's serum cure it.\n\nWhoever else spends their days in the smoke is on the same way.</PhobosSmokeIll_AsthmaText>
+</LanguageData>

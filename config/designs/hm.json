@@ -567,6 +567,14 @@
           "name": "An aerial on a stack (after hm-s12.2; the radio rules are read first)",
           "rows": ["HM424-HM428"],
           "touches": ["src/PhobosRadio/"]
+        },
+        {
+          "id": "hm-s12.5",
+          "name": "Smoke at home that makes people ill, behind a setting that is off by default (after hm-s12.2)",
+          "rows": ["HM500-HM503"],
+          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosFramework/"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1048.0"}],
+          "tests": ["4087", "4088", "4089", "4090"]
         }
       ]
     },

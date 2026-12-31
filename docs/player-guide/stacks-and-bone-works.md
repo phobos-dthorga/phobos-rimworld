@@ -27,9 +27,24 @@ them, the **bone works**, turns the bodies of animals into fuel and fertiliser. 
 
 - People who **sleep or eat outdoors** in the haze are a little unhappy about it for some hours.
 - **Soot comes in** at doors the haze reaches. Somebody sweeps it up.
-- **Nobody falls ill of it.** Indoors, nobody minds.
+- **Nobody falls ill of it**, unless you switch that on (below). Indoors, nobody minds.
 
 The machine's own text says whether its smoke hangs about, or which stack takes it.
+
+### If you want it harsher
+
+Switch on **Works' smoke at home makes people ill**: Options, Mod settings, D'thorga Framework, **Machines and power**. It is **off** until you do.
+
+| Time out of doors in the smoke | What comes of it |
+| --- | --- |
+| A meal, or passing by | Nothing |
+| About a week of half days beside a boiler | **A cough**: breathing a little worse, and a lower mood |
+| About two weeks | **A bad cough** |
+| About three weeks | **Asthma, for life** |
+
+- **An alert names whoever coughs** and is still in the smoke. A stack, a scrubber, a gas mask or a bed further off ends it.
+- **A cough clears by itself** in clean air, in up to about five weeks. **Asthma does not**: a doctor tends it, and new lungs or a healer's serum cure it.
+- **Prisoners breathe it too.** Animals and visitors are spared.
 
 ## A stack
 

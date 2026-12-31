@@ -7,4 +7,5 @@
   <PhobosStack_Scrubs>Its scrubber washes out {SHARE} of the smoke</PhobosStack_Scrubs>
   <PhobosStack_UnitServed>Its smoke goes up the {STACK}</PhobosStack_UnitServed>
   <PhobosStack_UnitHaze>Its smoke hangs within {CELLS} cells: nobody likes to sleep or eat outdoors there. A stack near it would lift the smoke away.</PhobosStack_UnitHaze>
+  <PhobosStack_UnitHazeIll>Its smoke hangs within {CELLS} cells: weeks out of doors there make people ill. A stack near it would lift the smoke away.</PhobosStack_UnitHazeIll>
 </LanguageData>

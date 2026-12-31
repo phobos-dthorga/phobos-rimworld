@@ -178,6 +178,10 @@ public class FrameworkSettings : ModSettings
 
     /// <summary>Whether a bone works may take the human dead at all (Framework 0.1047.0; HM481, works-grim-side.md). On: the tick on a bill is still off until the player sets it.</summary>
     public bool boneWorksTakesHumanDead = true;
+
+    /// <summary>Whether breathing a works' smoke at home for long makes people ill (Framework 0.1048.0; HM500, tall-things.md). Off by default: the owner's word of 31 Dec 2026,
+    /// "Add the harsher version behind a setting".</summary>
+    public bool worksSmokeMakesIll;
     /// <summary>
     /// Whether a hard hit trips a running works or generator hall aboard a ship, and a ramming hurts a full tank (Framework 0.994.0;
     /// docs/development/secured-aboard.md, SA11, SA13 and SA16). A high risk that starts on: the owner's card sa-machines-start of 29 Dec 2026.
@@ -385,6 +389,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref desksRunWorks, "PhobosFramework_DesksRunWorks", true);
         Scribe_Values.Look(ref boneWorksTakesHumanDead, "PhobosFramework_BoneWorksTakesHumanDead", true);
+        Scribe_Values.Look(ref worksSmokeMakesIll, "PhobosFramework_WorksSmokeMakesIll");
         Scribe_Values.Look(ref hitsTripMachines, "PhobosFramework_HitsTripMachines", true);
         Scribe_Values.Look(ref breakdownsByUse, "PhobosFramework_BreakdownsByUse");
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
@@ -446,7 +451,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1047.0";
+    public const string ModVersion = "0.1048.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -521,6 +526,8 @@ public class FrameworkMod : SettingsBookMod
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
         Setup.SetupSettings.Tick("framework.boneWorksTakesHumanDead", this, () => "PhobosFramework_SettingBoneWorksHumanDead".Translate(),
             () => "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate(), () => Settings.boneWorksTakesHumanDead, v => Settings.boneWorksTakesHumanDead = v, Defaults.boneWorksTakesHumanDead);
+        Setup.SetupSettings.Tick("framework.worksSmokeMakesIll", this, () => "PhobosFramework_SettingWorksSmokeIll".Translate(),
+            () => "PhobosFramework_SettingWorksSmokeIllDesc".Translate(), () => Settings.worksSmokeMakesIll, v => Settings.worksSmokeMakesIll = v, Defaults.worksSmokeMakesIll);
         Setup.SetupSettings.Tick("framework.hitsTripMachines", this, () => "PhobosFramework_SettingHitsTripMachines".Translate(),
             () => "PhobosFramework_SettingHitsTripMachinesDesc".Translate(), () => Settings.hitsTripMachines, v => Settings.hitsTripMachines = v, Defaults.hitsTripMachines);
         Setup.SetupSettings.Tick("framework.breakdownsByUse", this, () => "PhobosFramework_SettingBreakdownsByUse".Translate(),
@@ -852,6 +859,9 @@ public class FrameworkMod : SettingsBookMod
             // Framework 0.1047.0 (HM481): only where there is a bone works.
             if (Plants.PlantNetworks.Part is { AnyBoneWorks: true })
                 list.Check("PhobosFramework_SettingBoneWorksHumanDead".Translate(), ref s.boneWorksTakesHumanDead, Defaults.boneWorksTakesHumanDead, "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate());
+            // Framework 0.1048.0 (HM500): only where a works smokes at home.
+            if (Plants.PlantNetworks.Part is { AnySmoky: true })
+                list.Check("PhobosFramework_SettingWorksSmokeIll".Translate(), ref s.worksSmokeMakesIll, Defaults.worksSmokeMakesIll, "PhobosFramework_SettingWorksSmokeIllDesc".Translate());
             // Framework 0.994.0 (SA16): only with Odyssey, which has the ships.
             if (ModsConfig.OdysseyActive)
                 list.Check("PhobosFramework_SettingHitsTripMachines".Translate(), ref s.hitsTripMachines, Defaults.hitsTripMachines, "PhobosFramework_SettingHitsTripMachinesDesc".Translate());

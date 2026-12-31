@@ -6,7 +6,8 @@ How your own machine smokes at home, how a building of yours carries smoke off, 
 ## Smoke and stacks
 
 - **`<smoky>true</smoky>`** in a plant's `<map>` makes its smoke hang about at home, and counts it for the land around (Framework 0.1046.0). It needs a look of the kind Smoke. A stack
-  serves anything that smokes, smoky or not.
+  serves anything that smokes, smoky or not. With the player's setting **Works' smoke at home makes people ill** (Framework 0.1048.0), weeks in that haze
+  give `PhobosFramework_SmokeOnChest`, then the game's `Asthma`. A lung part of yours with `preventsLungRot` is spared, and so is whoever a gas mask covers.
 - **A stack** is any building with `CompProperties_PhobosHeight` and `CompProperties_PhobosStack`, whose `mouth` is how wide its top is drawn, in cells. An upgrade with the figure
   `heightMetres` makes it taller, `tallerTop` says where its top is then, and the figure `smokePasses` is the share of the smoke a filter lets through.
 
