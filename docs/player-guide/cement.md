@@ -31,6 +31,7 @@ Real cement needs lime, so making it from any stone is a kindness of the game, n
 | The missile launcher's silo upgrade | 150 steel | 50 steel, 100 cement |
 | Dry dock floor, a cell | 1 steel | 1 cement |
 | Set-in dock floor, a cell | New | 3 steel, 2 cement |
+| Sunk dock floor, a cell | New | 3 steel, 4 cement |
 | Dam, all three parts | 850 steel | 250 steel, 600 cement |
 | Bulk bunker | 120 steel | 40 steel, 80 cement |
 | Inspection pit | 60 steel | 20 steel, 40 cement |

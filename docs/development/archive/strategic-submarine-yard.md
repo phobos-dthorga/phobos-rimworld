@@ -213,11 +213,23 @@ artificial because it's for example, a steel bridge. I want to build my submarin
   1,078 cement [sum]. The digging is what the goods replace.
 - **The four questions:** it lets a colony on rock or on decks over the sea have a dock; it stops nothing; it changes steel and cement for digging; and
   nobody new notices.
-- **Left as it is**: the plain wooden bridge carries only light things, and shallow water none, so a heavy bridge goes there first. **That is to change (YD36,
-  slice `sub-yd-s11`, not built)**: the owner's card of 1 Jan 2027 [O], "Straight into the shallows too", over "As built: a heavy bridge first" (the lean). The box is sunk
-  onto the sea bed with no bridge under it, for more cement a cell, and plain wooden bridges take it as well. The way is open: a second floor, or a change to what the game's water bears.
+- **Left as it was then**: the plain wooden bridge carries only light things, and shallow water none, so a heavy bridge went there first. YD36, below, changed that.
 - **A concrete bridge that is a floor, not a foundation** (as one Workshop mod's is), is replaced by any floor laid on it [C]: taken up, ours leaves what
   lay below. That is how that bridge works, not something ours changes.
+
+### Straight into the shallows (YD36, 1 Jan 2027)
+
+**Built: slice `sub-yd-s11`** (Framework 0.1052.0, D'thorga Vehicles 0.211.0). The owner's card of 1 Jan 2027 [O]: "Straight into the shallows too", over "As built: a
+heavy bridge first" (the lean).
+
+- **A second floor, `PhobosVehicles_DockFloorSunk`** [A], and no change to what the game's water bears: the shallows get one new affordance,
+  `PhobosVehicles_DockSeaBed`, which nothing else asks for, so only this floor goes there. The game's plain bridge has it too. Deep water has not.
+- **It bears heavy buildings**, as a caisson does [I], so the dock's walls and gate stand on it. It is laid a cell wider than the basin for that, where the shallows are.
+- **A plain bridge under it is taken up as the floor is finished** [A]: on a foundation the game asks the bridge alone what the cell carries [C], so no wall could stand
+  there, and a wooden bridge that burned would take the dock with it. Its goods are given back by the game's own rule. A heavy bridge stays.
+- **Figures** [A]: 3 steel, 4 cement and 2,200 work a cell: twice the set-in floor's cement, for a box that keeps the sea out on every side. A basin of 539 cells takes 1,617
+  steel and 2,156 cement [sum], and its walls' strips about 112 cells more.
+- **The four questions:** it lets a colony with a flat shore build out to deep water with no heavy bridges; it stops nothing; it changes cement for ground; nobody new notices.
 
 ## The second slice: her stages (18 Dec 2026)
 

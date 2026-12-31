@@ -74,6 +74,9 @@
     <shedLamp>(1, 0.55, 0.1, 0.7)</shedLamp>
     <shedSize>0.28</shedSize>
     <lampInset>0.35</lampInset>
+    <!-- DL21 and DL22 (0.1052.0): a loop while anybody welds at a work built in stages, and what is heard as a ring or part is set (WorkSounds.xml). -->
+    <weldSound>PhobosFramework_YardWelding</weldSound>
+    <setSound>PhobosFramework_YardRingSet</setSound>
   </Phobos.Framework.Effects.PhobosBuildingFxRulesDef>
 
   <!-- Heat shimmer over buildings (0.810.0): the game's own heat-wave distortion (its hellfire cannon's, base game, no DLC), gentler and

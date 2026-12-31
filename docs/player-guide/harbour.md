@@ -75,9 +75,15 @@ out, and be worked on out of the water. Any boat may use it.
 
 **One dock may be part dug and part set in**, so drag set-in floor over whatever the shovels cannot take. Good to know before you do:
 
-- **It needs ground that carries heavy buildings.** The game's plain wooden bridge does not: take it up and build a heavy bridge there first.
+- **On land it needs ground that carries heavy buildings.**
 - **It takes the place of a floor already laid**, and that floor is not given back.
 - **A mod's concrete bridge laid as a floor is used up too.** Take the dock floor up again and you find what lay under the bridge.
+
+**In shallow water, lay sunk dock floor** (3 steel and 4 cement a cell): forms are set on the sea bed, sealed and pumped dry. **Deep water still cannot
+be built in.**
+
+- **It goes over a plain bridge too.** The bridge is taken up as the floor is finished, and its wood lies there.
+- **Lay it one cell wider than the basin, at both sides and the head**: walls stand on it, where they could not stand in the shallows.
 
 **Its gate takes five gate sections and its pumps two pump sets.** Make them at the vehicle parts bench, or buy them from a parts trader or a town
 with a shipyard (D'thorga Industry).
@@ -96,6 +102,9 @@ with a shipyard (D'thorga Industry).
 - **Stop the pumps**: the water stays as it is.
 - **You can see which way it goes**: amber beacons at the gate, white water and a front of foam as it fills, two whirls inside the gate as it empties. If the
   water lies still, the pumps are held: select the gate to read why. The bare floor stays dark until it dries, fastest in warm wind and never in rain.
+- **A boat on the floor lifts as the water passes her**, with foam along her sides, and settles again once the dock is full.
+- **What you hear**, each with its sign: a horn as the gate opens (the amber beacons), the rush of the sea (the white water), the pumps (the whirls), and
+  a gurgle as the last of it goes (the rings by the gate). **D'thorga sounds volume**, in the Framework's settings, turns them down or off.
 
 **It will not flood**, and the button says why, while any of these is so:
 
@@ -112,7 +121,19 @@ comes true, with a message, and goes on once it is put right. Draining needs onl
 
 **Ships are built in it too**: the gate has a **Lay down** button for each ship your mods let you build in stages, such as
 [the strategic submarine](strategic-submarine.md). The button is grey, and says why, where the dock is too small or the research is not done. One
-ship is built at a time. She grows ring by ring as the work is done, with sparks where people weld.
+ship is built at a time. She grows ring by ring as the work is done, with sparks and a quiet crackle where people weld, and a heavy knock as each
+ring is set.
+
+### Launch day
+
+**The first time a ship you built floats, make a day of it.** While she sits finished on the dry floor the gate has a second button, **Launch her with
+a gathering**. It opens the gate and calls everybody to the dockside to watch, for about three hours.
+
+- **Whoever is there as she floats is happier: +5 for 5 days.** Whoever worked on building her: **+10 for 10 days**.
+- **Friendly visitors on the map come too.** Each of their factions with somebody there thinks **3** better of you.
+- **Once for each ship.** **Open the gate** alone floats her with no gathering, and then the chance is gone.
+- **It needs two colonists** who are awake, well and not drafted, no danger about, and fair weather or a roof where they stand.
+- **Danger calls it off**, and so does stopping the pumps for long. Nobody gains anything unless she floats.
 
 **The gate's hydraulics** work its sluices and rams. While the pumps work, the oil warms (it runs hot only in
 weather over about 37 °C), dirties its filter and ages its hoses.
@@ -200,6 +221,6 @@ Every figure here (the work, the costs, the power and the rates) is a first choi
   **called**, **sailed for home** or **turned back**.
 - Moving about the harbour unmoored writes nothing.
 
-<!-- guide covers: PhobosVehicles_DryDockGate, PhobosVehicles_DockPumpSet, PhobosVehicles_DockGateSection, PhobosVehicles_DockBasin, PhobosVehicles_DockFloor, PhobosVehicles_DockFloorSetIn, PhobosResearch_DryDocks at the-dry-dock -->
+<!-- guide covers: PhobosVehicles_DryDockGate, PhobosVehicles_DockPumpSet, PhobosVehicles_DockGateSection, PhobosVehicles_DockBasin, PhobosVehicles_DockFloor, PhobosVehicles_DockFloorSetIn, PhobosVehicles_DockFloorSunk, PhobosResearch_DryDocks at the-dry-dock -->
 <!-- guide covers: PhobosVehicles_MooringPost at the-mooring-post -->
 <!-- guide covers: PhobosVehicles_HarbourBoard at the-harbour-board -->

@@ -10856,5 +10856,286 @@
       "cfg": 1.0,
       "prompt": "A great heap of brown coal smouldering deep inside, heard from a few metres away: a very soft, low, breathing hush of heat with small dry ticks and faint crackles of embers, and now and then a tiny trickle of settling coal. Even, unbroken and quiet, no flames roaring, no wind, no voices. Not loud, not alarming. Length: 12 seconds"
     }
+  },
+  "DockHorn": {
+    "name": "DockHorn",
+    "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/Dock/DockHorn.ogg",
+    "sha256": "4927f4bc590beb147b6bd5078292f2cc080d79235b03b9a938981464644a9132",
+    "master_sha256": "3e9e22781a8b1a07a8c9cf82a661a2e65a84a019bc1c521f6d09e082ec3fea63",
+    "fingerprint": "deb19ac5e8137927b0f6726c1bbe58168fd753eba46f5b534f75abe806f1b819",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.72 dBTP",
+      "gain_db": -3.62
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.4,
+      "true_peak": -10.7,
+      "seconds": 9.04,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 603,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A dockyard air horn heard from across a harbour: two long, low, deep notes on one pitch, each held about two seconds, a short silence between them, a soft echo off water and concrete walls. Mellow and round, not a siren, no alarm, no music, no voices, no shrill high notes. Length: 9 seconds"
+    }
+  },
+  "DockGurgle": {
+    "name": "DockGurgle",
+    "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/Dock/DockGurgle.ogg",
+    "sha256": "9b121362727acd1ab57874981027f924c9236f6787c77fa769f28b129cdb209c",
+    "master_sha256": "5bfa555f7b8346942c214c460b2c9e3fa60c6d14ccce9f5db0bd9b2acf453879",
+    "fingerprint": "3b2c00ef38b0360e721eda3d0255766d67d3f7e466d73514c96f91bd0b4f313a",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -11.72 dBTP",
+      "gain_db": -6.22
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -30.2,
+      "true_peak": -11.9,
+      "seconds": 6.1,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 601,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "The last water in a large basin being sucked down a wide pipe: a deep slow gurgle and glugging, air drawn in, dying away to a few drips on concrete. No music, no voices. Not harsh. Length: 6 seconds"
+    }
+  },
+  "DockRush": {
+    "name": "DockRush",
+    "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/Dock/DockRush.ogg",
+    "sha256": "c9c67743d36bf513888fd375243513d53a72f7cc4cdf8117648269c79249f82e",
+    "master_sha256": "0419a88f54b59d1f0e1224eefd454277bfc9e2288fdbf201e32b4dc2a3acc8b2",
+    "fingerprint": "376d1424c1e42d89c431b6c5f2121375265410a2a5c30bb869a5d527042eedfe",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.9,
+        8.109
+      ],
+      "loop_match": 0.158,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "levelled_by": "loudness, to -20.78 LUFS",
+      "gain_db": 2.32
+    },
+    "reference": {
+      "defName": "WoodFiredGenerator_Ambience",
+      "effective": "-35.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -21.0,
+      "true_peak": -1.6,
+      "seconds": 6.96,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 602,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A great flow of sea water pouring through open sluices into a long concrete basin, heard from the dockside: a deep, broad, steady rush with low rumbling and churning foam beneath it. Even from start to end, no waves breaking, no music, no voices. Not harsh, no hiss, no shrill high notes. Length: 12 seconds"
+    }
+  },
+  "DockPumps": {
+    "name": "DockPumps",
+    "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/Dock/DockPumps.ogg",
+    "sha256": "1a34ed7559f21f712b60501202bd78f4a9f683b40c230763591e99b12df3aa35",
+    "master_sha256": "2233098dfc911e62f529b2bb2bbe8d164aa9f3331fa5909458caffee9c92a5ab",
+    "fingerprint": "8553715822aa41c47486151836b7909bb3af5e1b68fae56a6adaa91f845eaf58",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        10.1556
+      ],
+      "loop_match": 0.132,
+      "loop_crossfade_s": 0.75,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -22.78 LUFS",
+      "gain_db": 1.82
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.8,
+      "true_peak": -4.4,
+      "seconds": 9.21,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 604,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Two very large electric water pumps working inside a thick steel gate, heard from outside: a deep, slow, even throb and hum of heavy motors, water moving through wide pipes. Steady from start to end, no music, no voices. Not harsh, no whine, no shrill high notes. Length: 12 seconds"
+    }
+  },
+  "YardWelding": {
+    "name": "YardWelding",
+    "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/YardWelding.ogg",
+    "sha256": "3c94fc67820483317e58a174722f1f47b512b729446af4f3875fec7a5ad59ec5",
+    "master_sha256": "e27c85e6cbc86508b1669ac87eda2c0395c2a5bd59d271445b06597e1c70c25d",
+    "fingerprint": "94e290c8341f603f8affba794db114e98651b032391891043e38f8b56c92062e",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        9.7508
+      ],
+      "loop_match": 0.668,
+      "loop_crossfade_s": 1.0,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "levelled_by": "loudness, to -22.5 LUFS",
+      "gain_db": 26.2
+    },
+    "reference": {
+      "defName": "WoodFiredGenerator_Ambience",
+      "effective": "-35.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.6,
+      "true_peak": -2.5,
+      "seconds": 8.55,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 602,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Electric arc welding on thick steel plate in a shipyard, heard from some way off: a soft, dry, steady crackle and frying, a faint low mains hum beneath it. Quiet and even from start to end, no hammering, no music, no voices. Not harsh, no hiss, no shrill high notes. Length: 12 seconds"
+    }
+  },
+  "YardRingSet": {
+    "name": "YardRingSet",
+    "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/YardRingSet.ogg",
+    "sha256": "4e06b1d67a3379b7b9b27416fdc5b0d994ae9af4adbe31f98c0601d8fab29e06",
+    "master_sha256": "7a49c1068d379e7dbc3c1d2d3619975616e78f0c4869c8e233e20f771d9a0921",
+    "fingerprint": "c5a6a7f30b872b56f8d7015454a658f23f223f2f718d5ad5ad9b70906bab723e",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "levelled_by": "true peak, to -9.72 dBTP",
+      "gain_db": -5.72
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -32.7,
+      "true_peak": -10.3,
+      "seconds": 4.64,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 603,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A huge curved steel section set down gently on heavy timber blocks against another steel plate: one deep, dull, round clang with a long low ring that dies away in a large open dock. Only one strike, no rattle, no music, no voices. Not harsh, no shrill high notes. Length: 5 seconds"
+    }
   }
 }

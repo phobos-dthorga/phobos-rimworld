@@ -106,11 +106,19 @@ public static class BuildingFx
     static readonly object[] ObstructionKeys = { new(), new(), new() };
 
     /// <summary>
+    /// The beacons of a building whose horn sounds (Framework 0.1052.0, DL18 of docs/development/boats-and-submarines/dock-looks.md): both flash at once, slowly, so a
+    /// horn can be seen as well as heard. The same keys as <see cref="Beacons"/>, whose turning they take the place of until those are asked for again.
+    /// </summary>
+    public static void HornBeacons(Thing thing, object[] keys, int ticks) => Beacons(thing, keys, ticks, together: true);
+
+    /// <summary>
     /// Amber warning beacons turning at two opposite corners of a building (Framework 0.811.0, FX13 and FX14): a silo's doors moving, a dry dock
     /// flooding or draining. Each flashes once a turn, as a turning beacon seen from afar does, the two in turn. Held for <paramref name="ticks"/>,
     /// renewed by asking again with the same <paramref name="key"/>.
     /// </summary>
-    public static void Beacons(Thing thing, object[] keys, int ticks = HoldTicks)
+    public static void Beacons(Thing thing, object[] keys, int ticks = HoldTicks) => Beacons(thing, keys, ticks, together: false);
+
+    static void Beacons(Thing thing, object[] keys, int ticks, bool together)
     {
         if (!Shown || !thing.Spawned) return;
         PhobosBuildingFxRulesDef fx = Rules;
@@ -118,8 +126,10 @@ public static class BuildingFx
         float right = size.x / 2f - fx.lampInset, forward = size.z / 2f - fx.lampInset;
         for (int i = 0; i < keys.Length; i++)
         {
-            FxLamp lamp = FxLamp.Flashing(fx.beaconLamp, fx.beaconSize, fx.beaconPeriodTicks, fx.beaconLitShare);
-            lamp.phase = (float)BuildingLampRule.BeaconPhase(i, keys.Length);
+            FxLamp lamp = together
+                ? FxLamp.Flashing(fx.beaconLamp, fx.beaconSize * fx.hornBeaconGrow, fx.hornBeaconPeriodTicks, fx.hornBeaconLitShare)
+                : FxLamp.Flashing(fx.beaconLamp, fx.beaconSize, fx.beaconPeriodTicks, fx.beaconLitShare);
+            if (!together) lamp.phase = (float)BuildingLampRule.BeaconPhase(i, keys.Length);
             lamp.right = i % 2 == 0 ? right : -right;
             lamp.forward = i % 2 == 0 ? forward : -forward;
             Lamp(thing, keys[i], lamp, ticks);
@@ -158,6 +168,7 @@ public static class BuildingFx
     /// </summary>
     public static void Weld(Thing work, Pawn welder)
     {
+        WorkSounds.Weld(work);
         if (!Shown || !work.Spawned || !welder.Spawned || work.Map != Find.CurrentMap || MapComponent_PhobosFx.For(work.Map) is not { } fx) return;
         Vector3 at = WeldLook.Meets(work, welder);
         if (!fx.HoldWeld(welder, at, WeldTicks) || !fx.Visible(at)) return;
@@ -172,6 +183,7 @@ public static class BuildingFx
     /// <summary>A seam welded from one point to another (DL8): arcs run along it, one after another. For a new ring or part of a work built in stages.</summary>
     public static void Seam(Thing work, Vector3 from, Vector3 to)
     {
+        WorkSounds.Set(work, (from + to) / 2f);
         if (!Shown || !work.Spawned || work.Map != Find.CurrentMap || MapComponent_PhobosFx.For(work.Map) is not { } fx) return;
         int arcs = Mathf.Clamp(Mathf.RoundToInt((to - from).magnitude / SeamArcApart) + 1, 2, MostSeamArcs);
         for (int i = 0; i < arcs; i++)
@@ -287,6 +299,10 @@ public class PhobosBuildingFxRulesDef : PhobosRulesDef
     public float beaconSize = 0.4f;
     public float beaconPeriodTicks = 45f;
     public float beaconLitShare = 0.3f;
+    /// <summary>While a horn sounds both flash at once: how much larger, how slowly and how much of each flash they are lit (DL18, 0.1052.0).</summary>
+    public float hornBeaconGrow = 1.5f;
+    public float hornBeaconPeriodTicks = 60f;
+    public float hornBeaconLitShare = 0.6f;
     /// <summary>How long a silo's beacons keep turning after its doors have shut.</summary>
     public int beaconAfterShutTicks = 300;
 
@@ -298,6 +314,8 @@ public class PhobosBuildingFxRulesDef : PhobosRulesDef
     public float weldSparksPerHour = 1500f;
     public Color weldArc = new(0.75f, 0.85f, 1f, 0.9f);
     public float weldArcSize = 0.9f;
+    /// <summary>The loop while anybody welds at such a work, and what is heard as a ring or part is set (DL21 and DL22, 0.1052.0). None: silence.</summary>
+    public SoundDef? weldSound, setSound;
 
     /// <summary>How far in from a building's edge its corner lamps stand, in cells.</summary>
     public float lampInset = 0.35f;

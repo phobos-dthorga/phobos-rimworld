@@ -4,12 +4,14 @@ using System.Text;
 using Phobos.Framework.Buildings;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Machines;
+using Phobos.Framework.Sounds;
 using Phobos.Framework.Upgrades;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
 using Vehicles;
 using Verse;
+using Verse.Sound;
 
 namespace Phobos.VehicleSystems;
 
@@ -182,6 +184,9 @@ public sealed class CompPhobosDryDock : ThingComp
     DockFacts facts; // not saved: a cache
     Thing? blocker; // not saved: a cache
     VehiclePawn? unbuilt; // not saved: a cache; the hull whose build is not finished
+    VehiclePawn? unlaunched; // not saved: a cache; a hull built here that has never floated
+    readonly SustainedSound flow = new(); // not saved: begun again at the first look after a load
+    float hornUntil = -1f; // not saved: in real seconds, as a sound is heard
     DockWaterLook? water; // not saved: looks only (Framework 0.1051.0); a floor that was wet as the game was saved is dry after a load
 
     public PhobosDryDockExtension Shape => parent.def.GetModExtension<PhobosDryDockExtension>() ?? Fallback;
@@ -226,6 +231,7 @@ public sealed class CompPhobosDryDock : ThingComp
         // With no gate to hold it the dock cannot stay full: its water is taken off at once [A, a simplification: the sea is not modelled running
         // out], and the player is told, so a stranded boat is never a silent surprise.
         int drained = DrainAtOnce(map);
+        flow.End();
         water?.Gone(map);
         water = null;
         if (drained > 0)
@@ -248,16 +254,26 @@ public sealed class CompPhobosDryDock : ThingComp
         int now = Find.TickManager.TicksGame;
         if (lookedAt >= 0 && now - lookedAt < LookTicks) return facts;
         lookedAt = now;
-        facts = Read(out blocker, out unbuilt);
+        facts = Read(out blocker, out unbuilt, out unlaunched);
         return facts;
+    }
+
+    /// <summary>The hull built in this dock that has never floated and lies in it now, or null (DL23).</summary>
+    public VehiclePawn? Unlaunched
+    {
+        get
+        {
+            Look();
+            return unlaunched is { Spawned: true } ? unlaunched : null;
+        }
     }
 
     void Forget() => lookedAt = -1;
 
-    DockFacts Read(out Thing? first, out VehiclePawn? building)
+    DockFacts Read(out Thing? first, out VehiclePawn? building, out VehiclePawn? launch)
     {
         first = null;
-        building = null;
+        building = launch = null;
         VehiclePawn? asked = null;
         Map map = parent.Map;
         PhobosDryDockExtension shape = Shape;
@@ -290,6 +306,7 @@ public sealed class CompPhobosDryDock : ThingComp
                     {
                         asked = hull;
                         if (HullYards.Standing(hull) is HullStanding.Building or HullStanding.Overhaul) building ??= hull;
+                        if (HullYards.Of(hull) is { HasFloated: false }) launch ??= hull;
                     }
                     switch (Below(things[i]))
                     {
@@ -362,6 +379,7 @@ public sealed class CompPhobosDryDock : ThingComp
         carry = 0f;
         Forget();
         SetDraw();
+        if (now != DockPumping.Still) SoundHorn();
         VehicleSystemsMod.Logger.Debug($"{parent.LabelShort}: pumps now {now}.");
     }
 
@@ -372,15 +390,25 @@ public sealed class CompPhobosDryDock : ThingComp
         // It is told below of what the pumps move; until then it holds them for still, and its floor dries whatever they do.
         water?.Rest();
         water?.Look();
-        if (pumping == DockPumping.Still) return;
+        if (pumping == DockPumping.Still)
+        {
+            if (hornUntil >= 0f) Beacons();
+            return;
+        }
         Beacons();
+        if (!Pump()) flow.End();
+    }
+
+    /// <summary>A rare tick of the pumps' work; false where they stand still or are held.</summary>
+    bool Pump()
+    {
         Forget();
         DockFacts f = Look();
         DockRefusal refusal = pumping == DockPumping.Flooding ? DryDockRule.Flood(f) : DryDockRule.Drain(f);
         if (refusal == DockRefusal.AlreadyDone)
         {
             Finish();
-            return;
+            return false;
         }
         if (refusal != DockRefusal.None)
         {
@@ -391,7 +419,7 @@ public sealed class CompPhobosDryDock : ThingComp
                     MessageTypeDefOf.CautionInput);
                 NoteRefused(refusal);
             }
-            return;
+            return false;
         }
         // Framework 0.784.0: the gate's sluices and rams run on the shared hydraulics, so the pumps work at the gate's power to work (its fluid, its
         // oil's heat, its filter), and hold, saying why, while it cannot work at all. The gate's work heats the oil, dirties it and ages its hoses.
@@ -406,7 +434,7 @@ public sealed class CompPhobosDryDock : ThingComp
                     MessageTypeDefOf.CautionInput);
                 NoteRefused(DockRefusal.HydraulicsResting);
             }
-            return;
+            return false;
         }
         machine?.Worked(GenTicks.TickRareInterval);
         held = DockRefusal.None;
@@ -414,7 +442,8 @@ public sealed class CompPhobosDryDock : ThingComp
         // Framework 0.785.0 (card wm-flow-sharing): the pace is what one job gets of the pump's flow; the gate runs one job, so it is the whole.
         float cellsPerHour = (flooding ? FloodRate : DrainRate) * MachineWorkPower.Each(machine);
         int cells = DryDockRule.Step(cellsPerHour, GenTicks.TickRareInterval, ref carry);
-        if (cells <= 0) return;
+        Flow(flooding, cellsPerHour);
+        if (cells <= 0) return true;
         int moved = Move(cells, flooding);
         Forget();
         DockFacts after = Look();
@@ -423,7 +452,43 @@ public sealed class CompPhobosDryDock : ThingComp
         (water ??= new DockWaterLook(this)).Moved(flooding, after.FloodedCells,
             flooding ? DryDockRule.Step(cellsPerHour, GenTicks.TickRareInterval, ref next) : moved, cellsPerHour, flooding ? Shape.floodCellsPerHour : Shape.drainCellsPerHour);
         if (rested) NoteCarriedOn(System.Math.Abs(after.FloodedCells - f.FloodedCells), flooding, powerToWork);
-        if (flooding ? after.FloodedCells >= after.BasinCells : after.FloodedCells == 0) Finish();
+        int last = PhobosDockFxRulesDef.Rules.gurgleRows * Basin.width;
+        if (!flooding && f.FloodedCells > last && after.FloodedCells <= last && PhobosDockFxRulesDef.Rules.gurgleSound is { } gurgle) Play(gurgle, "gurgle");
+        if (flooding ? after.FloodedCells < after.BasinCells : after.FloodedCells > 0) return true;
+        Finish();
+        return false;
+    }
+
+    // ---- What is heard (Framework 0.1052.0; slice dl-s3, DL18 to DL20 of docs/development/boats-and-submarines/dock-looks.md) ----
+
+    /// <summary>The sea rushing in or the pumps drawing it out, as loud as their pace; one loop at a time.</summary>
+    void Flow(bool flooding, float cellsPerHour)
+    {
+        PhobosDockFxRulesDef r = PhobosDockFxRulesDef.Rules;
+        flow.Set(flooding ? r.rushSound : r.pumpSound, true, parent);
+        flow.SetParam(PhobosDockFxRulesDef.FlowParam, (float)DockWaterRule.Strength(cellsPerHour, flooding ? Shape.floodCellsPerHour : Shape.drainCellsPerHour));
+        if (flow.Playing) NoteHeard(flooding ? "rush" : "pumps");
+    }
+
+    /// <summary>The dock's horn, and its two beacons flashing together for as long as it sounds.</summary>
+    internal void SoundHorn()
+    {
+        PhobosDockFxRulesDef r = PhobosDockFxRulesDef.Rules;
+        if (r.hornSound is { } horn) Play(horn, "horn");
+        hornUntil = Time.realtimeSinceStartup + r.hornSeconds;
+        Beacons();
+    }
+
+    void Play(SoundDef sound, string variant)
+    {
+        if (!parent.Spawned) return;
+        sound.PlayOneShot(new TargetInfo(parent.Position, parent.Map));
+        NoteHeard(variant);
+    }
+
+    void NoteHeard(string variant)
+    {
+        if (parent.Map == Find.CurrentMap && Seen.Wants("vehicles.dry-dock.heard", parent, variant)) Seen.Note("vehicles.dry-dock.heard", parent, null, variant);
     }
 
     bool rested; // not saved: the pumps were held for the hydraulics since they last moved water, for the note below
@@ -497,6 +562,7 @@ public sealed class CompPhobosDryDock : ThingComp
         if (flooding)
         {
             Messages.Message("PhobosDryDock_Flooded".Translate(parent.LabelShort.Named("DOCK")), parent, MessageTypeDefOf.PositiveEvent);
+            LaunchDay.Full(this);
             if (noted && Seen.Wants("vehicles.dry-dock.flooded", parent))
                 Seen.Note("vehicles.dry-dock.flooded", parent, f.FloodedCells + " cells",
                     values: new[] { new KeyValuePair<string, double>("cells", f.FloodedCells), new KeyValuePair<string, double>("basin", f.BasinCells) });
@@ -519,17 +585,18 @@ public sealed class CompPhobosDryDock : ThingComp
         string variant = flooding ? "flooded" : "drained";
         if (Shape.otherFloors.Count == 0 || !Seen.Wants("vehicles.dry-dock.set-in", parent, variant)) return;
         Map map = parent.Map;
-        int setIn = 0, onFoundation = 0;
+        int setIn = 0, onFoundation = 0, sunk = 0;
         foreach (IntVec3 c in Basin.basin)
         {
             if (!c.InBounds(map) || !Shape.otherFloors.Contains(map.terrainGrid.TerrainAtIgnoreTemp(map.cellIndices.CellToIndex(c)))) continue;
             setIn++;
+            if (MapComponent_PhobosSunkFloors.IsSunk(map.terrainGrid.TerrainAtIgnoreTemp(map.cellIndices.CellToIndex(c)))) sunk++;
             if (map.terrainGrid.FoundationAt(c) != null) onFoundation++;
         }
         if (setIn == 0) return;
         Seen.Note("vehicles.dry-dock.set-in", parent, "a set-in floor", variant, new[]
         {
-            new KeyValuePair<string, double>("setIn", setIn), new KeyValuePair<string, double>("onFoundation", onFoundation),
+            new KeyValuePair<string, double>("setIn", setIn), new KeyValuePair<string, double>("onFoundation", onFoundation), new KeyValuePair<string, double>("sunk", sunk),
             new KeyValuePair<string, double>("water", f.FloodedCells), new KeyValuePair<string, double>("basin", f.BasinCells),
         });
     }
@@ -555,6 +622,17 @@ public sealed class CompPhobosDryDock : ThingComp
     void Beacons()
     {
         if (!parent.Spawned) return;
+        if (hornUntil >= 0f)
+        {
+            float left = hornUntil - Time.realtimeSinceStartup;
+            if (left > 0f)
+            {
+                // Held in the game's ticks for what the horn has left in real seconds, at the speed it is played at now.
+                Phobos.Framework.Effects.BuildingFx.HornBeacons(parent, BeaconKeys, Mathf.CeilToInt(left * GenTicks.TicksPerRealSecond * Mathf.Max(1f, Find.TickManager.TickRateMultiplier)));
+                return;
+            }
+            hornUntil = -1f;
+        }
         if (pumping == DockPumping.Still)
         {
             Phobos.Framework.Effects.BuildingFx.DropBeacons(parent, BeaconKeys);
@@ -620,6 +698,7 @@ public sealed class CompPhobosDryDock : ThingComp
         if (pumping == DockPumping.Flooding) flood.Disable("PhobosDryDock_AlreadyFlooding".Translate());
         else if (canFlood != DockRefusal.None) flood.Disable(Reason(canFlood));
         yield return flood;
+        if (LaunchDay.Button(this) is { } launch) yield return launch;
         string watts = (power?.Props.PowerConsumption ?? 0f).ToString("0");
         var drain = new Command_Action
         {
@@ -710,6 +789,7 @@ public static class DryDocks
     public static int DrainAll()
     {
         int docks = 0;
+        LaunchDay.EndAll();
         foreach (Map map in Find.Maps)
         {
             foreach (CompPhobosDryDock dock in new List<CompPhobosDryDock>(CompPhobosDryDock.On(map)))
@@ -861,6 +941,8 @@ public static class DockIcons
 {
     public static readonly Texture2D Flood = ContentFinder<Texture2D>.Get("UI/Commands/HoldOpen");
     public static readonly Texture2D Drain = ContentFinder<Texture2D>.Get("UI/Commands/Vent");
+    /// <summary>The game's own marker for a party.</summary>
+    public static readonly Texture2D Launch = ContentFinder<Texture2D>.Get("Things/Building/Misc/PartySpot");
     public static readonly Texture2D Stop = ContentFinder<Texture2D>.Get("UI/Commands/Halt");
 }
 

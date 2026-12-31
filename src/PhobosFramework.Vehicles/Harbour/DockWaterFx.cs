@@ -5,6 +5,7 @@ using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
+using Vehicles;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -41,6 +42,8 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
     float cellsPerLook, strength;
     bool anyWet, wetChanged, registered;
     Mesh? floor, film;
+    readonly List<VehiclePawn> hulls = new(); // the boats lying in the basin as it fills
+    int fullAt = -1; // the tick it was full, while they still settle
     readonly Vector3[] filmVerts;
     readonly Color32[] filmColours;
 
@@ -72,7 +75,29 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
         cellsPerLook = lot;
         strength = (float)DockWaterRule.Strength(cellsPerHour, dockCellsPerHour);
         lastLook = Find.TickManager.TicksGame;
+        fullAt = -1;
+        FindHulls(filling);
         Register();
+    }
+
+    /// <summary>The boats in the basin, by the cells down its middle and quarters: none is narrower than that.</summary>
+    void FindHulls(bool any)
+    {
+        Map map = Gate.Map;
+        var before = new List<VehiclePawn>(hulls);
+        hulls.Clear();
+        for (int row = basin.GateDepth; any && row < basin.length; row++)
+        {
+            for (int column = 1; column < basin.width; column += 3)
+            {
+                IntVec3 c = basin.At(row, column);
+                if (!c.InBounds(map)) continue;
+                List<Thing> things = map.thingGrid.ThingsListAtFast(c);
+                for (int i = 0; i < things.Count; i++)
+                    if (things[i] is VehiclePawn hull && Moorings.IsBoat(hull) && !hulls.Contains(hull)) hulls.Add(hull);
+            }
+        }
+        foreach (VehiclePawn hull in before) if (!hulls.Contains(hull)) HullLift.Drop(hull);
     }
 
     /// <summary>The pumps stand still, or are held: the water lies where it is.</summary>
@@ -82,7 +107,19 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
     }
 
     /// <summary>The basin has just filled or emptied: a dev button may have done it at once, with no lots between.</summary>
-    public void Settled(int water) => flooded = water;
+    public void Settled(int water)
+    {
+        flooded = water;
+        cellsPerLook = 0f;
+        if (flooding && hulls.Count > 0) fullAt = Find.TickManager.TicksGame;
+        else hulls.Clear();
+    }
+
+    /// <summary>Whether boats lie half lifted, the pumps stopped or held as the dock fills.</summary>
+    bool HalfUp => flooding && fullAt < 0 && hulls.Count > 0;
+
+    /// <summary>Whether the boats in the full dock still settle to their own size.</summary>
+    bool Settling => fullAt >= 0 && Find.TickManager.TicksGame - fullAt < Rules.liftSettleTicks;
 
     /// <summary>A cell the water has just left.</summary>
     public void Bared(int row, int column)
@@ -105,7 +142,7 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
     {
         if (!registered) return;
         if (anyWet) DryOut();
-        if (!anyWet && !Moving) Unregister(Gate.Map);
+        if (!anyWet && !Moving && !HalfUp && !Settling) Unregister(Gate.Map);
     }
 
     void DryOut()
@@ -149,6 +186,9 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
         // Only this look: the gate's beacons are lamps of its own.
         MapComponent_PhobosFx.For(map)?.DropSource(Gate);
         registered = false;
+        foreach (VehiclePawn hull in hulls) HullLift.Drop(hull);
+        hulls.Clear();
+        fullAt = -1;
     }
 
     /// <summary>The gate has left the map.</summary>
@@ -192,7 +232,9 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
         Edge(fx, r, rows, share, ticks, height);
         bool within = rows > basin.GateDepth + 0.5;
         if (flooding && within) AtTheGate(fx, r, rows, share, ticks, height);
+        if (flooding) foreach (VehiclePawn hull in hulls) Waterline(fx, r, hull, rows);
         int turning = !flooding && rows > basin.GateDepth + r.whirlRadius * 2f ? Whirls(fx, r, height) : 0;
+        if (!flooding && turning == 0 && rows > 0) LastRings(fx, r, height);
         string variant = flooding ? "flooding" : "draining";
         if ((flooding ? within : turning > 0) && Seen.Wants("vehicles.dry-dock.water", Gate, variant))
             Seen.Note("vehicles.dry-dock.water", Gate, null, variant, new[]
@@ -237,6 +279,63 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
             fx.MakeAt(At(Rand.Range(basin.GateDepth, (float)rows), Rand.Range(0.7f, basin.width - 0.7f), height), 0f, ring);
     }
 
+    /// <summary>The first and last of a hull's rows in the basin.</summary>
+    (int First, int Last) RowsOf(VehiclePawn hull)
+    {
+        CellRect over = hull.OccupiedRect();
+        int a = basin.Row(new IntVec3(over.minX, 0, over.minZ)), b = basin.Row(new IntVec3(over.maxX, 0, over.maxZ));
+        return (Mathf.Min(a, b), Mathf.Max(a, b));
+    }
+
+    /// <summary>Foam along a hull's sides, as far as the water has come along her (DL26).</summary>
+    void Waterline(MapComponent_PhobosFx fx, PhobosDockFxRulesDef r, VehiclePawn hull, double rows)
+    {
+        if (!hull.Spawned) return;
+        (int first, int last) = RowsOf(hull);
+        double to = System.Math.Min(rows, last + 1);
+        if (to <= first + 1) return;
+        CellRect over = hull.OccupiedRect();
+        bool sideways = basin.facing.IsHorizontal;
+        float half = (sideways ? over.Height : over.Width) / 2f - r.waterlineInset, height = hull.DrawPos.y;
+        Vector3 across = sideways ? Vector3.forward : Vector3.right, middle = over.CenterVector3;
+        FxEmission line = FxEmission.Of(VehicleMotionFx.WakeLine, 0f, 1f);
+        line.colour = r.foam;
+        line.width = r.edgeWidth * 0.7f;
+        line.length = r.waterlineLength;
+        int stretches = Mathf.Max(1, Mathf.RoundToInt(r.waterlineStretches * BuildingFx.Share(FxRank.Motion)));
+        for (int i = 0; i < stretches; i++)
+        {
+            Vector3 at = At(Rand.Range(first + 1f, (float)to), basin.width / 2.0, height), side = across * (Rand.Bool ? half : -half);
+            if (sideways) at.z = middle.z;
+            else at.x = middle.x;
+            fx.MakeAt(at + side, InwardHeading, line);
+        }
+        if (Seen.Wants("vehicles.dry-dock.waterline", hull)) Seen.Note("vehicles.dry-dock.waterline", hull, null, null, new[] { new KeyValuePair<string, double>("rows", to - first) });
+    }
+
+    /// <summary>Rings where the last of the water goes down: what is seen as the pumps gurgle (DL20).</summary>
+    void LastRings(MapComponent_PhobosFx fx, PhobosDockFxRulesDef r, float height)
+    {
+        for (int whirl = 0; whirl < r.whirls; whirl++)
+            fx.MakeAt(At(basin.GateDepth + 0.5, basin.width * (whirl + 0.5) / r.whirls, height), 0f, FxEmission.Of(VehicleMotionFx.WaterRipple, 0f, r.rippleScale * 0.7f));
+    }
+
+    /// <summary>How far up each boat has come, for this frame (DL26): she rises as the water passes along her, and settles once the dock is full.</summary>
+    void Lift()
+    {
+        PhobosDockFxRulesDef r = Rules;
+        double rows = Moving ? Rows : fullAt >= 0 ? basin.length : DockWaterRule.Rows(flooded, 0f, 0f, basin.width, basin.length);
+        double settled = fullAt >= 0 ? (Find.TickManager.TicksGame - fullAt) / (double)Mathf.Max(1, r.liftSettleTicks) : 0;
+        foreach (VehiclePawn hull in hulls)
+        {
+            (int first, int last) = RowsOf(hull);
+            float grow = 1f + r.liftGrow * (float)DockWaterRule.Lift(rows, first, last + 1, settled);
+            HullLift.Set(hull, grow);
+            if (grow >= 1f + r.liftGrow * 0.95f && Seen.Wants("vehicles.dry-dock.lift", hull))
+                Seen.Note("vehicles.dry-dock.lift", hull, null, null, new[] { new KeyValuePair<string, double>("grow", grow) });
+        }
+    }
+
     /// <summary>The water turning as it goes down over the pumps' intakes, just inside the gate.</summary>
     int Whirls(MapComponent_PhobosFx fx, PhobosDockFxRulesDef r, float height)
     {
@@ -268,7 +367,11 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
 
     public void Draw(Map map)
     {
-        if (!BuildingFx.Shown) return;
+        if (!BuildingFx.Shown)
+        {
+            foreach (VehiclePawn hull in hulls) HullLift.Drop(hull);
+            return;
+        }
         Material plain = SolidColorMaterials.SimpleSolidColorMaterial(Color.white, careAboutVertexColors: true);
         if (anyWet)
         {
@@ -276,6 +379,7 @@ sealed class DockWaterLook : IFxSource, IFxDrawn, IFxCovers
             if (floor != null) Graphics.DrawMesh(floor, Vector3.zero, Quaternion.identity, plain, 0);
             if (Seen.Wants("vehicles.dry-dock.wet-floor", Gate)) Seen.Note("vehicles.dry-dock.wet-floor", Gate, "the floor is wet where the water was");
         }
+        if (hulls.Count > 0) Lift();
         if (!Moving) return;
         LayFilm();
         Graphics.DrawMesh(film, Vector3.zero, Quaternion.identity, plain, 0);

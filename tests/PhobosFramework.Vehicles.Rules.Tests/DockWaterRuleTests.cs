@@ -69,6 +69,27 @@ public class DockWaterRuleTests
     }
 
     [Fact]
+    public void ABoatLiftsAsTheWaterPassesHerAndSettlesAgain()
+    {
+        // Her rows 4 to 40: nothing while the water is at her stern, all of it once it is past her bow, and never a step back on the way.
+        Assert.Equal(0, DockWaterRule.Lift(0, 4, 40, 0));
+        Assert.Equal(0, DockWaterRule.Lift(12, 4, 40, 0));
+        Assert.Equal(1, DockWaterRule.Lift(40, 4, 40, 0), 6);
+        Assert.Equal(1, DockWaterRule.Lift(49, 4, 40, 0), 6);
+        double before = 0;
+        for (double rows = 0; rows <= 49; rows += 0.5)
+        {
+            double now = DockWaterRule.Lift(rows, 4, 40, 0);
+            Assert.InRange(now, before, 1);
+            before = now;
+        }
+        Assert.InRange(DockWaterRule.Lift(49, 4, 40, 0.5), 0.4, 0.6);
+        Assert.Equal(0, DockWaterRule.Lift(49, 4, 40, 1), 6);
+        // A boat with no length to pass is never lifted.
+        Assert.Equal(0, DockWaterRule.Lift(49, 4, 4, 0));
+    }
+
+    [Fact]
     public void AWhirlTurnsRoundAndDrawsIn()
     {
         (double x, double z, double way) = DockWaterRule.Whirl(0, 1, 30);

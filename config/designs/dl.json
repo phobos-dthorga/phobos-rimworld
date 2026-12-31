@@ -50,8 +50,9 @@
       ],
       "go": {"date": "2027-01-01", "words": "By card: Yes, all five"},
       "after": ["dl-s1", "dl-s2"],
-      "waits": ["the owner's picks of the sounds"],
-      "rows": ["DL18-DL22"]
+      "rows": ["DL18-DL22"],
+      "tests": ["4195", "4196"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.1052.0"}]
     },
     {
       "id": "dl-s4",
@@ -64,7 +65,9 @@
       ],
       "go": {"date": "2027-01-01", "words": "By card: Yes, with guests"},
       "after": ["dl-s2"],
-      "rows": ["DL23-DL29"]
+      "rows": ["DL23-DL29"],
+      "tests": ["4191", "4192", "4193", "4194", "4197"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.1052.0"}]
     },
     {
       "id": "dl-s5",

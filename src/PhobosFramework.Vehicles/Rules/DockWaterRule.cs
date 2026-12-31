@@ -54,6 +54,26 @@ public static class DockWaterRule
         return 1f - DryingRule.Advance(1f - Math.Clamp(wet, 0f, 1f), hours, HoursInMildRoom, pace);
     }
 
+    /// <summary>
+    /// How far up a boat on the floor has come, 0 to 1 (DL26, a look): nothing until the water has gone some way along her, all of it once it has passed her, and then back to
+    /// nothing as she settles, so she is drawn at her own size at rest. Real boats come up all at once near the end; this is stretched, to be seen [A].
+    /// </summary>
+    /// <param name="rows">The rows of water in the basin.</param>
+    /// <param name="first">Her first row, from the gate.</param>
+    /// <param name="end">The row just past her last.</param>
+    /// <param name="settled">How far she has settled since the dock was full, 0 to 1.</param>
+    public static double Lift(double rows, double first, double end, double settled)
+    {
+        static double Ease(double x)
+        {
+            x = Math.Clamp(x, 0, 1);
+            return x * x * (3 - 2 * x);
+        }
+        if (end <= first) return 0;
+        const double beginsAt = 0.4;
+        return Ease(((rows - first) / (end - first) - beginsAt) / (1 - beginsAt)) * (1 - Ease(settled));
+    }
+
     /// <summary>One point of a whirl over a pump's intake: where it is from the middle, and the way the water goes there, in degrees clockwise from north.</summary>
     /// <param name="turn">How far round, in degrees.</param>
     /// <param name="radius">How far out, in cells.</param>

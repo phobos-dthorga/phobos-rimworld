@@ -1687,7 +1687,9 @@
       "state": "firm",
       "go": {"date": "2027-01-01", "words": "By card: Straight into the shallows too"},
       "after": ["sub-yd-s10"],
-      "rows": ["YD36"]
+      "rows": ["YD36"],
+      "tests": ["4190"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.1052.0"}, {"mod": "D'thorga Vehicles", "version": "0.211.0"}]
     },
     {
       "id": "sub-so-s1",

@@ -2891,6 +2891,81 @@
       "offset_db": 0,
       "volume": 25,
       "why": "The owner's pick on the Companion's Picks page, 31 Dec 2026. Level with the game's own dropped metal (agent's choice)."
+    },
+    {
+      "name": "DockHorn",
+      "use": "Dry dock: the horn as the gate opens or the drain begins",
+      "picked": "2027-01-01",
+      "candidate": "dock-horn/dock-horn-603.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/Dock/DockHorn.ogg",
+      "reference": "Metal_Drop",
+      "offset_db": -2,
+      "volume": 20,
+      "why": "The agent's lean, picked from its measured level, hiss and clicks; the owner took it by card, 1 Jan 2027. A little under the game's dropped metal, for it is heard across the dock (agent's choice)."
+    },
+    {
+      "name": "DockGurgle",
+      "use": "Dry dock: the last of the water going down",
+      "picked": "2027-01-01",
+      "candidate": "dock-last-gurgle/dock-last-gurgle-601.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/Dock/DockGurgle.ogg",
+      "reference": "Metal_Drop",
+      "offset_db": -3,
+      "volume": 20,
+      "why": "The agent's lean, picked from its measured level, hiss and clicks; the owner took it by card, 1 Jan 2027. Under the game's dropped metal (agent's choice)."
+    },
+    {
+      "name": "DockRush",
+      "use": "Dry dock: the sea rushing in",
+      "picked": "2027-01-01",
+      "candidate": "dock-flood-rush/dock-flood-rush-602.flac",
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "kind": "loop",
+      "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/Dock/DockRush.ogg",
+      "reference": "WoodFiredGenerator_Ambience",
+      "offset_db": -3,
+      "volume": 13,
+      "why": "The agent's lean, picked from its measured level, hiss and clicks; the owner took it by card, 1 Jan 2027. Quieter than a wood fire, with the hiss above 9 kHz taken off (agent's choice)."
+    },
+    {
+      "name": "DockPumps",
+      "use": "Dry dock: the pumps at work",
+      "picked": "2027-01-01",
+      "candidate": "dock-pumps/dock-pumps-604.flac",
+      "kind": "loop",
+      "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/Dock/DockPumps.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -4,
+      "volume": 13,
+      "why": "The agent's lean, picked from its measured level, hiss and clicks; the owner took it by card, 1 Jan 2027. Quieter than the game's chemfuel generator (agent's choice)."
+    },
+    {
+      "name": "YardWelding",
+      "use": "Builders welding at a hull built in stages",
+      "picked": "2027-01-01",
+      "candidate": "yard-welding/yard-welding-602.flac",
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "kind": "loop",
+      "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/YardWelding.ogg",
+      "reference": "WoodFiredGenerator_Ambience",
+      "offset_db": -7,
+      "volume": 10,
+      "why": "The agent's lean, picked from its measured level, hiss and clicks; the owner took it by card, 1 Jan 2027. Well under a wood fire: it goes on for days. The hiss above 9 kHz is taken off (agent's choice)."
+    },
+    {
+      "name": "YardRingSet",
+      "use": "A ring of a hull, or a crane's load, set down",
+      "picked": "2027-01-01",
+      "candidate": "yard-ring-set/yard-ring-set-603.flac",
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "kind": "oneshot",
+      "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/YardRingSet.ogg",
+      "reference": "Metal_Drop",
+      "offset_db": -1,
+      "volume": 20,
+      "why": "The agent's lean, picked from its measured level, hiss and clicks; the owner took it by card, 1 Jan 2027. About level with the game's dropped metal, with the hiss above 9 kHz taken off (agent's choice)."
     }
   ]
 }

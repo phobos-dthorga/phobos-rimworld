@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Launch day (D'thorga Framework 0.1052.0; slice dl-s4, docs/development/boats-and-submarines/dock-looks.md, DL23 to DL29): a hull built in a dry dock
+       floats for the first time with the colony, and any friendly visitors, looking on. The moods, their days and the goodwill are the owner's (cards of
+       1 Jan 2027: "Modest"); the rest is authored [A]. Every word is agent-authored, held for the owner's review. It is never picked at random: only the
+       dock gate's button begins it. -->
+  <GatheringDef>
+    <defName>PhobosVehicleSystems_LaunchDay</defName>
+    <label>launch day</label>
+    <randomSelectionWeight>0</randomSelectionWeight>
+    <respectTimetable>false</respectTimetable>
+    <letterTitle>Launch day: {VEHICLE}</letterTitle>
+    <letterText>The dock gate is open and the sea is coming in. {ORGANIZER_labelShort} is calling everybody to the dockside to watch {VEHICLE} float for the first time.\n\nWhoever is there as she floats will remember it for days, and those who built her for longer. Visitors who are friends of ours are welcome, and will tell their people what they saw.</letterText>
+    <calledOffMessage>The gathering for {VEHICLE} is called off. The dock goes on filling without it, unless you stopped the pumps.</calledOffMessage>
+    <finishedMessage>The gathering for {VEHICLE} is over, and everybody goes back to work.</finishedMessage>
+    <duty>Party</duty>
+    <workerClass>GatheringWorker_Party</workerClass>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosLaunchDayExtension">
+        <saw>PhobosVehicleSystems_SawLaunch</saw>
+        <built>PhobosVehicleSystems_BuiltAndLaunched</built>
+        <goodwill>3</goodwill>
+        <sawEvent>PhobosVehicleSystems_SawLaunchEvent</sawEvent>
+        <tale>PhobosVehicleSystems_Tale_Launched</tale>
+        <fewest>2</fewest>
+        <!-- Half an hour of the game once she floats; and ten hours at most, if the pumps are held. -->
+        <ticksAfloat>1250</ticksAfloat>
+        <mostTicks>25000</mostTicks>
+      </li>
+    </modExtensions>
+  </GatheringDef>
+
+  <ThoughtDef>
+    <defName>PhobosVehicleSystems_SawLaunch</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a ship launched</label>
+        <description>I was at the dock when she floated. All that steel, and the sea just picked her up.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosVehicleSystems_BuiltAndLaunched</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>built her, and saw her float</label>
+        <description>I worked on her when she was a row of blocks and a few plates. Today she floated, and everybody was there to see it.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HistoryEventDef>
+    <defName>PhobosVehicleSystems_SawLaunchEvent</defName>
+    <label>were our guests at a launch</label>
+  </HistoryEventDef>
+
+  <!-- For the colony's art, and a line in its paper where D'thorga Signals and Society prints one. -->
+  <TaleDef>
+    <defName>PhobosVehicleSystems_Tale_Launched</defName>
+    <label>saw the colony's new ship launched</label>
+    <taleClass>Tale_SinglePawn</taleClass>
+    <type>Volatile</type>
+    <baseInterest>6</baseInterest>
+    <rulePack>
+      <rulesStrings>
+        <li>tale_noun->[PAWN_nameDef] at the launch of a new ship</li>
+        <li>image->[PAWN_nameFull] waving from the edge of a dry dock as a new hull floats [circumstance_group]</li>
+        <li>image->[PAWN_nameFull] and a crowd looking down at a ship in a flooding dock [circumstance_group]</li>
+        <li>circumstance_phrase->as foam runs along her sides</li>
+        <li>circumstance_phrase->while amber lamps flash at the gate</li>
+        <li>circumstance_phrase->with a hand on the dock wall</li>
+        <li>desc_sentence->The open gate behind her shows the sea.</li>
+        <li>desc_sentence->Her new steel has not a scratch on it.</li>
+        <li>desc_sentence->[Quantity_adjphrase] [PersonJob]s cheer from the far side.</li>
+      </rulesStrings>
+    </rulePack>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.GazetteTaleExtension" MayRequire="PhobosDthorga.RadioFramework">
+        <kind>Deed</kind>
+      </li>
+    </modExtensions>
+  </TaleDef>
+</Defs>

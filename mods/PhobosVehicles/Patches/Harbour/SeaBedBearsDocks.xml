@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- D'thorga Vehicles 0.211.0 (slice sub-yd-s11, YD36 of docs/development/archive/strategic-submarine-yard.md): a dry dock's sunk floor stands on the bed
+       of shallow water, and where a plain wooden bridge stands in it. The game says neither bears anything heavy, and that stays so: this adds one
+       kind of footing of ours, which only our floor asks for. Every shallow water that is made from the game's own takes it, marsh too. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TerrainDef[@Name="WaterShallowBase"]/affordances</xpath>
+    <value>
+      <li>PhobosVehicles_DockSeaBed</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TerrainDef[defName="Bridge"]/affordances</xpath>
+    <value>
+      <li>PhobosVehicles_DockSeaBed</li>
+    </value>
+  </Operation>
+</Patch>

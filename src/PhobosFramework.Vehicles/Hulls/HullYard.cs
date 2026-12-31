@@ -92,6 +92,7 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
     List<int> rungsReached = new();
     float sealedHours;
     bool budgetsHeld;
+    Floating floating = Floating.NotKept;
     readonly StagedWork work;
 
     public CompPhobosHullYard()
@@ -107,11 +108,39 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
     public bool BudgetsHeld => budgetsHeld;
     public IReadOnlyList<int> RungsReached => rungsReached;
 
+    // ---- Whether she has ever floated (Framework 0.1052.0; slice dl-s4, DL23 of docs/development/boats-and-submarines/dock-looks.md) ----
+
+    /// <summary>Whether a hull built in a dock has been afloat; what a save made before this was kept does not say.</summary>
+    enum Floating
+    {
+        NotKept,
+        Never,
+        Yes,
+    }
+
+    /// <summary>
+    /// Whether she has ever been afloat. A hull of an older save is held never to have been while she is being built, and while she lies in a drained dock with none of her trials
+    /// begun: one that had been out and came back before her first dive is asked about once more, which costs nothing.
+    /// </summary>
+    public bool HasFloated => floating switch
+    {
+        Floating.Yes => true,
+        Floating.Never => false,
+        _ => !(building || (trials && rungsReached.Count == 0 && sealedHours <= 0f && HullYards.InDryDock(Vehicle))),
+    };
+
+    /// <summary>Those who built her, by their numbers (<see cref="Phobos.Framework.Identity.Persons.Of"/>), until she first floats; none of those who worked at her before that was kept.</summary>
+    public IReadOnlyList<int> Builders => work.Builders;
+
+    /// <summary>The water has her for the first time.</summary>
+    internal void Floats() => floating = Floating.Yes;
+
     /// <summary>She has just come off her blocks as a vehicle: her last stages wait, and her trials after them.</summary>
     internal void Begin()
     {
         building = Props.stages.Count > 0;
         trials = Props.trialSealedHours > 0f;
+        floating = Floating.Never;
         work.Restart();
         rungsReached.Clear();
         sealedHours = 0f;
@@ -128,6 +157,7 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
     public int BegunTick => begun;
     public void CarriesOn(int begunTick) => begun = begunTick;
     public void CarriesOnTheOtherWay() => work.GoTheOtherWay();
+    public void BuiltBefore(IReadOnlyList<int> builders) => work.WorkedBefore(builders);
     public int Hands => ManyHandsRule.ByLength(Mathf.Max(parent.def.size.x, parent.def.size.z), Props.cellsPerHand, Props.mostHands);
     public List<(ThingDef what, int count)> Missing() => AtWork ? Current.Missing() : new List<(ThingDef, int)>();
     public bool ReadyForWork => AtWork && parent.Spawned && Current.Ready;
@@ -139,6 +169,7 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
     {
         if (!AtWork) return true;
         // She is drawn as a vehicle by now, so no ring of hers grows here: only the welding shows (Framework 0.1051.0).
+        if (building) work.WorkedBy(pawn);
         if (Current.Stage is { welded: true }) Phobos.Framework.Effects.BuildingFx.Weld(parent, pawn);
         if (!Current.Work(amount)) return false;
         FinishStage();
@@ -277,6 +308,8 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
         base.PostExposeData();
         Scribe_Values.Look(ref building, "PhobosHullYard_Building");
         Scribe_Values.Look(ref trials, "PhobosHullYard_Trials");
+        Scribe_Values.Look(ref floating, "PhobosHullYard_Floated", Floating.NotKept);
+        if (Scribe.mode != LoadSaveMode.Saving || floating != Floating.Yes) work.ExposeBuilders("PhobosHullYard");
         if (Scribe.mode != LoadSaveMode.Saving || building)
         {
             work.Expose("PhobosHullYard");

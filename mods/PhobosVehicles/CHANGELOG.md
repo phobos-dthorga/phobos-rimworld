@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.211.0] - 2027-01-01 - Draft
+
+A dry dock straight into the shallows: slice sub-yd-s11 (docs/development/archive/strategic-submarine-yard.md, YD36), on the owner's card of 1 Jan 2027: "Straight into the shallows too". Its cost and work are the agent's, authored, for the owner to revise. Needs D'thorga Framework 0.1052.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Sunk dock floor**, in Motor pool: a dry dock's basin and floor in one, for shallow water. It takes 3 steel and 4 cement a cell, needs no bridge first, and carries the dock's walls and gate. Lay it a cell wider than the basin, at both sides and the head.
+- **It goes over a plain bridge as well.** The bridge is taken up as the floor is finished, and its wood is left there.
+
+### Changed
+
+- **The dry dock gate stands on this floor too**, and one dock may be part dug, part set in and part sunk.
+
+### Save compatibility
+
+- Safe to update mid-game: docks already built are as they were. Before going back, drain any dock that has sunk dock floor, then take that floor up with what stands on it.
+
 ## [0.210.0] - 2026-12-31 - Draft
 
 A dry dock where nothing can be dug: slice sub-yd-s10 (docs/development/archive/strategic-submarine-yard.md, YD35), on the owner's word of 31 Dec 2026: "We need to do something, if at all possible, about building a dry-dock on what is at present, unbuildable ground". Its cost and work are the agent's, authored, for the owner to revise. Needs D'thorga Framework 0.1049.0. No setting is added, removed or given a new default.

@@ -266,6 +266,9 @@ public sealed class MapComponent_PhobosFx : MapComponent
 
     readonly HeldWelds welds = new();
 
+    /// <summary>The loops kept going at works on this map (<see cref="WorkSounds"/>).</summary>
+    internal readonly KeptLoops Loops = new();
+
     /// <summary>Keeps a weld burning where a worker is at a building (<see cref="WeldLook"/>); true when it was not burning already.</summary>
     public bool HoldWeld(Thing welder, Vector3 at, int ticks) => welds.Hold(welder, at, ticks);
 

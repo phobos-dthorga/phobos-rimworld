@@ -46,6 +46,8 @@ public interface IPhobosNoticedWork : IBuildingWork
     void CarriesOn(int begunTick);
     /// <summary>And built its stages the other way, where they have two (Framework 0.1045.0).</summary>
     void CarriesOnTheOtherWay() { }
+    /// <summary>And was built by these before it was this, by their ID numbers (Framework 0.1052.0).</summary>
+    void BuiltBefore(IReadOnlyList<int> builders) { }
 }
 
 /// <summary>Somebody of another faction's who saw a work, or a finished thing that launches missiles, and has not left with word of it yet.</summary>
@@ -252,6 +254,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     {
         base.ExposeData();
         work.Expose("PhobosStagedBuild");
+        work.ExposeBuilders("PhobosStagedBuild");
         Scribe_Values.Look(ref begun, "PhobosStagedBuild_Begun", -1);
     }
 
@@ -270,6 +273,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     public bool Work(Pawn pawn, float amount)
     {
         if (Stage is not { } stage) return true;
+        work.WorkedBy(pawn);
         if (stage.welded) BuildingFx.Weld(this, pawn);
         return Worked(stage, work.Work(amount));
     }
@@ -366,7 +370,9 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
             spawned = made;
         }
         StagedBuildNotices.Kit?.Became(this, spawned);
-        if (work.OtherWay) (spawned as IPhobosNoticedWork ?? (spawned as ThingWithComps)?.AllComps.OfType<IPhobosNoticedWork>().FirstOrDefault())?.CarriesOnTheOtherWay();
+        IPhobosNoticedWork? goesOn = spawned as IPhobosNoticedWork ?? (spawned as ThingWithComps)?.AllComps.OfType<IPhobosNoticedWork>().FirstOrDefault();
+        if (work.OtherWay) goesOn?.CarriesOnTheOtherWay();
+        goesOn?.BuiltBefore(work.Builders);
         // What was brought and no stage used is set down beside it (Framework 0.933.0): a frame of an older save may hold goods its stages no longer ask for.
         BuildingWorks.PutDown(work.TakeBrought(), at, map);
         Destroy(DestroyMode.Vanish);

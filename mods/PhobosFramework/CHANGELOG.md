@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1052.0] - 2027-01-01 - Draft
+
+A dry dock you can hear, a launch day for a ship you built, and a dock floor that stands in shallow water: slice dl-s3 and slice dl-s4 (docs/development/boats-and-submarines/dock-looks.md, DL18 to DL29), and this mod's part of slice sub-yd-s11 (docs/development/archive/strategic-submarine-yard.md, YD36), on the owner's cards of 1 Jan 2027. The launch day's moods and goodwill are the owner's; the other figures and every word are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Launch day.** The first time a ship you built floats, the dock's gate offers a gathering. People at the dockside are happier for 5 days, and those who built her for 10. Friendly visitors come too, and their factions think 3 better of you.
+- **A dry dock is heard**: a horn as its gate opens or its pumps start, the sea rushing in, the pumps at work, and a gurgle as the last of it goes. Each has something to see beside it, so nothing is told by sound alone.
+- **Builders are heard as they weld**, quietly, and a heavy knock as each ring or part of a great work is set.
+- **A boat lifts off the dock's floor** as the water passes her, with foam along her sides, and settles again once the dock is full.
+
+### Changed
+
+- **The dock's two amber beacons flash together while its horn sounds**, then take turns as before.
+- **Building effects says that sounds are not its business**: Off takes what you see away and leaves what you hear. The sounds volume turns that down.
+
+### For modders
+
+- **A floor with PhobosSunkFloorExtension stands on the sea bed by itself**: a bridge under it that carries no heavy building is taken up as the floor is finished, and what the bridge gives back is left there.
+- **A dock's sounds are named in PhobosDockFxRulesDef**, and a builder's welding and a ring being set in PhobosBuildingFxRulesDef. Leave one out for silence.
+- **A work built in stages keeps who built it** until it is done; a ship built in a dock, until she first floats.
+- **The launch day's figures are on its GatheringDef**, in PhobosLaunchDayExtension.
+
+### Save compatibility
+
+- Safe to update mid-game. A ship on the floor of a dock that has not had her trials may be offered her launch day, even if she was afloat once before.
+- Before going back to an older version, let a launch day end. One saved half way through would be dropped with an error in the log, once.
+
 ## [0.1051.0] - 2027-01-01 - Draft
 
 Livelier looks for hulls built in stages and for the dry dock: slice dl-s1 and slice dl-s2 (docs/development/boats-and-submarines/dock-looks.md, DL1 to DL17), on the owner's go of 31 Dec 2026. Every figure is the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

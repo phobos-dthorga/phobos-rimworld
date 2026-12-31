@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What a dry dock sounds like (D'thorga Framework 0.1052.0; slice dl-s3, docs/development/boats-and-submarines/dock-looks.md, DL18 to DL20). Agent-made
+       with Stable Audio 3 Small SFX and picked by the owner; levelled by scripts/art/export_sound.py against the game sound each line of
+       assets/phobos-sounds/exports.json names. PhobosDockFxRules says which is which. Each has a sign to see: the beacons, the white water, the whirls,
+       and the rings where the last of it goes down. The two loops grow louder with the pumps' pace (PhobosDockFlow, 1 for the dock's own). -->
+  <SoundDef>
+    <defName>PhobosVehicleSystems_DockHorn</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/VehicleSystems/Dock/DockHorn</clipPath></li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <distRange>30~90</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>PhobosVehicleSystems_DockGurgle</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/VehicleSystems/Dock/DockGurgle</clipPath></li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <distRange>15~45</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>PhobosVehicleSystems_DockRush</defName>
+    <sustain>True</sustain>
+    <sustainFadeoutTime>1.5</sustainFadeoutTime>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>1</maxSimultaneous>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/VehicleSystems/Dock/DockRush</clipPath></li>
+        </grains>
+        <volumeRange>13</volumeRange>
+        <distRange>15~55</distRange>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External"><inParamName>PhobosDockFlow</inParamName><defaultValue>1</defaultValue></inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve><points><li>(0,0.3)</li><li>(1,1)</li><li>(1.5,1.2)</li></points></curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>PhobosVehicleSystems_DockPumps</defName>
+    <sustain>True</sustain>
+    <sustainFadeoutTime>1.5</sustainFadeoutTime>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>1</maxSimultaneous>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/VehicleSystems/Dock/DockPumps</clipPath></li>
+        </grains>
+        <volumeRange>13</volumeRange>
+        <distRange>15~50</distRange>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External"><inParamName>PhobosDockFlow</inParamName><defaultValue>1</defaultValue></inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve><points><li>(0,0.4)</li><li>(1,1)</li><li>(1.5,1.15)</li></points></curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+</Defs>

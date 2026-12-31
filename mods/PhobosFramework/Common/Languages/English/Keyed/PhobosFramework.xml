@@ -145,7 +145,7 @@
   <PhobosFramework_SettingBuildingEffects>Building effects</PhobosFramework_SettingBuildingEffects>
   <PhobosFramework_SettingBuildingEffectsDesc>What buildings show on the map. Vehicles, boats and aircraft have their own "Vehicle effects" setting.</PhobosFramework_SettingBuildingEffectsDesc>
   <PhobosFramework_BuildingEffectsOff>Off</PhobosFramework_BuildingEffectsOff>
-  <PhobosFramework_BuildingEffectsOffDesc>Nothing is drawn on buildings, warnings and lamps included. Faults and alarms still show on their tabs and in messages.</PhobosFramework_BuildingEffectsOffDesc>
+  <PhobosFramework_BuildingEffectsOffDesc>Nothing is drawn on buildings, warnings and lamps included. Faults and alarms still show on their tabs and in messages. Their sounds still play: D'thorga sounds volume turns those down or off.</PhobosFramework_BuildingEffectsOffDesc>
   <PhobosFramework_BuildingEffectsLight>Light</PhobosFramework_BuildingEffectsLight>
   <PhobosFramework_BuildingEffectsLightDesc>Every warning shows in full: a gas alarm's flashing light, the amber lamp of a works in trouble, gas let out or leaking, cold fog off a store losing its liquid, a fault's smoke and drips. Smoke, steam, shimmer, sparks and chips from a building at work are thinned to less than half. For a busy map.</PhobosFramework_BuildingEffectsLightDesc>
   <PhobosFramework_BuildingEffectsFull>Full</PhobosFramework_BuildingEffectsFull>

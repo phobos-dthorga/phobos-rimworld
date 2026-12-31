@@ -1,11 +1,11 @@
 # A livelier dock: hulls that grow, water that runs, and what comes after (1 Jan 2027)
 
 **Status (1 Jan 2027):** part built. **Built:** a build in stages grows ring by ring, with welding (`dl-s1`), and the dry dock's water runs in and
-out with foam, whirls and a wet floor (`dl-s2`), both in Framework 0.1051.0. **Has its go, not built:** the dock's sounds (`dl-s3`), launch day (`dl-s4`) and
-the dock's crane (`dl-s5`), given on 1 Jan 2027. **Waits on:** the owner's picks of the sounds; the crane on the gantry crane of `hm-s5.2`, which has its go too.
+out (`dl-s2`), both in Framework 0.1051.0; the dock's sounds (`dl-s3`) and launch day (`dl-s4`), in Framework 0.1052.0. **Has its go, not built:** the dock's
+crane (`dl-s5`), given on 1 Jan 2027. **Waits on:** the gantry crane of `hm-s5.2`, which has its go too.
 
-**The answer first.** Weeks of work on a hull showed nothing until a stage ended, and the dock filled in blocks. Now both move as the work does. Nothing new is
-saved, no setting is added, and no picture was drawn: it is code, the pictures there were, and the game's own flecks.
+**The answer first.** Weeks of work on a hull showed nothing until a stage ended, and the dock filled in blocks. Now both move as the work does, the yard is
+heard, and the day a hull first floats can be a gathering. No setting is added, and no picture was drawn: it is code, the pictures there were, and the game's own flecks.
 
 Labels: **[O]** the owner's words, **[A]** the agent's choice, for the owner to revise, **[code]** read in our code or the game's on 31 Dec 2026 and 1 Jan 2027.
 
@@ -97,7 +97,7 @@ left out, and one temperature stands for the whole basin. **A floor that was wet
   in its name, and ours is dock water, so neither comes to a dock. Its rings of rain on water do, and look right there.
 - **Our wet floor lies lower than its meshes**, on the layer of floors and not of dirt, so the two cannot flicker over one another.
 
-## Part 3: sounds, each with its sign (`dl-s3`, has its go)
+## Part 3: sounds, each with its sign (`dl-s3`, built)
 
 | Row | Sound | When | Its visible sign | Sound to make |
 | --- | --- | --- | --- | --- |
@@ -108,12 +108,18 @@ left out, and one temperature stands for the whole basin. **A floor that was wet
 | DL22 | **A ring set**: one deep clang | As a ring or part comes | The seam (DL8) | New |
 
 - **Quiet, under the one volume setting, and heard only near** [A]. A yard at work for weeks must not wear anybody down: the welding is the quietest of the five.
-- **Made on this PC** with Stable Audio 3, each from three or four tries, levelled against a sound of the game's, and picked by the owner on a listening page. Nothing is bought.
+- **Made on this PC** with Stable Audio 3, each from three or four tries, levelled against a sound of the game's, and chosen by the agent from its measured level, hiss and clicks [A]; the owner took those by card, 1 Jan 2027: "Take your leans now". The other tries are kept. Nothing is bought.
 - **Cost**: two loops at most at a dock, and one at each build on screen.
-- **Building effects Off takes the signs away and leaves the sounds.** The setting's own words will say so.
-- **Needs**: the owner's picks. The graphics card was free for it on 1 Jan 2027 [O].
+- **Building effects Off takes the signs away and leaves the sounds.** The setting's own words say so.
 
-## Part 4: launch day (`dl-s4`, has its go)
+**As built (Framework 0.1052.0).** RimWorld was running that day, so the sounds were made on the processor beside it, by the owner's card [O]: "Yes, now, on the processor".
+
+- **The gurgle is a sound of its own** [A], heard once as the last three rows of water go. Its sign is rings on the water by the gate, on the whirls' place.
+- **While the horn sounds the two beacons flash together**, larger and slower; then they take turns again. The horn is told by real seconds, so it is seen as long as it is heard at any speed.
+- **Rush and pumps follow the water's true pace** (`PhobosDockFlow`, 1 for the dock's own), so a dock with warm oil or a weak pump is quieter. Held, it is silent.
+- **The welding loop is one for each work**, three on a map at most, and ends by itself soon after the last builder stops.
+
+## Part 4: launch day (`dl-s4`, built)
 
 **The day a hull first floats, if you choose to mark it.** Flooding the dock under a new hull works as it does today, with no party.
 
@@ -130,7 +136,18 @@ left out, and one temperature stands for the whole basin. **A floor that was wet
 - **Real life**: launches are ceremonies the world over, with a sponsor, a crowd and a bottle. From a dry dock a ship is floated out, not slid down a slip [general knowledge].
 - **Storyteller**: nothing comes to the colony because of it but what the guests carry home. No raid is made or moved by it.
 - **Not in it** [A]: a bottle broken on her bow, and a chosen sponsor. Either can come later as an upgrade of the day.
-- **Needs**: nothing. It is better after the horn (`dl-s3`), and works without.
+
+**As built (Framework 0.1052.0)**, every line of it [A] but the figures in DL25 and DL27:
+
+- **What counts is being there as she floats.** The memories and the goodwill are given at that moment to whoever stands at the dockside. Called off before it, the day gives
+  nothing, and she may still have one later, if she has not floated.
+- **A builder has the better memory only**, not both. Who built her is kept from this version on: those who worked at her before it are not known.
+- **They stay half an hour after she floats**, and ten hours in all at most, if the pumps are held.
+- **The visitors who come are those who only stand about at the colony**, as the game's visitors do. Traders stay with their goods, and another mod's guests go their
+  own way; near the dock, they count all the same. Afterwards each group goes back to where it stood.
+- **It is told in the colony's paper and its art**, by a tale. She has no log of her own to write in, so that half of DL29 is not built.
+- **The lift** (DL26) is drawn, 1 % larger as the water passes her, and settles over 1,500 ticks. Any boat on the floor does it, not only a new one.
+- **A hull of an older save** is asked about once if she lies in a drained dock with no trial begun, though she may have been out before.
 
 ## Part 5: a crane over the dock (`dl-s5`, has its go, last)
 
@@ -150,7 +167,8 @@ of its own.
 ## Risks and settings
 
 - **No setting is added** [A]. Parts 1 and 2 follow Building effects, which is on the wizard already. Nothing in the five parts is a moderate risk or worse.
-- **Safe to update or go back mid-game.** Nothing is saved. A dock saved half full goes on from where it is: the order of the cells passes over those already done [code].
+- **Safe to update mid-game.** Parts 1 to 3 save nothing. A dock saved half full goes on from where it is: the order of the cells passes over those already done [code]. Part 4 keeps who built a
+  hull and whether she has floated; going back, end a launch day first.
 - **Speed.** At rest it costs nothing: the dock's look leaves the emitter once the floor is dry. At work it is one or two small meshes a frame while on screen, and at most about
   thirty flecks a pass, inside the emitter's cap of 120. A weld is two glows a frame for each builder.
 
@@ -169,8 +187,8 @@ of its own.
 | --- | --- | --- |
 | `dl-s1` | The hull grows, with welding | Built: Framework 0.1051.0 |
 | `dl-s2` | The dock's water | Built: Framework 0.1051.0 |
-| `dl-s3` | Sounds | Nothing but the owner's picks |
-| `dl-s4` | Launch day | Nothing |
+| `dl-s3` | Sounds | Built: Framework 0.1052.0 |
+| `dl-s4` | Launch day | Built: Framework 0.1052.0 |
 | `dl-s5` | The crane | `hm-s5.1` and `hm-s5.2`, built in the same work |
 
 The list with its go and versions is `config/designs/dl.json`.

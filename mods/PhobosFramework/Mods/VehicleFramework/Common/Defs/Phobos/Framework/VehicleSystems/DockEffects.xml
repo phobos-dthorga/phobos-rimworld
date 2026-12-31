@@ -16,5 +16,14 @@
     <whirls>2</whirls>
     <whirlRadius>1</whirlRadius>
     <whirlTurn>4</whirlTurn>
+    <!-- 0.1052.0: what is heard (DockSounds.xml), and a boat lifting off the floor: how much larger she looks, a hundredth, and how long she settles. -->
+    <hornSound>PhobosVehicleSystems_DockHorn</hornSound>
+    <hornSeconds>8</hornSeconds>
+    <rushSound>PhobosVehicleSystems_DockRush</rushSound>
+    <pumpSound>PhobosVehicleSystems_DockPumps</pumpSound>
+    <gurgleSound>PhobosVehicleSystems_DockGurgle</gurgleSound>
+    <gurgleRows>3</gurgleRows>
+    <liftGrow>0.01</liftGrow>
+    <liftSettleTicks>1500</liftSettleTicks>
   </Phobos.VehicleSystems.PhobosDockFxRulesDef>
 </Defs>

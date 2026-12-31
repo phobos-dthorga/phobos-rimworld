@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Identity;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Upgrades;
 using RimWorld;
@@ -32,6 +33,7 @@ public sealed class StagedWork
     Dictionary<ThingDef, int> brought = new();
     bool other; // the player's choice, for the stages still to come (Framework 0.1045.0)
     List<int> builtOther = new(); // the finished stages that were built the other way, for what taking it down gives back
+    List<int> builders = new(); // the numbers (Persons.Of) of everybody who has worked at it (Framework 0.1052.0): their hands made it, whatever becomes of them
     bool jacked; // the heavy stage under way was begun by jacks and timber, so their wood is used up with it
 
     /// <param name="stages">The stages, read each time, so a changed Def is met at once.</param>
@@ -66,6 +68,30 @@ public sealed class StagedWork
     float WorkOf(PhobosMapStage stage) => WorkOf(stage, craneReaches());
 
     float WorkOf(PhobosMapStage stage, bool crane) => StagedBuildRule.StageWork(HeavyPartRule.PersonDays(stage.personDays, stage.heavy, crane), workScale());
+
+    /// <summary>The numbers (<see cref="Persons.Of"/>) of everybody who has worked at this build since that was kept (Framework 0.1052.0); none of those who had before.</summary>
+    public IReadOnlyList<int> Builders => builders;
+
+    /// <summary>Somebody works at it.</summary>
+    public void WorkedBy(Pawn pawn)
+    {
+        int person = Persons.Of(pawn);
+        if (builders.Count > 0 && builders[builders.Count - 1] == person || builders.Contains(person)) return;
+        builders.Add(person);
+    }
+
+    /// <summary>It carries on a build that others began: their names go with it.</summary>
+    public void WorkedBefore(IEnumerable<int> others)
+    {
+        foreach (int each in others) if (!builders.Contains(each)) builders.Add(each);
+    }
+
+    /// <summary>Saves who built it, apart from the rest: a hull's stages end before the day she floats.</summary>
+    public void ExposeBuilders(string saveAs)
+    {
+        Scribe_Collections.Look(ref builders, saveAs + "_Builders", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) builders ??= new List<int>();
+    }
 
     /// <summary>Whether stages with two ways are built the other way from here on.</summary>
     public bool OtherWay => other;
@@ -137,6 +163,7 @@ public sealed class StagedWork
         done = 0;
         share = 0f;
         jacked = other = false;
+        builders.Clear();
         builtOther.Clear();
         brought.Clear();
     }

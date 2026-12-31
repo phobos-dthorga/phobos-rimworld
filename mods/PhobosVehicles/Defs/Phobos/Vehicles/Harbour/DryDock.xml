@@ -10,6 +10,7 @@
       2. The floor: a heavy floor laid over the basin and only there (PhobosVehicles_DockFloor).
          Where the ground cannot be dug, one floor does for both (PhobosVehicles_DockFloorSetIn, Vehicles 0.210.0; YD35): laid as any floor is, on whatever
          carries a heavy building, rock and heavy bridges included. A basin may be part dug and part set in.
+         In shallow water, and where a plain wooden bridge stands, one floor again does for both (PhobosVehicles_DockFloorSunk, Vehicles 0.211.0; YD36).
       3. The gate: an 11-cell steel gate on the dock floor at the basin's seaward end, facing the water (PhobosVehicles_DryDockGate). The basin is
          the gate's width (11 cells) and 49 cells long from the gate's seaward edge, its two rows included [A: her 9 by 45, a cell each side to
          work from, two at the head for staging, two for the gate]. The player walls both sides and the head with any wall; the gate's selection
@@ -35,11 +36,18 @@
     <order>3320</order>
   </TerrainAffordanceDef>
 
+  <!-- The bed of shallow water, and a plain wooden bridge over it (Patches/Harbour/SeaBedBearsDocks.xml): only the sunk dock floor asks for it. -->
+  <TerrainAffordanceDef>
+    <defName>PhobosVehicles_DockSeaBed</defName>
+    <label>sea bed or bridge a dock can be sunk at</label>
+    <order>3330</order>
+  </TerrainAffordanceDef>
+
   <!-- Stage 1: the basin, dug where the ground can be dug. It takes the ground's place (not layered over it), as digging does. -->
   <TerrainDef>
     <defName>PhobosVehicles_DockBasin</defName>
     <label>dug dock basin</label>
-    <description>Ground dug out at the shore for a dry dock's basin. Lay a dock floor over it, then set a dock gate at its seaward end. A full dock is 11 cells wide and 49 long, gate included; drag it out as a floor is laid. Rock, laid floors and bridges cannot be dug: lay set-in dock floor there instead.</description>
+    <description>Ground dug out at the shore for a dry dock's basin. Lay a dock floor over it, then set a dock gate at its seaward end. A full dock is 11 cells wide and 49 long, gate included; drag it out as a floor is laid. Rock, laid floors and heavy bridges cannot be dug: lay set-in dock floor there instead. In shallow water, or where a wooden bridge stands, lay sunk dock floor.</description>
     <texturePath>Terrain/Surfaces/PackedDirt</texturePath>
     <color>(120,104,86)</color>
     <edgeType>FadeRough</edgeType>
@@ -126,6 +134,42 @@
     <uiOrder>151.5</uiOrder>
   </TerrainDef>
 
+  <!-- Stages 1 and 2 in one, in the shallows (Vehicles 0.211.0; YD36, the owner's card of 1 Jan 2027: "Straight into the shallows too"): a box floated out
+       and sunk onto the bed, or set down where a plain wooden bridge stands, whose planks are taken up as it is finished and given back
+       (PhobosSunkFloorExtension: a bridge would answer for the cell, and it bears no wall). Layered, so the water is there again if it is taken up.
+       Authored [A]: twice the set-in floor's cement, for a box that must sit on mud and keep the sea out on every side; 1,617 steel and 2,156 cement for
+       539 cells. -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosVehicles_DockFloorSunk</defName>
+    <label>sunk dock floor</label>
+    <description>A dry dock's basin and floor in one, for shallow water: a watertight box of steel and concrete, sunk onto the bed. It needs no bridge first, and it carries walls and the dock's gate, so lay it a cell wider than the basin on each side and at the head. Laid where a plain wooden bridge stands, it takes the bridge's place, and the bridge's wood is given back. It joins onto the other dock floors.</description>
+    <texturePath>Terrain/Surfaces/Concrete</texturePath>
+    <color>(90,104,116)</color>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>74</renderPrecedence>
+    <affordances>
+      <li>PhobosVehicles_DockFloor</li>
+    </affordances>
+    <terrainAffordanceNeeded>PhobosVehicles_DockSeaBed</terrainAffordanceNeeded>
+    <statBases>
+      <Beauty>-1</Beauty>
+      <WorkToBuild>2200</WorkToBuild>
+      <CleaningTimeFactor>0.8</CleaningTimeFactor>
+    </statBases>
+    <costList>
+      <Steel>3</Steel>
+      <PhobosCement>4</PhobosCement>
+    </costList>
+    <researchPrerequisites>
+      <li>PhobosResearch_DryDocks</li>
+    </researchPrerequisites>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <uiOrder>151.7</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosSunkFloorExtension" />
+    </modExtensions>
+  </TerrainDef>
+
   <!-- The dock's water: laid over the floor while flooded. Tagged Water, so boats sail it and land vehicles refuse it; deep, so people cannot
        walk it; it never freezes, and nothing but the dock's pumps takes it away. -->
   <TerrainDef ParentName="WaterDeepBase">
@@ -148,7 +192,7 @@
   <ThingDef Name="PhobosVehicles_DryDockGateBase" ParentName="BuildingBase">
     <defName>PhobosVehicles_DryDockGate</defName>
     <label>dry dock gate</label>
-    <description>A steel gate across the seaward end of a dry dock, 11 cells wide. Build it on dock floor or set-in dock floor with the water just beyond it; the basin runs 49 cells back from its seaward edge, its own two rows included, and needs a wall along both sides and across its head, which the gate shows green where they hold and red where one is wanting. Roof the dock as any room if you want it hidden or lit for night work: 11 cells needs no pillar.\n\nOnce its pumps are fitted, the gate opens to flood the dock so a boat can sail in or out, and closes to pump it dry so people can work on her hull. It will not flood while anyone, or anything that would sink, is on the dock floor, nor while the gate is badly damaged.</description>
+    <description>A steel gate across the seaward end of a dry dock, 11 cells wide. Build it on dock floor, set-in dock floor or sunk dock floor with the water just beyond it; the basin runs 49 cells back from its seaward edge, its own two rows included, and needs a wall along both sides and across its head, which the gate shows green where they hold and red where one is wanting. Roof the dock as any room if you want it hidden or lit for night work: 11 cells needs no pillar.\n\nOnce its pumps are fitted, the gate opens to flood the dock so a boat can sail in or out, and closes to pump it dry so people can work on her hull. It will not flood while anyone, or anything that would sink, is on the dock floor, nor while the gate is badly damaged.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Phobos/Vehicles/Harbour/DryDockGate</texPath>
@@ -207,6 +251,7 @@
         <floorTerrain>PhobosVehicles_DockFloor</floorTerrain>
         <otherFloors>
           <li>PhobosVehicles_DockFloorSetIn</li>
+          <li>PhobosVehicles_DockFloorSunk</li>
         </otherFloors>
         <waterTerrain>PhobosVehicles_DockWater</waterTerrain>
         <!-- About 3 hours to flood 539 cells and 12 to drain them [A]: the sea helps the pumps in, and fights them out. -->

@@ -56,6 +56,19 @@ public static class FlightLook
         return true;
     }
 
+    /// <summary>Begins the look of a vehicle that is only a little larger, about this centre (Framework 0.1052.0): a boat lifting off a dock's floor.</summary>
+    internal static void BeginGrown(float grown, in Vector3 centre)
+    {
+        Matrix4x4 matrix = Matrix4x4.identity;
+        matrix.m00 = matrix.m22 = grown;
+        matrix.m03 = centre.x * (1f - grown);
+        matrix.m23 = centre.z * (1f - grown);
+        look = matrix;
+        meshes = 0;
+        drawn = null;
+        on = true;
+    }
+
     /// <summary>Ends it, and notes that it was seen: how wide, how much larger, and how many of its pictures went through the look.</summary>
     internal static void End()
     {
@@ -110,7 +123,7 @@ public static class FlightLook
 /// Begins and ends an aircraft's look round the draw of everything Vehicle Framework draws of it (body, overlays, guns, and the propellers and
 /// nacelles we add to its list). A prefix and a postfix, neither changing what the original does; the prefix puts any look left on by a draw
 /// that threw away first, so a fault in one frame never skews the next vehicle drawn. It acts in the draw phase only: the phase before it runs
-/// off the main thread. One empty check for a vehicle that is not an aircraft of ours in the air.
+/// off the main thread. Two empty checks for a vehicle that is neither an aircraft of ours in the air nor a boat lifting in a dock.
 /// </summary>
 [HarmonyPatch(typeof(VehicleDrawTracker), nameof(VehicleDrawTracker.DynamicDrawPhaseAt),
     new[] { typeof(DrawPhase), typeof(Vector3), typeof(Rot8), typeof(float) },
@@ -121,6 +134,11 @@ public static class Patch_VehicleDrawTracker_DynamicDrawPhaseAt_FlightLook
     {
         if (phase != DrawPhase.Draw) return;
         if (FlightLook.On) FlightLook.End();
+        if (HullLift.Of(___vehicle) is var lifted && lifted > 1f)
+        {
+            FlightLook.BeginGrown(lifted, in drawLoc);
+            return;
+        }
         if (!FlightRegistry.Any || FlightRegistry.Get(___vehicle) is not { } flight) return;
         FlightLook.Begin(flight, in drawLoc);
     }

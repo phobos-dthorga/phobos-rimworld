@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Launch day (D'thorga Framework 0.1052.0; docs/development/boats-and-submarines/dock-looks.md, DL23 to DL29). -->
+  <PhobosLaunchDay_Button>Launch {VEHICLE} with a gathering</PhobosLaunchDay_Button>
+  <PhobosLaunchDay_ButtonDesc>Open the gate and call everybody to the dockside to watch {VEHICLE} float for the first time. It takes as long as the dock takes to fill, about three hours with the pumps in order, and those who come do no other work.\n\nWhoever is there as she floats is happier for 5 days (+5), and whoever built her for 10 days (+10). To launch her with no gathering, press Open the gate instead: this can be done only once for each ship.</PhobosLaunchDay_ButtonDesc>
+  <PhobosLaunchDay_Colonists>Colonists who can come now: {COUNT}.</PhobosLaunchDay_Colonists>
+  <PhobosLaunchDay_NoGuests>No friendly visitors are here, so nobody else learns of her from this.</PhobosLaunchDay_NoGuests>
+  <PhobosLaunchDay_Guests>Visitors from {FACTIONS} will be called over too. Each of their factions with somebody there will think better of you (+{GOODWILL}), and will hear what they saw.</PhobosLaunchDay_Guests>
+  <PhobosLaunchDay_UnderWay>Everybody is on their way to the dockside, or there already.</PhobosLaunchDay_UnderWay>
+  <PhobosLaunchDay_Danger>There is danger about. Wait until the map is safe.</PhobosLaunchDay_Danger>
+  <PhobosLaunchDay_Fire>There is a big fire. Put it out first.</PhobosLaunchDay_Fire>
+  <PhobosLaunchDay_Other>Another gathering is being held now. Wait until it is over.</PhobosLaunchDay_Other>
+  <PhobosLaunchDay_Weather>Nobody wants to stand at an open dock now ({WEATHER}). Wait for it to pass, or roof the place where they would stand.</PhobosLaunchDay_Weather>
+  <PhobosLaunchDay_TooFew>Too few colonists can come: it takes {COUNT} who are awake, well enough and not drafted.</PhobosLaunchDay_TooFew>
+  <PhobosLaunchDay_NoRoom>There is nowhere to stand beside the dock. Clear some ground along its walls.</PhobosLaunchDay_NoRoom>
+  <PhobosLaunchDay_Report>watching the launch of {VEHICLE}.</PhobosLaunchDay_Report>
+  <PhobosLaunchDay_Afloat>{VEHICLE} floats! Colonists there to see it: {COUNT}.</PhobosLaunchDay_Afloat>
+  <PhobosLaunchDay_AfloatGuests>{VEHICLE} floats! Colonists there to see it: {COUNT}, with guests from {FACTIONS}.</PhobosLaunchDay_AfloatGuests>
+</LanguageData>

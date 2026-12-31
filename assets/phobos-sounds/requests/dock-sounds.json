@@ -1,0 +1,90 @@
+[
+ {
+  "name": "dock-horn",
+  "title": "Dry dock: the horn as the gate opens",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [601, 602, 603, 604],
+  "prompt": "A dockyard air horn heard from across a harbour: two long, low, deep notes on one pitch, each held about two seconds, a short silence between them, a soft echo off water and concrete walls. Mellow and round, not a siren, no alarm, no music, no voices, no shrill high notes. Length: 9 seconds",
+  "art_plan": {
+   "item": "Dry dock: horn (heard once)",
+   "why": "DL18 of docs/development/boats-and-submarines/dock-looks.md: as the gate opens or the drain begins, and at a launch. Its sign is the gate's amber beacons flashing together."
+  }
+ },
+ {
+  "name": "dock-flood-rush",
+  "title": "Dry dock: the sea rushing in",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [601, 602, 603, 604],
+  "loop": true,
+  "prompt": "A great flow of sea water pouring through open sluices into a long concrete basin, heard from the dockside: a deep, broad, steady rush with low rumbling and churning foam beneath it. Even from start to end, no waves breaking, no music, no voices. Not harsh, no hiss, no shrill high notes. Length: 12 seconds",
+  "art_plan": {
+   "item": "Dry dock: water rushing in (loop)",
+   "why": "DL19: while the dock fills, louder with the pumps' pace. Its sign is the white water at the gate (DL13)."
+  }
+ },
+ {
+  "name": "dock-pumps",
+  "title": "Dry dock: the pumps at work",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [601, 602, 603, 604],
+  "loop": true,
+  "prompt": "Two very large electric water pumps working inside a thick steel gate, heard from outside: a deep, slow, even throb and hum of heavy motors, water moving through wide pipes. Steady from start to end, no music, no voices. Not harsh, no whine, no shrill high notes. Length: 12 seconds",
+  "art_plan": {
+   "item": "Dry dock: pumps (loop)",
+   "why": "DL20: while the dock empties. Its sign is the two whirls over the pumps (DL14)."
+  }
+ },
+ {
+  "name": "dock-last-gurgle",
+  "title": "Dry dock: the last of the water going down",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [601, 602, 603],
+  "prompt": "The last water in a large basin being sucked down a wide pipe: a deep slow gurgle and glugging, air drawn in, dying away to a few drips on concrete. No music, no voices. Not harsh. Length: 6 seconds",
+  "art_plan": {
+   "item": "Dry dock: the last rows going (heard once)",
+   "why": "DL20: the pumps' gurgle as the last rows go. Its sign is the wet floor laid bare at the gate."
+  }
+ },
+ {
+  "name": "yard-welding",
+  "title": "Builders welding at a hull",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [601, 602, 603, 604],
+  "loop": true,
+  "prompt": "Electric arc welding on thick steel plate in a shipyard, heard from some way off: a soft, dry, steady crackle and frying, a faint low mains hum beneath it. Quiet and even from start to end, no hammering, no music, no voices. Not harsh, no hiss, no shrill high notes. Length: 12 seconds",
+  "art_plan": {
+   "item": "Welding at a build in stages (loop)",
+   "why": "DL21: one loop a build while anybody welds there, the quietest of the five. Its sign is the arcs (DL7)."
+  }
+ },
+ {
+  "name": "yard-ring-set",
+  "title": "A ring of the hull set down",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [601, 602, 603, 604],
+  "prompt": "A huge curved steel section set down gently on heavy timber blocks against another steel plate: one deep, dull, round clang with a long low ring that dies away in a large open dock. Only one strike, no rattle, no music, no voices. Not harsh, no shrill high notes. Length: 5 seconds",
+  "art_plan": {
+   "item": "A ring or part set (heard once)",
+   "why": "DL22: as a ring or a part of a build in stages comes. Its sign is the arcs along the seam (DL8)."
+  }
+ },
+ {
+  "name": "gantry-travel",
+  "title": "Gantry crane moving along its rails",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [601, 602, 603],
+  "loop": true,
+  "prompt": "A very large steel gantry crane rolling slowly along rails outdoors: a low, heavy, even rumble of steel wheels on steel track, deep electric motors humming, the frame creaking softly now and then. Steady from start to end, no bell, no music, no voices. Not harsh, no squeal, no shrill high notes. Length: 12 seconds",
+  "art_plan": {
+   "item": "Gantry crane travelling (loop)",
+   "why": "hm-s5.2 and DL32: while the crane or its trolley moves. Its sign is the amber lamps on the crane, which turn for as long as it sounds."
+  }
+ }
+]
