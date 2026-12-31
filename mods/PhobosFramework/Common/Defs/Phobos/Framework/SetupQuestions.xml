@@ -427,6 +427,17 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_BoneWorksHumanDead</defName>
+    <label>May a bone works take the human dead?</label>
+    <description>A bone works cooks bodies down to tallow and bone meal. If you allow it, each bill has a tick for the bodies of enemies, off until you set it. Your people lose heart when they see it, and others may hear of it.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>85</order>
+    <gentle>false</gentle>
+    <whenMods><li>PhobosDthorga.Chemistry</li></whenMods>
+    <setting>framework.boneWorksTakesHumanDead</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_RadiationFromBlasts</defName>
     <label>Should nuclear and antimatter blasts give a dose of radiation?</label>
     <description>Everyone near the flash of another mod's small nuclear weapon, or of an antigrain shell, trap or warhead, takes a dose. Walls, rock and distance cut it.</description>

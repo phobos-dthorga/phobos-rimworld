@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1046.0, built 31 December 2026 for House D'thorga.
+Version 0.1047.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -158,6 +158,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Machines and power | Hard hits trip machines aboard a ship | A high risk that is on from the start: on a gravship, a running works or generator hall of ours stops when one blow takes a tenth of its full hit points, or when another ship rams yours at 5 g or more where it stands (with Hard Burn). It stays off until a builder resets it, or for a day, so lights, air and guns can go out together in a fight. A ramming also damages a tank, the fuller the worse. Nothing changes on the ground. Off, machines run until they break. Shown with Odyssey | On |
 | Machines and power | How fast they wear (under the one above) | Slow (half), normal or fast (twice), for buildings and vehicles alike | Normal |
 | Machines and power | Computers start and stop machines | A desktop computer joined to a works by data cable can start and stop its machines, one by one or the whole works in order. Off, it only watches them: a colonist at it still sees trouble coming. Shown while a mod has such a machine | On |
+| Machines and power | The bone works may take the human dead | Each bill still has its own tick, off until you set it. Off, a bone works takes animals only. Shown while a mod has a bone works | On |
 | Machines and power | Heaters in heated tanks and pipes | How strong the heater of a heated tank is, such as the asphalt tank's 2 kW, and the heating cable of a heated pipe: as built, or 2, 3 or 5 times as strong. A stronger one warms a cold tank or a set line sooner; once hot, any draws only what is lost. Shown while a mod has such a tank or pipe | As built |
 | Machines and power | Machines slow and stop when too hot | A computer's chips slow themselves from 85 °C and shut it down at 100 °C, starting again once cooler; off, it still warms its room but never slows or stops for heat | On |
 | Machines and power | How hard hydraulics run | Gentler (half), as built or harsher (twice): how fast a working machine's hydraulic oil heats, its filter fills and its hoses age. As built, steady work holds the oil about 45 °C above the air, a filter lasts about 80 hours of work and hoses about 600. Shown with Vehicle Framework or a machine building | As built |

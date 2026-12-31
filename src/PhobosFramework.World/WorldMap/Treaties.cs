@@ -98,6 +98,10 @@ public enum TrustDeed
     HeardHeld,
     /// <summary>A contract over many days was paid to its end, as for a boat built to order (Framework 0.997.0; SO21 in docs/development/strategic-submarine-order.md).</summary>
     ContractKept,
+    /// <summary>They learnt that the colony put their own dead in a bone works (Framework 0.1047.0; HM483 in docs/development/machines-and-chemistry/works-grim-side.md).</summary>
+    Desecrated,
+    /// <summary>They learnt that it did so with somebody else's.</summary>
+    HeardDesecrated,
 }
 
 /// <summary>One entry of the trust ledger (DS6): a faction, a side, a deed, its weight when booked and its day. Faded by age when read.</summary>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The human dead in a bone works (Framework 0.1047.0). -->
+  <PhobosHumanDead_Tick>Allow the human dead</PhobosHumanDead_Tick>
+  <PhobosHumanDead_TickMeans>Enemies and people of no side. Whoever is in the room or can see it will know: your people lose heart over it, and a visitor or a prisoner who leaves will tell their own side.</PhobosHumanDead_TickMeans>
+  <PhobosHumanDead_Order>Take {DEAD} to the bone works...</PhobosHumanDead_Order>
+  <PhobosHumanDead_Cannot>Cannot take {DEAD} to the bone works: {REASON}</PhobosHumanDead_Cannot>
+  <PhobosHumanDead_NoHands>{PAWN} cannot carry.</PhobosHumanDead_NoHands>
+  <PhobosHumanDead_NoWay>no way there, or somebody else is at it.</PhobosHumanDead_NoWay>
+  <PhobosHumanDead_NoWorks>no bone works has room and can be reached.</PhobosHumanDead_NoWorks>
+  <PhobosHumanDead_AskOurs>{DEAD} was one of yours. {PAWN} will lay aside what they wore and put them in the bone works. There will be no grave.\n\nWhoever sees it will know, and those who knew {DEAD} will take it worst. A visitor or a prisoner who leaves will tell their own side.</PhobosHumanDead_AskOurs>
+  <PhobosHumanDead_AskPeace>{DEAD} was a guest, or of a side you are at peace with. {PAWN} will lay aside what they wore and put them in the bone works.\n\nWhoever sees it will know. If anybody of their own side is among them, or hears of it from a visitor or a freed prisoner of that side, they will think far less of you.</PhobosHumanDead_AskPeace>
+  <PhobosHumanDead_AskOther>{PAWN} will lay aside what {DEAD} wore and put them in the bone works.\n\nWhoever sees it will know. A visitor or a prisoner who leaves will tell their own side.</PhobosHumanDead_AskOther>
+  <PhobosHumanDead_Full>The bone works filled up on the way. {DEAD} was not loaded.</PhobosHumanDead_Full>
+  <PhobosHumanDead_WordTitle>Word of the bone works</PhobosHumanDead_WordTitle>
+  <PhobosHumanDead_WordOwn>{WITNESS} saw what you put in the bone works, and has told {FACTION}: it was their own dead. They call it a desecration.</PhobosHumanDead_WordOwn>
+  <PhobosHumanDead_WordOther>{WITNESS} saw you put a person in the bone works, and has told {FACTION}. They think less of you for it.</PhobosHumanDead_WordOther>
+</LanguageData>

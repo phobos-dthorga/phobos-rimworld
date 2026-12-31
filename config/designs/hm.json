@@ -590,7 +590,9 @@
           "id": "hm-s13.2",
           "name": "The human dead: a tick on the bill, who saw it, and its setting (after hm-s13.1)",
           "rows": ["HM481-HM484"],
-          "touches": ["mods/PhobosChemistry/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/", "src/PhobosRadio/"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1047.0"}, {"mod": "PhobosChemistry", "version": "0.44.0"}, {"mod": "PhobosRadioFramework", "version": "0.628.0"}],
+          "tests": ["4080", "4081", "4082", "4083", "4084"]
         },
         {
           "id": "hm-s13.3",

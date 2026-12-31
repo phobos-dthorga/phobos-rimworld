@@ -69,6 +69,20 @@ It takes **any animal's body, or a giant insect's, whole**: fresh, rotten or dri
 - **What a pack animal carried** is set down beside it first.
 - **It takes 5 components, 240 steel and 40 cement**, and Construction 5.
 
+### The human dead
+
+**It takes no person unless you say so.** Each bill has a tick, **allow the human dead**, under **Details**, off on every new bill.
+
+- **With it on**, the bill takes dead **enemies and people of no side**. What they wore is laid aside first.
+- **Your own dead, guests, and the dead of a side at peace** go in only one at a time: choose somebody, right-click the body, and confirm.
+- **Whoever sees it knows**: anybody awake in the room, or within 20 cells with nothing between. They lose heart over it for days. One who knew
+  the dead takes it far worse. Psychopaths, cannibals and the bloodthirsty do not mind.
+- **A visitor or a freed prisoner who saw it tells their side** once they have left. A side at peace thinks less of you, and far less if the dead
+  were its own. A letter tells you when it gets out. Somebody who saw nothing never finds out: the meal bears no mark.
+- **A grave costs only land and a day.** The meal is no better for it.
+- **To have none of it**, switch off **The bone works may take the human dead** in D'thorga Framework's settings, under Machines and power.
+- **A bill made before Chemistry 0.44.0 has no tick.** Remove it and add it again.
+
 ### What it is good for
 
 | | Where it goes |

@@ -4,6 +4,21 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.44.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1047.0. The human dead in a bone works, only when you say so: slice hm-s13.2 (docs/development/machines-and-chemistry/works-grim-side.md, HM481 to HM484), on the owner's go of 31 Dec 2026
+
+### Added
+
+- **A bone works can take the human dead, if you allow it.** A bill has a tick for the bodies of enemies and of people with no side, off on every new bill.
+- **Your own dead, guests and the dead of a side at peace go in one at a time**: right-click the body with somebody chosen, and confirm. What they wore is laid aside.
+- **Whoever sees it knows.** Your people lose heart for days, most of all those who knew the dead. Somebody who saw nothing never finds out.
+- **A visitor or a freed prisoner who saw it tells their own side** once they have left. A side at peace thinks less of you, and far less if the dead were its own. A letter tells you.
+
+### Save compatibility
+
+- Safe to update mid-game. A bone works' bill made before this version has no tick: remove it and add it again. Before going back, cancel every bone works' bill.
+
 ## [0.43.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1046.0. Smoke that hangs about at home, the stacks that carry it off, and the bone works: slice hm-s12.2 (docs/development/machines-and-chemistry/tall-things.md, HM413 to HM416) and slice hm-s13.1 (docs/development/machines-and-chemistry/works-grim-side.md, HM470 to HM480). The rule for painting huge machines, and the pictures it was tried on, are in too: slice hm-s15.4, slice hm-s15.6 and slice hm-s15.7 (docs/development/machines-and-chemistry/huge-pictures.md, HM87 to HM96), on the owner's go of 31 Dec 2026, with their card, "Bills to load it, steps to run it". The owner picked the pictures; the flues are drawn by our own script. Costs, sizes, values and shares are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

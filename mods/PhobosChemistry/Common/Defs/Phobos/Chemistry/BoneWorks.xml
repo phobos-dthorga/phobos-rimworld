@@ -61,7 +61,8 @@
     <autoStripCorpses>false</autoStripCorpses>
     <uiIconThing>PhobosBoneMeal</uiIconThing>
     <ingredients>
-      <li><filter><categories><li>CorpsesAnimal</li><li>CorpsesInsect</li></categories></filter><count>1</count></li>
+      <!-- People are in this list and not in the one below, which is the one a player sees: a bill takes them only by its own tick (Bill_PhobosRender). -->
+      <li><filter><categories><li>CorpsesAnimal</li><li>CorpsesInsect</li><li>CorpsesHumanlike</li></categories></filter><count>1</count></li>
     </ingredients>
     <fixedIngredientFilter>
       <categories><li>CorpsesAnimal</li><li>CorpsesInsect</li></categories>

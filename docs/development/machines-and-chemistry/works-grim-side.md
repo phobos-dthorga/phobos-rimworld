@@ -1,7 +1,7 @@
 # The bone works, and the works as a prize: the design of slice hm-s13 (30 Dec 2026)
 
 **Status (31 Dec 2026):** rows HM470 to HM486, slice hm-s13 in four pieces. **Built:** a great works as a prize (hm-s13.3: Framework 0.1034.0), and the bone works with its tallow and
-bone meal (hm-s13.1: Framework 0.1046.0, Chemistry 0.43.0). **Has its go:** the human dead by the player's own order (hm-s13.2).
+bone meal (hm-s13.1: Framework 0.1046.0, Chemistry 0.43.0). **Also built:** the human dead by the player's own order (hm-s13.2: Framework 0.1047.0, Chemistry 0.44.0).
 **Waits on:** attacks on far places (fa-s7) for the last piece.
 
 **What this is:** the full design of "The grim side" in
@@ -67,6 +67,18 @@ million bushels of "human and inhuman bones" landed at Hull [S].
 | HM482 | **The colony's own dead are asked for one by one** [A]: a colonist, a friend's soldier or a guest is never taken by a bill, only by an order on that body. Their belongings are laid aside first, as at any burial [code] | **Stops** somebody's sister going in with the raiders | None |
 | HM483 | **Who saw it, knows** (FC42): the person who loaded it; anybody in the room; a prisoner later freed; a visitor on the map with a line of sight. Those who knew the dead take it worst. Another faction that learns its own were used has it in its trust ledger as a desecration | **Changes** who is sent to do it, and when. **Noticed by** people, their factions, the colony's own paper | - |
 | HM484 | **The goods bear no mark.** Meal is meal. So nobody learns it from a sack | **Lets** it stay a secret, if it was kept | - |
+
+**As built (hm-s13.2, 31 Dec 2026; the choices are the agent's [A]):**
+
+- **A bill takes enemies and people of no side.** The colony's own, its guests (not its prisoners) and the dead of a side at peace go in only by
+  right-clicking the body, with a question first. A bill takes a person fresh or not: "fresh" on the list is for the butcher's sake.
+- **Seeing it**: awake, not downed, with sight, and in the same closed room or within 20 cells with nothing between. Mood: 5 lost for six days, 8 for
+  eight days for whoever loaded them, and 16 for twenty days for one who was family or thought well of the dead. The game's own butcher's thought, which
+  everybody in a colony has at once, is not used, since it is known by nobody who did not see.
+- **Telling it**: when a witness of another side has left the map alive and free, their side knows. A side at peace loses 30 goodwill where the dead
+  were its own, 8 otherwise. The trust ledger takes 20 for a desecration, and others who hear of it book a fifth. The paper prints it then.
+  A witness who dies here, or joins the colony, tells nobody. The player is told by a letter whenever it gets out.
+- **A bill made before 0.44.0 has no tick**: it is removed and added again.
 
 **The decent way**: burial or cremation, which cost land, wood and a day; and animals for the works, which cost a herd. **The gain is
 speed and nothing else**: the meal is no better. **On beliefs** [A]: how each ideology sees it is the game's own matter for butchering

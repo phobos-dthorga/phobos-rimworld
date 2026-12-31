@@ -71,6 +71,8 @@ public interface IPhobosPlantsPart
     bool IsWorks(ThingDef building);
     /// <summary>Whether some plant has a store kept hot by a heater of its own, or some pipe a heating cable.</summary>
     bool AnyHeating { get; }
+    /// <summary>Whether some mod has a bone works, which cooks bodies down (Framework 0.1047.0): its setting is shown only then.</summary>
+    bool AnyBoneWorks { get; }
     /// <summary>How many times its rating a heated store's heater may be made: the steps the settings window offers, the last the most.</summary>
     float[] HeaterSteps { get; }
     /// <summary>Whether some mod has a piped good (a PhobosLiquidDef or a PhobosGasDef) of that defName.</summary>

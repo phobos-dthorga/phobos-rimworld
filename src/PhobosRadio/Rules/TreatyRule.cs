@@ -38,6 +38,8 @@ public sealed class TreatyFigures
     /// <summary>A boat of the colony's found under in their own water (Radio 0.589.0; WM23), and one they held for it. Others hear of the second alone.</summary>
     public float caughtInWater = -3f;
     public float heldInWater = -10f;
+    /// <summary>Their own dead put in a bone works of the colony's, once they learn it (Radio 0.628.0; HM483). A side that hears it of somebody else's books a share.</summary>
+    public float desecrated = -20f;
 
     // Fading (DS6, card S4).
     /// <summary>Years for an entry to fade to half its weight.</summary>

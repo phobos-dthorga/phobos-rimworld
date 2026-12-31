@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1047.0] - 2026-12-31 - Draft
+
+The human dead in a bone works, and the setting that rules it out: this mod's part of slice hm-s13.2 (docs/development/machines-and-chemistry/works-grim-side.md, HM481 to HM484), on the owner's go of 31 Dec 2026. What it does in play is in D'thorga Chemistry 0.44.0. Moods, distances and what a side thinks of it are the agent's, authored, for the owner to revise. One setting is added.
+
+### Added
+
+- **A setting, The bone works may take the human dead**, on by default, under Machines and power. Each bill's own tick is still off until you set it. Off, a bone works takes animals only. The setup wizard asks about it.
+
+### For modders
+
+- **Another mod can hear when word of it gets out**, by listening to DeadUse.Learned.
+
+### Save compatibility
+
+- Safe to update or go back mid-game, once D'thorga Chemistry's own notes are followed.
+
 ## [0.1046.0] - 2026-12-31 - Draft
 
 The kit for smoke at home, stacks and a bone works: this mod's part of slice hm-s12.2 (docs/development/machines-and-chemistry/tall-things.md, HM413 to HM416) and slice hm-s13.1 (docs/development/machines-and-chemistry/works-grim-side.md, HM470 to HM474), on the owner's go of 31 Dec 2026. What it does in play is in D'thorga Chemistry 0.43.0. Distances and shares are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

@@ -86,6 +86,33 @@ public class CompPhobosRenderer : ThingComp, IPhobosBillGate
             });
     }
 
+    /// <summary>A body brought by an order goes in whole and is gone (Framework 0.1047.0).</summary>
+    internal void LoadBody(Pawn loader, Corpse corpse)
+    {
+        Loaded body = Weigh(corpse, parent.Map);
+        corpse.Destroy();
+        TakeIn(loader, body);
+    }
+
+    /// <summary>A body as it went in: what it came apart into, and who it was, where it was a person.</summary>
+    internal readonly record struct Loaded(BodyParts Parts, string Label, string Kind, DeadPerson? Person);
+
+    /// <summary>Weighs a body while there is still one. What it wore and carried is laid down beside it first.</summary>
+    internal static Loaded Weigh(Corpse corpse, Map map)
+    {
+        bool person = HumanDead.IsPerson(corpse);
+        if (person) corpse.Strip(notifyFaction: false);
+        // What a pack animal carried is not cooked with it.
+        else corpse.InnerPawn.inventory?.DropAllNearPawn(corpse.PositionHeld);
+        return new Loaded(Parts(corpse), corpse.LabelShort, corpse.InnerPawn.def.defName, person ? new DeadPerson(corpse.InnerPawn, map) : null);
+    }
+
+    internal void TakeIn(Pawn loader, in Loaded body)
+    {
+        Load(loader, body.Parts, body.Label, body.Kind);
+        if (body.Person is { } dead) HumanDead.WentIn(loader, parent, dead);
+    }
+
     public override string CompInspectStringExtra() =>
         parent.Spawned && Waiting >= Props.enough ? "PhobosRenderer_Enough".Translate(Mathf.RoundToInt((float)Waiting).Named("KILOGRAMS")).Resolve() : "";
 
@@ -106,16 +133,11 @@ public class CompPhobosRenderer : ThingComp, IPhobosBillGate
 /// </summary>
 public class RecipeWorker_PhobosRender : RecipeWorker
 {
-    readonly List<(BodyParts parts, string label, string kind)> weighed = new();
+    readonly List<CompPhobosRenderer.Loaded> weighed = new();
 
     public override void ConsumeIngredient(Thing ingredient, RecipeDef recipe, Map map)
     {
-        if (ingredient is Corpse { InnerPawn: not null } corpse)
-        {
-            weighed.Add((CompPhobosRenderer.Parts(corpse), corpse.LabelShort, corpse.InnerPawn.def.defName));
-            // What a pack animal carried is not cooked with it.
-            corpse.InnerPawn.inventory?.DropAllNearPawn(corpse.PositionHeld);
-        }
+        if (ingredient is Corpse { InnerPawn: not null } corpse) weighed.Add(CompPhobosRenderer.Weigh(corpse, map));
         base.ConsumeIngredient(ingredient, recipe, map);
     }
 
@@ -123,7 +145,7 @@ public class RecipeWorker_PhobosRender : RecipeWorker
     {
         base.Notify_IterationCompleted(billDoer, ingredients);
         CompPhobosRenderer? renderer = (billDoer.CurJob?.GetTarget(Verse.AI.TargetIndex.A).Thing as ThingWithComps)?.GetComp<CompPhobosRenderer>();
-        foreach ((BodyParts parts, string label, string kind) in weighed) renderer?.Load(billDoer, parts, label, kind);
+        foreach (CompPhobosRenderer.Loaded body in weighed) renderer?.TakeIn(billDoer, body);
         weighed.Clear();
     }
 }

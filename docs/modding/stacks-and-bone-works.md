@@ -21,3 +21,14 @@ leaner than a cow says so on its race:
 ```
 
 Both are shares of its weight. Of what is left, 78 parts in 100 are water. A burner with `<kindledBy>` is set alight by another in the same fire box.
+
+## When word gets out about the human dead
+
+From D'thorga Framework 0.1047.0, a bone works can take a dead person when the player allows it. When a witness has told their own side, the Framework raises
+`Phobos.Framework.Identity.DeadUse.Learned`, once a side for the same dead side in three days.
+
+```csharp
+DeadUse.Learned += word => { /* word.Learner, word.Dead, word.Witness, word.OwnDead */ };
+```
+
+`Learner` is the side that knows now, `Dead` the side the dead belonged to, or null, and `OwnDead` says whether they are the same.

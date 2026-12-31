@@ -69,6 +69,10 @@
   <PhobosRadioDiplomacy_DeedHeardNuclear>heard your nuclear missile struck another</PhobosRadioDiplomacy_DeedHeardNuclear>
   <PhobosRadioDiplomacy_DeedFirstNuclear>you were the first to use a nuclear missile</PhobosRadioDiplomacy_DeedFirstNuclear>
   <PhobosRadioDiplomacy_DeedCaughtInWater>your boat was found under their water</PhobosRadioDiplomacy_DeedCaughtInWater>
+  <PhobosRadioDiplomacy_DeedDesecrated>you put their own dead in your bone works</PhobosRadioDiplomacy_DeedDesecrated>
+  <PhobosRadioDiplomacy_DeedHeardDesecrated>they heard that you put a dead person in your bone works</PhobosRadioDiplomacy_DeedHeardDesecrated>
+  <PhobosRadio_DeadUsedOwn>{FACTION} say their own dead were put in the colony's bone works, and call it a desecration.</PhobosRadio_DeadUsedOwn>
+  <PhobosRadio_DeadUsedOther>{FACTION} say the colony puts dead people in its bone works.</PhobosRadio_DeadUsedOther>
   <PhobosRadioDiplomacy_DeedHeldInWater>your boat was found under their water, and they held her</PhobosRadioDiplomacy_DeedHeldInWater>
   <PhobosRadioDiplomacy_DeedHeardHeld>heard another had to hold a boat of yours</PhobosRadioDiplomacy_DeedHeardHeld>
   <PhobosRadioDiplomacy_DeedContractKept>a contract of yours paid to its end</PhobosRadioDiplomacy_DeedContractKept>

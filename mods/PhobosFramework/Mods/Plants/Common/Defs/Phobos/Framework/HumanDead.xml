@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The human dead in a bone works (Framework 0.1047.0, slice hm-s13.2; docs/development/machines-and-chemistry/works-grim-side.md, HM481 to HM484). Moods and days are authored.
+       Who is spared a thought follows the game's own for a butchered person. -->
+  <ThoughtDef Name="PhobosFramework_DeadUsedBase" Abstract="True">
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+      <li>Bloodlust</li>
+      <li>Cannibal</li>
+    </nullifyingTraits>
+    <nullifyingHediffs>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
+    </nullifyingHediffs>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="PhobosFramework_DeadUsedBase">
+    <defName>PhobosFramework_SawDeadUsed</defName>
+    <durationDays>6</durationDays>
+    <stages>
+      <li>
+        <label>saw the dead used</label>
+        <description>They put a person in the bone works. A person. I keep looking at the fields.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="PhobosFramework_DeadUsedBase">
+    <defName>PhobosFramework_LoadedDead</defName>
+    <durationDays>8</durationDays>
+    <stages>
+      <li>
+        <label>put the dead in the bone works</label>
+        <description>I did it with my own hands. It weighed what a person weighs.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="PhobosFramework_DeadUsedBase">
+    <defName>PhobosFramework_KnewDeadUsed</defName>
+    <durationDays>20</durationDays>
+    <stages>
+      <li>
+        <label>somebody I knew, in the bone works</label>
+        <description>I knew them. They should have had a grave.</description>
+        <baseMoodEffect>-16</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HistoryEventDef>
+    <defName>PhobosFramework_DeadUsed</defName>
+    <label>used the dead</label>
+  </HistoryEventDef>
+
+  <JobDef>
+    <defName>PhobosFramework_LoadTheDead</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosLoadTheDead</driverClass>
+    <reportString>taking TargetA to TargetB.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>
