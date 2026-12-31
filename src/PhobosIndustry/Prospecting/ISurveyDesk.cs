@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using Phobos.Industry.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -30,6 +31,10 @@ public sealed record DeskSatellite(int Id, string Name, Texture2D Icon, string O
 /// <summary>Another faction's recon satellite the colony knows of.</summary>
 public sealed record DeskWatcher(int Id, string Name, Texture2D Icon, Color Tint, string Over);
 
+/// <summary>One way of surveying an area, with everybody who could be sent.</summary>
+/// <param name="Id">Its place among the ways, for the desk's own use.</param>
+public sealed record DeskWay(int Id, string Title, string Tip, IReadOnlyList<SurveyParty> Parties);
+
 /// <summary>
 /// What the survey desk's window reads and asks for (D'thorga Industry 0.21.0; PR6). The window draws and hands each press to this; <see cref="SurveyDesk"/> answers in the game, and a
 /// drawing of the window outside it gives its own.
@@ -49,6 +54,21 @@ public interface ISurveyDesk
     /// <summary>Ground nobody has seen that could hold it, and how many such tiles there are in all.</summary>
     (IReadOnlyList<SurveyRow> Rows, int All) Next(SurveyOrder order);
     void GoTo(int tile);
+
+    /// <summary>The area to be surveyed, in words; null while none is picked.</summary>
+    string? Area { get; }
+    /// <summary>How many tiles out it reaches: one of <see cref="SurveyDesk.Sizes"/>.</summary>
+    int Size { get; set; }
+    void PickArea();
+    /// <summary>Puts the area's middle on a tile.</summary>
+    void AreaAt(int tile);
+    /// <summary>What a caravan's order says besides: every tile of it, and home once done.</summary>
+    bool Every { get; set; }
+    bool ThenHome { get; set; }
+    IReadOnlyList<DeskWay> Ways { get; }
+    void Send(int way, int id);
+    void CallOff(int way, int id);
+    void GoToParty(SurveyParty party);
 
     IReadOnlyList<DeskSatellite> Satellites { get; }
     IReadOnlyList<DeskWatcher> Watchers { get; }

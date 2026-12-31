@@ -262,6 +262,18 @@ public static class ReconRule
     /// <summary>How far off the track a place lies, as a share of the strip's half width: its angle off the track over the half width's angle.</summary>
     public static double OffTrack(double angleOff, double halfWidthAngle) => halfWidthAngle <= 0 ? 1 : Math.Clamp(angleOff / halfWidthAngle, 0, 1);
 
+    /// <summary>
+    /// How large a strip of ground is (Radio 0.633.0; PR11), in megabytes: a wide look takes in every tile within its half width of a place, so each tile of a strip takes that share of a wide
+    /// look's size.
+    /// </summary>
+    public static double StripMegabytes(double wideMegabytes, double wideHalfTiles, int tiles) => Math.Max(0, tiles) * wideMegabytes / TilesWithin(wideHalfTiles);
+
+    /// <summary>The tiles within so many tiles of one, itself with them, on a world of six-sided tiles: 1, 7, 19, 37.</summary>
+    static double TilesWithin(double tiles) => 1 + 3 * Math.Max(0, tiles) * (Math.Max(0, tiles) + 1);
+
+    /// <summary>Whether an orbit ever passes within <paramref name="reach"/> of a latitude: its track climbs as far from the equator as it leans, whichever way round it goes. All in radians.</summary>
+    public static bool PassesOver(double inclination, double latitude, double reach) => Math.Abs(latitude) <= Math.Min(inclination, Math.PI - inclination) + reach;
+
     /// <summary>A size in megabytes (1,000,000 bytes) as bits.</summary>
     public static double Bits(double megabytes) => megabytes * 8e6;
 

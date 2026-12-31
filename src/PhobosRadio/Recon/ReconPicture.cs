@@ -91,6 +91,11 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
     public List<ReconSeen> seen = new();
     /// <summary>In a signals log (Radio 0.609.0; docs/development/signals-intelligence-files.md): the calls it caught in the pass, which become the home's as it comes down. Empty in any picture.</summary>
     public List<Traffic.HeardCall> calls = new();
+    /// <summary>The tiles of ground a strip shows (Radio 0.633.0; PR11), by number, for a picture taken to map a region. Empty in any other.</summary>
+    public List<int> ground = new();
+
+    /// <summary>Whether it is a strip of a region's ground: nothing of what stands there is read from it.</summary>
+    public bool Strip => ground.Count > 0;
 
     public void ExposeData()
     {
@@ -110,7 +115,9 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
         Scribe_References.Look(ref home, "PhobosReconHome");
         Scribe_Collections.Look(ref seen, "PhobosReconSeen", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.Saving || calls.Count > 0) Scribe_Collections.Look(ref calls, "PhobosReconCalls", LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.Saving || ground.Count > 0) Scribe_Collections.Look(ref ground, "PhobosReconGround", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        ground ??= new List<int>();
         calls ??= new List<Traffic.HeardCall>();
         calls.RemoveAll(one => one == null);
         seen ??= new List<ReconSeen>();

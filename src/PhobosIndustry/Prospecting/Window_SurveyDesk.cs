@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Kit;
+using Phobos.Framework.WorldMap;
 using Phobos.Industry.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -11,12 +12,12 @@ using Verse;
 namespace Phobos.Industry.Prospecting;
 
 /// <summary>
-/// The survey desk (D'thorga Industry 0.21.0; PR6 and PR17 in docs/development/world/prospecting.md): one panel beside the world map with three pages, the finds, where to look next and
-/// the recon satellites. Presentation only: everything is <see cref="ISurveyDesk"/>'s.
+/// The survey desk (D'thorga Industry 0.21.0; PR6 and PR17 in docs/development/world/prospecting.md): one panel beside the world map, with a page each for the finds, where to look next,
+/// sending somebody over an area (0.22.0) and the recon satellites. Presentation only: everything is <see cref="ISurveyDesk"/>'s.
 /// </summary>
 public sealed class Window_SurveyDesk : KitEdgePanel
 {
-    public enum Page { Finds, Next, Satellites }
+    public enum Page { Finds, Next, Send, Satellites }
 
     const string StripKey = "PhobosIndustry_SurveyDesk";
     const float Icon = 34f, Line = 24f, RowHeight = 44f, Gap = 6f, PillWidth = 54f;
@@ -29,7 +30,7 @@ public sealed class Window_SurveyDesk : KitEdgePanel
     readonly ISurveyDesk desk;
     readonly KitView[] pages;
     readonly KitKeyEntry[] key;
-    readonly KitScroll grid = new(), list = new(), sky = new();
+    readonly KitScroll grid = new(), list = new(), sky = new(), send = new();
     readonly QuickSearchWidget search = new();
     readonly List<SurveyThing> shown = new();
     SurveyOrder order = SurveyOrder.Best;
@@ -43,6 +44,7 @@ public sealed class Window_SurveyDesk : KitEdgePanel
         {
             new KitView(nameof(Page.Finds), "PhobosProspect_PageFinds".Translate(), "PhobosProspect_PageFindsTip".Translate()),
             new KitView(nameof(Page.Next), "PhobosProspect_PageNext".Translate(), "PhobosProspect_PageNextTip".Translate()),
+            new KitView(nameof(Page.Send), "PhobosProspect_PageSend".Translate(), "PhobosProspect_PageSendTip".Translate()),
             new KitView(nameof(Page.Satellites), "PhobosProspect_PageSatellites".Translate(), "PhobosProspect_PageSatellitesTip".Translate()),
         };
         key = new[]
@@ -59,6 +61,20 @@ public sealed class Window_SurveyDesk : KitEdgePanel
         if (Find.WindowStack.IsOpen<Window_SurveyDesk>()) Find.WindowStack.TryRemove(typeof(Window_SurveyDesk));
         else OpenAt(null);
     }
+
+    /// <summary>Opens the desk ready to send somebody over the country round a tile.</summary>
+    public static void OpenToSend(PlanetTile centre)
+    {
+        Find.WindowStack.TryRemove(typeof(Window_SurveyDesk));
+        new SurveyDesk().AreaAt(centre.tileId);
+        OpenAt(Page.Send);
+    }
+
+    /// <summary>Whether the page that sends somebody is open now.</summary>
+    public static bool Sending => Find.WindowStack.WindowOfType<Window_SurveyDesk>() is { page: nameof(Page.Send) };
+
+    // The page shown last. Not saved.
+    string page = "";
 
     public static void OpenAt(Page? page)
     {
@@ -78,9 +94,10 @@ public sealed class Window_SurveyDesk : KitEdgePanel
 
     protected override void DrawBody(Rect body, Rect whole)
     {
-        string page = KitViews.Strip(new Rect(body.x, body.y, body.width, Line), StripKey, pages);
+        page = KitViews.Strip(new Rect(body.x, body.y, body.width, Line), StripKey, pages);
         var room = new Rect(body.x, body.y + Line + Gap, body.width, body.height - Line - Gap);
         if (page == nameof(Page.Satellites)) DrawSky(room);
+        else if (page == nameof(Page.Send)) DrawSend(room);
         else DrawGround(room, page == nameof(Page.Finds));
     }
 
@@ -135,10 +152,17 @@ public sealed class Window_SurveyDesk : KitEdgePanel
         Color colour = could ? KitColours.Quiet : ProspectColours.Of(one.Grade);
         KitRows.Edge(row, colour);
         KitRows.Pill(new Rect(row.x + 10f, row.y + (RowHeight - 18f) / 2f, PillWidth, 18f), could ? "PhobosProspect_PillCould".Translate().Resolve() : SurveyDesk.GradeWord(one.Grade), colour);
-        float x = row.x + 10f + PillWidth + 10f, width = row.xMax - x - 6f;
+        var here = new Rect(row.xMax - 30f, row.y + (RowHeight - 24f) / 2f, 24f, 24f);
+        float x = row.x + 10f + PillWidth + 10f, width = here.x - x - 6f;
         KitText.Cut(new Rect(x, row.y + 3f, width, 21f), one.Where, tip: false);
         KitText.Cut(new Rect(x, row.y + 23f, width, 18f), one.Says + "  ·  " + one.Ground, GameFont.Tiny, one.Exact ? Color.white : KitColours.Quiet);
-        if (Widgets.ButtonInvisible(row)) desk.GoTo(one.Tile);
+        TooltipHandler.TipRegion(here, "PhobosProspect_SendHereTip".Translate());
+        if (Widgets.ButtonImage(here, SurveyDeskButton.Icon))
+        {
+            desk.AreaAt(one.Tile);
+            KitViews.Choose(StripKey, nameof(Page.Send));
+        }
+        else if (Widgets.ButtonInvisible(row)) desk.GoTo(one.Tile);
     }
 
     /// <summary>The resources as pictures, with a search over them. Answers where the next thing goes.</summary>
@@ -174,6 +198,84 @@ public sealed class Window_SurveyDesk : KitEdgePanel
         }
         grid.End(rows * Icon);
         return y + height + Gap;
+    }
+
+    // ---- Sending somebody over an area ----
+
+    void DrawSend(Rect rect)
+    {
+        const float button = 110f;
+        float y = rect.y;
+        string? area = desk.Area;
+        float wide = rect.width - button - Gap, tall = Mathf.Max(26f, Tiny(area, wide));
+        if (area == null) KitText.Cut(new Rect(rect.x, y, wide, 26f), "PhobosProspect_AreaNone".Translate(), colour: KitColours.Quiet);
+        else Wrap(new Rect(rect.x, y, wide, tall), area, Color.white);
+        if (KitButtons.Act(new Rect(rect.xMax - button, y, button, 26f), "PhobosProspect_AreaPick".Translate(), null, "PhobosProspect_AreaPickTip".Translate())) desk.PickArea();
+        y += tall + Gap;
+        int count = SurveyDesk.Sizes.Length;
+        float each = (rect.width - (count - 1) * Gap) / count;
+        for (int i = 0; i < count; i++)
+            if (KitRows.Toggle(new Rect(rect.x + i * (each + Gap), y, each, Line), "PhobosProspect_AreaSize".Translate(SurveyDesk.Sizes[i].Named("TILES")), desk.Size == SurveyDesk.Sizes[i])) desk.Size = SurveyDesk.Sizes[i];
+        y += Line + Gap;
+        float half = (rect.width - Gap) / 2f;
+        if (KitRows.Switch(new Rect(rect.x, y, half, Line), "PhobosProspect_Every".Translate(), desk.Every, "PhobosProspect_EveryTip".Translate())) desk.Every = !desk.Every;
+        if (KitRows.Switch(new Rect(rect.x + half + Gap, y, half, Line), "PhobosProspect_ThenHome".Translate(), desk.ThenHome, "PhobosProspect_ThenHomeTip".Translate())) desk.ThenHome = !desk.ThenHome;
+        y += Line + Gap;
+        string sought = "";
+        foreach (SurveyThing one in desk.Things)
+            if (one.Key == desk.Chosen) sought = one.Label;
+        string seeks = (sought.Length > 0 ? "PhobosProspect_SendSeeks".Translate(sought.Named("WHAT")) : "PhobosProspect_SendSeeksAny".Translate()).Resolve();
+        tall = Tiny(seeks, rect.width);
+        Wrap(new Rect(rect.x, y, rect.width, tall), seeks, KitColours.Quiet);
+        y += tall + Gap;
+
+        Rect view = send.Begin(new Rect(rect.x, y, rect.width, rect.yMax - y));
+        float at = 0f;
+        foreach (DeskWay way in desk.Ways)
+        {
+            at = KitRows.SectionBar(at, view.width, null, way.Title, way.Parties.Count.ToString());
+            tall = Tiny(way.Tip, view.width - 8f);
+            Wrap(new Rect(4f, at, view.width - 8f, tall), way.Tip, KitColours.Quiet);
+            at += tall + 4f;
+            float row;
+            for (int i = 0; i < way.Parties.Count; i++, at += row)
+                if (send.InView(at, row = Mathf.Max(46f, 24f + Tiny(Said(way.Parties[i]), view.width - PartyLeft - PartyButton - Gap - 4f) + 5f))) DrawParty(new Rect(0f, at, view.width, row), way.Id, way.Parties[i], i, area != null);
+            at += Gap;
+        }
+        send.End(at);
+    }
+
+    const float PartyLeft = 46f, PartyButton = 74f;
+
+    /// <summary>What a party's row says beneath its name: why it cannot go, or what it would take.</summary>
+    static string Said(SurveyParty one) => one.Refused ?? one.Says;
+
+    /// <summary>How high some small text is when it wraps; nothing for no text.</summary>
+    static float Tiny(string? text, float width)
+    {
+        if (string.IsNullOrEmpty(text)) return 0f;
+        using (new TextBlock(GameFont.Tiny)) return Text.CalcHeight(text, width);
+    }
+
+    static void Wrap(Rect rect, string text, Color colour)
+    {
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, colour)) Widgets.Label(rect, text);
+    }
+
+    void DrawParty(Rect row, int way, SurveyParty one, int index, bool picked)
+    {
+        KitRows.Row(row, index);
+        if (one.OnOrder) KitRows.Edge(row, KitColours.Good);
+        Picture(new Rect(row.x + 8f, row.y + 8f, 30f, 30f), one.Icon, one.Tint);
+        var act = new Rect(row.xMax - PartyButton - 4f, row.y + 10f, PartyButton, 26f);
+        float x = row.x + PartyLeft, width = act.x - x - Gap;
+        KitText.Cut(new Rect(x, row.y + 3f, width, 21f), one.Name, bold: true);
+        Wrap(new Rect(x, row.y + 24f, width, row.height - 24f), Said(one), one.Refused != null ? KitColours.Caution : KitColours.Quiet);
+        bool pressed = one.OnOrder ? KitButtons.Act(act, "PhobosProspect_CallOff".Translate(), null, "PhobosProspect_CallOffTip".Translate())
+            : KitButtons.Act(act, "PhobosProspect_Send".Translate(), one.Refused ?? (picked ? null : "PhobosProspect_AreaNone".Translate().Resolve()), one.Says);
+        if (pressed && one.OnOrder) desk.CallOff(way, one.Id);
+        else if (pressed) desk.Send(way, one.Id);
+        else if (Widgets.ButtonInvisible(new Rect(row.x, row.y, act.x - row.x, row.height))) desk.GoToParty(one);
     }
 
     // ---- Satellites ----
@@ -268,6 +370,8 @@ public sealed class Window_SurveyDesk : KitEdgePanel
 [StaticConstructorOnStartup]
 static class SurveyDeskButton
 {
-    static SurveyDeskButton() => KitWorldButtons.Add(new KitWorldButton("PhobosIndustry_SurveyDesk", KitIcons.Get("Phobos/Industry/UI/SurveyDesk", "UI/Designators/Mine"),
+    public static readonly Texture2D Icon = KitIcons.Get("Phobos/Industry/UI/SurveyDesk", "UI/Designators/Mine");
+
+    static SurveyDeskButton() => KitWorldButtons.Add(new KitWorldButton("PhobosIndustry_SurveyDesk", Icon,
         static () => "PhobosProspect_DeskButtonTip".Translate().Resolve(), Window_SurveyDesk.Press, null, static () => Find.WindowStack.IsOpen<Window_SurveyDesk>()));
 }

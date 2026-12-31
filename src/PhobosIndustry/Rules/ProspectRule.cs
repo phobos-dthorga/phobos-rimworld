@@ -22,6 +22,9 @@ public enum GroundGrade
     Rich,
 }
 
+/// <summary>Whether a surveying party must turn for home, and for what.</summary>
+public enum SurveyTurn { No, Food, Fuel }
+
 /// <summary>A tile a surveying party could go to next.</summary>
 /// <param name="Tile">Its number.</param>
 /// <param name="Away">How many tiles off it is.</param>
@@ -113,6 +116,27 @@ public static class ProspectRule
             if (score > most + 1e-9 || Math.Abs(score - most) <= 1e-9 && best is { } had && stop.Tile < had) (best, most) = (stop.Tile, score);
         }
         return best;
+    }
+
+    /// <summary>How much food must be left over the way home, in days, and how many times the fuel it takes.</summary>
+    public const double FoodInHand = 1.0, FuelMargin = 1.25;
+
+    /// <summary>Whether a party must turn for home: food for little more than the way, or fuel for little more. No fuel figure means it burns none.</summary>
+    public static SurveyTurn MustTurn(double foodDays, double? fuelDays, double homeDays) =>
+        fuelDays is { } fuel && fuel < homeDays * FuelMargin ? SurveyTurn.Fuel : foodDays < homeDays + FoodInHand ? SurveyTurn.Food : SurveyTurn.No;
+
+    /// <summary>How many tiles nobody has seen one stop deals with, on the whole: its own and most of the six round it.</summary>
+    public const double SeenAStop = 4.5;
+
+    /// <summary>
+    /// About how many days an area takes a party once it is there: a stop for each tile to be surveyed, or for each few nobody has seen, and the walk between stops. Rich ground it
+    /// finds on the way makes it more.
+    /// </summary>
+    public static double AreaDays(int tiles, int unseen, double surveyDays, double daysPerTile)
+    {
+        double stops = tiles + Math.Ceiling(unseen / SeenAStop);
+        double apart = tiles > 0 ? 1.0 : Math.Sqrt(SeenAStop);
+        return stops * (surveyDays + apart * daysPerTile);
     }
 
     // ---- Estimates between surveys (PR13) ----

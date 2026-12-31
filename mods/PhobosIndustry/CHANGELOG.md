@@ -4,6 +4,21 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.22.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1059.0 and D'thorga Signals and Society 0.633.0. Surveying a whole area on one order: slice pr-s3 and this mod's part of slice pr-s4 and of slice pr-s5 (docs/development/world/prospecting.md, PR8, PR10 and PR11), on the owner's cards of 1 Jan 2027: all four wide orders. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A Send page on the survey desk.** Pick an area on the world map, then send a caravan, an aircraft or a recon satellite over it with one press. Beside each it says what it would take, or why it cannot go.
+- **A caravan surveys an area by itself.** It picks its own way, best ground first when you have chosen what to look for, and one letter at the end says what it found. It turns back while it still has food and fuel for the way home, and comes home when done if you leave that on.
+- **Survey an area is also a button on the caravan**, and Stop surveying takes the order back. What was learned is kept.
+- **A button on each find and each place to look** that puts the middle of the area there.
+
+### Save compatibility
+
+- Safe to update mid-game. After going back, a caravan on such an order stops where it is.
+
 ## [0.21.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1057.0 and D'thorga Signals and Society 0.632.0. Finding what the ground holds: slice pr-s1 and this mod's part of slice pr-s9 (docs/development/world/prospecting.md, PR1 to PR6, PR9 and PR17), on the owner's cards of 1 Jan 2027: two levels of detail, likely country shaded, one survey desk. The desk's button is a painted one the owner picked. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

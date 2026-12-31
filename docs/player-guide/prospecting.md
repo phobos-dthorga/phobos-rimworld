@@ -9,7 +9,7 @@ Where the world's ore and coal lie, how to find out, and how to see it all at on
 2. **Pick what you are looking for**, silver say. The map colours in wherever it was found.
 3. The list says where it is, best first. **Click a line to go there.**
 4. Nothing yet? Open **Where to look**: it lists country near home that could hold it.
-5. **Fly somebody with Mining 6 or more over it**, ask a recon satellite for a close look, or send a caravan.
+5. Open **Send**, pick an area, and **send a caravan, an aircraft or a recon satellite over it with one press**.
 
 **What bites**: what is seen from above is only poor, fair or rich. **For exact figures, and to open a pit, survey on foot.**
 
@@ -17,7 +17,7 @@ Where the world's ore and coal lie, how to find out, and how to see it all at on
 
 | | Seen from above | Surveyed |
 | --- | --- | --- |
-| **How** | A flight, or a satellite's close look | A caravan halted there for a day, with **Survey the ground** |
+| **How** | A flight, or a satellite's pictures | A caravan: **Survey the ground** for one tile, **Survey an area** for many |
 | **Who** | Somebody aboard with Mining 6 or more; for a satellite, nobody | Somebody with Mining 6 or more |
 | **How much ground** | A flight: two tiles either side of its way | One tile, and a look at the six around it |
 | **What you learn** | What is there: poor, fair or rich | Each ore's share, a seam's tonnes, how long a mine lasts |
@@ -28,7 +28,7 @@ Where the world's ore and coal lie, how to find out, and how to see it all at on
 
 ## The survey desk
 
-A panel beside the world map, with three pages.
+A panel beside the world map, with four pages.
 
 ### Finds and where to look
 
@@ -42,6 +42,24 @@ Pick a resource by its picture, or type part of its name. The world map then sho
 - **Show on the map** turns the colours off and keeps the list.
 - **Where to look** covers 60 tiles around each home and caravan. It goes by what anybody can see, so it can be wrong.
 - **The colours cost nothing while no resource is picked.** Click the picked one again to let go of it.
+
+### Send
+
+**Survey a whole area on one order.** Press **Pick an area** and click its middle on the world map, or press the small button on any line of the
+lists. Choose how far out it reaches, from 3 tiles to 20. Then press **Send** beside whoever should go.
+
+| Who | What you get | What it takes |
+| --- | --- | --- |
+| **Caravan** | Exact figures where it surveys, and a look at all it passes | Days on the road, food, and somebody with Mining 6 or more |
+| **Aircraft** | Poor, fair or rich, in hours | Fuel, and somebody aboard with Mining 6 or more |
+| **Recon satellite** | Poor, fair or rich, over a few days | Room in its memory, a home that hears it, and a reader |
+
+- **Before you send it, the line beneath its name says what it would take**, or why it cannot go.
+- **A caravan goes to the most promising ground first** when you have picked a resource. **Every tile** makes it survey them all, which is slow.
+- **A caravan turns back by itself** while it still has food and fuel for the way home, or when somebody is down. One letter says what it found.
+- **An aircraft with too little fuel for all of it** flies the nearest passes and comes home.
+- **A satellite pictures by day**, or at any hour with its radar on. **Nothing is known until the pictures are home and read.**
+- **Stop** takes the order back. What was learned is kept.
 
 ### Satellites
 

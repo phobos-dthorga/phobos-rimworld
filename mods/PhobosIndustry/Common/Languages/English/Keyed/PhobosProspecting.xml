@@ -59,6 +59,57 @@
   <PhobosProspect_SaysCould>Its rock and hills could hold it</PhobosProspect_SaysCould>
   <PhobosProspect_SaysEstimate>An estimate: {GRADE}, {SURE} sure</PhobosProspect_SaysEstimate>
 
+  <PhobosProspect_SendHereTip>Send somebody to survey the country round here.</PhobosProspect_SendHereTip>
+
+  <!-- D'thorga Industry 0.22.0: surveying an area on one order. -->
+  <PhobosProspect_PageSend>Send</PhobosProspect_PageSend>
+  <PhobosProspect_PageSendTip>Pick an area once, and send a caravan, an aircraft or a satellite over it.</PhobosProspect_PageSendTip>
+  <PhobosProspect_AreaNone>Pick an area first</PhobosProspect_AreaNone>
+  <PhobosProspect_AreaNoGround>Pick a place on the ground.</PhobosProspect_AreaNoGround>
+  <PhobosProspect_AreaPick>Pick an area</PhobosProspect_AreaPick>
+  <PhobosProspect_AreaPickTip>Click the middle of the area on the world map.</PhobosProspect_AreaPickTip>
+  <PhobosProspect_AreaSays>{WHERE}: {SEEN} of {LAND} tiles seen</PhobosProspect_AreaSays>
+  <PhobosProspect_AreaSize>{TILES} tiles out</PhobosProspect_AreaSize>
+  <PhobosProspect_Every>Caravans: every tile</PhobosProspect_Every>
+  <PhobosProspect_EveryTip>On: a caravan surveys every tile of the area.\n\nOff: it surveys what looks promising and what nobody has seen, which is much quicker.</PhobosProspect_EveryTip>
+  <PhobosProspect_ThenHome>Caravans: then come home</PhobosProspect_ThenHome>
+  <PhobosProspect_ThenHomeTip>On: a caravan comes home once it is done.\n\nOff: it waits where it is.</PhobosProspect_ThenHomeTip>
+  <PhobosProspect_SendSeeks>Looking for: {WHAT}. Pick another under Finds.</PhobosProspect_SendSeeks>
+  <PhobosProspect_SendSeeksAny>Looking for anything. Pick one thing under Finds to have caravans go where it is richest.</PhobosProspect_SendSeeksAny>
+  <PhobosProspect_Send>Send</PhobosProspect_Send>
+  <PhobosProspect_CallOff>Stop</PhobosProspect_CallOff>
+  <PhobosProspect_CallOffTip>Take the order back. What was learned so far is kept.</PhobosProspect_CallOffTip>
+  <PhobosProspect_Anything>anything</PhobosProspect_Anything>
+
+  <PhobosProspect_FlightNobody>Nobody aboard has the Mining {NEEDED} it takes to read the ground from the air.</PhobosProspect_FlightNobody>
+
+  <!-- A caravan sent to survey an area. -->
+  <PhobosProspect_WayCaravans>Caravans</PhobosProspect_WayCaravans>
+  <PhobosProspect_WayCaravansTip>Slow, but exact figures, and a pit needs them. Somebody must have Mining {NEEDED}. It turns back by itself while it still has food and fuel for the way home.</PhobosProspect_WayCaravansTip>
+  <PhobosProspect_PlanCaravan>{WAY} days there, then about {DAYS} days. Food for {FOOD}.</PhobosProspect_PlanCaravan>
+  <PhobosProspect_PlanNothingNew>Nothing new to see there.</PhobosProspect_PlanNothingNew>
+  <PhobosProspect_CaravanLaden>It carries too much to move.</PhobosProspect_CaravanLaden>
+  <PhobosProspect_CaravanSent>{CARAVAN} sets out to survey the area, looking for {WHAT}.</PhobosProspect_CaravanSent>
+  <PhobosProspect_AreaGizmo>Survey an area</PhobosProspect_AreaGizmo>
+  <PhobosProspect_AreaGizmoDesc>Send this caravan over a whole area on one order. It picks its own way, and one letter says what it found.</PhobosProspect_AreaGizmoDesc>
+  <PhobosProspect_AreaStop>Stop surveying</PhobosProspect_AreaStop>
+  <PhobosProspect_AreaStopDesc>Take back the order to survey the area. What was learned so far is kept.</PhobosProspect_AreaStopDesc>
+  <PhobosProspect_AreaOnWay>Surveying an area for {WHAT}: {COUNT} tiles done, on the way to the next.</PhobosProspect_AreaOnWay>
+  <PhobosProspect_AreaSurveying>Surveying an area for {WHAT}: {COUNT} tiles done.</PhobosProspect_AreaSurveying>
+  <PhobosProspect_AreaDoneLabel>Area surveyed</PhobosProspect_AreaDoneLabel>
+  <PhobosProspect_AreaOverLabel>Survey ended early</PhobosProspect_AreaOverLabel>
+  <PhobosProspect_AreaDone>{CARAVAN} has surveyed all of the area that was worth the walk.</PhobosProspect_AreaDone>
+  <PhobosProspect_AreaCalledOff>{CARAVAN} was told to stop surveying.</PhobosProspect_AreaCalledOff>
+  <PhobosProspect_AreaLeft>{CARAVAN} was sent elsewhere, and its survey of the area is over.</PhobosProspect_AreaLeft>
+  <PhobosProspect_TurnDowned>{CARAVAN} stops surveying: somebody is down.</PhobosProspect_TurnDowned>
+  <PhobosProspect_TurnNobody>{CARAVAN} stops surveying: nobody with it can read the ground now.</PhobosProspect_TurnNobody>
+  <PhobosProspect_TurnFood>{CARAVAN} stops surveying: it has food for little more than the way home, about {DAYS} days.</PhobosProspect_TurnFood>
+  <PhobosProspect_TurnFuel>{CARAVAN} stops surveying: it has fuel for little more than the way home, about {DAYS} days.</PhobosProspect_TurnFuel>
+  <PhobosProspect_ComingHome>{CARAVAN} is on its way to {PLACE}.</PhobosProspect_ComingHome>
+  <PhobosProspect_AreaCount>Tiles surveyed: {SURVEYED}. New ground seen besides: {SEEN}.</PhobosProspect_AreaCount>
+  <PhobosProspect_AreaFind>{WHAT}, {PLACE}: {FIGURE}</PhobosProspect_AreaFind>
+  <PhobosProspect_AreaNoFind>No {WHAT} was found where it surveyed.</PhobosProspect_AreaNoFind>
+
   <!-- Its satellites page. -->
   <PhobosProspect_MapShows>Satellites the world map shows</PhobosProspect_MapShows>
   <PhobosProspect_SectionOurs>Your recon satellites</PhobosProspect_SectionOurs>

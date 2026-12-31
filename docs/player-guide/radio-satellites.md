@@ -160,6 +160,7 @@ satellites** (after communications satellites), make one at the fabrication benc
   whose station has a data modem** (or a far ground station), at the link's real speed: a small **quick look** of each picture (0.5 MB)
   first, then the whole. A good pass brings down about one wide look and many quick looks, or, with the fast downlink below, all of them.
 - **All your recon satellites' buttons are in [the survey desk](prospecting.md#satellites)**, and a button there chooses which satellites the map shows.
+- **It can map the ground of a whole area** for ore and coal, strip by strip: [the desk's Send page](prospecting.md#send).
 - **Ask for a close look**: select the satellite, press **Ask for a close look** and pick a place on the world map. It is taken on the next
   daylight pass over it and **a letter says when it is home**. A close look takes several passes to come down, or one by the fast downlink.
 - **When the memory is nearly full**, its page and an alert say so: the next picture nobody asked for pushes out the oldest such one,

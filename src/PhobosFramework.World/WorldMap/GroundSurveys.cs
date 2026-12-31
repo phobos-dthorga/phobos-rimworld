@@ -19,6 +19,9 @@ public interface IGroundSurveyor
     /// <summary>Whether the colony has surveyed a tile.</summary>
     bool Surveyed(PlanetTile tile);
 
+    /// <summary>Whether a look from above at a tile would teach the colony anything (Framework 0.1059.0): it has ground, and nothing of it is known yet.</summary>
+    bool ToLearn(PlanetTile tile);
+
     /// <summary>Surveys a tile for good, and tells the player where that is news. <paramref name="by"/> is who or what looked, in the player's words.</summary>
     void Survey(PlanetTile tile, GroundSurveyWay way, string by);
 
@@ -27,6 +30,9 @@ public interface IGroundSurveyor
     /// <paramref name="tell"/>: whether the keeper should tell the player what was found.
     /// </summary>
     int Looked(IEnumerable<PlanetTile> seen, GroundSurveyWay way, string by, bool tell);
+
+    /// <summary>Why a flight with these people aboard would learn nothing of the ground, in the player's words (Framework 0.1059.0); null when somebody can read it.</summary>
+    string? FlightRefusal(IReadOnlyList<Pawn> aboard);
 
     /// <summary>An aircraft of the player's has flown from one tile to another since the last look, with these people aboard; <paramref name="first"/>: its first look since it took off.</summary>
     void FlownOver(PlanetTile from, PlanetTile to, WorldObject aircraft, IReadOnlyList<Pawn> aboard, bool first);
@@ -50,9 +56,18 @@ public static class GroundSurveys
         keeper = surveyor;
     }
 
+    /// <summary>How far either side of its track somebody in an aircraft sees the ground, in tiles (Framework 0.1059.0; it was D'thorga Industry's) [A].</summary>
+    public const int LookHalfWidth = 2;
+
     public static bool Kept => keeper != null;
 
+    /// <summary>Why a flight with these people aboard would learn nothing of the ground; null when somebody can read it, or where nothing keeps surveys.</summary>
+    public static string? FlightRefusal(IReadOnlyList<Pawn> aboard) => keeper?.FlightRefusal(aboard);
+
     public static bool Surveyed(PlanetTile tile) => keeper?.Surveyed(tile) ?? false;
+
+    /// <summary>Whether a look from above at a tile would teach the colony anything; never, where nothing keeps surveys.</summary>
+    public static bool ToLearn(PlanetTile tile) => keeper?.ToLearn(tile) ?? false;
 
     public static void Survey(PlanetTile tile, GroundSurveyWay way, string by) => keeper?.Survey(tile, way, by);
 

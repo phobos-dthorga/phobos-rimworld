@@ -197,7 +197,10 @@ class SatelliteSaveKeys(unittest.TestCase):
                                                                        # Radio 0.415.0 (RS24): turns off its track used.
                                                                        'PhobosReconTurns',
                                                                        # Radio 0.611.0: whether it follows up what is heard.
-                                                                       'PhobosReconFollowsHeard'},
+                                                                       'PhobosReconFollowsHeard',
+                                                                       # Radio 0.633.0 (PR11): the region it maps.
+                                                                       'PhobosReconRegion'},
+            ('ReconCamera.Region.cs', 'ReconRegion'): {'PhobosReconRegionCentre', 'PhobosReconRegionRadius', 'PhobosReconRegionAll', 'PhobosReconRegionLeft'},
             ('ReconPicture.cs', 'ReconSeen'): {'PhobosReconKind', 'PhobosReconLabel', 'PhobosReconFaction', 'PhobosReconTown', 'PhobosReconBesieged',
                                                'PhobosReconHardship',
                                                # Radio 0.402.0 (RS3, RS4): metal to a radar, and what a signals log heard.
@@ -212,7 +215,9 @@ class SatelliteSaveKeys(unittest.TestCase):
                                                   # Radio 0.569.0 (JS9): taken by an aircraft's camera.
                                                   'PhobosReconFromAircraft',
                                                   # Radio 0.609.0 (signals intelligence SI8): the calls a signals payload heard on that pass.
-                                                  'PhobosReconCalls'},
+                                                  'PhobosReconCalls',
+                                                  # Radio 0.633.0 (PR11): the tiles of ground a strip of a region shows.
+                                                  'PhobosReconGround'},
             ('ReconPicture.cs', 'ReconTask'): {'PhobosReconTaskTile', 'PhobosReconTaskAsked'},
             ('ReconPicture.cs', 'ReconMark'): {'PhobosReconMarkTile', 'PhobosReconMarkPlace', 'PhobosReconMarkTaken', 'PhobosReconMarkRead',
                                                'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines',

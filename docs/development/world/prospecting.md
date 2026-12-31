@@ -1,6 +1,6 @@
 # Finding what the ground holds
 
-**Status (1 Jan 2027):** designed with the owner by card. Built: what is known and the survey desk (pr-s1), true ore on new maps (pr-s2), and telling satellites apart (pr-s9). The other slices have their go. The slices and what each waits on are in `config/designs/pr.json`.
+**Status (1 Jan 2027):** designed with the owner by card. Built: what is known and the survey desk (pr-s1), true ore on new maps (pr-s2), an area surveyed on one order by caravan, aircraft or satellite (pr-s3 to pr-s5), and telling satellites apart (pr-s9). Sheets, estimates and the Datum (pr-s6 to pr-s8) have their go. The slices and what each waits on are in `config/designs/pr.json`.
 
 **In one line:** one survey desk that knows, shows and orders every survey, a map picture of any one resource, and ore on a new map that is what the survey said.
 
@@ -54,6 +54,17 @@ Found on 1 Jan 2027 in the code and in the owner's own game:
 | PR16 | **A button for which satellites the map shows**; it hides icons only, and nothing stops working | [O] |
 | PR17 | **The Satellites page**: each recon satellite's memory, what it is asked for, its senses, sweep and region, without finding it on the map | [O] |
 
+**The figures of the wide orders** [A], for the owner to revise:
+
+| What | Figure |
+| --- | --- |
+| How far out an area reaches | 3, 6, 12 or 20 tiles: 37 to 1,261 tiles |
+| When a caravan turns back | With a day's food to spare beyond the way home, or a quarter more fuel than it needs |
+| What sends it on to another tile | How much round it nobody has seen, and a look that said fair or rich, against how far off it is |
+| How far a crew sees | Two tiles either side, so an area 12 tiles out takes five passes |
+| A strip's size aboard a satellite | A wide look's 20 MB shared among the 19 tiles a wide look covers. The largest area is 1,330 MB by the camera, of a memory of 2,000 |
+| Which senses show the ground | The camera and the radar, as for a close look. Heat does not |
+
 **Added while building:** another faction's satellite the colony does not know of was drawn on the world map all the same, though the design of 12 Dec 2026 said it would not be. It no longer is.
 
 ## The four questions
@@ -67,8 +78,10 @@ Found on 1 Jan 2027 in the code and in the owner's own game:
 
 - **Nothing on a tick** for what is known: two lists of tiles, one of them kept as one bit a tile.
 - **The picture is made once** for each resource chosen and again only when something was learned, a slice of tiles at a time.
+- **A caravan's order** is looked at every 250 ticks, its area's tiles each time it is done with one, and its way home four times a day.
+- **A flight and a satellite's region** cost nothing between looks. A region costs one angle for each tile still to picture, at each look.
 - **An ore reading leaves out the year's temperatures**, which are most of a full ground sheet's cost.
 
 ## For another game
 
-The two levels, the grades, the area walk, the strip of a flight and the estimate are sums with no game in them, in `Rules/`. A next game gives its own map of places and neighbours.
+The two levels, the grades, the area walk, the passes of a flight, the size of a strip and the estimate are sums with no game in them, in `Rules/`. A next game gives its own map of places and neighbours.

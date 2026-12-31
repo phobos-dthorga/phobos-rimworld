@@ -60,6 +60,22 @@ public static class CaravanTravel
     /// <summary>For a convoy: why it stands though it is on its way, or null when nothing holds it (Framework 0.849.0).</summary>
     public static Func<Caravan, string?>? ConvoyStuck;
 
+    /// <summary>For a convoy (Framework 0.1059.0): how long its way to a tile takes, how long it can drive on the fuel aboard, and sending it into a place with a map. Null for one on foot.</summary>
+    public static Func<Caravan, PlanetTile, int?>? ConvoyWayTicks;
+    public static Func<Caravan, float?>? ConvoyFuelTicks;
+    public static Func<Caravan, MapParent, bool?>? SendConvoyInto;
+
+    /// <summary>About how many ticks a caravan needs from where it is to a tile (Framework 0.1059.0). It looks for a way, so ask now and then, never each frame.</summary>
+    public static int WayTicks(Caravan caravan, PlanetTile to) =>
+        caravan.Tile == to ? 0 : ConvoyWayTicks?.Invoke(caravan, to) ?? CaravanArrivalTimeEstimator.EstimatedTicksToArrive(caravan.Tile, to, caravan);
+
+    /// <summary>About how many ticks it can still drive on the fuel aboard (Framework 0.1059.0); null for one that burns none.</summary>
+    public static float? FuelTicks(Caravan caravan) => ConvoyFuelTicks?.Invoke(caravan);
+
+    /// <summary>Sends it to a place with a map and in (Framework 0.1059.0). False where it cannot get there.</summary>
+    public static bool SendInto(Caravan caravan, MapParent place) => SendConvoyInto?.Invoke(caravan, place)
+        ?? Find.WorldReachability.CanReach(caravan, place.Tile) && caravan.pather.StartPath(place.Tile, new CaravanArrivalAction_Enter(place), repathImmediately: true);
+
     /// <summary>Why a caravan that is on its way does not move, in the player's words (Framework 0.849.0); null while it moves, sleeps, or waits only because the player told it to.</summary>
     public static string? Stuck(Caravan caravan) =>
         !UnderWay(caravan) || !Halted(caravan) || caravan.NightResting ? null

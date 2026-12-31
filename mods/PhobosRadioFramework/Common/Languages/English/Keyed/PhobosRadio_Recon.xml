@@ -216,4 +216,22 @@ It holds them while the rack has power. Cut its power (switch it off, or break i
   <PhobosRadioTrack_MarkLabel>{NAME}?</PhobosRadioTrack_MarkLabel>
   <PhobosRadioTrack_MarkSeen>Where {NAME} should be now, if it kept going. Last seen {AGO} ago.</PhobosRadioTrack_MarkSeen>
   <PhobosRadioTrack_MarkGoal>Heading for {GOAL}, there in about {WHEN}.</PhobosRadioTrack_MarkGoal>
+
+  <!-- Mapping a region for its ground (Radio 0.633.0; docs/development/world/prospecting.md, PR11). -->
+  <PhobosRadioRecon_RegionWay>Recon satellites</PhobosRadioRecon_RegionWay>
+  <PhobosRadioRecon_RegionWayTip>Picture the area strip by strip as they pass over. What the ground holds is known roughly once the pictures are home and read.</PhobosRadioRecon_RegionWayTip>
+  <PhobosRadioRecon_RegionStands>It stands over one place and passes over nothing.</PhobosRadioRecon_RegionStands>
+  <PhobosRadioRecon_RegionNoSense>It needs its camera or its radar switched on.</PhobosRadioRecon_RegionNoSense>
+  <PhobosRadioRecon_RegionBeyond>Its orbit never passes over that country.</PhobosRadioRecon_RegionBeyond>
+  <PhobosRadioRecon_RegionKnown>Nothing there is left to learn from above.</PhobosRadioRecon_RegionKnown>
+  <PhobosRadioRecon_RegionAsked>{SATELLITE} will picture {TILES} tiles as it passes over them.</PhobosRadioRecon_RegionAsked>
+  <PhobosRadioRecon_RegionForgotten>{SATELLITE} pictures no more of the area. What it has already taken still comes down.</PhobosRadioRecon_RegionForgotten>
+  <PhobosRadioRecon_RegionLeft>Mapping an area: {LEFT} of {ALL} tiles still to picture.</PhobosRadioRecon_RegionLeft>
+  <PhobosRadioRecon_RegionPlan>{TILES} tiles to picture, about {SIZE} MB to send down.</PhobosRadioRecon_RegionPlan>
+  <PhobosRadioRecon_RegionByDay>By day only: it has no radar switched on.</PhobosRadioRecon_RegionByDay>
+  <PhobosRadioRecon_RegionDone>{SATELLITE} has pictured all of the area. The last pictures still have to come down and be read.</PhobosRadioRecon_RegionDone>
+  <PhobosRadioRecon_RegionForget>Stop mapping</PhobosRadioRecon_RegionForget>
+  <PhobosRadioRecon_RegionForgetDesc>It pictures no more of the area it was asked to map. Pictures it has already taken still come down.</PhobosRadioRecon_RegionForgetDesc>
+  <PhobosRadioRecon_StripPlace>{TILES} tiles of ground</PhobosRadioRecon_StripPlace>
+  <PhobosRadioRecon_StripFound>ground new to the colony on {NEW} of them</PhobosRadioRecon_StripFound>
 </LanguageData>

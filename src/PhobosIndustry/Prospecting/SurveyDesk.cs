@@ -102,9 +102,7 @@ sealed class SurveyDesk : ISurveyDesk
 
     static SurveyRow Row(ProspectResource what, GameComponent_PhobosGroundSurveys surveys, PlanetTile tile, ProspectCell cell, float away, (PlanetTile Tile, string Name)? home)
     {
-        string where = home is not { } from ? "PhobosProspect_WhereNoHome".Translate().Resolve()
-            : away < 0.5f ? "PhobosProspect_WhereHere".Translate(from.Name.Named("PLACE")).Resolve()
-            : "PhobosProspect_Where".Translate(away.ToString("0").Named("TILES"), Find.WorldGrid.GetDirection8WayFromTo(from.Tile, tile).LabelShort().Named("WAY"), from.Name.Named("PLACE")).Resolve();
+        string where = Whereabouts(tile, away, home);
         Tile ground = Find.WorldGrid[tile];
         string says = cell.Mark switch
         {
@@ -116,6 +114,11 @@ sealed class SurveyDesk : ISurveyDesk
         return new SurveyRow(tile.tileId, where, "PhobosProspect_Ground".Translate(ground.PrimaryBiome.label.Named("BIOME"), ground.hilliness.GetLabel().Named("HILLS")).Resolve().CapitalizeFirst(), says,
             cell.Reading.Grade, cell.Mark, cell.Known == GroundKnown.Surveyed);
     }
+
+    /// <summary>How far and which way a tile is from a home.</summary>
+    static string Whereabouts(PlanetTile tile, float away, (PlanetTile Tile, string Name)? home) => home is not { } from ? "PhobosProspect_WhereNoHome".Translate().Resolve()
+        : away < 0.5f ? "PhobosProspect_WhereHere".Translate(from.Name.Named("PLACE")).Resolve()
+        : "PhobosProspect_Where".Translate(away.ToString("0").Named("TILES"), Find.WorldGrid.GetDirection8WayFromTo(from.Tile, tile).LabelShort().Named("WAY"), from.Name.Named("PLACE")).Resolve();
 
     /// <summary>A grade in one word.</summary>
     public static string GradeWord(GroundGrade grade) => (grade switch
@@ -139,6 +142,123 @@ sealed class SurveyDesk : ISurveyDesk
         Find.WorldSelector.ClearSelection();
         Find.WorldSelector.SelectedTile = at;
     }
+
+    // ---- Sending somebody (PR8, PR10, PR11) ----
+
+    /// <summary>How far out an area may reach, in tiles [A]: 37, 127, 469 and 1,261 tiles of it.</summary>
+    public static readonly int[] Sizes = { 3, 6, 12, 20 };
+
+    // The area last picked, kept while the desk is closed. Not saved: an order keeps its own.
+    static SurveyArea? area;
+    static int size = Sizes[0];
+    List<DeskWay> ways = new();
+    float waysAt = -99f;
+    static (int Centre, int Radius, int Version) saidOf = (-1, 0, -1);
+    static string said = "";
+
+    /// <summary>For the start of a game.</summary>
+    public static void Forget() => (area, size, saidOf, SurveyChoices.Every, SurveyChoices.ThenHome) = (null, Sizes[0], (-1, 0, -1), false, true);
+
+    public string? Area
+    {
+        get
+        {
+            if (area is not { } picked) return null;
+            var now = (picked.Centre.tileId, picked.Radius, ProspectPicture.Version);
+            if (saidOf == now || Surveys is not { } surveys) return said;
+            int land = 0, seen = 0;
+            foreach (PlanetTile tile in picked.Tiles)
+            {
+                if (!GameComponent_PhobosGroundSurveys.Surveyable(tile)) continue;
+                land++;
+                if (surveys.KnownOf(tile) != GroundKnown.Not) seen++;
+            }
+            (List<(PlanetTile Tile, string Name)> homes, float away, int home) = (Homes(), 0f, -1);
+            for (int i = 0; i < homes.Count; i++)
+                if (WorldPlaces.TilesApart(homes[i].Tile, picked.Centre) is var far && (home < 0 || far < away)) (away, home) = (far, i);
+            said = "PhobosProspect_AreaSays".Translate(Whereabouts(picked.Centre, away, home < 0 ? null : homes[home]).Named("WHERE"), land.Named("LAND"), seen.Named("SEEN")).Resolve();
+            saidOf = now;
+            return said;
+        }
+    }
+
+    public int Size
+    {
+        get => size;
+        set
+        {
+            size = value;
+            if (area is { } picked) SetArea(picked.Centre);
+        }
+    }
+
+    void SetArea(PlanetTile centre)
+    {
+        area = new SurveyArea(centre, size);
+        waysAt = -99f;
+    }
+
+    public void AreaAt(int tile) => SetArea(new PlanetTile(tile, Find.WorldGrid.Surface));
+
+    public void PickArea()
+    {
+        Find.WorldTargeter.BeginTargeting(target =>
+        {
+            if (!target.Tile.Valid || target.Tile.Layer != Find.WorldGrid.Surface)
+            {
+                Messages.Message("PhobosProspect_AreaNoGround".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+                return false;
+            }
+            SetArea(target.Tile);
+            return true;
+        }, canTargetTiles: true, mouseAttachment: SurveyDeskButton.Icon);
+    }
+
+    /// <summary>The picked area's edge on the world map, or a selected caravan's own. Once a frame while the world map shows.</summary>
+    public static void DrawArea()
+    {
+        // One ring at a time: the game works a ring out again whenever its middle changes.
+        SurveyArea? shown = Window_SurveyDesk.Sending ? area
+            : (Find.WorldSelector.SingleSelectedObject as Caravan)?.GetComponent<WorldObjectComp_PhobosGroundSurvey>()?.Order?.Area;
+        if (shown != null) KitGlobe.TileRing(shown.Centre, shown.Radius);
+    }
+
+    public bool Every
+    {
+        get => SurveyChoices.Every;
+        set => (SurveyChoices.Every, waysAt) = (value, -99f);
+    }
+
+    public bool ThenHome
+    {
+        get => SurveyChoices.ThenHome;
+        set => SurveyChoices.ThenHome = value;
+    }
+
+    public IReadOnlyList<DeskWay> Ways
+    {
+        get
+        {
+            if (Time.realtimeSinceStartup - waysAt < ReadEvery) return ways;
+            waysAt = Time.realtimeSinceStartup;
+            return ways = AreaSurveys.Ways.Select(static (way, index) => new DeskWay(index, way.Title, way.Tip, way.For(area).ToList())).ToList();
+        }
+    }
+
+    public void Send(int way, int id)
+    {
+        if (area is not { } picked) return;
+        AreaSurveys.Ways[way].Send(id, picked);
+        waysAt = -99f;
+    }
+
+    public void CallOff(int way, int id)
+    {
+        AreaSurveys.Ways[way].CallOff(id);
+        waysAt = -99f;
+    }
+
+    public void GoToParty(SurveyParty party) => KitGlobe.JumpTo(party.Where);
 
     // ---- Satellites (PR17) ----
 

@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1059.0] - 2027-01-01 - Draft
+
+Survey flights, and one list of everybody who can survey an area: slice pr-s4 and this mod's part of slice pr-s3 and of slice pr-s5 (docs/development/world/prospecting.md, PR8, PR10 and PR11), on the owner's cards of 1 Jan 2027: all four wide orders. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft surveys an area on one order**, with D'thorga Industry: it flies back and forth over it and comes home. With too little fuel for all of it, it flies the nearest passes and says how many. Somebody aboard must be able to read the ground.
+
+### Fixed
+
+- **An aircraft sees the ground along every leg of its way.** Between two looks it could turn a corner, and the ground beside the corner was missed.
+
+### For modders
+
+- **AreaSurveys lists every way to survey an area.** A mod adds its own with an ISurveyParties of its own; SurveyArea is the round piece of country.
+- **CaravanTravel has WayTicks, FuelTicks and SendInto**, which answer for a convoy of vehicles as well as for a caravan on foot.
+- **IGroundSurveyor has two new members**, FlightRefusal and ToLearn. A mod that keeps the surveys itself must add them.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, let survey flights land.
+
 ## [0.1058.0] - 2027-01-01 - Draft
 
 The weapons a vehicle's info card left out, on the owner's screenshots of 1 Jan 2027 of the Spooky II. No setting is added, removed or given a new default.
@@ -635,7 +657,6 @@ No setting is added, removed or given a new default. Each machine that can turn 
 - Safe to update mid-game and to go back. The machines you already have start with the switch on. Going back forgets it.
 
 
-
 ## [0.1027.0] - 2026-12-30 - Draft
 
 Heat mains, slice hm-s1.1, slice hm-s1.2 and slice hm-s1.4 (docs/development/machines-and-chemistry/works-heat.md, HM100 to HM120), and fouling with turnarounds, slice hm-s4.1 and slice hm-s4.2 (docs/development/machines-and-chemistry/running-a-works.md, HM345 to HM353), on the owner's go of 30 Dec 2026: "Yup!". The owner chose, by card the same day, what a boiler's fire does while nobody asks, that radiators are generous, that every user of heat is served alike at first, and the pictures. The figures and the order of a turnaround's steps are the agent's, authored, for the owner to revise. What uses them is in D'thorga Chemistry 0.35.0.
@@ -1113,7 +1134,6 @@ Height protects every aircraft over a map, and a burst on the ground does not re
 
 - Safe to update or go back mid-game. Nothing new is saved.
 
-
 ## [0.1005.0] - 2026-12-30 - Draft
 
 One order chains down every loose vehicle aboard a ship (docs/development/secured-aboard.md): slice hb-s6.4, row SA19, on the owner's answer of 30 Dec 2026, "Yes, one button". No setting is added, removed or given a new default.
@@ -1129,7 +1149,6 @@ One order chains down every loose vehicle aboard a ship (docs/development/secure
 ### Save compatibility
 
 - Safe to update or go back mid-game. Nothing new is saved.
-
 
 ## [0.1004.0] - 2026-12-30 - Draft
 
@@ -1148,7 +1167,6 @@ in one commit with D'thorga Signals and Society 0.609.0. No setting is added, re
 ### Save compatibility
 
 - Safe to update or go back mid-game. Nothing new is saved by this mod.
-
 
 ## [0.1003.0] - 2026-12-30 - Draft
 
@@ -1182,7 +1200,6 @@ of 30 Dec 2026, in one commit with D'thorga Signals and Society 0.608.0. No sett
 ### Save compatibility
 
 - Safe to update mid-game. Facts kept under your faction are moved to your colony as the save loads; doing it again changes nothing. An older version of the mod still reads them.
-
 
 ## [0.1001.0] - 2026-12-30 - Draft
 
@@ -1280,7 +1297,6 @@ D'thorga Signals and Society 0.607.0. The 6 dB is authored, for the owner to rev
 
 - Safe to update mid-game. One mark is saved for a boat whose sound was changed by an overhaul; an older version ignores it. An overhaul finished before this version left no mark, so such a boat is known until her next.
 
-
 ## [0.996.0] - 2026-12-30 - Draft
 
 One small part for a missile boat brought to her buyer (docs/development/strategic-submarine-order.md): slice sub-so-s3, on the owner's go of 29 Dec 2026, in one commit with D'thorga Submarines 0.45.0, which brings
@@ -1298,7 +1314,6 @@ her. The fix was found reading how a mooring is chosen. No setting is added, rem
 ### Save compatibility
 
 - Safe to update mid-game. Nothing new is saved.
-
 
 
 ## [0.995.0] - 2026-12-30 - Draft
@@ -3628,7 +3643,6 @@ The words are agent-authored. No setting is added, removed or given a new defaul
 - Safe to update mid-game.
 
 
-
 ## [0.902.0] - 2026-12-24 - Draft
 
 Our machines can break down by how long they have run, not by chance (slice ms-s10; docs/development/machine-systems.md, MS17 to MS20; the owner's cards and go of
@@ -3652,7 +3666,6 @@ Our machines can break down by how long they have run, not by chance (slice ms-s
 
 - Safe to update mid-game, and to switch the setting on or off whenever you like. Running days are counted either way.
 
-
 ## [0.901.0] - 2026-12-24 - Draft
 
 Timing captures kept as files, to compare one day's play with another's (slice ms-s9; docs/development/timing-and-phobos-scope.md; the owner's card of 22 Dec 2026).
@@ -3670,7 +3683,6 @@ Nothing changes in play. The words are agent-authored. No setting is added, remo
 ### Save compatibility
 
 - Safe to update mid-game. Nothing new is saved in your game.
-
 
 ## [0.900.0] - 2026-12-24 - Draft
 
@@ -7169,7 +7181,6 @@ tb-nuclear-neighbours). Every figure of its strike is authored.
 
 - Safe to add to a running save.
 
-
 ## [0.756.0] - 2026-12-17 - Draft
 
 No setting is new or changed. For D'thorga Signals and Society's ELF aerial wire (docs/development/submarine-signals.md, VL14).
@@ -7186,7 +7197,6 @@ No setting is new or changed. For D'thorga Signals and Society's ELF aerial wire
 ### Save compatibility
 
 - Safe to add to a running save.
-
 
 ## [0.755.0] - 2026-12-17 - Draft
 
@@ -10139,7 +10149,6 @@ No setting of this mod is new.
 - In LoyaltyFacts, Answered and Ignored are now doubles, so a call fetched can count for half. PeopleLendable and Grown take an optional extra
   share.
 
-
 ## [0.627.0] - 2026-12-12 - Draft
 
 A setting covers more: **Parts of working machines wear** and **How fast they wear** (Options, Mod settings, D'thorga Framework, General,
@@ -10673,7 +10682,6 @@ Agent-authored text in this version: D'thorga Framework's own first news, for th
 ### Save compatibility
 
 - Safe to add. A calling boat's visit is saved with the town trucks' visits; removing D'thorga Framework during one leaves her where she is.
-
 
 ## [0.594.0] - 2026-12-10 - Draft
 
@@ -15173,7 +15181,6 @@ An engine's sound in the air and taxiing, a cabin heard on the world map, and a 
   agent's). A tanker set to unload does not push water into an aircraft by itself.
 - **Water from plumbing comes in gulps of about 290 L**: towers holding less stop the pump rather than give their last litres.
 
-
 ## [0.330.0] - 2026-11-26 - Draft
 
 Skill lifts: someone helping from elsewhere counts in the work
@@ -15213,7 +15220,6 @@ Stretchers by upgrade, side guns and fire-fighting tanks, for the C-27J's hold f
   and its 6-cell reach are gameplay choices.
 - **The two new buttons reuse our own pictures** for the same acts: the tanker's load picture for the pump, the helicopter bucket's for
   the water drop pass.
-
 
 ## [0.328.1] - 2026-11-26 - Draft
 

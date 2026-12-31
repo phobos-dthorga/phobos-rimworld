@@ -223,4 +223,26 @@ public class ReconRuleTests
         Assert.Equal(1, ReconRule.Threat(ReconSeenKind.Camp, true));
         Assert.Equal(2, ReconRule.Threat(ReconSeenKind.Town, false));
     }
+
+    /// <summary>Radio 0.633.0 (docs/development/world/prospecting.md, PR11): a strip as large as a wide look's own ground is a wide look's size, and grows by the tile.</summary>
+    [Fact]
+    public void A_strip_of_ground_takes_its_share_of_a_wide_look()
+    {
+        Assert.Equal(20, ReconRule.StripMegabytes(20, 2, 19), 9);
+        Assert.Equal(40, ReconRule.StripMegabytes(20, 2, 38), 9);
+        Assert.Equal(20, ReconRule.StripMegabytes(20, 0, 1), 9);
+        Assert.Equal(0, ReconRule.StripMegabytes(20, 2, 0));
+        // The largest area there is, by the camera, is within the memory of 2,000 MB.
+        Assert.True(ReconRule.StripMegabytes(20, 2, 1261) < 2000);
+    }
+
+    [Theory]
+    [InlineData(60, 50, 1, true)]
+    [InlineData(60, 62, 1, false)]
+    [InlineData(60, 62, 3, true)]
+    [InlineData(60, -62, 1, false)]
+    [InlineData(120, 62, 1, false)]
+    [InlineData(97, 80, 1, true)]
+    public void An_orbit_passes_over_country_no_farther_from_the_equator_than_it_leans(double lean, double latitude, double reach, bool passes) =>
+        Assert.Equal(passes, ReconRule.PassesOver(lean * System.Math.PI / 180, latitude * System.Math.PI / 180, reach * System.Math.PI / 180));
 }

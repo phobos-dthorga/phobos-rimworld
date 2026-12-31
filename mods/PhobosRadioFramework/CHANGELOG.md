@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.633.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1059.0. Mapping a region from orbit: slice pr-s5 (docs/development/world/prospecting.md, PR11), on the owner's cards of 1 Jan 2027: all four wide orders. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A recon satellite maps an area on one order**, with D'thorga Industry, from the survey desk's Send page. Each time it passes over, it pictures a strip of the ground, by day with its camera or at any hour with its radar. Once a strip is home and read, what its ground holds is known roughly.
+- **The satellite says how many tiles it still has to picture**, and a message says when it has them all. If its memory is full, the rest waits for a later pass.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, let strips of ground be read: an older version would read one as an ordinary picture with nothing in it.
+
 ## [0.632.0] - 2027-01-01 - Draft
 
 Satellites you can tell apart: slice pr-s9 (docs/development/world/prospecting.md, PR15 to PR17), on the owner's cards of 1 Jan 2027: one icon for each kind, others' recon in red, a button with choices. The icons are painted ones the owner picked, both telescopes among them. No setting is added, removed or given a new default.

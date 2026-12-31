@@ -226,12 +226,15 @@ public static class ReconPictures
         foreach (ReconMark mark in marks)
             if (mark.tile == tile && mark.sense == sense && mark.taken >= since) return true;
         foreach (ReconPicture picture in waiting)
-            if (picture.tile == tile && picture.sense == sense && picture.taken >= since) return true;
+            if (!picture.Strip && picture.tile == tile && picture.sense == sense && picture.taken >= since) return true;
         foreach (WorldObjectComp_ReconCamera camera in Cameras())
             foreach (ReconPicture picture in camera.Aboard)
-                if (picture.tile == tile && picture.sense == sense && picture.taken >= since) return true;
+                if (!picture.Strip && picture.tile == tile && picture.sense == sense && picture.taken >= since) return true;
         return AircraftPictures.PicturedSince(tile, since, sense);
     }
+
+    /// <summary>A camera has something aboard: the looks go on until all of it is down.</summary>
+    internal static void Flying() => flying = true;
 
     /// <summary>A camera took a picture: noted for the tests.</summary>
     internal static void Taken(WorldObjectComp_ReconCamera camera, ReconPicture picture)
@@ -340,7 +343,8 @@ public static class ReconPictures
         if (picture.fromAircraft) return true;
         if (Seen.Wants("radio.recon-home", null, picture.quick ? "quick" : picture.look.ToString()))
             Seen.Note("radio.recon-home", null, picture.by + " to " + picture.home?.Label + ", " + picture.place, picture.quick ? "quick" : picture.look.ToString());
-        if (!picture.quick && picture.tasked)
+        // A strip of a region is one of many: no letter each.
+        if (!picture.quick && picture.tasked && !picture.Strip)
             Find.LetterStack.ReceiveLetter("PhobosRadioRecon_TaskedHomeLabel".Translate(picture.place.Named("PLACE")),
                 "PhobosRadioRecon_TaskedHome".Translate(picture.place.Named("PLACE"), picture.by.Named("CALL"), (picture.home?.Label ?? "").Named("HOME"),
                     (Find.TickManager.TicksGame - picture.taken).ToStringTicksToPeriod().Named("AGO")).Resolve(),
@@ -437,10 +441,10 @@ public static class ReconPictures
     static List<ReconPicture> JoinedWith(ReconPicture picture)
     {
         var with = new List<ReconPicture>();
-        if (picture.sense == ReconSense.Signals || picture.home?.Map is not { } map) return with;
+        if (picture.sense == ReconSense.Signals || picture.Strip || picture.home?.Map is not { } map) return with;
         int window = (int)(ReconRule.FusionWindowHours * GenDate.TicksPerHour);
         foreach (IGrouping<ReconSense, ReconPicture> bySense in waiting
-                     .Where(one => one != picture && one.tile == picture.tile && one.sense != picture.sense && one.home?.Map == map
+                     .Where(one => one != picture && !one.Strip && one.tile == picture.tile && one.sense != picture.sense && one.home?.Map == map
                                    && Math.Abs(one.taken - picture.taken) <= window && DataFiles.OnStore(map, one))
                      .GroupBy(one => one.sense))
             with.Add(bySense.OrderBy(one => Math.Abs(one.taken - picture.taken)).First());
@@ -469,6 +473,11 @@ public static class ReconPictures
     static bool ReadAs(ReconPicture picture, string reader, Thing by, double needs, bool machine, IReadOnlyList<ReconPicture>? with = null, bool byThreat = false)
     {
         if (!waiting.Remove(picture)) return false;
+        if (picture.Strip)
+        {
+            ReadGround(picture, reader, by, machine);
+            return true;
+        }
         double sharp = picture.ReadSharpness;
         var lines = new List<string>();
         var things = new List<ReconThing>();
@@ -539,6 +548,20 @@ public static class ReconPictures
         if (Seen.Wants("radio.recon-read", by, variant))
             Seen.Note("radio.recon-read", by, picture.place + ": " + found, variant, new[] { new KeyValuePair<string, double>("found", lines.Count) });
         return true;
+    }
+
+    /// <summary>A strip of a region has been read (Radio 0.633.0; PR11): its ground is known as anything seen from above is, and whoever keeps the surveys says what was found.</summary>
+    static void ReadGround(ReconPicture picture, string reader, Thing by, bool machine)
+    {
+        PlanetLayer surface = Find.WorldGrid.Surface;
+        int fresh = GroundSurveys.Looked(picture.ground.Select(id => new PlanetTile(id, surface)), GroundSurveyWay.FromOrbit, picture.by, tell: true);
+        string ago = (Find.TickManager.TicksGame - picture.taken).ToStringTicksToPeriod(), found = "PhobosRadioRecon_StripFound".Translate(fresh.Named("NEW")).Resolve();
+        RadioLog.Add(RadioLogKind.World, machine
+            ? "PhobosRadioRecon_WorkedUp".Translate(reader.Named("MACHINE"), picture.FileLabel.Named("FILE"), ago.Named("AGO"), found.Named("FOUND")).Resolve()
+            : picture.Words("Read").Translate(reader.Named("PAWN"), picture.place.Named("PLACE"), ago.Named("AGO"), found.Named("FOUND")).Resolve());
+        string variant = machine ? "read by a computer" : "read by eye";
+        if (Seen.Wants("radio.recon-region", by, variant))
+            Seen.Note("radio.recon-region", by, picture.place, variant, new[] { new KeyValuePair<string, double>("tiles", picture.ground.Count), new KeyValuePair<string, double>("new", fresh) });
     }
 
     /// <summary>A thing found, as its place's marks keep it (Radio 0.591.0): with a town's siege and hard times where the picture was sharp enough to say.</summary>

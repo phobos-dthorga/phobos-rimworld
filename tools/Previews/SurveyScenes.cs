@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
+using Phobos.Framework.WorldMap;
 using Phobos.Industry.Prospecting;
 using Phobos.Industry.Rules;
 using Phobos.ModKit.Preview;
@@ -20,13 +21,15 @@ public sealed class SurveyScenes : IScenes
         scenes.Window("survey-desk-finds", "The survey desk: where silver was found", () => Open(Window_SurveyDesk.Page.Finds, "o3"));
         scenes.Window("survey-desk-empty", "The survey desk: nothing chosen yet", () => Open(Window_SurveyDesk.Page.Finds, ""));
         scenes.Window("survey-desk-next", "The survey desk: where to look next", () => Open(Window_SurveyDesk.Page.Next, "o3"));
+        scenes.Window("survey-desk-send", "The survey desk: sending somebody over an area", () => Open(Window_SurveyDesk.Page.Send, "o3"));
+        scenes.Window("survey-desk-send-empty", "The survey desk: no area picked yet", () => Open(Window_SurveyDesk.Page.Send, "", area: false));
         scenes.Window("survey-desk-satellites", "The survey desk: the recon satellites", () => Open(Window_SurveyDesk.Page.Satellites, "o3"));
     }
 
-    static Window_SurveyDesk Open(Window_SurveyDesk.Page page, string chosen)
+    static Window_SurveyDesk Open(Window_SurveyDesk.Page page, string chosen, bool area = true)
     {
         Window_SurveyDesk.Show(page);
-        return new Window_SurveyDesk(new Desk { Chosen = chosen });
+        return new Window_SurveyDesk(new Desk { Chosen = chosen, Picked = area });
     }
 
     sealed class Desk : ISurveyDesk
@@ -96,6 +99,39 @@ public sealed class SurveyScenes : IScenes
         public void ForgetAsked(int id) { }
         public void Sweep(int id, ReconSweep sweep) { }
         public void Switch(int id, ReconSense sense, bool on) { }
+
+        public bool Picked { get; init; } = true;
+        public string? Area => Picked ? "PhobosProspect_AreaSays".Translate(Where(38, "northeast").Named("WHERE"), 397.Named("LAND"), 41.Named("SEEN")).Resolve() : null;
+        public int Size { get; set; } = 12;
+        public void PickArea() { }
+        public void AreaAt(int tile) { }
+        public bool Every { get; set; }
+        public bool ThenHome { get; set; } = true;
+        public void Send(int way, int id) { }
+        public void CallOff(int way, int id) { }
+        public void GoToParty(SurveyParty party) { }
+
+        static SurveyParty Party(int id, string name, Texture2D icon, string says, string? refused = null, bool on = false) => new(id, name, icon, Color.white, says, refused, on, default);
+
+        public IReadOnlyList<DeskWay> Ways => new[]
+        {
+            new DeskWay(0, "PhobosProspect_WayCaravans".Translate(), "PhobosProspect_WayCaravansTip".Translate(6.Named("NEEDED")).Resolve(), new[]
+            {
+                Party(1, "D'thorga's Amber Squad #1", BaseContent.WhiteTex, Picked ? "PhobosProspect_PlanCaravan".Translate("2.4".Named("WAY"), "11".Named("DAYS"), "14.2 days".Named("FOOD")).Resolve() : ""),
+                Party(2, "Twik's prospectors", BaseContent.WhiteTex, "PhobosProspect_AreaOnWay".Translate("gold".Named("WHAT"), 7.Named("COUNT")).Resolve(), on: true),
+                Party(3, "The salt road caravan", BaseContent.WhiteTex, "", "PhobosIndustry_SurveyNobody".Translate(6.Named("NEEDED"), 3.Named("BEST")).Resolve()),
+            }),
+            new DeskWay(1, "PhobosSurveyFlight_Way".Translate(), "PhobosSurveyFlight_WayTip".Translate(2.Named("TILES")).Resolve(), new[]
+            {
+                Party(4, "Audeamus", BaseContent.WhiteTex, Picked ? "PhobosSurveyFlight_Part".Translate(3.Named("PASSES"), 5.Named("ALL"), "6 hours".Named("TIME")).Resolve() : ""),
+                Party(5, "Old Kestrel", BaseContent.WhiteTex, "", Picked ? "PhobosProspect_FlightNobody".Translate(6.Named("NEEDED")).Resolve() : null),
+            }),
+            new DeskWay(2, "PhobosRadioRecon_RegionWay".Translate(), "PhobosRadioRecon_RegionWayTip".Translate(), new[]
+            {
+                Party(6, "DO-27", Recon, Picked ? "PhobosRadioRecon_RegionPlan".Translate(356.Named("TILES"), "375".Named("SIZE")).Resolve() + " " + "PhobosRadioRecon_RegionByDay".Translate().Resolve() : ""),
+                Party(7, "DO-31", Recon, "PhobosRadioRecon_RegionLeft".Translate(112.Named("LEFT"), 356.Named("ALL")).Resolve(), on: true),
+            }),
+        };
     }
 
     static class SurveyDeskWords

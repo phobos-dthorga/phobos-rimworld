@@ -171,7 +171,7 @@ public static class AircraftHome
     {
         VehiclePawn v = comp.Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
-        if (flight.flightPath?.ArrivalAction is ArrivalAction_PhobosComeHome) return "PhobosAircraftOrders_RefuseHomeAlready".Translate(who).Resolve();
+        if (flight.flightPath?.ArrivalAction is ArrivalAction_PhobosComeHome and not ArrivalAction_PhobosSurveyHome) return "PhobosAircraftOrders_RefuseHomeAlready".Translate(who).Resolve();
         PlanetTile here = FlightPlace.TileUnder(flight);
         if (!here.Valid || PlaceFor(comp, null, here) is not { HasMap: true } home || !WorldPlaces.SameLayer(here, home.Tile))
             return "PhobosAircraftOrders_RefuseNoHome".Translate(who).Resolve();

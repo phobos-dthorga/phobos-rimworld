@@ -15,8 +15,6 @@ namespace Phobos.Industry.Prospecting;
 /// </summary>
 static class FlightSurveys
 {
-    /// <summary>How far either side of its track an aircraft looks, in tiles [A].</summary>
-    public const int HalfWidth = 2;
     /// <summary>How long nothing is heard of a flight before it is down: longer than its own looks lie apart.</summary>
     const int DownAfter = 1000;
 

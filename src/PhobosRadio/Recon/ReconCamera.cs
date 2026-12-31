@@ -111,7 +111,7 @@ public class WorldObjectCompProperties_ReconCamera : WorldObjectCompProperties
 /// <para>Cost: nothing a tick. Each look, while it works: one walk over the world's objects with a few multiplications each, shared by every sense, and a
 /// picture or a log made for each place a sense crosses; a listen sums one link for each band of a station in its strip. Nothing while it is silent.</para>
 /// </summary>
-public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
+public partial class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
 {
     /// <summary>A picture's taking: taken, too dark for the sense, nothing worth a log, or no room aboard.</summary>
     enum Took { Taken, Dark, Nothing, NoRoom }
@@ -169,10 +169,11 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     /// <summary>Whether it has a sense switched on that pictures in the dark.</summary>
     public bool SeesInDark => On.Any(one => one.Pictures && ReconRule.SeesInDark(one.sense));
 
-    public double QuickBits(ReconPicture picture) => picture.sense == ReconSense.Signals ? 0 : ReconRule.Bits(Props.Of(picture.sense).quickMegabytes);
+    public double QuickBits(ReconPicture picture) => picture.sense == ReconSense.Signals || picture.Strip ? 0 : ReconRule.Bits(Props.Of(picture.sense).quickMegabytes);
     public double Bits(ReconPicture picture)
     {
         ReconPayloadProps figures = Props.Of(picture.sense);
+        if (picture.Strip) return ReconRule.Bits(StripMegabytes(figures, picture.ground.Count));
         return ReconRule.Bits(picture.look == ReconLook.Close ? figures.closeMegabytes : figures.wideMegabytes);
     }
     public double MemoryBits => Satellite.Payload.MemoryBits;
@@ -261,6 +262,8 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
                 break;
             }
         }
+        // Radio 0.633.0 (PR11): the ground of a region asked for, before anything nobody asked for takes the room.
+        MapRegion(a, b, normal, senses);
         // A wide look (or a log) of each place in each sense's strip that sense has not had for a while.
         foreach (ReconPayloadProps one in senses)
         {
@@ -384,6 +387,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         if (NearlyFull) text.Append(" " + FullKey("PhobosRadioRecon_MemoryWarn").Translate().Resolve());
         text.Append("\n" + "PhobosRadioRecon_Sweep".Translate(SweepLabel(sweep).Named("SWEEP")).Resolve());
         if (tasks.Count > 0) text.Append("\n" + "PhobosRadioRecon_Asked".Translate(tasks.Count.Named("COUNT")).Resolve());
+        if (region != null) text.Append("\n" + RegionSays(null));
         // Radio 0.415.0 (RS24): its fuel for turning off its track.
         if (Props.fuelTurns > 0) text.Append("\n" + (TurnsLeft > 0 ? "PhobosRadioRecon_Fuel".Translate(TurnsLeft.Named("TURNS"), Props.turnHalfTiles.Named("TILES"))
             : "PhobosRadioRecon_FuelNone".Translate()).Resolve());
@@ -447,6 +451,14 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
                 icon = TexCommand.ClearPrioritizedWork,
                 action = ForgetTasks,
             };
+        if (region != null)
+            yield return new Command_Action
+            {
+                defaultLabel = "PhobosRadioRecon_RegionForget".Translate(),
+                defaultDesc = "PhobosRadioRecon_RegionForgetDesc".Translate(),
+                icon = TexCommand.ClearPrioritizedWork,
+                action = ForgetRegion,
+            };
     }
 
     static string SweepLabel(ReconSweep one) => ("PhobosRadioRecon_Sweep" + one).Translate();
@@ -460,6 +472,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
     public override void PostDrawExtraSelectionOverlays()
     {
         foreach (ReconTask task in tasks) KitGlobe.TileRing(task.tile, 1);
+        if (region != null) KitGlobe.TileRing(region.centre, region.radius);
     }
 
     public override void PostExposeData()
@@ -470,6 +483,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
         Scribe_Collections.Look(ref off, "PhobosReconOff", LookMode.Value);
         Scribe_Values.Look(ref turns, "PhobosReconTurns");
         Scribe_Values.Look(ref followsHeard, "PhobosReconFollowsHeard");
+        if (Scribe.mode != LoadSaveMode.Saving || region != null) Scribe_Deep.Look(ref region, "PhobosReconRegion");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         aboard ??= new List<ReconPicture>();
         tasks ??= new List<ReconTask>();

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Phobos.Framework.Vehicles.Rules;
 using Phobos.Framework.WorldMap;
@@ -23,11 +24,17 @@ public partial class CompPhobosFlight
     // The mission it is taxiing to a strip for (Framework 0.897.0): a point of this map, or another place. Neither when it waits for none.
     IntVec3 waitingCell = IntVec3.Invalid;
     MapParent? waitingPlace;
+    // Or an area to survey (Framework 0.1059.0): its middle and how far it reaches.
+    PlanetTile waitingSurvey = PlanetTile.Invalid;
+    int waitingRadius;
 
     public bool OnMission => onMission;
 
     /// <summary>Whether it is on its way to a strip to set out on a mission from.</summary>
-    bool MissionWaits => waitingCell.IsValid || waitingPlace != null;
+    bool MissionWaits => waitingCell.IsValid || waitingPlace != null || waitingSurvey.Valid;
+
+    /// <summary>Whether it is on its way to a strip to set out on a survey from.</summary>
+    public bool WaitsToSurvey => waitingSurvey.Valid;
 
     void ExposeMission()
     {
@@ -37,6 +44,8 @@ public partial class CompPhobosFlight
         // A place gone since is not written: a reference to it could not be found on the next load.
         if (Scribe.mode == LoadSaveMode.Saving && waitingPlace is { Destroyed: true }) waitingPlace = null;
         Scribe_References.Look(ref waitingPlace, "PhobosFlight_MissionWaitingPlace");
+        Scribe_Values.Look(ref waitingSurvey, "PhobosFlight_SurveyWaiting", PlanetTile.Invalid);
+        Scribe_Values.Look(ref waitingRadius, "PhobosFlight_SurveyWaitingRadius");
         ExposeSortie();
     }
 
@@ -84,7 +93,19 @@ public partial class CompPhobosFlight
 
     /// <summary>Sends it taxiing to the nearest strip, to set out from there over a point of this map, or over another place (with
     /// <paramref name="cell"/> the point there it circles, or none for the middle). It says so, or why not.</summary>
-    internal void TaxiForMission(IntVec3 cell, MapParent? place)
+    internal void TaxiForMission(IntVec3 cell, MapParent? place) => TaxiFirst(() => (waitingCell, waitingPlace, waitingPoint) = place == null ? (cell, null, IntVec3.Invalid) : (IntVec3.Invalid, place, cell));
+
+    /// <summary>The same, to survey an area from there (Framework 0.1059.0).</summary>
+    internal void TaxiForSurvey(PlanetTile centre, int radius) => TaxiFirst(() => (waitingCell, waitingPlace, waitingPoint, waitingSurvey, waitingRadius) = (IntVec3.Invalid, null, IntVec3.Invalid, centre, radius));
+
+    /// <summary>The player's Stop while it taxies out to a survey: it goes on to the strip and waits there.</summary>
+    internal void ForgetWaitingSurvey()
+    {
+        if (WaitsToSurvey) EndMissionWait(say: true);
+    }
+
+    /// <summary>Taxies to the nearest strip, with what it is to do from there written down by <paramref name="remember"/> once it may go.</summary>
+    void TaxiFirst(Action remember)
     {
         VehiclePawn v = Vehicle;
         if ((MissionRefusal() ?? BeginTaxiToStart()) is { } refused)
@@ -92,14 +113,14 @@ public partial class CompPhobosFlight
             if (NoStripLately && Vehicle.Drafted && MayGoStraightUp && DepartRefusal() == null)
             {
                 // Framework 0.918.0 (JT12): no strip for the roll it would rather take, and light enough to go straight up from where it stands.
-                (waitingCell, waitingPlace, waitingPoint) = place == null ? (cell, null, IntVec3.Invalid) : (IntVec3.Invalid, place, cell);
+                remember();
                 SetOutFromStart(v);
                 return;
             }
             Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        (waitingCell, waitingPlace, waitingPoint) = place == null ? (cell, null, IntVec3.Invalid) : (IntVec3.Invalid, place, cell);
+        remember();
         Messages.Message("PhobosMission_MsgTaxi".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.SilentInput, historical: false);
     }
 
@@ -109,6 +130,7 @@ public partial class CompPhobosFlight
         if (!MissionWaits) return;
         waitingCell = waitingPoint = IntVec3.Invalid;
         waitingPlace = null;
+        waitingSurvey = PlanetTile.Invalid;
         VehiclePawn v = Vehicle;
         if (say && v.Spawned && v.Faction == Faction.OfPlayer)
             Messages.Message("PhobosMission_MsgTaxiStopped".Translate(v.LabelShort.Named("VEHICLE")).Resolve(), v, MessageTypeDefOf.CautionInput, historical: false);
@@ -120,9 +142,11 @@ public partial class CompPhobosFlight
         if (!MissionWaits) return;
         IntVec3 cell = waitingCell, point = waitingPoint;
         MapParent? place = waitingPlace;
+        (PlanetTile survey, int radius) = (waitingSurvey, waitingRadius);
         EndMissionWait(say: false);
         if (cell.IsValid) FlyMissionHere(cell, taxied: true);
         else if (DepartRefusal() is { } refused) Messages.Message(refused, v, MessageTypeDefOf.RejectInput, historical: false);
+        else if (survey.Valid) SurveyFlights.SetOut(this, new SurveyArea(survey, radius));
         else Missions.SetOut(v, place, v.Map.Tile, point, v.CompVehicleLauncher.Launch);
         if ((Airborne || Departing) && Seen.Wants("aircraft.mission-taxi", v, cell.IsValid ? "here" : "away"))
             Seen.Note("aircraft.mission-taxi", v, variant: cell.IsValid ? "here" : "away");

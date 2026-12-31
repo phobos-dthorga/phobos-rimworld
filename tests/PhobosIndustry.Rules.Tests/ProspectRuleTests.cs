@@ -128,4 +128,21 @@ public class ProspectRuleTests
         Assert.Equal(2, read.LeanOf("Gold"));
         Assert.Equal(1, read.LeanOf("Steel"));
     }
+
+    [Theory]
+    [InlineData(4.0, 10.0, null, SurveyTurn.No)]
+    [InlineData(4.0, 4.9, null, SurveyTurn.Food)]
+    [InlineData(4.0, 5.0, null, SurveyTurn.No)]
+    [InlineData(4.0, 10.0, 4.9, SurveyTurn.Fuel)]
+    [InlineData(4.0, 10.0, 5.0, SurveyTurn.No)]
+    [InlineData(4.0, 1.0, 1.0, SurveyTurn.Fuel)]
+    public void A_party_turns_back_while_it_can_still_get_home(double home, double food, double? fuel, SurveyTurn turn) => Assert.Equal(turn, ProspectRule.MustTurn(food, fuel, home));
+
+    [Fact]
+    public void An_area_takes_longer_the_more_of_it_there_is_and_stopping_everywhere_longest()
+    {
+        double few = ProspectRule.AreaDays(0, 37, .25, .2), many = ProspectRule.AreaDays(0, 127, .25, .2), every = ProspectRule.AreaDays(127, 0, .25, .2);
+        Assert.True(few > 0 && many > few && every > many);
+        Assert.Equal(0, ProspectRule.AreaDays(0, 0, .25, .2));
+    }
 }

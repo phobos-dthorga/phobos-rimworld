@@ -24,5 +24,10 @@ public static class ConvoyTravel
         // Its own check of whether it can get there comes first: the pather, asked for the impossible, also stops what it was doing.
         CaravanTravel.SendConvoy = static (caravan, tile) => caravan is VehicleCaravan convoy
             ? WorldComponent_PhobosLineFlights.Send(convoy, tile) || WorldVehiclePathGrid.Instance.reachability.CanReach(convoy, tile) && convoy.vehiclePather.StartPath(tile, null, repathImmediately: true) : null;
+        CaravanTravel.SendConvoyInto = static (caravan, place) => caravan is VehicleCaravan convoy
+            ? WorldComponent_PhobosLineFlights.Send(convoy, place.Tile) || WorldVehiclePathGrid.Instance.reachability.CanReach(convoy, place.Tile)
+                && convoy.vehiclePather.StartPath(place.Tile, new CaravanArrivalAction_Enter(place), repathImmediately: true) : null;
+        CaravanTravel.ConvoyWayTicks = static (caravan, tile) => caravan is VehicleCaravan convoy ? VehicleCaravanPathingHelper.EstimatedTicksToArrive(convoy, convoy.Tile, tile) : null;
+        CaravanTravel.ConvoyFuelTicks = static caravan => caravan is VehicleCaravan convoy ? VehicleRange.BudgetTicks(convoy, out _) : null;
     }
 }

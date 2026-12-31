@@ -300,6 +300,26 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     /// <summary>The sites and the other aircraft whose radars the warning receiver hears now (slice 23 of the 6 Dec 2026 round, FDP3): each is told once, until it is out of hearing again.</summary>
     List<int>? heardSites, heardAboard;
 
+    /// <summary>The way it had left to fly at the last look, for the turns it made since (Framework 0.1059.0). Not saved: one look after a load goes straight.</summary>
+    readonly List<PlanetTile> wayLeft = new();
+
+    /// <summary>Whoever aboard can read the ground looks at what passed beneath, by the turns it made and not across them.</summary>
+    void LookDown(AerialVehicleInFlight flight, VehiclePawn vehicle, PlanetTile here)
+    {
+        bool first = !skyFrom.Valid;
+        PlanetTile from = first ? here : skyFrom;
+        if (!first)
+            foreach (PlanetTile turn in SurveyFlights.Turned(wayLeft, flight.flightPath))
+            {
+                if (turn.Valid && WorldPlaces.SameLayer(from, turn)) GroundSurveys.FlownOver(from, turn, flight, vehicle.AllPawnsAboard, first: false);
+                from = turn;
+            }
+        GroundSurveys.FlownOver(from, here, flight, vehicle.AllPawnsAboard, first);
+        wayLeft.Clear();
+        if (flight.flightPath is { } path)
+            foreach (FlightNode node in path.Path) wayLeft.Add(node.Tile);
+    }
+
     void LookAtSkies()
     {
         if (parent is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } flight || vehicle.Faction != Faction.OfPlayer)
@@ -309,7 +329,7 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         }
         PlanetTile here = FlightPlace.TileUnder(flight);
         // Framework 0.911.0: whoever aboard can read the ground looks at what passes beneath, where a mod keeps surveys.
-        if (GroundSurveys.Kept) GroundSurveys.FlownOver(skyFrom.Valid ? skyFrom : here, here, flight, vehicle.AllPawnsAboard, first: !skyFrom.Valid);
+        if (GroundSurveys.Kept) LookDown(flight, vehicle, here);
         if (!skyFrom.Valid)
         {
             skyFrom = here;

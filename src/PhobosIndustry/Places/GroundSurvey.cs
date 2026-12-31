@@ -36,6 +36,7 @@ public sealed class GameComponent_PhobosGroundSurveys : GameComponent
     {
         SurveyWords.Forget();
         FlightSurveys.Forget();
+        SurveyDesk.Forget();
     }
 
     /// <summary>What the survey desk looks for, by its key (<see cref="ProspectResource.Key"/>); empty for nothing.</summary>
@@ -103,7 +104,9 @@ public sealed class GameComponent_PhobosGroundSurveys : GameComponent
 
     public override void GameComponentUpdate()
     {
-        if (sought.Length > 0 && WorldRendererUtility.WorldSelected) ProspectPicture.Update();
+        if (!WorldRendererUtility.WorldSelected) return;
+        if (sought.Length > 0) ProspectPicture.Update();
+        SurveyDesk.DrawArea();
     }
 
     public static GameComponent_PhobosGroundSurveys? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosGroundSurveys>();
@@ -254,9 +257,10 @@ public class WorldObjectCompProperties_PhobosGroundSurvey : WorldObjectCompPrope
 /// <summary>
 /// A caravan surveys the ground it stands on (D'thorga Industry 0.8.0): somebody with the Mining for it, a day on the tile. Saved with the caravan. The
 /// button asks and says; <see cref="Refusal"/>, <see cref="Begin"/> and <see cref="CompTickInterval"/> decide.
-/// <para>Cost: one comparison a tick for each caravan; while it surveys, a look every 250 ticks.</para>
+/// <para>Since 0.22.0 it can be sent over a whole area on one order (CaravanAreaSurvey.cs).</para>
+/// <para>Cost: one comparison a tick for each caravan; while it surveys or has an order, a look every 250 ticks.</para>
 /// </summary>
-public class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp
+public partial class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp
 {
     // When it began, in game ticks, and the tile; -1 while it surveys nothing.
     int since = -1;
@@ -302,18 +306,29 @@ public class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp
 
     public override void CompTickInterval(int delta)
     {
-        if (since < 0 || (Find.TickManager.TicksGame + parent.ID) % 250 >= delta) return;
+        if (since < 0 && order == null || (Find.TickManager.TicksGame + parent.ID) % 250 >= delta) return;
         if (Party is not { } caravan) return;
+        LookAtOrder(caravan);
+        if (since < 0) return;
         if (caravan.Tile.tileId != tile || CaravanTravel.UnderWay(caravan))
         {
             Stop();
+            if (order != null) return;
             Messages.Message("PhobosIndustry_SurveyLeft".Translate(caravan.LabelCap.Named("CARAVAN")).Resolve(), caravan, MessageTypeDefOf.NeutralEvent, historical: false);
             return;
         }
         if (Find.TickManager.TicksGame - since < Needs) return;
         Stop();
         // Whoever could read the ground may have fallen ill, or been told of it another way, since the morning.
-        if (Refusal(caravan) is { } why)
+        string? refused = Refusal(caravan);
+        if (order is { } at)
+        {
+            // On an order nothing is told tile by tile: the letter at its end says it all.
+            if (refused == null && GroundSurveyStartup.OnFoot(caravan.Tile)) at.surveyed.Add(caravan.Tile.tileId);
+            GoOn(caravan);
+            return;
+        }
+        if (refused is { } why)
         {
             Messages.Message(why, caravan, MessageTypeDefOf.NeutralEvent, historical: false);
             return;
@@ -324,6 +339,24 @@ public class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp
     public override IEnumerable<Gizmo> GetGizmos()
     {
         if (Party is not { IsPlayerControlled: true } caravan || Find.WorldSelector.SingleSelectedObject != parent) yield break;
+        if (order != null)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "PhobosProspect_AreaStop".Translate(),
+                defaultDesc = "PhobosProspect_AreaStopDesc".Translate(),
+                icon = KitIcons.Get("UI/Designators/Cancel"),
+                action = CallOff,
+            };
+            yield break;
+        }
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosProspect_AreaGizmo".Translate(),
+            defaultDesc = "PhobosProspect_AreaGizmoDesc".Translate(),
+            icon = SurveyDeskButton.Icon,
+            action = () => Window_SurveyDesk.OpenToSend(caravan.Tile),
+        };
         if (Surveying)
         {
             yield return new Command_Action
@@ -346,14 +379,15 @@ public class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp
         yield return survey;
     }
 
-    public override string CompInspectStringExtra() => !Surveying ? ""
-        : "PhobosIndustry_Surveying".Translate(Math.Max(0, Needs - (Find.TickManager.TicksGame - since)).ToStringTicksToPeriod(allowSeconds: false).Named("TIME")).Resolve();
+    public override string CompInspectStringExtra() => !Surveying ? OrderLine ?? ""
+        : (OrderLine is { } line ? line + "\n" : "") + "PhobosIndustry_Surveying".Translate(Math.Max(0, Needs - (Find.TickManager.TicksGame - since)).ToStringTicksToPeriod(allowSeconds: false).Named("TIME")).Resolve();
 
     public override void PostExposeData()
     {
         base.PostExposeData();
         Scribe_Values.Look(ref since, "PhobosIndustrySurvey_Since", -1);
         Scribe_Values.Look(ref tile, "PhobosIndustrySurvey_Tile", -1);
+        Scribe_Deep.Look(ref order, "PhobosIndustrySurvey_Order");
     }
 }
 
@@ -364,15 +398,29 @@ static class GroundSurveyStartup
     static GroundSurveyStartup()
     {
         GroundSurveys.Register(new Surveyor());
+        AreaSurveys.Register(new CaravanSurveyors());
         TileLines.Register(SurveyWords.Line);
         foreach (WorldObjectDef def in DefDatabase<WorldObjectDef>.AllDefsListForReading)
             if (def.worldObjectClass != null && typeof(Caravan).IsAssignableFrom(def.worldObjectClass) && !def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosGroundSurvey))
                 def.comps.Add(new WorldObjectCompProperties_PhobosGroundSurvey());
     }
 
+    /// <summary>Somebody walked over a tile: it is surveyed, and the six round it are seen (PR3: whoever walks the ground sees the next hill). False where it was known already.</summary>
+    internal static bool OnFoot(PlanetTile tile)
+    {
+        if (GameComponent_PhobosGroundSurveys.Current?.Add(tile, GroundSurveyWay.OnFoot) != true) return false;
+        var round = new List<PlanetTile>();
+        Find.WorldGrid.GetTileNeighbors(tile, round);
+        GameComponent_PhobosGroundSurveys.Current.Look(round, GroundSurveyWay.OnFoot);
+        return true;
+    }
+
     sealed class Surveyor : IGroundSurveyor
     {
         public bool Surveyed(PlanetTile tile) => GameComponent_PhobosGroundSurveys.Surveyed(tile);
+
+        public bool ToLearn(PlanetTile tile) => GameComponent_PhobosGroundSurveys.Surveyable(tile) && !GameComponent_PhobosGroundSurveys.KeptElsewhere(tile)
+            && GameComponent_PhobosGroundSurveys.Known(tile) == GroundKnown.Not;
 
         public void Survey(PlanetTile tile, GroundSurveyWay way, string by)
         {
@@ -382,14 +430,10 @@ static class GroundSurveyStartup
                 Looked(new[] { tile }, way, by, tell: true);
                 return;
             }
-            if (GameComponent_PhobosGroundSurveys.Current?.Add(tile, way) != true) return;
+            if (!OnFoot(tile)) return;
             string found = (SurveyWords.Line(tile) ?? "").Replace('\n', ' ');
             string said = "PhobosIndustry_SurveyedOnFoot".Translate(by.Named("BY"), found.Named("FOUND")).Resolve();
             Messages.Message(said, new GlobalTargetInfo(tile), MessageTypeDefOf.PositiveEvent);
-            // PR3: whoever walks the ground sees the next hill.
-            var round = new List<PlanetTile>();
-            Find.WorldGrid.GetTileNeighbors(tile, round);
-            GameComponent_PhobosGroundSurveys.Current.Look(round, GroundSurveyWay.OnFoot);
         }
 
         public int Looked(IEnumerable<PlanetTile> seen, GroundSurveyWay way, string by, bool tell)
@@ -400,10 +444,13 @@ static class GroundSurveyStartup
             return fresh.Count;
         }
 
+        public string? FlightRefusal(IReadOnlyList<Pawn> aboard) => RealisticOres.Active ? "PhobosIndustry_SurveyScanner".Translate().Resolve()
+            : WorldObjectComp_PhobosGroundSurvey.Reader(aboard) != null ? null : "PhobosProspect_FlightNobody".Translate(PhobosIndustryPlaceRulesDef.Rules.surveyMining.Named("NEEDED")).Resolve();
+
         public void FlownOver(PlanetTile from, PlanetTile to, WorldObject aircraft, IReadOnlyList<Pawn> aboard, bool first)
         {
             if (GameComponent_PhobosGroundSurveys.Current is not { } surveys || WorldObjectComp_PhobosGroundSurvey.Reader(aboard) is not { } reader) return;
-            FlightSurveys.Flown(aircraft, surveys.Look(GroundSurveys.Strip(from, to, FlightSurveys.HalfWidth), GroundSurveyWay.FromTheAir));
+            FlightSurveys.Flown(aircraft, surveys.Look(GroundSurveys.Strip(from, to, GroundSurveys.LookHalfWidth), GroundSurveyWay.FromTheAir));
             // Told as it sets out, and what it found once it is down: a line for every tile passed would bury everything else.
             if (first) Messages.Message("PhobosIndustry_SurveyingFromAir".Translate(reader.LabelShortCap.Named("PAWN"), aircraft.LabelCap.Named("AIRCRAFT")).Resolve(), aircraft, MessageTypeDefOf.NeutralEvent, historical: false);
         }

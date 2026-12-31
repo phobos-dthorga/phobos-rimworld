@@ -65,7 +65,12 @@ class PlaceSaveKeys(unittest.TestCase):
         self.assertEqual({'PhobosIndustrySurveys_Tiles', 'PhobosIndustrySurveys_Sought', 'PhobosIndustrySurveys_ShowSought',
                           'PhobosIndustrySurveys_Estimates'}, set(LOOK.findall(class_body(text, 'public sealed class GameComponent_PhobosGroundSurveys : GameComponent'))))
         self.assertIn('LookByteArray(ref bits, "PhobosIndustrySurveys_Looked")', text)
-        self.assertEqual({'PhobosIndustrySurvey_Since', 'PhobosIndustrySurvey_Tile'}, set(LOOK.findall(class_body(text, 'public class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp'))))
+        # 0.22.0: the order to survey an area, and what it holds.
+        self.assertEqual({'PhobosIndustrySurvey_Since', 'PhobosIndustrySurvey_Tile', 'PhobosIndustrySurvey_Order'},
+                         set(LOOK.findall(class_body(text, 'public partial class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp'))))
+        order = (PLACES.parent / 'Prospecting' / 'CaravanAreaSurvey.cs').read_text(encoding='utf-8')
+        self.assertEqual({'PhobosSurveyArea_' + name for name in ('Centre', 'Radius', 'Seeks', 'Every', 'Home', 'Next', 'Seen', 'Surveyed', 'NoWay')},
+                         set(LOOK.findall(class_body(order, 'public sealed class AreaOrder : IExposable'))))
 
     def test_why_a_place_is_shut_keeps_its_names(self):
         rule = (ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'IndustryPlaceRule.cs').read_text(encoding='utf-8')

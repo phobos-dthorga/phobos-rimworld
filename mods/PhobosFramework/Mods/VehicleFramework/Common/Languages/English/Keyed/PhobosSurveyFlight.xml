@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An aircraft surveys an area on one order (D'thorga Framework 0.1059.0; docs/development/world/prospecting.md, PR10). -->
+  <PhobosSurveyFlight_Way>Aircraft</PhobosSurveyFlight_Way>
+  <PhobosSurveyFlight_WayTip>Fast. It flies back and forth over the area, seeing {TILES} tiles to either side, and comes home. It learns what is there and whether it is poor, fair or rich. Somebody who can read the ground must be aboard.</PhobosSurveyFlight_WayTip>
+  <PhobosSurveyFlight_All>All of it and home: {DISTANCE}, about {TIME}.</PhobosSurveyFlight_All>
+  <PhobosSurveyFlight_Part>Fuel for {PASSES} of {ALL} passes, the nearest ones, and home: about {TIME}.</PhobosSurveyFlight_Part>
+  <PhobosSurveyFlight_On>Surveying: {DISTANCE} left to fly.</PhobosSurveyFlight_On>
+  <PhobosSurveyFlight_Home>Done, and on its way home.</PhobosSurveyFlight_Home>
+  <PhobosSurveyFlight_Taxiing>On its way to a strip to set out from.</PhobosSurveyFlight_Taxiing>
+  <PhobosSurveyFlight_NoFuel>The {VEHICLE} has not the fuel for even one pass over the area and home, {DISTANCE} in all.</PhobosSurveyFlight_NoFuel>
+</LanguageData>
