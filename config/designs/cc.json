@@ -114,7 +114,11 @@
       "id": "cc-s7",
       "name": "Codex as the second agent program: claims, the night's notes, questions turned back, the line; a short trial on a real computer first",
       "state": "firm",
-      "go": {"date": "2026-12-31", "words": "By card: In VS Code, the Codex extension"}
+      "go": {"date": "2026-12-31", "words": "By card: In VS Code, the Codex extension"},
+      "pieces": [
+        {"id": "cc-s7.1", "name": "The trial in VS Code: do hooks run, can a command take a claim, can a question be turned back, does a long wait last. The owner starts Codex and presses yes to its hooks; its folder is K:/codex-trial"},
+        {"id": "cc-s7.2", "name": "Claims, the night's notes, away and the line from Codex, as far as the trial shows they can go", "after": ["cc-s7.1", "cc-s12"]}
+      ]
     },
     {
       "id": "cc-s8",
@@ -214,7 +218,15 @@
       "id": "cc-s12",
       "name": "The three places that hold Claude Code alone become data: the set-up lines, the answer that turns a question back (and what silence means), and the reader of a program's records",
       "state": "firm",
-      "go": {"date": "2026-12-31", "words": "The owner, of the proposed order: I want to get a few parts of it done as rapidly as achievable (it goes with cc-s7, which needs it)"}
+      "go": {"date": "2026-12-31", "words": "The owner, of the proposed order: I want to get a few parts of it done as rapidly as achievable (it goes with cc-s7, which needs it)"},
+      "after": ["cc-s7.1"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/away.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/session_records.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_programs.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent-programs.json"}
+      ]
     },
     {
       "id": "cc-s13",
@@ -264,7 +276,19 @@
       "id": "cc-s21",
       "name": "Our hooks say nothing to an agent program they do not know: Copilot CLI and Grok Build read Claude Code's hook files, so ours may already run there",
       "state": "firm",
-      "go": {"date": "2026-12-31", "words": "The owner, of the proposed order: I want to get a few parts of it done as rapidly as achievable"}
+      "go": {"date": "2026-12-31", "words": "The owner, of the proposed order: I want to get a few parts of it done as rapidly as achievable"},
+      "touches": [
+        {"repository": "phobos-modkit", "path": "claude-hooks/lib/guard.js"},
+        {"repository": "phobos-modkit", "path": "claude-hooks/README.md"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_programs.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent-programs.json"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/away.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/clashes.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/rules_cli.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/__main__.py"},
+        {"repository": "phobos-modkit", "path": "python/__main__.py"}
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.381.0"}]
     }
   ]
 }

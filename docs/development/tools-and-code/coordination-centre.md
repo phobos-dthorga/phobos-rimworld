@@ -1,9 +1,9 @@
 # The Companion as a coordination centre: where its design records are (30 Dec 2026)
 
 **Status (31 Dec 2026):** **built**, and waiting for the owner to see them: the night's story, the coordinator that says where two
-sessions' work would clash, and a first run for a person with no game (D'thorga Companion 0.240.0). Starting sessions (cc-s5) and
-speaking to one (cc-s6) **have the owner's go of 31 Dec 2026** and no design yet. So do cc-s7, cc-s12, cc-s14, cc-s15, cc-s18, cc-s20
-and cc-s21.
+sessions' work would clash, and a first run for a person with no game (D'thorga Companion 0.240.0). **Our hooks say nothing to an agent
+program they do not know** (cc-s21, phobos-modkit 1.381.0). **Codex's trial is ready for the owner to run** (cc-s7.1, `K:\codex-trial`), and
+cc-s12 waits for its results. The owner's go of 31 Dec 2026 also covers cc-s5, cc-s6, cc-s14, cc-s15, cc-s18 and cc-s20.
 
 **The records are in phobos-companion**, since the work is the Companion's and the tool kit's:
 
