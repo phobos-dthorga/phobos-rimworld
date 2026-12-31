@@ -89,7 +89,8 @@ What the table cannot read from the files, kept by hand:
   handles vehicle fires itself), `PhobosPatches.CombatExtended` (while an ammo set can hold empty entries), `PhobosPatches.Classical`
   (while Vanilla Factions Expanded - Classical's scorpion raid cannot be loaded from a save), `PhobosPatches.NiceResearchTab`
   (while research projects' unlock lists can gain a blank entry), `PhobosPatches.ApexMechanoids` (while Apex Mechanoids looks for
-  its repair stations among all buildings) and `PhobosPatches.AlteredCarbon` (while Altered Carbon 2 can end a needlecast as its save loads).
+  its repair stations among all buildings) and `PhobosPatches.AlteredCarbon` (while Altered Carbon 2 can end a needlecast as its save loads,
+  and while Implants Ripper destroys the person in a neural stack).
 - **Mods reached by name at run time, with no reference**: D'thorga Medical finds More Injuries so, and uses Vanilla Gravship
   Expanded through Defs only; `PhobosPatches.CombatExtended`, `.AircraftRearm`, `.AlteredCarbon`, `.ApexMechanoids`, `.RimPacts` and `.VisitSettlements` find their
   mods' members by name. `PhobosPatches.Classical` and `.NiceResearchTab` patch only the game's own methods. The
@@ -147,7 +148,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosMedical` | 12 | 0 | 6 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
-| `PhobosPatches.AlteredCarbon` | 0 | 0 | 1 | 0 |
+| `PhobosPatches.AlteredCarbon` | 0 | 0 | 4 | 0 |
 | `PhobosPatches.ApexMechanoids` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.Biotech` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.Classical` | 1 | 0 | 0 | 0 |
@@ -168,7 +169,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-380 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+380 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 35 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 

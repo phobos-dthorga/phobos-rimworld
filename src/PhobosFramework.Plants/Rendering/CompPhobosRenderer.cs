@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Buildings;
+using Phobos.Framework.Health;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -101,6 +102,8 @@ public class CompPhobosRenderer : ThingComp, IPhobosBillGate
     internal static Loaded Weigh(Corpse corpse, Map map)
     {
         bool person = HumanDead.IsPerson(corpse);
+        // A mind kept in the neck is somebody, not bone: it is laid beside the works (Framework 0.1060.0).
+        if (person) NeuralStacks.KeepFrom(corpse.InnerPawn, map, corpse.PositionHeld, "bone works");
         if (person) corpse.Strip(notifyFaction: false);
         // What a pack animal carried is not cooked with it.
         else corpse.InnerPawn.inventory?.DropAllNearPawn(corpse.PositionHeld);

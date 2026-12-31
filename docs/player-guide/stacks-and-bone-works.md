@@ -95,6 +95,7 @@ It takes **any animal's body, or a giant insect's, whole**: fresh, rotten or dri
 - **A visitor or a freed prisoner who saw it tells their side** once they have left. A side at peace thinks less of you, and far less if the dead
   were its own. A letter tells you when it gets out. Somebody who saw nothing never finds out: the meal bears no mark.
 - **A grave costs only land and a day.** The meal is no better for it.
+- **A neural stack comes out first**, with Altered Carbon 2, and lies beside the works with the person whole in it.
 - **To have none of it**, switch off **The bone works may take the human dead** in D'thorga Framework's settings, under Machines and power.
 - **A bill made before Chemistry 0.44.0 has no tick.** Remove it and add it again.
 

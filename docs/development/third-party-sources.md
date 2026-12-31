@@ -44,7 +44,7 @@ Written by hand: the table below lists a mod once one of ours names it.
 <!-- generated: table third-party-sources -->
 Generated from each mod's own files and `config/source-repos.json` by `python scripts/doc-tables.py --write`: change those files, not this table.
 
-73 mods: 36 with public source, 11 with source only in the mod's own folder, 1 with a repository of documents only, 21 with none found, 4 not installed here. The sources were last looked up on 2026-12-29.
+74 mods: 36 with public source, 12 with source only in the mod's own folder, 1 with a repository of documents only, 21 with none found, 4 not installed here. The sources were last looked up on 2026-12-31.
 
 | Mod | Used by | Which of ours | Its source | Licence | Last updated | Report a fault | Guides and notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -88,6 +88,7 @@ Generated from each mod's own files and `config/source-repos.json` by `python sc
 | [GTek's Vehicles - Oshkosh L-ATV](https://steamcommunity.com/sharedfiles/filedetails/?id=3319106730) | 1 | D'thorga Vehicles | none found | none found | 2026-12-27 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3319106730) | - |
 | [Hemofungus](https://steamcommunity.com/sharedfiles/filedetails/?id=3259446830) | 1 | D'thorga Factory Additions | none found | none found | 2025-06-19 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3259446830) | - |
 | [HUMVEE](https://steamcommunity.com/sharedfiles/filedetails/?id=3824413979) | 1 | D'thorga Vehicles | none found | none found | 2026-10-24 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3824413979) | - |
+| [Implants Ripper](https://steamcommunity.com/sharedfiles/filedetails/?id=3801329151) | 1 | D'thorga Patches | in the mod's own folder | none found | 2026-10-16 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3801329151) | its RipperBlacklistDef is the author's own way for another mod to name implants its machines must leave |
 | [Medicines+](https://steamcommunity.com/sharedfiles/filedetails/?id=2878860499) | 1 | D'thorga Factory Additions | none found | none found | 2026-11-05 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=2878860499) | - |
 | [More Injuries (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185) | 1 | D'thorga Medical | [frederik-hoeft/rimworld-more-injuries](https://github.com/frederik-hoeft/rimworld-more-injuries) | GPL-3.0 | 2025-08-22 | [GitHub issues](https://github.com/frederik-hoeft/rimworld-more-injuries/issues) | - |
 | [Nice Research Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3773496046) | 1 | D'thorga Patches | none found | none found | 2026-11-09 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3773496046) | - |

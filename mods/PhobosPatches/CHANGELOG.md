@@ -6,6 +6,26 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.75.0] - 2027-01-01 - Draft
+
+A temporary fix for a fault in Implants Ripper by MaoSaur (docs/development/temporary-patches.md, row 37), on the owner's word of 1 Jan 2027: "it needs to be examined and patched". Its author is active, so the fix comes out when theirs does. How it is mended is the agent's choice, for the owner to revise. Needs D'thorga Framework 0.1060.0. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **With Implants Ripper and Altered Carbon 2, the necro-ripper no longer destroys the person in a neural stack** (temporary, until its author fixes it). Their stack comes out whole and lies beside the machine before the body is used. Before, the person was gone for good. In their place came either nothing, or a stack holding a stranger the game had made up.
+- **If a stack will not come out, the body does.** The necro-ripper puts it down, forbids it and tells you.
+- **The implants ripper, the one for living people, leaves neural stacks alone.** It destroyed them in the same way, and killed whoever it took one from. To take a stack from somebody living, use Altered Carbon's own operation.
+
+### Added
+
+- **Search the scrap**: a button on the necro-ripper, there only if it seems to have destroyed the stacks of your own people before this version. A letter names them. Choose somebody, and their neural stack is laid beside the machine with the person whole in it.
+
+### Save compatibility
+
+- Safe to add or remove at any time. It saves one short list: whom Search the scrap may still find.
+- **A stack the necro-ripper gave you before this version may hold a made-up stranger.** Nothing marks which, so they are left as they are.
+- **Search the scrap looks once, in the first hour of play.** It finds only your own people, and only while the game still remembers them.
+
 ## [0.74.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1045.0 for these bills. Bomb cases from billet: this mod's part of slice hm-s8.4 (docs/development/machines-and-chemistry/arc-furnace-and-press.md), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press". No setting is added, removed or given a new default.

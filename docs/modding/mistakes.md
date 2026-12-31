@@ -14,6 +14,7 @@ still waiting to be fixed when written up here.
 | The wrong text, with blank placeholders, in a letter or message | Two language entries with the same key | One key, one text; prefix every key with your mod's name |
 | After a load, a thing on the world map sits in the middle of the screen and follows the camera | Its place was worked out during `PostLoadInit` from another object's `DrawPos`, which is still (0, 0, 0) then | Read other objects at the first tick; while loading, use the tile's centre |
 | Something that was under way when the game was saved has ended by the time it has loaded | A check hung on a method that also runs while a save loads, when nothing stands on the map | Leave the check out until `Current.ProgramState` is `Playing` |
+| Your machine takes an implant out of somebody, and what it held is gone or belongs to a stranger | A new item was made from `spawnThingOnRemoved`, and only the old one held anything | Ask the implant's own mod to take it out |
 | "Game over" a few seconds after a load, with the whole colony alive | A pawn changed faction while the save loaded, and the game counted colonists before any stood on a map | Change no pawn's faction until `Current.ProgramState` is `Playing` |
 | Something works until a save is loaded, then quietly forgets | A field with no `Scribe` line | Add the `Scribe` line in `ExposeData` |
 | "Collection was modified; enumeration operation may not execute" | A list changed while `foreach` went through it | Loop by index, or loop over a copy |
@@ -644,6 +645,21 @@ set up before it. If you must read a place while loading, use the tile's centre 
 
 **Ours:** a fault in Vehicle Framework, patched by D'thorga Patches (23 Dec 2026): an aircraft flying to a caravan was restarted during
 `PostLoadInit` from a place mixed with the caravan's, and sank a little further into the planet at every load.
+
+## An implant that holds something, made new by your machine
+
+**What you see.** Your machine takes the implants out of a body. A bionic arm comes out as it should. An implant that held something of its own, such as Altered
+Carbon 2's neural stack with a whole person in it, comes out empty, or holding somebody nobody has ever met. The one who was in it is gone for good.
+
+**Why.** `HediffDef.spawnThingOnRemoved` names a kind of item, not this one. `ThingMaker.MakeThing(hediff.def.spawnThingOnRemoved)` makes a new one straight
+from the factory. For an arm that is the same thing. For a stack, whatever the hediff itself held stays on the hediff, and is destroyed with the body. A mod that never
+expects an empty item may even fill it for you, which is where the stranger comes from.
+
+**The fix.** Before you use up a body, let an implant that is more than an item leave by its own mod's way: look for a hediff whose class is not the game's own, and
+call what that mod calls, or leave it out. With D'thorga Framework, `NeuralStacks.KeepFrom(pawn, map, cell, "my machine")` does it for neural stacks and does nothing when there are none.
+**Better still, offer a list others can add to**, as Implants Ripper does with its `RipperBlacklistDef`: then another mod can say "not this one" with four lines of XML.
+
+**Seen in** another author's mod, patched by D'thorga Patches, and in our own bone works, which cooked the stack with the rest (both 1 Jan 2027).
 
 ## A check that also runs while the save loads
 

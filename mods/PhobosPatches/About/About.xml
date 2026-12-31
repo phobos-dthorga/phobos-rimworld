@@ -4,7 +4,7 @@
   <name>D'thorga Patches</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.74.0</modVersion>
+  <modVersion>0.75.0</modVersion>
   <description>Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It replaces D'thorga Vehicle Patches and D'thorga Missile Patches: switch those off when you switch this on.
 
 Harrier VTOL Attack Aircraft:
@@ -81,6 +81,10 @@ Altered Carbon 2: ReSleeved:
 
 A needlecast under way when you save carries on when you load. Before, loading the save could end it: the caster woke up at home, with needlecasting sickness, and the far body was left behind.
 
+Implants Ripper, with Altered Carbon 2:
+
+The necro-ripper gives back a dead person's neural stack, whole, before it uses the body. Before, the person was destroyed, and sometimes a stack with a made-up stranger in it came out. The ripper for living people leaves neural stacks alone.
+
 Needs Harmony and D'thorga Framework. Load it after the mods it patches. It does nothing if none of them is active.
 
 Community-created content by House D'thorga (also spelt dthorga). Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
@@ -132,6 +136,7 @@ Community-created content by House D'thorga (also spelt dthorga). Portions of th
     <li>andromeda.niceresearchtab</li>
     <li>Mortis.ApexMechanoids</li>
     <li>hlx.UltratechAlteredCarbon</li>
+    <li>MaoSaur.ImplantsRipper</li>
     <li>Srxf.DeadManSwitch.Legion</li>
     <li>dubwise.rimefeller</li>
     <li>Dubwise.DubsBadHygiene</li>

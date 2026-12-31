@@ -79,9 +79,12 @@ The parts, grouped by kind. Each names its folder (`mods/PhobosPatches/Mods/<Fol
   hands its own loop the map's repair stations instead (`RepairStationSearch`).
 - **Row 36, Altered Carbon 2.** Its check of a needlecast's connection also runs while a save loads, when the matrix is not on the
   map yet, and ends the cast. A prefix leaves that check out until the game is running (`CastsKeptWhileLoading`).
+- **Row 37, Implants Ripper with Altered Carbon 2.** Its necro-ripper destroys the person in a neural stack with the body. A prefix
+  has D'thorga Framework's `NeuralStacks` take the stack out first, and a Def of the author's own kind keeps both its machines from
+  making one (`StacksKeptFromTheRipper`). The colony's own already lost are listed once and given back by a button.
 
 Rows 13, 17, 19, 20, 22, 30 and 36 stand down by themselves, in effect, once the fault is fixed; rows 3, 4, 6 and 16 only in part; rows 2,
-7, 14, 15 and 23 need a check after each update ([register](../temporary-patches.md)). Rows 8 to 12, 18, 21 and 24 belong to
+7, 14, 15, 23 and 37 need a check after each update ([register](../temporary-patches.md)). Rows 8 to 12, 18, 21 and 24 belong to
 [Factory Additions](factory.md) and D'thorga Framework.
 
 ### Fixes our own design needs (permanent)
@@ -234,7 +237,7 @@ recharger's battery and taper are authored; dodge and hover limits are the Frame
 | `PhobosPatches.Classical` | `RaidOrdersOnLoad` |
 | `PhobosPatches.NiceResearchTab` | `ResearchUnlocksGuard` |
 | `PhobosPatches.ApexMechanoids` | `RepairStationSearch` (0.57.0) |
-| `PhobosPatches.AlteredCarbon` | `CastsKeptWhileLoading` (0.69.0) |
+| `PhobosPatches.AlteredCarbon` | `CastsKeptWhileLoading` (0.69.0), `StacksKeptFromTheRipper` (0.75.0) |
 | `PhobosPatches.Outposts` | `ConvoyOutpostRefusal` |
 | `PhobosPatches.Biotech` | `MechCharging`, `RechargerRealPower`, `StatWorker_PhobosRechargerDraw`, `PhobosMechChargingRulesDef` |
 
@@ -331,7 +334,7 @@ package ID: `potemkinvillager.av8bharrier`, `.mi24hindhelicopter`, `.mongooseatt
 `.ea6bprowler`; `z3nt3.uh60blackhawk`, `z3nt3.c17globemaster`; `RimThunder.Core`; `SmashPhil.VehicleFramework`;
 `MK.SpaceshipTurretHull` with `CETeam.CombatExtended`; `CETeam.CombatExtended` (Simple Sidearms by name); `AOBA.Framework`;
 `kazepsi.irbm` (Dubs Rimatomics, RimPacts, Biotech and D'thorga Medical by name); `wowgag.RimPacts`;
-`ninagoblin.visitsettlements`; `OskarPotocki.VFE.Classical`; `andromeda.niceresearchtab`; `Mortis.ApexMechanoids`; `hlx.UltratechAlteredCarbon`; Vanilla Expanded Framework with Vehicle
+`ninagoblin.visitsettlements`; `OskarPotocki.VFE.Classical`; `andromeda.niceresearchtab`; `Mortis.ApexMechanoids`; `hlx.UltratechAlteredCarbon`, alone and with `MaoSaur.ImplantsRipper`; Vanilla Expanded Framework with Vehicle
 Framework (outposts); `ludeon.rimworld.biotech`; `dubwise.rimefeller` with Biotech; and `vanillaexpanded.vnutriente` with `Dubwise.DubsBadHygiene`.
 
 ## Performance

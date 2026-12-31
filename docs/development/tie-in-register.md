@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **136 tie-in folders across eleven mods** (recounted 31 Dec 2026: Vehicles 37, Patches 37, Factory Additions 16, Framework 16,
-  Medical 8, Farming 2, Chemistry 5, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 180 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **137 tie-in folders across eleven mods** (recounted 1 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 16,
+  Medical 8, Farming 2, Chemistry 5, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 181 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -261,6 +261,7 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | Nice Research Tab (`andromeda.niceresearchtab`) | A lock and blank removal around its cached unlock list (**fault**) | C# | `Mods/NiceResearchTab/1.7` |
 | Apex Mechanoids (`Mortis.ApexMechanoids`) | Its search for a mech's repair station goes through the stations, not every building (0.57.0; **fault**, temporary) | C# | `Mods/ApexMechanoids/1.7` |
 | Altered Carbon 2: ReSleeved (`hlx.UltratechAlteredCarbon`) | A needlecast under way in a save is not ended while that save loads (0.69.0; **fault**, temporary, [row 36](temporary-patches.md)) | C# | `Mods/AlteredCarbon/1.7` |
+| Implants Ripper (`MaoSaur.ImplantsRipper`), with Altered Carbon 2 | The necro-ripper gives a dead person's neural stack back whole; neither of its machines makes one of its own; the colony's own lost before are given back (0.75.0; **fault**, temporary, [row 37](temporary-patches.md)) | C#, one Def of theirs | `Mods/ImplantsRipper`, with `Mods/AlteredCarbon/1.7` |
 | Biotech (`ludeon.rimworld.biotech`) | Mech rechargers draw real power by the mech's body size (a setting, off) | XML + C# | `Mods/Biotech` |
 | Fortified Features Framework (`AOBA.Framework`) | Haulers keep its drone platforms, and mechanitors its store-carrying mechanoids, topped up with steel (0.22.0, mechanoids with Framework 0.135.0; a `PhobosTopUpDef` naming three members of its platform comp, read by D'thorga Framework) | XML, by name | `Mods/Fortified` |
 | Vanilla Expanded Framework outposts + Vehicle Framework | Refuses founding an outpost from a caravan holding a vehicle (a setting) | C# | `Mods/Outposts` |

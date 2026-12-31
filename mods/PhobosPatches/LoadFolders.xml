@@ -63,6 +63,8 @@
     <li IfModActive="Mortis.ApexMechanoids">Mods/ApexMechanoids/1.7</li>
     <!-- Temporary: a needlecast under way in a save is not ended while that save loads (docs/development/temporary-patches.md, row 36). -->
     <li IfModActive="hlx.UltratechAlteredCarbon">Mods/AlteredCarbon/1.7</li>
+    <!-- Temporary: Implants Ripper's machines leave neural stacks alone, and the assembly above takes them out whole (docs/development/temporary-patches.md, row 37). -->
+    <li IfModActiveAll="MaoSaur.ImplantsRipper,hlx.UltratechAlteredCarbon">Mods/ImplantsRipper</li>
     <li IfModActiveAll="OskarPotocki.VanillaFactionsExpanded.Core,SmashPhil.VehicleFramework">Mods/Outposts</li>
     <li IfModActiveAll="OskarPotocki.VanillaFactionsExpanded.Core,SmashPhil.VehicleFramework">Mods/Outposts/1.7</li>
     <!-- 0.54.0: Vehicle Framework aircraft in flight can help RimMarket's ambushed trade convoys (a bridge, not a fault). -->

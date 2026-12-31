@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The necro-ripper and neural stacks (Patches 0.75.0). -->
+  <PhobosPatches_RipperStackStuck>{DEAD}'s neural stack would not come out, so the necro-ripper put the body back. Take the stack out by hand, then allow the body again.</PhobosPatches_RipperStackStuck>
+  <PhobosPatches_RipperLostTitle>Neural stacks in the scrap</PhobosPatches_RipperLostTitle>
+  <PhobosPatches_RipperLostText>Some of our dead have no body left, and nobody ever took out their neural stack. Their minds may still be whole, somewhere in the necro-ripper's scrap:\n\n{NAMES}\n\nSelect the necro-ripper and press "Search the scrap" to look for them.</PhobosPatches_RipperLostText>
+  <PhobosPatches_RipperSearch>Search the scrap</PhobosPatches_RipperSearch>
+  <PhobosPatches_RipperSearchDesc>Look through this machine's scrap for the neural stack of one of our dead whose body is gone. What is found is laid beside the machine, with the person whole in it.</PhobosPatches_RipperSearchDesc>
+  <PhobosPatches_RipperSearchFor>{DEAD} (died {AGO} ago)</PhobosPatches_RipperSearchFor>
+  <PhobosPatches_RipperSearchNone>Nobody is left to look for</PhobosPatches_RipperSearchNone>
+  <PhobosPatches_RipperFound>{DEAD}'s neural stack was in the scrap, whole.</PhobosPatches_RipperFound>
+  <PhobosPatches_RipperNotFound>{DEAD}'s neural stack could not be found.</PhobosPatches_RipperNotFound>
+</LanguageData>

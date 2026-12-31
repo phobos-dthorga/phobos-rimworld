@@ -7,7 +7,7 @@ Fixes and patches for other authors' mods, each switched on only while that mod 
 Helicopters: AH-64 Apache, Ka-52 Alligator and AH-1W SuperCobra** and **Transport Aircraft: C-130 Hercules** by potemkinvillager, **UH-60M Black
 Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr (its 1.7 fork by 49C-10), **RimPacts**, **RimMarket**, **Visit
 Settlements** by Nina.Goblin, **Vehicle Framework**, **Vanilla Expanded Framework**'s outposts, **Vanilla Factions Expanded -
-Classical**, **Nice Research Tab** by Andromeda, **Apex Mechanoids** by Mortis, **Altered Carbon 2: ReSleeved** by Helixien, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
+Classical**, **Nice Research Tab** by Andromeda, **Apex Mechanoids** by Mortis, **Altered Carbon 2: ReSleeved** by Helixien, **Implants Ripper** by MaoSaur, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
 by PeteTimesSix), and RimThunder's heavy casting at The Dead Man's Switch's rotary forger. It also covers the **EA-6B Prowler**'s
 munitions, **Biotech**'s mech rechargers, **The Dead Man's Switch**'s drone platforms, **Rimefeller**'s autoclaves and **Vanilla
 Nutrient Paste Expanded**'s drippers.
@@ -15,7 +15,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/archive/mod-consolidation.md)).
 
-Version 0.74.0, built 31 December 2026 for House D'thorga.
+Version 0.75.0, built 1 January 2027 for House D'thorga.
 
 **How to play with it is in the player guide's [Patches chapter](../../docs/player-guide/patches.md).**
 
@@ -119,6 +119,7 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
 - **Apex Mechanoids**: its search for a mech's repair station looks only at the repair stations, so a big base with many mechs runs
   a little faster (temporary).
 - **Altered Carbon 2: ReSleeved**: a needlecast under way when you save carries on when you load (temporary).
+- **Implants Ripper** with Altered Carbon 2: the necro-ripper gives a dead person's neural stack back whole instead of destroying it (temporary).
 - **Vehicle Framework**: fires a vehicle could never put out are put out, repairs and upgrades show a progress bar, a vehicle
   saved mid-burst keeps itself, its crew and its cargo, and an aircraft flying to a caravan keeps its place on the world map when
   a save is loaded (all temporary). **With Vanilla Expanded Framework**, a caravan with vehicles can't found an outpost and lose

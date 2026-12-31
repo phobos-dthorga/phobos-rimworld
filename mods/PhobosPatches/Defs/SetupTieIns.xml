@@ -158,6 +158,12 @@
   </Phobos.Framework.Setup.PhobosTieInDef>
 
   <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesImplantsRipper</defName>
+    <description>The necro-ripper gives a dead person's neural stack back whole, instead of destroying the person in it.</description>
+    <packageIds><li>MaoSaur.ImplantsRipper</li><li>hlx.UltratechAlteredCarbon</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_PatchesBiotech</defName>
     <description>If you turn it on in our settings, mech rechargers draw power by the size of the mech charging, not one flat figure.</description>
     <packageIds><li>ludeon.rimworld.biotech</li></packageIds>

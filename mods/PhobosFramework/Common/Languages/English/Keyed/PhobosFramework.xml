@@ -451,4 +451,6 @@
   <PhobosFramework_CareChoiceSetsAll>Sets {COUNT} people at once: everybody selected who has this choice.</PhobosFramework_CareChoiceSetsAll>
   <PhobosFramework_CareChoiceAsGroupNow>as their group: {CHOICE}</PhobosFramework_CareChoiceAsGroupNow>
   <PhobosFramework_CareChoiceAsGroup>as their group</PhobosFramework_CareChoiceAsGroup>
+  <!-- A mind kept in a neural stack, taken out before a machine uses the body up (Framework 0.1060.0; Altered Carbon 2 only). -->
+  <PhobosFramework_StackKept>{DEAD}'s neural stack came out whole before the body was used, and lies beside the machine.</PhobosFramework_StackKept>
 </LanguageData>

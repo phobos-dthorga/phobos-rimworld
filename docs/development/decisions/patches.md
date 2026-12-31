@@ -135,6 +135,8 @@ without naming who made it. A later row that overturns an earlier one says so. A
 | 23 Nov | Nice Research Tab: this guard, no report | owner | offered once; owner chose | [tp], Temporary: comes out when the author fixes it |
 | 5 Dec | Apex Mechanoids: patch its repair station search, though its author is active | owner | constant lag | [tp], Temporary: comes out when the author fixes it |
 | 29 Dec | Altered Carbon 2: keep a needlecast through a load, though its author is active; a report drafted | owner | casts over our links need it | [tp], Temporary: comes out when the author fixes it |
+| 1 Jan 2027 | Implants Ripper: patch the necro-ripper so a neural stack comes out whole | owner | it destroys people | [tp], Temporary: comes out when the author fixes it |
+| 1 Jan 2027 | The living ripper leaves stacks alone; the necro-ripper always gives one back whole; the colony's own already lost are given back once | agent choice | taking a stack kills, and a lost person is no fair price for scrap | [tp], Temporary: comes out when the author fixes it |
 | 13 Nov | AD14: patch IRBM's CIWS for CE shells, temporary, setting on | owner | IRBM looks quiet | [ad], Questions for the owner |
 | 17 Nov | Countermeasures automatic on the world map, plus a Harrier map button | owner's card | — | [ad], Built: the aircraft batch (17 Nov 2026) |
 | 22 Nov | Vehicles' own route through a strike (NK1-NK6), as one piece | owner's card | — | [nk], The owner's answers (cards, 22 Nov 2026) |

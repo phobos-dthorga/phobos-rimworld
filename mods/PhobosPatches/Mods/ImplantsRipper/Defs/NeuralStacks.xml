@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Temporary (docs/development/temporary-patches.md, row 37). Implants Ripper's own list of what its machines must not take, given Altered Carbon 2's two
+       neural stacks. Without it each machine makes an active stack with nobody in it, which Altered Carbon fills with a made-up stranger. The person's own stack
+       is taken out by D'thorga Patches before the necro-ripper uses the body up; the living keep theirs, for taking it out kills. -->
+  <ImplantsRipper.RipperBlacklistDef>
+    <defName>PhobosPatches_NeuralStacksAreNotImplants</defName>
+    <blacklistedHediffDefs>
+      <li>AC_NeuralStack</li>
+      <li>AC_ArchotechStack</li>
+    </blacklistedHediffDefs>
+  </ImplantsRipper.RipperBlacklistDef>
+</Defs>

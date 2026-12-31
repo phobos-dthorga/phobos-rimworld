@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1060.0] - 2027-01-01 - Draft
+
+A mind kept in a neural stack is taken out before a machine uses the body up. Found while mending the same fault in another author's machine for D'thorga Patches 0.75.0 (docs/development/temporary-patches.md, row 37), on the owner's word of 1 Jan 2027. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A bone works no longer destroys the person in a neural stack**, with Altered Carbon 2. The stack comes out whole and lies beside the works before the body goes in. Before, it was cooked with the rest.
+
+### For modders
+
+- **NeuralStacks.KeepFrom** takes a dead person's neural stack out whole and lays it down where you say. Call it before your machine uses up a human body. NeuralStacks.In says whether a body holds one. Without Altered Carbon 2 both do nothing.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.1059.0] - 2027-01-01 - Draft
 
 Survey flights, and one list of everybody who can survey an area: slice pr-s4 and this mod's part of slice pr-s3 and of slice pr-s5 (docs/development/world/prospecting.md, PR8, PR10 and PR11), on the owner's cards of 1 Jan 2027: all four wide orders. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

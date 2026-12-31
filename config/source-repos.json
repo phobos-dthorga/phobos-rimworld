@@ -1,7 +1,7 @@
 {
   "format": 1,
   "description": "Where the public source of each mod this project ties into lives, from phobos-modkit's rimworld-sources. A repository counts as confirmed only when an About.xml in it names the mod's package ID. Read a mod's source here before decompiling it (AGENTS.md). A row's \"notes\" (guide, licence, report, source, note) are written by hand and kept; everything else is the tool's.",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "mods": {
     "adaptive.storage.framework": {
       "name": "Adaptive Storage Framework",
@@ -779,6 +779,29 @@
         "checked": "2026-12-27"
       },
       "checked": "2026-12-27"
+    },
+    "maosaur.implantsripper": {
+      "name": "Implants Ripper",
+      "package_id": "maosaur.implantsripper",
+      "workshop_id": "3801329151",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 12,
+      "updated": "2026-10-16",
+      "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-31"
+      },
+      "checked": "2026-12-31",
+      "notes": {
+        "note": "its RipperBlacklistDef is the author's own way for another mod to name implants its machines must leave"
+      }
     },
     "mk.spaceshipturrethull": {
       "name": "Spaceship Turret Hull",
