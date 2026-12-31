@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "sq",
+    "title": "Companion Squared, a phone app for the Companion",
+    "records": [
+      "docs/development/tools-and-code/companion-squared.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "sq-s1",
+      "name": "A trial, thrown away after: a bare Android app reaches this PC by a relay, by Tailscale and by the same Wi-Fi, on mobile data, and a note sent by the PC is tried on a sleeping phone. What it measures goes in the record",
+      "state": "firm",
+      "go": "waits",
+      "waits": ["The owner's yes to installing Rust's Android parts and Android platform 36 on the PC"]
+    },
+    {
+      "id": "sq-s2",
+      "name": "The tool kit's phone summary: what needs the person, sessions, the line, the night and the PC, made only from reports marked reads, with a fixed size at most and no paths",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["SQ5-SQ8"],
+      "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/phone_summary.py"}]
+    },
+    {
+      "id": "sq-s3",
+      "name": "The Companion stays by the clock when its window is closed, by a setting, and an update still arrives. Useful with no phone",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["SQ28-SQ30"],
+      "touches": [{"repository": "phobos-companion", "path": "src-tauri/src/updates.rs"}, {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"}]
+    },
+    {
+      "id": "sq-s4",
+      "name": "The door and pairing: a phone is let in by a code read from the PC and a yes at the PC, has a key of its own, and is removed by one press. Off until switched on",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sq-s1", "sq-s2", "sq-s3"],
+      "rows": ["SQ9-SQ14", "SQ27"],
+      "touches": [{"repository": "phobos-companion", "path": "src-tauri/core/src/online.rs"}, {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"}, {"repository": "phobos-companion", "path": "docs/privacy.md"}, {"repository": "phobos-companion", "path": "AGENTS.md"}]
+    },
+    {
+      "id": "sq-s5",
+      "name": "The Android app, look only: does anything need me, sessions now, the night's story and the PC itself, with honest words when the PC is asleep or silent",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sq-s4"],
+      "rows": ["SQ1-SQ4", "SQ24-SQ25", "SQ34-SQ35"]
+    },
+    {
+      "id": "sq-s6",
+      "name": "Answering Decisions from the phone: two taps, refused if the question changed or was answered meanwhile, and the PC keeps which phone gave it",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sq-s5"],
+      "rows": ["SQ15-SQ23"],
+      "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/decisions.py"}]
+    },
+    {
+      "id": "sq-s7",
+      "name": "Notes to the phone with quiet hours, and a setting for what a locked phone may show, starting at how many",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sq-s5"],
+      "waits": ["The owner's answer to the card sq-notes-route in phobos-companion"],
+      "rows": ["SQ31-SQ33"]
+    },
+    {
+      "id": "sq-s8",
+      "name": "The sealed note: the same summary, locked on the PC and left in storage the person owns, read while the PC is off",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sq-s5"],
+      "rows": ["SQ26"]
+    },
+    {
+      "id": "sq-s9",
+      "name": "Handing the Android app out: a signed file on GitHub, Google's registration, the Guide and the privacy page. The owner alone makes and holds the app's key",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sq-s6"],
+      "waits": ["The owner's answer to the card sq-android-register in phobos-companion"]
+    },
+    {
+      "id": "sq-s10",
+      "name": "The iPhone, by the way the card sq-iphone-route chooses",
+      "state": "sketch"
+    },
+    {
+      "id": "sq-s11",
+      "name": "The dragon on the phone's home screen, showing how the PC is",
+      "state": "sketch"
+    },
+    {
+      "id": "sq-s12",
+      "name": "A few presses from the phone, and a message left for a session",
+      "state": "sketch"
+    },
+    {
+      "id": "sq-s13",
+      "name": "Open in Claude, for talking to one session, and sending a question to the phone as a second choice while away",
+      "state": "sketch"
+    }
+  ]
+}
