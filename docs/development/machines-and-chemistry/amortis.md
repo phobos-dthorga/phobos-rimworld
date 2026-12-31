@@ -117,6 +117,33 @@ The owner, 31 Dec 2026: "given all that, we have some very interesting gameplay 
 4. **Reclamation.** It buys what is written off: wrecks, waste, dead machines and, by the player's own order only, the dead. The price is always fair.
 5. **The last clause.** A long ending: expose the company, buy it, or become it, with the colony's client towns signing the colony's terms.
 
+### How the company is found: a signal nobody can explain
+
+The owner, 31 Dec 2026: "Love the unexplained signal idea, add it to the record" [O]. The idea was a signal, then a shape that crosses the sky on a schedule, then a polite message saying that the colony
+stands on one of its assets. How it is found, below, is the agent's answer to their next question, and all of it is [A].
+
+**Every Amortis machine has a sealed box that is on no plan.** It sends the machine's running hours up to something in orbit. So the signal is an invoice about you, and not a riddle from the stars: the
+great telescopes have that one already (HT14, "The signal nobody can explain" in the guide), and the two must never be taken for each other. This one needs a name of its own in the game.
+
+| With | It is found by | It tells |
+| --- | --- | --- |
+| No radio at all | A builder opens a machine for its turnaround and finds a box with its own aerial | It is in the machine |
+| Any radio station | A short chirp at regular times, only while the machine runs | It is on your land |
+| An intercept desk | Regular traffic of a net that belongs to no faction | Who it is not |
+| Direction finding | The chirp lies towards your own works; the answer's bearing creeps across the sky | It is overhead, and moves |
+| A long-range radar with space surveillance | Something large passes on the same schedule, with no holder listed | Where it is |
+| A great telescope | Far more replies than your machines could call for | How many others there are |
+| A satellite of your own | It passes near enough for a picture | What it looks like |
+| People | A trader in orbit falls silent when asked; a town that once worked such machines knows the box | What others did about it |
+
+- **Four steps**: heard (something sends), timed (it comes back), placed (it is in orbit), named (Amortis). **Any two clues that fit together are enough**, so no machine of the player's is the key.
+- **Honest data, no dice**: it has one true orbit, and is heard when it is overhead by whoever has the ears for it.
+- **Looking pays, and not looking costs only that**: whoever finds it first deals with it from strength, on better terms. Otherwise it writes first, once the colony is worth the postage, as an ordinary
+  incident any storyteller may pick.
+- **Then the first choice: leave the box, cut it out, or feed it lies.** Each has something to be said for it, and none is needed to run the machine.
+- **There already** (the guide): the desk, bearings, the radar, the telescopes, satellites that take pictures. **New**: the box, the chirp, and the station with its orbit. **To check first**: which of
+  those tools can take a sender in orbit, what a world without Odyssey shows, and that the box adds nothing worth measuring to a machine's cost.
+
 **The rules the design must keep:**
 
 - **Opportunities and rewards, never sealed gates** [O]. Nothing that works today, and no machine of either wave, ever needs a signature.
