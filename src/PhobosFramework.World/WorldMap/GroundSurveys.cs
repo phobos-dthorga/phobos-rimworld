@@ -5,12 +5,13 @@ using Verse;
 
 namespace Phobos.Framework.WorldMap;
 
-/// <summary>How a tile's ground came to be surveyed: by a caravan stopping there, from an aircraft passing over, or by a satellite's picture.</summary>
+/// <summary>How a tile's ground came to be surveyed: by a caravan stopping there, from an aircraft passing over, by a satellite's picture, or (0.1061.0) from a town's survey sheet.</summary>
 public enum GroundSurveyWay
 {
     OnFoot,
     FromTheAir,
     FromOrbit,
+    FromSheet,
 }
 
 /// <summary>Who keeps which ground the colony has surveyed: the mod that shows the figures registers one (D'thorga Industry).</summary>

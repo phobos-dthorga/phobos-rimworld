@@ -15,7 +15,8 @@ namespace Phobos.Industry.Prospecting;
 /// <param name="Ratio">How much beside ordinary ground, 1 for ordinary: what finds are put in order by.</param>
 /// <param name="Figure">The exact figure: an ore's share of all ore here, or a seam's kilograms.</param>
 /// <param name="Lumps">For an ore, all ore lumps for every 10,000 cells here; else 0.</param>
-public readonly record struct ProspectReading(double Ratio, double Figure, double Lumps)
+/// <param name="Deep">About how much of it a survey truck read deep under the tile (0.23.0); 0 where none did.</param>
+public readonly record struct ProspectReading(double Ratio, double Figure, double Lumps, int Deep = 0)
 {
     public GroundGrade Grade => ProspectRule.Grade(Ratio);
 }
@@ -31,7 +32,7 @@ public abstract class ProspectResource
 
     /// <summary>Everything there is to look for: what pits dig first, then the ores by name.</summary>
     public static IReadOnlyList<ProspectResource> All => all ??= PitGround.Kinds.Select(static kind => (ProspectResource)new SeamResource(kind))
-        .Concat(GroundSheets.OreNames.Select(static name => DefDatabase<ThingDef>.GetNamedSilentFail(name)).OfType<ThingDef>().Distinct().OrderBy(static def => def.label)
+        .Concat(GroundSheets.OreNames.Select(static name => DefDatabase<ThingDef>.GetNamedSilentFail(name)).OfType<ThingDef>().Concat(DeepGround.Ores).Distinct().OrderBy(static def => def.label)
             .Select(static def => (ProspectResource)new OreResource(def))).ToList();
 
     /// <summary>By its saved name; null for one whose mod is gone.</summary>
@@ -48,6 +49,17 @@ public abstract class ProspectResource
 
     /// <summary>What a tile holds of it, whoever knows; a caller shows it only of ground that is known.</summary>
     public abstract ProspectReading Read(PlanetTile tile);
+
+    /// <summary>Whether it only ever lies deep under the ground, where nobody sees it from above or on foot (0.23.0).</summary>
+    public virtual bool OnlyDeep => false;
+
+    /// <summary>What is known of a tile that somebody has seen: what it holds, with what was read deep under it (PR14).</summary>
+    public ProspectReading Known(PlanetTile tile)
+    {
+        ProspectReading reading = Read(tile);
+        return DeepGround.Known(tile) is { Units: > 0 } deep && deep.Ore == Good
+            ? reading with { Deep = deep.Units, Ratio = System.Math.Max(reading.Ratio, deep.Units / DeepGround.Ordinary(Good)) } : reading;
+    }
 
     /// <summary>Whether a tile could well hold it, by what anybody can see from the map: never by the seed's own word (PR5).</summary>
     public abstract bool Could(PlanetTile tile);
@@ -78,6 +90,8 @@ public abstract class ProspectResource
 
         public OreResource(ThingDef good) : base("ore:" + good.defName, good) => ordinary = GroundSheets.OrdinaryShare(good.defName);
 
+        public override bool OnlyDeep => ordinary <= 0.0;
+
         internal ProspectReading From(GroundOreReading ores)
         {
             double share = ores.ShareOf(Good.defName);
@@ -90,8 +104,10 @@ public abstract class ProspectResource
 
         public override string Exact(in ProspectReading reading)
         {
+            string deep = reading.Deep > 0 ? "PhobosProspect_ExactDeep".Translate(reading.Deep.ToString("N0").Named("UNITS")).Resolve() : "";
+            if (deep.Length > 0 && ProspectRule.Grade(ProspectRule.OreRatio(reading.Lumps, reading.Figure, ordinary)) == GroundGrade.None) return deep;
             int size = Find.World.info.initialMapSize.x;
-            return "PhobosProspect_ExactOre".Translate(((float)reading.Figure).ToStringPercent("F0").Named("SHARE"),
+            return (deep.Length > 0 ? deep + "; " : "") + "PhobosProspect_ExactOre".Translate(((float)reading.Figure).ToStringPercent("F0").Named("SHARE"),
                 ProspectRule.OnMap(reading.Lumps, reading.Figure, (double)size * size).ToString("0").Named("LUMPS")).Resolve();
         }
     }

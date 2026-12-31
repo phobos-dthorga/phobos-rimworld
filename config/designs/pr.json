@@ -165,11 +165,18 @@
     "PR12"
    ],
    "touches": [
-    "src/PhobosIndustry/Prospecting/",
+    "src/PhobosIndustry/Prospecting/SurveySheets.cs",
+    "src/PhobosIndustry/Rules/SheetRule.cs",
     "record: docs/development/world/prospecting.md"
    ],
    "after": [
     "pr-s1"
+   ],
+   "built": [
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.23.0"
+    }
    ]
   },
   {
@@ -184,11 +191,17 @@
     "PR13"
    ],
    "touches": [
-    "src/PhobosIndustry/Prospecting/",
+    "src/PhobosIndustry/Prospecting/GroundEstimates.cs",
     "record: docs/development/world/prospecting.md"
    ],
    "after": [
     "pr-s1"
+   ],
+   "built": [
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.23.0"
+    }
    ]
   },
   {
@@ -203,12 +216,23 @@
     "PR14"
    ],
    "touches": [
+    "src/PhobosFramework.World/WorldMap/DeepGround.cs",
     "src/PhobosFramework.Vehicles/Service/RoadWork.cs",
     "src/PhobosIndustry/Prospecting/",
     "record: docs/development/world/prospecting.md"
    ],
    "after": [
     "pr-s1"
+   ],
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1061.0"
+    },
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.23.0"
+    }
    ]
   },
   {

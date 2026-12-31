@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Survey sheets by the mail (D'thorga Industry 0.23.0; docs/development/world/prospecting.md, PR12). Prices, sizes and hours are in src/PhobosIndustry/Rules/SheetRule.cs. The words
+    are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosIndustry_BuySurveySheet</defName>
+    <label>survey sheet</label>
+    <description>A town's exact survey of the ground its people hold, paid for when you send for it.</description>
+    <workerClass>Phobos.Industry.Prospecting.SatelliteMailBuySheet</workerClass>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <uncounted>true</uncounted>
+    <bringsCloser>false</bringsCloser>
+    <perTown>true</perTown>
+    <order>210</order>
+    <iconPath>Phobos/Industry/UI/SurveyDesk</iconPath>
+    <requestKilobytes>1</requestKilobytes>
+    <replyKilobytes>20</replyKilobytes>
+    <answerHours>4~4</answerHours>
+    <everyDays>0</everyDays>
+    <replies>
+      <li>Here is the sheet you asked for. Mind the old pencil marks, they are from before the fences.</li>
+      <li>Your silver came and here is the ground, as our people walked it.</li>
+      <li>Here is our land on paper. Come and see it some day.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosIndustry_SellSurveySheet</defName>
+    <label>survey sheet</label>
+    <description>Your exact survey of ground near a town, which pays for it once it has read it.</description>
+    <workerClass>Phobos.Industry.Prospecting.SatelliteMailSellSheet</workerClass>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <uncounted>true</uncounted>
+    <bringsCloser>false</bringsCloser>
+    <perTown>true</perTown>
+    <order>211</order>
+    <iconPath>Phobos/Industry/UI/SurveyDesk</iconPath>
+    <requestKilobytes>20</requestKilobytes>
+    <replyKilobytes>1</replyKilobytes>
+    <answerHours>4~4</answerHours>
+    <everyDays>0</everyDays>
+    <replies>
+      <li>We laid your sheet out on the big table and half the town came to look.</li>
+      <li>Good clear work. Our diggers have been guessing at those hills for years.</li>
+      <li>Your sheet came whole, and it is worth having.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+</Defs>

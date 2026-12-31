@@ -34,14 +34,4 @@ public static class RoadHaltRule
 
     /// <summary>Portions a finished test hole gives.</summary>
     public static int Portions(bool insectsOn) => insectsOn ? TestHolePortions : TestHolePortionsCareful;
-
-    /// <summary>
-    /// How much of an ore a read tile holds, in units: the lump's cells, picked within the game's own lump size range by a value fixed for
-    /// the tile (0 to 1), times the game's units a cell. The same tile always reads the same: the ground is what it is.
-    /// </summary>
-    public static int Units(float lumpMin, float lumpMax, float tileValue, int perCell)
-    {
-        float cells = lumpMin + (Math.Max(lumpMax, lumpMin) - lumpMin) * Math.Clamp(tileValue, 0f, 1f);
-        return Math.Max(1, (int)Math.Ceiling(cells)) * Math.Max(1, perCell);
-    }
 }

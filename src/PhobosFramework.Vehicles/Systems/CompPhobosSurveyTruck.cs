@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
@@ -299,11 +300,16 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
         Find.LetterStack.ReceiveLetter(quest.name, quest.description, LetterDefOf.PositiveEvent, null, null, quest);
     }
 
-    /// <summary>The game's deep find, with the sensor upgrades' bias on which ore it is.</summary>
+    /// <summary>
+    /// The game's deep find, with the sensor upgrades' bias on which ore it is. Which ores lie here goes by the tile's own ground (Framework 0.1061.0, PR14), so a map under which a
+    /// survey halt read silver gives mostly silver; where the ground says nothing (in orbit), by the game's own commonness.
+    /// </summary>
     void FindHere(Pawn worker)
     {
         Map map = Vehicle.Map;
-        ThingDef ore = DefDatabase<ThingDef>.AllDefs.RandomElementByWeight(def => def.deepCommonality * SensorFactor(def));
+        Dictionary<ThingDef, float> under = DeepGround.Weights(map.Tile);
+        ThingDef ore = under.Count > 0 ? under.RandomElementByWeight(one => one.Value * SensorFactor(one.Key)).Key
+            : DefDatabase<ThingDef>.AllDefs.RandomElementByWeight(def => def.deepCommonality * SensorFactor(def));
         int cells = Mathf.CeilToInt(ore.deepLumpSizeRange.RandomInRange);
         if (!DeepLumps.Scatter(map, ore, cells, out IntVec3 centre))
         {

@@ -249,4 +249,34 @@ public class GroundSheetRuleTests
         Assert.Equal(2.0, steelA / steelB, 9);
         Assert.Equal(0.0, GroundSheetRule.LumpWeight(0.0, 0.0, all, 0.5));
     }
+
+    [Theory]
+    [InlineData(4, 8, 0, 300, 1200)]
+    [InlineData(4, 8, 1, 300, 2400)]
+    [InlineData(4, 8, 0.5, 300, 1800)]
+    [InlineData(4, 8, 2, 300, 2400)]
+    [InlineData(0, 0, 0.5, 0, 1)]
+    public void A_deep_lump_is_its_cells_times_the_units_a_cell(double min, double max, double size, int perCell, int expected) =>
+        Assert.Equal(expected, GroundSheetRule.DeepUnits(min, max, size, perCell));
+
+    /// <summary>A reading that said the commonest ore nearly everywhere would tell nobody anything: over a made-up world, each of several ores leads somewhere, by the game's own deep commonness.</summary>
+    [Fact]
+    public void Several_ores_lie_deepest_somewhere_and_lumps_come_in_all_sizes()
+    {
+        var ores = new[] { new GroundOre("Silver", .5), new GroundOre("Gold", .5), new GroundOre("Steel", 4), new GroundOre("Plasteel", 1), new GroundOre("Uranium", 1), new GroundOre("Jade", .5) };
+        var none = new Dictionary<string, GroundListing>();
+        var leads = new Dictionary<string, int>();
+        double least = 1, most = 0;
+        for (int i = 0; i < 4000; i++)
+        {
+            double angle = i * 2.399963, y = 1 - 2 * (i + .5) / 4000, r = Math.Sqrt(1 - y * y);
+            var facts = new GroundTileFacts { Hills = 2, X = r * Math.Cos(angle), Y = y, Z = r * Math.Sin(angle), WorldSeed = 77 };
+            string lead = GroundSheetRule.OresOnly(facts, none, none, ores, sharpness: GroundSheetRule.DeepSharpness).Shares[0].Ore;
+            leads[lead] = leads.GetValueOrDefault(lead) + 1;
+            double size = GroundSheetRule.DeepSize(OreFieldRule.Value(77, lead, facts.X, facts.Y, facts.Z));
+            (least, most) = (Math.Min(least, size), Math.Max(most, size));
+        }
+        Assert.True(leads.Values.Max() < 4000 * .7 && leads.Count(static one => one.Value > 4000 * .03) >= 4, string.Join(", ", leads));
+        Assert.True(least < .35 && most > .9, least + " to " + most);
+    }
 }

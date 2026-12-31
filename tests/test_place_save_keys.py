@@ -63,8 +63,18 @@ class PlaceSaveKeys(unittest.TestCase):
         text = (PLACES / 'GroundSurvey.cs').read_text(encoding='utf-8')
         # 0.21.0: ground only looked at, one bit a tile; the resource sought and whether the map shows it; and estimates.
         self.assertEqual({'PhobosIndustrySurveys_Tiles', 'PhobosIndustrySurveys_Sought', 'PhobosIndustrySurveys_ShowSought',
-                          'PhobosIndustrySurveys_Estimates'}, set(LOOK.findall(class_body(text, 'public sealed class GameComponent_PhobosGroundSurveys : GameComponent'))))
+                          'PhobosIndustrySurveys_Estimates', 'PhobosIndustrySurveys_Estimating', 'PhobosIndustrySurveys_Sold'}, set(LOOK.findall(class_body(text, 'public sealed class GameComponent_PhobosGroundSurveys : GameComponent'))))
         self.assertIn('LookByteArray(ref bits, "PhobosIndustrySurveys_Looked")', text)
+        # 0.23.0: the estimate in the making, which surveys came on a town's sheet, and which were sold to whom.
+        self.assertIn('LookByteArray(ref sheets, "PhobosIndustrySurveys_Bought")', text)
+        prospecting = PLACES.parent / 'Prospecting'
+        made = (prospecting / 'GroundEstimates.cs').read_text(encoding='utf-8')
+        self.assertEqual({'resource', 'by', 'at'}, set(LOOK.findall(class_body(made, 'public sealed class GroundEstimates : IExposable'))))
+        self.assertIn('LookByteArray(ref bytes, "made")', made)
+        self.assertEqual({'resource', 'done', 'by'}, set(LOOK.findall(class_body(made, 'public sealed class EstimateWork : IExposable'))))
+        sold = class_body((prospecting / 'SurveySheets.cs').read_text(encoding='utf-8'), 'public sealed class SoldTiles : IExposable')
+        self.assertEqual({'faction'}, set(LOOK.findall(sold)))
+        self.assertIn('LookByteArray(ref bits, "tiles")', sold)
         # 0.22.0: the order to survey an area, and what it holds.
         self.assertEqual({'PhobosIndustrySurvey_Since', 'PhobosIndustrySurvey_Tile', 'PhobosIndustrySurvey_Order'},
                          set(LOOK.findall(class_body(text, 'public partial class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp'))))

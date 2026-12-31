@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    An estimate of the ground between surveys, made at a research bench (D'thorga Industry 0.23.0; docs/development/world/prospecting.md, PR13). The hours are in
+    src/PhobosIndustry/Rules/ProspectRule.cs.
+  -->
+  <JobDef>
+    <defName>PhobosIndustry_EstimateGround</defName>
+    <driverClass>Phobos.Industry.Prospecting.JobDriver_PhobosGroundEstimate</driverClass>
+    <reportString>estimating where {WHAT} could lie.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Above the game's own research (100) and below what waits to be read (102 and up). -->
+  <WorkGiverDef>
+    <defName>PhobosIndustry_EstimateGround</defName>
+    <label>estimate ground between surveys</label>
+    <giverClass>Phobos.Industry.Prospecting.WorkGiver_PhobosGroundEstimate</giverClass>
+    <workType>Research</workType>
+    <verb>estimate the ground at</verb>
+    <gerund>estimating the ground at</gerund>
+    <priorityInType>101</priorityInType>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+</Defs>

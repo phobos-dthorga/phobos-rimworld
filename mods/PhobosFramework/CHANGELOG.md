@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1061.0] - 2027-01-01 - Draft
+
+What lies deep under a tile is the ground's own, no longer drawn: this mod's part of slice pr-s8 (docs/development/world/prospecting.md, PR14), on the owner's card of 1 Jan 2027. How large a lump is, and how strongly one ore leads, are the agent's figures, for the owner to revise. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A Datum's survey halt reads what the ground there holds**: country rich in silver tends to have silver deep under it too, and the heart of it the largest lumps. A tile read before keeps what was read.
+- **What a Datum set up on a map finds follows the same ground**, so a map gives mostly what the survey halt named. Its sensor upgrades favour their ores as before. The game's own ground scanner is unchanged.
+- **A survey halt also surveys the tile**, with D'thorga Industry: its hills' ore is then known exactly.
+- With Realistic Ore Generation, both go by that mod's own deep ore.
+
+### For modders
+
+- **DeepGround** says what lies deep under a world tile, how likely each ore is there, and what the colony has read of it. Your own machine that reads the ground registers with it, and tells it of each reading.
+- **GroundSurveyWay.FromSheet** is a new way for ground to be surveyed: from a town's sheet.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.1060.0] - 2027-01-01 - Draft
 
 A mind kept in a neural stack is taken out before a machine uses the body up. Found while mending the same fault in another author's machine for D'thorga Patches 0.75.0 (docs/development/temporary-patches.md, row 37), on the owner's word of 1 Jan 2027. No setting is added, removed or given a new default.

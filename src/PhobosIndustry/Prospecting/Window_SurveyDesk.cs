@@ -17,7 +17,7 @@ namespace Phobos.Industry.Prospecting;
 /// </summary>
 public sealed class Window_SurveyDesk : KitEdgePanel
 {
-    public enum Page { Finds, Next, Send, Satellites }
+    public enum Page { Finds, Next, Send, Sheets, Satellites }
 
     const string StripKey = "PhobosIndustry_SurveyDesk";
     const float Icon = 34f, Line = 24f, RowHeight = 44f, Gap = 6f, PillWidth = 54f;
@@ -30,7 +30,7 @@ public sealed class Window_SurveyDesk : KitEdgePanel
     readonly ISurveyDesk desk;
     readonly KitView[] pages;
     readonly KitKeyEntry[] key;
-    readonly KitScroll grid = new(), list = new(), sky = new(), send = new();
+    readonly KitScroll grid = new(), list = new(), sky = new(), send = new(), sheets = new();
     readonly QuickSearchWidget search = new();
     readonly List<SurveyThing> shown = new();
     SurveyOrder order = SurveyOrder.Best;
@@ -45,6 +45,7 @@ public sealed class Window_SurveyDesk : KitEdgePanel
             new KitView(nameof(Page.Finds), "PhobosProspect_PageFinds".Translate(), "PhobosProspect_PageFindsTip".Translate()),
             new KitView(nameof(Page.Next), "PhobosProspect_PageNext".Translate(), "PhobosProspect_PageNextTip".Translate()),
             new KitView(nameof(Page.Send), "PhobosProspect_PageSend".Translate(), "PhobosProspect_PageSendTip".Translate()),
+            new KitView(nameof(Page.Sheets), "PhobosProspect_PageSheets".Translate(), "PhobosProspect_PageSheetsTip".Translate()),
             new KitView(nameof(Page.Satellites), "PhobosProspect_PageSatellites".Translate(), "PhobosProspect_PageSatellitesTip".Translate()),
         };
         key = new[]
@@ -98,6 +99,7 @@ public sealed class Window_SurveyDesk : KitEdgePanel
         var room = new Rect(body.x, body.y + Line + Gap, body.width, body.height - Line - Gap);
         if (page == nameof(Page.Satellites)) DrawSky(room);
         else if (page == nameof(Page.Send)) DrawSend(room);
+        else if (page == nameof(Page.Sheets)) DrawSheets(room);
         else DrawGround(room, page == nameof(Page.Finds));
     }
 
@@ -117,6 +119,7 @@ public sealed class Window_SurveyDesk : KitEdgePanel
         if (KitRows.Toggle(new Rect(rect.x + 2f * (third + Gap), y, third, Line), "PhobosProspect_NearestFirst".Translate(), order == SurveyOrder.Nearest)) Order(SurveyOrder.Nearest);
         y += Line + Gap;
         y += KitKey.Draw(new Rect(rect.x, y, rect.width, 100f), key) + Gap;
+        if (!finds) y = DrawEstimate(rect, y);
 
         (IReadOnlyList<SurveyRow> rows, int all) = finds ? desk.Finds(order) : desk.Next(order);
         string count = desk.Working ? "PhobosProspect_StillReading".Translate().Resolve() : all > rows.Count ? "PhobosProspect_ShownOf".Translate(rows.Count.Named("SHOWN"), all.Named("ALL")).Resolve() : all.ToString();
@@ -137,6 +140,21 @@ public sealed class Window_SurveyDesk : KitEdgePanel
             if (list.InView(at, RowHeight)) DrawRow(new Rect(0f, at, view.width, RowHeight), rows[i], i);
         }
         list.End(rows.Count * RowHeight);
+    }
+
+    /// <summary>How the estimates of the chosen resource stand, and the button that orders one or calls it off. Answers where the next thing goes.</summary>
+    float DrawEstimate(Rect rect, float y)
+    {
+        const float button = 110f;
+        DeskEstimate one = desk.Estimate;
+        string says = one.Part == null && one.Refused is { } why ? one.Says + " " + why : one.Says;
+        float wide = rect.width - button - Gap, tall = Mathf.Max(26f, Tiny(says, wide) + (one.Part == null ? 0f : 8f));
+        Wrap(new Rect(rect.x, y, wide, tall), says, one.Part != null ? Color.white : KitColours.Quiet);
+        if (one.Part is { } part) KitRows.ThinBar(new Rect(rect.x, y + tall - 5f, wide, 5f), part, KitColours.Good);
+        var act = new Rect(rect.xMax - button, y, button, 26f);
+        if (one.Part != null ? KitButtons.Act(act, "PhobosProspect_CallOff".Translate(), null, "PhobosProspect_EstimateOffTip".Translate())
+            : KitButtons.Act(act, "PhobosProspect_EstimateOrder".Translate(), one.Refused, "PhobosProspect_EstimateTip".Translate())) desk.PressEstimate();
+        return y + tall + Gap;
     }
 
     void Order(SurveyOrder by)
@@ -276,6 +294,54 @@ public sealed class Window_SurveyDesk : KitEdgePanel
         if (pressed && one.OnOrder) desk.CallOff(way, one.Id);
         else if (pressed) desk.Send(way, one.Id);
         else if (Widgets.ButtonInvisible(new Rect(row.x, row.y, act.x - row.x, row.height))) desk.GoToParty(one);
+    }
+
+    // ---- Survey sheets ----
+
+    void DrawSheets(Rect rect)
+    {
+        string about = "PhobosProspect_SheetsAbout".Translate();
+        float tall = Tiny(about, rect.width);
+        Wrap(new Rect(rect.x, rect.y, rect.width, tall), about, KitColours.Quiet);
+        var room = new Rect(rect.x, rect.y + tall + Gap, rect.width, rect.height - tall - Gap);
+        IReadOnlyList<DeskSheetTown> towns = desk.Sheets;
+        if (towns.Count == 0)
+        {
+            KitText.Empty(room, "PhobosProspect_SheetsNobody".Translate());
+            return;
+        }
+        Rect view = sheets.Begin(room);
+        float at = 0f, wide = view.width - PartyLeft - PartyButton - Gap - 4f;
+        for (int i = 0; i < towns.Count; i++)
+        {
+            DeskSheetTown one = towns[i];
+            float buy = Mathf.Max(28f, Tiny(Told(one.Buy, one.NoBuy), wide)), sell = Mathf.Max(28f, Tiny(Told(one.Sell, one.NoSell), wide)), height = 46f + buy + sell + 2f * Gap;
+            if (sheets.InView(at, height)) DrawTown(new Rect(0f, at, view.width, height), one, i, wide, buy, sell);
+            at += height;
+        }
+        sheets.End(at);
+    }
+
+    /// <summary>What a sheet would hold and cost, and why it cannot be had when it cannot.</summary>
+    static string Told(string says, string? refused) => refused is not { Length: > 0 } ? says : says.Length > 0 ? says + " " + refused : refused;
+
+    void DrawTown(Rect row, DeskSheetTown one, int index, float wide, float buy, float sell)
+    {
+        KitRows.Row(row, index);
+        var head = new Rect(row.x, row.y, row.width, 44f);
+        Picture(new Rect(row.x + 8f, row.y + 7f, 30f, 30f), one.Icon, one.Tint);
+        KitText.Cut(new Rect(row.x + PartyLeft, row.y + 3f, row.width - PartyLeft - 4f, 21f), one.Name, bold: true);
+        KitText.Cut(new Rect(row.x + PartyLeft, row.y + 23f, row.width - PartyLeft - 4f, 18f), one.Where, GameFont.Tiny, KitColours.Quiet);
+        if (Widgets.ButtonInvisible(head)) desk.GoToTown(one.Id);
+        float y = row.y + 46f;
+        if (Offer(y, buy, one.Buy, one.NoBuy, "PhobosProspect_SheetBuy".Translate(), "PhobosProspect_SheetBuyTip".Translate())) desk.BuySheet(one.Id);
+        if (Offer(y + buy + Gap, sell, one.Sell, one.NoSell, "PhobosProspect_SheetSell".Translate(), "PhobosProspect_SheetSellTip".Translate())) desk.SellSheet(one.Id);
+
+        bool Offer(float top, float tall, string says, string? refused, string label, string tip)
+        {
+            Wrap(new Rect(row.x + PartyLeft, top, wide, tall), Told(says, refused), refused == null ? Color.white : KitColours.Quiet);
+            return KitButtons.Act(new Rect(row.xMax - PartyButton - 4f, top, PartyButton, 26f), label, refused, tip);
+        }
     }
 
     // ---- Satellites ----

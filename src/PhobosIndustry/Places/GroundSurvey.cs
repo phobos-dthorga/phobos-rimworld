@@ -31,6 +31,10 @@ public sealed class GameComponent_PhobosGroundSurveys : GameComponent
     string sought = "";
     bool showSought = true;
     List<GroundEstimates> estimates = new();
+    EstimateWork? estimating;
+    // Which surveys came on a town's sheet, and which were sold to whom (0.23.0, PR12).
+    HashSet<int> bought = new();
+    List<SoldTiles> sold = new();
 
     public GameComponent_PhobosGroundSurveys(Game game)
     {
@@ -92,14 +96,55 @@ public sealed class GameComponent_PhobosGroundSurveys : GameComponent
         GroundEstimates? before = estimates.Find(each => each.resource == made.resource);
         estimates.RemoveAll(each => each.resource == made.resource);
         estimates.Add(made);
+        SurveyWords.Forget();
         ProspectPicture.Learned(before == null ? made.Tiles : before.Tiles.Concat(made.Tiles));
     }
+
+    /// <summary>Whether a tile's survey is not the colony's to sell a faction: it had it, or the colony has it from a town's sheet itself.</summary>
+    internal bool Sold(Faction faction, int tile) => bought.Contains(tile) || sold.Find(one => one.faction == faction) is { } had && had.tiles.Contains(tile);
+
+    internal void NoteBought(IEnumerable<PlanetTile> tiles) => bought.UnionWith(tiles.Select(static tile => tile.tileId));
+
+    internal void NoteSold(Faction faction, IEnumerable<int> tiles)
+    {
+        SoldTiles? had = sold.Find(one => one.faction == faction);
+        if (had == null) sold.Add(had = new SoldTiles { faction = faction });
+        had.tiles.UnionWith(tiles);
+    }
+
+    /// <summary>A survey truck has read what lies deep under a tile (0.23.0, PR14).</summary>
+    internal void ReadDeep(PlanetTile tile)
+    {
+        SurveyWords.Forget();
+        ProspectPicture.Learned(new[] { tile.tileId });
+        if (DeepGround.Known(tile) is { } deep && Seen.Wants("industry.ground-deep", null)) Seen.Note("industry.ground-deep", null, SurveyWords.Deep(tile), null, new[] { new KeyValuePair<string, double>("units", deep.Units) });
+    }
+
+    /// <summary>The estimate people are making now (0.23.0), or null.</summary>
+    public EstimateWork? Estimating => estimating;
+
+    /// <summary>Orders an estimate of a resource; nothing while another is in the making.</summary>
+    public void Order(ProspectResource what) => estimating ??= new EstimateWork { resource = what.Key };
+
+    public void CallOffEstimate() => estimating = null;
+
+    /// <summary>What estimates say of a tile nobody has seen, the best first.</summary>
+    internal IEnumerable<(ProspectResource What, GroundEstimate Made)> EstimatesAt(int tile) => estimates.Select(each => (What: ProspectResource.Of(each.resource), Made: each.Of(tile)))
+        .Where(static one => one.What != null && one.Made != null).Select(static one => (one.What!, one.Made!.Value)).OrderByDescending(static one => one.Item2.Ratio);
 
     public GroundEstimates? EstimatesFor(string resource) => estimates.Find(each => each.resource == resource);
 
     public override void GameComponentTick()
     {
         if (Find.TickManager.TicksGame % 250 == 0) FlightSurveys.Settle();
+        if (estimating is not { WantsWork: false } work) return;
+        // The thing it was of may be gone with its mod.
+        if (work.What is not { } what) estimating = null;
+        else if (work.Step(this) is { } made)
+        {
+            estimating = null;
+            EstimateOrders.Finish(this, made, what);
+        }
     }
 
     public override void GameComponentUpdate()
@@ -140,6 +185,8 @@ public sealed class GameComponent_PhobosGroundSurveys : GameComponent
     public override void FinalizeInit()
     {
         base.FinalizeInit();
+        // PR14: ground a survey truck halted on before 0.23.0 was walked over as well, so it counts as surveyed. Nothing changes the second time.
+        foreach (PlanetTile tile in DeepGround.KnownTiles) GroundSurveyStartup.OnFoot(tile);
         if (!loaded || tiles.Count + looked.Count == 0) return;
         string? variant = looked.Count > 0 ? "looked" : null;
         if (Seen.Wants("industry.place-surveys-kept", null, variant))
@@ -156,12 +203,19 @@ public sealed class GameComponent_PhobosGroundSurveys : GameComponent
         Scribe_Values.Look(ref sought, "PhobosIndustrySurveys_Sought", "");
         Scribe_Values.Look(ref showSought, "PhobosIndustrySurveys_ShowSought", true);
         Scribe_Collections.Look(ref estimates, "PhobosIndustrySurveys_Estimates", LookMode.Deep);
+        Scribe_Deep.Look(ref estimating, "PhobosIndustrySurveys_Estimating");
+        byte[]? sheets = Scribe.mode == LoadSaveMode.Saving ? ProspectRule.Pack(bought) : null;
+        DataExposeUtility.LookByteArray(ref sheets, "PhobosIndustrySurveys_Bought");
+        if (Scribe.mode == LoadSaveMode.LoadingVars) bought = ProspectRule.Unpack(sheets);
+        Scribe_Collections.Look(ref sold, "PhobosIndustrySurveys_Sold", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         loaded = true;
         tiles ??= new HashSet<int>();
         looked ??= new HashSet<int>();
         looked.ExceptWith(tiles);
         sought ??= "";
+        sold ??= new List<SoldTiles>();
+        sold.RemoveAll(static each => each?.faction == null);
         estimates ??= new List<GroundEstimates>();
         estimates.RemoveAll(static each => each == null || each.resource.NullOrEmpty());
     }
@@ -187,7 +241,13 @@ static class SurveyWords
         return line;
     }
 
-    static string? Make(PlanetTile tile)
+    static string? Make(PlanetTile tile) => Deep(tile) is { Length: > 0 } deep ? (Upper(tile) is { } upper ? upper + "\n" + deep : deep) : Upper(tile);
+
+    /// <summary>What a survey truck read deep under a tile (PR14); empty where none did, or where it found nothing.</summary>
+    internal static string Deep(PlanetTile tile) => DeepGround.Known(tile) is { Ore: { } ore, Units: > 0 } deep
+        ? "PhobosProspect_Deep".Translate(deep.Units.ToString("N0").Named("UNITS"), ore.label.Named("WHAT")).Resolve() : "";
+
+    static string? Upper(PlanetTile tile)
     {
         if (!GameComponent_PhobosGroundSurveys.Surveyable(tile) || PlaceGround.Of(tile) is not { } yields) return null;
         var said = new List<string>();
@@ -196,7 +256,7 @@ static class SurveyWords
         string seen = plain.Count > 0 ? plain.ToCommaList(useAnd: true).CapitalizeFirst() + "." : "";
         if (!GameComponent_PhobosGroundSurveys.Surveyed(tile))
         {
-            string not = GameComponent_PhobosGroundSurveys.Known(tile) == GroundKnown.Looked ? Looked(tile) : "PhobosIndustry_GroundNotSurveyed".Translate().Resolve();
+            string not = GameComponent_PhobosGroundSurveys.Known(tile) == GroundKnown.Looked ? Looked(tile) : "PhobosIndustry_GroundNotSurveyed".Translate().Resolve() + Thought(tile);
             return seen.Length > 0 ? seen + " " + not : not;
         }
         if (seen.Length > 0) said.Add(seen);
@@ -230,6 +290,14 @@ static class SurveyWords
         List<(ProspectResource What, ProspectReading Reading)> found = ProspectResource.At(tile);
         return found.Count == 0 ? "PhobosProspect_LookedNone".Translate().Resolve()
             : "PhobosProspect_Looked".Translate(Graded(found.Take(MostLooked)).Named("FOUND")).Resolve();
+    }
+
+    /// <summary>What people at a bench think of a tile nobody has seen (PR13), after a space; empty where they think nothing of it.</summary>
+    static string Thought(PlanetTile tile)
+    {
+        List<(ProspectResource What, GroundEstimate Made)> thought = GameComponent_PhobosGroundSurveys.Current?.EstimatesAt(tile.tileId).Take(MostLooked).ToList() ?? new();
+        return thought.Count == 0 ? "" : " " + "PhobosProspect_Thought".Translate(thought.Select(static one => "PhobosProspect_ThoughtOne".Translate(one.What.Label.Named("WHAT"),
+            SurveyDesk.GradeWord(ProspectRule.Grade(one.Made.Ratio)).Named("GRADE"), Percent(one.Made.Sure)).Resolve()).ToCommaList(useAnd: true).Named("FOUND")).Resolve();
     }
 
     /// <summary>The most things a look from above names on one tile [A].</summary>
@@ -399,6 +467,7 @@ static class GroundSurveyStartup
     {
         GroundSurveys.Register(new Surveyor());
         AreaSurveys.Register(new CaravanSurveyors());
+        DeepGround.Read += static tile => GameComponent_PhobosGroundSurveys.Current?.ReadDeep(tile);
         TileLines.Register(SurveyWords.Line);
         foreach (WorldObjectDef def in DefDatabase<WorldObjectDef>.AllDefsListForReading)
             if (def.worldObjectClass != null && typeof(Caravan).IsAssignableFrom(def.worldObjectClass) && !def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosGroundSurvey))

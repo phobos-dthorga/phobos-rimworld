@@ -17,7 +17,7 @@ Where the world's ore and coal lie, how to find out, and how to see it all at on
 
 | | Seen from above | Surveyed |
 | --- | --- | --- |
-| **How** | A flight, or a satellite's pictures | A caravan: **Survey the ground** for one tile, **Survey an area** for many |
+| **How** | A flight, or a satellite's pictures | A caravan: **Survey the ground** for one tile, **Survey an area** for many. A [Datum's survey halt](journeys.md), or a town's [survey sheet](#sheets) |
 | **Who** | Somebody aboard with Mining 6 or more; for a satellite, nobody | Somebody with Mining 6 or more |
 | **How much ground** | A flight: two tiles either side of its way | One tile, and a look at the six around it |
 | **What you learn** | What is there: poor, fair or rich | Each ore's share, a seam's tonnes, how long a mine lasts |
@@ -28,7 +28,7 @@ Where the world's ore and coal lie, how to find out, and how to see it all at on
 
 ## The survey desk
 
-A panel beside the world map, with four pages.
+A panel beside the world map, with five pages.
 
 ### Finds and where to look
 
@@ -38,9 +38,13 @@ Pick a resource by its picture, or type part of its name. The world map then sho
 | --- | --- |
 | **Solid colour** | Known ground: crimson for rich, orange for fair, pale yellow for poor, faint grey for none |
 | **Thin white lines** | Nobody has looked, but its rock and hills could hold it |
+| **Dots** | Nobody has looked, and this is what your people think is there |
 
 - **Show on the map** turns the colours off and keeps the list.
 - **Where to look** covers 60 tiles around each home and caravan. It goes by what anybody can see, so it can be wrong.
+- **Estimate**, on **Where to look**, has somebody at a research bench compare the ground you know and mark what lies next to it. Give it a few
+  hours; several people can share it. **It is a guess**: the nearer to ground you know, the surer. It goes once somebody looks.
+- **What lies deep underground** shows only where a [Datum](ore-trucks.md#datum-survey-truck) made a survey halt. A silver range tends to have silver under it too.
 - **The colours cost nothing while no resource is picked.** Click the picked one again to let go of it.
 
 ### Send
@@ -60,6 +64,14 @@ lists. Choose how far out it reaches, from 3 tiles to 20. Then press **Send** be
 - **An aircraft with too little fuel for all of it** flies the nearest passes and comes home.
 - **A satellite pictures by day**, or at any hour with its radar on. **Nothing is known until the pictures are home and read.**
 - **Stop** takes the order back. What was learned is kept.
+
+### Sheets
+
+**A town that likes you sells the exact survey of the land its people hold**, 12 silver a tile, up to 60 tiles a sheet. The silver goes when you
+send for it, and comes back if the sheet never does.
+
+**It buys yours** of the land around it that its people do not hold, 6 silver a tile, with whatever silver it has. Its people never pay twice for
+the same ground, and **a sheet you bought cannot be sold on**. Both go by the [mail](radio-mail.md), so you need a station that can reach the town.
 
 ### Satellites
 

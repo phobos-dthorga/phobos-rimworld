@@ -143,6 +143,31 @@ sealed class SurveyDesk : ISurveyDesk
         Find.WorldSelector.SelectedTile = at;
     }
 
+    // ---- Estimates (PR13) ----
+
+    public DeskEstimate Estimate
+    {
+        get
+        {
+            if (Surveys is not { } surveys || ProspectPicture.Chosen is not { } what) return new DeskEstimate("", null, "PhobosProspect_PickOne".Translate().Resolve());
+            if (surveys.Estimating is { } work)
+                return new DeskEstimate((work.WantsWork ? work.done <= 0f ? "PhobosProspect_EstimateWaits" : "PhobosProspect_EstimateRuns" : "PhobosProspect_EstimateSums")
+                    .Translate((work.What?.Label ?? "?").Named("WHAT"), work.Part.ToStringPercent("F0").Named("PART")).Resolve(), work.Part, null);
+            string says = surveys.EstimatesFor(what.Key) is { } made
+                ? "PhobosProspect_EstimateMade".Translate(made.by.Named("BY"), ((int)System.Math.Max(0L, Find.TickManager.TicksAbs - made.at)).ToStringTicksToPeriod(allowSeconds: false).Named("AGO"),
+                    made.Count.Named("COUNT"), made.Good.Named("GOOD")).Resolve()
+                : "PhobosProspect_EstimateNone".Translate(EstimateWork.Needed.ToString("0.#").Named("HOURS")).Resolve();
+            return new DeskEstimate(says, null, EstimateOrders.Refusal(surveys));
+        }
+    }
+
+    public void PressEstimate()
+    {
+        if (Surveys is not { } surveys || ProspectPicture.Chosen is not { } what) return;
+        if (surveys.Estimating != null) surveys.CallOffEstimate();
+        else if (EstimateOrders.Refusal(surveys) == null) surveys.Order(what);
+    }
+
     // ---- Sending somebody (PR8, PR10, PR11) ----
 
     /// <summary>How far out an area may reach, in tiles [A]: 37, 127, 469 and 1,261 tiles of it.</summary>
@@ -259,6 +284,56 @@ sealed class SurveyDesk : ISurveyDesk
     }
 
     public void GoToParty(SurveyParty party) => KitGlobe.JumpTo(party.Where);
+
+    // ---- Survey sheets (PR12) ----
+
+    /// <summary>How often the towns are asked again, in seconds: each has the ground round it gone over.</summary>
+    const float AskEvery = 10f;
+    List<DeskSheetTown> sheets = new();
+    readonly Dictionary<int, (Settlement Town, Map Home)> sheetTowns = new();
+    float sheetsAt = -99f;
+
+    public IReadOnlyList<DeskSheetTown> Sheets
+    {
+        get
+        {
+            if (Time.realtimeSinceStartup - sheetsAt < AskEvery) return sheets;
+            sheetsAt = Time.realtimeSinceStartup;
+            sheetTowns.Clear();
+            sheets = new List<DeskSheetTown>();
+            using (Framework.Debug.PhobosTiming.Measure("survey sheets"))
+                foreach ((Settlement town, Map home, float away) in SurveySheets.Towns())
+                {
+                    sheetTowns[town.ID] = (town, home);
+                    (SheetOffer buy, SheetOffer sell) = (SurveySheets.ToBuy(town, home), SurveySheets.ToSell(town, home));
+                    sheets.Add(new DeskSheetTown(town.ID, town.LabelCap, "PhobosProspect_SheetTown".Translate(town.Faction.Name.Named("FACTION"), Whereabouts(town.Tile, away, (home.Tile, home.Parent.LabelCap)).Named("WHERE")).Resolve(),
+                        town.ExpandingIcon, town.ExpandingIconColor, Says(buy, "PhobosProspect_SheetBuySays"), buy.Refused,
+                        Says(sell, "PhobosProspect_SheetSellSays"), sell.Refused));
+                }
+            return sheets;
+        }
+    }
+
+    /// <summary>What an offer holds and costs, in words; nothing for one too small to draw up, whose refusal says it all.</summary>
+    static string Says(SheetOffer offer, string key) => offer.Refused != null && offer.Tiles.Count < SheetRule.LeastTiles ? ""
+        : key.Translate(offer.Tiles.Count.Named("COUNT"), offer.Silver.Named("SILVER")).Resolve();
+
+    public void BuySheet(int town)
+    {
+        if (sheetTowns.TryGetValue(town, out (Settlement Town, Map Home) one)) SurveySheets.Buy(one.Town, one.Home);
+        sheetsAt = -99f;
+    }
+
+    public void SellSheet(int town)
+    {
+        if (sheetTowns.TryGetValue(town, out (Settlement Town, Map Home) one)) SurveySheets.Sell(one.Town, one.Home);
+        sheetsAt = -99f;
+    }
+
+    public void GoToTown(int town)
+    {
+        if (sheetTowns.TryGetValue(town, out (Settlement Town, Map Home) one)) KitGlobe.JumpTo(new GlobalTargetInfo(one.Town));
+    }
 
     // ---- Satellites (PR17) ----
 

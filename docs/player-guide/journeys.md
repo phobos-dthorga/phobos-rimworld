@@ -140,7 +140,7 @@ away from towns, one job a vehicle at a time; driving on ends it.**
 | Button | Vehicle | What it does |
 | --- | --- | --- |
 | **Survey on the road** | A [Datum](ore-trucks.md#datum-survey-truck) with its long-range kit | While driving, someone **not driving** with Intellectual now and then finds a lump of the ore the truck is tuned to, a few tiles away |
-| **Survey halt** | Any Datum | About six hours of daytime work: **which deep ore lies under the tile and roughly how much**, and what a bore would give. A tile reads the same every time |
+| **Survey halt** | Any Datum | About six hours of daytime work: **which deep ore lies under the tile and roughly how much**, and what a bore would give. A tile reads the same every time, by its ground. It then counts as surveyed, and the [survey desk](prospecting.md) lists it |
 | **Drill a water bore** | A [Kelly](ore-trucks.md#kelly-drill-rig) (Dubs Bad Hygiene) | About eight hours by day, then **untreated water** into the convoy's water tanks until full. The button says how much a bore would give; under 250 mm of rain a year it is greyed out |
 | **Drill a test hole** | A Kelly, on a read tile | About 12 hours by day: **3 portions of the read ore**, into a Talus if one rides along. One a tile |
 | **Quarry stone** | A Kelly with the RC hammer | Stone chunks of the tile's rock by day, more on hills, until the convoy is full |

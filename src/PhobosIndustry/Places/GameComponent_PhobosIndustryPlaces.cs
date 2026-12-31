@@ -615,6 +615,8 @@ public static class IndustryDefOf
     public static WorldObjectDef PhobosIndustry_Place = null!;
     /// <summary>What a place is as a trader, in the game's trade window.</summary>
     public static TraderKindDef PhobosIndustry_PlaceTrader = null!;
+    /// <summary>Sitting over an estimate of the ground at a research bench (0.23.0).</summary>
+    public static JobDef PhobosIndustry_EstimateGround = null!;
 
     static IndustryDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(IndustryDefOf));
 }

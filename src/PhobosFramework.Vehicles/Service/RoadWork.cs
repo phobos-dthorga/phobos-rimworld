@@ -197,6 +197,20 @@ public sealed class TileReading : IExposable
     }
 }
 
+/// <summary>Tells the Framework what survey trucks have read, at start-up, so what lists the ground can show it (Framework 0.1061.0).</summary>
+[StaticConstructorOnStartup]
+static class TileReadings
+{
+    static TileReadings() => DeepGround.Register(new Reader());
+
+    // Asks the loaded world's record each time.
+    sealed class Reader : IDeepReader
+    {
+        public DeepReading? At(PlanetTile tile) => WorldComponent_PhobosRoadWork.Current?.ReadingAt(tile) is { } read ? new DeepReading(read.ore, read.units) : null;
+        public IEnumerable<PlanetTile> Tiles => WorldComponent_PhobosRoadWork.Current?.Readings.Select(static read => read.tile) ?? Enumerable.Empty<PlanetTile>();
+    }
+}
+
 /// <summary>A convoy waiting before it can drive on: turned back from an ambush (Framework 0.322.0, EM44), or a vehicle stuck in soft ground
 /// (0.325.0, EM43). A wait saved before 0.325.0 is an ambush's.</summary>
 public sealed class ConvoyHold : IExposable
@@ -293,6 +307,8 @@ public sealed class WorldComponent_PhobosRoadWork : WorldComponent
         if (job is RoadBore bore) bores.Remove(bore);
         else halts.Remove(job);
     }
+
+    public IReadOnlyList<TileReading> Readings => readings;
 
     public TileReading? ReadingAt(PlanetTile tile) => readings.FirstOrDefault(r => r.tile == tile);
 
@@ -431,8 +447,6 @@ public static class RoadWork
     static PhobosGroundKindDef DrillBitGround => PhobosGroundKindDefOf.PhobosGround_SoftStone;
     /// <summary>The Kelly's drill bit, by its part key.</summary>
     public const string DrillBitKey = "DrillBit";
-    /// <summary>Mixed with a tile's number so a tile's reading is its own, and not the same draw as other rules seeded by tile.</summary>
-    const int ReadingSalt = 0x5EED31;
 
     static float Hours => Interval / (float)GenDate.TicksPerHour;
 
@@ -651,6 +665,9 @@ public static class RoadWork
         if (job.read < RoadHaltRule.SurveyHaltHours - 0.0001f) return;
         TileReading reading = Read(caravan.Tile);
         WorldComponent_PhobosRoadWork.Current?.AddReading(reading);
+        // Framework 0.1061.0 (PR14): it goes with everything else known of the ground, and the crew has been over the ground itself while the truck listened.
+        DeepGround.Made(caravan.Tile);
+        GroundSurveys.Survey(caravan.Tile, GroundSurveyWay.OnFoot, hand.LabelShortCap);
         string text = ReadingText(reading);
         End(job, "PhobosRoadWork_SurveyHaltRead".Translate(caravan.LabelCap.Named("CARAVAN"), text.Named("READING")).Resolve(), MessageTypeDefOf.PositiveEvent);
         VehicleStory.Of(truck, RoadWorkDefOf.PhobosLog_SurveyHalt, who: hand.LabelShort, detail: text);
@@ -658,25 +675,15 @@ public static class RoadWork
             Seen.Note("vehicles.road-survey-halt", truck, (reading.ore?.label ?? "no ore") + ", " + reading.units + " units, " + reading.rainfall.ToString("0") + " mm");
     }
 
-    /// <summary>The tile's reading: its ore by the game's own deep commonality and lump sizes, drawn from a value fixed for the tile.</summary>
+    /// <summary>
+    /// The tile's reading: the ore there is most of deep under it, and the size of a lump (<see cref="DeepGround"/>). By the ground since 0.1061.0, no longer drawn; a tile read before
+    /// then keeps what was read.
+    /// </summary>
     public static TileReading Read(PlanetTile tile)
     {
         var reading = new TileReading { tile = tile, rainfall = Find.WorldGrid[tile].rainfall };
         reading.bedrock = Find.WorldGrid[tile]?.PrimaryBiome?.hasBedrock ?? false;
-        if (!reading.bedrock) return reading;
-        Rand.PushState(Gen.HashCombineInt(tile.tileId, ReadingSalt));
-        try
-        {
-            if (DefDatabase<ThingDef>.AllDefs.Where(d => d.deepCommonality > 0f).TryRandomElementByWeight(d => d.deepCommonality, out ThingDef ore))
-            {
-                reading.ore = ore;
-                reading.units = RoadHaltRule.Units(ore.deepLumpSizeRange.min, ore.deepLumpSizeRange.max, Rand.Value, ore.deepCountPerCell);
-            }
-        }
-        finally
-        {
-            Rand.PopState();
-        }
+        if (reading.bedrock) (reading.ore, reading.units) = DeepGround.Of(tile);
         return reading;
     }
 

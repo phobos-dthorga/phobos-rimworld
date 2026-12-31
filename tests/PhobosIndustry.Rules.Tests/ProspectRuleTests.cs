@@ -91,6 +91,43 @@ public class ProspectRuleTests
         Assert.Null(ProspectRule.Estimate(new[] { new NearbyGround(6, 2.0) }));
     }
 
+    [Fact]
+    public void A_sum_added_to_a_tile_at_a_time_is_the_estimate_made_at_once()
+    {
+        var near = new[] { new NearbyGround(1, 2.0), new NearbyGround(2, .3), new NearbyGround(7, 9.0), new NearbyGround(3, 0.0) };
+        EstimateSum sum = default;
+        foreach (NearbyGround one in near) sum = sum.With(one);
+        Assert.Equal(ProspectRule.Estimate(near), sum.Made);
+        Assert.Null(default(EstimateSum).Made);
+    }
+
+    [Fact]
+    public void What_was_only_looked_at_counts_as_the_middle_of_its_grade()
+    {
+        foreach (GroundGrade grade in Enum.GetValues<GroundGrade>()) Assert.Equal(grade, ProspectRule.Grade(ProspectRule.Middle(grade)));
+    }
+
+    [Fact]
+    public void Estimates_come_back_from_a_save_as_they_were()
+    {
+        var made = new Dictionary<int, GroundEstimate> { [0] = new(0.0, .35), [294_117] = new(1.234, 1.0), [51] = new(80.0, .5) };
+        Dictionary<int, GroundEstimate> back = ProspectRule.UnpackEstimates(ProspectRule.PackEstimates(made));
+        Assert.Equal(3, back.Count);
+        Assert.Equal(1.234, back[294_117].Ratio, 3);
+        Assert.Equal(.35, back[0].Sure, 2);
+        Assert.Equal(65.5, back[51].Ratio, 1);
+        Assert.Empty(ProspectRule.UnpackEstimates(null));
+        Assert.Empty(ProspectRule.UnpackEstimates(new byte[6]));
+    }
+
+    [Fact]
+    public void More_ground_to_compare_takes_longer_but_never_more_than_a_day_at_the_bench()
+    {
+        Assert.Equal(2.0, ProspectRule.EstimateHours(0));
+        Assert.True(ProspectRule.EstimateHours(1500) > ProspectRule.EstimateHours(100));
+        Assert.Equal(8.0, ProspectRule.EstimateHours(1_000_000));
+    }
+
     /// <summary>The grades are worth having only if ground of each kind is there to be found: over a made-up world's land, by the sheet's own sums.</summary>
     [Fact]
     public void A_world_holds_ground_of_every_grade_for_a_common_ore_and_a_rare_one()

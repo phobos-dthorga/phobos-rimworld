@@ -163,6 +163,12 @@ public static class GroundSheetRule
     public const double FieldSharpness = 3;
 
     /// <summary>
+    /// The same for what lies deep down (Framework 0.1061.0) [A]: a deep reading names one ore, so its country must stand out from the commonest one's. At 7 the commonest of the game's
+    /// deep ores leads under about as much of the world as the game's own draw would give it.
+    /// </summary>
+    public const double DeepSharpness = 7;
+
+    /// <summary>
     /// The fallback for dryness [A]: rain against what the warmth would dry, in mm a year, 400 at or below 0 °C and 50 more for each degree above.
     /// A rough stand-in for evaporation, shaped so a desert of 100 mm at 25 °C reads arid (0.06) and a temperate forest of 1,000 mm at 10 °C humid (1.1).
     /// </summary>
@@ -236,22 +242,36 @@ public static class GroundSheetRule
 
     static double Digging(IReadOnlyList<GroundListing> features) => features.Count == 0 ? 1 : Math.Max(1, features.Max(listing => listing.Digging));
 
-    static (IReadOnlyList<GroundOreShare>, GroundSource) Shares(GroundTileFacts facts, IReadOnlyList<GroundOre> ores, IReadOnlyList<GroundListing> rocks, IReadOnlyDictionary<string, double>? given) =>
+    static (IReadOnlyList<GroundOreShare>, GroundSource) Shares(GroundTileFacts facts, IReadOnlyList<GroundOre> ores, IReadOnlyList<GroundListing> rocks, IReadOnlyDictionary<string, double>? given,
+        double sharpness = FieldSharpness) =>
         given is { Count: > 0 } && given.Values.Sum() > 0
             ? (Normalised(given.Select(pair => (pair.Key, pair.Value))), GroundSource.RealisticOres)
-            : (SeedShares(facts, ores, rocks), GroundSource.WorldSeed);
+            : (SeedShares(facts, ores, rocks, sharpness), GroundSource.WorldSeed);
 
     /// <summary>A tile's ore by the sheet's own sums, and nothing else (Framework 0.1057.0). Of the facts it reads the rocks, the hills, the features, the place and the seed.</summary>
     public static GroundOreReading OresOnly(GroundTileFacts facts, IReadOnlyDictionary<string, GroundListing> rocks, IReadOnlyDictionary<string, GroundListing> features,
-        IReadOnlyList<GroundOre> ores, IReadOnlyDictionary<string, double>? oreShares = null)
+        IReadOnlyList<GroundOre> ores, IReadOnlyDictionary<string, double>? oreShares = null, double sharpness = FieldSharpness)
     {
         List<GroundListing> rockListings = facts.Rocks.Select(name => rocks.TryGetValue(name, out GroundListing? listing) ? listing : null).OfType<GroundListing>().ToList();
         List<GroundListing> featureListings = facts.Features.Select(name => features.TryGetValue(name, out GroundListing? listing) ? listing : null).OfType<GroundListing>().ToList();
         var leans = new Dictionary<string, double>();
         foreach (GroundListing rock in rockListings)
             foreach ((string ore, double by) in rock.OreLean) leans[ore] = leans.TryGetValue(ore, out double had) ? had * by : by;
-        return new GroundOreReading(OreLumpsAt(facts.Hills) * Digging(featureListings), Shares(facts, ores, rockListings, oreShares).Item1, facts.Rocks, leans);
+        return new GroundOreReading(OreLumpsAt(facts.Hills) * Digging(featureListings), Shares(facts, ores, rockListings, oreShares, sharpness).Item1, facts.Rocks, leans);
     }
+
+    /// <summary>
+    /// Where in the range of its own lump sizes a deep lump of an ore lies, 0 to 1, by how strong the ore's field is there (Framework 0.1061.0; PR14): the heart of its country holds the
+    /// largest. The field keeps mostly between a fifth and four fifths, so that is the range spread over all sizes [A].
+    /// </summary>
+    public static double DeepSize(double field) => Math.Clamp((field - 0.2) / 0.6, 0, 1);
+
+    /// <summary>
+    /// How much of an ore one deep lump holds, in units (moved here from the road work's rules in 0.1061.0): the lump's cells, by <paramref name="size"/> (0 to 1) within the game's own
+    /// range, times the game's units a cell.
+    /// </summary>
+    public static int DeepUnits(double lumpMin, double lumpMax, double size, int perCell) =>
+        Math.Max(1, (int)Math.Ceiling(lumpMin + (Math.Max(lumpMax, lumpMin) - lumpMin) * Math.Clamp(size, 0, 1))) * Math.Max(1, perCell);
 
     /// <summary>
     /// How likely a lump on a new map is to be one rock, so the ore there follows the tile's sheet (Framework 0.1057.0; PR7): its ore's share of what all the sheet's ores together weigh
@@ -307,12 +327,12 @@ public static class GroundSheetRule
         Math.Clamp((dryness - Arid) / (Humid - Arid), 0, 1) * Math.Clamp(summerMaxC / FieldsSummerC, 0, 1);
 
     /// <summary>The seed's shares (IN26): each ore's commonality, leaned by the tile's rocks, times its field raised to <see cref="FieldSharpness"/>.</summary>
-    static IReadOnlyList<GroundOreShare> SeedShares(GroundTileFacts facts, IReadOnlyList<GroundOre> ores, IReadOnlyList<GroundListing> rocks) =>
+    static IReadOnlyList<GroundOreShare> SeedShares(GroundTileFacts facts, IReadOnlyList<GroundOre> ores, IReadOnlyList<GroundListing> rocks, double sharpness) =>
         Normalised(ores.Select(ore =>
         {
             double lean = rocks.Aggregate(1.0, (product, rock) => product * (rock.OreLean.TryGetValue(ore.Ore, out double by) ? by : 1));
             double field = OreFieldRule.Value(facts.WorldSeed, ore.Ore, facts.X, facts.Y, facts.Z);
-            return (ore.Ore, Math.Max(0, ore.Commonality) * lean * Math.Pow(field, FieldSharpness));
+            return (ore.Ore, Math.Max(0, ore.Commonality) * lean * Math.Pow(field, sharpness));
         }));
 
     static IReadOnlyList<GroundOreShare> Normalised(IEnumerable<(string Ore, double Weight)> weights)

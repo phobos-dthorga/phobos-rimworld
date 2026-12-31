@@ -35,6 +35,29 @@ public readonly record struct SurveyStop(int Tile, double Away, double Unseen, G
 /// <summary>A tile known near one that is not: how far off, and how much it holds beside ordinary ground.</summary>
 public readonly record struct NearbyGround(double Away, double Ratio);
 
+/// <summary>What the known ground round one tile says of it so far, added to a tile at a time (PR13).</summary>
+public readonly record struct EstimateSum(double Weights, double Sum, double Nearest)
+{
+    /// <summary>With one more known tile near by; nothing changes for one too far off to say anything.</summary>
+    public EstimateSum With(in NearbyGround one)
+    {
+        if (one.Away <= 0.0 || one.Away > ProspectRule.EstimateReach) return this;
+        double weight = 1.0 / (one.Away * one.Away);
+        return new EstimateSum(Weights + weight, Sum + weight * one.Ratio, Weights <= 0.0 ? one.Away : Math.Min(Nearest, one.Away));
+    }
+
+    /// <summary>What they make of it; null where they could not be sure enough to write it down.</summary>
+    public GroundEstimate? Made
+    {
+        get
+        {
+            if (Weights <= 0.0) return null;
+            double sure = (1.0 - (Nearest - 1.0) / ProspectRule.EstimateReach) * Math.Min(1.0, 0.4 + 0.3 * Weights);
+            return sure < ProspectRule.LeastSure ? null : new GroundEstimate(Sum / Weights, Math.Clamp(sure, 0.0, 1.0));
+        }
+    }
+}
+
 /// <summary>What people at a bench make of the ground between surveys: how much, and how sure they are, 0 to 1.</summary>
 public readonly record struct GroundEstimate(double Ratio, double Sure);
 
@@ -152,17 +175,46 @@ public static class ProspectRule
     /// </summary>
     public static GroundEstimate? Estimate(IEnumerable<NearbyGround> near)
     {
-        double weights = 0.0, sum = 0.0, nearest = double.MaxValue;
-        foreach (NearbyGround one in near)
-        {
-            if (one.Away <= 0.0 || one.Away > EstimateReach) continue;
-            double weight = 1.0 / (one.Away * one.Away);
-            weights += weight;
-            sum += weight * one.Ratio;
-            nearest = Math.Min(nearest, one.Away);
-        }
-        if (weights <= 0.0) return null;
-        double sure = (1.0 - (nearest - 1.0) / EstimateReach) * Math.Min(1.0, 0.4 + 0.3 * weights);
-        return sure < LeastSure ? null : new GroundEstimate(sum / weights, Math.Clamp(sure, 0.0, 1.0));
+        EstimateSum sum = default;
+        foreach (NearbyGround one in near) sum = sum.With(one);
+        return sum.Made;
     }
+
+    /// <summary>
+    /// What a tile only looked at counts as in an estimate: the middle of its grade, for nobody has its figure yet. Never the figure itself, which would tell people at a bench what
+    /// only a walk can.
+    /// </summary>
+    public static double Middle(GroundGrade grade) => grade switch { GroundGrade.Rich => 2.0, GroundGrade.Fair => 1.0, GroundGrade.Poor => 0.3, _ => 0.0 };
+
+    /// <summary>The fewest known tiles worth sitting down with.</summary>
+    public const int LeastKnown = 5;
+
+    /// <summary>How long one ordinary researcher sits over an estimate, in hours: longer the more ground there is to compare.</summary>
+    public static double EstimateHours(int known) => Math.Min(8.0, 2.0 + known / 500.0);
+
+    /// <summary>Estimates in a few bytes each, for the save: a tile's number, how much, and how sure.</summary>
+    public static byte[] PackEstimates(IReadOnlyCollection<KeyValuePair<int, GroundEstimate>> made)
+    {
+        var bytes = new byte[made.Count * EstimateBytes];
+        int at = 0;
+        foreach ((int tile, GroundEstimate one) in made)
+        {
+            BitConverter.TryWriteBytes(bytes.AsSpan(at), tile);
+            BitConverter.TryWriteBytes(bytes.AsSpan(at + 4), (ushort)Math.Clamp(Math.Round(one.Ratio * RatioSteps), 0.0, ushort.MaxValue));
+            bytes[at + 6] = (byte)Math.Clamp(Math.Round(one.Sure * 255.0), 0.0, 255.0);
+            at += EstimateBytes;
+        }
+        return bytes;
+    }
+
+    public static Dictionary<int, GroundEstimate> UnpackEstimates(byte[]? bytes)
+    {
+        var made = new Dictionary<int, GroundEstimate>();
+        for (int at = 0; bytes != null && at + EstimateBytes <= bytes.Length; at += EstimateBytes)
+            made[BitConverter.ToInt32(bytes, at)] = new GroundEstimate(BitConverter.ToUInt16(bytes, at + 4) / RatioSteps, bytes[at + 6] / 255.0);
+        return made;
+    }
+
+    const int EstimateBytes = 7;
+    const double RatioSteps = 1000.0;
 }

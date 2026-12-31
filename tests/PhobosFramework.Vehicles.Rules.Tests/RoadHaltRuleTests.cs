@@ -21,15 +21,6 @@ public class RoadHaltRuleTests
     }
 
     [Theory]
-    [InlineData(4f, 8f, 0f, 300, 1200)]
-    [InlineData(4f, 8f, 1f, 300, 2400)]
-    [InlineData(4f, 8f, 0.5f, 300, 1800)]
-    [InlineData(4f, 8f, 2f, 300, 2400)]
-    [InlineData(0f, 0f, 0.5f, 0, 1)]
-    public void ATilesOreIsTheLumpTimesTheUnitsACell(float min, float max, float value, int perCell, int expected) =>
-        Assert.Equal(expected, RoadHaltRule.Units(min, max, value, perCell));
-
-    [Theory]
     [InlineData(1.5f, 1, 1.5f)]
     [InlineData(1.5f, 3, 3f)]
     [InlineData(1.5f, 4, 3.75f)]

@@ -1,6 +1,6 @@
 # Finding what the ground holds
 
-**Status (1 Jan 2027):** designed with the owner by card. Built: what is known and the survey desk (pr-s1), true ore on new maps (pr-s2), an area surveyed on one order by caravan, aircraft or satellite (pr-s3 to pr-s5), and telling satellites apart (pr-s9). Sheets, estimates and the Datum (pr-s6 to pr-s8) have their go. The slices and what each waits on are in `config/designs/pr.json`.
+**Status (1 Jan 2027):** designed with the owner by card, and all nine slices are built: what is known and the survey desk, true ore on new maps, an area surveyed on one order, survey sheets, estimates, the Datum's deep readings, and telling satellites apart. Test rows 4255 to 4273 wait for the owner. The slices are in `config/designs/pr.json`.
 
 **In one line:** one survey desk that knows, shows and orders every survey, a map picture of any one resource, and ore on a new map that is what the survey said.
 
@@ -65,6 +65,25 @@ Found on 1 Jan 2027 in the code and in the owner's own game:
 | A strip's size aboard a satellite | A wide look's 20 MB shared among the 19 tiles a wide look covers. The largest area is 1,330 MB by the camera, of a memory of 2,000 |
 | Which senses show the ground | The camera and the radar, as for a close look. Heat does not |
 
+**The figures of sheets, estimates and deep readings** [A], for the owner to revise:
+
+| What | Figure |
+| --- | --- |
+| A sheet | 12 silver a tile bought, 6 sold, 3 to 60 tiles; about half a kilobyte a tile; the town takes four hours over it |
+| Whose land it shows | What the town's people hold within 12 tiles of it. It buys ground within 20 that they do not hold. Without the holding of land, its own is what lies within 6 |
+| Which towns | The nearest 12 within 60 tiles of a home that will talk by radio, not hostile; to buy from, goodwill of nought or more |
+| An estimate | Two hours at a bench, and one more for each 500 known tiles, to eight at most. At least five known tiles |
+| How far it reaches | A lone known tile speaks for two tiles around it, several together for more, never past six. Each counts the less for being farther off |
+| What lies deep | One ore, the one there is most of by the ground, its lump the larger the nearer the heart of its country |
+
+**Three choices made while building them** [A]:
+
+- **An estimate never uses what a look could not see.** Ground only seen from above counts as the middle of its grade, so an estimate gives away no exact figure.
+- **A bought sheet cannot be sold on**, or one sheet sold to three towns would pay for itself.
+- **What a Datum finds on a map follows the same ground** as its survey halt, or the halt would have named an ore the map then did not give. The game's own ground scanner is left alone.
+
+**Readings made before this keep what they said**, though the ground may now say another ore: the player was told so, and may have built on it.
+
 **Added while building:** another faction's satellite the colony does not know of was drawn on the world map all the same, though the design of 12 Dec 2026 said it would not be. It no longer is.
 
 ## The four questions
@@ -80,6 +99,8 @@ Found on 1 Jan 2027 in the code and in the owner's own game:
 - **The picture is made once** for each resource chosen and again only when something was learned, a slice of tiles at a time.
 - **A caravan's order** is looked at every 250 ticks, its area's tiles each time it is done with one, and its way home four times a day.
 - **A flight and a satellite's region** cost nothing between looks. A region costs one angle for each tile still to picture, at each look.
+- **An estimate** goes round ten known tiles a tick once people have done the work: about a hundred ticks for a thousand tiles.
+- **The Sheets page** goes over the ground round twelve towns once every ten seconds while it is open, and never otherwise.
 - **An ore reading leaves out the year's temperatures**, which are most of a full ground sheet's cost.
 
 ## For another game

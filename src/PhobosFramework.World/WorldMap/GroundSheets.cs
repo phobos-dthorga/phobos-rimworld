@@ -83,13 +83,27 @@ public static class GroundSheets
     /// A surface tile's ore alone, as its sheet says it (Framework 0.1057.0; docs/development/world/prospecting.md), with no sheet worked out and nothing kept: for a list or a
     /// picture of many tiles, a few microseconds each. Null where there is no ground. With Realistic Ore Generation it is as dear as that mod's own answer, so ask of few.
     /// </summary>
-    public static GroundOreReading? OresOf(PlanetTile tile)
+    public static GroundOreReading? OresOf(PlanetTile tile) => FactsOf(tile) is { } facts
+        ? GroundSheetRule.OresOnly(facts, PhobosGroundSheetDef.Rocks, PhobosGroundSheetDef.Features, Ores, RealisticOres.At(tile).Surface) : null;
+
+    /// <summary>
+    /// What lies deep under a surface tile (Framework 0.1061.0; PR14 in docs/development/world/prospecting.md): each deep ore's share, the most first, and how large its lumps are
+    /// there, 0 to 1 of the ore's own range. By the ores' own fields and the tile's rock, as the ore in its hills is, so a silver range has silver under it too; with Realistic Ore
+    /// Generation, that mod's own deep shares. Never rolled. Empty where there is no ground.
+    /// </summary>
+    /// <param name="ores">Every ore there is deep down, with how common the game makes it.</param>
+    internal static List<(string Ore, double Share, double Size)> DeepOf(PlanetTile tile, IReadOnlyList<GroundOre> ores) => FactsOf(tile) is not { } facts ? new()
+        : GroundSheetRule.OresOnly(facts, PhobosGroundSheetDef.Rocks, PhobosGroundSheetDef.Features, ores, RealisticOres.At(tile).Deep, GroundSheetRule.DeepSharpness).Shares
+            .Select(one => (one.Ore, one.Share, GroundSheetRule.DeepSize(OreFieldRule.Value(facts.WorldSeed, one.Ore, facts.X, facts.Y, facts.Z)))).ToList();
+
+    /// <summary>The facts an ore reading asks for, and no others; null where there is no ground.</summary>
+    static GroundTileFacts? FactsOf(PlanetTile tile)
     {
         if (!tile.Valid || Find.WorldGrid?.Surface is not { } surface || tile.Layer != surface) return null;
         Tile data = surface[tile.tileId];
         if (data.PrimaryBiome == null) return null;
         Vector3 centre = Find.WorldGrid.GetTileCenter(tile);
-        var facts = new GroundTileFacts
+        return new GroundTileFacts
         {
             Rocks = Find.World.NaturalRockTypesIn(tile).Select(static rock => rock.defName).ToList(),
             Hills = (int)data.HillinessForOreGeneration,
@@ -99,7 +113,6 @@ public static class GroundSheets
             WorldSeed = Find.World.info.Seed,
             Features = data.Mutators.Select(static feature => feature.defName).ToList(),
         };
-        return GroundSheetRule.OresOnly(facts, PhobosGroundSheetDef.Rocks, PhobosGroundSheetDef.Features, Ores, RealisticOres.At(tile).Surface);
     }
 
     /// <summary>An ore's share of all ore in ordinary ground, by how common the game makes each: what a tile's own share is measured against (PR2). 0 for one the world has none of.</summary>

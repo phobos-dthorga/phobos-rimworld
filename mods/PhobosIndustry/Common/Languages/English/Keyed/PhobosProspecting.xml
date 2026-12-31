@@ -11,6 +11,46 @@
   <PhobosProspect_GradedRich>rich {WHAT}</PhobosProspect_GradedRich>
 
   <!-- What was found, told once. -->
+  <PhobosProspect_PageSheets>Sheets</PhobosProspect_PageSheets>
+  <PhobosProspect_PageSheetsTip>Buy surveys from towns, and sell them yours.</PhobosProspect_PageSheetsTip>
+  <PhobosProspect_SheetsAbout>A town that likes you sells the exact survey of the land its people hold. It buys yours of the land around it that they do not. Sheets go by the mail, and one you bought cannot be sold on.</PhobosProspect_SheetsAbout>
+  <PhobosProspect_SheetsNobody>No town within reach of your homes has a radio and will talk to you.</PhobosProspect_SheetsNobody>
+  <PhobosProspect_SheetTown>{FACTION}, {WHERE}</PhobosProspect_SheetTown>
+  <PhobosProspect_SheetBuySays>Its sheet: {COUNT} tiles new to you, for {SILVER} silver.</PhobosProspect_SheetBuySays>
+  <PhobosProspect_SheetSellSays>Yours: {COUNT} tiles it would pay {SILVER} silver for.</PhobosProspect_SheetSellSays>
+  <PhobosProspect_SheetBuy>Buy</PhobosProspect_SheetBuy>
+  <PhobosProspect_SheetBuyTip>Send for this town's sheet. The silver goes now, from beside your trade beacon, and the tiles count as surveyed when the sheet comes. If it never comes, the silver comes back.</PhobosProspect_SheetBuyTip>
+  <PhobosProspect_SheetSell>Sell</PhobosProspect_SheetSell>
+  <PhobosProspect_SheetSellTip>Send this town your survey of the land around it. It pays when it has read it, with the silver it has then. Its people will not pay for the same ground twice.</PhobosProspect_SheetSellTip>
+  <PhobosProspect_SheetSilver>You need {SILVER} silver near a powered trade beacon.</PhobosProspect_SheetSilver>
+  <PhobosProspect_SheetCold>{FACTION} would have to like you better first: their goodwill must not be below zero.</PhobosProspect_SheetCold>
+  <PhobosProspect_SheetNothingNew>You know the land they hold here already.</PhobosProspect_SheetNothingNew>
+  <PhobosProspect_SheetNothingToSell>You have surveyed too little ground around it that they do not hold or know.</PhobosProspect_SheetNothingToSell>
+  <PhobosProspect_SheetNoSilver>It has no silver to spare for a sheet now.</PhobosProspect_SheetNoSilver>
+  <PhobosProspect_SheetUnderWay>One is on its way already.</PhobosProspect_SheetUnderWay>
+  <PhobosProspect_SheetSentFor>Sent for the sheet of {TOWN}: {COUNT} tiles for {SILVER} silver.</PhobosProspect_SheetSentFor>
+  <PhobosProspect_SheetSent>Your sheet is on its way to {TOWN}: {COUNT} tiles for {SILVER} silver.</PhobosProspect_SheetSent>
+  <PhobosProspect_SheetBoughtSubject>The survey sheet of {TOWN}</PhobosProspect_SheetBoughtSubject>
+  <PhobosProspect_SheetBought>The sheet shows {COUNT} tiles, {NEW} of them new to you. {FOUND}</PhobosProspect_SheetBought>
+  <PhobosProspect_SheetSoldSubject>Your survey sheet for {TOWN}</PhobosProspect_SheetSoldSubject>
+  <PhobosProspect_SheetSold>They paid {SILVER} silver for {COUNT} tiles. It comes by pod.</PhobosProspect_SheetSold>
+  <PhobosProspect_SheetSoldNone>We have no silver to pay with after all, so we did not open your sheet and have burned it. It is still yours to sell.</PhobosProspect_SheetSoldNone>
+  <PhobosProspect_SheetLost>The survey sheet you paid {TOWN} for will not come. Your {SILVER} silver comes back by pod.</PhobosProspect_SheetLost>
+  <PhobosProspect_Deep>Deep under it: about {UNITS} {WHAT}.</PhobosProspect_Deep>
+  <PhobosProspect_ExactDeep>about {UNITS} deep under it</PhobosProspect_ExactDeep>
+  <PhobosProspect_Thought>Your people think it holds {FOUND}.</PhobosProspect_Thought>
+  <PhobosProspect_ThoughtOne>{GRADE} {WHAT} ({SHARE} sure)</PhobosProspect_ThoughtOne>
+  <PhobosProspect_EstimateOrder>Estimate</PhobosProspect_EstimateOrder>
+  <PhobosProspect_EstimateTip>Have somebody at a research bench compare the ground you know and mark, tile by tile, what the unseen ground next to it probably holds. Several people can work on it at once. It is a guess, drawn as dots, and it goes as soon as somebody looks at the tile. Ground far from anything you know stays blank.</PhobosProspect_EstimateTip>
+  <PhobosProspect_EstimateOffTip>Stop this estimate. The work done on it is lost; the last finished one stays.</PhobosProspect_EstimateOffTip>
+  <PhobosProspect_EstimateNone>Nobody has estimated what lies between your surveys yet. It takes one researcher about {HOURS} hours.</PhobosProspect_EstimateNone>
+  <PhobosProspect_EstimateMade>Estimated by {BY}, {AGO} ago: {COUNT} tiles, {GOOD} of them fair or rich.</PhobosProspect_EstimateMade>
+  <PhobosProspect_EstimateWaits>An estimate of {WHAT} waits for somebody to sit down at a research bench.</PhobosProspect_EstimateWaits>
+  <PhobosProspect_EstimateRuns>Estimating {WHAT} at a research bench: {PART} done.</PhobosProspect_EstimateRuns>
+  <PhobosProspect_EstimateSums>The estimate of {WHAT} is being written down.</PhobosProspect_EstimateSums>
+  <PhobosProspect_EstimateTooFew>You know too little ground to compare: {KNOWN} tiles, and at least {LEAST} are needed.</PhobosProspect_EstimateTooFew>
+  <PhobosProspect_EstimateNoBench>There is no research bench at any of your homes.</PhobosProspect_EstimateNoBench>
+  <PhobosProspect_EstimateDone>{BY} has estimated where {WHAT} could lie: {COUNT} tiles, {GOOD} of them fair or rich.</PhobosProspect_EstimateDone>
   <PhobosProspect_SeenFromOrbit>A picture from {BY} shows new ground: {COUNT} tiles. {FOUND}</PhobosProspect_SeenFromOrbit>
   <PhobosProspect_SeenFromAir>{BY} is down and saw {COUNT} tiles of new ground on the way. {FOUND}</PhobosProspect_SeenFromAir>
   <PhobosProspect_BestSeen>The best of it: {FOUND}.</PhobosProspect_BestSeen>

@@ -17,6 +17,18 @@ public sealed record SurveyThing(string Key, string Label, Texture2D Icon, Color
 /// <param name="Says">What is known or thought of it, in words.</param>
 public sealed record SurveyRow(int Tile, string Where, string Ground, string Says, GroundGrade Grade, ProspectMark Mark, bool Exact);
 
+/// <summary>The estimate of the chosen resource, or the one in the making.</summary>
+/// <param name="Says">How it stands, in words.</param>
+/// <param name="Part">How far along the one in the making is; null when none is.</param>
+/// <param name="Refused">Why none can be ordered now; null when one can.</param>
+public sealed record DeskEstimate(string Says, float? Part, string? Refused);
+
+/// <summary>A town that trades survey sheets (0.23.0).</summary>
+/// <param name="Where">Its people, and how far off it is.</param>
+/// <param name="Buy">What its own sheet would hold and cost, in words; <paramref name="NoBuy"/> says why it cannot be had now, null when it can.</param>
+/// <param name="Sell">What it would give for the colony's, and <paramref name="NoSell"/> likewise.</param>
+public sealed record DeskSheetTown(int Id, string Name, string Where, Texture2D Icon, Color Tint, string Buy, string? NoBuy, string Sell, string? NoSell);
+
 /// <summary>How the desk's lists are put in order.</summary>
 public enum SurveyOrder { Best, Nearest }
 
@@ -54,6 +66,10 @@ public interface ISurveyDesk
     /// <summary>Ground nobody has seen that could hold it, and how many such tiles there are in all.</summary>
     (IReadOnlyList<SurveyRow> Rows, int All) Next(SurveyOrder order);
     void GoTo(int tile);
+    /// <summary>How the estimates between surveys stand (0.23.0).</summary>
+    DeskEstimate Estimate { get; }
+    /// <summary>Orders an estimate of the chosen resource, or calls off the one in the making.</summary>
+    void PressEstimate();
 
     /// <summary>The area to be surveyed, in words; null while none is picked.</summary>
     string? Area { get; }
@@ -69,6 +85,12 @@ public interface ISurveyDesk
     void Send(int way, int id);
     void CallOff(int way, int id);
     void GoToParty(SurveyParty party);
+
+    /// <summary>The towns that trade survey sheets, the nearest first.</summary>
+    IReadOnlyList<DeskSheetTown> Sheets { get; }
+    void BuySheet(int town);
+    void SellSheet(int town);
+    void GoToTown(int town);
 
     IReadOnlyList<DeskSatellite> Satellites { get; }
     IReadOnlyList<DeskWatcher> Watchers { get; }

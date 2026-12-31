@@ -4,6 +4,25 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.23.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1061.0 and D'thorga Signals and Society 0.633.0. The last of finding what the ground holds: slice pr-s6, slice pr-s7 and this mod's part of slice pr-s8 (docs/development/world/prospecting.md, PR12 to PR14), on the owner's cards of 1 Jan 2027: survey sheets, estimates, and the Datum's readings with the rest. Prices, hours and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Survey sheets, on a page of their own at the survey desk.** A town that likes you sells the exact survey of the land its people hold, and buys yours of the land around it that they do not. Both go by the mail. A sheet you bought cannot be sold on.
+- **An Estimate button on Where to look.** Somebody at a research bench compares the ground you know and marks what probably lies next to it, as dots on the map. Several people can work on it at once. It is a guess, says how sure it is, and goes once somebody looks at the tile.
+- **What a survey truck read deep underground** is in the desk's list, on the map and in the tile's own text.
+- **Ore that only lies deep** can be picked at the desk too. It shows where a survey truck found it.
+
+### Changed
+
+- **A tile where a survey truck made a survey halt counts as surveyed**, those from before this version as well.
+
+### Save compatibility
+
+- Safe to update mid-game. After going back, estimates and what was sold to whom are forgotten, and a sheet on its way is lost with its silver: let it arrive first.
+
 ## [0.22.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1059.0 and D'thorga Signals and Society 0.633.0. Surveying a whole area on one order: slice pr-s3 and this mod's part of slice pr-s4 and of slice pr-s5 (docs/development/world/prospecting.md, PR8, PR10 and PR11), on the owner's cards of 1 Jan 2027: all four wide orders. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

@@ -125,7 +125,7 @@ public static class ProspectPicture
             int id = toRead.Dequeue();
             var tile = new PlanetTile(id, layer);
             GroundKnown known = surveys.KnownOf(tile);
-            if (known != GroundKnown.Not) cells[id] = new ProspectCell(ProspectMark.Known, known, what.Read(tile));
+            if (known != GroundKnown.Not && what.Known(tile) is var reading && (!what.OnlyDeep || reading.Deep > 0)) cells[id] = new ProspectCell(ProspectMark.Known, known, reading);
             else if (surveys.EstimateOf(what.Key, id) is { } guess) cells[id] = new ProspectCell(ProspectMark.Estimate, known, new ProspectReading(guess.Ratio, 0.0, 0.0));
             else if (what.Could(tile)) cells[id] = new ProspectCell(ProspectMark.Could, known, default);
             else if (!cells.Remove(id)) continue;
