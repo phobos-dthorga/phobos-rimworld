@@ -334,6 +334,8 @@
         {
           "id": "cc-s17.4",
           "name": "A winget entry, so the Companion is installed by one command. The owner is asked before it is sent in",
+          "go": "waits",
+          "waits": ["Signing being settled (the owner, 31 Dec 2026: Hold the winget entry until signing is settled)"],
           "touches": [
             {"repository": "phobos-companion", "path": "docs/releases.md"}
           ]
