@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.626.0, built 31 December 2026 for House D'thorga.
+Version 0.627.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -228,8 +228,9 @@ An upgrade can be taken off again for about half its materials back.
 ## Settings
 
 In **Options > Mod settings > D'thorga Signals and Society**, laid out like the other D'thorga mods' settings: pages down the left
-(General, Colonists on the air, Stations and noise, Calling other people, World map pictures, Radar), a search box over every page, a
-**Changed only** tick, and a button that puts one page back to its defaults.
+(General, Colonists on the air, Stations and noise, Calling other people, Warnings of raids, Towns and trade, Wars and client states, Mail,
+papers and research, Radar and air defence, Space, World map pictures), a search box over every page, a **Changed only** tick, and a button
+that puts one page back to its defaults.
 
 | Setting | What it does | Default |
 | --- | --- | --- |

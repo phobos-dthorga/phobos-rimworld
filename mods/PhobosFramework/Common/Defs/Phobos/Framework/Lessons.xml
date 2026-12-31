@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A lesson in the game's Learning Helper about our most complex machines (Framework 0.1039.0; docs/development/screens-and-first-steps/in-game-guide.md,
+       IG14): offered once one stands in the colony, with a button to its page in the D'thorga Guide. needsOpportunity stays true, or the game offers
+       it with nothing built. priority sets which of ours comes first. -->
+  <ConceptDef>
+    <defName>PhobosLesson_GeneratorHall</defName>
+    <label>Generator halls</label>
+    <priority>60</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>A generator hall makes as much power as your grid asks for, and burns fuel to match. Haulers keep its tank full of chemfuel by themselves.\n\nChange its oil when it says it is due: old oil wears the engine three times as fast. For a big repair, a builder goes inside.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosFramework_GeneratorHall</li>
+          <li>PhobosFramework_GeneratorHallLarge</li>
+        </things>
+        <page>generator-hall</page>
+        <section>read-this-first-gotchas</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+</Defs>

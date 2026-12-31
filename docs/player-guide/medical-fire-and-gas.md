@@ -68,7 +68,7 @@ the alert **Starved fire behind a door** takes you to it.
 - **Firefighters and rescuers may open it by themselves. Forbid the door** to stop them.
 - **To make it safe**, leave it shut until the room cools, or take out a piece of its roof.
 - **If you must go in**, send one person in fire-resistant clothing, and keep the others back.
-- **Opening the door on a starved fire can make it flare up** (D'thorga Framework, General) turns it off.
+- **Opening the door on a starved fire can make it flare up** (D'thorga Framework, Fire, gas and launches) turns it off.
 
 **Which smoke colonists breathe**: the game's own, or with Combat Extended, its **smoke effects** setting decides.
 
@@ -111,4 +111,15 @@ the alert **Starved fire behind a door** takes you to it.
    AntiTox alone, or a gas mask. Gear put on at the line comes off on the way out. With none in reach, they keep away for an hour.
 4. **Drafted colonists cross as they are.** Inside, anyone whose toxins build up takes another AntiTox as the last wears off.
 
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| A fire indoors makes heat | It also makes smoke and **carbon monoxide**, which stay in a shut room for hours |
+| A gas mask makes gas harmless | It does nothing against carbon monoxide |
+| A burn is a wound like any other | A bad one brings burn shock, and needs tending again and again |
+| Opening a door is safe | Behind a shut one, a starved fire can flare up |
+
 <!-- guide covers: PhobosMedical_GasAlarm, PhobosMedical_SafetyShower, PhobosMedical_BurnUnitBed -->
+<!-- guide covers: PhobosResearch_BurnCare at burns -->
+<!-- guide covers: PhobosResearch_Bronchodilators at conditions-and-what-treats-them -->

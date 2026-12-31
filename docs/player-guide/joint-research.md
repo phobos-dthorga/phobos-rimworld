@@ -34,7 +34,7 @@
 - **Nothing is lost.** Work not yet sent, and notes that came late, go to the next project with the same researcher.
 - **Choose when to send**: untick **Send rounds without asking**, then press **Send a round now**.
 
-Settings (Calling page): **Research together with friendly towns** and **Towns close the file if you go quiet**, both on.
+Settings (Mail, papers and research): **Research together with friendly towns** and **Towns close the file if you go quiet**, both on.
 
 ## What a town is good at
 

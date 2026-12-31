@@ -64,7 +64,7 @@ public class IndustryMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Industry";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.15.1";
+    public const string ModVersion = "0.16.0";
     public const string LogPrefix = "[D'thorga Industry]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Industry");
@@ -79,13 +79,13 @@ public class IndustryMod : SettingsBookMod
     static readonly SmokeLevel[] SmokeLevels = { SmokeLevel.Off, SmokeLevel.Light, SmokeLevel.Machines };
 
     /// <summary>The round figures offered for "Places on the world map": as buttons under its slider, and as the setup wizard's answers with none and the most.</summary>
-    static readonly int[] PlacesButtons = { 20, 40, 80 };
+    static readonly float[] PlacesFigures = { 20f, 40f, 80f };
     static readonly int[] PlacesAnswers = { 0, 20, 40, 80, IndustrySettings.PlacesMost };
     static readonly IndustrySettings Defaults = new();
 
     public IndustryMod(ModContentPack content) : base(content)
     {
-        SettingsPages.Join(this).Add(new SettingsPage("general", 0f, () => "PhobosIndustry_PageGeneral".Translate(), DrawGeneral));
+        AddSettingsPages();
         Settings = GetSettings<IndustrySettings>();
         InitiativePace.Register(static () => Settings.howBusy);
         SetupSettings.Tick("industry.townsBuildHalls", this, () => "PhobosIndustry_SettingTownsBuildHalls".Translate(),
@@ -105,22 +105,29 @@ public class IndustryMod : SettingsBookMod
         LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").On("pits").Log());
     }
 
+    /// <summary>Where the world's industry is switched on: another mod's settings, so its name goes with the page's.</summary>
+    static string OtherModsPage() => "PhobosIndustry_SettingsPlaceTrade".Translate("PhobosRadio_PageTrade".Translate().Named("PAGE"));
+
+    void AddSettingsPages() =>
+        SettingsPages.Join(this).Add(new SettingsPage("general", 0f, () => "PhobosIndustry_PageGeneral".Translate(), DrawGeneral));
+
     static void DrawGeneral(SettingsList list)
     {
         IndustrySettings s = Settings;
-        list.Section("PhobosIndustry_SectionTownsAct".Translate());
-        list.Check("PhobosIndustry_SettingTownsBuildHalls".Translate(), ref s.townsBuildHalls, true, "PhobosIndustry_SettingTownsBuildHallsDesc".Translate());
-        list.Radio("PhobosIndustry_SettingHowBusy".Translate(), ref s.howBusy, InitiativePaceKind.Ordinary, Paces,
-            x => ("PhobosIndustry_Pace" + x).Translate(), x => ("PhobosIndustry_Pace" + x + "Desc").Translate(), "PhobosIndustry_SettingHowBusyDesc".Translate());
-        list.Section("PhobosIndustry_SectionPlaces".Translate());
-        string tip = "PhobosIndustry_SettingPlacesOnMapDesc".Translate();
-        list.SliderInt("PhobosIndustry_SettingPlacesOnMap".Translate(s.placesOnMap.Named("COUNT")), ref s.placesOnMap, Defaults.placesOnMap, 0, IndustrySettings.PlacesMost, tip);
-        // Round figures as buttons, beside the slider (the owner's preference for buttons and round values).
-        if (list.CustomRow("PhobosIndustry_SettingPlacesOnMapName".Translate(), tip, false, 30f) is { } row)
+        // Towns build and dig only while the world has industry at all, a setting of D'thorga Signals and Society's (Industry 0.16.0).
+        using (list.Needs(Phobos.Radio.RadioMod.Settings.livingEconomy, "PhobosRadio_SettingLivingEconomy".Translate(), place: OtherModsPage()))
+        using (list.Needs(Phobos.Radio.RadioMod.Settings.worldIndustry, "PhobosRadio_SettingWorldIndustry".Translate(), place: OtherModsPage()))
         {
-            float width = (row.width - 8f * (PlacesButtons.Length - 1)) / PlacesButtons.Length;
-            for (int i = 0; i < PlacesButtons.Length; i++)
-                if (Widgets.ButtonText(new UnityEngine.Rect(row.x + i * (width + 8f), row.y, width, row.height), PlacesButtons[i].ToString())) s.placesOnMap = PlacesButtons[i];
+            list.Section("PhobosIndustry_SectionTownsAct".Translate());
+            list.Check("PhobosIndustry_SettingTownsBuildHalls".Translate(), ref s.townsBuildHalls, true, "PhobosIndustry_SettingTownsBuildHallsDesc".Translate());
+            list.Radio("PhobosIndustry_SettingHowBusy".Translate(), ref s.howBusy, InitiativePaceKind.Ordinary, Paces,
+                x => ("PhobosIndustry_Pace" + x).Translate(), x => ("PhobosIndustry_Pace" + x + "Desc").Translate(), "PhobosIndustry_SettingHowBusyDesc".Translate());
+            list.Section("PhobosIndustry_SectionPlaces".Translate());
+            float places = s.placesOnMap;
+            list.Slider("PhobosIndustry_SettingPlacesOnMap".Translate(s.placesOnMap.Named("COUNT")), ref places, Defaults.placesOnMap, 0f, IndustrySettings.PlacesMost,
+                "PhobosIndustry_SettingPlacesOnMapDesc".Translate(), UnityEngine.Mathf.Round);
+            list.Figures(ref places, PlacesFigures, static x => x.ToString("0"));
+            s.placesOnMap = UnityEngine.Mathf.RoundToInt(places);
         }
         list.Section("PhobosIndustry_SectionSmoke".Translate());
         list.Radio("PhobosIndustry_SettingPollute".Translate(), ref s.pollute, SmokeLevel.Light, SmokeLevels,

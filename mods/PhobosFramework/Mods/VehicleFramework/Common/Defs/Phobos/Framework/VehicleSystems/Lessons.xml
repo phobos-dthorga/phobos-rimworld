@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A lesson in the game's Learning Helper about our most complex machines (Framework 0.1039.0; docs/development/screens-and-first-steps/in-game-guide.md,
+       IG14): offered once one stands in the colony, with a button to its page in the D'thorga Guide. needsOpportunity stays true, or the game offers
+       it with nothing built. priority sets which of ours comes first. -->
+  <ConceptDef>
+    <defName>PhobosLesson_VehicleSystems</defName>
+    <label>Batteries, engines and wear</label>
+    <priority>90</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Your vehicles have a battery that goes flat, an engine that runs hot, and parts that wear. Select one and open its Dashboard: a lit lamp says what is wrong.\n\nA flat battery is the commonest way to be stranded. Send a jump-start kit or a booster pack with every caravan, and service a vehicle when it is due.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <defType>VehicleDef</defType>
+        <page>vehicle-systems</page>
+        <section>the-five-minute-version</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+</Defs>

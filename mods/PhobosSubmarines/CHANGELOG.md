@@ -4,6 +4,19 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.48.0] - 2026-12-31 - Draft
+
+A lesson on running the great submarine: this mod's part of slice wz-s6 and slice wz-s7 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A lesson in the game's Learning Helper on running the great submarine**: her window and her watches. It comes once she is yours, with a button to her page in the D'thorga Guide.
+- **Her two research projects and her hatches open her page in the D'thorga Guide.**
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.47.1] - 2026-12-31 - Draft
 
 The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

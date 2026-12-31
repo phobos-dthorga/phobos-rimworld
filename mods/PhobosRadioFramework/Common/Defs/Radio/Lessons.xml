@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A lesson in the game's Learning Helper about our most complex machines (Framework 0.1039.0; docs/development/screens-and-first-steps/in-game-guide.md,
+       IG14): offered once one stands in the colony, with a button to its page in the D'thorga Guide. needsOpportunity stays true, or the game offers
+       it with nothing built. priority sets which of ours comes first. -->
+  <ConceptDef>
+    <defName>PhobosLesson_Radio</defName>
+    <label>Your first radio station</label>
+    <priority>80</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>A station hears nothing without an antenna, joined to it by coax. Keep the antenna away from powered machines: they make noise. Select an antenna and it names its noisiest neighbour.\n\nA call from outside is heard only while somebody listens. Tick Radio watch in the Work tab for a colonist or two.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosRadio_BaseStation</li>
+          <li>PhobosRadio_RadioTerminal</li>
+        </things>
+        <page>radio</page>
+        <section>your-first-station-step-by-step</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+  <ConceptDef>
+    <defName>PhobosLesson_Radar</defName>
+    <label>Seeing raids before they land</label>
+    <priority>70</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>The console needs a radar station under open sky, with power. A hill or a tower lets the station see further. Press Scope on the console to look.\n\nWith somebody on Radar watch, a letter tells you how many come by air, from which side, and how long until they land.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosRadio_RadarConsole</li>
+        </things>
+        <page>radar</page>
+        <section>your-first-radar</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+  <ConceptDef>
+    <defName>PhobosLesson_Hf</defName>
+    <label>Calling the whole planet</label>
+    <priority>55</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>An HF station reaches towns thousands of kilometres away, but not at every hour: the sun opens and closes each band. The HF bands tab shows which are open now.\n\nStart with one 40 m or 20 m dipole outside, on ordinary coax. Then right-click the station with a colonist to call whoever you reach.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosRadio_HfStation</li>
+        </things>
+        <page>radio-hf</page>
+        <section>your-first-hf-station</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+  <ConceptDef>
+    <defName>PhobosLesson_Satellites</defName>
+    <label>Your first satellite</label>
+    <priority>50</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Make a satellite at the fabrication bench, and colonists load it into the silo. With several kinds in store, press Load on the silo to say which it takes.\n\nThe silo launches only under open sky. To hear the satellite you also need a sky antenna on your station's coax.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosRadio_LaunchSilo</li>
+        </things>
+        <page>radio-satellites</page>
+        <section>your-first-satellite</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+  <ConceptDef>
+    <defName>PhobosLesson_Computers</defName>
+    <label>Building a computer</label>
+    <priority>50</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>A computer is only as good as its parts. Make them at the fabrication bench, then fit them with Change parts on its Machine tab. Point at a part first to see what it would do to the load, the heat and the speed.\n\nKeep antennas a few cells away: a computer makes a little radio noise.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosRadio_Desktop</li>
+          <li>PhobosRadio_ServerRack</li>
+        </things>
+        <page>computers</page>
+        <section>build-one</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+  <ConceptDef>
+    <defName>PhobosLesson_PowerLines</defName>
+    <label>Power to a far place</label>
+    <priority>45</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Select the line transformer and press Plan a power line, then click where on the world map the line should end. The window says what steel it takes and how much power arrives.\n\nA caravan with the steel and a builder lays it, tile after tile. A home of yours at the far end needs a transformer too, set to take power in.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosFramework_LineTransformer</li>
+        </things>
+        <page>power-lines</page>
+        <section>your-first-line</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+</Defs>

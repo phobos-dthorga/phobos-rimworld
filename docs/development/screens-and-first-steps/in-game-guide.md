@@ -1,9 +1,9 @@
 # The in-game guide: our player guide, opened from the thing in front of you (15 Dec 2026)
 
-**Status (30 Dec 2026):** partly built. **Built:** the guide window, its key and marks, the link check, the bottom-bar button, the
-"?" on machines and windows, and the ways in from the News, the setup cards and the first-steps letter. **Not built:** reports of
-things with no page and of stale pages (IG11, IG12), Learning Helper lessons (IG14), "Different from vanilla" sections (IG10).
-**Waits on:** the owner's go.
+**Status (31 Dec 2026):** built. **Built:** the guide window, its key and marks, the link check, the bottom-bar button, the
+"?" on machines and windows, and the ways in from the News, the setup cards and the first-steps letter; and, from the
+[audit of 31 Dec](wizard-guide-settings-audit.md), the reports of things with no page and of stale pages (IG11, IG12), Learning
+Helper lessons (IG14) and "Different from vanilla" (IG10). **Not built:** a Companion page for stale pages. **Waits on:** nothing.
 
 ## Read this first
 
@@ -93,9 +93,10 @@ default; card `ig-how-much`): `tested-in-game.md`, and any page or paragraph abo
 
 1. **The guide itself**: IG1 to IG6, IG9, with covers lines on the pages that have the most complex machines first (radio, radar,
    vehicles, medical).
-2. **The checks**: IG11 to IG13 in phobos-modkit, and the Companion page for stale pages.
-3. **More doors**: IG14 (the owner's yes) is what is left; IG7, IG8 and IG15, the Guide gizmo, were built with slice 6.
-4. **Different from vanilla**: IG10, page by page as each is next touched.
+2. **The checks**: IG11 to IG13 in phobos-modkit. **Built** (kit 1.380.0: `guide coverage`, which the gate runs, and `guide stale`,
+   a report); the Companion page for stale pages is not.
+3. **More doors**: IG14, **built** for the twelve most complex machines (slice wz-s7); IG7, IG8 and IG15, the Guide gizmo, were built with slice 6.
+4. **Different from vanilla**: IG10. **Built** at the foot of fourteen pages (slice wz-s8); others as each is next touched.
 
 5. **A window names its page**: IG16 (below); the owner's yes of 23 Dec 2026 is given. **Built** with launch control's
    slice `lc-s10`, its first user (Framework 0.869.0).
@@ -106,7 +107,7 @@ default; card `ig-how-much`): `tested-in-game.md`, and any page or paragraph abo
 Proposed by the agent [A] from [launch control's Part H](../space/launch-control.md#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12), where the
 owner found a screen of ours hard to read and nothing on it could open its page. **Built in Framework 0.869.0**, with its first user, launch
 control (`docs/player-guide/reading-launch-control.md`): the covers line needed no change in phobos-modkit, `KitWindow.GuideName` names the window, and it is
-looked up once, as the window first draws. **Still open**: the coverage report does not list windows with no page yet (IG11 is slice 2). **The owner's answer to the card
+looked up once, as the window first draws. The coverage report (IG11, built 31 Dec 2026) lists windows with no page too. **The owner's answer to the card
 `ig-window-page`, 23 Dec 2026: "Yes, every window may"** [O] (the lean; the other options were "Only Launch control" and "No ? on
 windows").
 

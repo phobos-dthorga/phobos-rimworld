@@ -200,6 +200,9 @@ public class MissilePatchesMod : SettingsBookMod
             .Add(new SettingsPage("irbm", 30f, () => "PhobosMissilePatches_PageStrikes".Translate(), DrawStrikes))
             .Add(new SettingsPage("irbm-after", 31f, () => "PhobosMissilePatches_PageAfterEffects".Translate(), DrawAfterEffects));
 
+    /// <summary>Round figures for the strike's share of a frame, up to where the game starts to stutter.</summary>
+    static readonly float[] BudgetFigures = { 5f, IrbmBudgetRule.DefaultFrameBudgetMs, 20f, IrbmBudgetRule.StutterWarningMs };
+
     static void DrawStrikes(SettingsList list)
     {
         MissilePatchesSettings s = Settings, d = Defaults;
@@ -208,10 +211,9 @@ public class MissilePatchesMod : SettingsBookMod
         list.Warning(s.spreadBlast ? null : "PhobosMissilePatches_WarnSpreadOff".Translate().ToString());
         float budget = SliceBudget(s.frameBudgetMs);
         if (list.Slider("PhobosMissilePatches_SettingBudget".Translate(budget.ToString("0").Named("MS")), ref budget, d.frameBudgetMs,
-                IrbmBudgetRule.MinFrameBudgetMs, IrbmBudgetRule.MaxFrameBudgetMs, "PhobosMissilePatches_SettingBudgetDesc".Translate()))
-        {
-            s.frameBudgetMs = budget;
-        }
+                IrbmBudgetRule.MinFrameBudgetMs, IrbmBudgetRule.MaxFrameBudgetMs, "PhobosMissilePatches_SettingBudgetDesc".Translate(),
+                UnityEngine.Mathf.Round)) s.frameBudgetMs = budget;
+        if (list.Figures(ref budget, BudgetFigures, x => "PhobosMissilePatches_BudgetFigure".Translate(x.ToString("0").Named("MS")))) s.frameBudgetMs = budget;
         list.Warning(budget > IrbmBudgetRule.StutterWarningMs ? "PhobosMissilePatches_WarnBudget".Translate().ToString() : null);
         list.Check("PhobosMissilePatches_SettingWhiteScreen".Translate(IrbmBudgetRule.WhiteScreenBudgetMs.ToString("0").Named("MS")), ref s.whiteScreenBudget,
             d.whiteScreenBudget, "PhobosMissilePatches_SettingWhiteScreenDesc".Translate());

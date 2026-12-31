@@ -144,7 +144,7 @@ at a time.
 - **Scattered chunks take a lift each and a drive between**; heaps come up fast.
 - **It stops if enemies come**, engine running, so you can move it at once. Any other order ends the run too.
 
-<!-- guide covers: Phobos_SurveyTruck at datum-survey-truck -->
-<!-- guide covers: Phobos_DrillRig at kelly-drill-rig -->
-<!-- guide covers: Phobos_Tipper at talus-tipper-truck -->
+<!-- guide covers: Phobos_SurveyTruck, PhobosResearch_SurveyTruck at datum-survey-truck -->
+<!-- guide covers: Phobos_DrillRig, PhobosResearch_DrillRig at kelly-drill-rig -->
+<!-- guide covers: Phobos_Tipper, PhobosResearch_Tipper at talus-tipper-truck -->
 <!-- guide covers: PhobosVehicles_BulkBunker, PhobosVehicles_LoadingChute at the-bulk-bunker-and-the-loading-chute -->

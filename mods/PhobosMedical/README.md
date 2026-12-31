@@ -9,7 +9,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.61.1, built 31 December 2026 for House D'thorga.
+Version 0.63.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -138,7 +138,7 @@ the bottom of a page.
 | Tox gas: plants wilt | Plants and crops in dense gas die if it lingers | On |
 | Tox gas: strip and rinse | Gassed clothes keep burning until stripped at a shower | Off |
 | ***Emergency dosing*** | | |
-| Doctors give medication on their own | Painkillers, sedatives in extreme pain | On |
+| Doctors give medication on their own | Painkillers, sedatives in extreme pain, and the other medicines below | On |
 | Dose patients whose medical care is at least | Patients set below this care level are not dosed; no medicine is never dosed | Herbal medicine or worse |
 | Use recreational drugs for pain | As a last resort, when nothing medical can be given | Off |
 | Give medical drugs to patients who refuse drugs | Teetotalers and believers get medical drugs anyway | Off |
@@ -164,6 +164,7 @@ the bottom of a page.
 | Guests may take medicine from your stock | The same, but medical painkillers only | Off |
 | ***Triage*** | | |
 | Doctors queue operations on their own | Off: only the tags and the order of work remain | On |
+| How much may doctors decide without your orders? | Four presets over the settings below: only on my orders, to save a life, keep people whole, take care of everything. The setup wizard asks it too | To save a life |
 | How far the doctors may go without orders, by default: Your colonists / Your slaves / Your prisoners | For anyone not set with the button on them | To save life |
 | ... Guests | The same, for people of other factions staying with you | Never without orders |
 | Highest chance of death on the table the doctors may accept alone | Riskier operations wait for your order | 5% |

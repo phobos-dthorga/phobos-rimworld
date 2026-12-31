@@ -14,6 +14,14 @@ public static class SoundVolumeRule
     /// <summary>The setting's value kept in range: none to <see cref="MaxFactor"/>.</summary>
     public static float Clamp(float factor) => float.IsNaN(factor) ? 1f : Math.Clamp(factor, 0f, MaxFactor);
 
+    /// <summary>The steps the slider moves in: a twentieth, so its label always reads a round figure.</summary>
+    public const float Step = 0.05f;
+    /// <summary>The round figures offered as buttons under it.</summary>
+    public static readonly float[] Figures = { 0f, 0.5f, 1f, 1.5f, MaxFactor };
+
+    /// <summary>A dragged value at the nearest <see cref="Step"/>.</summary>
+    public static float Snap(float factor) => Clamp(MathF.Round(factor / Step) * Step);
+
     /// <summary>An authored volume scaled by the setting.</summary>
     public static float Scale(float authored, float factor) => authored * Clamp(factor);
 

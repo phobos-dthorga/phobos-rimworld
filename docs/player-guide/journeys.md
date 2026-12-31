@@ -130,7 +130,7 @@ stationed there mends them from steel and components you bring.
 - **While it runs, the vehicle or person is yours** to winch, mend and carry.
 - **Enemies may wait at contract sites** (off to start) adds the game's rescue threats.
 
-**How often settlements offer contracts** (Crews page, Contracts): from never to three times as often as trade requests.
+**How often settlements offer contracts** (Vehicle Systems settings, Remote control, contracts): from never to three times as often as trade requests.
 
 ## Work on the road
 

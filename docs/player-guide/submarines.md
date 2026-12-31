@@ -155,7 +155,8 @@ What changed in each version is in [D'thorga Vehicles' changelog](../../mods/Pho
 
 <!-- guide covers: Phobos_SubmarineTestHull at the-x-1-test-hull -->
 <!-- guide covers: Phobos_SeabedCrawler at read-this-first-gotchas -->
-<!-- guide covers: PhobosVehicles_BottomingWheelSet, PhobosVehicles_ScrubberRack at resting-on-the-bottom -->
-<!-- guide covers: PhobosVehicles_HydrophoneArray, PhobosVehicles_SonarTransducer at listening-and-sonar -->
-<!-- guide covers: PhobosVehicles_LaboratoryFittings, PhobosVehicles_AnalyserBench at research-at-sea -->
-<!-- guide covers: PhobosVehicles_SensorSail, PhobosVehicles_LaboratoryHullSection at the-two-refits -->
+<!-- guide covers: PhobosVehicles_BottomingWheelSet, PhobosVehicles_ScrubberRack, PhobosResearch_AirPurification, PhobosResearch_SeabedRunningGear at resting-on-the-bottom -->
+<!-- guide covers: PhobosVehicles_HydrophoneArray, PhobosVehicles_SonarTransducer, PhobosResearch_ActiveSonar, PhobosResearch_Hydrophones at listening-and-sonar -->
+<!-- guide covers: PhobosVehicles_LaboratoryFittings, PhobosVehicles_AnalyserBench, PhobosResearch_MarineScience, PhobosResearch_AdvancedMarineScience at research-at-sea -->
+<!-- guide covers: PhobosVehicles_SensorSail, PhobosVehicles_LaboratoryHullSection, PhobosResearch_LaboratoryRefit, PhobosResearch_SensorRefit at the-two-refits -->
+<!-- guide covers: PhobosResearch_SubmersibleHull -->

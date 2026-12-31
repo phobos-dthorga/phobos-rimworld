@@ -203,38 +203,41 @@ public static class DosingMod
     {
         DosingSettings s = Settings, d = Defaults;
         list.Check("PhobosDosing_SettingEnabled".Translate(), ref s.enabled, d.enabled, "PhobosDosing_SettingEnabledDesc".Translate());
-        list.Choice("PhobosDosing_SettingMinimumCare".Translate(), s.minimumCare, d.minimumCare, CareChoices, care => care.GetLabel(),
-            care => Settings.minimumCare = care, "PhobosDosing_SettingMinimumCareDesc".Translate());
-        list.Check("PhobosDosing_SettingRecreational".Translate(), ref s.recreationalForPain, d.recreationalForPain, "PhobosDosing_SettingRecreationalDesc".Translate());
-        list.Check("PhobosDosing_SettingIgnoreAversion".Translate(), ref s.ignoreAversionForMedical, d.ignoreAversionForMedical, "PhobosDosing_SettingIgnoreAversionDesc".Translate());
-        list.Check("PhobosDosing_SettingImmunity".Translate(), ref s.immunityDosing, d.immunityDosing, "PhobosDosing_SettingImmunityDesc".Translate());
-        list.Check("PhobosDosing_SettingFussing".Translate(), ref s.fussing, d.fussing, "PhobosDosing_SettingFussingDesc".Translate());
-        list.Check("PhobosDosing_SettingAnimalCare".Translate(), ref s.animalCare, d.animalCare, "PhobosDosing_SettingAnimalCareDesc".Translate());
-        list.Section("PhobosDosing_SectionCareNeeds".Translate());
-        list.Radio("PhobosDosing_SettingBreathingMode".Translate(), ref s.breathingMode, d.breathingMode, CureModes, ModeLabel, tip: "PhobosDosing_SettingBreathingModeDesc".Translate());
-        list.Radio("PhobosDosing_SettingCureMode".Translate(), ref s.cureMode, d.cureMode, CureModes, ModeLabel, tip: "PhobosDosing_SettingCureModeDesc".Translate());
-        list.Radio("PhobosDosing_SettingPreventionMode".Translate(), ref s.preventionMode, d.preventionMode, PreventionModes, ModeLabel,
-            tip: "PhobosDosing_SettingPreventionModeDesc".Translate());
-        list.Radio("PhobosDosing_SettingVaccinationMode".Translate(), ref s.vaccinationMode, d.vaccinationMode, PreventionModes, ModeLabel,
-            tip: "PhobosDosing_SettingVaccinationModeDesc".Translate());
-        list.Radio("PhobosDosing_SettingToxicMode".Translate(), ref s.toxicMode, d.toxicMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingToxicModeDesc".Translate());
-        if (ModsConfig.OdysseyActive)
-            list.Check("PhobosDosing_SettingVacuumRescue".Translate(), ref s.vacuumRescue, d.vacuumRescue, "PhobosDosing_SettingVacuumRescueDesc".Translate());
-        list.Section("PhobosDosing_SectionLongTerm".Translate());
-        list.Radio("PhobosDosing_SettingStrainMode".Translate(), ref s.strainMode, d.strainMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingStrainModeDesc".Translate());
-        list.Radio("PhobosDosing_SettingAddictionMode".Translate(), ref s.addictionMode, d.addictionMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingAddictionModeDesc".Translate());
-        list.Radio("PhobosDosing_SettingOldWoundsMode".Translate(), ref s.oldWoundsMode, d.oldWoundsMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingOldWoundsModeDesc".Translate());
-        list.Radio("PhobosDosing_SettingMissingPartMode".Translate(), ref s.missingPartMode, d.missingPartMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingMissingPartModeDesc".Translate());
-        list.Radio("PhobosDosing_SettingReservoirMode".Translate(), ref s.reservoirMode, d.reservoirMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingReservoirModeDesc".Translate());
-        list.Section("PhobosDosing_SectionStock".Translate());
-        list.Radio("PhobosDosing_SettingPreventionReserve".Translate(), ref s.preventionReserve, d.preventionReserve, ReserveChoices, count => count.ToString(),
-            tip: "PhobosDosing_SettingPreventionReserveDesc".Translate());
-        list.Check("PhobosDosing_SettingUnmetAlert".Translate(), ref s.unmetAlert, d.unmetAlert, "PhobosDosing_SettingUnmetAlertDesc".Translate());
+        using (list.Needs(s.enabled, "PhobosDosing_SettingEnabled".Translate()))
+        {
+            list.Choice("PhobosDosing_SettingMinimumCare".Translate(), s.minimumCare, d.minimumCare, CareChoices, care => care.GetLabel(),
+                care => Settings.minimumCare = care, "PhobosDosing_SettingMinimumCareDesc".Translate());
+            list.Check("PhobosDosing_SettingRecreational".Translate(), ref s.recreationalForPain, d.recreationalForPain, "PhobosDosing_SettingRecreationalDesc".Translate());
+            list.Check("PhobosDosing_SettingIgnoreAversion".Translate(), ref s.ignoreAversionForMedical, d.ignoreAversionForMedical, "PhobosDosing_SettingIgnoreAversionDesc".Translate());
+            list.Check("PhobosDosing_SettingImmunity".Translate(), ref s.immunityDosing, d.immunityDosing, "PhobosDosing_SettingImmunityDesc".Translate());
+            list.Check("PhobosDosing_SettingAnimalCare".Translate(), ref s.animalCare, d.animalCare, "PhobosDosing_SettingAnimalCareDesc".Translate());
+            list.Check("PhobosDosing_SettingUnmetAlert".Translate(), ref s.unmetAlert, d.unmetAlert, "PhobosDosing_SettingUnmetAlertDesc".Translate());
+            list.Section("PhobosDosing_SectionCareNeeds".Translate());
+            list.Radio("PhobosDosing_SettingBreathingMode".Translate(), ref s.breathingMode, d.breathingMode, CureModes, ModeLabel, tip: "PhobosDosing_SettingBreathingModeDesc".Translate());
+            list.Radio("PhobosDosing_SettingCureMode".Translate(), ref s.cureMode, d.cureMode, CureModes, ModeLabel, tip: "PhobosDosing_SettingCureModeDesc".Translate());
+            list.Radio("PhobosDosing_SettingPreventionMode".Translate(), ref s.preventionMode, d.preventionMode, PreventionModes, ModeLabel,
+                tip: "PhobosDosing_SettingPreventionModeDesc".Translate());
+            list.Radio("PhobosDosing_SettingVaccinationMode".Translate(), ref s.vaccinationMode, d.vaccinationMode, PreventionModes, ModeLabel,
+                tip: "PhobosDosing_SettingVaccinationModeDesc".Translate());
+            list.Radio("PhobosDosing_SettingToxicMode".Translate(), ref s.toxicMode, d.toxicMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingToxicModeDesc".Translate());
+            if (ModsConfig.OdysseyActive)
+                list.Check("PhobosDosing_SettingVacuumRescue".Translate(), ref s.vacuumRescue, d.vacuumRescue, "PhobosDosing_SettingVacuumRescueDesc".Translate());
+            list.Section("PhobosDosing_SectionLongTerm".Translate());
+            list.Radio("PhobosDosing_SettingStrainMode".Translate(), ref s.strainMode, d.strainMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingStrainModeDesc".Translate());
+            list.Radio("PhobosDosing_SettingAddictionMode".Translate(), ref s.addictionMode, d.addictionMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingAddictionModeDesc".Translate());
+            list.Radio("PhobosDosing_SettingOldWoundsMode".Translate(), ref s.oldWoundsMode, d.oldWoundsMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingOldWoundsModeDesc".Translate());
+            list.Radio("PhobosDosing_SettingMissingPartMode".Translate(), ref s.missingPartMode, d.missingPartMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingMissingPartModeDesc".Translate());
+            list.Radio("PhobosDosing_SettingReservoirMode".Translate(), ref s.reservoirMode, d.reservoirMode, PreventionModes, ModeLabel, tip: "PhobosDosing_SettingReservoirModeDesc".Translate());
+            list.Section("PhobosDosing_SectionStock".Translate());
+            list.Radio("PhobosDosing_SettingPreventionReserve".Translate(), ref s.preventionReserve, d.preventionReserve, ReserveChoices, count => count.ToString(),
+                tip: "PhobosDosing_SettingPreventionReserveDesc".Translate());
+        }
         string rareLabel = s.rareItemMarketValue > 0f
             ? "PhobosDosing_SettingRareMark".Translate(s.rareItemMarketValue.ToString("0").Named("SILVER"))
             : "PhobosDosing_SettingRareMarkNone".Translate();
         list.Slider(rareLabel, ref s.rareItemMarketValue, d.rareItemMarketValue, 0f, RareMarkMax, "PhobosDosing_SettingRareMarkDesc".Translate(),
             value => Mathf.Round(value / RareMarkStep) * RareMarkStep);
+        list.Check("PhobosDosing_SettingFussing".Translate(), ref s.fussing, d.fussing, "PhobosDosing_SettingFussingDesc".Translate());
         list.Section("PhobosDosing_SectionSelf".Translate());
         list.Check("PhobosDosing_SettingSelfMedication".Translate(), ref s.selfMedication, d.selfMedication, "PhobosDosing_SettingSelfMedicationDesc".Translate());
         list.Check("PhobosDosing_SettingSlavesSelfMedicate".Translate(), ref s.slavesSelfMedicate, d.slavesSelfMedicate, "PhobosDosing_SettingSlavesSelfMedicateDesc".Translate());

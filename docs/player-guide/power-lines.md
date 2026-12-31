@@ -122,7 +122,7 @@ For calls and mail there is the [telephone cable](telephone-cables.md), with D't
 
 ## Lines that come down
 
-**Lines across the world map wear and fall** is on the General page of **D'thorga Framework**'s settings, under **Power lines**, and starts **on**. Off, no line falls by itself.
+**Lines across the world map wear and fall** is on the Machines and power page of **D'thorga Framework**'s settings, under **Power lines**, and starts **on**. Off, no line falls by itself.
 
 - **A new line falls seldom**: one of 20 tiles about once in two years, where it rains a metre a year. Age, more rain and forest make it sooner.
 - **Nothing goes through a fallen piece.** A letter and an alert say where it is. Send a caravan with **10 steel** for each piece and press **Mend fallen lines**.

@@ -6,6 +6,38 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.63.0] - 2026-12-31 - Draft
+
+This mod's part of the settings pages made plainer: slice wz-s3 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's card of 31 Dec 2026 ("Split and grey"). No setting is added, removed or given a new default. Needs D'thorga Framework 0.1039.0.
+
+### Changed
+
+- **What does nothing is grey, and says why.** With doctors' own operations, medicines or the radiation model switched off, everything beneath each is grey instead of open to change to no effect. The parts of tox gas are shown grey where they were hidden.
+- **The order of work and the messages stand by themselves** on the Triage page, since they go on when doctors order nothing.
+- **Round figures as buttons** under the highest chance of death the doctors may accept: 0%, 5%, 10% and 25%.
+
+### Save compatibility
+
+- Safe to add to or take out of a save in progress: nothing it keeps has changed, and every setting holds what you chose.
+
+## [0.62.0] - 2026-12-31 - Draft
+
+How much doctors decide, as one choice: slice wz-s4 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's card of 31 Dec 2026 ("Four presets"). The four answers are the owner's; which settings each one sets beyond the card, and every word, are the agent's, for the owner to revise. No setting is added, removed or given a new default, and what you chose stays.
+
+### Added
+
+- **How much may doctors decide without your orders?** Four answers at the top of the Triage settings, and in the setup wizard: only on my orders, to save a life, keep people whole, or take care of everything. Each sets the choices beneath it for you, and you can still change any of them. If you have a mix of your own, it asks before it changes anything.
+
+### Changed
+
+- **The Triage page goes by whose doctors they are.** Your colonists, slaves, prisoners and guests each have their operations, parts, grade of part and neural stack together.
+- **The setup wizard asks one question on doctors' orders** where it asked four, and it now settles the grade of part too. Before, a yes to curing a cataract still found no eye good enough.
+- **The highest chance of death stops at whole percents.**
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.61.1] - 2026-12-31 - Draft
 
 The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default. Slaves and Guests may take painkillers are now named **may take medicine from your stock**, which is what they always did.

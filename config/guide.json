@@ -3,6 +3,152 @@
   "description": "The in-game D'thorga Guide (docs/development/screens-and-first-steps/in-game-guide.md): phobos-modkit's guide reads these player-guide pages and writes them into each mod's install as PhobosGuideDefs. Pages about our own work (the index, the test list, getting started) stay out, as the owner chose on 15 Dec 2026.",
   "folder": "docs/player-guide",
   "index": "README.md",
-  "exclude": ["README.md", "tested-in-game.md", "getting-started.md"],
-  "web": "https://github.com/phobos-dthorga/phobos-rimworld/blob/main/"
+  "exclude": [
+    "README.md",
+    "tested-in-game.md",
+    "getting-started.md"
+  ],
+  "web": "https://github.com/phobos-dthorga/phobos-rimworld/blob/main/",
+  "coverage": {
+    "game": "rimworld",
+    "mods": "mods/*",
+    "windows": {
+      "files": "src/**/*.cs",
+      "name": "GuideName\\s*=>\\s*(?:desk\\.GuidePage \\?\\? )?\"([^\"]+)\""
+    },
+    "leaveOut": {
+      "PhobosRadio_*Unit": "the radio inside something else; it never stands on a map",
+      "PhobosRadio_Beacon": "the radio inside something else; it never stands on a map",
+      "PhobosRadio_Expedition": "the radio inside something else; it never stands on a map",
+      "PhobosRadio_SettlementRadio*": "the radio inside something else; it never stands on a map",
+      "PhobosRadio_Ship*": "the radio inside something else; it never stands on a map",
+      "PhobosRadio_PilotRadio*": "the radio inside something else; it never stands on a map",
+      "PhobosTestHung_*": "shown only on the load screen's test hull, in dev mode",
+      "PhobosSubmarines_MeasuringHull": "a plain hull for measuring what so large a boat costs on a map, in dev mode"
+    }
+  },
+  "code": {
+    "air-drops-and-rescue": [
+      "src/PhobosFramework.Vehicles/Airdrop"
+    ],
+    "aircraft-and-sling-loads": [
+      "src/PhobosFramework.Vehicles/Flight",
+      "src/PhobosFramework.Vehicles/Sling",
+      "src/PhobosFramework.Vehicles/Stores"
+    ],
+    "camping": [
+      "src/PhobosFramework.Vehicles/Camp"
+    ],
+    "chemistry-upgrades": [
+      "mods/PhobosChemistry/**/Upgrades*.xml"
+    ],
+    "client-states": [
+      "src/PhobosRadio/Services/ClientStates",
+      "src/PhobosRadio/Services/WorldWar",
+      "src/PhobosRadio/Services/Diplomacy"
+    ],
+    "convoys-and-remote": [
+      "src/PhobosFramework.Vehicles/Remote",
+      "src/PhobosFramework.Vehicles/SetOut"
+    ],
+    "factory": [
+      "src/PhobosFactory",
+      "mods/PhobosFactoryAdditions/Common/Defs"
+    ],
+    "farming-upgrades": [
+      "mods/PhobosFarming/Common/Defs/Phobos/Farming/UpgradeTrees*.xml"
+    ],
+    "fleet-and-yard": [
+      "src/PhobosFramework.Vehicles/Service"
+    ],
+    "friends-by-letter": [
+      "src/PhobosFramework/Correspondence"
+    ],
+    "gazette": [
+      "src/PhobosRadio/Services/Gazette"
+    ],
+    "harbour": [
+      "src/PhobosFramework.Vehicles/Harbour",
+      "src/PhobosFramework.World/Sea"
+    ],
+    "help-from-other-factions": [
+      "src/PhobosFramework.World/Dispatches",
+      "src/PhobosFramework.World/Operations",
+      "src/PhobosFramework.Vehicles/Dispatches"
+    ],
+    "home-power-and-machines": [
+      "src/PhobosFramework/Machines",
+      "src/PhobosFramework/Power"
+    ],
+    "identity": [
+      "src/PhobosFramework/Identity"
+    ],
+    "joint-research": [
+      "src/PhobosRadio/Services/Joint*.cs"
+    ],
+    "journeys": [
+      "src/PhobosFramework.Vehicles/Contracts",
+      "src/PhobosFramework.Vehicles/Service"
+    ],
+    "missile-boat-and-the-world": [
+      "src/PhobosSubmarines"
+    ],
+    "patches": [
+      "mods/PhobosPatches/**/Patches/**/*.xml"
+    ],
+    "patches-aircraft": [
+      "src/PhobosPatches.Harrier",
+      "src/PhobosPatches.AircraftRearm"
+    ],
+    "patches-colony": [
+      "src/PhobosPatches.CombatExtended",
+      "src/PhobosPatches.Biotech"
+    ],
+    "patches-nuclear": [
+      "src/PhobosPatches.Irbm",
+      "src/PhobosPatches.RimPacts"
+    ],
+    "places-that-rest": [
+      "src/PhobosFramework/Places"
+    ],
+    "power-lines": [
+      "src/PhobosRadio/PowerLines"
+    ],
+    "radar": [
+      "src/PhobosRadio/Services/*Radar*.cs",
+      "src/PhobosRadio/Services/AirZones.cs"
+    ],
+    "radio-mail": [
+      "src/PhobosRadio/Services/*Mail*.cs"
+    ],
+    "radio-people": [
+      "src/PhobosRadio/Services/*Friends*.cs",
+      "src/PhobosRadio/Services/Maydays.cs"
+    ],
+    "radio-towns": [
+      "src/PhobosRadio/Services/Town*.cs",
+      "src/PhobosRadio/Services/LivingEconomy"
+    ],
+    "signals-upgrades": [
+      "mods/PhobosRadioFramework/Common/Defs/Radio/*Upgrades.xml"
+    ],
+    "trading": [
+      "mods/PhobosFramework/**/Traders_*.xml",
+      "config/trade-stock.json"
+    ],
+    "vehicle-damage-and-repairs": [
+      "src/PhobosFramework.Vehicles/Armour",
+      "src/PhobosFramework.Vehicles/Hulls"
+    ],
+    "vehicle-systems": [
+      "src/PhobosFramework.Vehicles/Systems"
+    ],
+    "vehicle-upgrades": [
+      "mods/PhobosVehicles/Defs/Phobos/Vehicles/**/UpgradeTree_*.xml"
+    ],
+    "vehicles-on-the-road": [
+      "src/PhobosFramework.Vehicles/Field",
+      "src/PhobosFramework.Vehicles/Hitch"
+    ]
+  }
 }

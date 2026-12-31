@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A lesson in the game's Learning Helper about our most complex machines (Framework 0.1039.0; docs/development/screens-and-first-steps/in-game-guide.md,
+       IG14): offered once one stands in the colony, with a button to its page in the D'thorga Guide. needsOpportunity stays true, or the game offers
+       it with nothing built. priority sets which of ours comes first. -->
+  <ConceptDef>
+    <defName>PhobosLesson_BigAircraft</defName>
+    <label>Before a big aircraft takes off</label>
+    <priority>65</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Fuel, people, weapons and cargo all count toward what it can lift, and hot days and high ground take some of that away. Where it is too heavy, the launch button says so.\n\nBroken flight controls keep it on the ground, and so does flat or broken avionics at night or in fog. Its engines start one after another, so leave it time.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>Phobos_Osprey</li>
+          <li>Phobos_C27J</li>
+          <li>Phobos_AC130U</li>
+        </things>
+        <page>aircraft-and-sling-loads</page>
+        <section>before-take-off</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+</Defs>

@@ -69,7 +69,7 @@
   <PhobosFramework_SetupChange>{SETTING}: {WAS} to {NOW}</PhobosFramework_SetupChange>
   <PhobosFramework_SetupNoChanges>Nothing changed: your settings stay as they were.</PhobosFramework_SetupNoChanges>
   <PhobosFramework_SetupRestartNote>Some of these take effect after a restart: the game asks when you press Finish.</PhobosFramework_SetupRestartNote>
-  <PhobosFramework_SetupFinishText>Open this again at any time from Options > Mod settings > D'thorga Framework, General page: "Setup and introduction". Every setting is there too, with a search box.</PhobosFramework_SetupFinishText>
+  <PhobosFramework_SetupFinishText>Open this again at any time from Options > Mod settings > D'thorga Framework, first page: "Setup and introduction". Every setting is there too, with a search box.</PhobosFramework_SetupFinishText>
   <PhobosFramework_SetupBack>Back</PhobosFramework_SetupBack>
   <PhobosFramework_SetupNext>Next</PhobosFramework_SetupNext>
   <PhobosFramework_SetupFinish>Finish</PhobosFramework_SetupFinish>

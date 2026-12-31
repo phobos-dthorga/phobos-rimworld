@@ -6,6 +6,30 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.73.0] - 2026-12-31 - Draft
+
+A way into the guide from Nice Research Tab: this mod's part of slice wz-s6 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. The mark and its place are the agent's. No setting is added, removed or given a new default. Needs D'thorga Framework 0.1039.0.
+
+### Added
+
+- **A ? on the research project you choose in Nice Research Tab** opens its page in the D'thorga Guide. It stands in the row that names the project's mod, and only on projects of ours.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
+## [0.72.3] - 2026-12-31 - Draft
+
+This mod's part of the settings made plainer: slice wz-s3 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's card of 31 Dec 2026 ("Split and grey"). No setting is added, removed or given a new default. Needs D'thorga Framework 0.1039.0.
+
+### Changed
+
+- **The missile's share of each frame moves in whole milliseconds**, with 5, 12, 20 and 25 as buttons.
+
+### Save compatibility
+
+- Safe to add to or take out of a save in progress: nothing it keeps has changed, and every setting holds what you chose.
+
 ## [0.72.2] - 2026-12-31 - Draft
 
 The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

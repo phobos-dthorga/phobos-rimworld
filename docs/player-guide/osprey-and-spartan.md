@@ -176,8 +176,9 @@ first, then **heavy aircraft armour** for the three marked \*. **Weigh it agains
 | **Armoured glazing** (after crew armour) | Cockpit glass that seldom cracks | 120 kg |
 | **Spall liner** (Combat Extended; after crew armour) | As the Osprey's | 150 kg |
 
-<!-- guide covers: Phobos_Osprey at v-22-osprey -->
-<!-- guide covers: Phobos_C27J at c-27j-spartan -->
+<!-- guide covers: Phobos_Osprey, PhobosResearch_Osprey at v-22-osprey -->
+<!-- guide covers: Phobos_C27J, PhobosResearch_C27J at c-27j-spartan -->
 <!-- guide covers: PhobosVehicles_CeramicArmourTile, PhobosVehicles_HoldMat, PhobosVehicles_TitaniumPlate at c-27j-spartan -->
 <!-- guide covers: PhobosCabinSeat, PhobosCabinLitter, PhobosCabinTank at the-cabin-ropes-and-hoist -->
 <!-- guide covers: PhobosCabinWall, PhobosCabinWayOut at the-cabin-ropes-and-hoist -->
+<!-- guide covers: PhobosResearch_Osprey*, PhobosResearch_HeavyAircraftArmour at upgrades-and-guns -->

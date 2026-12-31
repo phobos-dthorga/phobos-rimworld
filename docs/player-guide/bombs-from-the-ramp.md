@@ -11,7 +11,7 @@ fuel drums, fire bombs or cluster bombs.** Part of D'thorga Vehicles. The loads 
 - **Your own people are counted, never spared.** Read the label before you order the run.
 - **Fire is the danger on the ground.** A letter gives you 20 seconds to put it out or get away. Bullets and crashes do not set a bomb off.
 - **The heavier the bomb, the less fuel she leaves with**: about half her tanks with the MOAB. The load screen shows it before anyone lifts a thing.
-- **Setting**: D'thorga Framework, Aircraft and sling loads, **Aircraft may drop very large bombs** (on).
+- **Setting**: D'thorga Vehicle Systems, Aircraft: weapons, dangers, **Aircraft may drop very large bombs** (on).
 
 ## Fuel drums
 
@@ -42,7 +42,7 @@ cluster bombs at most.
 | **Mk 77 fire bomb** | 90 steel, 220 chemfuel, 1 component | 150 chemfuel and 10 prometheum | A strip of fire 16 cells long, from low down |
 | **Mk 20 cluster bomb** | 280 steel, 150 chemfuel, 5 components | 12 FSX in place of the chemfuel | Forty small bombs over an oval 18 by 10 cells. Any roof stops them |
 
-- **Some cluster bomblets may lie unexploded** only if you switch that on: D'thorga Framework, Aircraft and sling loads (off).
+- **Some cluster bomblets may lie unexploded** only if you switch that on: D'thorga Vehicle Systems, Aircraft: weapons, dangers (off).
 - **Keep them away from fire** in store.
 
 ## Very large bombs
@@ -65,5 +65,5 @@ cluster bombs at most.
 <!-- guide covers: PhobosHung_BombPlain, PhobosMunition_CaseLight at rows-of-plain-bombs -->
 <!-- guide covers: PhobosRampRack_FireBomb, PhobosRampRack_ClusterBomb at fire-bombs-and-cluster-bombs -->
 <!-- guide covers: PhobosRampLoad_DrumPallet at fuel-drums -->
-<!-- guide covers: PhobosRampBomb_MediumCase, PhobosRampBomb_HeavyCase, PhobosRampBomb_MassiveCase at very-large-bombs -->
+<!-- guide covers: PhobosRampBomb_MediumCase, PhobosRampBomb_HeavyCase, PhobosRampBomb_MassiveCase, PhobosResearch_LargeBombs at very-large-bombs -->
 <!-- guide covers: PhobosUnexplodedBomblet at fire-bombs-and-cluster-bombs -->

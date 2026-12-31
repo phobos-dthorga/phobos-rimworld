@@ -497,7 +497,7 @@ urea works to idle), at 25% they go off, and they come back by themselves as the
   **sieve** and the leaching tank's **cloths** are changed whole; the old iron gives three quarters of its steel back.
 - **A blow to a machine lands on one of its parts**, so a raid can stop a works without destroying it.
 - **Parts wear, and a machine's adjustment drifts.** To play without either, switch off **Parts of working machines wear** (Options >
-  Mod settings > D'thorga Framework > General).
+  Mod settings > D'thorga Framework > Machines and power).
 
 ## Upgrades
 
@@ -529,6 +529,14 @@ The sums are real; what you see is helped a little.
 
 Where each figure comes from is in [the design record](../development/archive/building-systems.md#where-the-figures-come-from).
 
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| A machine works as soon as it has power | A cold works takes about half a day to come to its best, so bank it or idle it for the night |
+| One bench makes a thing from start to end | Several machines share the work, joined by a pipe for each gas and liquid |
+| Goods left in the rain spoil slowly | Rain ruins quicklime and urea quickly |
+
 <!-- guide covers: PhobosBorateOre, PhobosMineableBorate at borate-ore -->
 <!-- guide covers: PhobosChemistry_LeachingTank, PhobosBoricAcid, PhobosResearch_BoronRefining at the-leaching-tank -->
 <!-- guide covers: window works at the-whole-works-on-one-sheet -->
@@ -547,3 +555,8 @@ Where each figure comes from is in [the design record](../development/archive/bu
 <!-- guide covers: PhobosChemistry_HeatedPipe* at the-heated-asphalt-pipe-with-rimefeller -->
 <!-- guide covers: PhobosChemistry_CrudeColumn, PhobosAsphalt, PhobosChemistry_PipeBottledGas* at the-crude-column-with-rimefeller -->
 <!-- guide covers: PhobosChemistry_* -->
+<!-- guide covers: PhobosResearch_RocketPropellants at rocket-propellants -->
+<!-- guide covers: PhobosResearch_CrudeDistillation at the-crude-column-with-rimefeller -->
+<!-- guide covers: PhobosResearch_LimeBurning at burning-lime -->
+<!-- guide covers: PhobosResearch_NitrogenFixing at making-fertiliser -->
+<!-- guide covers: PhobosResearch_WorksRefinement at upgrades -->

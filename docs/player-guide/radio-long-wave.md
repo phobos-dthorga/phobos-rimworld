@@ -91,6 +91,6 @@ A colonist aboard a boat with a VLF receiver gets a letter from their own people
 
 See [the strategic submarine](strategic-submarine.md) for how a crew lives through a long patrol.
 
-<!-- guide covers: PhobosRadio_VlfStation*, PhobosRadio_VlfGreatStation* at building-a-vlf-station -->
+<!-- guide covers: PhobosRadio_VlfStation*, PhobosRadio_VlfGreatStation*, PhobosRadio_VlfRadio, PhobosRadio_VlfGreat at building-a-vlf-station -->
 <!-- guide covers: PhobosRadio_VlfReceiverCase at hearing-it -->
-<!-- guide covers: PhobosRadio_ElfTransmitter* at the-elf-line-a-bell-for-a-boat-in-the-deep -->
+<!-- guide covers: PhobosRadio_ElfTransmitter*, PhobosRadio_ElfLine at the-elf-line-a-bell-for-a-boat-in-the-deep -->

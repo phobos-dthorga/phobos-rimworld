@@ -99,6 +99,7 @@ public static class ModGuide
     /// <summary>Remembers the page as read at its revision.</summary>
     public static void MarkRead(PhobosGuideDef page)
     {
+        GuideLessons.PageRead(page.page);
         if (Read.TryGetValue(page.page, out string? at) && at == page.revision) return;
         Read[page.page] = page.revision;
         LoadedModManager.GetMod<FrameworkMod>()?.WriteSettings();

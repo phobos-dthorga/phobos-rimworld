@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Health;
 using Phobos.Medical;
@@ -225,55 +226,78 @@ public static class TriageMod
     {
         TriageSettings s = Settings, d = Defaults;
         list.Check("PhobosTriage_SettingEnabled".Translate(), ref s.enabled, d.enabled, "PhobosTriage_SettingEnabledDesc".Translate());
-        list.Section("PhobosTriage_SettingDefaults".Translate());
-        list.Note("PhobosTriage_SettingDefaultsDesc".Translate());
-        AuthorityRow(list, "PhobosTriage_GroupColonists", s.defaultColonist, d.defaultColonist);
-        AuthorityRow(list, "PhobosTriage_GroupSlaves", s.defaultSlave, d.defaultSlave);
-        AuthorityRow(list, "PhobosTriage_GroupPrisoners", s.defaultPrisoner, d.defaultPrisoner);
-        AuthorityRow(list, "PhobosTriage_GroupGuests", s.defaultGuest, d.defaultGuest);
-        list.Section("PhobosTriage_SectionLimits".Translate());
-        list.Slider("PhobosTriage_SettingMaxDeath".Translate((s.maxDeathOnFailureChance * 100f).ToString("0").Named("PERCENT")),
-            ref s.maxDeathOnFailureChance, d.maxDeathOnFailureChance, 0f, 0.5f, "PhobosTriage_SettingMaxDeathDesc".Translate());
-        list.Slider("PhobosTriage_SettingLeastSuccess".Translate((s.leastSuccess * 100f).ToString("0").Named("PERCENT")),
-            ref s.leastSuccess, d.leastSuccess, 0f, 0.95f, "PhobosTriage_SettingLeastSuccessDesc".Translate(), x => UnityEngine.Mathf.Round(x * 20f) / 20f);
-        list.Check("PhobosTriage_SettingRareTools".Translate(), ref s.allowRareTools, d.allowRareTools, "PhobosTriage_SettingRareToolsDesc".Translate());
-        list.Check("PhobosTriage_SettingViolations".Translate(), ref s.allowViolations, d.allowViolations, "PhobosTriage_SettingViolationsDesc".Translate());
-        list.Check("PhobosTriage_SettingHealerSerum".Translate(), ref s.healerSerum, d.healerSerum, "PhobosTriage_SettingHealerSerumDesc".Translate());
+        // While the doctors order nothing, everything they would order by is greyed (Medical 0.63.0, slice wz-s3); the tags and the order of work go on.
+        using (list.Needs(s.enabled, "PhobosTriage_SettingEnabled".Translate())) DrawOrders(list);
+        list.Section("PhobosTriage_SectionWork".Translate());
         list.Check("PhobosTriage_SettingOrdering".Translate(), ref s.triageOrdering, d.triageOrdering, "PhobosTriage_SettingOrderingDesc".Translate());
         list.Check("PhobosTriage_SettingMessages".Translate(), ref s.messages, d.messages, "PhobosTriage_SettingMessagesDesc".Translate());
         list.Section("PhobosTriage_SectionNearest".Translate());
         list.Check("PhobosTriage_SettingNearest".Translate(), ref s.nearestHelps, d.nearestHelps, "PhobosTriage_SettingNearestDesc".Translate());
-        list.Slider("PhobosTriage_SettingNearestCells".Translate(s.nearestHelpsCells.ToString("0").Named("CELLS")), ref s.nearestHelpsCells,
-            d.nearestHelpsCells, 20f, 200f, "PhobosTriage_SettingNearestCellsDesc".Translate(), x => UnityEngine.Mathf.Round(x / 10f) * 10f);
-        list.Check("PhobosTriage_SettingNearestCallOff".Translate(), ref s.nearestHelpsCallOff, d.nearestHelpsCallOff, "PhobosTriage_SettingNearestCallOffDesc".Translate());
-        list.Section("PhobosTriage_SectionParts".Translate());
-        list.Note("PhobosTriage_SectionPartsDesc".Translate());
-        StepRow(list, PatientGroup.Colonist, s.partsStepColonist, d.partsStepColonist);
-        StepRow(list, PatientGroup.Slave, s.partsStepSlave, d.partsStepSlave);
-        StepRow(list, PatientGroup.Prisoner, s.partsStepPrisoner, d.partsStepPrisoner);
-        StepRow(list, PatientGroup.Guest, s.partsStepGuest, d.partsStepGuest);
-        list.Section("PhobosTriage_SectionPartGrades".Translate());
-        list.Note("PhobosTriage_SettingPartsGradeDesc".Translate());
-        GradeRow(list, PatientGroup.Colonist, s.partsGradeColonist, d.partsGradeColonist);
-        GradeRow(list, PatientGroup.Slave, s.partsGradeSlave, d.partsGradeSlave);
-        GradeRow(list, PatientGroup.Prisoner, s.partsGradePrisoner, d.partsGradePrisoner);
-        GradeRow(list, PatientGroup.Guest, s.partsGradeGuest, d.partsGradeGuest);
-        list.SliderInt("PhobosTriage_SettingPartsAtOnce".Translate(s.partsAtOnce.Named("COUNT")), ref s.partsAtOnce, d.partsAtOnce, 1, 20,
-            "PhobosTriage_SettingPartsAtOnceDesc".Translate());
-        list.Check("PhobosTriage_SettingPartsBeliefs".Translate(), ref s.partsRespectBeliefs, d.partsRespectBeliefs, "PhobosTriage_SettingPartsBeliefsDesc".Translate());
-        // Hidden without a mod that has stacks: the choice cannot exist in that game.
-        if (!StackOperations.Exist) return;
-        list.Section("PhobosTriage_SectionStacks".Translate());
-        list.Note("PhobosTriage_SectionStacksDesc".Translate());
-        list.Check("PhobosTriage_GroupColonists".Translate(), ref s.stackColonist, d.stackColonist, "PhobosTriage_SettingStackGroupDesc".Translate());
-        list.Check("PhobosTriage_GroupSlaves".Translate(), ref s.stackSlave, d.stackSlave, "PhobosTriage_SettingStackGroupDesc".Translate());
-        list.Check("PhobosTriage_GroupPrisoners".Translate(), ref s.stackPrisoner, d.stackPrisoner, "PhobosTriage_SettingStackGroupDesc".Translate());
-        list.Check("PhobosTriage_GroupGuests".Translate(), ref s.stackGuest, d.stackGuest, "PhobosTriage_SettingStackGuestDesc".Translate());
-        list.SliderInt("PhobosTriage_SettingStacksAtOnce".Translate(s.stacksAtOnce.Named("COUNT")), ref s.stacksAtOnce, d.stacksAtOnce, 1, 20,
-            "PhobosTriage_SettingStacksAtOnceDesc".Translate());
+        using (list.Needs(s.nearestHelps, "PhobosTriage_SettingNearest".Translate()))
+        {
+            list.Slider("PhobosTriage_SettingNearestCells".Translate(s.nearestHelpsCells.ToString("0").Named("CELLS")), ref s.nearestHelpsCells,
+                d.nearestHelpsCells, 20f, 200f, "PhobosTriage_SettingNearestCellsDesc".Translate(), x => UnityEngine.Mathf.Round(x / 10f) * 10f);
+            list.Check("PhobosTriage_SettingNearestCallOff".Translate(), ref s.nearestHelpsCallOff, d.nearestHelpsCallOff, "PhobosTriage_SettingNearestCallOffDesc".Translate());
+        }
     }
 
-    static string GradeLabel(PartGrade grade) => grade switch
+    /// <summary>Round chances of death offered as buttons: none, the default, and up to one in four.</summary>
+    static readonly float[] DeathFigures = { 0f, 0.05f, 0.1f, 0.25f };
+
+    /// <summary>What the doctors may order by themselves, for whom and how far.</summary>
+    static void DrawOrders(SettingsList list)
+    {
+        TriageSettings s = Settings, d = Defaults;
+        // The wizard's own answers as presets (Medical 0.62.0, slice wz-s4), and every setting they set beneath, by whose doctors they are.
+        SetupPresets.Draw(list, DoctorsQuestion);
+        list.Section("PhobosTriage_SettingDefaults".Translate());
+        list.Note("PhobosTriage_SettingDefaultsDesc".Translate());
+        if (StackOperations.Exist) list.Note("PhobosTriage_SectionStacksDesc".Translate());
+        GroupRows(list, PatientGroup.Colonist, ref s.stackColonist, d.stackColonist);
+        GroupRows(list, PatientGroup.Slave, ref s.stackSlave, d.stackSlave);
+        GroupRows(list, PatientGroup.Prisoner, ref s.stackPrisoner, d.stackPrisoner);
+        GroupRows(list, PatientGroup.Guest, ref s.stackGuest, d.stackGuest);
+        list.Section("PhobosTriage_SectionLimits".Translate());
+        list.Slider("PhobosTriage_SettingMaxDeath".Translate((s.maxDeathOnFailureChance * 100f).ToString("0").Named("PERCENT")),
+            ref s.maxDeathOnFailureChance, d.maxDeathOnFailureChance, 0f, 0.5f, "PhobosTriage_SettingMaxDeathDesc".Translate(), x => UnityEngine.Mathf.Round(x * 100f) / 100f);
+        list.Figures(ref s.maxDeathOnFailureChance, DeathFigures, static x => x.ToStringPercent());
+        list.Slider("PhobosTriage_SettingLeastSuccess".Translate((s.leastSuccess * 100f).ToString("0").Named("PERCENT")),
+            ref s.leastSuccess, d.leastSuccess, 0f, 0.95f, "PhobosTriage_SettingLeastSuccessDesc".Translate(), x => UnityEngine.Mathf.Round(x * 20f) / 20f);
+        list.SliderInt("PhobosTriage_SettingPartsAtOnce".Translate(s.partsAtOnce.Named("COUNT")), ref s.partsAtOnce, d.partsAtOnce, 1, MostPartsAtOnce,
+            "PhobosTriage_SettingPartsAtOnceDesc".Translate());
+        if (StackOperations.Exist)
+            list.SliderInt("PhobosTriage_SettingStacksAtOnce".Translate(s.stacksAtOnce.Named("COUNT")), ref s.stacksAtOnce, d.stacksAtOnce, 1, 20,
+                "PhobosTriage_SettingStacksAtOnceDesc".Translate());
+        list.Check("PhobosTriage_SettingPartsBeliefs".Translate(), ref s.partsRespectBeliefs, d.partsRespectBeliefs, "PhobosTriage_SettingPartsBeliefsDesc".Translate());
+        list.Check("PhobosTriage_SettingRareTools".Translate(), ref s.allowRareTools, d.allowRareTools, "PhobosTriage_SettingRareToolsDesc".Translate());
+        list.Check("PhobosTriage_SettingViolations".Translate(), ref s.allowViolations, d.allowViolations, "PhobosTriage_SettingViolationsDesc".Translate());
+        list.Check("PhobosTriage_SettingHealerSerum".Translate(), ref s.healerSerum, d.healerSerum, "PhobosTriage_SettingHealerSerumDesc".Translate());
+    }
+
+    /// <summary>The setup question whose answers are this page's presets.</summary>
+    internal const string DoctorsQuestion = "PhobosSetupQ_MedicalDoctors";
+    const int MostPartsAtOnce = 20;
+    /// <summary>Every number the slider stops at, so the wizard shows whichever is set.</summary>
+    internal static readonly int[] PartsAtOnceChoices = System.Linq.Enumerable.Range(1, MostPartsAtOnce).ToArray();
+
+    /// <summary>One group's rows: how far operations and parts go, the grade of part, and a neural stack where there is a mod that has them.</summary>
+    static void GroupRows(SettingsList list, PatientGroup group, ref bool stack, bool stackByDefault)
+    {
+        TriageSettings s = Settings, d = Defaults;
+        list.Section(GroupKey(group).Translate());
+        AuthorityRow(list, group, s.DefaultFor(group), d.DefaultFor(group));
+        StepRow(list, group, s.StepFor(group), d.StepFor(group));
+        GradeRow(list, group, s.GradeFor(group), d.GradeFor(group));
+        if (StackOperations.Exist)
+            list.Check("PhobosTriage_RowStack".Translate().CapitalizeFirst(), ref stack, stackByDefault,
+                (group == PatientGroup.Guest ? "PhobosTriage_SettingStackGuestDesc" : "PhobosTriage_SettingStackGroupDesc").Translate());
+    }
+
+    /// <summary>A row's words with whose it is before them, for a list where the groups stand side by side (the wizard's).</summary>
+    internal static string GroupRow(PatientGroup group, string rowKey) =>
+        "PhobosTriage_GroupRow".Translate(GroupKey(group).Translate().Named("GROUP"), rowKey.Translate().Named("WHAT"));
+
+    internal static string GradeLabel(PartGrade grade) => grade switch
     {
         PartGrade.Prosthetic => "PhobosTriage_PartGradeProsthetic".Translate(),
         PartGrade.Bionic => "PhobosTriage_PartGradeBionic".Translate(),
@@ -302,7 +326,7 @@ public static class TriageMod
 
     // A float menu outlives the settings frame, so each choice lands by group rather than by reference.
     static void StepRow(SettingsList list, PatientGroup group, PartsStep current, PartsStep byDefault) =>
-        list.Choice(GroupKey(group).Translate(), current, byDefault, (PartsStep[])System.Enum.GetValues(typeof(PartsStep)), StepLabel, chosen =>
+        list.Choice("PhobosTriage_RowParts".Translate().CapitalizeFirst(), current, byDefault, (PartsStep[])System.Enum.GetValues(typeof(PartsStep)), StepLabel, chosen =>
         {
             switch (group)
             {
@@ -314,7 +338,7 @@ public static class TriageMod
         }, "PhobosTriage_SettingPartsGroupDesc".Translate());
 
     static void GradeRow(SettingsList list, PatientGroup group, PartGrade current, PartGrade byDefault) =>
-        list.Choice(GroupKey(group).Translate(), current, byDefault, (PartGrade[])System.Enum.GetValues(typeof(PartGrade)), GradeLabel, chosen =>
+        list.Choice("PhobosTriage_RowGrade".Translate().CapitalizeFirst(), current, byDefault, (PartGrade[])System.Enum.GetValues(typeof(PartGrade)), GradeLabel, chosen =>
         {
             switch (group)
             {
@@ -323,22 +347,18 @@ public static class TriageMod
                 case PatientGroup.Guest: Settings.partsGradeGuest = chosen; break;
                 default: Settings.partsGradeColonist = chosen; break;
             }
-        }, GradeTip(current));
+        }, GradeTip(current) + "\n\n" + "PhobosTriage_SettingPartsGradeDesc".Translate());
 
-    static void AuthorityRow(SettingsList list, string groupKey, TriageAuthority current, TriageAuthority byDefault) =>
-        list.Choice(groupKey.Translate(), current, byDefault, (TriageAuthority[])System.Enum.GetValues(typeof(TriageAuthority)),
-            authority => ("PhobosTriage_Authority" + authority).Translate().Resolve(), chosen => SetDefault(groupKey, chosen));
-
-
-    /// <summary>A float menu outlives the settings frame, so the choice lands by group name rather than by reference.</summary>
-    static void SetDefault(string groupKey, TriageAuthority authority)
-    {
-        switch (groupKey)
-        {
-            case "PhobosTriage_GroupSlaves": Settings.defaultSlave = authority; break;
-            case "PhobosTriage_GroupPrisoners": Settings.defaultPrisoner = authority; break;
-            case "PhobosTriage_GroupGuests": Settings.defaultGuest = authority; break;
-            default: Settings.defaultColonist = authority; break;
-        }
-    }
+    static void AuthorityRow(SettingsList list, PatientGroup group, TriageAuthority current, TriageAuthority byDefault) =>
+        list.Choice("PhobosTriage_RowOperations".Translate().CapitalizeFirst(), current, byDefault, (TriageAuthority[])System.Enum.GetValues(typeof(TriageAuthority)),
+            authority => ("PhobosTriage_Authority" + authority).Translate().Resolve(), chosen =>
+            {
+                switch (group)
+                {
+                    case PatientGroup.Slave: Settings.defaultSlave = chosen; break;
+                    case PatientGroup.Prisoner: Settings.defaultPrisoner = chosen; break;
+                    case PatientGroup.Guest: Settings.defaultGuest = chosen; break;
+                    default: Settings.defaultColonist = chosen; break;
+                }
+            }, "PhobosTriage_SettingDefaultsDesc".Translate());
 }

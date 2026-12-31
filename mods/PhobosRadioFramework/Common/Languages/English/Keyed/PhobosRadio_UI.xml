@@ -7,6 +7,11 @@
   <PhobosRadio_PageColonists>Colonists on the air</PhobosRadio_PageColonists>
   <PhobosRadio_PageStations>Stations and noise</PhobosRadio_PageStations>
   <PhobosRadio_PageCalling>Calling other people</PhobosRadio_PageCalling>
+  <PhobosRadio_PageWarnings>Warnings of raids</PhobosRadio_PageWarnings>
+  <PhobosRadio_PageTrade>Towns and trade</PhobosRadio_PageTrade>
+  <PhobosRadio_PageWars>Wars and client states</PhobosRadio_PageWars>
+  <PhobosRadio_PageMail>Mail, papers and research</PhobosRadio_PageMail>
+  <PhobosRadio_PageSpace>Space</PhobosRadio_PageSpace>
   <PhobosRadio_PageWorldMap>World map pictures</PhobosRadio_PageWorldMap>
   <PhobosRadio_SectionDisplay>Display</PhobosRadio_SectionDisplay>
   <PhobosRadio_SectionMapScale>Map scale</PhobosRadio_SectionMapScale>
@@ -14,6 +19,17 @@
   <PhobosRadio_SectionMood>Mood</PhobosRadio_SectionMood>
   <PhobosRadio_SectionTalk>Talk</PhobosRadio_SectionTalk>
   <PhobosRadio_SectionNoise>Noise</PhobosRadio_SectionNoise>
+  <PhobosRadio_SectionJamming>Jamming, and being found</PhobosRadio_SectionJamming>
+  <PhobosRadio_SectionTownRadios>Towns' radios</PhobosRadio_SectionTownRadios>
+  <PhobosRadio_SectionWarnedByOthers>Word from others</PhobosRadio_SectionWarnedByOthers>
+  <PhobosRadio_SectionTraders>Traders and what towns sell</PhobosRadio_SectionTraders>
+  <PhobosRadio_SectionCredit>Credit unions</PhobosRadio_SectionCredit>
+  <PhobosRadio_SectionEconomy>The living economy</PhobosRadio_SectionEconomy>
+  <PhobosRadio_SectionClientStates>Client states</PhobosRadio_SectionClientStates>
+  <PhobosRadio_SectionWars>Wars</PhobosRadio_SectionWars>
+  <PhobosRadio_SectionNewspaper>The newspaper</PhobosRadio_SectionNewspaper>
+  <PhobosRadio_SectionResearch>Research</PhobosRadio_SectionResearch>
+  <PhobosRadio_SectionComputers>Computers</PhobosRadio_SectionComputers>
   <PhobosRadio_SectionDesk>The radio desk</PhobosRadio_SectionDesk>
   <PhobosRadio_SectionRelays>Repeater masts</PhobosRadio_SectionRelays>
   <PhobosRadio_SectionBattery>Station batteries</PhobosRadio_SectionBattery>

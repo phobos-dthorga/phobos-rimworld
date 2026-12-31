@@ -321,6 +321,8 @@ public sealed class SettingsList
     bool sectionMatched;
     bool lastShown = true;
     float indent;
+    /// <summary>What each open <see cref="Needs"/> waits for, null where it is met.</summary>
+    readonly List<string?> needs = new();
 
     /// <summary>The game's own listing, for a page that needs a widget this class lacks. Rows drawn on it are not searched or marked.</summary>
     public readonly Listing_Standard Listing;
@@ -368,6 +370,62 @@ public sealed class SettingsList
     public void Indent() => indent += IndentStep;
     public void Outdent() => indent = Mathf.Max(0f, indent - IndentStep);
 
+    /// <summary>
+    /// Rows that do something only while another setting allows it (Framework 0.1039.0, the owner's card of 31 Dec 2026: "Split and grey"). Until
+    /// the end of the <c>using</c> they are indented, and while <paramref name="met"/> is false they are greyed, cannot be clicked, and say in
+    /// their tooltips what they wait for. A reset of the page still puts them back, since a greyed value comes to life with its parent.
+    /// </summary>
+    /// <param name="setting">The other setting's own label.</param>
+    /// <param name="value">What it must be set to, where it is a choice and not a tick.</param>
+    /// <param name="place">Where that setting stands, when it is not on the same page: a line above the greyed rows then says so, since nothing
+    /// else on the page would.</param>
+    public NeedScope Needs(bool met, string setting, string? value = null, string? place = null)
+    {
+        string? waits = met ? null : value == null ? "PhobosFramework_SettingNeeds".Translate(setting.Named("SETTING")).Resolve()
+            : "PhobosFramework_SettingNeedsValue".Translate(setting.Named("SETTING"), value.Named("VALUE")).Resolve();
+        if (waits != null && place != null)
+        {
+            waits += " " + "PhobosFramework_SettingNeedsPlace".Translate(place.Named("PLACE")).Resolve();
+            if (Waits == null && !Filtering) Note("PhobosFramework_SettingNeedsLine".Translate(setting.Named("SETTING"), place.Named("PLACE")));
+        }
+        needs.Add(waits);
+        var scope = new NeedScope(this, indent);
+        indent += IndentStep;
+        return scope;
+    }
+
+    /// <summary>An open <see cref="Needs"/>, closed by the <c>using</c> it stands in.</summary>
+    public readonly struct NeedScope : IDisposable
+    {
+        readonly SettingsList list;
+        readonly float indent;
+
+        internal NeedScope(SettingsList list, float indent)
+        {
+            this.list = list;
+            this.indent = indent;
+        }
+
+        public void Dispose()
+        {
+            list.needs.RemoveAt(list.needs.Count - 1);
+            list.indent = indent;
+        }
+    }
+
+    /// <summary>What the rows being drawn wait for, the outermost first, or null while nothing holds them.</summary>
+    string? Waits
+    {
+        get
+        {
+            foreach (string? need in needs)
+                if (need != null) return need;
+            return null;
+        }
+    }
+
+    static string? WithWait(string? tip, string? waits) => waits == null ? tip : tip.NullOrEmpty() ? waits : tip + "\n\n" + waits;
+
     public bool Check(string label, ref bool value, bool? byDefault, string? tip = null, bool restart = false, bool enabled = true)
     {
         bool changed = byDefault.HasValue && value != byDefault.Value;
@@ -381,10 +439,11 @@ public sealed class SettingsList
         }
         if (!Show(label, tip, changed)) return false;
         string shown = restart ? label + RestartTag() : label;
-        Rect row = Row(Text.CalcHeight(shown, RowWidth() - 24f), changed, tip);
-        bool before = value;
-        if (!enabled) GUI.color = Color.gray;
-        Widgets.CheckboxLabeled(row, shown, ref value, disabled: !enabled);
+        string? waits = Waits;
+        Rect row = Row(Text.CalcHeight(shown, RowWidth() - 24f), changed, WithWait(tip, waits));
+        bool before = value, open = enabled && waits == null;
+        if (!open) GUI.color = Color.gray;
+        Widgets.CheckboxLabeled(row, shown, ref value, disabled: !open);
         GUI.color = Color.white;
         if (value == before) return false;
         if (restart) book.NoteRestartChange(label, before, value);
@@ -408,8 +467,9 @@ public sealed class SettingsList
         string? searchable = filter == null ? tip : tip + " " + string.Join(" ", all.Select(optionLabel));
         if (!Show(label, searchable, changed)) return false;
         string shown = restart ? label + RestartTag() : label;
-        Rect head = Row(Text.CalcHeight(shown, RowWidth()), changed, tip);
-        Widgets.Label(head, shown);
+        string? waits = Waits;
+        Rect head = Row(Text.CalcHeight(shown, RowWidth()), changed, WithWait(tip, waits));
+        GreyLabel(head, shown, waits);
         T before = value;
         foreach (T option in all)
         {
@@ -417,8 +477,8 @@ public sealed class SettingsList
             Rect row = Listing.GetRect(Text.CalcHeight(text, RowWidth() - IndentStep - 24f));
             row.xMin += indent + MarkerWidth + IndentStep;
             Widgets.DrawHighlightIfMouseover(row);
-            if (optionTip?.Invoke(option) is { } optionText) TooltipHandler.TipRegion(row, optionText);
-            if (Widgets.RadioButtonLabeled(row, text, EqualityComparer<T>.Default.Equals(value, option))) value = option;
+            if (WithWait(optionTip?.Invoke(option), waits) is { } optionText) TooltipHandler.TipRegion(row, optionText);
+            if (Widgets.RadioButtonLabeled(row, text, EqualityComparer<T>.Default.Equals(value, option), disabled: waits != null) && waits == null) value = option;
         }
         if (EqualityComparer<T>.Default.Equals(value, before)) return false;
         if (restart) book.NoteRestartChange(label, before!, value!);
@@ -443,12 +503,13 @@ public sealed class SettingsList
         string? searchable = filter == null ? tip : tip + " " + string.Join(" ", all.Select(optionLabel));
         if (!Show(label, searchable, changed)) return;
         string shown = restart ? label + RestartTag() : label;
-        Rect row = Row(Mathf.Max(30f, Text.CalcHeight(shown, RowWidth() / 2f)), changed, tip);
+        string? waits = Waits;
+        Rect row = Row(Mathf.Max(30f, Text.CalcHeight(shown, RowWidth() / 2f)), changed, WithWait(tip, waits));
         Rect labelRect = row.LeftHalf();
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(labelRect, shown);
+        GreyLabel(labelRect, shown, waits);
         Text.Anchor = TextAnchor.UpperLeft;
-        if (!Widgets.ButtonText(row.RightHalf().ContractedBy(0f, 2f), optionLabel(current))) return;
+        if (!Widgets.ButtonText(row.RightHalf().ContractedBy(0f, 2f), optionLabel(current), active: waits == null) || waits != null) return;
         var menu = new List<FloatMenuOption>();
         foreach (T option in all)
         {
@@ -476,16 +537,45 @@ public sealed class SettingsList
             return true;
         }
         if (!Show(label, tip, changed)) return false;
-        Rect head = Row(Text.CalcHeight(label, RowWidth()), changed, tip);
-        Widgets.Label(head, label);
+        string? waits = Waits;
+        Rect head = Row(Text.CalcHeight(label, RowWidth()), changed, WithWait(tip, waits));
+        GreyLabel(head, label, waits);
         Rect bar = Listing.GetRect(SliderHeight);
         bar.xMin += indent + MarkerWidth;
+        if (waits != null)
+        {
+            // The game's slider has no greyed form, and would still be dragged: a bar shows where it stands.
+            Widgets.FillableBar(new Rect(bar.x, bar.center.y - 4f, bar.width, 8f), Mathf.InverseLerp(min, max, value), BaseContent.GreyTex, BaseContent.BlackTex, doBorder: false);
+            Listing.Gap(Listing.verticalSpacing);
+            return false;
+        }
         float next = Widgets.HorizontalSlider(bar, value, min, max, middleAlignment: true);
         if (round != null) next = round(next);
         Listing.Gap(Listing.verticalSpacing);
         if (Mathf.Approximately(next, value)) return false;
         value = next;
         return true;
+    }
+
+    /// <summary>Round figures as buttons under the slider before them (the owner's preference for buttons and round values), the one it stands at
+    /// greyed. Shown only where that slider was. Returns true when one is pressed.</summary>
+    public bool Figures(ref float value, IReadOnlyList<float> figures, Func<float, string> label)
+    {
+        if (!lastShown) return false;
+        const float gap = 8f, height = 28f;
+        Rect row = Listing.GetRect(height);
+        row.xMin += indent + MarkerWidth;
+        float width = (row.width - gap * (figures.Count - 1)) / figures.Count;
+        bool held = Waits != null, chosen = false;
+        for (int i = 0; i < figures.Count; i++)
+        {
+            bool open = !held && !Mathf.Approximately(value, figures[i]);
+            if (!Widgets.ButtonText(new Rect(row.x + i * (width + gap), row.y, width, height), label(figures[i]), active: open) || !open) continue;
+            value = figures[i];
+            chosen = true;
+        }
+        Listing.Gap(Listing.verticalSpacing);
+        return chosen;
     }
 
     public bool SliderInt(string label, ref int value, int byDefault, int min, int max, string? tip = null)
@@ -532,8 +622,10 @@ public sealed class SettingsList
         Rect row = Listing.GetRect(30f);
         row.xMin += indent + MarkerWidth;
         row.width = Mathf.Min(row.width, Mathf.Max(220f, Text.CalcSize(label).x + 40f));
-        if (tip != null) TooltipHandler.TipRegion(row, tip);
-        return Widgets.ButtonText(row, label, active: active) && active;
+        string? waits = Waits;
+        if (WithWait(tip, waits) is { } text) TooltipHandler.TipRegion(row, text);
+        bool open = active && waits == null;
+        return Widgets.ButtonText(row, label, active: open) && open;
     }
 
     /// <summary>A row the page draws itself (a widget this class lacks): the rect to draw in, or null when the row is filtered out.
@@ -608,6 +700,13 @@ public sealed class SettingsList
         if (tip != null) TooltipHandler.TipRegion(row, tip);
         Listing.Gap(Listing.verticalSpacing);
         return row;
+    }
+
+    static void GreyLabel(Rect rect, string label, string? waits)
+    {
+        if (waits != null) GUI.color = Color.gray;
+        Widgets.Label(rect, label);
+        GUI.color = Color.white;
     }
 
     static string RestartTag() => "  " + "PhobosFramework_SettingsNeedsRestart".Translate().Colorize(ColoredText.SubtleGrayColor);

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A lesson in the game's Learning Helper about our most complex machines (Framework 0.1039.0; docs/development/screens-and-first-steps/in-game-guide.md,
+       IG14): offered once one stands in the colony, with a button to its page in the D'thorga Guide. needsOpportunity stays true, or the game offers
+       it with nothing built. priority sets which of ours comes first. -->
+  <ConceptDef>
+    <defName>PhobosLesson_Chemistry</defName>
+    <label>Running a chemical works</label>
+    <priority>60</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>A cold plant takes about half a day to come to its best. For the night, set a lime kiln's fire to banked and a urea works to idling: do not switch them off.\n\nEach gas and liquid has a pipe of its own to join one plant to the next. Keep quicklime and urea under a roof, since rain spoils them.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosChemistry_LimeKiln</li>
+          <li>PhobosChemistry_KeroseneStill</li>
+          <li>PhobosChemistry_CryogenicAirPlant</li>
+          <li>PhobosChemistry_AmmoniaConverter</li>
+        </things>
+        <page>chemistry</page>
+        <section>the-five-minute-version</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+</Defs>

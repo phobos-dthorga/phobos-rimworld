@@ -104,7 +104,7 @@ Silence costs nothing, and you can still answer later.
 
 ## Settings
 
-**Mod settings, Radar page, Huge telescopes**: how much research they give, whether their radar holds falling things back, and whether answering may bring visitors.
+**Mod settings, Space page, Huge telescopes** (how much research they give is under Mail, papers and research): whether their radar holds falling things back, and whether answering may bring visitors.
 
 Friendly factions may ask for 12 hours on your telescope, for 8 goodwill. Colonists sit by one for recreation.
 
@@ -124,5 +124,5 @@ Friendly factions may ask for 12 hours on your telescope, for 8 goodwill. Coloni
 | **Real Ruins** | Now and then a tape leads to a ruin |
 | **Vanilla Skills Expanded** | An expertise in radio astronomy: 10% faster with tapes for each level |
 
-<!-- guide covers: PhobosRadio_GreatDish, PhobosRadio_GreatBowl, PhobosRadio_TapeCase at the-three-great-telescopes -->
-<!-- guide covers: PhobosRadio_SatelliteTelescope at a-telescope-in-orbit -->
+<!-- guide covers: PhobosRadio_GreatDish, PhobosRadio_GreatBowl, PhobosRadio_TapeCase, PhobosRadio_GreatTelescopes, PhobosRadio_ValleyTelescope at the-three-great-telescopes -->
+<!-- guide covers: PhobosRadio_SatelliteTelescope, PhobosRadio_OrbitTelescope at a-telescope-in-orbit -->

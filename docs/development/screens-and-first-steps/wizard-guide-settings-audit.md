@@ -1,7 +1,7 @@
 # The setup wizard, the in-game guide and every setting, audited (31 Dec 2026)
 
-**Status (31 Dec 2026):** audited; the wizard (wz-s1) is built in D'thorga Framework 0.1037.0 and ten other mods, and the settings' words and faults (wz-s2) and the guide's pages (wz-s5) in 0.1038.0 and seven others; the rest is not. The owner answered twelve cards the same day (below); the slices are `config/designs/wz.json`.
-**Waits on:** nothing: wz-s3, wz-s4, wz-s6, wz-s7 and wz-s8 can be built.
+**Status (31 Dec 2026):** audited; the wizard (wz-s1) is built in D'thorga Framework 0.1037.0 and ten other mods, and the settings' words and faults (wz-s2) and the guide's pages (wz-s5) in 0.1038.0 and seven others, and the doctor presets (wz-s4) in D'thorga Medical 0.62.0; the rest is not. The owner answered twelve cards the same day (below); the slices are `config/designs/wz.json`.
+**Waits on:** nothing: wz-s3, wz-s6, wz-s7 and wz-s8 can be built.
 
 ## Read this first
 
@@ -70,10 +70,10 @@ Every answer was the agent's lean. The other options offered are beside it.
 
 | # | Row |
 | --- | --- |
-| WZ20 | **Four presets for doctors** [O]: Only on my orders; To save a life (today's defaults); Keep people whole (any repair for colonists and slaves, life or limb for prisoners, life for guests, failing parts replaced, up to bionic); Take care of everything (upgrades too, up to archotech for colonists, long-term care, five at once). Buttons above the triage page, every setting kept beneath, grouped by whose doctors they are. |
-| WZ21 | **Pages split by subject** ([the plan](#pages)). No saved key changes. |
-| WZ22 | **A setting that needs another is greyed**, its tooltip saying which ([the list](#settings-greyed-under-another)). |
-| WZ23 | **Round values** in place of loose sliders: metres per cell, people at the door, death risk, the missile's time budget, the sound volume. |
+| WZ20 | **Four presets for doctors** [O]: Only on my orders; To save a life (today's defaults); Keep people whole (any repair for colonists and slaves, life or limb for prisoners, life for guests, failing parts replaced, up to bionic); Take care of everything (upgrades too, up to archotech for colonists, long-term care, five at once). Buttons above the triage page, every setting kept beneath, grouped by whose doctors they are. One Def holds both (`PhobosSetupQ_MedicalDoctors`), drawn in the page by `SetupPresets`. [A] beyond the card: a healer serum for the dying in the fourth, no parts for prisoners and guests in any, long-term medicines off in the first three. |
+| WZ21 | **Pages split by subject** ([the pages](#pages)), built. No saved key changes. |
+| WZ22 | **A setting that needs another is greyed**, its tooltip saying which ([the list](#settings-greyed-under-another)): `SettingsList.Needs`, built. What had been hidden beneath another is greyed too; what needs another mod stays hidden. |
+| WZ23 | **Round values** on loose sliders: metres per cell, people at the door, death risk, the missile's time budget, the sound volume. The slider stays and snaps, with round figures as buttons beneath (`SettingsList.Figures`), built. |
 
 ### The guide (wz-s5 to wz-s8)
 
@@ -81,10 +81,10 @@ Every answer was the agent's lean. The other options offered are beside it.
 | --- | --- |
 | WZ24 | **Every thing a player selects opens a page.** Of 105 names in covers lines, none was for a farming machine, the weather instruments, the water tap, camping gear, the parts bench, the inspection pit, the dyno bay, the depot bay or any of D'thorga Vehicles' 38 research projects. |
 | WZ25 | **What the pages said wrongly** is mended, and what they never told is written ([the lists](#the-guide-what-is-missing-and-what-is-wrong)). |
-| WZ26 | **`guide coverage`** in the kit (IG11): every player-facing Def no page covers; a gate step once empty. |
-| WZ27 | **`guide stale`** in the kit (IG12): pages whose Defs or code changed after them; a report. |
-| WZ28 | **Learning Helper lessons** (IG14) for the dozen most complex machines. |
-| WZ29 | **"Different from vanilla"** (IG10) on each main page. |
+| WZ26 | **`guide coverage`** in the kit (IG11, phobos-modkit 1.380.0): every building, item, plant, vehicle, research project, work type, floor and named window of ours that no page covers. The first run found 174 of 731; each now has its page, or a reason in `config/guide.json` (radios inside something else, test fittings), and the gate's "in-game guide coverage" fails on a new one. **A project had no way in**: the research window gives no card, so a ? stands beside its name, in the game's window (`GuideDoors.cs`) and in Nice Research Tab (`ResearchGuideMark.cs`). |
+| WZ27 | **`guide stale`** in the kit (IG12, phobos-modkit 1.380.0): pages with commits, since they last changed, to the files of what they cover and to the code `config/guide.json` names for them; a report. A page read again and still true is marked there with its day. |
+| WZ28 | **Twelve Learning Helper lessons** (IG14) [A: which machines, their words, a quarter of an hour between two]: any vehicle, generator halls, the first radio station, radar, HF, satellites, computers, power lines, big aircraft, the great submarine, a chemical works and the fabrication bay. Each is a ConceptDef with `PhobosLessonExtension` in the mod that owns the machine; `GuideLessons.cs` offers one at a time once the thing stands on a home map. Opening its page marks it learnt. The game's Learning helper option switches them off, so they have no setting. **Never in a save**: the game cannot load one whose lesson has gone with its mod. |
+| WZ29 | **"Different from vanilla"** (IG10) at the foot of fourteen main pages [A: which, and every line]: a table of what RimWorld or Vehicle Framework alone does, and what is true here. Pages about additions to another author's mod have none. |
 
 ## Tie-in lines to add
 
@@ -130,9 +130,9 @@ vehicles its town has). Altered Carbon's waits for the last step of `sv-s2`.
 
 | Mod | Pages |
 | --- | --- |
-| Framework | Start and windows; Machines and power; The world map; Dangers; Fields and weather; Logs and speed |
-| Vehicle Systems | Aircraft becomes Flying, Engines, Weapons and dangers, Airdrops and slings; a page for Remote control and contracts; depots, hulls and lost convoys to Caravans; exhaust to Dangers |
-| Signals and Society | Stations and noise; Radar; Warnings; Towns and trade; Wars and client states; Mail and research; Space; Computers |
+| Framework | Start, windows and sound; Machines and power; The world map; Fire, gas and launches (radiation too); Fields and weather; Speed and logs; Detailed logs; Testing |
+| Vehicle Systems | Aircraft: flying; Aircraft: engines; Aircraft: weapons, dangers; Airdrops and sling loads; Remote control, contracts. Depots, hulls and lost convoys to Cabs, camps and caravans; exhaust to Dangers and raids |
+| Signals and Society | General; Colonists on the air (contests and expeditions too); Stations and noise (jamming, data links); Calling other people (towns' radios); Warnings of raids; Towns and trade; Wars and client states; Mail, papers and research (computers' one setting too, which had been planned as a page); Radar and air defence; Space; World map pictures |
 | Medical | Triage by whose doctors; the two shelter settings together (Patches) |
 
 ## The guide: what is missing and what is wrong
@@ -156,7 +156,7 @@ vehicles its town has). Altered Carbon's waits for the last step of `sv-s2`.
 | **The long-wave stations** (since 0.496.0) are on no page | A new page, `radio-long-wave.md` |
 | Vitamin D; the field laptop; meteor scatter and showers; a missile strike's cost in trust; radio trade with a travelling guild; the station battery's Machine tab; the gas alarm's flashes; painkillers for guests and slaves setting out | `medical-doses.md`, `radio-mail.md`, `radio-log.md`, `radar.md`, `radio-people.md`, `radio.md`, `medical.md`, `medical-doses.md` |
 | Wrong: fronts by distance and "only designed" (`client-states.md`), the care buttons (`medical.md`), the old name and version history (`radio-satellites.md`), one line in `factory.md` | Each page |
-| **A covers line works only for a thing that can be selected**: the guide's key reads the selection, and an information card gives a thing or a Def. Lines for conditions, research, events and world objects open nothing (`GuideDoors.cs`) | wz-s5 covers things only; its page's text still tells the rest |
+| **A covers line works only for a thing that can be selected**: the guide's key reads the selection, and an information card gives a thing or a Def. Lines for conditions, events and world objects open nothing (`GuideDoors.cs`); research has a door since WZ26 | wz-s5 covers things only; its page's text still tells the rest |
 
 ## What a next game would need
 

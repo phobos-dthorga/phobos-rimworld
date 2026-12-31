@@ -135,4 +135,11 @@ a colony's first eight days still have no storms. Taking an instrument down and 
 
 **Something unnatural holds the weather as it is** means that something forces the sky, such as a weather controller. There is no forecast until it lets go.
 
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| The weather comes without warning | A morning's reading gives odds for the days ahead |
+| What the game tells you is certain | A forecast can be wrong, about as often as it says |
+
 <!-- guide covers: PhobosWeather_Barometer, PhobosWeather_Screen at setting-it-up -->

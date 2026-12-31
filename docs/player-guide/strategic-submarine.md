@@ -309,4 +309,5 @@ What changed in each version is in [D'thorga Submarines' changelog](../../mods/P
 <!-- guide covers: PhobosSubmarines_WatertightDoor at when-she-is-holed-and-lost -->
 <!-- guide covers: PhobosSubmarines_Electrolyser, PhobosSubmarines_Scrubber, PhobosSubmarines_AirBurner, PhobosSubmarines_Still, PhobosSubmarines_CandleFurnace, PhobosSubmarines_CanisterBed, PhobosSubmarines_AirMonitor, PhobosSubmarines_ChlorateCandle, PhobosSubmarines_LithiumHydroxideCanister at her-air -->
 <!-- guide covers: PhobosSubmarines_Sauna, PhobosSubmarines_Gym, PhobosSubmarines_LoungeWall, PhobosSubmarines_DaylightPanel, PhobosSubmarines_DeckPlating*, PhobosSubmarines_PlantDeckPlating, PhobosSubmarines_RubberMat*, PhobosSubmarines_WoodDeck* at comforts -->
-<!-- guide covers: PhobosSubmarines_HullWall, PhobosSubmarines_PlantRoomWall, PhobosSubmarines_Bulkhead, PhobosSubmarines_Hatch, PhobosSubmarines_PlantRoomHatch at her-window -->
+<!-- guide covers: PhobosSubmarines_HullWall, PhobosSubmarines_PlantRoomWall, PhobosSubmarines_Bulkhead, PhobosSubmarines_Hatch, PhobosSubmarines_PlantRoomHatch, PhobosHullHatch at her-window -->
+<!-- guide covers: PhobosResearch_PressureHulls, PhobosResearch_StrategicSubmarine at building-her -->

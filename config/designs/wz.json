@@ -160,6 +160,33 @@
       ],
       "rows": [
         "WZ21-WZ23"
+      ],
+      "tests": [
+        "4002",
+        "4003",
+        "4004"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1039.0"
+        },
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.627.0"
+        },
+        {
+          "mod": "PhobosMedical",
+          "version": "0.63.0"
+        },
+        {
+          "mod": "PhobosIndustry",
+          "version": "0.16.0"
+        },
+        {
+          "mod": "PhobosPatches",
+          "version": "0.72.3"
+        }
       ]
     },
     {
@@ -179,6 +206,16 @@
       ],
       "rows": [
         "WZ20"
+      ],
+      "tests": [
+        "4000",
+        "4001"
+      ],
+      "built": [
+        {
+          "mod": "PhobosMedical",
+          "version": "0.62.0"
+        }
       ]
     },
     {
@@ -233,6 +270,40 @@
         "WZ11",
         "WZ26",
         "WZ27"
+      ],
+      "tests": [
+        "4005"
+      ],
+      "built": [
+        {
+          "repository": "phobos-modkit",
+          "mod": "Phobos ModKit",
+          "version": "1.380.0"
+        },
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1039.0"
+        },
+        {
+          "mod": "PhobosVehicles",
+          "version": "0.209.0"
+        },
+        {
+          "mod": "PhobosSubmarines",
+          "version": "0.48.0"
+        },
+        {
+          "mod": "PhobosChemistry",
+          "version": "0.39.0"
+        },
+        {
+          "mod": "PhobosFarming",
+          "version": "0.24.3"
+        },
+        {
+          "mod": "PhobosPatches",
+          "version": "0.73.0"
+        }
       ]
     },
     {
@@ -253,6 +324,36 @@
       ],
       "rows": [
         "WZ28"
+      ],
+      "tests": [
+        "4006",
+        "4007"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1039.0"
+        },
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.627.0"
+        },
+        {
+          "mod": "PhobosVehicles",
+          "version": "0.209.0"
+        },
+        {
+          "mod": "PhobosSubmarines",
+          "version": "0.48.0"
+        },
+        {
+          "mod": "PhobosChemistry",
+          "version": "0.39.0"
+        },
+        {
+          "mod": "PhobosFactoryAdditions",
+          "version": "0.24.0"
+        }
       ]
     },
     {
@@ -272,6 +373,31 @@
       ],
       "rows": [
         "WZ29"
+      ],
+      "tests": [
+        "4008"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.1039.0"
+        },
+        {
+          "mod": "PhobosRadioFramework",
+          "version": "0.627.0"
+        },
+        {
+          "mod": "PhobosChemistry",
+          "version": "0.39.0"
+        },
+        {
+          "mod": "PhobosFarming",
+          "version": "0.24.3"
+        },
+        {
+          "mod": "PhobosWeather",
+          "version": "0.5.2"
+        }
       ]
     }
   ]

@@ -130,7 +130,7 @@ The jobs are offered by themselves once a reading passes its mark; builders take
 - **Lights, air and guns can go out together in a fight.** Keep charged batteries on the net, and put the hall deep in the ship.
 - **A ramming also damages tanks, the fuller the worse.** Below half its hit points [a tank leaks](chemistry.md#leaks-fire-and-bursting). Fight with
   them nearly empty, or keep them far from the bow.
-- **On the ground nothing changes.** To leave this out: Options, Mod settings, D'thorga Framework, **General**, "Hard hits trip machines aboard a ship".
+- **On the ground nothing changes.** To leave this out: Options, Mod settings, D'thorga Framework, **Machines and power**, "Hard hits trip machines aboard a ship".
 
 ## Going inside for a repair
 
@@ -172,7 +172,15 @@ The job keeps its progress when people come and go, and through a save and load.
 - **Safe to add mid-game.** Its fuel, wear and readings save on the hall.
 - **Removing D'thorga Framework with a hall built** leaves what any removed building leaves. Bring everyone out first.
 
-<!-- guide covers: PhobosFramework_GeneratorHall, PhobosFramework_GeneratorHallLarge, PhobosFramework_GeneratorEngineBlock, PhobosFramework_GeneratorCrankshaft, PhobosFramework_GeneratorAlternator -->
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| A chemfuel generator burns the same whether you use its power or not | Once your batteries are full, a hall burns by what the colony uses, down to three tenths |
+| One that breaks down wants a component | A hall wants oil on time, and its big repairs are done by a team inside it |
+| A generator is quiet company | Sleepers near a running hall sleep badly |
+
+<!-- guide covers: PhobosFramework_GeneratorHall, PhobosFramework_GeneratorHallLarge, PhobosFramework_GeneratorEngineBlock, PhobosFramework_GeneratorCrankshaft, PhobosFramework_GeneratorAlternator, PhobosResearch_GeneratorHall* -->
 <!-- guide covers: PhobosFramework_StoresTrunk, PhobosWalkInRack at going-inside-for-a-repair -->
 <!-- guide covers: PhobosFramework_FuelFeeder at its-fuel-by-its-energy -->
 <!-- guide covers: PhobosFramework_HallEngineFlank, PhobosFramework_HallAlternatorEnd, PhobosFramework_HallSwitchPanel, PhobosWalkInWayOut at going-inside-for-a-repair -->

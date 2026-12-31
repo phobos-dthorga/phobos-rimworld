@@ -145,7 +145,7 @@ Its parts: **Its land**, **On the air**, **What it saves for**, **With us**, **I
 | A notice: **somebody missing**, **goods lost on the road** or **outlaws wanted** | Friendly, within 20 tiles of a home. Every 8 days at most | **We will look** makes it one of the game's own quests (a downed refugee, an item stash or a bandit camp). **If it ends well, +5 goodwill** |
 | Its doctor asks yours for advice | Friendly, within 30 tiles of a home, and your best doctor knows **at least 3 levels more** of Medicine. Every 12 days at most | **Send our advice**: your doctor **learns 800 Medicine experience**, and the reply shows the patient's chance. **3 to 6 days later** the town writes how they fared: **if they lived, 4 goodwill**; if not, nothing lost |
 | It asks for its people back | 1 to 10 days after you beat its raid, while you hold any of them prisoner. Needs D'thorga Framework's setting **Towns feel their losses** (on by default) | You answer by doing, not by letter. **For silver**: they walk out, and the town sends **half their worth** by drop pod. **For goodwill**: **4 goodwill each, 15 at most**, beside what setting a prisoner free brings. **One for one**, only when that faction holds one of yours: theirs walk out and **yours comes home** |
-| It would hire your vehicles: a load of chemfuel, water or stone, spare parts, or hours of work on site | Friendly, within 32 tiles of a home. Every 10 days at most. **Never without a vehicle that can do the work**, or with **How often settlements offer contracts** at **never** (Vehicle Systems settings, Cabs, camps and caravans) | **Yes** takes the work, as accepting it in the Quests tab would, and the pay is shown there. **No** costs nothing |
+| It would hire your vehicles: a load of chemfuel, water or stone, spare parts, or hours of work on site | Friendly, within 32 tiles of a home. Every 10 days at most. **Never without a vehicle that can do the work**, or with **How often settlements offer contracts** at **never** (Vehicle Systems settings, Remote control, contracts) | **Yes** takes the work, as accepting it in the Quests tab would, and the pay is shown there. **No** costs nothing |
 | A city or large town offers to teach one of yours a trade (crafting, construction, medicine, cooking, plants, intellectual or artistic) | It knows you. At most every 60 days | **We will send someone** promises a caravan there within **20 days**. **Each day a caravan of yours stays at the town**, its colonist keenest on that trade (the least able first) learns it, for up to **15 days**. Nobody coming breaks the promise |
 | A village asks to send a youngster to learn here | The same | **Yes, send them** brings friendly visitors from the village, and **+6 goodwill** |
 | Your jammers drown its radios | Friendly, and it talks by radio. It writes to your home nearest it | See the three answers below |
@@ -256,7 +256,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 - **Opening the envelope early costs you**: half that researcher's trust, and 8 goodwill. The button asks first.
 - **Keep the letter.** The envelope is with it. It is pinned; thrown away, it is gone.
 
-**Too many strangers?** Block one, or turn **Strangers write to you** off (Calling page, under Mail).
+**Too many strangers?** Block one, or turn **Strangers write to you** off (Mail, papers and research, under Mail).
 
 ### The towns' boards
 
@@ -331,7 +331,7 @@ a colonist's inventory, together with a **hand-held or manpack radio**.
 - **If the radio falls out of touch**, what has crossed stays across.
 - **At the top speed** a book takes about an hour of game time and a lesson about 3. A weak link can take days.
 
-**How fast a data link runs** (mod settings, Radar page, Data links) sets how real it is: **As clear as the signal is** (the default), **In steps**, or **One speed**. It decides speech, pictures and antennas for the sky too.
+**How fast a data link runs** (mod settings, Stations and noise, Data links) sets how real it is: **As clear as the signal is** (the default), **In steps**, or **One speed**. It decides speech, pictures and antennas for the sky too.
 
 ## By satellite
 
@@ -418,7 +418,7 @@ a colonist's inventory, together with a **hand-held or manpack radio**.
 - **Lessons are read at work too**: whoever does a work that uses the lesson's skill (Cooking for a cooking lesson; Crafting, Smithing and Tailoring for a crafting one) reads it first, **one sitting of up to about an hour and a half a day**. The task is **Read up on** that work, in each work's list. An Intellectual lesson is read at a research bench. A lesson in a skill no work uses is read for fun only.
 - **The teacher can record that skill again** after gaining a level.
 
-**Copied schematics are read for fun only**, unless you turn on **Researchers read copied schematics at work** (mod settings, Radar page, Data links). Then a researcher reads one at a bench, but only while a project it helps is the research in hand.
+**Copied schematics are read for fun only**, unless you turn on **Researchers read copied schematics at work** (mod settings, Mail, papers and research, Research). Then a researcher reads one at a bench, but only while a project it helps is the research in hand.
 
 **Drawings**: right-click with **Crafting or Construction 8 or more**, and pick **Draw up a masterwork...** Each masterwork or legendary piece can be drawn once, ever, works of art aside. **They do nothing where they were drawn.** At another home, whoever next makes such a piece has its quality **rolled twice and the better kept**.
 
@@ -432,7 +432,7 @@ a colonist's inventory, together with a **hand-held or manpack radio**.
 
 ## Sealed letters and false ones
 
-**Two settings are off until you turn them on** (Calling page, under Mail): **Enemies may read plain mail** and **False letters**. Without them a code book is worth a little goodwill and a red seal.
+**Two settings are off until you turn them on** (Mail, papers and research, under Mail): **Enemies may read plain mail** and **False letters**. Without them a code book is worth a little goodwill and a red seal.
 
 **Code books:**
 

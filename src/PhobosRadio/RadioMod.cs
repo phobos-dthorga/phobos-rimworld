@@ -712,6 +712,9 @@ public class RadioMod : SettingsBookMod
 
     static readonly StoreFull[] ReconMemoryChoices = { StoreFull.OldestGoes, StoreFull.Waits };
     /// <summary>Round values for the setup wizard's metres per cell (Radio 0.55.0); the settings window's slider still takes any half metre.</summary>
+    /// <summary>The round figures offered as buttons in the settings window: the furniture's, walking speed's (about 26 m) and between.</summary>
+    static readonly float[] MetresFigures = { 1f, 2f, 5f, 10f, 20f, 26f };
+    static readonly float[] PeopleFigures = { 0f, 1f, 2f, 5f, 10f };
     static readonly float[] SetupMetres = { 0.5f, 1f, 2f, 3f, 5f, 10f, 20f, 30f };
 
     /// <summary>The settings D'thorga Framework's setup wizard offers (Radio 0.55.0), with the labels this mod's settings window shows.</summary>
@@ -896,8 +899,13 @@ public class RadioMod : SettingsBookMod
             .Add(new SettingsPage("colonists", 10f, () => "PhobosRadio_PageColonists".Translate(), DrawColonists))
             .Add(new SettingsPage("stations", 20f, () => "PhobosRadio_PageStations".Translate(), DrawStations))
             .Add(new SettingsPage("calling", 30f, () => "PhobosRadio_PageCalling".Translate(), DrawCalling))
-            .Add(new SettingsPage("worldmap", 40f, () => "PhobosRadio_PageWorldMap".Translate(), DrawWorldMap))
-            .Add(new SettingsPage("radar", 50f, () => "PhobosRadio_PageRadar".Translate(), DrawRadar));
+            .Add(new SettingsPage("warnings", 32f, () => "PhobosRadio_PageWarnings".Translate(), DrawWarnings))
+            .Add(new SettingsPage("trade", 34f, () => "PhobosRadio_PageTrade".Translate(), DrawTrade))
+            .Add(new SettingsPage("wars", 36f, () => "PhobosRadio_PageWars".Translate(), DrawWars))
+            .Add(new SettingsPage("mail", 38f, () => "PhobosRadio_PageMail".Translate(), DrawMail))
+            .Add(new SettingsPage("radar", 50f, () => "PhobosRadio_PageRadar".Translate(), DrawRadar))
+            .Add(new SettingsPage("space", 60f, () => "PhobosRadio_PageSpace".Translate(), DrawSpace))
+            .Add(new SettingsPage("worldmap", 70f, () => "PhobosRadio_PageWorldMap".Translate(), DrawWorldMap));
     }
 
     static void DrawGeneral(SettingsList list)
@@ -910,6 +918,7 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionMapScale".Translate());
         list.Slider("PhobosRadio_SettingMetresPerCell".Translate(s.metresPerCell.ToString("0.0").Named("METRES")), ref s.metresPerCell,
             Defaults.metresPerCell, 0.5f, 30f, "PhobosRadio_SettingMetresPerCellDesc".Translate(), x => Mathf.Round(x * 2f) / 2f);
+        list.Figures(ref s.metresPerCell, MetresFigures, x => "PhobosRadio_SetupMetres".Translate(x.ToString("0.#").Named("METRES")));
         // Radio 0.62.0: the colony's own callsign on its QSL cards; empty works one out.
         list.Section("PhobosRadio_SectionQsl".Translate());
         CallsignRow(list, s);
@@ -965,6 +974,18 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingTradeByRadio".Translate(), ref s.tradeByRadio, Defaults.tradeByRadio, "PhobosRadio_SettingTradeByRadioDesc".Translate());
         // Radio 0.123.0 (RN31): prisoners who get hold of a radio, high risk, off until turned on.
         list.Check("PhobosRadio_SettingPrisonerCalls".Translate(), ref s.prisonerCalls, Defaults.prisonerCalls, "PhobosRadio_SettingPrisonerCallsDesc".Translate());
+        // Radio 0.118.0: DX expeditions, by preset (docs/development/radio-contests-and-expeditions.md).
+        list.Section("PhobosRadio_SectionOnTheAir".Translate());
+        list.Radio("PhobosRadio_SettingExpeditions".Translate(), ref s.expeditionsPerYear, Defaults.expeditionsPerYear,
+            Services.RadioExpeditions.PerYearPresets, n => ("PhobosRadio_SettingExpeditions" + n).Translate(), tip: "PhobosRadio_SettingExpeditionsDesc".Translate());
+        // Radio 0.119.0: contests, by preset, and their crowding.
+        list.Radio("PhobosRadio_SettingContests".Translate(), ref s.contestsPerYear, Defaults.contestsPerYear,
+            Services.RadioContests.PerYearPresets, n => ("PhobosRadio_SettingContests" + n).Translate(), tip: "PhobosRadio_SettingContestsDesc".Translate());
+        using (list.Needs(s.contestsPerYear > 0, "PhobosRadio_SettingContests".Translate()))
+        {
+            list.Check("PhobosRadio_SettingContestCrowding".Translate(), ref s.contestCrowding, Defaults.contestCrowding,
+                "PhobosRadio_SettingContestCrowdingDesc".Translate());
+        }
     }
 
     static void DrawStations(SettingsList list)
@@ -988,13 +1009,20 @@ public class RadioMod : SettingsBookMod
         // Slice 35 of the 6 Dec 2026 round (GAT12): a receiver beside a town hears its noise, on until turned off.
         list.Check("PhobosRadio_SettingOverHorizonTownNoise".Translate(), ref s.overHorizonTownNoise, Defaults.overHorizonTownNoise,
             "PhobosRadio_SettingOverHorizonTownNoiseDesc".Translate());
+        // Radio 0.564.0: and thunderstorms on HF.
+        list.Check("PhobosRadio_SettingThunderstormsCrackleOnHf".Translate(), ref s.thunderstormsCrackleOnHf, Defaults.thunderstormsCrackleOnHf,
+            "PhobosRadio_SettingThunderstormsCrackleOnHfDesc".Translate());
+        list.Section("PhobosRadio_SectionJamming".Translate());
         // Radio 0.45.0: a jammer's noise drowns radios nearby, on until turned off.
         list.Check("PhobosRadio_SettingJammingReachesRadios".Translate(), ref s.jammingReachesRadios, Defaults.jammingReachesRadios,
             "PhobosRadio_SettingJammingReachesRadiosDesc".Translate());
-        // Slice 14 of the 6 Dec 2026 round: allies take offence at jamming that drowns their towns' radios, on until turned off.
-        list.Check("PhobosRadio_SettingAlliesResentJamming".Translate(), ref s.alliesResentJamming, Defaults.alliesResentJamming,
-            "PhobosRadio_SettingAlliesResentJammingDesc".Translate(RadioRulesDef.Current.jammerAlliesWarnHours.Named("WARN"),
-                RadioRulesDef.Current.jammerAlliesHoursPerGoodwill.Named("EVERY")));
+        using (list.Needs(s.jammingReachesRadios, "PhobosRadio_SettingJammingReachesRadios".Translate()))
+        {
+            // Slice 14 of the 6 Dec 2026 round: allies take offence at jamming that drowns their towns' radios, on until turned off.
+            list.Check("PhobosRadio_SettingAlliesResentJamming".Translate(), ref s.alliesResentJamming, Defaults.alliesResentJamming,
+                "PhobosRadio_SettingAlliesResentJammingDesc".Translate(RadioRulesDef.Current.jammerAlliesWarnHours.Named("WARN"),
+                    RadioRulesDef.Current.jammerAlliesHoursPerGoodwill.Named("EVERY")));
+        }
         // Radio 0.327.0 (slice 21): other factions find our jammers, on until turned off.
         list.Check("PhobosRadio_SettingJammersCanBeFound".Translate(), ref s.jammersCanBeFound, Defaults.jammersCanBeFound,
             "PhobosRadio_SettingJammersCanBeFoundDesc".Translate(RadioRulesDef.Current.jammerFoundBearingHours.Named("BEARING"),
@@ -1015,6 +1043,14 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionRelays".Translate());
         list.Check("PhobosRadio_SettingRelayMastLosses".Translate(), ref s.relayMastLosses, Defaults.relayMastLosses,
             "PhobosRadio_SettingRelayMastLossesDesc".Translate());
+        // Radio 0.142.0: how a data link's speed is worked out; all three offered (the owner's answer of 3 Dec 2026).
+        list.Section("PhobosRadio_SectionData".Translate());
+        list.Radio("PhobosRadio_SettingDataSpeed".Translate(), ref s.dataSpeed, Defaults.dataSpeed,
+            (Physics.DataSpeedChoice[])System.Enum.GetValues(typeof(Physics.DataSpeedChoice)), c => ("PhobosRadio_DataSpeed" + c).Translate(),
+            c => ("PhobosRadio_DataSpeed" + c + "Desc").Translate());
+        // Radio 0.151.0: rain on microwave links.
+        list.Check("PhobosRadio_SettingRainFadesMicrowave".Translate(), ref s.rainFadesMicrowave, Defaults.rainFadesMicrowave,
+            "PhobosRadio_SettingRainFadesMicrowaveDesc".Translate());
     }
 
     static void DrawCalling(SettingsList list)
@@ -1034,14 +1070,6 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingFactionAdvice".Translate(), ref s.factionAdvice, Defaults.factionAdvice,
             "PhobosRadio_SettingFactionAdviceDesc".Translate());
         list.Section("PhobosRadio_SectionFactions".Translate());
-        // Radio 0.199.0: each town's own mix of radios, and whether it is known from the start.
-        list.Radio("PhobosRadio_SettingTownRadioMix".Translate(), ref s.townRadioMix, Defaults.townRadioMix, (Physics.TownMixing[])System.Enum.GetValues(typeof(Physics.TownMixing)),
-            x => ("PhobosRadio_TownMixing" + x).Translate(), x => ("PhobosRadio_TownMixing" + x + "Desc").Translate(), "PhobosRadio_SettingTownRadioMixDesc".Translate());
-        list.Check("PhobosRadio_SettingTownRadiosKnown".Translate(), ref s.townRadiosKnown, Defaults.townRadiosKnown, "PhobosRadio_SettingTownRadiosKnownDesc".Translate());
-        // Radio 0.208.0: what happens to towns' radios by itself, and towns that change hands.
-        list.Radio("PhobosRadio_SettingTownChanges".Translate(), ref s.townChanges, Defaults.townChanges, (Physics.TownChanging[])System.Enum.GetValues(typeof(Physics.TownChanging)),
-            x => ("PhobosRadio_TownChanging" + x).Translate(), x => ("PhobosRadio_TownChanging" + x + "Desc").Translate(), "PhobosRadio_SettingTownChangesDesc".Translate());
-        list.Check("PhobosRadio_SettingFollowTownOwners".Translate(), ref s.followTownOwners, Defaults.followTownOwners, "PhobosRadio_SettingFollowTownOwnersDesc".Translate());
         // Radio 0.36.0: neighbours asking for help by radio, on until turned off.
         list.Check("PhobosRadio_SettingNeighbourCalls".Translate(), ref s.neighbourCalls, Defaults.neighbourCalls,
             "PhobosRadio_SettingNeighbourCallsDesc".Translate());
@@ -1054,51 +1082,112 @@ public class RadioMod : SettingsBookMod
             Services.RadioFarCalls.DaysPresets, days => ("PhobosRadio_SettingFarCalls" + days).Translate(), tip: "PhobosRadio_SettingFarCallsDesc".Translate());
         // Radio 0.138.0 (HP4): hostile factions called, on until turned off; dared, off until turned on.
         list.Check("PhobosRadio_SettingCallHostiles".Translate(), ref s.callHostiles, Defaults.callHostiles, "PhobosRadio_SettingCallHostilesDesc".Translate());
-        list.Check("PhobosRadio_SettingDareHostiles".Translate(), ref s.dareHostiles, Defaults.dareHostiles, "PhobosRadio_SettingDareHostilesDesc".Translate());
+        using (list.Needs(s.callHostiles, "PhobosRadio_SettingCallHostiles".Translate()))
+        {
+            list.Check("PhobosRadio_SettingDareHostiles".Translate(), ref s.dareHostiles, Defaults.dareHostiles, "PhobosRadio_SettingDareHostilesDesc".Translate());
+        }
+        // Radio 0.64.0: the comms console needs the radio's reach (S3), off until turned on.
+        list.Check("PhobosRadio_SettingConsoleNeedsReach".Translate(), ref s.consoleNeedsReach, Defaults.consoleNeedsReach,
+            "PhobosRadio_SettingConsoleNeedsReachDesc".Translate());
+        list.Section("PhobosRadio_SectionTownRadios".Translate());
+        // Radio 0.199.0: each town's own mix of radios, and whether it is known from the start.
+        list.Radio("PhobosRadio_SettingTownRadioMix".Translate(), ref s.townRadioMix, Defaults.townRadioMix, (Physics.TownMixing[])System.Enum.GetValues(typeof(Physics.TownMixing)),
+            x => ("PhobosRadio_TownMixing" + x).Translate(), x => ("PhobosRadio_TownMixing" + x + "Desc").Translate(), "PhobosRadio_SettingTownRadioMixDesc".Translate());
+        using (list.Needs(s.townRadioMix != Physics.TownMixing.Alike, "PhobosRadio_SettingTownRadioMix".Translate()))
+        {
+            list.Check("PhobosRadio_SettingTownRadiosKnown".Translate(), ref s.townRadiosKnown, Defaults.townRadiosKnown, "PhobosRadio_SettingTownRadiosKnownDesc".Translate());
+        }
+        // Radio 0.208.0: what happens to towns' radios by itself, and towns that change hands.
+        list.Radio("PhobosRadio_SettingTownChanges".Translate(), ref s.townChanges, Defaults.townChanges, (Physics.TownChanging[])System.Enum.GetValues(typeof(Physics.TownChanging)),
+            x => ("PhobosRadio_TownChanging" + x).Translate(), x => ("PhobosRadio_TownChanging" + x + "Desc").Translate(), "PhobosRadio_SettingTownChangesDesc".Translate());
+        list.Check("PhobosRadio_SettingFollowTownOwners".Translate(), ref s.followTownOwners, Defaults.followTownOwners, "PhobosRadio_SettingFollowTownOwnersDesc".Translate());
+    }
+
+    /// <summary>What tells the colony of a raid before it comes (Radio 0.627.0: the settings had stood on two pages).</summary>
+    static void DrawWarnings(SettingsList list)
+    {
+        RadioSettings s = Settings;
+        list.Section("PhobosRadio_SectionWarnedByOthers".Translate());
         // Radio 0.53.0: calling other factions by radio.
         list.Check("PhobosRadio_SettingAlliesWarnOfRaids".Translate(), ref s.alliesWarnOfRaids, Defaults.alliesWarnOfRaids,
             "PhobosRadio_SettingAlliesWarnOfRaidsDesc".Translate());
         // Radio 0.81.0 (RN45): word of mouth from travellers and towns the radio does not reach, on until turned off.
         list.Check("PhobosRadio_SettingWordOfMouthRaidWarnings".Translate(), ref s.wordOfMouthRaidWarnings, Defaults.wordOfMouthRaidWarnings,
             "PhobosRadio_SettingWordOfMouthRaidWarningsDesc".Translate());
-        list.Check("PhobosRadio_SettingListenersAmbushTraders".Translate(), ref s.listenersAmbushTraders, Defaults.listenersAmbushTraders,
-            "PhobosRadio_SettingListenersAmbushTradersDesc".Translate());
         // Radio 0.82.0 (RN30, RN28, RN29): raiders overheard, and neighbours and strangers calling ahead, each on until turned off.
         list.Check("PhobosRadio_SettingOverhearRaiders".Translate(), ref s.overhearRaiders, Defaults.overhearRaiders,
             "PhobosRadio_SettingOverhearRaidersDesc".Translate());
+        list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
+            "PhobosRadio_SettingForewarningsDesc".Translate());
+        // Radio 0.74.0: a radar's early warning holds a drop or air raid back, on until turned off.
+        list.Section("PhobosRadio_SectionRadarWarning".Translate());
+        list.Check("PhobosRadio_SettingRadarHoldsRaids".Translate(), ref s.radarHoldsRaids, Defaults.radarHoldsRaids,
+            "PhobosRadio_SettingRadarHoldsRaidsDesc".Translate());
+    }
+
+    static void DrawTrade(SettingsList list)
+    {
+        RadioSettings s = Settings;
+        list.Section("PhobosRadio_SectionTraders".Translate());
         // Radio 0.339.0 (NR9): traders call ahead by radio, on until turned off.
         list.Check("PhobosRadio_SettingTraderCallsAhead".Translate(), ref s.traderCallsAhead, Defaults.traderCallsAhead,
             "PhobosRadio_SettingTraderCallsAheadDesc".Translate());
-        list.Check("PhobosRadio_SettingTraderHelpOnRoad".Translate(), ref s.traderHelpOnRoad, Defaults.traderHelpOnRoad,
-            "PhobosRadio_SettingTraderHelpOnRoadDesc".Translate());
+        using (list.Needs(s.traderCallsAhead, "PhobosRadio_SettingTraderCallsAhead".Translate()))
+        {
+            list.Check("PhobosRadio_SettingTraderHelpOnRoad".Translate(), ref s.traderHelpOnRoad, Defaults.traderHelpOnRoad,
+                "PhobosRadio_SettingTraderHelpOnRoadDesc".Translate());
+        }
+        list.Check("PhobosRadio_SettingListenersAmbushTraders".Translate(), ref s.listenersAmbushTraders, Defaults.listenersAmbushTraders,
+            "PhobosRadio_SettingListenersAmbushTradersDesc".Translate());
         list.Check("PhobosRadio_SettingTownOrders".Translate(), ref s.townOrders, Defaults.townOrders, "PhobosRadio_SettingTownOrdersDesc".Translate());
         list.Check("PhobosRadio_SettingTownGoods".Translate(), ref s.townGoods, Defaults.townGoods, "PhobosRadio_SettingTownGoodsDesc".Translate());
-        list.Check("PhobosRadio_SettingSaveCouriers".Translate(), ref s.saveAmbushedCouriers, Defaults.saveAmbushedCouriers, "PhobosRadio_SettingSaveCouriersDesc".Translate());
-        list.Check("PhobosRadio_SettingCreditUnions".Translate(), ref s.creditUnions, Defaults.creditUnions, "PhobosRadio_SettingCreditUnionsDesc".Translate());
-        list.Check("PhobosRadio_SettingCreditUnionLoans".Translate(), ref s.creditUnionLoans, Defaults.creditUnionLoans, "PhobosRadio_SettingCreditUnionLoansDesc".Translate());
-        list.Check("PhobosRadio_SettingDebtCollectors".Translate(), ref s.debtCollectors, Defaults.debtCollectors, "PhobosRadio_SettingDebtCollectorsDesc".Translate());
+        using (list.Needs(s.townGoods, "PhobosRadio_SettingTownGoods".Translate()))
+        {
+            list.Check("PhobosRadio_SettingSaveCouriers".Translate(), ref s.saveAmbushedCouriers, Defaults.saveAmbushedCouriers, "PhobosRadio_SettingSaveCouriersDesc".Translate());
+        }
         list.Check("PhobosRadio_SettingMarketsRemember".Translate(), ref s.marketsRemember, Defaults.marketsRemember, "PhobosRadio_SettingMarketsRememberDesc".Translate());
+        list.Section("PhobosRadio_SectionCredit".Translate());
+        list.Check("PhobosRadio_SettingCreditUnions".Translate(), ref s.creditUnions, Defaults.creditUnions, "PhobosRadio_SettingCreditUnionsDesc".Translate());
+        using (list.Needs(s.creditUnions, "PhobosRadio_SettingCreditUnions".Translate()))
+        {
+            list.Check("PhobosRadio_SettingCreditUnionLoans".Translate(), ref s.creditUnionLoans, Defaults.creditUnionLoans, "PhobosRadio_SettingCreditUnionLoansDesc".Translate());
+            list.Check("PhobosRadio_SettingDebtCollectors".Translate(), ref s.debtCollectors, Defaults.debtCollectors, "PhobosRadio_SettingDebtCollectorsDesc".Translate());
+        }
+        list.Section("PhobosRadio_SectionEconomy".Translate());
         // Radio 0.367.0: the living economy (slice 1), on; every town's figures shown, off.
         list.Check("PhobosRadio_SettingLivingEconomy".Translate(), ref s.livingEconomy, Defaults.livingEconomy, "PhobosRadio_SettingLivingEconomyDesc".Translate());
-        list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
-        // Radio 0.518.0: world industry (slice 1), on; since 0.520.0 it moves towns' fortunes (slice 2, piece 6), no longer "watch only".
-        list.Check("PhobosRadio_SettingWorldIndustry".Translate(), ref s.worldIndustry, Defaults.worldIndustry, "PhobosRadio_SettingWorldIndustryDesc".Translate());
-        // Radio 0.519.0: world industry slice 2, piece 1: how far unseen trade reaches, and how strongly prices move.
-        list.Radio("PhobosRadio_SettingWorldIndustryReach".Translate(), ref s.worldIndustryReach, Defaults.worldIndustryReach,
-            (IndustryReach[])System.Enum.GetValues(typeof(IndustryReach)),
-            x => ("PhobosRadio_IndustryReach" + x).Translate(), x => ("PhobosRadio_IndustryReach" + x + "Desc").Translate(), "PhobosRadio_SettingWorldIndustryReachDesc".Translate());
-        list.Radio("PhobosRadio_SettingEconomyPriceSpan".Translate(), ref s.economyPriceSpan, Defaults.economyPriceSpan,
-            (GoodsPriceStrength[])System.Enum.GetValues(typeof(GoodsPriceStrength)),
-            x => ("PhobosRadio_PriceSpan" + x).Translate(), x => ("PhobosRadio_PriceSpan" + x + "Desc").Translate(), "PhobosRadio_SettingEconomyPriceSpanDesc".Translate());
-        // Radio 0.401.0: the almanac's years, by preset (the owner's card of 11 Dec 2026).
-        list.Radio("PhobosRadio_SettingAlmanacYears".Translate(), ref s.almanacYears, Defaults.almanacYears,
-            Phobos.Framework.Rules.AlmanacRule.YearsKeptPresets, n => "PhobosRadio_SettingAlmanacYearsN".Translate(n.Named("YEARS")), tip: "PhobosRadio_SettingAlmanacYearsDesc".Translate());
-        // Radio 0.406.0: the duplicator prints from a typed stencil (GZ19), on; read at start-up.
-        list.Check("PhobosRadio_SettingGazetteStencils".Translate(), ref s.gazetteStencils, Defaults.gazetteStencils, "PhobosRadio_SettingGazetteStencilsDesc".Translate());
+        using (list.Needs(s.livingEconomy, "PhobosRadio_SettingLivingEconomy".Translate()))
+        {
+            list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
+            // Radio 0.518.0: world industry (slice 1), on; since 0.520.0 it moves towns' fortunes (slice 2, piece 6), no longer "watch only".
+            list.Check("PhobosRadio_SettingWorldIndustry".Translate(), ref s.worldIndustry, Defaults.worldIndustry, "PhobosRadio_SettingWorldIndustryDesc".Translate());
+            using (list.Needs(s.worldIndustry, "PhobosRadio_SettingWorldIndustry".Translate()))
+            {
+                // Radio 0.519.0: world industry slice 2, piece 1: how far unseen trade reaches, and how strongly prices move.
+                list.Radio("PhobosRadio_SettingWorldIndustryReach".Translate(), ref s.worldIndustryReach, Defaults.worldIndustryReach,
+                    (IndustryReach[])System.Enum.GetValues(typeof(IndustryReach)),
+                    x => ("PhobosRadio_IndustryReach" + x).Translate(), x => ("PhobosRadio_IndustryReach" + x + "Desc").Translate(), "PhobosRadio_SettingWorldIndustryReachDesc".Translate());
+                list.Radio("PhobosRadio_SettingEconomyPriceSpan".Translate(), ref s.economyPriceSpan, Defaults.economyPriceSpan,
+                    (GoodsPriceStrength[])System.Enum.GetValues(typeof(GoodsPriceStrength)),
+                    x => ("PhobosRadio_PriceSpan" + x).Translate(), x => ("PhobosRadio_PriceSpan" + x + "Desc").Translate(), "PhobosRadio_SettingEconomyPriceSpanDesc".Translate());
+            }
+            // Radio 0.392.0: supply contracts (CC1 to CC5), on.
+            list.Check("PhobosRadio_SettingSupplyContracts".Translate(), ref s.supplyContracts, Defaults.supplyContracts, "PhobosRadio_SettingSupplyContractsDesc".Translate());
+            // Radio 0.391.0: crop insurance (CI1 to CI5), on.
+            list.Check("PhobosRadio_SettingCropInsurance".Translate(), ref s.cropInsurance, Defaults.cropInsurance, "PhobosRadio_SettingCropInsuranceDesc".Translate());
+            list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
+                "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
+            list.Figures(ref s.peopleToColony, PeopleFigures, static x => x.ToString("0"));
+        }
+    }
+
+    static void DrawWars(SettingsList list)
+    {
+        RadioSettings s = Settings;
+        list.Section("PhobosRadio_SectionClientStates".Translate());
         // Radio 0.408.0: client states (slice 1), on (the owner's card of 12 Dec 2026: a setting, for temporary games while they are tried).
         list.Check("PhobosRadio_SettingClientStates".Translate(), ref s.clientStates, Defaults.clientStates, "PhobosRadio_SettingClientStatesDesc".Translate());
-        // Radio 0.428.0: a war may grow into a World War of ours (WW12), on (the owner's card of 12 Dec 2026: "Grow from a war, setting on").
-        list.Check("PhobosRadio_SettingWorldWarsMayBegin".Translate(), ref s.worldWarsMayBegin, Defaults.worldWarsMayBegin, "PhobosRadio_SettingWorldWarsMayBeginDesc".Translate());
+        list.Section("PhobosRadio_SectionWars".Translate());
         // Radio 0.458.0: wars of ours between two factions, from their tension (WA3, WA13), on; and how warlike the world is, each choice explained.
         list.Check("PhobosRadio_SettingWarsMayBegin".Translate(), ref s.warsMayBegin, Defaults.warsMayBegin, "PhobosRadio_SettingWarsMayBeginDesc".Translate());
         list.Radio("PhobosRadio_SettingWarlike".Translate(), ref s.warlike, Defaults.warlike,
@@ -1107,21 +1196,13 @@ public class RadioMod : SettingsBookMod
         // Radio 0.468.0: other factions may declare war on the colony (WA7, WA13, the owner's card 3), on.
         list.Check("PhobosRadio_SettingFactionsMayDeclare".Translate(), ref s.factionsMayDeclareOnColony, Defaults.factionsMayDeclareOnColony,
             "PhobosRadio_SettingFactionsMayDeclareDesc".Translate());
-        list.Slider("PhobosRadio_SettingPeopleToColony".Translate(((int)Mathf.Round(s.peopleToColony)).Named("COUNT")), ref s.peopleToColony, Defaults.peopleToColony, 0f, 10f,
-            "PhobosRadio_SettingPeopleToColonyDesc".Translate(), x => Mathf.Round(x));
-        // Radio 0.391.0: crop insurance (CI1 to CI5), on.
-        list.Check("PhobosRadio_SettingCropInsurance".Translate(), ref s.cropInsurance, Defaults.cropInsurance, "PhobosRadio_SettingCropInsuranceDesc".Translate());
-        // Radio 0.392.0: supply contracts (CC1 to CC5), on.
-        list.Check("PhobosRadio_SettingSupplyContracts".Translate(), ref s.supplyContracts, Defaults.supplyContracts, "PhobosRadio_SettingSupplyContractsDesc".Translate());
-        list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
-            "PhobosRadio_SettingForewarningsDesc".Translate());
-        // Radio 0.160.0: research together with a town by mail, on until turned off.
-        list.Check("PhobosRadio_SettingJointResearch".Translate(), ref s.jointResearch, Defaults.jointResearch, "PhobosRadio_SettingJointResearchDesc".Translate());
-        // Radio 0.171.0 (DL73): the one thing a town does that can cost the colony something, on until turned off.
-        list.Check("PhobosRadio_SettingJointGoingQuiet".Translate(), ref s.jointGoingQuiet, Defaults.jointGoingQuiet, "PhobosRadio_SettingJointGoingQuietDesc".Translate());
-        // Radio 0.64.0: the comms console needs the radio's reach (S3), off until turned on.
-        list.Check("PhobosRadio_SettingConsoleNeedsReach".Translate(), ref s.consoleNeedsReach, Defaults.consoleNeedsReach,
-            "PhobosRadio_SettingConsoleNeedsReachDesc".Translate());
+        // Radio 0.428.0: a war may grow into a World War of ours (WW12), on (the owner's card of 12 Dec 2026: "Grow from a war, setting on").
+        list.Check("PhobosRadio_SettingWorldWarsMayBegin".Translate(), ref s.worldWarsMayBegin, Defaults.worldWarsMayBegin, "PhobosRadio_SettingWorldWarsMayBeginDesc".Translate());
+    }
+
+    static void DrawMail(SettingsList list)
+    {
+        RadioSettings s = Settings;
         // Radio 0.196.0 (docs/development/radio-mail.md, slice 5): who writes.
         list.Section("PhobosRadio_SectionMail".Translate());
         list.Check("PhobosRadio_SettingStrangersWrite".Translate(), ref s.strangersWrite, Defaults.strangersWrite, "PhobosRadio_SettingStrangersWriteDesc".Translate());
@@ -1138,18 +1219,35 @@ public class RadioMod : SettingsBookMod
         // Radio 0.222.0: what a counsellor sends back.
         list.Radio("PhobosRadio_SettingMostTherapy".Translate(), ref s.mostTherapy, Defaults.mostTherapy, (Physics.TherapyForm[])System.Enum.GetValues(typeof(Physics.TherapyForm)),
             x => ("PhobosRadio_MostTherapy" + x).Translate(), x => ("PhobosRadio_MostTherapy" + x + "Desc").Translate(), "PhobosRadio_SettingMostTherapyDesc".Translate());
+        list.Section("PhobosRadio_SectionNewspaper".Translate());
+        // Radio 0.401.0: the almanac's years, by preset (the owner's card of 11 Dec 2026).
+        list.Radio("PhobosRadio_SettingAlmanacYears".Translate(), ref s.almanacYears, Defaults.almanacYears,
+            Phobos.Framework.Rules.AlmanacRule.YearsKeptPresets, n => "PhobosRadio_SettingAlmanacYearsN".Translate(n.Named("YEARS")), tip: "PhobosRadio_SettingAlmanacYearsDesc".Translate());
+        // Radio 0.406.0: the duplicator prints from a typed stencil (GZ19), on; read at start-up.
+        list.Check("PhobosRadio_SettingGazetteStencils".Translate(), ref s.gazetteStencils, Defaults.gazetteStencils, "PhobosRadio_SettingGazetteStencilsDesc".Translate());
+        list.Section("PhobosRadio_SectionResearch".Translate());
+        // Radio 0.160.0: research together with a town by mail, on until turned off.
+        list.Check("PhobosRadio_SettingJointResearch".Translate(), ref s.jointResearch, Defaults.jointResearch, "PhobosRadio_SettingJointResearchDesc".Translate());
+        using (list.Needs(s.jointResearch, "PhobosRadio_SettingJointResearch".Translate()))
+        {
+            // Radio 0.171.0 (DL73): the one thing a town does that can cost the colony something, on until turned off.
+            list.Check("PhobosRadio_SettingJointGoingQuiet".Translate(), ref s.jointGoingQuiet, Defaults.jointGoingQuiet, "PhobosRadio_SettingJointGoingQuietDesc".Translate());
+        }
+        // Radio 0.471.0: copied schematics read as research work, while one of their projects is in hand; off.
+        list.Check("PhobosRadio_SettingStudyCopiedSchematics".Translate(), ref s.studyCopiedSchematics, Defaults.studyCopiedSchematics,
+            "PhobosRadio_SettingStudyCopiedSchematicsDesc".Translate());
+        list.Radio("PhobosRadio_SettingTelescopeResearch".Translate(), ref s.telescopeResearch, Defaults.telescopeResearch,
+            (Services.TelescopeResearch[])System.Enum.GetValues(typeof(Services.TelescopeResearch)), r => ("PhobosRadio_TelescopeResearch" + r).Translate(),
+            tip: "PhobosRadio_SettingTelescopeResearchDesc".Translate());
+        list.Section("PhobosRadio_SectionComputers".Translate());
+        // Radio 0.446.0: a persona core can go rogue, off (graded high, the owner's card of 13 Dec 2026).
+        list.Check("PhobosRadio_SettingPersonaCoresGoRogue".Translate(), ref s.personaCoresGoRogue, Defaults.personaCoresGoRogue,
+            "PhobosRadio_SettingPersonaCoresGoRogueDesc".Translate());
     }
 
     static void DrawRadar(SettingsList list)
     {
         RadioSettings s = Settings;
-        // Radio 0.74.0: a radar's early warning holds a drop or air raid back, on until turned off.
-        list.Section("PhobosRadio_SectionRadarWarning".Translate());
-        list.Check("PhobosRadio_SettingRadarHoldsRaids".Translate(), ref s.radarHoldsRaids, Defaults.radarHoldsRaids,
-            "PhobosRadio_SettingRadarHoldsRaidsDesc".Translate());
-        // Slice 11 of the 6 Dec 2026 round (RMV9): carried radars are heard, on until turned off.
-        list.Check("PhobosRadio_SettingCarriedRadarHeard".Translate(), ref s.carriedRadarHeard, Defaults.carriedRadarHeard,
-            "PhobosRadio_SettingCarriedRadarHeardDesc".Translate());
         // Radio 0.213.0: what flies over the region, and what its enemies send at each other.
         list.Section("PhobosRadio_SectionSky".Translate());
         list.Radio("PhobosRadio_SettingSkyTraffic".Translate(), ref s.skyTraffic, Defaults.skyTraffic, (Physics.SkyTraffic[])System.Enum.GetValues(typeof(Physics.SkyTraffic)),
@@ -1164,6 +1262,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.397.0: traffic at sea (living region section H), its own setting.
         list.Radio("PhobosRadio_SettingSeaTraffic".Translate(), ref s.seaTraffic, Defaults.seaTraffic, (Physics.GroundTrafficAmount[])System.Enum.GetValues(typeof(Physics.GroundTrafficAmount)),
             x => ("PhobosRadio_SeaTraffic" + x).Translate(), x => ("PhobosRadio_SeaTraffic" + x + "Desc").Translate(), "PhobosRadio_SettingSeaTrafficDesc".Translate());
+        // Slice 11 of the 6 Dec 2026 round (RMV9): carried radars are heard, on until turned off.
+        list.Check("PhobosRadio_SettingCarriedRadarHeard".Translate(), ref s.carriedRadarHeard, Defaults.carriedRadarHeard,
+            "PhobosRadio_SettingCarriedRadarHeardDesc".Translate());
         // Radio 0.85.0: missile batteries (slice 4). Firing at raids on their way in is on; firing before a contact is identified is off.
         list.Section("PhobosRadio_SectionAirDefence".Translate());
         list.Check("PhobosRadio_SettingAirDefenceEngagesInbound".Translate(), ref s.airDefenceEngagesInbound, Defaults.airDefenceEngagesInbound,
@@ -1177,6 +1278,11 @@ public class RadioMod : SettingsBookMod
         // Radio 0.237.0 (ACM14): chaff and flares draw our missiles off, on until turned off.
         list.Check("PhobosRadio_SettingSamCountermeasures".Translate(), ref s.samCountermeasures, Defaults.samCountermeasures,
             "PhobosRadio_SettingSamCountermeasuresDesc".Translate());
+    }
+
+    static void DrawSpace(SettingsList list)
+    {
+        RadioSettings s = Settings;
         // Radio 0.96.0: orbital surveillance (RD33). Both off: the owner's word, "because of how much of the game it changes".
         list.Section("PhobosRadio_SectionOrbit".Translate());
         list.Check("PhobosRadio_SettingOrbitFoundOnlyByRadar".Translate(), ref s.orbitFoundOnlyByRadar, Defaults.orbitFoundOnlyByRadar,
@@ -1193,6 +1299,11 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingAllHearOrbitStrikeDesc".Translate(), enabled: Services.OrbitThings.AnySource && s.missilesStrikeOrbit);
         if (!Services.OrbitThings.AnySource) list.Note("PhobosRadio_NoPlacesHiddenInOrbit".Translate());
         else if (!Services.OrbitThings.AnyHides) list.Note("PhobosRadio_NoneHiddenInOrbit".Translate());
+        // Radio 0.261.0 (OH6): a home in orbit circles, on by default (the owner's word).
+        // Radio 0.598.0 (HB3): greyed out with the reason while Hard Burn holds it.
+        list.Check("PhobosRadio_SettingOrbitalHomesCircle".Translate(), ref s.orbitalHomesCircle, Defaults.orbitalHomesCircle,
+            "PhobosRadio_SettingOrbitalHomesCircleDesc".Translate(), enabled: !HeldSettings.OrbitalHomesCircle.Held);
+        if (HeldSettings.OrbitalHomesCircle.Reason is { } circlingHeld) list.Note(circlingHeld);
         // Radio 0.102.0: the satellites' lap, by preset (the owner's answer of 30 Nov 2026; presets, not a slider).
         list.Section("PhobosRadio_SectionSatellites".Translate());
         list.Radio("PhobosRadio_SettingSatelliteLap".Translate(), ref s.satelliteLapMinutes, Defaults.satelliteLapMinutes,
@@ -1202,54 +1313,20 @@ public class RadioMod : SettingsBookMod
         // Radio 0.413.0 (RS19): others' recon satellites, on by default (agent's default; the design's "the whole behaviour has a setting").
         list.Check("PhobosRadio_SettingOthersLaunchSatellites".Translate(), ref s.othersLaunchSatellites, Defaults.othersLaunchSatellites,
             "PhobosRadio_SettingOthersLaunchSatellitesDesc".Translate());
+        // Radio 0.414.0 (RS20): better-aimed raids, on (the owner's card of 10 Dec 2026: "Better-aimed raids, a setting, on").
+        list.Check("PhobosRadio_SettingBetterAimedRaids".Translate(), ref s.betterAimedRaids, Defaults.betterAimedRaids,
+            "PhobosRadio_SettingBetterAimedRaidsDesc".Translate());
         // Radio 0.427.0 (computers kit, CK14): a recon satellite's full memory, the same choice as a home's store (the owner's card of 13 Dec 2026).
         list.Radio("PhobosRadio_SettingReconMemoryFull".Translate(), ref s.reconMemoryFull, Defaults.reconMemoryFull, ReconMemoryChoices,
             x => ("PhobosRadio_ReconMemoryFull" + x).Translate(), x => ("PhobosRadio_ReconMemoryFull" + x + "Desc").Translate(),
             "PhobosRadio_SettingReconMemoryFullDesc".Translate());
-        // Radio 0.414.0 (RS20): better-aimed raids, on (the owner's card of 10 Dec 2026: "Better-aimed raids, a setting, on").
-        list.Check("PhobosRadio_SettingBetterAimedRaids".Translate(), ref s.betterAimedRaids, Defaults.betterAimedRaids,
-            "PhobosRadio_SettingBetterAimedRaidsDesc".Translate());
-        // Radio 0.446.0: a persona core can go rogue, off (graded high, the owner's card of 13 Dec 2026).
-        list.Check("PhobosRadio_SettingPersonaCoresGoRogue".Translate(), ref s.personaCoresGoRogue, Defaults.personaCoresGoRogue,
-            "PhobosRadio_SettingPersonaCoresGoRogueDesc".Translate());
-        // Radio 0.261.0 (OH6): a home in orbit circles, on by default (the owner's word).
-        // Radio 0.598.0 (HB3): greyed out with the reason while Hard Burn holds it.
-        list.Check("PhobosRadio_SettingOrbitalHomesCircle".Translate(), ref s.orbitalHomesCircle, Defaults.orbitalHomesCircle,
-            "PhobosRadio_SettingOrbitalHomesCircleDesc".Translate(), enabled: !HeldSettings.OrbitalHomesCircle.Held);
-        if (HeldSettings.OrbitalHomesCircle.Reason is { } circlingHeld) list.Note(circlingHeld);
-        // Radio 0.142.0: how a data link's speed is worked out; all three offered (the owner's answer of 3 Dec 2026).
-        list.Section("PhobosRadio_SectionData".Translate());
-        list.Radio("PhobosRadio_SettingDataSpeed".Translate(), ref s.dataSpeed, Defaults.dataSpeed,
-            (Physics.DataSpeedChoice[])System.Enum.GetValues(typeof(Physics.DataSpeedChoice)), c => ("PhobosRadio_DataSpeed" + c).Translate(),
-            c => ("PhobosRadio_DataSpeed" + c + "Desc").Translate());
-        // Radio 0.151.0: rain on microwave links.
-        list.Check("PhobosRadio_SettingRainFadesMicrowave".Translate(), ref s.rainFadesMicrowave, Defaults.rainFadesMicrowave,
-            "PhobosRadio_SettingRainFadesMicrowaveDesc".Translate());
-        // Radio 0.564.0: and thunderstorms on HF.
-        list.Check("PhobosRadio_SettingThunderstormsCrackleOnHf".Translate(), ref s.thunderstormsCrackleOnHf, Defaults.thunderstormsCrackleOnHf,
-            "PhobosRadio_SettingThunderstormsCrackleOnHfDesc".Translate());
-        // Radio 0.471.0: copied schematics read as research work, while one of their projects is in hand; off.
-        list.Check("PhobosRadio_SettingStudyCopiedSchematics".Translate(), ref s.studyCopiedSchematics, Defaults.studyCopiedSchematics,
-            "PhobosRadio_SettingStudyCopiedSchematicsDesc".Translate());
         // Radio 0.193.0: the huge radio telescopes.
         list.Section("PhobosRadio_SectionTelescopes".Translate());
-        list.Radio("PhobosRadio_SettingTelescopeResearch".Translate(), ref s.telescopeResearch, Defaults.telescopeResearch,
-            (Services.TelescopeResearch[])System.Enum.GetValues(typeof(Services.TelescopeResearch)), r => ("PhobosRadio_TelescopeResearch" + r).Translate(),
-            tip: "PhobosRadio_SettingTelescopeResearchDesc".Translate());
         list.Check("PhobosRadio_SettingRadarSeesRocks".Translate(), ref s.radarSeesRocks, Defaults.radarSeesRocks, "PhobosRadio_SettingRadarSeesRocksDesc".Translate());
         list.Check("PhobosRadio_SettingOddSignalDanger".Translate(), ref s.oddSignalDanger, Defaults.oddSignalDanger, "PhobosRadio_SettingOddSignalDangerDesc".Translate());
         // Of use only with Vanilla Gravship Expanded - Chapter 2, which counts how easily a gravship is found.
         if (Services.TelescopeGravships.RadarCouldBeSeen)
             list.Check("PhobosRadio_SettingRadarShowsGravship".Translate(), ref s.radarShowsGravship, Defaults.radarShowsGravship, "PhobosRadio_SettingRadarShowsGravshipDesc".Translate());
-        // Radio 0.118.0: DX expeditions, by preset (docs/development/radio-contests-and-expeditions.md).
-        list.Section("PhobosRadio_SectionOnTheAir".Translate());
-        list.Radio("PhobosRadio_SettingExpeditions".Translate(), ref s.expeditionsPerYear, Defaults.expeditionsPerYear,
-            Services.RadioExpeditions.PerYearPresets, n => ("PhobosRadio_SettingExpeditions" + n).Translate(), tip: "PhobosRadio_SettingExpeditionsDesc".Translate());
-        // Radio 0.119.0: contests, by preset, and their crowding.
-        list.Radio("PhobosRadio_SettingContests".Translate(), ref s.contestsPerYear, Defaults.contestsPerYear,
-            Services.RadioContests.PerYearPresets, n => ("PhobosRadio_SettingContests" + n).Translate(), tip: "PhobosRadio_SettingContestsDesc".Translate());
-        list.Check("PhobosRadio_SettingContestCrowding".Translate(), ref s.contestCrowding, Defaults.contestCrowding,
-            "PhobosRadio_SettingContestCrowdingDesc".Translate());
     }
 
     static void DrawWorldMap(SettingsList list)

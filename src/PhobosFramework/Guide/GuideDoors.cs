@@ -54,6 +54,22 @@ static class Patch_InfoCard_GuideButton
 }
 
 /// <summary>
+/// The guide's "?" beside a research project's name in the game's research window, for a project the guide has a page for (Framework 0.1039.0).
+/// Nothing else in that window names the project as a Def with a card, so without this its page had no way in.
+/// </summary>
+[HarmonyPatch(typeof(MainTabWindow_Research), "DrawProjectPrimaryInfo")]
+static class Patch_ResearchWindow_GuideMark
+{
+    /// <summary>Down from the top of the name's line, to stand level with its first words.</summary>
+    const float Down = 4f;
+
+    static void Prefix(float y, out float __state) => __state = y;
+
+    static void Postfix(Rect rect, ResearchProjectDef? ___selectedProject, float __state) =>
+        GuideMark.ForDef(___selectedProject, new Rect(0f, __state + Down, rect.width, GuideMark.Size), "research");
+}
+
+/// <summary>
 /// The first-steps letter with <b>Read the guide</b> among its answers (Framework 0.870.0; IG8). Reading leaves the letter in place. It holds
 /// nothing of its own in a save.
 /// </summary>

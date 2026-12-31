@@ -219,6 +219,10 @@ turn it on. On:
 
 How it works: [the computers record](../development/mail-and-data/computers-kit.md).
 
-<!-- guide covers: PhobosRadio_Desktop, PhobosRadio_ServerRack -->
+<!-- guide covers: PhobosRadio_Desktop, PhobosRadio_ServerRack, PhobosRadio_Computers, PhobosRadio_Servers -->
 <!-- guide covers: PhobosRadio_Part* at the-parts -->
 <!-- guide covers: PhobosRadio_DataCable*, PhobosRadio_DataSwitch at join-them-up -->
+<!-- guide covers: PhobosRadio_DiskArrays at the-homes-store -->
+<!-- guide covers: PhobosRadio_NeuralPictureAnalysis, PhobosRadio_PictureFusion at recon-pictures -->
+<!-- guide covers: PhobosRadio_PersonaCoreAnalyst, PhobosRadio_PersonaRestraints at a-persona-core-as-a-racks-mind -->
+<!-- guide covers: PhobosRadio_SubpersonaOperators at jobs-and-research-help -->

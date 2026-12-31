@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.627.0] - 2026-12-31 - Draft
+
+This mod's part of the settings pages split by subject: slice wz-s3, slice wz-s7 and slice wz-s8 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's card of 31 Dec 2026 ("Split and grey"). The page names and the order of the rows are the agent's. No setting is added, removed or given a new default. Needs D'thorga Framework 0.1039.0.
+
+### Added
+
+- **Six lessons in the game's Learning Helper**: the first radio station, radar, HF, satellites, computers and power lines. Each comes once you have built one, with a button to its page in the D'thorga Guide.
+
+### Changed
+
+- **Eleven settings pages where there were six.** New ones are Warnings of raids, Towns and trade, Wars and client states, Mail, papers and research, and Space. Calling other people held some sixty rows, and Radar held satellites, telescopes and contests as well.
+- **A setting that needs another is grey while that one is off**, and says so: loans without credit unions, world industry without a living economy, and nine more.
+- **Round figures as buttons** under Metres per map cell, and under how many people towns send to your door.
+- **Far factions call you** lists its answers in order, from never to often.
+
+### Save compatibility
+
+- Safe to add to or take out of a save in progress: nothing it keeps has changed, and every setting holds what you chose.
+
 ## [0.626.0] - 2026-12-31 - Draft
 
 The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default. Radio terminals make radio noise is now named **Computers make radio noise**, and Years the almanac keeps is **Years the almanac and the newspaper keep**; what you chose stays.

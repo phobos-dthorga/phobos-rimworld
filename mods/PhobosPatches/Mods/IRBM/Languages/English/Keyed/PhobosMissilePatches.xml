@@ -10,6 +10,7 @@
   <PhobosMissilePatches_SettingSpreadDesc>On, a strategic warhead destroys the struck map a slice at a time, from the centre outward, and the game keeps responding. Off, the missile mod's own way: everything in one go. The choices on these two pages also hold for D'thorga's own nuclear missile.</PhobosMissilePatches_SettingSpreadDesc>
   <PhobosMissilePatches_WarnSpreadOff>Off: the whole blast happens in one frame, which can freeze the game for minutes on a large map until Windows closes it.</PhobosMissilePatches_WarnSpreadOff>
   <PhobosMissilePatches_SettingBudget>Time each moment may spend on the blast: {MS} ms</PhobosMissilePatches_SettingBudget>
+  <PhobosMissilePatches_BudgetFigure>{MS} ms</PhobosMissilePatches_BudgetFigure>
   <PhobosMissilePatches_SettingBudgetDesc>Higher finishes the blast sooner but makes the game stutter while it runs; lower keeps it smooth and takes longer. A moment is one drawn frame, about 16 ms at 60 frames a second.</PhobosMissilePatches_SettingBudgetDesc>
   <PhobosMissilePatches_WarnBudget>Above 25 ms the game visibly stutters while a blast runs.</PhobosMissilePatches_WarnBudget>
   <PhobosMissilePatches_SettingWhiteScreen>Take up to {MS} ms a moment while the screen is still white</PhobosMissilePatches_SettingWhiteScreen>

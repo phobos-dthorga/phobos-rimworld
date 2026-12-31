@@ -60,6 +60,7 @@
         {"name": "framework homes", "run": ["{python}", "scripts/framework-homes.py", "check"], "atCommit": true},
         {"name": "words", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "words", "check", "--root", "../../.."]},
         {"name": "in-game guide", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "guide", "check", "--root", "../../.."]},
+        {"name": "in-game guide coverage", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "guide", "coverage", "--root", "../../.."]},
         {"name": "products", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "products", "check", "--root", "../../.."]},
         {"name": "game runs", "advisory": true, "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "game-runs", "list", "--root", "../../..", "--gate"]},
         {"name": "GitHub checks", "advisory": true, "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "repos", "red", "--root", "../../..", "--gate"]},

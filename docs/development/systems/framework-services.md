@@ -50,11 +50,15 @@ its defaults.
   whether it is listed (a tie-in's page only while its mod is active). The book remembers the page last open, for the session.
 - **`SettingsList`** draws rows that each take their **default**, so the page can mark, list and reset them, and their label and
   tooltip, so search finds them: sections, ticks, radio rows (two to four options), menu rows, sliders (the game's do not round,
-  so neither do ours unless told), notes, amber cost lines, buttons that act at once (a removal sweep), and rows a page draws
-  itself.
+  so neither do ours unless told), round figures as buttons under a slider (`Figures`), notes, amber cost lines, buttons that act at
+  once (a removal sweep), and rows a page draws itself.
+- **A setting that needs another**: `using (list.Needs(met, label)) { ... }`. The rows inside are indented, and while `met` is false
+  they are greyed, cannot be pressed, and name the other setting in their tooltips. Never hide such a row, and never leave it open to
+  change to no effect (owner, 31 Dec 2026: "Split and grey"). What needs another **mod** is still not shown without it.
 - **Restart**: a setting that needs a restart says so beside its label; closing the window after changing one names it. A change
   put back to its first value is forgotten.
-- **The pages each mod has**: D'thorga Framework's are General, Log and reports, Detailed logs and Testing.
+- **The pages each mod has**: a page is one subject, and a page past about twenty rows is split. D'thorga Framework's are Start, windows and
+  sound; Machines and power; The world map; Fire, gas and launches; Fields and weather; Speed and logs; Detailed logs; Testing.
 - **Settings that change Defs** are read by XML patches through `PatchFlags` (`PatchOperationPhobosFlag`), and take effect at the
   next start. A **switched patch** (`SwitchedPatch`) goes in and comes out with its setting while the game runs, so a busy method
   costs nothing until asked for (first used for rain soaking the fields). `CompLookupLock` is one, on by default: it takes the lock out of

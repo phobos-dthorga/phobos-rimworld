@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.209.0] - 2026-12-31 - Draft
+
+A lesson for whoever flies a big aircraft, and a guide page for each research project: this mod's part of slice wz-s6 and slice wz-s7 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A lesson in the game's Learning Helper before a big aircraft takes off**: what stops the Osprey, the Spartan or the Spooky II from lifting. It comes once you have one, with a button to its page in the D'thorga Guide.
+- **Every research project of this mod opens a page of the D'thorga Guide.** Choose it in the research window and press the ? beside its name.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.208.2] - 2026-12-31 - Draft
 
 The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting of this mod changes.

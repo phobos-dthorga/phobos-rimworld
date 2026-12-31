@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1039.0] - 2026-12-31 - Draft
+
+The long settings pages split by subject, a setting that needs another greyed, lessons about our machines in the game's Learning Helper, a guide page for everything a player meets, and what is different from vanilla: slice wz-s3, slice wz-s6, slice wz-s7 and slice wz-s8 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026 ("Split and grey"; "A check for things with no page"; "A report of out-of-date pages"; "Lessons in the Learning Helper"; "Different from vanilla sections"). The lessons, their words and which machines have one are the agent's. The page names, the order of the rows and the round figures offered are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Lessons about our most complex machines, in the game's Learning Helper.** When one stands in your colony, a short lesson says what trips people up, and a button under it opens its page in the D'thorga Guide. There are twelve over all our mods, two of them here: generator halls, and what a vehicle needs. They come one at a time and seldom, and reading the page marks the lesson learnt. The game's own Learning helper option switches them off.
+- **Every machine, item, vehicle and research project of ours has its page in the D'thorga Guide.** A hundred and thirty more open one. Most are research projects: choose one in the research window and press the ? beside its name.
+- **A Different from vanilla section on fourteen main guide pages**: what you would expect from RimWorld, and what is true here.
+- **Round figures as buttons under a slider.** The volume of our sounds has 0%, 50%, 100%, 150% and 200%, and now moves in steps of 5%.
+
+### Changed
+
+- **The settings are in shorter pages.** Where the first page held some eighty rows, there are now six: Start, windows and sound; Machines and power; The world map; Fire, gas and launches; Fields and weather; Speed and logs. The search box still looks through all of them.
+- **Vehicle settings have more pages too.** Aircraft are in four: flying, engines, weapons and dangers, and airdrops and sling loads. Remote control and contracts have a page of their own. Depots, hulls and lost convoys stand with caravans, and exhaust in closed rooms with the other dangers.
+- **A setting that does nothing without another is grey while that one is off**, and its tooltip says which one it needs. Where that one stands on another page, a line says where. Many were hidden until now, so you could not know they were there, and others could be changed to no effect.
+
+### Save compatibility
+
+- Safe to add to or take out of a save in progress: nothing it keeps has changed, and every setting holds what you chose. A lesson on show is never written into the save.
+
 ## [0.1038.0] - 2026-12-31 - Draft
 
 Every setting read against what it really does, and a guide page for everything of ours: slice wz-s2 and slice wz-s5 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's request of 31 Dec 2026 and the cards of the same day ("Replace with one tick"; "Missile losses always count"; "Change the words"). They land together because both change the same guide pages and README. Settings: **Where gases come from** (General) is gone, and **Fires give off carbon monoxide** (General, Gases; on) takes its place; **Power points have the larger socket** (Display, sound and stories; off) is gone. The new names of settings and all their words are the agent's, for the owner to revise.

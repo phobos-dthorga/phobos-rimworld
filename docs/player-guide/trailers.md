@@ -112,6 +112,7 @@ unhitched, set up or packed, and goes up with it on the hitch. Four ways to empt
 
 <!-- guide covers: Phobos_FlatbedTrailer at pintle-flatbed-trailer -->
 <!-- guide covers: Phobos_FuelBowser, Phobos_WaterBowser, Phobos_PasteBowser at pintle-bowsers -->
-<!-- guide covers: Phobos_ShowerTrailer at pintle-shower-trailer -->
+<!-- guide covers: Phobos_ShowerTrailer, PhobosResearch_FieldAblutions, Phobos_TrailerSepticStandIn, Phobos_TrailerWaterStandIn at pintle-shower-trailer -->
 <!-- guide covers: Phobos_ShowerWaterHeater at pintle-shower-trailer -->
 <!-- guide covers: PhobosVehicles_MembraneCartridge at upgrades -->
+<!-- guide covers: PhobosResearch_Trailers at towing -->

@@ -19,7 +19,7 @@ public static class RadioFarCalls
 {
     /// <summary>The setting's presets, as they are saved: days between calls until Radio 0.614.0, and since then a share of the storyteller's chance
     /// (<see cref="Share"/>); 0 for never.</summary>
-    public static readonly int[] DaysPresets = { 0, 5, 10, 20 };
+    public static readonly int[] DaysPresets = { 0, 20, 10, 5 };
 
     /// <summary>The preset at which a call is as likely as its Def says; half the days, twice as likely.</summary>
     const float WholeShareDays = 10f;

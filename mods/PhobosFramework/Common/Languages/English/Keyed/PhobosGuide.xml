@@ -7,6 +7,8 @@
   <!-- Framework 0.870.0: the ways in. MarkTip and a KeyLine together are the one tip every "?" and Guide button shows. -->
   <PhobosGuide_Read>Read the guide</PhobosGuide_Read>
   <PhobosGuide_CardButton>Guide</PhobosGuide_CardButton>
+  <!-- Framework 0.1039.0: under a lesson about one of our machines, chosen in the Learning Helper. -->
+  <PhobosGuide_LessonButton>Open its page in the guide</PhobosGuide_LessonButton>
   <PhobosGuide_MarkTip>Opens the D'thorga Guide at the page about this.</PhobosGuide_MarkTip>
   <PhobosGuide_KeyLine>{KEY} opens the guide at whatever you have selected.</PhobosGuide_KeyLine>
   <PhobosGuide_KeyLineNone>Give the guide a key in the game's controls, and it opens at whatever you have selected.</PhobosGuide_KeyLineNone>

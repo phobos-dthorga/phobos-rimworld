@@ -3,6 +3,7 @@
 <LanguageData>
   <PhobosIndustry_SettingsCategory>D'thorga Industry</PhobosIndustry_SettingsCategory>
   <PhobosIndustry_PageGeneral>General</PhobosIndustry_PageGeneral>
+  <PhobosIndustry_SettingsPlaceTrade>D'thorga Signals and Society's settings, {PAGE}</PhobosIndustry_SettingsPlaceTrade>
   <PhobosIndustry_SectionTownsAct>Towns act</PhobosIndustry_SectionTownsAct>
   <PhobosIndustry_SettingTownsBuildHalls>Towns build halls</PhobosIndustry_SettingTownsBuildHalls>
   <PhobosIndustry_SettingTownsBuildHallsDesc>Other people's towns build halls inside their walls (a tannery, a foundry, a gunsmith), enlarge those that do well and close those that do badly, paid for from what they put by. Off: halls already standing stay and work, and nothing new is started. Needs world industry, in Signals and Society's settings.</PhobosIndustry_SettingTownsBuildHallsDesc>

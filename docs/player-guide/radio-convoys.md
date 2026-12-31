@@ -183,5 +183,5 @@ With these fittings you also hear [other factions' pilots](radar.md#what-flies-o
 
 A roof, smoke, fog or heavy snow hides the target. A weapon sight also needs light; a night sight and a camera do not.
 
-<!-- guide covers: PhobosRadio_MicrowaveDish* at microwave-links -->
+<!-- guide covers: PhobosRadio_MicrowaveDish*, PhobosRadio_Microwave at microwave-links -->
 <!-- guide covers: PhobosRadio_SSTVKit at the-slow-scan-console -->

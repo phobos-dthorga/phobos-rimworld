@@ -127,3 +127,7 @@ control link**.
 - **It takes bandwidth by size**: 1 light, 2 medium, 3 heavy or tracked. **Mechanoids come first**: short of bandwidth, the newest
   linked vehicle loses control.
 - **Out of range or with the mechanitor down**, it does what you chose for a lost link. If the mechanitor dies, it is freed and stops.
+
+<!-- guide covers: PhobosResearch_MechVehicleLink at mechlinked-vehicles-biotech -->
+<!-- guide covers: PhobosResearch_VehicleAutonomy at convoys-and-loops -->
+<!-- guide covers: PhobosRadio_RemoteVehicles at driven-from-a-station -->

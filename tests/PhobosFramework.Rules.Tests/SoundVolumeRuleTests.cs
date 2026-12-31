@@ -20,6 +20,13 @@ public class SoundVolumeRuleTests
     [InlineData(float.NaN, 1f)]
     public void TheSettingStaysInRange(float factor, float expected) => Assert.Equal(expected, SoundVolumeRule.Clamp(factor), 3);
 
+    [Theory]
+    [InlineData(1.0349f, 1.05f)]
+    [InlineData(0.512f, 0.5f)]
+    [InlineData(-0.2f, 0f)]
+    [InlineData(1.99f, SoundVolumeRule.MaxFactor)]
+    public void ADraggedValueLandsOnARoundFigure(float dragged, float expected) => Assert.Equal(expected, SoundVolumeRule.Snap(dragged), 3);
+
     [Fact]
     public void TheLabelIsAWholePercentage()
     {

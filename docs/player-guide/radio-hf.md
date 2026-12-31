@@ -198,7 +198,8 @@ beacons heard**.
 
 For letters, see [mail by HF](radio-mail.md#by-hf-across-the-planet).
 
-<!-- guide covers: PhobosRadio_HfStation, PhobosRadio_Manpack -->
+<!-- guide covers: PhobosRadio_HfStation, PhobosRadio_Manpack, PhobosRadio_HfRadio -->
 <!-- guide covers: PhobosRadio_Dipole*, PhobosRadio_HfYagi at which-antenna -->
 <!-- guide covers: PhobosRadio_CoastStation at the-coast-station-and-the-medium-waves -->
 <!-- guide covers: PhobosRadio_HfInvertedL, PhobosRadio_HfVertical, PhobosRadio_HfLongWire, PhobosRadio_PackedWireAntenna at which-antenna -->
+<!-- guide covers: PhobosRadio_HfData at digital-messages -->

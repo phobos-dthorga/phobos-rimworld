@@ -273,7 +273,7 @@ in each version is in [its changelog](../../mods/PhobosFramework/CHANGELOG.md).
 <!-- guide covers: PhobosVehicleSystems_RoofTentKit, PhobosCamp_RoofTent, PhobosVehicleSystems_AwningRoll, PhobosCamp_Swag at camping-awning-roof-tent-and-swags -->
 <!-- guide covers: PhobosVehicleSystems_SideFlyKit, PhobosVehicleSystems_AwningWallKit, PhobosVehicleSystems_RearTentKit, PhobosVehicleSystems_CamperKit, PhobosCamp_CamperBed*, PhobosCamp_Heater at more-tents -->
 <!-- guide covers: PhobosVehicleSystems_CabStereoKit, PhobosVehicleSystems_ReadingLightKit at life-aboard -->
-<!-- guide covers: PhobosVehicleSystems_CrewWaterTankKit at crew-water-tank -->
+<!-- guide covers: PhobosVehicleSystems_CrewWaterTankKit, Phobos_CrewWaterStandIn at crew-water-tank -->
 <!-- guide covers: PhobosCamp_Lantern, PhobosCamp_PoleLight at camp-lights -->
 <!-- guide covers: PhobosCamp_KitchenBox, PhobosCamp_Table, PhobosCamp_Stool at kitchen-box-table-and-stools -->
 <!-- guide covers: PhobosVehicleSystems_DeckTentKit, PhobosCabinBed* at the-deck-tent -->

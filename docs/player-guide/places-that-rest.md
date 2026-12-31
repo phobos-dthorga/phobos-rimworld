@@ -44,7 +44,7 @@ with workings of their own.
 
 ## The two settings
 
-Options > Mod settings > D'thorga Framework > **General**, under Performance:
+Options > Mod settings > D'thorga Framework > **Speed and logs**, under Performance:
 
 | Setting | To start | Off |
 | --- | --- | --- |

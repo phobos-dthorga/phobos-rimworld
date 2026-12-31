@@ -98,5 +98,6 @@ submarines.
   The addiction remover clears every addiction at once.
 - **Clozapine can be scheduled** in a policy, only when mood is low.
 
-<!-- guide covers: PhobosMedical_Vaccine* at vaccines-and-disease -->
+<!-- guide covers: PhobosMedical_Vaccine*, PhobosResearch_Vaccines at vaccines-and-disease -->
 <!-- guide covers: PhobosMedical_VitaminDTablet at vitamin-d -->
+<!-- guide covers: PhobosResearch_Anaesthesia at when-they-dose -->

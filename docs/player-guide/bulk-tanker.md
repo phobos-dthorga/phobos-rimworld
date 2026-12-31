@@ -92,4 +92,4 @@ untreated water through its membrane, **about 470 litres an hour**, and it comes
 - **The membrane wears.** A mechanic fits a new **membrane cartridge** (made at the vehicle parts bench). The button says how much is
   left to treat and how much membrane is left.
 
-<!-- guide covers: Phobos_Tanker -->
+<!-- guide covers: Phobos_Tanker, PhobosResearch_Tanker -->

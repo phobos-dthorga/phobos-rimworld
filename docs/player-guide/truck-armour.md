@@ -89,3 +89,6 @@ Ring 120 kg, guns 40 to 110 kg, shield 180 kg. **Other mods' guns fit it too**, 
   inside*, *Also on other mods' vehicles* and *Heavy hits shake spall loose*.
 
 <!-- guide covers: PhobosVehicles_SpallLinerPanel at spall -->
+<!-- guide covers: PhobosResearch_TruckArmour, PhobosResearch_HeavyTruckArmour at kits -->
+<!-- guide covers: PhobosResearch_TruckGuns at gun-ring -->
+<!-- guide covers: PhobosResearch_RemoteWeaponStation at on-the-ring-instead-of-a-gun -->

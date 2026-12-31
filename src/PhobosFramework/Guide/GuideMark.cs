@@ -39,6 +39,16 @@ public static class GuideMark
         TipOn(rect);
         return Widgets.ButtonText(rect, "?");
     }
+
+    /// <summary>
+    /// The mark for a Def, at the top right of <paramref name="rect"/> (Framework 0.1039.0): pressed, it opens the Def's page. Draws nothing where no
+    /// page covers it.
+    /// </summary>
+    public static void ForDef(Def? def, Rect rect, string from)
+    {
+        if (ModGuide.PlaceOf(def) is not { } place) return;
+        if (Button(new Rect(rect.xMax - Size, rect.y, Size, Size))) ModGuide.Open(place.Page, place.Section, from: from, what: def!.defName);
+    }
 }
 
 /// <summary>

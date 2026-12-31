@@ -1123,6 +1123,14 @@
         "plants part"
       ],
       "why": "the same troubles in a home's reports by mail, back with the alert (Framework 0.994.0): one entry in a list as the game starts, asked only when a report is written"
+    },
+    {
+      "path": "Guide/GuideLessons.cs",
+      "mods": [
+        "Signals and Society",
+        "vehicle part"
+      ],
+      "why": "lessons in the game's Learning Helper with a button to their guide page (Framework 0.1039.0): six mods' lessons are data, so the one place that offers them must be here. Unused, it costs one look over at most twelve short lists every few seconds, none with the game's Learning helper off, and it draws only under a lesson the player chose"
     }
   ]
 }

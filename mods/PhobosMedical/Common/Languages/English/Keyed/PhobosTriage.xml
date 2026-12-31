@@ -5,15 +5,20 @@
   <PhobosTriage_SettingEnabledDesc>Off, the doctors order no operation, new part, neural stack or healer serum by themselves. The triage tags and the order of work remain.</PhobosTriage_SettingEnabledDesc>
   <PhobosTriage_SettingDefaults>How far the doctors may go without orders, by default</PhobosTriage_SettingDefaults>
   <PhobosTriage_SettingDefaultsDesc>Each person can be set on their own with the button on them; these are the defaults for anyone you have not set. Guests are people of other factions staying with you.</PhobosTriage_SettingDefaultsDesc>
-  <!-- Medical 0.36.0: D'thorga Framework's setup wizard. -->
-  <PhobosMedical_SetupTriageColonists>How far the doctors may go without orders, for your colonists</PhobosMedical_SetupTriageColonists>
-  <PhobosMedical_SetupTriageSlaves>How far the doctors may go without orders, for your slaves</PhobosMedical_SetupTriageSlaves>
-  <PhobosMedical_SetupTriagePrisoners>How far the doctors may go without orders, for your prisoners</PhobosMedical_SetupTriagePrisoners>
-  <PhobosMedical_SetupPartsColonists>Replacement parts for your colonists without orders</PhobosMedical_SetupPartsColonists>
+  <!-- The rows under each group, and their names in the setup wizard, where the groups stand side by side (Medical 0.62.0). -->
+  <PhobosTriage_GroupRow>{GROUP}: {WHAT}</PhobosTriage_GroupRow>
+  <PhobosTriage_RowOperations>operations without your orders</PhobosTriage_RowOperations>
+  <PhobosTriage_RowParts>new parts without your orders</PhobosTriage_RowParts>
+  <PhobosTriage_RowGrade>grade of part they are given</PhobosTriage_RowGrade>
+  <PhobosTriage_RowStack>an empty neural stack for whoever has none</PhobosTriage_RowStack>
+  <PhobosTriage_PresetOwnMix>You have a mix of your own. Each setting is below.</PhobosTriage_PresetOwnMix>
+  <PhobosTriage_PresetReplacesMix>You have set these one by one. "{PRESET}" changes {COUNT} of them. Go on?</PhobosTriage_PresetReplacesMix>
+  <PhobosTriage_RowPartsAtOnce>People waiting for a cure or an upgrade at once</PhobosTriage_RowPartsAtOnce>
   <PhobosTriage_GroupColonists>Your colonists</PhobosTriage_GroupColonists>
   <PhobosTriage_GroupSlaves>Your slaves</PhobosTriage_GroupSlaves>
   <PhobosTriage_GroupPrisoners>Your prisoners</PhobosTriage_GroupPrisoners>
   <PhobosTriage_GroupGuests>Guests</PhobosTriage_GroupGuests>
+  <PhobosTriage_SectionWork>The order of work</PhobosTriage_SectionWork>
   <PhobosTriage_SettingMaxDeath>Highest chance of death on the table the doctors may accept alone: {PERCENT}%</PhobosTriage_SettingMaxDeath>
   <PhobosTriage_SettingMaxDeathDesc>The chance the patient dies if the operation fails, times the chance it fails with your best doctor. Riskier operations wait for your own order.</PhobosTriage_SettingMaxDeathDesc>
   <PhobosTriage_SettingLeastSuccess>Lowest chance of success for operations nobody needs: {PERCENT}%</PhobosTriage_SettingLeastSuccess>
@@ -45,7 +50,6 @@
   <PhobosTriage_AuthorityAnyRepair>for any repair</PhobosTriage_AuthorityAnyRepair>
 
   <PhobosTriage_SettingPartsGroupDesc>How far the doctors go with parts from your stock, for anyone in this group you have not set on their own. They can replace a part that is gone; also cure a failing part, one with a lasting condition such as a cataract, a blocked artery or an old scar; and also swap a healthy part, or a worse artificial one, for a better one. Each step includes the ones before it. Each person also has a button of their own.</PhobosTriage_SettingPartsGroupDesc>
-  <PhobosTriage_SectionPartGrades>The grade of part each group is given</PhobosTriage_SectionPartGrades>
   <PhobosTriage_SettingPartsGradeDesc>For a part that is gone, the doctors fit the best you have of the group's grade, and a better grade only when you have none of it. A cure or an upgrade never goes above the group's grade: a failing part gets the best you have up to it, and a healthy part is swapped only for that very grade. Where two people want the same part, your colonists are served first, then slaves, prisoners and guests. Natural parts, such as a kidney in stock, count as prosthetic grade.</PhobosTriage_SettingPartsGradeDesc>
   <PhobosTriage_SettingPartsAtOnce>People waiting for a cure or an upgrade at once: {COUNT}</PhobosTriage_SettingPartsAtOnce>
   <PhobosTriage_SettingPartsAtOnceDesc>On one map. These operations put people in bed, so the doctors start no more of them while this many people are waiting for one or having one. Operations you order yourself are not counted. Parts that are gone and operations that save a life are never held back.</PhobosTriage_SettingPartsAtOnceDesc>
@@ -73,7 +77,6 @@
   <PhobosTriage_LayerGuests>guests</PhobosTriage_LayerGuests>
 
   <!-- Empty stacks for the living (Medical 0.59.0). Shown only beside a mod that has them. -->
-  <PhobosTriage_SectionStacks>Neural stacks for the living</PhobosTriage_SectionStacks>
   <PhobosTriage_SectionStacksDesc>A stack in the neck keeps a person's mind, so that they can be given a new body after a death. The doctors fit an empty one, from your stock, in everybody of the groups you tick who has none. Your colonists are served first, then slaves, prisoners and guests. Someone who is hurt is left until they are well. A stack that holds somebody's mind is never used.</PhobosTriage_SectionStacksDesc>
   <PhobosTriage_SettingStackGroupDesc>Ticked, the doctors fit an empty stack in anyone of this group who has none, unless you set that person on their own with the button they have. Somebody with a neural receiver is left as they are, and so is anyone whose beliefs object while beliefs are respected.</PhobosTriage_SettingStackGroupDesc>
   <PhobosTriage_SettingStackGuestDesc>Ticked, the doctors fit an empty stack in guests who have none. Somebody staying with you for a while, for a quest or lent by a client state, counts as a guest here, even while they work for you. They take the stack with them when they leave.</PhobosTriage_SettingStackGuestDesc>

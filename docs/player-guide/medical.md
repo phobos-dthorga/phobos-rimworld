@@ -83,6 +83,16 @@ first**.
   at the table no higher than the setting (5%). **Bills you added are never withdrawn.**
 - **Every choice below can be made for one person or many.** Select them and press a care button, or open the health tab: the **care button** beside the
   medicine choice lists them all. **As their group** takes your answer back.
+- **How much may doctors decide without your orders?** Four answers stand at the top of Settings, Triage, and in the setup wizard. Each sets the
+  choices beneath it, for your colonists, slaves, prisoners and guests, and you can still change any of them.
+
+| Answer | What the doctors do by themselves |
+| --- | --- |
+| **Only on my orders** | They tend people and give medicine, and never operate |
+| **To save a life** (to start) | They operate on colonists, slaves and prisoners when a condition would kill them |
+| **Keep people whole** | Any repair for colonists and slaves, whose gone or failing parts are replaced, up to bionic. A prisoner's life or limb; a guest's life |
+| **Take care of everything** | Also better parts for healthy colonists, up to archotech, for five people at once; medicines for old wounds, addiction and strain; a healer serum for the dying. **It uses rare stock** |
+
 - **How far the doctors may go**, a button on each person: never without orders; to save life (the
   default for colonists, slaves and prisoners); to save life or a limb; any repair. Guests start at never.
 - **A healer mech serum for the dying** (Settings, Triage; off): for an expectant patient whose killing condition it would mend. A letter
@@ -172,4 +182,12 @@ went well.
 
 The settings, and links for modders, are in [D'thorga Medical's README](../../mods/PhobosMedical/README.md).
 
-<!-- guide covers: PhobosMedical_* at equipment -->
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| A doctor operates only on a bill you added | Doctors may also operate by themselves, as far as **How much may doctors decide without your orders?** lets them |
+| Painkillers wait for a drug policy or an order | People in pain fetch their own by default |
+| Whoever is hurt worst is yours to spot | Patients are sorted by how urgently they need help |
+
+<!-- guide covers: PhobosMedical_*, PhobosResearch_BasicClinicalKit, PhobosResearch_PipedOxygen, PhobosResearch_Respiratory at equipment -->

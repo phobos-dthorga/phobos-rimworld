@@ -96,7 +96,7 @@ Radio hears raiders much farther out: [who warns you first](help-from-other-fact
 - **A lost pilot** may ask the way. Somebody at a radio talks them home, for goodwill. **A radar that sees them makes it certain.**
 - **Two factions at war** may send missiles or an air strike at each other's towns, **never at you**. A town that is hit may ask for **5 medicine of any kind within 10 days**, as a gift.
 
-**Settings** (Signals and Society settings, Radar page, The sky over the region): **Other factions' flights** (Some at first) and **Enemies of each other exchange missiles** (on).
+**Settings** (Signals and Society settings, Radar and air defence, The sky over the region): **Other factions' flights** (Some at first) and **Enemies of each other exchange missiles** (on).
 
 ## Traders on the ground
 
@@ -129,7 +129,7 @@ know of it**:
   it does not come**, and why, when the run is back, and when it stops for good.
 - **A run between towns with a trade deal lasts as long as the deal.**
 
-**Settings** (Signals and Society settings, Radar page, The sky over the region):
+**Settings** (Signals and Society settings, Radar and air defence, The sky over the region):
 
 - **Traders on the ground**: Few at first, up to three at once.
 - **Show every trader on the ground and at sea**: off.
@@ -194,7 +194,7 @@ You hear her call on the marine channel (or see her from the shore), in a letter
 
 **If your boats were within 3 tiles, could have come, and didn't**, and she survives, her crew tell: her side thinks **10 worse** of you.
 
-**Settings** (Signals and Society settings, Radar page, The sky over the region): **Coasters at sea** (Few at first: up to two at once), and **Show every trader on the
+**Settings** (Signals and Society settings, Radar and air defence, The sky over the region): **Coasters at sea** (Few at first: up to two at once), and **Show every trader on the
 ground and at sea** (off), shared with the traders on the ground.
 
 ## Looking back on the scope
@@ -225,7 +225,7 @@ Make **missiles** at the fabrication bench. Colonists haul them to the launcher.
 
 **Keep people clear of the launchers.** A launch burns and briefly stuns anyone within the ring drawn while the launcher is selected
 (3, 4 or 5 cells by its size), and may set grass alight close by. Batteries fire by themselves in a raid, so keep paths and stockpiles
-out of the ring. The setting **Launch backblasts hurt people** (D'thorga Framework, General) turns it off.
+out of the ring. The setting **Launch backblasts hurt people** (D'thorga Framework, Fire, gas and launches) turns it off.
 
 <!-- generated: table air-defence-systems -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Short-range, Medium-range, Long-range. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -300,7 +300,7 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
   bench. Both throw their missile out cold, so nobody nearby is burnt.
 - **Two buttons**: **Keep loaded: ...** picks which missile, and **Keep it loaded** is the switch: while on, haulers bring that one whenever
   the silo is empty. **Take the missile out** sets it down beside the silo.
-- **Launch smoke** (D'thorga Framework, General page) applies as to every launch. **Launch backblasts hurt people** does not: these have none.
+- **Launch smoke** (D'thorga Framework, Fire, gas and launches) applies as to every launch. **Launch backblasts hurt people** does not: these have none.
 
 **To strike:**
 
@@ -310,7 +310,7 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
    [can tell that it was yours](missile-boat-and-the-world.md#after-a-strike). The pointer warns you.
 3. **Everybody who hears that it was yours trusts you less.** The faction struck: 15 less for a plain warhead, 40 for a nuclear one. Every other faction you
    have met: a fifth of that. **Your first nuclear strike costs 20 more with all of them.**
-4. **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, General page, on by default): pressing Fire calls the two
+4. **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, Fire, gas and launches, on by default): pressing Fire calls the two
    nearest colonists who are awake, calm and willing to do violence. The missile goes once both have turned their keys; **Stand down**
    calls it off. With the setting off, a strike fires on your order alone.
 
@@ -425,7 +425,7 @@ Setting: **Over-the-horizon radar fills HF with noise**, on. Off, nobody ever he
 
 ## Finding things in orbit
 
-**Needs Odyssey, and its first two settings are off until you turn them on** (mod settings, Radar page).
+**Needs Odyssey, and its first two settings are off until you turn them on** (mod settings, Space page).
 
 - **Orbital objects are found only by radar**: asteroids, stations and wrecks stay hidden until found. Research **space surveillance** and fit the upgrade to a **long-range radar**. It finds what circles within about 30 tiles of overhead, a station further off and a ship only from nearer.
   **In a colony under way, this hides everything not yet found.**
@@ -555,8 +555,22 @@ With Hard Burn, a radar or jammer of yours built aboard a gravship counts in its
 - Hard Burn counts no more than 1.5 of countermeasures for one ship, so one heavy barrage jammer and one light one are nearly all it can use.
 - An over-the-horizon radar and a fire-control radar add nothing: one looks by the sky above it, the other only guides missiles.
 
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| You learn of drop pods as they arrive | A radar tells you minutes to hours before, with a side and a count |
+| A turret shoots at any enemy in its range | A missile battery shoots only at what the radar has identified as hostile, with a fire-control radar of its own size |
+| A roof keeps a machine safe from the weather | A roof over a radar, a launcher or a dish stops it |
+
 <!-- guide covers: PhobosRadio_Radar* -->
 <!-- guide covers: PhobosRadio_FireControl*, PhobosRadio_Launcher*, PhobosRadio_Missile* at missile-batteries -->
 <!-- guide covers: PhobosRadio_BarrageJammer*, PhobosRadio_BandJammer*, PhobosRadio_JammerConsole at jammers-you-build -->
-<!-- guide covers: PhobosRadio_RadarSiteHf at seeing-over-the-horizon -->
+<!-- guide covers: PhobosRadio_RadarSiteHf, PhobosRadio_OverTheHorizonRadar at seeing-over-the-horizon -->
 <!-- guide covers: PhobosRadio_PenetratorMissile, PhobosRadio_SubmunitionMissile, PhobosRadio_HighBurstMissile, PhobosRadio_NuclearMissile, PhobosRadio_DecoyMissile, PhobosRadio_Interceptor, PhobosRadio_TubeSatellite at silos-our-own-missile-and-a-missile-defence -->
+<!-- guide covers: PhobosSky_WatchRadar at what-flies-over-your-part-of-the-world -->
+<!-- guide covers: PhobosRadio_AirDefence, PhobosRadio_MediumAirDefence, PhobosRadio_LongAirDefence, PhobosRadio_PhasedArray, PhobosRadio_TrackPrediction at missile-batteries -->
+<!-- guide covers: PhobosRadio_LongRangeRadar at its-job-the-air-or-the-hf-bands -->
+<!-- guide covers: PhobosRadio_SpaceSurveillance at finding-things-in-orbit -->
+<!-- guide covers: PhobosRadio_FrequencyHopping at jamming -->
+<!-- guide covers: PhobosRadio_StrikeMissile, PhobosRadio_CruiseMissile, PhobosRadio_NuclearWarhead, PhobosRadio_SpecialWarheads, PhobosRadio_HighBurst at silos-our-own-missile-and-a-missile-defence -->

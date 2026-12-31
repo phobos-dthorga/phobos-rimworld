@@ -30,8 +30,11 @@ public sealed class GameComponent_PhobosGuide : GameComponent
     public override void FinalizeInit()
     {
         toSay = ModGuide.SayOnceWaiting;
+        GuideLessons.ColonyReady();
         (GuideDefOf.PhobosGuide_Button.Worker as MainButtonWorker_PhobosGuide)?.RefreshWords();
     }
+
+    public override void GameComponentUpdate() => GuideLessons.Update();
 
     public override void GameComponentOnGUI()
     {

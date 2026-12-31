@@ -142,7 +142,7 @@ for hay from every plant, as its author made it.
 5. **Its blades dull** as wood goes through them; its inspect text and **Machine** tab show how far. Dull, after about 30 hours of
    chipping, it works at three quarters of its speed, and blunt, after about 45, at half. A builder with Construction 3 sharpens them
    once they are dull, with no materials. To play without it, switch off **Parts of working machines wear** (Options > Mod settings >
-   D'thorga Framework > General).
+   D'thorga Framework > Fields and weather).
 6. **The wood chipper is very loud.** Sleepers in the rooms near it wake, and colonists working right beside it get a small bad mood.
    Another room hears much less of it.
 
@@ -170,8 +170,16 @@ what a full cover adds there.
 
 What the pulp is for, from paper to a newspaper of your own, is in [the colony's newspaper](gazette.md) (D'thorga Signals and Society).
 
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| People with Plants work sow and cut every growing zone | A zone set to **Machine-worked** is a paddock for your machines |
+| Whoever cuts can cut any crop | A combine cuts only what the front it wears was made for |
+| The harvest lies on the ground until it is hauled | A combine holds it, and needs a chaser bin, a field bin or a silo to empty into |
+
 <!-- guide covers: PhobosFarming_WoodChipper, PhobosFarming_WoodChips at the-wood-chipper-and-its-chips -->
 <!-- guide covers: PhobosFarming_PulpVat, PhobosFramework_WoodPulp at pulp-for-paper -->
-<!-- guide covers: Phobos_Tractor*, Phobos_PloughSillion, Phobos_Cultivator*, Phobos_SeedDrillCoulter, PhobosFarming_Seed at ploughing-and-sowing -->
-<!-- guide covers: Phobos_Combine, Phobos_ChaserBin, PhobosFarming_FieldBin, PhobosFarming_Silo at harvesting -->
+<!-- guide covers: Phobos_Tractor*, Phobos_PloughSillion, Phobos_Cultivator*, Phobos_SeedDrillCoulter, PhobosFarming_Seed, PhobosResearch_ArticulatedTractors, PhobosResearch_TillageAndSowing at ploughing-and-sowing -->
+<!-- guide covers: Phobos_Combine, Phobos_ChaserBin, PhobosFarming_FieldBin, PhobosFarming_Silo, PhobosResearch_GrainStorage, PhobosResearch_MechanisedHarvesting, PhobosResearch_WideFronts at harvesting -->
 <!-- guide covers: PhobosSoilTestKit at caring-for-the-soil -->

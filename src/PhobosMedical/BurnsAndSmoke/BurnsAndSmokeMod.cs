@@ -182,22 +182,27 @@ public static class BurnsAndSmokeMod
         list.Check("PhobosBurns_SettingFleeHotCells".Translate(), ref s.fleeHotCells, d.fleeHotCells, "PhobosBurns_SettingFleeHotCellsDesc".Translate());
     }
 
-    /// <summary>The "Caustic gas" page: its parts shown, indented, only while caustic gas is on.</summary>
+    /// <summary>The "Caustic gas" page: its parts greyed while caustic gas is off.</summary>
     internal static void DrawCausticSettings(SettingsList list)
     {
         BurnsAndSmokeSettings s = Settings, d = Defaults;
         list.Check("PhobosBurns_SettingCausticGas".Translate(), ref s.causticGas, d.causticGas, "PhobosBurns_SettingCausticGasDesc".Translate());
-        if (!s.causticGas) return;
-        list.Indent();
+        using (list.Needs(s.causticGas, "PhobosBurns_SettingCausticGas".Translate())) DrawCausticParts(list);
+    }
+
+    static void DrawCausticParts(SettingsList list)
+    {
+        BurnsAndSmokeSettings s = Settings, d = Defaults;
         list.Check("PhobosBurns_SettingCausticFast".Translate(), ref s.causticFastActing, d.causticFastActing, "PhobosBurns_SettingCausticFastDesc".Translate());
         list.Section("PhobosBurns_SectionCausticBody".Translate());
         list.Check("PhobosBurns_SettingCausticEyes".Translate(), ref s.causticEyes, d.causticEyes);
+        using (list.Needs(s.causticEyes, "PhobosBurns_SettingCausticEyes".Translate()))
+            list.Check("PhobosBurns_SettingCausticScarring".Translate(), ref s.causticScarring, d.causticScarring, "PhobosBurns_SettingCausticScarringDesc".Translate());
         list.Check("PhobosBurns_SettingCausticThroat".Translate(), ref s.causticThroat, d.causticThroat, "PhobosBurns_SettingCausticThroatDesc".Translate());
         list.Check("PhobosBurns_SettingCausticLungs".Translate(), ref s.causticLungs, d.causticLungs, "PhobosBurns_SettingCausticLungsDesc".Translate());
         list.Check("PhobosBurns_SettingCausticSkin".Translate(), ref s.causticSkin, d.causticSkin);
         list.Check("PhobosBurns_SettingCausticImmunity".Translate(), ref s.causticImmunity, d.causticImmunity, "PhobosBurns_SettingCausticImmunityDesc".Translate());
         list.Check("PhobosBurns_SettingCausticAftermath".Translate(), ref s.causticAftermath, d.causticAftermath);
-        list.Check("PhobosBurns_SettingCausticScarring".Translate(), ref s.causticScarring, d.causticScarring, "PhobosBurns_SettingCausticScarringDesc".Translate());
         list.Section("PhobosBurns_SectionCausticAround".Translate());
         list.Check("PhobosBurns_SettingCausticPlants".Translate(), ref s.causticPlants, d.causticPlants, "PhobosBurns_SettingCausticPlantsDesc".Translate());
         list.Check("PhobosBurns_SettingCausticStrip".Translate(), ref s.causticStripAndRinse, d.causticStripAndRinse, "PhobosBurns_SettingCausticStripDesc".Translate());

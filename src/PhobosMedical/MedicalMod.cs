@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using HarmonyLib;
 using Phobos.BurnsAndSmoke;
 using Phobos.Dosing;
+using Phobos.Dosing.Rules;
 using Phobos.Framework;
+using Phobos.Framework.Health;
 using Phobos.Framework.Uninstall;
 using Phobos.MedicalSaveBridge;
 using Phobos.Shared;
@@ -51,7 +53,7 @@ public class MedicalMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Medical";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.61.1";
+    public const string ModVersion = "0.63.0";
     public const string LogPrefix = "[D'thorga Medical]";
 
     /// <summary>The five mods this one replaced: package ID, name, settings folder and Mod class (for the one-time import).</summary>
@@ -106,10 +108,6 @@ public class MedicalMod : SettingsBookMod
             d.dosing.selfMedication);
         Tick("medical.fireHeatOutdoors", "PhobosBurns_SettingFireHeat", () => Settings.burns.fireHeatOutdoors, x => Settings.burns.fireHeatOutdoors = x,
             d.burns.fireHeatOutdoors);
-        Phobos.Framework.Setup.SetupSettings.Choice("medical.triageColonists", this, () => "PhobosMedical_SetupTriageColonists".Translate(),
-            () => "PhobosTriage_SettingDefaultsDesc".Translate(), () => Settings.triage.defaultColonist, x => Settings.triage.defaultColonist = x,
-            d.triage.defaultColonist, (Phobos.Triage.Rules.TriageAuthority[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.TriageAuthority)),
-            x => ("PhobosTriage_Authority" + x).Translate().Resolve());
         Phobos.Framework.Setup.SetupSettings.Choice("medical.displayMode", this, () => "PhobosFramework_SettingDisplayMode".Translate(), null,
             () => Settings.equipment.displayMode, x => Settings.equipment.displayMode = x, d.equipment.displayMode,
             (DisplayMode[])System.Enum.GetValues(typeof(DisplayMode)), x => ("PhobosFramework_DisplayMode" + x).Translate());
@@ -131,16 +129,28 @@ public class MedicalMod : SettingsBookMod
             d.dosing.preventionMode, DosingMod.PreventionModes, x => ("PhobosDosing_Mode" + x).Translate());
         // The radiation part is reached through RadiationPart, whose name the coverage test does not take for another mod's field.
         var rd = new Phobos.Radiation.RadiationSettings();
-        var authorities = (Phobos.Triage.Rules.TriageAuthority[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.TriageAuthority));
-        Phobos.Framework.Setup.SetupSettings.Choice("medical.triageSlaves", this, () => "PhobosMedical_SetupTriageSlaves".Translate(),
-            () => "PhobosTriage_SettingDefaultsDesc".Translate(), () => Settings.triage.defaultSlave, x => Settings.triage.defaultSlave = x,
-            d.triage.defaultSlave, authorities, x => ("PhobosTriage_Authority" + x).Translate().Resolve());
-        Phobos.Framework.Setup.SetupSettings.Choice("medical.triagePrisoners", this, () => "PhobosMedical_SetupTriagePrisoners".Translate(),
-            () => "PhobosTriage_SettingDefaultsDesc".Translate(), () => Settings.triage.defaultPrisoner, x => Settings.triage.defaultPrisoner = x,
-            d.triage.defaultPrisoner, authorities, x => ("PhobosTriage_Authority" + x).Translate().Resolve());
-        Phobos.Framework.Setup.SetupSettings.Choice("medical.partsColonists", this, () => "PhobosMedical_SetupPartsColonists".Translate(),
-            () => "PhobosTriage_SettingPartsGroupDesc".Translate(), () => Settings.triage.partsStepColonist, x => Settings.triage.partsStepColonist = x,
-            d.triage.partsStepColonist, (Phobos.Triage.Rules.PartsStep[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.PartsStep)), TriageMod.StepLabel);
+        // Medical 0.62.0 (slice wz-s4): how much doctors decide is one question of four answers, which the Triage page shows as presets. Each
+        // setting an answer sets is registered under the group it is for, so the wizard's list of them says whose it is.
+        var t = d.triage;
+        Choice("medical.triageColonists", PatientGroup.Colonist, () => Settings.triage.defaultColonist, x => Settings.triage.defaultColonist = x, t.defaultColonist);
+        Choice("medical.triageSlaves", PatientGroup.Slave, () => Settings.triage.defaultSlave, x => Settings.triage.defaultSlave = x, t.defaultSlave);
+        Choice("medical.triagePrisoners", PatientGroup.Prisoner, () => Settings.triage.defaultPrisoner, x => Settings.triage.defaultPrisoner = x, t.defaultPrisoner);
+        Choice("medical.triageGuests", PatientGroup.Guest, () => Settings.triage.defaultGuest, x => Settings.triage.defaultGuest = x, t.defaultGuest);
+        Choice("medical.partsColonists", PatientGroup.Colonist, () => Settings.triage.partsStepColonist, x => Settings.triage.partsStepColonist = x, t.partsStepColonist);
+        Choice("medical.partsSlaves", PatientGroup.Slave, () => Settings.triage.partsStepSlave, x => Settings.triage.partsStepSlave = x, t.partsStepSlave);
+        Choice("medical.partsPrisoners", PatientGroup.Prisoner, () => Settings.triage.partsStepPrisoner, x => Settings.triage.partsStepPrisoner = x, t.partsStepPrisoner);
+        Choice("medical.partsGuests", PatientGroup.Guest, () => Settings.triage.partsStepGuest, x => Settings.triage.partsStepGuest = x, t.partsStepGuest);
+        Choice("medical.gradeColonists", PatientGroup.Colonist, () => Settings.triage.partsGradeColonist, x => Settings.triage.partsGradeColonist = x, t.partsGradeColonist);
+        Choice("medical.gradeSlaves", PatientGroup.Slave, () => Settings.triage.partsGradeSlave, x => Settings.triage.partsGradeSlave = x, t.partsGradeSlave);
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.partsAtOnce", this, () => "PhobosTriage_RowPartsAtOnce".Translate(),
+            () => "PhobosTriage_SettingPartsAtOnceDesc".Translate(), () => Settings.triage.partsAtOnce, x => Settings.triage.partsAtOnce = x, t.partsAtOnce,
+            TriageMod.PartsAtOnceChoices, x => x.ToString());
+        Tick("medical.healerSerum", "PhobosTriage_SettingHealerSerum", () => Settings.triage.healerSerum, x => Settings.triage.healerSerum = x, t.healerSerum);
+        Choice("medical.strainMode", "PhobosDosing_SettingStrainMode", () => Settings.dosing.strainMode, x => Settings.dosing.strainMode = x, d.dosing.strainMode);
+        Choice("medical.addictionMode", "PhobosDosing_SettingAddictionMode", () => Settings.dosing.addictionMode, x => Settings.dosing.addictionMode = x, d.dosing.addictionMode);
+        Choice("medical.oldWoundsMode", "PhobosDosing_SettingOldWoundsMode", () => Settings.dosing.oldWoundsMode, x => Settings.dosing.oldWoundsMode = x, d.dosing.oldWoundsMode);
+        Choice("medical.missingPartMode", "PhobosDosing_SettingMissingPartMode", () => Settings.dosing.missingPartMode, x => Settings.dosing.missingPartMode = x, d.dosing.missingPartMode);
+        Choice("medical.reservoirMode", "PhobosDosing_SettingReservoirMode", () => Settings.dosing.reservoirMode, x => Settings.dosing.reservoirMode = x, d.dosing.reservoirMode);
         Phobos.Framework.Setup.SetupSettings.Tick("medical.nearestHelps", this, () => "PhobosTriage_SettingNearest".Translate(),
             () => "PhobosTriage_SettingNearestDesc".Translate(), () => Settings.triage.nearestHelps, x => Settings.triage.nearestHelps = x,
             d.triage.nearestHelps);
@@ -154,6 +164,24 @@ public class MedicalMod : SettingsBookMod
         Tick("medical.falloutDust", "PhobosRadiation_SettingContamination", () => Phobos.Radiation.RadiationPart.Settings.contamination, x => Phobos.Radiation.RadiationPart.Settings.contamination = x,
             rd.contamination);
     }
+
+    // How far the doctors go for one group: operations, parts, and the grade of part, by the setting's own type.
+    void Choice(string id, PatientGroup group, System.Func<Phobos.Triage.Rules.TriageAuthority> get, System.Action<Phobos.Triage.Rules.TriageAuthority> set, Phobos.Triage.Rules.TriageAuthority byDefault) =>
+        Phobos.Framework.Setup.SetupSettings.Choice(id, this, () => TriageMod.GroupRow(group, "PhobosTriage_RowOperations"), () => "PhobosTriage_SettingDefaultsDesc".Translate(), get, set,
+            byDefault, (Phobos.Triage.Rules.TriageAuthority[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.TriageAuthority)), x => ("PhobosTriage_Authority" + x).Translate().Resolve());
+
+    void Choice(string id, PatientGroup group, System.Func<Phobos.Triage.Rules.PartsStep> get, System.Action<Phobos.Triage.Rules.PartsStep> set, Phobos.Triage.Rules.PartsStep byDefault) =>
+        Phobos.Framework.Setup.SetupSettings.Choice(id, this, () => TriageMod.GroupRow(group, "PhobosTriage_RowParts"), () => "PhobosTriage_SettingPartsGroupDesc".Translate(), get, set,
+            byDefault, (Phobos.Triage.Rules.PartsStep[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.PartsStep)), TriageMod.StepLabel);
+
+    void Choice(string id, PatientGroup group, System.Func<Phobos.Triage.Rules.PartGrade> get, System.Action<Phobos.Triage.Rules.PartGrade> set, Phobos.Triage.Rules.PartGrade byDefault) =>
+        Phobos.Framework.Setup.SetupSettings.Choice(id, this, () => TriageMod.GroupRow(group, "PhobosTriage_RowGrade"), () => "PhobosTriage_SettingPartsGradeDesc".Translate(), get, set,
+            byDefault, (Phobos.Triage.Rules.PartGrade[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.PartGrade)), TriageMod.GradeLabel);
+
+    /// <summary>Who gives one of the long-term medicines.</summary>
+    void Choice(string id, string key, System.Func<CareMode> get, System.Action<CareMode> set, CareMode byDefault) =>
+        Phobos.Framework.Setup.SetupSettings.Choice(id, this, () => key.Translate(), () => (key + "Desc").Translate(), get, set, byDefault, DosingMod.PreventionModes,
+            x => ("PhobosDosing_Mode" + x).Translate());
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
         Phobos.Framework.Setup.SetupSettings.Tick(id, this, () => key.Translate(), () => (key + "Desc").Translate(), get, set, byDefault);

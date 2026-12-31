@@ -4,6 +4,19 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.39.0] - 2026-12-31 - Draft
+
+A lesson on running a chemical works, and more of the guide: this mod's part of slice wz-s6, slice wz-s7 and slice wz-s8 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A lesson in the game's Learning Helper on running a chemical works**: why not to switch a plant off for the night, and what the rain spoils. It comes with your first plant, with a button to its page in the D'thorga Guide.
+- **Asphalt, liquid oxygen, rocket kerosene and every research project of this mod open a page of the D'thorga Guide**, and the chemistry page says what is different from vanilla.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.38.1] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

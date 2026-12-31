@@ -172,3 +172,12 @@ towing it home** ([other factions' vehicles](vehicle-damage-and-repairs.md#other
 
 How it works underneath: [engines and drivetrain](../development/systems/engines-and-drivetrain.md),
 [hitches and trailers](../development/systems/hitches-and-trailers.md).
+
+## Different from vanilla
+
+| With Vehicle Framework alone | Here |
+| --- | --- |
+| A loaded vehicle is as fast as an empty one | A load slows it on soft ground, and it may spin its wheels |
+| Rain is only weather | Rain, snow and ice take grip, and open ground stays wet about ten hours after rain |
+| A vehicle left in the wild is there when you come back | It is lost after a while, with a letter three days ahead |
+

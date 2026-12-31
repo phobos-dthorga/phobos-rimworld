@@ -87,7 +87,7 @@
   <PhobosRadar_AlertRoofedDesc>A radar station sees nothing while any roof is over it. Remove the roof, or build it in the open.</PhobosRadar_AlertRoofedDesc>
 
   <!-- Settings. -->
-  <PhobosRadio_PageRadar>Radar</PhobosRadio_PageRadar>
+  <PhobosRadio_PageRadar>Radar and air defence</PhobosRadio_PageRadar>
   <PhobosRadio_SectionRadarWarning>Early warning</PhobosRadio_SectionRadarWarning>
   <PhobosRadio_SettingRadarHoldsRaids>Radar warns of raids</PhobosRadio_SettingRadarHoldsRaids>
   <PhobosRadio_SettingRadarHoldsRaidsDesc>When a radar sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it, and a letter warns of it. An ordinary radar gives up to 4 hours' warning, one that sees over the horizon up to a day's. A radar with the moving-target filter also warns of raids on foot: about half an hour to two hours on low ground, up to 4 from high ground. Off, raids arrive as usual and the radars still show what they see.</PhobosRadio_SettingRadarHoldsRaidsDesc>

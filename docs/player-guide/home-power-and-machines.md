@@ -8,7 +8,7 @@ that need no fuel, and machines that show when something is wrong. [Back to the 
 - **Idle buildings use a tenth of their power, and lights go out in empty rooms.** It works by itself; there is nothing to build.
 - **A radioisotope generator** gives power day and night with no fuel, and warms its room, summer too.
 - **An amber lamp on a machine means it needs you.** Select it, and its pane or window says why.
-- **All of it is under Options > Mod settings > D'thorga Framework > General.**
+- **All of it is under Options > Mod settings > D'thorga Framework > Machines and power.**
 
 ## Read this first (gotchas)
 
@@ -35,7 +35,7 @@ D'thorga Framework makes idle buildings use less power, and puts indoor lights o
 
 - **Nothing stops working.** A turret on standby still fires, a door still opens at once, and a bench starts at full power the
   moment someone starts work.
-- **Find it under Options > Mod settings > D'thorga Framework > General, Standby power**: a switch for each kind, and how much an
+- **Find it under Options > Mod settings > D'thorga Framework > Machines and power, Standby power**: a switch for each kind, and how much an
   idle building draws (0% to 30%).
 - **It switches itself off while LightsOut or Turn It On and Off - RePowered is active**, as they do the same job. Switch those off
   to use it.
@@ -63,7 +63,7 @@ and night.
 - **To clean the dust up**: put the place in the home area, send one person **in a gas mask**, and keep everyone else out with an
   allowed area. Rain does not wash it off and it does not fade. Lingering in it without a mask is a small dose an hour, which adds
   up (needs [D'thorga Medical's radiation](medical-radiation.md); without it the dust is only dirt).
-- **What a break does is a setting**: Options > Mod settings > D'thorga Framework > General, Radiation, **When a radioisotope
+- **What a break does is a setting**: Options > Mod settings > D'thorga Framework > Fire, gas and launches, Radiation, **When a radioisotope
   generator or cell is broken**. A vehicle wrecked by an explosion can crack the one it carries, by the same setting.
 - **The [cell in a radio station](radio.md#station-batteries-and-solar) follows the same setting**: a station destroyed, or damaged
   below a third of its health, can crack it. That leaves dust in a cell or two, and a station still standing needs another cell.

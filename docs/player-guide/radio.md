@@ -290,8 +290,17 @@ coloured by what holds it, and the radios are in three lists: on a channel, in r
 
 Every figure and setting is in [the mod's README](../../mods/PhobosRadioFramework/README.md). Modders: [Signals and Society for modders](../modding/radio-framework.md).
 
-<!-- guide covers: PhobosRadio_BaseStation, PhobosRadio_Handheld*, PhobosRadio_Whip*, PhobosRadio_Mast -->
-<!-- guide covers: PhobosRadio_LinearAmplifier, PhobosRadio_HeavyLinearAmplifier at making-it-reach-further -->
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| A comms console reaches anybody in the world, at once | A radio reaches as far as its antenna, the ground between and the noise allow |
+| A machine disturbs nobody by being switched on | Every powered machine makes radio noise, and an antenna beside it hears that instead of the caller |
+| Whoever wants you is always announced | A call from outside is heard only while somebody listens, on **Radio watch** or with a hand-held |
+
+<!-- guide covers: PhobosRadio_BaseStation, PhobosRadio_Handheld*, PhobosRadio_Whip*, PhobosRadio_Mast, PhobosRadio_LocalRadio -->
+<!-- guide covers: PhobosRadio_LinearAmplifier, PhobosRadio_HeavyLinearAmplifier, PhobosRadio_LinearAmplifiers, PhobosRadio_HighPowerAmplifiers at making-it-reach-further -->
 <!-- guide covers: PhobosRadio_RadioTerminal at what-to-build -->
 <!-- guide covers: PhobosRadio_Coax* at which-coax-to-lay -->
-<!-- guide covers: PhobosRadio_RemoteTurret at a-gun-watched-from-the-radio -->
+<!-- guide covers: PhobosRadio_RemoteTurret, PhobosRadio_RemoteTurretGun, PhobosRadio_RemoteTurrets at a-gun-watched-from-the-radio -->
+<!-- guide covers: PhobosRadio_SoftwareRadio, PhobosRadio_Superconducting at upgrades -->

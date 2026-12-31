@@ -77,4 +77,5 @@ vehicle of yours within 6 cells.
 
 Jamming takes **800 W** of the set's output, so less reaches the grid.
 
-<!-- guide covers: Phobos_GeneratorSet -->
+<!-- guide covers: Phobos_GeneratorSet, PhobosResearch_GeneratorSet -->
+<!-- guide covers: Phobos_GeneratorStub at the-service-lead -->

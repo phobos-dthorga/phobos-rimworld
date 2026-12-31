@@ -136,7 +136,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 52 | 4 | 1 | 0 |
+| `PhobosFramework` | 55 | 4 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Plants` | 1 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles` | 167 | 29 | 1 | 0 |
@@ -156,7 +156,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.DmsLegion` | 0 | 1 | 0 | 0 |
 | `PhobosPatches.Harrier` | 13 | 5 | 5 | 0 |
 | `PhobosPatches.Irbm` | 8 | 0 | 1 | 0 |
-| `PhobosPatches.NiceResearchTab` | 1 | 0 | 0 | 0 |
+| `PhobosPatches.NiceResearchTab` | 1 | 1 | 0 | 0 |
 | `PhobosPatches.Outposts` | 1 | 0 | 0 | 0 |
 | `PhobosPatches.Prowler` | 0 | 2 | 0 | 0 |
 | `PhobosPatches.RimMarket` | 1 | 0 | 0 | 0 |
@@ -168,7 +168,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-368 patched methods named in attributes, 67 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+371 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -219,7 +219,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 52 patched methods, 4 by name</summary>
+<details><summary><code>PhobosFramework</code>: 55 patched methods, 4 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -247,8 +247,11 @@ Every HarmonyPatch attribute was read.
 | `JobGiver_Work.GetPriority` | prefix | `Work/Watches.cs` |
 | `LandingOutcomeWorker.SendStandardLetter` | postfix | `Machines/RoughLandingJolts.cs` |
 | `LandingOutcomeWorker_MinorGravshipCrash.ApplyOutcome` | prefix, postfix | `Machines/RoughLandingJolts.cs` |
+| `LearningReadout.DrawInfoPane` | postfix | `Guide/GuideLessons.cs` |
+| `LearningReadout.ExposeData` | prefix, finalizer | `Guide/GuideLessons.cs` |
 | `MainMenuDrawer.MainMenuOnGUI` | postfix | `Setup/Page_PhobosColonySetup.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
+| `MainTabWindow_Research.DrawProjectPrimaryInfo` | prefix, postfix | `Guide/GuideDoors.cs` |
 | `MainTabWindow_Research.PreOpen` | postfix | `Research/ResearchStudy.cs` |
 | `Messages.Message` | prefix | `UI/HeldAfterLoad.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
@@ -651,11 +654,12 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosPatches.NiceResearchTab</code>: 1 patched method</summary>
+<details><summary><code>PhobosPatches.NiceResearchTab</code>: 1 patched method, 1 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosPatches.NiceResearchTab/`) |
 | --- | --- | --- |
 | `ResearchProjectDef.UnlockedDefs (getter)` | prefix, postfix, finalizer | `ResearchUnlocksGuard.cs` |
+| by name in TargetMethod | postfix | `ResearchGuideMark.cs` |
 
 </details>
 

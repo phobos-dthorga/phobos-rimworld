@@ -32,7 +32,7 @@
 - **A faction's oldest town is its main station.** It has everything, and a far stronger HF signal than the rest. If it falls, the next oldest takes over.
 - **The Radio tab fills in as you go**, by what you hear on the air, from visitors and radio friends, and at once when your own people are in the town.
 - **Towns you already work with keep their whole set** when you add this to a colony already under way.
-- **Settings** (Calling other people, under Other factions): **How much towns' radios differ** (Mixed at first) and **All towns' radios known from the start** (off).
+- **Settings** (Calling other people, under Towns' radios): **How much towns' radios differ** (Mixed at first) and **All towns' radios known from the start** (off).
 
 ## What a town remembers
 
@@ -100,7 +100,7 @@ RimPacts and other mods let factions take each other's towns. **Nothing of ours 
 **A strip of time at the foot of the tab** shows when they were **silent**, which **radios** came and went, their **owners**, what fell on
 them **from the air**, what came **from you**, and their **savings**. Hold the mouse over a mark to read it. Only what you know is there.
 
-**Settings** (Calling other people, under Other factions): **How often towns' radios change by themselves** (Sometimes at first) and **Follow towns that change hands** (on). With Never, your gifts still count.
+**Settings** (Calling other people, under Towns' radios): **How often towns' radios change by themselves** (Sometimes at first) and **Follow towns that change hands** (on). With Never, your gifts still count.
 
 ## When a town asks for help
 

@@ -1054,14 +1054,21 @@ public class VehicleSystemsMod : SettingsBookMod
             .Add(new SettingsPage("systems", 10f, () => "PhobosVehicleSettings_PageSystems".Translate(), DrawSystems))
             .Add(new SettingsPage("engines", 20f, () => "PhobosVehicleSettings_PageEngines".Translate(), DrawEngines))
             .Add(new SettingsPage("aircraft", 30f, () => "PhobosVehicleSettings_PageAircraft".Translate(), DrawAircraft))
+            .Add(new SettingsPage("aircraft-engines", 32f, () => "PhobosVehicleSettings_PageAircraftEngines".Translate(), DrawAircraftEngines))
+            .Add(new SettingsPage("aircraft-weapons", 34f, () => "PhobosVehicleSettings_PageAircraftWeapons".Translate(), DrawAircraftWeapons))
+            .Add(new SettingsPage("airdrops", 36f, () => "PhobosVehicleSettings_PageAirdrops".Translate(), DrawAirdrops))
             .Add(new SettingsPage("steam", 40f, () => "PhobosVehicleSettings_PageSteamElectric".Translate(), DrawSteamElectric))
             .Add(new SettingsPage("dangers", 50f, () => "PhobosVehicleSettings_PageDangers".Translate(), DrawDangers))
             .Add(new SettingsPage("repairs", 60f, () => "PhobosVehicleSettings_PageRepairs".Translate(), DrawRepairs))
             .Add(new SettingsPage("crews", 70f, () => "PhobosVehicleSettings_PageCrews".Translate(), DrawCrews))
+            .Add(new SettingsPage("remote", 75f, () => "PhobosVehicleSettings_PageRemote".Translate(), DrawRemote))
             .Add(new SettingsPage("display", 80f, () => "PhobosVehicleSettings_PageDisplay".Translate(), DrawDisplay))
             .Add(new SettingsPage("bar", 85f, () => "PhobosVehicleSettings_PageBar".Translate(), DrawCommandBar))
             .Add(new SettingsPage("removing", 90f, () => "PhobosVehicleSettings_PageRemoving".Translate(), DrawRemoving));
     }
+
+    static bool FullDrivetrain => Settings.drivetrainMode == DrivetrainMode.Full;
+    static string FullDrivetrainLabel => ("PhobosVehicleSystems_Drivetrain" + DrivetrainMode.Full).Translate();
 
     static void DrawWhich(SettingsList list)
     {
@@ -1107,12 +1114,15 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Radio("PhobosVehicleSettings_Drivetrain".Translate(), ref s.drivetrainMode, d.drivetrainMode, (DrivetrainMode[])System.Enum.GetValues(typeof(DrivetrainMode)),
             mode => ("PhobosVehicleSystems_Drivetrain" + mode).Translate(), mode => ("PhobosVehicleSystems_Drivetrain" + mode + "Desc").Translate());
         list.Section("PhobosVehicleSettings_SectionFuel".Translate());
-        list.Check("PhobosVehicleSystems_SettingLoadFuel".Translate(), ref s.loadDependentFuel, d.loadDependentFuel, "PhobosVehicleSystems_SettingLoadFuelDesc".Translate());
+        using (list.Needs(FullDrivetrain, "PhobosVehicleSettings_Drivetrain".Translate(), FullDrivetrainLabel))
+        {
+            list.Check("PhobosVehicleSystems_SettingLoadFuel".Translate(), ref s.loadDependentFuel, d.loadDependentFuel, "PhobosVehicleSystems_SettingLoadFuelDesc".Translate());
+        }
         list.Check("PhobosVehicleSystems_SettingAccessoryLoad".Translate(), ref s.accessoriesLoadEngine, d.accessoriesLoadEngine, "PhobosVehicleSystems_SettingAccessoryLoadDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingBrakeFade".Translate(), ref s.brakeFade, d.brakeFade, "PhobosVehicleSystems_SettingBrakeFadeDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingFuelGelling".Translate(), ref s.fuelGelling, d.fuelGelling, "PhobosVehicleSystems_SettingFuelGellingDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingFuelFilters".Translate(), ref s.fuelFilters, d.fuelFilters, "PhobosVehicleSystems_SettingFuelFiltersDesc".Translate());
-        if (s.fuelFilters)
+        using (list.Needs(s.fuelFilters, "PhobosVehicleSystems_SettingFuelFilters".Translate()))
         {
             list.Check("PhobosVehicleSystems_SettingFuelFilterStarves".Translate(), ref s.fuelFilterStarves, d.fuelFilterStarves,
                 "PhobosVehicleSystems_SettingFuelFilterStarvesDesc".Translate());
@@ -1135,61 +1145,83 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosVehicleSystems_SettingAssumeBoosterPack".Translate(), ref s.assumeBoosterPack, d.assumeBoosterPack, "PhobosVehicleSystems_SettingAssumeBoosterPackDesc".Translate());
     }
 
+    /// <summary>How aircraft fly and land: the first of the four pages the single one of some fifty rows became (Framework 0.1039.0).</summary>
     static void DrawAircraft(SettingsList list)
     {
         VehicleSystemsSettings s = Settings, d = Defaults;
         list.Section("PhobosVehicleSettings_SectionFlight".Translate());
-        list.Check("PhobosVehicleSystems_SettingAircraftFuel".Translate(), ref s.aircraftFuel, d.aircraftFuel, "PhobosVehicleSystems_SettingAircraftFuelDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingCruiseHeight".Translate(), ref s.cruiseHeight, d.cruiseHeight, "PhobosVehicleSystems_SettingCruiseHeightDesc".Translate());
+        using (list.Needs(FullDrivetrain, "PhobosVehicleSettings_Drivetrain".Translate(), FullDrivetrainLabel, "PhobosVehicleSettings_PageEngines".Translate()))
+        {
+            list.Check("PhobosVehicleSystems_SettingAircraftFuel".Translate(), ref s.aircraftFuel, d.aircraftFuel, "PhobosVehicleSystems_SettingAircraftFuelDesc".Translate());
+            list.Check("PhobosVehicleSystems_SettingCruiseHeight".Translate(), ref s.cruiseHeight, d.cruiseHeight, "PhobosVehicleSystems_SettingCruiseHeightDesc".Translate());
+            list.Radio("PhobosVehicleSystems_SettingHoverLimit".Translate(), ref s.hoverLimit, d.hoverLimit,
+                (VehicleSystemsSettings.HoverLimit[])System.Enum.GetValues(typeof(VehicleSystemsSettings.HoverLimit)),
+                limit => ("PhobosVehicleSystems_Hover" + limit).Translate(), limit => ("PhobosVehicleSystems_Hover" + limit + "Desc").Translate());
+        }
         bool realSpeeds = s.realWorldSpeeds;
         list.Check("PhobosVehicleSystems_SettingRealWorldSpeeds".Translate(), ref s.realWorldSpeeds, d.realWorldSpeeds, "PhobosVehicleSystems_SettingRealWorldSpeedsDesc".Translate());
         if (s.realWorldSpeeds != realSpeeds) WorldSpeeds.Apply();
+        list.Check("PhobosVehicleSystems_SettingBlindFlightWarnOnly".Translate(), ref s.blindFlightWarnOnly, d.blindFlightWarnOnly, "PhobosVehicleSystems_SettingBlindFlightWarnOnlyDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingAltitudeHypoxia".Translate(), ref s.altitudeHypoxia, d.altitudeHypoxia, "PhobosVehicleSystems_SettingAltitudeHypoxiaDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingStockHelicopters".Translate(), ref s.stockHelicoptersFly, d.stockHelicoptersFly, "PhobosVehicleSystems_SettingStockHelicoptersDesc".Translate());
+        list.Section("PhobosVehicleSettings_SectionLanding".Translate());
+        list.Check("PhobosVehicleSystems_SettingRoughLandings".Translate(), ref s.roughLandings, d.roughLandings, "PhobosVehicleSystems_SettingRoughLandingsDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingAircraftLandAnywhere".Translate(), ref s.aircraftLandAnywhere, d.aircraftLandAnywhere,
+            "PhobosVehicleSystems_SettingAircraftLandAnywhereDesc".Translate());
+    }
+
+    static void DrawAircraftEngines(SettingsList list)
+    {
+        VehicleSystemsSettings s = Settings, d = Defaults;
+        list.Section("PhobosVehicleSettings_SectionEngineFailing".Translate());
         list.Check("PhobosVehicleSystems_SettingDamagedEnginesWeaker".Translate(), ref s.damagedEnginesWeaker, d.damagedEnginesWeaker,
             "PhobosVehicleSystems_SettingDamagedEnginesWeakerDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingLopsidedThrust".Translate(), ref s.lopsidedThrust, d.lopsidedThrust,
             "PhobosVehicleSystems_SettingLopsidedThrustDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingAircraftEngineFaults".Translate(), ref s.aircraftEngineFaults, d.aircraftEngineFaults,
             "PhobosVehicleSystems_SettingAircraftEngineFaultsDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingEnginesNeedRelight".Translate(), ref s.enginesNeedRelight, d.enginesNeedRelight,
-            "PhobosVehicleSystems_SettingEnginesNeedRelightDesc".Translate());
+        using (list.Needs(s.aircraftEngineFaults, "PhobosVehicleSystems_SettingAircraftEngineFaults".Translate()))
+        {
+            list.Check("PhobosVehicleSystems_SettingEnginesNeedRelight".Translate(), ref s.enginesNeedRelight, d.enginesNeedRelight,
+                "PhobosVehicleSystems_SettingEnginesNeedRelightDesc".Translate());
+        }
+        list.Section("PhobosVehicleSettings_SectionEngineRunning".Translate());
         list.Check("PhobosVehicleSystems_SettingEnginesStartInTurn".Translate(), ref s.enginesStartInTurn, d.enginesStartInTurn,
             "PhobosVehicleSystems_SettingEnginesStartInTurnDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingCompressorFouling".Translate(), ref s.compressorFouling, d.compressorFouling,
             "PhobosVehicleSystems_SettingCompressorFoulingDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingIntakeSeparators".Translate(), ref s.intakeSeparators, d.intakeSeparators,
             "PhobosVehicleSystems_SettingIntakeSeparatorsDesc".Translate());
-        list.Radio("PhobosVehicleSystems_SettingHoverLimit".Translate(), ref s.hoverLimit, d.hoverLimit,
-            (VehicleSystemsSettings.HoverLimit[])System.Enum.GetValues(typeof(VehicleSystemsSettings.HoverLimit)),
-            limit => ("PhobosVehicleSystems_Hover" + limit).Translate(), limit => ("PhobosVehicleSystems_Hover" + limit + "Desc").Translate());
-        list.Check("PhobosVehicleSystems_SettingBlindFlightWarnOnly".Translate(), ref s.blindFlightWarnOnly, d.blindFlightWarnOnly, "PhobosVehicleSystems_SettingBlindFlightWarnOnlyDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingAltitudeHypoxia".Translate(), ref s.altitudeHypoxia, d.altitudeHypoxia, "PhobosVehicleSystems_SettingAltitudeHypoxiaDesc".Translate());
-        // Framework 0.482.0 (ACM18): flares may start fires where they land, off until turned on.
-        list.Check("PhobosVehicleSystems_SettingFlaresStartFires".Translate(), ref s.flaresStartFires, d.flaresStartFires, "PhobosVehicleSystems_SettingFlaresStartFiresDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingShotDown".Translate(), ref s.aircraftShotDown, d.aircraftShotDown, "PhobosVehicleSystems_SettingShotDownDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingHeightIsArmour".Translate(), ref s.heightIsArmour, d.heightIsArmour, "PhobosVehicleSystems_SettingHeightIsArmourDesc".Translate());
+    }
+
+    static void DrawAircraftWeapons(SettingsList list)
+    {
+        VehicleSystemsSettings s = Settings, d = Defaults;
+        list.Section("PhobosVehicleSettings_SectionAirWeapons".Translate());
+        list.Check("PhobosVehicleSystems_SettingAvionicsAim".Translate(), ref s.avionicsAim, d.avionicsAim, "PhobosVehicleSystems_SettingAvionicsAimDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingClusterDuds".Translate(), ref s.clusterDuds, d.clusterDuds, "PhobosVehicleSystems_SettingClusterDudsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingLargeBombs".Translate(), ref s.largeBombs, d.largeBombs, "PhobosVehicleSystems_SettingLargeBombsDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingRoughLandings".Translate(), ref s.roughLandings, d.roughLandings, "PhobosVehicleSystems_SettingRoughLandingsDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingAvionicsAim".Translate(), ref s.avionicsAim, d.avionicsAim, "PhobosVehicleSystems_SettingAvionicsAimDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingStockHelicopters".Translate(), ref s.stockHelicoptersFly, d.stockHelicoptersFly, "PhobosVehicleSystems_SettingStockHelicoptersDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingAircraftLandAnywhere".Translate(), ref s.aircraftLandAnywhere, d.aircraftLandAnywhere,
-            "PhobosVehicleSystems_SettingAircraftLandAnywhereDesc".Translate());
-        if (ModsConfig.IsActive(TransportHeliFlags.PackageId))
-        {
-            var choices = (VehicleSystemsSettings.OursOrTheirs[])System.Enum.GetValues(typeof(VehicleSystemsSettings.OursOrTheirs));
-            list.Radio("PhobosVehicleSystems_SettingTransportHeliHook".Translate(), ref s.transportHeliHook, d.transportHeliHook, choices,
-                x => ("PhobosVehicleSystems_TransportHeliHook" + x).Translate(), tip: "PhobosVehicleSystems_SettingTransportHeliHookDesc".Translate(), restart: true);
-            list.Radio("PhobosVehicleSystems_SettingTransportHeliSearchlight".Translate(), ref s.transportHeliSearchlight, d.transportHeliSearchlight, choices,
-                x => ("PhobosVehicleSystems_TransportHeliSearchlight" + x).Translate(), tip: "PhobosVehicleSystems_SettingTransportHeliSearchlightDesc".Translate(), restart: true);
-        }
+        // Framework 0.482.0 (ACM18): flares may start fires where they land, off until turned on.
+        list.Check("PhobosVehicleSystems_SettingFlaresStartFires".Translate(), ref s.flaresStartFires, d.flaresStartFires, "PhobosVehicleSystems_SettingFlaresStartFiresDesc".Translate());
+        list.Section("PhobosVehicleSettings_SectionAirDangers".Translate());
+        list.Check("PhobosVehicleSystems_SettingShotDown".Translate(), ref s.aircraftShotDown, d.aircraftShotDown, "PhobosVehicleSystems_SettingShotDownDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingHeightIsArmour".Translate(), ref s.heightIsArmour, d.heightIsArmour, "PhobosVehicleSystems_SettingHeightIsArmourDesc".Translate());
         if (ModsConfig.IsActive(DmseTieIn.PackageId))
         {
             list.Check("PhobosVehicleSystems_SettingAirDefenceSees".Translate(), ref s.airDefenceSeesAircraft, d.airDefenceSeesAircraft, "PhobosVehicleSystems_SettingAirDefenceSeesDesc".Translate());
         }
+    }
+
+    static void DrawAirdrops(SettingsList list)
+    {
+        VehicleSystemsSettings s = Settings, d = Defaults;
         list.Section("PhobosAirdrop_Section".Translate());
         list.Check("PhobosAirdrop_SettingLandingRisk".Translate(), ref s.airdropLandingRisk, d.airdropLandingRisk, "PhobosAirdrop_SettingLandingRiskDesc".Translate());
+        using (list.Needs(s.airdropLandingRisk, "PhobosAirdrop_SettingLandingRisk".Translate()))
+        {
+            list.Check("PhobosAirdrop_SettingPackerSkill".Translate(), ref s.airdropPackerSkill, d.airdropPackerSkill, "PhobosAirdrop_SettingPackerSkillDesc".Translate());
+        }
         list.Check("PhobosAirdrop_SettingCrewInside".Translate(), ref s.airdropCrewInside, d.airdropCrewInside, "PhobosAirdrop_SettingCrewInsideDesc".Translate());
-        list.Check("PhobosAirdrop_SettingPackerSkill".Translate(), ref s.airdropPackerSkill, d.airdropPackerSkill, "PhobosAirdrop_SettingPackerSkillDesc".Translate());
         list.Check("PhobosAirdrop_SettingLapes".Translate(), ref s.airdropLapes, d.airdropLapes, "PhobosAirdrop_SettingLapesDesc".Translate());
         list.Check("PhobosAirdrop_SettingStockAircraft".Translate(), ref s.stockAircraftAirdrop, d.stockAircraftAirdrop, "PhobosAirdrop_SettingStockAircraftDesc".Translate());
         if (ModsConfig.IsActive(AuthorDrops.PackageId))
@@ -1203,20 +1235,14 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosSling_SettingWeather".Translate(), ref s.slingWeather, d.slingWeather, "PhobosSling_SettingWeatherDesc".Translate());
         list.Check("PhobosSling_SettingSlowFlight".Translate(), ref s.slingSlowFlight, d.slingSlowFlight, "PhobosSling_SettingSlowFlightDesc".Translate());
         list.Check("PhobosSling_SettingRelease".Translate(), ref s.slingRelease, d.slingRelease, "PhobosSling_SettingReleaseDesc".Translate());
-    }
-
-    static void DrawSteamElectric(SettingsList list)
-    {
-        VehicleSystemsSettings s = Settings, d = Defaults;
-        list.Section("PhobosVehicleSystems_SectionSteam".Translate());
-        list.Check("PhobosVehicleSystems_SettingRealisticFeedWater".Translate(), ref s.realisticFeedWater, d.realisticFeedWater, "PhobosVehicleSystems_SettingRealisticFeedWaterDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingBoilerExplosions".Translate(), ref s.boilerExplosions, d.boilerExplosions, "PhobosVehicleSystems_SettingBoilerExplosionsDesc".Translate());
-        list.Warning(s.boilerExplosions ? "PhobosVehicleSystems_BoilerExplosionsWarning".Translate().ToString() : null);
-        list.Section("PhobosVehicleSystems_SectionElectric".Translate());
-        list.Check("PhobosVehicleSystems_SettingBatteryFires".Translate(), ref s.batteryFires, d.batteryFires, "PhobosVehicleSystems_SettingBatteryFiresDesc".Translate());
-        list.Warning(s.batteryFires ? "PhobosVehicleSystems_BatteryFiresWarning".Translate().ToString() : null);
-        list.Check("PhobosVehicleSystems_SettingElectricLightning".Translate(), ref s.electricLightning, d.electricLightning,
-            "PhobosVehicleSystems_SettingElectricLightningDesc".Translate(), restart: true);
+        if (ModsConfig.IsActive(TransportHeliFlags.PackageId))
+        {
+            var choices = (VehicleSystemsSettings.OursOrTheirs[])System.Enum.GetValues(typeof(VehicleSystemsSettings.OursOrTheirs));
+            list.Radio("PhobosVehicleSystems_SettingTransportHeliHook".Translate(), ref s.transportHeliHook, d.transportHeliHook, choices,
+                x => ("PhobosVehicleSystems_TransportHeliHook" + x).Translate(), tip: "PhobosVehicleSystems_SettingTransportHeliHookDesc".Translate(), restart: true);
+            list.Radio("PhobosVehicleSystems_SettingTransportHeliSearchlight".Translate(), ref s.transportHeliSearchlight, d.transportHeliSearchlight, choices,
+                x => ("PhobosVehicleSystems_TransportHeliSearchlight" + x).Translate(), tip: "PhobosVehicleSystems_SettingTransportHeliSearchlightDesc".Translate(), restart: true);
+        }
     }
 
     static void DrawDangers(SettingsList list)
@@ -1224,6 +1250,7 @@ public class VehicleSystemsMod : SettingsBookMod
         VehicleSystemsSettings s = Settings, d = Defaults;
         list.Check("PhobosVehicleSystems_SettingTankExplosions".Translate(), ref s.tankExplosions, d.tankExplosions, "PhobosVehicleSystems_SettingTankExplosionsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingAmmoCookOff".Translate(), ref s.ammoCookOff, d.ammoCookOff, "PhobosVehicleSystems_SettingAmmoCookOffDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingExhaustIndoors".Translate(), ref s.exhaustIndoors, d.exhaustIndoors, "PhobosVehicleSystems_SettingExhaustIndoorsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingFireWearOthers".Translate(), ref s.fireWearOthers, d.fireWearOthers,
             "PhobosVehicleSystems_SettingFireWearOthersDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingFireWearUnderFireproof".Translate(), ref s.fireWearUnderFireproof, d.fireWearUnderFireproof,
@@ -1236,15 +1263,15 @@ public class VehicleSystemsMod : SettingsBookMod
             list.Check("PhobosDeckChains_Setting".Translate(), ref s.looseVehiclesSlide, d.looseVehiclesSlide, "PhobosDeckChains_SettingDesc".Translate());
         list.Section("PhobosVehicleSystems_SectionSpall".Translate());
         list.Check("PhobosVehicleSystems_SettingSpall".Translate(), ref s.spallInsideVehicles, d.spallInsideVehicles, "PhobosVehicleSystems_SettingSpallDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingGlass".Translate(), ref s.vehicleGlass, d.vehicleGlass, "PhobosVehicleSystems_SettingGlassDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingGlassSplinters".Translate(), ref s.glassSplinters, d.glassSplinters, "PhobosVehicleSystems_SettingGlassSplintersDesc".Translate(),
-            enabled: s.vehicleGlass);
-        if (s.spallInsideVehicles)
+        using (list.Needs(s.spallInsideVehicles, "PhobosVehicleSystems_SettingSpall".Translate()))
         {
-            list.Indent();
             list.Check("PhobosVehicleSystems_SettingSpallOthers".Translate(), ref s.spallOnOtherVehicles, d.spallOnOtherVehicles, "PhobosVehicleSystems_SettingSpallOthersDesc".Translate());
             list.Check("PhobosVehicleSystems_SettingShockSpall".Translate(), ref s.shockSpall, d.shockSpall, "PhobosVehicleSystems_SettingShockSpallDesc".Translate());
-            list.Outdent();
+        }
+        list.Check("PhobosVehicleSystems_SettingGlass".Translate(), ref s.vehicleGlass, d.vehicleGlass, "PhobosVehicleSystems_SettingGlassDesc".Translate());
+        using (list.Needs(s.vehicleGlass, "PhobosVehicleSystems_SettingGlass".Translate()))
+        {
+            list.Check("PhobosVehicleSystems_SettingGlassSplinters".Translate(), ref s.glassSplinters, d.glassSplinters, "PhobosVehicleSystems_SettingGlassSplintersDesc".Translate());
         }
         list.Section("PhobosVehicleSettings_SectionSubmarines".Translate());
         list.Check("PhobosVehicleSystems_SettingTrappedUnderIce".Translate(), ref s.trappedUnderIce, d.trappedUnderIce, "PhobosVehicleSystems_SettingTrappedUnderIceDesc".Translate());
@@ -1259,14 +1286,12 @@ public class VehicleSystemsMod : SettingsBookMod
         VehicleSystemsSettings s = Settings, d = Defaults;
         list.Section("PhobosVehicleSystems_SectionRepairs".Translate());
         list.Check("PhobosVehicleSystems_SettingDestroyedParts".Translate(), ref s.destroyedPartsNeedSupplies, d.destroyedPartsNeedSupplies, "PhobosVehicleSystems_SettingDestroyedPartsDesc".Translate());
-        if (s.destroyedPartsNeedSupplies)
+        using (list.Needs(s.destroyedPartsNeedSupplies, "PhobosVehicleSystems_SettingDestroyedParts".Translate()))
         {
-            list.Indent();
             list.Slider("PhobosVehicleSystems_SettingWholePartShare".Translate(s.wholePartShare.ToStringPercent().Named("SHARE")), ref s.wholePartShare, d.wholePartShare, 0f, 1f,
                 "PhobosVehicleSystems_SettingWholePartShareDesc".Translate());
             list.Slider("PhobosVehicleSystems_SettingOtherPartShare".Translate(s.otherPartShare.ToStringPercent().Named("SHARE")), ref s.otherPartShare, d.otherPartShare, 0f, 1f,
                 "PhobosVehicleSystems_SettingOtherPartShareDesc".Translate());
-            list.Outdent();
         }
         list.Check("PhobosVehicleSystems_SettingFieldFixes".Translate(), ref s.fieldFixes, d.fieldFixes, "PhobosVehicleSystems_SettingFieldFixesDesc".Translate());
         list.Section("PhobosVehicleSettings_SectionService".Translate());
@@ -1283,16 +1308,22 @@ public class VehicleSystemsMod : SettingsBookMod
         // Bay trips (Framework 0.201.0): the behaviour's own switch, and what sends a vehicle, as three choices (owner, 20 Nov 2026).
         list.Section("PhobosVehicleSettings_SectionBayTrips".Translate());
         list.Check("PhobosVehicleSettings_BayTrips".Translate(), ref s.bayTrips, d.bayTrips, "PhobosVehicleSettings_BayTripsDesc".Translate());
-        list.Radio("PhobosVehicleSettings_BayTripTrigger".Translate(), ref s.bayTripTrigger, d.bayTripTrigger,
-            (Phobos.Framework.Rules.BayTripTrigger[])System.Enum.GetValues(typeof(Phobos.Framework.Rules.BayTripTrigger)),
-            level => ("PhobosVehicleSettings_BayTripTrigger" + level).Translate(), level => ("PhobosVehicleSettings_BayTripTrigger" + level + "Desc").Translate(),
-            "PhobosVehicleSettings_BayTripTriggerDesc".Translate());
-        list.Check("PhobosVehicleSettings_BayTripTowing".Translate(), ref s.bayTripTowing, d.bayTripTowing, "PhobosVehicleSettings_BayTripTowingDesc".Translate());
-        list.Check("PhobosVehicleSettings_BayTripPushing".Translate(), ref s.bayTripPushing, d.bayTripPushing, "PhobosVehicleSettings_BayTripPushingDesc".Translate());
+        using (list.Needs(s.bayTrips, "PhobosVehicleSettings_BayTrips".Translate()))
+        {
+            list.Radio("PhobosVehicleSettings_BayTripTrigger".Translate(), ref s.bayTripTrigger, d.bayTripTrigger,
+                (Phobos.Framework.Rules.BayTripTrigger[])System.Enum.GetValues(typeof(Phobos.Framework.Rules.BayTripTrigger)),
+                level => ("PhobosVehicleSettings_BayTripTrigger" + level).Translate(), level => ("PhobosVehicleSettings_BayTripTrigger" + level + "Desc").Translate(),
+                "PhobosVehicleSettings_BayTripTriggerDesc".Translate());
+            list.Check("PhobosVehicleSettings_BayTripTowing".Translate(), ref s.bayTripTowing, d.bayTripTowing, "PhobosVehicleSettings_BayTripTowingDesc".Translate());
+            list.Check("PhobosVehicleSettings_BayTripPushing".Translate(), ref s.bayTripPushing, d.bayTripPushing, "PhobosVehicleSettings_BayTripPushingDesc".Translate());
+        }
         list.Section("PhobosVehicleSettings_SectionFittings".Translate());
         list.Check("PhobosVehicleSystems_SettingTuningNeedsRig".Translate(), ref s.tuningNeedsRig, d.tuningNeedsRig, "PhobosVehicleSystems_SettingTuningNeedsRigDesc".Translate());
-        list.Choice("PhobosVehicleSystems_SettingNoRigLength".Translate(), s.noRigLength, d.noRigLength, new[] { 0, 12, 16, 20, 30 }, NoRigLengthLabel,
-            chosen => Settings.noRigLength = chosen, "PhobosVehicleSystems_SettingNoRigLengthDesc".Translate());
+        using (list.Needs(s.tuningNeedsRig, "PhobosVehicleSystems_SettingTuningNeedsRig".Translate()))
+        {
+            list.Choice("PhobosVehicleSystems_SettingNoRigLength".Translate(), s.noRigLength, d.noRigLength, new[] { 0, 12, 16, 20, 30 }, NoRigLengthLabel,
+                chosen => Settings.noRigLength = chosen, "PhobosVehicleSystems_SettingNoRigLengthDesc".Translate());
+        }
         list.Check("PhobosVehicleSystems_SettingTankCompartments".Translate(), ref s.tankCompartmentsNeedUpgrades, d.tankCompartmentsNeedUpgrades, "PhobosVehicleSystems_SettingTankCompartmentsDesc".Translate());
         // What fitting and tuning cost (Framework 0.91.0): presets, not sliders (owner); a change re-prices work already waiting.
         list.Choice("PhobosVehicleSystems_SettingFitTime".Translate(), s.fitTimeFactor, d.fitTimeFactor, new[] { 0.25f, 0.5f, 1f, 2f }, FitTimeLabel,
@@ -1331,27 +1362,32 @@ public class VehicleSystemsMod : SettingsBookMod
         // Framework 0.335.0 (EM21(d)): the litter collects downed enemies as prisoners.
         list.Check("PhobosVehicleSystems_SettingLitterCollectsEnemies".Translate(), ref s.litterCollectsEnemies, d.litterCollectsEnemies,
             "PhobosVehicleSystems_SettingLitterCollectsEnemiesDesc".Translate());
+        list.Section("PhobosVehicleSettings_SectionLeftBehind".Translate());
         list.SliderInt("PhobosVehicleSystems_SettingParkedWarning".Translate(s.parkedWarningDays.Named("DAYS")), ref s.parkedWarningDays, d.parkedWarningDays, 0, 14,
             "PhobosVehicleSettings_ParkedWarningDesc".Translate());
-        // Contracts (Framework 0.308.0; docs/development/vehicle-contracts.md): the owner's card of 26 Nov 2026 asked for a slider; it
-        // moves in quarters of the game's trade request rate, so it always lands on a round figure.
-        list.Section("PhobosVehicleSettings_SectionContracts".Translate());
-        string share = s.contractFrequency <= 0f ? "PhobosVehicleSystems_ContractNever".Translate().Resolve() : s.contractFrequency.ToStringPercent();
-        if (list.Slider("PhobosVehicleSystems_SettingContractFrequency".Translate(share.Named("SHARE")), ref s.contractFrequency, d.contractFrequency, 0f,
-                VehicleSystemsSettings.ContractFrequencyMost, "PhobosVehicleSystems_SettingContractFrequencyDesc".Translate(),
-                value => Phobos.Framework.Rules.ContractRule.Frequency(value, VehicleSystemsSettings.ContractFrequencyMost)))
-            Contracts.ApplyFrequency();
-        // Framework 0.311.0: the owner's card of 26 Nov 2026 asked for its own setting; high risk to people, so off by default.
-        list.Check("PhobosVehicleSystems_SettingContractSiteDanger".Translate(), ref s.contractSiteDanger, d.contractSiteDanger,
-            "PhobosVehicleSystems_SettingContractSiteDangerDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingHullsStay".Translate(), ref s.hullsStay, d.hullsStay, "PhobosVehicleSystems_SettingHullsStayDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingLostConvoysStay".Translate(), ref s.lostConvoysStay, d.lostConvoysStay, "PhobosVehicleSystems_SettingLostConvoysStayDesc".Translate());
+        // Depots (Framework 0.200.0; docs/development/vehicle-depots.md): what time does to fuel left out, each pressure its own setting.
+        list.Section("PhobosDepot_SettingsSection".Translate());
+        list.Check("PhobosDepot_SettingWeather".Translate(), ref s.depotWeather, d.depotWeather, "PhobosDepot_SettingWeatherDesc".Translate());
+        list.Check("PhobosDepot_SettingFuelAgeing".Translate(), ref s.depotFuelAgeing, d.depotFuelAgeing, "PhobosDepot_SettingFuelAgeingDesc".Translate());
+        list.Check("PhobosDepot_SettingHostile".Translate(), ref s.depotHostileNeighbours, d.depotHostileNeighbours, "PhobosDepot_SettingHostileDesc".Translate());
+    }
+
+    static void DrawRemote(SettingsList list)
+    {
+        VehicleSystemsSettings s = Settings, d = Defaults;
         // The remote control of vehicles (Framework 0.278.0; docs/development/autonomous-vehicles.md): a vehicle with no crew, driven from afar.
         list.Section("PhobosVehicleSettings_SectionRemote".Translate());
         list.Check("PhobosVehicleSystems_SettingRemoteControl".Translate(), ref s.remoteControl, d.remoteControl, "PhobosVehicleSystems_SettingRemoteControlDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingRemoteKeepToCover".Translate(), ref s.remoteKeepToCover, d.remoteKeepToCover, "PhobosVehicleSystems_SettingRemoteKeepToCoverDesc".Translate());
-        // Framework 0.280.0 (step 6): remote guns, high risk, so off by default (the owner's card of 24 Nov 2026).
-        list.Check("PhobosVehicleSystems_SettingRemoteGunsFireAlone".Translate(), ref s.remoteGunsFireAlone, d.remoteGunsFireAlone, "PhobosVehicleSystems_SettingRemoteGunsFireAloneDesc".Translate());
-        // Framework 0.281.0 (step 7a): the route level, moderate risk, so on by default.
-        list.Check("PhobosVehicleSystems_SettingRouteControl".Translate(), ref s.routeControl, d.routeControl, "PhobosVehicleSystems_SettingRouteControlDesc".Translate());
+        using (list.Needs(s.remoteControl, "PhobosVehicleSystems_SettingRemoteControl".Translate()))
+        {
+            list.Check("PhobosVehicleSystems_SettingRemoteKeepToCover".Translate(), ref s.remoteKeepToCover, d.remoteKeepToCover, "PhobosVehicleSystems_SettingRemoteKeepToCoverDesc".Translate());
+            // Framework 0.280.0 (step 6): remote guns, high risk, so off by default (the owner's card of 24 Nov 2026).
+            list.Check("PhobosVehicleSystems_SettingRemoteGunsFireAlone".Translate(), ref s.remoteGunsFireAlone, d.remoteGunsFireAlone, "PhobosVehicleSystems_SettingRemoteGunsFireAloneDesc".Translate());
+            // Framework 0.281.0 (step 7a): the route level, moderate risk, so on by default.
+            list.Check("PhobosVehicleSystems_SettingRouteControl".Translate(), ref s.routeControl, d.routeControl, "PhobosVehicleSystems_SettingRouteControlDesc".Translate());
+        }
         // Framework 0.329.0: crewless supply runs and radio reach (the owner's card of 26 Nov 2026: settings for each player's style).
         list.Radio("PhobosVehicleSettings_SupplyRunRadio".Translate(), ref s.supplyRunRadio, d.supplyRunRadio,
             (SupplyRunRadio[])System.Enum.GetValues(typeof(SupplyRunRadio)), mode => ("PhobosVehicleSettings_SupplyRunRadio" + mode).Translate(),
@@ -1361,15 +1397,27 @@ public class VehicleSystemsMod : SettingsBookMod
             mode => ("PhobosVehicleSettings_SupplyRunLostLink" + mode + "Desc").Translate(), "PhobosVehicleSettings_SupplyRunLostLinkDesc".Translate());
         // UA4 (Framework 0.545.0): a crewless aircraft's control link, and its loiter when the link is lost.
         list.Check("PhobosVehicleSettings_CrewlessFlightLink".Translate(), ref s.crewlessFlightLink, d.crewlessFlightLink, "PhobosVehicleSettings_CrewlessFlightLinkDesc".Translate());
-        if (s.crewlessFlightLink)
+        using (list.Needs(s.crewlessFlightLink, "PhobosVehicleSettings_CrewlessFlightLink".Translate()))
         {
-            list.Indent();
             list.Radio("PhobosVehicleSettings_CrewlessLoiter".Translate(), ref s.crewlessLoiterHours, d.crewlessLoiterHours, VehicleSystemsSettings.CrewlessLoiterChoices,
                 hours => "PhobosVehicleSettings_CrewlessLoiterOption".Translate(hours.ToString("0.#").Named("HOURS")), null, "PhobosVehicleSettings_CrewlessLoiterDesc".Translate());
-            list.Outdent();
         }
         // Framework 0.282.0 (step 7b): the mechanitor level; shown only with Biotech, which it needs.
         if (ModsConfig.BiotechActive) list.Check("PhobosVehicleSystems_SettingMechControl".Translate(), ref s.mechControl, d.mechControl, "PhobosVehicleSystems_SettingMechControlDesc".Translate());
+        // Contracts (Framework 0.308.0; docs/development/vehicle-contracts.md): the owner's card of 26 Nov 2026 asked for a slider; it
+        // moves in quarters of the game's trade request rate, so it always lands on a round figure.
+        list.Section("PhobosVehicleSettings_SectionContracts".Translate());
+        string share = s.contractFrequency <= 0f ? "PhobosVehicleSystems_ContractNever".Translate().Resolve() : s.contractFrequency.ToStringPercent();
+        if (list.Slider("PhobosVehicleSystems_SettingContractFrequency".Translate(share.Named("SHARE")), ref s.contractFrequency, d.contractFrequency, 0f,
+                VehicleSystemsSettings.ContractFrequencyMost, "PhobosVehicleSystems_SettingContractFrequencyDesc".Translate(),
+                value => Phobos.Framework.Rules.ContractRule.Frequency(value, VehicleSystemsSettings.ContractFrequencyMost)))
+            Contracts.ApplyFrequency();
+        using (list.Needs(s.contractFrequency > 0f, "PhobosVehicleSettings_SectionContracts".Translate()))
+        {
+            // Framework 0.311.0: the owner's card of 26 Nov 2026 asked for its own setting; high risk to people, so off by default.
+            list.Check("PhobosVehicleSystems_SettingContractSiteDanger".Translate(), ref s.contractSiteDanger, d.contractSiteDanger,
+                "PhobosVehicleSystems_SettingContractSiteDangerDesc".Translate());
+        }
     }
 
     static void DrawDisplay(SettingsList list)
@@ -1392,14 +1440,20 @@ public class VehicleSystemsMod : SettingsBookMod
         // Stories (Framework 0.181.0; docs/development/vehicle-emergent-play.md): what a vehicle's life leaves for the player to read.
         list.Section("PhobosVehicleSystems_SectionStories".Translate());
         list.Check("PhobosVehicleSystems_SettingTripLetters".Translate(), ref s.tripLetters, d.tripLetters, "PhobosVehicleSystems_SettingTripLettersDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingExhaustIndoors".Translate(), ref s.exhaustIndoors, d.exhaustIndoors, "PhobosVehicleSystems_SettingExhaustIndoorsDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingHullsStay".Translate(), ref s.hullsStay, d.hullsStay, "PhobosVehicleSystems_SettingHullsStayDesc".Translate());
-        list.Check("PhobosVehicleSystems_SettingLostConvoysStay".Translate(), ref s.lostConvoysStay, d.lostConvoysStay, "PhobosVehicleSystems_SettingLostConvoysStayDesc".Translate());
-        // Depots (Framework 0.200.0; docs/development/vehicle-depots.md): what time does to fuel left out, each pressure its own setting.
-        list.Section("PhobosDepot_SettingsSection".Translate());
-        list.Check("PhobosDepot_SettingWeather".Translate(), ref s.depotWeather, d.depotWeather, "PhobosDepot_SettingWeatherDesc".Translate());
-        list.Check("PhobosDepot_SettingFuelAgeing".Translate(), ref s.depotFuelAgeing, d.depotFuelAgeing, "PhobosDepot_SettingFuelAgeingDesc".Translate());
-        list.Check("PhobosDepot_SettingHostile".Translate(), ref s.depotHostileNeighbours, d.depotHostileNeighbours, "PhobosDepot_SettingHostileDesc".Translate());
+    }
+
+    static void DrawSteamElectric(SettingsList list)
+    {
+        VehicleSystemsSettings s = Settings, d = Defaults;
+        list.Section("PhobosVehicleSystems_SectionSteam".Translate());
+        list.Check("PhobosVehicleSystems_SettingRealisticFeedWater".Translate(), ref s.realisticFeedWater, d.realisticFeedWater, "PhobosVehicleSystems_SettingRealisticFeedWaterDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingBoilerExplosions".Translate(), ref s.boilerExplosions, d.boilerExplosions, "PhobosVehicleSystems_SettingBoilerExplosionsDesc".Translate());
+        list.Warning(s.boilerExplosions ? "PhobosVehicleSystems_BoilerExplosionsWarning".Translate().ToString() : null);
+        list.Section("PhobosVehicleSystems_SectionElectric".Translate());
+        list.Check("PhobosVehicleSystems_SettingBatteryFires".Translate(), ref s.batteryFires, d.batteryFires, "PhobosVehicleSystems_SettingBatteryFiresDesc".Translate());
+        list.Warning(s.batteryFires ? "PhobosVehicleSystems_BatteryFiresWarning".Translate().ToString() : null);
+        list.Check("PhobosVehicleSystems_SettingElectricLightning".Translate(), ref s.electricLightning, d.electricLightning,
+            "PhobosVehicleSystems_SettingElectricLightningDesc".Translate(), restart: true);
     }
 
     /// <summary>The command bar (Framework 0.1035.0; the owner's settings card of 31 Dec 2026: "One choice per group, plus pins").</summary>

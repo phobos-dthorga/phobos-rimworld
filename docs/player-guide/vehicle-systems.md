@@ -221,7 +221,7 @@ The [Talus, Kelly and Datum](ore-trucks.md), the [excavator](excavator.md) and t
 - **Hot oil, a clogged filter or low oil slow the work.** Too hot or blocked, it rests until the oil cools or a mechanic services it.
 - **A worn hose weeps, then bursts.** The oil puddles beside the machine **and can catch fire**.
 - **A hydraulic service does the whole job**: oil, filter and hoses.
-- Two settings (D'thorga Framework, General): **How hard hydraulics run** (as built, half or twice) and **Oil from a burst hose** (a puddle that burns,
+- Two settings (D'thorga Framework, Machines and power): **How hard hydraulics run** (as built, half or twice) and **Oil from a burst hose** (a puddle that burns,
   one only to clean up, or none).
 
 ## Services and top-ups
@@ -449,7 +449,17 @@ How the systems work underneath, for the curious, is in the reference pages: [en
 drivetrain](../development/systems/engines-and-drivetrain.md), [power and machines](../development/systems/power-and-machines.md)
 and [vehicle damage](../development/systems/vehicle-damage.md).
 
+## Different from vanilla
+
+| With Vehicle Framework alone | Here |
+| --- | --- |
+| A vehicle with fuel goes | It also wants a charged battery, an engine that is not too hot, and parts that still work |
+| Nothing wears by driving | Tyres, brakes, belts and the engine wear, and a service puts them right |
+| Parked, it waits for ever | Parked with its lights and radios on, it switches them off one by one to keep enough to start |
+
 <!-- guide covers: PhobosVehicles_TyreSet, PhobosVehicles_TrackSet, PhobosVehicles_BrakePadSet, PhobosVehicles_ClutchKit, PhobosVehicles_ServiceKit, PhobosVehicles_DriveBelt, PhobosVehicles_HotSectionKit at services-and-top-ups -->
 <!-- guide covers: PhobosVehicleSystems_JumpStartKit at jump-starting -->
-<!-- guide covers: PhobosVehicleSystems_BoosterPack at booster-packs -->
+<!-- guide covers: PhobosVehicleSystems_BoosterPack, PhobosResearch_BoosterPacks at booster-packs -->
 <!-- guide covers: PhobosVehicleHookUp at charging-from-the-grid -->
+<!-- guide covers: PhobosResearch_VehicleElectrics at batteries-and-charging -->
+<!-- guide covers: PhobosResearch_Turbines at special-engines -->

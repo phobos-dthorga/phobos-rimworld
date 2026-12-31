@@ -4,14 +4,111 @@
        2026). The settings are registered in MedicalMod.RegisterSetup; how much its equipment shows is D'thorga Framework's question for every
        mod. -->
 
+  <!-- How much doctors decide by themselves (slice wz-s4; the owner's card of 31 Dec 2026, "Four presets"). The Triage settings page shows the
+       same answers as presets, from here. Which setting each one sets, beyond what the card said, is the agent's, for the owner to revise. -->
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_MedicalTriage</defName>
-    <label>How far may doctors go without your orders?</label>
-    <description>For your colonists, unless you set someone on their own. Operations the doctors queue appear in the list like any other and are withdrawn once the condition is gone.</description>
+    <defName>PhobosSetupQ_MedicalDoctors</defName>
+    <label>How much may doctors decide without your orders?</label>
+    <description>Operations, and new parts from your stock. What they order stands in the operations list like your own, and goes once it is not needed. Each person has buttons of their own too.</description>
     <topic>PhobosSetupTopic_Health</topic>
     <order>10</order>
     <main>true</main>
-    <setting>medical.triageColonists</setting>
+    <answers>
+      <li>
+        <key>orders</key>
+        <label>Only on my orders</label>
+        <description>Doctors tend people and give medicine. Nobody is operated on until you say so.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>medical.triageColonists</setting><value>None</value></li>
+          <li><setting>medical.triageSlaves</setting><value>None</value></li>
+          <li><setting>medical.triagePrisoners</setting><value>None</value></li>
+          <li><setting>medical.triageGuests</setting><value>None</value></li>
+          <li><setting>medical.partsColonists</setting><value>Off</value></li>
+          <li><setting>medical.partsSlaves</setting><value>Off</value></li>
+          <li><setting>medical.partsPrisoners</setting><value>Off</value></li>
+          <li><setting>medical.partsGuests</setting><value>Off</value></li>
+          <li><setting>medical.healerSerum</setting><value>false</value></li>
+          <li><setting>medical.strainMode</setting><value>Off</value></li>
+          <li><setting>medical.addictionMode</setting><value>Off</value></li>
+          <li><setting>medical.oldWoundsMode</setting><value>Off</value></li>
+          <li><setting>medical.missingPartMode</setting><value>Off</value></li>
+          <li><setting>medical.reservoirMode</setting><value>Off</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>life</key>
+        <label>To save a life</label>
+        <description>They operate on your colonists, slaves and prisoners when a condition would kill them. For a guest they wait for you.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>medical.triageColonists</setting><value>LifeSaving</value></li>
+          <li><setting>medical.triageSlaves</setting><value>LifeSaving</value></li>
+          <li><setting>medical.triagePrisoners</setting><value>LifeSaving</value></li>
+          <li><setting>medical.triageGuests</setting><value>None</value></li>
+          <li><setting>medical.partsColonists</setting><value>Off</value></li>
+          <li><setting>medical.partsSlaves</setting><value>Off</value></li>
+          <li><setting>medical.partsPrisoners</setting><value>Off</value></li>
+          <li><setting>medical.partsGuests</setting><value>Off</value></li>
+          <li><setting>medical.healerSerum</setting><value>false</value></li>
+          <li><setting>medical.strainMode</setting><value>Off</value></li>
+          <li><setting>medical.addictionMode</setting><value>Off</value></li>
+          <li><setting>medical.oldWoundsMode</setting><value>Off</value></li>
+          <li><setting>medical.missingPartMode</setting><value>Off</value></li>
+          <li><setting>medical.reservoirMode</setting><value>Off</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>whole</key>
+        <label>Keep people whole</label>
+        <description>Any repair for colonists and slaves; a prisoner's life or limb, and a guest's life. A colonist or slave whose part is gone or failing, such as an eye with a cataract, gets a new one, up to bionic.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>medical.triageColonists</setting><value>AnyRepair</value></li>
+          <li><setting>medical.triageSlaves</setting><value>AnyRepair</value></li>
+          <li><setting>medical.triagePrisoners</setting><value>LifeSavingAndCrippling</value></li>
+          <li><setting>medical.triageGuests</setting><value>LifeSaving</value></li>
+          <li><setting>medical.partsColonists</setting><value>Failing</value></li>
+          <li><setting>medical.partsSlaves</setting><value>Failing</value></li>
+          <li><setting>medical.partsPrisoners</setting><value>Off</value></li>
+          <li><setting>medical.partsGuests</setting><value>Off</value></li>
+          <li><setting>medical.gradeColonists</setting><value>Bionic</value></li>
+          <li><setting>medical.gradeSlaves</setting><value>Bionic</value></li>
+          <li><setting>medical.partsAtOnce</setting><value>2</value></li>
+          <li><setting>medical.healerSerum</setting><value>false</value></li>
+          <li><setting>medical.strainMode</setting><value>Off</value></li>
+          <li><setting>medical.addictionMode</setting><value>Off</value></li>
+          <li><setting>medical.oldWoundsMode</setting><value>Off</value></li>
+          <li><setting>medical.missingPartMode</setting><value>Off</value></li>
+          <li><setting>medical.reservoirMode</setting><value>Off</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>everything</key>
+        <label>Take care of everything</label>
+        <description>Also better parts for healthy colonists, up to archotech, for five people at a time; medicines for old wounds, addiction and strain; and a healer serum for the dying. It uses rare stock.</description>
+        <sets>
+          <li><setting>medical.triageColonists</setting><value>AnyRepair</value></li>
+          <li><setting>medical.triageSlaves</setting><value>AnyRepair</value></li>
+          <li><setting>medical.triagePrisoners</setting><value>LifeSavingAndCrippling</value></li>
+          <li><setting>medical.triageGuests</setting><value>LifeSaving</value></li>
+          <li><setting>medical.partsColonists</setting><value>Upgrades</value></li>
+          <li><setting>medical.partsSlaves</setting><value>Failing</value></li>
+          <li><setting>medical.partsPrisoners</setting><value>Off</value></li>
+          <li><setting>medical.partsGuests</setting><value>Off</value></li>
+          <li><setting>medical.gradeColonists</setting><value>Archotech</value></li>
+          <li><setting>medical.gradeSlaves</setting><value>Bionic</value></li>
+          <li><setting>medical.partsAtOnce</setting><value>5</value></li>
+          <li><setting>medical.healerSerum</setting><value>true</value></li>
+          <li><setting>medical.strainMode</setting><value>DoctorsOnly</value></li>
+          <li><setting>medical.addictionMode</setting><value>DoctorsOnly</value></li>
+          <li><setting>medical.oldWoundsMode</setting><value>DoctorsOnly</value></li>
+          <li><setting>medical.missingPartMode</setting><value>DoctorsOnly</value></li>
+          <li><setting>medical.reservoirMode</setting><value>DoctorsOnly</value></li>
+        </sets>
+      </li>
+    </answers>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
@@ -144,39 +241,6 @@
     <whenAnswers><li><question>PhobosSetupQ_MedicalDosing</question><answers><li>true</li></answers></li></whenAnswers>
     <setting>medical.preventionMode</setting>
     <harsh>DoctorsOnly</harsh>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_MedicalTriageSlaves</defName>
-    <label>How far may doctors go for your slaves without your orders?</label>
-    <description>The default for slaves you have not set on their own.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>20</order>
-    <setting>medical.triageSlaves</setting>
-    <gentle>LifeSavingAndCrippling</gentle>
-    <harsh>None</harsh>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_MedicalTriagePrisoners</defName>
-    <label>How far may doctors go for your prisoners without your orders?</label>
-    <description>The default for prisoners you have not set on their own.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>30</order>
-    <setting>medical.triagePrisoners</setting>
-    <gentle>LifeSavingAndCrippling</gentle>
-    <harsh>None</harsh>
-  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
-
-  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
-    <defName>PhobosSetupQ_MedicalPartsColonists</defName>
-    <label>How far should doctors go with replacement parts for your colonists?</label>
-    <description>From the parts you have in stock. They can replace a part that is gone, also cure a failing one such as an eye with a cataract, and also swap healthy parts for better ones. Each person has a button of their own too.</description>
-    <topic>PhobosSetupTopic_Health</topic>
-    <order>40</order>
-    <version>2</version>
-    <setting>medical.partsColonists</setting>
-    <gentle>Missing</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>

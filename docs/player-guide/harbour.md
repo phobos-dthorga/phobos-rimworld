@@ -191,6 +191,6 @@ Every figure here (the work, the costs, the power and the rates) is a first choi
   **called**, **sailed for home** or **turned back**.
 - Moving about the harbour unmoored writes nothing.
 
-<!-- guide covers: PhobosVehicles_DryDockGate, PhobosVehicles_DockPumpSet, PhobosVehicles_DockGateSection, PhobosVehicles_DockBasin, PhobosVehicles_DockFloor at the-dry-dock -->
+<!-- guide covers: PhobosVehicles_DryDockGate, PhobosVehicles_DockPumpSet, PhobosVehicles_DockGateSection, PhobosVehicles_DockBasin, PhobosVehicles_DockFloor, PhobosResearch_DryDocks at the-dry-dock -->
 <!-- guide covers: PhobosVehicles_MooringPost at the-mooring-post -->
 <!-- guide covers: PhobosVehicles_HarbourBoard at the-harbour-board -->

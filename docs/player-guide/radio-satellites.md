@@ -26,7 +26,7 @@
    - **Unload fuel** is a button of its own, where the rocket needs propellant (with [D'thorga Chemistry](chemistry.md)). Haulers carry the
      flasks out. **While it is on, nothing comes in and nothing launches from that silo.** Switch it off to fill it again.
    - Select several silos to unload them all with one press.
-4. Press **Launch satellite**. A lap takes 6 hours at first (mod settings, Radar page, Satellites: 1½, 3, 6 or 12). Each lap its path over the ground is further west, and each day the passes come back at the same times.
+4. Press **Launch satellite**. A lap takes 6 hours at first (mod settings, Space page, Satellites: 1½, 3, 6 or 12). Each lap its path over the ground is further west, and each day the passes come back at the same times.
 
 **Select it on the world map** to see whom it hears now and when it next passes your homes. **Show passes** lists them all.
 
@@ -220,10 +220,10 @@ satellites** (after communications satellites), make one at the fabrication benc
     **It starts a war with them, and hurts trade in orbit.** "Call it off" costs 10 goodwill.
   - **With Vanilla Gravship Expanded - Chapter 2**, it also strikes the warplatforms and ships that come after your gravship. Order it while they are
     still on their way, and the missile leaves when they come. One seldom ends the attack.
-  - Settings (Radar page): **Missiles may strike places in orbit**, on; **Everyone hears of a strike on a peaceful place in orbit**, off.
+  - Settings (Space page): **Missiles may strike places in orbit**, on; **Everyone hears of a strike on a peaceful place in orbit**, off.
 - **Keep people clear of the launcher**: its missile lights in the tube and burns and stuns anyone within the ring drawn when it is
   selected. **The missile silo upgrade** (Upgrades) throws the missile out cold, so it harms no one. The settings **Launch smoke** and
-  **Launch backblasts hurt people** are D'thorga Framework's, on its General page.
+  **Launch backblasts hurt people** are D'thorga Framework's, on its Fire, gas and launches page.
 - **The setting "Hostile satellites aim raids"** (Satellites, on by default) turns the aiming off; they then only watch.
 - **With "Orbital objects are found only by radar" on**, you learn of one only when a surveillance radar finds it.
 - **The setting "Other factions launch recon satellites"** (Satellites, on by default) stops new launches.
@@ -318,9 +318,11 @@ satellite may carry all three, and its picture shows the radar first, then the i
 - **With Hard Burn it stays still**, over the place it parked, whatever that setting says: Hard Burn's stations and fights lie at fixed places beside it.
 - It calls factions on the ground beneath it, and convoys there reach it. Far HF stations are heard only on the ground.
 
-<!-- guide covers: PhobosRadio_Satellite*, PhobosRadio_LaunchSilo, PhobosRadio_RocketTelemetryRadio -->
-<!-- guide covers: PhobosRadio_SatelliteRecon* at recon-pictures -->
-<!-- guide covers: PhobosRadio_TrackingBeam* at antennas-for-the-sky -->
+<!-- guide covers: PhobosRadio_Satellite*, PhobosRadio_LaunchSilo, PhobosRadio_RocketTelemetryRadio, PhobosRadio_GeoSatellites -->
+<!-- guide covers: PhobosRadio_SatelliteRecon*, PhobosRadio_ReconSatellites at recon-pictures -->
+<!-- guide covers: PhobosRadio_TrackingBeam*, PhobosRadio_AdaptiveArrays at antennas-for-the-sky -->
 <!-- guide covers: PhobosRadio_SkyAntenna*, PhobosRadio_BounceArray, PhobosRadio_SatelliteDish at antennas-for-the-sky -->
 <!-- guide covers: PhobosRadio_SatelliteManpack, PhobosRadio_HandBeam at on-the-road -->
 <!-- guide covers: PhobosRadio_SatelliteDazzler, PhobosRadio_SatelliteMissile, PhobosRadio_SatelliteMissileLauncher at other-factions-satellites -->
+<!-- guide covers: PhobosRadio_BigDishSatellites, PhobosRadio_LaserLinks at which-satellite-to-launch -->
+<!-- guide covers: PhobosRadio_ReconHeat, PhobosRadio_ReconRadar, PhobosRadio_ReconSignals at payloads-heat-radar-and-listening -->

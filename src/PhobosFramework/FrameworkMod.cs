@@ -442,7 +442,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1038.0";
+    public const string ModVersion = "0.1039.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -750,11 +750,16 @@ public class FrameworkMod : SettingsBookMod
     {
         SettingsPages.Join(this)
             .Add(new SettingsPage("general", 0f, () => "PhobosFramework_PageGeneral".Translate(), DrawGeneral))
+            .Add(new SettingsPage("machines", 2f, () => "PhobosFramework_PageMachines".Translate(), DrawMachines))
+            .Add(new SettingsPage("world", 4f, () => "PhobosFramework_PageWorld".Translate(), DrawWorldMap))
+            .Add(new SettingsPage("dangers", 6f, () => "PhobosFramework_PageDangers".Translate(), DrawDangers))
+            .Add(new SettingsPage("fields", 8f, () => "PhobosFramework_PageFields".Translate(), DrawFields))
             .Add(new SettingsPage("logs", 10f, () => "PhobosFramework_PageLogs".Translate(), DrawLogs))
             .Add(new SettingsPage("verbose", 20f, () => "PhobosFramework_PageVerbose".Translate(), DrawVerbose))
             .Add(new SettingsPage("testing", 30f, () => "PhobosFramework_PageTesting".Translate(), DrawTesting));
     }
 
+    /// <summary>The first page: what opens our windows, and how they look, sound and speak up.</summary>
     static void DrawGeneral(SettingsList list)
     {
         FrameworkSettings s = Settings;
@@ -768,32 +773,52 @@ public class FrameworkMod : SettingsBookMod
             "PhobosFramework_SettingOfferColonySetupDesc".Translate());
         list.Check("PhobosFramework_SettingFirstStepsLetter".Translate(), ref s.firstStepsLetter, Defaults.firstStepsLetter,
             "PhobosFramework_SettingFirstStepsLetterDesc".Translate());
-        list.Section("PhobosFramework_SectionGases".Translate());
-        list.Check("PhobosFramework_SettingFiresGiveCarbonMonoxide".Translate(), ref s.firesGiveCarbonMonoxide, Defaults.firesGiveCarbonMonoxide,
-            "PhobosFramework_SettingFiresGiveCarbonMonoxideDesc".Translate());
-        list.Check("PhobosFramework_SettingKeepOutOfBadAir".Translate(), ref s.keepOutOfBadAir, Defaults.keepOutOfBadAir,
-            "PhobosFramework_SettingKeepOutOfBadAirDesc".Translate());
-        list.Check("PhobosFramework_SettingFiresNeedAir".Translate(), ref s.firesNeedAir, Defaults.firesNeedAir,
-            "PhobosFramework_SettingFiresNeedAirDesc".Translate());
-        list.Check("PhobosFramework_SettingFlareUps".Translate(), ref s.flareUps, Defaults.flareUps,
-            "PhobosFramework_SettingFlareUpsDesc".Translate(), enabled: s.firesNeedAir && s.firesGiveCarbonMonoxide);
+        list.Section("PhobosFramework_SectionWindows".Translate());
+        list.Check("PhobosFramework_SettingMarkWhatIsNew".Translate(), ref s.markWhatIsNew, Defaults.markWhatIsNew, "PhobosFramework_SettingMarkWhatIsNewDesc".Translate());
+        list.Section("PhobosFramework_SectionColonists".Translate());
+        list.Check("PhobosFramework_SettingNoticePickUpLoops".Translate(), ref s.noticePickUpLoops, Defaults.noticePickUpLoops,
+            "PhobosFramework_SettingNoticePickUpLoopsDesc".Translate(Rules.LoopWatchRule.TurnsForLoop.Named("TURNS")));
+        if (ModsConfig.AnomalyActive)
+            list.Check("PhobosFramework_SettingDuplicatesNotice".Translate(), ref s.duplicatesNotice, Defaults.duplicatesNotice,
+                "PhobosFramework_SettingDuplicatesNoticeDesc".Translate());
+        list.Section("PhobosFramework_SectionMail".Translate());
+        list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,
+            most => "PhobosFramework_MostMailKeptOption".Translate(most.ToString("N0").Named("MOST")), null, "PhobosFramework_SettingMostMailKeptDesc".Translate());
+        // Every promise is made in Signals and Society's letters.
+        if (OptionalMods.IsActive(OptionalMods.RadioFramework))
+            list.Check("PhobosFramework_SettingMailPromisesBreak".Translate(), ref s.mailPromisesBreak, Defaults.mailPromisesBreak, "PhobosFramework_SettingMailPromisesBreakDesc".Translate());
+        if (!Correspondence.CorrespondenceSwitches.ShownElsewhere) Correspondence.CorrespondenceSwitches.Draw(list);
+        // Framework 0.806.0 (slice fx-s6): how buildings' visual effects are drawn, as "Vehicle effects" is for vehicles.
+        list.Section("PhobosFramework_SectionEffects".Translate());
+        list.Radio("PhobosFramework_SettingBuildingEffects".Translate(), ref s.buildingEffects, Defaults.buildingEffects, (FxLevel[])System.Enum.GetValues(typeof(FxLevel)),
+            level => ("PhobosFramework_BuildingEffects" + level).Translate(), level => ("PhobosFramework_BuildingEffects" + level + "Desc").Translate(),
+            "PhobosFramework_SettingBuildingEffectsDesc".Translate());
+        list.Section("PhobosFramework_SectionSound".Translate());
+        bool louder = list.Slider("PhobosFramework_SettingSoundVolume".Translate(SoundVolumeRule.Percent(s.soundVolume).Named("PERCENT")), ref s.soundVolume,
+                Defaults.soundVolume, 0f, SoundVolumeRule.MaxFactor,
+                "PhobosFramework_SettingSoundVolumeDesc".Translate(SoundVolumeRule.Percent(SoundVolumeRule.MaxFactor).Named("MAX")), SoundVolumeRule.Snap);
+        louder |= list.Figures(ref s.soundVolume, SoundVolumeRule.Figures, static x => x.ToStringPercent());
+        if (louder) Sounds.PhobosSoundVolume.Apply(s.soundVolume);
+        list.Note("PhobosFramework_SoundVehiclesElsewhere".Translate());
+    }
 
+    /// <summary>Machines and what feeds them: parts, topping up, wear, power lines and standby.</summary>
+    static void DrawMachines(SettingsList list)
+    {
+        FrameworkSettings s = Settings;
         list.Section("PhobosFramework_SectionBuildCosts".Translate());
         list.Radio("PhobosFramework_SettingBillParts".Translate(), ref s.billPartsSource, Defaults.billPartsSource,
             new[] { Bills.BillPartsSource.OthersWhereInstalled, Bills.BillPartsSource.AlwaysOurs },
             source => source == Bills.BillPartsSource.AlwaysOurs ? "PhobosFramework_BillPartsOurs".Translate() : "PhobosFramework_BillPartsOthers".Translate(),
             source => source == Bills.BillPartsSource.AlwaysOurs ? "PhobosFramework_BillPartsOursDesc".Translate() : "PhobosFramework_BillPartsOthersDesc".Translate(),
             "PhobosFramework_SettingBillPartsDesc".Translate(), restart: true);
-
         list.Section("PhobosFramework_SectionTopUp".Translate());
         list.Check("PhobosFramework_SettingTopUpMachines".Translate(), ref s.topUpMachines, Defaults.topUpMachines, "PhobosFramework_SettingTopUpMachinesDesc".Translate());
-        if (s.topUpMachines)
+        using (list.Needs(s.topUpMachines, "PhobosFramework_SettingTopUpMachines".Translate()))
         {
-            list.Indent();
             list.Radio("PhobosFramework_SettingTopUpLevel".Translate(), ref s.topUpLevel, Defaults.topUpLevel,
                 (TopUpLevel[])System.Enum.GetValues(typeof(TopUpLevel)), level => ("PhobosFramework_TopUpLevel" + level).Translate(),
                 level => ("PhobosFramework_TopUpLevel" + level + "Desc").Translate(), "PhobosFramework_SettingTopUpLevelDesc".Translate());
-            list.Outdent();
         }
         // Only with a mod whose drones have a recall (Framework 0.1038.0): without one, neither row does anything.
         if (Recall.Recalls.KindCount > 0)
@@ -801,23 +826,19 @@ public class FrameworkMod : SettingsBookMod
             list.Check("PhobosFramework_SettingRecallInTime".Translate(), ref s.recallInTime, Defaults.recallInTime, "PhobosFramework_SettingRecallInTimeDesc".Translate());
             list.Check("PhobosFramework_SettingReclaimWrecks".Translate(), ref s.reclaimWrecks, Defaults.reclaimWrecks, "PhobosFramework_SettingReclaimWrecksDesc".Translate());
         }
-
+        list.Section("PhobosFramework_SectionPlants".Translate());
         // Always shown: the Framework's own line transformer breaks down.
         list.Check("PhobosFramework_SettingBreakdownsByUse".Translate(), ref s.breakdownsByUse, Defaults.breakdownsByUse, "PhobosFramework_SettingBreakdownsByUseDesc".Translate());
-
         // Only where some mod brings such machines (D'thorga Chemistry, or a building on the machine model), or vehicles, whose wear it
         // covers too (Framework 0.627.0).
         if (Plants.PlantNetworks.Part is { AnyPlant: true } || OptionalMods.IsActive(OptionalMods.VehicleFramework) || Machines.MachineKinds.Any)
         {
-            list.Section("PhobosFramework_SectionPlants".Translate());
             list.Check("PhobosFramework_SettingPlantPartsWear".Translate(), ref s.plantPartsWear, Defaults.plantPartsWear, "PhobosFramework_SettingPlantPartsWearDesc".Translate());
-            if (s.plantPartsWear)
+            using (list.Needs(s.plantPartsWear, "PhobosFramework_SettingPlantPartsWear".Translate()))
             {
-                list.Indent();
                 list.Radio("PhobosFramework_SettingPlantWearPace".Translate(), ref s.plantWearPace, Defaults.plantWearPace, PlantWearPaces,
                     pace => (pace < 1f ? "PhobosFramework_PlantWearSlow" : pace > 1f ? "PhobosFramework_PlantWearFast" : "PhobosFramework_PlantWearNormal").Translate(),
                     null, "PhobosFramework_SettingPlantWearPaceDesc".Translate());
-                list.Outdent();
             }
             // Framework 0.1036.0 (HM342): only where there is a works, and computers to run it from.
             if (Plants.PlantNetworks.Part is { AnyPlant: true })
@@ -855,89 +876,6 @@ public class FrameworkMod : SettingsBookMod
                     (Computing.StoreFull[])System.Enum.GetValues(typeof(Computing.StoreFull)), x => ("PhobosFramework_StoreFull" + x).Translate(),
                     x => ("PhobosFramework_StoreFull" + x + "Desc").Translate(), "PhobosFramework_SettingStoreFullDesc".Translate());
         }
-
-        // Dispatches, territory and the skies are the Framework's world part's (Framework 0.957.0; docs/development/framework-homes.md, slice fh-s6), which
-        // loads only while Vehicle Framework, D'thorga Signals and Society or D'thorga Industry is active: without it nothing reads these settings, so
-        // they are not shown (the agent's choice, after the owner's card fh-line-settings of 28 Dec 2026 hid two power line settings the same way).
-        // The merchants' introductions are the core's (every mod's goods are sold through them), so that one setting is always shown, in its old place.
-        list.Section("PhobosFramework_SectionDispatches".Translate());
-        if (World != null)
-        {
-            list.Check("PhobosFramework_SettingRescues".Translate(), ref s.rescues, Defaults.rescues, "PhobosFramework_SettingRescuesDesc".Translate());
-            if (s.rescues)
-            {
-                list.Indent();
-                list.Check("PhobosFramework_SettingRescueMechanics".Translate(), ref s.rescueMechanics, Defaults.rescueMechanics, "PhobosFramework_SettingRescueMechanicsDesc".Translate());
-                list.Outdent();
-            }
-            list.Check("PhobosFramework_SettingBeatenRaidsWeaken".Translate(), ref s.beatenRaidsWeaken, Defaults.beatenRaidsWeaken,
-                "PhobosFramework_SettingBeatenRaidsWeakenDesc".Translate(((int)Rules.TownLossRule.RecoverDays).Named("DAYS"),
-                    ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
-            list.Check("PhobosFramework_SettingFactionsPlanAttacks".Translate(), ref s.factionsPlanAttacks, Defaults.factionsPlanAttacks,
-                "PhobosFramework_SettingFactionsPlanAttacksDesc".Translate());
-        }
-        list.Check("PhobosFramework_SettingMerchantIntroductions".Translate(), ref s.merchantIntroductions, Defaults.merchantIntroductions,
-            "PhobosFramework_SettingMerchantIntroductionsDesc".Translate());
-        if (World is { } world)
-        {
-            list.Check("PhobosFramework_SettingLandShapesTowns".Translate(), ref s.landShapesTowns, Defaults.landShapesTowns, "PhobosFramework_SettingLandShapesTownsDesc".Translate());
-            if (s.landShapesTowns)
-            {
-                list.Indent();
-                list.Check("PhobosFramework_SettingLandShapesRunningWorlds".Translate(), ref s.landShapesRunningWorlds, Defaults.landShapesRunningWorlds,
-                    "PhobosFramework_SettingLandShapesRunningWorldsDesc".Translate());
-                list.Outdent();
-            }
-
-            // Framework 0.695.0: territory (docs/development/territories.md, TE8 and its settings).
-            list.Section("PhobosFramework_SectionTerritory".Translate());
-            if (list.Check("PhobosFramework_SettingFactionsHoldLand".Translate(), ref s.factionsHoldLand, Defaults.factionsHoldLand, "PhobosFramework_SettingFactionsHoldLandDesc".Translate()))
-                World?.TerritoryStale();
-            if (s.factionsHoldLand)
-            {
-                list.Indent();
-                list.Check("PhobosFramework_SettingShowTerritory".Translate(), ref s.showTerritory, Defaults.showTerritory, "PhobosFramework_SettingShowTerritoryDesc".Translate());
-                if (s.showTerritory)
-                    list.Radio("PhobosFramework_SettingTerritoryShading".Translate(), ref s.territoryShading, Defaults.territoryShading, TerritoryShadings,
-                        shading => shading.ToStringPercent(), null, "PhobosFramework_SettingTerritoryShadingDesc".Translate());
-                TerritoryFigures crossing = world.Territory;
-                list.Check("PhobosFramework_SettingCrossingSlowed".Translate(), ref s.crossingSlowed, Defaults.crossingSlowed,
-                    "PhobosFramework_SettingCrossingSlowedDesc".Translate(crossing.crossingSlower.ToStringPercent().Named("SHARE"),
-                        crossing.borderWaitHours.ToString("0.#").Named("HOURS")));
-                // Only vehicles go to sea.
-                if (OptionalMods.IsActive("SmashPhil.VehicleFramework"))
-                    list.Check("PhobosFramework_SettingBoatsHeld".Translate(), ref s.boatsHeld, Defaults.boatsHeld, "PhobosFramework_SettingBoatsHeldDesc".Translate());
-                list.Outdent();
-            }
-            list.Check("PhobosFramework_SettingTravellersLoseWay".Translate(), ref s.travellersLoseWay, Defaults.travellersLoseWay,
-                "PhobosFramework_SettingTravellersLoseWayDesc".Translate(world.WayLossMost.ToStringPercent().Named("SHARE")));
-
-            list.Section("PhobosFramework_SectionSkies".Translate());
-            list.Check("PhobosFramework_SettingHelpersShotDown".Translate(), ref s.helpersShotDown, Defaults.helpersShotDown, "PhobosFramework_SettingHelpersShotDownDesc".Translate());
-            if (s.helpersShotDown)
-            {
-                list.Indent();
-                list.Check("PhobosFramework_SettingCrashEnemies".Translate(), ref s.crashEnemies, Defaults.crashEnemies, "PhobosFramework_SettingCrashEnemiesDesc".Translate());
-                list.Outdent();
-            }
-            if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
-            {
-                list.Check("PhobosFramework_SettingAircraftShotAt".Translate(), ref s.aircraftShotAt, Defaults.aircraftShotAt, "PhobosFramework_SettingAircraftShotAtDesc".Translate());
-                if (s.aircraftShotAt)
-                {
-                    list.Indent();
-                    list.Check("PhobosFramework_SettingCrewlessIgnoreDefences".Translate(), ref s.crewlessIgnoreDefences, Defaults.crewlessIgnoreDefences,
-                        "PhobosFramework_SettingCrewlessIgnoreDefencesDesc".Translate());
-                    if (!s.crewlessIgnoreDefences)
-                        list.Radio("PhobosFramework_SettingCrewlessRisk".Translate(), ref s.crewlessRiskPercent, Defaults.crewlessRiskPercent, FrameworkSettings.CrewlessRiskChoices,
-                            percent => "PhobosFramework_CrewlessRiskOption".Translate(percent.Named("PERCENT")), null, "PhobosFramework_SettingCrewlessRiskDesc".Translate());
-                    list.Outdent();
-                }
-            }
-            if (world.SkiesInUse)
-                list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
-        }
-
         list.Section("PhobosFramework_SectionPowerLines".Translate());
         list.Check("PhobosFramework_SettingPowerLinesWear".Translate(), ref s.powerLinesWear, Defaults.powerLinesWear, "PhobosFramework_SettingPowerLinesWearDesc".Translate());
         // Fire and tapping are the power lines' alone, which D'thorga Signals and Society brings (Framework 0.956.0), so they are shown only with it
@@ -948,29 +886,19 @@ public class FrameworkMod : SettingsBookMod
         list.Check("PhobosFramework_SettingPowerLinesCut".Translate(), ref s.powerLinesCut, Defaults.powerLinesCut, "PhobosFramework_SettingPowerLinesCutDesc".Translate());
         if (powerLines)
             list.Check("PhobosFramework_SettingPowerLinesTapped".Translate(), ref s.powerLinesTapped, Defaults.powerLinesTapped, "PhobosFramework_SettingPowerLinesTappedDesc".Translate());
-
-        // Only where some mod brings such instruments (D'thorga Weather).
-        if (Forecasts.WeatherInstruments.Exist)
-        {
-            list.Section("PhobosFramework_SectionWeather".Translate());
-            list.Radio("PhobosFramework_SettingWeatherCard".Translate(), ref s.weatherCard, Defaults.weatherCard,
-                (Forecasts.WeatherCardPlace[])System.Enum.GetValues(typeof(Forecasts.WeatherCardPlace)), place => ("PhobosFramework_WeatherCard" + place).Translate(), null,
-                "PhobosFramework_SettingWeatherCardDesc".Translate());
-            list.Check("PhobosFramework_SettingFrostWarnings".Translate(), ref s.frostWarnings, Defaults.frostWarnings, "PhobosFramework_SettingFrostWarningsDesc".Translate());
-            list.Check("PhobosFramework_SettingSowingLetters".Translate(), ref s.sowingLetters, Defaults.sowingLetters, "PhobosFramework_SettingSowingLettersDesc".Translate());
-        }
-
         list.Section("PhobosFramework_SectionStandby".Translate());
         if (Power.StandbyKinds.OtherModActive != null) list.Note("PhobosFramework_StandbyOtherMod".Translate(Power.StandbyKinds.OtherModActive.Named("MOD")));
         list.Check("PhobosFramework_SettingStandbyPower".Translate(), ref s.standbyPower, Defaults.standbyPower,
             "PhobosFramework_SettingStandbyPowerDesc".Translate(Rules.StandbyPowerRule.DefaultStandbyPercent.Named("PERCENT")));
-        if (s.standbyPower)
+        using (list.Needs(s.standbyPower, "PhobosFramework_SettingStandbyPower".Translate()))
         {
-            list.Indent();
             list.Check("PhobosFramework_SettingStandbyLights".Translate(), ref s.standbyLights, Defaults.standbyLights,
                 "PhobosFramework_SettingStandbyLightsDesc".Translate());
-            list.Check("PhobosFramework_SettingStandbyAnimalsLight".Translate(), ref s.standbyAnimalsLight, Defaults.standbyAnimalsLight,
-                "PhobosFramework_SettingStandbyAnimalsLightDesc".Translate(), enabled: s.standbyLights);
+            using (list.Needs(s.standbyLights, "PhobosFramework_SettingStandbyLights".Translate()))
+            {
+                list.Check("PhobosFramework_SettingStandbyAnimalsLight".Translate(), ref s.standbyAnimalsLight, Defaults.standbyAnimalsLight,
+                    "PhobosFramework_SettingStandbyAnimalsLightDesc".Translate());
+            }
             list.Check("PhobosFramework_SettingStandbyMachines".Translate(), ref s.standbyMachines, Defaults.standbyMachines,
                 "PhobosFramework_SettingStandbyMachinesDesc".Translate());
             list.Check("PhobosFramework_SettingStandbyOthers".Translate(), ref s.standbyOthers, Defaults.standbyOthers,
@@ -980,16 +908,107 @@ public class FrameworkMod : SettingsBookMod
             list.Radio("PhobosFramework_SettingStandbyPercent".Translate(), ref s.standbyPercent, Defaults.standbyPercent,
                 Rules.StandbyPowerRule.StandbyPercents, percent => "PhobosFramework_StandbyPercentOption".Translate(percent.Named("PERCENT")),
                 null, "PhobosFramework_SettingStandbyPercentDesc".Translate());
-            list.Outdent();
         }
+    }
 
-        list.Section("PhobosFramework_SectionFields".Translate());
-        if (list.Check("PhobosFramework_SettingRainSoaksFields".Translate(), ref s.rainSoaksFields, Defaults.rainSoaksFields,
-                "PhobosFramework_SettingRainSoaksFieldsDesc".Translate(Environment.RainSoakedFields.SoakedFactor.ToString("0.#").Named("FACTOR"))))
+    /// <summary>What other factions do, the land they hold and the skies over the world map.</summary>
+    static void DrawWorldMap(SettingsList list)
+    {
+        FrameworkSettings s = Settings;
+        // Dispatches, territory and the skies are the Framework's world part's (Framework 0.957.0; docs/development/framework-homes.md, slice fh-s6), which
+        // loads only while Vehicle Framework, D'thorga Signals and Society or D'thorga Industry is active: without it nothing reads these settings, so
+        // they are not shown (the agent's choice, after the owner's card fh-line-settings of 28 Dec 2026 hid two power line settings the same way).
+        // The merchants' introductions are the core's (every mod's goods are sold through them), so that one setting is always shown, in its old place.
+        list.Section("PhobosFramework_SectionDispatches".Translate());
+        if (World != null)
         {
-            Environment.RainSoakedFields.Apply();
+            list.Check("PhobosFramework_SettingRescues".Translate(), ref s.rescues, Defaults.rescues, "PhobosFramework_SettingRescuesDesc".Translate());
+            using (list.Needs(s.rescues, "PhobosFramework_SettingRescues".Translate()))
+            {
+                list.Check("PhobosFramework_SettingRescueMechanics".Translate(), ref s.rescueMechanics, Defaults.rescueMechanics, "PhobosFramework_SettingRescueMechanicsDesc".Translate());
+            }
+            list.Check("PhobosFramework_SettingBeatenRaidsWeaken".Translate(), ref s.beatenRaidsWeaken, Defaults.beatenRaidsWeaken,
+                "PhobosFramework_SettingBeatenRaidsWeakenDesc".Translate(((int)Rules.TownLossRule.RecoverDays).Named("DAYS"),
+                    ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
+            list.Check("PhobosFramework_SettingFactionsPlanAttacks".Translate(), ref s.factionsPlanAttacks, Defaults.factionsPlanAttacks,
+                "PhobosFramework_SettingFactionsPlanAttacksDesc".Translate());
         }
+        list.Check("PhobosFramework_SettingMerchantIntroductions".Translate(), ref s.merchantIntroductions, Defaults.merchantIntroductions,
+            "PhobosFramework_SettingMerchantIntroductionsDesc".Translate());
+        if (World is not { } world) return;
+        list.Check("PhobosFramework_SettingLandShapesTowns".Translate(), ref s.landShapesTowns, Defaults.landShapesTowns, "PhobosFramework_SettingLandShapesTownsDesc".Translate());
+        using (list.Needs(s.landShapesTowns, "PhobosFramework_SettingLandShapesTowns".Translate()))
+        {
+            list.Check("PhobosFramework_SettingLandShapesRunningWorlds".Translate(), ref s.landShapesRunningWorlds, Defaults.landShapesRunningWorlds,
+                "PhobosFramework_SettingLandShapesRunningWorldsDesc".Translate());
+        }
+        // Framework 0.695.0: territory (docs/development/territories.md, TE8 and its settings).
+        list.Section("PhobosFramework_SectionTerritory".Translate());
+        if (list.Check("PhobosFramework_SettingFactionsHoldLand".Translate(), ref s.factionsHoldLand, Defaults.factionsHoldLand, "PhobosFramework_SettingFactionsHoldLandDesc".Translate()))
+            World?.TerritoryStale();
+        using (list.Needs(s.factionsHoldLand, "PhobosFramework_SettingFactionsHoldLand".Translate()))
+        {
+            list.Check("PhobosFramework_SettingShowTerritory".Translate(), ref s.showTerritory, Defaults.showTerritory, "PhobosFramework_SettingShowTerritoryDesc".Translate());
+            using (list.Needs(s.showTerritory, "PhobosFramework_SettingShowTerritory".Translate()))
+            {
+                if (s.showTerritory)
+                    list.Radio("PhobosFramework_SettingTerritoryShading".Translate(), ref s.territoryShading, Defaults.territoryShading, TerritoryShadings,
+                        shading => shading.ToStringPercent(), null, "PhobosFramework_SettingTerritoryShadingDesc".Translate());
+            }
+            TerritoryFigures crossing = world.Territory;
+            list.Check("PhobosFramework_SettingCrossingSlowed".Translate(), ref s.crossingSlowed, Defaults.crossingSlowed,
+                "PhobosFramework_SettingCrossingSlowedDesc".Translate(crossing.crossingSlower.ToStringPercent().Named("SHARE"),
+                    crossing.borderWaitHours.ToString("0.#").Named("HOURS")));
+            // Only vehicles go to sea.
+            if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
+            {
+                list.Check("PhobosFramework_SettingBoatsHeld".Translate(), ref s.boatsHeld, Defaults.boatsHeld, "PhobosFramework_SettingBoatsHeldDesc".Translate());
+            }
+        }
+        list.Check("PhobosFramework_SettingTravellersLoseWay".Translate(), ref s.travellersLoseWay, Defaults.travellersLoseWay,
+            "PhobosFramework_SettingTravellersLoseWayDesc".Translate(world.WayLossMost.ToStringPercent().Named("SHARE")));
+        list.Section("PhobosFramework_SectionSkies".Translate());
+        list.Check("PhobosFramework_SettingHelpersShotDown".Translate(), ref s.helpersShotDown, Defaults.helpersShotDown, "PhobosFramework_SettingHelpersShotDownDesc".Translate());
+        using (list.Needs(s.helpersShotDown, "PhobosFramework_SettingHelpersShotDown".Translate()))
+        {
+            list.Check("PhobosFramework_SettingCrashEnemies".Translate(), ref s.crashEnemies, Defaults.crashEnemies, "PhobosFramework_SettingCrashEnemiesDesc".Translate());
+        }
+        if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
+        {
+            list.Check("PhobosFramework_SettingAircraftShotAt".Translate(), ref s.aircraftShotAt, Defaults.aircraftShotAt, "PhobosFramework_SettingAircraftShotAtDesc".Translate());
+            using (list.Needs(s.aircraftShotAt, "PhobosFramework_SettingAircraftShotAt".Translate()))
+            {
+                list.Check("PhobosFramework_SettingCrewlessIgnoreDefences".Translate(), ref s.crewlessIgnoreDefences, Defaults.crewlessIgnoreDefences,
+                    "PhobosFramework_SettingCrewlessIgnoreDefencesDesc".Translate());
+                // Of no use while crewless flights ignore defences altogether.
+                if (!s.crewlessIgnoreDefences)
+                    list.Radio("PhobosFramework_SettingCrewlessRisk".Translate(), ref s.crewlessRiskPercent, Defaults.crewlessRiskPercent, FrameworkSettings.CrewlessRiskChoices,
+                        percent => "PhobosFramework_CrewlessRiskOption".Translate(percent.Named("PERCENT")), null, "PhobosFramework_SettingCrewlessRiskDesc".Translate());
+            }
+        }
+        if (world.SkiesInUse)
+            list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
+    }
 
+    /// <summary>What burns, poisons, irradiates and is launched.</summary>
+    static void DrawDangers(SettingsList list)
+    {
+        FrameworkSettings s = Settings;
+        list.Section("PhobosFramework_SectionGases".Translate());
+        list.Check("PhobosFramework_SettingFiresGiveCarbonMonoxide".Translate(), ref s.firesGiveCarbonMonoxide, Defaults.firesGiveCarbonMonoxide,
+            "PhobosFramework_SettingFiresGiveCarbonMonoxideDesc".Translate());
+        list.Check("PhobosFramework_SettingKeepOutOfBadAir".Translate(), ref s.keepOutOfBadAir, Defaults.keepOutOfBadAir,
+            "PhobosFramework_SettingKeepOutOfBadAirDesc".Translate());
+        list.Check("PhobosFramework_SettingFiresNeedAir".Translate(), ref s.firesNeedAir, Defaults.firesNeedAir,
+            "PhobosFramework_SettingFiresNeedAirDesc".Translate());
+        using (list.Needs(s.firesNeedAir, "PhobosFramework_SettingFiresNeedAir".Translate()))
+        {
+            using (list.Needs(s.firesGiveCarbonMonoxide, "PhobosFramework_SettingFiresGiveCarbonMonoxide".Translate()))
+            {
+                list.Check("PhobosFramework_SettingFlareUps".Translate(), ref s.flareUps, Defaults.flareUps,
+                    "PhobosFramework_SettingFlareUpsDesc".Translate());
+            }
+        }
         list.Section("PhobosFramework_SectionRadiation".Translate());
         if (!RadiationDoses.Active) list.Note("PhobosFramework_RadiationNeedsModel".Translate());
         list.Check("PhobosFramework_SettingRadiationFromNuclear".Translate(), ref s.radiationFromNuclear, Defaults.radiationFromNuclear,
@@ -1001,25 +1020,6 @@ public class FrameworkMod : SettingsBookMod
             grade => ("PhobosFramework_CapsuleGrade" + grade + "Desc").Translate(
                 Rules.RadioisotopeRule.VeryHotCelsius.ToString("#,0").Named("DEGREES"), ((float)Rules.RadioisotopeRule.RealisticChance).ToStringPercent().Named("CHANCE")),
             "PhobosFramework_SettingCapsuleGradeDesc".Translate());
-
-        list.Section("PhobosFramework_SectionColonists".Translate());
-        list.Check("PhobosFramework_SettingNoticePickUpLoops".Translate(), ref s.noticePickUpLoops, Defaults.noticePickUpLoops,
-            "PhobosFramework_SettingNoticePickUpLoopsDesc".Translate(Rules.LoopWatchRule.TurnsForLoop.Named("TURNS")));
-        if (ModsConfig.AnomalyActive)
-            list.Check("PhobosFramework_SettingDuplicatesNotice".Translate(), ref s.duplicatesNotice, Defaults.duplicatesNotice,
-                "PhobosFramework_SettingDuplicatesNoticeDesc".Translate());
-
-        list.Section("PhobosFramework_SectionPerformance".Translate());
-        if (list.Check("PhobosFramework_SettingQuickCompLookups".Translate(), ref s.quickCompLookups, Defaults.quickCompLookups,
-                "PhobosFramework_SettingQuickCompLookupsDesc".Translate()))
-        {
-            Patching.CompLookupLock.Apply();
-        }
-        list.Check("PhobosFramework_SettingPlacesRestByThemselves".Translate(), ref s.placesRestByThemselves, Defaults.placesRestByThemselves,
-            "PhobosFramework_SettingPlacesRestByThemselvesDesc".Translate(RimWorld.GenDate.ToStringTicksToPeriod(Rules.PlaceRestRule.UnvisitedTicks).Named("PERIOD")));
-        list.Check("PhobosFramework_SettingPlacesPeopleLiveBySums".Translate(), ref s.placesPeopleLiveBySums, Defaults.placesPeopleLiveBySums,
-            "PhobosFramework_SettingPlacesPeopleLiveBySumsDesc".Translate());
-
         // Framework 0.634.0 (docs/development/launch-kit.md): the launch kit's two settings.
         list.Section("PhobosFramework_SectionLaunches".Translate());
         list.Radio("PhobosFramework_SettingLaunchSmoke".Translate(), ref s.launchSmoke, Defaults.launchSmoke,
@@ -1036,37 +1036,45 @@ public class FrameworkMod : SettingsBookMod
                 (Strikes.NuclearTownEnd[])System.Enum.GetValues(typeof(Strikes.NuclearTownEnd)), end => ("PhobosFramework_NuclearTown" + end).Translate(),
                 end => ("PhobosFramework_NuclearTown" + end + "Desc").Translate(), "PhobosFramework_SettingNuclearTownDesc".Translate());
         }
-
-        list.Section("PhobosFramework_SectionWindows".Translate());
-        list.Check("PhobosFramework_SettingMarkWhatIsNew".Translate(), ref s.markWhatIsNew, Defaults.markWhatIsNew, "PhobosFramework_SettingMarkWhatIsNewDesc".Translate());
-
-        list.Section("PhobosFramework_SectionMail".Translate());
-        list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,
-            most => "PhobosFramework_MostMailKeptOption".Translate(most.ToString("N0").Named("MOST")), null, "PhobosFramework_SettingMostMailKeptDesc".Translate());
-        // Every promise is made in Signals and Society's letters.
-        if (OptionalMods.IsActive(OptionalMods.RadioFramework))
-            list.Check("PhobosFramework_SettingMailPromisesBreak".Translate(), ref s.mailPromisesBreak, Defaults.mailPromisesBreak, "PhobosFramework_SettingMailPromisesBreakDesc".Translate());
-        if (!Correspondence.CorrespondenceSwitches.ShownElsewhere) Correspondence.CorrespondenceSwitches.Draw(list);
-
-        // Framework 0.806.0 (slice fx-s6): how buildings' visual effects are drawn, as "Vehicle effects" is for vehicles.
-        list.Section("PhobosFramework_SectionEffects".Translate());
-        list.Radio("PhobosFramework_SettingBuildingEffects".Translate(), ref s.buildingEffects, Defaults.buildingEffects, (FxLevel[])System.Enum.GetValues(typeof(FxLevel)),
-            level => ("PhobosFramework_BuildingEffects" + level).Translate(), level => ("PhobosFramework_BuildingEffects" + level + "Desc").Translate(),
-            "PhobosFramework_SettingBuildingEffectsDesc".Translate());
-
-        list.Section("PhobosFramework_SectionSound".Translate());
-        if (list.Slider("PhobosFramework_SettingSoundVolume".Translate(SoundVolumeRule.Percent(s.soundVolume).Named("PERCENT")), ref s.soundVolume,
-                Defaults.soundVolume, 0f, SoundVolumeRule.MaxFactor,
-                "PhobosFramework_SettingSoundVolumeDesc".Translate(SoundVolumeRule.Percent(SoundVolumeRule.MaxFactor).Named("MAX")), SoundVolumeRule.Clamp))
-        {
-            Sounds.PhobosSoundVolume.Apply(s.soundVolume);
-        }
-        list.Note("PhobosFramework_SoundVehiclesElsewhere".Translate());
     }
 
+    /// <summary>Fields and the weather over them.</summary>
+    static void DrawFields(SettingsList list)
+    {
+        FrameworkSettings s = Settings;
+        list.Section("PhobosFramework_SectionFields".Translate());
+        if (list.Check("PhobosFramework_SettingRainSoaksFields".Translate(), ref s.rainSoaksFields, Defaults.rainSoaksFields,
+                "PhobosFramework_SettingRainSoaksFieldsDesc".Translate(Environment.RainSoakedFields.SoakedFactor.ToString("0.#").Named("FACTOR"))))
+        {
+            Environment.RainSoakedFields.Apply();
+        }
+        // Only where some mod brings such instruments (D'thorga Weather).
+        if (Forecasts.WeatherInstruments.Exist)
+        {
+            list.Section("PhobosFramework_SectionWeather".Translate());
+            list.Radio("PhobosFramework_SettingWeatherCard".Translate(), ref s.weatherCard, Defaults.weatherCard,
+                (Forecasts.WeatherCardPlace[])System.Enum.GetValues(typeof(Forecasts.WeatherCardPlace)), place => ("PhobosFramework_WeatherCard" + place).Translate(), null,
+                "PhobosFramework_SettingWeatherCardDesc".Translate());
+            list.Check("PhobosFramework_SettingFrostWarnings".Translate(), ref s.frostWarnings, Defaults.frostWarnings, "PhobosFramework_SettingFrostWarningsDesc".Translate());
+            list.Check("PhobosFramework_SettingSowingLetters".Translate(), ref s.sowingLetters, Defaults.sowingLetters, "PhobosFramework_SettingSowingLettersDesc".Translate());
+        }
+    }
+
+    /// <summary>How fast the game runs with our mods, and what they write down.</summary>
     static void DrawLogs(SettingsList list)
     {
         FrameworkSettings s = Settings;
+        list.Section("PhobosFramework_SectionPerformance".Translate());
+        if (list.Check("PhobosFramework_SettingQuickCompLookups".Translate(), ref s.quickCompLookups, Defaults.quickCompLookups,
+                "PhobosFramework_SettingQuickCompLookupsDesc".Translate()))
+        {
+            Patching.CompLookupLock.Apply();
+        }
+        list.Check("PhobosFramework_SettingPlacesRestByThemselves".Translate(), ref s.placesRestByThemselves, Defaults.placesRestByThemselves,
+            "PhobosFramework_SettingPlacesRestByThemselvesDesc".Translate(RimWorld.GenDate.ToStringTicksToPeriod(Rules.PlaceRestRule.UnvisitedTicks).Named("PERIOD")));
+        list.Check("PhobosFramework_SettingPlacesPeopleLiveBySums".Translate(), ref s.placesPeopleLiveBySums, Defaults.placesPeopleLiveBySums,
+            "PhobosFramework_SettingPlacesPeopleLiveBySumsDesc".Translate());
+        list.Section("PhobosFramework_SectionLogFiles".Translate());
         list.Check("PhobosFramework_SettingKeepGameLogAlive".Translate(), ref s.keepGameLogAlive, Defaults.keepGameLogAlive,
             "PhobosFramework_SettingKeepGameLogAliveDesc".Translate(Rules.GameLogRule.MaxRevivals.Named("COUNT")));
         list.Check("PhobosFramework_SettingNoteOurPartInErrors".Translate(), ref s.noteOurPartInErrors, Defaults.noteOurPartInErrors,

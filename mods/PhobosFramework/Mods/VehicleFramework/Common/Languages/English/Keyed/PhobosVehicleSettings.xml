@@ -5,11 +5,15 @@
   <PhobosVehicleSettings_PageWhich>Which vehicles</PhobosVehicleSettings_PageWhich>
   <PhobosVehicleSettings_PageSystems>Systems</PhobosVehicleSettings_PageSystems>
   <PhobosVehicleSettings_PageEngines>Engines and driving</PhobosVehicleSettings_PageEngines>
-  <PhobosVehicleSettings_PageAircraft>Aircraft and sling loads</PhobosVehicleSettings_PageAircraft>
+  <PhobosVehicleSettings_PageAircraft>Aircraft: flying</PhobosVehicleSettings_PageAircraft>
+  <PhobosVehicleSettings_PageAircraftEngines>Aircraft: engines</PhobosVehicleSettings_PageAircraftEngines>
+  <PhobosVehicleSettings_PageAircraftWeapons>Aircraft: weapons, dangers</PhobosVehicleSettings_PageAircraftWeapons>
+  <PhobosVehicleSettings_PageAirdrops>Airdrops and sling loads</PhobosVehicleSettings_PageAirdrops>
   <PhobosVehicleSettings_PageSteamElectric>Steam and electric</PhobosVehicleSettings_PageSteamElectric>
   <PhobosVehicleSettings_PageDangers>Dangers and raids</PhobosVehicleSettings_PageDangers>
   <PhobosVehicleSettings_PageRepairs>Repairs, service and fittings</PhobosVehicleSettings_PageRepairs>
   <PhobosVehicleSettings_PageCrews>Cabs, camps and caravans</PhobosVehicleSettings_PageCrews>
+  <PhobosVehicleSettings_PageRemote>Remote control, contracts</PhobosVehicleSettings_PageRemote>
   <PhobosVehicleSettings_PageDisplay>Display, sound and stories</PhobosVehicleSettings_PageDisplay>
   <PhobosVehicleSettings_PageRemoving>Removing</PhobosVehicleSettings_PageRemoving>
   <PhobosVehicleSettings_Scope>Which vehicles get systems</PhobosVehicleSettings_Scope>
@@ -24,6 +28,12 @@
   <PhobosVehicleSettings_SectionLights>Lights</PhobosVehicleSettings_SectionLights>
   <PhobosVehicleSettings_SectionEffects>Effects</PhobosVehicleSettings_SectionEffects>
   <PhobosVehicleSettings_SectionFlight>Flight</PhobosVehicleSettings_SectionFlight>
+  <PhobosVehicleSettings_SectionLanding>Landing</PhobosVehicleSettings_SectionLanding>
+  <PhobosVehicleSettings_SectionEngineFailing>When an engine is damaged or fails</PhobosVehicleSettings_SectionEngineFailing>
+  <PhobosVehicleSettings_SectionEngineRunning>Starting and running</PhobosVehicleSettings_SectionEngineRunning>
+  <PhobosVehicleSettings_SectionAirWeapons>Weapons</PhobosVehicleSettings_SectionAirWeapons>
+  <PhobosVehicleSettings_SectionAirDangers>Under fire</PhobosVehicleSettings_SectionAirDangers>
+  <PhobosVehicleSettings_SectionLeftBehind>Vehicles left behind</PhobosVehicleSettings_SectionLeftBehind>
   <PhobosVehicleSettings_SectionSubmarines>Submarines</PhobosVehicleSettings_SectionSubmarines>
   <PhobosVehicleSettings_SectionOthers>Other factions</PhobosVehicleSettings_SectionOthers>
   <PhobosVehicleSettings_SectionService>Servicing</PhobosVehicleSettings_SectionService>

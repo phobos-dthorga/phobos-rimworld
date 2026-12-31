@@ -4,6 +4,18 @@ Maintained from 5 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-31 - Draft
+
+More of the guide: this mod's part of slice wz-s8 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The weather page of the D'thorga Guide says what is different from vanilla.**
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.5.1] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

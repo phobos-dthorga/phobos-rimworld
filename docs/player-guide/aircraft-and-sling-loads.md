@@ -296,7 +296,7 @@ For **aircraft that fly over the map**, yours and raiders'. **It starts on.**
 - **What a raiders' aircraft leaves**: smashed into something, nothing. Burning or too broken to fly, a hull to take apart. Whole, its people
   wreck it if any near is fit to. **If nobody can, select it, press Claim, and mend it.**
 
-**Aircraft can be shot down over a map**, in the settings under **Aircraft and sling loads**, turns it off. Then only lost engines, fuel or crew bring one down.
+**Aircraft can be shot down over a map**, in the settings under **Aircraft: weapons, dangers**, turns it off. Then only lost engines, fuel or crew bring one down.
 
 ## Carrying on a sling
 
@@ -410,6 +410,14 @@ answers claims to be flying for another faction, one the enemy is not at war wit
 - **Flares can start fires** where they land on dry grass, a setting that is off to start.
 
 How flight works underneath: [flight](../development/systems/flight.md).
+
+## Different from vanilla
+
+| With Vehicle Framework alone | Here |
+| --- | --- |
+| With fuel in the tank it can always launch | It is refused when it is too heavy for the day's heat, damaged where it matters, or blind at night or in fog |
+| Standing still costs no fuel | With a pilot aboard its engines idle, and a hover burns most of all |
+| Over a map nothing can bring it down but its own pilot | It can be shot down, and you have seconds to choose where it falls |
 
 <!-- guide covers: PhobosVehicles_AircraftStand at stands-and-coming-home -->
 <!-- guide covers: PhobosVehicleSystems_SlingSet, PhobosSlingWreck at carrying-on-a-sling -->

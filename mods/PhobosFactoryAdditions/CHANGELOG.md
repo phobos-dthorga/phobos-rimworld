@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-31 - Draft
+
+A lesson on the automated fabrication bay: this mod's part of slice wz-s7 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A lesson in the game's Learning Helper on the automated fabrication bay**: its input cells, and why it waits. It comes once you have built one, with a button to its page in the D'thorga Guide.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.23.4] - 2026-12-31 - Draft
 
 The setup wizard, looked at whole: this mod's part of slice wz-s1 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

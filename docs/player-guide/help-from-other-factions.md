@@ -308,7 +308,7 @@ fuel and best stores lie. **Pirates may come back for it, and a planned raid the
 
 ## The settings
 
-They are on the General page of **D'thorga Framework**'s settings, under **Other factions** and **Flights over the world map**.
+They are on the **The world map** page of **D'thorga Framework**'s settings, under **Other factions** and **Flights over the world map**.
 
 <!-- generated: table dispatch-settings -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the To start column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -325,3 +325,13 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | **Enemy air defences fire at your aircraft** | The same missiles fire at [your own aircraft](aircraft-and-sling-loads.md#air-defence-chaff-and-flares). Needs Vehicle Framework | Off |
 | **Enemies may go after those who came down** (under it) | Whoever shot them down sometimes sends people to the crash site, some hours after you get there | Off |
 <!-- end generated -->
+
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| Raiders who get away are gone for good | They remember where your stores are, and a raid may be planned on what they saw |
+| Allies send soldiers, and nothing else | Friendly factions also send a mechanic, parts or fuel to whoever is stuck |
+| A raid weakens nobody but you | One you beat leaves the town it came from weaker |
+
+<!-- guide covers: PhobosDispatch_Shuttle at a-mechanic-who-comes-and-does-it -->

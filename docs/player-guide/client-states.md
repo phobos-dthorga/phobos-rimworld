@@ -257,7 +257,7 @@ The stronger declares, over the largest part of their tension. Their goodwill fa
 - A faction may go to war with one of your client states this way (see
   [Your client states in your wars](#your-client-states-in-your-wars)).
 
-**The line is a setting**, **How warlike the world is**, in Signals and Society's settings (Calling other people, under Other factions):
+**The line is a setting**, **How warlike the world is**, in Signals and Society's settings (Wars and client states):
 
 | Choice | Tension | Wars |
 | --- | --- | --- |
@@ -493,3 +493,13 @@ land in its own colour. Sites, camps and caravans hold none.
 ## What is coming
 
 Towns that ask to join, breaking away and independence are designed in [the client states record](../development/world/client-states-wars-diplomacy.md), each built in turn.
+
+## Different from vanilla
+
+| With RimWorld | Here |
+| --- | --- |
+| A beaten town is gone | It can become a client of yours, with people, wants and a loyalty of its own |
+| Factions fight you, and nobody else | They fight each other too, and may ask which side you are on |
+| Goodwill is all that a faction remembers | A treaty broken early is heard of by every faction you have met |
+
+<!-- guide covers: PhobosRadio_Statecraft at founding-a-client-town -->

@@ -113,14 +113,21 @@ public static class RadiationPart
     {
         RadiationSettings s = Settings, d = Defaults;
         list.Check("PhobosRadiation_SettingModel".Translate(), ref s.model, d.model, "PhobosRadiation_SettingModelDesc".Translate());
+        using (list.Needs(s.model, "PhobosRadiation_SettingModel".Translate())) DrawModel(list);
+    }
+
+    /// <summary>What the model has of its own: nothing here does anything while it is off.</summary>
+    static void DrawModel(SettingsList list)
+    {
+        RadiationSettings s = Settings, d = Defaults;
         list.Radio("PhobosRadiation_SettingHarshness".Translate(), ref s.harshness, d.harshness, (RadiationHarshness[])Enum.GetValues(typeof(RadiationHarshness)),
             h => ("PhobosRadiation_Harshness" + h).Translate(), h => ("PhobosRadiation_Harshness" + h + "Desc").Translate(),
             "PhobosRadiation_SettingHarshnessDesc".Translate());
         list.Check("PhobosRadiation_SettingEstimate".Translate(), ref s.estimate, d.estimate, "PhobosRadiation_SettingEstimateDesc".Translate());
         list.Check("PhobosRadiation_SettingWornShielding".Translate(), ref s.wornShielding, d.wornShielding, "PhobosRadiation_SettingWornShieldingDesc".Translate());
         list.Check("PhobosRadiation_SettingContamination".Translate(), ref s.contamination, d.contamination, "PhobosRadiation_SettingContaminationDesc".Translate());
-        list.Check("PhobosRadiation_SettingStripAndWash".Translate(), ref s.stripAndWash, d.stripAndWash, "PhobosRadiation_SettingStripAndWashDesc".Translate(),
-            enabled: s.contamination);
+        using (list.Needs(s.contamination, "PhobosRadiation_SettingContamination".Translate()))
+            list.Check("PhobosRadiation_SettingStripAndWash".Translate(), ref s.stripAndWash, d.stripAndWash, "PhobosRadiation_SettingStripAndWashDesc".Translate());
         list.Section("PhobosRadiation_SettingLateHeading".Translate());
         list.Check("PhobosRadiation_SettingCancer".Translate(), ref s.cancer, d.cancer, "PhobosRadiation_SettingCancerDesc".Translate());
         list.Check("PhobosRadiation_SettingCataract".Translate(), ref s.cataract, d.cataract, "PhobosRadiation_SettingCataractDesc".Translate());

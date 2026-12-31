@@ -79,7 +79,7 @@ Drinking and washing from the caravan's tanks: [camping, food and water on the r
   tank**. Park a paste tanker or [paste bowser](trailers.md#pintle-bowsers) within 10 cells on **Unload** and it fills the tap.
   Colonists eat from it as from a dispenser, no power needed, and it packs up with the paste in it.
 
-<!-- guide covers: Phobos_FieldKitchen -->
+<!-- guide covers: Phobos_FieldKitchen, PhobosResearch_FieldKitchen, PhobosResearch_FieldCatering -->
 <!-- guide covers: Phobos_BillyRange, Phobos_BillyKettle, Phobos_BillyColdBox, Phobos_BillyTentHeater, Phobos_BillyLamp at at-camp -->
 <!-- guide covers: Phobos_BillyPasteTap, PhobosMeal_PasteBake* at paste -->
 <!-- guide covers: Phobos_BillyWaterTank* at at-camp -->

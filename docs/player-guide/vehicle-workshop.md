@@ -392,5 +392,7 @@ How fittings and upgrades work underneath is in the reference page on [upgrades 
 fittings](../development/systems/upgrades-and-fittings.md), and the buildings in [stations, the yard and
 depots](../development/systems/stations-yard-and-depots.md).
 
-<!-- guide covers: PhobosVehicles_PartsBench, PhobosVehicles_InspectionPit, PhobosVehicles_TuningRig, PhobosVehicles_DepotBay, PhobosVehicles_FuelPump at the-workshop-buildings -->
+<!-- guide covers: PhobosVehicles_PartsBench, PhobosVehicles_InspectionPit, PhobosVehicles_TuningRig, PhobosVehicles_DepotBay, PhobosVehicles_FuelPump, PhobosResearch_VehicleDepot at the-workshop-buildings -->
 <!-- guide covers: PhobosVehicles_EngineAssembly, PhobosVehicles_DrivetrainKit, PhobosVehicles_ElectricalKit, PhobosVehicles_Transmission, PhobosVehicles_TurbineAssembly, PhobosVehicles_TurbineBlades, PhobosVehicles_ReductionGearbox, PhobosVehicles_FlightComputer, PhobosVehicles_HydraulicActuator, PhobosVehicles_ElectricMotor at parts-and-kits -->
+<!-- guide covers: PhobosResearch_HeavyDutyParts, PhobosResearch_VehicleParts at parts-and-kits -->
+<!-- guide covers: PhobosResearch_VehicleTuning at tunes -->

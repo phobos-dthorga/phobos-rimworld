@@ -112,6 +112,7 @@ paper chooses what to print.** Read them in the Ledger's **Towns' papers** page,
    quarter of what its town's shop holds** of each good asked for, and its traders pay **a tenth more** for the goods listed for sale.
 
 <!-- guide covers: PhobosRadio_PaperPress, PhobosRadio_DryingRack, PhobosRadio_WetPaper, PhobosRadio_Newsprint at making-paper -->
-<!-- guide covers: PhobosRadio_TypewriterDesk, PhobosRadio_NewsRack, PhobosRadio_GazetteCopy, PhobosRadio_GazetteFile, PhobosRadio_CarbonPaper at writing-an-issue -->
+<!-- guide covers: PhobosRadio_TypewriterDesk, PhobosRadio_NewsRack, PhobosRadio_GazetteCopy, PhobosRadio_GazetteFile, PhobosRadio_CarbonPaper, PhobosRadio_Typewriting at writing-an-issue -->
 <!-- guide covers: PhobosRadio_TownPaper, window Window_TownPapers at other-towns-newspapers -->
 <!-- guide covers: PhobosRadio_CoatingBench, PhobosRadio_StencilDuplicator, PhobosRadio_RotaryPress, PhobosRadio_Lampblack, PhobosRadio_ParaffinWax, PhobosRadio_PrintingInk, PhobosRadio_StencilSheet, PhobosRadio_Stencil at printing-dozens-and-hundreds -->
+<!-- guide covers: PhobosRadio_Duplicating, PhobosRadio_RotaryPrinting at printing-dozens-and-hundreds -->

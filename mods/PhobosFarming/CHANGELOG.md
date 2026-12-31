@@ -4,6 +4,18 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.24.3] - 2026-12-31 - Draft
+
+More of the guide: this mod's part of slice wz-s6 and slice wz-s8 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Changed
+
+- **Every research project of this mod opens the farming page of the D'thorga Guide**, and the page says what is different from vanilla.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.24.2] - 2026-12-31 - Draft
 
 The settings looked at whole: this mod's part of slice wz-s2 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. No setting is added, removed or given a new default.

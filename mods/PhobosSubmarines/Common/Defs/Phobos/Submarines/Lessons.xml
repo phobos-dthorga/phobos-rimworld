@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A lesson in the game's Learning Helper about our most complex machines (Framework 0.1039.0; docs/development/screens-and-first-steps/in-game-guide.md,
+       IG14): offered once one stands in the colony, with a button to its page in the D'thorga Guide. needsOpportunity stays true, or the game offers
+       it with nothing built. priority sets which of ours comes first. -->
+  <ConceptDef>
+    <defName>PhobosLesson_StrategicSubmarine</defName>
+    <label>Running the great submarine</label>
+    <priority>75</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Press Her window to run her without going aboard: her rooms, her air, her weight and trim, what is worn, and what others know of her.\n\nPress Fill the watches to split whoever is aboard into three watches of eight hours. She goes no deeper with nobody able to stand her helm or her ballast panel.</helpText>
+    <modExtensions>
+      <li Class="Phobos.Framework.Guide.PhobosLessonExtension">
+        <things>
+          <li>PhobosSubmarines_StrategicSubmarine</li>
+        </things>
+        <page>strategic-submarine</page>
+        <section>her-window</section>
+      </li>
+    </modExtensions>
+  </ConceptDef>
+</Defs>

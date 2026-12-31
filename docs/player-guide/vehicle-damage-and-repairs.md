@@ -288,6 +288,14 @@ message says when it reaches the crew.
 
 How damage works underneath is in the reference page on [vehicle damage](../development/systems/vehicle-damage.md).
 
+## Different from vanilla
+
+| With Vehicle Framework alone | Here |
+| --- | --- |
+| A mechanic mends any part back to whole | A **destroyed** part has to be replaced, and an engine or a transmission costs a whole new one |
+| A powered turret turns whatever else is broken | On a flat battery it is cranked by hand, at a fifth of the speed |
+| A raider's vehicle is worth only its scrap | It breaks as yours does, and its hull gives **salvaged vehicle parts** |
+
 <!-- guide covers: PhobosGlassSand, PhobosPotash, PhobosSodaAsh, PhobosGlassPane, PhobosPlasticFilm, PhobosLaminatedPane, PhobosArmouredPane, PhobosVisionBlock at the-glass-chain -->
 <!-- guide covers: PhobosVehicleSystems_ExtinguisherKit, PhobosVehicleSystems_ExtinguisherRefill, PhobosVehicleSystems_SuppressantBottle at putting-it-out -->
 <!-- guide covers: PhobosVehicleSystems_TankLiner, PhobosVehicleSystems_TankFoam at fuel-tanks -->

@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.38.1, built 31 December 2026 for House D'thorga.
+Version 0.39.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -32,7 +32,7 @@ chapter](../../docs/player-guide/chemistry.md).
 - **The hydrogen cell sets the pace.** More of the others gains nothing until it has its second stack.
 - **The hottest parts can be mended only once they are cold.** The machine's window says which.
 - **Parts wear** by default. To play without it, switch off **Parts of working machines wear** (D'thorga Framework's settings,
-  General page).
+  Machines and power).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
   under a roof.
 - **With Dubs Bad Hygiene, the hydrogen cell, the leaching tank and the works boiler need plumbing** joined to a water tower. Without
@@ -168,7 +168,7 @@ and a few speeds with no published figure are ours. Every one is named, with its
 
 ## Settings
 
-This mod has none of its own. Two in **Options > Mod settings > D'thorga Framework > General**, under **Machines with working
+This mod has none of its own. Two in **Options > Mod settings > D'thorga Framework > Machines and power**, under **Machines with working
 parts**, are for it:
 
 | Setting | What it does | Default |
