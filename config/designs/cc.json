@@ -100,18 +100,21 @@
     },
     {
       "id": "cc-s5",
-      "name": "Start and queue sessions, on a press. The owner's word of 30 Dec 2026: not to be built without a new go",
-      "state": "sketch"
+      "name": "Start a session from the queue: a saved handoff opens as a Claude Code tab in VS Code with its words filled in, and the person presses Enter. A start with no window is not part of it",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: Go: open in VS Code, I press Enter"}
     },
     {
       "id": "cc-s6",
-      "name": "Speak to a session. The owner's word of 30 Dec 2026: not to be built without a new go",
-      "state": "sketch"
+      "name": "Speak to a session: the Companion keeps the words in a record of its own, and a hook hands the session one line naming the sender and where they are",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: Go: a pointer, read at its next step"}
     },
     {
       "id": "cc-s7",
       "name": "Codex as the second agent program: claims, the night's notes, questions turned back, the line; a short trial on a real computer first",
-      "state": "sketch"
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: In VS Code, the Codex extension"}
     },
     {
       "id": "cc-s8",
@@ -210,7 +213,8 @@
     {
       "id": "cc-s12",
       "name": "The three places that hold Claude Code alone become data: the set-up lines, the answer that turns a question back (and what silence means), and the reader of a program's records",
-      "state": "sketch"
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "The owner, of the proposed order: I want to get a few parts of it done as rapidly as achievable (it goes with cc-s7, which needs it)"}
     },
     {
       "id": "cc-s13",
@@ -220,12 +224,14 @@
     {
       "id": "cc-s14",
       "name": "The first words for the new identity: the README, the installer's description, About and Home say agent sessions first. The owner's card cc-first-words says when",
-      "state": "sketch"
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: Now"}
     },
     {
       "id": "cc-s15",
       "name": "A signed installer (the Companion's later.md, O6): the question to SignPath about paid extras first. The owner's card cc-signing-route chooses the way",
-      "state": "sketch"
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: Ask SignPath, and prepare Certum"}
     },
     {
       "id": "cc-s16",
@@ -240,7 +246,8 @@
     {
       "id": "cc-s18",
       "name": "A way to give: a Sponsor link in About and the README. The owner's card cc-giving chooses where",
-      "state": "sketch"
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: GitHub Sponsors and I believe Patreon might be a good fit"}
     },
     {
       "id": "cc-s19",
@@ -250,12 +257,14 @@
     {
       "id": "cc-s20",
       "name": "The page list for a person with no game: the pages about games as one folded area. The owner's card cc-game-pages",
-      "state": "sketch"
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: Fold Play into one line"}
     },
     {
       "id": "cc-s21",
       "name": "Our hooks say nothing to an agent program they do not know: Copilot CLI and Grok Build read Claude Code's hook files, so ours may already run there",
-      "state": "sketch"
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "The owner, of the proposed order: I want to get a few parts of it done as rapidly as achievable"}
     }
   ]
 }
