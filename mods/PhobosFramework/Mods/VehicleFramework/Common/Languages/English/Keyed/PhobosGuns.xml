@@ -14,4 +14,12 @@
   <PhobosVehicleCard_CrewDesc>The seats whose people work the vehicle: driving or flying it, or working a gun.</PhobosVehicleCard_CrewDesc>
   <PhobosVehicleCard_Passengers>Passengers</PhobosVehicleCard_Passengers>
   <PhobosVehicleCard_PassengersDesc>The seats for people riding along, who work nothing.</PhobosVehicleCard_PassengersDesc>
+
+  <!-- The weapons a vehicle could carry, on its info card: guns its upgrades add, and its stations for bombs and missiles. -->
+  <PhobosVehicleCard_GunsToFit>Guns to fit</PhobosVehicleCard_GunsToFit>
+  <PhobosVehicleCard_NotFitted>Not fitted. Its Upgrades tab adds this gun.</PhobosVehicleCard_NotFitted>
+  <PhobosVehicleCard_BeingFitted>Being fitted now.</PhobosVehicleCard_BeingFitted>
+  <PhobosVehicleCard_Stations>Bombs, missiles and pods</PhobosVehicleCard_Stations>
+  <PhobosVehicleCard_NeedsUpgrade>Needs an upgrade</PhobosVehicleCard_NeedsUpgrade>
+  <PhobosVehicleCard_StationHolds>Holds up to {MOST} kg. The most of each that fits:</PhobosVehicleCard_StationHolds>
 </LanguageData>

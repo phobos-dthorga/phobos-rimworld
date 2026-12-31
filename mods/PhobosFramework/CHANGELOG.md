@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1058.0] - 2027-01-01 - Draft
+
+The weapons a vehicle's info card left out, on the owner's screenshots of 1 Jan 2027 of the Spooky II. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A vehicle's info card names the guns it can be fitted with**, and what each fires, where its upgrades add guns that are not on it yet. The Spooky II, the Osprey, the Humvee and many others, of any mod, showed no weapon at all until one was fitted. Hover a gun for its rounds, reach and rate of fire.
+- **An aircraft's info card shows its bomb racks and missile tubes**: what hangs on each now, or that it needs an upgrade. Hover one for everything that fits there and how many.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.1057.0] - 2027-01-01 - Draft
 
 Ore that is what the survey said, and pictures for things in orbit: slice pr-s2 and this mod's part of slice pr-s1 and of slice pr-s9 (docs/development/world/prospecting.md, PR7 and PR15), on the owner's cards of 1 Jan 2027. No setting is added, removed or given a new default.

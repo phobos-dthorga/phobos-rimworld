@@ -418,7 +418,7 @@ Every HarmonyPatch attribute was read.
 | `VehicleCaravanTicksPerMoveUtility.GetTicksPerMove` | postfix | `Service/Patches.cs` |
 | `VehicleComponent.ApplyEMPDamage` | prefix, postfix, finalizer | `Service/VehicleEmp.cs` |
 | `VehicleDef.ResolveReferences` | prefix | `Service/Patches.cs` |
-| `VehicleDef.SpecialDisplayStats` | postfix | `Presentation/TurretStatRows.cs` |
+| `VehicleDef.SpecialDisplayStats` | postfix | `Presentation/TurretStatRows.cs`, `Presentation/WeaponCardRows.cs` |
 | `VehicleDrawTracker.DrawPos (getter)` | postfix | `Flight/FlightPatches.cs` |
 | `VehicleDrawTracker.DynamicDrawPhaseAt` | prefix, postfix | `Flight/FlightLook.cs` |
 | `VehicleIgnitionController.Drafted (setter)` | prefix | `Hitch/CaravanForming.cs` |
