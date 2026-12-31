@@ -1,6 +1,6 @@
 # D'thorga Chemistry for modders
 
-How your own mod can add substances, reactions and whole machines that are worked out by real chemistry. Players start at [the mod's
+How your own mod can add substances, reactions and whole machines worked out by real chemistry. [Kilns and zones](kilns-and-zones.md) has the rest. Players start at [the mod's
 README](../../mods/PhobosChemistry/README.md) and [the player guide](../player-guide/chemistry.md).
 
 **All of the code is in D'thorga Framework**, and D'thorga Chemistry is data. **The Framework loads this code only while D'thorga Chemistry is active** (Framework 0.958.0), so

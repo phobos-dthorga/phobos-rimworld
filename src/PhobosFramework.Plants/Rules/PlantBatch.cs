@@ -51,6 +51,13 @@ public sealed class PlantBatch
             Stands = false;
             return;
         }
+        if (run.Skips(step.key))
+        {
+            At = StepRule.After(At, step.hours + 1, 0, true, true, spec.steps.Count);
+            if (At == 0) Finished++;
+            Stands = false;
+            return;
+        }
         Waiting = Unmet(step.needs);
         bool ends = true;
         foreach (ReadingTest test in step.until) ends &= Holds(test);

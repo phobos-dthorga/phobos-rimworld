@@ -106,6 +106,7 @@ public sealed class WorksSheet
         for (int i = 0; i < plants.Count; i++) place[plants[i]] = i;
         List<Gathered> all = Piped(map, place);
         all.AddRange(Carried(plants));
+        all.AddRange(Chuted(plants, place));
         return (plants, all, WorksSheetRule.Whole(place[from], plants.Count, all.ConvertAll(one => one.Stream)));
     }
 
@@ -182,6 +183,26 @@ public sealed class WorksSheet
                 }
                 if (one.Stream.Ends.Count > 1) found.Add(one);
             }
+        }
+        return found;
+    }
+
+    /// <summary>What goes from one plant straight into another that stands against it (Framework 0.1050.0): a kiln's clinker into the mill.</summary>
+    static List<Gathered> Chuted(List<CompPhobosPlant> plants, Dictionary<CompPhobosPlant, int> place)
+    {
+        var found = new List<Gathered>();
+        for (int i = 0; i < plants.Count; i++)
+        {
+            if (plants[i].parent.GetComp<CompPhobosChute>() is not { } chute) continue;
+            var one = new Gathered { Label = chute.Label, Route = StreamRoute.Pipe, Colour = DefDatabase<PhobosSubstanceDef>.GetNamedSilentFail(chute.Substance)?.colour ?? Color.white };
+            one.Stream.Good = chute.Substance;
+            foreach (CompPhobosPlant from in chute.Neighbours())
+            {
+                if (place.TryGetValue(from, out int at)) one.Join(at, chute.From, PortRole.Gives);
+            }
+            if (one.Stream.Ends.Count == 0) continue;
+            one.Join(i, chute.Vessel, PortRole.Takes);
+            found.Add(one);
         }
         return found;
     }

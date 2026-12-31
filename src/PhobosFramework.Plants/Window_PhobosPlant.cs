@@ -214,7 +214,7 @@ public sealed class Window_PhobosPlant : KitPanel
         Widgets.BeginScrollView(space, ref scroll, inner);
         float y = 0f;
         PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Readings".Translate());
-        for (int i = 0; i < values.Length; i++) DrawReading(ref y, inner.width, i);
+        for (int i = 0; i < values.Length; i++) if (!Idle(i)) DrawReading(ref y, inner.width, i);
         y += Gap;
         if (comp.Hatches.Count > 0)
         {
@@ -239,6 +239,24 @@ public sealed class Window_PhobosPlant : KitPanel
         }
         sideHeight = y;
         Widgets.EndScrollView();
+    }
+
+    /// <summary>
+    /// A reading of an empty store that nothing fills as the controls stand (Framework 0.1050.0): a boiler that may burn six fuels lists the one it burns, and any it
+    /// still holds.
+    /// </summary>
+    bool Idle(int i)
+    {
+        ReadingSpec reading = def.plant.readings[i];
+        if (reading.kind is not (PlantReadingKind.Kilograms or PlantReadingKind.Full) || reading.vessel == "" || comp.Reading(i) > 0.05) return false;
+        PlantHatch? hatch = null;
+        foreach (PlantHatch each in comp.Hatches)
+        {
+            if (each.vessel != reading.vessel) continue;
+            if (comp.InUse(each)) return false;
+            hatch = each;
+        }
+        return hatch != null;
     }
 
     void DrawReading(ref float y, float width, int i)

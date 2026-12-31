@@ -34,6 +34,8 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
     readonly PlantMapSpec spec;
     /// <summary>A pixel of the picture in cells, and where the picture's middle lies from the building's.</summary>
     readonly Vector2 pixel;
+    /// <summary>How far each end lies nearer the middle than on the picture the boxes are measured on, cells (Framework 0.1050.0).</summary>
+    readonly float shorter;
     readonly Vector3 off;
     readonly GraphicData drawn;
     readonly TurningPart?[] fans;
@@ -43,7 +45,9 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
         this.comp = comp;
         this.spec = spec;
         drawn = comp.parent.def.graphicData;
-        pixel = new Vector2(drawn.drawSize.x / (float)spec.width, drawn.drawSize.y / (float)spec.height);
+        float across = spec.wholeCells > 0 ? (float)spec.wholeCells : drawn.drawSize.x;
+        shorter = (across - drawn.drawSize.x) / 2f;
+        pixel = new Vector2(across / (float)spec.width, drawn.drawSize.y / (float)spec.height);
         off = drawn.drawOffset;
         fans = spec.looks.Select(look => look.kind == MapLookKind.Fan ? new TurningPart() : null).ToArray();
     }
@@ -217,7 +221,7 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
         return mesh;
     }
 
-    static void Plane(Texture2D picture, Vector3 at, Vector2 size, float turn, Color colour)
+    internal static void Plane(Texture2D picture, Vector3 at, Vector2 size, float turn, Color colour)
     {
         block.SetColor(ColourId, colour);
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.AngleAxis(turn, Vector3.up), new Vector3(size.x, 1f, size.y)), MaterialPool.MatFrom(picture, ShaderDatabase.Transparent, Color.white), 0, null, 0, block);
@@ -233,8 +237,11 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
     Quaternion Turned => Quaternion.AngleAxis(Angle, Vector3.up);
 
     /// <summary>Where the middle of a box of the picture lies from the picture's middle, on the picture facing north.</summary>
-    Vector3 Local(ViewBox box, float above) => new(
-        (float)(box.x + box.w / 2 - spec.width / 2) * pixel.x, above, (float)(spec.height / 2 - box.y - box.h / 2) * pixel.y);
+    Vector3 Local(ViewBox box, float above)
+    {
+        float along = (float)(box.x + box.w / 2 - spec.width / 2) * pixel.x;
+        return new Vector3(along - Mathf.Sign(along) * shorter, above, (float)(spec.height / 2 - box.y - box.h / 2) * pixel.y);
+    }
 
     /// <summary>Where the middle of a box of the picture lies on the map, turned with the picture and offset as the game offsets it for that facing.</summary>
     Vector3 Middle(ViewBox box, float above) => comp.parent.DrawPos + drawn.DrawOffsetForRot(comp.parent.Rotation) + Turned * Local(box, above);

@@ -42,7 +42,8 @@ public static class PlantPictures
 
     static readonly Dictionary<string, Texture2D> painted = new();
 
-    static Texture2D Painted(string path)
+    /// <summary>A picture by its path, looked up once.</summary>
+    internal static Texture2D Painted(string path)
     {
         if (!painted.TryGetValue(path, out Texture2D? texture)) painted[path] = texture = KitIcons.Get(path);
         return texture;

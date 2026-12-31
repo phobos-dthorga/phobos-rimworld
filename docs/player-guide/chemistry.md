@@ -371,7 +371,7 @@ Waste heat is used first, and the boiler makes up the rest.
 **4 by 3, of 120 stone blocks, 100 steel and four parts** from the machining table: a boiler drum, fire tubes, a boiler burner and a feed pump.
 
 1. **Lay a high steam pipe** against it, and give it electricity for its pump. It has a shallow well; with Dubs Bad Hygiene it must be on your plumbing.
-2. **Choose its fuel** in its window: wood or chemfuel, with D'thorga Industry coal, or [town gas](fuel-and-water-lines.md#the-gas-line) by pipe, or with Rimefeller asphalt or bottled gas by pipe. Haulers bring only what you chose.
+2. **Choose its fuel** in its window: wood, charcoal, chemfuel, tallow, wood tar or methanol, with D'thorga Industry coal, or [town gas](fuel-and-water-lines.md#the-gas-line) by pipe, or with Rimefeller asphalt or bottled gas by pipe. Haulers bring only what you chose.
 3. **Somebody lights it.** In about three hours it gives high steam. It must be lit again after a change of fuel.
 
 - **It burns only what is asked of it.** Giving all it can, that is about 87 logs, 58 chemfuel, 97 briquettes, 72 char, 290 brown coal or 64 kg of town gas
@@ -402,13 +402,14 @@ Research **steam power** (after heat mains) for three buildings.
 
 ## Fouling and the turnaround
 
-**Three machines foul as they work**, by what passes through them and never while they stand. A **turnaround** is a planned stop that cleans one and makes every part as new.
+**Four machines foul as they work**, by what passes through them and never while they stand. A **turnaround** is a planned stop that cleans one and makes every part as new.
 
 | Machine | What builds up | Hands | Takes, beside its parts |
 | --- | --- | --- | --- |
 | **Crude column** | Coke in its furnace tubes, by the crude it takes in | Up to 6 builders (Construction 6), a little over a day | 25 steel, 1 component |
 | **Works boiler** | Scale on its fire tubes, by the steam it gives | Up to 4 builders (Construction 5), about two days | 20 steel |
 | **Boiler house** | The same, in four | Up to 8 builders (Construction 5), about three days | 80 steel |
+| **[Rotary kiln](kiln-and-charcoal.md#relining)** | Worn brick, by the stone it takes | Up to 6 builders (Construction 6), about three days | 40 steel |
 
 | Fouled | When | What it does |
 | --- | --- | --- |

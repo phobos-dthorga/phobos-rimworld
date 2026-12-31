@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The rotary kiln burns the crude column's asphalt, by the heated pipe, and its bottled gas, by the gas pipe (Chemistry 0.46.0, slice hm-s6.3, HM285). Each fire is one of the
+       kiln's group of fires, which wear, foul and are put out together, and which the shorter kilns turn down, so nothing else need name it. The asphalt's tank stands by the hot
+       end and is taken never to set, as at the works boiler. -->
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/substances</xpath>
+        <value>
+          <li>PhobosMatter_Residue</li>
+          <li>PhobosMatter_Propane</li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/reactions</xpath>
+        <value>
+          <li>PhobosReaction_ResidueBurning</li>
+          <li>PhobosReaction_PropaneBurning</li>
+        </value>
+      </li>
+      <!-- About 140 kg of asphalt, three days, and two hours and a half of gas. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/vessels</xpath>
+        <value>
+          <li><key>asphalt</key><label>asphalt tank</label><litres>180</litres><store>true</store><room>330</room></li>
+          <li><key>gas</key><label>bottled gas inlet</label><litres>350</litres><store>true</store><room>120</room><fullBar>8</fullBar></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/devices</xpath>
+        <value>
+          <li>
+            <key>asphaltBurner</key><group>fires</group><kind>Burner</kind><from>asphalt</from><to>burning</to><rating>0</rating><fan>true</fan><reaction>PhobosReaction_ResidueBurning</reaction>
+            <excessAir>1.2</excessAir><airThrough>cooling</airThrough><airShare>0.6</airShare><flueThrough><li>calcining</li><li>drying</li></flueThrough><flueShare>0.75</flueShare>
+            <watch>burning</watch><watchBelow>1455</watchBelow>
+          </li>
+          <li>
+            <key>gasBurner</key><group>fires</group><kind>Burner</kind><from>gas</from><to>burning</to><rating>0</rating><fan>true</fan><reaction>PhobosReaction_PropaneBurning</reaction>
+            <excessAir>1.1</excessAir><airThrough>cooling</airThrough><airShare>0.6</airShare><flueThrough><li>calcining</li><li>drying</li></flueThrough><flueShare>0.75</flueShare>
+            <watch>burning</watch><watchBelow>1455</watchBelow>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/controls/li[key="fuel"]/options</xpath>
+        <value>
+          <li><key>asphalt</key><label>asphalt</label><changes><li><at>asphaltBurner</at><figure>Rating</figure><set>21</set></li></changes></li>
+          <li><key>gas</key><label>bottled gas</label><changes><li><at>gasBurner</at><figure>Rating</figure><set>21</set></li></changes></li>
+        </value>
+      </li>
+      <li Class="PatchOperationInsert">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/readings/li[key="heatKept"]</xpath>
+        <value>
+          <li><key>asphalt</key><label>asphalt left</label><kind>Kilograms</kind><vessel>asphalt</vessel><substance>PhobosMatter_Residue</substance><least>0</least><most>140</most></li>
+          <li><key>gas</key><label>bottled gas left</label><kind>Kilograms</kind><vessel>gas</vessel><substance>PhobosMatter_Propane</substance><decimals>1</decimals><least>0</least><most>6</most></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/ports</xpath>
+        <value>
+          <li><vessel>asphalt</vessel><liquid>PhobosLiquid_Asphalt</liquid><role>Takes</role></li>
+          <li><vessel>gas</vessel><gas>PhobosGas_BottledGas</gas><role>Takes</role></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/map/looks</xpath>
+        <value>
+          <li><kind>Smoke</kind><device>asphaltBurner</device><vessel>drying</vessel><puffs>240</puffs><box><x>50</x><y>59</y><w>58</w><h>58</h></box></li>
+          <li><kind>Smoke</kind><device>gasBurner</device><vessel>drying</vessel><puffs>80</puffs><box><x>50</x><y>59</y><w>58</w><h>58</h></box></li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

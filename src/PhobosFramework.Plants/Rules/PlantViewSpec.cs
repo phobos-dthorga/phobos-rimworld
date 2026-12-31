@@ -117,7 +117,7 @@ public class PlantViewSpec
         {
             string who = "the view's " + layer.kind + " layer";
             if (layer.vessel != "" && plant.Vessel(layer.vessel) < 0) problems.Add(who + " shows " + layer.vessel + ", which is no vessel of the plant");
-            if (layer.device != "" && plant.Device(layer.device) < 0) problems.Add(who + " moves with " + layer.device + ", which is no device of the plant");
+            if (layer.device != "" && plant.DevicesAt(layer.device).Count == 0) problems.Add(who + " moves with " + layer.device + ", which is no device of the plant");
             if (layer.part != "" && plant.Part(layer.part) < 0) problems.Add(who + " shows the part " + layer.part + ", which the plant has not");
             if (layer.reaction != "" && !plant.reactions.Contains(layer.reaction)) problems.Add(who + " bubbles with " + layer.reaction + ", which the plant has not");
             if (layer.substance != "" && !plant.substances.Contains(layer.substance)) problems.Add(who + " takes the colour of " + layer.substance + ", which the plant has not");

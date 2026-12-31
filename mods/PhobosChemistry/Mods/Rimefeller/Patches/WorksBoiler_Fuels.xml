@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
   <!-- The works boiler's two piped fuels (Chemistry 0.35.0, slice hm-s1.3, HM116; the burning of bottled gas is in Defs/Phobos/Chemistry/GasBurning.xml): the crude
-       column's asphalt by the heated pipe, and its bottled gas by the gas pipe. The boiler is the first thing on the pipes that burns that gas. Its burner is one of
-       the parts it is built with, so neither needs an upgrade. The asphalt's tank sits on the hot fire box, so the asphalt in it is taken never to set: a
-       simplification, as in the lime kiln. -->
+       column's asphalt by the heated pipe, and its bottled gas by the gas pipe. Its burner is one of the parts it is built with, so neither needs an upgrade. The asphalt's tank
+       sits on the hot fire box, so the asphalt in it is taken never to set: a simplification, as in the lime kiln. Each fire is one of the boiler's group of fires, which wear,
+       foul and are put out together, so nothing else need name it. -->
   <Operation Class="PatchOperationSequence">
     <operations>
       <li Class="PatchOperationAdd">
@@ -33,86 +33,20 @@
         <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/devices</xpath>
         <value>
           <li>
-            <key>asphaltBurner</key><kind>Burner</kind><from>asphalt</from><to>fire</to><rating>24</rating><reaction>PhobosReaction_ResidueBurning</reaction>
+            <key>asphaltBurner</key><group>fires</group><kind>Burner</kind><from>asphalt</from><to>fire</to><rating>0</rating><reaction>PhobosReaction_ResidueBurning</reaction>
             <excessAir>1.2</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
           </li>
           <li>
-            <key>gasBurner</key><kind>Burner</kind><from>gas</from><to>fire</to><rating>24</rating><reaction>PhobosReaction_PropaneBurning</reaction>
+            <key>gasBurner</key><group>fires</group><kind>Burner</kind><from>gas</from><to>fire</to><rating>0</rating><reaction>PhobosReaction_PropaneBurning</reaction>
             <excessAir>1.1</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
           </li>
         </value>
       </li>
       <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/parts/li[key="tubes"]/does</xpath>
-        <value>
-          <li><at>asphaltBurner</at><figure>FlueRecovery</figure><failed>0.4</failed></li>
-          <li><at>gasBurner</at><figure>FlueRecovery</figure><failed>0.4</failed></li>
-        </value>
-      </li>
-      <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/parts/li[key="grate"]/does</xpath>
-        <value>
-          <li><at>asphaltBurner</at><figure>Working</figure></li>
-          <li><at>gasBurner</at><figure>Working</figure></li>
-        </value>
-      </li>
-      <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/parts/li[key="adjustment"]/does</xpath>
-        <value>
-          <li><at>asphaltBurner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.6</failed></li>
-          <li><at>gasBurner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.6</failed></li>
-        </value>
-      </li>
-      <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/fouling/does</xpath>
-        <value>
-          <li><at>asphaltBurner</at><figure>Rating</figure><times>0.83</times></li>
-          <li><at>gasBurner</at><figure>Rating</figure><times>0.83</times></li>
-          <li><at>asphaltBurner</at><figure>FlueRecovery</figure><times>0.38</times></li>
-          <li><at>gasBurner</at><figure>FlueRecovery</figure><times>0.38</times></li>
-        </value>
-      </li>
-      <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/controls/li[key="fire"]/options/li[key="out"]/changes</xpath>
-        <value>
-          <li><at>asphaltBurner</at><figure>Working</figure><set>0</set></li>
-          <li><at>gasBurner</at><figure>Working</figure><set>0</set></li>
-        </value>
-      </li>
-      <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/controls/li[key="fire"]/options/li[key="steamUp"]/changes</xpath>
-        <value>
-          <li><at>asphaltBurner</at><figure>RestBelow</figure><set>300</set></li><li><at>asphaltBurner</at><figure>Least</figure><set>0.3</set></li>
-          <li><at>gasBurner</at><figure>RestBelow</figure><set>300</set></li><li><at>gasBurner</at><figure>Least</figure><set>0.3</set></li>
-        </value>
-      </li>
-      <!-- The fuel control works one burner and shuts the rest, so each fuel shuts the new ones, and each new one shuts all but its own. -->
-      <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/controls/li[key="fuel"]/options/li/changes</xpath>
-        <value>
-          <li><at>asphaltBurner</at><figure>Working</figure><set>0</set></li>
-          <li><at>gasBurner</at><figure>Working</figure><set>0</set></li>
-        </value>
-      </li>
-      <li Class="PatchOperationAdd">
         <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/plant/controls/li[key="fuel"]/options</xpath>
         <value>
-          <li>
-            <key>asphalt</key><label>asphalt</label>
-            <changes>
-              <li><at>burner</at><figure>Working</figure><set>0</set></li>
-              <li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li>
-              <li><at>gasBurner</at><figure>Working</figure><set>0</set></li>
-            </changes>
-          </li>
-          <li>
-            <key>gas</key><label>bottled gas</label>
-            <changes>
-              <li><at>burner</at><figure>Working</figure><set>0</set></li>
-              <li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li>
-              <li><at>asphaltBurner</at><figure>Working</figure><set>0</set></li>
-            </changes>
-          </li>
+          <li><key>asphalt</key><label>asphalt</label><changes><li><at>asphaltBurner</at><figure>Rating</figure><set>24</set></li></changes></li>
+          <li><key>gas</key><label>bottled gas</label><changes><li><at>gasBurner</at><figure>Rating</figure><set>24</set></li></changes></li>
         </value>
       </li>
       <li Class="PatchOperationInsert">
@@ -129,33 +63,11 @@
           <li><vessel>gas</vessel><gas>PhobosGas_BottledGas</gas><role>Takes</role></li>
         </value>
       </li>
-      <!-- In the window and on the map: the same flames and the same chimney as the other fires. -->
-      <li Class="PatchOperationInsert">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/view/layers/li[kind="Smoke" and device="burner"]</xpath>
-        <value>
-          <li><kind>Smoke</kind><device>asphaltBurner</device><box><x>162</x><y>6</y><w>54</w><h>548</h></box></li>
-          <li><kind>Smoke</kind><device>gasBurner</device><box><x>162</x><y>6</y><w>54</w><h>548</h></box></li>
-        </value>
-      </li>
-      <li Class="PatchOperationInsert">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/view/layers/li[kind="Fire" and device="chemfuelBurner"]</xpath>
-        <value>
-          <li><kind>Fire</kind><device>asphaltBurner</device><box><x>212</x><y>676</y><w>426</w><h>154</h></box></li>
-          <li><kind>Fire</kind><device>gasBurner</device><box><x>212</x><y>676</y><w>426</w><h>154</h></box></li>
-        </value>
-      </li>
       <li Class="PatchOperationAdd">
         <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/map/looks</xpath>
         <value>
           <li><kind>Smoke</kind><device>asphaltBurner</device><vessel>fire</vessel><puffs>240</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
           <li><kind>Smoke</kind><device>gasBurner</device><vessel>fire</vessel><puffs>80</puffs><box><x>808</x><y>46</y><w>114</w><h>114</h></box></li>
-        </value>
-      </li>
-      <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_WorksBoiler"]/sounds/li[kind="Works"]/devices</xpath>
-        <value>
-          <li>asphaltBurner</li>
-          <li>gasBurner</li>
         </value>
       </li>
     </operations>

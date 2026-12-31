@@ -287,7 +287,7 @@
       "name": "Long machines by zone: cement for everybody and what takes it in place of steel, the rotary kiln, and a mill that takes slag",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "All three, with the flow sheet"},
-      "waits": ["every piece has its go (31 Dec 2026, by card: \"Rotary kiln\", second wave); the kiln waits for the owner's pick of its trial pictures, hm-s15.4"],
+      "waits": ["the blast furnace's slag, hm-s14.4 (for hm-s6.6 alone); every piece has its go (31 Dec 2026, by card: \"Rotary kiln\", second wave)"],
       "rows": ["HM33-HM36", "HM270-HM294"],
       "pieces": [
         {
@@ -310,18 +310,30 @@
           "id": "hm-s6.3",
           "name": "The rotary kiln in four zones, whose fire's gas runs back up the row",
           "rows": ["HM280-HM288"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["4092", "4094", "4095", "4103"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1050.0"}, {"mod": "PhobosChemistry", "version": "0.46.0"}]
         },
         {
           "id": "hm-s6.4",
           "name": "A hot kiln that stops turning bends: the standby drive and its setting (after hm-s6.3)",
           "rows": ["HM289-HM291"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["4096", "4097", "4098"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1050.0"}, {"mod": "PhobosChemistry", "version": "0.46.0"}]
         },
         {
           "id": "hm-s6.5",
-          "name": "The grinding mill, and slag in the cement (after hm-s6.3)",
-          "rows": ["HM292-HM294"],
+          "name": "The grinding mill (after hm-s6.3)",
+          "rows": ["HM292", "HM294"],
+          "touches": ["mods/PhobosChemistry/"],
+          "tests": ["4093"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1050.0"}, {"mod": "PhobosChemistry", "version": "0.46.0"}]
+        },
+        {
+          "id": "hm-s6.6",
+          "name": "Furnace slag in the cement mill and the kiln (after hm-s14.4; taken out of hm-s6.5)",
+          "rows": ["HM293"],
           "touches": ["mods/PhobosChemistry/"]
         }
       ]
@@ -637,7 +649,9 @@
           "id": "hm-s14.2",
           "name": "The charcoal retort: a batch in steps that gives charcoal, wood gas, tar, acetic acid and methanol",
           "rows": ["HM185-HM190"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "tests": ["4099", "4100", "4101", "4102"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1050.0"}, {"mod": "PhobosChemistry", "version": "0.46.0"}]
         },
         {
           "id": "hm-s14.3",

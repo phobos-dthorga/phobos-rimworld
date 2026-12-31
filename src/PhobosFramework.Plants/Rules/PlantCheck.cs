@@ -68,6 +68,10 @@ public static class PlantCheck
             foreach (ControlOption option in control.options)
             {
                 CheckChanges(spec, option.changes, who, problems);
+                foreach (string skipped in option.skips)
+                {
+                    if (spec.batch?.steps.Exists(step => step.key == skipped) != true) problems.Add(who + "'s option " + option.key + " goes past " + skipped + ", which is no step of the plant's batch");
+                }
                 if (option.keeps == "" && option.keepsFor.Count == 0) continue;
                 int kept = spec.Vessel(option.keeps);
                 if (kept < 0 || !spec.vessels[kept].store || option.keepsFor.Count == 0) problems.Add(who + "'s option " + option.key + " keeps no store of the plant, or keeps it for nothing");
@@ -108,9 +112,9 @@ public static class PlantCheck
 
     static void CheckTarget(PlantSpec spec, string at, PlantFigure figure, string who, List<string> problems)
     {
-        if ((PlantFigures.OfVessel(figure) ? spec.Vessel(at) : spec.Device(at)) < 0) problems.Add(who + " changes the " + figure + " of " + at + ", which the plant has not");
+        if (PlantFigures.OfVessel(figure) ? spec.Vessel(at) < 0 : spec.DevicesAt(at).Count == 0) problems.Add(who + " changes the " + figure + " of " + at + ", which the plant has not");
         // Its draw is what keeps it from being a reactor, so nothing may lower it: an upgrade or a worn part changes its rating.
-        else if (figure == PlantFigure.KilowattHoursPerMole && spec.devices[spec.Device(at)].kind == ProcessDeviceKind.NeutronSource) problems.Add(who + " changes what the neutron source " + at + " draws for each mole, which nothing may");
+        else if (figure == PlantFigure.KilowattHoursPerMole && spec.DevicesAt(at).Any(device => spec.devices[device].kind == ProcessDeviceKind.NeutronSource)) problems.Add(who + " changes what the neutron source " + at + " draws for each mole, which nothing may");
     }
 
     static void CheckKeys(PlantSpec spec, List<string> problems)
@@ -118,6 +122,7 @@ public static class PlantCheck
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (VesselSpec vessel in spec.vessels) CheckKey(vessel.key, seen, problems);
         foreach (DeviceSpec device in spec.devices) CheckKey(device.key, seen, problems);
+        foreach (DeviceSpec device in spec.devices) if (device.group != "" && seen.Contains(device.group)) problems.Add("the device " + device.key + " is of the group " + device.group + ", which is something else's key");
         seen.Clear();
         foreach (PartSpec part in spec.parts) CheckKey(part.key, seen, problems);
         seen.Clear();
@@ -165,6 +170,12 @@ public static class PlantCheck
         }
         if (device.kindledBy != "" && (device.kind != ProcessDeviceKind.Burner || spec.Device(device.kindledBy) is var other && (other < 0 || spec.devices[other].kind != ProcessDeviceKind.Burner || spec.devices[other].to != device.to)))
             problems.Add(who + " is set alight by no burner in the same fire box");
+        if (device.kind != ProcessDeviceKind.Burner && (device.flueThrough.Count > 0 || device.airThrough != "" || device.fan)) problems.Add(who + " is no burner, and has a flue, an air duct or a fan");
+        foreach (string through in device.airThrough == "" ? device.flueThrough : device.flueThrough.Append(device.airThrough))
+        {
+            if (spec.Vessel(through) is var way && (way < 0 || spec.vessels[way].store)) problems.Add(who + " sends its gas or draws its air through " + through + ", which is no vessel that keeps its own heat");
+        }
+        if (device.flueShare is < 0 or > 1 || device.airShare is < 0 or > 1) problems.Add(who + " gives or brings back a share of heat that is not between 0 and 1");
         if (device.follows != "" && (device.kind != ProcessDeviceKind.Burner || device.watch == "" || spec.Device(device.follows) is var main && (main < 0 || spec.devices[main].kind != ProcessDeviceKind.Main)))
             problems.Add(who + " follows no heat main of the plant, or is no burner that watches a vessel");
         else if (device.follows != "" && double.IsNaN(spec.devices[spec.Device(device.follows)].setCelsius)) problems.Add(who + " follows a heat main that never says at what heat it gives");
@@ -211,7 +222,7 @@ public static class PlantCheck
             CheckTarget(spec, effect.at, effect.figure, who, problems);
             if (effect.from <= effect.to) problems.Add(who + " has failed before it begins to");
         }
-        if (part.wear.device != "" && spec.Device(part.wear.device) < 0) problems.Add(who + " wears with no device of the plant");
+        if (part.wear.device != "" && spec.DevicesAt(part.wear.device).Count == 0) problems.Add(who + " wears with no device of the plant");
         if (part.wear.vessel != "" && spec.Vessel(part.wear.vessel) < 0) problems.Add(who + " wears by no vessel of the plant");
     }
 

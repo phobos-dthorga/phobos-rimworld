@@ -158,6 +158,10 @@ public class PhobosPlantDef : Def
         }
     }
 
+    /// <summary>A hatch that comes with an upgrade names one there is. It need not change the plant: a tank of its own may be all it brings.</summary>
+    IEnumerable<string> HatchUpgradeProblems() => hatches.Where(hatch => hatch.needs != "" && DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(hatch.needs) == null)
+        .Select(hatch => "the hatch on " + hatch.vessel + " needs an upgrade no Def is called: " + hatch.needs);
+
     /// <summary>A control that turns itself down names its own options, in their order down, and none that needs an upgrade (Framework 0.1029.0).</summary>
     IEnumerable<string> EaseProblems()
     {
@@ -186,6 +190,7 @@ public class PhobosPlantDef : Def
         foreach (string problem in sounds.SelectMany(sound => sound.ConfigErrors(plant))) yield return problem;
         foreach (string problem in hatches.SelectMany(hatch => hatch.ConfigErrors(plant))) yield return problem;
         foreach (string problem in NeededUpgradeProblems()) yield return problem;
+        foreach (string problem in HatchUpgradeProblems()) yield return problem;
         foreach (string problem in EaseProblems()) yield return problem;
         foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
         foreach (string problem in links.SelectMany(link => link.ConfigErrors(plant))) yield return problem;

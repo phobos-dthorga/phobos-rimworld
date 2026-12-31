@@ -68,8 +68,8 @@ public sealed class PlantRun
     Change[] fitted = Array.Empty<Change>();
     /// <summary>For each device: whether it is dead without electricity, and whether some change already switches it.</summary>
     readonly bool[] needsPower, switched;
-    readonly (int slot, PartEffect effect)[][] effects;
-    readonly int[] partCatalyst, wearDevice, wearVessel;
+    readonly List<(int slot, PartEffect effect)>[] effects;
+    readonly int[] partCatalyst, wearVessel;
     readonly bool[] started;
     readonly (int slot, double times)[] fouled = Array.Empty<(int, double)>();
     readonly int foulingDevice = -1, failsPart = -1;
@@ -115,18 +115,19 @@ public sealed class PlantRun
             controls[c] = new Change[spec.controls[c].options.Count][];
             for (int o = 0; o < controls[c].Length; o++) controls[c][o] = Resolve(spec.controls[c].options[o].changes);
         }
-        effects = new (int, PartEffect)[spec.parts.Count][];
+        effects = new List<(int, PartEffect)>[spec.parts.Count];
         partCatalyst = new int[spec.parts.Count];
-        wearDevice = new int[spec.parts.Count];
         wearVessel = new int[spec.parts.Count];
         started = new bool[spec.parts.Count];
         for (int p = 0; p < effects.Length; p++)
         {
             PartSpec part = spec.parts[p];
-            effects[p] = new (int, PartEffect)[part.does.Count];
-            for (int e = 0; e < effects[p].Length; e++) effects[p][e] = (SlotFor(part.does[e].at, part.does[e].figure), part.does[e]);
+            effects[p] = new List<(int, PartEffect)>();
+            foreach (PartEffect effect in part.does)
+            {
+                foreach (int slot in SlotsFor(effect.at, effect.figure)) effects[p].Add((slot, effect));
+            }
             partCatalyst[p] = part.catalyst == "" ? -1 : spec.Vessel(part.catalyst);
-            wearDevice[p] = part.wear.device == "" ? -1 : spec.Device(part.wear.device);
             wearVessel[p] = part.wear.vessel == "" ? -1 : spec.Vessel(part.wear.vessel);
         }
         if (spec.batch != null)
@@ -136,7 +137,12 @@ public sealed class PlantRun
         }
         if (spec.fouling is { } fouling)
         {
-            fouled = fouling.does.ConvertAll(effect => (SlotFor(effect.at, effect.figure), effect.times)).ToArray();
+            var all = new List<(int, double)>();
+            foreach (FoulingEffect effect in fouling.does)
+            {
+                foreach (int slot in SlotsFor(effect.at, effect.figure)) all.Add((slot, effect.times));
+            }
+            fouled = all.ToArray();
             foulingDevice = spec.Device(fouling.device);
             failsPart = spec.Part(fouling.fails);
         }
@@ -147,7 +153,7 @@ public sealed class PlantRun
 
     /// <summary>Whether a device is dead without electricity. A turbine counts as one: it asks for none, but what stops a works (a trip, a stage) stops it too.</summary>
     public static bool NeedsPower(DeviceSpec device) =>
-        !device.unpowered && (device.kind is ProcessDeviceKind.Heater or ProcessDeviceKind.Mover or ProcessDeviceKind.Cell or ProcessDeviceKind.Chiller
+        !device.unpowered && (device.fan || device.kind is ProcessDeviceKind.Heater or ProcessDeviceKind.Mover or ProcessDeviceKind.Cell or ProcessDeviceKind.Chiller
             or ProcessDeviceKind.NeutronSource or ProcessDeviceKind.Turbine || (device.kind == ProcessDeviceKind.Main && device.feed != ""));
 
     /// <summary>A new plant, or null with the first thing wrong with its blueprint (<see cref="PlantCheck"/> says all of them).</summary>
@@ -209,6 +215,8 @@ public sealed class PlantRun
             Follows = spec.follows == "" ? -1 : plant.Device(spec.follows), KindledBy = spec.kindledBy == "" ? -1 : plant.Device(spec.kindledBy), Least = spec.least, Outdoors = spec.outdoors,
             Feed = spec.feed == "" ? -1 : plant.Vessel(spec.feed), FeedKilograms = spec.feedPerKwh,
         };
+        device.FlueThrough = spec.flueThrough.ConvertAll(plant.Vessel).ToArray();
+        (device.FlueShare, device.AirThrough, device.AirShare) = (spec.flueShare, spec.airThrough == "" ? -1 : plant.Vessel(spec.airThrough), spec.airShare);
         if (!double.IsNaN(spec.restBelow)) device.RestBelow = PlantSpec.Kelvin(spec.restBelow);
         if (!double.IsNaN(spec.watchBelow)) device.WatchBelow = PlantSpec.Kelvin(spec.watchBelow);
         if (!double.IsNaN(spec.watchAbove)) device.WatchAbove = PlantSpec.Kelvin(spec.watchAbove);
@@ -231,10 +239,13 @@ public sealed class PlantRun
 
     // ---- The figures ----
 
-    int SlotFor(string at, PlantFigure figure)
+    /// <summary>The figures a name stands for: a vessel's, a device's, or one for each device of a group.</summary>
+    List<int> SlotsFor(string at, PlantFigure figure) =>
+        PlantFigures.OfVessel(figure) ? new List<int> { SlotFor(Spec.Vessel(at), figure) } : Spec.DevicesAt(at).ConvertAll(device => SlotFor(device, figure));
+
+    int SlotFor(int target, PlantFigure figure)
     {
         bool vessel = PlantFigures.OfVessel(figure);
-        int target = vessel ? Spec.Vessel(at) : Spec.Device(at);
         int found = slots.FindIndex(slot => slot.Target == target && slot.Vessel == vessel && slot.Figure == figure);
         if (found >= 0) return found;
         slots.Add(new Slot
@@ -247,9 +258,12 @@ public sealed class PlantRun
 
     Change[] Resolve(IReadOnlyList<PlantChange> changes)
     {
-        var found = new Change[changes.Count];
-        for (int i = 0; i < found.Length; i++) found[i] = new Change(SlotFor(changes[i].at, changes[i].figure), changes[i].set, changes[i].times);
-        return found;
+        var found = new List<Change>(changes.Count);
+        foreach (PlantChange change in changes)
+        {
+            foreach (int slot in SlotsFor(change.at, change.figure)) found.Add(new Change(slot, change.set, change.times));
+        }
+        return found.ToArray();
     }
 
     /// <summary>Sets what the fitted upgrades change. One that names what this plant has not is found by <see cref="PlantCheck.Changes"/>, not here.</summary>
@@ -312,6 +326,9 @@ public sealed class PlantRun
 
     /// <summary>A control stands at an option that asks for no batch after the one under way.</summary>
     public bool NoMoreBatches => AnyChosen(option => option.lastBatch);
+
+    /// <summary>Whether a control stands at an option that goes past a step of the batch (Framework 0.1050.0).</summary>
+    public bool Skips(string step) => AnyChosen(option => option.skips.Contains(step));
 
     bool AnyChosen(Predicate<ControlOption> test)
     {
@@ -496,6 +513,18 @@ public sealed class PlantRun
         }
     }
 
+    /// <summary>The devices each name asked for stands for, found once: a map's looks ask every frame.</summary>
+    readonly Dictionary<string, int[]> named = new();
+
+    /// <summary>Of the devices a name stands for, the one that worked hardest over the last <see cref="Advance"/>: of a group of fires, the one that burns.</summary>
+    public int Busiest(string name)
+    {
+        if (!named.TryGetValue(name, out int[]? devices)) named[name] = devices = Spec.DevicesAt(name).ToArray();
+        int best = devices[0];
+        for (int i = 1; i < devices.Length; i++) if (Duty(devices[i]) > Duty(best)) best = devices[i];
+        return best;
+    }
+
     /// <summary>How hard a device worked over the last <see cref="Advance"/>, 0 to 1.</summary>
     public double Duty(int device)
     {
@@ -520,7 +549,7 @@ public sealed class PlantRun
         for (int p = 0; p < Health.Length; p++)
         {
             WearSpec wear = Spec.parts[p].wear;
-            double lost = wear.perDay * hours / 24 * (wearDevice[p] < 0 ? 1 : Duty(wearDevice[p]));
+            double lost = wear.perDay * hours / 24 * (wear.device == "" ? 1 : Duty(Busiest(wear.device)));
             if (wearVessel[p] >= 0)
             {
                 double celsius = Plant.Vessels[wearVessel[p]].Kelvin - PlantSpec.ZeroCelsius;
@@ -768,7 +797,8 @@ public sealed class PlantRun
     /// <summary>Lets this many kilograms out of a vessel, a like share of all it holds (Framework 0.742.0): a holed tank's leak. Returns the kilograms that went.</summary>
     public double Drain(int vessel, double kilograms) => Drain(vessel, kilograms, Passage.Lost);
 
-    double Drain(int vessel, double kilograms, Passage by)
+    /// <summary>The same by a way the book is told: fuel a building's own engine burns (Framework 0.1050.0).</summary>
+    public double Drain(int vessel, double kilograms, Passage by)
     {
         double held = Held(vessel);
         if (held <= 0 || kilograms <= 0) return 0;

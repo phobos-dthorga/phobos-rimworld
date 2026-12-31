@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The cement mill (Chemistry 0.46.0, slice hm-s6.5; docs/development/machines-and-chemistry/kiln-and-cement.md, HM292 and HM294). What it does is in Plant_CementMill.xml. It takes its
+       clinker from a rotary kiln standing against it, so nobody carries any. Costs, work, power and weights are authored. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_CementMill</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis CM-3 cement mill</label>
+    <description>A steel drum half full of iron balls, turning day and night. Stand it against a rotary kiln: it takes the clinker straight out of the kiln's hopper and grinds it to cement, up to 600 kg a day, for 3 kW and nobody's trouble. It is as loud as it sounds. Amortis recommends placing it near people you were going to replace.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/CementMill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,6)</drawSize>
+    </graphicData>
+    <size>(3,6)</size>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>4200</Mass>
+    </statBases>
+    <costList><Steel>380</Steel><PhobosCement>60</PhobosCement><ComponentIndustrial>6</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_RotaryKilns</li></researchPrerequisites>
+    <uiOrder>146</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_CementMill</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosChute">
+        <vessel>clinker</vessel><substance>PhobosMatter_Clinker</substance><from>clinker</from>
+        <wanting>It needs a rotary kiln standing against it, to take clinker from.</wanting>
+      </li>
+      <!-- Iron on iron, thousands of times a minute [gen: about 100 dB(A) beside a ball mill]. -->
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud"><decibels>100</decibels></li>
+    </comps>
+  </ThingDef>
+</Defs>

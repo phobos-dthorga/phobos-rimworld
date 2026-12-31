@@ -438,6 +438,17 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_HotKilnBends</defName>
+    <label>Should a hot kiln that stops turning bend?</label>
+    <description>A rotary kiln left standing hot for four hours, as in a power cut, bends, and takes days and steel to straighten. A small standby drive guards against it. Off, it only cools.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>84</order>
+    <gentle>false</gentle>
+    <whenMods><li>PhobosDthorga.Chemistry</li></whenMods>
+    <setting>framework.hotKilnBends</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_WorksSmokeIll</defName>
     <label>Should a works' smoke make people ill?</label>
     <description>Boiler houses, arc furnaces and other smoky works leave smoke at home until a stack lifts it away. If you want it harsher, people who spend weeks in it cough, and in the end have asthma. Off, they only dislike it.</description>

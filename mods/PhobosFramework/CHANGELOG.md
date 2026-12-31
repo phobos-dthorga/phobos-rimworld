@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1050.0] - 2027-01-01 - Draft
+
+What D'thorga Chemistry 0.46.0's rotary kiln, cement mill and charcoal retort are made with: this mod's part of slice hm-s6.3, slice hm-s6.4, slice hm-s6.5 and slice hm-s14.2 (docs/development/machines-and-chemistry/kiln-and-cement.md and docs/development/machines-and-chemistry/blast-furnace.md), on the owner's go of 31 Dec 2026. One setting is added.
+
+### Added
+
+- **A setting, A hot kiln that stops turning bends**, on by default, under Machines and power, shown while a mod has a rotary kiln. The setup wizard asks about it. Off, a kiln that stops only cools.
+- **A turnaround uses what cleans a machine faster**, where you have some, and never waits for it.
+- **Charcoal and what comes with it count among the world's fuels and chemicals** where towns trade.
+
+### For modders
+
+- **A burner's gas and air may pass through other vessels**: flueThrough, flueShare, airThrough and airShare, and fan for one that needs electricity.
+- **Devices may share a group's name**, and a change, a worn part, a reading, a sound or a look can name the group.
+- **One plant may stand on buildings of several sizes**, by changes on its comp and wholeCells in its map.
+- **An option may leave steps of a batch out** (skips), **a hatch may come with an upgrade** (needs), **and a turnaround may have a cleaner**.
+- **A chute fills one plant's store from its neighbour's**, and a kiln's shell bends and has a standby drive, each by a comp of its own.
+- How to write all of it is in docs/modding/kilns-and-zones.md.
+
+### Save compatibility
+
+- Safe to update or go back mid-game, once D'thorga Chemistry's own notes are followed.
+
 ## [0.1049.0] - 2026-12-31 - Draft
 
 A dry dock may have more than one kind of floor: this mod's part of slice sub-yd-s10 (docs/development/archive/strategic-submarine-yard.md, YD35), on the owner's word of 31 Dec 2026. What it does in play is in D'thorga Vehicles 0.210.0. No setting is added, removed or given a new default.

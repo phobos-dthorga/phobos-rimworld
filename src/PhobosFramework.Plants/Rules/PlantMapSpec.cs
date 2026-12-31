@@ -67,7 +67,7 @@ public class MapLook
         MapLookKind.Gauge or MapLookKind.Heap => Math.Clamp(PlantReading.Full(run.VesselOf(vessel)), 0, 1),
         MapLookKind.Glow => PlantScene.Glow(run.VesselOf(vessel).Kelvin),
         MapLookKind.Frost => PlantScene.Frosted(run.VesselOf(vessel).Kelvin),
-        _ => Math.Clamp(run.Duty(run.Spec.Device(device)), 0, 1),
+        _ => Math.Clamp(run.Duty(run.Busiest(device)), 0, 1),
     };
 }
 
@@ -76,6 +76,11 @@ public class PlantMapSpec
     /// <summary>The size of the building's picture.</summary>
     public double width = 512, height = 512;
     public List<MapLook> looks = new();
+    /// <summary>
+    /// For one plant on buildings of several lengths (Framework 0.1050.0, a rotary kiln): the cells the picture above is long. On a shorter building each look keeps its
+    /// distance from the nearer end, so the chimney stays over the cold end. 0, for a building always as long as its picture.
+    /// </summary>
+    public double wholeCells;
     /// <summary>
     /// Whether its smoke hangs about at home with no stack to lift it (Framework 0.1046.0, HM414), and counts for the land round about: for a new unit or a large one.
     /// A stack serves any unit that smokes, this or not.
@@ -107,6 +112,7 @@ public class PlantMapSpec
     public List<string> Problems(PlantSpec plant)
     {
         var problems = new List<string>();
+        if (wholeCells < 0) problems.Add("the map has a wholeCells below nothing");
         if (smoky && !looks.Exists(static look => look.kind == MapLookKind.Smoke)) problems.Add("the map says it is smoky, and nothing on it smokes");
         foreach (MapLook look in looks)
         {
@@ -115,7 +121,7 @@ public class PlantMapSpec
             if (!works && look.vessel == "") problems.Add(who + " names no vessel");
             if (works && look.device == "") problems.Add(who + " names no device");
             if (look.vessel != "" && plant.Vessel(look.vessel) < 0) problems.Add(who + " shows " + look.vessel + ", which is no vessel of the plant");
-            if (look.device != "" && plant.Device(look.device) < 0) problems.Add(who + " moves with " + look.device + ", which is no device of the plant");
+            if (look.device != "" && plant.DevicesAt(look.device).Count == 0) problems.Add(who + " moves with " + look.device + ", which is no device of the plant");
             if ((look.kind == MapLookKind.Heap) != (look.picture != "")) problems.Add(who + (look.picture == "" ? " names no picture" : " has a picture it never draws"));
             ViewBox box = look.box;
             if (box.w <= 0 || box.h <= 0) problems.Add(who + " has no place");

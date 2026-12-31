@@ -2,7 +2,7 @@
 
 **Status (30 Dec 2026):** designed, nothing made; rows HM140 to HM179, slice hm-s7 in six pieces. **Designed:** salt and brine of
 our own, a membrane hall in two sizes, chlorine's handling and its two side works (bleach and hydrochloric acid), and the mercury
-hall with its harm to workers and its tally. **Waits on:** the owner's go; the pictures are made.
+hall with its harm to workers and its tally. **Waits on:** nothing but its turn; the owner's go is of 31 Dec 2026, and the pictures are made.
 
 **What this is:** the full design of the cell hall in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM50 to HM61 and HM72 there). A hall of
@@ -28,6 +28,10 @@ unsourced; **[mine]** the agent's arithmetic from such a figure.
 - **Of the hall's substances only water and hydrogen exist today** [code]. Salt, brine, chlorine, caustic soda, hydrogen
   chloride, bleach and mercury are all new, and each figure of each comes through `substance-estimate`, never typed by hand.
 - **The three products always come together**, wanted or not [S]. A hall with nowhere to send its chlorine stops.
+
+- **Its goods have uses from the first day** [O, by card, 31 Dec 2026], all three offered. "**Bleach cleans**": cleaners use it where it is stocked, filth goes faster,
+  and a hospital room cleaned with it stays sterile longer. "**Acid pickles steel**": hydrochloric acid takes the scale off billets before the forging press, for
+  slightly more or better forgings. "**Chlorine makes water safe**": with Dubs Bad Hygiene, a little keeps a water supply from making people ill. **None is ever needed.**
 
 ## The chemistry
 

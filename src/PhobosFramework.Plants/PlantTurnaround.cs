@@ -23,6 +23,11 @@ public class PlantTurnaroundSpec
     public int constructionSkill = 6;
     /// <summary>What it takes whatever the parts are like: gaskets, bolts, bricks.</summary>
     public List<ThingDefCountClass> costList = new();
+    /// <summary>What makes the cleaning shorter (Framework 0.1050.0), taken where the colony has that many and never waited for: vinegar for a boiler's scale.</summary>
+    public ThingDef? cleaner;
+    public int cleanerCount = 5;
+    /// <summary>The share of the cleaning's work it saves.</summary>
+    public float cleanerSaves = 0.5f;
     /// <summary>The folder of the scaffold's pictures (<see cref="ScaffoldRule"/>); none, and it shows none.</summary>
     [NoTranslate] public string scaffold = "";
 
@@ -30,6 +35,8 @@ public class PlantTurnaroundSpec
     {
         if (plant.fouling == null) yield return "has a turnaround but nothing builds up in it, so it would never be due";
         if (openDays <= 0f || cleanDays <= 0f || closeDays <= 0f || hands < 1) yield return "has a turnaround with a stage of no work, or no hands";
+        if (cleaner != null && (cleanerCount < 1 || cleanerSaves is <= 0f or >= 1f)) yield return "has a turnaround whose cleaner is none, or saves nothing or all of the work";
+        if (cleaner != null && costList.Any(line => line.thingDef == cleaner)) yield return "has a turnaround that takes its cleaner anyway";
         if (costList.Any(line => line.thingDef == null)) yield return "has a turnaround that takes materials that are not there";
     }
 }
@@ -87,13 +94,23 @@ public sealed class PlantTurnaround : MendWork, IBuildingWork, IBuildingWorkHand
         }
         foreach (ThingDef what in takes.Keys.ToList()) takes[what] = TurnaroundRule.Goods(takes[what]);
         foreach (ThingDefCountClass line in spec.costList) takes[line.thingDef] = takes.TryGetValue(line.thingDef, out int before) ? before + line.count : line.count;
+        // Never asked for: only what lies there to be had, or was brought already, is counted in.
+        if (spec.cleaner is { } cleaner && !takes.ContainsKey(cleaner) && Delivered(cleaner) + PlantHands.Outside(comp.parent.Map, cleaner) + Carried(cleaner) >= spec.cleanerCount)
+            takes[cleaner] = spec.cleanerCount;
         return (takes, work);
     }
+
+    /// <summary>What of it is in somebody's hands, on its way here as likely as not.</summary>
+    int Carried(ThingDef what) => comp.parent.Map.mapPawns.FreeColonistsAndPrisonersSpawned.Sum(pawn => pawn.carryTracker?.CarriedThing is { } held && held.def == what ? held.stackCount : 0);
+
+    /// <summary>Whether these goods have what makes its cleaning shorter (Framework 0.1050.0).</summary>
+    bool Cleans(Dictionary<ThingDef, int> with) => Spec?.cleaner is { } cleaner && with.ContainsKey(cleaner);
+    float CleaningWork(bool helped) => StagedBuildRule.StageWork(Spec!.cleanDays, helped ? 1f - Spec.cleanerSaves : 1f);
 
     float WorkOf(TurnaroundStage at) => at switch
     {
         TurnaroundStage.Opening => StagedBuildRule.StageWork(Spec!.openDays, 1f),
-        TurnaroundStage.Cleaning => StagedBuildRule.StageWork(Spec!.cleanDays, 1f),
+        TurnaroundStage.Cleaning => CleaningWork(Cleans(goods)),
         TurnaroundStage.Mending => Mathf.Max(1f, mendWork),
         TurnaroundStage.Closing => StagedBuildRule.StageWork(Spec!.closeDays, 1f),
         _ => 0f,
@@ -102,7 +119,8 @@ public sealed class PlantTurnaround : MendWork, IBuildingWork, IBuildingWorkHand
     /// <summary>The days it would stand, were it begun now.</summary>
     public float DaysItTakes()
     {
-        float work = WorkOf(TurnaroundStage.Opening) + WorkOf(TurnaroundStage.Cleaning) + WorkOf(TurnaroundStage.Closing) + Takes().mendWork;
+        (Dictionary<ThingDef, int> takes, float mending) = Takes();
+        float work = WorkOf(TurnaroundStage.Opening) + CleaningWork(Cleans(takes)) + WorkOf(TurnaroundStage.Closing) + mending;
         return (float)TurnaroundRule.Days(work, Spec!.hands);
     }
 
@@ -274,6 +292,7 @@ public sealed class PlantTurnaround : MendWork, IBuildingWork, IBuildingWorkHand
     /// <summary>What was brought goes in, at the very end, so a turnaround called off gives all of it back; what is over is put down.</summary>
     void UseGoods()
     {
+        if (Cleans(goods) && Seen.Wants("framework.turnaround-cleaner", comp.parent)) Seen.Note("framework.turnaround-cleaner", comp.parent, comp.parent.def.defName);
         foreach (KeyValuePair<ThingDef, int> line in goods) delivered[line.Key] = Delivered(line.Key) - line.Value;
         delivered.RemoveAll(pair => pair.Value <= 0);
         if (delivered.Count > 0) BuildingWorks.PutDown(delivered, comp.parent.Position, comp.parent.Map);

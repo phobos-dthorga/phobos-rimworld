@@ -73,6 +73,8 @@ public interface IPhobosPlantsPart
     bool AnyHeating { get; }
     /// <summary>Whether some mod has a bone works, which cooks bodies down (Framework 0.1047.0): its setting is shown only then.</summary>
     bool AnyBoneWorks { get; }
+    /// <summary>Whether some mod has a rotary kiln (Framework 0.1050.0): its setting is shown only then.</summary>
+    bool AnyRotaryKiln { get; }
     /// <summary>Whether some mod has a works whose smoke hangs about at home (Framework 0.1048.0): its setting is shown only then.</summary>
     bool AnySmoky { get; }
     /// <summary>How many times its rating a heated store's heater may be made: the steps the settings window offers, the last the most.</summary>

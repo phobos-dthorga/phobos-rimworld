@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Phobos.Framework.Rules;
 
@@ -45,7 +46,7 @@ public class PlantSoundSpec
         if (ByDevices != devices.Count > 0) yield return who + (ByDevices ? " names no device" : " names devices it does not go by");
         foreach (string device in devices)
         {
-            if (plant.Device(device) < 0) yield return who + " goes by " + device + ", which is no device of the plant";
+            if (plant.DevicesAt(device).Count == 0) yield return who + " goes by " + device + ", which is no device of the plant";
         }
         if (kind == PlantSoundKind.Fills != (vessel != "")) yield return who + (vessel == "" ? " names no vessel" : " names a vessel it does not go by");
         if (vessel != "" && plant.Vessel(vessel) < 0) yield return who + " goes by " + vessel + ", which is no vessel of the plant";
@@ -83,7 +84,7 @@ public sealed class PlantSoundRun
             done[i] = start;
             was[i] = Unknown;
             since[i] = double.PositiveInfinity;
-            devices[i] = specs[i].devices.ConvertAll(run.Spec.Device).ToArray();
+            devices[i] = specs[i].devices.SelectMany(run.Spec.DevicesAt).ToArray();
         }
     }
 

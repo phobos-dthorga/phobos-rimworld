@@ -16,6 +16,9 @@ public class WorksBoilerTests
     static readonly Dictionary<string, (string store, string burner, (string substance, double moles)[] full)> Fuels = new()
     {
         ["wood"] = ("wood", "burner", new[] { ("Wood", 950.0) }),
+        ["charcoal"] = ("charcoal", "charcoalBurner", new[] { ("Charcoal", 700.0) }),
+        ["tar"] = ("tar", "tarBurner", new[] { ("WoodTar", 400.0) }),
+        ["methanol"] = ("methanol", "methanolBurner", new[] { ("Methanol", 2000.0) }),
         ["chemfuel"] = ("chemfuel", "chemfuelBurner", new[] { ("Kerosene", 105.7), ("Naphtha", 119.8), ("GasOil", 44.2) }),
         ["tallow"] = ("tallow", "tallowBurner", new[] { ("Tallow", 60.0) }),
         ["asphalt"] = ("asphalt", "asphaltBurner", new[] { ("Residue", 120.0) }),
@@ -74,6 +77,9 @@ public class WorksBoilerTests
 
     [Theory]
     [InlineData("wood", 120, 140)]
+    [InlineData("charcoal", 60, 80)]
+    [InlineData("tar", 72, 92)]
+    [InlineData("methanol", 92, 116)]
     [InlineData("chemfuel", 42, 52)]
     [InlineData("tallow", 46, 58)]
     [InlineData("coal", 75, 88)]

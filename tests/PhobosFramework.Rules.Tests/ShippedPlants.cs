@@ -53,14 +53,17 @@ public static class ShippedPlants
     public static readonly Dictionary<string, string> Cares = new();
     /// <summary>For each upgrade, the plants it fits and what it changes.</summary>
     public static readonly Dictionary<string, (List<string> plants, List<PlantChange> changes)> Upgrades = new();
+    /// <summary>For each building that is a plant's smaller or larger make, the plant and what it changes (Framework 0.1050.0): the shorter rotary kilns.</summary>
+    public static readonly Dictionary<string, (string plant, List<PlantChange> changes)> Makes = new();
     /// <summary>What each named Def says its figures come from.</summary>
     public static readonly Dictionary<string, string> Sources = new();
 
     static ShippedPlants()
     {
+        // In one order on every system: a tie-in's patches put their fuels in the order they are laid.
         // A mod being built waits beside the finished ones (mods-in-progress/README.md), and its figures are held to the same.
         string[] files = new[] { "mods", "mods-in-progress" }.Select(folder => Path.Combine(Root(), folder)).Where(Directory.Exists)
-            .SelectMany(folder => Directory.EnumerateFiles(folder, "*.xml", SearchOption.AllDirectories)).ToArray();
+            .SelectMany(folder => Directory.EnumerateFiles(folder, "*.xml", SearchOption.AllDirectories)).Order(StringComparer.Ordinal).ToArray();
         var defs = new XDocument(new XElement("Defs"));
         foreach (string file in files)
         {
@@ -142,6 +145,10 @@ public static class ShippedPlants
                 Liquids[name] = def.Element("substances")!.Elements("li").Select(li => li.Value).ToList();
                 break;
             default:
+                foreach (XElement comp in def.Elements("comps").Elements("li").Where(li => li.Element("plant") != null && li.Element("changes") != null))
+                {
+                    Makes[name] = (comp.Element("plant")!.Value, Read<List<PlantChange>>(comp.Element("changes")!));
+                }
                 foreach (XElement extension in def.Descendants("li").Where(li => (string?)li.Attribute("Class") == "Phobos.Framework.Plants.PhobosPlantChangesExtension"))
                 {
                     Upgrades[name] = (extension.Elements("plants").Elements("li").Select(li => li.Value).ToList(), Read<List<PlantChange>>(extension.Element("changes")!));
@@ -203,6 +210,24 @@ public static class ShippedPlants
                 Fill("gas", "CarbonDioxide", 110);
                 Array.Clear(run.VesselOf("acid").Moles);
                 Array.Clear(run.VesselOf("lime").Moles);
+                break;
+            case "PhobosPlant_RotaryKiln":
+                // Its hoppers and its chemfuel tank kept full, the tank split as its hatch splits it; what it makes taken away, and its steam used.
+                Fill("stone", "Limestone", 7000);
+                Fill("sand", "Silica", 3000);
+                Fill("chemfuel", "Naphtha", 300);
+                Fill("chemfuel", "Kerosene", 264);
+                Fill("chemfuel", "GasOil", 110);
+                foreach (string store in new[] { "clinker", "lime" }) Array.Clear(run.VesselOf(store).Moles);
+                Take(run, 10, on: "steam");
+                break;
+            case "PhobosPlant_CementMill":
+                Fill("clinker", "Clinker", 620);
+                Array.Clear(run.VesselOf("cement").Moles);
+                break;
+            case "PhobosPlant_CharcoalRetort":
+                Fill("wood", "Wood", 3700);
+                foreach (string store in new[] { "charcoal", "tar", "acid", "spirit" }) Array.Clear(run.VesselOf(store).Moles);
                 break;
             case "PhobosPlant_BoneWorks":
                 Bodies(run, 300);

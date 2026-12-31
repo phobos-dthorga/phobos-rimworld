@@ -176,6 +176,10 @@ public class FrameworkSettings : ModSettings
     /// On by default, as the design proposed it and the owner took it: nothing is stopped but by the player's own order.</summary>
     public bool desksRunWorks = true;
 
+    /// <summary>Whether a rotary kiln that stands still while it is hot bends (Framework 0.1050.0; HM289, kiln-and-cement.md; the owner's card: moderate risk, on at
+    /// first). Off, it only cools.</summary>
+    public bool hotKilnBends = true;
+
     /// <summary>Whether a bone works may take the human dead at all (Framework 0.1047.0; HM481, works-grim-side.md). On: the tick on a bill is still off until the player sets it.</summary>
     public bool boneWorksTakesHumanDead = true;
 
@@ -387,6 +391,7 @@ public class FrameworkSettings : ModSettings
         guideRead ??= new Dictionary<string, string>();
         Scribe_Values.Look(ref guideSaid, "PhobosFramework_GuideSaid", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
+        Scribe_Values.Look(ref hotKilnBends, "PhobosFramework_HotKilnBends", true);
         Scribe_Values.Look(ref desksRunWorks, "PhobosFramework_DesksRunWorks", true);
         Scribe_Values.Look(ref boneWorksTakesHumanDead, "PhobosFramework_BoneWorksTakesHumanDead", true);
         Scribe_Values.Look(ref worksSmokeMakesIll, "PhobosFramework_WorksSmokeMakesIll");
@@ -451,7 +456,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1049.0";
+    public const string ModVersion = "0.1050.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -524,6 +529,8 @@ public class FrameworkMod : SettingsBookMod
             }, Defaults.rainSoaksFields);
         Setup.SetupSettings.Tick("framework.plantPartsWear", this, () => "PhobosFramework_SettingPlantPartsWear".Translate(),
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
+        Setup.SetupSettings.Tick("framework.hotKilnBends", this, () => "PhobosFramework_SettingHotKilnBends".Translate(),
+            () => "PhobosFramework_SettingHotKilnBendsDesc".Translate(), () => Settings.hotKilnBends, v => Settings.hotKilnBends = v, Defaults.hotKilnBends);
         Setup.SetupSettings.Tick("framework.boneWorksTakesHumanDead", this, () => "PhobosFramework_SettingBoneWorksHumanDead".Translate(),
             () => "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate(), () => Settings.boneWorksTakesHumanDead, v => Settings.boneWorksTakesHumanDead = v, Defaults.boneWorksTakesHumanDead);
         Setup.SetupSettings.Tick("framework.worksSmokeMakesIll", this, () => "PhobosFramework_SettingWorksSmokeIll".Translate(),
@@ -856,6 +863,9 @@ public class FrameworkMod : SettingsBookMod
             // Framework 0.1036.0 (HM342): only where there is a works, and computers to run it from.
             if (Plants.PlantNetworks.Part is { AnyPlant: true })
                 list.Check("PhobosFramework_SettingDesksRunWorks".Translate(), ref s.desksRunWorks, Defaults.desksRunWorks, "PhobosFramework_SettingDesksRunWorksDesc".Translate());
+            // Framework 0.1050.0 (HM289): only where there is a rotary kiln.
+            if (Plants.PlantNetworks.Part is { AnyRotaryKiln: true })
+                list.Check("PhobosFramework_SettingHotKilnBends".Translate(), ref s.hotKilnBends, Defaults.hotKilnBends, "PhobosFramework_SettingHotKilnBendsDesc".Translate());
             // Framework 0.1047.0 (HM481): only where there is a bone works.
             if (Plants.PlantNetworks.Part is { AnyBoneWorks: true })
                 list.Check("PhobosFramework_SettingBoneWorksHumanDead".Translate(), ref s.boneWorksTakesHumanDead, Defaults.boneWorksTakesHumanDead, "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate());

@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.45.0, built 31 December 2026 for House D'thorga.
+Version 0.46.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -98,8 +98,6 @@ chapter](../../docs/player-guide/chemistry.md).
 - **Low steam saves the tank's and the pipe's power**, but holds the asphalt at 110 °C, not 150, so it sets much sooner if both fail.
 - **Generator halls burn asphalt**, as blocks by hand or from a heated asphalt pipe laid against any side: a column at full firing
   keeps nearly four large halls running.
-- **The lime kiln's oil burner** (an upgrade) fires it on asphalt from a heated pipe, about 11 kg a day, with no wood. It takes
-  asphalt only once fitted.
 
 ### Adding and removing it
 
@@ -134,7 +132,10 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Heated asphalt pipe**, and one **under the floor** (with Rimefeller) | Asphalt from the crude column into the heated asphalt tank, kept warm by the column's spare heat, or about 45 W a length; sets solid without power | 1 | 4 or 5 steel | Crude distillation |
 | **Arc furnace** | Scrap to steel billets, ten to a heat | 5 by 5 | In stages | Electric steel |
 | **Forging press**, **reheating furnace** | Billets to [better parts](../../docs/player-guide/steel-and-forgings.md) | 4 by 5, 3 by 4 | 600 steel, 110 cement, 12 components, 2 feed pumps | Press forging |
-| **Works boiler** | Wood or chemfuel to high steam, about 20 kW; with D'thorga Industry coal or town gas, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
+| **[Rotary kiln](../../docs/player-guide/kiln-and-charcoal.md)** | Limestone and sand to clinker, up to 300 kg a day, or to quicklime | 30, 24 or 18 by 4 | In stages | Rotary kilns |
+| **Cement mill** | A kiln's clinker to cement | 3 by 6 | 380 steel, 60 cement, 6 components | Rotary kilns |
+| **Charcoal retort** | Wood to charcoal, tar, acetic acid and methanol | 3 by 5 | 260 steel, 50 cement, 4 components | Wood distilling |
+| **Works boiler** | Wood, charcoal or chemfuel to high steam, about 20 kW; with D'thorga Industry coal or town gas, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
 | **High steam pipe**, and one **under the floor**; the same for low steam and warm water | Carries heat from what gives it to what takes it | 1 | 3 or 4 steel | Heat mains |
 | **High steam valve**, and one for low steam and warm water | Parts a heat main in two, as a gas valve does | 1 | 20 steel, 1 component | Heat mains |
 | **Let-down valve** | Lets heat down from a hotter main to a cooler one, never up | 1 | 10 steel, 1 component | Heat mains |
@@ -145,6 +146,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | --- | --- | --- | --- |
 | **Firebrick coat** | Lime kiln | A third less wood for the same lime | Lime burning |
 | **Flue heater** | Lime kiln | Half the wood; little over a third with both | Lime burning |
+| **Standby drive** | Rotary kiln | Keeps it turning when the power fails | Rotary kilns |
 | **Second cell stack** | Hydrogen cell | Twice the hydrogen for twice the power | Works refinement |
 | **Cold separator refrigerator** | Ammonia converter | A third more ammonia, where there is hydrogen to spare | Works refinement |
 | **Longer iron bed** | Ammonia converter | A seventh more, under the same condition | Works refinement |

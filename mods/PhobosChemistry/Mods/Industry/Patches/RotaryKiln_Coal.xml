@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The rotary kiln burns D'thorga Industry's briquettes and char (Chemistry 0.46.0, slice hm-s6.3, HM285), ground and blown in with its air. Coal as it is dug is too wet to reach
+       1,450 degrees, so its hatch does not take it. Its fire is one of the kiln's group of fires. -->
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/substances</xpath>
+        <value>
+          <li>PhobosMatter_BrownCoal</li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/reactions</xpath>
+        <value>
+          <li>PhobosReaction_BrownCoalBurning</li>
+        </value>
+      </li>
+      <!-- About 190 kg of dry coal, nearly three days. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/vessels</xpath>
+        <value>
+          <li><key>coal</key><label>coal bunker</label><litres>450</litres><store>true</store><room>1500</room></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/devices</xpath>
+        <value>
+          <li>
+            <key>coalBurner</key><group>fires</group><kind>Burner</kind><from>coal</from><to>burning</to><rating>0</rating><fan>true</fan><reaction>PhobosReaction_BrownCoalBurning</reaction>
+            <excessAir>1.4</excessAir><airThrough>cooling</airThrough><airShare>0.6</airShare><flueThrough><li>calcining</li><li>drying</li></flueThrough><flueShare>0.75</flueShare>
+            <watch>burning</watch><watchBelow>1455</watchBelow>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/controls/li[key="fuel"]/options</xpath>
+        <value>
+          <li><key>coal</key><label>coal</label><changes><li><at>coalBurner</at><figure>Rating</figure><set>21</set></li></changes></li>
+        </value>
+      </li>
+      <li Class="PatchOperationInsert">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/plant/readings/li[key="heatKept"]</xpath>
+        <value>
+          <li><key>coal</key><label>coal left, as if dry</label><kind>Kilograms</kind><vessel>coal</vessel><substance>PhobosMatter_BrownCoal</substance><least>0</least><most>190</most></li>
+        </value>
+      </li>
+      <!-- By its heat, as at the works boiler. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/hatches</xpath>
+        <value>
+          <li>
+            <vessel>coal</vessel><substance>PhobosMatter_BrownCoal</substance><control>fuel</control><option>coal</option>
+            <goods>
+              <li><thing>PhobosCoalBriquette</thing><kilograms>0.82</kilograms></li>
+              <li><thing>PhobosCoalChar</thing><kilograms>1.1</kilograms></li>
+            </goods>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_RotaryKiln"]/map/looks</xpath>
+        <value>
+          <li><kind>Smoke</kind><device>coalBurner</device><vessel>drying</vessel><puffs>300</puffs><box><x>50</x><y>59</y><w>58</w><h>58</h></box></li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

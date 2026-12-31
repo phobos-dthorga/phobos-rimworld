@@ -17,6 +17,8 @@ The order and the split are the agent's [A]. **At most three sessions at once, e
 | 2 | Cell hall | hm-s7.1 to s7.6 | D'thorga Chemistry, `PhobosFramework.Plants` | The yard |
 | 2 | Hot metal | hm-s6.3 to s6.5, then hm-s14.1 to s14.9 | D'thorga Chemistry, `PhobosFramework.Plants` | The yard, and the owner's picks of both trials |
 
+- **The second wave, in one session** (31 Dec 2026, by card [O]): "#1 along with Amortis names? I feel the two can work side-by-side." So: the kiln and the retort, then iron, then
+  steel, then the cell hall, with the names of hm-s18 beside them. The owner asked for few sessions competing for the check, so one builds them all, in five landings.
 - **The money** [O, by card]: "Up to US$8, all at once", for every picture of both waves. It replaces the US$5 for the three trials. The estimate was about 38 pictures at two tries
   each, roughly US$7 [mine].
 - **The human dead** [O, by card] has its go, after the bone works. Its rules stand: a tick that is off on every bill, the witnesses, and its setting.

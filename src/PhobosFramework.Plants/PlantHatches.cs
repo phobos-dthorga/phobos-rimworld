@@ -56,6 +56,8 @@ public class PlantHatch
     /// boiler set to wood takes no chemfuel. None, and it is filled whatever the controls say. An order by hand still fills it.
     /// </summary>
     [NoTranslate] public string control = "", option = "";
+    /// <summary>The upgrade that brings this store, by its defName (Framework 0.1050.0): nobody fills it until that is fitted. A kiln's standby drive has a tank of its own.</summary>
+    [NoTranslate] public string needs = "";
     /// <summary>An inlet is filled once it is down to this share.</summary>
     public float askBelow = 0.6f;
     /// <summary>An outlet is emptied once this many are ready, or it is full.</summary>

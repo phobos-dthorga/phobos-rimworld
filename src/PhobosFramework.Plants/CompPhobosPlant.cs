@@ -8,6 +8,7 @@ using Phobos.Framework.Environment;
 using Phobos.Framework.Machines;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Sounds;
 using Phobos.Framework.Upgrades;
 using RimWorld;
 using Verse;
@@ -27,6 +28,12 @@ public class CompProperties_PhobosPlant : CompProperties
     /// <summary>Who it is among those a heat main serves, until its player chooses (Framework 0.1040.0): 3 first, 1 last. A turbine is last, so it runs on what the works leaves.</summary>
     public int heatRank = Rules.HeatTaker.UsualRank;
 
+    /// <summary>
+    /// What this building's plant has that is not as its Def says (Framework 0.1050.0): one plant on buildings of several sizes, as a kiln of 18, 24 or 30 cells is.
+    /// Each figure as an upgrade changes it, and before any upgrade does.
+    /// </summary>
+    public List<PlantChange> changes = new();
+
     /// <summary>The default of <see cref="roomHeatPerWattSecond"/>, which the heated pipes use too (Framework 0.771.0, TF9), so one figure sets both.</summary>
     public const float RoomHeatPerWattSecond = (float)(9 / 700.0 / GameSecond);
     /// <summary>
@@ -43,6 +50,12 @@ public class CompProperties_PhobosPlant : CompProperties
         if (heatRank is < Rules.HeatTaker.LastRank or > Rules.HeatTaker.FirstRank) yield return parentDef.defName + ": CompProperties_PhobosPlant has a heat rank that is not 1, 2 or 3";
         if (plant != null && plant.plant.devices.Exists(device => device.kind == Rules.ProcessDeviceKind.Turbine) && !parentDef.comps.Exists(comp => typeof(CompPhobosTurbinePower).IsAssignableFrom(comp.compClass)))
             yield return parentDef.defName + ": its plant has a turbine, and no CompPhobosTurbinePower gives its electricity to the grid";
+        if (plant != null && changes.Count > 0)
+        {
+            var problems = new List<string>();
+            PlantCheck.CheckChanges(plant.plant, changes, "this building", problems);
+            foreach (string problem in problems) yield return parentDef.defName + ": " + problem;
+        }
         if (plant == null) yield return parentDef.defName + ": CompProperties_PhobosPlant names no plant";
         // Framework 0.1015.0 (HM86): a picture laid out in parts may say which vessel each part is, so a drawing of the works can find it.
         else if (parentDef.GetModExtension<PhobosPictureLayoutExtension>() is { } picture)
@@ -110,6 +123,13 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     List<string> emptying = new();
     /// <summary>What sibling comps say of whether a store's goods run now (a heated store's asphalt), found when it is set down, so not saved.</summary>
     List<IPlantStoreFlow> flows = new();
+
+    /// <summary>The sibling comps with a trouble of their own to tell (Framework 0.1050.0), found when it is set down, so not saved.</summary>
+    [Unsaved]
+    List<IPlantTrouble> troubles = new();
+    /// <summary>What makes it heard by people, on a loud one (Framework 0.1050.0: a cement mill), found when it is set down, so not saved.</summary>
+    [Unsaved]
+    CompPhobosLoud? loud;
 
     CompPowerTrader? power;
     PlantMapLooks? looks;
@@ -450,7 +470,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     {
         OpenPortsAgain();
         if (run == null) return;
-        var changes = new List<PlantChange>();
+        var changes = new List<PlantChange>(Props.changes);
         foreach (PhobosBuildingUpgradeDef def in upgrades?.Fitted ?? (IReadOnlyList<PhobosBuildingUpgradeDef>)Array.Empty<PhobosBuildingUpgradeDef>())
         {
             if (def?.GetModExtension<PhobosPlantChangesExtension>() is { } extension && extension.plants.Contains(Props.plant!)) changes.AddRange(extension.changes);
@@ -537,6 +557,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     /// <summary>Whether a hatch's store is used as the player's choices stand (Framework 0.1029.0): one kept for one option of a control is not, under another.</summary>
     public bool InUse(PlantHatch hatch)
     {
+        if (hatch.needs != "" && !Fitted(hatch.needs)) return false;
         if (hatch.control == "" || Run is not { } plant || plant.Spec.Control(hatch.control) is not (>= 0 and var control)) return true;
         return plant.Spec.controls[control].options[plant.Chosen[control]].key == hatch.option;
     }
@@ -723,6 +744,8 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         open = null;
         glower = parent.GetComp<CompPhobosPlantGlower>();
         flows = parent.AllComps.OfType<IPlantStoreFlow>().ToList();
+        troubles = parent.AllComps.OfType<IPlantTrouble>().ToList();
+        loud = parent.GetComp<CompPhobosLoud>();
         looks = Props.plant is { map.looks.Count: > 0 } def ? new PlantMapLooks(this, def.map) : null;
         if (tried) Refit();
         sounds = Props.plant is { sounds.Count: > 0 } heard && Run is { } plant ? new PlantSounds(parent, heard.sounds, plant) : null;
@@ -801,6 +824,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         if (plant.Batch is { } batch) SeeBatch(batch, stepBefore, finishedBefore);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
+        if (hasPower && demandKilowatts > 0) loud?.Running();
         if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)((demandKilowatts + SideKilowatts + LineKilowatts) * 1000 / PowerUnits.RealWattsPerGameWatt));
         SeeStanding(plant, hours, hasPower, stopped);
         double seconds = hours * 3600;
@@ -918,6 +942,10 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
             PartSpec part = plant.Spec.parts[p];
             if (plant.HealthOf(p) < BadlyWorn && Mending.IsWanted(part.key, plant.HealthOf(p)) && !Mending.CanBeTouched(part.key))
                 return "PhobosPlant_TroubleHot".Translate(part.label.CapitalizeFirst().Named("PART")).Resolve();
+        }
+        for (int i = 0; i < troubles.Count; i++)
+        {
+            if (troubles[i].Trouble is { } sibling) return sibling;
         }
         return Turnaround.Trouble(plant) ?? HeatTrouble();
     }

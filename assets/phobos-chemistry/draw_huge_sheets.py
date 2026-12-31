@@ -8,7 +8,8 @@ lays them on a sheet at the same pixels a cell, 16 pixels apart, and writes:
 - `Things/RotaryKilnParts`, `Things/BlastFurnaceParts`, `Things/CellHallParts`: the sheets the game cuts by region;
 - `layouts/*.xml` beside this script: each one's `PhobosPictureLayoutExtension` in a small Def, ready to copy (docs/modding/picture-layouts.md). The session that
   builds the machine adds stages, states and vessels to the pieces;
-- `Things/RotaryKiln`, `Things/BlastFurnace`: the whole, put together from that same XML, for the blueprint and the icon;
+- `Things/RotaryKiln`, `Things/BlastFurnace`: the whole, put together from that same XML, for the blueprint and the icon; and the kiln's two shorter lengths,
+  `Things/RotaryKiln24` and `Things/RotaryKiln18`, from the same sheet;
 - `Things/TurningShine`: the pale band that slides over a turning drum (HM88), drawn here, not painted.
 
 The masters are never changed, and --out writes everything in a folder for looking at, with no records.
@@ -70,6 +71,21 @@ def busbar():
     return big.resize((wide, high), Image.LANCZOS)
 
 
+def standby():
+    """The kiln's standby drive: the engine with its red tank that the wood chipper has, our own art, seen from above."""
+    with Image.open(ROOT / "mods/PhobosFarming/Common/Textures/Phobos/Farming/WoodChipper/Engine.png") as engine:
+        return engine.convert("RGBA")
+
+
+def kiln(shells, tyres, gear):
+    """A kiln's pieces for one length: its shell from one end to the other, its tyres, its gear, and the standby drive beside the gear's motor."""
+    def pieces(length):
+        middle = length / 2
+        return [("shell", (4.7, 2), 1, shells, (3, 0)), ("tyre", (middle - tyres[0], 2), 2, tyres[1], (2 * tyres[0] / (tyres[1] - 1), 0)), ("gear", (middle + gear, 2), 2, 1, None),
+                ("standby", (middle + gear + 1.76, 3.55), 2, 1, None, "PhobosChemistry_UpgradeKilnStandby"), ("coldEnd", (2, 2), 3, 1, None), ("hotEnd", (length - 2, 2), 3, 1, None)]
+    return pieces
+
+
 def shine():
     """A soft pale band with rivets' glints in it, clear at its long edges."""
     band = Image.new("RGBA", (512, 64), (255, 255, 255, 0))
@@ -93,9 +109,10 @@ SHEETS = {
             "tyre": ((8, 800), lambda: cut("kiln-ring-and-gear", 2, 0, (2, 1)), (None, 4)),
             "gear": ((290, 800), lambda: cut("kiln-ring-and-gear", 2, 1, (2, 1)), (None, 4)),
             "shell": ((820, 800), shell, (3, 2.4)),
+            "standby": ((820, 1290), standby, (None, 0.85)),
         },
-        "pieces": [("shell", (4.7, 2), 1, 8, (3, 0)), ("tyre", (6.8, 2), 2, 3, (8.2, 0)), ("gear", (17.9, 2), 2, 1, None), ("coldEnd", (2, 2), 3, 1, None),
-                   ("hotEnd", (28, 2), 3, 1, None)],
+        "pieces": kiln(8, (8.2, 3), 2.9)(30),
+        "lengths": {24: kiln(6, (5.2, 2), 0.6)(24), 18: kiln(4, (3.4, 2), -0.2)(18)},
     },
     "BlastFurnace": {
         "footprint": (16, 12), "cell": 185, "sheet": (3008, 1856), "whole": 64,
@@ -165,12 +182,18 @@ def build(name, spec):
     if spec["pieces"]:
         wide, high = spec["footprint"]
         lines += ["        <pieces>"]
-        for part, (x, y), order, count, step in spec["pieces"]:
+        for part, (x, y), order, count, step, *fitted in spec["pieces"]:
             row = f"<count>{count}</count><step>({number(step[0])},{number(step[1])})</step>" if step else ""
+            row += f"<with><li>{fitted[0]}</li></with>" if fitted else ""
             lines += [f"          <li><part>{part}</part><at>({number(x - wide / 2)},{number(high / 2 - y)})</at>{row}<order>{order}</order></li>"]
         lines += ["        </pieces>"]
     lines += ["      </li>", "    </modExtensions>", "  </ThingDef>", "</Defs>"]
     return sheet, "\n".join(lines) + "\n"
+
+
+def compose(name, layout, sheet, whole, pixels):
+    subprocess.run([sys.executable, str(ROOT / "scripts/art/compose_picture_layout.py"), str(layout), f"PhobosChemistry_{name}", str(sheet), "--out", str(whole),
+                    "--pixels", str(pixels)], check=True, stdout=subprocess.DEVNULL)
 
 
 def sha(path):
@@ -200,17 +223,24 @@ def main(argv=None):
         target, layout = things / f"{name}Parts.png", layouts / f"{name}.xml"
         sheet.save(target, optimize=True)
         layout.write_text(xml, encoding="utf-8", newline="\n")
-        drawn = " Its busbar is drawn by script." if name == "CellHall" else ""
+        drawn = {"CellHall": " Its busbar is drawn by script.", "RotaryKiln": " Its standby drive is the wood chipper's engine, our own art."}.get(name, "")
         flagged = (" The copy check marked both tries of the shell as like the game's nutrient paste dispenser; the owner looked and called it \"absolutely a false alarm\"."
                    if name == "RotaryKiln" else "")
         if not args.out:
             record(target, painted.format(what=f"The parts of one machine on one sheet, laid out by data (HM82).{drawn}{flagged}"), spec["sources"])
         if spec["whole"]:
             whole = things / f"{name}.png"
-            subprocess.run([sys.executable, str(ROOT / "scripts/art/compose_picture_layout.py"), str(layout), f"PhobosChemistry_{name}", str(target), "--out", str(whole),
-                            "--pixels", str(spec["whole"])], check=True, stdout=subprocess.DEVNULL)
+            compose(name, layout, target, whole, spec["whole"])
             if not args.out:
                 record(whole, painted.format(what="The whole machine, put together from its parts, for its blueprint and icon."), spec["sources"])
+            for length, pieces in spec.get("lengths", {}).items():
+                other = f"{name}{length}"
+                shorter = {**spec, "footprint": (length, spec["footprint"][1]), "pieces": pieces}
+                (layouts / f"{other}.xml").write_text(build(name, shorter)[1].replace(f"PhobosChemistry_{name}<", f"PhobosChemistry_{other}<").replace(
+                    f"Things/{name}<", f"Things/{other}<"), encoding="utf-8", newline="\n")
+                compose(other, layouts / f"{other}.xml", target, things / f"{other}.png", spec["whole"])
+                if not args.out:
+                    record(things / f"{other}.png", painted.format(what=f"The same machine {length} cells long, put together from the same parts, for its blueprint and icon."), spec["sources"])
         print(json.dumps({"sheet": name, "size": sheet.size}))
     target = things / "TurningShine.png"
     shine().save(target, optimize=True)

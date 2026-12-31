@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by assets/phobos-chemistry/draw_huge_sheets.py: RotaryKiln's parts, to copy into its Def. -->
+<Defs>
+  <ThingDef>
+    <defName>PhobosChemistry_RotaryKilnShort</defName>
+    <graphicData><texPath>Phobos/Chemistry/Things/RotaryKiln18</texPath><drawSize>(18,4)</drawSize></graphicData>
+    <size>(18,4)</size>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/RotaryKilnParts</texPath>
+        <sheetSize>(1600,1600)</sheetSize>
+        <parts>
+          <li><name>coldEnd</name><region>(8,8,768,768)</region><size>(4,4)</size></li>
+          <li><name>hotEnd</name><region>(800,8,768,768)</region><size>(4,4)</size></li>
+          <li><name>tyre</name><region>(8,800,253,768)</region><size>(1.316,4)</size></li>
+          <li><name>gear</name><region>(290,800,494,768)</region><size>(2.571,4)</size></li>
+          <li><name>shell</name><region>(820,800,576,461)</region><size>(3,2.4)</size></li>
+          <li><name>standby</name><region>(820,1290,150,163)</region><size>(0.781,0.85)</size></li>
+        </parts>
+        <pieces>
+          <li><part>shell</part><at>(-4.3,0)</at><count>4</count><step>(3,0)</step><order>1</order></li>
+          <li><part>tyre</part><at>(-3.4,0)</at><count>2</count><step>(6.8,0)</step><order>2</order></li>
+          <li><part>gear</part><at>(-0.2,0)</at><order>2</order></li>
+          <li><part>standby</part><at>(1.56,-1.55)</at><with><li>PhobosChemistry_UpgradeKilnStandby</li></with><order>2</order></li>
+          <li><part>coldEnd</part><at>(-7,0)</at><order>3</order></li>
+          <li><part>hotEnd</part><at>(7,0)</at><order>3</order></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

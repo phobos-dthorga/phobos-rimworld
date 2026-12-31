@@ -25,18 +25,23 @@ public class FoulingRuleTests
         return run;
     }
 
-    /// <summary>What it makes: for the column, the crude it takes in, kilograms a day, as every cut follows that; for the boiler, the heat it gives, kilowatts.</summary>
+    /// <summary>What it makes: for the column, the crude it takes in, kilograms a day, as every cut follows that; for the boiler, the heat it gives, kilowatts; for the kiln, its clinker, kilograms a day.</summary>
     static double MadeOf(string plant, PlantRun run) => plant switch
     {
         "PhobosPlant_CrudeColumn" => run.Plant.Substances.Select((_, s) => PlantReading.FlowPerDay(run, run.Spec.Device("feedPump"), s)).Sum(),
         "PhobosPlant_WorksBoiler" or "PhobosPlant_BoilerHouse" => run.DeviceOf("steam").MainKilowatts,
+        "PhobosPlant_RotaryKiln" => PlantReading.FlowPerDay(run, run.Spec.Device("clinkerOut"), run.SubstanceOf("PhobosMatter_Clinker")),
         _ => throw new InvalidOperationException("nobody has said what is made by " + plant),
     };
 
-    /// <summary>The heat it takes: kilowatts, or for the boiler the wood it burns, kilograms a day.</summary>
+    /// <summary>The heat it takes: kilowatts, for the boiler the wood it burns, kilograms a day, and for the kiln its fire, kilowatts.</summary>
     static double HeatOf(string plant, PlantRun run) => plant is "PhobosPlant_WorksBoiler" or "PhobosPlant_BoilerHouse"
         ? PlantReading.FlowPerDay(run, run.Spec.Device("burner"), run.SubstanceOf("PhobosMatter_Wood"))
+        : plant == "PhobosPlant_RotaryKiln" ? PlantReading.BurnedKilowatts(run.Plant, run.DeviceOf("chemfuelBurner"))
         : run.Plant.Kilowatts();
+
+    /// <summary>The days until it is at its steady work: a kiln takes most of the first to come to white heat.</summary>
+    static double Settles(string plant) => plant == "PhobosPlant_RotaryKiln" ? 4 : 2;
 
     static void Keep(string plant, PlantRun run, double days, Action<PlantRun>? each = null)
     {
@@ -112,7 +117,7 @@ public class FoulingRuleTests
 
     static (double made, double heat) Day(string plant, double runs)
     {
-        PlantRun run = Working(plant, runs, 2);
+        PlantRun run = Working(plant, runs, Settles(plant));
         double made = 0, heat = 0;
         Keep(plant, run, 1, each =>
         {
@@ -139,7 +144,7 @@ public class FoulingRuleTests
     [MemberData(nameof(Fouling))]
     public void Put_off_to_twice_its_run_its_foulest_part_fails_and_says_so_once(string plant)
     {
-        PlantRun run = Working(plant, 0, 2, wear: 1);
+        PlantRun run = Working(plant, 0, Settles(plant), wear: 1);
         run.RestoreFouling(FoulingRule.Full - 1e-4, 0, run.RunsPerDay);
         int part = run.Spec.Part(run.Spec.fouling!.fails), told = 0;
         Keep(plant, run, 1, each => told += each.JustFailed == part ? 1 : 0);
@@ -158,7 +163,7 @@ public class FoulingRuleTests
     [MemberData(nameof(Fouling))]
     public void Shut_for_its_turnaround_it_cools_makes_nothing_and_is_made_good(string plant)
     {
-        PlantRun run = Working(plant, 1.2, 2, wear: 1);
+        PlantRun run = Working(plant, 1.2, Settles(plant), wear: 1);
         for (int p = 0; p < run.Spec.parts.Count; p++) run.SetHealth(p, 0.4);
         run.Stop(true);
         double before = run.Runs, hours = 0;
@@ -179,7 +184,7 @@ public class FoulingRuleTests
         Assert.Equal(0, run.Runs);
         Assert.Equal(0, run.Failures);
         Assert.All(Enumerable.Range(0, run.Spec.parts.Count), p => Assert.Equal(1, run.HealthOf(p)));
-        Keep(plant, run, 3);
+        Keep(plant, run, Settles(plant) + 1);
         double made = 0;
         Keep(plant, run, 1, each => made += MadeOf(plant, each) / 240);
         Assert.True(made > 0.9 * Day(plant, 0).made, $"makes {made:F1} a day after its turnaround");
@@ -205,6 +210,9 @@ public class FoulingRuleTests
     [InlineData(3, 4)]
     [InlineData(6, 4)]
     [InlineData(12, 8)]
+    [InlineData(18, 4)]
+    [InlineData(24, 4)]
+    [InlineData(30, 4)]
     public void The_scaffold_fits_the_plant(int width, int depth)
     {
         List<ScaffoldPiece> pieces = ScaffoldRule.Pieces(width, depth);

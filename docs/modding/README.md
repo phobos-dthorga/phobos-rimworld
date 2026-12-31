@@ -22,6 +22,7 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
   example mod in [`examples/DthorgaPictureExample`](../../examples/DthorgaPictureExample/README.md).
 - [Dispatches](dispatches.md): goods, parts and mechanics sent by other factions, with loads, tasks and carriers of your own.
 - [D'thorga Chemistry](chemistry.md): substances, reactions and machines of your own, gas pipes, upgrades and wear, in XML.
+- [Kilns and zones](kilns-and-zones.md): a flame that warms one vessel after another, several fuels as one, one plant in several sizes, and a shell that must turn, in XML.
 - [Stacks and bone works](stacks-and-bone-works.md): smoke at home, a stack of your own, and a machine fed with bodies, in XML.
 - [D'thorga Factory Additions](factory-additions.md): factory bills, automating a bench, storage that feeds belts, piped water.
 - [D'thorga Farming](farming.md): putting another mod's crop in a class, so a front takes it.

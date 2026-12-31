@@ -21,6 +21,12 @@
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/FlueHeater.png" width="48" alt=""> | **Flue heater** | The smoke warms the air on its way to the fire instead of warming the sky, so the same wood burns hotter |
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/OilBurner.png" width="48" alt=""> | **Oil burner** (with Rimefeller) | It sprays hot asphalt from a heated pipe into the fire box, so the kiln can be fired without wood |
 
+## The rotary kiln
+
+| Upgrade | What it does |
+| --- | --- |
+| **Standby drive** | When the electricity fails while the kiln is hot, it starts by itself and creeps the shell round, so that it does not bend |
+
 ## The hydrogen cell
 
 | Picture | Upgrade | What it does |

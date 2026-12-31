@@ -25,7 +25,7 @@ public class PlantSoundTests
         for (double done = 0; done < hours; done += Look)
         {
             if (plant != Holder) ShippedPlants.Feed(plant, run);
-            if (plant is Kiln or Boiler or House && run.WantsLighting()) run.Light();
+            if (plant is Kiln or Boiler or House or "PhobosPlant_RotaryKiln" or "PhobosPlant_CharcoalRetort" && run.WantsLighting()) run.Light();
             run.Advance(Look, PlantSpec.Kelvin(15), power);
             sounds.Look(Look, heard);
         }
@@ -47,7 +47,7 @@ public class PlantSoundTests
     public void A_machine_at_work_is_heard_and_one_without_power_is_silent()
     {
         // A tank is silent: it has nothing at work to hear. A fire burns on without power.
-        foreach (string plant in ShippedPlants.Sounds.Keys.Where(plant => plant is not (Holder or Kiln or Boiler or House or Tower or Tanks) && ShippedPlants.Sounds[plant].Count > 0))
+        foreach (string plant in ShippedPlants.Sounds.Keys.Where(plant => plant is not (Holder or Kiln or Boiler or House or Tower or Tanks or "PhobosPlant_CharcoalRetort") && ShippedPlants.Sounds[plant].Count > 0))
         {
             (PlantRun run, PlantSoundRun sounds) = Heard(plant);
             int loop = ShippedPlants.Sounds[plant].FindIndex(sound => sound.kind == PlantSoundKind.Works);

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The charcoal retort (Chemistry 0.46.0, slice hm-s14.2; docs/development/machines-and-chemistry/blast-furnace.md, HM188 and HM189). What it does is in Plant_CharcoalRetort.xml, and its
+       goods are in Goods_Wood.xml. Costs, work, weights and hit points are authored. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_CharcoalRetort</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis CR-300 charcoal retort</label>
+    <description>An iron pot that bakes 300 kg of wood, two hundred logs, until only its carbon is left. Half a day later you have about 90 kg of charcoal, with wood tar, acetic acid and methanol beside it, and somebody will buy every one of them. Once it is hot, the wood pays for most of its own cremation. Anything you have no use for goes back on the fire: we recommend this approach generally.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/CharcoalRetort</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,5)</drawSize>
+    </graphicData>
+    <size>(3,5)</size>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>13000</WorkToBuild>
+      <Mass>2200</Mass>
+    </statBases>
+    <costList><Steel>260</Steel><PhobosCement>50</PhobosCement><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_WoodDistilling</li></researchPrerequisites>
+    <uiOrder>131</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>30</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_CharcoalRetort</plant></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>9</metres></li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the cement mill does (Chemistry 0.46.0, slice hm-s6.5; docs/development/machines-and-chemistry/kiln-and-cement.md, HM292 to HM294). Cement is ground clinker, so the two are one
+       substance here: what is made is the fineness, and that is the mill's electricity. 3 kW for 600 kg a day is about 120 kWh a tonne, about three times what a great modern mill takes
+       [gen: 30 to 45]: a small one, and an old one. Gypsum, about a twentieth of real cement, is left out (HM294). Rates and sizes are authored. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_CementMill</defName>
+    <label>cement mill works</label>
+    <description>Grinds clinker to cement between falling iron balls. The clinker comes down a chute from the kiln beside it.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Clinker</li>
+      </substances>
+      <vessels>
+        <li><key>clinker</key><label>clinker hopper</label><litres>150</litres><store>true</store><room>620</room></li>
+        <li><key>cement</key><label>cement bin</label><litres>450</litres><store>true</store><room>1500</room></li>
+      </vessels>
+      <devices>
+        <!-- 62.4 moles of clinker are 25 kg, an hour's work. -->
+        <li><key>grind</key><kind>Mover</kind><from>clinker</from><to>cement</to><rating>62.4</rating><only><li>PhobosMatter_Clinker</li></only><kilowattHoursPerMole>0.0481</kilowattHoursPerMole></li>
+      </devices>
+      <parts>
+        <li>
+          <key>balls</key><label>grinding balls</label><description>Some tons of iron balls that lift with the drum and fall on the clinker. They wear small, and then the mill grinds less.</description>
+          <wear><perDay>0.01</perDay><device>grind</device></wear>
+          <does><li><at>grind</at><figure>Rating</figure><failed>0.35</failed></li></does>
+        </li>
+        <li>
+          <key>gear</key><label>drive gear</label><description>The toothed ring that turns the drum, and the motor on it. Broken, the mill stands.</description>
+          <wear><perDay>0.006</perDay><device>grind</device></wear>
+          <does><li><at>grind</at><figure>Working</figure><from>0.05</from><to>0</to></li></does>
+        </li>
+      </parts>
+      <readings>
+        <li><key>clinkerHeld</key><label>clinker held</label><kind>Kilograms</kind><vessel>clinker</vessel><least>0</least><most>250</most></li>
+        <li><key>made</key><label>cement ground</label><kind>FlowPerDay</kind><device>grind</device><least>0</least><most>700</most></li>
+        <li>
+          <key>cementHeld</key><label>cement held</label><kind>Kilograms</kind><vessel>cement</vessel><least>0</least><most>600</most>
+          <stages>
+            <li><to>560</to><label>room for more</label></li>
+            <li><from>560</from><label>full: it waits to be emptied</label><level>Watch</level></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+    <map><width>576</width><height>1152</height><looks /></map>
+    <!-- No sound of its own yet: it borrows the urea works' machinery. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>grind</li></devices><sound>PhobosChemistry_UreaWorks</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <hatches>
+      <li><vessel>cement</vessel><substance>PhobosMatter_Clinker</substance><gives>true</gives><load>50</load><goods><li><thing>PhobosCement</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>balls</part><costList><Steel>60</Steel></costList><work>1500</work><constructionSkill>4</constructionSkill>
+      </li>
+      <li>
+        <part>gear</part><costList><Steel>35</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>2100</work><constructionSkill>6</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

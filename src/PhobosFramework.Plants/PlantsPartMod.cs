@@ -40,6 +40,8 @@ public class PlantsPartMod : Mod
 
         public bool AnyBoneWorks => DefDatabase<ThingDef>.AllDefsListForReading.Any(static def => def.HasComp(typeof(CompPhobosRenderer)));
 
+        public bool AnyRotaryKiln => DefDatabase<ThingDef>.AllDefsListForReading.Any(static def => def.HasComp(typeof(CompPhobosRotaryKiln)));
+
         public bool AnySmoky => DefDatabase<PhobosPlantDef>.AllDefsListForReading.Any(static def => def.map.smoky);
 
         public bool AnyHeating => DefDatabase<PhobosPlantDef>.AllDefsListForReading.Any(def => def.plant.vessels.Exists(vessel => vessel.heating != null))

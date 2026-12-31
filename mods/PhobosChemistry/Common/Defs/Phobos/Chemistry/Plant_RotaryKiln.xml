@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the rotary kiln does (Chemistry 0.46.0, slices hm-s6.3 and hm-s6.4; docs/development/machines-and-chemistry/kiln-and-cement.md, HM280 to HM291). Four vessels in a row, each handing
+       its stone to the next with its heat, while the flame's gas goes back up them to the chimney and its air comes in through the cooler. At 30 cells it makes about 300 kg of clinker a
+       day at 5.8 GJ a tonne, against a world average of 3.7: a small kiln, and an old one. The 18 and 24 cell kilns are this plant with less of the gas's heat caught (RotaryKiln.xml).
+       Rates, sizes and losses are authored; what comes of them is the reactions' own. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_RotaryKiln</defName>
+    <label>rotary kiln works</label>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_Steam</li>
+        <li>PhobosMatter_Limestone</li>
+        <li>PhobosMatter_Silica</li>
+        <li>PhobosMatter_Quicklime</li>
+        <li>PhobosMatter_Clinker</li>
+        <li>PhobosMatter_Naphtha</li>
+        <li>PhobosMatter_Kerosene</li>
+        <li>PhobosMatter_GasOil</li>
+        <li>PhobosMatter_Charcoal</li>
+        <li>PhobosMatter_WoodTar</li>
+        <li>PhobosMatter_Methanol</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_LimeBurning</li>
+        <li>PhobosReaction_ClinkerForming</li>
+        <li>PhobosReaction_ChemfuelBurning</li>
+        <li>PhobosReaction_CharcoalBurning</li>
+        <li>PhobosReaction_WoodTarBurning</li>
+        <li>PhobosReaction_MethanolBurning</li>
+      </reactions>
+      <vessels>
+        <!-- Two days' stone and sand, about three days of each fuel, and a week's clinker or three days' lime. -->
+        <li><key>stone</key><label>limestone hopper</label><litres>400</litres><store>true</store><room>8000</room></li>
+        <li><key>sand</key><label>sand hopper</label><litres>130</litres><store>true</store><room>3300</room></li>
+        <li><key>chemfuel</key><label>chemfuel tank</label><litres>180</litres><store>true</store><room>850</room></li>
+        <li><key>charcoal</key><label>charcoal bunker</label><litres>550</litres><store>true</store><room>1700</room></li>
+        <li><key>tar</key><label>tar tank</label><litres>170</litres><store>true</store><room>1250</room></li>
+        <li><key>methanol</key><label>methanol tank</label><litres>260</litres><store>true</store><room>6300</room></li>
+        <!-- Two and a half days of creeping round. -->
+        <li><key>standby</key><label>standby drive's tank</label><litres>42</litres><store>true</store><room>200</room></li>
+        <li><key>clinker</key><label>clinker hopper</label><litres>700</litres><store>true</store><room>5250</room></li>
+        <li><key>lime</key><label>quicklime bin</label><litres>400</litres><store>true</store><room>12000</room></li>
+        <li><key>drying</key><label>drying zone</label><litres>1500</litres><wallKj>120</wallKj></li>
+        <li><key>calcining</key><label>calcining zone</label><litres>1500</litres><wallKj>180</wallKj></li>
+        <li><key>burning</key><label>burning zone</label><litres>1000</litres><wallKj>220</wallKj></li>
+        <li><key>cooling</key><label>cooler</label><litres>700</litres><wallKj>120</wallKj></li>
+      </vessels>
+      <devices>
+        <li>
+          <key>chemfuelBurner</key><group>fires</group><kind>Burner</kind><from>chemfuel</from><to>burning</to><rating>0</rating><fan>true</fan><reaction>PhobosReaction_ChemfuelBurning</reaction>
+          <excessAir>1.15</excessAir><airThrough>cooling</airThrough><airShare>0.6</airShare><flueThrough><li>calcining</li><li>drying</li></flueThrough><flueShare>0.75</flueShare>
+          <watch>burning</watch><watchBelow>1455</watchBelow>
+        </li>
+        <li>
+          <key>charcoalBurner</key><group>fires</group><kind>Burner</kind><from>charcoal</from><to>burning</to><rating>0</rating><fan>true</fan><reaction>PhobosReaction_CharcoalBurning</reaction>
+          <excessAir>1.2</excessAir><airThrough>cooling</airThrough><airShare>0.6</airShare><flueThrough><li>calcining</li><li>drying</li></flueThrough><flueShare>0.75</flueShare>
+          <watch>burning</watch><watchBelow>1455</watchBelow>
+        </li>
+        <li>
+          <key>tarBurner</key><group>fires</group><kind>Burner</kind><from>tar</from><to>burning</to><rating>0</rating><fan>true</fan><reaction>PhobosReaction_WoodTarBurning</reaction>
+          <excessAir>1.2</excessAir><airThrough>cooling</airThrough><airShare>0.6</airShare><flueThrough><li>calcining</li><li>drying</li></flueThrough><flueShare>0.75</flueShare>
+          <watch>burning</watch><watchBelow>1455</watchBelow>
+        </li>
+        <li>
+          <key>methanolBurner</key><group>fires</group><kind>Burner</kind><from>methanol</from><to>burning</to><rating>0</rating><fan>true</fan><reaction>PhobosReaction_MethanolBurning</reaction>
+          <excessAir>1.15</excessAir><airThrough>cooling</airThrough><airShare>0.6</airShare><flueThrough><li>calcining</li><li>drying</li></flueThrough><flueShare>0.75</flueShare>
+          <watch>burning</watch><watchBelow>1455</watchBelow>
+        </li>
+        <!-- The flame's own light, which shines back up the kiln: more of its heat goes that way than with the gas. -->
+        <li><key>flameLight</key><kind>Wall</kind><from>burning</from><to>calcining</to><rating>0.006</rating></li>
+        <li><key>dryingShell</key><kind>Wall</kind><from>drying</from><rating>0.0012</rating></li>
+        <li><key>calciningShell</key><kind>Wall</kind><from>calcining</from><rating>0.0012</rating></li>
+        <li><key>burningShell</key><kind>Wall</kind><from>burning</from><rating>0.0012</rating></li>
+        <li><key>coolerShell</key><kind>Wall</kind><from>cooling</from><rating>0.001</rating></li>
+        <li><key>steam</key><kind>Main</kind><from>cooling</from><rating>0.5</rating><setCelsius>260</setCelsius></li>
+        <li><key>coolerVent</key><kind>Wall</kind><from>cooling</from><rating>0.3</rating><setCelsius>300</setCelsius><outdoors>true</outdoors></li>
+        <!-- With its fire set to out, its dampers stand open: cold air goes up through it from end to end, and it is cool enough to open in about a day. -->
+        <li><key>draughtOne</key><group>draught</group><kind>Wall</kind><from>drying</from><rating>0.006</rating><working>0</working><outdoors>true</outdoors></li>
+        <li><key>draughtTwo</key><group>draught</group><kind>Wall</kind><from>calcining</from><rating>0.009</rating><working>0</working><outdoors>true</outdoors></li>
+        <li><key>draughtThree</key><group>draught</group><kind>Wall</kind><from>burning</from><rating>0.009</rating><working>0</working><outdoors>true</outdoors></li>
+        <li><key>draughtFour</key><group>draught</group><kind>Wall</kind><from>cooling</from><rating>0.005</rating><working>0</working><outdoors>true</outdoors></li>
+        <!-- What turns it. Its work ends as warmth in what it tumbles; it stands while the kiln is cold. -->
+        <li><key>drive</key><kind>Heater</kind><to>burning</to><rating>1.2</rating><setCelsius>1700</setCelsius><watch>burning</watch><watchAbove>100</watchAbove></li>
+        <!-- Five parts of limestone to two of silica, by molecules: raw stone goes in only while the fire can take it. -->
+        <li><key>stoneIn</key><group>moves</group><kind>Mover</kind><from>stone</from><to>drying</to><rating>157</rating><together>1</together><only><li>PhobosMatter_Limestone</li></only><watch>burning</watch><watchAbove>1370</watchAbove></li>
+        <li><key>sandIn</key><group>moves</group><kind>Mover</kind><from>sand</from><to>drying</to><rating>62.8</rating><together>1</together><only><li>PhobosMatter_Silica</li></only><watch>burning</watch><watchAbove>1370</watchAbove></li>
+        <li><key>downOne</key><group>moves</group><kind>Mover</kind><from>drying</from><to>calcining</to><rating>900</rating><only><li>PhobosMatter_Limestone</li><li>PhobosMatter_Silica</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Clinker</li></only><leastMoles>250</leastMoles></li>
+        <li><key>downTwo</key><group>moves</group><kind>Mover</kind><from>calcining</from><to>burning</to><rating>900</rating><only><li>PhobosMatter_Limestone</li><li>PhobosMatter_Silica</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Clinker</li></only><leastMoles>350</leastMoles></li>
+        <li><key>downThree</key><group>moves</group><kind>Mover</kind><from>burning</from><to>cooling</to><rating>900</rating><only><li>PhobosMatter_Limestone</li><li>PhobosMatter_Silica</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Clinker</li></only><leastMoles>200</leastMoles><watch>burning</watch><watchAbove>1350</watchAbove></li>
+        <li><key>clinkerOut</key><group>moves</group><kind>Mover</kind><from>cooling</from><to>clinker</to><rating>900</rating><only><li>PhobosMatter_Limestone</li><li>PhobosMatter_Silica</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Clinker</li></only><leastMoles>60</leastMoles></li>
+        <li><key>limeOut</key><group>moves</group><kind>Mover</kind><from>cooling</from><to>lime</to><rating>0</rating><only><li>PhobosMatter_Limestone</li><li>PhobosMatter_Silica</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Clinker</li></only><leastMoles>60</leastMoles></li>
+        <li><key>gasOne</key><kind>Valve</kind><from>burning</from><to>calcining</to><rating>40000</rating></li>
+        <li><key>gasTwo</key><kind>Valve</kind><from>calcining</from><to>drying</to><rating>40000</rating></li>
+        <li><key>gasThree</key><kind>Valve</kind><from>drying</from><rating>40000</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>lining</key><label>brick lining</label><description>Firebrick inside the shell, which keeps the flame's heat off the steel. Each ton of stone that tumbles over it takes a little away, and so does every heating from cold. Thin, it lets more heat out through the shell.</description>
+          <wear><perDay>0.003</perDay><device>stoneIn</device><vessel>burning</vessel><perStart>0.04</perStart><startAbove>700</startAbove></wear>
+          <does>
+            <li><at>burningShell</at><figure>Rating</figure><from>0.7</from><to>0</to><failed>2.5</failed></li>
+            <li><at>calciningShell</at><figure>Rating</figure><from>0.7</from><to>0</to><failed>2</failed></li>
+          </does>
+        </li>
+        <li>
+          <key>gear</key><label>drive and gear</label><description>An electric motor, a gearbox and the great toothed ring they turn. Worn, the kiln turns unevenly and its charge moves down more slowly. Broken, the kiln stops, and a hot kiln must not stop for long.</description>
+          <wear><perDay>0.005</perDay><device>drive</device></wear>
+          <does>
+            <li><at>moves</at><figure>Working</figure><failed>0.5</failed></li>
+            <li><at>drive</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+          </does>
+        </li>
+        <li>
+          <key>burner</key><label>burner pipe</label><description>Blows the fuel and its air down the kiln in one long flame. Its tip burns away, and the flame grows weak.</description>
+          <wear><perDay>0.006</perDay><device>fires</device></wear>
+          <does><li><at>fires</at><figure>Working</figure></li></does>
+        </li>
+        <!-- It never wears. What bends it is standing still while it is hot (HM289): CompPhobosRotaryKiln. -->
+        <li>
+          <key>shell</key><label>shell</label><description>Rings of thick plate riveted into one long tube, carried on tyres. It does not wear. Left standing still while it is hot, it sags between its tyres, and then it cannot turn or burn until it has been straightened.</description>
+          <wear><perDay>0</perDay></wear>
+          <does>
+            <li><at>drive</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+            <li><at>moves</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+            <li><at>fires</at><figure>Working</figure><from>0.05</from><to>0</to></li>
+          </does>
+        </li>
+        <li>
+          <key>adjustment</key><label>adjustment</label><description>How much air the burner is given. Too much carries the heat up the chimney. It drifts as the kiln works.</description>
+          <wear><perDay>0.15</perDay><device>fires</device></wear>
+          <does>
+            <li><at>fires</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.25</failed></li>
+          </does>
+        </li>
+      </parts>
+      <!-- Its campaign goes by the tonne (HM287): three years' worth of quadrums between relinings at full work, and the relining is its turnaround. -->
+      <fouling>
+        <label>worn brick</label><device>stoneIn</device><runDays>180</runDays><fails>lining</fails><makesLess>0.25</makesLess><burnsMore>0.24</burnsMore>
+        <does>
+          <li><at>stoneIn</at><figure>Rating</figure><times>0.75</times></li>
+          <li><at>sandIn</at><figure>Rating</figure><times>0.75</times></li>
+          <li><at>burningShell</at><figure>Rating</figure><times>1.6</times></li>
+          <li><at>calciningShell</at><figure>Rating</figure><times>1.6</times></li>
+        </does>
+      </fouling>
+      <controls>
+        <li>
+          <key>makes</key><label>makes</label><description>Clinker, for a cement mill beside it, takes limestone and sand at white heat. Quicklime takes limestone alone at a lower heat. What is in the kiln already comes out first.</description><start>clinker</start>
+          <options>
+            <li><key>clinker</key><label>clinker</label></li>
+            <li>
+              <key>lime</key><label>quicklime</label>
+              <changes>
+                <li><at>sandIn</at><figure>Rating</figure><set>0</set></li>
+                <li><at>stoneIn</at><figure>Rating</figure><times>1.146</times></li>
+                <li><at>stoneIn</at><figure>WatchAbove</figure><set>1090</set></li>
+                <li><at>sandIn</at><figure>WatchAbove</figure><set>1090</set></li>
+                <li><at>downThree</at><figure>WatchAbove</figure><set>1080</set></li>
+                <li><at>fires</at><figure>WatchBelow</figure><set>1160</set></li>
+                <li><at>clinkerOut</at><figure>Rating</figure><set>0</set></li>
+                <li><at>limeOut</at><figure>Rating</figure><set>900</set></li>
+              </changes>
+            </li>
+          </options>
+        </li>
+        <!-- The owner's card of 31 Dec 2026, "Tar and methanol burn". Plain wood and tallow are left out: neither reaches 1,450 degrees (HM285). -->
+        <li>
+          <key>fuel</key><label>fuel</label><description>What it burns. Wood is not hot enough. Somebody must light it again after a change. Haulers bring only the fuel chosen here.</description><start>chemfuel</start>
+          <options>
+            <li><key>chemfuel</key><label>chemfuel</label><changes><li><at>chemfuelBurner</at><figure>Rating</figure><set>21</set></li></changes></li>
+            <li><key>charcoal</key><label>charcoal</label><changes><li><at>charcoalBurner</at><figure>Rating</figure><set>21</set></li></changes></li>
+            <li><key>tar</key><label>wood tar</label><changes><li><at>tarBurner</at><figure>Rating</figure><set>21</set></li></changes></li>
+            <li><key>methanol</key><label>methanol</label><changes><li><at>methanolBurner</at><figure>Rating</figure><set>21</set></li></changes></li>
+          </options>
+        </li>
+        <!-- Last, so what it says of the fires holds whatever is burnt and made. -->
+        <li>
+          <key>fire</key><label>fire</label><description>Banked keeps the kiln hot on a tenth of its fuel and takes in no stone, so it is ready again within hours. Out lets it cool, over about a day, for its lining or its shell to be worked on. It must go on turning until it is cool.</description><start>full</start>
+          <options>
+            <li><key>out</key><label>out</label><off>true</off><changes><li><at>fires</at><figure>Working</figure><set>0</set></li><li><at>draught</at><figure>Working</figure><set>1</set></li><li><at>drive</at><figure>WatchAbove</figure><set>380</set></li></changes></li>
+            <li>
+              <key>banked</key><label>banked</label><rests>true</rests>
+              <changes>
+                <li><at>fires</at><figure>WatchBelow</figure><set>950</set></li>
+              </changes>
+            </li>
+            <li><key>full</key><label>full</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>burning</key><label>burning zone</label><kind>Celsius</kind><vessel>burning</vessel><least>-50</least><most>1600</most>
+          <stages>
+            <!-- Cold is trouble whatever it burns: unlit, out of fuel or bent. Lit from cold it is past 100 degrees within the hour. -->
+            <li><to>100</to><label>cold</label><level>Trouble</level></li>
+            <li><from>100</from><to>1080</to><label>warming up</label></li>
+            <li><from>1080</from><to>1350</to><label>hot enough for quicklime</label></li>
+            <li><from>1350</from><label>hot enough for clinker</label><entered>The burning zone is at white heat. The kiln can make clinker.</entered></li>
+          </stages>
+        </li>
+        <li>
+          <key>calcining</key><label>calcining zone</label><kind>Celsius</kind><vessel>calcining</vessel><least>-50</least><most>1600</most>
+          <stages>
+            <li><to>800</to><label>too cool to part the stone</label></li>
+            <li><from>800</from><label>the stone gives up its gas</label></li>
+          </stages>
+        </li>
+        <li><key>drying</key><label>drying zone</label><kind>Celsius</kind><vessel>drying</vessel><least>-50</least><most>1600</most></li>
+        <li><key>cooling</key><label>cooler</label><kind>Celsius</kind><vessel>cooling</vessel><least>-50</least><most>1600</most></li>
+        <li><key>clinkerMade</key><label>clinker made</label><kind>FlowPerDay</kind><device>clinkerOut</device><least>0</least><most>400</most></li>
+        <li><key>limeMade</key><label>quicklime made</label><kind>FlowPerDay</kind><device>limeOut</device><least>0</least><most>400</most></li>
+        <li>
+          <key>clinker</key><label>clinker held</label><kind>Kilograms</kind><vessel>clinker</vessel><least>0</least><most>800</most>
+          <stages>
+            <li><to>740</to><label>room for more</label></li>
+            <li><from>740</from><label>full: it needs a cement mill beside it</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <li><key>lime</key><label>quicklime held</label><kind>Kilograms</kind><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><least>0</least><most>700</most></li>
+        <li>
+          <key>stone</key><label>limestone left</label><kind>Kilograms</kind><vessel>stone</vessel><substance>PhobosMatter_Limestone</substance><least>0</least><most>800</most>
+          <stages>
+            <li><to>1</to><label>none</label><level>Trouble</level></li>
+            <li><from>1</from><to>120</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <li><key>sand</key><label>sand and sandstone left</label><kind>Kilograms</kind><vessel>sand</vessel><substance>PhobosMatter_Silica</substance><least>0</least><most>200</most></li>
+        <!-- No fuel is trouble by itself: the cold zone says so, and another may be burning. -->
+        <li><key>chemfuel</key><label>chemfuel left</label><kind>Kilograms</kind><vessel>chemfuel</vessel><least>0</least><most>130</most></li>
+        <li><key>charcoal</key><label>charcoal left</label><kind>Kilograms</kind><vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><least>0</least><most>200</most></li>
+        <li><key>tar</key><label>wood tar left</label><kind>Kilograms</kind><vessel>tar</vessel><substance>PhobosMatter_WoodTar</substance><least>0</least><most>190</most></li>
+        <li><key>methanol</key><label>methanol left</label><kind>Kilograms</kind><vessel>methanol</vessel><substance>PhobosMatter_Methanol</substance><least>0</least><most>210</most></li>
+        <li><key>standby</key><label>standby drive's fuel</label><kind>Kilograms</kind><vessel>standby</vessel><least>0</least><most>35</most></li>
+        <li><key>steam</key><label>heat given as steam</label><kind>Kilowatts</kind><device>steam</device><decimals>1</decimals><least>0</least><most>10</most></li>
+        <li><key>heatKept</key><label>share of the fire's heat kept</label><kind>HeatKept</kind></li>
+        <li>
+          <key>fouled</key><label>brick worn</label><kind>Fouled</kind><least>0</least><most>100</most>
+          <stages>
+            <li><to>10</to><label>new</label></li>
+            <li><from>10</from><to>50</to><label>wearing</label></li>
+            <li><from>50</from><label>due for relining</label><level>Watch</level><entered>The kiln's brick is worn thin, so it makes less from more fuel. Plan its turnaround.</entered></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. -->
+      <picture>Phobos/Chemistry/Cutaways/RotaryKiln</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>drying</vessel><box><x>90</x><y>24</y><w>58</w><h>424</h></box></li>
+        <li><kind>Smoke</kind><device>fires</device><box><x>96</x><y>10</y><w>46</w><h>434</h></box></li>
+        <li><kind>Space</kind><vessel>drying</vessel><box><x>244</x><y>508</y><w>258</w><h>150</h></box></li>
+        <li><kind>Space</kind><vessel>calcining</vessel><box><x>498</x><y>508</y><w>254</w><h>156</h></box></li>
+        <li><kind>Space</kind><vessel>burning</vessel><box><x>748</x><y>508</y><w>520</w><h>162</h></box></li>
+        <li><kind>Lumps</kind><vessel>drying</vessel><device>downOne</device><fullMoles>700</fullMoles><box><x>262</x><y>560</y><w>236</w><h>94</h></box></li>
+        <li><kind>Lumps</kind><vessel>calcining</vessel><device>downTwo</device><fullMoles>900</fullMoles><box><x>508</x><y>566</y><w>240</w><h>94</h></box></li>
+        <li><kind>Lumps</kind><vessel>burning</vessel><device>downThree</device><fullMoles>600</fullMoles><box><x>760</x><y>574</y><w>226</w><h>90</h></box></li>
+        <li><kind>Flow</kind><device>fires</device><over>true</over><path><li><x>1222</x><y>600</y></li><li><x>800</x><y>588</y></li></path></li>
+        <li><kind>Space</kind><vessel>clinker</vessel><box><x>1272</x><y>740</y><w>206</w><h>154</h></box></li>
+        <li><kind>Pellets</kind><vessel>clinker</vessel><grain>14</grain><box><x>1282</x><y>748</y><w>188</w><h>142</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>burning</vessel><over>true</over><box><x>760</x><y>494</y><w>480</w><h>24</h></box></li>
+        <li>
+          <kind>Flow</kind><device>fires</device><substance>PhobosMatter_Oxygen</substance><over>true</over>
+          <path><li><x>1394</x><y>340</y></li><li><x>1392</x><y>276</y></li><li><x>1350</x><y>250</y></li><li><x>780</x><y>250</y></li><li><x>730</x><y>272</y></li><li><x>722</x><y>340</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>1010</x><y>470</y></at><reading>burning</reading></li>
+        <li><at><x>610</x><y>470</y></at><reading>calcining</reading></li>
+        <li><at><x>420</x><y>400</y></at><reading>drying</reading></li>
+        <li><at><x>1400</x><y>560</y></at><reading>cooling</reading></li>
+        <li><at><x>1370</x><y>965</y></at><reading>clinker</reading></li>
+        <li><at><x>236</x><y>310</y></at><reading>stone</reading></li>
+        <li><at><x>1060</x><y>200</y></at><reading>heatKept</reading></li>
+        <li><at><x>860</x><y>700</y></at><part>lining</part></li>
+        <li><at><x>800</x><y>965</y></at><part>gear</part></li>
+        <li><at><x>1320</x><y>640</y></at><part>burner</part></li>
+        <li><at><x>560</x><y>720</y></at><part>shell</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>burning</vessel><label>burning zone</label></li>
+        <li><vessel>calcining</vessel><label>calcining zone</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the kiln at 30 cells, 64 to a cell. On a shorter one each keeps its place from the nearer end. -->
+    <map>
+      <width>1920</width>
+      <height>256</height>
+      <wholeCells>30</wholeCells>
+      <smoky>true</smoky>
+      <looks>
+        <!-- The hood glows through its bricks: a kiln at white heat lights its yard. -->
+        <li><kind>Glow</kind><vessel>burning</vessel><box><x>1690</x><y>62</y><w>102</w><h>132</h></box></li>
+        <li><kind>Smoke</kind><device>chemfuelBurner</device><vessel>drying</vessel><puffs>150</puffs><box><x>50</x><y>59</y><w>58</w><h>58</h></box></li>
+        <li><kind>Smoke</kind><device>charcoalBurner</device><vessel>drying</vessel><puffs>80</puffs><box><x>50</x><y>59</y><w>58</w><h>58</h></box></li>
+        <li><kind>Smoke</kind><device>tarBurner</device><vessel>drying</vessel><puffs>220</puffs><box><x>50</x><y>59</y><w>58</w><h>58</h></box></li>
+        <li><kind>Smoke</kind><device>methanolBurner</device><vessel>drying</vessel><puffs>40</puffs><box><x>50</x><y>59</y><w>58</w><h>58</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the lime kiln's fire. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>fires</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+    </sounds>
+    <lightSound>PhobosChemistry_KilnLight</lightSound>
+    <ports>
+      <li><heat>PhobosHeat_HighSteam</heat><vessel>cooling</vessel><main>steam</main><role>Gives</role></li>
+    </ports>
+    <!-- Sand is the glass sand of the lime kiln's lining, and the owner's choice of 31 Dec 2026: sandstone and slate, which are mostly silica, and no granite. Clinker has no hatch: it is no
+         good of anybody's, and goes straight into the cement mill that stands against the kiln. -->
+    <hatches>
+      <li>
+        <vessel>stone</vessel><substance>PhobosMatter_Limestone</substance><sound>PhobosChemistry_KilnCharge</sound>
+        <goods>
+          <li><thing>ChunkLimestone</thing></li>
+          <li><thing>BlocksLimestone</thing></li>
+          <li><thing>ChunkMarble</thing><startOff>true</startOff></li>
+          <li><thing>BlocksMarble</thing><startOff>true</startOff></li>
+        </goods>
+      </li>
+      <li>
+        <vessel>sand</vessel><substance>PhobosMatter_Silica</substance><control>makes</control><option>clinker</option><sound>PhobosChemistry_KilnCharge</sound>
+        <goods>
+          <li><thing>ChunkSandstone</thing></li>
+          <li><thing>ChunkSlate</thing></li>
+          <li><thing>BlocksSandstone</thing></li>
+          <li><thing>BlocksSlate</thing></li>
+          <li><thing>PhobosGlassSand</thing></li>
+        </goods>
+      </li>
+      <li>
+        <vessel>chemfuel</vessel><substance>PhobosMatter_Kerosene</substance><control>fuel</control><option>chemfuel</option><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with>
+        <goods>
+          <li>
+            <thing>Chemfuel</thing><kilograms>0.8</kilograms>
+            <mixture>
+              <li><substance>PhobosMatter_Naphtha</substance><share>0.30</share></li>
+              <li><substance>PhobosMatter_Kerosene</substance><share>0.45</share></li>
+              <li><substance>PhobosMatter_GasOil</substance><share>0.25</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+      <li><vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><control>fuel</control><option>charcoal</option><goods><li><thing>PhobosCharcoal</thing></li></goods></li>
+      <li><vessel>tar</vessel><substance>PhobosMatter_WoodTar</substance><control>fuel</control><option>tar</option><goods><li><thing>PhobosWoodTar</thing></li></goods></li>
+      <li><vessel>methanol</vessel><substance>PhobosMatter_Methanol</substance><control>fuel</control><option>methanol</option><goods><li><thing>PhobosMethanol</thing></li></goods></li>
+      <li>
+        <vessel>standby</vessel><substance>PhobosMatter_Kerosene</substance><needs>PhobosChemistry_UpgradeKilnStandby</needs><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with>
+        <goods>
+          <li>
+            <thing>Chemfuel</thing><kilograms>0.8</kilograms>
+            <mixture>
+              <li><substance>PhobosMatter_Naphtha</substance><share>0.30</share></li>
+              <li><substance>PhobosMatter_Kerosene</substance><share>0.45</share></li>
+              <li><substance>PhobosMatter_GasOil</substance><share>0.25</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+      <li><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><gives>true</gives><load>50</load><sound>PhobosChemistry_KilnDraw</sound><goods><li><thing>PhobosQuicklime</thing></li></goods></li>
+    </hatches>
+    <!-- The relining of HM287, the largest job on it (authored): twelve builder-days, and new brick on the lining's own bill. -->
+    <turnaround>
+      <openDays>2</openDays><cleanDays>7</cleanDays><closeDays>3</closeDays><hands>6</hands><constructionSkill>6</constructionSkill>
+      <costList><Steel>40</Steel></costList>
+      <!-- It loosens the rings of lime that build up on the brick. Used where the colony has it, never waited for. -->
+      <cleaner>PhobosAceticAcid</cleaner><cleanerCount>10</cleanerCount>
+      <scaffold>Phobos/Chemistry/Turnaround</scaffold>
+    </turnaround>
+    <!-- Bent, it is about a third of the shell's steel and ten builder-days (HM291). -->
+    <services>
+      <li>
+        <part>lining</part><costList><PhobosGlassSand>80</PhobosGlassSand><PhobosCement>80</PhobosCement></costList><work>9000</work><constructionSkill>6</constructionSkill><coolVessel>burning</coolVessel>
+      </li>
+      <li>
+        <part>gear</part><costList><Steel>40</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>2400</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>burner</part><costList><Steel>25</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>shell</part><costList><Steel>150</Steel></costList><work>510000</work><constructionSkill>7</constructionSkill><coolVessel>burning</coolVessel>
+      </li>
+    </services>
+    <care><part>adjustment</part></care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

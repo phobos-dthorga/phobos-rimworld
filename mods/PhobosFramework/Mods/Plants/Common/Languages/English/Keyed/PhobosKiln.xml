@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A rotary kiln's turning (Framework 0.1050.0; src/PhobosFramework.Plants/Kilns/). -->
+  <PhobosKiln_Turning>Turning: {TURNS} turns an hour</PhobosKiln_Turning>
+  <PhobosKiln_Still>Standing still, and cool enough to</PhobosKiln_Still>
+  <PhobosKiln_AlertStands>Stopped while it is hot: it bends in {TIME}</PhobosKiln_AlertStands>
+  <PhobosKiln_AlertBent>Bent: it cannot turn or burn until its shell is straightened</PhobosKiln_AlertBent>
+  <PhobosKiln_StandbyReady>Standby drive: ready, with fuel for {TIME}</PhobosKiln_StandbyReady>
+  <PhobosKiln_StandbyRuns>Standby drive: running, with fuel for {TIME}</PhobosKiln_StandbyRuns>
+  <PhobosKiln_StandbyEmpty>Standby drive: its tank is dry</PhobosKiln_StandbyEmpty>
+  <PhobosKiln_Stopped>{KILN} has stopped turning while it is hot. Its shell bends in {TIME} unless it turns again.</PhobosKiln_Stopped>
+  <PhobosKiln_StandbyStarts>The standby drive of {KILN} has started, and is creeping it round.</PhobosKiln_StandbyStarts>
+  <PhobosKiln_StandbyDry>The standby drive of {KILN} was tried and would not start: its tank is dry.</PhobosKiln_StandbyDry>
+  <PhobosKiln_BentLabel>kiln bent</PhobosKiln_BentLabel>
+  <PhobosKiln_BentText>A {KILN} stood still too long while it was hot, and its shell has sagged between its tyres. It cannot turn or burn until builders straighten it.\n\nThat needs {MATERIALS}, about ten days of one builder's work, and a kiln that has cooled. Set its fire to out, and it cools in about a day; they begin by themselves once it has.\n\nA standby drive with fuel in its tank keeps a kiln turning when the electricity fails.</PhobosKiln_BentText>
+</LanguageData>

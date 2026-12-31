@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Charcoal burns wherever wood does (Chemistry 0.46.0, slice hm-s14.1), one piece for one: half a kilogram of it holds about the heat of a kilogram of wood. A list that names it
+       already is left alone, and a game with nothing that burns wood is no fault. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li/fuelFilter/thingDefs[li="WoodLog" and not(li="PhobosCharcoal")]</xpath>
+    <value>
+      <li>PhobosCharcoal</li>
+    </value>
+  </Operation>
+</Patch>

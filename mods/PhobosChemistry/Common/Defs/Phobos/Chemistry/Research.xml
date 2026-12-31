@@ -192,4 +192,43 @@
       </li>
     </modExtensions>
   </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_WoodDistilling</defName>
+    <label>wood distilling</label>
+    <description>Wood baked out of the air's reach: a retort that makes charcoal, with wood tar, acetic acid and methanol beside it, and timber that the tar keeps from rotting.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>900</baseCost>
+    <researchViewX>10</researchViewX>
+    <researchViewY>4</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_LimeBurning</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_RotaryKilns</defName>
+    <label>rotary kilns</label>
+    <description>Cement and quicklime by the ton: a turning kiln built in stages, in three lengths, its great tyres, and the mill that grinds what it makes.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2000</baseCost>
+    <researchViewX>11</researchViewX>
+    <researchViewY>4</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_LimeBurning</li>
+      <li>Machining</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
 </Defs>

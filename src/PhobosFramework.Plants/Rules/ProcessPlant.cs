@@ -89,6 +89,14 @@ public sealed class ProcessDevice
     public double ExcessAir = 1.5;
     /// <summary>Burner: the share of the flue's heat that warms the air coming in, so less goes up it.</summary>
     public double FlueRecovery;
+    /// <summary>Burner: the vessels its flue gas goes through before the open air, in order, and the share it gives each of what it is hotter by (Framework 0.1050.0).</summary>
+    public int[] FlueThrough = Array.Empty<int>();
+    public double FlueShare;
+    /// <summary>Burner: the vessel the air it draws comes through, or -1, and the share of that vessel's heat above the air's that comes with it (Framework 0.1050.0).</summary>
+    public int AirThrough = -1;
+    public double AirShare;
+    /// <summary>Burner: the heat its flue gas reached the open air at in the last step, kelvin.</summary>
+    public double StackKelvin;
     /// <summary>It works only while this vessel is below, or above, a temperature; it eases over <see cref="WatchBand"/>. -1 watches nothing.</summary>
     public int Watch = -1;
     public double WatchBelow = double.PositiveInfinity, WatchAbove;
@@ -189,6 +197,7 @@ public sealed class ProcessPlant
         Air = new double[substances.Count];
         Sent = new double[substances.Count];
         foreach ((int substance, double share) in air) Air[substance] = share;
+        flue = new double[substances.Count];
         Speeds = new double[vessels.Count, reactions.Count];
         Changed = new double[reactions.Count];
     }
@@ -640,7 +649,11 @@ public sealed class ProcessPlant
         }
         if (extent <= 0) return;
         air *= extent * Math.Max(1, device.ExcessAir);
-        double joules = 0, flueKelvin = to.Kelvin + (AirKelvin - to.Kelvin) * Math.Clamp(device.FlueRecovery, 0, 1);
+        // The air comes in warmer for having passed something hot, which cools by as much; its books are kept as heat moved from one vessel to the other.
+        double joules = 0, flueKelvin = to.Kelvin + (AirKelvin - to.Kelvin) * Math.Clamp(device.FlueRecovery, 0, 1), brought = 0;
+        ProcessVessel? warmer = device.AirThrough < 0 ? null : Vessels[device.AirThrough];
+        double airKelvin = warmer == null ? AirKelvin : AirKelvin + (warmer.Kelvin - AirKelvin) * device.AirShare;
+        double[] smoke = flue;
         for (int i = 0; i < Substances.Count; i++)
         {
             double drawn = air * Air[i], made = 0, taken = 0;
@@ -651,16 +664,37 @@ public sealed class ProcessPlant
                 else taken -= term.Count * extent;
             }
             if (taken > 0) joules += fuel.Take(i, taken) * Substances[i].Enthalpy(fuel.Kelvin);
-            double flue = drawn + made;
-            if (drawn == 0 && flue == 0) continue;
-            double carried = flue * Substances[i].Enthalpy(flueKelvin) - drawn * Substances[i].Enthalpy(AirKelvin);
-            Sent[i] += flue - drawn;
+            double gone = smoke[i] = drawn + made;
+            if (drawn == 0 && gone == 0) continue;
+            double carried = gone * Substances[i].Enthalpy(flueKelvin) - drawn * Substances[i].Enthalpy(AirKelvin);
+            if (warmer != null) brought += drawn * (Substances[i].Enthalpy(airKelvin) - Substances[i].Enthalpy(AirKelvin));
+            Sent[i] += gone - drawn;
             CarriedJoules += carried;
             joules -= carried;
         }
+        warmer?.Warm(-brought);
+        joules += brought;
         to.Warm(joules);
+        foreach (int through in device.FlueThrough) flueKelvin = Pass(smoke, flueKelvin, Vessels[through], device.FlueShare);
+        device.StackKelvin = flueKelvin;
         device.Flow += extent;
         device.HeatKilowatts += joules / 1000 / KilojoulesPerKilowattHour;
+    }
+
+    /// <summary>What goes up the flue in one step, moles by substance: worked out anew each time.</summary>
+    readonly double[] flue;
+
+    /// <summary>Flue gas past a vessel: it gives up a share of what it is hotter by, or takes as much from one hotter than it is. Returns the heat it leaves at.</summary>
+    double Pass(double[] gas, double kelvin, ProcessVessel by, double share)
+    {
+        double leaves = kelvin + (by.Kelvin - kelvin) * share, given = 0;
+        for (int i = 0; i < gas.Length; i++)
+        {
+            if (gas[i] > 0) given += gas[i] * (Substances[i].Enthalpy(kelvin) - Substances[i].Enthalpy(leaves));
+        }
+        by.Warm(given);
+        CarriedJoules -= given;
+        return leaves;
     }
 
     static int OutletOf(ProcessDevice device, int substance)

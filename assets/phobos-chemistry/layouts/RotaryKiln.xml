@@ -15,11 +15,13 @@
           <li><name>tyre</name><region>(8,800,253,768)</region><size>(1.316,4)</size></li>
           <li><name>gear</name><region>(290,800,494,768)</region><size>(2.571,4)</size></li>
           <li><name>shell</name><region>(820,800,576,461)</region><size>(3,2.4)</size></li>
+          <li><name>standby</name><region>(820,1290,150,163)</region><size>(0.781,0.85)</size></li>
         </parts>
         <pieces>
           <li><part>shell</part><at>(-10.3,0)</at><count>8</count><step>(3,0)</step><order>1</order></li>
           <li><part>tyre</part><at>(-8.2,0)</at><count>3</count><step>(8.2,0)</step><order>2</order></li>
           <li><part>gear</part><at>(2.9,0)</at><order>2</order></li>
+          <li><part>standby</part><at>(4.66,-1.55)</at><with><li>PhobosChemistry_UpgradeKilnStandby</li></with><order>2</order></li>
           <li><part>coldEnd</part><at>(-13,0)</at><order>3</order></li>
           <li><part>hotEnd</part><at>(13,0)</at><order>3</order></li>
         </pieces>

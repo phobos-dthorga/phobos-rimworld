@@ -4,6 +4,28 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.46.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1050.0. A rotary kiln that burns stone to cement by the ton, the mill that grinds it, and a retort that makes the charcoal to fire it: slice hm-s6.3, slice hm-s6.4 and slice hm-s6.5 (docs/development/machines-and-chemistry/kiln-and-cement.md, HM280 to HM294) and slice hm-s14.2 (docs/development/machines-and-chemistry/blast-furnace.md, HM185 to HM190), on the owner's go of 31 Dec 2026 and their cards on its stone and the retort's goods. Costs, times and yields are the agent's, for the owner to revise. The owner picked the pictures, which are AI-generated. The one setting this brings is in D'thorga Framework.
+
+### Added
+
+- **The Amortis RK-30 rotary kiln**, 30 cells long, burns limestone and sandstone, slate or glass sand to clinker: enough for about 600 cement a day. It is built in five stages, and a gang rolls its three tyres in. The RK-24 and RK-18 are shorter, cheaper and hungrier for fuel.
+- **It burns chemfuel, charcoal, wood tar or methanol.** With D'thorga Industry it also burns briquettes, char and town gas, and with Rimefeller asphalt and bottled gas. Wood is not hot enough.
+- **It makes quicklime by the ton as well**, set so in its window, and gives high steam to a heat main.
+- **A hot kiln must go on turning.** If the power fails, you have four hours before it bends. Straightening it takes 150 steel and about ten days of one builder's work.
+- **A standby drive, an upgrade, creeps it round through a power cut** on its own tank of chemfuel, and tells you each quadrum if that tank is dry.
+- **The Amortis CM-3 cement mill** stands against a kiln and grinds its clinker with nobody's help. It is very loud.
+- **The Amortis CR-300 charcoal retort** bakes 200 logs into about 180 charcoal in half a day, with wood tar, acetic acid and a little methanol. You may keep the last three, or have the retort burn them.
+- **Charcoal burns wherever wood does.** Works boilers and boiler houses can also burn it, wood tar and methanol.
+- **Tarred timber**, from logs and wood tar, builds as wood does. Rain never rots it, and it is stronger, uglier and burns fiercely.
+- **Acetic acid halves the cleaning in a turnaround** of a works boiler, a boiler house or a rotary kiln, where you have some.
+- **Two research projects**, wood distilling and rotary kilns, both after lime burning. Traders deal in charcoal, wood tar, acetic acid, methanol and kiln tyres.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, take down rotary kilns, cement mills, charcoal retorts and whatever is built of tarred timber, sell or use up the new goods, and choose another fuel in boilers set to charcoal, wood tar or methanol.
+
 ## [0.45.0] - 2026-12-31 - Draft
 
 The owner's picks from D'thorga Companion's Picks page, 31 Dec 2026: the smouldering coal's sounds (docs/development/machines-and-chemistry/heavy-lifts.md, HM256) and the boiler house's window. Needs D'thorga Framework 0.1047.0. No setting is added, removed or given a new default.

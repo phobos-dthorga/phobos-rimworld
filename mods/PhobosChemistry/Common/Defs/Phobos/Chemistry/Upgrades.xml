@@ -125,4 +125,16 @@
       </li>
     </modExtensions>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- HM290, the owner's choice of 30 Dec 2026. What it does is CompPhobosRotaryKiln's: creeping round, it draws its fuel from the plant's own tank for it, whose hatch opens with this. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeKilnStandby</defName>
+    <label>standby drive</label>
+    <description>A small engine with a tank of its own, beside the kiln's great gear. When the electricity fails while the kiln is hot, it starts by itself and creeps the shell round, so that it does not bend. A day of that takes 15 chemfuel, and the tank holds more than two days'. Each quadrum it tries itself, and says so if its tank is dry.</description>
+    <buildings><li>PhobosChemistry_RotaryKiln</li><li>PhobosChemistry_RotaryKilnMedium</li><li>PhobosChemistry_RotaryKilnShort</li></buildings>
+    <costList><Steel>60</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <work>2400</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosResearch_RotaryKilns</researchPrerequisite>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

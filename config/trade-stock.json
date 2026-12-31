@@ -3773,6 +3773,70 @@
         "PhobosTrader_ShipyardSmall"
       ],
       "note": "by its trade tag HullParts, as her hull sections (Submarines 0.49.0, HM317: shipyards alone)"
+    },
+    "PhobosCharcoal": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag FarmGoods (Chemistry 0.46.0, blast-furnace.md HM189: bulk goods traders and outlander towns)"
+    },
+    "PhobosWoodTar": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag FarmGoods (Chemistry 0.46.0, blast-furnace.md HM189: bulk goods traders and outlander towns)"
+    },
+    "PhobosTarredTimber": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag FarmGoods (Chemistry 0.46.0, blast-furnace.md HM189: bulk goods traders and outlander towns)"
+    },
+    "PhobosAceticAcid": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (Chemistry 0.46.0, blast-furnace.md HM189); our merchants by the same tag"
+    },
+    "PhobosMethanol": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (Chemistry 0.46.0, blast-furnace.md HM189); our merchants by the same tag"
+    },
+    "PhobosHeavy_KilnTyre": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as the furnace's shell ring (Chemistry 0.46.0, kiln-and-cement.md HM280)"
     }
   }
 }

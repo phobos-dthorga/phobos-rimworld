@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What fire does to stone and to wood (Chemistry 0.46.0, slices hm-s6.3 and hm-s14.2; the substances are in Substances_Fire.xml). -->
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_ClinkerForming</defName>
+    <label>forming clinker</label>
+    <description>Lime takes up silica and becomes clinker. It wants about 1,450 °C, and gives off a little heat of its own once it runs.</description>
+    <source>The balance of lime, silica, and equal parts of alite and belite. Its speed is authored: quick at 1,450 °C, slow at 1,300, and nothing to speak of below 1,200, as in a real kiln.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Quicklime</substance><amount>5</amount></li>
+        <li><substance>PhobosMatter_Silica</substance><amount>2</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Clinker</substance></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>5</rate>
+      <rateCelsius>1450</rateCelsius>
+      <activationKj>420</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_WoodCharring</defName>
+    <label>charring wood</label>
+    <description>Wood heated where no air can reach it. Its water goes first, then gas and tar, and charcoal is left. Past about 280 °C it keeps itself going.</description>
+    <source>Yields inside the ranges of the Food and Agriculture Organization's Simple technologies for charcoal making, chapter 11: from a kilogram of dry wood, 0.30 of charcoal, 0.19 of tar, 0.05 of acetic acid and 0.016 of methanol; the rest is gas and water, set so that every atom is counted. Its speed is authored.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Wood</substance><amount>12</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Charcoal</substance><amount>5</amount></li>
+        <li><substance>PhobosMatter_WoodTar</substance><amount>2.4</amount></li>
+        <li><substance>PhobosMatter_AceticAcid</substance><amount>1.6</amount></li>
+        <li><substance>PhobosMatter_Methanol</substance></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>5.2</amount></li>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>2.4</amount></li>
+        <li><substance>PhobosMatter_Methane</substance></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>30.8</amount></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>0.016</rate>
+      <rateCelsius>380</rateCelsius>
+      <activationKj>120</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CharcoalSmouldering</defName>
+    <label>smouldering charcoal</label>
+    <description>Charcoal let out hot catches by itself as soon as air reaches it.</description>
+    <source>The balance of charcoal and oxygen. Its speed is authored: fierce when red hot, slow at 250 °C, and nothing at the heat of a hand.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Charcoal</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>8.5</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>8</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>2</amount></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>2</rate>
+      <rateCelsius>350</rateCelsius>
+      <activationKj>90</activationKj>
+      <leansOn><li><substance>PhobosMatter_Oxygen</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CharcoalBurning</defName>
+    <label>burning charcoal</label>
+    <description>Charcoal in a burner, with air to spare. It happens only in a burner somebody has lit.</description>
+    <source>The balance of charcoal and oxygen; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Charcoal</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>8.5</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>8</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>2</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_WoodTarBurning</defName>
+    <label>burning wood tar</label>
+    <description>Wood tar in a burner, with air to spare. It happens only in a burner somebody has lit.</description>
+    <source>The balance of syringol and oxygen; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_WoodTar</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>9</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>8</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>5</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_MethanolBurning</defName>
+    <label>burning methanol</label>
+    <description>Methanol in a burner, with air to spare. Its flame hardly shows. It happens only in a burner somebody has lit.</description>
+    <source>The balance of methanol and oxygen; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Methanol</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>1.5</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>2</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_WoodGasBurning</defName>
+    <label>burning wood gas</label>
+    <description>The gas that comes off charring wood, burnt under it. It happens only in a burner somebody has lit.</description>
+    <source>The balance of carbon monoxide and methane, in the shares charring wood gives them, with oxygen; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>2.4</amount></li>
+        <li><substance>PhobosMatter_Methane</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>3.2</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>3.4</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>2</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_WoodLiquorBurning</defName>
+    <label>burning wood liquor</label>
+    <description>Tar, wood vinegar and wood spirit burnt together, as they came off the wood. It happens only in a burner somebody has lit.</description>
+    <source>The balance of tar, acetic acid and methanol, in the shares charring wood gives them, with oxygen; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_WoodTar</substance><amount>2.4</amount></li>
+        <li><substance>PhobosMatter_AceticAcid</substance><amount>1.6</amount></li>
+        <li><substance>PhobosMatter_Methanol</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>26.3</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>23.4</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>17.2</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+</Defs>

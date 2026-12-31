@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What fire makes of stone and of wood (Chemistry 0.46.0, slices hm-s6.3 and hm-s14.1; docs/development/machines-and-chemistry/kiln-and-cement.md, HM280 to HM288, and
+       blast-furnace.md, HM180 and HM188). Clinker is several minerals in life; it stands here as one, half alite and half belite, whose figures are those two's added. Charcoal and tar
+       are mixtures, and each stands as one formula near its own make-up, placed so that it burns with the heat the real one does. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Silica</defName>
+    <label>silica</label>
+    <description>Sand, and the greater part of sandstone and slate. With lime and enough heat it makes clinker; with less, glass.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Quartz: the NIST Chemistry WebBook, after Chase, NIST-JANAF tables, 1998</source></formation>
+      <entropy><kind>Measured</kind><source>Quartz: CODATA Key Values, 1989</source></entropy>
+      <density><kind>Measured</kind><source>Quartz: from the molar volume in Robie and Hemingway, US Geological Survey Bulletin 2131, 1995</source></density>
+      <heat><kind>Measured</kind><source>Quartz, both forms: the NIST Chemistry WebBook, after Chase, 1998</source></heat>
+    </sources>
+    <colour>(214, 204, 180)</colour>
+    <figures>
+      <formula>SiO2</formula>
+      <phase>Solid</phase>
+      <formationKj>-910.86</formationKj>
+      <entropy>41.46</entropy>
+      <density>2.648</density>
+      <heat>
+        <li><from>298</from><to>847</to><a>-6.076591</a><b>251.6755</b><c>-324.7964</c><d>168.5604</d><e>0.002548</e></li>
+        <li><from>847</from><to>1996</to><a>58.75340</a><b>10.27925</b><c>-0.131384</c><d>0.025210</d><e>0.025601</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Clinker</defName>
+    <label>clinker</label>
+    <description>Grey-green lumps, half melted, where lime and silica have joined. Ground fine it is cement; left whole it only lies there.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Tricalcium silicate, -2933.1, and dicalcium silicate, -2306.7, added: Robie and Hemingway, US Geological Survey Bulletin 2131, 1995</source></formation>
+      <entropy><kind>Measured</kind><source>The same two minerals', added: Robie and Hemingway, US Geological Survey Bulletin 2131, 1995</source></entropy>
+      <density><kind>Measured</kind><source>The same two minerals', from their molar volumes in Robie and Hemingway, US Geological Survey Bulletin 2131, 1995</source></density>
+      <heat><kind>Measured</kind><source>The same two minerals', added, fitted to the equations in Robie and Hemingway, US Geological Survey Bulletin 2131, 1995; the second is carried on past its change of form at 970 K</source></heat>
+    </sources>
+    <colour>(96, 100, 92)</colour>
+    <figures>
+      <formula>Ca5Si2O9</formula>
+      <phase>Solid</phase>
+      <formationKj>-5239.8</formationKj>
+      <entropy>296.2</entropy>
+      <density>3.22</density>
+      <heat>
+        <li><from>298</from><to>1000</to><a>268.958</a><b>313.376</b><c>-212.8487</c><d>59.4366</d><e>-4.0387</e></li>
+        <li><from>1000</from><to>1800</to><a>300.305</a><b>184.592</b><c>-75.1157</c><d>15.4106</d><e>-2.63891</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Charcoal</defName>
+    <label>charcoal</label>
+    <description>Wood with nearly everything but its carbon driven off. It burns hot and almost without smoke.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>Placed so that a kilogram gives 31 MJ when it burns to liquid water, about what good charcoal gives</source></formation>
+      <entropy><kind>Authored</kind><source>Ours</source></entropy>
+      <density><kind>Authored</kind><source>Ours, for lumps with their pores</source></density>
+      <heat><kind>Authored</kind><source>Ours: about 1.2 kJ for a kilogram and a kelvin, held level</source></heat>
+    </sources>
+    <colour>(44, 42, 44)</colour>
+    <figures>
+      <formula>C8H4O</formula>
+      <phase>Solid</phase>
+      <formationKj>-120.7</formationKj>
+      <entropy>100</entropy>
+      <density>0.4</density>
+      <heat>
+        <li><from>298</from><to>1800</to><a>140</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_WoodTar</defName>
+    <label>wood tar</label>
+    <description>Black, sticky and sharp to smell: the heavy part of wood smoke. It is reckoned as syringol, which hardwood smoke is full of.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>Placed from syringol's: -381.7 as a gas (Matos and others, Journal of Chemical and Engineering Data 48, 2003), less what the liquid takes to boil, taken as 81</source></formation>
+      <entropy><kind>Authored</kind><source>Ours; no measured figure was found</source></entropy>
+      <density><kind>Authored</kind><source>Syringol's at 60 °C, by Wikipedia</source></density>
+      <heat><kind>Authored</kind><source>Ours: 2 kJ for a kilogram and a kelvin; no measured figure was found</source></heat>
+    </sources>
+    <colour>(38, 28, 22)</colour>
+    <figures>
+      <formula>C8H10O3</formula>
+      <phase>Liquid</phase>
+      <formationKj>-463</formationKj>
+      <entropy>230</entropy>
+      <density>1.16</density>
+      <heat>
+        <li><from>298</from><to>900</to><a>308</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Methanol</defName>
+    <label>methanol</label>
+    <description>Wood spirit: a thin, clear liquid that burns with a flame hardly anyone can see. It blinds whoever drinks it.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>the NIST Chemistry WebBook</source></formation>
+      <entropy><kind>Measured</kind><source>the NIST Chemistry WebBook</source></entropy>
+      <density><kind>Measured</kind><source>NIOSH Pocket Guide to Chemical Hazards</source></density>
+      <heat><kind>Measured</kind><source>the NIST Chemistry WebBook, at 25 °C, held level</source></heat>
+    </sources>
+    <colour>(206, 222, 232)</colour>
+    <figures>
+      <formula>CH4O</formula>
+      <phase>Liquid</phase>
+      <formationKj>-238.4</formationKj>
+      <entropy>127.19</entropy>
+      <density>0.79</density>
+      <heat>
+        <li><from>200</from><to>900</to><a>81.13</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_AceticAcid</defName>
+    <label>acetic acid</label>
+    <description>What makes vinegar sour, and far stronger. It eats scale and leaves the iron under it.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>the NIST Chemistry WebBook</source></formation>
+      <entropy><kind>Measured</kind><source>the NIST Chemistry WebBook</source></entropy>
+      <density><kind>Measured</kind><source>NIOSH Pocket Guide to Chemical Hazards</source></density>
+      <heat><kind>Measured</kind><source>the NIST Chemistry WebBook, at 25 °C, held level</source></heat>
+    </sources>
+    <colour>(224, 214, 176)</colour>
+    <figures>
+      <formula>C2H4O2</formula>
+      <phase>Liquid</phase>
+      <formationKj>-483.52</formationKj>
+      <entropy>158.0</entropy>
+      <density>1.05</density>
+      <heat>
+        <li><from>289</from><to>900</to><a>123.1</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_CarbonMonoxide</defName>
+    <label>carbon monoxide</label>
+    <description>A fire short of air makes it. It burns blue, takes the oxygen out of iron ore, and kills without a smell.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>the NIST Chemistry WebBook, after Chase, 1998</source></formation>
+      <entropy><kind>Measured</kind><source>the NIST Chemistry WebBook, after Chase, 1998</source></entropy>
+      <heat><kind>Measured</kind><source>the NIST Chemistry WebBook, after Chase, 1998</source></heat>
+    </sources>
+    <colour>(168, 176, 190)</colour>
+    <figures>
+      <formula>CO</formula>
+      <phase>Gas</phase>
+      <formationKj>-110.53</formationKj>
+      <entropy>197.66</entropy>
+      <heat>
+        <li><from>298</from><to>1300</to><a>25.56759</a><b>6.096130</b><c>4.054656</c><d>-2.671301</d><e>0.131021</e></li>
+        <li><from>1300</from><to>6000</to><a>35.15070</a><b>1.300095</b><c>-0.205921</c><d>0.013550</d><e>-3.282780</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Methane</defName>
+    <label>methane</label>
+    <description>The lightest gas that burns well. Wood gives a little of it, marshes and mines more.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>the NIST Chemistry WebBook, after Chase, 1998</source></formation>
+      <entropy><kind>Measured</kind><source>the NIST Chemistry WebBook, after Chase, 1998</source></entropy>
+      <heat><kind>Measured</kind><source>the NIST Chemistry WebBook, after Chase, 1998</source></heat>
+    </sources>
+    <colour>(150, 190, 210)</colour>
+    <figures>
+      <formula>CH4</formula>
+      <phase>Gas</phase>
+      <formationKj>-74.87</formationKj>
+      <entropy>186.25</entropy>
+      <heat>
+        <li><from>298</from><to>1300</to><a>-0.703029</a><b>108.4773</b><c>-42.52157</c><d>5.862788</d><e>0.678565</e></li>
+        <li><from>1300</from><to>6000</to><a>85.81217</a><b>11.26467</b><c>-2.114146</c><d>0.138190</d><e>-26.42221</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+</Defs>

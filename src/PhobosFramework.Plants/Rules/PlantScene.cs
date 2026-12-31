@@ -124,7 +124,7 @@ public sealed class PlantScene
         {
             ViewLayer layer = view.layers[i];
             if ((layer.with != "" && !Has(layer.with)) || (layer.without != "" && Has(layer.without))) continue;
-            double work = layer.device == "" ? 0 : run.Duty(run.Spec.Device(layer.device));
+            double work = layer.device == "" ? 0 : run.Duty(run.Busiest(layer.device));
             moved[i] += passed * Pace(layer, work);
             if (layer.turn > 0 && work > 0) turns[i] += passed * (0.3 + 0.7 * work) / TurnSeconds;
             Layer(layer, layer.over ? Over : Behind, work, moved[i], layer.turn == 0 ? 0 : (turns[i] + layer.turn - 1) % 2, i * 37);
@@ -157,7 +157,7 @@ public sealed class PlantScene
                 Liquid(layer, run.VesselOf(layer.vessel), work, seed, to);
                 break;
             case ViewLayerKind.Fire:
-                Fire(layer, run.DeviceOf(layer.device), work, seed, to);
+                Fire(layer, run.Plant.Devices[run.Busiest(layer.device)], work, seed, to);
                 break;
             case ViewLayerKind.Smoke:
                 Smoke(layer, work, seed, to);
@@ -435,7 +435,7 @@ public sealed class PlantScene
         if (work <= 0 || open <= 0) return;
         var path = new List<(double x, double y)>(layer.path.Count);
         foreach (ViewPoint point in layer.path) path.Add((point.x, point.y));
-        ProcessDevice device = run.DeviceOf(layer.device);
+        ProcessDevice device = run.Plant.Devices[run.Busiest(layer.device)];
         SceneColour own = layer.substance != "" ? colourOf(run.SubstanceOf(layer.substance)) : device.From >= 0 ? Mixed(run.Plant.Vessels[device.From], MatterPhase.Gas) : Iron;
         double length = SchematicRule.Length(path);
         foreach (double at in SchematicRule.MarkDistances(length, MarkStep, on))

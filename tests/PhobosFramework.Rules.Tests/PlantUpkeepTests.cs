@@ -140,7 +140,9 @@ public class PlantUpkeepTests
         {
             PlantRun run = ShippedPlants.Make(plant.Key);
             Assert.False(run.ShutOff);
-            run.Choose(0, plant.Value.controls[0].options.FindIndex(option => option.off));
+            // Any of its controls may be the one: a kiln's fire comes after what it makes and what it burns.
+            int stops = plant.Value.controls.FindIndex(control => control.options.Exists(option => option.off));
+            run.Choose(stops, plant.Value.controls[stops].options.FindIndex(option => option.off));
             Assert.True(run.ShutOff);
         });
     }
@@ -203,6 +205,8 @@ public class PlantUpkeepTests
         ["PhobosPlant_UreaWorks"] = ("pour", "PhobosMatter_Urea", ""),
         ["PhobosPlant_LeachingTank"] = ("drawOff", "PhobosMatter_BoricAcid", ""),
         ["PhobosPlant_BoneWorks"] = ("grinder", "PhobosMatter_BoneMeal", "burner"),
+        ["PhobosPlant_CharcoalRetort"] = ("draw", "PhobosMatter_Charcoal", "burner"),
+        ["PhobosPlant_RotaryKiln"] = ("clinkerOut", "PhobosMatter_Clinker", "chemfuelBurner"),
         ["PhobosPlant_KeroseneStill"] = ("keroseneDraw", "PhobosMatter_Kerosene", ""),
         ["PhobosPlant_CrudeColumn"] = ("keroseneDraw", "PhobosMatter_Kerosene", ""),
         ["PhobosPlant_CryogenicAirPlant"] = ("drain", "PhobosMatter_LiquidOxygen", ""),

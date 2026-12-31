@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The rotary kiln in its three lengths, and its tyres (Chemistry 0.46.0, slices hm-s6.3 and hm-s6.4; docs/development/machines-and-chemistry/kiln-and-cement.md, HM280 to HM291).
+       What it does is in Plant_RotaryKiln.xml, one plant for all three. Its picture is laid out from parts (assets/phobos-chemistry/draw_huge_sheets.py writes the layouts; the stages are
+       added here). Costs, work, weights, values and hit points are authored. -->
+
+  <!-- 190 kg: a ring of steel the shell rides on, rolled to the site by a gang. -->
+  <ThingDef ParentName="PhobosHeavyPartBase">
+    <defName>PhobosHeavy_KilnTyre</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_VehicleParts</li></tradeTags>
+    <label>kiln tyre</label>
+    <description>A smooth ring of solid steel, 190 kg, that goes round a rotary kiln's shell and rides on rollers. The whole kiln hangs from two or three of them. A gang rolls it to where it is wanted, which it is at least shaped for.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/HeavyParts/KilnTyre</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>190</Mass>
+      <MarketValue>1050</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>PhobosChemistry_MakeKilnTyre</defName>
+    <label>make kiln tyre</label>
+    <description>Bend and weld thick bar into a ring and turn it true. It weighs 190 kg: a gang of haulers rolls it away.</description>
+    <jobString>Making a kiln tyre.</jobString>
+    <workAmount>18000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>400</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosHeavy_KilnTyre>1</PhobosHeavy_KilnTyre></products>
+    <researchPrerequisites><li>PhobosResearch_RotaryKilns</li></researchPrerequisites>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+    </recipeUsers>
+    <skillRequirements><Crafting>7</Crafting></skillRequirements>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>PhobosChemistry_ForgeKilnTyre</defName>
+    <label>forge kiln tyre</label>
+    <description>Press eight billets into one seamless ring of 190 kg. It cools for most of a day, and a gang rolls it away.</description>
+    <jobString>Forging a kiln tyre.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+    <workAmount>32000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>8</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosHeavy_KilnTyre>1</PhobosHeavy_KilnTyre></products>
+    <researchPrerequisites><li>PhobosResearch_RotaryKilns</li><li>PhobosResearch_Forging</li></researchPrerequisites>
+    <recipeUsers>
+      <li>PhobosChemistry_ForgingPress</li>
+    </recipeUsers>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+  </RecipeDef>
+
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <defName>PhobosChemistry_RotaryKilnFrame</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis RK-30 rotary kiln</label>
+    <description>A brick-lined steel tube thirty cells long, turning over a white-hot flame. Limestone goes in at one end with sand, sandstone or slate, and about 300 kg of clinker a day comes out at the other for the cement mill against it; or it makes quicklime. It burns chemfuel, charcoal and whatever else burns as hot, which wood does not. Allow most of a day from cold, and never let its electricity fail: stopped while hot, it bends within hours. Your people may rest whenever they like; the kiln may not.\n\nIt is built in five stages. The third sets its tyres: three parts of 190 kg each, made at a machining table or a forging press, or bought.</description>
+    <graphicData>
+      <drawSize>(30,4)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/Things/RotaryKiln</uiIconPath>
+    <size>(30,4)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>143</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_RotaryKilns</li></researchPrerequisites>
+    <costList><WoodLog>20</WoodLog></costList>
+    <statBases>
+      <MaxHitPoints>1600</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <mostHands>8</mostHands>
+        <becomes>PhobosChemistry_RotaryKiln</becomes>
+        <stages>
+          <li><label>piers</label><personDays>3</personDays><skill>4</skill><hitPoints>300</hitPoints><cost><PhobosCement>240</PhobosCement><Steel>80</Steel></cost></li>
+          <li><label>shell</label><personDays>3</personDays><skill>6</skill><hitPoints>700</hitPoints><cost><Steel>450</Steel></cost></li>
+          <li><label>tyres</label><personDays>1.5</personDays><skill>6</skill><hitPoints>200</hitPoints><heavy>true</heavy><cost><PhobosHeavy_KilnTyre>3</PhobosHeavy_KilnTyre></cost></li>
+          <li><label>brick lining and the two ends</label><personDays>3</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><PhobosGlassSand>160</PhobosGlassSand><PhobosCement>120</PhobosCement></cost></li>
+          <li><label>drive, fan and burner</label><personDays>2</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>120</Steel><ComponentIndustrial>10</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
+        </stages>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension"><sameAs>PhobosChemistry_RotaryKiln</sameAs></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_RotaryKiln</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis RK-30 rotary kiln</label>
+    <description>A brick-lined steel tube thirty cells long, turning over a white-hot flame. Limestone goes in at one end with sand, sandstone or slate, and about 300 kg of clinker a day comes out at the other for the cement mill against it; or it makes quicklime. It burns chemfuel, charcoal and whatever else burns as hot, which wood does not. Allow most of a day from cold, and never let its electricity fail: stopped while hot, it bends within hours. Your people may rest whenever they like; the kiln may not.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/RotaryKiln</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(30,4)</drawSize>
+    </graphicData>
+    <size>(30,4)</size>
+    <!-- Not on the build menu: its frame is, and gives way to it. This is what taking it down gives half of. -->
+    <designationCategory IsNull="True" />
+    <statBases>
+      <MaxHitPoints>1600</MaxHitPoints>
+      <WorkToBuild>30000</WorkToBuild>
+      <Mass>9000</Mass>
+    </statBases>
+    <costList><Steel>650</Steel><ComponentIndustrial>10</ComponentIndustrial></costList>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>60</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant">
+        <plant>PhobosPlant_RotaryKiln</plant>
+      </li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosRotaryKiln">
+        <burning>burning</burning><drive>drive</drive><shell>shell</shell><standby>PhobosChemistry_UpgradeKilnStandby</standby><standbyTank>standby</standbyTank>
+        <shine>Phobos/Chemistry/Things/TurningShine</shine>
+      </li>
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>9</glowRadius><glowColor>(255,170,96,0)</glowColor></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>14</metres></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/RotaryKilnParts</texPath>
+        <sheetSize>(1600,1600)</sheetSize>
+        <turns>true</turns>
+        <parts>
+          <li><name>coldEnd</name><region>(8,8,768,768)</region><size>(4,4)</size></li>
+          <li><name>hotEnd</name><region>(800,8,768,768)</region><size>(4,4)</size></li>
+          <li><name>tyre</name><region>(8,800,253,768)</region><size>(1.316,4)</size></li>
+          <li><name>gear</name><region>(290,800,494,768)</region><size>(2.571,4)</size></li>
+          <li><name>shell</name><region>(820,800,576,461)</region><size>(3,2.4)</size></li>
+          <li><name>standby</name><region>(820,1290,150,163)</region><size>(0.781,0.85)</size></li>
+        </parts>
+        <pieces>
+          <li><part>shell</part><at>(-10.3,0)</at><count>8</count><step>(3,0)</step><order>1</order><stage>2</stage></li>
+          <li><part>tyre</part><at>(-8.2,0)</at><count>3</count><step>(8.2,0)</step><order>2</order><stage>3</stage></li>
+          <li><part>gear</part><at>(2.9,0)</at><order>2</order><stage>5</stage></li>
+          <li><part>standby</part><at>(4.66,-1.55)</at><with><li>PhobosChemistry_UpgradeKilnStandby</li></with><order>2</order><stage>5</stage></li>
+          <li><part>coldEnd</part><at>(-13,0)</at><order>3</order><stage>4</stage></li>
+          <li><part>hotEnd</part><at>(13,0)</at><order>3</order><stage>4</stage></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <defName>PhobosChemistry_RotaryKilnMediumFrame</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis RK-24 rotary kiln</label>
+    <description>The RK-30 rotary kiln with six cells left out, for operators with less ground or less faith. It makes about 230 kg of clinker a day, or quicklime, and burns about a sixth more fuel for each of them, because its smoke leaves hotter. The rest is as it was: limestone and sand, a hot fuel, most of a day from cold, and a shell that bends if it stands still while hot. The heat you lose is recorded as yours.\n\nIt is built in five stages. The third sets its tyres: two parts of 190 kg each, made at a machining table or a forging press, or bought.</description>
+    <graphicData>
+      <drawSize>(24,4)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/Things/RotaryKiln24</uiIconPath>
+    <size>(24,4)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>144</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_RotaryKilns</li></researchPrerequisites>
+    <costList><WoodLog>20</WoodLog></costList>
+    <statBases>
+      <MaxHitPoints>1350</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <mostHands>8</mostHands>
+        <becomes>PhobosChemistry_RotaryKilnMedium</becomes>
+        <stages>
+          <li><label>piers</label><personDays>2.4</personDays><skill>4</skill><hitPoints>300</hitPoints><cost><PhobosCement>190</PhobosCement><Steel>65</Steel></cost></li>
+          <li><label>shell</label><personDays>2.4</personDays><skill>6</skill><hitPoints>450</hitPoints><cost><Steel>360</Steel></cost></li>
+          <li><label>tyres</label><personDays>1</personDays><skill>6</skill><hitPoints>200</hitPoints><heavy>true</heavy><cost><PhobosHeavy_KilnTyre>2</PhobosHeavy_KilnTyre></cost></li>
+          <li><label>brick lining and the two ends</label><personDays>2.4</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><PhobosGlassSand>130</PhobosGlassSand><PhobosCement>95</PhobosCement></cost></li>
+          <li><label>drive, fan and burner</label><personDays>2</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>120</Steel><ComponentIndustrial>10</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
+        </stages>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension"><sameAs>PhobosChemistry_RotaryKilnMedium</sameAs></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_RotaryKilnMedium</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis RK-24 rotary kiln</label>
+    <description>The RK-30 rotary kiln with six cells left out, for operators with less ground or less faith. It makes about 230 kg of clinker a day, or quicklime, and burns about a sixth more fuel for each of them, because its smoke leaves hotter. The rest is as it was: limestone and sand, a hot fuel, most of a day from cold, and a shell that bends if it stands still while hot. The heat you lose is recorded as yours.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/RotaryKiln24</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(24,4)</drawSize>
+    </graphicData>
+    <size>(24,4)</size>
+    <!-- Not on the build menu: its frame is, and gives way to it. This is what taking it down gives half of. -->
+    <designationCategory IsNull="True" />
+    <statBases>
+      <MaxHitPoints>1350</MaxHitPoints>
+      <WorkToBuild>30000</WorkToBuild>
+      <Mass>7300</Mass>
+    </statBases>
+    <costList><Steel>545</Steel><ComponentIndustrial>10</ComponentIndustrial></costList>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>60</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant">
+        <plant>PhobosPlant_RotaryKiln</plant>
+        <!-- Less of the flame's heat caught on its way back up, so less stone goes in for the same fire: what a shorter kiln is (HM283). By the sums, authored. -->
+        <changes>
+          <li><at>fires</at><figure>FlueShare</figure><times>0.7</times></li>
+          <li><at>stoneIn</at><figure>Rating</figure><times>0.78</times></li>
+          <li><at>sandIn</at><figure>Rating</figure><times>0.78</times></li>
+        </changes>
+      </li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosRotaryKiln">
+        <burning>burning</burning><drive>drive</drive><shell>shell</shell><standby>PhobosChemistry_UpgradeKilnStandby</standby><standbyTank>standby</standbyTank>
+        <shine>Phobos/Chemistry/Things/TurningShine</shine>
+      </li>
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>9</glowRadius><glowColor>(255,170,96,0)</glowColor></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>14</metres></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/RotaryKilnParts</texPath>
+        <sheetSize>(1600,1600)</sheetSize>
+        <turns>true</turns>
+        <parts>
+          <li><name>coldEnd</name><region>(8,8,768,768)</region><size>(4,4)</size></li>
+          <li><name>hotEnd</name><region>(800,8,768,768)</region><size>(4,4)</size></li>
+          <li><name>tyre</name><region>(8,800,253,768)</region><size>(1.316,4)</size></li>
+          <li><name>gear</name><region>(290,800,494,768)</region><size>(2.571,4)</size></li>
+          <li><name>shell</name><region>(820,800,576,461)</region><size>(3,2.4)</size></li>
+          <li><name>standby</name><region>(820,1290,150,163)</region><size>(0.781,0.85)</size></li>
+        </parts>
+        <pieces>
+          <li><part>shell</part><at>(-7.3,0)</at><count>6</count><step>(3,0)</step><order>1</order><stage>2</stage></li>
+          <li><part>tyre</part><at>(-5.2,0)</at><count>2</count><step>(10.4,0)</step><order>2</order><stage>3</stage></li>
+          <li><part>gear</part><at>(0.6,0)</at><order>2</order><stage>5</stage></li>
+          <li><part>standby</part><at>(2.36,-1.55)</at><with><li>PhobosChemistry_UpgradeKilnStandby</li></with><order>2</order><stage>5</stage></li>
+          <li><part>coldEnd</part><at>(-10,0)</at><order>3</order><stage>4</stage></li>
+          <li><part>hotEnd</part><at>(10,0)</at><order>3</order><stage>4</stage></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <defName>PhobosChemistry_RotaryKilnShortFrame</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis RK-18 rotary kiln</label>
+    <description>The shortest kiln Amortis will put its name to. It makes about 190 kg of clinker a day, or quicklime, and burns about a third more fuel for each of them than the RK-30, which is what a small yard costs. The rest is as it was: limestone and sand, a hot fuel, a whole day from cold, and a shell that bends if it stands still while hot. It fits where a bedroom or two used to be.\n\nIt is built in five stages. The third sets its tyres: two parts of 190 kg each, made at a machining table or a forging press, or bought.</description>
+    <graphicData>
+      <drawSize>(18,4)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/Things/RotaryKiln18</uiIconPath>
+    <size>(18,4)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>145</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_RotaryKilns</li></researchPrerequisites>
+    <costList><WoodLog>20</WoodLog></costList>
+    <statBases>
+      <MaxHitPoints>1100</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <mostHands>8</mostHands>
+        <becomes>PhobosChemistry_RotaryKilnShort</becomes>
+        <stages>
+          <li><label>piers</label><personDays>1.8</personDays><skill>4</skill><hitPoints>300</hitPoints><cost><PhobosCement>145</PhobosCement><Steel>50</Steel></cost></li>
+          <li><label>shell</label><personDays>1.8</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><Steel>270</Steel></cost></li>
+          <li><label>tyres</label><personDays>1</personDays><skill>6</skill><hitPoints>200</hitPoints><heavy>true</heavy><cost><PhobosHeavy_KilnTyre>2</PhobosHeavy_KilnTyre></cost></li>
+          <li><label>brick lining and the two ends</label><personDays>1.8</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><PhobosGlassSand>95</PhobosGlassSand><PhobosCement>70</PhobosCement></cost></li>
+          <li><label>drive, fan and burner</label><personDays>2</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>120</Steel><ComponentIndustrial>10</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
+        </stages>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension"><sameAs>PhobosChemistry_RotaryKilnShort</sameAs></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_RotaryKilnShort</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis RK-18 rotary kiln</label>
+    <description>The shortest kiln Amortis will put its name to. It makes about 190 kg of clinker a day, or quicklime, and burns about a third more fuel for each of them than the RK-30, which is what a small yard costs. The rest is as it was: limestone and sand, a hot fuel, a whole day from cold, and a shell that bends if it stands still while hot. It fits where a bedroom or two used to be.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/RotaryKiln18</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(18,4)</drawSize>
+    </graphicData>
+    <size>(18,4)</size>
+    <!-- Not on the build menu: its frame is, and gives way to it. This is what taking it down gives half of. -->
+    <designationCategory IsNull="True" />
+    <statBases>
+      <MaxHitPoints>1100</MaxHitPoints>
+      <WorkToBuild>30000</WorkToBuild>
+      <Mass>5600</Mass>
+    </statBases>
+    <costList><Steel>440</Steel><ComponentIndustrial>10</ComponentIndustrial></costList>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>60</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant">
+        <plant>PhobosPlant_RotaryKiln</plant>
+        <!-- Less of the flame's heat caught on its way back up, so less stone goes in for the same fire: what a shorter kiln is (HM283). By the sums, authored. -->
+        <changes>
+          <li><at>fires</at><figure>FlueShare</figure><times>0.5</times></li>
+          <li><at>stoneIn</at><figure>Rating</figure><times>0.64</times></li>
+          <li><at>sandIn</at><figure>Rating</figure><times>0.64</times></li>
+        </changes>
+      </li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosRotaryKiln">
+        <burning>burning</burning><drive>drive</drive><shell>shell</shell><standby>PhobosChemistry_UpgradeKilnStandby</standby><standbyTank>standby</standbyTank>
+        <shine>Phobos/Chemistry/Things/TurningShine</shine>
+      </li>
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>9</glowRadius><glowColor>(255,170,96,0)</glowColor></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>14</metres></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/RotaryKilnParts</texPath>
+        <sheetSize>(1600,1600)</sheetSize>
+        <turns>true</turns>
+        <parts>
+          <li><name>coldEnd</name><region>(8,8,768,768)</region><size>(4,4)</size></li>
+          <li><name>hotEnd</name><region>(800,8,768,768)</region><size>(4,4)</size></li>
+          <li><name>tyre</name><region>(8,800,253,768)</region><size>(1.316,4)</size></li>
+          <li><name>gear</name><region>(290,800,494,768)</region><size>(2.571,4)</size></li>
+          <li><name>shell</name><region>(820,800,576,461)</region><size>(3,2.4)</size></li>
+          <li><name>standby</name><region>(820,1290,150,163)</region><size>(0.781,0.85)</size></li>
+        </parts>
+        <pieces>
+          <li><part>shell</part><at>(-4.3,0)</at><count>4</count><step>(3,0)</step><order>1</order><stage>2</stage></li>
+          <li><part>tyre</part><at>(-3.4,0)</at><count>2</count><step>(6.8,0)</step><order>2</order><stage>3</stage></li>
+          <li><part>gear</part><at>(-0.2,0)</at><order>2</order><stage>5</stage></li>
+          <li><part>standby</part><at>(1.56,-1.55)</at><with><li>PhobosChemistry_UpgradeKilnStandby</li></with><order>2</order><stage>5</stage></li>
+          <li><part>coldEnd</part><at>(-7,0)</at><order>3</order><stage>4</stage></li>
+          <li><part>hotEnd</part><at>(7,0)</at><order>3</order><stage>4</stage></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

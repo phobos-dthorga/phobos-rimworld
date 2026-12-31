@@ -1,8 +1,9 @@
 # The rotary kiln and cement: the design of slice hm-s6 (30 Dec 2026)
 
-**Status (30 Dec 2026):** cement and what takes it are built (hm-s6.1 and hm-s6.2: D'thorga Framework 0.1024.0, D'thorga Vehicles
-0.208.0, Signals and Society 0.621.0). **Not built:** the rotary kiln worked by zones, its standby drive, and the grinding mill that takes slag.
-**They wait on** the owner's go; the pictures are made.
+**Status (1 Jan 2027):** built: cement and what takes it (hm-s6.1, hm-s6.2: D'thorga Framework 0.1024.0, D'thorga Vehicles 0.208.0,
+Signals and Society 0.621.0), and the rotary kiln in three lengths, its standby drive and the cement mill (hm-s6.3 to hm-s6.5: Framework
+0.1050.0, D'thorga Chemistry 0.46.0), as [built](#as-built-1-jan-2027). **Not built:** slag in the mill and the kiln, hm-s6.6. **It waits on**
+the blast furnace, hm-s14.4, which makes the slag.
 
 **What this is:** the full design of "Long machines by zone" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM33 to HM36 there).
@@ -128,6 +129,29 @@ urea works and for the fine chemicals' leaching tank (fc-s20), and the limestone
 **Clinker stays in the plant**: it is piped to nothing and hauled by nobody. The mill stands at the kiln's cool end and takes it
 straight, or takes it from the stockyard, whose goods are a list in XML (`PhobosHeapGoodsDef`).
 
+## As built (1 Jan 2027)
+
+The owner's go is of 31 Dec 2026, by card. **Their card on the stone** [O]: "Sandstone, slate and sand (Recommended)", so the kiln's silica is chunks and
+blocks of sandstone and slate, and our glass sand; no granite.
+
+| Row | As built | Differs from the design |
+| --- | --- | --- |
+| HM280 | Five stages: piers, shell, tyres, brick lining and the two ends, then drive, fan and burner | No stage of its own for the first heat: lighting it is that |
+| HM281 | Drying, calcining, burning and cooling, each fed from the one before | - |
+| HM282 | `flueThrough` on a burner, and `airThrough` for the air it draws through the cooler: [kilns and zones](../../modding/kilns-and-zones.md) | The air's way was added: without it no kiln this short reaches white heat |
+| HM283, HM284 | Clinker a day and heat a ton: RK-30 299 kg at 5.8 GJ, RK-24 234 kg at 6.8, RK-18 192 kg at 7.8 [measured in our own tests, not in play] | - |
+| HM285 | Chemfuel, charcoal, wood tar and methanol; briquettes, char and town gas with D'thorga Industry; asphalt and bottled gas with Rimefeller | Furnace gas comes with the furnace |
+| HM286 | Some 3 kW of high steam | - |
+| HM287 | Due for relining after about three years; twice that, it makes a quarter less from a quarter more fuel, and the brick fails | - |
+| HM289 | Four hours above 400 °C. Shut for a turnaround it is turned by hand, so it never bends then | - |
+| HM290 | It tries itself each quadrum | - |
+| HM291 | 150 steel and ten builder-days, for every length | A flat figure, not a third of each shell's steel |
+| HM292 | 3 kW, 600 kg of cement a day; it takes clinker from any kiln it touches (`CompProperties_PhobosChute`) | No cutaway view, and nothing from the stockyard: clinker is not an item |
+
+**Two more, by the agent** [A]. **Fire set to out keeps it turning** until its burning zone is below 380 °C, and the chimney's draught cools it in about a day: a kiln
+left still stayed hot for three. **Banked** burns about a tenth and takes no stone. **Clinker becomes cement kilogram for
+kilogram**: a day's 300 kg is 600 cement, at half a kilogram each.
+
 ## The four questions, for the whole
 
 - **Lets:** build docks, dams and silos from stone and fire, and keep steel for what must be steel.
@@ -165,6 +189,7 @@ clinker before the order; 6, no keys; 7, unlit says "not lit: it needs stone, cl
 | `archive/remote-power.md` | The dam's stages and steel | Nothing in the archive: HM277 changes the Defs and their living page when built |
 | `archive/strategic-submarine-yard.md` | The dock floor's price | As above, HM276 |
 | `world/world-industry.md` | A good is named only where a mod has it | Nothing: with cement in the Framework, a town's works may deal in it when next touched |
+| `blast-furnace.md` HM185 to HM190 | Charcoal and the retort's by-products | The kiln burns charcoal, wood tar and methanol, and acetic acid cleans it |
 | The hub, HM34 to HM36 | "the oil burner the lime kiln already has" | Mended: that burner is an upgrade that needs Rimefeller. HM36's concrete tie is HM274 |
 
 **Earlier owner choices kept:** a vanilla price stands (the game's concrete floor is untouched); intermediate parts over raw cost.

@@ -129,6 +129,11 @@ public class VesselSpec
 public class DeviceSpec
 {
     public string key = "";
+    /// <summary>
+    /// A name it shares with others of the plant (Framework 0.1050.0): whatever changes a figure, or shows or sounds with a device, may name the group instead of each. A boiler's
+    /// fires, one for each fuel, wear, foul and are put out alike.
+    /// </summary>
+    public string group = "";
     public ProcessDeviceKind kind;
     /// <summary>The vessels it works between; none is the open air.</summary>
     public string from = "", to = "";
@@ -153,6 +158,18 @@ public class DeviceSpec
     public bool oneWay = true;
     public double mostBar, inletBar, mostMoles, mostFull, leastMoles;
     public double excessAir = 1.5, flueRecovery;
+    /// <summary>
+    /// Burner: the vessels its flue gas goes through once it has left the one it heats, in order, before it reaches the open air (Framework 0.1050.0;
+    /// docs/development/machines-and-chemistry/kiln-and-cement.md, HM282): a kiln's zones, back up to its stack. In each it gives up <see cref="flueShare"/> of what it is hotter than
+    /// that vessel by, or takes as much from one that is hotter. None, and it goes straight out.
+    /// </summary>
+    public List<string> flueThrough = new();
+    public double flueShare = 0.5;
+    /// <summary>Burner: a vessel the air it draws comes through first (Framework 0.1050.0), and the share of that vessel's heat above the air's that it brings back: a clinker cooler, a hot-blast stove.</summary>
+    public string airThrough = "";
+    public double airShare = 0.5;
+    /// <summary>Burner: it has a fan, so with the electricity gone it goes out (Framework 0.1050.0). Left out, a burner needs none.</summary>
+    public bool fan;
     public string watch = "";
     public double watchBelow = double.NaN, watchAbove = double.NaN;
     public int together;
@@ -202,6 +219,10 @@ public enum PlantFigure
     Efficiency,
     ExcessAir,
     FlueRecovery,
+    /// <summary>A burner's: the share its flue gas gives each vessel it goes through (Framework 0.1050.0).</summary>
+    FlueShare,
+    /// <summary>A burner's: the share of a vessel's heat its air brings back (Framework 0.1050.0).</summary>
+    AirShare,
     HeldBack,
     KilowattHoursPerMole,
     MostBar,
@@ -222,7 +243,7 @@ public enum PlantFigure
 /// <summary>One change to one figure: first whatever sets it, then whatever multiplies it.</summary>
 public class PlantChange
 {
-    /// <summary>The vessel or device.</summary>
+    /// <summary>The vessel or device, or a group of devices.</summary>
     public string at = "";
     public PlantFigure figure;
     public double set = double.NaN;
@@ -289,6 +310,8 @@ public class ControlOption
     public List<string> keepsFor = new();
     /// <summary>For a plant that works in batches (Framework 0.1022.0): the batch under way is finished with it, and no other begins.</summary>
     public bool lastBatch;
+    /// <summary>For a plant that works in batches (Framework 0.1050.0): the steps it goes past at once while this is chosen, by their keys: charcoal drawn before it has cooled.</summary>
+    public List<string> skips = new();
 }
 
 /// <summary>A setting the player chooses by a row of buttons.</summary>
@@ -429,9 +452,21 @@ public class PlantSpec
     }
 
     public static double Kelvin(double celsius) => celsius + ZeroCelsius;
+    public static double Celsius(double kelvin) => kelvin - ZeroCelsius;
 
     public int Vessel(string key) => vessels.FindIndex(vessel => vessel.key == key);
     public int Device(string key) => devices.FindIndex(device => device.key == key);
+    /// <summary>The devices a name stands for: the one of that key, or else all of that group (Framework 0.1050.0).</summary>
+    public List<int> DevicesAt(string name)
+    {
+        var found = new List<int>();
+        if (Device(name) is >= 0 and var one) found.Add(one);
+        else if (name != "")
+        {
+            for (int i = 0; i < devices.Count; i++) if (devices[i].group == name) found.Add(i);
+        }
+        return found;
+    }
     public int Part(string key) => parts.FindIndex(part => part.key == key);
     public int Control(string key) => controls.FindIndex(control => control.key == key);
     /// <summary>The control it turns itself down by as the batteries run low (Framework 0.1029.0), or -1 for none.</summary>

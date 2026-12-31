@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.628.1] - 2027-01-01 - Draft
+
+A field for D'thorga Chemistry 0.46.0's two new research projects (docs/development/machines-and-chemistry/kiln-and-cement.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Wood distilling and rotary kilns can be shared in joint research**, in the field of making.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.628.0] - 2026-12-31 - Draft
 
 What comes of word that the colony used the dead: this mod's part of slice hm-s13.2 (docs/development/machines-and-chemistry/works-grim-side.md, HM481 to HM484), on the owner's go of 31 Dec 2026. Needs D'thorga Framework 0.1047.0. No setting is added, removed or given a new default.

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What comes out of a log that is baked and not burnt, and the timber the tar keeps (Chemistry 0.46.0, slices hm-s14.1 and hm-s14.2; docs/development/machines-and-chemistry/
+       blast-furnace.md, HM188 and HM189, and the owner's cards of 31 Dec 2026). Prices are authored: a batch sells for about half as much again as its wood. -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosCharcoal</defName>
+    <techLevel>Medieval</techLevel>
+    <tradeTags><li>DThorga_FarmGoods</li></tradeTags>
+    <label>charcoal</label>
+    <description>Wood with everything but its carbon baked out of it. It burns hotter than wood and with less smoke, wherever wood burns, and hot enough for a rotary kiln.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/Charcoal</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Stone_Drop</soundInteract>
+    <soundDrop>Stone_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>1.1</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>1.1</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <modExtensions>
+      <!-- Half a kilogram: 31 MJ a kilogram to liquid water, and a little less with its steam gone, which is how the other fuels here are counted. -->
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension"><megajoules>15.1</megajoules></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosWoodTar</defName>
+    <techLevel>Medieval</techLevel>
+    <tradeTags><li>DThorga_FarmGoods</li></tradeTags>
+    <label>wood tar</label>
+    <description>A black, sticky, sweet-smelling oil, out of wood that was baked and not burnt. A boiler or a rotary kiln burns it, and it keeps timber from rotting.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/WoodTar</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>1.5</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>1.3</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <modExtensions>
+      <!-- A kilogram, with its steam gone: the balance of its burning in Reactions_Fire.xml. -->
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension"><megajoules>25.3</megajoules></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosAceticAcid</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_LabChemicals</li></tradeTags>
+    <label>acetic acid</label>
+    <description>Wood vinegar, distilled strong. It dissolves the scale out of boilers and kilns, so a turnaround is over sooner. It stings the nose at arm's length.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/AceticAcid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>3</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosMethanol</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_LabChemicals</li></tradeTags>
+    <label>methanol</label>
+    <description>Wood spirit: clear, thin and poisonous. It burns with a clean flame that hardly shows, in a boiler or a rotary kiln.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/Methanol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>2.5</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>1.5</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <modExtensions>
+      <!-- A kilogram, with its steam gone. -->
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension"><megajoules>19.9</megajoules></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The owner's card of 31 Dec 2026, "Tar seals timber". The game never rots a building, only what lies loose, so what it keeps is itself and whatever small thing is made of it; and sound
+       timber is stronger, which is authored. The picture is the game's log, stained. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosTarredTimber</defName>
+    <techLevel>Medieval</techLevel>
+    <tradeTags><li>DThorga_FarmGoods</li></tradeTags>
+    <label>tarred timber</label>
+    <description>Logs soaked in hot wood tar until they are black. Rain does not rot it, nor what is made of it, and it stands harder use than plain wood. It is no beauty, and it burns fiercely.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/WoodLog</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(96,84,76)</color>
+    </graphicData>
+    <soundInteract>Wood_Drop</soundInteract>
+    <soundDrop>Wood_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <burnableByRecipe>true</burnableByRecipe>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>1.3</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <StuffPower_Armor_Sharp>0.54</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.54</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.30</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>8</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>4</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>0.40</SharpDamageMultiplier>
+      <BluntDamageMultiplier>0.9</BluntDamageMultiplier>
+    </statBases>
+    <stuffProps>
+      <stuffAdjective>tarred</stuffAdjective>
+      <categories><li>Woody</li></categories>
+      <!-- Never what a stranger's things are made of by chance. -->
+      <commonality>0</commonality>
+      <color>(72,60,52)</color>
+      <constructEffect>ConstructWood</constructEffect>
+      <appearance>Planks</appearance>
+      <soundImpactBullet>BulletImpact_Wood</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Wood</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Wood</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Wood</soundImpactMelee>
+      <statFactors>
+        <MaxHitPoints>0.85</MaxHitPoints>
+        <Beauty>0.7</Beauty>
+        <Flammability>1.3</Flammability>
+        <DeteriorationRate>0</DeteriorationRate>
+        <WorkToMake>0.8</WorkToMake>
+        <WorkToBuild>0.8</WorkToBuild>
+        <DoorOpenSpeed>1.2</DoorOpenSpeed>
+      </statFactors>
+    </stuffProps>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+  </ThingDef>
+  <!-- A kilogram of tar for each ten logs: about what a railway sleeper drinks for its weight [gen], authored. -->
+  <RecipeDef>
+    <defName>PhobosChemistry_TarTimber</defName>
+    <label>tar timber</label>
+    <description>Soak twenty logs in two units of hot wood tar.</description>
+    <jobString>Tarring timber.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>ConstructWood</effectWorking>
+    <soundWorking>Recipe_Sculpt</soundWorking>
+    <ingredients>
+      <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>20</count></li>
+      <li><filter><thingDefs><li>PhobosWoodTar</li></thingDefs></filter><count>2</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li><li>PhobosWoodTar</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosTarredTimber>20</PhobosTarredTimber></products>
+    <researchPrerequisite>PhobosResearch_WoodDistilling</researchPrerequisite>
+    <recipeUsers><li>CraftingSpot</li><li>TableMachining</li></recipeUsers>
+  </RecipeDef>
+</Defs>

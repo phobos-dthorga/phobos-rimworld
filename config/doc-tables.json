@@ -1780,6 +1780,12 @@
             ]
           },
           {
+            "title": "The rotary kiln",
+            "things": [
+              "PhobosChemistry_UpgradeKilnStandby"
+            ]
+          },
+          {
             "title": "The hydrogen cell",
             "things": [
               "PhobosChemistry_UpgradeSecondStack"

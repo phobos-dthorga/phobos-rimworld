@@ -66,6 +66,15 @@ static class Chem
         new("Tallow", "C57H110O6", MatterPhase.Liquid, -2848, 1700, 0.9, new HeatRange(298, 700, 1870)),
         new("BoneMeal", "Ca5(PO4)3OH", MatterPhase.Solid, -6700, 390, 1.9, new HeatRange(298, 900, 385)),
         new("Leavings", "C4H6NO", MatterPhase.Solid, -447, 130, 1.1, new HeatRange(298, 900, 115)),
+        // What fire makes of stone and wood (Chemistry 0.46.0): the minerals' and gases' figures are NIST's and Robie and Hemingway's; charcoal and tar are mixtures, authored.
+        new("Silica", "SiO2", MatterPhase.Solid, -910.86, 41.46, 2.648, new HeatRange(298, 847, -6.076591, 251.6755, -324.7964, 168.5604, 0.002548), new HeatRange(847, 1996, 58.75340, 10.27925, -0.131384, 0.025210, 0.025601)),
+        new("Clinker", "Ca5Si2O9", MatterPhase.Solid, -5239.8, 296.2, 3.22, new HeatRange(298, 1000, 268.958, 313.376, -212.8487, 59.4366, -4.0387), new HeatRange(1000, 1800, 300.305, 184.592, -75.1157, 15.4106, -2.63891)),
+        new("Charcoal", "C8H4O", MatterPhase.Solid, -120.7, 100, 0.4, new HeatRange(298, 1800, 140)),
+        new("WoodTar", "C8H10O3", MatterPhase.Liquid, -463, 230, 1.16, new HeatRange(298, 900, 308)),
+        new("Methanol", "CH4O", MatterPhase.Liquid, -238.4, 127.19, 0.79, new HeatRange(200, 900, 81.13)),
+        new("AceticAcid", "C2H4O2", MatterPhase.Liquid, -483.52, 158.0, 1.05, new HeatRange(289, 900, 123.1)),
+        new("CarbonMonoxide", "CO", MatterPhase.Gas, -110.53, 197.66, 0, new HeatRange(298, 1300, 25.56759, 6.096130, 4.054656, -2.671301, 0.131021), new HeatRange(1300, 6000, 35.15070, 1.300095, -0.205921, 0.013550, -3.282780)),
+        new("Methane", "CH4", MatterPhase.Gas, -74.87, 186.25, 0, new HeatRange(298, 1300, -0.703029, 108.4773, -42.52157, 5.862788, 0.678565), new HeatRange(1300, 6000, 85.81217, 11.26467, -2.114146, 0.138190, -26.42221)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

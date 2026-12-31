@@ -192,6 +192,9 @@
       <li>Chemfuel</li>
       <li>PhobosRocketKerosene</li>
       <li>PhobosLiquidOxygen</li>
+      <li>PhobosCharcoal</li>
+      <li>PhobosWoodTar</li>
+      <li>PhobosMethanol</li>
     </claims>
     <makeShare>0.03</makeShare>
     <needShare>0.05</needShare>
@@ -211,6 +214,7 @@
     </weakCategories>
     <claims>
       <li>Neutroamine</li>
+      <li>PhobosAceticAcid</li>
       <li>Synthylene</li>
       <li>PhobosPlasticFilm</li>
       <li>PhobosQuicklime</li>

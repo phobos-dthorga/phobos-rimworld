@@ -1,8 +1,8 @@
 # The blast furnace chain: the design of slice hm-s14 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM180 to HM229, slice hm-s14 in nine pieces. **Designed:** a charcoal
-retort, iron ore three ways, the furnace with its stoves and cast house, a campaign that must not go cold, supporting fuels, and
-two steelworks. **Waits on:** the owner's go; the pictures are made.
+**Status (1 Jan 2027):** **built:** the charcoal retort with its goods, hm-s14.2 (D'thorga Framework 0.1050.0, D'thorga Chemistry
+0.46.0), as [built](#as-built-the-retort-1-jan-2027), and with it the wood half of hm-s14.1. **Designed, with the owner's go:** iron ore three ways,
+the furnace with its stoves and cast house, a campaign that must not go cold, supporting fuels, and two steelworks. **They wait on** nothing but their turn.
 
 **What this is:** the full design of the blast furnace chain in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM65 to HM70 and HM73 there). The owner
@@ -71,6 +71,23 @@ for the blast's temperature. Each is authored below and marked [A].
 | HM188 | **Its yields** [A, inside the sourced ranges]: charcoal 30% of the wood; tar 19%; acetic acid 5%; methanol 1.6%; the rest gas and water. The engine's reaction is written to balance atom for atom when built, and the check refuses it otherwise [code] | **Stops** value from nothing | None |
 | HM189 | **Where each goes**: charcoal to the furnace and, as carbon, to the boron refining (FC62); wood gas to the works boiler and, later, the generator hall's wood-gas tune the owner kept [O, WR17]; methanol to biodiesel (CH15); acetic acid and tar as goods | **Lets** the fuel works feed four others | None |
 | HM190 | **Its smoke is seen and smelt** [code, BS11], and a retort yard at work is a mark on the map | **Noticed by** the map | None |
+
+### As built: the retort (1 Jan 2027)
+
+**The owner's card on its goods** [O, 31 Dec 2026], all four: "Tar and methanol burn (Recommended)", "Acetic acid descales", "Tar seals timber" and "The retort burns them itself".
+
+| Row | As built | Differs from the design |
+| --- | --- | --- |
+| HM185 | 3 by 5, a building placed whole | - |
+| HM186 | Charge, heat, hold, cool, draw: 13.5 hours. Opened hot, 7.6 hours, and more than a quarter of the charcoal burns | - |
+| HM187 | Its wood gas gives nearly all the heat; the first batch takes a little wood | - |
+| HM188 | From 304 kg of wood: 89.5 kg of charcoal, 57 of tar, 14.8 of acetic acid, 4.9 of methanol [measured in our own tests] | - |
+| HM189 | Charcoal burns wherever wood does, piece for piece, and in the works boiler, the boiler house and the rotary kiln. Tar and methanol burn in the same three | **No wood-gas pipe**: the gas only just heats the retort, so none is left to sell. Methanol to biodiesel waits for CH15 |
+| HM190 | It smokes as a works does | The map's mark waits for a yard of them to be worth one |
+
+- **By-products kept or burnt** [O]: burnt, they go on the fire under the next batch, and tanks already full empty the same way. A colony that wants only charcoal carries only charcoal.
+- **Acetic acid** halves the cleaning in a turnaround of a works boiler, a boiler house or a kiln, where there is some; it is never waited for.
+- **Tarred timber** is a wood of its own: 20 logs and 2 tar make 20. Rain never rots an item of it. **The game never rots a building**, so its text claims nothing there.
 
 ## Iron ore, three ways (hm-s14.3; HM191 to HM197)
 
