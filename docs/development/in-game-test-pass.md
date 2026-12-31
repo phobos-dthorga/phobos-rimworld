@@ -7,6 +7,7 @@ result goes into that mod's changelog.
 
 ## Read this first
 
+- **A smouldering stockyard (D'thorga Framework 0.1041.0; 31 Dec 2026): row 4009.** **On a copy of the save**, dev mode: smoke, shimmer and embers on coal that nobody turns. Its sounds wait for your picks.
 - **The turbine house, the boiler house and the cooling tower (D'thorga Framework 0.1040.0, D'thorga Chemistry 0.40.0; 31 Dec 2026): rows 3972 to 3978.** Start with **3972**: a boiler, high steam pipe, a turbine house and a radiator. All are safe on the live save. **3978 needs Dubs Bad Hygiene.** Tick **Seen in play** first.
 - **Lessons, and more ways into the guide (D'thorga Framework 0.1039.0 and nine other mods; 31 Dec 2026): rows 4005 to 4008.** Start with **4005**: choose **HF radio** in the research window and press the **?**. All but **4007** are safe on the live save. Tick **Seen in play** first.
 - **Shorter settings pages (D'thorga Framework 0.1039.0, Signals and Society 0.627.0, Medical 0.63.0; 31 Dec 2026): rows 4002 to 4004.** Start with **4002**: click through the settings pages. All are safe on the live save. **Rows written before these name a settings page as it was then**: type the setting's name in the search box, which finds it on any page.
@@ -3623,6 +3624,7 @@ Numbered P1 to P4 since 17 Nov 2026; they were 4 to 7, which clashed with the ro
 | 4006 | **A lesson about one of our machines** (D'thorga Framework 0.1039.0 and the mods beside it; slice wz-s7). Safe on the live save. Needs **Learning helper** on in the game's options | Load a colony with our vehicles or a radio station and play for two minutes. Click the lesson that comes at the top right, read it, and press **Open its page in the guide** | One lesson of ours comes, not several. Its words fit the machine you have. The button opens the right page, and the lesson then leaves the list. No red error |
 | 4007 | **A lesson on show is not kept in the save** (as 4006). On a copy of the save | With a lesson of ours in the list, save, load that save, and wait two minutes | The lesson is gone after loading and comes back within two minutes. No red error |
 | 4008 | **What is different from vanilla** (D'thorga Framework 0.1039.0; slice wz-s8). Safe on the live save | In the D'thorga Guide, open a few pages you know well, such as Radar, Medical and Farming, and read **Different from vanilla** at the foot of each | What it says is true in your game. It says what would have helped you. No red error |
+| 4009 | **A smouldering stockyard shows itself** (D'thorga Framework 0.1041.0, D'thorga Chemistry 0.40.0, D'thorga Industry 0.16.0; slice hm-s5.4). Needs D'thorga Industry. **On a copy of the save**, dev mode, with nobody assigned to construction: Stockyard: 60 t of brown coal, nearly warm, then: its coal about to smoulder | Look at the heap from close by, by day and at night. Then let builders turn it | Smoke hangs over the coal and drifts off, the air shimmers, and three dull red places glow in the heap. The glow ends as soon as the coal is turned or goes out. Heaps that do not smoulder show none of it. No red error |
 
 ## Trying Vehicle Framework's development build (planned 10 Nov 2026)
 

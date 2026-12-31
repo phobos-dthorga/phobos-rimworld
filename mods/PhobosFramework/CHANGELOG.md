@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1041.0] - 2026-12-31 - Draft
+
+A stockyard whose coal smoulders shows it, slice hm-s5.4 (docs/development/machines-and-chemistry/heavy-lifts.md, HM256), on the owner's answer of 31 Dec 2026: "It smoulders slowly away", with "Add some neat SFX too! ^ ^". How much smoke there is and where the embers lie are authored by eye, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Smouldering coal in a stockyard can be seen from across the map.** Smoke hangs over the heap and drifts off, the air over it shimmers, and three dull red embers glow in the coal, plainest at night. All of it ends when builders turn the coal or it goes out.
+
+### For modders
+
+- **CompProperties_PhobosHeap takes three sounds**: smoulderSound, which goes on while any coal smoulders, catchesSound and cooledSound, each heard once. Left out, the yard is silent, as D'thorga Chemistry's is for now.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
 ## [0.1040.0] - 2026-12-31 - Draft
 
 What a turbine and a cooling tower need of the machines and the heat mains, slice hm-s11 and slice hm-s1.5 (docs/development/machines-and-chemistry/works-heat.md, HM123 to HM132), on the owner's go of 31 Dec 2026: "Yes, build all three in that order and buy the picture". The shares and ranks are authored, for the owner to revise. No setting is added, removed or given a new default.

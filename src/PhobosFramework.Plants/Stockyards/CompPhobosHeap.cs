@@ -21,6 +21,8 @@ public class CompProperties_PhobosHeap : CompProperties
     public float tonnes = 100f;
     /// <summary>How many cells are ordinary storage, where goods come in and lie ready.</summary>
     public int loadingCells = 2;
+    /// <summary>Heard while a coal on it smoulders (a sound that goes on), once as one begins to, and once as it is turned or goes out; left out, silent.</summary>
+    public SoundDef? smoulderSound, catchesSound, cooledSound;
 
     public CompProperties_PhobosHeap() => compClass = typeof(CompPhobosHeap);
 
@@ -30,6 +32,8 @@ public class CompProperties_PhobosHeap : CompProperties
         if (tonnes <= 0f || loadingCells < 1) yield return "has a heap that holds nothing, or no loading end";
         if (!typeof(Building_PhobosStockyard).IsAssignableFrom(parentDef.thingClass)) yield return "has a heap, but its thingClass is not a Building_PhobosStockyard";
         if (parentDef.tickerType != TickerType.Rare) yield return "has a heap, which needs tickerType Rare";
+        if (smoulderSound is { sustain: false }) yield return "names a smoulderSound that is heard once: it needs sustain";
+        if (catchesSound is { sustain: true } || cooledSound is { sustain: true }) yield return "names a catchesSound or cooledSound that goes on: each is heard once";
         if (loadingCells * (parentDef.building?.maxItemsInCell ?? 1) <= HeapRule.MostReady) yield return "has a loading end with no place for what comes in: it needs more than " + HeapRule.MostReady;
     }
 }
@@ -50,6 +54,8 @@ public class CompPhobosHeap : ThingComp
     HeapTurning? turning;
     [Unsaved]
     StockyardPicture? picture;
+    [Unsaved]
+    HeapEmbers? embers;
     /// <summary>Takes nothing in: being emptied, or marked to be taken down. Worked out again as it spawns.</summary>
     [Unsaved]
     bool closed;
@@ -61,6 +67,7 @@ public class CompPhobosHeap : ThingComp
     public IReadOnlyList<HeapBay> Bays => bays;
     public HeapTurning Turning => turning ??= new HeapTurning(this);
     StockyardPicture Picture => picture ??= new StockyardPicture(parent);
+    HeapEmbers Embers => embers ??= new HeapEmbers(this);
     public double Capacity => Props.tonnes * 1000.0;
     public bool Emptying => emptying;
     public bool NoBayFree => bays.Count >= HeapRule.Bays;
@@ -144,6 +151,7 @@ public class CompPhobosHeap : ThingComp
     {
         MapRegistry<CompPhobosHeap>.Remove(map, this);
         Turning.Despawned(map);
+        embers?.End();
         base.PostDeSpawn(map, mode);
     }
 
@@ -161,6 +169,7 @@ public class CompPhobosHeap : ThingComp
         if (!parent.Spawned) return;
         Look(parent.Map);
         WarmUp(GenTicks.TickRareInterval / (float)GenDate.TicksPerDay);
+        Embers.Look();
         Turning.Register();
         Show(redraw: true);
     }
@@ -422,6 +431,7 @@ public class CompPhobosHeap : ThingComp
                 if (before < HeapRule.TurnsAt && bay.warmed >= HeapRule.TurnsAt && Seen.Wants("framework.heap-warm", parent, "warm")) Seen.Note("framework.heap-warm", parent, parent.def.defName, "warm");
                 if (bay.warmed < 1f) continue;
                 bay.smoulders = true;
+                Embers.Catches();
                 Find.LetterStack.ReceiveLetter("PhobosYard_SmouldersLabel".Translate(), "PhobosYard_SmouldersText".Translate(bay.Label.Named("GOOD"), parent.LabelShort.Named("YARD"),
                     warms.leastTonnes.ToString("0").Named("TONNES")), LetterDefOf.NegativeEvent, parent);
                 if (Seen.Wants("framework.heap-warm", parent, "smoulders")) Seen.Note("framework.heap-warm", parent, parent.def.defName, "smoulders");
@@ -431,6 +441,7 @@ public class CompPhobosHeap : ThingComp
                 bay.smoulders = false;
                 bay.burning = 0f;
                 bay.warmed = (float)HeapRule.AfterGoingOut;
+                Embers.Cooled(bay.place);
                 Messages.Message("PhobosYard_WentOut".Translate(bay.Label.Named("GOOD"), parent.LabelShort.Named("YARD")), parent, MessageTypeDefOf.NeutralEvent);
                 if (Seen.Wants("framework.heap-warm", parent, "out")) Seen.Note("framework.heap-warm", parent, parent.def.defName, "out");
                 continue;
@@ -439,7 +450,6 @@ public class CompPhobosHeap : ThingComp
             int gone = Math.Min(bay.count, (int)bay.burning);
             bay.burning -= gone;
             bay.count -= gone;
-            FleckMaker.ThrowSmoke(StockyardPicture.MiddleOf(parent, bay.place), parent.Map, 2f);
         }
     }
 
@@ -460,8 +470,10 @@ public class CompPhobosHeap : ThingComp
 
     internal void Turned(HeapBay bay)
     {
+        bool smouldered = bay.smoulders;
         bay.warmed = bay.burning = 0f;
         bay.smoulders = false;
+        if (smouldered) Embers.Cooled(bay.place);
         Messages.Message("PhobosYard_Turned".Translate(bay.Label.Named("GOOD"), parent.LabelShort.Named("YARD")), parent, MessageTypeDefOf.TaskCompletion, historical: false);
         bool cool = !WantsTurning(BayAt(bay.place));
         if (Seen.WantsResult("framework.heap-turned", cool, parent)) Seen.Result("framework.heap-turned", cool, parent, parent.def.defName);

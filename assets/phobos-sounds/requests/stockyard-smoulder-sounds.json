@@ -1,0 +1,54 @@
+[
+ {
+  "name": "yard-smoulder-embers",
+  "title": "Stockyard: coal smouldering, embers",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [511, 512, 513],
+  "loop": true,
+  "prompt": "A great heap of brown coal smouldering deep inside, heard from a few metres away: a very soft, low, breathing hush of heat with small dry ticks and faint crackles of embers, and now and then a tiny trickle of settling coal. Even, unbroken and quiet, no flames roaring, no wind, no voices. Not loud, not alarming. Length: 12 seconds",
+  "art_plan": {
+   "item": "Stockyard: coal smouldering (loop)",
+   "why": "The owner's answer on card hm-yard-smoulder, 31 Dec 2026: \"It smoulders slowly away: Add some neat SFX too! ^ ^\" (docs/development/machines-and-chemistry/heavy-lifts.md, HM256). Two wordings of one loop; one is picked."
+  }
+ },
+ {
+  "name": "yard-smoulder-seep",
+  "title": "Stockyard: coal smouldering, seeping",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [511, 512, 513],
+  "loop": true,
+  "prompt": "Damp coal burning slowly under its own crust: a gentle steady hiss of steam and gas seeping through cracks in a heap, with soft muffled pops far down and light crackling. Low, warm and close, steady and unbroken, no open flames, no wind, no voices. Not loud, not alarming. Length: 12 seconds",
+  "art_plan": {
+   "item": "Stockyard: coal smouldering (loop)",
+   "why": "The owner's answer on card hm-yard-smoulder, 31 Dec 2026: \"It smoulders slowly away: Add some neat SFX too! ^ ^\" (docs/development/machines-and-chemistry/heavy-lifts.md, HM256). Two wordings of one loop; one is picked."
+  }
+ },
+ {
+  "name": "yard-smoulder-catches",
+  "title": "Stockyard: coal begins to smoulder",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [511, 512, 513],
+  "loop": false,
+  "prompt": "The crust of a coal heap slumps and sinks: a soft heavy slide of small coal, then a low breath of hot air pushing out and a handful of embers crackling awake, fading. Dull and warm, close, no explosion, no voices. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "item": "Stockyard: coal begins to smoulder",
+   "why": "Heard once, as the letter comes, so somebody looking elsewhere on the map knows where (docs/development/machines-and-chemistry/heavy-lifts.md, HM256)."
+  }
+ },
+ {
+  "name": "yard-smoulder-quenched",
+  "title": "Stockyard: hot coal turned and cooling",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [511, 512, 513],
+  "loop": false,
+  "prompt": "Hot coal turned over with shovels and spread to cool: two scrapes of a shovel, loose coal tumbling, and a long soft sizzle that dies away to a few last ticks. Dry, close, nothing else, no voices. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "item": "Stockyard: hot coal turned and cooling",
+   "why": "Heard once, when builders have turned a smouldering heap, or it has gone out by itself (docs/development/machines-and-chemistry/heavy-lifts.md, HM256)."
+  }
+ }
+]

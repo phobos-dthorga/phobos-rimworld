@@ -84,10 +84,14 @@ Built without its stacker, as HM254 allows: "without one, hands work the loading
   by name, until the mod is back or the player clears it away.
 - **It cannot be shelled, burnt or taken down while it holds anything.** A concrete floor under stone is no target, and a lost heap would be a loss nobody
   saw coming. It gives no cover, and people cross it a little slowly.
-- **It counts in the colony's wealth**, as goods on the ground do (card `hm-yard-wealth`). Our tanks and the bulk silo do not count theirs today.
+- **It counts in the colony's wealth**, as goods on the ground do [O, card `hm-yard-wealth`, 31 Dec 2026]. Our tanks and the bulk silo do not count theirs today.
 - **Coal warms by one number, with no dice**: more than 10 t smoulders after 40 days at 20 C, about 29 at 30 C, and far later in the cold. **The days are authored; no source gives them.**
   Builders turn it from six tenths, an hour for each 10 t, several at once. Fresh coal and taking some out both cool it. Smouldering, it loses a
-  twentieth a day and goes out by itself under 10 t. It never spreads.
+  twentieth a day and goes out by itself under 10 t. It never spreads [O, card `hm-yard-smoulder`, 31 Dec 2026: "It smoulders slowly away"].
+- **It shows and sounds** [O, the same card: "Add some neat SFX too! ^ ^"]: smoke that hangs and drifts, heat shimmer and three dull red embers on each bay that
+  smoulders (`HeapEmbers`, Framework 0.1041.0). Its three sounds are written into the yard's data and wait for the owner's picks: one steady loop for the whole
+  yard, one as it catches and one as it goes out (`assets/phobos-sounds/requests/stockyard-smoulder-sounds.json`). Until then it is silent.
+- **It comes with stonecutting** [O, card `hm-yard-research`, 31 Dec 2026].
 - **Kindnesses, said to the player**: coal keeps in a yard though it would crumble lying about; no fire from outside lights a heap; briquettes never warm.
 - **Pictures are drawn by script** (`scripts/art/draw_stockyard.py`): a floor for each way it faces, and two sheets of heaps in five sizes, tinted by the good.
   Things in the world are painted by rule (`assets/AGENTS.md`); this one was drawn because the owner was asleep and no picture could be bought.

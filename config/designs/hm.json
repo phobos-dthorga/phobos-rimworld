@@ -25,7 +25,7 @@
       "name": "How a gargantuan thing is pictured: a picture budget tool, two measurements, parts laid out by data, three trials, and the rule written from them; the 3D method on paper only",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "The three free pieces"},
-      "waits": ["the go covers hm-s15.1 to hm-s15.3 only: hm-s15.5 had its go by card on 31 Dec 2026; each paid trial left (hm-s15.4 and hm-s15.6) asks its own go, inside the owner's ceiling of US$5 for all three; hm-s15.8 waits for the night run of the measurements, once Framework 0.1016.0 is installed"],
+      "waits": ["the go covers hm-s15.1 to hm-s15.3 only: hm-s15.5 had its go by card on 31 Dec 2026; each paid trial left (hm-s15.4 and hm-s15.6) asks its own go, inside the owner's ceiling of US$5 for all three; hm-s15.8 waits for the night run of the measurements, which any session may start on a night with RimWorld closed (card hm-measure-night, 31 Dec 2026: \"Yes, any night the game is closed\")"],
       "rows": ["HM1-HM14", "HM75-HM96"],
       "pieces": [
         {
@@ -265,8 +265,8 @@
           "name": "The stockyard, its loading end, and coal that warms in the heap",
           "rows": ["HM252", "HM253", "HM256"],
           "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
-          "tests": ["3942", "3943", "3944", "3945", "3946", "3947", "3948", "3949", "3963", "3964", "3965"],
-          "built": [{"mod": "PhobosFramework", "version": "0.1031.0"}, {"mod": "PhobosChemistry", "version": "0.37.0"}, {"mod": "PhobosIndustry", "version": "0.14.1"}]
+          "tests": ["3942", "3943", "3944", "3945", "3946", "3947", "3948", "3949", "3963", "3964", "3965", "4009"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1031.0"}, {"mod": "PhobosChemistry", "version": "0.37.0"}, {"mod": "PhobosIndustry", "version": "0.14.1"}, {"mod": "PhobosFramework", "version": "0.1041.0"}]
         },
         {
           "id": "hm-s5.5",

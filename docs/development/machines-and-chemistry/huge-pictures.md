@@ -15,6 +15,7 @@ Asked by card in the session that checked this plan; the plan itself was not cha
 | Which pieces get the go to build | "The three free pieces" | hm-s15.1 (the budget tool), hm-s15.2 (the two measurements) and hm-s15.3 (the layout of parts) may be built. No trial is drawn and no money is spent on this go |
 | The ceiling for the three paid trials, now or later | "US$5 in all" | One ceiling across hm-s15.4, hm-s15.5 and hm-s15.6 together, against the estimate of about US$3.25. Each trial still asks its own go, with its budget from HM75 in front of the owner (HM94) |
 | When the two measurements may run | "In the night queue" | HM78 to HM80 run overnight with the other queued work, never while the owner plays |
+| Whether they may be taken one night (card `hm-measure-night`, 31 Dec 2026) | "Yes, any night the game is closed" | Any session may start night 50 on a night with RimWorld closed; no further word is needed |
 
 **What this is:** the full design of part one of [Huge machines and process machinery](huge-machines-and-process-machinery.md)
 (rows HM1 to HM14 there, which stay as the survey). It comes first: the kiln, the crane, the open cut and the blast furnace all

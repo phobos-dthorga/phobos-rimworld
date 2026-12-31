@@ -258,7 +258,7 @@ borate ore in great heaps, and with D'thorga Industry brown coal and briquettes.
   **Ready**, or **Empty out**.
 - **Four bays, one for each good**, and each kind of stone is a good. To free a bay, untick its good in the storage settings: it is put out, so give it another store.
 - **More than 10 tonnes of brown coal warms by itself**, over about 40 days in mild weather and sooner in heat. **Builders turn it**, and an alert says when nobody has. Left
-  longer it smoulders: a twentieth burns away each day until it is turned. It does not spread.
+  longer it smoulders, with smoke and dull red embers on the heap: a twentieth burns away each day until it is turned. It does not spread.
 - **It cannot be taken down while anything lies on it.** Press **Empty out** first.
 - **A truck can tip its load there** (with D'thorga Vehicles): it backs up to the loading end.
 

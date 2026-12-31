@@ -18,6 +18,8 @@ unsourced; **[mine]** the agent's arithmetic from such a figure.
   the cheap one. By the dealings rules the owner set for the fine chemicals: the decent route always exists and costs more.
 - **Salt is ours, and another mod's where loaded** [O, card `hm-cell-salt`: "Our own brine and salt, and another mod's salt where
   loaded"]. The hall works for a player with no other mod.
+- **Salt comes with the hall, not before it** [O, card `hm-salt-first`, 31 Dec 2026: "All of it with the hall"]: hm-s7.1 and hm-s7.2 reach
+  players in the same version as the first hall, so no good lies about without a use.
 - **Chlorine gets out as ammonia and the tanks do: always, with no setting** [O, by card in this session: "As ammonia and the
   tanks: always"]. Worn seals leak, a holed store vents, a neglected one can burst. This replaces the hub's HM56, which named a
   setting.

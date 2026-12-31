@@ -155,7 +155,7 @@ With D'thorga Industry loaded, **coal** is one more fuel: a bunker, a grate of i
   ([Resources Victoria](https://resources.vic.gov.au/geology-exploration/coal), read 30 Dec 2026). Its ash and sulphur are left out.
 - **A piece counts by its heat, with its water's share taken off** [A]: a brown coal as 0.275 kg of dry coal (about 7 MJ), a briquette as 0.82 kg (about 21 MJ).
 - **At full fire that is about 97 briquettes a day, or 290 brown coal**, beside 87 logs. A log stands for 1.5 kg of dry wood in every plant of ours, about
-  24 MJ, far more than the fuel model gives a wood. **Whether coal should be put on the wood's scale is the owner's**: card `hm-coal-scale`.
+  24 MJ, far more than the fuel model gives a wood. **Coal keeps its real heat** [O, card `hm-coal-scale`, 31 Dec 2026: "Keep coal's real heat"].
 - **Haulers bring only the chosen fuel**, for every plant: a hatch may name the control and option it serves. What was brought before stays.
 - **A burner may have no rating until its fuel is chosen**, so that no other fuel's option need name it, whatever mod brings either.
 

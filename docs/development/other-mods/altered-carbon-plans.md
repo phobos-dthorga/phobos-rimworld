@@ -155,8 +155,9 @@ body, so SV89 does not cover them.
 
 - **While somebody is kept, their letters wait.** One that arrives is handed on as ordinary mail and the turn goes back to them; the letter that
   explains the silence (card `sv2-kept-letters`) comes with step 11.
-- **A keepsake is marked once its owner is really gone**, not when a body of theirs is buried or burnt while their mind is kept (card
-  `sv2-keepsake-when`).
+- **A keepsake is marked once its owner is really gone**, not when a body of theirs is buried or burnt while their mind is kept. **The owner wants both, as a setting** [O, card
+  `sv2-keepsake-when`, 31 Dec 2026: "Make this a main menu setting, please."]: "Keepsakes come when", once they are really gone (the default, as today)
+  or at the burial. It is built with step 11, since only a kept mind makes the two differ.
 - **Somebody whose body was taken over keeps their number and name in a correspondence, with no pawn.** A radio friendship and a pen friendship are put
   aside by number meanwhile, and are theirs again in the body they wake in.
 - **A death is told as its tick ends where minds can be kept** (`Persons.WhenGone`), for a stack is taken out as the body dies and is only then known.
