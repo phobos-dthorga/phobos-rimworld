@@ -411,13 +411,23 @@
       "name": "What next, in plain code: what needs the person, what is ready to start and in which groups, what is held back and why; and how far the Companion goes, as levels each drawn with its danger and its uncertainty",
       "state": "firm",
       "go": "waits",
-      "rows": ["CC70-CC72"],
-      "touches": [
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_plan.py"},
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"},
-        {"repository": "phobos-companion", "path": "src/lib/sessions/"},
-        {"repository": "phobos-companion", "path": "src/lib/settings/"},
-        {"repository": "phobos-companion", "path": "docs/what-next.md"}
+      "rows": ["CC70-CC72", "CC100-CC102", "CC104", "CC106", "CC111"],
+      "pieces": [
+        {
+          "id": "cc-s25.1",
+          "name": "In the tool kit: ready is judged on what is left to build, and a slice's piece may have waits of its own",
+          "go": {"date": "2027-01-01", "words": "By card: Yes, build that part"},
+          "rows": ["CC100", "CC101", "CC111"],
+          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/design_plan.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"}, {"repository": "phobos-modkit", "path": "docs/design-progress.md"}],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.389.0"}]
+        },
+        {
+          "id": "cc-s25.2",
+          "name": "What next, the page as drawn on 1 Jan 2027, with its report in the tool kit, and the levels with their dragon",
+          "after": ["cc-s25.1"],
+          "go": "waits",
+          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"}, {"repository": "phobos-companion", "path": "src/lib/sessions/"}, {"repository": "phobos-companion", "path": "src/lib/settings/"}, {"repository": "phobos-companion", "path": "docs/what-next.md"}]
+        }
       ]
     },
     {
@@ -448,7 +458,7 @@
       "name": "Notices, each said once by plain code: a session grown long, one that waits, a landing stopped twice, a file changed and not named, a low drive, a handoff never started",
       "state": "firm",
       "go": "waits",
-      "rows": ["CC84-CC90"],
+      "rows": ["CC84-CC90", "CC107"],
       "pieces": [
         {
           "id": "cc-s27.1",
@@ -472,7 +482,7 @@
       "state": "firm",
       "go": "waits",
       "after": ["cc-s25"],
-      "rows": ["CC73-CC76"],
+      "rows": ["CC73-CC76", "CC103", "CC105", "CC109", "CC110"],
       "touches": [
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/handoff_page.py"},
@@ -505,7 +515,7 @@
       "name": "Asked before: a session whose first message was asked earlier is told so, with the record that answers it; tried on past sessions before it is built",
       "state": "firm",
       "go": "waits",
-      "rows": ["CC96-CC99"],
+      "rows": ["CC96-CC99", "CC108"],
       "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/asked_before.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"}]
     }
   ]
