@@ -1,8 +1,8 @@
 # D'thorga Companion's own speed: pages kept in memory, and where else it can be faster (22 Dec 2026)
 
-**Status (30 Dec 2026):** partly built. **Built:** every page's opening timed, pages kept in memory, more answers kept, one look
-for changes, the tools ready before they are asked, and a quicker start with the Follow along panel behind the page (sp-s1 to sp-s6;
-D'thorga Companion 0.246.0). **Not built:** five sketches (sp-s7 to sp-s11).
+**Status (31 Dec 2026):** partly built. **Built:** every page's opening timed, pages kept in memory, more answers kept, one look
+for changes, the tools ready before they are asked, a quicker start, and opening where you left off with half-written words kept
+(sp-s1 to sp-s6 and sp-s9; D'thorga Companion 0.248.0). **Not built:** four sketches (sp-s7, sp-s8, sp-s10, sp-s11).
 
 This is about **how fast D'thorga Companion itself is**. How fast the *game* runs is Companion's Performance page
 (phobos-companion's `docs/performance.md`) and [performance savings](performance-savings.md).
@@ -99,7 +99,7 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 | SP8 | **The start** [A]. **Changed 23 Dec 2026**: it was pages' scripts loaded when first opened, and the manifest's key checked less often (F6). Timed, both are small, and the start waits 1.0 to 3.4 s for the manifest itself. [In full](#sp8-the-start-planned-23-dec-2026), as SP27 to SP30 | `sp-s6` |
 | SP9 | **Long lists** [A]: rows drawn only when in view, on pages SP1 shows slow to draw rather than slow to read | `sp-s7`, a sketch |
 | SP10 | **A budget in Companion's gate** [A]: the start file's size, and page-ready time on fixtures. **It warns first, and refuses a commit once the figures are steady** [O] | `sp-s8`, a sketch |
-| SP11 | **Reopen where you were** [A]: the place and each page's draft kept on disk, so a close or a power cut loses nothing. The next generation of the owner's own wish. **Yes, after kept pages, with a setting** [O]. **Closing to the clock area** ([Companion Squared](companion-squared.md), sq-s3) lets the pages go though the program stays, so it is a close to this as well | `sp-s9`, a sketch |
+| SP11 | **Reopen where you were** [A]: the place and each page's draft kept on disk, so a close or a power cut loses nothing. The next generation of the owner's own wish. **Yes, after kept pages, with a setting** [O]. **Closing to the clock area** ([Companion Squared](companion-squared.md), sq-s3) lets the pages go though the program stays, so it is a close to this as well [In full](#sp11-open-where-you-left-off-as-built-companion-02480), as SP31 to SP34 | `sp-s9` |
 | SP12 | **Quiet while playing** [A]: while a game runs, reading ahead and quiet checks slow down: **one reading at a time and longer pauses, as a setting that starts on** [O] | `sp-s10`, a sketch |
 | SP13 | **Let go early when memory runs short** [A]: pages hold very different amounts (a 3D globe against a list), so the count is a ceiling, not a promise. The status bar's own reading of Companion's memory (`src-tauri/core/src/activity.rs` [C]) lets kept pages go before the PC is short | `sp-s2.2` |
 
@@ -558,6 +558,53 @@ that answer between starts removes nearly all of it. So the plan is now three pi
 **Agent choices, owner to revise [A]:** the pieces and their order; the key checked every time; the panel at the front of the readings ahead;
 half a second as the mark for SP30.
 
+### SP11. Open where you left off, as built (Companion 0.248.0)
+
+**The owner's cards of 31 Dec 2026 [O]:**
+
+| Asked | Chosen | Not chosen |
+| --- | --- | --- |
+| What is kept | **Words and unsaved edits** | Words only (a rearranged list or a theme is lost); short words only (nothing with a Save of its own) |
+| After a power cut or a crash | **Where you were**, with a button to Home for its check | Home, with a way back, after a sudden end only |
+| How it tells you | **A line until Got it** | A mark in the page list, all the time; both |
+| How long | **Until you decide** | 30 days, said beforehand |
+
+| # | What it is |
+| --- | --- |
+| SP31 | **The place** [O]: the page, the game and the choice on it, told at each change. A dialog is left out, and so is a focus that asks a page to do something (the Explorer's snapshot, a note taken to Chat), or opening there would do it again [A]. **A page that stops the window is not opened twice** [A]: until the window has answered for ten seconds its place is marked as opening, and one that ended so opens Home, which names the page |
+| SP32 | **Half-written words and unsaved edits** [O]: one file for each thing, written whole within half a second of the typing, and at once as the window closes. It goes when it is sent, saved or let go, never by its age [O]. **A password, a key or a secret box is never kept** [O]: a part with one may not even take in the code that keeps |
+| SP33 | **An edit of something stored** [O] keeps what it began from. When that has changed since, both are shown, and nothing stored is written until the person saves |
+| SP34 | **The line at the top, and the panel** [O]: From your last visit names each page with words, until Got it. Settings, Games, Open where you left off has two switches, both on, and lists what is kept, each with Take me there, Copy the words and Let go, which asks first |
+
+- **Written whole was not enough** [C]: small files were written beside the old one and renamed over it, but never told to reach the disk
+  first, so a power cut could leave a new name on an empty file. `prefs.rs` now waits for the disk, for every small file of the program.
+- **What proves it without cutting the power** [C]: a check ends a writing process part-way, twelve times, and every file left reads whole. Only
+  the owner's own power cut shows the disk's part (test row 109).
+- **What a new part must do** is held by a check: it keeps its words, or is listed with its reason.
+- **A power cut can take the last half second** [C]. How far a page was scrolled, what is typed on Settings, a plugin's own settings, and an AI's
+  answer not yet taken are not kept [A].
+
+| The four questions | Answer |
+| --- | --- |
+| What does it let the person do? | Close the window, or lose the power, in the middle of a sentence, and go on from there |
+| What does it stop them doing? | Nothing: each half is a switch, and each thing kept can be let go |
+| How does it change the way they work? | They need not finish or copy words out before closing |
+| What outside it notices? | Copies of their records hold what is half written. The first page of a start may be any page, so About counts only starts that opened on Home |
+
+**Risk: low (agent's grade).** The two dangers are a secret kept and old changes put over newer ones; SP32 and SP33 answer them.
+
+| A screen reads clearly | How the line and the panel meet it |
+| --- | --- |
+| Each part has a name | From your last visit; Open where you left off; Kept now |
+| A key to colours, and no meaning by colour alone | No colour carries a meaning: each state is words |
+| A figure is never cut, and says its time and unit | Each kept thing says when it was last changed; a count stands beside its page's name |
+| A step shows its answer | Each switch says what was kept; Let go says what went |
+| One thing has one name | "Half-written words" on the switch and in the Guide |
+| The keys that work are shown | It has none of its own; every button is reached with Tab |
+| An empty screen says the next thing | The list says "Nothing is half written", and nothing is asked of the person. The line is not there when it has nothing to say |
+
+**Where it is kept** is phobos-companion's `docs/architecture.md`, "Where state lives". **What a next game needs:** nothing.
+
 ### SP14 to SP17 and SP19, as built
 
 23 Dec 2026: `sp-s3.1` in kit 1.313.0; `sp-s3.2`, `sp-s3.3` and `sp-s3.4` in kit 1.314.0; `sp-s3.6` in D'thorga Framework 0.863.0. How each
@@ -757,7 +804,7 @@ chosen one first.
 
 **After Companion closes, or the power cuts, should it reopen on the page you had, with what you had typed?** (`sp-reopen-where-you-were`)
 
-- **Chosen: Yes, as a later slice.** Sketched as slice sp-s9, built after kept pages, with a setting.
+- **Chosen: Yes, as a later slice.** Slice sp-s9, built after kept pages, with a setting (31 Dec 2026).
 - The page only, not drafts: It reopens where you were; anything typed and not saved is still lost.
 - No, always open on Home: As now.
 

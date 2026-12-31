@@ -287,9 +287,27 @@
     {
       "id": "sp-s9",
       "name": "Reopen where you were: the place and drafts kept on disk, so a close or a power cut loses nothing",
-      "state": "sketch",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card, a yes to this slice; then: Design, then build, slice sp-s9"},
       "after": ["sp-s2"],
-      "rows": ["SP11"]
+      "rows": ["SP11", "SP31", "SP32", "SP33", "SP34"],
+      "touches": [
+        {"repository": "phobos-companion", "path": "src-tauri/core/src/unfinished.rs"},
+        {"repository": "phobos-companion", "path": "src-tauri/core/src/prefs.rs"},
+        {"repository": "phobos-companion", "path": "src/lib/unfinished/"},
+        {"repository": "phobos-companion", "path": "src/lib/settings/"},
+        {"repository": "phobos-companion", "path": "src/App.svelte"},
+        {"repository": "phobos-companion", "path": "locales/"}
+      ],
+      "tests": [
+        {"repository": "phobos-companion", "row": "108"},
+        {"repository": "phobos-companion", "row": "109"},
+        {"repository": "phobos-companion", "row": "110"},
+        {"repository": "phobos-companion", "row": "111"},
+        {"repository": "phobos-companion", "row": "112"},
+        {"repository": "phobos-companion", "row": "113"}
+      ],
+      "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.248.0"}]
     },
     {
       "id": "sp-s10",
