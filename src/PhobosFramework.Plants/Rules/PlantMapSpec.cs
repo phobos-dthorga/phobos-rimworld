@@ -76,6 +76,19 @@ public class PlantMapSpec
     /// <summary>The size of the building's picture.</summary>
     public double width = 512, height = 512;
     public List<MapLook> looks = new();
+    /// <summary>
+    /// Whether its smoke hangs about at home with no stack to lift it (Framework 0.1046.0, HM414), and counts for the land round about: for a new unit or a large one.
+    /// A stack serves any unit that smokes, this or not.
+    /// </summary>
+    public bool smoky;
+
+    /// <summary>The puffs of smoke an hour it makes now, each fire by its work.</summary>
+    public double SmokePuffs(PlantRun run, Predicate<MapLook> fitted)
+    {
+        double puffs = 0;
+        foreach (MapLook look in looks) if (look.kind == MapLookKind.Smoke && fitted(look)) puffs += look.puffs * look.Shown(run);
+        return puffs;
+    }
 
     /// <summary>Whether it glows enough to light the ground round it.</summary>
     public bool Shines(PlantRun run)
@@ -94,6 +107,7 @@ public class PlantMapSpec
     public List<string> Problems(PlantSpec plant)
     {
         var problems = new List<string>();
+        if (smoky && !looks.Exists(static look => look.kind == MapLookKind.Smoke)) problems.Add("the map says it is smoky, and nothing on it smokes");
         foreach (MapLook look in looks)
         {
             string who = "the " + look.kind + " on the map";

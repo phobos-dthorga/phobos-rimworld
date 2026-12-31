@@ -6,7 +6,7 @@
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_BoilerHouse</defName>
     <label>boiler house</label>
-    <description>Burns wood, chemfuel or another fuel you choose in its window, under four drums of water, and gives high steam to the pipe beside it: as much as four works boilers. It burns only as much as the steam taken needs.</description>
+    <description>Burns wood, chemfuel, tallow or another fuel you choose in its window, under four drums of water, and gives high steam to the pipe beside it: as much as four works boilers. It burns only as much as the steam taken needs.</description>
     <plant>
       <substances>
         <li>PhobosMatter_Nitrogen</li>
@@ -18,15 +18,18 @@
         <li>PhobosMatter_Naphtha</li>
         <li>PhobosMatter_Kerosene</li>
         <li>PhobosMatter_GasOil</li>
+        <li>PhobosMatter_Tallow</li>
       </substances>
       <reactions>
         <li>PhobosReaction_WoodBurning</li>
         <li>PhobosReaction_ChemfuelBurning</li>
+        <li>PhobosReaction_TallowBurning</li>
       </reactions>
       <vessels>
         <!-- About 640 kg of wood, 176 kg of chemfuel and 432 kg of water: as many hours of each as the works boiler has. -->
         <li><key>wood</key><label>wood store</label><litres>1360</litres><store>true</store><room>4000</room></li>
         <li><key>chemfuel</key><label>chemfuel tank</label><litres>240</litres><store>true</store><room>1200</room></li>
+        <li><key>tallow</key><label>tallow tank</label><litres>280</litres><store>true</store><room>240</room></li>
         <li><key>water</key><label>feed water tank</label><litres>480</litres><store>true</store><room>24000</room></li>
         <li><key>fire</key><label>fire boxes</label><litres>800</litres><wallKj>48</wallKj></li>
         <!-- Four drums, each of 100 kg of water in 400 kJ/K of steel and brick, fired as one: about three hours from cold. -->
@@ -42,6 +45,10 @@
           <key>chemfuelBurner</key><kind>Burner</kind><from>chemfuel</from><to>fire</to><rating>96</rating><reaction>PhobosReaction_ChemfuelBurning</reaction>
           <excessAir>1.2</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
         </li>
+        <li>
+          <key>tallowBurner</key><kind>Burner</kind><from>tallow</from><to>fire</to><rating>0</rating><reaction>PhobosReaction_TallowBurning</reaction>
+          <excessAir>1.2</excessAir><flueRecovery>0.7</flueRecovery><watch>drum</watch><watchBelow>300</watchBelow><follows>steam</follows><restBelow>200</restBelow>
+        </li>
         <li><key>tubes</key><kind>Wall</kind><from>fire</from><to>drum</to><rating>0.134</rating></li>
         <li><key>lagging</key><kind>Wall</kind><from>drum</from><rating>0.016</rating></li>
         <li><key>blowOff</key><kind>Wall</kind><from>drum</from><rating>0.4</rating><setCelsius>310</setCelsius><outdoors>true</outdoors></li>
@@ -55,6 +62,7 @@
           <does>
             <li><at>burner</at><figure>FlueRecovery</figure><failed>0.4</failed></li>
             <li><at>chemfuelBurner</at><figure>FlueRecovery</figure><failed>0.4</failed></li>
+            <li><at>tallowBurner</at><figure>FlueRecovery</figure><failed>0.4</failed></li>
             <li><at>steam</at><figure>Working</figure><from>0.05</from><to>0</to></li>
           </does>
         </li>
@@ -64,6 +72,7 @@
           <does>
             <li><at>burner</at><figure>Working</figure></li>
             <li><at>chemfuelBurner</at><figure>Working</figure></li>
+            <li><at>tallowBurner</at><figure>Working</figure></li>
           </does>
         </li>
         <li>
@@ -77,6 +86,7 @@
           <does>
             <li><at>burner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.6</failed></li>
             <li><at>chemfuelBurner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.6</failed></li>
+            <li><at>tallowBurner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.6</failed></li>
           </does>
         </li>
       </parts>
@@ -86,8 +96,10 @@
         <does>
           <li><at>burner</at><figure>Rating</figure><times>0.83</times></li>
           <li><at>chemfuelBurner</at><figure>Rating</figure><times>0.83</times></li>
+          <li><at>tallowBurner</at><figure>Rating</figure><times>0.83</times></li>
           <li><at>burner</at><figure>FlueRecovery</figure><times>0.38</times></li>
           <li><at>chemfuelBurner</at><figure>FlueRecovery</figure><times>0.38</times></li>
+          <li><at>tallowBurner</at><figure>FlueRecovery</figure><times>0.38</times></li>
         </does>
       </fouling>
       <controls>
@@ -101,6 +113,7 @@
               <changes>
                 <li><at>burner</at><figure>Working</figure><set>0</set></li>
                 <li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li>
+                <li><at>tallowBurner</at><figure>Working</figure><set>0</set></li>
                 <li><at>blowOff</at><figure>SetCelsius</figure><set>55</set></li>
               </changes>
             </li>
@@ -111,7 +124,9 @@
                 <li><at>burner</at><figure>RestBelow</figure><set>300</set></li>
                 <li><at>burner</at><figure>Least</figure><set>0.3</set></li>
                 <li><at>chemfuelBurner</at><figure>RestBelow</figure><set>300</set></li>
+                <li><at>tallowBurner</at><figure>RestBelow</figure><set>300</set></li>
                 <li><at>chemfuelBurner</at><figure>Least</figure><set>0.3</set></li>
+                <li><at>tallowBurner</at><figure>Least</figure><set>0.3</set></li>
               </changes>
             </li>
           </options>
@@ -121,6 +136,14 @@
           <options>
             <li><key>wood</key><label>wood</label><changes><li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>chemfuel</key><label>chemfuel</label><changes><li><at>burner</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li>
+              <key>tallow</key><label>tallow</label>
+              <changes>
+                <li><at>burner</at><figure>Working</figure><set>0</set></li>
+                <li><at>chemfuelBurner</at><figure>Working</figure><set>0</set></li>
+                <li><at>tallowBurner</at><figure>Rating</figure><set>96</set></li>
+              </changes>
+            </li>
           </options>
         </li>
       </controls>
@@ -153,6 +176,7 @@
         <!-- No fuel is trouble by itself, as another may be burning: the cold drum says so. -->
         <li><key>wood</key><label>wood left</label><kind>Kilograms</kind><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><least>0</least><most>680</most></li>
         <li><key>chemfuel</key><label>chemfuel left</label><kind>Kilograms</kind><vessel>chemfuel</vessel><least>0</least><most>180</most></li>
+        <li><key>tallow</key><label>tallow left</label><kind>Kilograms</kind><vessel>tallow</vessel><substance>PhobosMatter_Tallow</substance><least>0</least><most>220</most></li>
         <li><key>heatKept</key><label>share of the fire's heat kept</label><kind>HeatKept</kind></li>
         <li>
           <key>fouled</key><label>fouled</label><kind>Fouled</kind><least>0</least><most>100</most>
@@ -174,6 +198,7 @@
         <li><kind>Space</kind><vessel>drum</vessel><box><x>66</x><y>24</y><w>74</w><h>576</h></box></li>
         <li><kind>Smoke</kind><device>burner</device><box><x>76</x><y>10</y><w>50</w><h>560</h></box></li>
         <li><kind>Smoke</kind><device>chemfuelBurner</device><box><x>76</x><y>10</y><w>50</w><h>560</h></box></li>
+        <li><kind>Smoke</kind><device>tallowBurner</device><box><x>76</x><y>10</y><w>50</w><h>560</h></box></li>
         <li><kind>Space</kind><vessel>fire</vessel><box><x>157</x><y>716</y><w>194</w><h>204</h></box></li>
         <li><kind>Space</kind><vessel>fire</vessel><box><x>444</x><y>716</y><w>175</w><h>204</h></box></li>
         <li><kind>Space</kind><vessel>fire</vessel><box><x>714</x><y>716</y><w>173</w><h>204</h></box></li>
@@ -183,9 +208,13 @@
         <li><kind>Fire</kind><device>burner</device><box><x>720</x><y>720</y><w>161</w><h>130</h></box></li>
         <li><kind>Fire</kind><device>burner</device><box><x>989</x><y>720</y><w>157</w><h>130</h></box></li>
         <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>163</x><y>720</y><w>182</w><h>130</h></box></li>
+        <li><kind>Fire</kind><device>tallowBurner</device><box><x>163</x><y>720</y><w>182</w><h>130</h></box></li>
         <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>450</x><y>720</y><w>163</w><h>130</h></box></li>
+        <li><kind>Fire</kind><device>tallowBurner</device><box><x>450</x><y>720</y><w>163</w><h>130</h></box></li>
         <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>720</x><y>720</y><w>161</w><h>130</h></box></li>
+        <li><kind>Fire</kind><device>tallowBurner</device><box><x>720</x><y>720</y><w>161</w><h>130</h></box></li>
         <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>989</x><y>720</y><w>157</w><h>130</h></box></li>
+        <li><kind>Fire</kind><device>tallowBurner</device><box><x>989</x><y>720</y><w>157</w><h>130</h></box></li>
         <li><kind>Space</kind><vessel>drum</vessel><box><x>172</x><y>345</y><w>205</w><h>224</h></box></li>
         <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>172</x><y>350</y><w>205</w><h>219</h></box></li>
         <li><kind>Space</kind><vessel>drum</vessel><box><x>453</x><y>345</y><w>204</w><h>224</h></box></li>
@@ -240,6 +269,8 @@
     <map>
       <width>1024</width>
       <height>768</height>
+      <!-- Its smoke hangs about at home until a stack lifts it (HM414). -->
+      <smoky>true</smoky>
       <looks>
         <li><kind>Glow</kind><vessel>fire</vessel><box><x>82</x><y>674</y><w>134</w><h>14</h></box></li>
         <li><kind>Glow</kind><vessel>fire</vessel><box><x>258</x><y>674</y><w>130</w><h>14</h></box></li>
@@ -247,12 +278,13 @@
         <li><kind>Glow</kind><vessel>fire</vessel><box><x>602</x><y>674</y><w>132</w><h>14</h></box></li>
         <li><kind>Smoke</kind><device>burner</device><vessel>fire</vessel><puffs>480</puffs><box><x>48</x><y>50</y><w>100</w><h>100</h></box></li>
         <li><kind>Smoke</kind><device>chemfuelBurner</device><vessel>fire</vessel><puffs>320</puffs><box><x>48</x><y>50</y><w>100</w><h>100</h></box></li>
+        <li><kind>Smoke</kind><device>tallowBurner</device><vessel>fire</vessel><puffs>320</puffs><box><x>48</x><y>50</y><w>100</w><h>100</h></box></li>
         <li><kind>Steam</kind><device>blowOff</device><puffs>180</puffs><riseMetres>10</riseMetres><box><x>420</x><y>40</y><w>64</w><h>64</h></box></li>
       </looks>
     </map>
     <!-- No sound of its own yet: it borrows the kiln's fire and the gas let out. -->
     <sounds>
-      <li><kind>Works</kind><devices><li>burner</li><li>chemfuelBurner</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+      <li><kind>Works</kind><devices><li>burner</li><li>chemfuelBurner</li><li>tallowBurner</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
       <li><kind>Begins</kind><devices><li>blowOff</li></devices><restHours>6</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
     </sounds>
     <lightSound>PhobosChemistry_KilnLight</lightSound>
@@ -263,6 +295,7 @@
          only: a pipe may bring another mix of its cuts, and its burner takes them in one fixed share. -->
     <hatches>
       <li><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><control>fuel</control><option>wood</option><goods><li><thing>WoodLog</thing><kilograms>1.5</kilograms></li></goods></li>
+      <li><vessel>tallow</vessel><substance>PhobosMatter_Tallow</substance><control>fuel</control><option>tallow</option><goods><li><thing>PhobosTallow</thing></li></goods></li>
       <li>
         <vessel>chemfuel</vessel><substance>PhobosMatter_Kerosene</substance><control>fuel</control><option>chemfuel</option><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with>
         <goods>

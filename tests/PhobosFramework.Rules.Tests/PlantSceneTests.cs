@@ -37,6 +37,7 @@ public class PlantSceneTests
         for (double done = 0; done < 60 && !(run.Batch!.Step == step && StepRule.Share(run.Batch.At) >= share); done += 0.1)
         {
             ShippedPlants.Feed(plant, run);
+            if (run.WantsLighting()) run.Light();
             run.Advance(0.1, PlantSpec.Kelvin(15), true);
         }
         Assert.Equal(step, run.Batch!.Step);
@@ -151,7 +152,7 @@ public class PlantSceneTests
         foreach (string plant in ShippedPlants.Views.Keys)
         {
             // One that goes in batches is looked at in a step that moves something.
-            PlantScene scene = Scene(ShippedPlants.Plants[plant].batch == null ? AtWork(plant, 60) : AtStep(plant, 2, 0.2), plant);
+            PlantScene scene = Scene(ShippedPlants.Plants[plant].batch == null ? AtWork(plant, 60) : AtStep(plant, plant == "PhobosPlant_BoneWorks" ? 3 : 2, 0.2), plant);
             for (int i = 0; i < 20; i++)
             {
                 scene.Draw(0.5);

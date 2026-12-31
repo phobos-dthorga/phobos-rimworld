@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Smoke at home (Framework 0.1046.0, slice hm-s12.2; docs/development/machines-and-chemistry/tall-things.md, HM414): small, outdoors only, and nobody falls ill of it. Authored. -->
+  <ThoughtDef>
+    <defName>PhobosFramework_SleptInSmoke</defName>
+    <durationDays>0.6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slept in smoke</label>
+        <description>I woke up with soot in my nose. Could the works not smoke somewhere else?</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosFramework_AteInSmoke</defName>
+    <durationDays>0.4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate in smoke</label>
+        <description>Everything tasted of the furnace.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

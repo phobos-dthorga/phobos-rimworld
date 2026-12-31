@@ -98,6 +98,8 @@ public sealed class ProcessDevice
     /// </summary>
     public int Follows = -1;
     public double RestBelow = double.PositiveInfinity;
+    /// <summary>Burner: another burner that sets it alight while lit itself, its place in the plant's list, or -1 (Framework 0.1046.0).</summary>
+    public int KindledBy = -1;
     /// <summary>Burner: the least share of its rating it burns while lit, whatever it watches; 0 for a fire that may be banked right down.</summary>
     public double Least;
     /// <summary>Main: the store it draws on for what goes with the heat, steam's own water, and how many kilograms with each kilowatt-hour; -1 for none.</summary>
@@ -619,6 +621,7 @@ public sealed class ProcessPlant
     void Burn(ProcessDevice device, double dt)
     {
         ProcessVessel? fuel = At(device.From), to = At(device.To);
+        if (!device.Lit && device.KindledBy >= 0 && Devices[device.KindledBy].Lit) device.Lit = true;
         if (fuel == null || to == null || device.Reaction < 0 || !device.Lit) return;
         Reaction reaction = Reactions[device.Reaction];
         double perMole = -reaction.Heat(Substance.Standard);

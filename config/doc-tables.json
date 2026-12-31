@@ -1798,6 +1798,13 @@
             "things": [
               "PhobosChemistry_UpgradeTallerColumn"
             ]
+          },
+          {
+            "title": "The stacks",
+            "things": [
+              "PhobosChemistry_UpgradeStackTaller",
+              "PhobosChemistry_UpgradeScrubber"
+            ]
           }
         ]
       }

@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.627.3] - 2026-12-31 - Draft
+
+A field for D'thorga Chemistry 0.43.0's new research project, rendering (docs/development/machines-and-chemistry/works-grim-side.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Rendering can be shared in joint research**, in the field of making.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.627.2] - 2026-12-31 - Draft
 
 Fields for D'thorga Chemistry 0.42.0's two new research projects, toward slice hm-s8.2 and slice hm-s8.3 (docs/development/machines-and-chemistry/arc-furnace-and-press.md). No setting is added, removed or given a new default.

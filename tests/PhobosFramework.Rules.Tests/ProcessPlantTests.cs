@@ -62,6 +62,10 @@ static class Chem
             new HeatRange(700, 1042, -57767.65, 137919.7, -122773.2, 38682.42, 3993.080), new HeatRange(1042, 1100, -325.8859, 28.92876, 0, 0, 411.9629),
             new HeatRange(1100, 1809, -776.7387, 919.4005, -383.7184, 57.08148, 242.1369)),
         new("MoltenSteel", "Fe", MatterPhase.Liquid, 3.36, 17.12, 6.98, new HeatRange(1809, 3133, 46.024)),
+        // What a body is made of (Chemistry 0.43.0): each one a mixture standing as one formula, its figures authored and placed by the heat it gives when burned.
+        new("Tallow", "C57H110O6", MatterPhase.Liquid, -2848, 1700, 0.9, new HeatRange(298, 700, 1870)),
+        new("BoneMeal", "Ca5(PO4)3OH", MatterPhase.Solid, -6700, 390, 1.9, new HeatRange(298, 900, 385)),
+        new("Leavings", "C4H6NO", MatterPhase.Solid, -447, 130, 1.1, new HeatRange(298, 900, 115)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

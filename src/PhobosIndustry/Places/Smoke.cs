@@ -68,6 +68,8 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
         foreach (int tile in on.Keys.Where(tile => tile % HoursPerQuadrum == hour).ToList()) Fade(tile);
         if (Level <= 0.0 || !WorldIndustry.Enabled) return;
         foreach (SmokeSource source in Sources(id => id % HoursPerQuadrum == hour).ToList()) Fall(source);
+        foreach (Map map in Find.Maps)
+            if (map.IsPlayerHome && map.Tile.Valid && map.Tile.Layer == Find.WorldGrid.Surface && map.Tile.tileId % HoursPerQuadrum == hour) OfHome(map);
     }
 
     // ---- What smokes ----
@@ -112,6 +114,27 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
         foreach (Map map in Find.Maps)
             if (map.IsPlayerHome) warned.Add(KeyOf(pit) + ">" + map.Tile.tileId.ToString(CultureInfo.InvariantCulture));
         Fall(new SmokeSource(KeyOf(pit), pit.Tile, pit.Label, amount, 0.0));
+    }
+
+    /// <summary>
+    /// The smoke of a home's own works over the quadrum (0.19.0; tall-things.md, HM416): by the same wind and the same share kept as everybody's. The share its stacks
+    /// lift clear of the home goes to the neighbours downwind with the rest.
+    /// </summary>
+    internal void OfHome(Map map)
+    {
+        if (Level <= 0.0 || Framework.Buildings.Plumes.HomeSmoke?.Take(map) is not (> 0.0, _) sent) return;
+        var source = new SmokeSource("h" + map.Tile.tileId.ToString(CultureInfo.InvariantCulture), map.Tile, "PhobosIndustry_SmokeOfHome".Translate(map.Parent.Label.Named("HOME")).Resolve(), sent.Item1, 0.0);
+        around.Clear();
+        Find.WorldGrid.GetTileNeighbors(map.Tile, around);
+        double wind = GroundSheets.WindFrom(map.Tile);
+        var bearings = around.Select(tile => (double)Find.WorldGrid.GetHeadingFromTo(map.Tile, tile)).ToList();
+        (double own, double[] parts) = IndustryPlaceRule.LiftedOff(IndustryPlaceRule.Drift(source.Smoke * Level, wind, bearings, PhobosPlaceKindDef.F), sent.Item2);
+        Land(source, map.Tile, own);
+        for (int i = 0; i < parts.Length; i++) if (parts[i] > 0.0) Land(source, around[i], parts[i]);
+        if (Seen.Wants("industry.home-smoke")) Seen.Note("industry.home-smoke", null, map.Parent.Label, null, new[]
+        {
+            new KeyValuePair<string, double>("kept", own / Math.Max(1e-12, own + parts.Sum())), new KeyValuePair<string, double>("home", sent.Item2), new KeyValuePair<string, double>("carried", parts.Sum()),
+        });
     }
 
     static string KeyOf(IndustryPlace place) => "p" + place.tile.ToString(CultureInfo.InvariantCulture);
@@ -206,7 +229,9 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
     void LandAtHome(SmokeSource source, Map map, double amount)
     {
         string key = source.Key + ">" + map.Tile.tileId.ToString(CultureInfo.InvariantCulture);
-        if (IndustryMod.Settings.smokeWarns && warned.Add(key))
+        bool own = source.Tile == map.Tile;
+        // The colony's own smoke comes down where its works stand, which their own panes say: no letter for it.
+        if (!own && IndustryMod.Settings.smokeWarns && warned.Add(key))
         {
             SmokeWords.Coming(source, map);
             return;
@@ -215,7 +240,7 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
         // figure again in new cells each time it is asked, so ours gives only what is added.
         List<IntVec3> ground = map.pollutionGrid.AllPollutableCells;
         int cells = Mathf.RoundToInt((float)amount * ground.Count), before = map.pollutionGrid.TotalPollution;
-        if (cells <= 0 || Edge(map, ground, Find.WorldGrid.GetHeadingFromTo(map.Tile, source.Tile)) is not { IsValid: true } root) return;
+        if (cells <= 0 || (own ? BesideWorks(map, ground) : Edge(map, ground, Find.WorldGrid.GetHeadingFromTo(map.Tile, source.Tile))) is not { IsValid: true } root) return;
         PollutionUtility.GrowPollutionAt(root, map, cells, silent: true);
         if (Seen.Wants("industry.place-smoke", null, "at home"))
             Seen.Note("industry.place-smoke", null, source.Name, "at home", new[]
@@ -224,20 +249,32 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
             });
     }
 
+    /// <summary>The ground nearest the works that smokes most, that can hold pollution.</summary>
+    static IntVec3 BesideWorks(Map map, List<IntVec3> ground)
+    {
+        Framework.Buildings.IPhobosPlume? most = Framework.Buildings.Plumes.On(map).Where(static plume => plume.Works.Faction == Faction.OfPlayer).MaxByWithFallback(static plume => (float)plume!.RiseMetres);
+        return most == null ? IntVec3.Invalid : Nearest(ground, most.Works.Position);
+    }
+
+    static IntVec3 Nearest(List<IntVec3> ground, IntVec3 to)
+    {
+        IntVec3 best = IntVec3.Invalid;
+        int nearest = int.MaxValue;
+        foreach (IntVec3 cell in ground)
+        {
+            int away = cell.DistanceToSquared(to);
+            if (away < nearest) (best, nearest) = (cell, away);
+        }
+        return best;
+    }
+
     /// <summary>The ground nearest the map's edge on a bearing that can hold pollution; not valid where the map has none.</summary>
     static IntVec3 Edge(Map map, List<IntVec3> ground, float bearing)
     {
         Vector3 way = Quaternion.AngleAxis(bearing, Vector3.up) * Vector3.forward;
         float reach = Math.Min(map.Size.x / 2f / Math.Max(0.001f, Math.Abs(way.x)), map.Size.z / 2f / Math.Max(0.001f, Math.Abs(way.z)));
         IntVec3 edge = (map.Center.ToVector3() + way * reach).ToIntVec3().ClampInsideMap(map);
-        IntVec3 best = IntVec3.Invalid;
-        int nearest = int.MaxValue;
-        foreach (IntVec3 cell in ground)
-        {
-            int away = cell.DistanceToSquared(edge);
-            if (away < nearest) (best, nearest) = (cell, away);
-        }
-        return best;
+        return Nearest(ground, edge);
     }
 
     /// <summary>A place that smokes was founded: said once by letter where a colony's home is near enough for the game to send noxious haze over its smoke.</summary>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The bone works (Chemistry 0.43.0, slice hm-s13.1; docs/development/machines-and-chemistry/works-grim-side.md, HM470 to HM480), a batch dry renderer: bodies are cooked in a
+       steam-jacketed drum until their water has gone off, the fat is run and pressed out, and what is left is broken up: the bone is ground, and the dry rest goes on the fire. A
+       body goes in as its water, fat, bone and dry rest, in the shares BodyRule gives it. The jacket is heated by its own fire, or by low steam where a main is laid to it; the
+       wood fire only makes up what the leavings and the main do not give. Water cannot get much hotter than 100 degrees while it boils, so the drum reads that until it is nearly
+       dry, and only then climbs to the 120 a real cooker ends at.
+       Not modelled: the smell's own chemistry, the water the jacket lets go, and what the bone keeps of its glue. Sizes, times and wear are authored; the rest follows from the
+       substances. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_BoneWorks</defName>
+    <label>bone works</label>
+    <description>Cooks the dead of the herd and the hunt until their water is gone, presses the tallow out and grinds the bone. What is left over burns under the next batch.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_Steam</li>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Wood</li>
+        <li>PhobosMatter_Tallow</li>
+        <li>PhobosMatter_BoneMeal</li>
+        <li>PhobosMatter_Leavings</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_WaterBoiling</li>
+        <li>PhobosReaction_WoodBurning</li>
+        <li>PhobosReaction_LeavingsBurning</li>
+      </reactions>
+      <vessels>
+        <!-- About 1500 kg of bodies: an elephant and its neighbours. 65 kg of wood. 180 kg of leavings, four batches' worth. 200 kg of tallow, 200 of meal. -->
+        <li><key>bodies</key><label>loading floor</label><litres>2000</litres><store>true</store><room>60000</room></li>
+        <li><key>wood</key><label>wood store</label><litres>160</litres><store>true</store><room>400</room></li>
+        <li><key>leavings</key><label>leavings hopper</label><litres>260</litres><store>true</store><room>2100</room></li>
+        <li><key>tallow</key><label>tallow pot</label><litres>260</litres><store>true</store><room>225</room></li>
+        <li><key>meal</key><label>meal box</label><litres>150</litres><store>true</store><room>400</room></li>
+        <li><key>fire</key><label>fire box</label><litres>300</litres><wallKj>12</wallKj></li>
+        <li><key>jacket</key><label>steam jacket</label><litres>200</litres><wallKj>250</wallKj></li>
+        <li><key>drum</key><label>drum</label><litres>900</litres><wallKj>150</wallKj></li>
+      </vessels>
+      <devices>
+        <li>
+          <key>charge</key><kind>Mover</kind><from>bodies</from><to>drum</to><rating>60000</rating><working>0</working><unpowered>true</unpowered>
+          <only><li>PhobosMatter_Water</li><li>PhobosMatter_Tallow</li><li>PhobosMatter_BoneMeal</li><li>PhobosMatter_Leavings</li></only><mostMoles>9500</mostMoles>
+        </li>
+        <!-- In all the way through, and burning only while the drum is cooked and nothing else keeps the jacket hot. -->
+        <li>
+          <key>burner</key><kind>Burner</kind><from>wood</from><to>fire</to><rating>24</rating><reaction>PhobosReaction_WoodBurning</reaction><kindledBy>leavingsBurner</kindledBy>
+          <excessAir>1.5</excessAir><flueRecovery>0.6</flueRecovery><watch>jacket</watch><watchBelow>-200</watchBelow>
+        </li>
+        <!-- It burns whatever the press left, wanted or not: that is how a works is rid of it. -->
+        <li>
+          <key>leavingsBurner</key><kind>Burner</kind><from>leavings</from><to>fire</to><rating>24</rating><reaction>PhobosReaction_LeavingsBurning</reaction><kindledBy>burner</kindledBy>
+          <excessAir>1.6</excessAir><flueRecovery>0.6</flueRecovery>
+        </li>
+        <li><key>flues</key><kind>Wall</kind><from>fire</from><to>jacket</to><rating>0.0335</rating></li>
+        <li><key>lagging</key><kind>Wall</kind><from>jacket</from><rating>0.004</rating></li>
+        <li><key>blowOff</key><kind>Wall</kind><from>jacket</from><rating>0.4</rating><setCelsius>165</setCelsius><outdoors>true</outdoors></li>
+        <li><key>steamIn</key><kind>Main</kind><from>jacket</from><rating>2.5</rating><working>0</working></li>
+        <li><key>shell</key><kind>Wall</kind><from>jacket</from><to>drum</to><rating>0.1</rating></li>
+        <!-- The arms keep the drum's walls clean, which is what lets the heat in. -->
+        <li><key>stirrer</key><kind>Heater</kind><to>drum</to><rating>0.4</rating><working>0</working><setCelsius>160</setCelsius></li>
+        <li><key>vapour</key><kind>Valve</kind><from>drum</from><rating>60000</rating><opensAtBar>1.02</opensAtBar></li>
+        <!-- A share runs out by itself; the press must have the rest. -->
+        <li><key>drain</key><kind>Mover</kind><from>drum</from><to>tallow</to><rating>18</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_Tallow</li></only></li>
+        <li><key>press</key><kind>Mover</kind><from>drum</from><to>tallow</to><rating>90</rating><working>0</working><only><li>PhobosMatter_Tallow</li></only></li>
+        <li><key>grinder</key><kind>Mover</kind><from>drum</from><to>meal</to><rating>150</rating><working>0</working><only><li>PhobosMatter_BoneMeal</li></only><kilowattHoursPerMole>0.01</kilowattHoursPerMole></li>
+        <li><key>shovel</key><kind>Mover</kind><from>drum</from><to>leavings</to><rating>1500</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_Leavings</li></only></li>
+      </devices>
+      <batch>
+        <needs>
+          <li><reading>loaded</reading><atLeast>50</atLeast><waits>It waits for bodies: a batch takes 50 kg or more. Load them by a bill.</waits></li>
+          <li><reading>tallowHeld</reading><atMost>130</atMost><waits>It waits for somebody to empty the tallow pot.</waits></li>
+          <li><reading>mealHeld</reading><atMost>160</atMost><waits>It waits for somebody to empty the meal box.</waits></li>
+        </needs>
+        <steps>
+          <li>
+            <key>loading</key><label>load</label><hours>0.5</hours><entered>A batch goes into the drum of the bone works.</entered>
+            <changes><li><at>charge</at><figure>Working</figure><set>1</set></li><li><at>stirrer</at><figure>Working</figure><set>1</set></li></changes>
+          </li>
+          <li>
+            <key>cooking</key><label>cook</label><hours>2</hours><entered>The bone works begins to cook, and its water goes off as steam.</entered>
+            <changes>
+              <li><at>burner</at><figure>WatchBelow</figure><set>150</set></li>
+              <li><at>steamIn</at><figure>Working</figure><set>1</set></li>
+              <li><at>shell</at><figure>Rating</figure><set>0.45</set></li>
+              <li><at>stirrer</at><figure>Working</figure><set>1</set></li>
+            </changes>
+            <until>
+              <li><reading>wet</reading><atMost>2</atMost></li>
+              <li><reading>drum</reading><atLeast>115</atLeast></li>
+            </until>
+          </li>
+          <li>
+            <key>draining</key><label>drain</label><hours>1</hours><entered>The tallow runs out of the drum by itself, as far as it will.</entered>
+            <changes><li><at>drain</at><figure>Working</figure><set>1</set></li></changes>
+          </li>
+          <li>
+            <key>pressing</key><label>press</label><hours>1.5</hours><entered>The screw comes down and squeezes out the rest of the tallow.</entered>
+            <changes><li><at>press</at><figure>Working</figure><set>1</set></li></changes>
+          </li>
+          <li>
+            <key>grinding</key><label>grind</label><hours>1</hours><entered>The bone goes to the grinder, and the rest goes on the fire.</entered>
+            <changes><li><at>grinder</at><figure>Working</figure><set>1</set></li><li><at>shovel</at><figure>Working</figure><set>1</set></li></changes>
+          </li>
+        </steps>
+      </batch>
+      <parts>
+        <li>
+          <key>stirrer</key><label>stirring shaft</label><description>Turns the arms that scrape the drum clean. As they wear, a crust keeps the heat out and every batch takes longer.</description>
+          <wear><perDay>0.012</perDay><device>stirrer</device></wear>
+          <does><li><at>shell</at><figure>Rating</figure><failed>0.15</failed></li></does>
+        </li>
+        <li>
+          <key>press</key><label>press screw</label><description>Squeezes the tallow out. Worn, it leaves some of it behind for the next batch.</description>
+          <wear><perDay>0.06</perDay><device>press</device></wear>
+          <does><li><at>press</at><figure>Working</figure><failed>0.05</failed></li></does>
+        </li>
+        <li>
+          <key>grinder</key><label>grinder</label><description>Breaks the bone to meal. Blunt, it leaves some of it in the drum.</description>
+          <wear><perDay>0.1</perDay><device>grinder</device></wear>
+          <does><li><at>grinder</at><figure>Working</figure><failed>0.05</failed></li></does>
+        </li>
+        <li>
+          <key>grate</key><label>fire grate</label><description>Holds the fire. Clogged with ash, it burns less.</description>
+          <wear><perDay>0.008</perDay></wear>
+          <does>
+            <li><at>burner</at><figure>Working</figure></li>
+            <li><at>leavingsBurner</at><figure>Working</figure></li>
+          </does>
+        </li>
+        <li>
+          <key>adjustment</key><label>adjustment</label><description>How far the damper stands open. Badly set, more of the fire's heat goes up the flue with air it did not need. It drifts as the machine works.</description>
+          <wear><perDay>0.2</perDay><device>stirrer</device></wear>
+          <does>
+            <li><at>burner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.2</failed></li>
+            <li><at>leavingsBurner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.2</failed></li>
+          </does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Batches follow one another while there are bodies. Off holds a batch where it stands, puts the fire out and lets the works cool, so that it can be mended.</description><start>on</start>
+          <options>
+            <li>
+              <key>off</key><label>off</label><off>true</off>
+              <changes>
+                <li><at>burner</at><figure>Working</figure><set>0</set></li>
+                <li><at>leavingsBurner</at><figure>Working</figure><set>0</set></li>
+                <li><at>blowOff</at><figure>SetCelsius</figure><set>55</set></li>
+              </changes>
+            </li>
+            <li><key>last</key><label>last batch</label><lastBatch>true</lastBatch></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>step</key><label>batch</label><kind>Step</kind></li>
+        <li><key>loaded</key><label>bodies loaded</label><kind>Kilograms</kind><vessel>bodies</vessel><least>0</least><most>1500</most></li>
+        <li><key>drum</key><label>drum</label><kind>Celsius</kind><vessel>drum</vessel><least>-20</least><most>180</most></li>
+        <li><key>jacket</key><label>steam jacket</label><kind>Celsius</kind><vessel>jacket</vessel><least>-20</least><most>180</most></li>
+        <li><key>wet</key><label>water still to cook off</label><kind>Kilograms</kind><vessel>drum</vessel><substance>PhobosMatter_Water</substance><decimals>1</decimals><least>0</least><most>150</most></li>
+        <li><key>fatIn</key><label>tallow in the drum</label><kind>Kilograms</kind><vessel>drum</vessel><substance>PhobosMatter_Tallow</substance><decimals>1</decimals><least>0</least><most>70</most></li>
+        <li><key>tallowHeld</key><label>tallow in the pot</label><kind>Kilograms</kind><vessel>tallow</vessel><substance>PhobosMatter_Tallow</substance><least>0</least><most>200</most></li>
+        <li><key>mealHeld</key><label>bone meal in the box</label><kind>Kilograms</kind><vessel>meal</vessel><substance>PhobosMatter_BoneMeal</substance><least>0</least><most>200</most></li>
+        <li><key>leavingsHeld</key><label>leavings to burn</label><kind>Kilograms</kind><vessel>leavings</vessel><substance>PhobosMatter_Leavings</substance><least>0</least><most>180</most></li>
+        <!-- No wood is no trouble by itself: leavings may be burning, or a main may heat it. A drum that will not cook says so. -->
+        <li><key>wood</key><label>wood left</label><kind>Kilograms</kind><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><least>0</least><most>65</most></li>
+        <li><key>heatKept</key><label>share of the fire's heat kept</label><kind>HeatKept</kind></li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are a little wider than its windows, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/BoneWorks</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>jacket</vessel><box><x>78</x><y>24</y><w>72</w><h>600</h></box></li>
+        <li><kind>Smoke</kind><device>burner</device><box><x>86</x><y>8</y><w>56</w><h>606</h></box></li>
+        <li><kind>Smoke</kind><device>leavingsBurner</device><box><x>86</x><y>8</y><w>56</w><h>606</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>174</x><y>740</y><w>560</w><h>172</h></box></li>
+        <li><kind>Fire</kind><device>burner</device><box><x>190</x><y>746</y><w>526</w><h>130</h></box></li>
+        <li><kind>Fire</kind><device>leavingsBurner</device><box><x>190</x><y>746</y><w>526</w><h>130</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>192</x><y>316</y><w>744</w><h>296</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><reaction>PhobosReaction_WaterBoiling</reaction><fullMoles>9500</fullMoles><box><x>192</x><y>330</y><w>744</w><h>282</h></box></li>
+        <li><kind>Lumps</kind><vessel>drum</vessel><device>stirrer</device><fullMoles>1200</fullMoles><box><x>210</x><y>440</y><w>708</w><h>168</h></box></li>
+        <li><kind>Space</kind><vessel>tallow</vessel><box><x>996</x><y>714</y><w>206</w><h>198</h></box></li>
+        <li><kind>Liquid</kind><vessel>tallow</vessel><box><x>996</x><y>720</y><w>206</w><h>192</h></box></li>
+        <li><kind>Space</kind><vessel>meal</vessel><box><x>1276</x><y>728</y><w>220</w><h>198</h></box></li>
+        <li><kind>Pellets</kind><vessel>meal</vessel><grain>10</grain><box><x>1280</x><y>734</y><w>212</w><h>190</h></box></li>
+        <li>
+          <kind>Flow</kind><device>steamIn</device><substance>PhobosMatter_Steam</substance><over>true</over>
+          <path><li><x>1284</x><y>70</y></li><li><x>712</x><y>70</y></li><li><x>664</x><y>80</y></li><li><x>640</x><y>104</y></li><li><x>636</x><y>176</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>drain</device><substance>PhobosMatter_Tallow</substance><over>true</over>
+          <path><li><x>950</x><y>478</y></li><li><x>1024</x><y>478</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>drain</device><substance>PhobosMatter_Tallow</substance><over>true</over>
+          <path><li><x>1103</x><y>636</y></li><li><x>1103</x><y>700</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>press</device><substance>PhobosMatter_Tallow</substance><over>true</over>
+          <path><li><x>1103</x><y>636</y></li><li><x>1103</x><y>700</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>grinder</device><substance>PhobosMatter_BoneMeal</substance><over>true</over>
+          <path><li><x>1212</x><y>533</y></li><li><x>1296</x><y>533</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>grinder</device><substance>PhobosMatter_BoneMeal</substance><over>true</over>
+          <path><li><x>1386</x><y>646</y></li><li><x>1386</x><y>716</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>560</x><y>360</y></at><reading>drum</reading></li>
+        <li><at><x>380</x><y>230</y></at><reading>jacket</reading></li>
+        <li><at><x>820</x><y>230</y></at><reading>wet</reading></li>
+        <li><at><x>1100</x><y>968</y></at><reading>tallowHeld</reading></li>
+        <li><at><x>1386</x><y>968</y></at><reading>mealHeld</reading></li>
+        <li><at><x>450</x><y>968</y></at><reading>leavingsHeld</reading></li>
+        <li><at><x>240</x><y>636</y></at><part>stirrer</part></li>
+        <li><at><x>1112</x><y>160</y></at><part>press</part></li>
+        <li><at><x>1386</x><y>270</y></at><part>grinder</part></li>
+        <li><at><x>820</x><y>830</y></at><part>grate</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>drum</vessel><label>drum</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>768</width>
+      <height>1024</height>
+      <!-- Of all the works a colony can own, this is the one to stand away from the beds (HM475). -->
+      <smoky>true</smoky>
+      <looks>
+        <li><kind>Smoke</kind><device>burner</device><vessel>fire</vessel><puffs>200</puffs><box><x>589</x><y>62</y><w>114</w><h>114</h></box></li>
+        <li><kind>Smoke</kind><device>leavingsBurner</device><vessel>fire</vessel><puffs>320</puffs><box><x>589</x><y>62</y><w>114</w><h>114</h></box></li>
+        <li><kind>Steam</kind><device>vapour</device><puffs>120</puffs><riseMetres>6</riseMetres><box><x>354</x><y>350</y><w>64</w><h>64</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the urea works' machinery and the kiln's fire. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>stirrer</li><li>press</li><li>grinder</li></devices><sound>PhobosChemistry_UreaWorks</sound></li>
+      <li><kind>Works</kind><devices><li>burner</li><li>leavingsBurner</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <lightSound>PhobosChemistry_KilnLight</lightSound>
+    <ports>
+      <li><heat>PhobosHeat_LowSteam</heat><vessel>jacket</vessel><main>steamIn</main><role>Takes</role></li>
+    </ports>
+    <hatches>
+      <li><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><goods><li><thing>WoodLog</thing><kilograms>1.5</kilograms></li></goods></li>
+      <li><vessel>tallow</vessel><substance>PhobosMatter_Tallow</substance><gives>true</gives><goods><li><thing>PhobosTallow</thing></li></goods></li>
+      <li><vessel>meal</vessel><substance>PhobosMatter_BoneMeal</substance><gives>true</gives><load>5</load><goods><li><thing>PhobosBoneMeal</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>stirrer</part><costList><Steel>35</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1800</work><constructionSkill>5</constructionSkill><coolVessel>jacket</coolVessel><coolBelow>65</coolBelow>
+      </li>
+      <li>
+        <part>press</part><costList><Steel>30</Steel></costList><work>1200</work><constructionSkill>4</constructionSkill>
+      </li>
+      <li>
+        <part>grinder</part><costList><Steel>30</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>4</constructionSkill>
+      </li>
+      <li>
+        <part>grate</part><costList><Steel>25</Steel></costList><work>1200</work><constructionSkill>4</constructionSkill><coolVessel>fire</coolVessel><coolBelow>65</coolBelow>
+      </li>
+    </services>
+    <care><part>adjustment</part></care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

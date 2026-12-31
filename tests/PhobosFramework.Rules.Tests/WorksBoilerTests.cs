@@ -17,6 +17,7 @@ public class WorksBoilerTests
     {
         ["wood"] = ("wood", "burner", new[] { ("Wood", 950.0) }),
         ["chemfuel"] = ("chemfuel", "chemfuelBurner", new[] { ("Kerosene", 105.7), ("Naphtha", 119.8), ("GasOil", 44.2) }),
+        ["tallow"] = ("tallow", "tallowBurner", new[] { ("Tallow", 60.0) }),
         ["asphalt"] = ("asphalt", "asphaltBurner", new[] { ("Residue", 120.0) }),
         ["coal"] = ("coal", "coalBurner", new[] { ("BrownCoal", 950.0) }),
         ["gas"] = ("gas", "gasBurner", new[] { ("Propane", 110.0) }),
@@ -74,6 +75,7 @@ public class WorksBoilerTests
     [Theory]
     [InlineData("wood", 120, 140)]
     [InlineData("chemfuel", 42, 52)]
+    [InlineData("tallow", 46, 58)]
     [InlineData("coal", 75, 88)]
     [InlineData("asphalt", 42, 52)]
     [InlineData("gas", 40, 50)]

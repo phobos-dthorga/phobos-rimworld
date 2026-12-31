@@ -91,6 +91,8 @@ public class CompProperties_PhobosHeight : CompProperties, IPhobosTallProps
     public float metres;
     /// <summary>Where its top is drawn, in cells from the middle of its picture (x east, z north, facing north): where its red light stands.</summary>
     public Vector3 top;
+    /// <summary>Where its top is drawn once an upgrade has made it taller, for one that then has a taller picture (Framework 0.1046.0); none, and it stays.</summary>
+    public Vector3? tallerTop;
 
     public CompProperties_PhobosHeight() => compClass = typeof(CompPhobosHeight);
 
@@ -128,6 +130,9 @@ public class CompPhobosHeight : ThingComp, IPhobosTall, ISteadyLook
 
     public double TallMetres => UpgradeView.Now(parent).Figure(HeightFigure, Props.metres);
 
+    /// <summary>Where its top is drawn as it stands now, in cells from the middle of its own picture's place.</summary>
+    public Vector3 Top => Props.tallerTop is { } taller && TallMetres > Props.metres ? taller : Props.top;
+
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
@@ -142,5 +147,5 @@ public class CompPhobosHeight : ThingComp, IPhobosTall, ISteadyLook
         MapRegistry<ISteadyLook>.Remove(map, this);
     }
 
-    void ISteadyLook.SteadyLook() => BuildingFx.ObstructionLights(parent, TallMetres, TallThings.InPicture(parent, Props.top));
+    void ISteadyLook.SteadyLook() => BuildingFx.ObstructionLights(parent, TallMetres, TallThings.InPicture(parent, Top));
 }

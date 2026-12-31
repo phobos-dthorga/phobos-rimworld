@@ -55,6 +55,18 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
     /// <summary>Whether others may see it from far at some time: its smoke, its steam or its fire.</summary>
     public bool SeenFromFar => spec.looks.Any(static look => Puffing(look) || look.kind == MapLookKind.Glow);
 
+    // ---- Its smoke and a stack (Framework 0.1046.0, HM413) ----
+
+    /// <summary>The stack its smoke goes up now, set by <see cref="MapComponent_PhobosStacks"/>; null for its own flue.</summary>
+    internal CompPhobosStack? Stack;
+    internal ThingWithComps Unit => comp.parent;
+    /// <summary>Whether anything on it smokes at some time, so that a stack may serve it.</summary>
+    internal bool Smokes => spec.looks.Exists(static look => look.kind == MapLookKind.Smoke);
+    internal bool Smoky => spec.smoky;
+    internal double SmokePuffs => comp.Run is { } run ? spec.SmokePuffs(run, Fitted) : 0;
+    /// <summary>The share of its smoke that comes down near by, against letting it go at its own flue.</summary>
+    internal double GroundShare => Stack == null ? 1 : StackRule.GroundShare(TallThings.Of(comp.parent), Stack.Metres);
+
     Thing IPhobosPlume.Works => comp.parent;
     bool IPhobosPlume.Shines => comp.Shines;
     IEnumerable<Thing> IPhobosPlume.Whole => WorksSheet.Members(comp).Select(static member => member.parent);
@@ -66,7 +78,13 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
             if (comp.Run is not { } run) return 0;
             double most = 0;
             foreach (MapLook look in spec.looks)
-                if (Puffing(look) && Fitted(look)) most = Math.Max(most, look.Rise(run));
+            {
+                if (!Puffing(look) || !Fitted(look)) continue;
+                double rise = look.Rise(run);
+                // Out of a stack it starts from the stack's top, and a washed plume stands half as high.
+                if (Stack != null && look.kind == MapLookKind.Smoke) rise = StackRule.Rise(TallThings.Of(comp.parent), Stack.Metres, rise * (Stack.Passes < 1 ? 0.5 : 1));
+                most = Math.Max(most, rise);
+            }
             return most;
         }
     }
@@ -110,7 +128,8 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
             if (!Puffing(look) || !Fitted(look)) continue;
             double shown = look.Shown(run);
             // A works' smoke and steam are signs of work: thinned at Light, none at Off (Framework 0.806.0, slice fx-s6).
-            int count = shown <= 0 ? 0 : FxRule.Count(look.puffs * (0.35 + 0.65 * shown) * BuildingFx.Share(FxRank.Work), ticks, Rand.Value);
+            CompPhobosStack? stack = look.kind == MapLookKind.Smoke ? Stack : null;
+            int count = shown <= 0 ? 0 : FxRule.Count(look.puffs * (stack?.Passes ?? 1) * (0.35 + 0.65 * shown) * BuildingFx.Share(FxRank.Work), ticks, Rand.Value);
             if (count == 0) continue;
             Vector3 at = off + Local(look.box, 0f);
             FxEmission puff = FxEmission.Of(FleckDefOf.Smoke, 0f, Size(look.box).x * (look.kind == MapLookKind.Smoke ? 2.6f : 1.9f));
@@ -121,7 +140,16 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
             puff.speed = 0.35f;
             puff.drift = true;
             puff.rank = FxRank.Work;
-            for (int i = 0; i < count; i++) fx.Make(comp.parent, puff);
+            if (stack != null)
+            {
+                // It leaves by the stack, at the top of the stack's picture, which never turns.
+                Vector3 mouth = stack.Mouth;
+                puff.forward = mouth.z;
+                puff.right = mouth.x;
+                puff.scale = stack.Props.mouth * 2.6f;
+                puff.spread = stack.Props.mouth * 0.2f;
+            }
+            for (int i = 0; i < count; i++) fx.Make(stack?.parent ?? comp.parent, puff);
         }
     }
 

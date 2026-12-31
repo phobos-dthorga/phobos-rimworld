@@ -59,7 +59,8 @@
           "id": "hm-s15.4",
           "name": "Trial one: the rotary kiln from sections that repeat and one sliding strip",
           "rows": ["HM87-HM89"],
-          "touches": ["assets/phobos-chemistry/"]
+          "touches": ["assets/phobos-chemistry/"],
+          "built": [{"mod": "PhobosChemistry", "version": "0.43.0"}]
         },
         {
           "id": "hm-s15.5",
@@ -73,13 +74,15 @@
           "id": "hm-s15.6",
           "name": "Trial three: the blast furnace both ways, as parts and as one picture, shown fairly side by side",
           "rows": ["HM91-HM94"],
-          "touches": ["assets/phobos-chemistry/"]
+          "touches": ["assets/phobos-chemistry/"],
+          "built": [{"mod": "PhobosChemistry", "version": "0.43.0"}]
         },
         {
           "id": "hm-s15.7",
           "name": "The owner's pick written as the rule for huge pictures",
           "rows": ["HM95", "HM96"],
-          "touches": ["assets/AGENTS.md"]
+          "touches": ["assets/AGENTS.md"],
+          "built": [{"mod": "PhobosChemistry", "version": "0.43.0"}]
         },
         {
           "id": "hm-s15.8",
@@ -526,7 +529,7 @@
       "name": "Tall things have height: a stack lifts smoke off the yard, pilots steer round it, a plume is seen from far, and it may carry an aerial",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Build slices hm-s12.1 and hm-s12.3 of \"Huge machines and process machinery\" in phobos-rimworld, in that order"},
-      "waits": ["the stack, hm-s12.2, has its go (31 Dec 2026, by card: \"Stack and bone works\"); its pictures are in the one picture order; the aerial (hm-s12.4) asks its own"],
+      "waits": ["the aerial (hm-s12.4) asks its own go"],
       "rows": ["HM45-HM49", "HM410-HM428"],
       "pieces": [
         {
@@ -545,7 +548,9 @@
           "id": "hm-s12.2",
           "name": "A stack, and the haze of a unit with none (after hm-s12.1)",
           "rows": ["HM413-HM416"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1046.0"}, {"mod": "PhobosChemistry", "version": "0.43.0"}, {"mod": "PhobosIndustry", "version": "0.19.0"}],
+          "tests": ["4073", "4074", "4075", "4076"]
         },
         {
           "id": "hm-s12.3",
@@ -570,14 +575,16 @@
       "name": "The grim side, by the dealings rules: a rendering and bone works, the human dead by the player's own order, and the works as a prize and a target",
       "state": "firm",
       "go": {"date": "2026-12-31", "words": "Yes, build all three in that order and buy the picture"},
-      "waits": ["the bone works, hm-s13.1, and the human dead, hm-s13.2, have their go (31 Dec 2026, by card: \"Stack and bone works\", and \"The human dead at the bone works\" after it)", "a picture of the works and two goods, in the one picture order", "attacks on far places, fa-s7, for hm-s13.4 alone, which asks its own go"],
+      "waits": ["the human dead, hm-s13.2, have their go (31 Dec 2026, by card: \"The human dead at the bone works\", after the bone works)", "attacks on far places, fa-s7, for hm-s13.4 alone, which asks its own go"],
       "rows": ["HM71", "HM74", "HM470-HM486"],
       "pieces": [
         {
           "id": "hm-s13.1",
           "name": "The bone works, tallow and bone meal, and what they are for",
           "rows": ["HM470-HM480"],
-          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"]
+          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1046.0"}, {"mod": "PhobosChemistry", "version": "0.43.0"}],
+          "tests": ["4077", "4078", "4079"]
         },
         {
           "id": "hm-s13.2",
@@ -699,7 +706,7 @@
       "id": "hm-s20",
       "name": "Amortis in play: a faction in orbit, registered machines and their clauses, silence for silver, shares in everybody, reclamation, and a long ending",
       "state": "sketch",
-      "after": ["hm-s18"],
+      "after": ["hm-s18", "sx-s2"],
       "waits": ["a design, shown to the owner before anything is built (31 Dec 2026, by card: all five loops, an orbital faction, a broken clause as a reason for a raid)"]
     }
   ]

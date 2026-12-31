@@ -163,6 +163,8 @@ public static class PlantCheck
             CheckSubstance(spec, outlet.substance, who, problems);
             CheckPlace(spec, outlet.vessel, who, problems);
         }
+        if (device.kindledBy != "" && (device.kind != ProcessDeviceKind.Burner || spec.Device(device.kindledBy) is var other && (other < 0 || spec.devices[other].kind != ProcessDeviceKind.Burner || spec.devices[other].to != device.to)))
+            problems.Add(who + " is set alight by no burner in the same fire box");
         if (device.follows != "" && (device.kind != ProcessDeviceKind.Burner || device.watch == "" || spec.Device(device.follows) is var main && (main < 0 || spec.devices[main].kind != ProcessDeviceKind.Main)))
             problems.Add(who + " follows no heat main of the plant, or is no burner that watches a vessel");
         else if (device.follows != "" && double.IsNaN(spec.devices[spec.Device(device.follows)].setCelsius)) problems.Add(who + " follows a heat main that never says at what heat it gives");

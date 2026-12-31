@@ -682,6 +682,22 @@
       ],
       "note": "by its trade tag VehicleParts, as the bucket and breaker are (agent's choice, 20 Dec 2026, slice fossor-s3); our merchants by the same tag"
     },
+    "PhobosBoneMeal": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag FarmGoods (works-grim-side.md, HM476: bulk goods traders and outlander towns)"
+    },
+    "PhobosTallow": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag FarmGoods (works-grim-side.md, HM476: bulk goods traders and outlander towns)"
+    },
     "PhobosUrea": {
       "sellers": [
         "Base_Outlander_Standard",

@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.1045.0",
+      "value": "0.1046.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -198,7 +198,7 @@
     "PhobosRadioFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.627.2",
+      "value": "0.627.3",
       "description": "D'thorga Radio Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -374,7 +374,7 @@
     "PhobosIndustry.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.18.0",
+      "value": "0.19.0",
       "description": "D'thorga Industry's version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {
@@ -446,7 +446,7 @@
     "PhobosChemistry.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.42.0",
+      "value": "0.43.0",
       "description": "D'thorga Chemistry's version: About.xml, both READMEs and its Workshop page (the mod has no project of its own)",
       "targets": [
         {

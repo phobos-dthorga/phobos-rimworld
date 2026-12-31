@@ -41,6 +41,13 @@
 | --- | --- | --- |
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/TallerColumn.png" width="48" alt=""> | **Taller column** (with Rimefeller) | It holds twice the vapour and has more trays, so it cuts the kerosene cleaner, and its firing can go up to triple |
 
+## The stacks
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/StackGreatTall.png" width="48" alt=""> | **Steel extension** | At 90 metres less than half as much smoke comes down at home as at 60 |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Parts/Scrubber.png" width="48" alt=""> | **Scrubber** | What is washed out lands on nobody, near or far |
+
 <!-- end generated -->
 
 ## Where to read more

@@ -206,7 +206,7 @@ public sealed class PlantRun
             FlueRecovery = spec.flueRecovery, HeldBack = spec.heldBack, Together = spec.together, Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
             SetKelvin = double.IsNaN(spec.setCelsius) ? 0 : PlantSpec.Kelvin(spec.setCelsius), Watch = spec.watch == "" ? -1 : plant.Vessel(spec.watch),
             Reaction = spec.reaction == "" ? -1 : plant.reactions.IndexOf(spec.reaction), OwnHeat = NeutronSourceRule.OwnHeat(spec, out _),
-            Follows = spec.follows == "" ? -1 : plant.Device(spec.follows), Least = spec.least, Outdoors = spec.outdoors,
+            Follows = spec.follows == "" ? -1 : plant.Device(spec.follows), KindledBy = spec.kindledBy == "" ? -1 : plant.Device(spec.kindledBy), Least = spec.least, Outdoors = spec.outdoors,
             Feed = spec.feed == "" ? -1 : plant.Vessel(spec.feed), FeedKilograms = spec.feedPerKwh,
         };
         if (!double.IsNaN(spec.restBelow)) device.RestBelow = PlantSpec.Kelvin(spec.restBelow);

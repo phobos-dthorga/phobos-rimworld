@@ -190,6 +190,7 @@
   <PhobosIndustry_SmokeOfHalls>the halls of {TOWN}</PhobosIndustry_SmokeOfHalls>
   <PhobosIndustry_SmokeComing>Smoke on the wind</PhobosIndustry_SmokeComing>
   <PhobosIndustry_SmokeComingText>The wind carries smoke from {SOURCE} towards {HOME}.\n\nFrom next quadrum, soot will settle on your land and pollute the ground on that side, to the {SIDE}, a little more each quadrum for as long as the work goes on. Your people can clean polluted ground.</PhobosIndustry_SmokeComingText>
+  <PhobosIndustry_SmokeOfHome>the works at {HOME}</PhobosIndustry_SmokeOfHome>
   <PhobosIndustry_SmokeNear>Smoke near home</PhobosIndustry_SmokeNear>
   <PhobosIndustry_SmokeNearText>{PLACE} is being opened {TILES} tiles from {HOME}, to the {SIDE}.\n\nIt will smoke once it is at work. Pollution that near your home can bring noxious haze now and then.</PhobosIndustry_SmokeNearText>
   <PhobosIndustry_NewsCleaned>{TOWN} has cleaned its ground: half the soot and metals its smoke left there are gone.</PhobosIndustry_NewsCleaned>

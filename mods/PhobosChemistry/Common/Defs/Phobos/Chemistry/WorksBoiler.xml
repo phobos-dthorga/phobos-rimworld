@@ -31,7 +31,7 @@
     <!-- Built of stone too, so the stone's own building effect shows, as on the lime kiln (NF4). -->
     <constructEffect IsNull="True" />
     <label>works boiler</label>
-    <description>A riveted drum of water over a fire box, with its own chimney. Bring it wood or chemfuel, light it, and lay a high steam pipe up to it: after about three hours it gives heat to every machine on that pipe. It burns only as much as they take. While nobody takes any, its fire is banked or kept up, as you choose. It draws its water from its own shallow well, and its feed pump needs electricity.</description>
+    <description>A riveted drum of water over a fire box, with its own chimney. Bring it wood, chemfuel or tallow, light it, and lay a high steam pipe up to it: after about three hours it gives heat to every machine on that pipe. It burns only as much as they take. While nobody takes any, its fire is banked or kept up, as you choose. It draws its water from its own shallow well, and its feed pump needs electricity.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/WorksBoiler</texPath>
       <graphicClass>Graphic_Single</graphicClass>

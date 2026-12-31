@@ -320,6 +320,76 @@
     </figures>
   </Phobos.Framework.Plants.PhobosSubstanceDef>
 
+  <!-- A body, as the bone works takes it (Chemistry 0.43.0, slice hm-s13.1): water, fat, bone and the dry rest. Each of the last three is a mixture, and stands as one formula near its own make-up. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Tallow</defName>
+    <label>tallow</label>
+    <description>The fat of a body, melted out and set again. It is reckoned as glyceryl tristearate, the largest part of beef tallow.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>Placed so that a kilogram gives 39.6 MJ, about what tallow gives when it burns to liquid water</source></formation>
+      <entropy><kind>Authored</kind><source>Ours</source></entropy>
+      <density><kind>Authored</kind><source>Ours, for the melt</source></density>
+      <heat><kind>Authored</kind><source>Ours, for the melt: 2.1 kJ for a kilogram and a kelvin</source></heat>
+    </sources>
+    <colour>(236, 222, 178)</colour>
+    <figures>
+      <formula>C57H110O6</formula>
+      <phase>Liquid</phase>
+      <formationKj>-2848</formationKj>
+      <entropy>1700</entropy>
+      <density>0.9</density>
+      <heat>
+        <li><from>298</from><to>700</to><a>1870</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_BoneMeal</defName>
+    <label>bone meal</label>
+    <description>Bone, cooked clean and ground. It is reckoned as the mineral bone is built of, a phosphate of calcium.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>Near the published figure for hydroxyapatite, half of its double formula; nothing here burns or melts it</source></formation>
+      <entropy><kind>Authored</kind><source>Near the published figure for hydroxyapatite; nothing here leans on it</source></entropy>
+      <density><kind>Authored</kind><source>Ours, for whole bone rather than its mineral</source></density>
+      <heat><kind>Authored</kind><source>Ours, near the mineral's</source></heat>
+    </sources>
+    <colour>(226, 216, 194)</colour>
+    <figures>
+      <formula>Ca5(PO4)3OH</formula>
+      <phase>Solid</phase>
+      <formationKj>-6700</formationKj>
+      <entropy>390</entropy>
+      <density>1.9</density>
+      <heat>
+        <li><from>298</from><to>900</to><a>385</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Leavings</defName>
+    <label>pressed leavings</label>
+    <description>What is left of a body once its water, its fat and its bone are out: dry, brown and brittle. It burns, and it is reckoned as the protein it mostly is.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>Placed so that a kilogram gives 23.6 MJ, about what protein gives when it burns to liquid water</source></formation>
+      <entropy><kind>Authored</kind><source>Ours</source></entropy>
+      <density><kind>Authored</kind><source>Ours</source></density>
+      <heat><kind>Authored</kind><source>Ours</source></heat>
+    </sources>
+    <colour>(112, 78, 54)</colour>
+    <figures>
+      <formula>C4H6NO</formula>
+      <phase>Solid</phase>
+      <formationKj>-447</formationKj>
+      <entropy>130</entropy>
+      <density>1.1</density>
+      <heat>
+        <li><from>298</from><to>900</to><a>115</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
   <Phobos.Framework.Plants.PhobosSubstanceDef>
     <defName>PhobosMatter_Carbamate</defName>
     <label>ammonium carbamate</label>

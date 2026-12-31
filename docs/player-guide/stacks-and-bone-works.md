@@ -1,0 +1,87 @@
+# Stacks, smoke and the bone works
+
+A works that burns something smokes, and smoke that has nowhere to go **hangs about at home**. A **stack** carries it off. The dirtiest of
+them, the **bone works**, turns the bodies of animals into fuel and fertiliser. All of it comes with **D'thorga Chemistry**.
+[Back to the guide](README.md).
+
+## The five-minute version
+
+1. Stand smoky works **more than 10 cells from beds and tables** out of doors, or build a **stack within 12 cells** of them.
+2. The stack finds them **by itself**. Nothing is laid by hand: its flues draw themselves on the ground.
+3. For dead animals nobody will eat, research **rendering** and build a **bone works**. Add its bill, **load a body**.
+4. Give it wood and have it lit. **Tallow and bone meal** come out within the day.
+
+**What bites**: a stack does not make smoke vanish. It lands on whoever lives downwind, unless the stack has a **scrubber**.
+
+## Read this first (gotchas)
+
+- **The bone works leaves fresh bodies alone** until you allow them on the bill, so it never takes tomorrow's dinner from the butcher.
+- **It smells to 10 cells.** Do not stand it by the dining room.
+- **Bone meal is never fed to animals.** It goes on fields.
+- **A stack stops low aircraft.** Yours will not make a low run across one: see
+  [Bombs and gun runs](aircraft-and-sling-loads.md).
+
+## Smoke at home
+
+**The boiler house, the works boiler, the arc furnace and the bone works are smoky.** A lime kiln is not.
+
+- People who **sleep or eat outdoors** in the haze are a little unhappy about it for some hours.
+- **Soot comes in** at doors the haze reaches. Somebody sweeps it up.
+- **Nobody falls ill of it.** Indoors, nobody minds.
+
+The machine's own text says whether its smoke hangs about, or which stack takes it.
+
+## A stack
+
+| | Brick stack | Great stack |
+| --- | --- | --- |
+| Height | 30 m | 60 m, or 90 with the **steel extension** |
+| Room | 2 x 2 | 3 x 3 |
+| Takes | 250 stone blocks, 40 steel | 350 cement, 250 steel |
+| Research | Lime burning | Heat mains |
+
+- **It serves everything that smokes within 12 cells**, as much as you like. Where two reach, the one that lifts the smoke highest has it.
+- **Twice as tall leaves a quarter of the smoke** at home. The boiler house has a tall flue of its own, so it needs the great stack to be clear.
+- **From 30 m it has red lights**, and what comes out is seen from far.
+- **The scrubber** washes out nine tenths of the soot. What it washes out lands on nobody. It takes 180 steel, 4 components and 40 cloth. It
+  and the extension need the research **works refinement**.
+
+**With D'thorga Industry and pollution in the game**, your own smoke counts for the land around you, as the smoke of towns' halls does. A stack
+sends more of it downwind to the neighbours. Industry's setting **Halls and places pollute** covers both.
+
+## The bone works
+
+It takes **any animal's body, or a giant insect's, whole**: fresh, rotten or dried out.
+
+| Step | What happens |
+| --- | --- |
+| Load | Up to about 250 kg goes into the drum. It begins with 50 kg |
+| Cook | The water goes off as steam. This is most of the time |
+| Drain | Some of the tallow runs out by itself |
+| Press | A screw squeezes out the rest |
+| Grind | Bone becomes meal, and what is left goes on the fire |
+
+- **A pig of 100 kg gives about 25 kg of tallow and 8 of bone meal.** Most animals are leaner: a tenth of their weight in tallow and a
+  twelfth in meal. A body **dried out** gives meal alone, and
+  counts only for what is left of it: about a sixth of its weight in life.
+- **Its leavings burn under the next batch**, so wood is only for the first and for wet days.
+- **Low steam** from a turbine house cooks as well: lay the pipe up to any side. Then it needs no wood.
+- **What a pack animal carried** is set down beside it first.
+- **It takes 5 components, 240 steel and 40 cement**, and Construction 5.
+
+### What it is good for
+
+| | Where it goes |
+| --- | --- |
+| **Tallow** | The **works boiler** and the **boiler house** burn it: choose tallow in the window. So does a [generator hall](generator-hall.md). With Vehicle Framework, it makes **engine service kits** in place of chemfuel |
+| **Bone meal** | Fields, for [phosphorus](farming.md#caring-for-the-soil), with D'thorga Farming |
+
+Nothing ever needs either of them. Bulk traders and outlander towns buy both, and sell them.
+
+## Honest exaggerations
+
+- Real renderers cook for two hours. Ours is small, and its fire smaller.
+- The shares of fat are those of whole dead animals. Bone, and what is lost, are our own figures.
+
+<!-- guide covers: PhobosChemistry_StackBrick, PhobosChemistry_StackGreat, PhobosChemistry_UpgradeStackTaller, PhobosChemistry_UpgradeScrubber at a-stack -->
+<!-- guide covers: PhobosChemistry_BoneWorks, PhobosTallow, PhobosBoneMeal, PhobosResearch_Rendering at the-bone-works -->

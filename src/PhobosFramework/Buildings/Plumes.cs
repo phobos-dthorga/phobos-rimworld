@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Environment;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Framework.Buildings;
@@ -25,12 +26,26 @@ public interface IPhobosPlumeWatch
 {
     /// <summary>The line for its inspect pane: from how far it is seen now; null while there is nothing to see.</summary>
     string? InspectLine(IPhobosPlume plume);
+    /// <summary>The bearing smoke from a tile is mostly carried to, degrees clockwise from north; null where no wind is known (Framework 0.1046.0).</summary>
+    float? CarriedTo(PlanetTile tile) => null;
+}
+
+/// <summary>
+/// What the colony's own works send up, for whoever counts where smoke lands (Framework 0.1046.0, HM416): the plants part answers, and D'thorga Industry asks.
+/// </summary>
+public interface IPhobosHomeSmoke
+{
+    /// <summary>What a home's works sent up since this was last asked, as a share of a tile's pollution, and the share of it that comes down at home. It is then
+    /// counted, and starts again from nothing.</summary>
+    (double Tile, double Home) Take(Map map);
 }
 
 /// <summary>Everything on each map that others may see from far (Framework 0.1021.0). With nobody in <see cref="Watch"/>, nobody sees it. Derived, never saved.</summary>
 public static class Plumes
 {
     public static IPhobosPlumeWatch? Watch;
+    /// <summary>Null while no mod with smoking plants is loaded.</summary>
+    public static IPhobosHomeSmoke? HomeSmoke;
 
     /// <summary>Call from PostSpawnSetup.</summary>
     public static void Join(IPhobosPlume plume) => MapRegistry<IPhobosPlume>.Add(plume.Works.Map, plume);

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The stacks (Chemistry 0.43.0, slice hm-s12.2; docs/development/machines-and-chemistry/tall-things.md, HM413 to HM416). Each serves every unit that smokes within twelve cells. They
+       are drawn standing, as trees and masts are, so they do not turn: the foot fills their cells and the rest rises behind. Heights are those of ordinary works; costs, work and
+       weights are authored. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_StackBrick</defName>
+    <!-- Built of stone, so the stone's own building effect shows, as on the lime kiln (NF4). -->
+    <constructEffect IsNull="True" />
+    <label>Amortis CS-30 brick stack</label>
+    <description>A brick chimney 30 metres tall, for the smoke of everything within 12 cells. It finds the furnaces, boilers and kilns near it by itself, and the flues are included. Let go at that height, very little of the smoke comes down at home. It comes down on other people, who may write to us. It can also be seen from a long way off.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/StackBrick</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,4)</drawSize>
+      <drawOffset>(0,0,1)</drawOffset>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <MaxHitPoints>700</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Mass>9000</Mass>
+    </statBases>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>250</costStuffCount>
+    <costList><Steel>40</Steel></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_LimeBurning</li></researchPrerequisites>
+    <uiOrder>145</uiOrder>
+    <placeWorkers Inherit="False">
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosStack</li>
+    </placeWorkers>
+    <comps Inherit="False">
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>30</metres><top>(0,0,1.8)</top></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosStack"><mouth>0.45</mouth></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li><with><li>PhobosChemistry_UpgradeScrubber</li></with><texPath>Phobos/Chemistry/Things/Parts/Scrubber</texPath><drawSize>(0.9,0.9)</drawSize><drawOffset>(0.72,0,-0.5)</drawOffset></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_StackGreat</defName>
+    <label>Amortis CS-60 great stack</label>
+    <description>A concrete chimney 60 metres tall, for the smoke of everything within 12 cells. Twice the height of a brick one leaves a quarter of what the brick one would near home. What it lifts travels further, to people who have even less idea where it came from. It carries red lights at night, so that nobody can say they were not warned.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/StackGreat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6.4,6.4)</drawSize>
+      <drawOffset>(0,0,1.7)</drawOffset>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <WorkToBuild>42000</WorkToBuild>
+      <Mass>40000</Mass>
+    </statBases>
+    <costList><PhobosCement>350</PhobosCement><Steel>250</Steel></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_HeatMains</li></researchPrerequisites>
+    <uiOrder>146</uiOrder>
+    <placeWorkers Inherit="False">
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosStack</li>
+    </placeWorkers>
+    <comps Inherit="False">
+      <!-- The taller picture is set 0.8 of a cell higher than this one, and its mouth is that much higher again. -->
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>60</metres><top>(0,0,2.94)</top><tallerTop>(0,0,4.54)</tallerTop></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosStack"><mouth>0.7</mouth></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li><with><li>PhobosChemistry_UpgradeStackTaller</li></with><texPath>Phobos/Chemistry/Things/StackGreatTall</texPath><replaces>true</replaces><drawSize>(8.4,8.4)</drawSize><drawOffset>(0,0,2.5)</drawOffset></li>
+          <li><with><li>PhobosChemistry_UpgradeScrubber</li></with><texPath>Phobos/Chemistry/Things/Parts/Scrubber</texPath><drawSize>(1.3,1.3)</drawSize><drawOffset>(1,0,-0.75)</drawOffset><altitude>0.03</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- HM415: three quarters as much again, and four ninths of the smoke at home. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeStackTaller</defName>
+    <label>steel extension</label>
+    <description>Thirty metres of riveted steel on top of the concrete, with a second gallery. At 90 metres less than half as much smoke comes down at home as at 60. It is seen from further off, and aircraft must climb over it.</description>
+    <buildings><li>PhobosChemistry_StackGreat</li></buildings>
+    <costList><Steel>320</Steel><PhobosCement>40</PhobosCement></costList>
+    <work>12000</work>
+    <constructionSkill>9</constructionSkill>
+    <researchPrerequisite>PhobosResearch_WorksRefinement</researchPrerequisite>
+    <figures><li><name>heightMetres</name><value>90</value></li></figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- HM416: the decent route. A water spray over a grate takes nine tenths of the soot [A]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeScrubber</defName>
+    <label>scrubber</label>
+    <description>A steel box of sprays and grates at the foot of the stack, which washes nine tenths of the soot out before the smoke goes up. What is washed out lands on nobody, near or far. The thin plume that is left stands half as high.</description>
+    <buildings><li>PhobosChemistry_StackBrick</li><li>PhobosChemistry_StackGreat</li></buildings>
+    <costList><Steel>180</Steel><ComponentIndustrial>4</ComponentIndustrial><Cloth>40</Cloth></costList>
+    <work>6000</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosResearch_WorksRefinement</researchPrerequisite>
+    <figures><li><name>smokePasses</name><value>0.1</value></li></figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

@@ -272,6 +272,8 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
 - **A save holds the step's key.** What the vessels hold stays, so a step that is gone loses nothing, and the next batch begins on top of it: let your first
   step's `until` be a level, never an amount added.
 
+**Loaded by bills, smoky, or a stack**: [Stacks and bone works](stacks-and-bone-works.md).
+
 ## Heat mains
 
 **A heat main carries steam or warm water as a sum of kilowatts** (Framework 0.1027.0): no pressure, no flow, nothing in the pipe. Ours are `PhobosHeat_HighSteam` (250 °C),

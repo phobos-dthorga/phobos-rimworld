@@ -1,8 +1,8 @@
 # Tall things have height: the design of slice hm-s12 (30 Dec 2026)
 
-**Status (30 Dec 2026):** rows HM410 to HM431, slice hm-s12 in four pieces. **Built:** hm-s12.1, a height in metres and red lights from
+**Status (31 Dec 2026):** rows HM410 to HM431, slice hm-s12 in four pieces. **Built:** hm-s12.1, a height in metres and red lights from
 30 m (Framework 0.1020.0, Signals and Society 0.618.0, Chemistry 0.32.0); hm-s12.3, pilots who steer round and a plume others learn from
-(Framework 0.1021.0). **Designed, no go:** a stack that carries smoke off the yard (hm-s12.2, which waits on its picture too) and an aerial on
+(Framework 0.1021.0); hm-s12.2, stacks, haze and scrubbers (Framework 0.1046.0, Chemistry 0.43.0, Industry 0.19.0). **Designed, no go:** an aerial on
 a stack (hm-s12.4).
 
 **What this is:** the full design of "Tall things have height" in
@@ -49,6 +49,20 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM414 | **What smoke does at home**, new and small [A]: a smoky unit with no stack leaves haze within 10 cells, outdoors; people who sleep or eat in it are a little unhappy, and clean rooms with a window on it dirty faster. Nobody falls ill of it | **Changes** where the kitchen goes. **Stops** nothing. A small works with a lime kiln is as it is today: only units our Defs call smoky, all of them new or large, make haze | Low |
 | HM415 | **A stack lifts it away.** What reaches the ground falls with the square of the height the smoke reaches, a relation Bosanquet and Pearson showed in 1936 [S]: a stack twice as tall leaves a quarter [mine]. Hot smoke rises further by itself [S] | **Lets** a dirty unit stand near people | None |
 | HM416 | **It does not vanish: it lands on somebody else.** With D'thorga Industry loaded and world pollution in the game, a works at home joins the smoke that is already carried downwind for towns' halls [code], by the wind and the height: a tall stack spreads it thinner and further. **A filter or a scrubber stops it instead**, at a cost: the decent route | **Changes** a stack from a cure into a choice. **Noticed by** the land downwind and those who live on it, as their own halls' smoke is | Low |
+
+**As built (hm-s12.2, 31 Dec 2026; the choices are the agent's [A]):**
+
+- **Smoky** are the boiler house, the works boiler, the arc furnace and the bone works. The lime kiln is not: a small works stays as it was.
+  A stack serves anything that smokes, the kiln too.
+- **Haze** goes by the puffs a unit makes: 480 an hour is full haze, and it thins to nothing at 10 cells. Under 12 parts in 100 nobody minds it.
+  Sleeping in it costs 3 mood and eating 2, outdoors only. Soot is one speck at a door, up to three a day.
+- **A stack's share** is the square of the unit's own height over the stack's. The boiler house has 20 m of its own, so a brick stack leaves
+  nearly half of its smoke and the great one a ninth.
+- **The scrubber** lets a tenth through, both at home and downwind, and halves how high the plume stands.
+- **For the land**: a unit at full smoke for a quadrum is 0.002 of a tile, as pollution is counted. It is carried by the wind that carries the halls'
+  smoke, once a quadrum. What stays lies down beside the works, with no letter.
+- **Pictures** are drawn standing, 4 cells tall for the brick stack, 6.4 for the great one and 8 for the taller, and never turn. The flue on the ground
+  is drawn by script, `assets/phobos-chemistry/draw_flue.py`.
 
 ## Aircraft (hm-s12.3; HM417 to HM419)
 

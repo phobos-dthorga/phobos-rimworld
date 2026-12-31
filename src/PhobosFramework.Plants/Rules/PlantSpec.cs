@@ -174,6 +174,8 @@ public class DeviceSpec
     public double restBelow = double.NaN;
     /// <summary>Burner: the least share of its rating it burns while lit, 0 to 1.</summary>
     public double least;
+    /// <summary>Burner: another burner in the same fire box that sets it alight while it burns (Framework 0.1046.0): the leavings a bone works throws on its wood fire.</summary>
+    public string kindledBy = "";
     /// <summary>Main: the store it draws on for what goes with the heat (a boiler's water), and the kilograms with each kilowatt-hour. Such a main has a pump, so it needs electricity.</summary>
     public string feed = "";
     public double feedPerKwh;

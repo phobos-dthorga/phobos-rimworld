@@ -155,6 +155,8 @@
     <map>
       <width>1024</width>
       <height>1024</height>
+      <!-- Its smoke hangs about at home until a stack lifts it (HM414). -->
+      <smoky>true</smoky>
       <looks>
         <li><kind>Glow</kind><vessel>hearth</vessel><box><x>400</x><y>418</y><w>66</w><h>66</h></box></li>
         <li><kind>Glow</kind><vessel>hearth</vessel><box><x>557</x><y>418</y><w>66</w><h>66</h></box></li>

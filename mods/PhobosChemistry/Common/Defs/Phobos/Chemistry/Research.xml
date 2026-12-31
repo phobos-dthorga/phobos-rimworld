@@ -173,4 +173,23 @@
       </li>
     </modExtensions>
   </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_Rendering</defName>
+    <label>rendering</label>
+    <description>Nothing wasted: a bone works, which cooks the bodies of animals down to tallow for fuel and bone meal for the fields.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>900</baseCost>
+    <researchViewX>9</researchViewX>
+    <researchViewY>6</researchViewY>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
 </Defs>

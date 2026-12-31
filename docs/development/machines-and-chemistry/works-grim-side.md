@@ -1,8 +1,8 @@
 # The bone works, and the works as a prize: the design of slice hm-s13 (30 Dec 2026)
 
-**Status (31 Dec 2026):** a great works as a prize is built (hm-s13.3: Framework 0.1034.0); the rest is designed; rows HM470 to HM486, slice hm-s13 in four pieces. **Designed:** a rendering and
-bone works, what tallow and bone meal are for, the human dead by the player's own order, and a works as a thing others may want.
-**Waits on:** the heat ledger only for its steam, attacks on far places (fa-s7) for one piece, and the owner's go.
+**Status (31 Dec 2026):** rows HM470 to HM486, slice hm-s13 in four pieces. **Built:** a great works as a prize (hm-s13.3: Framework 0.1034.0), and the bone works with its tallow and
+bone meal (hm-s13.1: Framework 0.1046.0, Chemistry 0.43.0). **Has its go:** the human dead by the player's own order (hm-s13.2).
+**Waits on:** attacks on far places (fa-s7) for the last piece.
 
 **What this is:** the full design of "The grim side" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM71 and HM74 there). The mercury cell is in
@@ -21,7 +21,7 @@ unsourced; **[mine]** the agent's arithmetic.
 - **The owner's dealings rules hold and are not asked again** ([part four there](chemistry-fine-chemicals.md#part-four-dealings)): the
   decent way always exists and costs more; a deed is known only by who truly saw it; no roll.
 - **Phosphate is what the fields lack** [code]: "phosphorus comes only from biosolids so far", so without Dubs Bad Hygiene there is none.
-- **No bone, fat, tallow, soap or phosphate item of ours exists** [code].
+- **No bone, fat, tallow, soap or phosphate item of ours existed** before hm-s13.1 [code].
 
 ## The bone works (hm-s13.1; HM470 to HM477)
 
@@ -35,6 +35,18 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM475 | **It stinks.** The vapours are its known fault, and real works burn or wash them [S]. It is a smoky unit (HM414): stand it away, give it a stack, or fit a scrubber. **The smell needs the stack, hm-s12.2, which is not built** [code]: built before it, the works says nothing of a smell | **Changes** where it is built. **Noticed by** anybody who sleeps near | None |
 | HM476 | **Sold or not**: tallow and bone meal by bulk goods traders and outlander towns. A row each in `config/trade-stock.json` | **Lets** a colony without a herd buy them | None |
 | HM477 | **Meal is not fed to animals** [A], and the pane says so: feeding cattle to cattle is how a brain disease spread in life [C]. No such illness is built | None | None |
+
+**As built (hm-s13.1, 31 Dec 2026; the choices are the agent's [A]):**
+
+- **A body is four things**: its fat, its bone, and of the rest 78 parts in 100 water and 22 of dry matter (`BodyRule`). A lean animal is 10 parts fat and 8.5
+  bone; a pig 25 and 8; bears, the megasloth, the boar, ducks and geese stand between, by a mod extension any mod may add. Insects give little.
+- **The bill leaves fresh bodies alone** until the player allows them.
+- **A batch is 50 kg or more, up to about 250.** The drum stays near 100 degrees until its water is gone, as a real one does.
+- **The fire burns its leavings whether the drum wants heat or not**, since that is how the works is rid of them. Wood makes up the rest, and
+  low steam spares both.
+- **Grease** [HM479]: tallow makes engine service kits in place of chemfuel, as a bill of its own at the parts bench. Services that take raw chemfuel do not
+  take it.
+- **It has its own research**, rendering, after Machining.
 
 ## What they are for (hm-s13.1; HM478 to HM480)
 

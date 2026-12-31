@@ -26,6 +26,8 @@ public static class SeenPlumes
     sealed class Eyes : IPhobosPlumeWatch
     {
         public string? InspectLine(IPhobosPlume plume) => SeenPlumes.InspectLine(plume);
+
+        public float? CarriedTo(PlanetTile tile) => tile.Valid && WorldPlaces.OnSurface(tile) ? ((float)GroundSheets.WindFrom(tile) + 180f) % 360f : null;
     }
 
     internal static void Register() => Plumes.Watch = new Eyes();

@@ -204,6 +204,11 @@ public static class ShippedPlants
                 Array.Clear(run.VesselOf("acid").Moles);
                 Array.Clear(run.VesselOf("lime").Moles);
                 break;
+            case "PhobosPlant_BoneWorks":
+                Bodies(run, 300);
+                Fill("wood", "Wood", 380);
+                foreach (string store in new[] { "tallow", "meal" }) Array.Clear(run.VesselOf(store).Moles);
+                break;
             case "PhobosPlant_KeroseneStill":
                 // 135 kg of chemfuel in its tank, split as the still's hatch splits it; both drums emptied.
                 Fill("feed", "Naphtha", 404);
@@ -253,6 +258,22 @@ public static class ShippedPlants
             default:
                 throw new InvalidOperationException("nobody has said how to feed " + plant);
         }
+    }
+
+    /// <summary>So many kilograms of bodies on a bone works' loading floor, lean ones unless said otherwise, in place of what lay there.</summary>
+    public static void Bodies(PlantRun run, double kilograms, double fat = BodyRule.UsualFat, double bone = BodyRule.UsualBone, bool dried = false)
+    {
+        BodyParts parts = BodyRule.Of(kilograms, fat, bone, dried);
+        double[] moles = run.VesselOf("bodies").Moles;
+        void Lay(string substance, double kg)
+        {
+            int at = run.SubstanceOf("PhobosMatter_" + substance);
+            moles[at] = kg * 1000 / run.Plant.Substances[at].MolarMass;
+        }
+        Lay("Tallow", parts.Tallow);
+        Lay("BoneMeal", parts.Bone);
+        Lay("Water", parts.Water);
+        Lay("Leavings", parts.Leavings);
     }
 
     /// <summary>

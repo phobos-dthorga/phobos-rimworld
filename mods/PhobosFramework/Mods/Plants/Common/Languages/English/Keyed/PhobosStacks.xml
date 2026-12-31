@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PhobosStack_ServesNone>Nothing smokes near it. It serves any furnace, boiler or kiln within {CELLS} cells, with no pipe to lay.</PhobosStack_ServesNone>
+  <PhobosStack_Serves>Takes the smoke of {UNITS}</PhobosStack_Serves>
+  <PhobosStack_Lands>Comes down at home: {SHARE} of what would without it</PhobosStack_Lands>
+  <PhobosStack_LandsAway>Comes down at home: {SHARE} of what would without it. The rest lands on whoever lives to the {SIDE}</PhobosStack_LandsAway>
+  <PhobosStack_Scrubs>Its scrubber washes out {SHARE} of the smoke</PhobosStack_Scrubs>
+  <PhobosStack_UnitServed>Its smoke goes up the {STACK}</PhobosStack_UnitServed>
+  <PhobosStack_UnitHaze>Its smoke hangs within {CELLS} cells: nobody likes to sleep or eat outdoors there. A stack near it would lift the smoke away.</PhobosStack_UnitHaze>
+</LanguageData>

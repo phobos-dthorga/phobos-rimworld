@@ -568,6 +568,16 @@ public static class IndustryPlaceRule
         return (own, parts);
     }
 
+    /// <summary>
+    /// What stays on a source's own tile once its stacks lift part of it off (Framework 0.1046.0, HM416): <paramref name="home"/> of what would have stayed; the rest goes
+    /// the way the wind already takes it. In a calm, with nowhere to go, it all stays.
+    /// </summary>
+    public static (double Own, double[] Neighbours) LiftedOff((double Own, double[] Neighbours) drift, double home)
+    {
+        double carried = drift.Neighbours.Sum(), own = carried > 0.0 ? drift.Own * Math.Clamp(home, 0.0, 1.0) : drift.Own;
+        return (own, drift.Neighbours.Select(part => carried > 0.0 ? part + (drift.Own - own) * part / carried : 0.0).ToArray());
+    }
+
     /// <summary>A quadrum on a tile: some of the soot there fades, then the new smoke falls, <paramref name="metalsShare"/> of it as metals.</summary>
     public static PlaceSmoke Turn(PlaceSmoke on, double falls, double metalsShare, IndustryPlaceFigures f) => Fall(Fade(on, f), falls, metalsShare);
 

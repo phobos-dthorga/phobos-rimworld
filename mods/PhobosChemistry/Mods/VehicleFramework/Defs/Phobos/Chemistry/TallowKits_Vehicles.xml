@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Tallow in place of chemfuel (Chemistry 0.43.0, HM479): soft soap of tallow and lime was a mechanic's grease for a century. The same count as the kit's chemfuel. -->
+  <RecipeDef>
+    <defName>PhobosChemistry_ServiceKitFromTallow</defName>
+    <label>make engine service kit with tallow</label>
+    <description>Make an engine service kit with tallow in place of chemfuel. The kit is the same.</description>
+    <jobString>Making an engine service kit.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workAmount>800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosTallow</li></thingDefs></filter><count>9</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosTallow</li><li>ComponentIndustrial</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosVehicles_ServiceKit>1</PhobosVehicles_ServiceKit></products>
+    <researchPrerequisite>PhobosResearch_VehicleParts</researchPrerequisite>
+    <recipeUsers><li>PhobosVehicles_PartsBench</li></recipeUsers>
+    <skillRequirements><Crafting>3</Crafting></skillRequirements>
+  </RecipeDef>
+</Defs>

@@ -1141,6 +1141,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
             else if (ApartOnPipe(tank) is { } apart) text.AppendLine("PhobosPlant_PipeHoldsOther".Translate(apart.label.Named("GOOD")).Resolve());
         }
         if (looks is { SeenFromFar: true } && Buildings.Plumes.Watch?.InspectLine(looks) is { } seen) text.AppendLine(seen);
+        if (looks is { Smokes: true } && MapComponent_PhobosStacks.InspectLine(looks) is { } smoke) text.AppendLine(smoke);
         if (Turnaround.StageLine() is { } turnaround) text.AppendLine(turnaround);
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (Tending.InspectLine() is { } tending) text.AppendLine(tending);

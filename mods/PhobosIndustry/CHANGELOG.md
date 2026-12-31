@@ -4,6 +4,18 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1046.0. Your own smoke lands on somebody: this mod's part of slice hm-s12.2 (docs/development/machines-and-chemistry/tall-things.md, HM416), on the owner's go of 31 Dec 2026. The shares are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default: the one that covers it is Halls and places pollute.
+
+### Added
+
+- **Smoke from works at your home now counts for the land around it**, as the smoke of towns' halls does, with D'thorga Chemistry and pollution in the game. A tall stack sends more of it downwind to your neighbours, and a scrubber washes most of it out.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.18.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1045.0. The bucket-wheel dredger: slice hm-s10.2 (docs/development/world/open-cut.md, HM376 to HM378), on the owner's go of 31 Dec 2026: "Coal: belt, town gas, dredger", and their two cards of the same day, "The dredger reaches deeper coal" and "The dredger wants 20 kW". Its pace, costs and wear are the agent's, authored, for the owner to revise. The bucket wheel and the pit's mark are painted ones the owner picked. No setting is added, removed or given a new default.

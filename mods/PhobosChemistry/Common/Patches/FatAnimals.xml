@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Animals with more fat on them than a cow has, for the bone works (Chemistry 0.43.0, HM473): a hog is near 30 parts in 100 [sourced], less what is lost; the rest authored. Any
+       mod's animal may say its own the same way: a PhobosBodyExtension on its race. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Pig"]</xpath>
+    <value><li Class="Phobos.Framework.Plants.PhobosBodyExtension"><fat>0.25</fat><bone>0.08</bone></li></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="WildBoar" or defName="Duck" or defName="Goose"]</xpath>
+    <value><li Class="Phobos.Framework.Plants.PhobosBodyExtension"><fat>0.16</fat><bone>0.08</bone></li></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Bear_Grizzly" or defName="Bear_Polar" or defName="Megasloth"]</xpath>
+    <value><li Class="Phobos.Framework.Plants.PhobosBodyExtension"><fat>0.2</fat><bone>0.08</bone></li></value>
+  </Operation>
+</Patch>

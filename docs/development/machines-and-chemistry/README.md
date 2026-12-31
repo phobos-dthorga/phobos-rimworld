@@ -28,7 +28,7 @@ Each waits for the owner's go unless its status says otherwise.
 - [The rotary kiln and cement](kiln-and-cement.md) (30 Dec 2026): cement in place of steel, the factory floors test: HM270-HM297. Designed.
 - [The arc furnace and the forging press](arc-furnace-and-press.md) (30 Dec 2026): scrap to billet to forgings: HM300-HM325. Built.
 - [Running a works](running-a-works.md) (30 Dec 2026): each plant's book, a flow sheet, control room, turnarounds: HM330-HM358. Built, the control desk last.
-- [Tall things have height](tall-things.md) (30 Dec 2026): stacks, haze, pilots who steer round, aerials: HM410-HM431. Designed.
-- [The bone works, and the works as a prize](works-grim-side.md) (30 Dec 2026): tallow, bone meal, the human dead: HM470-HM488. Only the prize is built.
+- [Tall things have height](tall-things.md) (31 Dec 2026): stacks, haze, pilots who steer round, aerials: HM410-HM431. All built but the aerial.
+- [The bone works, and the works as a prize](works-grim-side.md) (30 Dec 2026): tallow, bone meal, the human dead: HM470-HM488. The human dead are left.
 - [Amortis](amortis.md) (31 Dec 2026): the megacorp that makes the huge machines: names, lore, a brochure voice. Has its go; not in the game yet.
 - [Ventilation and hydrogen](ventilation-and-hydrogen.md) (7 Nov 2026): the electrolyser's hydrogen, vents, and workstation gases. Design only, put off.

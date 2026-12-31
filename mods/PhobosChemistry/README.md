@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.42.0, built 31 December 2026 for House D'thorga.
+Version 0.43.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.1045.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.1046.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **A works with no working kiln makes no urea**: the kiln's carbon dioxide is the urea works' feed, and only its blower, which
   needs electricity, draws it off.
@@ -47,9 +47,10 @@ chapter](../../docs/player-guide/chemistry.md).
   they charge. **Turn down on low batteries**, a switch in each one's window, starts on.
 - **The works boiler, the boiler house and the crude column foul as they work.** A **turnaround** is due after about two years at full work: plan it in the
   machine's window. Put off for twice as long, the machine makes about 30% less and its tubes fail. A letter comes 15 days before.
-- **A radiator gives its room about three times the heat it takes** from warm water: a kindness of the game, not physics.
+- **A radiator gives about three times the heat it takes**: a kindness, not physics.
+- **Boilers, the arc furnace and the bone works smoke**: stand them 10 cells from beds, or build a stack.
 - **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.
-- **Boric acid is a good to sell for now.** Nothing takes it yet.
+- **Boric acid is only sold**, for now.
 
 ### Pipes
 

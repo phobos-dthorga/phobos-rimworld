@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1046.0] - 2026-12-31 - Draft
+
+The kit for smoke at home, stacks and a bone works: this mod's part of slice hm-s12.2 (docs/development/machines-and-chemistry/tall-things.md, HM413 to HM416) and slice hm-s13.1 (docs/development/machines-and-chemistry/works-grim-side.md, HM470 to HM474), on the owner's go of 31 Dec 2026. What it does in play is in D'thorga Chemistry 0.43.0. Distances and shares are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### For modders
+
+- **A plant may be smoky**: say so in its map, and smoke with no stack to lift it hangs about, with soot coming in at doors.
+- **CompProperties_PhobosStack makes any building a stack**, and upgrades can raise it or wash its smoke. The new page on stacks and bone works says how.
+- **PhobosBodyExtension on a race says how much of it is fat and bone**, for a bone works. Without it, an animal is taken as lean.
+- **A plant's burner can be lit by another's flame**, with kindledBy.
+
+### Save compatibility
+
+- Safe to update or go back mid-game, once D'thorga Chemistry's own notes are followed.
+
 ## [0.1045.0] - 2026-12-31 - Draft
 
 The kit for the arc furnace, the forging press and what comes from it: this mod's part of slice hm-s8.2, slice hm-s8.3 and slice hm-s8.4 (docs/development/machines-and-chemistry/arc-furnace-and-press.md), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press", with the owner's card on forged parts, "All of it now". Shares and hours are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

@@ -1,0 +1,23 @@
+# Stacks and bone works for modders
+
+How your own machine smokes at home, how a building of yours carries smoke off, and how a machine is fed with animals' bodies. Everything here is XML, on top of
+[a machine of your own](chemistry.md#a-machine), and needs D'thorga Chemistry active. Players start at [the player guide](../player-guide/stacks-and-bone-works.md).
+
+## Smoke and stacks
+
+- **`<smoky>true</smoky>`** in a plant's `<map>` makes its smoke hang about at home, and counts it for the land around (Framework 0.1046.0). It needs a look of the kind Smoke. A stack
+  serves anything that smokes, smoky or not.
+- **A stack** is any building with `CompProperties_PhobosHeight` and `CompProperties_PhobosStack`, whose `mouth` is how wide its top is drawn, in cells. An upgrade with the figure
+  `heightMetres` makes it taller, `tallerTop` says where its top is then, and the figure `smokePasses` is the share of the smoke a filter lets through.
+
+## Bodies as feed
+
+A plant whose building has `CompProperties_PhobosRenderer` is loaded by bills (Framework 0.1046.0): its `thingClass` is `Building_PhobosWorkTable`, and the comp names a store and
+the substances a body goes in as (`tallow`, `bone`, `water`, `leavings`). The bill's recipe has the worker `Phobos.Framework.Plants.RecipeWorker_PhobosRender`. An animal fatter or
+leaner than a cow says so on its race:
+
+```xml
+<li Class="Phobos.Framework.Plants.PhobosBodyExtension"><fat>0.25</fat><bone>0.08</bone></li>
+```
+
+Both are shares of its weight. Of what is left, 78 parts in 100 are water. A burner with `<kindledBy>` is set alight by another in the same fire box.

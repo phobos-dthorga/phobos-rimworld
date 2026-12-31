@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The bone works (Chemistry 0.43.0, slice hm-s13.1; docs/development/machines-and-chemistry/works-grim-side.md, HM470 to HM480): the building, the bill that loads it and its two
+       goods. What it does is in Plant_BoneWorks.xml. Costs, work, weights, values and hit points are authored. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_BoneWorks</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis RC-3 bone works</label>
+    <description>Cooks the bodies of animals down to tallow and bone meal, fresh or rotten, whole. Your people load it by a bill; the rest it does by itself, in five steps you can watch in its window. It burns its own leavings, and wood or low steam makes up the difference. The meal feeds fields, but not cattle: it has been tried. Stand it well away from the beds, or give it a stack. The smell is not a fault, and is not covered.</description>
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/BoneWorks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,4)</drawSize>
+    </graphicData>
+    <size>(3,4)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>1800</Mass>
+      <Beauty>-12</Beauty>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <costList><Steel>240</Steel><PhobosCement>40</PhobosCement><ComponentIndustrial>5</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_Rendering</li></researchPrerequisites>
+    <uiOrder>130</uiOrder>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <!-- Bodies can be loaded with the electricity out: only its steps wait for it. -->
+      <unpoweredWorkTableWorkSpeedFactor>1</unpoweredWorkTableWorkSpeedFactor>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>40</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_BoneWorks</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosRenderer">
+        <vessel>bodies</vessel><tallow>PhobosMatter_Tallow</tallow><bone>PhobosMatter_BoneMeal</bone><water>PhobosMatter_Water</water><leavings>PhobosMatter_Leavings</leavings>
+      </li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>8</metres></li>
+    </comps>
+  </ThingDef>
+
+  <!-- Rotten and dried only, until the player says otherwise: a bill that took fresh ones from the first would cook tomorrow's dinner. -->
+  <RecipeDef>
+    <defName>PhobosChemistry_LoadBodies</defName>
+    <label>load a body</label>
+    <description>Load the body of an animal, whole, for the bone works to cook. Fresh ones are left for the butcher unless you allow them.</description>
+    <jobString>Loading the bone works.</jobString>
+    <workerClass>Phobos.Framework.Plants.RecipeWorker_PhobosRender</workerClass>
+    <workAmount>240</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>ButcherFlesh</effectWorking>
+    <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
+    <autoStripCorpses>false</autoStripCorpses>
+    <uiIconThing>PhobosBoneMeal</uiIconThing>
+    <ingredients>
+      <li><filter><categories><li>CorpsesAnimal</li><li>CorpsesInsect</li></categories></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>CorpsesAnimal</li><li>CorpsesInsect</li></categories>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories><li>CorpsesAnimal</li><li>CorpsesInsect</li></categories>
+      <specialFiltersToDisallow><li>AllowFresh</li></specialFiltersToDisallow>
+    </defaultIngredientFilter>
+    <recipeUsers><li>PhobosChemistry_BoneWorks</li></recipeUsers>
+  </RecipeDef>
+
+  <WorkGiverDef>
+    <defName>PhobosChemistry_DoBillsBoneWorks</defName>
+    <label>load a bone works</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>97</priorityInType>
+    <fixedBillGiverDefs><li>PhobosChemistry_BoneWorks</li></fixedBillGiverDefs>
+    <verb>load</verb>
+    <gerund>loading</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- A kilogram each. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosTallow</defName>
+    <techLevel>Neolithic</techLevel>
+    <tradeTags><li>DThorga_FarmGoods</li></tradeTags>
+    <label>tallow</label>
+    <description>Hard fat, melted out of a body, strained and set in a block. It burns well: a works boiler takes it, and so does any generator that goes by what its fuel holds. A mechanic can make service kits with it in place of chemfuel. Nobody eats it by choice.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/Tallow</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>1.6</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>1.2</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <modExtensions>
+      <!-- 39.6 MJ to liquid water; about 37 with its steam gone, which is how the other fuels here are counted. -->
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension"><megajoules>37</megajoules></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosBoneMeal</defName>
+    <techLevel>Neolithic</techLevel>
+    <tradeTags><li>DThorga_FarmGoods</li></tradeTags>
+    <label>bone meal</label>
+    <description>Bone, cooked clean and ground to a coarse powder. Spread on a field it gives phosphate, which most ground runs short of, and a little nitrogen. It is never fed to animals: feeding cattle to cattle is how a disease of the brain once spread.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/BoneMeal</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Grain_Drop</soundInteract>
+    <soundDrop>Grain_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>1.5</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <modExtensions>
+      <!-- Steamed meal: 28 parts in 100 of phosphorus pentoxide, which is 0.122 of phosphorus, and 1 to 2 of nitrogen, bound in what is left of its glue. -->
+      <li Class="Phobos.Framework.Soil.PhobosSoilGoodExtension">
+        <gives>
+          <phosphorus>0.122</phosphorus>
+          <slowNitrogen>0.015</slowNitrogen>
+        </gives>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

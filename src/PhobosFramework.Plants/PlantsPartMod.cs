@@ -23,6 +23,7 @@ public class PlantsPartMod : Mod
     public PlantsPartMod(ModContentPack content) : base(content)
     {
         PlantNetworks.Part = new Facts();
+        Buildings.Plumes.HomeSmoke = new HomeSmoke();
         TankJolts.Listen();
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(PlantsPartMod).Assembly, FrameworkMod.LogPrefix);
     }

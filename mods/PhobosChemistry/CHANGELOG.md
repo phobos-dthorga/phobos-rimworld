@@ -4,6 +4,27 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1046.0. Smoke that hangs about at home, the stacks that carry it off, and the bone works: slice hm-s12.2 (docs/development/machines-and-chemistry/tall-things.md, HM413 to HM416) and slice hm-s13.1 (docs/development/machines-and-chemistry/works-grim-side.md, HM470 to HM480). The rule for painting huge machines, and the pictures it was tried on, are in too: slice hm-s15.4, slice hm-s15.6 and slice hm-s15.7 (docs/development/machines-and-chemistry/huge-pictures.md, HM87 to HM96), on the owner's go of 31 Dec 2026, with their card, "Bills to load it, steps to run it". The owner picked the pictures; the flues are drawn by our own script. Costs, sizes, values and shares are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Two stacks carry smoke away from your people.** A brick one of 30 metres and a great one of 60 serve everything that smokes within 12 cells. Their flues draw themselves on the ground, so you lay nothing.
+- **The great stack can be raised to 90 metres**, and either can have a scrubber, which washes out nine tenths of the soot.
+- **A bone works cooks the bodies of animals down to tallow and bone meal**, fresh, rotten or dried out. A bill says which go in, and it leaves fresh ones alone until you allow them. It needs the new research, rendering.
+- **Tallow is a fuel** for the works boiler, the boiler house and generator halls. With Vehicle Framework, a mechanic makes engine service kits with it in place of chemfuel.
+- **Bone meal feeds fields** with phosphate and a little nitrogen, with D'thorga Farming. Bulk traders and outlander towns buy and sell both.
+
+### Changed
+
+- **Boilers, the arc furnace and the bone works now smoke at home.** Within 10 cells outdoors, people who sleep or eat in it are a little unhappy, and soot blows in at doors. Nobody falls ill. A stack mends it, and lime kilns are left as they were.
+- **The shell ring, the forged shaft and the hull ring are drawn sharper.**
+
+### Save compatibility
+
+- Safe to update mid-game. Boilers you already have begin to smoke, so look at what stands near them. Before going back, take down stacks and bone works, cancel their bills, choose another fuel in boilers set to tallow, and use up or sell tallow and bone meal.
+
 ## [0.42.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1045.0. Scrap to billet to forgings: slice hm-s8.1, slice hm-s8.2, slice hm-s8.3 and slice hm-s8.4 (docs/development/machines-and-chemistry/arc-furnace-and-press.md), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press". A forged part is remembered wherever it is fitted by the owner's card of the same day, "All of it now". The owner picked the pictures. Costs, times and shares are the agent's, authored, for the owner to revise; the furnace's energy is the real figure. No setting is added, removed or given a new default.
