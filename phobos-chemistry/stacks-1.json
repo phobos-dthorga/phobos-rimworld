@@ -1,0 +1,56 @@
+{
+  "file": "stacks-1.png",
+  "sha256": "a4da18e9c7cfce686049e4f17edfc07b4865849a206a22dbf8dc8bb3d43c6955",
+  "date": "2026-12-31T16:23:31",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing masts: each object stands upright, its foot at the BOTTOM and its top towards the TOP of the canvas, facing us squarely. No isometric angle, no lean to either side, left and right symmetrical.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL game building sprites of THREE FACTORY CHIMNEYS. Image 1 is our approved radio mast from the same game: match how it stands up the picture, its outline weight and shading only; do not copy its shape or wires. Image 2 is our approved boiler house: match its red brick, grey steel and pale concrete only.\n\nLandscape canvas holding a ROW OF 3 SEPARATE CHIMNEYS in 3 equal columns, all standing on one invisible level line near the bottom of the canvas. Each is centred in its own column and touches no other: wide clear white lies between them. Each is a tall tube that narrows gently toward its top, on a square foot, and its open MOUTH at the top is seen from above as one clear dark empty oval inside a thick rim.\nLEFT, the shortest and slimmest, about 60 percent of the canvas high: a chimney of warm RED-BROWN BRICK with two thin steel bands round it, a flared brick collar at the top, on a square brick foot with one small black iron door.\nMIDDLE, much thicker, about 75 percent of the canvas high: a GREAT chimney of smooth pale grey CONCRETE with a steel walkway ring two thirds of the way up, two broad faded brick-red bands painted near the top, on a wide square concrete foot with one thick round steel flue pipe going in at each side.\nRIGHT, about 95 percent of the canvas high: the SAME great concrete chimney with the same foot, walkway and bands, and on top of it a further long section of dark grey riveted STEEL tube, joined by a thick bolted flange and held by a second walkway ring.\n\nMaterials: warm red-brown brick, pale weathered concrete, worn grey steel, faded brick-red paint.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe mouths are empty. No smoke, steam, fire, wires, ladder lying loose, people, text, letters, numbers, logos or lamps. No grass, ground or shadow outside the objects.",
+  "seed": 1,
+  "size": [
+    2304,
+    1536
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-yard-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2071,
+    "input_tokens_details": {
+      "image_tokens": 1472,
+      "text_tokens": 599
+    },
+    "output_tokens": 2127,
+    "output_tokens_details": {
+      "image_tokens": 2127,
+      "text_tokens": 0
+    },
+    "total_tokens": 4198
+  },
+  "cost_usd": 0.0786,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "2304x1536",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    2304,
+    1536
+  ],
+  "seconds": 38.0,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+      "sha256": "bd538397cac78e79d5c6897307349910f249fdeca835e425794503268d867bb6",
+      "role": "our approved radio mast from the same game: match its camera, outline weight, shading and how it stands up the picture; do not copy its shape, wires or anchors"
+    },
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BoilerHouse.png",
+      "sha256": "0d3676188e7f9454671d3ef07f01b36f3ee94856d1e2cdfa42fd8bdb0ac3af95",
+      "role": "our approved boiler house of the same works: match its red brick, grey steel and pale concrete only"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "file": "blast-furnace-cutaway-1.png",
+  "sha256": "36b45e5df364f1ed6528eae8bb0a6ddfbd0eb43d9fdbcc81699145d2cb7350d9",
+  "date": "2026-12-31T16:28:07",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's BLAST FURNACE with one of its stoves, cut open so that their insides can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. RIGHT OF THE MIDDLE, tallest: the FURNACE, a tall bottle-shaped tower, narrow at the top, widening gently down to two thirds of the way, then narrowing to a round-bottomed hearth: a thick dark riveted steel shell lined with thick pale cream firebrick, cut open along its whole height, with one tall empty hollow of that same shape. At its top a steel funnel with one solid grey iron bell hanging in it. Low down, a thick lagged pipe goes round it, seen as one round closed pipe end at each side, each with a short bent blowpipe into the hollow. At the foot, on the right, an open brick-lined runner slopes down to one steel ladle cut open with its own empty hollow. LEFT: one STOVE, a tall round-topped steel tower lined with cream brick, cut open, with two tall empty hollows side by side parted by one thin brick wall that stops short of the domed top, so that they join there. One thick lagged closed pipe joins the stove's foot to the furnace. FAR RIGHT: a straight steel skip bridge slopes from the ground up to the furnace's top with one small closed ore car on it.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the furnace, the inside of the stove, and the inside of the ladle. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark riveted steel plate, pale cream firebrick, pale cream lagging, worn grey steel, rust-red painted steel, pale concrete, one small faded safety-orange band. Rich, careful detail in the bricks and rivets.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, ore, coal, molten metal, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-wave-two-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2225,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 689
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3597
+  },
+  "cost_usd": 0.0569,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 41.6,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

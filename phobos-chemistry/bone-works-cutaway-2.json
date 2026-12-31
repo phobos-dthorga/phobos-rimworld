@@ -1,0 +1,51 @@
+{
+  "file": "bone-works-cutaway-2.png",
+  "sha256": "5cb3a54c4412eebd877707cc92ed9482710cf829df5fba85d56d63616d482464",
+  "date": "2026-12-31T16:27:02",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a farm's RENDERING WORKS, a big closed steam cooker with a press and a grinding mill that make tallow and field meal, cut open so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height. LEFT AND MIDDLE, largest: one long steel COOKER DRUM lying on its side, cut open along its length, with a double steel wall wrapped outside in cream lagging, and one long empty hollow with rounded ends; one straight steel stirring SHAFT runs along the middle of the hollow with five flat plain paddles, drawn in front of it; a round bolted hatch closes the top. BELOW the drum: a low FIREBOX of warm red-brown brick lined with cream firebrick, cut open, with one wide low empty hollow. AT THE FAR LEFT: one tall straight steel CHIMNEY from the firebox to the picture's top edge, cut open, with one tall narrow empty hollow. RIGHT OF THE DRUM, lower: a closed screw PRESS of muted dark green cast steel with a big iron handwheel on top, joined to the drum by a short closed chute. BELOW THE PRESS: a round steel TALLOW TANK cut open with its own empty hollow and a small brass tap. AT THE FAR RIGHT: a closed grinding MILL of dark green cast iron with a hopper on top and a plain steel BIN beneath it, the bin cut open with its own empty hollow. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the cooker drum behind the paddles, the inside of the firebox, the inside of the chimney, the inside of the tallow tank, and the inside of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: worn grey steel with bolted flanges, pale cream lagging, muted dark green painted cast iron, warm red-brown brick, pale cream firebrick, dull brass, pale concrete, one small faded safety-orange band. Rich, careful detail in the bricks and bolts.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nEverything is clean and empty. No animals, meat, bones, blood, fat, fire, glow, smoke, steam or liquid. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-yard-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2273,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 737
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3645
+  },
+  "cost_usd": 0.0571,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 43.7,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

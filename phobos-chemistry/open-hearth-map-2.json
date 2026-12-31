@@ -1,0 +1,51 @@
+{
+  "file": "open-hearth-map-2.png",
+  "sha256": "254fe650f8f799a1944744fb50990fe9a004972ffa7cc232302f55c0baa3b643",
+  "date": "2026-12-31T16:27:57",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's OPEN HEARTH STEEL FURNACE, a long low brick furnace fired by gas. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, five wide by three high, the machine filling about 95 percent of it, a plain rectangle, with the bottom edge as the side people work from. A base of pale concrete slabs. (1) ACROSS THE MIDDLE, by far the largest: the long low FURNACE, a rectangle of warm red-brown brick with a gently arched roof of pale cream firebrick seen from above as one long smooth panel with even brick courses, crossed by nine straight thick grey steel tie beams with bolted ends. (2) ALONG ITS BOTTOM SIDE: five square black iron charging DOORS in a row, all shut, each with a thick bar handle, and before them a clear strip of worn steel floor plates with two straight rails along it. (3) AT ITS LEFT END and AT ITS RIGHT END, matching each other: a big square low block of darker brick with four round bolted iron lids in a square. (4) ALONG THE TOP EDGE: one long straight thick pipe in pale cream lagging that turns down into each end block. (5) TOP LEFT corner: the round CHIMNEY, large, a PERFECT CIRCLE: a thick grey steel rim round one dark empty round hole. (6) TOP MIDDLE, behind the furnace: one short open steel pouring spout lined with cream brick, over a brick-edged pit holding one round empty ladle.\n\nMaterials: warm red-brown brick, darker brown brick, pale cream firebrick, black iron, worn grey steel, pale cream lagging, pale concrete, one small faded safety-orange band on the pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, molten metal, scrap, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    2048,
+    1232
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-wave-two-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1371,
+    "input_tokens_details": {
+      "image_tokens": 768,
+      "text_tokens": 603
+    },
+    "output_tokens": 1575,
+    "output_tokens_details": {
+      "image_tokens": 1575,
+      "text_tokens": 0
+    },
+    "total_tokens": 2946
+  },
+  "cost_usd": 0.0564,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "2048x1232",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    2048,
+    1232
+  ],
+  "seconds": 40.1,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+      "sha256": "56420e78ff1ac7241a19aedffc697d0a11bfc9b88c30c9c80e6425a49e8321f8",
+      "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

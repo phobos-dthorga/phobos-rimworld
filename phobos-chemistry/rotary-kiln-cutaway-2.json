@@ -1,0 +1,51 @@
+{
+  "file": "rotary-kiln-cutaway-2.png",
+  "sha256": "72f336f96f6ec50087b64241686c806ddfdc0273b55573f802daad22dad7c36e",
+  "date": "2026-12-31T16:29:31",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's long ROTARY KILN, which burns limestone to cement, cut open along its whole length so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. ACROSS THE MIDDLE, from side to side and by far the largest: one very long straight steel TUBE lying almost level, its right end a little lower than its left, lined with pale cream firebrick, cut open along its whole length, with one long empty hollow; three thin upright brick lips stand up from its floor at even distances and part it into FOUR equal lengths, open above. Two thick bright steel rings go round it, each on a dark roller on a concrete pier, and one dark gear ring with a closed motor. AT THE LEFT: a warm red-brown brick feed house with a steel hopper on top and one tall straight steel CHIMNEY to the picture's top edge, the chimney cut open with one tall narrow empty hollow. AT THE RIGHT: a steel hood lined with cream brick, with one straight bright burner pipe pointing left into the tube, and under it a steel BIN cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the long tube, the inside of the chimney, and the inside of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: weathered grey steel plate, pale cream firebrick, bright steel, dark steel, warm red-brown brick, muted dark green painted steel, pale concrete, one small faded safety-orange band. Rich, careful detail in the bricks and bolts.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, stone, powder, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-wave-two-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2175,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 639
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3547
+  },
+  "cost_usd": 0.0566,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 44.3,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

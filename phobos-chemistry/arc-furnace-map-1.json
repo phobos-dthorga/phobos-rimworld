@@ -1,0 +1,51 @@
+{
+  "file": "arc-furnace-map-1.png",
+  "sha256": "de1d59724da64e6bb912b6703483e0d4db18a91cd992e5b265a984005e186701",
+  "date": "2026-12-31T16:17:28",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's ELECTRIC ARC FURNACE, which melts scrap steel with three great sticks of carbon. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 95 percent of it, with the bottom edge as the side people work from. A square base of pale concrete slabs. Dominant shapes: (1) in the middle, largest of all, the round furnace ROOF seen from straight above, a PERFECT CIRCLE more than half as wide as the canvas: a thick grey steel ring with evenly spaced bolts, inside it eight smooth wedge panels of dark grey steel, and at its centre a smaller round disc of pale cream firebrick. (2) Standing in that cream disc, THREE solid round dark charcoal-black ELECTRODES seen end on as three plain black discs set in a neat triangle, each held in a thick copper-coloured clamp. (3) From the three clamps, THREE straight parallel steel ARMS run side by side up to the top edge, and thick black cables lie along them. (4) ALONG THE TOP EDGE: a wide low TRANSFORMER house of muted dark green painted steel with a row of cooling fins. (5) BOTTOM MIDDLE: a short thick open steel POURING SPOUT lined with cream firebrick, sticking out of the round furnace toward the bottom edge, over a rectangular pit lined with dark brick that holds one row of ten empty square iron moulds. (6) RIGHT SIDE: one small closed square black iron door in the side of the round furnace with a short loading chute of worn steel. (7) BOTTOM LEFT corner: two round grey hydraulic pumps side by side.\n\nMaterials: worn grey steel, muted dark green painted steel, pale cream firebrick, charcoal-black carbon, dull copper, pale concrete, one small faded safety-orange band on one arm.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe furnace is cold. No fire, glow, sparks, lightning, molten metal, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1536
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-yard-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1388,
+    "input_tokens_details": {
+      "image_tokens": 768,
+      "text_tokens": 620
+    },
+    "output_tokens": 2511,
+    "output_tokens_details": {
+      "image_tokens": 2511,
+      "text_tokens": 0
+    },
+    "total_tokens": 3899
+  },
+  "cost_usd": 0.0846,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1536
+  ],
+  "seconds": 47.7,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+      "sha256": "56420e78ff1ac7241a19aedffc697d0a11bfc9b88c30c9c80e6425a49e8321f8",
+      "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

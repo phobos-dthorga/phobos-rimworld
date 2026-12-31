@@ -1,0 +1,51 @@
+{
+  "file": "coal-marks-2.png",
+  "sha256": "3a2100bc380c21b363e924129bef943ebba509561b105f4214996de828c8460e",
+  "date": "2026-12-31T16:21:29",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL map marks for a strategy game's world map: small, bold, simple pictures of a place, each seen from high above at a slight angle. Image 1 is our approved mark of an open coal pit on the same map: keep its oval of dull green grass, its wide clear steps and its brown colours, outline and view.\n\nLandscape canvas holding 2 SEPARATE MARKS in 2 equal columns. Each is centred in its own half, fills about 80 percent of it, and touches no other: wide clear white lies between them.\nLEFT: the same big stepped pit, and standing in it, very large and bold, ONE BUCKET WHEEL DREDGER: a faded safety-yellow machine with a long straight lattice arm reaching down to the left, ending in one big round wheel with square digging buckets round its rim, and a short tall mast behind with one straight stay.\nRIGHT: the same pit, a little smaller and moved to the left, and beside it on the right a GAS WORKS: one big round dull green gas holder with a domed top in a steel frame, one low brick shed, and one short thick plain chimney.\n\nEach must be understood when drawn only 32 pixels wide.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, smoke, steam, water, vehicles, people, trees, text, letters, numbers, logos or flags. No frame, grid lines or shadow outside the marks.",
+  "seed": 2,
+  "size": [
+    1536,
+    768
+  ],
+  "request_file": "assets/phobos-industry/requests/coal-marks-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 459,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 395
+    },
+    "output_tokens": 916,
+    "output_tokens_details": {
+      "image_tokens": 916,
+      "text_tokens": 0
+    },
+    "total_tokens": 1375
+  },
+  "cost_usd": 0.03,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x768",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    768
+  ],
+  "seconds": 29.8,
+  "references": [
+    {
+      "image": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/Pit3.png",
+      "sha256": "87f513f73a3c310714da09c9f4071b2fa69ae8279e675c26b76cf9ca4616353e",
+      "role": "our approved mark of the full pit on the same world map: the LEFT mark is this very pit with a machine in it, the RIGHT mark this pit with buildings beside it; keep its look, colours, outline and view"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "file": "steel-converter-cutaway-2.png",
+  "sha256": "a3a46eac99e1d9da5a7fd795dc8d9b6daaa85ea2edb7704dd6117b26c41a2401",
+  "date": "2026-12-31T16:30:09",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's OXYGEN STEEL CONVERTER, a huge pot into which oxygen is blown, cut open so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. IN THE MIDDLE, by far the largest: the POT, pear-shaped, round below and narrowing to an open mouth at the top: a thick dark riveted steel shell lined with very thick pale cream firebrick, cut open, with one big empty hollow of the same shape; a thick bright steel ring goes round its middle and rests on a heavy pivot at each side on two tall muted dark green cast steel stands. From above, one straight slim bright steel LANCE pipe hangs down through the mouth into the upper half of the hollow, drawn in front of it. OVER the mouth, not touching it, a wide steel HOOD narrows into a FUME PIPE that bends right to the picture's right edge, cut open, with one long empty hollow. AT THE LEFT: a round-ended upright steel oxygen TANK painted faded pale blue, cut open with its own empty hollow, joined to the lance by a closed pipe. BELOW THE POT at the right: a steel LADLE lined with cream brick on a flat rail car, cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the pot, the inside of the hood and fume pipe, the inside of the oxygen tank, and the inside of the ladle. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark riveted steel plate, pale cream firebrick, bright steel, muted dark green cast steel, faded pale blue paint, worn grey steel, pale concrete. Rich, careful detail in the bricks and rivets.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, sparks, molten metal, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-wave-two-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2206,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 670
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3578
+  },
+  "cost_usd": 0.0568,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 44.3,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

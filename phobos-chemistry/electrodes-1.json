@@ -1,0 +1,51 @@
+{
+  "file": "electrodes-1.png",
+  "sha256": "b152e4ef935a0a11976ca5f2e0c371eed80fd762840b55b69f07bb7d4011b24e",
+  "date": "2026-12-31T17:05:16",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL item sprite: a spare part for a great works, lying on the ground, seen from a high three-quarter view, as things lying on the ground are drawn in the game RimWorld. Image 1 is our approved stack of cement sacks from the same game: match its view, outline weight and shading only; draw a completely different object.\n\nSquare canvas, one object centred and filling about 85 percent of it: THREE thick, smooth, perfectly round, solid rods of dark charcoal grey carbon, each about five times as long as it is wide, lying side by side and touching, slanting from lower left to upper right, two below and one resting on top in the groove between them. The near end of each rod is a flat round face with one short, narrower, threaded stub of the same dark carbon standing out of its middle. Two slim straps of dull copper-coloured metal go round the bundle and hold it together. The bundle rests on two short squared pale timber beams.\n\nMaterials: dark charcoal grey carbon with a soft silvery sheen along the top of each rod, dull copper, pale squared timber. It must read at once, drawn small, as a bundle of three black rods.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo chains, ropes, wood logs, fire, glow, sparks or smoke. No people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-yard-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 473,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 409
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2229
+  },
+  "cost_usd": 0.0552,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 40.5,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Cement/Cement_c.png",
+      "sha256": "f060a709786a57953448111557455df9ee783eca5621d8fe7a044b10b34966f8",
+      "role": "our approved stack of cement sacks from the same game: match its view, outline weight and shading only; do not copy its sacks"
+    }
+  ]
+}

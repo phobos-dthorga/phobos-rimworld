@@ -1,0 +1,56 @@
+{
+  "file": "blast-furnace-body-2.png",
+  "sha256": "702de28c8447d9769c76435898281702422dbc62002eef2862670a44ef47aa09",
+  "date": "2026-12-31T16:24:59",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game sprite of a colony's BLAST FURNACE, alone on its slab. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, steel, brick and concrete only; draw none of it. Image 2 is our own flat plan of this very thing: follow its outline, proportions, places and straight ends EXACTLY, and paint it in full detail in the finish of image 1.\n\nSquare canvas, the slab filling about 96 percent of it: a plain square of pale concrete slabs. On it stands a round furnace seen from its very top. PERFECT CIRCLES, one inside another with the same centre: outermost a thick round hot-air main wrapped in pale cream lagging with thin steel bands, from which twenty short bent steel blowpipes turn inward, evenly spaced; inside it the furnace's own round shell of dark riveted steel plate, sloping up and inward; then a round grey steel top platform with a thin handrail; then a bright steel funnel; and at the very centre one small dark empty round mouth with a cone-shaped bell in it. Four short round grey steel gas pipes rise from the platform, evenly spaced round the funnel, seen as bolted discs. The circles' common centre lies a little to the left of the slab's middle, as in image 2. Nothing else is in the picture: no hoist, no ramp, no big pipe leading away.\n\nMaterials: dark riveted steel plate, worn grey steel, bright steel, pale cream lagging, pale concrete, one small faded safety-orange band on the round main.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe mouth is empty. No fire, glow, molten metal, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1536,
+    1536
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-trials-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2840,
+    "input_tokens_details": {
+      "image_tokens": 2289,
+      "text_tokens": 551
+    },
+    "output_tokens": 2511,
+    "output_tokens_details": {
+      "image_tokens": 2511,
+      "text_tokens": 0
+    },
+    "total_tokens": 5351
+  },
+  "cost_usd": 0.0964,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1536
+  ],
+  "seconds": 48.7,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+      "sha256": "56420e78ff1ac7241a19aedffc697d0a11bfc9b88c30c9c80e6425a49e8321f8",
+      "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    },
+    {
+      "image": "assets/phobos-chemistry/references/blast-furnace-furnace.png",
+      "sha256": "6941f9bd37c1262c8256d6d6b32965bf1f5d1dad422add590c0fcadff070a7df",
+      "role": "our own flat plan of this very thing in plain shapes: follow its outline, proportions, places and straight ends exactly; its finish comes from image 1"
+    }
+  ]
+}

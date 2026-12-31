@@ -1,0 +1,51 @@
+{
+  "file": "reheating-furnace-map-2.png",
+  "sha256": "90969323acda09b89f16d81e2165eeee73b4771c20dfde4e4300b8a60d3f9aab",
+  "date": "2026-12-31T16:22:52",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's REHEATING FURNACE, a low brick oven where steel bars are made hot before they are pressed. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, brick, steel and concrete only; draw a completely different machine.\n\nPortrait canvas, three wide by four high, the machine filling about 95 percent of it, with the bottom edge as the side people work from. A base of pale concrete slabs. Dominant shapes: (1) the OVEN, filling the upper two thirds: one great low rectangle of warm red-brown brick, its flat roof made of a wide panel of pale cream firebrick, crossed by three straight thick grey steel tie beams from left to right with a bolted plate at each end; (2) along the oven's bottom side, one very wide low heavy black iron DOOR, shut, seen as a long bar with two thick chains running up from it to a straight steel roller; (3) TOP LEFT corner, on the brickwork: the round CHIMNEY seen from straight above, a PERFECT CIRCLE: a thick grey steel rim with bolts round one dark empty round hole; (4) TOP RIGHT corner: one small round grey blower with a short thick pipe into the brick; (5) below the door, across the whole lower third: the COOLING PIT, a long rectangle edged in dark brick and covered by a row of five flat heavy steel lids lying side by side, each with one plain bar handle.\n\nMaterials: warm red-brown brick, pale cream firebrick, black iron, worn grey steel, pale concrete, one small faded safety-orange band on the blower pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe chimney is empty. No fire, glow, hot metal, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1152,
+    1536
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-yard-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1329,
+    "input_tokens_details": {
+      "image_tokens": 768,
+      "text_tokens": 561
+    },
+    "output_tokens": 1629,
+    "output_tokens_details": {
+      "image_tokens": 1629,
+      "text_tokens": 0
+    },
+    "total_tokens": 2958
+  },
+  "cost_usd": 0.0578,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1152x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1152,
+    1536
+  ],
+  "seconds": 41.5,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/WorksBoiler.png",
+      "sha256": "56420e78ff1ac7241a19aedffc697d0a11bfc9b88c30c9c80e6425a49e8321f8",
+      "role": "our approved works boiler of the same works, seen from above: match its camera, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

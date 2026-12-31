@@ -1,0 +1,51 @@
+{
+  "file": "open-hearth-cutaway-1.png",
+  "sha256": "a997e1bc876e1429f3626069ca735e6acc444a6b6334f1dd67974b70a9280d9a",
+  "date": "2026-12-31T16:29:35",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's OPEN HEARTH STEEL FURNACE, a long low brick furnace fired by gas, cut open along its length so that its inside can be seen. Image 1 is our approved works boiler of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 94 percent of the width and height, on one thick pale concrete slab. ACROSS THE UPPER HALF, largest: the long low FURNACE of warm red-brown brick with a shallow dish-shaped floor and a gently arched roof, both of thick pale cream firebrick, cut open, with one long low empty hollow, held by upright steel beams. BELOW it, to the left and to the right, matching each other: TWO square brick HEAT CHAMBERS, each cut open with its own empty hollow, crossed by four rows of cream bricks laid with even gaps, drawn in front of it; one upright brick passage joins each chamber to its own end of the furnace, cut open as part of the same hollow. BETWEEN the two chambers, under the furnace: an arched brick space holding one steel LADLE lined with cream brick, cut open with its own empty hollow. AT THE FAR RIGHT: one tall straight steel CHIMNEY to the picture's top edge, cut open, with one tall narrow empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the furnace, the inside of the left chamber and its passage, the inside of the right chamber and its passage, the inside of the ladle, and the inside of the chimney. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: warm red-brown brick, pale cream firebrick, worn grey steel, black iron, pale concrete, one small faded safety-orange band. Rich, careful detail in the bricks.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nCold and empty. No fire, glow, molten metal, scrap, smoke or steam. No people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/hm-wave-two-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2189,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 653
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3561
+  },
+  "cost_usd": 0.0567,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 38.5,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
+      "sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+      "role": "our approved works boiler of the same works, cut open: match its view, outline weight, shading, brick, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
