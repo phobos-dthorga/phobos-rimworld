@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T22:03:34Z",
+ "checked": "2026-12-31T21:52:12Z",
  "clonesRead": 49,
  "days": 30,
  "findings": [
@@ -32,6 +32,16 @@
    "ours": "src/PhobosRadio/Services/SeaGriefPatches.cs:34",
    "repository": "https://github.com/dsweber2/EnhancedIdeology",
    "subject": "apostasy and diversity both separate mood+opinion"
+  },
+  {
+   "commit": "4c83d9f3",
+   "date": "2026-12-31",
+   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/4c83d9f3",
+   "member": "Process.ResetProcess",
+   "mod": "Vanilla Expanded Framework",
+   "ours": "src/PhobosFactory/Patches/BatchInPartsPatches.cs:24",
+   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
+   "subject": "Fix CompAdvancedResourceProcessor refunds for processes"
   },
   {
    "commit": "e88d090e",
