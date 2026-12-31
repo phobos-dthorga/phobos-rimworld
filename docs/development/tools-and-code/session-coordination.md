@@ -33,3 +33,15 @@ for the owner to revise.
 | **SC77** | **What reads documents always runs**: the Python tests, the doc checks, the doc tables and the in-game guide's checks. The Python tests stay one step: about half of the test files name documents, and which half would be one more list to keep true |
 
 `tests/test_gate_inputs.py` holds the lists to the project files, the C# tests and the scripts. GitHub's own run remembers nothing and runs all of it.
+
+**What it saves**, measured on the owner's PC on 31 Dec 2026 in one worktree, with other programs running, so a few seconds either way mean nothing:
+
+| The gate, with | Before | After |
+| --- | --- | --- |
+| Two documents changed | 112 s | 66 s |
+| The builds and C# tests in it | 101 s of work, one after another | none |
+
+- The two long steps left are the doc tables (35 to 49 s) and the Python tests (about 40 s), now side by side. **Quicker doc tables would save the
+  most next**: a landing also writes them again before its gate.
+- A page of the reference site (`docs/modding/` and three guides), or a mod's changelog, still builds that site: one to three minutes.
+- The first gate in a checkout runs everything once.
