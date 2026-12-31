@@ -338,6 +338,12 @@ public class PhobosHeavyPart : ThingWithComps
         return false;
     }
 
+    /// <summary>Notes for the test list how it ended: placed, set into a build, or aboard a carrier.</summary>
+    static void NoteArrival(string how, Thing on, string part)
+    {
+        if (Seen.Wants("framework.heavy-part", on, how)) Seen.Note("framework.heavy-part", on, part, how);
+    }
+
     void Arrive()
     {
         Thing? goal = into;
@@ -346,12 +352,14 @@ public class PhobosHeavyPart : ThingWithComps
         if (goal == null)
         {
             stays = true;
+            NoteArrival("placed", this, LabelShort);
             Messages.Message("PhobosHeavy_Stands".Translate(LabelShort.Named("PART")), this, MessageTypeDefOf.TaskCompletion, historical: false);
             return;
         }
         if (Wants(goal))
         {
             IBuildingWork work = MapRegistry<IBuildingWork>.On(Map).First(one => one.Building == goal && one.Missing().Exists(line => line.what == def));
+            NoteArrival("set", goal, LabelShort);
             Messages.Message("PhobosHeavy_Set".Translate(LabelShort.Named("PART"), goal.LabelShort.Named("BUILD")), goal, MessageTypeDefOf.TaskCompletion, historical: false);
             Destroy();
             work.Brought(def, 1);
@@ -360,7 +368,10 @@ public class PhobosHeavyPart : ThingWithComps
         AcceptanceReport takes = HeavyLifters.Carriers?.Takes(goal, this) ?? false;
         string part = LabelShort;
         if (takes.Accepted && HeavyLifters.Carriers!.Load(goal, this))
+        {
+            NoteArrival("aboard", goal, part);
             Messages.Message("PhobosHeavy_Aboard".Translate(part.Named("PART"), goal.LabelShort.Named("CARRIER")), goal, MessageTypeDefOf.TaskCompletion, historical: false);
+        }
         else
         {
             stays = true;

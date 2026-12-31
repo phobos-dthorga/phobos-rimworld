@@ -190,6 +190,9 @@ public sealed class VehicleRepairs
         return options;
     }
 
+    /// <summary>Everything that may replace this part, ours first.</summary>
+    internal IEnumerable<ThingDef> SuppliesOf(VehicleComponent part) => OwnGoodsParts.Is(part.props.key) ? Enumerable.Empty<ThingDef>() : ReplacementOptions(part, out _).SelectMany(static option => option).Select(static line => line.def);
+
     /// <summary>Whether this part has a replacement cost at all, and so can be made in another grade.</summary>
     /// <summary>Never the spall liner (Framework 0.209.0, fault-read of 21 Nov 2026): a grade mended it for steel, and left a dead order on
     /// one not fitted. It also keeps the liner off the fittings window's list.</summary>
@@ -580,6 +583,7 @@ public sealed class VehicleRepairs
         {
             case RepairKind.ReplacePart:
                 comp.Fittings.FinishReplacement(repair.Part!);
+                comp.Fittings.Forged.Replaced(repair.Part!, payment);
                 comp.Conditions.RemoveOn(repair.Part!.props.key);    // a new part has none of the old one's troubles
                 refitted.Remove(repair.Part!.props.key);             // nor the field fit's
                 // At a tuning rig, its hoist and instruments fit the part properly (S2, Framework 0.73.0); in the field it is a rough fit.

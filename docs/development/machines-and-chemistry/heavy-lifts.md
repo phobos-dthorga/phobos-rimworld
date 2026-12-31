@@ -141,7 +141,7 @@ The owner's go is the card of 31 Dec 2026. No part ships with the rule: **each c
 - **The jacks' 60 wood is brought like any other good**, and is used up with the stage. If a crane comes within reach before work begins, the wood already there stays for a later stage or
   comes back with the rest.
 - **No crane exists yet**: `IPhobosHeavyCrane` is where one will answer (hm-s5.2).
-- **No stage of ours is heavy yet.** The arc furnace's is the first; the submarine's stages do not change for a boat already begun (HM248).
+- **The arc furnace's shell ring is the first heavy stage** (Chemistry 0.42.0); the submarine's stages do not change for a boat already begun (HM248).
 
 ## The four questions, for the whole
 

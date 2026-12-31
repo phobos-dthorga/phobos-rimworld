@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The electric arc furnace (Chemistry 0.42.0, slice hm-s8.2; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM304 to HM311). A heat is 250 kg of steel: it falls
+       from the basket into the hearth, the arc brings it to 1600 °C, and it is poured into water-cooled moulds and set as ten billets. The basket holds the steel that will be had from
+       what is put in, so what is lost to slag and dust is gone before it is counted (ScrapRule). Its electricity is what steel takes, with what the lining lets go; sizes, wear and
+       hours are authored. A melt left without power sets in the hearth in about half a day, and is melted again from there. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_ArcFurnace</defName>
+    <label>arc furnace</label>
+    <description>An electric arc melts steel scrap in a brick-lined hearth, and the steel is poured into water-cooled moulds as billets.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Steel</li>
+        <li>PhobosMatter_MoltenSteel</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_SteelMelting</li>
+      </reactions>
+      <vessels>
+        <li><key>basket</key><label>scrap basket</label><litres>400</litres><store>true</store><room>13430</room></li>
+        <li><key>billets</key><label>billet rack</label><litres>130</litres><store>true</store><room>17910</room></li>
+        <li><key>hearth</key><label>hearth</label><litres>120</litres><wallKj>15</wallKj></li>
+        <li><key>mould</key><label>moulds</label><litres>45</litres><wallKj>25</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>charge</key><kind>Mover</kind><from>basket</from><to>hearth</to><rating>18000</rating><working>0</working><only><li>PhobosMatter_Steel</li></only><mostMoles>4477</mostMoles></li>
+        <li><key>arc</key><kind>Heater</kind><to>hearth</to><rating>27</rating><working>0</working><setCelsius>1600</setCelsius><strikes>40</strikes></li>
+        <li><key>pour</key><kind>Mover</kind><from>hearth</from><to>mould</to><rating>9000</rating><working>0</working><only><li>PhobosMatter_MoltenSteel</li></only></li>
+        <li><key>cooling</key><kind>Wall</kind><from>mould</from><rating>0.25</rating><working>0</working><outdoors>true</outdoors></li>
+        <li><key>draw</key><kind>Mover</kind><from>mould</from><to>billets</to><rating>18000</rating><working>0</working><only><li>PhobosMatter_Steel</li></only></li>
+        <li><key>lining</key><kind>Wall</kind><from>hearth</from><rating>0.0012</rating></li>
+        <li><key>mouldWall</key><kind>Wall</kind><from>mould</from><rating>0.004</rating></li>
+      </devices>
+      <batch>
+        <needs>
+          <li><reading>charge</reading><atLeast>249.9</atLeast><waits>It waits for scrap: a heat takes 250 kg of steel.</waits></li>
+          <li><reading>rack</reading><atMost>750.5</atMost><waits>It waits for somebody to take the billets away.</waits></li>
+        </needs>
+        <steps>
+          <li>
+            <key>charging</key><label>charge</label><hours>0.5</hours><entered>The basket is emptied into the hearth.</entered>
+            <changes><li><at>charge</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>unmelted</reading><atLeast>249</atLeast></li></until>
+          </li>
+          <li>
+            <key>melting</key><label>melt</label><entered>The arc bites, and the steel begins to melt.</entered>
+            <changes><li><at>arc</at><figure>Working</figure><set>1</set></li></changes>
+            <until>
+              <li><reading>unmelted</reading><atMost>1</atMost></li>
+              <li><reading>hearth</reading><atLeast>1590</atLeast></li>
+            </until>
+          </li>
+          <li>
+            <key>pouring</key><label>pour</label><hours>0.5</hours><entered>The furnace tips, and the steel runs into the moulds.</entered>
+            <changes><li><at>arc</at><figure>Working</figure><set>1</set></li><li><at>pour</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>molten</reading><atMost>1</atMost></li><li><reading>unmelted</reading><atMost>1</atMost></li></until>
+          </li>
+          <li>
+            <key>setting</key><label>set</label><entered>The billets set in their moulds, and the cooling water goes off as steam.</entered>
+            <changes><li><at>cooling</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>mould</reading><atMost>60</atMost></li></until>
+          </li>
+          <li>
+            <key>drawing</key><label>draw</label><hours>0.25</hours><entered>Ten billets are drawn from the moulds.</entered>
+            <changes><li><at>draw</at><figure>Working</figure><set>1</set></li><li><at>cooling</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>setting</reading><atMost>0.5</atMost></li></until>
+          </li>
+        </steps>
+      </batch>
+      <parts>
+        <li>
+          <key>electrodes</key><label>electrodes</label><description>Three rods of graphite, eaten by the arc they carry. They melt steel as well on the last day as on the first, and then there is nothing left to strike.</description>
+          <wear><perDay>0.14</perDay><device>arc</device></wear>
+          <does><li><at>arc</at><figure>Working</figure><from>0.04</from><to>0.02</to></li></does>
+        </li>
+        <li>
+          <key>lining</key><label>lining</label><description>The brick between the steel and the shell. As it thins, more of the heat goes into the room, and every melt takes longer.</description>
+          <wear><perDay>0.018</perDay><vessel>hearth</vessel><hardAbove>1590</hardAbove><doublesEvery>40</doublesEvery><perStart>0.004</perStart><startAbove>900</startAbove></wear>
+          <does><li><at>lining</at><figure>Rating</figure><failed>4</failed></li></does>
+        </li>
+        <li>
+          <key>pumps</key><label>cooling pumps</label><description>Send water round the moulds. As they wear, the billets take longer to set.</description>
+          <wear><perDay>0.09</perDay><device>cooling</device></wear>
+          <does><li><at>cooling</at><figure>Working</figure><failed>0.1</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Heats follow one another while there is scrap. Hold keeps what is in the hearth hot, on a tenth of the arc. Off lets it set.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off></li>
+            <li><key>hold</key><label>hold</label><lastBatch>true</lastBatch><changes><li><at>arc</at><figure>Rating</figure><times>0.1</times></li></changes></li>
+            <li><key>last</key><label>last heat</label><lastBatch>true</lastBatch></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+          <easesTo><li>hold</li><li>off</li></easesTo>
+        </li>
+      </controls>
+      <readings>
+        <li><key>step</key><label>heat</label><kind>Step</kind></li>
+        <li>
+          <key>charge</key><label>charge</label><kind>Kilograms</kind><vessel>basket</vessel><substance>PhobosMatter_Steel</substance><least>0</least><most>750</most>
+          <stages><li><to>250</to><label>less than a heat</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>hearth</key><label>hearth</label><kind>Celsius</kind><vessel>hearth</vessel><least>0</least><most>1700</most></li>
+        <li><key>unmelted</key><label>steel still to melt</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_Steel</substance><least>0</least><most>260</most></li>
+        <li><key>molten</key><label>molten steel</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_MoltenSteel</substance><least>0</least><most>260</most></li>
+        <li><key>arc</key><label>arc</label><kind>Kilowatts</kind><device>arc</device><decimals>1</decimals><least>0</least><most>30</most></li>
+        <li><key>mould</key><label>moulds</label><kind>Celsius</kind><vessel>mould</vessel><least>0</least><most>1700</most></li>
+        <li><key>setting</key><label>steel in the moulds</label><kind>Kilograms</kind><vessel>mould</vessel><least>0</least><most>260</most></li>
+        <li><key>rack</key><label>billets on the rack</label><kind>Kilograms</kind><vessel>billets</vessel><substance>PhobosMatter_Steel</substance><least>0</least><most>1000</most></li>
+      </readings>
+    </plant>
+    <!-- Places are pixels of the painting, from its top left. The hearth is round and these boxes are not: their corners lie under the lining. -->
+    <view>
+      <picture>Phobos/Chemistry/Cutaways/ArcFurnace</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>hearth</vessel><box><x>500</x><y>440</y><w>560</w><h>50</h></box></li>
+        <li><kind>Space</kind><vessel>hearth</vessel><box><x>490</x><y>484</y><w>594</w><h>200</h></box></li>
+        <li><kind>Space</kind><vessel>hearth</vessel><box><x>550</x><y>680</y><w>470</w><h>108</h></box></li>
+        <li><kind>Lumps</kind><vessel>hearth</vessel><device>charge</device><fullMoles>5400</fullMoles><box><x>530</x><y>560</y><w>515</w><h>210</h></box></li>
+        <li><kind>Liquid</kind><vessel>hearth</vessel><device>arc</device><fullMoles>5400</fullMoles><box><x>530</x><y>640</y><w>515</w><h>132</h></box></li>
+        <li><kind>Smoke</kind><device>arc</device><box><x>560</x><y>450</y><w>460</w><h>190</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>hearth</vessel><over>true</over><box><x>470</x><y>500</y><w>30</w><h>150</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>hearth</vessel><over>true</over><box><x>1072</x><y>500</y><w>30</w><h>110</h></box></li>
+        <li>
+          <kind>Flow</kind><device>arc</device>
+          <path><li><x>1064</x><y>336</y></li><li><x>1064</x><y>262</y></li><li><x>1100</x><y>204</y></li><li><x>1160</x><y>180</y></li><li><x>1478</x><y>180</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>pour</device><substance>PhobosMatter_MoltenSteel</substance><over>true</over>
+          <path><li><x>1084</x><y>634</y></li><li><x>1318</x><y>688</y></li><li><x>1336</x><y>742</y></li></path>
+        </li>
+        <li><kind>Drips</kind><device>pour</device><substance>PhobosMatter_MoltenSteel</substance><box><x>1310</x><y>744</y><w>50</w><h>70</h></box></li>
+        <li><kind>Space</kind><vessel>mould</vessel><box><x>1258</x><y>786</y><w>152</w><h>124</h></box></li>
+        <li><kind>Lumps</kind><vessel>mould</vessel><device>draw</device><fullMoles>4477</fullMoles><box><x>1262</x><y>790</y><w>144</w><h>116</h></box></li>
+        <li><kind>Liquid</kind><vessel>mould</vessel><device>pour</device><fullMoles>4477</fullMoles><box><x>1262</x><y>790</y><w>144</w><h>116</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>1240</x><y>560</y></at><reading>hearth</reading></li>
+        <li><at><x>620</x><y>40</y></at><reading>arc</reading></li>
+        <li><at><x>1240</x><y>965</y></at><reading>mould</reading></li>
+        <li><at><x>850</x><y>225</y></at><part>electrodes</part></li>
+        <li><at><x>785</x><y>850</y></at><part>lining</part></li>
+        <li><at><x>1420</x><y>965</y></at><part>pumps</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>hearth</vessel><label>hearth</label></li>
+        <li><vessel>mould</vessel><label>moulds</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>1024</width>
+      <height>1024</height>
+      <looks>
+        <li><kind>Glow</kind><vessel>hearth</vessel><box><x>400</x><y>418</y><w>66</w><h>66</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><box><x>557</x><y>418</y><w>66</w><h>66</h></box></li>
+        <li><kind>Glow</kind><vessel>hearth</vessel><box><x>479</x><y>529</y><w>66</w><h>66</h></box></li>
+        <li><kind>Glow</kind><vessel>mould</vessel><box><x>285</x><y>890</y><w>640</w><h>62</h></box></li>
+        <li><kind>Smoke</kind><device>arc</device><vessel>hearth</vessel><puffs>220</puffs><riseMetres>6</riseMetres><box><x>462</x><y>440</y><w>100</w><h>100</h></box></li>
+        <li><kind>Steam</kind><device>cooling</device><puffs>160</puffs><riseMetres>4</riseMetres><box><x>560</x><y>880</y><w>90</w><h>90</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the kiln's fire. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>arc</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+    </sounds>
+    <!-- Its rack gives whole billets of 25 kg; its scrap comes by its own intake (CompProperties_PhobosScrapIntake), which takes any steel thing. -->
+    <hatches>
+      <li><vessel>billets</vessel><substance>PhobosMatter_Steel</substance><gives>true</gives><load>10</load><goods><li><thing>PhobosSteelBillet</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>electrodes</part><costList><PhobosChemistry_ArcElectrodes>1</PhobosChemistry_ArcElectrodes></costList><work>1200</work><constructionSkill>5</constructionSkill><whole>true</whole><givesBack>0</givesBack>
+        <coolVessel>hearth</coolVessel><coolBelow>900</coolBelow>
+      </li>
+      <li>
+        <part>lining</part><costList><PhobosCement>40</PhobosCement></costList><work>3000</work><constructionSkill>6</constructionSkill><coolVessel>hearth</coolVessel><coolBelow>65</coolBelow>
+      </li>
+      <li>
+        <part>pumps</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

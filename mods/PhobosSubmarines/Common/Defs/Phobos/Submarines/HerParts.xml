@@ -713,6 +713,74 @@
     </parts>
   </Phobos.Framework.Bills.PhobosStageBillDef>
 
+  <!-- The other way, for a boat laid down since Submarines 0.49.0 where a press can forge (docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM321 to HM323): four forged
+       rings stand in for six of her sections and all eight bulkhead rings, and two forged shafts for her shaft sets. A boat begun before keeps the first way; a button on her frame
+       changes it. -->
+  <Phobos.Framework.Bills.PhobosOtherStageBillDef>
+    <defName>PhobosSubmarines_Bill_HerStageTwoForged</defName>
+    <label>strategic submarine: her pressure hulls, with forged rings</label>
+    <target>PhobosSubmarines_HerFrame</target>
+    <stage>2</stage>
+    <parts>
+      <PressureHullSection>10</PressureHullSection>
+      <ForgedHullRing>4</ForgedHullRing>
+    </parts>
+  </Phobos.Framework.Bills.PhobosOtherStageBillDef>
+
+  <Phobos.Framework.Bills.PhobosOtherStageBillDef>
+    <defName>PhobosSubmarines_Bill_HerStageFiveForged</defName>
+    <label>strategic submarine: her machinery, with forged shafts</label>
+    <target>PhobosSubmarines_StrategicSubmarine</target>
+    <stage>1</stage>
+    <parts>
+      <ElectricMotor>4</ElectricMotor>
+      <ForgedPropellerShaft>2</ForgedPropellerShaft>
+      <BallastPump>4</BallastPump>
+      <HullBatteryCell>20</HullBatteryCell>
+      <HullMast>3</HullMast>
+    </parts>
+  </Phobos.Framework.Bills.PhobosOtherStageBillDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_ForgedHullRing</defName>
+    <label>forged hull ring</label>
+    <roles>
+      <li>ForgedHullRing</li>
+    </roles>
+    <item>PhobosHeavy_HullRing</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <Phobos.Framework.Bills.PhobosRoleSupplyDef>
+    <defName>PhobosSubmarines_Supply_ForgedPropellerShaft</defName>
+    <label>forged great shaft</label>
+    <roles>
+      <li>ForgedPropellerShaft</li>
+    </roles>
+    <item>PhobosHeavy_ForgedShaft</item>
+  </Phobos.Framework.Bills.PhobosRoleSupplyDef>
+
+  <ThingDef ParentName="PhobosHeavyPartBase">
+    <defName>PhobosHeavy_HullRing</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_HullParts</li></tradeTags>
+    <label>forged hull ring</label>
+    <description>One great ring of a submarine's pressure hull, pressed from hot steel in a single piece with no weld to give way, 190 kg. It does the work of several welded sections and rings. A gang rolls it to the dock.</description>
+    <graphicData>
+      <texPath>Phobos/Submarines/HeavyParts/HullRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>190</Mass>
+      <MarketValue>2200</MarketValue>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.WorldMap.PhobosGoodsFamilyExtension">
+        <family>PhobosGoods_BoatParts</family>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <Phobos.Framework.Bills.PhobosStageBillDef>
     <defName>PhobosSubmarines_Bill_HerStageThree</defName>
     <label>strategic submarine: outer hull, sail and tubes</label>

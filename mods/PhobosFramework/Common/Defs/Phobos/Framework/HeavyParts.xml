@@ -32,6 +32,25 @@
     </comps>
   </ThingDef>
 
+  <!-- The one heavy part more than one of our mods builds with (Framework 0.1045.0): D'thorga Submarines' propeller shafts, and D'thorga Industry's dredger after it. Forged at
+       D'thorga Chemistry's press, or bought. -->
+  <ThingDef ParentName="PhobosHeavyPartBase">
+    <defName>PhobosHeavy_ForgedShaft</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_VehicleParts</li></tradeTags>
+    <label>forged great shaft</label>
+    <description>One long shaft pressed from hot steel in a single piece, 140 kg, for turning what no built-up shaft would turn for long. A gang rolls it to where it is wanted.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/HeavyParts/ForgedShaft</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>140</Mass>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+  </ThingDef>
+
   <JobDef>
     <defName>PhobosFramework_RollHeavyPart</defName>
     <driverClass>Phobos.Framework.Buildings.JobDriver_PhobosHeavyPart</driverClass>

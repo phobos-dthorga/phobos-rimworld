@@ -55,7 +55,7 @@ internal sealed class VehicleTakenKits
         }
         double? charge = thing.TryGetComp<Phobos.Framework.Items.CompPhobosCharges>() is { } charges ? charges.Share : null;
         double health = thing.def.useHitPoints && thing.MaxHitPoints > 0 ? (double)thing.HitPoints / thing.MaxHitPoints : 1.0;
-        for (int i = 0; i < thing.stackCount; i++) takenKits.Add(new CompPhobosVehicleSystems.TakenKit(thing.def, charge, health));
+        for (int i = 0; i < thing.stackCount; i++) takenKits.Add(new CompPhobosVehicleSystems.TakenKit(thing.def, charge, health, CompPhobosForged.Of(thing)));
     }
 
     /// <summary>The things of these Defs used up this tick, which are then forgotten; empty when none were.</summary>

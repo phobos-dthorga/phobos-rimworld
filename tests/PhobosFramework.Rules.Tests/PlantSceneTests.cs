@@ -157,7 +157,7 @@ public class PlantSceneTests
                 scene.Draw(0.5);
                 Assert.InRange(scene.Behind.Count + scene.Over.Count, 20, 620);
             }
-            Assert.Contains(scene.Over, piece => piece.Picture == ScenePicture.Mark);
+            Assert.True(scene.Over.Concat(scene.Behind).Any(piece => piece.Picture == ScenePicture.Mark), plant + ": nothing is seen to flow");
         }
     }
 

@@ -127,6 +127,7 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
     public List<(ThingDef What, int Count)> StillWanted() => building ? work.StillWanted() : new List<(ThingDef, int)>();
     public int BegunTick => begun;
     public void CarriesOn(int begunTick) => begun = begunTick;
+    public void CarriesOnTheOtherWay() => work.GoTheOtherWay();
     public int Hands => ManyHandsRule.ByLength(Mathf.Max(parent.def.size.x, parent.def.size.z), Props.cellsPerHand, Props.mostHands);
     public List<(ThingDef what, int count)> Missing() => AtWork ? Current.Missing() : new List<(ThingDef, int)>();
     public bool ReadyForWork => AtWork && parent.Spawned && Current.Ready;
@@ -326,6 +327,7 @@ public partial class CompPhobosHullYard : VehicleComp, IPhobosNoticedWork, IBuil
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (building && work.WayButton(parent) is { } way) yield return way;
         if (!DebugSettings.ShowDevGizmos) yield break;
         if (AtWork) yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = FinishStage };
         else if (trials) yield return new Command_Action { defaultLabel = "DEV: Finish her trials", action = Commission };

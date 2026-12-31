@@ -104,6 +104,10 @@
     <smeltProducts>
       <Steel>45</Steel>
     </smeltProducts>
+    <comps>
+      <!-- The press makes it too, from billet (Framework 0.1045.0): the same part, marked. -->
+      <li Class="Phobos.Framework.Items.CompProperties_PhobosForged" />
+    </comps>
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_ElectricalKit</defName>
@@ -366,6 +370,10 @@
     <smeltProducts>
       <Steel>30</Steel>
     </smeltProducts>
+    <comps>
+      <!-- The press makes it too, from billet (Framework 0.1045.0): the same part, marked. -->
+      <li Class="Phobos.Framework.Items.CompProperties_PhobosForged" />
+    </comps>
   </ThingDef>
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_FlightComputer</defName>
@@ -467,6 +475,10 @@
     <smeltProducts>
       <Steel>15</Steel>
     </smeltProducts>
+    <comps>
+      <!-- The press makes it too, from billet (Framework 0.1045.0): the same part, marked. -->
+      <li Class="Phobos.Framework.Items.CompProperties_PhobosForged" />
+    </comps>
   </ThingDef>
 
   <!-- Framework 0.179.0 (docs/development/parts-bills.md, "The second pass"; owner, 20 Nov 2026: make it): a heavy electric machine, a motor

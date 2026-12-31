@@ -15,4 +15,9 @@
   <PhobosStagedBuild_HeavyByCrane>A heavy stage, set by the crane: {CRANE} days of one builder's work. By jacks and timber it would be {JACKS} days and {WOOD} wood.</PhobosStagedBuild_HeavyByCrane>
 
   <!-- A great work that others notice (Framework 0.937.0; YD29). -->
+
+  <!-- A stage that may be built two ways (0.1045.0). {GOOD} is what the other way takes, {NOW} and {THEN} are lists of goods. -->
+  <PhobosStagedBuild_Way>Build with {GOOD}</PhobosStagedBuild_Way>
+  <PhobosStagedBuild_WayTip>There are two ways to build it. For {STAGE} it now takes {NOW}. The other way takes {THEN} instead.\n\nThis changes every later stage that has two ways. What was already brought for the stage is set down beside it.</PhobosStagedBuild_WayTip>
+  <PhobosStagedBuild_WayBegun>Work on {STAGE} has begun, so it must be finished the way it was started.</PhobosStagedBuild_WayBegun>
 </LanguageData>

@@ -3679,6 +3679,70 @@
         "PhobosTrader_PartsTraderShip"
       ],
       "note": "by its trade tag VehicleParts, as the works boiler's parts (Chemistry 0.40.0, HM128: a turbine house's part; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosSteelBillet": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts (Chemistry 0.42.0, HM317: billet for a colony with a press and no arc furnace); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosChemistry_ArcElectrodes": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts (Chemistry 0.42.0, HM310: the arc furnace's wearing part); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosHeavy_ShellRing": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts (Chemistry 0.42.0, HM244: a heavy part, set down beside the trader's caravan); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosHeavy_ForgedShaft": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "HB_Station_Mining",
+        "HB_Station_SalvageYard",
+        "HB_Station_Shipyard",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts (Framework 0.1045.0, HM317: a forging for a colony with no press); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosHeavy_HullRing": {
+      "sellers": [
+        "PhobosTrader_ShipyardLarge",
+        "PhobosTrader_ShipyardMedium",
+        "PhobosTrader_ShipyardSmall"
+      ],
+      "note": "by its trade tag HullParts, as her hull sections (Submarines 0.49.0, HM317: shipyards alone)"
     }
   }
 }

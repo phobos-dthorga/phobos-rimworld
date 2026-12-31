@@ -2,6 +2,13 @@
 <LanguageData>
   <!-- Buildings with a plant of vessels, parts and reactions (Framework 0.423.0). -->
   <PhobosPlant_ReadingLine>{READING}: {STAGE}</PhobosPlant_ReadingLine>
+  <!-- An arc that has to be struck (0.1045.0). -->
+  <PhobosPlant_ArcNeeds>The arc needs {NEED} kW to spare before it strikes; its power line has {SPARE}.</PhobosPlant_ArcNeeds>
+  <PhobosArc_Electrodes>Electrodes: {HEATS} heats left</PhobosArc_Electrodes>
+  <PhobosArc_Tap>Next tap: in {HOURS} h</PhobosArc_Tap>
+  <PhobosArc_NoTap>Next tap: never at this setting; the hearth loses heat as fast as the arc gives it.</PhobosArc_NoTap>
+  <PhobosScrap_Tab>Scrap</PhobosScrap_Tab>
+  <PhobosScrap_None>nothing of steel that its scrap list allows</PhobosScrap_None>
   <PhobosPlant_WantsLighting>Its fire is out. Somebody must light it.</PhobosPlant_WantsLighting>
   <!-- A machine that works in batches, one step after another (Framework 0.1022.0). {STEP} is the step's name, such as "leaching". -->
   <PhobosPlant_Batch>Batch</PhobosPlant_Batch>
@@ -244,4 +251,18 @@
   <!-- Framework 0.859.0: ammonia. -->
   <PhobosPipe_LetOutConfirmToxic>It holds {HELD}. The gas is poisonous and will spread from here: keep people away until it has gone. Let it all go?</PhobosPipe_LetOutConfirmToxic>
   <PhobosPipe_Unjoined>{PORT}: joined to nothing</PhobosPipe_Unjoined>
+
+  <!-- The forging press and its furnace (0.1045.0). {PIECE} is what is pressed, {FURNACE} the furnace's name. -->
+  <PhobosForging_NoFurnace>Waits for a reheating furnace: stand one against it.</PhobosForging_NoFurnace>
+  <PhobosForging_ColdFurnace>Waits for its {FURNACE}, which has no power.</PhobosForging_ColdFurnace>
+  <PhobosForging_PitFull>Waits for room: the cooling pit is full.</PhobosForging_PitFull>
+  <PhobosForging_Heating>Heating the billet: {PIECE}</PhobosForging_Heating>
+  <PhobosForging_Pressing>Pressing: {PIECE}</PhobosForging_Pressing>
+  <PhobosForging_HeatingAgain>Heating it again: {PIECE}</PhobosForging_HeatingAgain>
+  <PhobosForging_Finishing>Pressing it to size: {PIECE}</PhobosForging_Finishing>
+  <PhobosForging_Pit>Cooling pit: {KILOGRAMS} kg. Next out: {PIECE}, in {HOURS} hours</PhobosForging_Pit>
+  <PhobosForging_Cooled>{PIECE} has cooled and lies beside the press.</PhobosForging_Cooled>
+  <PhobosForging_NoPress>Waits for a forging press: stand it against one.</PhobosForging_NoPress>
+  <PhobosForging_FurnaceWorks>Heating a piece for the press</PhobosForging_FurnaceWorks>
+  <PhobosForging_FurnaceWarm>Kept warm: it draws its full power only while the press is worked</PhobosForging_FurnaceWarm>
 </LanguageData>

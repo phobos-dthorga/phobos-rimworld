@@ -249,7 +249,6 @@
     "VehicleDiagnostics.comp": "Set in the constructor.",
     "VehicleFittings.anythingToFit": "Cache stamp, worked out again when first asked.",
     "VehicleFittings.atRigShown": "Cache stamp, worked out again when first asked.",
-    "VehicleFittings.comp": "Set in the constructor.",
     "VehicleFittings.parameterFactors": "A cache emptied at a load and rebuilt by Recache.",
     "VehicleFittings.statFactors": "A cache emptied at a load and rebuilt by Recache.",
     "VehicleFittings.tracked": "Lazy cache: read again from the upgrades, props or Def when first asked.",

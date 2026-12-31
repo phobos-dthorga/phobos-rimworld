@@ -790,6 +790,7 @@ public class ITab_PhobosVehicleHealth : KitTab
                 if (repair.Kind is RepairKind.ReplacePart or RepairKind.Reline or RepairKind.Reglaze or RepairKind.Refill or RepairKind.Recharge && repair.Part == part) row.Conditions.Add(new ConditionRow { Label = comp.Repairs.NeedsLine(repair), Colour = PhobosWidgets.Caution });
             }
             if (!comp.Fittings.GradeOf(part.props.key).isDefault) row.Conditions.Add(new ConditionRow { Label = "PhobosVehicleSystems_GradeLine".Translate(comp.Fittings.GradeOf(part.props.key).label.Named("GRADE")), Colour = PhobosWidgets.Good });
+            if (comp.Fittings.Forged.Line(part.props.key) is { } forged) row.Conditions.Add(new ConditionRow { Label = forged, Colour = PhobosWidgets.Good });
             if (comp.Fittings.FittedOn(part.props.key) is { } fitting) row.Conditions.Add(new ConditionRow { Label = "PhobosVehicleSystems_FitFittedLine".Translate(fitting.label.Named("FITTING")), Colour = PhobosWidgets.Good });
             // Framework 0.276.0 (the owner's yes of 24 Nov 2026, after the A-10's port engine showed its new engine and the starboard nothing):
             // a part whose fitting, removal or grade is still to be done says so, in grey, beside what it carries now.

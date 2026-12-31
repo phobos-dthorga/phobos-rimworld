@@ -1,8 +1,8 @@
 # The arc furnace and the forging press: the design of slice hm-s8 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM300 to HM325, slice hm-s8 in four pieces. **Designed:** steel billet, an
-electric arc furnace that melts scrap, a forging press, forgings as a better second way to parts that exist, and as fewer, greater
-pieces in the largest builds. **Waits on:** heavy parts (hm-s3.1) for the great forgings, its pictures, and the owner's go.
+**Status (31 Dec 2026):** built, all four pieces of hm-s8 (Framework 0.1045.0, Chemistry 0.42.0, Submarines 0.49.0, Patches 0.74.0): billet and scrap, the arc
+furnace, the press with its reheating furnace, and forgings in vehicles, generator halls, bomb cases and the strategic submarine. **What differs** from the design is
+in [As built](#as-built-31-dec-2026). **Waits on:** a picture for the electrodes and sounds for both machines; the furnace's dust, with the stack (hm-s12.2).
 
 **What this is:** the full design of "The arc furnace and the forging press" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM62 to HM64 there).
@@ -76,6 +76,36 @@ smoke; a bag filter that catches it is a fitting, drawn on it.
 | HM321 | **The submarine's next hull** [O]: her 18 hull sections and 8 bulkhead rings become 12 sections and 4 forged hull rings; her shaft set, already one part, becomes a forged shaft | **26 pieces become 16.** Her steel and her person-days do not rise; `bills tree` is run before and after |
 | HM322 | **A boat under way keeps her old bill** [O], and so does a frame laid down before the change: which bill it follows is saved with it | **Stops** a half-built boat asking for a press |
 | HM323 | **The older bill stays reachable** [A]: a new boat may still be laid down on the old bill for a colony with neither press nor silver. It is dearer in days, as jacks and timber are | **Stops** a wall in front of the largest project in the game |
+
+## As built (31 Dec 2026)
+
+The go is the owner's card of 31 Dec 2026, "Heavy parts, arc furnace, press". Every figure is [A], to revise.
+
+- **How a forged part differs** [O, by card, 31 Dec 2026: "All of it now"]: the mark, stacks of its own, and the memory of it in every vehicle and generator hall came in this
+  landing, not later. It wears a third more slowly; by a smith of Crafting 15 or more, half as fast. A vehicle remembers each part by its place and names it on the Health tab; a
+  vehicle built with forged kits takes the share of them that was forged. A hall takes the mean of its crankshafts, on its main bearings.
+- **What it takes at first** (HM301): slag, dead mechanoids, and weapons and armour of poor quality or worse. Plain steel and anything else waits for a tick, so that no good
+  rifle is melted by surprise. The colony's own dead mechanoids are never taken.
+- **Headroom counts batteries** (HM306), by what they could give through four hours without falling to where machines turn themselves down. Short of power it eases to hold, a tenth of
+  the arc, then goes out (HM308).
+- **Electrodes** (HM310) are a made part, 60 chemfuel, about forty-five heats. Three rods wear to 4% and then there is nothing to strike.
+- **Its own ring** (HM304): stage two sets a furnace shell ring of 300 kg, 600 steel at a machining table, the first heavy part and the first heavy stage.
+- **Its noise** (HM311) is 10 dB above the Tesla coil's sparks, heard as clicks. No new kind was needed.
+- **The press** (HM312, HM313) needs its furnace touching it. The pit takes a tonne; cooling is 6 hours and 0.12 more for each kilogram.
+- **No windfall in the press's rows** (HM317): forgings are sold by the parts trader and the bulk traders, by the same tag as every vehicle part; hull rings by shipyards alone.
+- **Two ways to build a stage** (HM321 to HM323): a boat laid down now starts on the forged way where her rings can be forged, and on the old way without D'thorga Chemistry. A button on her
+  frame changes it until work on a stage begins, and sets down what was brought. A boat from an older save keeps the old way.
+- **Ten sections and not twelve** (HM321), so that her steel does not rise. By `bills tree`, before and after:
+
+| Her whole bill | The old way | With forged rings and shafts |
+| --- | --- | --- |
+| Person-days, all | 293 | 271 |
+| Of those, at benches | 123 | 101 |
+| Steel, billets counted as steel | 10,280 | 10,160 |
+| Plasteel | 940 | 770 |
+| Components | 315 | 295 |
+
+- **Not here**: gantry wheels, kiln tyres and the turbine's rotor of HM320 come with what wants them. The great shaft is a good of the Framework's, since D'thorga Industry's dredger wants it too.
 
 ## The four questions, for the whole
 

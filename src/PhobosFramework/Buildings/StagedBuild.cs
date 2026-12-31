@@ -41,6 +41,8 @@ public interface IPhobosNoticedWork : IBuildingWork
     int BegunTick { get; }
     /// <summary>It carries on a work begun as another thing, a frame that gave way to it.</summary>
     void CarriesOn(int begunTick);
+    /// <summary>And built its stages the other way, where they have two (Framework 0.1045.0).</summary>
+    void CarriesOnTheOtherWay() { }
 }
 
 /// <summary>Somebody of another faction's who saw a work, or a finished thing that launches missiles, and has not left with word of it yet.</summary>
@@ -99,6 +101,12 @@ public class PhobosMapStage : SiteStage
     /// <summary>A great piece is set in this stage (HM246): with a crane that reaches the site it takes its written work, and without one two and a half times that and 60 wood,
     /// by jacks and timber.</summary>
     public bool heavy;
+    /// <summary>
+    /// A second way to build this stage (Framework 0.1045.0; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM321 to HM323): what it takes in place of its
+    /// cost, such as a few great forgings for many welded pieces. A build laid down since takes it where its goods can be made here; one begun before keeps the first; the
+    /// player may choose on the building. None, and there is one way.
+    /// </summary>
+    public List<ThingDefCountClass>? otherCost;
 }
 
 /// <summary>
@@ -198,7 +206,11 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
-        if (!respawningAfterLoad && begun < 0) begun = Find.TickManager.TicksGame;
+        if (!respawningAfterLoad && begun < 0)
+        {
+            begun = Find.TickManager.TicksGame;
+            work.LaidDown();
+        }
         MapRegistry<IBuildingWork>.Add(map, this);
         SetHitPoints();
         // Framework 0.804.5: a frame that stands finished and has not become what it becomes (a failed try, or a save whose Def has since lost
@@ -339,6 +351,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
             spawned = made;
         }
         StagedBuildNotices.Kit?.Became(this, spawned);
+        if (work.OtherWay) (spawned as IPhobosNoticedWork ?? (spawned as ThingWithComps)?.AllComps.OfType<IPhobosNoticedWork>().FirstOrDefault())?.CarriesOnTheOtherWay();
         // What was brought and no stage used is set down beside it (Framework 0.933.0): a frame of an older save may hold goods its stages no longer ask for.
         BuildingWorks.PutDown(work.TakeBrought(), at, map);
         Destroy(DestroyMode.Vanish);
@@ -449,6 +462,7 @@ public class Building_PhobosStagedBuild : Building, IPhobosNoticedWork, IBuildin
     public override IEnumerable<Gizmo> GetGizmos()
     {
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
+        if (work.WayButton(this) is { } way) yield return way;
         if (DebugSettings.ShowDevGizmos && !AllBuilt)
             yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = FinishStage };
     }

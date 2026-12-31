@@ -92,6 +92,8 @@
       <li Class="CompProperties_Breakdownable" />
       <!-- Framework 0.795.0: takes upgrades, which move its machine's parameters (the radiator fan). -->
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Framework 0.1045.0: remembers how many of its crankshafts were forged. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosForgedShare"><part>PhobosFramework_GeneratorCrankshaft</part></li>
       <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
         <!-- A large diesel set unhoused is about 100 dB(A) at a metre (general knowledge of generator noise). -->
         <decibels>100</decibels>
@@ -184,6 +186,8 @@
       <li Class="CompProperties_Breakdownable" />
       <!-- Framework 0.795.0: takes upgrades, which move its machine's parameters (the radiator fan). -->
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Framework 0.1045.0: remembers how many of its crankshafts were forged. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosForgedShare"><part>PhobosFramework_GeneratorCrankshaft</part></li>
       <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
         <decibels>103</decibels>
       </li>
@@ -417,6 +421,8 @@
             <quantity>hallOilUse</quantity>
             <curve><points><li>(0,1)</li><li>(0.7,1)</li><li>(1,8)</li></points></curve>
           </li>
+          <!-- Framework 0.1045.0: a forged crankshaft runs truer and wears its shells more slowly (HM318). -->
+          <li Class="Phobos.VehicleSystems.Input_ForgedWear" />
         </inputs>
       </li>
     </flows>
@@ -722,6 +728,10 @@
       </recipeUsers>
       <skillRequirements><Crafting>6</Crafting></skillRequirements>
     </recipeMaker>
+    <comps>
+      <!-- The press makes it too, from billet (Framework 0.1045.0): the same part, marked. -->
+      <li Class="Phobos.Framework.Items.CompProperties_PhobosForged" />
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="PhobosFramework_GeneratorPartBase">

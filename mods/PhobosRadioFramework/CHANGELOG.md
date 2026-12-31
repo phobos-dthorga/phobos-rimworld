@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.627.2] - 2026-12-31 - Draft
+
+Fields for D'thorga Chemistry 0.42.0's two new research projects, toward slice hm-s8.2 and slice hm-s8.3 (docs/development/machines-and-chemistry/arc-furnace-and-press.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Electric steel and press forging can be shared in joint research**, in the field of making.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.627.1] - 2026-12-31 - Draft
 
 A field for D'thorga Chemistry 0.40.0's new research, toward slice hm-s11 of the huge machines (docs/development/machines-and-chemistry/works-heat.md). No setting is added, removed or given a new default.

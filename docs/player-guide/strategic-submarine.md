@@ -47,6 +47,8 @@ why when it is greyed. Laying her down costs nothing.
 - **Or buy some.** A town with a **shipyard** sells them at about twice their worth, a few at a time, with D'thorga Industry: press **Trade with the
   shipyard** with a caravan there. No other trader has them, but parts traders carry keel block sets.
 - **One person carries a hull section to the dock.** In a caravan or a vehicle each weighs 130 kg.
+- **With a [forging press](steel-and-forgings.md#the-forging-press)**, stage 2 takes 10 sections and 4 **forged hull rings**, and stage 5 two **great shafts** for the
+  shaft sets: 101 days at benches in place of 123. **Build with...** on her frame changes the way, until work on a stage begins.
 
 | Stage | Parts it waits for |
 | --- | --- |

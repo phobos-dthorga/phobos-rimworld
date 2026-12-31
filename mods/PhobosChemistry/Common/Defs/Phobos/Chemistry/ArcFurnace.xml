@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Steel billet and the arc furnace that pours it (Chemistry 0.42.0, slices hm-s8.1 and hm-s8.2; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM300 to HM311).
+       What the furnace does is in Plant_ArcFurnace.xml. Costs, work, weights, values and hit points are authored. -->
+
+  <!-- 25 kg, the weight of 50 steel. The blast furnace's steelworks will pour the same good (HM214), so this is its one Def. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosSteelBillet</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_VehicleParts</li></tradeTags>
+    <label>steel billet</label>
+    <description>A square bar of sound steel, 25 kg, poured in one piece. A forging press makes great parts from it. A smithy has no use for it: it is too thick to work by hand.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/SteelBillet</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <stackLimit>10</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <MarketValue>105</MarketValue>
+      <Mass>25</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+  </ThingDef>
+
+  <!-- About forty-five heats' worth of three rods. Made from chemfuel, whose heavy end is coked and baked, as real electrodes are from the oil refinery's coke. -->
+  <ThingDef ParentName="PhobosChemistry_BoilerPartBase">
+    <defName>PhobosChemistry_ArcElectrodes</defName>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Parts/Electrodes</texPath>
+    </graphicData>
+    <label>arc furnace electrodes</label>
+    <description>Three thick rods of graphite, baked from the heavy end of chemfuel. An arc furnace's arc jumps from them into the scrap, and eats them slowly. One set lasts about forty-five heats.</description>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>200</MarketValue>
+      <Mass>30</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>2500</WorkToMake>
+    </statBases>
+    <smeltable>false</smeltable>
+    <costList><Chemfuel>60</Chemfuel></costList>
+    <recipeMaker>
+      <workAmount>2500</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+      <researchPrerequisite>PhobosResearch_ElectricSteel</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+      </recipeUsers>
+      <skillRequirements><Crafting>5</Crafting></skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- The first heavy part (heavy-lifts.md, HM240): 300 kg of plate, rolled by a gang, in place of six hundred loose steel at the site. -->
+  <ThingDef ParentName="PhobosHeavyPartBase">
+    <defName>PhobosHeavy_ShellRing</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_VehicleParts</li></tradeTags>
+    <label>furnace shell ring</label>
+    <description>A ring of thick steel plate, rolled round and welded, wide enough to stand in. A furnace is built up inside it. It weighs 300 kg, so a gang rolls it to where it is wanted.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/HeavyParts/ShellRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>300</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+  </ThingDef>
+  <RecipeDef>
+    <defName>PhobosChemistry_MakeShellRing</defName>
+    <label>make furnace shell ring</label>
+    <description>Roll and weld thick plate into the shell of a furnace. It weighs 300 kg: a gang of haulers rolls it away.</description>
+    <jobString>Making a furnace shell ring.</jobString>
+    <workAmount>20000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>600</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosHeavy_ShellRing>1</PhobosHeavy_ShellRing></products>
+    <researchPrerequisite>PhobosResearch_ElectricSteel</researchPrerequisite>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li MayRequire="SmashPhil.VehicleFramework">PhobosVehicles_PartsBench</li>
+    </recipeUsers>
+    <skillRequirements><Crafting>7</Crafting></skillRequirements>
+  </RecipeDef>
+
+  <!-- Its frame, put up from the build menu and worked in four stages (HM304). The shell ring is a heavy stage: jacks and timber until there is a crane (HM246). -->
+  <ThingDef ParentName="PhobosStagedFrameBase">
+    <defName>PhobosChemistry_ArcFurnaceFrame</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis AF-27 arc furnace</label>
+    <description>Melts scrap steel with an electric arc and pours it as billets, ten to a heat. Slag, wrecks, weapons and armour are all welcome; emptying the armour first is recommended, but not by us. It needs 40 kW to spare before it will strike, and the lights flicker while it melts, which your people will come to find reassuring.\n\nIt is built in four stages. The second sets its shell ring, a 300 kg part made at a machining table or bought.</description>
+    <graphicData>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/Things/ArcFurnace</uiIconPath>
+    <size>(5,5)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>140</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_ElectricSteel</li></researchPrerequisites>
+    <costList><WoodLog>10</WoodLog></costList>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>400</WorkToBuild>
+    </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <mostHands>6</mostHands>
+        <becomes>PhobosChemistry_ArcFurnace</becomes>
+        <stages>
+          <li><label>foundation</label><personDays>1.5</personDays><skill>4</skill><hitPoints>200</hitPoints><cost><PhobosCement>60</PhobosCement><Steel>50</Steel></cost></li>
+          <li><label>shell ring</label><personDays>1</personDays><skill>6</skill><hitPoints>300</hitPoints><heavy>true</heavy><cost><PhobosHeavy_ShellRing>1</PhobosHeavy_ShellRing></cost></li>
+          <li><label>lining, roof and electrodes</label><personDays>2</personDays><skill>6</skill><hitPoints>200</hitPoints><cost><PhobosCement>40</PhobosCement><Steel>100</Steel><PhobosChemistry_ArcElectrodes>1</PhobosChemistry_ArcElectrodes></cost></li>
+          <li><label>transformer and cooling water</label><personDays>1.5</personDays><skill>7</skill><hitPoints>200</hitPoints><cost><Steel>100</Steel><ComponentIndustrial>12</ComponentIndustrial><PhobosChemistry_FeedPump>1</PhobosChemistry_FeedPump></cost></li>
+        </stages>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_ArcFurnace</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis AF-27 arc furnace</label>
+    <description>Melts scrap steel with an electric arc and pours it as billets, ten to a heat. Slag, wrecks, weapons and armour are all welcome; emptying the armour first is recommended, but not by us. It needs 40 kW to spare before it will strike, and the lights flicker while it melts, which your people will come to find reassuring.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/ArcFurnace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <size>(5,5)</size>
+    <!-- Not on the build menu: its frame is, and gives way to it. This is what taking it down gives half of. -->
+    <designationCategory IsNull="True" />
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>20000</WorkToBuild>
+      <Mass>4000</Mass>
+    </statBases>
+    <costList><Steel>700</Steel><ComponentIndustrial>12</ComponentIndustrial></costList>
+    <inspectorTabs><li>Phobos.Framework.Plants.ITab_PhobosScrap</li></inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>160</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_ArcFurnace</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosScrapIntake"><vessel>basket</vessel><substance>PhobosMatter_Steel</substance></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosArcFurnace">
+        <hearth>hearth</hearth><solid>PhobosMatter_Steel</solid><liquid>PhobosMatter_MoltenSteel</liquid><meltStep>melting</meltStep><lining>lining</lining><electrodes>electrodes</electrodes>
+        <dim>PhobosFleck_LampDip</dim>
+      </li>
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>7</glowRadius><glowColor>(255,170,96,0)</glowColor></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>9</metres></li>
+    </comps>
+    <modExtensions>
+      <!-- An arc is a spark gap that never closes: the loudest thing a colony can own (HM311). Authored: 10 dB over the Tesla coil's sparks. -->
+      <li Class="Phobos.Radio.RadioNoiseExtension" MayRequire="PhobosDthorga.RadioFramework">
+        <noiseDbmAt1m>-35</noiseDbmAt1m>
+        <kind>Clicks</kind>
+        <why>its arc</why>
+        <noiseWhen>PowerOn</noiseWhen>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

@@ -135,4 +135,42 @@
       </li>
     </modExtensions>
   </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_ElectricSteel</defName>
+    <label>electric steel</label>
+    <description>Steel melted by an electric arc: a furnace that takes slag, wrecks, weapons and armour, and pours them as billets for a forging press.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>1800</baseCost>
+    <researchViewX>10</researchViewX>
+    <researchViewY>6</researchViewY>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_Forging</defName>
+    <label>press forging</label>
+    <description>Hot steel squeezed to shape: a hydraulic press and its furnace, which turn billets into shafts, gears and great rings that wear more slowly than welded ones.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2000</baseCost>
+    <researchViewX>11</researchViewX>
+    <researchViewY>6</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_ElectricSteel</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
 </Defs>

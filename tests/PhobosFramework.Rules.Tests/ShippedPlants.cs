@@ -241,6 +241,11 @@ public static class ShippedPlants
                 Fill("basin", "Water", 80000);
                 Gets(run, "take", 1000);
                 break;
+            case "PhobosPlant_ArcFurnace":
+                Fill("basket", "Steel", 13400);
+                Array.Clear(run.VesselOf("billets").Moles);
+                run.Struck = true;
+                break;
             case "PhobosPlant_CryogenicAirPlant":
                 Array.Clear(run.VesselOf("nitrogen").Moles);
                 Array.Clear(run.VesselOf("oxygen").Moles);

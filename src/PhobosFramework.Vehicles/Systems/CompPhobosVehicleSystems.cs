@@ -751,6 +751,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         fittings?.SyncFuelCapacity(FuelExcess.Keep);    // extra tanks, before the tank first burns and is trimmed to capacity
         RestorePartHealths();
         if (Usable && !respawningAfterLoad) Fittings.RollEnemySet();
+        // Framework 0.1045.0: which of the parts it was built with were forged.
+        if (Usable && !respawningAfterLoad && ForgedGoodsAtWork.Now is { } forged) Fittings.Forged.Built(forged);
         // Framework 0.321.0: what it throws up as it moves, drawn by its map's effects emitter (registered only; nothing is made here).
         VehicleMotionFx.Register(this);
         // Framework 0.368.0: a fitting on a bay its design has taken out comes off into the cargo, before the factory gives anything.
@@ -1355,7 +1357,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>One thing used up: its Def, the charge it held (null when it holds none), and its health, nothing to whole (Framework
     /// 0.344.0: a lead-acid house battery's wear travels as its hit points).</summary>
-    internal readonly record struct TakenKit(ThingDef Def, double? Charge, double Health);
+    internal readonly record struct TakenKit(ThingDef Def, double? Charge, double Health, Phobos.Framework.Rules.ForgeMark Mark = default);
 
     /// <summary>Where haulers lay out the supplies for this vehicle's own work (Framework 0.272.0): no cargo room, no weight.</summary>
     public CompPhobosWorkStore? WorkStore => workStore ??= Vehicle?.GetComp<CompPhobosWorkStore>();

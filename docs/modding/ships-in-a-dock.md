@@ -78,6 +78,7 @@ Each stage:
 | --- | --- |
 | `label` | Its name, as the player reads it |
 | `cost` | The goods it takes, brought before its work begins |
+| `otherCost` | What it takes in place of `cost` when built its other way (Framework 0.1045.0). The player chooses with a button, until work on the stage begins |
 | `personDays` | Its work, in days of one ordinary builder who works half of each day (6) |
 | `skill` | The Construction skill its builders need (0) |
 | `heavy` | `true` where a great piece is set in this stage. With a crane that reaches the site it takes its written work; without one, two and a half times that and 60 wood (false) |
@@ -115,6 +116,8 @@ roll it together, to a place you choose, onto a vehicle, or by themselves to a b
 - **It takes up one cell**, however large it is drawn.
 - **Its gang and pace** are fields of `Phobos.Framework.Buildings.CompProperties_PhobosHeavyPart`: `gang` (4), `mostHands` (8) and `ticksPerCell` (180).
 - **Made at a bench**, it is left beside the bench. Bought from a caravan, it is set down beside the trader.
+- **Pressed from a billet by D'thorga Chemistry's press**: a recipe with `PhobosChemistry_ForgingPress` in its `recipeUsers`. The product cools in the pit by its weight.
+- **A part that wears more slowly when forged** has the comp `Phobos.Framework.Items.CompProperties_PhobosForged` (0.1045.0). The press marks it; one from any other bench is ordinary.
 - **A crane of your own** is a building whose class or comp implements `IPhobosHeavyCrane` and is entered in `MapRegistry<IPhobosHeavyCrane>`. No mod of ours has one yet.
 
 ## The ship

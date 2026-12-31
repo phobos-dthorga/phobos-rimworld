@@ -249,4 +249,18 @@
     </figures>
   </Phobos.Framework.Plants.PhobosReactionDef>
 
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_SteelMelting</defName>
+    <label>melting steel</label>
+    <description>Steel melts at about 1540 °C, and sets again below it.</description>
+    <source>Where it stops follows from the two states' own figures. Its speed is authored, quick enough that the heat brought to it is what holds it back, as it is in a furnace.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_Steel</substance></li></uses>
+      <makes><li><substance>PhobosMatter_MoltenSteel</substance></li></makes>
+      <basis>Moles</basis>
+      <rate>1000</rate>
+      <rateCelsius>1536</rateCelsius>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
 </Defs>

@@ -366,6 +366,12 @@
               <Steel>100</Steel>
               <ComponentIndustrial>20</ComponentIndustrial>
             </cost>
+            <!-- With forged shafts (Submarines 0.49.0, HM321): their propellers and bearings are the plasteel and the eight more components. -->
+            <otherCost>
+              <Steel>100</Steel>
+              <Plasteel>30</Plasteel>
+              <ComponentIndustrial>28</ComponentIndustrial>
+            </otherCost>
           </li>
         </stages>
       </li>

@@ -60,6 +60,8 @@ public static class PlantStandingRule
         if (!powered) return new PlantStanding(PlantCause.NoPower);
         if (run.Batch is { } batch)
         {
+            // Its arc waits for power to spare (HM306).
+            if (run is { WantsArc: true, Struck: false }) return new PlantStanding(PlantCause.NoPower);
             // A batch under way works through all its steps, though only the last gives anything.
             if (batch is { Now: not null, Waiting: null }) return new PlantStanding(PlantCause.Working);
             if (batch.Waiting is { } need)

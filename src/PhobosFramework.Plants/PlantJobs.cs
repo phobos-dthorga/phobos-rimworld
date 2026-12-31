@@ -74,6 +74,11 @@ public class JobDriver_PhobosFeedPlant : JobDriver
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(job.GetTarget(Goods), job, 1, -1, null, errorOnFailed);
 
+    protected virtual void Put(ThingWithComps building)
+    {
+        if (building.GetComp<CompPhobosPlant>() is { } comp) PlantHands.PutIn(pawn, comp);
+    }
+
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(Building);
@@ -84,7 +89,7 @@ public class JobDriver_PhobosFeedPlant : JobDriver
         Toil put = ToilMaker.MakeToil("PhobosFeedPlant");
         put.initAction = () =>
         {
-            if (job.GetTarget(Building).Thing?.TryGetComp<CompPhobosPlant>() is { } comp) PlantHands.PutIn(pawn, comp);
+            if (job.GetTarget(Building).Thing is ThingWithComps building) Put(building);
         };
         put.defaultCompleteMode = ToilCompleteMode.Instant;
         yield return put;

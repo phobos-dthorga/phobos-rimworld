@@ -690,4 +690,53 @@
     </figures>
   </Phobos.Framework.Plants.PhobosSubstanceDef>
 
+  <!-- Steel (Chemistry 0.42.0; docs/development/machines-and-chemistry/arc-furnace-and-press.md). It is given iron's figures: ordinary steel is ninety-eight parts iron or more, and
+       melts a little lower. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Steel</defName>
+    <label>steel</label>
+    <description>Iron with a little carbon in it. It takes nearly as much heat to bring it to its melting point as to boil water away, and then a good deal more to melt it.</description>
+    <sources>
+      <entropy><kind>Measured</kind><source>Iron: CODATA Key Values, 1989</source></entropy>
+      <density><kind>Measured</kind><source>Iron: CRC Handbook of Chemistry and Physics</source></density>
+      <heat><kind>Measured</kind><source>Iron, solid, alpha and delta: Chase, NIST-JANAF tables, 1998, as the NIST Chemistry WebBook prints it</source></heat>
+    </sources>
+    <colour>(150, 156, 164)</colour>
+    <figures>
+      <formula>Fe</formula>
+      <phase>Solid</phase>
+      <entropy>27.32</entropy>
+      <density>7.87</density>
+      <heat>
+        <li><from>298</from><to>700</to><a>18.42868</a><b>24.64301</b><c>-8.913720</c><d>9.664706</d><e>-0.012643</e></li>
+        <li><from>700</from><to>1042</to><a>-57767.65</a><b>137919.7</b><c>-122773.2</c><d>38682.42</d><e>3993.080</e></li>
+        <li><from>1042</from><to>1100</to><a>-325.8859</a><b>28.92876</b><e>411.9629</e></li>
+        <li><from>1100</from><to>1809</to><a>-776.7387</a><b>919.4005</b><c>-383.7184</c><d>57.08148</d><e>242.1369</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_MoltenSteel</defName>
+    <label>molten steel</label>
+    <description>Steel above about 1540 °C, white hot and as runny as water. It sets again as soon as it is left to itself.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>Set so that iron melts with 13.8 kJ/mol, its known heat of melting. The table's own 12.40 is for a liquid cooled to 25 °C along another heat capacity than the level one used here</source></formation>
+      <entropy><kind>Authored</kind><source>Set so that it melts at 1809 K, iron's known melting point, for the same reason; the table's own is 34.76</source></entropy>
+      <density><kind>Measured</kind><source>Liquid iron at its melting point: CRC Handbook of Chemistry and Physics</source></density>
+      <heat><kind>Measured</kind><source>Iron, liquid: Chase, NIST-JANAF tables, 1998, as the NIST Chemistry WebBook prints it</source></heat>
+    </sources>
+    <colour>(255, 188, 92)</colour>
+    <figures>
+      <formula>Fe</formula>
+      <phase>Liquid</phase>
+      <formationKj>3.36</formationKj>
+      <entropy>17.12</entropy>
+      <density>6.98</density>
+      <heat>
+        <li><from>1809</from><to>3133</to><a>46.024</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
 </Defs>

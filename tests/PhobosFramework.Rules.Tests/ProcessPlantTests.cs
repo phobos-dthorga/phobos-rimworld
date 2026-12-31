@@ -57,6 +57,11 @@ static class Chem
         new("Colemanite", "Ca2B6H10O16", MatterPhase.Solid, -6940, 320, 2.42, new HeatRange(250, 500, 440)),
         new("BoricAcid", "H3BO3", MatterPhase.Solid, -1094.8, 89.95, 1.435, new HeatRange(298, 1500, 40.82396, 195.2296, -86.64855, 13.60210, -0.919735)),
         new("He", "He", MatterPhase.Gas, 0, 126.153, 0, new HeatRange(100, 3000, 20.786)),
+        // Steel as iron (Chemistry 0.42.0): the solid's entropy is CODATA's and its heats NIST-JANAF's; the liquid is placed to melt at 1809 K with 13.8 kJ/mol.
+        new("Steel", "Fe", MatterPhase.Solid, 0, 27.32, 7.87, new HeatRange(298, 700, 18.42868, 24.64301, -8.913720, 9.664706, -0.012643),
+            new HeatRange(700, 1042, -57767.65, 137919.7, -122773.2, 38682.42, 3993.080), new HeatRange(1042, 1100, -325.8859, 28.92876, 0, 0, 411.9629),
+            new HeatRange(1100, 1809, -776.7387, 919.4005, -383.7184, 57.08148, 242.1369)),
+        new("MoltenSteel", "Fe", MatterPhase.Liquid, 3.36, 17.12, 6.98, new HeatRange(1809, 3133, 46.024)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

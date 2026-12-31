@@ -203,6 +203,7 @@ the same way; each mod's README lists its own.
 | [Talking on the radio](radio-people.md) | D'thorga Signals and Society | Calls to factions, advice, radio watch, calls for help, chats and school |
 | [Towns and neighbours](radio-towns.md) | D'thorga Signals and Society | Which radios each town has, what it remembers, how it changes, favours |
 | [Cement](cement.md) | D'thorga Framework | Making and buying it, and what takes it in place of steel |
+| [Billets, forgings and heavy parts](steel-and-forgings.md) | D'thorga Chemistry | The arc furnace, the forging press, and parts a gang must roll |
 | [Pits of your own](pits.md) | D'thorga Industry | Digging brown coal on the world map: finding it, building the pit, who digs, fetching it |
 | [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; repeaters, microwave links, road cameras |
 | [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |

@@ -138,8 +138,8 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 55 | 4 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Plants` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.Vehicles` | 167 | 29 | 1 | 0 |
+| `PhobosFramework.Plants` | 2 | 0 | 0 | 0 |
+| `PhobosFramework.Vehicles` | 168 | 29 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -168,7 +168,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-371 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+373 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -284,15 +284,16 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Plants</code>: 1 patched method</summary>
+<details><summary><code>PhobosFramework.Plants</code>: 2 patched methods</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Plants/`) |
 | --- | --- | --- |
+| `GenRecipe.MakeRecipeProducts` | postfix | `Forging/CompPhobosForgingPress.cs` |
 | `GenSpawn.SpawningWipes` | postfix | `Pipes/PipeUndersides.cs` |
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 167 patched methods, 29 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 168 patched methods, 29 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -350,6 +351,7 @@ Every HarmonyPatch attribute was read.
 | `FireUtility.TryAttachFire` | prefix, postfix | `Flight/FlightPatches.cs`, `Service/FireFighting.cs` |
 | `FlightPath.ConsumeNode` | prefix | `Service/LandingCheck.cs` |
 | `FloatMenuUtility.GetRangedAttackAction` | postfix | `Flight/HeightReach.cs` |
+| `Frame.CompleteConstruction` | prefix, finalizer | `Systems/VehicleForgedParts.cs` |
 | `FuelTargetUpdater.LaunchStatus` | postfix | `Service/FlightCargoReachPatches.cs` |
 | `FuelTargetUpdater.TargeterUpdate` | postfix | `Service/CruiseHeightPatches.cs` |
 | `FuelTargetUpdater.ValidateTargets` | postfix | `Service/CruiseHeightPatches.cs`, `Service/FlightCargoReachPatches.cs`, `Service/LandingCheck.cs` |

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Parts pressed from a billet (0.1045.0). {PART} is the part's name; {WEAR} a share, such as 67%. -->
+  <PhobosForged_Label>{PART} (forged)</PhobosForged_Label>
+  <PhobosForged_LabelFine>{PART} (finely forged)</PhobosForged_LabelFine>
+  <PhobosForged_Wear>Forged: wears at {WEAR} of the usual rate</PhobosForged_Wear>
+  <PhobosForged_Stat>Wear</PhobosForged_Stat>
+  <PhobosForged_StatTip>How fast this part wears once it is fitted, against one made at a bench. A forged part wears more slowly, and one by a master smith more slowly still.</PhobosForged_StatTip>
+  <PhobosForged_PartLine>Forged: wears a third more slowly</PhobosForged_PartLine>
+  <PhobosForged_PartLineFine>Finely forged: wears half as fast</PhobosForged_PartLineFine>
+  <PhobosForged_Share>Forged: {COUNT} of {ALL} ({PART})</PhobosForged_Share>
+</LanguageData>

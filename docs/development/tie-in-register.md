@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **134 tie-in folders across eleven mods** (recounted 30 Dec 2026: Vehicles 37, Patches 37, Factory Additions 16, Framework 16,
-  Medical 8, Farming 2, Chemistry 3, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 178 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **136 tie-in folders across eleven mods** (recounted 31 Dec 2026: Vehicles 37, Patches 37, Factory Additions 16, Framework 16,
+  Medical 8, Farming 2, Chemistry 5, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 180 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -139,6 +139,8 @@ The mod needs D'thorga Framework alone. Its code is there.
 | Dubs Bad Hygiene | The hydrogen cell takes its water from the plumbing in place of its own shallow well, as Medical's oxygen electrolyser does: about ten litres a day. In Dubs' lite mode, which has no plumbing, it keeps a well | `Mods/DubsBadHygiene`; `PlantWater.cs` in `src/PhobosFramework.Hygiene` |
 | Rimefeller (`dubwise.rimefeller`) | The crude column (0.4.0, FD4): crude from Rimefeller's oil pipeline split into chemfuel back into it, rocket kerosene, asphalt and bottled gas; asphalt burns in the wood-fired generator. Rimefeller's own refinery is untouched | `Mods/Rimefeller`; the pipeline through D'thorga Framework's PlantsRimefeller tie-in |
 | D'thorga Industry (`PhobosDthorga.Industry`) | Brown coal and briquettes as a fuel of the works boiler (0.36.0): a coal bunker, a grate and a choice, and what coal is made of. Coal on the stockyard's heap (0.37.0) | `Mods/Industry` |
+| Vehicle Framework | The forging press makes generator crankshafts, drivetrain kits, reduction gearboxes and hydraulic actuators from billet (0.42.0), and what is fitted with them remembers it | `Mods/VehicleFramework`; `VehicleForgedParts.cs` in `src/PhobosFramework.Vehicles` |
+| D'thorga Submarines (`PhobosDthorga.Submarines`) | The press forges the strategic submarine's hull rings (0.42.0) | `Mods/Submarines` |
 | Vehicle Framework, Vanilla Expanded Framework | A truck backs up to the stockyard's loading end, and factory belts take it for a hopper (0.37.0) | Marks on the stockyard's Def, with `MayRequire` |
 
 **With D'thorga Farming** nothing switches on: quicklime and urea are D'thorga Framework's goods, and Farming spreads them whoever made them.

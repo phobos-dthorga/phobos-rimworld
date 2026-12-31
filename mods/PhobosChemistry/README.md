@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.41.0, built 31 December 2026 for House D'thorga.
+Version 0.42.0, built 31 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.777.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.1045.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **A works with no working kiln makes no urea**: the kiln's carbon dioxide is the urea works' feed, and only its blower, which
   needs electricity, draws it off.
@@ -55,8 +55,6 @@ chapter](../../docs/player-guide/chemistry.md).
 
 - **Every gas and every liquid has its own pipe**, under one button each in the Chemistry tab. A pipe joins only its own good's
   pipes and machines, so **pipes of different goods may run side by side or cross**.
-- **Pipes laid before 0.24.0 turn into the pipe of what they carried** when the save is played; one that carried nothing is
-  taken up and its steel left where it lay.
 
 ### Propellants, tanks and silos
 
@@ -133,6 +131,8 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Stockyard** | Keeps 100 tonnes of up to four goods: stone chunks, borate ore, and with D'thorga Industry coal | 8 by 16 | 200 cement, 50 steel | Stonecutting |
 | **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
 | **Heated asphalt pipe**, and one **under the floor** (with Rimefeller) | Asphalt from the crude column into the heated asphalt tank, kept warm by the column's spare heat, or about 45 W a length; sets solid without power | 1 | 4 or 5 steel | Crude distillation |
+| **Arc furnace** | Scrap to steel billets, ten to a heat | 5 by 5 | In stages | Electric steel |
+| **Forging press**, **reheating furnace** | Billets to [better parts](../../docs/player-guide/steel-and-forgings.md) | 4 by 5, 3 by 4 | 600 steel, 110 cement, 12 components, 2 feed pumps | Press forging |
 | **Works boiler** | Wood or chemfuel to high steam, about 20 kW; with D'thorga Industry coal or town gas, with Rimefeller asphalt or bottled gas too | 4 by 3 | 120 stone blocks, 100 steel, and a boiler drum, fire tubes, a boiler burner and a feed pump from the machining table | Heat mains |
 | **High steam pipe**, and one **under the floor**; the same for low steam and warm water | Carries heat from what gives it to what takes it | 1 | 3 or 4 steel | Heat mains |
 | **High steam valve**, and one for low steam and warm water | Parts a heat main in two, as a gas valve does | 1 | 20 steel, 1 component | Heat mains |

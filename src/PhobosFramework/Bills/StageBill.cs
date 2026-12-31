@@ -15,7 +15,7 @@ public class PhobosStageBillDef : PhobosBillDef
     /// <summary>Which of the target's own stages, the first being 1.</summary>
     public int stage = 1;
 
-    PhobosMapStage? Billed => StageLists.Of(target) is { } stages && stage >= 1 && stage <= stages.Count ? stages[stage - 1] : null;
+    protected PhobosMapStage? Billed => StageLists.Of(target) is { } stages && stage >= 1 && stage <= stages.Count ? stages[stage - 1] : null;
 
     public override List<ThingDefCountClass>? Cost
     {
@@ -32,5 +32,26 @@ public class PhobosStageBillDef : PhobosBillDef
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (target != null && Billed == null) yield return "its target " + target.defName + " has no stage " + stage;
+    }
+}
+
+/// <summary>The same for a stage's other way (Framework 0.1045.0): its shell is the stage's otherCost, and its roles fill that. The stage's own bill is not touched.</summary>
+public class PhobosOtherStageBillDef : PhobosStageBillDef
+{
+    public override List<ThingDefCountClass>? Cost
+    {
+        get => Billed?.otherCost;
+        set
+        {
+            if (Billed is { } billed && value != null) billed.otherCost = value;
+        }
+    }
+
+    public override string Title => base.Title + ", the other way";
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (Billed is { otherCost: null }) yield return "its stage has no otherCost, so it has one way only";
     }
 }

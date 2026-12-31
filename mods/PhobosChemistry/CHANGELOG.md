@@ -4,6 +4,25 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1045.0. Scrap to billet to forgings: slice hm-s8.1, slice hm-s8.2, slice hm-s8.3 and slice hm-s8.4 (docs/development/machines-and-chemistry/arc-furnace-and-press.md), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press". A forged part is remembered wherever it is fitted by the owner's card of the same day, "All of it now". The owner picked the pictures. Costs, times and shares are the agent's, authored, for the owner to revise; the furnace's energy is the real figure. No setting is added, removed or given a new default.
+
+### Added
+
+- **An arc furnace melts scrap into steel billets**, ten to a heat. Slag, dead mechanoids, weapons and armour all go in, and it gives a quarter more steel than the smelter. It needs the new research, electric steel.
+- **You choose what it may melt**, on its Scrap tab. At first that is slag, dead mechanoids, and weapons and armour of poor quality or worse, so no good rifle is lost.
+- **It strikes only with 40 kW to spare**, so it never blacks out your colony by surprise. Lamps on its power line flicker while it melts, and radios near it hear little else.
+- **It is built in four stages.** The second sets a shell ring of 300 kg, which a gang of haulers rolls in and builders raise with jacks and timber.
+- **A forging press squeezes billets into better parts**, with a reheating furnace touching it, a smith and a helper. It needs the new research, press forging. Each piece then cools in a covered pit for some hours.
+- **It forges a great shaft**, and with other mods generator crankshafts, drivetrain kits, reduction gearboxes, hydraulic actuators, bomb cases, and hull rings for the strategic submarine. They take less steel than at a bench.
+- **Forged vehicle parts wear a third more slowly**, and half as fast from a smith of Crafting 15 or more. They say so in their names and stack by themselves.
+- **Billets, electrodes, shell rings and great shafts are sold** by parts traders, bulk traders and outlander towns.
+
+### Save compatibility
+
+- Safe to update mid-game. Before going back, take the three machines down, finish or cancel their bills, and use up or sell billets, electrodes and heavy parts.
+
 ## [0.41.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1044.0. Town gas from a pit's gas works, with D'thorga Industry 0.17.0: slice hm-s10.7 (docs/development/world/open-cut.md, HM382), on the owner's go of 31 Dec 2026: "Coal: belt, town gas, dredger". What the gas line carries and costs, and how the gas is reckoned, are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.

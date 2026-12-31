@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Upgrades;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -29,6 +30,8 @@ public sealed class StagedWork
     int done;
     float share;
     Dictionary<ThingDef, int> brought = new();
+    bool other; // the player's choice, for the stages still to come (Framework 0.1045.0)
+    List<int> builtOther = new(); // the finished stages that were built the other way, for what taking it down gives back
     bool jacked; // the heavy stage under way was begun by jacks and timber, so their wood is used up with it
 
     /// <param name="stages">The stages, read each time, so a changed Def is met at once.</param>
@@ -64,12 +67,62 @@ public sealed class StagedWork
 
     float WorkOf(PhobosMapStage stage, bool crane) => StagedBuildRule.StageWork(HeavyPartRule.PersonDays(stage.personDays, stage.heavy, crane), workScale());
 
+    /// <summary>Whether stages with two ways are built the other way from here on.</summary>
+    public bool OtherWay => other;
+
+    /// <summary>What a stage took, or takes as things stand.</summary>
+    List<ThingDefCountClass> GoodsOf(int at) => (at < done ? builtOther.Contains(at) : other) && stages()[at].otherCost is { } second ? second : stages()[at].cost;
+
+    /// <summary>A build laid down now goes the other way, where what that takes can be made in this game; an older one never comes here and keeps the first.</summary>
+    public void LaidDown() => other = stages().Any(static stage => stage.otherCost != null) && Enumerable.Range(0, Count).All(at => New(stages()[at]).All(static good => DefDatabase<RecipeDef>.AllDefsListForReading.Exists(
+        recipe => recipe.products.Exists(made => made.thingDef == good))));
+
+    /// <summary>It carries on a frame that went the other way.</summary>
+    public void GoTheOtherWay() => other = true;
+
+    /// <summary>The goods only the other way takes.</summary>
+    static IEnumerable<ThingDef> New(PhobosMapStage stage) =>
+        stage.otherCost?.Select(static each => each.thingDef).Where(good => !stage.cost.Exists(each => each.thingDef == good)) ?? Enumerable.Empty<ThingDef>();
+
+    /// <summary>
+    /// The button that chooses between the two ways, or null where no stage still to come has two (HM323). It changes the stage under way too until its work begins, and
+    /// what was brought for it is set down beside the building.
+    /// </summary>
+    public Gizmo? WayButton(ThingWithComps build)
+    {
+        int at = done;
+        while (at < Count && stages()[at].otherCost == null) at++;
+        if (at >= Count) return null;
+        PhobosMapStage stage = stages()[at];
+        List<ThingDefCountClass> now = GoodsOf(at), then = other ? stage.cost : stage.otherCost!;
+        static string Words(List<ThingDefCountClass> goods, List<ThingDefCountClass> against) => goods.Where(each => !against.Exists(one => one.thingDef == each.thingDef && one.count == each.count))
+            .Select(static each => each.count + " " + each.thingDef.label).ToCommaList(useAnd: true);
+        ThingDef shown = then.FirstOrDefault(each => !now.Exists(one => one.thingDef == each.thingDef))?.thingDef ?? then[0].thingDef;
+        var button = new Command_Action
+        {
+            defaultLabel = "PhobosStagedBuild_Way".Translate(shown.label.Named("GOOD")).Resolve(),
+            defaultDesc = "PhobosStagedBuild_WayTip".Translate(stage.label.Named("STAGE"), Words(now, then).Named("NOW"), Words(then, now).Named("THEN")).Resolve(),
+            icon = shown.uiIcon,
+            iconAngle = shown.uiIconAngle,
+            action = () => ChangeWay(build),
+        };
+        if (at == done && share > 0f) button.Disable("PhobosStagedBuild_WayBegun".Translate(stage.label.Named("STAGE")).Resolve());
+        return button;
+    }
+
+    void ChangeWay(ThingWithComps build)
+    {
+        other = !other;
+        BuildingWorks.PutDown(TakeBrought(), build.Position, build.Map);
+        if (Seen.Wants("framework.staged-build.way", build, other ? "other" : "first")) Seen.Note("framework.staged-build.way", build, Stage?.label, other ? "other" : "first");
+    }
+
     /// <summary>What a stage takes as it would be built now: its own goods, and the wood of its jacks where it is heavy and no crane reaches (HM247).</summary>
     IEnumerable<(ThingDef what, int count)> CostOf(int at, bool crane)
     {
         PhobosMapStage stage = stages()[at];
         int wood = HeavyPartRule.Wood(stage.heavy, crane, begun: at == done && share > 0f);
-        foreach (ThingDefCountClass cost in stage.cost)
+        foreach (ThingDefCountClass cost in GoodsOf(at))
         {
             bool timber = cost.thingDef == ThingDefOf.WoodLog;
             yield return (cost.thingDef, cost.count + (timber ? wood : 0));
@@ -83,7 +136,8 @@ public sealed class StagedWork
     {
         done = 0;
         share = 0f;
-        jacked = false;
+        jacked = other = false;
+        builtOther.Clear();
         brought.Clear();
     }
 
@@ -93,9 +147,12 @@ public sealed class StagedWork
         Scribe_Values.Look(ref done, saveAs + "_Done");
         Scribe_Values.Look(ref share, saveAs + "_Share");
         Scribe_Values.Look(ref jacked, saveAs + "_Jacked");
+        Scribe_Values.Look(ref other, saveAs + "_Other");
+        Scribe_Collections.Look(ref builtOther, saveAs + "_BuiltOther", LookMode.Value);
         Scribe_Collections.Look(ref brought, saveAs + "_Brought", LookMode.Def, LookMode.Value);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         brought ??= new Dictionary<ThingDef, int>();
+        builtOther ??= new List<int>();
         brought.RemoveAll(static pile => pile.Key == null || pile.Value <= 0);
         done = Mathf.Clamp(done, 0, Count);
         share = Mathf.Clamp01(share);
@@ -170,7 +227,7 @@ public sealed class StagedWork
     public PhobosMapStage? FinishStage()
     {
         if (Stage is not { } stage) return null;
-        foreach (ThingDefCountClass cost in stage.cost)
+        foreach (ThingDefCountClass cost in GoodsOf(done))
         {
             int left = Has(cost.thingDef) - cost.count;
             if (left > 0) brought[cost.thingDef] = left;
@@ -183,6 +240,7 @@ public sealed class StagedWork
             else brought.Remove(ThingDefOf.WoodLog);
             jacked = false;
         }
+        if (other && stage.otherCost != null) builtOther.Add(done);
         done++;
         share = 0f;
         return stage;
@@ -202,7 +260,7 @@ public sealed class StagedWork
         var used = new Dictionary<ThingDef, int>();
         for (int i = 0; i < done && i < Count; i++)
         {
-            foreach (ThingDefCountClass cost in stages()[i].cost)
+            foreach (ThingDefCountClass cost in GoodsOf(i))
                 used[cost.thingDef] = (used.TryGetValue(cost.thingDef, out int n) ? n : 0) + cost.count;
         }
         var back = new Dictionary<ThingDef, int>();

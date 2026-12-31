@@ -62,6 +62,29 @@
                 </skillRequirements>
               </recipeMaker>
             </ThingDef>
+            <!-- At D'thorga Chemistry's forging press too (Patches 0.74.0, HM319): from billet, about a quarter less steel and half the work. The case is the same. -->
+            <RecipeDef MayRequire="PhobosDthorga.Chemistry">
+              <defName>PhobosPatches_ForgeSmallBombCase</defName>
+              <label>forge Mk. 82 bomb case</label>
+              <description>Press four billets into the body of a 500 lb bomb. It takes a quarter less steel than turning one on a table, and half the work.</description>
+              <jobString>Forging a bomb case.</jobString>
+              <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+              <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+              <workAmount>500</workAmount>
+              <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+              <workSkill>Crafting</workSkill>
+              <effectWorking>Smith</effectWorking>
+              <soundWorking>Recipe_Smith</soundWorking>
+              <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+              <ingredients>
+                <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>4</count></li>
+              </ingredients>
+              <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li></thingDefs></fixedIngredientFilter>
+              <products><PhobosBombMk82Case>1</PhobosBombMk82Case></products>
+              <researchPrerequisites><li>PhobosResearch_Forging</li></researchPrerequisites>
+              <recipeUsers><li>PhobosChemistry_ForgingPress</li></recipeUsers>
+              <skillRequirements><Crafting>7</Crafting></skillRequirements>
+            </RecipeDef>
           </value>
         </li>
 

@@ -54,6 +54,38 @@
     </requiredCapacities>
   </WorkGiverDef>
 
+  <!-- Scrap for a furnace (0.1045.0): any steel thing its own list allows. -->
+  <JobDef>
+    <defName>PhobosFramework_FeedScrap</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosFeedScrap</driverClass>
+    <reportString>bringing TargetA to TargetB.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>PhobosFramework_FeedScrap</defName>
+    <label>bring scrap to furnaces</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosFeedScrap</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring scrap to</verb>
+    <gerund>bringing scrap to</gerund>
+    <priorityInType>136</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+  <!-- A lamp's light dipping for an instant: a soft dark spot over it. -->
+  <FleckDef ParentName="FleckBase">
+    <defName>PhobosFleck_LampDip</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.05</fadeOutTime>
+  </FleckDef>
+
   <WorkGiverDef>
     <defName>PhobosFramework_EmptyPlant</defName>
     <label>empty working machines</label>

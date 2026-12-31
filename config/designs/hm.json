@@ -389,25 +389,33 @@
           "id": "hm-s8.1",
           "name": "Steel billet and scrap as goods, shared with the blast furnace chain",
           "rows": ["HM300-HM303"],
-          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"]
+          "touches": ["mods/PhobosChemistry/", "config/trade-stock.json"],
+          "built": [{"mod": "PhobosChemistry", "version": "0.42.0"}],
+          "tests": ["4062", "4071"]
         },
         {
           "id": "hm-s8.2",
           "name": "The arc furnace: headroom on the net, flickering lights, electrodes and radio noise (after hm-s8.1)",
           "rows": ["HM304-HM311"],
-          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"]
+          "touches": ["mods/PhobosChemistry/", "src/PhobosFramework.Plants/"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1045.0"}, {"mod": "PhobosChemistry", "version": "0.42.0"}, {"mod": "PhobosRadioFramework", "version": "0.627.2"}],
+          "tests": ["4060", "4061", "4063", "4064", "4072"]
         },
         {
           "id": "hm-s8.3",
           "name": "The forging press and its reheating furnace (after hm-s8.1)",
           "rows": ["HM312-HM317"],
-          "touches": ["mods/PhobosChemistry/"]
+          "touches": ["mods/PhobosChemistry/"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1045.0"}, {"mod": "PhobosChemistry", "version": "0.42.0"}, {"mod": "PhobosRadioFramework", "version": "0.627.2"}],
+          "tests": ["4065", "4071"]
         },
         {
           "id": "hm-s8.4",
           "name": "Where forgings go: parts that exist, the huge new builds, and the submarine's next hull (after hm-s8.3)",
           "rows": ["HM318-HM323"],
-          "touches": ["mods/PhobosSubmarines/", "mods/PhobosChemistry/"]
+          "touches": ["mods/PhobosSubmarines/", "mods/PhobosChemistry/"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1045.0"}, {"mod": "PhobosChemistry", "version": "0.42.0"}, {"mod": "PhobosSubmarines", "version": "0.49.0"}, {"mod": "PhobosPatches", "version": "0.74.0"}],
+          "tests": ["4066", "4067", "4068", "4069", "4070"]
         }
       ]
     },

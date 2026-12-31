@@ -129,6 +129,9 @@ public sealed class VehicleFittings
     List<PhobosVehicleTuneDef> tunes = new();
     List<FitOrder> orders = new();
     List<GradedPart> graded = new();
+    VehicleForgedParts? forged;
+    /// <summary>Which of its parts are forged (Framework 0.1045.0).</summary>
+    public VehicleForgedParts Forged => forged ??= new VehicleForgedParts(comp);
     bool setRolled;
     /// <summary>Whether this vehicle has had its loadout's fittedOnOlderSaves, or never needed them: true for a vehicle made in this version,
     /// false for one loaded from a save that has no entry for it. Since the per-fitting record below, read only to start that record for a
@@ -249,6 +252,7 @@ public sealed class VehicleFittings
         Scribe_Collections.Look(ref tunes, "PhobosVehicleSystems_Tunes", LookMode.Def);
         Scribe_Collections.Look(ref orders, "PhobosVehicleSystems_FitOrders", LookMode.Deep);
         Scribe_Collections.Look(ref graded, "PhobosVehicleSystems_Grades", LookMode.Deep);
+        Forged.ExposeData();
         Queue.ExposeData();
         Scribe_Values.Look(ref setRolled, "PhobosVehicleSystems_FitSetRolled", false);
         Scribe_Values.Look(ref olderSaveFitsSettled, "PhobosVehicleSystems_OlderSaveFitsSettled", false);

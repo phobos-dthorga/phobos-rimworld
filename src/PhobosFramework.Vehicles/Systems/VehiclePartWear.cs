@@ -202,7 +202,8 @@ internal sealed class VehiclePartWear
     void Wear(VehicleComponent part, string role, float amount, float shareOfHealth, float neverBelowShare, bool shedsMetal)
     {
         float before = part.Health;
-        float health = part.Health - amount - shareOfHealth * part.MaxHealth;
+        // A forged part wears more slowly (Framework 0.1045.0).
+        float health = part.Health - (amount + shareOfHealth * part.MaxHealth) * comp.Fittings.Forged.Wear(part.props.key);
         part.SetHealth(neverBelowShare > 0f ? Mathf.Max(neverBelowShare * part.MaxHealth, health) : health);
         if (shedsMetal && part.MaxHealth > 0f) comp.OilMetal.NoteWear(part, role, (before - part.Health) / part.MaxHealth);
         comp.PartWatch.RememberPartHealth(part);

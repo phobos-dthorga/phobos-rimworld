@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The forging press and its reheating furnace (Chemistry 0.42.0, slice hm-s8.3; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM312 to HM316). Its bills are worked by a
+       smith and a helper; what it presses cools in its own covered pit. Costs, work, power and weights are authored. What it forges for vehicles and for the submarine loads with those mods. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_ForgingPress</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis FP-500 forging press</label>
+    <description>Squeezes hot steel billets into great parts, up to 500 kg at a time, with a smith at the controls and one helper. A part pressed from a billet takes less steel than one cut and welded, and wears more slowly once it is fitted. It needs a reheating furnace standing against it. Every piece then cools in the covered pit for some hours: hurried steel cracks, and hurried people merely complain.</description>
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/ForgingPress</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,5)</drawSize>
+    </graphicData>
+    <size>(4,5)</size>
+    <drawerType>MapMeshOnly</drawerType>
+    <passability>Impassable</passability>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-3)</interactionCellOffset>
+    <uiOrder>141</uiOrder>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_Forging</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>700</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>5000</Mass>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <costList><Steel>450</Steel><PhobosCement>60</PhobosCement><ComponentIndustrial>8</ComponentIndustrial><PhobosChemistry_FeedPump>2</PhobosChemistry_FeedPump></costList>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <buildingTags><li>Production</li></buildingTags>
+    </building>
+    <placeWorkers><li>PlaceWorker_PreventInteractionSpotOverlap</li></placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>3000</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosBillCrew"><hands>2</hands></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosForgingPress" />
+      <!-- Each squeeze shakes the hall [gen: about 100 dB(A) beside a large press]. -->
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud"><decibels>100</decibels></li>
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <costKind>forging press</costKind>
+        <speedQuantity>powerToWork</speedQuantity>
+        <systems><li>PhobosChemistry_PressHydraulics</li></systems>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosMachineBody_Hydraulics">
+    <defName>PhobosChemistry_PressHydraulics</defName>
+    <label>press hydraulics</label>
+    <description>The oil, pumps and hoses that drive the press down. The oil heats while the press works and cools when it rests; it dirties the filter over time, and the hoses age, faster when run hot.</description>
+    <services>
+      <li>
+        <quantity>hydraulicDirt</quantity><above>0.7</above><value>0</value><label>change the press's hydraulic filter</label><work>600</work><constructionSkill>4</constructionSkill>
+        <costList><ComponentIndustrial>1</ComponentIndustrial></costList>
+      </li>
+      <li>
+        <quantity>hydraulicHoseWear</quantity><above>0.7</above><value>0</value>
+        <alsoRestores><li><quantity>hydraulicFluid</quantity><value>1</value></li></alsoRestores>
+        <label>replace the press's hydraulic hoses</label><work>1500</work><constructionSkill>5</constructionSkill>
+        <costList><Steel>10</Steel><Chemfuel>8</Chemfuel></costList>
+      </li>
+      <li>
+        <quantity>hydraulicFluid</quantity><below>0.6</below><value>1</value><label>top up the press's hydraulic oil</label><work>300</work><constructionSkill>2</constructionSkill>
+        <costList><Chemfuel>8</Chemfuel></costList>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_ReheatingFurnace</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis RF-8 reheating furnace</label>
+    <description>Heats billets to a bright orange for the forging press it stands against, and again halfway through, because steel forgets its manners as it cools. It keeps itself warm on a little electricity and draws 8 kW only while somebody works the press.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/ReheatingFurnace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,4)</drawSize>
+    </graphicData>
+    <size>(3,4)</size>
+    <drawerType>MapMeshOnly</drawerType>
+    <passability>Impassable</passability>
+    <tickerType>Rare</tickerType>
+    <uiOrder>142</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_Forging</li></researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>2500</Mass>
+    </statBases>
+    <costList><Steel>150</Steel><PhobosCement>50</PhobosCement><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <placeWorkers IsNull="True" />
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>8000</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosReheatingFurnace" />
+      <li Class="CompProperties_Glower"><glowRadius>4</glowRadius><glowColor>(255,140,60,0)</glowColor></li>
+    </comps>
+  </ThingDef>
+
+  <WorkGiverDef>
+    <defName>PhobosChemistry_DoBillsForgingPress</defName>
+    <label>forge at a press</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>76</priorityInType>
+    <fixedBillGiverDefs><li>PhobosChemistry_ForgingPress</li></fixedBillGiverDefs>
+    <verb>forge at</verb>
+    <gerund>forging at</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- A forged shaft is a heavy part of the Framework's, since more than one of our mods builds with it. -->
+  <RecipeDef>
+    <defName>PhobosChemistry_ForgeShaft</defName>
+    <label>forge great shaft</label>
+    <description>Press six billets into one long shaft of 140 kg. It cools for most of a day, and a gang rolls it away.</description>
+    <jobString>Forging a great shaft.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+    <workAmount>30000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>6</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosHeavy_ForgedShaft>1</PhobosHeavy_ForgedShaft></products>
+    <researchPrerequisites><li>PhobosResearch_Forging</li></researchPrerequisites>
+    <recipeUsers><li>PhobosChemistry_ForgingPress</li></recipeUsers>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+  </RecipeDef>
+</Defs>

@@ -75,6 +75,25 @@ public sealed class PlantRun
     readonly int foulingDevice = -1, failsPart = -1;
     bool powered = true;
     double ranAirKelvin;
+    /// <summary>The device that has to be struck, or -1 (Framework 0.1045.0, HM306).</summary>
+    public readonly int Strikes;
+    /// <summary>What it would do were it struck, 0 to 1.</summary>
+    double strikeWorking;
+    bool struck;
+    /// <summary>Whether its arc burns. The game strikes it (<see cref="ArcStrikeRule"/>), saves it, and puts it out with the power.</summary>
+    public bool Struck
+    {
+        get => struck;
+        set
+        {
+            if (Strikes < 0 || struck == value) return;
+            struck = value;
+            Tune();
+        }
+    }
+
+    /// <summary>Whether it is set to work now, struck or not.</summary>
+    public bool WantsArc => Strikes >= 0 && strikeWorking > 0;
 
     PlantRun(PlantSpec spec, ProcessPlant plant)
     {
@@ -121,6 +140,7 @@ public sealed class PlantRun
             foulingDevice = spec.Device(fouling.device);
             failsPart = spec.Part(fouling.fails);
         }
+        Strikes = spec.devices.FindIndex(device => device.strikes > 0);
         NoteStarts();
         Tune();
     }
@@ -342,6 +362,9 @@ public sealed class PlantRun
             if (!switched[d]) Plant.Devices[d].Working = powered || !needsPower[d] ? Spec.devices[d].working : 0;
             // Shut for its turnaround, nothing in it works but its walls and its reliefs.
             if (Stopped && Plant.Devices[d].Kind is not (ProcessDeviceKind.Wall or ProcessDeviceKind.Valve)) Plant.Devices[d].Working = 0;
+            if (d != Strikes) continue;
+            strikeWorking = Plant.Devices[d].Working;
+            if (!struck) Plant.Devices[d].Working = 0;
         }
         Resting = false;
     }

@@ -74,6 +74,11 @@
               <Steel>200</Steel>
               <ComponentIndustrial>10</ComponentIndustrial>
             </cost>
+            <!-- With forged rings (Submarines 0.49.0, HM321): the shell of the other way, whose parts are in HerParts.xml. -->
+            <otherCost>
+              <Steel>200</Steel>
+              <ComponentIndustrial>10</ComponentIndustrial>
+            </otherCost>
             <graphicData>
               <texPath>Phobos/Submarines/Stages/PressureHulls</texPath>
               <graphicClass>Graphic_Single</graphicClass>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The strategic submarine's forged hull rings (Chemistry 0.42.0, slice hm-s8.4; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM321), while D'thorga Submarines is active. -->
+  <RecipeDef>
+    <defName>PhobosChemistry_ForgeHullRing</defName>
+    <label>forge hull ring</label>
+    <description>Press eight billets into one great ring for a submarine's pressure hull, 190 kg. It cools for more than a day, and a gang rolls it away.</description>
+    <jobString>Forging a hull ring.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+    <workAmount>45000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>8</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li><li>Plasteel</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosHeavy_HullRing>1</PhobosHeavy_HullRing></products>
+    <researchPrerequisites><li>PhobosResearch_Forging</li><li>PhobosResearch_PressureHulls</li></researchPrerequisites>
+    <recipeUsers><li>PhobosChemistry_ForgingPress</li></recipeUsers>
+    <skillRequirements><Crafting>9</Crafting></skillRequirements>
+  </RecipeDef>
+</Defs>

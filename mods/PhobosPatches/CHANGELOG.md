@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.74.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1045.0 for these bills. Bomb cases from billet: this mod's part of slice hm-s8.4 (docs/development/machines-and-chemistry/arc-furnace-and-press.md), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press". No setting is added, removed or given a new default.
+
+### Added
+
+- **Mk. 82 and Mk. 84 bomb cases can be pressed from billets** at D'thorga Chemistry's forging press, for a quarter less steel and half the work. The bombs are the same.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.73.0] - 2026-12-31 - Draft
 
 A way into the guide from Nice Research Tab: this mod's part of slice wz-s6 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. The mark and its place are the agent's. No setting is added, removed or given a new default. Needs D'thorga Framework 0.1039.0.

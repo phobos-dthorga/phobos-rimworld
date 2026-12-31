@@ -795,6 +795,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         if (stopped) demandKilowatts = 0;
         plant.WearFactor = WearFactor;
         (int stepBefore, int finishedBefore) = (plant.Batch?.Step ?? 0, plant.Batch?.Finished ?? 0);
+        LookAtArc(plant, hasPower);
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         if (plant.JustFailed >= 0) Turnaround.PartFailed(plant);
         if (plant.Batch is { } batch) SeeBatch(batch, stepBefore, finishedBefore);
@@ -1125,7 +1126,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         if (plant.Batch is { } batch)
         {
             if (batch.Now is { } step) text.AppendLine("PhobosPlant_BatchLine".Translate(step.label.Named("STEP"), ((float)StepRule.Share(batch.At)).ToStringPercent().Named("SHARE")).Resolve());
-            if (batch.Waiting is { } need) text.AppendLine(need.waits);
+            if ((batch.Waiting?.waits ?? ArcWaits) is { } waits) text.AppendLine(waits);
         }
         if (TwoWay is { } tank)
         {
@@ -1187,6 +1188,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         }
         ExposeHeat();
         ExposeEasing();
+        ExposeArc();
         ExposeDesk();
         Mending.ExposeData();
         Tending.ExposeData();

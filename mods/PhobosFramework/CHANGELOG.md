@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1045.0] - 2026-12-31 - Draft
+
+The kit for the arc furnace, the forging press and what comes from it: this mod's part of slice hm-s8.2, slice hm-s8.3 and slice hm-s8.4 (docs/development/machines-and-chemistry/arc-furnace-and-press.md), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press", with the owner's card on forged parts, "All of it now". Shares and hours are the agent's, authored, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Vehicles remember their forged parts.** One fitted in a repair, or used to build the vehicle, wears a third more slowly or half as fast, and the Health tab names it. D'thorga Chemistry's forging press makes them.
+- **Generator halls remember their crankshafts.** With forged ones, the main bearings wear more slowly, and the hall says how many it has.
+- **A great shaft**, 140 kg, pressed in one piece and rolled by a gang. It is made at the forging press, or bought.
+- **Some stages can be built in two ways.** A button on the building chooses, until work on that stage begins, and what was already brought is set down beside it.
+
+### For modders
+
+- **A stage takes otherCost**, and PhobosOtherStageBillDef gives its other way by roles. The guide to ships in a dock shows both.
+- **CompProperties_PhobosForged** on an item lets the forging press mark it, and vehicles fitted with it then remember it.
+- **A plant's heater takes strikes**, the kilowatts its power line must have to spare before it starts.
+
+### Save compatibility
+
+- Safe to update mid-game. A ship or building already begun keeps the way it was started. Before going back, use up or sell great shafts; vehicles and halls then forget which parts were forged.
+
 ## [0.1044.0] - 2026-12-31 - Draft
 
 Two openings in the kit for lines across the world map, for D'thorga Industry's conveyor and gas works: this mod's part of slice hm-s10.4 and slice hm-s10.7 (docs/development/world/open-cut.md, HM382 to HM385), on the owner's go of 31 Dec 2026. Nothing changes in play without those mods. No setting is added, removed or given a new default.

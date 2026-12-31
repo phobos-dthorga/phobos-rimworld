@@ -52,6 +52,8 @@ public class PlantSoundTests
             (PlantRun run, PlantSoundRun sounds) = Heard(plant);
             int loop = ShippedPlants.Sounds[plant].FindIndex(sound => sound.kind == PlantSoundKind.Works);
             Go(plant, run, sounds, 48);
+            // One that goes in batches may be between two of them: the arc furnace pours and sets with its arc out.
+            for (double more = 0; more < 24 && sounds.Work(loop) <= 0; more += Look) Go(plant, run, sounds, Look);
             Assert.True(sounds.Work(loop) > 0, plant);
             Assert.True(sounds.PoweredWork() && sounds.StopsWithPower(loop), plant);
             Go(plant, run, sounds, 0.2, power: false);

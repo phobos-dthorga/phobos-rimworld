@@ -4,6 +4,20 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-31 - Draft
+
+Needs D'thorga Framework 0.1045.0. The great boat with forged rings and shafts: this mod's part of slice hm-s8.4 (docs/development/machines-and-chemistry/arc-furnace-and-press.md), on the owner's go of 31 Dec 2026: "Heavy parts, arc furnace, press". The figures are the agent's, for the owner to revise: by the bills tool her person-days fall from 293 to 271, of which benches from 123 to 101, and her steel from 10,280 to 10,160. No setting is added, removed or given a new default.
+
+### Added
+
+- **She can be built with forged hull rings and great shafts**, from D'thorga Chemistry's forging press. Four rings stand in for six of her hull sections and all eight bulkhead rings, and two great shafts for her two shaft sets. It saves about 22 days at the benches.
+- **You choose the way with a button on her frame**, until work on the stage begins. A boat laid down now starts with the forged way where a press can make the rings, and the old way stays.
+- **Shipyards sell hull rings**, for a colony with no press.
+
+### Save compatibility
+
+- Safe to update mid-game. A boat already begun keeps its stages and everything brought. Before going back, finish the stage under way and use up or sell hull rings.
+
 ## [0.48.0] - 2026-12-31 - Draft
 
 A lesson on running the great submarine: this mod's part of slice wz-s6 and slice wz-s7 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

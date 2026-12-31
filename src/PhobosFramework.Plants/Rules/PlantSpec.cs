@@ -179,6 +179,11 @@ public class DeviceSpec
     public double feedPerKwh;
     /// <summary>Wall: what it lets go to the air goes outdoors and warms no room: steam blown off.</summary>
     public bool outdoors;
+    /// <summary>
+    /// Heater: an arc that has to be struck (Framework 0.1045.0; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM306): the kilowatts its power line
+    /// must have to spare before it starts. Struck, it burns on at whatever it is turned to; it goes out with the power, and is struck again. 0 for none. One a plant at most.
+    /// </summary>
+    public double strikes;
 }
 
 public class OutletSpec

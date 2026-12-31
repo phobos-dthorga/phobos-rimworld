@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Vehicle and generator parts from billet (Chemistry 0.42.0, slice hm-s8.4; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM318), while Vehicle Framework is active.
+       The same items as the parts bench makes, marked as forged: about a third less steel by weight, less work, and they wear more slowly. -->
+  <RecipeDef>
+    <defName>PhobosChemistry_ForgeCrankshafts</defName>
+    <label>forge 2 generator crankshafts</label>
+    <description>Press one billet into two generator crankshafts. They wear a generator hall more slowly than ones cut from bar.</description>
+    <jobString>Forging generator crankshafts.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+    <workAmount>3500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosFramework_GeneratorCrankshaft>2</PhobosFramework_GeneratorCrankshaft></products>
+    <researchPrerequisites><li>PhobosResearch_Forging</li><li>PhobosResearch_GeneratorHall</li></researchPrerequisites>
+    <recipeUsers><li>PhobosChemistry_ForgingPress</li></recipeUsers>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>PhobosChemistry_ForgeDrivetrainKits</defName>
+    <label>forge 2 drivetrain kits</label>
+    <description>Press three billets into the shafts and gears of two drivetrain kits. They wear a third more slowly once fitted.</description>
+    <jobString>Forging drivetrain kits.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+    <workAmount>8000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>16</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li><li>ComponentIndustrial</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosVehicles_DrivetrainKit>2</PhobosVehicles_DrivetrainKit></products>
+    <researchPrerequisites><li>PhobosResearch_Forging</li><li>PhobosResearch_VehicleParts</li></researchPrerequisites>
+    <recipeUsers><li>PhobosChemistry_ForgingPress</li></recipeUsers>
+    <skillRequirements><Crafting>7</Crafting></skillRequirements>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>PhobosChemistry_ForgeGearboxes</defName>
+    <label>forge 4 reduction gearboxes</label>
+    <description>Press three billets into the shafts and gears of four reduction gearboxes. They wear a third more slowly once fitted.</description>
+    <jobString>Forging reduction gearboxes.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+    <workAmount>16000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>80</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>32</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li><li>Plasteel</li><li>ComponentIndustrial</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosVehicles_ReductionGearbox>4</PhobosVehicles_ReductionGearbox></products>
+    <researchPrerequisites><li>PhobosResearch_Forging</li><li>PhobosResearch_Turbines</li></researchPrerequisites>
+    <recipeUsers><li>PhobosChemistry_ForgingPress</li></recipeUsers>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>PhobosChemistry_ForgeActuators</defName>
+    <label>forge 5 hydraulic actuators</label>
+    <description>Press two billets into the cylinders and rods of five hydraulic actuators. They wear a third more slowly once fitted.</description>
+    <jobString>Forging hydraulic actuators.</jobString>
+    <workerClass>Phobos.Framework.Bills.RecipeWorker_PhobosNoted</workerClass>
+    <workerCounterClass>Phobos.Framework.Plants.RecipeWorkerCounter_PhobosForging</workerCounterClass>
+    <workAmount>8000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>PhobosSteelBillet</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>15</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>PhobosSteelBillet</li><li>ComponentIndustrial</li></thingDefs></fixedIngredientFilter>
+    <products><PhobosVehicles_HydraulicActuator>5</PhobosVehicles_HydraulicActuator></products>
+    <researchPrerequisites><li>PhobosResearch_Forging</li><li>PhobosResearch_VehicleParts</li></researchPrerequisites>
+    <recipeUsers><li>PhobosChemistry_ForgingPress</li></recipeUsers>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+  </RecipeDef>
+</Defs>

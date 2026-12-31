@@ -10,5 +10,8 @@
     <li IfModActive="dubwise.rimefeller">Mods/Rimefeller</li>
     <!-- 0.36.0: D'thorga Industry's brown coal and briquettes, burnt in the works boiler. -->
     <li IfModActive="PhobosDthorga.Industry">Mods/Industry</li>
+    <!-- 0.42.0: vehicle and generator parts, and the submarine's hull rings, at the forging press. -->
+    <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework</li>
+    <li IfModActive="PhobosDthorga.Submarines">Mods/Submarines</li>
   </v1.7>
 </loadFolders>
