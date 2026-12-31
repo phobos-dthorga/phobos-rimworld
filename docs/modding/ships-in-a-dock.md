@@ -184,6 +184,9 @@ its parent:
         <!-- Ten rows, the gate's own row included: nine are left for a hull. -->
         <basinLength>10</basinLength>
         <floorTerrain>PhobosVehicles_DockFloor</floorTerrain>
+        <otherFloors>
+          <li>PhobosVehicles_DockFloorSetIn</li>
+        </otherFloors>
         <waterTerrain>PhobosVehicles_DockWater</waterTerrain>
         <pumpsBuiltIn>true</pumpsBuiltIn>
 ```
@@ -194,6 +197,7 @@ its parent:
 | --- | --- |
 | `basinLength` | The basin's rows, **the gate's own included** (49) |
 | `floorTerrain` | The floor every cell of the basin must have |
+| `otherFloors` | Floors that will do as well. Ours, `PhobosVehicles_DockFloorSetIn`, needs no digging: rock, floors and heavy bridges take it |
 | `waterTerrain` | The water laid over it while flooded: `temporary`, tagged `Water`, and with `destroysFloors` false. Ours suits any dock |
 | `pumpsBuiltIn` | The gate comes with its pumps (false). Otherwise they are a [building upgrade](../framework-modding.md#building-upgrades) that lists your gate and grants `PhobosDryDockPumps` |
 | `floodCellsPerHour`, `drainCellsPerHour` | How fast the pumps are (180 and 45). An upgrade may set a figure of the same name |

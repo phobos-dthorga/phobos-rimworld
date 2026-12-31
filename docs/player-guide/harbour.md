@@ -68,9 +68,16 @@ out, and be worked on out of the water. Any boat may use it.
 
 1. **Dig the basin** (**dug dock basin**) where the ground can be dug: soil, sand, gravel. No materials; many people can dig at once, a cell each.
 2. **Lay the dock floor** over the basin, and only there (1 [cement](cement.md) a cell).
+   **On rock, laid floors and heavy bridges, which cannot be dug, lay set-in dock floor instead of both** (3 steel and 2 cement a cell).
 3. **Set the dry dock gate** on the floor at the seaward end, facing the water. Every cell just beyond it must be water, or it
    cannot be placed. The dock is the gate's width, **11 cells**, and runs **49 cells** back from its seaward edge, its own two rows included.
 4. **Fit the dock pumps** to the gate, from its Upgrades window.
+
+**One dock may be part dug and part set in**, so drag set-in floor over whatever the shovels cannot take. Good to know before you do:
+
+- **It needs ground that carries heavy buildings.** The game's plain wooden bridge does not: take it up and build a heavy bridge there first.
+- **It takes the place of a floor already laid**, and that floor is not given back.
+- **A mod's concrete bridge laid as a floor is used up too.** Take the dock floor up again and you find what lay under the bridge.
 
 **Its gate takes five gate sections and its pumps two pump sets.** Make them at the vehicle parts bench, or buy them from a parts trader or a town
 with a shipyard (D'thorga Industry).
@@ -191,6 +198,6 @@ Every figure here (the work, the costs, the power and the rates) is a first choi
   **called**, **sailed for home** or **turned back**.
 - Moving about the harbour unmoored writes nothing.
 
-<!-- guide covers: PhobosVehicles_DryDockGate, PhobosVehicles_DockPumpSet, PhobosVehicles_DockGateSection, PhobosVehicles_DockBasin, PhobosVehicles_DockFloor, PhobosResearch_DryDocks at the-dry-dock -->
+<!-- guide covers: PhobosVehicles_DryDockGate, PhobosVehicles_DockPumpSet, PhobosVehicles_DockGateSection, PhobosVehicles_DockBasin, PhobosVehicles_DockFloor, PhobosVehicles_DockFloorSetIn, PhobosResearch_DryDocks at the-dry-dock -->
 <!-- guide covers: PhobosVehicles_MooringPost at the-mooring-post -->
 <!-- guide covers: PhobosVehicles_HarbourBoard at the-harbour-board -->

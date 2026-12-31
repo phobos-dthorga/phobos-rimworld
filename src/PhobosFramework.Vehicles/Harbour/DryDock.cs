@@ -38,6 +38,8 @@ public class PhobosDryDockExtension : DefModExtension
     public int basinLength = 49;
     /// <summary>The floor every basin cell must have before the dock may flood.</summary>
     public TerrainDef? floorTerrain;
+    /// <summary>Other floors a basin cell may have in its place (Framework 0.1049.0, YD35): ours is set into ground that cannot be dug. One basin may mix them.</summary>
+    public List<TerrainDef> otherFloors = new();
     /// <summary>The water laid over the floor while flooded: a temporary terrain tagged Water.</summary>
     public TerrainDef? waterTerrain;
     /// <summary>How fast the pumps flood and drain, in cells an hour, before any upgrade's figure of the same name.</summary>
@@ -49,6 +51,11 @@ public class PhobosDryDockExtension : DefModExtension
     public int largestLength, largestBeam;
     /// <summary>Whether the gate comes with its pumps (Framework 0.945.0). Otherwise they are an upgrade that grants <see cref="CompPhobosDryDock.Pumps"/>.</summary>
     public bool pumpsBuiltIn;
+
+    /// <summary>Whether this is a floor of the dock's: what a hull may lie on and the water may cover.</summary>
+    public bool IsFloor(TerrainDef terrain) => terrain == floorTerrain || otherFloors.Contains(terrain);
+    /// <summary>The dock's floors by name, for a refusal.</summary>
+    public string FloorNames => (floorTerrain == null ? otherFloors : otherFloors.Prepend(floorTerrain)).Select(static floor => floor.label).ToCommaListOr();
 
     /// <summary>The longest hull a basin of this shape takes, and the broadest.</summary>
     public int LongestHull(in DockBasin basin) => DryDockRule.LargestHull(largestLength, basin.length - basin.GateDepth);
@@ -142,8 +149,10 @@ public readonly struct DockBasin
         for (int column = 0; column < width; column++) yield return At(0, column) + facing.FacingCell;
     }
 
-    /// <summary>The mouth as one rectangle, for the way out to the open sea.</summary>
-    public CellRect MouthRect => CellRect.FromLimits(At(0, 0) + facing.FacingCell, At(0, width - 1) + facing.FacingCell);
+    /// <summary>The water straight out from the gate, as far as a hull of this beam needs to be clear of it: where her way out to the open sea starts. The
+    /// row against the gate alone never held a clear square for her, so every dock was told it had no way out (until Framework 0.1049.0).</summary>
+    public CellRect Approach(int beam) =>
+        CellRect.FromLimits(At(0, 0) + facing.FacingCell, At(0, width - 1) + facing.FacingCell * WaterwayRule.Needed(beam));
 }
 
 /// <summary>
@@ -269,7 +278,7 @@ public sealed class CompPhobosDryDock : ThingComp
                     flooded++;
                     continue;
                 }
-                if (terrain != shape.floorTerrain) floorMissing++;
+                if (!shape.IsFloor(terrain)) floorMissing++;
                 List<Thing> things = map.thingGrid.ThingsListAtFast(c);
                 for (int i = 0; i < things.Count; i++)
                 {
@@ -484,7 +493,30 @@ public sealed class CompPhobosDryDock : ThingComp
                 Seen.Note("vehicles.dry-dock.drained", parent, f.BasinCells + " cells",
                     values: new[] { new KeyValuePair<string, double>("flooded", f.FloodedCells), new KeyValuePair<string, double>("basin", f.BasinCells) });
         }
+        if (noted) NoteSetIn(f, flooding);
         VehicleSystemsMod.Logger.Debug($"{parent.LabelShort}: {(flooding ? "flooded" : "drained")}, {f.FloodedCells} of {f.BasinCells} cells water.");
+    }
+
+    /// <summary>Test row 4091: a dock filled or emptied whose floor is, in part or whole, one set into ground that cannot be dug, and how much of it stands on a bridge
+    /// or another foundation. The floor is read from under the water.</summary>
+    void NoteSetIn(DockFacts f, bool flooding)
+    {
+        string variant = flooding ? "flooded" : "drained";
+        if (Shape.otherFloors.Count == 0 || !Seen.Wants("vehicles.dry-dock.set-in", parent, variant)) return;
+        Map map = parent.Map;
+        int setIn = 0, onFoundation = 0;
+        foreach (IntVec3 c in Basin.basin)
+        {
+            if (!c.InBounds(map) || !Shape.otherFloors.Contains(map.terrainGrid.TerrainAtIgnoreTemp(map.cellIndices.CellToIndex(c)))) continue;
+            setIn++;
+            if (map.terrainGrid.FoundationAt(c) != null) onFoundation++;
+        }
+        if (setIn == 0) return;
+        Seen.Note("vehicles.dry-dock.set-in", parent, "a set-in floor", variant, new[]
+        {
+            new KeyValuePair<string, double>("setIn", setIn), new KeyValuePair<string, double>("onFoundation", onFoundation),
+            new KeyValuePair<string, double>("water", f.FloodedCells), new KeyValuePair<string, double>("basin", f.BasinCells),
+        });
     }
 
     void NoteRefused(DockRefusal refusal)
@@ -638,7 +670,7 @@ public sealed class CompPhobosDryDock : ThingComp
             PhobosDryDockExtension shape = Shape;
             DockBasin basin = Basin;
             int longest = shape.LongestHull(basin), broadest = shape.BroadestHull(basin);
-            (bool turns, bool getsOut) = Waterways.LookFrom(basin.MouthRect, longest, broadest, parent.Map);
+            (bool turns, bool getsOut) = Waterways.LookFrom(basin.Approach(broadest), longest, broadest, parent.Map);
             if (!turns) text.Append('\n').Append("PhobosHarbour_NoBasin".Translate(longest.Named("CELLS")).Resolve());
             if (!getsOut) text.Append('\n').Append("PhobosHarbour_NoWayOut".Translate(broadest.Named("BEAM")).Resolve());
         }
@@ -732,7 +764,7 @@ public static class DryDocks
         rect = dock.Basin.HullRect(ship.Beam, ship.Length)!.Value;
         foreach (IntVec3 c in rect)
         {
-            if (!c.InBounds(map) || map.terrainGrid.TerrainAt(c) != dock.Shape.floorTerrain) return "PhobosDryDock_LayFloor".Translate().Resolve();
+            if (!c.InBounds(map) || !dock.Shape.IsFloor(map.terrainGrid.TerrainAt(c))) return "PhobosDryDock_LayFloor".Translate().Resolve();
             if (((Thing?)c.GetEdifice(map) ?? c.GetFirstPawn(map)) is { } there) return "PhobosDryDock_LayBlocked".Translate(there.LabelShort.Named("THING")).Resolve();
         }
         return null;
@@ -803,7 +835,8 @@ public static class DryDocks
         if (basinCells.Count > 0) GenDraw.DrawFieldEdges(basinCells, BasinColour);
         if (walls.Count > 0) GenDraw.DrawFieldEdges(walls, Color.green);
         if (gaps.Count > 0) GenDraw.DrawFieldEdges(gaps, Color.red);
-        Waterways.DrawFrom(basin.MouthRect, shape.LongestHull(basin), shape.BroadestHull(basin), map);
+        int broadest = shape.BroadestHull(basin);
+        Waterways.DrawFrom(basin.Approach(broadest), shape.LongestHull(basin), broadest, map);
     }
 }
 
@@ -816,13 +849,19 @@ public static class DockIcons
     public static readonly Texture2D Stop = ContentFinder<Texture2D>.Get("UI/Commands/Halt");
 }
 
-/// <summary>Draws the basin while a gate is placed, and refuses a gate that opens onto no water.</summary>
+/// <summary>
+/// Draws the basin while a gate is placed, and refuses a gate that opens onto no water or stands off the dock's floor. The floor is asked for here, not by
+/// the gate's terrainAffordanceNeeded (Framework 0.1049.0, YD35): on a bridge or any other foundation the game reads what the foundation can carry and never
+/// the floor laid on it (GridsUtility.GetAffordances), so a gate asking for a dock floor could stand on none that lay on a bridge.
+/// </summary>
 public class PlaceWorker_PhobosDryDock : PlaceWorker
 {
     public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing? thingToIgnore = null, Thing? thing = null)
     {
         if (checkingDef is not ThingDef def || def.GetModExtension<PhobosDryDockExtension>() is not { } shape) return true;
         var basin = new DockBasin(GenAdj.OccupiedRect(loc, rot, def.size), rot, shape.basinLength);
+        foreach (IntVec3 c in basin.gate)
+            if (!c.InBounds(map) || !shape.IsFloor(map.terrainGrid.TerrainAt(c))) return "PhobosDryDock_PlaceNoFloor".Translate(shape.FloorNames.Named("FLOORS"));
         foreach (IntVec3 c in basin.Mouth())
             if (!c.InBounds(map) || !map.terrainGrid.TerrainAt(c).IsWater) return "PhobosDryDock_PlaceNoSea".Translate();
         return true;

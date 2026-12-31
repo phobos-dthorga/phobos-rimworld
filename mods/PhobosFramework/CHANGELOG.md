@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1049.0] - 2026-12-31 - Draft
+
+A dry dock may have more than one kind of floor: this mod's part of slice sub-yd-s10 (docs/development/archive/strategic-submarine-yard.md, YD35), on the owner's word of 31 Dec 2026. What it does in play is in D'thorga Vehicles 0.210.0. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A dry dock no longer says there is no room to turn and no way out where there is.** It looked for a ship's way out in the row of water touching its gate, where no ship fits. The blue square and the white line to the map's edge now show when you place or select the gate.
+
+### For modders
+
+- **A dock's gate can list otherFloors**, which do as well as its floorTerrain. Give it PhobosVehicles_DockFloorSetIn and your dock can stand on rock and heavy bridges.
+- **The place worker now asks for the dock's floor under the gate.** Give a gate with a parent of its own a terrainAffordanceNeeded of Heavy: on a bridge the game never asks the floor, so a gate that needs a dock floor's own affordance cannot stand there.
+
+### Save compatibility
+
+- Safe to update or go back mid-game, once D'thorga Vehicles' own notes are followed.
+
 ## [0.1048.0] - 2026-12-31 - Draft
 
 Smoke at home that makes people ill, for players who want it harsher: slice hm-s12.5 (docs/development/machines-and-chemistry/tall-things.md, HM500 to HM503), on the owner's word of 31 Dec 2026, "Add the harsher version behind a setting". Times, moods and harm are the agent's, authored, for the owner to revise. One setting is added.

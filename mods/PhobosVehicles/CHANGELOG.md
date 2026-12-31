@@ -4,6 +4,22 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.210.0] - 2026-12-31 - Draft
+
+A dry dock where nothing can be dug: slice sub-yd-s10 (docs/development/archive/strategic-submarine-yard.md, YD35), on the owner's word of 31 Dec 2026: "We need to do something, if at all possible, about building a dry-dock on what is at present, unbuildable ground". Its cost and work are the agent's, authored, for the owner to revise. Needs D'thorga Framework 0.1049.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Set-in dock floor**, in Motor pool: a dry dock's basin and floor in one, for rock, laid floors, concrete and heavy bridges over the water. It takes 3 steel and 2 cement a cell and no digging, and one dock may be part dug and part set in.
+
+### Changed
+
+- **The dry dock gate stands on either floor.** Placed off the dock's floor, it says which floors it needs.
+
+### Save compatibility
+
+- Safe to update mid-game: docks already built are as they were. Before going back, drain any dock that has set-in dock floor and take that floor up.
+
 ## [0.209.0] - 2026-12-31 - Draft
 
 A lesson for whoever flies a big aircraft, and a guide page for each research project: this mod's part of slice wz-s6 and slice wz-s7 (docs/development/screens-and-first-steps/wizard-guide-settings-audit.md), from the owner's cards of 31 Dec 2026. Its words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

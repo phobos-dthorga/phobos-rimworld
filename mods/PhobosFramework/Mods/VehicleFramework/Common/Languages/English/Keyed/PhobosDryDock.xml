@@ -54,5 +54,6 @@
   <PhobosDryDock_GateLost>{DOCK} is gone, and the water has run out of the dock with it.</PhobosDryDock_GateLost>
 
   <!-- Placing the gate -->
+  <PhobosDryDock_PlaceNoFloor>The whole gate must stand on the dock's floor: {FLOORS}.</PhobosDryDock_PlaceNoFloor>
   <PhobosDryDock_PlaceNoSea>The gate must open onto water: every cell just beyond it must be water.</PhobosDryDock_PlaceNoSea>
 </LanguageData>

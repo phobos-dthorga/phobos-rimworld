@@ -195,6 +195,28 @@ Read on 18 Dec 2026 with `scripts/query-code.py` in the game's 1.7 decompile and
 - **A save that holds the water after the mod is gone** would log an error, once for the Def, and load soil lying over the dock floor in the water's place (`ExposeTerrainGrid`), so the vehicle
   systems' removal sweep drains every dock first. The basin and floor, as terrains of the mod, become soil the same way, logged once.
 
+### On ground that cannot be dug (YD35, 31 Dec 2026)
+
+**Built: slice `sub-yd-s10`** (Framework 0.1049.0, D'thorga Vehicles 0.210.0). The owner, 31 Dec 2026 [O]: "We need to do something, if at all possible, about building a dry-dock on what is at present, unbuildable ground. Ground that is either too hard or
+artificial because it's for example, a steel bridge. I want to build my submarine but I currently cannot".
+
+- **Why it could not be built** [C]: the dug basin needs the game's `Diggable` affordance, which rock, floors and bridges lack; and the dock floor needs the basin.
+- **One floor in place of both** [A]: `PhobosVehicles_DockFloorSetIn`, needing `Heavy`, so rock, laid floors, concrete and heavy bridges take it. The
+  rock is broken out, or the deck cut through, and a watertight box set in, as real docks are blasted from rock or stand as caissons in water [I].
+- **It is layered, the dug basin is not** [C]: the game shows a foundation (a heavy bridge) over any terrain with nothing under it, so a basin that takes
+  the ground's place would lie hidden beneath the deck. A layered floor shows, and the dock's temporary water lies over it as over ours.
+- **The gate no longer asks for our affordance** [C]: on a foundation the game answers for the foundation alone (`GridsUtility.GetAffordances`), so no floor on
+  a bridge could give it. The gate needs `Heavy`, and its place worker asks for one of the dock's floors (`floorTerrain`, `otherFloors`).
+- **The way out was never found, at any dock** [C, found 31 Dec 2026 when the owner asked whether a spot reached the open ocean]: the look began in the one row
+  against the gate, which has no clear square for any hull over 2 wide. It begins now as far out as her beam needs (`DockBasin.Approach`).
+- **Figures** [A]: 3 steel, 2 cement and 1,800 work a cell, against 1 cement and 1,300 work dug and floored. A whole basin of 539 cells takes 1,617 steel and
+  1,078 cement [sum]. The digging is what the goods replace.
+- **The four questions:** it lets a colony on rock or on decks over the sea have a dock; it stops nothing; it changes steel and cement for digging; and
+  nobody new notices.
+- **Left as it is**: the plain wooden bridge carries only light things, and shallow water none, so a heavy bridge goes there first (card `yd-set-in-shallows`).
+- **A concrete bridge that is a floor, not a foundation** (as one Workshop mod's is), is replaced by any floor laid on it [C]: taken up, ours leaves what
+  lay below. That is how that bridge works, not something ours changes.
+
 ## The second slice: her stages (18 Dec 2026)
 
 **Built: YD3, YD5's first four stages, YD7 and YD10** (Framework 0.778.0 for the code, in the core's `Buildings/StagedBuild.cs` and

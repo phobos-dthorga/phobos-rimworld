@@ -61,6 +61,17 @@ public class WaterwayRuleTests
         Assert.Null(WaterwayRule.WayOut(c, w, h, new[] { start }, WaterwayRule.Needed(2)));
     }
 
+    /// <summary>A dock's gate is closed cells, so the row against it never has room for a hull: the way out starts as far out as her beam needs.</summary>
+    [Fact]
+    public void AWayOutStartsClearOfTheGateNotAgainstIt()
+    {
+        var (open, w, h) = Grid(Enumerable.Repeat(".............", 12).Prepend("#############").ToArray());
+        int[] clearance = WaterwayRule.Clearance(open, w, h);
+        int need = WaterwayRule.Needed(9);
+        Assert.Null(WaterwayRule.WayOut(clearance, w, h, Enumerable.Range(w + 1, 11), need));
+        Assert.NotNull(WaterwayRule.WayOut(clearance, w, h, Enumerable.Range(1, need).SelectMany(row => Enumerable.Range(row * w + 1, 11)), need));
+    }
+
     [Fact]
     public void APennedBoatHasNoWayOut()
     {

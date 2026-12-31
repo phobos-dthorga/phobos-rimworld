@@ -31,6 +31,27 @@
    "why": "The chains, the alert and the launch window all warn before a fight, and each slide comes from a burn that really happened. But I have not seen how often they come, and you will.",
    "from": "docs/development/space/secured-aboard.md",
    "asked": "2026-12-30"
+  },
+  {
+   "id": "yd-set-in-shallows",
+   "question": "Should set-in dock floor also go straight into shallow water and onto plain wooden bridges?",
+   "context": "Set-in dock floor is laid on rock, floors, concrete and heavy bridges. Shallow water and the game's plain wooden bridge carry nothing heavy, so today you build a heavy bridge there first (14 steel a cell) and lay the dock floor on it.",
+   "options": [
+    {
+     "id": "as-built",
+     "label": "As built: a heavy bridge first",
+     "detail": "Nothing changes. A dock out in the shallows costs a heavy bridge as well."
+    },
+    {
+     "id": "straight-in",
+     "label": "Straight into the shallows too",
+     "detail": "The box is sunk onto the sea bed with no bridge under it, for more cement a cell. Plain wooden bridges take it as well."
+    }
+   ],
+   "lean": "as-built",
+   "why": "Your decks are mostly heavy or concrete bridge already, so it works for you today. The shallows would need a second floor or a change to the game's water, for a saving few would notice.",
+   "from": "docs/development/archive/strategic-submarine-yard.md",
+   "asked": "2026-12-31"
   }
  ]
 }

@@ -386,7 +386,7 @@ public static class Waterways
         Ask(MooringBerths.Rect(post, facing, length, beam), length, beam, map, notePost: true);
 
     /// <summary>
-    /// The same from any strip of water a boat sets out from (Framework 0.773.0): a dry dock's mouth, beyond its gate. Not noted as the post's
+    /// The same from any stretch of water a boat sets out from (Framework 0.773.0): what lies beyond a dry dock's gate, deep enough to hold a clear square of her beam. Not noted as the post's
     /// waterway, since no post is asked about.
     /// </summary>
     public static (bool turns, bool getsOut) LookFrom(CellRect starts, int length, int beam, Map map) => Ask(starts, length, beam, map, notePost: false);

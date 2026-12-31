@@ -36,6 +36,9 @@
         <!-- Ten rows, the gate's own row included: nine are left for a hull. -->
         <basinLength>10</basinLength>
         <floorTerrain>PhobosVehicles_DockFloor</floorTerrain>
+        <otherFloors>
+          <li>PhobosVehicles_DockFloorSetIn</li>
+        </otherFloors>
         <waterTerrain>PhobosVehicles_DockWater</waterTerrain>
         <pumpsBuiltIn>true</pumpsBuiltIn>
         <floodCellsPerHour>50</floodCellsPerHour>

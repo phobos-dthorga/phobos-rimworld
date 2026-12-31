@@ -1671,6 +1671,16 @@
       ]
     },
     {
+      "id": "sub-yd-s10",
+      "name": "A dry dock on ground that cannot be dug: set-in dock floor for rock, floors and heavy bridges",
+      "touches": ["src/PhobosFramework.Vehicles/Harbour/DryDock.cs", "mods/PhobosVehicles/Defs/Phobos/Vehicles/Harbour/DryDock.xml"],
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "We need to do something, if at all possible, about building a dry-dock on what is at present, unbuildable ground"},
+      "after": ["sub-yd-s1"],
+      "rows": ["YD35"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.1049.0"}, {"mod": "D'thorga Vehicles", "version": "0.210.0"}]
+    },
+    {
       "id": "sub-so-s1",
       "name": "Buy the missile boat a close friend has, for 105,000 silver: who sells, the order window, collecting her at their town, what the seller knows, treaties, their ledger (Part M)",
       "touches": [
