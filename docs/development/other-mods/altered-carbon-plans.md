@@ -3,7 +3,7 @@
 **Status (31 Dec 2026):** the first is being built. **sv-s2** (who a person is): steps 1 to 10 of 11 are built (Framework 0.1033.0), and
 change nothing in play yet; next is step 11, the tie-in. **Has its go, after sv-s2:** sv-s3 (life support), sv-s4 (casts on our links), sv-s6 (the
 stack beacon) and sv-s19 (asking a captured mind). sv-s20 (the trial sleeve) comes with fc-s12. **Waits on:** sv-s7 (backup by link)
-has "not yet"; sv-s21 is a sketch. **Built elsewhere:** stacks fitted by the doctors ([its record](../medical/stacks-and-standing-care.md), SV139 on).
+has "not yet"; sv-s21 is a sketch. **Elsewhere:** [stacks fitted by the doctors](../medical/stacks-and-standing-care.md); [the dead brought back](../medical/the-dead-brought-back.md).
 
 **The owner's go to plan** [O], card `sv-first-steps`, 27 Dec 2026: "All six picks, each planned". **The go to build is each slice's own card**, below.
 
@@ -248,7 +248,7 @@ after its charge controller) carries either of them with some to spare. [A: arit
 | SV96 | **A casket keeps its sleeper under** | Their stasis ends when the power does. Our one small patch answers "still powered" while the battery carries it | Asked for each person in such a casket | None |
 | SV97 | **Hours left, said early** | One alert, "Life support on battery", names each machine, the battery's hours and the day of grace after them. **Life support is never shed** (the shared rule): the battery warns and gives all it has | A count on the rare tick | None |
 | SV98 | **The casket bay** (SV45) | A fitting for a vehicle that has the litter kit: one litter place becomes a powered bay for a sleeve or a sleeper, on the house battery and kept for life while occupied. Card `sv3-bay` | As the litters | Low: the sleeper wakes sick if the battery dies, after a warning |
-| SV99 | **A bay is loaded by order** | An empty sleeve is carried to a bay only when told. The litter's "take casualties aboard" already passes it over (`EmptyBodies.IsEmpty`, Framework 0.914.1). **Triage and care learn to do the same** [A]: today they count a sleeve once a rescue has made it a guest | One question for each guest they look at | None |
+| SV99 | **A bay is loaded by order** | An empty sleeve is carried to a bay only when told. The litter's "take casualties aboard" already passes it over (`EmptyBodies.IsEmpty`, Framework 0.914.1). **Triage and care learn to do the same** [A]: today they count a sleeve once a rescue has made it a guest. **Whichever of this and [the dead brought back](../medical/the-dead-brought-back.md) (`sv-s24.2`) is built first makes that part** | One question for each guest they look at | None |
 | SV100 | **A dose reaches people inside things** (SV36, corrected) | A radiation burst or a strike's dose counts people held in any standing container: caskets, gestators, the game's own cryptosleep caskets. The steel lets through nine tenths [A]; a roof or a mountain counts as it does for anybody | One look over the map's containers at each burst, nothing otherwise | Low. **For every player, not only theirs**, under the radiation settings that exist |
 
 ### How the parts meet their code [C]

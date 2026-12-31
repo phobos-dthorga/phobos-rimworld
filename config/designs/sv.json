@@ -6,7 +6,9 @@
   "records": [
    "docs/development/other-mods/altered-carbon-tie-ins.md",
    "docs/development/other-mods/altered-carbon-plans.md",
-   "docs/development/medical/stacks-and-standing-care.md"
+   "docs/development/medical/stacks-and-standing-care.md",
+   "docs/development/medical/care-sheet.md",
+   "docs/development/medical/the-dead-brought-back.md"
   ]
  },
  "slices": [
@@ -495,22 +497,110 @@
   },
   {
    "id": "sv-s24",
-   "name": "The dead brought back by standing order: who, sleeves kept ready, which sleeve, never two of one person",
-   "state": "sketch",
+   "name": "The dead brought back by standing order: the stack out with care, a body found, the operation, and their own life handed back",
+   "state": "firm",
    "after": [
-    "sv-s2",
     "sv-s26"
    ],
    "waits": [
-    "a plan of its own and the owner's go"
+    "the owner's go: card sv-back-go"
    ],
    "rows": [
-    "SV28",
-    "SV149-SV154",
-    "SV158"
+    "SV167-SV183"
    ],
-   "touches": [
-    "record: docs/development/medical/stacks-and-standing-care.md"
+   "pieces": [
+    {
+     "id": "sv-s24.1",
+     "name": "Who comes back, the note kept at death, the stack taken out with care, and the promised body kept safe",
+     "rows": [
+      "SV167-SV170"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "src/PhobosFramework/Health/NeuralStacks.cs",
+      "src/PhobosFramework.Plants/Rendering/CompPhobosRenderer.cs",
+      "src/PhobosPatches.AlteredCarbon/StacksKeptFromTheRipper.cs",
+      "record: docs/development/medical/the-dead-brought-back.md"
+     ]
+    },
+    {
+     "id": "sv-s24.2",
+     "name": "A body found, the operation, one list of promises, never two of one person, their life handed back, and what the player hears",
+     "rows": [
+      "SV171",
+      "SV173-SV175",
+      "SV181",
+      "SV183"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "src/PhobosFramework/Health/",
+      "record: docs/development/other-mods/altered-carbon-plans.md",
+      "record: docs/development/medical/the-dead-brought-back.md"
+     ],
+     "after": [
+      "sv-s24.1",
+      "sv-s2.3"
+     ]
+    },
+    {
+     "id": "sv-s24.3",
+     "name": "What they feel about having died, what those who love them feel, and what dying often does",
+     "rows": [
+      "SV176-SV178"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/the-dead-brought-back.md"
+     ],
+     "after": [
+      "sv-s24.2"
+     ]
+    },
+    {
+     "id": "sv-s24.4",
+     "name": "Empty sleeves kept ready, and the switch on each gestator",
+     "rows": [
+      "SV179",
+      "SV180"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/the-dead-brought-back.md"
+     ],
+     "after": [
+      "sv-s24.2"
+     ]
+    },
+    {
+     "id": "sv-s24.5",
+     "name": "A fallen stranger's body mended into a sleeve, a setting off at first",
+     "rows": [
+      "SV172"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/machines-and-chemistry/works-grim-side.md",
+      "record: docs/development/medical/the-dead-brought-back.md"
+     ],
+     "after": [
+      "sv-s24.2"
+     ]
+    },
+    {
+     "id": "sv-s24.6",
+     "name": "Triage treats the one with no stack first",
+     "rows": [
+      "SV182"
+     ],
+     "touches": [
+      "src/PhobosMedical/",
+      "record: docs/development/medical/the-dead-brought-back.md"
+     ],
+     "after": [
+      "sv-s24.2"
+     ]
+    }
    ]
   },
   {
@@ -519,7 +609,7 @@
    "state": "sketch",
    "after": [
     "sv-s4",
-    "sv-s24"
+    "sv-s24.4"
    ],
    "waits": [
     "a plan of its own and the owner's go"

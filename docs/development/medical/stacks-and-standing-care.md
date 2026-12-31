@@ -1,9 +1,9 @@
 # Neural stacks fitted by the doctors, and care that runs itself (30 Dec 2026)
 
-**Status (30 Dec 2026):** `sv-s23` is built in D'thorga Medical 0.59.0: the doctors fit empty neural stacks from Altered Carbon 2 in the
+**Status (1 Jan 2027):** `sv-s23` is built in D'thorga Medical 0.59.0: the doctors fit empty neural stacks from Altered Carbon 2 in the
 living people of the groups the player ticks. Medical 0.60.0 lets one care button set many people.
-[The care sheet](care-sheet.md) (`sv-s26`) has its own record. **Two sketches, none with a go:** the dead brought back by standing
-order (`sv-s24`), and casting bodies (`sv-s25`). Rows 3931 to 3937 and 3950 to 3953 wait for the owner.
+[The Healthcare page](care-sheet.md) (`sv-s26`) and [the dead brought back](the-dead-brought-back.md) (`sv-s24`) have their own records. **One
+sketch is left, with no go:** casting bodies (`sv-s25`). Rows 3931 to 3937 and 3950 to 3953 wait for the owner.
 
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal, for the owner to revise; **[C]** read in the code or Defs
 of ours or of the other mod on 30 Dec 2026. The rows follow [the Altered Carbon 2 plans](../other-mods/altered-carbon-plans.md) (SV138).
@@ -95,7 +95,7 @@ chance of success it asks for (85% to start), and that nobody hurt is operated o
 
 ## The sketches
 
-**No go for any of them.** Each is a shape to choose from, with what is honest about it. By card on 30 Dec 2026 the owner chose which
+**No go for any of them on this page.** Each is a shape to choose from, with what is honest about it. By card on 30 Dec 2026 the owner chose which
 plan comes next: **the care sheet** [O]. Not chosen now: the dead brought back · casting bodies · none.
 
 ### One care sheet for the whole colony (`sv-s26`)
@@ -106,30 +106,9 @@ what (SV147), and a number kept back for the player's own use (SV148). It comes 
 
 ### The dead brought back by standing order (`sv-s24`)
 
-**In one line:** someone of a chosen group dies, and the colony does the rest: the stack out, a sleeve found, the operation done.
-
-What the mod asks of the player today [C], as read in its code on 30 Dec 2026. **Five orders for each death:** mark the body for its
-stack to be taken; order a sleeve; open the gestator once it is grown; order the stack fitted, picking the sleeve; open the casket (not
-needed with a bed). Carrying the stack to a cache and the sleeve to a casket or bed is done by itself. **Then two chores**: their work
-priorities and their bed are lost. With 60 people and a bad raid, that is the burden.
-
-| Row | Idea [A] |
-| --- | --- |
-| SV149 | **Who comes back**: a tick for each group, off, and a choice on each person that wins either way. Anyone whose beliefs despise it stays dead |
-| SV150 | **Sleeves kept ready**: a number of empty ones to hold, grown to a design the player saved in the mod. This is stock like any other, so a large colony sets a number and forgets it |
-| SV151 | **Which body, in this order**: their own corpse made good in the gestator, then a copy of their old body, then a ready sleeve nearest it in race, sex and age. A body from [D'thorga Genomes](genomes.md) (GN42) would be a fourth way. Never one their beliefs object to. When none suits, they wait and the list says so. **One sleeve is promised to one person.** A corpse whose stack was taken has no head, and the gestator refuses it [C], so the first way means taking no stack out |
-| SV152 | **Only into an empty body**, checked when queued and again as the operation starts: the wrong body here is a death |
-| SV153 | **Never two of one person**: nobody is woken from a stack while they live, and only somebody the colony chose to keep is woken: never a stranger's stack, never a spare copy in store |
-| SV154 | **The bill is honest**: an ordinary sleeve takes about 22 days and 264 neutroamine by the mod's own figures [C], and the person wakes with its sleeve shock and feelings about a new body. A lost battle is still paid for, in time |
-| SV158 | **They get their life back**: work priorities, bed and what they remember are noted at death and given back. The mod loses all three [C] |
-| SV28 | **Triage knows about stacks**, moved here from `sv-s10`: with a stack and a body ready, somebody dying is tagged for their stack, and one with no stack is treated first. Changed by belief |
-
-**Two dangers read in the code** [C]. A living person picked by mistake is killed with no question asked, so emptiness is tested when the
-operation is queued and again as it starts. A plain surgery bill takes any mind from any cache, an enemy's too, so ours must name its stack.
-
-**What to be candid about** [A]: this takes the weight out of a death. For some colonies that is the point; for others it is the story
-gone. So it is off, and the group ticks matter more here than anywhere. **After** `sv-s2`, or each person brought back loses their radio
-licence and letters. **Best after** `sv-s26`, which gives it a page and a list to stand in.
+**Planned in full in a record of its own: [the dead brought back](the-dead-brought-back.md)** (1 Jan 2027), on the owner's word and four cards.
+The sketch it began from was SV149 to SV154, SV158 and SV28; SV167 to SV183 take their place. One of its ideas was wrong: **nobody with a stack can have
+their own body mended today**, so a careful operation that leaves the head on comes first there.
 
 ### Casting bodies (`sv-s25`)
 
@@ -145,7 +124,7 @@ one person can order it.
 | SV156 | **A body for each task**: a strong one kept by the mine, a quick one by the gate, chosen when somebody casts |
 | SV157 | **A person only by their button**, never by group |
 
-It needs `sv-s24`'s ready sleeves first, and pays off once casts ride our links (`sv-s4`).
+It needs the ready sleeves of `sv-s24.4` first, and pays off once casts ride our links (`sv-s4`).
 
 ### For a large economy
 

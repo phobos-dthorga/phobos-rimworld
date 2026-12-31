@@ -31,6 +31,70 @@
    "why": "The chains, the alert and the launch window all warn before a fight, and each slide comes from a burn that really happened. But I have not seen how often they come, and you will.",
    "from": "docs/development/space/secured-aboard.md",
    "asked": "2026-12-30"
+  },
+  {
+   "id": "sv-back-go",
+   "question": "The dead brought back, with Altered Carbon 2: how much of it shall be built first?",
+   "context": "You answered its four cards on 1 Jan 2027 and the design is written, in six pieces. Piece 1: you say who comes back, a good doctor takes the stack out with care and leaves the head on, and the body is kept safe. Piece 2: a body is found, the operation is done, and they get their priorities, bed and memories back. Pieces 3 to 6: what they feel about having died, sleeves kept ready, fallen strangers' bodies, and triage. Piece 2 waits for the small tie-in that knows whose mind a stack holds, which already has your go.",
+   "options": [
+    {
+     "id": "first-two",
+     "label": "Pieces 1 and 2, then look",
+     "detail": "The whole road from a death to somebody back at work. You see one death through in play before the rest is built."
+    },
+    {
+     "id": "first-three",
+     "label": "Pieces 1 to 3",
+     "detail": "The same, and what they and those who love them feel comes with it. More to try at once."
+    },
+    {
+     "id": "all",
+     "label": "All six",
+     "detail": "Sleeves kept ready, fallen strangers and triage too, one after another. The last two are easier to judge once you have seen the first."
+    },
+    {
+     "id": "one",
+     "label": "Piece 1 only",
+     "detail": "A good doctor can take a stack out with care, so a fresh body can be mended. You give the other orders by hand, as now."
+    },
+    {
+     "id": "not-yet",
+     "label": "Not yet",
+     "detail": "The design is kept as it is."
+    }
+   ],
+   "lean": "first-two",
+   "why": "Two pieces are the shortest thing that takes the work off you, and seeing one death through will show whether the rest is right.",
+   "from": "docs/development/medical/the-dead-brought-back.md",
+   "slices": ["sv-s24.1", "sv-s24.2"],
+   "asked": "2027-01-01"
+  },
+  {
+   "id": "sv-back-letgo",
+   "question": "Somebody has died and come back about three times in a few years. May they ask not to be brought back again?",
+   "context": "Part of what people feel about dying (piece 3 of the dead brought back). You chose mixed and strong feelings that wear on somebody who dies again and again. This is what that wearing comes to in the end.",
+   "options": [
+    {
+     "id": "ask",
+     "label": "They ask, and you decide",
+     "detail": "A letter in their own words. Say yes, and their answer becomes never. Say no, and they carry on with a heavier heart for a season."
+    },
+    {
+     "id": "decide",
+     "label": "They decide",
+     "detail": "Their answer becomes never by itself, with a letter. You can change it back, and they mind that a lot."
+    },
+    {
+     "id": "no",
+     "label": "No, only the feelings",
+     "detail": "The dread grows with each return and nobody ever asks."
+    }
+   ],
+   "lean": "ask",
+   "why": "It gives them a voice, and the last word stays yours. Somebody you keep bringing back against their wish is a story of its own.",
+   "from": "docs/development/medical/the-dead-brought-back.md",
+   "slices": ["sv-s24.3"],
+   "asked": "2027-01-01"
   }
  ]
 }

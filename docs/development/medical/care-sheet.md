@@ -246,8 +246,8 @@ logged once. **All of it lives in Medical**, its only user, until a second mod n
 ## Checked against the other designs
 
 - **[Gizmo crowding](../screens-and-first-steps/gizmo-crowding.md)** gains from `.5`: up to four buttons on each person become one.
-- **[The dead brought back](stacks-and-standing-care.md#the-dead-brought-back-by-standing-order-sv-s24)** and implants would each be a column,
-  with "waits for a body" and "short of" in the same list. Neither is built for here beforehand.
+- **[The dead brought back](the-dead-brought-back.md)** (`sv-s24`, planned 1 Jan 2027) is a column, "Brought back", with a list below it of who is
+  coming back. Implants would be another. Neither is built for here beforehand.
 - **Who is this person (`sv-s2`)**: a group and an answer belong to the mind, so both move to a new body with it.
 - **[Places that sleep](../world/places-that-sleep.md)**: a resting map's people are counted when it wakes, and the page says "resting" for it, never "nobody waits".
 

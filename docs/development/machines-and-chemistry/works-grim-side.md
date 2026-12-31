@@ -79,6 +79,9 @@ million bushels of "human and inhuman bones" landed at Hull [S].
   were its own, 8 otherwise. The trust ledger takes 20 for a desecration, and others who hear of it book a fifth. The paper prints it then.
   A witness who dies here, or joins the colony, tells nobody. The player is told by a letter whenever it gets out.
 - **A bill made before 0.44.0 has no tick**: it is removed and added again.
+- **A neural stack comes out first** (Framework 0.1060.0, 1 Jan 2027), with Altered Carbon 2, and lies beside the works: the person in it is not
+  bone. [The dead brought back](../medical/the-dead-brought-back.md), once built, has a bill pass over a body promised to somebody (SV170), and
+  is the second user of who-saw-it (SV172), so that code moves to the Framework's core then.
 
 **The decent way**: burial or cremation, which cost land, wood and a day; and animals for the works, which cost a herd. **The gain is
 speed and nothing else**: the meal is no better. **On beliefs** [A]: how each ideology sees it is the game's own matter for butchering
