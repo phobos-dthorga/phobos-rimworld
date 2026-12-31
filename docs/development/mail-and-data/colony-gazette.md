@@ -717,6 +717,8 @@ Every option offered is here; what was chosen is bold.
 
 **Linked from [research, letters and payback](research-letters-and-payback.md#what-each-other-record-gains)** (29 Dec 2026): **GZ28 governs the board** (RW29): each notice holds what its poster knows, with its age, and two towns may disagree honestly. The towns' digest (GZ29) would be read there. **The colony's own paper prints a pick of the board in each issue** [O, card `rw-board`, 29 Dec 2026: "Both", a live tab of the Mail and data window and the gazette]: each printed notice says its age, and the pick is as old as its issue. [Built in Signals and Society 0.590.0](research-letters-and-payback.md#rw-s5-the-board-signals-and-society-05900): two to six a page, kept in the issue's saved line as its ninth field. The towns' papers (GZ29) came in 0.617.0, whole, with no digest. The academy's pages (RW25) can go in them. The colony as a town's subject of study (RW7) reads only the facts GZ1 gathers.
 
+**Linked from [the stock market](../world/stock-market.md#checked-against-the-other-designs)** (31 Dec 2026, design only): papers print the price table and the odds; they leave out and never lie, so no false news moves a price (slices `sx-s4` and `sx-s8`).
+
 ## Status until 30 Dec 2026
 
 The opening as it stood before the records were sorted, kept for its history and its links.

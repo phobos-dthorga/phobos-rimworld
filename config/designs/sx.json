@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "sx",
+    "title": "A stock market, and betting on the world",
+    "records": [
+      "docs/development/world/stock-market.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "sx-s1",
+      "name": "Prices to watch: what a share in each town and faction is worth, in the replay tool and on a Market page in the Ledger; nothing can be bought yet",
+      "state": "firm",
+      "go": "waits",
+      "rows": [
+        "SX1",
+        "SX2",
+        "SX4"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs",
+        "tools/EconomyReplay/Program.cs",
+        "src/PhobosRadio/RadioMod.cs",
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s2",
+      "name": "Buy, sell and be paid through a credit union, with shares frozen in a war or a conquest and lost with a destroyed town",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sx-s1"
+      ],
+      "rows": [
+        "SX5",
+        "SX7-SX11",
+        "SX13",
+        "SX14"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/CreditUnion.cs",
+        "src/PhobosRadio/RadioMod.cs",
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s3",
+      "name": "What becomes of frozen shares: each fate an incident any storyteller may pick while its facts hold",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sx-s2"
+      ],
+      "rows": [
+        "SX12"
+      ],
+      "touches": [
+        "mods/PhobosRadioFramework/Common/Defs/Radio/",
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s4",
+      "name": "Prices move on public news between quadrums, and large towns run exchanges for the towns round them",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sx-s2"
+      ],
+      "rows": [
+        "SX3",
+        "SX6",
+        "SX15"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs",
+        "src/PhobosRadio/Services/TownPapers/",
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s5",
+      "name": "Found out: a town's books show who sold before a strike, and what it costs when they know the strike was yours",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sx-s4"
+      ],
+      "rows": [
+        "SX16-SX18"
+      ],
+      "touches": [
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s6",
+      "name": "Betting against a town with borrowed shares, behind a setting that starts off",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sx-s5"
+      ],
+      "rows": [
+        "SX19",
+        "SX20"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/CreditUnion.Loans.cs",
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s7",
+      "name": "Shares in your own colony",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sx-s2"
+      ],
+      "pieces": [
+        {
+          "id": "sx-s7.1",
+          "name": "Selling a part of the colony, what its holders are paid, and what they ask",
+          "rows": [
+            "SX21-SX24"
+          ]
+        },
+        {
+          "id": "sx-s7.2",
+          "name": "Holders with real power over the colony, behind a setting that starts off",
+          "rows": [
+            "SX25"
+          ]
+        }
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/CreditUnion.cs",
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s8",
+      "name": "Betting on the world's fortunes, on wars and sieges, and on your own colony, from a shared pool",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sx-s1"
+      ],
+      "rows": [
+        "SX26-SX31"
+      ],
+      "touches": [
+        "src/PhobosRadio/Services/CreditUnion.cs",
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s9",
+      "name": "The betting habit: colonists bet a little, some come to harm, and they can be helped",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "sx-s8"
+      ],
+      "rows": [
+        "SX33-SX36"
+      ],
+      "touches": [
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s10",
+      "name": "Bets on people's lives, behind a setting that starts off",
+      "state": "sketch",
+      "after": [
+        "sx-s5",
+        "sx-s8"
+      ],
+      "waits": [
+        "a plan of whose lives the game truly follows: no faction leader has health of their own today"
+      ],
+      "rows": [
+        "SX32"
+      ],
+      "touches": [
+        "record: docs/development/world/stock-market.md"
+      ]
+    },
+    {
+      "id": "sx-s11",
+      "name": "Others invest too: factions hold shares in one another and in halls, Amortis first",
+      "state": "sketch",
+      "after": [
+        "sx-s2"
+      ],
+      "waits": [
+        "Amortis as a faction (hm-s20), and a plan of whether it makes a war dearer to start"
+      ],
+      "rows": [
+        "SX1"
+      ],
+      "touches": [
+        "record: docs/development/world/stock-market.md"
+      ]
+    }
+  ]
+}

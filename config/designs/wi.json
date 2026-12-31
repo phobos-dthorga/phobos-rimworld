@@ -650,7 +650,8 @@
       "name": "Dealings: offers, shares, undercutting, the kits' other users",
       "state": "sketch",
       "after": [
-        "rw-s1"
+        "rw-s1",
+        "sx-s2"
       ],
       "waits": [
         "IN48 reads trade calls from the traffic ledger once si-s1 is built (docs/development/signals-and-defence/signals-intelligence-slices.md): it adds the halls' orders as one more kind, never a second way to hear trade"

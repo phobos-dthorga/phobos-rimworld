@@ -413,7 +413,8 @@ For the owner to pick over; none is in a slice.
    [world-industry-slice-4.md](../archive/world-industry-slice-4.md) (the owner's go, 23 Dec 2026; piece 1, the rule, is built).
 5. **Your halls** as ledgers, the four ways to found (IN33 to IN36, IN38, IN39), with each hall's workers and
    share set in the Ledger.
-6. **Dealings**: offers, shares, undercutting, the kits' other users (IN37, IN41, IN48 to IN54).
+6. **Dealings**: offers, shares, undercutting, the kits' other users (IN37, IN41, IN48 to IN54). A share in a hall uses
+   [the stock market's rule](stock-market.md#checked-against-the-other-designs) and its book of holders, so this comes after `sx-s2` (31 Dec 2026).
 7. **Visits** on a real map, with raids behind their setting (IN40), after farms on other tiles have proved the ledger-and-map way.
 
 ## Still to measure or read

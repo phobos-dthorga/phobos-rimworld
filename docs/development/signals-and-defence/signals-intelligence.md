@@ -604,6 +604,8 @@ stands with no source at all, and says so.
   own events and a list of its kinds of traffic.
 - **What stays RimWorld's**: the ears as buildings, satellites and vehicles; the desk; the mail.
 
+**Linked from [the stock market](../world/stock-market.md#d-knowing-first-and-being-found-out)** (31 Dec 2026, design only): news heard before it is public can be traded on (SX15), so the economic ear (SI40, slice `si-s15`) gains a use once `sx-s4` is built. Neither waits for the other.
+
 ## Status until 30 Dec 2026
 
 The opening as it stood before the records were sorted, kept for its history and its links.

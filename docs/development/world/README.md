@@ -9,7 +9,7 @@ The world map: towns with a history, trade, wars, industry, far places, weather,
 Part is built; each status says what is left.
 
 - [A living region](living-region.md) (4 Dec 2026): towns' radios, air, crossfire, traffic by land and sea. Built to LR53 and LR66, with gaps.
-- [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data. Slice 1, prices, stock and trips built; stock market not.
+- [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data. Slice 1, prices, stock and trips built.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4, 6 and 7's step 1 built.
 - [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason and stages; FA1 to FA124. All built but two sketches.
 - [World industry](world-industry.md) (17 Dec 2026): halls, mines and towns that act for themselves; IN1 to IN54. Slices 1 to 4 built.
@@ -25,6 +25,7 @@ Each waits for the owner's go unless its status says otherwise.
 
 - [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your people settle at its towns, NC1 to NC12. Design, answered.
 - [Where our mods keep the clock](storyteller-timers.md) (29 Dec 2026): 32 timers a storyteller could own, list `st`; the asks and the three threats are built.
+- [A stock market, and betting on the world](stock-market.md) (31 Dec 2026): shares in towns, factions and your colony; SX1 to SX36. Design, answered.
 - [World travel speeds](world-travel-speeds.md) (9 Dec 2026): land vehicles and boats at real speeds by road, ground, grade and load, WT1-WT9. Design only.
 - [The open cut and its dredger](open-cut.md) (30 Dec 2026): a coal pit, briquettes, fires, a town on the coal: HM370-HM399. Pit, works, fire built.
 - [From a pilot plant to a world works](scale-up.md) (30 Dec 2026): a home plant's figures, copied at any size: HM440-HM459. Designed.

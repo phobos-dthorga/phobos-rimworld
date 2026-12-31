@@ -2,7 +2,7 @@
 
 **Status (30 Dec 2026):** the measured economy is built; its later slices are partly built. **Built:** EC1 to EC7, EC20, the
 replay tool, and EC8, EC9 and EC12 through world industry. A raid's reason from hunger covers EC17. **Not built:** savings by
-output (EC10), RimPacts set by ours (EC11, EC13), a stock market (EC14), VTE (EC15), pay for help by means (EC16). **Waits on:**
+output (EC10), RimPacts set by ours (EC11, EC13), a stock market (EC14, [its own design](stock-market.md)), VTE (EC15), pay for help by means (EC16). **Waits on:**
 the owner's word; RimPacts is off in their game.
 
 **Where it came from:** the owner, 9 Dec 2026, answering the loan-interest card of [MD18](../mail-and-data/mail-and-data-connections.md#a-living-economy-the-owners-direction-9-dec-2026-not-designed-yet):
@@ -206,7 +206,7 @@ flowchart LR
 | EC11 | **RimPacts' economy set by ours**: at its quarter, its state follows our world verdict instead of its roll; its letters, prices and traders then tell the same story ([card](#the-owners-cards-9-dec-2026)) | **Stops** two economies disagreeing. **Noticed by** everything RimPacts' state moves | One by-name patch, once a quarter | Low. A setting, **on** where RimPacts is [A] |
 | EC12 | **Trips follow demand**: ground traffic between towns goes where there is something to sell and someone to buy, by EC1's figures, in place of the random trips (LR32) | **Lets** the traffic on your radar say where the money is. **Noticed by** whoever listens to the roads | Same as today's trips | None. Touches the living region's own rows: with that record, on the owner's word |
 | EC13 | **RimPacts' world events from real causes**: a famine only where harvests failed, a plague after real sickness or a strike, a golden age after a long boom ([card](#the-owners-cards-9-dec-2026)) | **Stops** a famine in a good year | By name, from EC2 | Low |
-| EC14 | **A stock market** ([card](#the-owners-cards-9-dec-2026)): shares in a faction's trade, priced from its measured output and recent growth, paying a share of real output; bought and sold through a credit-union account [A]. **Returns below the vanilla economy's**, as MD18's dividends (no loop that makes value from nothing) | **Lets** a colony bet on a neighbour's recovery. **Changes** what a peace or a war is worth to you. **Noticed by** the Ledger, the radio | One price a faction a quadrum | Moderate: silver can be lost in a recession. A setting, **on** [A, a moderate risk starts on] |
+| EC14 | **Designed in full on 31 Dec 2026, and changed: [a stock market](stock-market.md)** (shares in towns too, since a faction's hardly move). As first sketched: **a stock market** ([card](#the-owners-cards-9-dec-2026)): shares in a faction's trade, priced from its measured output and recent growth, paying a share of real output; bought and sold through a credit-union account [A]. **Returns below the vanilla economy's**, as MD18's dividends (no loop that makes value from nothing) | **Lets** a colony bet on a neighbour's recovery. **Changes** what a peace or a war is worth to you. **Noticed by** the Ledger, the radio | One price a faction a quadrum | Moderate: silver can be lost in a recession. A setting, **on** [A, a moderate risk starts on] |
 | EC15 | **VTE fed honestly** when it is active: our events become its news (as `TelescopeMarket` does), its companies' values follow our measured factions ([card](#the-owners-cards-9-dec-2026)) | **Stops** VTE's dice from contradicting ours | By name, as today's tie | Low |
 | EC16 | **What towns pay for help** (rewards for [help by radio](../archive/radio-help-and-favours.md), bounties) follows their means [A] | **Lets** a rich town pay well and a poor one ask a favour instead | From EC2 | None |
 | EC17 | **A raid gets its reason, never its being**: when the storyteller sends raiders from a faction in recession, the letter may say why ("their harvest failed twice") [A] | **Lets** a threat have a story. **Stops** nothing the storyteller chose | One line on a letter | None. The storyteller rule |
@@ -294,7 +294,7 @@ The agent's answer:
 2. **One economy with RimPacts**: EC11, then EC13.
 3. **Whole without RimPacts**: EC8 to EC10, EC16, EC18.
 4. **Trips by demand**: EC12, with the living region's record.
-5. **A stock market**: EC14.
+5. **A stock market**: EC14, now [a design of its own](stock-market.md) with its own slices (list `sx`), each waiting for the owner's go.
 6. **VTE, when switched on**: EC15. **Moving from RimPacts** (EC19) when the owner asks for the migration.
 
 ## As built: slice 1 (10 Dec 2026)

@@ -504,7 +504,7 @@ owner's word unless it says otherwise.
 | LB174 | GAT11: the radar plan display and the sky arc are still the radio's own, not in the UI kit ([record](archive/frameworks-to-gather-2026-12-06.md)) | Tools, tests and code | — | Open: A second mod that needs them |
 | LB175 | GAT4: older jumps of the camera move to the map kit ([record](archive/frameworks-to-gather-2026-12-06.md)) | Tools, tests and code | — | Open: each file being next touched |
 | LB176 | **A fault: a vehicle's real weight set by a loadout is ignored** in three places: what a sling can lift (`CompPhobosSling.cs`), a vehicle's parts bill (`VehicleBillDefs.cs`) and an upgrade's price (`UpgradePricing.cs`). Read in the code, not yet met in play | Framework | — | Open: A session to mend it |
-| LB178 | **Unbuilt designs that are on no slice list:** the living region, the living economy's rest, settling people, world travel speeds, the weather station and ground listening, the nuclear pulse's rest, and about ten rows of the submarine's people | All | — | Open: Each gets a list when next worked on |
+| LB178 | **Unbuilt designs that are on no slice list:** the living region, the living economy's rest (its stock market has list `sx`), settling people, world travel speeds, the weather station and ground listening, the nuclear pulse's rest, and about ten rows of the submarine's people | All | — | Open: Each gets a list when next worked on |
 
 ## Housekeeping (8 Nov 2026)
 
