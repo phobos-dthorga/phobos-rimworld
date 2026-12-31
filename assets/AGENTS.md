@@ -89,6 +89,16 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   camera instruction first in every prompt; each reference with a named role; bodies drawn empty (no cargo, crew, gear,
   damage or text: those are overlays or nothing); one correction per defect, then a change of approach; rejects archived
   with their reason; approved picks stay unless the owner reopens them.
+- **A huge building is drawn at 192 pixels a cell or more, as parts or as one picture** (owner, by cards of 31 Dec 2026, from two trials;
+  `docs/development/machines-and-chemistry/huge-pictures.md`):
+  - **192 pixels a cell is one and a half times the size it is drawn at up close**, as for vehicles ("1.5 times, as vehicles"). Ask for the original at that size
+    or larger; never scale it up.
+  - **Parts on one sheet, laid out by data** (`docs/modding/picture-layouts.md`), when something in it repeats, when it stands in stages or one part glows or
+    changes, or when it is longer than one picture holds at that size, about 20 cells. The parts of one machine may come from different tries.
+  - **One ordinary picture otherwise**, as for the cooling tower.
+  - **The parts are on trial with the blast furnace** ("We'll trial #A and see how that goes"): after the owner has seen it in play, ask whether this stands.
+- **A building on a pale slab is cut by colour alone** (`"ai_off": [1, 2], "soft": 80` in its `art_plan`): the background AI took the dark outline off every one of
+  the huge machines' slabs (31 Dec 2026). Zoom in on the edge of an export before showing the card.
 - Sounds are quiet, never alarming, and under the one volume setting. **Our vehicles get a full set** (owner, 10 Nov 2026: as rich as
   GTek's Oshkosh L-ATV, doors and all), and **every vehicle and machine of ours sounds like itself**: a sample is shared only where the same
   physical thing makes it (a switch, a fuel nozzle, a kit, a regulator, the dashboard). Engines, doors, brakes and working machinery are never

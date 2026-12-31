@@ -2,12 +2,12 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/HeavyParts/ShellRing.png",
   "source": "assets/phobos-chemistry/generated/heavy-parts-one/heavy-parts-one-1.png",
   "source_sha256": "1dfa1fac52c2fee3af166f25983822da0a1428eab3c3a34078c758f7ad304c6a",
-  "target_sha256": "2b8941d09ecdcf7048789943f75be4e26e361fab8fae5a46ecf03e6d253fff48",
+  "target_sha256": "6e3bb37c1dd4b385e0702bf959ff3e7c946808d03e891e4b00ad2c3762a6e193",
   "size": [
-    384,
-    384
+    576,
+    576
   ],
   "square": 1,
-  "date": "2026-12-31T17:03:26",
+  "date": "2026-12-31T17:51:51",
   "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
 }

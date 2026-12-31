@@ -2,7 +2,7 @@
 
 **Status (30 Dec 2026):** designed, nothing made; rows HM180 to HM229, slice hm-s14 in nine pieces. **Designed:** a charcoal
 retort, iron ore three ways, the furnace with its stoves and cast house, a campaign that must not go cold, supporting fuels, and
-two steelworks. **Waits on:** the furnace's picture trial (hm-s15.6), and the owner's go.
+two steelworks. **Waits on:** the owner's go; the pictures are made.
 
 **What this is:** the full design of the blast furnace chain in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM65 to HM70 and HM73 there). The owner
@@ -172,8 +172,11 @@ The owner is told of it in the reply that delivers it. Ore rock on new maps has 
 ## Pictures
 
 The furnace is the third trial of [picturing gargantuan things](huge-pictures.md) (HM91): drawn both ways, the owner picks, and
-the way picked is the one built. So **hm-s14.4 comes after hm-s15.6**. The retort, converter and hearth are ordinary pictures or
-small layouts. Each states its budget first (HM75).
+the way picked is the one built. **They picked the parts on 31 Dec 2026, on trial**: "We'll trial #A and see how that goes". The sheet is
+`Things/BlastFurnaceParts`, laid out by `assets/phobos-chemistry/layouts/BlastFurnace.xml`, and the whole is `Things/BlastFurnace`. hm-s14.4 adds the stages
+and the glow to its pieces. The retort (3 by 5), converter (5 by 5) and hearth (10 by 6) are ordinary pictures: `Things/CharcoalRetort`,
+`Things/SteelConverter` and `Things/OpenHearth`. All four have a cutaway of that name under `Cutaways/`, and the goods are under `Goods/`.
+Budgets: [huge-pictures.md](huge-pictures.md).
 
 ## Checked against the other designs
 

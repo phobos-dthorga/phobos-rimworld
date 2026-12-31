@@ -18,9 +18,9 @@
   ],
   "art_plan": {
    "item": "one membrane cell and one mercury cell, each repeated in rows by the layout (HM82), a rectifier, and the chlorine header",
-   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CellHall",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CellHallParts.png",
    "size": "1 by 2, 1 by 3, 2 by 2 and 4 by 1 cells",
-   "note": "parts of a layout; the busbars are a strip drawn by script",
+   "note": "parts of a layout, put on one sheet with a busbar drawn by script: draw_huge_sheets.py",
    "sheet": [
     2,
     2
@@ -94,7 +94,7 @@
     {
      "name": "BrineSaturator",
      "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BrineSaturator.png",
-     "size": 512,
+     "size": 576,
      "square": true
     }
    ],
@@ -241,8 +241,8 @@
   "art_plan": {
    "item": "the ball mill, 3 by 6",
    "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CementMill.png",
-   "size": "a 3 by 6 building; ships at 512 x 1024",
-   "pixels": 512,
+   "size": "a 3 by 6 building; ships at 576 x 1152",
+   "pixels": 576,
    "note": "its turning is a strip of light, drawn by script",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",
    "ai_off": [
@@ -341,8 +341,8 @@
   "art_plan": {
    "item": "the open hearth, 6 by 10, drawn lying: 10 wide and 6 high; its glow and smoke are drawn live",
    "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/OpenHearth.png",
-   "size": "a 10 by 6 building; ships at 1280 x 768",
-   "pixels": 768,
+   "size": "a 10 by 6 building; ships at 1920 x 1152",
+   "pixels": 1152,
    "aspect": "5:3",
    "note": "the chimney's mouth is empty",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines",

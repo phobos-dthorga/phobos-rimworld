@@ -2,12 +2,12 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BrineSaturator.png",
   "source": "assets/phobos-chemistry/generated/cell-hall-towers/cell-hall-towers-2.png",
   "source_sha256": "1647293c9d60cc5d535a64565967e7281cfc8e5247d4dea99fbaccd0c19371f9",
-  "target_sha256": "9da3a7a15cc3859bde596c551f77e1e052445e4a6e8135098ed52ccb6a77cfcb",
+  "target_sha256": "f9879adac63c6bc5b5f48b9eebb134693167e1a9013bea927fb4fc9b52f68fb6",
   "size": [
-    512,
-    512
+    576,
+    576
   ],
   "square": 3,
-  "date": "2026-12-31T17:03:27",
+  "date": "2026-12-31T17:51:51",
   "tool": "cut_sheet.py: one object of a sheet, by colour alone"
 }

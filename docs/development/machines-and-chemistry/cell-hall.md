@@ -2,7 +2,7 @@
 
 **Status (30 Dec 2026):** designed, nothing made; rows HM140 to HM179, slice hm-s7 in six pieces. **Designed:** salt and brine of
 our own, a membrane hall in two sizes, chlorine's handling and its two side works (bleach and hydrochloric acid), and the mercury
-hall with its harm to workers and its tally. **Waits on:** the owner's go, and paid pictures of one cell, a rectifier and a header.
+hall with its harm to workers and its tally. **Waits on:** the owner's go; the pictures are made.
 
 **What this is:** the full design of the cell hall in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM50 to HM61 and HM72 there). A hall of
@@ -139,6 +139,11 @@ One cell drawn once and repeated in rows by the layout of
 mercury cell, a rectifier, a header and the two small towers, two tries each. Its budget is stated by the budget tool (HM75)
 before any is asked for. The hall does not wait for the trials: it is the layout's natural first user, so **hm-s7.3 comes after
 hm-s15.3**.
+
+**Made on 31 Dec 2026**, all under D'thorga Chemistry's `Phobos/Chemistry/`: `Things/CellHallParts` holds the two cells, rectifier, header and a busbar drawn by
+script, with their places on the sheet in `assets/phobos-chemistry/layouts/CellHall.xml`. `Things/ChlorineAbsorber` and `Things/AcidBurner` are 2 by 2,
+`Things/BrineSaturator` 3 by 3, and `Cutaways/CellHall` is the window's. The goods are under `Goods/`, the spare membrane is `Things/Parts/CellMembrane`.
+Budget: [huge-pictures.md](huge-pictures.md).
 
 ## As built: turning down before flat (hm-s7.7, HM152)
 

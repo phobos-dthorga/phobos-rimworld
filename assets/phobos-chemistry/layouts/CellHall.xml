@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by assets/phobos-chemistry/draw_huge_sheets.py: CellHall's parts, to copy into its Def. -->
+<Defs>
+  <ThingDef>
+    <defName>PhobosChemistry_CellHall</defName>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/CellHallParts</texPath>
+        <sheetSize>(832,896)</sheetSize>
+        <parts>
+          <li><name>header</name><region>(8,8,768,215)</region><size>(4,1.121)</size></li>
+          <li><name>busbar</name><region>(8,240,768,60)</region><size>(4,0.312)</size></li>
+          <li><name>membraneCell</name><region>(8,316,180,384)</region><size>(0.939,2)</size></li>
+          <li><name>mercuryCell</name><region>(206,316,144,576)</region><size>(0.748,3)</size></li>
+          <li><name>rectifier</name><region>(368,316,384,307)</region><size>(2,1.6)</size></li>
+        </parts>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

@@ -22,7 +22,7 @@
   ],
   "art_plan": {
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines. Trial one, hm-s15.4 (huge-pictures.md, HM87)",
-   "ships_as": "local only: a part of the kiln's one sheet, laid out by data (HM82)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/RotaryKilnParts.png",
    "item": "the kiln's shell, 3 cells of it, repeated along its length",
    "size": "3 by 2.4 cells",
    "pixels": 512,
@@ -30,7 +30,8 @@
     1,
     2
    ],
-   "soft": 80
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026 (try 2)"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game sprite of ONE STRAIGHT PIECE OF A HUGE SMOOTH STEEL TUBE lying on its side, alone. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, steel, brick and concrete only; draw none of it. Image 2 is our own flat plan of this very thing: follow its outline, proportions, places and straight ends EXACTLY, and paint it in full detail in the finish of image 1.\n\nThe tube runs from left to right and fills about 90 percent of the canvas. It is a plain rectangle: its left and right ends are cut dead straight. Nothing else is in the picture: no supports, no rollers, no rings, no flanges, no ladder, no pipes, no ground. The steel is rolled plate, weathered grey warmed a little by rust, shaded as a long cylinder lit from above: one broad even pale band a third of the way down from its top edge, mid grey through the middle, darker along both long edges. The bands of light run perfectly straight and level from one end to the other and are exactly the same at both ends, so that the same piece can be set end to end with itself. ONE thin vertical welded seam crosses it exactly in the middle, with a row of small even rivets on each side of the seam. A second thin seam lies right at the left end. Every end of every tube, ring and band is ONE STRAIGHT VERTICAL LINE, as things lying flat look from straight above. There are no ovals and no curved ends anywhere, and no opening or inside of a tube can be seen.\n\nMaterials: weathered grey rolled steel plate, a little warm rust along the seams.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\n No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
@@ -61,7 +62,7 @@
   ],
   "art_plan": {
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines. Trial one, hm-s15.4 (huge-pictures.md, HM87)",
-   "ships_as": "local only: a part of the kiln's one sheet, laid out by data (HM82)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/RotaryKilnParts.png",
    "item": "a tyre on its rollers, and the girth gear with its pinion and motor",
    "size": "1.6 by 4 cells and 2.4 by 4 cells",
    "sheet": [
@@ -79,7 +80,8 @@
      "ships_as": "local",
      "size": 1024
     }
-   ]
+   ],
+   "picked": "by card in the session, 31 Dec 2026 (try 2)"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate TWO ORIGINAL game sprites side by side, two machine parts seen from straight above. Image 1 is our approved works boiler: match its camera, outline weight, shading, steel and concrete only; draw none of it. Image 2 is our flat plan of the LEFT object and image 3 our flat plan of the RIGHT object: follow their outlines and proportions EXACTLY and paint them in full detail.\n\nSquare canvas in 2 equal columns, one tall object centred in each, each about 88 percent of the canvas high, with wide clear white between them. Nothing joins them.\nLEFT: a KILN'S RIDING RING ON ITS ROLLERS: one tall upright band of very thick smooth bright steel, plain, running from near the top to near the bottom, shaded like a cylinder seen from above, pale a third of the way down and darker at both ends. At its top end and at its bottom end it rests on a short wide dark steel roller, and each roller sits in a bearing block bolted to a flat pale concrete foot.\nRIGHT: a GREAT GEAR WITH ITS DRIVE: one tall upright band of dark steel covered from top to bottom by even straight horizontal gear teeth, shaded the same way. At its bottom end a small bright steel toothed pinion meets it, and to the right of the pinion stand a square muted dark green gearbox and a round grey electric motor with cooling ribs, all on one flat pale concrete foot.\n\nEvery end of every tube, ring and band is ONE STRAIGHT  LINE, as things lying flat look from straight above. There are no ovals and no curved ends anywhere, and no opening or inside of a tube can be seen.\n\nNo big tube, no kiln, nothing passing through the rings.\n\nMaterials: bright polished steel, dark bare steel, muted dark green painted cast steel, worn grey steel, pale concrete, one small faded safety-orange band on the gearbox.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
@@ -110,7 +112,7 @@
   ],
   "art_plan": {
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines. Trial one, hm-s15.4 (huge-pictures.md, HM87)",
-   "ships_as": "local only: a part of the kiln's one sheet, laid out by data (HM82)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/RotaryKilnParts.png",
    "item": "the feed end with its chimney and hopper, and the burner hood with its burner pipe",
    "size": "4 by 4 cells each",
    "sheet": [
@@ -128,7 +130,8 @@
      "ships_as": "local",
      "size": 1024
     }
-   ]
+   ],
+   "picked": "by card in the session, 31 Dec 2026 (try 2)"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate TWO ORIGINAL game sprites side by side, the two end houses of a long cement kiln, seen from straight above. Image 1 is our approved works boiler: match its camera, outline weight, shading, brick, steel and concrete only; draw none of it. Image 2 is our flat plan of the LEFT object and image 3 our flat plan of the RIGHT object: follow their outlines, places and proportions EXACTLY and paint them in full detail.\n\nLandscape canvas in 2 equal columns, one square object centred in each, each about 88 percent of the canvas high, with wide clear white between them. Nothing joins them.\nLEFT, the FEED HOUSE: a square slab of pale concrete; on it a big low block of warm red-brown brick with a chamfered steel edge; in its upper left the round CHIMNEY seen from straight above, a PERFECT CIRCLE: a thick bolted grey steel rim round one dark empty round hole; in its lower right a square muted dark green steel HOPPER, open at the top, dark and empty inside, with four sloping sides; along the block's whole right side a wide flat grey steel seal frame with bolts, its right edge dead straight.\nRIGHT, the FIRING HOOD: a square slab of pale concrete; on its left half a big square steel hood with a dead straight left edge, thick bolted grey steel round a raised roof of pale cream firebrick; from the middle of the hood's right side one long straight bright steel BURNER PIPE runs right to the slab's edge, with one valve on it; in the upper right corner one round dark grey air blower; in the lower right corner one square muted dark green steel cabinet.\n\nNo big tube, no kiln, nothing between the two houses.\n\nMaterials: warm red-brown brick, pale cream firebrick, worn grey steel, bright steel, muted dark green painted steel, pale concrete, one small faded safety-orange band on the burner pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe chimney and hopper are empty. No fire, glow, smoke, steam or powder. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
@@ -155,7 +158,7 @@
   ],
   "art_plan": {
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines. Trial three, hm-s15.6 (huge-pictures.md, HM91)",
-   "ships_as": "local only: a part of the blast furnace's one sheet, laid out by data (HM82)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BlastFurnaceParts.png",
    "item": "the furnace on its slab",
    "size": "8 by 8 cells",
    "pixels": 1280,
@@ -163,7 +166,8 @@
     1,
     2
    ],
-   "soft": 80
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026: \"We'll trial #A\", as parts, from the tries draw_huge_sheets.py names"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game sprite of a colony's BLAST FURNACE, alone on its slab. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, steel, brick and concrete only; draw none of it. Image 2 is our own flat plan of this very thing: follow its outline, proportions, places and straight ends EXACTLY, and paint it in full detail in the finish of image 1.\n\nSquare canvas, the slab filling about 96 percent of it: a plain square of pale concrete slabs. On it stands a round furnace seen from its very top. PERFECT CIRCLES, one inside another with the same centre: outermost a thick round hot-air main wrapped in pale cream lagging with thin steel bands, from which twenty short bent steel blowpipes turn inward, evenly spaced; inside it the furnace's own round shell of dark riveted steel plate, sloping up and inward; then a round grey steel top platform with a thin handrail; then a bright steel funnel; and at the very centre one small dark empty round mouth with a cone-shaped bell in it. Four short round grey steel gas pipes rise from the platform, evenly spaced round the funnel, seen as bolted discs. The circles' common centre lies a little to the left of the slab's middle, as in image 2. Nothing else is in the picture: no hoist, no ramp, no big pipe leading away.\n\nMaterials: dark riveted steel plate, worn grey steel, bright steel, pale cream lagging, pale concrete, one small faded safety-orange band on the round main.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe mouth is empty. No fire, glow, molten metal, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
@@ -190,7 +194,7 @@
   ],
   "art_plan": {
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines. Trial three, hm-s15.6 (huge-pictures.md, HM91)",
-   "ships_as": "local only: a part of the blast furnace's one sheet, laid out by data (HM82)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BlastFurnaceParts.png",
    "item": "the cast house, where iron runs out",
    "size": "8 by 6 cells",
    "pixels": 960,
@@ -198,7 +202,8 @@
     1,
     2
    ],
-   "soft": 80
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026: \"We'll trial #A\", as parts, from the tries draw_huge_sheets.py names"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game sprite of a colony's CAST HOUSE, the hall where a furnace's iron runs out into sand, alone. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, steel, brick and concrete only; draw none of it. Image 2 is our own flat plan of this very thing: follow its outline, proportions, places and straight ends EXACTLY, and paint it in full detail in the finish of image 1.\n\nLandscape canvas, four wide by three high, the hall filling about 96 percent of it. It is an open-topped working hall with a low thin wall of warm red-brown brick on its left, top and bottom sides and no wall on its right side; its floor is smooth tan casting sand; one long straight dark iron-edged RUNNER channel, empty, enters from the right side a third of the way down and runs left; one short branch channel turns down from it; at the lower left lie four wide rows of empty square moulds pressed into the sand; at the lower right one deep square dark pit edged in pale concrete with a steel rail round it. Nothing else is in the picture: no furnace, no roof, no beams.\n\nMaterials: warm red-brown brick, tan sand, dark cast iron, pale concrete, worn grey steel, one small faded safety-orange rail end.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe channels, moulds and pit are empty. No fire, glow, molten metal, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
@@ -237,7 +242,7 @@
   ],
   "art_plan": {
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines. Trial three, hm-s15.6 (huge-pictures.md, HM91)",
-   "ships_as": "local only: a part of the blast furnace's one sheet, laid out by data (HM82)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BlastFurnaceParts.png",
    "item": "one stove (used three times), the skip hoist, the dust catcher and the gas pipe",
    "size": "3 by 4, 4.6 by 1.5, 3.5 by 3.5 and 1.2 by 3.6 cells",
    "sheet": [
@@ -265,7 +270,8 @@
      "ships_as": "local",
      "size": 704
     }
-   ]
+   ],
+   "picked": "by card in the session, 31 Dec 2026: \"We'll trial #A\", as parts, from the tries draw_huge_sheets.py names"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate FOUR ORIGINAL game sprites on one sheet, four parts of an iron works, each seen from straight above. Image 1 is our approved works boiler: match its camera, outline weight, shading, steel and concrete only; draw none of it. Images 2, 3, 4 and 5 are our flat plans of the four objects, in order: follow their outlines, places and proportions EXACTLY and paint them in full detail.\n\nLandscape canvas in 2 equal columns and 2 equal rows, one object centred in each quarter, about 85 percent of its height or width, with wide clear white between them. Nothing joins them.\nTOP LEFT, a HOT AIR STOVE: an upright rectangle of pale concrete slab; on it a great round domed tower of dark riveted steel seen from above as PERFECT CIRCLES, a wide dark shell, a paler domed cap with eight even plate seams, a small bright bolted disc in the middle; from its bottom side one short thick pipe in cream lagging runs straight down to the slab's edge.\nTOP RIGHT, a SKIP HOIST: a long straight steel bridge lying from left to right, wide dark lattice sides, two bright rails along it, even cross ties between them, and one square rust-red steel ore car on the rails, empty.\nBOTTOM LEFT, a DUST CATCHER: a square of pale concrete slab; on it one big round closed steel vessel painted muted dark green, seen from above as PERFECT CIRCLES, with a wide sloping shoulder and a round grey bolted neck in the middle.\nBOTTOM RIGHT, a GAS PIPE: one thick straight closed grey steel pipe lying upright on the canvas, with three wide dark bolted flanges, at its top, middle and bottom; its ends are dead straight.\n\nMaterials: dark riveted steel plate, worn grey steel, bright rails, muted dark green painted steel, rust-red painted steel, pale cream lagging, pale concrete.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, coal, fire, glow, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
@@ -292,7 +298,7 @@
   ],
   "art_plan": {
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 31 Dec 2026, \"Up to US$8, all at once\", for every picture of the two waves of huge machines. Trial three, hm-s15.6 (huge-pictures.md, HM91)",
-   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BlastFurnace.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BlastFurnaceParts.png",
    "item": "the furnace, its three stoves, its skip and its cast house as one picture",
    "size": "16 by 12 cells",
    "pixels": 1920,
@@ -300,7 +306,8 @@
     1,
     2
    ],
-   "soft": 80
+   "soft": 80,
+   "picked": "by card in the session, 31 Dec 2026: \"We'll trial #A\", as parts, from the tries draw_huge_sheets.py names"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game sprite of a colony's whole IRON WORKS: a blast furnace, its three stoves, its dust catcher, its skip hoist and its cast house, on one site. Image 1 is our approved works boiler of the same works: match its camera, outline weight, shading, steel, brick and concrete only; draw none of it. Image 2 is our own flat plan of this very thing: follow its outline, proportions, places and straight ends EXACTLY, and paint it in full detail in the finish of image 1.\n\nLandscape canvas, four wide by three high, the works filling it to about 97 percent, placed EXACTLY as in image 2.\nTOP LEFT, in a row: THREE HOT AIR STOVES all alike, great round domed towers of dark riveted steel seen from above as PERFECT CIRCLES, each on its own upright rectangle of pale concrete, each with one short lagged pipe running down from it into (next) ONE LONG STRAIGHT HOT AIR MAIN in pale cream lagging with steel bands, running from the left edge to the furnace.\nRIGHT, filling the lower two thirds: a big square concrete slab with the BLAST FURNACE, a round furnace seen from its very top. PERFECT CIRCLES, one inside another with the same centre: outermost a thick round hot-air main wrapped in pale cream lagging with thin steel bands, from which twenty short bent steel blowpipes turn inward, evenly spaced; inside it the furnace's own round shell of dark riveted steel plate, sloping up and inward; then a round grey steel top platform with a thin handrail; then a bright steel funnel; and at the very centre one small dark empty round mouth with a cone-shaped bell in it. Four short round grey steel gas pipes rise from the platform, evenly spaced round the funnel, seen as bolted discs.\nTOP, right of the stoves, above the furnace: the DUST CATCHER, a round closed muted dark green steel vessel on its own square slab, joined to the furnace's top by one thick grey steel GAS PIPE with bolted flanges.\nFrom the furnace's mouth to the right edge: the SKIP HOIST, a straight dark lattice steel bridge with two bright rails and one square rust-red ore car.\nLOWER LEFT, touching the furnace's slab: the CAST HOUSE, an open-topped working hall with a low thin wall of warm red-brown brick on its left, top and bottom sides and no wall on its right side; its floor is smooth tan casting sand; one long straight dark iron-edged RUNNER channel, empty, enters from the right side a third of the way down and runs left; one short branch channel turns down from it; at the lower left lie four wide rows of empty square moulds pressed into the sand; at the lower right one deep square dark pit edged in pale concrete with a steel rail round it.\nThe gaps between them, and the top right corner, are plain pure white.\n\nMaterials: dark riveted steel plate, worn grey steel, bright steel, muted dark green painted steel, warm red-brown brick, tan sand, pale cream lagging, pale concrete, a few small faded safety-orange bands.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nEverything is cold and empty. No fire, glow, molten metal, ore, smoke or steam. No people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  }

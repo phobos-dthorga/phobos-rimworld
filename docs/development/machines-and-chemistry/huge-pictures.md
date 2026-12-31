@@ -2,9 +2,8 @@
 
 **Status (31 Dec 2026):** rows HM75 to HM96, slice hm-s15 in eight pieces. **Built:** the picture budget tool, hm-s15.1
 (phobos-modkit 1.361.0), the run that takes the two measurements, hm-s15.2 (Framework 0.1016.0, phobos-modkit 1.362.0), parts
-laid out by data, hm-s15.3 (Framework 0.1015.0), and trial two, hm-s15.5, the cooling tower (Chemistry 0.40.0). **Waits on:** the
-measuring run's night, for its figures (hm-s15.8); the last two trials (hm-s15.4, hm-s15.6), which have their go
-(31 Dec 2026), and hm-s15.7 after them.
+laid out by data, hm-s15.3 (Framework 0.1015.0), the three trials (hm-s15.4 to hm-s15.6), and the rule written from them,
+hm-s15.7. **Waits on:** the measuring run's night, for its figures (hm-s15.8), and the furnace's parts seen in play.
 
 ## The owner's go and answers (30 Dec 2026)
 
@@ -166,7 +165,45 @@ had flagged both; the owner let Try 2 past it, and Try 1 stays off this reposito
 showed:** one picture serves a round thing of 9 by 9 well. How the request was worded is in `assets/phobos-chemistry/requests/cooling-tower-paid.json`.
 Picture budget (picture-budget, kit 1.375.0, RimWorld's rule): 1 piece, 1 file; 2.08 MiB packed, 8.33 MiB unpacked. Arithmetic, not read from a graphics card.
 
+### Trials one and three (hm-s15.4 and hm-s15.6; 31 Dec 2026)
+
+Both were shown on cards put together by script, not in the game: RimWorld was open, so HM93's run on a copy of a save was not taken. The cards are at
+one zoom, whole, close and far.
+
+- **The kiln (HM87): a painted section repeats without a seam.** Five parts, and the shell stands eight times. The owner picked **Try 2**. The end outlines of the
+  shell are cut off, so one length meets the next. The kit needs no pattern kind for it (HM89).
+- **The near-copy check marked both tries of the shell**, as like the game's nutrient paste dispenser. The owner: "it is absolutely a false alarm. No resemblance
+  at all between the two. I believe colour and shading should play *a part* too". They are right that it reads no colour: it compares grey pictures only
+  (`scripts/art/near_copy.py`), and a plain round tube has few marks to compare.
+- **The furnace (HM91): the owner picked the parts**: "We'll trial #A and see how that goes". So the pick is on trial, and the one picture is kept on `art-masters` to go
+  back to. Its hot air main had not been asked for as a part, and is cut from the one picture; the two sat together well, and so did parts from different tries.
+- **Parts save memory only where something repeats.** The kiln's sheet holds a little over half of what one picture of it would at the
+  same detail, which would be 5,760 pixels long, past what the service draws. The furnace's holds about
+  what its one picture does, as only its stoves repeat. What the furnace gains is stages, a glow of its own, and no new picture for either (HM85).
+- **As parts, sheet and whole together.** Kiln: Picture budget (picture-budget, kit 1.383.2, RimWorld's rule): 2 pieces, 2 files; 3.88 MiB packed, 15.5 MiB unpacked. Arithmetic, not read from a graphics card. Furnace:
+  Picture budget (picture-budget, kit 1.383.2, RimWorld's rule): 2 pieces, 2 files; 8.09 MiB packed, 32.4 MiB unpacked. Arithmetic, not read from a graphics card.
+- **The furnace as one picture**, at 160 pixels a cell: Picture budget (picture-budget, kit 1.383.2, RimWorld's rule): 1 piece, 1 file; 6.25 MiB packed, 25.0 MiB unpacked. Arithmetic, not read from a graphics card.
+- **The furnace is at 185 pixels a cell, not 192**: its painted parts are no larger. The rule below came after they were bought.
+- **Where they are:** `assets/phobos-chemistry/draw_huge_sheets.py` cuts the parts, lays out the sheets and writes each layout as XML in
+  `assets/phobos-chemistry/layouts/`, ready for the session that builds the machine to add stages and states. `Things/TurningShine` is HM88's strip.
+
+### Every other picture of the two waves (31 Dec 2026)
+
+Bought on the one ceiling of US$8, two tries each, picked by the owner by card. They cost US$4.78 in all, both trials among them.
+
+| For | Its budget |
+| --- | --- |
+| The yard: arc furnace, press, reheating furnace, stacks, bone works, heavy parts and goods | Picture budget (picture-budget, kit 1.383.2, RimWorld's rule): 11 pieces, 26 files; 18.0 MiB packed, 72.0 MiB unpacked. Arithmetic, not read from a graphics card. |
+| The cell hall | Picture budget (picture-budget, kit 1.383.2, RimWorld's rule): 5 pieces, 14 files; 4.22 MiB packed, 16.9 MiB unpacked. Arithmetic, not read from a graphics card. |
+| The retort, converter, hearth, their cutaways and goods | Picture budget (picture-budget, kit 1.383.2, RimWorld's rule): 5 pieces, 24 files; 13.7 MiB packed, 55.0 MiB unpacked. Arithmetic, not read from a graphics card. |
+| The mill, and the kiln's cutaway | Picture budget (picture-budget, kit 1.383.2, RimWorld's rule): 2 pieces, 2 files; 2.84 MiB packed, 11.4 MiB unpacked. Arithmetic, not read from a graphics card. |
+
+**A building on a pale slab is cut by colour alone** (`ai_off`, with `soft` at 80): the background AI took its dark outline for background, on every one of them.
+
 ## The rule, written from the trials (hm-s15.7; HM95, HM96)
+
+**The rule stands in [assets/AGENTS.md](../../../assets/AGENTS.md)** since 31 Dec 2026, from the owner's three answers that day: parts for the furnace, on trial; the kiln
+as parts; and "1.5 times, as vehicles", which is 192 pixels a cell.
 
 | Row | What |
 | --- | --- |

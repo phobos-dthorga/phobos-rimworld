@@ -2,7 +2,7 @@
 
 **Status (30 Dec 2026):** cement and what takes it are built (hm-s6.1 and hm-s6.2: D'thorga Framework 0.1024.0, D'thorga Vehicles
 0.208.0, Signals and Society 0.621.0). **Not built:** the rotary kiln worked by zones, its standby drive, and the grinding mill that takes slag.
-**They wait on** the kiln's picture trial (hm-s15.4) and the owner's go.
+**They wait on** the owner's go; the pictures are made.
 
 **What this is:** the full design of "Long machines by zone" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM33 to HM36 there).
@@ -150,9 +150,10 @@ clinker before the order; 6, no keys; 7, unlit says "not lit: it needs stone, cl
 
 ## Pictures
 
-The kiln is trial one (HM87 to HM89): its shell by repeating sections, its turning one sliding strip. What the owner picks there is
-built here, and **hm-s6.3 waits for it**. The mill is one ordinary picture; cement is one item picture, a stack of sacks. Budgets by the
-tool first (HM77).
+**Made on 31 Dec 2026**, under D'thorga Chemistry's `Phobos/Chemistry/`. The kiln was trial one (HM87 to HM89), and the owner picked it as parts:
+`Things/RotaryKilnParts`, laid out by `assets/phobos-chemistry/layouts/RotaryKiln.xml`, with the whole as `Things/RotaryKiln` and its cutaway as
+`Cutaways/RotaryKiln`. Its turning is `Things/TurningShine`, a pale band to slide over the shell. The mill is one ordinary picture, `Things/CementMill`
+(3 by 6). Budgets: [huge-pictures.md](huge-pictures.md).
 
 ## Checked against the other designs
 

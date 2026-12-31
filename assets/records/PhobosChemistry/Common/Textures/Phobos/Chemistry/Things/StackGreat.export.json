@@ -2,12 +2,12 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/StackGreat.png",
   "source": "assets/phobos-chemistry/generated/stacks/stacks-2.png",
   "source_sha256": "0a3f26d1b1db428eddf777ddfa033bcedad35fedb3e50a59d2757dc9a43d4e23",
-  "target_sha256": "ab574a0d34507a975cfc25f6427d0987285ce49bc7b6c4f9f2b76b6a0b4ec8a1",
+  "target_sha256": "ed9e12f24b8e626195c864a1545751f9bea7da93203b51572e4c5cc17aa9d7cd",
   "size": [
-    1024,
-    1024
+    1152,
+    1152
   ],
   "square": 2,
-  "date": "2026-12-31T17:03:24",
+  "date": "2026-12-31T17:51:51",
   "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
 }

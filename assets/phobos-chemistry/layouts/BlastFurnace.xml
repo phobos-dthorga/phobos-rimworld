@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by assets/phobos-chemistry/draw_huge_sheets.py: BlastFurnace's parts, to copy into its Def. -->
+<Defs>
+  <ThingDef>
+    <defName>PhobosChemistry_BlastFurnace</defName>
+    <graphicData><texPath>Phobos/Chemistry/Things/BlastFurnace</texPath><drawSize>(16,12)</drawSize></graphicData>
+    <size>(16,12)</size>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosPictureLayoutExtension">
+        <texPath>Phobos/Chemistry/Things/BlastFurnaceParts</texPath>
+        <sheetSize>(3008,1856)</sheetSize>
+        <parts>
+          <li><name>furnace</name><region>(8,8,1480,1480)</region><size>(8,8)</size></li>
+          <li><name>castHouse</name><region>(1504,8,1480,1110)</region><size>(8,6)</size></li>
+          <li><name>stove</name><region>(1504,1134,555,712)</region><size>(3,3.85)</size></li>
+          <li><name>dustCatcher</name><region>(2075,1134,648,648)</region><size>(3.5,3.5)</size></li>
+          <li><name>gasPipe</name><region>(2740,1134,222,666)</region><size>(1.2,3.6)</size></li>
+          <li><name>skip</name><region>(8,1504,851,278)</region><size>(4.6,1.5)</size></li>
+          <li><name>hotMain</name><region>(875,1504,551,194)</region><size>(2.98,1.05)</size></li>
+        </parts>
+        <pieces>
+          <li><part>castHouse</part><at>(-4,-3)</at><order>1</order></li>
+          <li><part>furnace</part><at>(4,-2)</at><order>1</order></li>
+          <li><part>dustCatcher</part><at>(3.75,4.05)</at><order>1</order></li>
+          <li><part>hotMain</part><at>(-5.05,1.75)</at><count>3</count><step>(2.98,0)</step><order>2</order></li>
+          <li><part>stove</part><at>(-6.5,4.07)</at><count>3</count><step>(3,0)</step><order>3</order></li>
+          <li><part>gasPipe</part><at>(3.8,1.6)</at><order>4</order></li>
+          <li><part>skip</part><at>(5.7,-2)</at><order>4</order></li>
+        </pieces>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>
