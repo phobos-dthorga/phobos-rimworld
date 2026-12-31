@@ -89,8 +89,8 @@ Built without its stacker, as HM254 allows: "without one, hands work the loading
   Builders turn it from six tenths, an hour for each 10 t, several at once. Fresh coal and taking some out both cool it. Smouldering, it loses a
   twentieth a day and goes out by itself under 10 t. It never spreads [O, card `hm-yard-smoulder`, 31 Dec 2026: "It smoulders slowly away"].
 - **It shows and sounds** [O, the same card: "Add some neat SFX too! ^ ^"]: smoke that hangs and drifts, heat shimmer and three dull red embers on each bay that
-  smoulders (`HeapEmbers`, Framework 0.1041.0). Its three sounds are written into the yard's data and wait for the owner's picks: one steady loop for the whole
-  yard, one as it catches and one as it goes out (`assets/phobos-sounds/requests/stockyard-smoulder-sounds.json`). Until then it is silent.
+  smoulders (`HeapEmbers`, Framework 0.1041.0). Its sounds are the owner's picks of 31 Dec 2026 (Chemistry 0.45.0): a hiss and a crackle
+  heard together [O, by card], one as it catches and one as it is turned or goes out (`assets/phobos-sounds/exports.json`).
 - **It comes with stonecutting** [O, card `hm-yard-research`, 31 Dec 2026].
 - **Kindnesses, said to the player**: coal keeps in a yard though it would crumble lying about; no fire from outside lights a heap; briquettes never warm.
 - **Pictures are drawn by script** (`scripts/art/draw_stockyard.py`): a floor for each way it faces, and two sheets of heaps in five sizes, tinted by the good.

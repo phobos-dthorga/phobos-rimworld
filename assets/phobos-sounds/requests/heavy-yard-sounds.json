@@ -1,0 +1,70 @@
+[
+ {
+  "name": "arc-furnace-arc",
+  "title": "Arc furnace: the arc at work",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   521,
+   522,
+   523
+  ],
+  "loop": true,
+  "prompt": "A great electric arc furnace melting scrap steel, heard from across a workshop: a deep, thick, buzzing roar of mains electricity, a low hum beneath it, and scrap shifting and settling inside a heavy steel shell. Steady, no music, no voices. Not harsh, no shrill high notes. Length: 12 seconds",
+  "art_plan": {
+   "item": "Arc furnace melting (loop)",
+   "why": "The owner, 31 Dec 2026: \"Add any further to the GPU queue.\" It borrows the lime kiln's fire (PhobosChemistry_KilnFire) in Plant_ArcFurnace.xml; an arc hums and growls, and a fire does not."
+  }
+ },
+ {
+  "name": "bone-works-turning",
+  "title": "Bone works: drum, screw press and grinder",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   521,
+   522,
+   523
+  ],
+  "loop": true,
+  "prompt": "An old rendering works turning slowly: a heavy steam-jacketed drum rumbling round on rollers, a thick wet bubbling inside it, a slow screw press creaking, and a muffled mill grinding something dry. Steady, no music, no voices. Not harsh, no shrill high notes. Length: 12 seconds",
+  "art_plan": {
+   "item": "Bone works machinery (loop)",
+   "why": "The owner, 31 Dec 2026: \"Add any further to the GPU queue.\" It borrows the urea works' machinery (PhobosChemistry_UreaWorks) in Plant_BoneWorks.xml."
+  }
+ },
+ {
+  "name": "forging-press-strokes",
+  "title": "Forging press: slow strokes on hot steel",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   521,
+   522,
+   523
+  ],
+  "loop": true,
+  "prompt": "A huge hydraulic forging press squeezing a glowing steel block: oil pumps humming low, a long slow groan as the ram comes down, a deep soft thud and crunch of scale, then a hiss as it lifts, over and over at an even, slow pace. Steady, no music, no voices. Not harsh, no shrill high notes. Length: 12 seconds",
+  "art_plan": {
+   "item": "Forging press at work (loop)",
+   "why": "The owner, 31 Dec 2026: \"Add any further to the GPU queue.\" Its bills use the game's smithing hammer (Recipe_Smith) in ForgingPress.xml; a press squeezes and never rings."
+  }
+ },
+ {
+  "name": "heavy-part-rolling",
+  "title": "A heavy steel part rolled along by a gang",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   521,
+   522,
+   523
+  ],
+  "loop": true,
+  "prompt": "A very heavy steel ring rolled slowly over timber planks and packed earth by several people: a low grinding rumble, planks creaking and knocking, small stones crushed. Steady, no music, no voices. Not harsh, no shrill high notes. Length: 8 seconds",
+  "art_plan": {
+   "item": "A heavy part being rolled (loop)",
+   "why": "The owner, 31 Dec 2026: \"Add any further to the GPU queue.\" PhobosHeavyPart is silent while a gang rolls it (Framework 0.1043.0)."
+  }
+ }
+]

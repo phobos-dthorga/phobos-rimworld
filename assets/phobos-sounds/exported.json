@@ -10663,5 +10663,198 @@
       "cfg": 1.0,
       "prompt": "Large hydraulic jaws crushing concrete and thin steel slowly and without pause: a steady low hydraulic strain, concrete crumbling and metal creaking all the time, one even level, no silences, continuous. A few metres away. Low and warm, no ringing metal, no echo, nothing shrill. No voices, no music. Length: 9 seconds"
     }
+  },
+  "YardSmoulderSeep": {
+    "name": "YardSmoulderSeep",
+    "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/YardSmoulderSeep.ogg",
+    "sha256": "43b936ab28599314e668503f2effed28d47fcde8674d0e15272d263df588f661",
+    "master_sha256": "83ddf0bd7b6b8ab2d8694618dd83d0f38d725747567e49b595fe82f16dea7e20",
+    "fingerprint": "edf3cb42060ce03605b3daa4224d1535401b98ad582f118a7b701ed403e136e6",
+    "date": "2026-12-31",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        6.731
+      ],
+      "loop_match": 0.084,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -26.78 LUFS",
+      "gain_db": 12.9
+    },
+    "reference": {
+      "defName": "WoodFiredGenerator_Ambience",
+      "effective": "-35.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -27.4,
+      "true_peak": -0.9,
+      "seconds": 6.28,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 512,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Damp coal burning slowly under its own crust: a gentle steady hiss of steam and gas seeping through cracks in a heap, with soft muffled pops far down and light crackling. Low, warm and close, steady and unbroken, no open flames, no wind, no voices. Not loud, not alarming. Length: 12 seconds"
+    }
+  },
+  "YardSmoulderCatches": {
+    "name": "YardSmoulderCatches",
+    "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/YardSmoulderCatches.ogg",
+    "sha256": "85b7cccd908712f6cd3899c0a4a36c54f7a97900c55bbf786b6f6625617f5683",
+    "master_sha256": "07627780c4342a5c9a04aa2c07fed3cfe743f150f1f661ef358d0bf9bf7372e8",
+    "fingerprint": "bc37572fe45ed80567d45ed45818e89ef8d66c78490fb14b285ea1d0fa0ec9bf",
+    "date": "2026-12-31",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.66 dBTP",
+      "gain_db": 1.34
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -35.3,
+      "true_peak": -10.9,
+      "seconds": 3.62,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 513,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "The crust of a coal heap slumps and sinks: a soft heavy slide of small coal, then a low breath of hot air pushing out and a handful of embers crackling awake, fading. Dull and warm, close, no explosion, no voices. Not loud, not alarming. Length: 5 seconds"
+    }
+  },
+  "YardSmoulderQuenched": {
+    "name": "YardSmoulderQuenched",
+    "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/YardSmoulderQuenched.ogg",
+    "sha256": "1c7fb1a1e534e2e983e613bb0511573b276d2cc784fcb11ba013f6517f699b3d",
+    "master_sha256": "0585a3b3c22c9c8ec36ef2ce8cec7c7972400d75f0cfb6220fbe1460573bc3e4",
+    "fingerprint": "3baccc05e2435a550db3edd79e5518cb8ee7d83cd3bf932e2b4a2013c9127775",
+    "date": "2026-12-31",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.66 dBTP",
+      "gain_db": -1.66
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -29.9,
+      "true_peak": -12.0,
+      "seconds": 4.14,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 513,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Hot coal turned over with shovels and spread to cool: two scrapes of a shovel, loose coal tumbling, and a long soft sizzle that dies away to a few last ticks. Dry, close, nothing else, no voices. Not loud, not alarming. Length: 5 seconds"
+    }
+  },
+  "YardSmoulderEmbers": {
+    "name": "YardSmoulderEmbers",
+    "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/YardSmoulderEmbers.ogg",
+    "sha256": "76c826e7740c516c21cd74ce7d844b50b0d2330082851b8639611fb7e9bc6215",
+    "master_sha256": "13eda3d53a5fc16cdb30289d5e30bce2c143c78243eb8049432bc52d65a9f915",
+    "fingerprint": "2edf7d4e93f56445a1ba1ab34850ee6fcaea36f2275740efbe8ace1891527ab1",
+    "date": "2026-12-31",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        5.7325
+      ],
+      "loop_match": 0.107,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "lowpass=f=11000,lowpass=f=11000,lowpass=f=11000,lowpass=f=11000",
+      "levelled_by": "loudness, to -22.78 LUFS",
+      "gain_db": 19.22
+    },
+    "reference": {
+      "defName": "WoodFiredGenerator_Ambience",
+      "effective": "-35.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -23.0,
+      "true_peak": -7.9,
+      "seconds": 5.28,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 512,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A great heap of brown coal smouldering deep inside, heard from a few metres away: a very soft, low, breathing hush of heat with small dry ticks and faint crackles of embers, and now and then a tiny trickle of settling coal. Even, unbroken and quiet, no flames roaring, no wind, no voices. Not loud, not alarming. Length: 12 seconds"
+    }
   }
 }

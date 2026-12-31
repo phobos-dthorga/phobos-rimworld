@@ -4,6 +4,22 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.45.0] - 2026-12-31 - Draft
+
+The owner's picks from D'thorga Companion's Picks page, 31 Dec 2026: the smouldering coal's sounds (docs/development/machines-and-chemistry/heavy-lifts.md, HM256) and the boiler house's window. Needs D'thorga Framework 0.1047.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Smouldering coal in a stockyard is heard.** It hisses and crackles quietly while it lasts, slumps once as it begins, and sizzles once as it is turned or goes out. The sounds follow Framework's sound volume.
+
+### Changed
+
+- **The boiler house's window has a new picture**, with domed tops on its four drums.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.44.0] - 2026-12-31 - Draft
 
 Needs D'thorga Framework 0.1047.0. The human dead in a bone works, only when you say so: slice hm-s13.2 (docs/development/machines-and-chemistry/works-grim-side.md, HM481 to HM484), on the owner's go of 31 Dec 2026

@@ -52,6 +52,9 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosHeap">
         <tonnes>100</tonnes>
         <loadingCells>8</loadingCells>
+        <smoulderSound>PhobosChemistry_YardSmoulder</smoulderSound>
+        <catchesSound>PhobosChemistry_YardSmoulderCatches</catchesSound>
+        <cooledSound>PhobosChemistry_YardSmoulderQuenched</cooledSound>
       </li>
     </comps>
     <placeWorkers>

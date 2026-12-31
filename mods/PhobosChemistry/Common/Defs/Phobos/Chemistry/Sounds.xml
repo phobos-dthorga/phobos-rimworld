@@ -354,4 +354,54 @@
     </subSounds>
   </SoundDef>
 
+  <!-- A coal in a stockyard smouldering: a hiss beneath and a crackle over it, two loops heard together (the owner's picks and card of 31 Dec 2026) -->
+  <SoundDef ParentName="PhobosChemistry_LoopBase">
+    <defName>PhobosChemistry_YardSmoulder</defName>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/Chemistry/YardSmoulderSeep</clipPath></li>
+        </grains>
+        <volumeRange>13</volumeRange>
+        <distRange>15~40</distRange>
+      </li>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/Chemistry/YardSmoulderEmbers</clipPath></li>
+        </grains>
+        <volumeRange>13</volumeRange>
+        <distRange>15~40</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- Heard once, as a coal begins to smoulder -->
+  <SoundDef ParentName="PhobosChemistry_MomentBase">
+    <defName>PhobosChemistry_YardSmoulderCatches</defName>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/Chemistry/YardSmoulderCatches</clipPath></li>
+        </grains>
+        <volumeRange>25</volumeRange>
+        <distRange>20~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- Heard once, as a hot coal is turned or goes out -->
+  <SoundDef ParentName="PhobosChemistry_MomentBase">
+    <defName>PhobosChemistry_YardSmoulderQuenched</defName>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Phobos/Chemistry/YardSmoulderQuenched</clipPath></li>
+        </grains>
+        <volumeRange>25</volumeRange>
+        <distRange>15~45</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
 </Defs>

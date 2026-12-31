@@ -2842,6 +2842,55 @@
       "offset_db": 0,
       "volume": 25,
       "why": "Slice fossor-s7 (docs/development/vehicle-excavator.md): the owner's pick of 23 Dec 2026; reference and offset are agent choices: level with the game's own dropped metal."
+    },
+    {
+      "name": "YardSmoulderEmbers",
+      "use": "Stockyard: coal smouldering, the crackle over the hiss",
+      "picked": "2026-12-31",
+      "candidate": "yard-smoulder-embers/yard-smoulder-embers-512.flac",
+      "filter": "lowpass=f=11000,lowpass=f=11000,lowpass=f=11000,lowpass=f=11000",
+      "kind": "loop",
+      "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/YardSmoulderEmbers.ogg",
+      "reference": "WoodFiredGenerator_Ambience",
+      "offset_db": -5,
+      "volume": 13,
+      "why": "The owner's pick on the Companion's Picks page, 31 Dec 2026, and by card the same day both loops are heard together. Quieter than a wood fire (agent's choice)."
+    },
+    {
+      "name": "YardSmoulderSeep",
+      "use": "Stockyard: coal smouldering, the hiss beneath",
+      "picked": "2026-12-31",
+      "candidate": "yard-smoulder-seep/yard-smoulder-seep-512.flac",
+      "kind": "loop",
+      "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/YardSmoulderSeep.ogg",
+      "reference": "WoodFiredGenerator_Ambience",
+      "offset_db": -9,
+      "volume": 13,
+      "why": "The owner's pick on the Companion's Picks page, 31 Dec 2026, and by card the same day both loops are heard together. It lies under the crackle (agent's choice)."
+    },
+    {
+      "name": "YardSmoulderCatches",
+      "use": "Stockyard: coal begins to smoulder",
+      "picked": "2026-12-31",
+      "candidate": "yard-smoulder-catches/yard-smoulder-catches-513.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/YardSmoulderCatches.ogg",
+      "reference": "Metal_Drop",
+      "offset_db": 0,
+      "volume": 25,
+      "why": "The owner's pick on the Companion's Picks page, 31 Dec 2026. Level with the game's own dropped metal (agent's choice)."
+    },
+    {
+      "name": "YardSmoulderQuenched",
+      "use": "Stockyard: hot coal turned and cooling",
+      "picked": "2026-12-31",
+      "candidate": "yard-smoulder-quenched/yard-smoulder-quenched-513.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosChemistry/Common/Sounds/Phobos/Chemistry/YardSmoulderQuenched.ogg",
+      "reference": "Metal_Drop",
+      "offset_db": 0,
+      "volume": 25,
+      "why": "The owner's pick on the Companion's Picks page, 31 Dec 2026. Level with the game's own dropped metal (agent's choice)."
     }
   ]
 }

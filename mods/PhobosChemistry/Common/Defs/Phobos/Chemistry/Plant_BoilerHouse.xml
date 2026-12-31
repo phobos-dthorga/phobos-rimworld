@@ -195,61 +195,74 @@
       <width>1536</width>
       <height>1024</height>
       <layers>
-        <li><kind>Space</kind><vessel>drum</vessel><box><x>66</x><y>24</y><w>74</w><h>576</h></box></li>
-        <li><kind>Smoke</kind><device>burner</device><box><x>76</x><y>10</y><w>50</w><h>560</h></box></li>
-        <li><kind>Smoke</kind><device>chemfuelBurner</device><box><x>76</x><y>10</y><w>50</w><h>560</h></box></li>
-        <li><kind>Smoke</kind><device>tallowBurner</device><box><x>76</x><y>10</y><w>50</w><h>560</h></box></li>
-        <li><kind>Space</kind><vessel>fire</vessel><box><x>157</x><y>716</y><w>194</w><h>204</h></box></li>
-        <li><kind>Space</kind><vessel>fire</vessel><box><x>444</x><y>716</y><w>175</w><h>204</h></box></li>
-        <li><kind>Space</kind><vessel>fire</vessel><box><x>714</x><y>716</y><w>173</w><h>204</h></box></li>
-        <li><kind>Space</kind><vessel>fire</vessel><box><x>983</x><y>716</y><w>169</w><h>204</h></box></li>
-        <li><kind>Fire</kind><device>burner</device><box><x>163</x><y>720</y><w>182</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>burner</device><box><x>450</x><y>720</y><w>163</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>burner</device><box><x>720</x><y>720</y><w>161</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>burner</device><box><x>989</x><y>720</y><w>157</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>163</x><y>720</y><w>182</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>tallowBurner</device><box><x>163</x><y>720</y><w>182</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>450</x><y>720</y><w>163</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>tallowBurner</device><box><x>450</x><y>720</y><w>163</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>720</x><y>720</y><w>161</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>tallowBurner</device><box><x>720</x><y>720</y><w>161</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>989</x><y>720</y><w>157</w><h>130</h></box></li>
-        <li><kind>Fire</kind><device>tallowBurner</device><box><x>989</x><y>720</y><w>157</w><h>130</h></box></li>
-        <li><kind>Space</kind><vessel>drum</vessel><box><x>172</x><y>345</y><w>205</w><h>224</h></box></li>
-        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>172</x><y>350</y><w>205</w><h>219</h></box></li>
-        <li><kind>Space</kind><vessel>drum</vessel><box><x>453</x><y>345</y><w>204</w><h>224</h></box></li>
-        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>453</x><y>350</y><w>204</w><h>219</h></box></li>
-        <li><kind>Space</kind><vessel>drum</vessel><box><x>735</x><y>345</y><w>205</w><h>224</h></box></li>
-        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>735</x><y>350</y><w>205</w><h>219</h></box></li>
-        <li><kind>Space</kind><vessel>drum</vessel><box><x>1015</x><y>345</y><w>203</w><h>224</h></box></li>
-        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>1015</x><y>350</y><w>203</w><h>219</h></box></li>
-        <li><kind>Space</kind><vessel>water</vessel><box><x>1338</x><y>736</y><w>156</w><h>176</h></box></li>
-        <li><kind>Liquid</kind><vessel>water</vessel><box><x>1338</x><y>744</y><w>156</w><h>168</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>71</x><y>27</y><w>73</w><h>584</h></box></li>
+        <li><kind>Smoke</kind><device>burner</device><box><x>82</x><y>10</y><w>50</w><h>570</h></box></li>
+        <li><kind>Smoke</kind><device>chemfuelBurner</device><box><x>82</x><y>10</y><w>50</w><h>570</h></box></li>
+        <li><kind>Smoke</kind><device>tallowBurner</device><box><x>82</x><y>10</y><w>50</w><h>570</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>179</x><y>728</y><w>193</w><h>186</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>461</x><y>728</y><w>183</w><h>186</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>730</x><y>728</y><w>187</w><h>186</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>1003</x><y>728</y><w>159</w><h>186</h></box></li>
+        <li><kind>Fire</kind><device>burner</device><box><x>185</x><y>732</y><w>181</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>burner</device><box><x>467</x><y>732</y><w>171</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>burner</device><box><x>736</x><y>732</y><w>175</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>burner</device><box><x>1009</x><y>732</y><w>147</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>185</x><y>732</y><w>181</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>tallowBurner</device><box><x>185</x><y>732</y><w>181</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>467</x><y>732</y><w>171</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>tallowBurner</device><box><x>467</x><y>732</y><w>171</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>736</x><y>732</y><w>175</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>tallowBurner</device><box><x>736</x><y>732</y><w>175</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>chemfuelBurner</device><box><x>1009</x><y>732</y><w>147</w><h>120</h></box></li>
+        <li><kind>Fire</kind><device>tallowBurner</device><box><x>1009</x><y>732</y><w>147</w><h>120</h></box></li>
+        <!-- A drum is round: three boxes for its space, and a slab beneath its water, so that no corner shows past its wall. -->
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>178</x><y>407</y><w>220</w><h>170</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>203</x><y>384</y><w>170</w><h>216</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>243</x><y>371</y><w>90</w><h>242</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><fullMoles>400</fullMoles><box><x>218</x><y>583</y><w>140</w><h>27</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>181</x><y>375</y><w>214</w><h>209</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>453</x><y>407</y><w>220</w><h>170</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>478</x><y>384</y><w>170</w><h>216</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>518</x><y>371</y><w>90</w><h>242</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><fullMoles>400</fullMoles><box><x>493</x><y>583</y><w>140</w><h>27</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>456</x><y>375</y><w>214</w><h>209</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>728</x><y>407</y><w>220</w><h>170</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>753</x><y>384</y><w>170</w><h>216</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>793</x><y>371</y><w>90</w><h>242</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><fullMoles>400</fullMoles><box><x>768</x><y>583</y><w>140</w><h>27</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>731</x><y>375</y><w>214</w><h>209</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>998</x><y>407</y><w>220</w><h>170</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>1023</x><y>384</y><w>170</w><h>216</h></box></li>
+        <li><kind>Space</kind><vessel>drum</vessel><box><x>1063</x><y>371</y><w>90</w><h>242</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><fullMoles>400</fullMoles><box><x>1038</x><y>583</y><w>140</w><h>27</h></box></li>
+        <li><kind>Liquid</kind><vessel>drum</vessel><device>steam</device><fullMoles>31600</fullMoles><box><x>1001</x><y>375</y><w>214</w><h>209</h></box></li>
+        <li><kind>Space</kind><vessel>water</vessel><box><x>1344</x><y>735</y><w>155</w><h>177</h></box></li>
+        <li><kind>Liquid</kind><vessel>water</vessel><box><x>1344</x><y>743</y><w>155</w><h>169</h></box></li>
         <li>
           <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Steam</substance><over>true</over>
-          <path><li><x>270</x><y>312</y></li><li><x>270</x><y>222</y></li><li><x>296</x><y>196</y></li><li><x>1462</x><y>196</y></li></path>
+          <path><li><x>287</x><y>318</y></li><li><x>287</x><y>226</y></li><li><x>313</x><y>200</y></li><li><x>1459</x><y>200</y></li></path>
         </li>
         <li>
           <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Steam</substance><over>true</over>
-          <path><li><x>556</x><y>312</y></li><li><x>556</x><y>232</y></li></path>
+          <path><li><x>566</x><y>318</y></li><li><x>566</x><y>236</y></li></path>
         </li>
         <li>
           <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Steam</substance><over>true</over>
-          <path><li><x>838</x><y>312</y></li><li><x>838</x><y>232</y></li></path>
+          <path><li><x>835</x><y>318</y></li><li><x>835</x><y>236</y></li></path>
         </li>
         <li>
           <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Steam</substance><over>true</over>
-          <path><li><x>1117</x><y>312</y></li><li><x>1117</x><y>232</y></li></path>
+          <path><li><x>1107</x><y>318</y></li><li><x>1107</x><y>236</y></li></path>
         </li>
         <li>
           <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Water</substance><over>true</over>
-          <path><li><x>1334</x><y>865</y></li><li><x>1302</x><y>865</y></li></path>
+          <path><li><x>1326</x><y>857</y></li><li><x>1290</x><y>857</y></li></path>
         </li>
         <li>
           <kind>Flow</kind><device>steam</device><substance>PhobosMatter_Water</substance><over>true</over>
-          <path><li><x>1261</x><y>800</y></li><li><x>1261</x><y>740</y></li><li><x>1282</x><y>716</y></li><li><x>1312</x><y>690</y></li><li><x>1312</x><y>480</y></li><li><x>1290</x><y>454</y></li><li><x>1262</x><y>454</y></li></path>
+          <path><li><x>1253</x><y>794</y></li><li><x>1253</x><y>738</y></li><li><x>1270</x><y>718</y></li><li><x>1300</x><y>690</y></li><li><x>1300</x><y>530</y></li><li><x>1282</x><y>506</y></li><li><x>1256</x><y>506</y></li></path>
         </li>
-        <li><kind>Wheel</kind><device>steam</device><over>true</over><box><x>1227</x><y>835</y><w>60</w><h>60</h></box></li>
+        <li><kind>Wheel</kind><device>steam</device><over>true</over><box><x>1223</x><y>827</y><w>60</w><h>60</h></box></li>
       </layers>
       <tags>
         <li><at><x>600</x><y>976</y></at><reading>fireBox</reading></li>
