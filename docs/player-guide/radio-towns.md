@@ -337,8 +337,8 @@ With **D'thorga Industry**, a town may also open a place on its own land, where 
   gave last quadrum is on the Industry page.
 - **A mine runs out in 5 to 15 years, a salvage yard in 3 to 8.** The radio log tells you a year ahead. A town also closes a place it has no use for. What is
   left stands abandoned for a year.
-- **To know what ground holds, survey it.** Stop a caravan there and press **Survey the ground**: a day, and somebody with Mining 6 or more. A flight with such
-  a person aboard surveys what it passes over, and so does a recon satellite's close look.
+- **To know what ground holds, survey it**: on foot, from the air or by a recon satellite. How, and a map of all you know, are in
+  [Finding ore and coal](prospecting.md).
 - **Halls, mines, mills and yards smoke**, and pollute their own ground and what lies downwind. A polluted town harvests less, and may pay to clean up. With
   Biotech a letter warns you a quadrum before smoke first falls on your home's ground. How much is a setting, **Halls and places pollute**.
 - **Stop a caravan at one to buy what it works for**, at its town's prices. It has what it gave its town last quadrum, new goods come after 30 days, and it

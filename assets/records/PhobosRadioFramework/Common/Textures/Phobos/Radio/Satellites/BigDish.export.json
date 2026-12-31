@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/BigDish.png",
+  "source": "assets/phobos-radio/generated/satellite-big-dish/satellite-big-dish-1.png",
+  "source_sha256": "cc3efefd1165e1efab0a01e71b216bbde6b75b1f7267611418375ce4f97e0879",
+  "target_sha256": "263a475f4e5afddf4f71eeb56edb0157b3a654470c43e0821d6deb2e94722adf",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "cc3efefd1165e1efab0a01e71b216bbde6b75b1f7267611418375ce4f97e0879",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.2815,
+      "flat": 0.98,
+      "at": [
+        482,
+        113
+      ]
+    }
+  ],
+  "date": "2027-01-01T09:47:21",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -4,6 +4,27 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.21.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1057.0 and D'thorga Signals and Society 0.632.0. Finding what the ground holds: slice pr-s1 and this mod's part of slice pr-s9 (docs/development/world/prospecting.md, PR1 to PR6, PR9 and PR17), on the owner's cards of 1 Jan 2027: two levels of detail, likely country shaded, one survey desk. The desk's button is a painted one the owner picked. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A survey desk on the world map**: a small button at the bottom right. Pick an ore or coal and see everywhere it was found, best or nearest first. Click a line to go there.
+- **The world map shows one resource at a time**: solid colours where it is rich, fair or poor, and thin lines over country that could hold it but nobody has looked at.
+- **Where to look**: a page that lists such country near your homes and caravans.
+- **Every recon satellite's buttons in one place**, without hunting for it over the world: its memory, sweep, senses and close looks. Other factions' recon satellites you know of are listed too.
+- **A flight looks two tiles either side of its way**, not only straight down, and tells you once it is down what new ground it saw and the best of it.
+- **A caravan that surveys also looks at the six tiles around it.**
+
+### Changed
+
+- **Ground seen from the air or from orbit is known roughly from now on**: what is there, and whether it is poor, fair or rich. Exact figures, and opening a pit, want a caravan's survey. **All you surveyed before stays exact.**
+
+### Save compatibility
+
+- Safe to update mid-game. After going back, ground only seen from above is unknown again; what was surveyed is kept.
+
 ## [0.20.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1053.0. Iron ore from towns' mines, and the pit works' names: this mod's part of slice hm-s14.3 (docs/development/machines-and-chemistry/blast-furnace.md, HM191 and HM192) and of slice hm-s18 (docs/development/machines-and-chemistry/amortis.md), on the owner's go of 31 Dec 2026. The names are drafts of the agent's that the owner took as they were on 1 Jan 2027; every other word is the agent's, for the owner to revise. No setting is added, removed or given a new default.

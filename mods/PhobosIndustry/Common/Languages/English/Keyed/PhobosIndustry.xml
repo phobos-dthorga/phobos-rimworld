@@ -128,7 +128,7 @@
   <PhobosIndustry_PlaceGroundKeeps>Your survey: its ground is {SHARE} as good as the best, and never runs out.</PhobosIndustry_PlaceGroundKeeps>
   <!-- Surveying: the caravan's button and what came of it. -->
   <PhobosIndustry_Survey>Survey the ground</PhobosIndustry_Survey>
-  <PhobosIndustry_SurveyDesc>The caravan stops here for {TIME} while somebody with Mining {NEEDED} or more looks at the rock and the soil.\n\nYou then know which ore lies here, how long a mine would last and how good the land is. Ground once surveyed stays known.</PhobosIndustry_SurveyDesc>
+  <PhobosIndustry_SurveyDesc>The caravan stops here for {TIME} while somebody with Mining {NEEDED} or more looks at the rock and the soil.\n\nYou then know which ore lies here, how long a mine would last and how good the land is. They also see roughly what the six tiles around hold. Ground once surveyed stays known.</PhobosIndustry_SurveyDesc>
   <PhobosIndustry_SurveyStop>Stop surveying</PhobosIndustry_SurveyStop>
   <PhobosIndustry_SurveyStopDesc>Give up the survey of this ground. The time spent on it is lost.</PhobosIndustry_SurveyStopDesc>
   <PhobosIndustry_Surveying>Surveying the ground: {TIME} left.</PhobosIndustry_Surveying>
@@ -139,8 +139,7 @@
   <PhobosIndustry_SurveyNobody>It takes somebody with Mining {NEEDED} or more. The best here has {BEST}.</PhobosIndustry_SurveyNobody>
   <PhobosIndustry_SurveyLeft>{CARAVAN} moved on before the survey was done.</PhobosIndustry_SurveyLeft>
   <PhobosIndustry_SurveyedOnFoot>{BY} has surveyed the ground. {FOUND}</PhobosIndustry_SurveyedOnFoot>
-  <PhobosIndustry_SurveyedFromOrbit>A picture from {BY} shows the ground. {FOUND}</PhobosIndustry_SurveyedFromOrbit>
-  <PhobosIndustry_SurveyingFromAir>{PAWN} looks over the ground as {AIRCRAFT} flies: every place it passes over will be surveyed.</PhobosIndustry_SurveyingFromAir>
+  <PhobosIndustry_SurveyingFromAir>{PAWN} looks over the ground as {AIRCRAFT} flies: what lies up to two tiles either side of its way will be seen. You are told what it found once it is down.</PhobosIndustry_SurveyingFromAir>
   <PhobosIndustry_PlaceWhy>Opened because {REASON}.</PhobosIndustry_PlaceWhy>
   <!-- What a caravan may do at a place (0.10.0). -->
   <PhobosIndustry_PlaceSells>A caravan here can buy {GOODS}.</PhobosIndustry_PlaceSells>

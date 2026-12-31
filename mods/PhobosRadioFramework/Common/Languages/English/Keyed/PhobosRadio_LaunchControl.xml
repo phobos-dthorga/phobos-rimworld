@@ -6,6 +6,14 @@
   <PhobosLaunchCtl_ButtonDesc>Open launch control: every pad and silo you have, what each holds and whether it is ready, the launches planned over the coming days, and a place to plan a new one.</PhobosLaunchCtl_ButtonDesc>
   <PhobosLaunchCtl_WorldButtonTip>Launch control: your pads and silos, planned launches and satellites in orbit.</PhobosLaunchCtl_WorldButtonTip>
 
+  <!-- Which satellites the world map shows (Radio 0.632.0). -->
+  <PhobosSatView_Tip>Satellites shown on the world map: {SHOWN}. Click to choose. One you have selected is always shown.</PhobosSatView_Tip>
+  <PhobosSatView_All>all</PhobosSatView_All>
+  <PhobosSatView_Recon>only recon</PhobosSatView_Recon>
+  <PhobosSatView_Mine>only yours</PhobosSatView_Mine>
+  <PhobosSatView_None>none</PhobosSatView_None>
+  <PhobosSatView_Now>{SHOWN} (now)</PhobosSatView_Now>
+
   <!-- Its two views. -->
   <PhobosLaunchCtl_ViewPads>Pads</PhobosLaunchCtl_ViewPads>
   <PhobosLaunchCtl_ViewPadsTip>Every pad and silo, grouped by place: what each holds, its lights, and the time to its next launch.</PhobosLaunchCtl_ViewPadsTip>

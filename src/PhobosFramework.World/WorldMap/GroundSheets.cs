@@ -79,6 +79,47 @@ public static class GroundSheets
     /// </summary>
     public static double WindFrom(PlanetTile tile) => Known(tile)?.WindFrom.Value ?? PlanetsmithClimate.WindAt(tile) ?? PrevailingWindRule.PrevailingFrom(Find.WorldGrid.LongLatOf(tile).y);
 
+    /// <summary>
+    /// A surface tile's ore alone, as its sheet says it (Framework 0.1057.0; docs/development/world/prospecting.md), with no sheet worked out and nothing kept: for a list or a
+    /// picture of many tiles, a few microseconds each. Null where there is no ground. With Realistic Ore Generation it is as dear as that mod's own answer, so ask of few.
+    /// </summary>
+    public static GroundOreReading? OresOf(PlanetTile tile)
+    {
+        if (!tile.Valid || Find.WorldGrid?.Surface is not { } surface || tile.Layer != surface) return null;
+        Tile data = surface[tile.tileId];
+        if (data.PrimaryBiome == null) return null;
+        Vector3 centre = Find.WorldGrid.GetTileCenter(tile);
+        var facts = new GroundTileFacts
+        {
+            Rocks = Find.World.NaturalRockTypesIn(tile).Select(static rock => rock.defName).ToList(),
+            Hills = (int)data.HillinessForOreGeneration,
+            X = centre.x,
+            Y = centre.y,
+            Z = centre.z,
+            WorldSeed = Find.World.info.Seed,
+            Features = data.Mutators.Select(static feature => feature.defName).ToList(),
+        };
+        return GroundSheetRule.OresOnly(facts, PhobosGroundSheetDef.Rocks, PhobosGroundSheetDef.Features, Ores, RealisticOres.At(tile).Surface);
+    }
+
+    /// <summary>An ore's share of all ore in ordinary ground, by how common the game makes each: what a tile's own share is measured against (PR2). 0 for one the world has none of.</summary>
+    public static double OrdinaryShare(string ore)
+    {
+        double all = 0.0, mine = 0.0;
+        foreach (GroundOre each in Ores)
+        {
+            all += System.Math.Max(0.0, each.Commonality);
+            if (each.Ore == ore) mine = System.Math.Max(0.0, each.Commonality);
+        }
+        return all > 0.0 ? mine / all : 0.0;
+    }
+
+    /// <summary>The world's ores with how common each is.</summary>
+    internal static IReadOnlyList<GroundOre> WorldOres => Ores;
+
+    /// <summary>Every ore the world has, by the name of the thing mined (Framework 0.1057.0).</summary>
+    public static IEnumerable<string> OreNames => Ores.Where(static ore => ore.Commonality > 0.0).Select(static ore => ore.Ore);
+
     /// <summary>A tile's ground sheet; null in orbit, in space, or where the tile has no biome.</summary>
     public static GroundSheet? Of(PlanetTile tile)
     {

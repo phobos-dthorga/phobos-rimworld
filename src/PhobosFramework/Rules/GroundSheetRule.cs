@@ -102,6 +102,28 @@ public sealed class GroundSheet
 }
 
 /// <summary>
+/// A tile's ore and nothing else (Framework 0.1057.0; PR5 to PR7 in docs/development/world/prospecting.md): the sheet's own ore, without the climate and the year's
+/// temperatures that make a sheet dear, for whoever asks of thousands of tiles.
+/// </summary>
+/// <param name="Lumps">Ore lumps for every 10,000 cells of a map here.</param>
+/// <param name="Shares">Which ore, largest share first.</param>
+/// <param name="Rocks">The tile's rocks, by name.</param>
+/// <param name="Leans">How the rocks lean each ore they lean at all: what anybody can tell from the rock, with no survey.</param>
+public sealed record GroundOreReading(double Lumps, IReadOnlyList<GroundOreShare> Shares, IReadOnlyList<string> Rocks, IReadOnlyDictionary<string, double> Leans)
+{
+    /// <summary>An ore's share of the tile's ore, 0 where it has none.</summary>
+    public double ShareOf(string ore)
+    {
+        foreach (GroundOreShare each in Shares)
+            if (each.Ore == ore) return each.Share;
+        return 0.0;
+    }
+
+    /// <summary>How the rocks lean an ore: 1 where they say nothing of it.</summary>
+    public double LeanOf(string ore) => Leans.TryGetValue(ore, out double lean) ? lean : 1.0;
+}
+
+/// <summary>
 /// The ground sheet of one world tile (Framework 0.770.0; docs/development/world-industry.md, Part D, IN25 to IN27, IN30, IN31), game-free. Four layers,
 /// each adding to the last and each working without the next: the base game's facts; tile features by name; Planetsmith's climate, each figure
 /// falling back alone; and [SR]Realistic Ore Generation's ore shares, which win over the seed's field where they are present.
@@ -183,7 +205,7 @@ public static class GroundSheetRule
         List<GroundListing> rockListings = facts.Rocks.Select(name => rocks.TryGetValue(name, out GroundListing? listing) ? listing : null).OfType<GroundListing>().ToList();
         List<GroundListing> featureListings = facts.Features.Select(name => features.TryGetValue(name, out GroundListing? listing) ? listing : null).OfType<GroundListing>().ToList();
 
-        double digging = featureListings.Count == 0 ? 1 : Math.Max(1, featureListings.Max(listing => listing.Digging));
+        double digging = Digging(featureListings);
         var sheet = new GroundSheet
         {
             Rocks = facts.Rocks,
@@ -198,16 +220,7 @@ public static class GroundSheetRule
             Monsoon = climate.Monsoon,
         };
 
-        if (oreShares is { Count: > 0 } given && given.Values.Sum() > 0)
-        {
-            sheet.Ores = Normalised(given.Select(pair => (pair.Key, pair.Value)));
-            sheet.OreSource = GroundSource.RealisticOres;
-        }
-        else
-        {
-            sheet.Ores = SeedShares(facts, ores, rockListings);
-            sheet.OreSource = GroundSource.WorldSeed;
-        }
+        (sheet.Ores, sheet.OreSource) = Shares(facts, ores, rockListings, oreShares);
         if (deepShares is { Count: > 0 }) sheet.DeepOres = Normalised(deepShares.Select(pair => (pair.Key, pair.Value)));
 
         var yields = new List<GroundYield>();
@@ -220,6 +233,35 @@ public static class GroundSheetRule
         sheet.Yields = Merged(yields);
         return sheet;
     }
+
+    static double Digging(IReadOnlyList<GroundListing> features) => features.Count == 0 ? 1 : Math.Max(1, features.Max(listing => listing.Digging));
+
+    static (IReadOnlyList<GroundOreShare>, GroundSource) Shares(GroundTileFacts facts, IReadOnlyList<GroundOre> ores, IReadOnlyList<GroundListing> rocks, IReadOnlyDictionary<string, double>? given) =>
+        given is { Count: > 0 } && given.Values.Sum() > 0
+            ? (Normalised(given.Select(pair => (pair.Key, pair.Value))), GroundSource.RealisticOres)
+            : (SeedShares(facts, ores, rocks), GroundSource.WorldSeed);
+
+    /// <summary>A tile's ore by the sheet's own sums, and nothing else (Framework 0.1057.0). Of the facts it reads the rocks, the hills, the features, the place and the seed.</summary>
+    public static GroundOreReading OresOnly(GroundTileFacts facts, IReadOnlyDictionary<string, GroundListing> rocks, IReadOnlyDictionary<string, GroundListing> features,
+        IReadOnlyList<GroundOre> ores, IReadOnlyDictionary<string, double>? oreShares = null)
+    {
+        List<GroundListing> rockListings = facts.Rocks.Select(name => rocks.TryGetValue(name, out GroundListing? listing) ? listing : null).OfType<GroundListing>().ToList();
+        List<GroundListing> featureListings = facts.Features.Select(name => features.TryGetValue(name, out GroundListing? listing) ? listing : null).OfType<GroundListing>().ToList();
+        var leans = new Dictionary<string, double>();
+        foreach (GroundListing rock in rockListings)
+            foreach ((string ore, double by) in rock.OreLean) leans[ore] = leans.TryGetValue(ore, out double had) ? had * by : by;
+        return new GroundOreReading(OreLumpsAt(facts.Hills) * Digging(featureListings), Shares(facts, ores, rockListings, oreShares).Item1, facts.Rocks, leans);
+    }
+
+    /// <summary>
+    /// How likely a lump on a new map is to be one rock, so the ore there follows the tile's sheet (Framework 0.1057.0; PR7): its ore's share of what all the sheet's ores together weigh
+    /// in the game's own draw, split among the rocks that hold the same ore as the game splits it. All the ores together keep the weight they had, so what is no ore is as likely as before.
+    /// </summary>
+    /// <param name="own">The rock's own commonness.</param>
+    /// <param name="sameOre">The commonness of every rock with the same ore.</param>
+    /// <param name="all">The commonness of every ore on the sheet.</param>
+    /// <param name="share">The ore's share on the sheet.</param>
+    public static double LumpWeight(double own, double sameOre, double all, double share) => own <= 0 || sameOre <= 0 ? 0 : Math.Max(0, share) * all * own / sameOre;
 
     /// <summary>
     /// What a tile gives, near enough to choose between many tiles without a sheet for each (Framework 0.875.0): the sheet's own sums from its hills, climate,

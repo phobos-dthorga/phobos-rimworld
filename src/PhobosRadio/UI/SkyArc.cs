@@ -203,7 +203,7 @@ public static class SkyArc
         }
         const float icon = 26f;
         Widgets.DrawBoxSolid(new Rect(satellite.x - 9f, satellite.y - 9f, 18f, 18f), new Color(bright.r, bright.g, bright.b, 0.18f));
-        GUI.DrawTexture(new Rect(satellite.x - icon / 2f, satellite.y - icon / 2f, icon, icon), SatelliteTextures.Satellite, ScaleMode.ScaleToFit);
+        GUI.DrawTexture(new Rect(satellite.x - icon / 2f, satellite.y - icon / 2f, icon, icon), card.Satellite.MapIcon, ScaleMode.ScaleToFit);
     }
 
     static readonly int[] Marks = { 30, 60 };

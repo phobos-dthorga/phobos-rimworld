@@ -1,0 +1,214 @@
+{
+ "schemaVersion": 1,
+ "project": {
+  "id": "pr",
+  "title": "Finding what the ground holds",
+  "records": [
+   "docs/development/world/prospecting.md"
+  ]
+ },
+ "slices": [
+  {
+   "id": "pr-s1",
+   "name": "What is known of the ground, in two levels, shown on the world map one resource at a time and listed in a survey desk",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Two levels\", \"Shade country + estimates\", \"One survey desk\""
+   },
+   "rows": [
+    "PR1-PR6",
+    "PR9"
+   ],
+   "touches": [
+    "src/PhobosIndustry/Prospecting/",
+    "src/PhobosIndustry/Places/GroundSurvey.cs",
+    "src/PhobosFramework.World/WorldMap/GroundSheets.cs",
+    "src/PhobosFramework.World/WorldMap/GroundSurveys.cs",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "built": [
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.21.0"
+    },
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1057.0"
+    }
+   ]
+  },
+  {
+   "id": "pr-s2",
+   "name": "Ore on a new map is the ore the survey named",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Yes, on new maps\""
+   },
+   "rows": [
+    "PR7"
+   ],
+   "touches": [
+    "src/PhobosFramework.World/WorldMap/OreTruth.cs",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1057.0"
+    }
+   ]
+  },
+  {
+   "id": "pr-s3",
+   "name": "A caravan surveys an area on one order",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Caravan surveys an area\""
+   },
+   "rows": [
+    "PR8"
+   ],
+   "touches": [
+    "src/PhobosIndustry/Prospecting/",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s1"
+   ]
+  },
+  {
+   "id": "pr-s4",
+   "name": "An aircraft flies a survey of an area on one order",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Survey flights\""
+   },
+   "rows": [
+    "PR10"
+   ],
+   "touches": [
+    "src/PhobosIndustry/Prospecting/",
+    "src/PhobosFramework.Vehicles/",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s1"
+   ]
+  },
+  {
+   "id": "pr-s5",
+   "name": "A recon satellite maps a region, pass by pass",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Satellite maps a region\""
+   },
+   "rows": [
+    "PR11"
+   ],
+   "touches": [
+    "src/PhobosRadio/Recon/",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s1",
+    "pr-s9"
+   ]
+  },
+  {
+   "id": "pr-s6",
+   "name": "Survey sheets bought from towns and sold to them",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Buy survey sheets from towns\""
+   },
+   "rows": [
+    "PR12"
+   ],
+   "touches": [
+    "src/PhobosIndustry/Prospecting/",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s1"
+   ]
+  },
+  {
+   "id": "pr-s7",
+   "name": "Estimates between surveys, made at a research bench",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Shade country + estimates\""
+   },
+   "rows": [
+    "PR13"
+   ],
+   "touches": [
+    "src/PhobosIndustry/Prospecting/",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s1"
+   ]
+  },
+  {
+   "id": "pr-s8",
+   "name": "The Datum's deep readings in the same record and picture, fixed by the ground",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Two levels\" (on foot or with the Datum)"
+   },
+   "rows": [
+    "PR14"
+   ],
+   "touches": [
+    "src/PhobosFramework.Vehicles/Service/RoadWork.cs",
+    "src/PhobosIndustry/Prospecting/",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s1"
+   ]
+  },
+  {
+   "id": "pr-s9",
+   "name": "One icon for each kind of satellite, a button for which the map shows, and the desk's page of recon satellites",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"One icon per kind\", \"A button with choices\", \"One survey desk\"; painting: \"I'm happy to pay for these\""
+   },
+   "rows": [
+    "PR15-PR17"
+   ],
+   "touches": [
+    "src/PhobosRadio/Space/Satellites.cs",
+    "src/PhobosRadio/Space/Watchers.cs",
+    "src/PhobosRadio/Recon/",
+    "src/PhobosIndustry/Prospecting/",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "built": [
+    {
+     "mod": "PhobosRadioFramework",
+     "version": "0.632.0"
+    },
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.21.0"
+    },
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1057.0"
+    }
+   ]
+  }
+ ]
+}

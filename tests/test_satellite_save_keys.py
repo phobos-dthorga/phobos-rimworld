@@ -153,7 +153,7 @@ class SatelliteSaveKeys(unittest.TestCase):
         self.assertRegex(plans, r'(?m)^namespace\s+Phobos\.Radio\.Services\s*;')
         expected = {
             'WorldComponent_PhobosSatellitePlans': {'PhobosSatPlan_Places', 'PhobosSatPlan_Launches',
-                                                     'PhobosLaunchCtl_Filter'},  # The filter, new in Radio 0.540.0 (LC56).
+                                                     'PhobosLaunchCtl_Filter', 'PhobosSat_MapShows'},  # The filter, new in Radio 0.540.0 (LC56).
             'PlannedLaunch': {'PhobosSatLaunch_Kind', 'PhobosSatLaunch_Silo', 'PhobosSatLaunch_Heading', 'PhobosSatLaunch_Slot',
                               'PhobosSatLaunch_Tick', 'PhobosSatLaunch_Order', 'PhobosSatLaunch_Lettered'},
             'PlannedPlace': {'PhobosSatPlace_Tile', 'PhobosSatPlace_Label', 'PhobosSatPlace_Voice', 'PhobosSatPlace_Data'},

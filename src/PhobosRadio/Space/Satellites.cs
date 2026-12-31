@@ -113,6 +113,16 @@ public class WorldObject_PhobosSatellite : WorldObject_PhobosSpaceThing
     /// <summary>What a telescope is at (Radio 0.185.0); saved only for one.</summary>
     public SkyListening Listening => listening ??= new SkyListening();
 
+    [Unsaved] bool? recon;
+
+    /// <summary>Whether it is a recon satellite: it carries a camera.</summary>
+    public bool Recon => recon ??= GetComponent<Recon.WorldObjectComp_ReconCamera>() != null;
+
+    /// <summary>What the player has chosen the world map to show (Radio 0.632.0).</summary>
+    protected override bool ShownOnMap => SatelliteView.Shows(ours: true, Recon);
+
+    public override Color ExpandingIconColor => Color.white;
+
     public override void SpawnSetup()
     {
         base.SpawnSetup();

@@ -194,6 +194,9 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
     /// <summary>What launch control shows of what is in orbit, saved with the game (LC56, Radio 0.540.0).</summary>
     public LaunchControlFilter Filter => filter;
 
+    /// <summary>Which satellites the world map shows (Radio 0.632.0), saved with the game.</summary>
+    public SatellitesShown mapShows;
+
     /// <summary>The new launch being planned (LC78, Radio 0.550.0): kept while the game runs, never saved.</summary>
     public LaunchDraft Draft { get; } = new(); // not saved
 
@@ -201,6 +204,7 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
     {
         base.ExposeData();
         Scribe_Deep.Look(ref filter, "PhobosLaunchCtl_Filter");
+        Scribe_Values.Look(ref mapShows, "PhobosSat_MapShows");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) filter ??= new LaunchControlFilter();
     }
 

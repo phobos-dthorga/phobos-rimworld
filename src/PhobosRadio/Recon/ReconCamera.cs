@@ -334,6 +334,31 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
 
     public void ForgetTasks() => tasks.Clear();
 
+    // ---- What the player asks of it, from its own buttons or the survey desk (Radio 0.632.0) ----
+
+    /// <summary>Why it can be asked for no close look now, in the player's words; null when it can.</summary>
+    public string? AskRefusal => Satellite.Dead ? "PhobosRadioRecon_AskDead".Translate().Resolve()
+        : On.Any(static one => one.Pictures) ? null : "PhobosRadioRecon_AskNoSense".Translate().Resolve();
+
+    /// <summary>Lets the player point at places for close looks: one, or several with Shift held.</summary>
+    public void AskByHand() => Find.WorldTargeter.BeginTargeting(target =>
+    {
+        if (!target.Tile.Valid || !WorldPlaces.OnSurface(target.Tile)) return false;
+        Ask(target.Tile);
+        return !KeyBindingDefOf.QueueOrder.IsDownEvent;
+    }, canTargetTiles: true, ReconPictures.AskIcon, closeWorldTabWhenFinished: false);
+
+    /// <summary>How it sweeps from now on.</summary>
+    public void SweepBy(ReconSweep by) => sweep = by;
+
+    /// <summary>Switches a sense and says so.</summary>
+    public void SwitchByHand(ReconSense sense, bool switchOn)
+    {
+        Switch(sense, switchOn);
+        Messages.Message((switchOn ? "PhobosRadioRecon_SwitchedOn" : "PhobosRadioRecon_SwitchedOff")
+            .Translate(Satellite.Label.Named("SATELLITE"), Props.Of(sense).Label.Named("PAYLOAD")), MessageTypeDefOf.SilentInput, historical: false);
+    }
+
     /// <summary>A picture is down whole: it leaves the memory.</summary>
     internal void Sent(ReconPicture picture) => aboard.Remove(picture);
 
@@ -377,12 +402,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
             defaultLabel = "PhobosRadioRecon_Ask".Translate(),
             defaultDesc = askDesc,
             icon = ReconPictures.AskIcon,
-            action = () => Find.WorldTargeter.BeginTargeting(target =>
-            {
-                if (!target.Tile.Valid || !WorldPlaces.OnSurface(target.Tile)) return false;
-                Ask(target.Tile);
-                return true;
-            }, canTargetTiles: true, ReconPictures.AskIcon, closeWorldTabWhenFinished: false),
+            action = AskByHand,
         };
         yield return new Command_Action
         {
@@ -390,7 +410,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
             defaultDesc = "PhobosRadioRecon_SweepDesc".Translate(),
             icon = ReconPictures.AskIcon,
             action = () => Find.WindowStack.Add(new FloatMenu(new[] { ReconSweep.Narrow, ReconSweep.Standard, ReconSweep.Broad }
-                .Select(one => new FloatMenuOption(SweepText(one), () => sweep = one)).ToList())),
+                .Select(one => new FloatMenuOption(SweepText(one), () => SweepBy(one))).ToList())),
         };
         // Radio 0.403.0: a switch for each sense, when it carries more than its camera.
         if (Working.Count > 1)
@@ -406,10 +426,7 @@ public class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePart
                     isActive = () => IsOn(one.sense),
                     toggleAction = () =>
                     {
-                        bool switchOn = !IsOn(one.sense);
-                        Switch(one.sense, switchOn);
-                        Messages.Message((switchOn ? "PhobosRadioRecon_SwitchedOn" : "PhobosRadioRecon_SwitchedOff")
-                            .Translate(Satellite.Label.Named("SATELLITE"), one.Label.Named("PAYLOAD")), MessageTypeDefOf.SilentInput, historical: false);
+                        SwitchByHand(one.sense, !IsOn(one.sense));
                     },
                 };
             }

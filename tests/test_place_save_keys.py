@@ -61,7 +61,10 @@ class PlaceSaveKeys(unittest.TestCase):
     def test_surveys_keep_their_keys(self):
         # 0.8.0: the tiles surveyed, and a survey under way, which its caravan saves.
         text = (PLACES / 'GroundSurvey.cs').read_text(encoding='utf-8')
-        self.assertEqual({'PhobosIndustrySurveys_Tiles'}, set(LOOK.findall(class_body(text, 'public sealed class GameComponent_PhobosGroundSurveys : GameComponent'))))
+        # 0.21.0: ground only looked at, one bit a tile; the resource sought and whether the map shows it; and estimates.
+        self.assertEqual({'PhobosIndustrySurveys_Tiles', 'PhobosIndustrySurveys_Sought', 'PhobosIndustrySurveys_ShowSought',
+                          'PhobosIndustrySurveys_Estimates'}, set(LOOK.findall(class_body(text, 'public sealed class GameComponent_PhobosGroundSurveys : GameComponent'))))
+        self.assertIn('LookByteArray(ref bits, "PhobosIndustrySurveys_Looked")', text)
         self.assertEqual({'PhobosIndustrySurvey_Since', 'PhobosIndustrySurvey_Tile'}, set(LOOK.findall(class_body(text, 'public class WorldObjectComp_PhobosGroundSurvey : WorldObjectComp'))))
 
     def test_why_a_place_is_shut_keeps_its_names(self):

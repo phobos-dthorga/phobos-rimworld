@@ -143,7 +143,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.World` | 20 | 12 | 0 | 0 |
+| `PhobosFramework.World` | 22 | 12 | 0 | 0 |
 | `PhobosMedical` | 12 | 0 | 6 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
@@ -168,7 +168,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-378 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+380 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 32 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -515,7 +515,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.World</code>: 20 patched methods, 12 by name</summary>
+<details><summary><code>PhobosFramework.World</code>: 22 patched methods, 12 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.World/`) |
 | --- | --- | --- |
@@ -525,6 +525,8 @@ Every HarmonyPatch attribute was read.
 | `CaravanVisitUtility.SettlementVisitedNow` | postfix | `WorldMap/PortCallOrders.cs` |
 | `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
 | `FactionDialogMaker.FactionDialogFor` | postfix | `Dispatches/DispatchConsole.cs` |
+| `GenStep_ScatterLumpsMineable.ChooseThingDef` | prefix | `WorldMap/OreTruth.cs` |
+| `GenStep_ScatterLumpsMineable.Generate` | postfix | `WorldMap/OreTruth.cs` |
 | `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |
 | `IncidentWorker_Raid.TryGenerateRaidInfo` | postfix | `WorldMap/TownLossPatches.cs` |
 | `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `WorldMap/RaidHomePatches.cs` |

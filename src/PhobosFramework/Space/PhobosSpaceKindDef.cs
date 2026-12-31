@@ -35,6 +35,10 @@ public class PhobosSpaceKindDef : Def
     /// <summary>Its icon's texture path (Framework 0.605.0, SK10), shown beside it where the planner offers kinds; none: its world object's icon.</summary>
     public string? iconPath;
 
+    /// <summary>Its pictures on the world map (Framework 0.1057.0), each a texture path; none: its world object's own. With several, each one launched wears
+    /// the picture fewest of its kind in orbit wear.</summary>
+    public List<string> mapIcons = new();
+
     /// <summary>The outline of its mark, drawn in its colour wherever a screen tells kinds apart (Framework 0.873.0, LC76); none: the next one free.</summary>
     public KindShape? markShape;
 
@@ -48,6 +52,16 @@ public class PhobosSpaceKindDef : Def
     public KindMarkFace Mark => SpaceKindMarks.Of(this);
 
     Texture2D? icon;
+    Texture2D?[]? maps;
+
+    /// <summary>One of its pictures on the world map, by its number: <see cref="mapIcons"/>'s, else its world object's icon, else <see cref="Icon"/>.</summary>
+    public Texture2D MapIcon(int look)
+    {
+        if (mapIcons.Count == 0) return worldObject?.ExpandingIconTexture ?? Icon;
+        maps ??= new Texture2D?[mapIcons.Count];
+        int at = GenMath.PositiveMod(look, maps.Length);
+        return maps[at] ??= ContentFinder<Texture2D>.Get(mapIcons[at], reportFailure: false) ?? worldObject?.ExpandingIconTexture ?? Icon;
+    }
 
     /// <summary>Its icon: <see cref="iconPath"/>'s texture, else its world object's, else a plain white square (never the game's red X).</summary>
     public Texture2D Icon => icon ??= (iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false))

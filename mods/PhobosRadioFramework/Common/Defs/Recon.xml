@@ -272,6 +272,9 @@
     <markShape>Diamond</markShape>
     <markLetter>R</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteRecon</iconPath>
+    <mapIcons>
+      <li>Phobos/Radio/Satellites/Recon</li>
+    </mapIcons>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <!-- The recon satellite in orbit: the radio's satellite, as every one of ours is, with the camera as its part (the satellite kit's parts are comps). -->
@@ -404,6 +407,9 @@
     <markShape>Triangle</markShape>
     <markLetter>X</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteRecon</iconPath>
+    <mapIcons>
+      <li>Phobos/Radio/Satellites/Recon</li>
+    </mapIcons>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <WorldObjectDef>

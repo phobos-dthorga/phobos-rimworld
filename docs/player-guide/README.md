@@ -211,7 +211,8 @@ the same way; each mod's README lists its own.
 | [The blast furnace, and two ways to steel](blast-furnace-and-steel.md) | D'thorga Chemistry | Iron from ore, a hearth that must not go cold, and steel from pig iron and scrap |
 | [Salt, chlorine and caustic soda](salt-and-chlorine.md) | D'thorga Chemistry | A cell hall fed on salt, chlorine that leaks, and bleach, acid and safe water from it |
 | [Stacks, smoke and the bone works](stacks-and-bone-works.md) | D'thorga Chemistry | Haze at home, stacks and scrubbers, tallow and bone meal |
-| [Pits of your own](pits.md) | D'thorga Industry | Digging brown coal on the world map: finding it, building the pit, who digs, fetching it |
+| [Finding ore and coal](prospecting.md) | D'thorga Industry | Surveys |
+| [Pits of your own](pits.md) | D'thorga Industry | Digging brown coal on the world map |
 | [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; repeaters, microwave links, road cameras |
 | [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |
 | [Long wave: VLF and ELF](radio-long-wave.md) | D'thorga Signals and Society | Stations heard across the world and under the sea: sending one way to homes, caravans and submarines |

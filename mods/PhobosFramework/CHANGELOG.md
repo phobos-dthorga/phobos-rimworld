@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1057.0] - 2027-01-01 - Draft
+
+Ore that is what the survey said, and pictures for things in orbit: slice pr-s2 and this mod's part of slice pr-s1 and of slice pr-s9 (docs/development/world/prospecting.md, PR7 and PR15), on the owner's cards of 1 Jan 2027. No setting is added, removed or given a new default.
+
+### Added
+
+- **Ore on a new map follows its ground.** Settle or camp where silver was surveyed and most of the ore is silver. How many lumps there are goes by the hills, as it always has. Maps you already have do not change. With Realistic Ore Generation, that mod decides.
+
+### Fixed
+
+- **Another faction's satellite you know nothing of no longer shows on the world map.**
+
+### For modders
+
+- **A kind of thing in orbit has mapIcons**, its pictures on the world map. With several, those launched take whichever the fewest wear. MapIcon and ShownOnMap on WorldObject_PhobosSpaceThing go with it.
+- **GroundSheets.OresOf reads a tile's ore alone**, cheaply enough for thousands of tiles. GroundSurveys.Looked tells the ground's keeper that tiles were seen from above, and GroundSurveys.Strip lists the tiles beside a line.
+- **GenStep_ScatterLumpsMineable.ChooseThingDef is patched** by a prefix of low priority that answers for a new surface map. A step with a forcedDefToScatter is left alone.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.1056.0] - 2027-01-01 - Draft
 
 People kept at a machine, and what a mercury hall does, for D'thorga Chemistry 0.50.0: this mod's part of slice hm-s7.5 (docs/development/machines-and-chemistry/cell-hall.md, HM168 to HM176), on the owner's cards of 1 Jan 2027: the setting is on at first, and slaves and prisoners may be kept at it now. Figures and words are the agent's, for the owner to revise. One setting is added: **Mercury cells may be built**, under Machines and power, on.

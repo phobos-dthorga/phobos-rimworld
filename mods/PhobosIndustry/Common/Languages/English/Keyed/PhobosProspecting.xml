@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- D'thorga Industry 0.21.0: finding what the ground holds (docs/development/world/prospecting.md). -->
+
+  <!-- What a selected tile says once it was looked at from above. -->
+  <PhobosProspect_LookedNone>Seen from above: nothing worth digging for.</PhobosProspect_LookedNone>
+  <PhobosProspect_Looked>Seen from above: {FOUND}. Survey it on foot for exact figures.</PhobosProspect_Looked>
+  <PhobosProspect_GradedPoor>poor {WHAT}</PhobosProspect_GradedPoor>
+  <PhobosProspect_GradedFair>fair {WHAT}</PhobosProspect_GradedFair>
+  <PhobosProspect_GradedRich>rich {WHAT}</PhobosProspect_GradedRich>
+
+  <!-- What was found, told once. -->
+  <PhobosProspect_SeenFromOrbit>A picture from {BY} shows new ground: {COUNT} tiles. {FOUND}</PhobosProspect_SeenFromOrbit>
+  <PhobosProspect_SeenFromAir>{BY} is down and saw {COUNT} tiles of new ground on the way. {FOUND}</PhobosProspect_SeenFromAir>
+  <PhobosProspect_BestSeen>The best of it: {FOUND}.</PhobosProspect_BestSeen>
+  <PhobosProspect_NothingRich>Nothing there is rich.</PhobosProspect_NothingRich>
+
+  <!-- The survey desk. -->
+  <PhobosProspect_Desk>Survey desk</PhobosProspect_Desk>
+  <PhobosProspect_DeskButtonTip>Survey desk: where each ore and coal was found, where to look next, and your recon satellites.</PhobosProspect_DeskButtonTip>
+  <PhobosProspect_PageFinds>Finds</PhobosProspect_PageFinds>
+  <PhobosProspect_PageFindsTip>Everywhere a resource was found.</PhobosProspect_PageFindsTip>
+  <PhobosProspect_PageNext>Where to look</PhobosProspect_PageNext>
+  <PhobosProspect_PageNextTip>Country nobody has looked at yet that could hold it.</PhobosProspect_PageNextTip>
+  <PhobosProspect_PageSatellites>Satellites</PhobosProspect_PageSatellites>
+  <PhobosProspect_PageSatellitesTip>Your recon satellites, and which satellites the world map shows.</PhobosProspect_PageSatellitesTip>
+  <PhobosProspect_PickOne>Pick what you are looking for above. The world map then shows where it was found and where it could be.</PhobosProspect_PickOne>
+  <PhobosProspect_OnMap>Show on the map</PhobosProspect_OnMap>
+  <PhobosProspect_OnMapTip>Colour the world map by what is known of this resource.</PhobosProspect_OnMapTip>
+  <PhobosProspect_BestFirst>Best first</PhobosProspect_BestFirst>
+  <PhobosProspect_NearestFirst>Nearest first</PhobosProspect_NearestFirst>
+  <PhobosProspect_StillReading>reading...</PhobosProspect_StillReading>
+  <PhobosProspect_ShownOf>{SHOWN} of {ALL}</PhobosProspect_ShownOf>
+  <PhobosProspect_SectionFinds>Found</PhobosProspect_SectionFinds>
+  <PhobosProspect_SectionNext>Not looked at yet</PhobosProspect_SectionNext>
+  <PhobosProspect_KnownFoot>Ground you know: {SURVEYED} tiles surveyed, {LOOKED} seen from above.</PhobosProspect_KnownFoot>
+  <PhobosProspect_NoFinds>None found yet. Fly somebody with Mining over new ground, ask a recon satellite for a close look, or survey with a caravan.</PhobosProspect_NoFinds>
+  <PhobosProspect_NoNext>No country near your homes and caravans looks likely to hold it.</PhobosProspect_NoNext>
+
+  <!-- Grades, and the key to the map's colours. -->
+  <PhobosProspect_Rich>rich</PhobosProspect_Rich>
+  <PhobosProspect_Fair>fair</PhobosProspect_Fair>
+  <PhobosProspect_Poor>poor</PhobosProspect_Poor>
+  <PhobosProspect_None>none</PhobosProspect_None>
+  <PhobosProspect_KeyNone>none here</PhobosProspect_KeyNone>
+  <PhobosProspect_KeyCould>lines: could hold it</PhobosProspect_KeyCould>
+  <PhobosProspect_KeyEstimate>dots: an estimate</PhobosProspect_KeyEstimate>
+  <PhobosProspect_PillCould>maybe</PhobosProspect_PillCould>
+
+  <!-- A row of a list. -->
+  <PhobosProspect_Where>{TILES} tiles {WAY} of {PLACE}</PhobosProspect_Where>
+  <PhobosProspect_WhereHere>At {PLACE}</PhobosProspect_WhereHere>
+  <PhobosProspect_WhereNoHome>Far from any home</PhobosProspect_WhereNoHome>
+  <PhobosProspect_Ground>{BIOME}, {HILLS}</PhobosProspect_Ground>
+  <PhobosProspect_ExactOre>{SHARE} of the ore, about {LUMPS} lumps a map</PhobosProspect_ExactOre>
+  <PhobosProspect_ExactSeam>{TONNES} in the ground</PhobosProspect_ExactSeam>
+  <PhobosProspect_SaysLooked>Seen from above</PhobosProspect_SaysLooked>
+  <PhobosProspect_SaysCould>Its rock and hills could hold it</PhobosProspect_SaysCould>
+  <PhobosProspect_SaysEstimate>An estimate: {GRADE}, {SURE} sure</PhobosProspect_SaysEstimate>
+
+  <!-- Its satellites page. -->
+  <PhobosProspect_MapShows>Satellites the world map shows</PhobosProspect_MapShows>
+  <PhobosProspect_SectionOurs>Your recon satellites</PhobosProspect_SectionOurs>
+  <PhobosProspect_SectionOthers>Other factions' recon satellites</PhobosProspect_SectionOthers>
+  <PhobosProspect_NoRecon>You have no recon satellite in orbit. One is built and launched as any other satellite is.</PhobosProspect_NoRecon>
+  <PhobosProspect_Over>over {BIOME}</PhobosProspect_Over>
+  <PhobosProspect_OverSea>over the sea</PhobosProspect_OverSea>
+  <PhobosProspect_SatMemory>Memory {FULL} full, {COUNT} pictures</PhobosProspect_SatMemory>
+  <PhobosProspect_SatAsked>Places asked for: {COUNT}</PhobosProspect_SatAsked>
+  <PhobosProspect_SatTurns>Turns left: {COUNT}</PhobosProspect_SatTurns>
+  <PhobosProspect_SatSweep>Sweep</PhobosProspect_SatSweep>
+  <PhobosProspect_SatSenses>Senses</PhobosProspect_SatSenses>
+  <PhobosProspect_SatAsk>Ask for close looks</PhobosProspect_SatAsk>
+  <PhobosProspect_SatAskTip>Click a place on the world map. Hold Shift to choose several. Each is pictured on the next pass that can take it, and a close look shows what its ground holds.</PhobosProspect_SatAskTip>
+  <PhobosProspect_SatForget>Forget them</PhobosProspect_SatForget>
+  <PhobosProspect_SatForgetTip>Take back the close looks it has not taken yet.</PhobosProspect_SatForgetTip>
+  <PhobosProspect_SatNothingAsked>It has been asked for nothing.</PhobosProspect_SatNothingAsked>
+
+</LanguageData>

@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Geo.png",
+  "source": "assets/phobos-radio/generated/satellite-geo/satellite-geo-2.png",
+  "source_sha256": "0a16d4db8121ef875380372230be9c50638e428c7493c573f2a50807761fe2fa",
+  "target_sha256": "b665902dd78eb737b609ad9fc3d146c4deb58bee78acc4e5f3616810f09b1155",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "0a16d4db8121ef875380372230be9c50638e428c7493c573f2a50807761fe2fa",
+  "holes": [],
+  "white_left": [],
+  "date": "2027-01-01T09:47:19",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

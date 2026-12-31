@@ -5,6 +5,8 @@ using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
+using Phobos.Industry.Prospecting;
+using Phobos.Industry.Rules;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -16,13 +18,93 @@ namespace Phobos.Industry.Places;
 /// The ground the colony has surveyed (D'thorga Industry 0.8.0; world industry IN28; piece 7 of docs/development/world-industry-slice-4.md): on foot, from
 /// the air or by a satellite's picture. A survey is for good: the ground does not change. <b>With Realistic Ore Generation its own surveys stand in</b>, and
 /// none of ours is made. <b>Every key here is in saves: never rename one.</b>
-/// <para>Cost: nothing on a tick. A lookup when asked.</para>
+/// <para>Since 0.21.0 (PR1 in docs/development/world/prospecting.md) there are two levels: ground <b>surveyed</b> on foot, with exact figures, and ground <b>looked at</b> from the
+/// air, from orbit or from the next hill, of which is known what is there and whether it is poor, fair or rich. All that was surveyed before stays surveyed. It keeps which resource
+/// is sought too, and what people at a bench estimated between surveys.</para>
+/// <para>Cost: nothing on a tick but one look every 250 for flights that have landed. A lookup when asked; on the world map, what <see cref="ProspectPicture"/> spends.</para>
 /// </summary>
 public sealed class GameComponent_PhobosGroundSurveys : GameComponent
 {
     HashSet<int> tiles = new();
+    // Ground looked at but not surveyed: saved as one bit a tile, for a satellite may look at tens of thousands.
+    HashSet<int> looked = new();
+    string sought = "";
+    bool showSought = true;
+    List<GroundEstimates> estimates = new();
 
-    public GameComponent_PhobosGroundSurveys(Game game) => SurveyWords.Forget();
+    public GameComponent_PhobosGroundSurveys(Game game)
+    {
+        SurveyWords.Forget();
+        FlightSurveys.Forget();
+    }
+
+    /// <summary>What the survey desk looks for, by its key (<see cref="ProspectResource.Key"/>); empty for nothing.</summary>
+    public string Sought
+    {
+        get => sought;
+        set => sought = value;
+    }
+
+    /// <summary>Whether the world map shows it.</summary>
+    public bool ShowSought
+    {
+        get => showSought;
+        set => showSought = value;
+    }
+
+    /// <summary>Every tile anything is known of.</summary>
+    public IEnumerable<int> KnownTiles => tiles.Concat(looked);
+
+    public int SurveyedCount => tiles.Count;
+    public int LookedCount => looked.Count;
+
+    /// <summary>How well a surface tile's ground is known.</summary>
+    public GroundKnown KnownOf(PlanetTile tile) => Surveyed(tile) ? GroundKnown.Surveyed : looked.Contains(tile.tileId) ? GroundKnown.Looked : GroundKnown.Not;
+
+    /// <summary>How well a tile's ground is known in this game.</summary>
+    public static GroundKnown Known(PlanetTile tile) => !WorldPlaces.OnSurface(tile) || tile.Layer != Find.WorldGrid.Surface ? GroundKnown.Not
+        : Current?.KnownOf(tile) ?? (Surveyed(tile) ? GroundKnown.Surveyed : GroundKnown.Not);
+
+    /// <summary>
+    /// Somebody or something looked at these tiles from above (PR1): each not known yet is known roughly from now on. Answers those that were new. Nothing where another mod keeps the
+    /// surveys. Looking never undoes a survey.
+    /// </summary>
+    public List<PlanetTile> Look(IEnumerable<PlanetTile> seen, GroundSurveyWay way)
+    {
+        var fresh = new List<PlanetTile>();
+        foreach (PlanetTile tile in seen)
+            if (Surveyable(tile) && !KeptElsewhere(tile) && !tiles.Contains(tile.tileId) && looked.Add(tile.tileId)) fresh.Add(tile);
+        if (fresh.Count == 0) return fresh;
+        SurveyWords.Forget();
+        ProspectPicture.Learned(fresh.Select(static tile => tile.tileId));
+        if (Seen.Wants("industry.ground-looked", null, way.ToString()))
+            Seen.Note("industry.ground-looked", null, fresh.Count + " tiles", way.ToString(), new[] { new KeyValuePair<string, double>("new", fresh.Count), new KeyValuePair<string, double>("looked", looked.Count) });
+        return fresh;
+    }
+
+    /// <summary>What people at a bench made of a tile for a resource (PR13), or null.</summary>
+    public GroundEstimate? EstimateOf(string resource, int tile) => estimates.Find(each => each.resource == resource)?.Of(tile);
+
+    /// <summary>Writes down a new set of estimates for a resource, in place of the last.</summary>
+    internal void Estimated(GroundEstimates made)
+    {
+        GroundEstimates? before = estimates.Find(each => each.resource == made.resource);
+        estimates.RemoveAll(each => each.resource == made.resource);
+        estimates.Add(made);
+        ProspectPicture.Learned(before == null ? made.Tiles : before.Tiles.Concat(made.Tiles));
+    }
+
+    public GroundEstimates? EstimatesFor(string resource) => estimates.Find(each => each.resource == resource);
+
+    public override void GameComponentTick()
+    {
+        if (Find.TickManager.TicksGame % 250 == 0) FlightSurveys.Settle();
+    }
+
+    public override void GameComponentUpdate()
+    {
+        if (sought.Length > 0 && WorldRendererUtility.WorldSelected) ProspectPicture.Update();
+    }
 
     public static GameComponent_PhobosGroundSurveys? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosGroundSurveys>();
 
@@ -38,7 +120,9 @@ public sealed class GameComponent_PhobosGroundSurveys : GameComponent
     public bool Add(PlanetTile tile, GroundSurveyWay way)
     {
         if (!Surveyable(tile) || KeptElsewhere(tile) || !tiles.Add(tile.tileId)) return false;
+        looked.Remove(tile.tileId);
         SurveyWords.Forget();
+        ProspectPicture.Learned(new[] { tile.tileId });
         if (Seen.Wants("industry.place-surveyed", null, way.ToString()))
             Seen.Note("industry.place-surveyed", null, SurveyWords.Line(tile) ?? "", way.ToString(), new[] { new KeyValuePair<string, double>("surveyed", tiles.Count) });
         return true;
@@ -53,17 +137,30 @@ public sealed class GameComponent_PhobosGroundSurveys : GameComponent
     public override void FinalizeInit()
     {
         base.FinalizeInit();
-        if (loaded && tiles.Count > 0 && Seen.Wants("industry.place-surveys-kept"))
-            Seen.Note("industry.place-surveys-kept", null, tiles.Count + " tiles", null, new[] { new KeyValuePair<string, double>("surveyed", tiles.Count) });
+        if (!loaded || tiles.Count + looked.Count == 0) return;
+        string? variant = looked.Count > 0 ? "looked" : null;
+        if (Seen.Wants("industry.place-surveys-kept", null, variant))
+            Seen.Note("industry.place-surveys-kept", null, tiles.Count + " tiles", variant, new[] { new KeyValuePair<string, double>("surveyed", tiles.Count), new KeyValuePair<string, double>("looked", looked.Count) });
     }
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Collections.Look(ref tiles, "PhobosIndustrySurveys_Tiles", LookMode.Value);
+        byte[]? bits = Scribe.mode == LoadSaveMode.Saving ? ProspectRule.Pack(looked) : null;
+        DataExposeUtility.LookByteArray(ref bits, "PhobosIndustrySurveys_Looked");
+        if (Scribe.mode == LoadSaveMode.LoadingVars) looked = ProspectRule.Unpack(bits);
+        Scribe_Values.Look(ref sought, "PhobosIndustrySurveys_Sought", "");
+        Scribe_Values.Look(ref showSought, "PhobosIndustrySurveys_ShowSought", true);
+        Scribe_Collections.Look(ref estimates, "PhobosIndustrySurveys_Estimates", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         loaded = true;
         tiles ??= new HashSet<int>();
+        looked ??= new HashSet<int>();
+        looked.ExceptWith(tiles);
+        sought ??= "";
+        estimates ??= new List<GroundEstimates>();
+        estimates.RemoveAll(static each => each == null || each.resource.NullOrEmpty());
     }
 }
 
@@ -96,7 +193,7 @@ static class SurveyWords
         string seen = plain.Count > 0 ? plain.ToCommaList(useAnd: true).CapitalizeFirst() + "." : "";
         if (!GameComponent_PhobosGroundSurveys.Surveyed(tile))
         {
-            string not = "PhobosIndustry_GroundNotSurveyed".Translate().Resolve();
+            string not = GameComponent_PhobosGroundSurveys.Known(tile) == GroundKnown.Looked ? Looked(tile) : "PhobosIndustry_GroundNotSurveyed".Translate().Resolve();
             return seen.Length > 0 ? seen + " " + not : not;
         }
         if (seen.Length > 0) said.Add(seen);
@@ -123,6 +220,21 @@ static class SurveyWords
             .Select(static one => "PhobosIndustry_GroundShare".Translate(one.What.Named("WHAT"), Percent(one.Ground)).Resolve()).ToCommaList(useAnd: true).Named("GOODS")).Resolve());
         return string.Join("\n", said);
     }
+
+    /// <summary>What a look from above says of a tile: what is there and whether it is poor, fair or rich, the best first; and how to know more.</summary>
+    static string Looked(PlanetTile tile)
+    {
+        List<(ProspectResource What, ProspectReading Reading)> found = ProspectResource.At(tile);
+        return found.Count == 0 ? "PhobosProspect_LookedNone".Translate().Resolve()
+            : "PhobosProspect_Looked".Translate(Graded(found.Take(MostLooked)).Named("FOUND")).Resolve();
+    }
+
+    /// <summary>The most things a look from above names on one tile [A].</summary>
+    const int MostLooked = 5;
+
+    /// <summary>Finds in words: "rich silver, fair steel and poor gold".</summary>
+    internal static string Graded(IEnumerable<(ProspectResource What, ProspectReading Reading)> found) =>
+        found.Select(static one => ("PhobosProspect_Graded" + one.Reading.Grade).Translate(one.What.Label.Named("WHAT")).Resolve()).ToCommaList(useAnd: true);
 
     /// <summary>What a survey adds to a place's own lines: how good its ground is, and how much work is left in it. Empty until its tile is surveyed.</summary>
     public static string Place(IndustryPlace place)
@@ -264,20 +376,36 @@ static class GroundSurveyStartup
 
         public void Survey(PlanetTile tile, GroundSurveyWay way, string by)
         {
+            if (way != GroundSurveyWay.OnFoot)
+            {
+                // PR1: from above, a picture says what is there, not how much to the tonne.
+                Looked(new[] { tile }, way, by, tell: true);
+                return;
+            }
             if (GameComponent_PhobosGroundSurveys.Current?.Add(tile, way) != true) return;
             string found = (SurveyWords.Line(tile) ?? "").Replace('\n', ' ');
-            string said = way == GroundSurveyWay.FromOrbit ? "PhobosIndustry_SurveyedFromOrbit".Translate(by.Named("BY"), found.Named("FOUND")).Resolve()
-                : "PhobosIndustry_SurveyedOnFoot".Translate(by.Named("BY"), found.Named("FOUND")).Resolve();
+            string said = "PhobosIndustry_SurveyedOnFoot".Translate(by.Named("BY"), found.Named("FOUND")).Resolve();
             Messages.Message(said, new GlobalTargetInfo(tile), MessageTypeDefOf.PositiveEvent);
+            // PR3: whoever walks the ground sees the next hill.
+            var round = new List<PlanetTile>();
+            Find.WorldGrid.GetTileNeighbors(tile, round);
+            GameComponent_PhobosGroundSurveys.Current.Look(round, GroundSurveyWay.OnFoot);
+        }
+
+        public int Looked(IEnumerable<PlanetTile> seen, GroundSurveyWay way, string by, bool tell)
+        {
+            if (GameComponent_PhobosGroundSurveys.Current is not { } surveys) return 0;
+            List<PlanetTile> fresh = surveys.Look(seen, way);
+            if (tell && fresh.Count > 0) SurveyNews.Tell("PhobosProspect_SeenFromOrbit", by, fresh);
+            return fresh.Count;
         }
 
         public void FlownOver(PlanetTile from, PlanetTile to, WorldObject aircraft, IReadOnlyList<Pawn> aboard, bool first)
         {
             if (GameComponent_PhobosGroundSurveys.Current is not { } surveys || WorldObjectComp_PhobosGroundSurvey.Reader(aboard) is not { } reader) return;
-            bool any = false;
-            foreach (PlanetTile tile in GroundSurveys.Between(from, to)) any |= surveys.Add(tile, GroundSurveyWay.FromTheAir);
-            // Told once a flight, as it sets out: a line for every tile passed would bury everything else.
-            if (first && any) Messages.Message("PhobosIndustry_SurveyingFromAir".Translate(reader.LabelShortCap.Named("PAWN"), aircraft.LabelCap.Named("AIRCRAFT")).Resolve(), aircraft, MessageTypeDefOf.NeutralEvent, historical: false);
+            FlightSurveys.Flown(aircraft, surveys.Look(GroundSurveys.Strip(from, to, FlightSurveys.HalfWidth), GroundSurveyWay.FromTheAir));
+            // Told as it sets out, and what it found once it is down: a line for every tile passed would bury everything else.
+            if (first) Messages.Message("PhobosIndustry_SurveyingFromAir".Translate(reader.LabelShortCap.Named("PAWN"), aircraft.LabelCap.Named("AIRCRAFT")).Resolve(), aircraft, MessageTypeDefOf.NeutralEvent, historical: false);
         }
     }
 }

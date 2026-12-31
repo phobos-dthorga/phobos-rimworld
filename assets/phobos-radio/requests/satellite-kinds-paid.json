@@ -1,0 +1,187 @@
+[
+ {
+  "name": "satellite-recon",
+  "title": "Recon satellite: a long telescope tube with a glass eye",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+    "role": "our approved satellite map icon from the same game: match its outline weight, flat shading and simplicity; do not copy its shape, its gold base or its blue wings"
+   }
+  ],
+  "art_plan": {
+   "item": "Recon satellite: a long telescope tube with a glass eye (docs/development/world/prospecting.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Recon.png",
+   "pixels": 128,
+   "size": "a map icon or button, drawn 20 to 40 pixels wide; requested at 1024",
+   "why": "the owner's card of 1 Jan 2027, asked when icons may be painted: \"I'm happy to pay for these\"; two tries each"
+  },
+  "prompt": "A SINGLE MAP ICON, seen slightly from above as Image 1 is, floating free with nothing under it, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nCreate an ORIGINAL icon for a world map. Image 1 is our approved satellite icon from the same game: match its outline weight, flat shading, bright clean colours and simplicity only. Draw a completely different object with a clearly different OUTLINE, because the two must be told apart when drawn 30 pixels wide.\n\nOne long thick white tube lying on a diagonal from the upper right to the lower left. Its lower left end is wide open and faces us: a big round eye of deep violet glass with one white glint, in a dark ring, about a third of the whole picture across. A dark grey band round the middle of the tube. Two short stubby dark blue panels, one on each side of the tube near its upper right end, much smaller than the tube. The big glass eye is the first thing anybody sees.\n\nStyle: a map icon for the game RimWorld: one thick near-black outline round every shape, flat cel shading with two or three tones per material, very few and very large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly at 30 pixels wide.\n\nNo text, letters, numbers, logos, flags, people, planet, stars, glow, cast shadow, frame or border."
+ },
+ {
+  "name": "satellite-mail",
+  "title": "Mail satellite: a flat orange box with an envelope-like lid",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+    "role": "our approved satellite map icon from the same game: match its outline weight, flat shading and simplicity; do not copy its shape, its gold base or its blue wings"
+   }
+  ],
+  "art_plan": {
+   "item": "Mail satellite: a flat orange box with an envelope-like lid (docs/development/world/prospecting.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Mail.png",
+   "pixels": 128,
+   "size": "a map icon or button, drawn 20 to 40 pixels wide; requested at 1024",
+   "why": "the owner's card of 1 Jan 2027, asked when icons may be painted: \"I'm happy to pay for these\"; two tries each"
+  },
+  "prompt": "A SINGLE MAP ICON, seen slightly from above as Image 1 is, floating free with nothing under it, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nCreate an ORIGINAL icon for a world map. Image 1 is our approved satellite icon from the same game: match its outline weight, flat shading, bright clean colours and simplicity only. Draw a completely different object with a clearly different OUTLINE, because the two must be told apart when drawn 30 pixels wide.\n\nA small wide flat orange box, low like a parcel, whose front face is folded cream panels meeting in a shallow V, like the back of a closed envelope. One long thin dark blue panel stretches out flat from its left side and one from its right side, both perfectly level, so the whole outline is a wide, low, straight bar with a box in the middle. One thin short whip aerial stands up from the box.\n\nStyle: a map icon for the game RimWorld: one thick near-black outline round every shape, flat cel shading with two or three tones per material, very few and very large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly at 30 pixels wide.\n\nNo text, letters, numbers, logos, flags, people, planet, stars, glow, cast shadow, frame or border."
+ },
+ {
+  "name": "satellite-linear",
+  "title": "Linear-transponder satellite: a silver cube with crossed rods",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+    "role": "our approved satellite map icon from the same game: match its outline weight, flat shading and simplicity; do not copy its shape, its gold base or its blue wings"
+   }
+  ],
+  "art_plan": {
+   "item": "Linear-transponder satellite: a silver cube with crossed rods (docs/development/world/prospecting.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Linear.png",
+   "pixels": 128,
+   "size": "a map icon or button, drawn 20 to 40 pixels wide; requested at 1024",
+   "why": "the owner's card of 1 Jan 2027, asked when icons may be painted: \"I'm happy to pay for these\"; two tries each"
+  },
+  "prompt": "A SINGLE MAP ICON, seen slightly from above as Image 1 is, floating free with nothing under it, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nCreate an ORIGINAL icon for a world map. Image 1 is our approved satellite icon from the same game: match its outline weight, flat shading, bright clean colours and simplicity only. Draw a completely different object with a clearly different OUTLINE, because the two must be told apart when drawn 30 pixels wide.\n\nAn upright silver cube wrapped in crumpled bright foil. From its top four long straight thin black rods spread out in a wide X, longer than the cube is wide. The cube's sides are covered with dark blue panel tiles and it has no wings at all, so its outline is a cube under a big X.\n\nStyle: a map icon for the game RimWorld: one thick near-black outline round every shape, flat cel shading with two or three tones per material, very few and very large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly at 30 pixels wide.\n\nNo text, letters, numbers, logos, flags, people, planet, stars, glow, cast shadow, frame or border."
+ },
+ {
+  "name": "satellite-telescope",
+  "title": "Radio telescope satellite: a huge open umbrella of gold mesh",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+    "role": "our approved satellite map icon from the same game: match its outline weight, flat shading and simplicity; do not copy its shape, its gold base or its blue wings"
+   }
+  ],
+  "art_plan": {
+   "item": "Radio telescope satellite: a huge open umbrella of gold mesh (docs/development/world/prospecting.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Telescope.png",
+   "pixels": 128,
+   "size": "a map icon or button, drawn 20 to 40 pixels wide; requested at 1024",
+   "why": "the owner's card of 1 Jan 2027, asked when icons may be painted: \"I'm happy to pay for these\"; two tries each",
+   "ships_tries": {
+    "2": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Telescope2.png"
+   }
+  },
+  "prompt": "A SINGLE MAP ICON, seen slightly from above as Image 1 is, floating free with nothing under it, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nCreate an ORIGINAL icon for a world map. Image 1 is our approved satellite icon from the same game: match its outline weight, flat shading, bright clean colours and simplicity only. Draw a completely different object with a clearly different OUTLINE, because the two must be told apart when drawn 30 pixels wide.\n\nA huge open umbrella of fine gold mesh, seen half from the side, its hollow face turned to the upper left, with eight thick dark ribs running out from its middle to a scalloped edge. It fills most of the picture. Three thin struts meet at a small red-tipped point in front of the hollow. A very small gold box hangs behind it at the lower right.\n\nStyle: a map icon for the game RimWorld: one thick near-black outline round every shape, flat cel shading with two or three tones per material, very few and very large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly at 30 pixels wide.\n\nNo text, letters, numbers, logos, flags, people, planet, stars, glow, cast shadow, frame or border."
+ },
+ {
+  "name": "satellite-geo",
+  "title": "Geostationary satellite: a tall gold box between two very long wings and two white dishes",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+    "role": "our approved satellite map icon from the same game: match its outline weight, flat shading and simplicity; do not copy its shape, its gold base or its blue wings"
+   }
+  ],
+  "art_plan": {
+   "item": "Geostationary satellite: a tall gold box between two very long wings and two white dishes (docs/development/world/prospecting.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Geo.png",
+   "pixels": 128,
+   "size": "a map icon or button, drawn 20 to 40 pixels wide; requested at 1024",
+   "why": "the owner's card of 1 Jan 2027, asked when icons may be painted: \"I'm happy to pay for these\"; two tries each"
+  },
+  "prompt": "A SINGLE MAP ICON, seen slightly from above as Image 1 is, floating free with nothing under it, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nCreate an ORIGINAL icon for a world map. Image 1 is our approved satellite icon from the same game: match its outline weight, flat shading, bright clean colours and simplicity only. Draw a completely different object with a clearly different OUTLINE, because the two must be told apart when drawn 30 pixels wide.\n\nA tall narrow gold box standing upright. One very long ladder-like dark blue panel runs straight up from its top and an equally long one straight down from its bottom, so the outline is a tall thin vertical line. A plain white round dish sticks out on the left side of the box and another on the right, each facing us, like two round ears.\n\nStyle: a map icon for the game RimWorld: one thick near-black outline round every shape, flat cel shading with two or three tones per material, very few and very large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly at 30 pixels wide.\n\nNo text, letters, numbers, logos, flags, people, planet, stars, glow, cast shadow, frame or border."
+ },
+ {
+  "name": "satellite-big-dish",
+  "title": "Big-dish satellite: one great white dish with a small box behind",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+    "role": "our approved satellite map icon from the same game: match its outline weight, flat shading and simplicity; do not copy its shape, its gold base or its blue wings"
+   }
+  ],
+  "art_plan": {
+   "item": "Big-dish satellite: one great white dish with a small box behind (docs/development/world/prospecting.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/BigDish.png",
+   "pixels": 128,
+   "size": "a map icon or button, drawn 20 to 40 pixels wide; requested at 1024",
+   "why": "the owner's card of 1 Jan 2027, asked when icons may be painted: \"I'm happy to pay for these\"; two tries each"
+  },
+  "prompt": "A SINGLE MAP ICON, seen slightly from above as Image 1 is, floating free with nothing under it, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nCreate an ORIGINAL icon for a world map. Image 1 is our approved satellite icon from the same game: match its outline weight, flat shading, bright clean colours and simplicity only. Draw a completely different object with a clearly different OUTLINE, because the two must be told apart when drawn 30 pixels wide.\n\nOne great solid smooth white round bowl facing us and a little to the right, filling nearly the whole picture, with a thick grey rim and one short black arm ending in an orange knob at its centre. Only the corner of a small gold box and the tip of one dark blue panel show from behind it at the lower left.\n\nStyle: a map icon for the game RimWorld: one thick near-black outline round every shape, flat cel shading with two or three tones per material, very few and very large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly at 30 pixels wide.\n\nNo text, letters, numbers, logos, flags, people, planet, stars, glow, cast shadow, frame or border."
+ },
+ {
+  "name": "survey-desk",
+  "title": "Survey desk button: a folded map with a rock hammer over it",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+    "role": "our approved satellite map icon from the same game: match its outline weight, flat shading and simplicity; do not copy its shape, its gold base or its blue wings"
+   }
+  ],
+  "art_plan": {
+   "item": "Survey desk button: a folded map with a rock hammer over it (docs/development/world/prospecting.md)",
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/UI/SurveyDesk.png",
+   "pixels": 128,
+   "size": "a map icon or button, drawn 20 to 40 pixels wide; requested at 1024",
+   "why": "the owner's card of 1 Jan 2027, asked when icons may be painted: \"I'm happy to pay for these\"; two tries each"
+  },
+  "prompt": "A SINGLE MAP ICON, seen slightly from above as Image 1 is, floating free with nothing under it, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nCreate an ORIGINAL icon for a world map. Image 1 is our approved satellite icon from the same game: match its outline weight, flat shading, bright clean colours and simplicity only. Draw a completely different object with a clearly different OUTLINE, because the two must be told apart when drawn 30 pixels wide.\n\nA cream paper map unfolded in three upright panels, with two big soft patches of colour on it, one rust red and one olive green, and three small round dark dots. A geologist's hammer lies across it on a diagonal: a short square steel head with one flat end and one long pointed end, and a thick blue handle. The hammer is large and lies on top.\n\nStyle: a map icon for the game RimWorld: one thick near-black outline round every shape, flat cel shading with two or three tones per material, very few and very large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly at 30 pixels wide.\n\nNo text, letters, numbers, logos, flags, people, planet, stars, glow, cast shadow, frame or border."
+ }
+]

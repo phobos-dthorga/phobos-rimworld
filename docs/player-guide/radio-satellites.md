@@ -159,6 +159,7 @@ satellites** (after communications satellites), make one at the fabrication benc
 - **Each picture is a file in its memory** (2 GB): a wide look is about 20 MB, a close look about 200 MB. **It comes down only over a home
   whose station has a data modem** (or a far ground station), at the link's real speed: a small **quick look** of each picture (0.5 MB)
   first, then the whole. A good pass brings down about one wide look and many quick looks, or, with the fast downlink below, all of them.
+- **All your recon satellites' buttons are in [the survey desk](prospecting.md#satellites)**, and a button there chooses which satellites the map shows.
 - **Ask for a close look**: select the satellite, press **Ask for a close look** and pick a place on the world map. It is taken on the next
   daylight pass over it and **a letter says when it is home**. A close look takes several passes to come down, or one by the fast downlink.
 - **When the memory is nearly full**, its page and an alert say so: the next picture nobody asked for pushes out the oldest such one,

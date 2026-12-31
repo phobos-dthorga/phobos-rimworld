@@ -237,4 +237,16 @@ public class GroundSheetRuleTests
         Assert.Equal(180, GroundSheetRule.WindFromBearing(0, 1, 0, 0, 0)!.Value, 6);
         Assert.Null(GroundSheetRule.WindFromBearing(0, 0, 0, 0, 0));
     }
+
+    [Fact]
+    public void A_new_maps_lumps_follow_the_sheets_shares()
+    {
+        // Steel in two rocks, silver in one: the sheet says 80% silver.
+        double all = 1.0 + 0.5 + 0.5;
+        double steelA = GroundSheetRule.LumpWeight(1.0, 1.5, all, 0.2), steelB = GroundSheetRule.LumpWeight(0.5, 1.5, all, 0.2), silver = GroundSheetRule.LumpWeight(0.5, 0.5, all, 0.8);
+        Assert.Equal(all, steelA + steelB + silver, 9);
+        Assert.Equal(0.8, silver / all, 9);
+        Assert.Equal(2.0, steelA / steelB, 9);
+        Assert.Equal(0.0, GroundSheetRule.LumpWeight(0.0, 0.0, all, 0.5));
+    }
 }

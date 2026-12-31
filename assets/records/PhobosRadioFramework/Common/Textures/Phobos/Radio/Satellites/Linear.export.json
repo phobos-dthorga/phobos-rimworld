@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Linear.png",
+  "source": "assets/phobos-radio/generated/satellite-linear/satellite-linear-1.png",
+  "source_sha256": "2c38e5da424c3d9ea9f8db45ffc2273b8410a96fad3f43b3611a77b764ca6e8c",
+  "target_sha256": "a6c33f70538935f9fea58b3b6c54f5aa87dd0e2968f28d52f593360fc054e21f",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "2c38e5da424c3d9ea9f8db45ffc2273b8410a96fad3f43b3611a77b764ca6e8c",
+  "holes": [],
+  "white_left": [],
+  "date": "2027-01-01T09:47:13",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

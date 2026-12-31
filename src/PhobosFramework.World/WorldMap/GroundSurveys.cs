@@ -22,6 +22,12 @@ public interface IGroundSurveyor
     /// <summary>Surveys a tile for good, and tells the player where that is news. <paramref name="by"/> is who or what looked, in the player's words.</summary>
     void Survey(PlanetTile tile, GroundSurveyWay way, string by);
 
+    /// <summary>
+    /// Something looked at these tiles from above (Framework 0.1057.0): what is there is known roughly, never as a survey on foot knows it. Answers how many were new.
+    /// <paramref name="tell"/>: whether the keeper should tell the player what was found.
+    /// </summary>
+    int Looked(IEnumerable<PlanetTile> seen, GroundSurveyWay way, string by, bool tell);
+
     /// <summary>An aircraft of the player's has flown from one tile to another since the last look, with these people aboard; <paramref name="first"/>: its first look since it took off.</summary>
     void FlownOver(PlanetTile from, PlanetTile to, WorldObject aircraft, IReadOnlyList<Pawn> aboard, bool first);
 }
@@ -50,12 +56,35 @@ public static class GroundSurveys
 
     public static void Survey(PlanetTile tile, GroundSurveyWay way, string by) => keeper?.Survey(tile, way, by);
 
+    /// <summary>Something looked at these tiles from above (Framework 0.1057.0); answers how many were new, 0 with no keeper.</summary>
+    public static int Looked(IEnumerable<PlanetTile> seen, GroundSurveyWay way, string by, bool tell) => keeper?.Looked(seen, way, by, tell) ?? 0;
+
     public static void FlownOver(PlanetTile from, PlanetTile to, WorldObject aircraft, IReadOnlyList<Pawn> aboard, bool first) =>
         keeper?.FlownOver(from, to, aircraft, aboard, first);
 
     /// <summary>The most tiles one stretch is walked over, so an aircraft that was moved far at once walks no further [A].</summary>
     const int MostWalked = 60;
     static readonly List<PlanetTile> neighbours = new();
+
+    /// <summary>The tiles from one to another in a straight line, and those so many tiles either side of it (Framework 0.1057.0), each once.</summary>
+    public static HashSet<PlanetTile> Strip(PlanetTile from, PlanetTile to, int halfWidth)
+    {
+        var strip = new HashSet<PlanetTile>(Between(from, to));
+        var edge = new List<PlanetTile>(strip);
+        for (int ring = 0; ring < halfWidth; ring++)
+        {
+            var next = new List<PlanetTile>();
+            foreach (PlanetTile tile in edge)
+            {
+                neighbours.Clear();
+                Find.WorldGrid.GetTileNeighbors(tile, neighbours);
+                foreach (PlanetTile beside in neighbours)
+                    if (strip.Add(beside)) next.Add(beside);
+            }
+            edge = next;
+        }
+        return strip;
+    }
 
     /// <summary>The tiles from one to another in a straight line, both ends with them: each step goes to the neighbour nearest the end.</summary>
     public static IEnumerable<PlanetTile> Between(PlanetTile from, PlanetTile to)

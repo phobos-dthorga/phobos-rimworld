@@ -15,6 +15,7 @@ Part is built; each status says what is left.
 - [World industry](world-industry.md) (17 Dec 2026): halls, mines and towns that act for themselves; IN1 to IN54. Slices 1 to 4 built.
 - [World lines](world-lines.md) (22 Dec 2026): one kit for all that is laid across the world map; WL1 to WL29. Slices 1 to 5 and 8 built.
 - [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rest or sleep; PS1-PS16. Rest and settling up built; PS10 not.
+- [Finding what the ground holds](prospecting.md) (1 Jan 2027): surveys, the survey desk, true ore; PR1-PR17. Slices 1, 2 and 9 built.
 - [The weather station and listening to the ground](weather-station.md) (3 and 5 Dec 2026): WX1-WX17, GL1-GL15. First slice built; seismographs not.
 - [Nuclear strikes, vehicles, people and fallout](nuclear-strike-effects.md) (22 and 29 Nov 2026): what a strike does and leaves; NK1 to NK27. Mostly built.
 - [A nuclear burst's pulse and sky](nuclear-pulse-and-radio.md) (7 Dec 2026): radios, towns, mail, data out a while; PU1-PU20. Six rows not built.

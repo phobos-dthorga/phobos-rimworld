@@ -28,8 +28,8 @@ leave after two days without food. Without a radio you only know what your last 
 ## Where coal lies
 
 Low, wet country with sandstone or limestone under it, not mountains. The world decides where, and the same world always decides
-the same. Select a tile: **"may lie under country like this"** means that a survey is worth the day. How to survey is in
-[Towns and neighbours](radio-towns.md#towns-mines-farms-mills-and-salvage-yards).
+the same. Select a tile: **"may lie under country like this"** means that a survey is worth the day. How: [Finding ore and coal](prospecting.md).
+**Survey it on foot.**
 
 A seam lasts 8 to 20 years for a well-manned pit; [a dredger](#a-dredger) reaches more. A letter tells you when about a year is left at your pace, and another when it is dug out.
 Give a pit up and open one there again, and you find what was left.

@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.632.0] - 2027-01-01 - Draft
+
+Satellites you can tell apart: slice pr-s9 (docs/development/world/prospecting.md, PR15 to PR17), on the owner's cards of 1 Jan 2027: one icon for each kind, others' recon in red, a button with choices. The icons are painted ones the owner picked, both telescopes among them. No setting is added, removed or given a new default.
+
+### Added
+
+- **Every kind of satellite has a picture of its own on the world map**: recon, mail, linear, telescope, geostationary and big dish. Radio telescopes come in two looks.
+- **Other factions' recon satellites are red.**
+- **A button that chooses which satellites the world map shows**: all, only recon, only yours, or none. One you have selected is always shown. The choice is kept with the save.
+- **Hold Shift to ask a recon satellite for several close looks in a row.**
+
+### Changed
+
+- **A close look tells you what its ground holds in rough**, with D'thorga Industry: poor, fair or rich. A caravan's survey gives the exact figures.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.631.1] - 2027-01-01 - Draft
 
 Cell halls in joint research: toward slice hm-s7.3 (docs/development/machines-and-chemistry/cell-hall.md). No setting is added, removed or given a new default.

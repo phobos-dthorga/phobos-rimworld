@@ -800,6 +800,9 @@
     <markShape>Round</markShape>
     <markLetter>C</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/Satellite</iconPath>
+    <mapIcons>
+      <li>Phobos/Radio/Satellites/Satellite</li>
+    </mapIcons>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
@@ -811,6 +814,9 @@
     <markBar>true</markBar>
     <markLetter>L</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteLinear</iconPath>
+    <mapIcons>
+      <li>Phobos/Radio/Satellites/Linear</li>
+    </mapIcons>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
@@ -821,6 +827,9 @@
     <markShape>Square</markShape>
     <markLetter>M</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteMail</iconPath>
+    <mapIcons>
+      <li>Phobos/Radio/Satellites/Mail</li>
+    </mapIcons>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindLowBase">
@@ -832,6 +841,10 @@
     <markBar>true</markBar>
     <markLetter>T</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteTelescope</iconPath>
+    <mapIcons>
+      <li>Phobos/Radio/Satellites/Telescope</li>
+      <li>Phobos/Radio/Satellites/Telescope2</li>
+    </mapIcons>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindGeoBase">
@@ -842,6 +855,9 @@
     <markShape>Hexagon</markShape>
     <markLetter>S</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteGeo</iconPath>
+    <mapIcons>
+      <li>Phobos/Radio/Satellites/Geo</li>
+    </mapIcons>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <Phobos.Framework.Space.PhobosSpaceKindDef ParentName="PhobosRadio_SpaceKindGeoBase">
@@ -853,6 +869,9 @@
     <markBar>true</markBar>
     <markLetter>H</markLetter>
     <iconPath>Phobos/Radio/Things/Satellites/SatelliteBigDish</iconPath>
+    <mapIcons>
+      <li>Phobos/Radio/Satellites/BigDish</li>
+    </mapIcons>
   </Phobos.Framework.Space.PhobosSpaceKindDef>
 
   <!-- A satellite in orbit, on the world map. Its icon is the satellite's own picture until the night run's icon ships. -->

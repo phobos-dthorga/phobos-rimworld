@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/UI/SurveyDesk.png",
+  "source": "assets/phobos-radio/generated/survey-desk/survey-desk-2.png",
+  "source_sha256": "c54ba48f0adec5a1eb37696f52d3964c9b6c224205bea0a2bad90f098626d7a5",
+  "target_sha256": "93972c585afc0d5070844c8ef0fa9b1e081929afeeb8ca6499a9802e05b6dc9d",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "c54ba48f0adec5a1eb37696f52d3964c9b6c224205bea0a2bad90f098626d7a5",
+  "holes": [],
+  "white_left": [],
+  "date": "2027-01-01T09:47:23",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

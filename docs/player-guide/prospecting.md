@@ -1,0 +1,68 @@
+# Finding ore and coal
+
+Where the world's ore and coal lie, how to find out, and how to see it all at once on the world map. It comes from **D'thorga Industry**.
+[Back to the guide](README.md).
+
+## The five-minute version
+
+1. On the world map, press the **Survey desk** button among the small ones at the bottom right.
+2. **Pick what you are looking for**, silver say. The map colours in wherever it was found.
+3. The list says where it is, best first. **Click a line to go there.**
+4. Nothing yet? Open **Where to look**: it lists country near home that could hold it.
+5. **Fly somebody with Mining 6 or more over it**, ask a recon satellite for a close look, or send a caravan.
+
+**What bites**: what is seen from above is only poor, fair or rich. **For exact figures, and to open a pit, survey on foot.**
+
+## Two ways of knowing
+
+| | Seen from above | Surveyed |
+| --- | --- | --- |
+| **How** | A flight, or a satellite's close look | A caravan halted there for a day, with **Survey the ground** |
+| **Who** | Somebody aboard with Mining 6 or more; for a satellite, nobody | Somebody with Mining 6 or more |
+| **How much ground** | A flight: two tiles either side of its way | One tile, and a look at the six around it |
+| **What you learn** | What is there: poor, fair or rich | Each ore's share, a seam's tonnes, how long a mine lasts |
+
+- **Ground once known stays known.** A look never undoes a survey, and what you surveyed before this came stays exact.
+- **A flight tells you once it is down** what new ground it saw, and the best of it. Click the message to go there.
+- **Poor, fair and rich are beside ordinary ground**: rich is half as much again or more, poor is under half.
+
+## The survey desk
+
+A panel beside the world map, with three pages.
+
+### Finds and where to look
+
+Pick a resource by its picture, or type part of its name. The world map then shows it:
+
+| On the map | Means |
+| --- | --- |
+| **Solid colour** | Known ground: crimson for rich, orange for fair, pale yellow for poor, faint grey for none |
+| **Thin white lines** | Nobody has looked, but its rock and hills could hold it |
+
+- **Show on the map** turns the colours off and keeps the list.
+- **Where to look** covers 60 tiles around each home and caravan. It goes by what anybody can see, so it can be wrong.
+- **The colours cost nothing while no resource is picked.** Click the picked one again to let go of it.
+
+### Satellites
+
+**Each recon satellite you have, with all its buttons**, wherever over the world it is: how full its memory is, how it sweeps, which senses are on,
+and **Ask for close looks**. Hold **Shift** to click several places in a row. A close look shows what its ground holds once it is home and read.
+
+Below them stand other factions' recon satellites that you know of. Click any of them to go there.
+
+## Telling satellites apart
+
+**Every kind of satellite has a picture of its own on the world map.** Other factions' recon satellites are **red**. Radio telescopes come in two looks,
+which mean nothing.
+
+**The satellite button** at the bottom right of the world map chooses which are shown: all, only recon, only yours, or none. It hides pictures and
+nothing else: every satellite goes on working. One you have selected is always shown. Your choice is kept with the save.
+
+## Ore on a new map
+
+**A map holds what its ground was surveyed to hold.** Settle or camp on silver country and most of its ore is silver. How many lumps there are
+goes by the hills, as it always has. **Maps you already have do not change.**
+
+With Realistic Ore Generation, that mod decides the ore and its own scanners do the surveying.
+
+<!-- guide covers: window survey desk at the-survey-desk -->

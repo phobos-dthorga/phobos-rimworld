@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony, and safe to remove once your own pits are given up.
 
-Version 0.20.0, built 1 January 2027 for House D'thorga.
+Version 0.21.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -22,10 +22,13 @@ Version 0.20.0, built 1 January 2027 for House D'thorga.
 
 ## What it does
 
+### Finding ore and coal
+
+**A survey desk on the world map** shows where every ore was found and could be: [Finding ore and coal](../../docs/player-guide/prospecting.md).
+
 ### Pits of your own
 
-**Dig brown coal on the world map**, in a pit your caravans open, build in four stages and empty. Survey low, wet ground to find a seam; the world's
-seed says where coal lies, how much, and whether it can be pressed into briquettes. A camped caravan digs with its machines, people of yours
+**Dig brown coal on the world map**, in a pit your caravans open, build in four stages and empty. Survey low, wet ground to find a seam. A camped caravan digs with its machines, people of yours
 may live there, and towns nearby send hired hands. **Beside a finished pit** stand a briquette works, a power station, a gas works for
 char and town gas, and **a dredger** that digs ten times as fast. **A conveyor** brings it all home, across up to 10 tiles. **Coal left bare can catch fire** after weeks of heat, unless it is covered. How to run a pit is in
 [Pits of your own](../../docs/player-guide/pits.md).

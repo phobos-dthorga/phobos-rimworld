@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Telescope2.png",
+  "source": "assets/phobos-radio/generated/satellite-telescope/satellite-telescope-2.png",
+  "source_sha256": "2f0cc293a5e5cf025efa813eb3f843f168cdbea1db565c8aa5d2f6482436315d",
+  "target_sha256": "514ce496935d3d11dc4e4f517c1ea9c15d97ba734f3e825528ef236bb6ae2519",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "2f0cc293a5e5cf025efa813eb3f843f168cdbea1db565c8aa5d2f6482436315d",
+  "holes": [],
+  "white_left": [],
+  "date": "2027-01-01T09:47:17",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

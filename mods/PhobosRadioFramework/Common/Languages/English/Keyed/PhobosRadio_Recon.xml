@@ -18,7 +18,9 @@
   <PhobosRadioRecon_MemoryWarnWaits>Full: it takes no new pictures until some come down.</PhobosRadioRecon_MemoryWarnWaits>
   <PhobosRadioRecon_Asked>Close looks asked for: {COUNT}, each taken on the next daylight pass over it.</PhobosRadioRecon_Asked>
   <PhobosRadioRecon_Ask>Ask for a close look</PhobosRadioRecon_Ask>
-  <PhobosRadioRecon_AskDesc>Choose a place on the world map. The satellite takes a sharp picture of it the next time it passes over in daylight, and a letter tells you when the picture is home. A close look is about {SIZE} MB: it takes several passes to come down, or one by a fast downlink to a satellite dish. It is never pushed out of the memory for room.</PhobosRadioRecon_AskDesc>
+  <PhobosRadioRecon_AskDesc>Choose a place on the world map, or several with Shift held. The satellite takes a sharp picture of it the next time it passes over in daylight, and a letter tells you when the picture is home. A close look is about {SIZE} MB: it takes several passes to come down, or one by a fast downlink to a satellite dish. It is never pushed out of the memory for room.</PhobosRadioRecon_AskDesc>
+  <PhobosRadioRecon_AskDead>It is dead and answers nothing.</PhobosRadioRecon_AskDead>
+  <PhobosRadioRecon_AskNoSense>Every sense that takes pictures is switched off.</PhobosRadioRecon_AskNoSense>
   <PhobosRadioRecon_Forget>Forget the close looks</PhobosRadioRecon_Forget>
   <PhobosRadioRecon_ForgetDesc>Take back every close look asked of this satellite that it has not taken yet.</PhobosRadioRecon_ForgetDesc>
   <PhobosRadioRecon_NoRoom>{CALL} could not take the close look of {PLACE}: its memory is full of pictures asked for or on their way down. It tries again on its next pass.</PhobosRadioRecon_NoRoom>

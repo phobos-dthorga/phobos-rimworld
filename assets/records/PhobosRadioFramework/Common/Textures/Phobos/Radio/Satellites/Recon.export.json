@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Recon.png",
+  "source": "assets/phobos-radio/generated/satellite-recon/satellite-recon-1.png",
+  "source_sha256": "1cdacea1b4df24655c0c6f81f117a5528a1d81609fced047a72dee28792f2a38",
+  "target_sha256": "9ec3d1c51396ed59a7513aa28578324a94449ac17a4fbd1da7b4918e76bb16e2",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "1cdacea1b4df24655c0c6f81f117a5528a1d81609fced047a72dee28792f2a38",
+  "holes": [],
+  "white_left": [],
+  "date": "2027-01-01T09:47:10",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

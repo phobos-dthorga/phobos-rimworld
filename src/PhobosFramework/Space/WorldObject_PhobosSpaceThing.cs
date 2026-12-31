@@ -92,6 +92,45 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
     /// <summary>Whether the player knows of it (Framework 0.630.0): what is not known is drawn on no globe. Always, unless a mod's own says
     /// otherwise (another faction's, found only by radar).</summary>
     public virtual bool KnownToPlayer => true;
+
+    // ===== On the world map (Framework 0.1057.0) =====
+
+    /// <summary>The name its picture's number is saved under. A mod whose saves already hold another overrides it.</summary>
+    protected virtual string MapLookSaveKey => "PhobosSpaceMapLook";
+
+    /// <summary>Which of its kind's pictures it wears; -1: not chosen yet. Saved, so one that wore a picture keeps it.</summary>
+    int look = -1;
+
+    /// <summary>Whether the world map shows it now: what the player does not know of is never shown. A mod whose view can be narrowed overrides it.</summary>
+    protected virtual bool ShownOnMap => KnownToPlayer;
+
+    /// <summary>Whether it is drawn and can be clicked: shown, or selected, so what a list picks out is always seen.</summary>
+    bool OnMapNow => ShownOnMap || KnownToPlayer && Find.WorldSelector.IsSelected(this);
+
+    /// <summary>Its picture on the world map: its kind's, else its Def's.</summary>
+    public Texture2D MapIcon => Kind is { } kind ? kind.MapIcon(look) : base.ExpandingIcon;
+
+    public override bool SelectableNow => OnMapNow && base.SelectableNow;
+    public override Texture2D ExpandingIcon => OnMapNow ? MapIcon : BaseContent.ClearTex;
+
+    public override void Draw()
+    {
+        if (OnMapNow) base.Draw();
+    }
+
+    /// <summary>Chooses its picture where its kind has several: the one fewest of its kind in orbit wear, so they come in turn.</summary>
+    public override void SpawnSetup()
+    {
+        base.SpawnSetup();
+        if (look >= 0 || Kind is not { mapIcons: { Count: > 1 } pictures } kind) return;
+        var worn = new int[pictures.Count];
+        foreach (WorldObject other in Find.WorldObjects.AllWorldObjects)
+            if (other != this && other is WorldObject_PhobosSpaceThing { look: >= 0 } up && up.Kind == kind) worn[up.look % worn.Length]++;
+        look = 0;
+        for (int i = 1; i < worn.Length; i++)
+            if (worn[i] < worn[look]) look = i;
+    }
+
     /// <summary>The names its orbit is saved under. A mod whose saves already hold others overrides it with theirs.</summary>
     protected virtual SpaceSaveKeys SaveKeys => SpaceSaveKeys.Kit;
 
@@ -256,6 +295,7 @@ public abstract class WorldObject_PhobosSpaceThing : WorldObject, ISpaceNode
         Scribe_Values.Look(ref battery, keys.Battery, 1f);
         Scribe_Values.Look(ref life, keys.Life, SpaceLife.Sound);
         Scribe_Collections.Look(ref fitted, FittedSaveKey, LookMode.Value);
+        Scribe_Values.Look(ref look, MapLookSaveKey, -1);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) fitted ??= new List<string>();
     }
 

@@ -67,6 +67,10 @@ public class WorldObject_PhobosWatcherSatellite : WorldObject_PhobosSpaceThing
     public override SpaceSky? Sky => SatelliteSky.Sky;
     public override bool Ages => base.Ages && RadioMod.Settings.satellitesAge;
     public override bool KnownToPlayer => GameComponent_PhobosOrbitWatch.Known(this);
+    /// <summary>Known of, and what the player has chosen the world map to show (Radio 0.632.0).</summary>
+    protected override bool ShownOnMap => KnownToPlayer && SatelliteView.Shows(ours: false, recon: true);
+    /// <summary>Its kind's warning colour, whoever's it is (the owner's card of 1 Jan 2027), so it is never taken for one of the colony's.</summary>
+    public override Color ExpandingIconColor => Kind?.plannerColour ?? Color.red;
     public override Vector3 DrawPos => Direction * Find.WorldGrid.Surface.Radius * (1f + RadioRulesDef.Current.satelliteDrawLift);
 
     public override string Label => Faction == null ? base.Label

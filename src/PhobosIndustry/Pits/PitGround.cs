@@ -15,7 +15,7 @@ namespace Phobos.Industry.Pits;
 /// <summary>
 /// What lies under a tile for a pit to dig (D'thorga Industry 0.12.0; HM370): the world seed's smooth field over the country the ground sheet describes. The same world always answers the same, so
 /// nothing is saved. The sums are <see cref="PitRule"/>'s.
-/// <para>Cost: one ground sheet for a tile asked about, kept for the session as every sheet is.</para>
+/// <para>Cost: one reading of a tile's rocks and two of the seed's field, kept for the session.</para>
 /// </summary>
 public static class PitGround
 {
@@ -40,7 +40,7 @@ public static class PitGround
 
     static (PitSeam, bool) LookAt(PhobosPitExtension pit, PlanetTile tile)
     {
-        if (!GameComponent_PhobosGroundSurveys.Surveyable(tile) || GroundSheets.Of(tile) is not { } sheet) return default;
+        if (!GameComponent_PhobosGroundSurveys.Surveyable(tile) || GroundSheets.OresOf(tile) is not { } sheet) return default;
         Tile land = Find.WorldGrid[tile];
         Vector3 at = Find.WorldGrid.GetTileCenter(tile);
         PitFigures f = pit.figures;
@@ -49,6 +49,9 @@ public static class PitGround
             OreFieldRule.Value(seed, f.field, at.x, at.y, at.z), OreFieldRule.Value(seed, f.field + "/press", at.x, at.y, at.z));
         return (PitRule.Seam(ground, f), PitRule.Country(ground, f) >= f.leastGround);
     }
+
+    /// <summary>Whether a tile's country could hide a seam, by its rain, its height, its hills and its rock alone.</summary>
+    internal static bool Could(WorldObjectDef kind, PlanetTile tile) => Look(kind, tile).Country;
 
     /// <summary>What the seed laid under a tile, whatever was dug of it since, in kilograms.</summary>
     internal static double Whole(WorldObjectDef kind, PlanetTile tile) => Look(kind, tile).Seam.Kilograms;
@@ -71,7 +74,8 @@ public static class PitGround
             PitSeam seam = Seam(kind, tile);
             NamedArgument good = kind.GetModExtension<PhobosPitExtension>().good.label.CapitalizeFirst().Named("WHAT");
             if (surveyed && seam.Any) said.Add("PhobosPit_GroundSeam".Translate(good, PitWords.Tonnes(seam.Kilograms).Named("TONNES")).Resolve() + PitWords.Pressing(seam.Presses));
-            else if (!surveyed && Look(kind, tile).Country) said.Add("PhobosPit_GroundMaybe".Translate(good).Resolve());
+            // Looked at from above (0.21.0): the tile's own line says what was seen, and how much is there; only a survey says whether it is enough for a pit.
+            else if (!surveyed && GameComponent_PhobosGroundSurveys.Known(tile) == GroundKnown.Not && Look(kind, tile).Country) said.Add("PhobosPit_GroundMaybe".Translate(good).Resolve());
         }
         return said.Count == 0 ? null : string.Join("\n", said);
     }
