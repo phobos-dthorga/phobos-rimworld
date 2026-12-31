@@ -213,7 +213,9 @@ artificial because it's for example, a steel bridge. I want to build my submarin
   1,078 cement [sum]. The digging is what the goods replace.
 - **The four questions:** it lets a colony on rock or on decks over the sea have a dock; it stops nothing; it changes steel and cement for digging; and
   nobody new notices.
-- **Left as it is**: the plain wooden bridge carries only light things, and shallow water none, so a heavy bridge goes there first (card `yd-set-in-shallows`).
+- **Left as it is**: the plain wooden bridge carries only light things, and shallow water none, so a heavy bridge goes there first. **That is to change (YD36,
+  slice `sub-yd-s11`, not built)**: the owner's card of 1 Jan 2027 [O], "Straight into the shallows too", over "As built: a heavy bridge first" (the lean). The box is sunk
+  onto the sea bed with no bridge under it, for more cement a cell, and plain wooden bridges take it as well. The way is open: a second floor, or a change to what the game's water bears.
 - **A concrete bridge that is a floor, not a foundation** (as one Workshop mod's is), is replaced by any floor laid on it [C]: taken up, ours leaves what
   lay below. That is how that bridge works, not something ours changes.
 

@@ -1,8 +1,8 @@
 # A livelier dock: hulls that grow, water that runs, and what comes after (1 Jan 2027)
 
 **Status (1 Jan 2027):** part built. **Built:** a build in stages grows ring by ring, with welding (`dl-s1`), and the dry dock's water runs in and
-out with foam, whirls and a wet floor (`dl-s2`), both in Framework 0.1051.0. **Designed only:** the dock's sounds (`dl-s3`), launch day (`dl-s4`) and
-the dock's crane (`dl-s5`). **Waits on:** the owner's go for each of those three, by card; the crane also on the gantry crane of `hm-s5.2`.
+out with foam, whirls and a wet floor (`dl-s2`), both in Framework 0.1051.0. **Has its go, not built:** the dock's sounds (`dl-s3`), launch day (`dl-s4`) and
+the dock's crane (`dl-s5`), given on 1 Jan 2027. **Waits on:** the owner's picks of the sounds; the crane on the gantry crane of `hm-s5.2`, which has its go too.
 
 **The answer first.** Weeks of work on a hull showed nothing until a stage ended, and the dock filled in blocks. Now both move as the work does. Nothing new is
 saved, no setting is added, and no picture was drawn: it is code, the pictures there were, and the game's own flecks.
@@ -20,6 +20,20 @@ On 31 Dec 2026: "Design, then build, livelier looks for the dry dock and hulls b
 
 It carries on from [more effects](../archive/more-effects.md) (FX14, the gate's beacons; FX31, a mechanic's welding) and
 [the yard](../archive/strategic-submarine-yard.md) (YD3, YD7, YD8 and YD10).
+
+### The owner's answers of 1 Jan 2027
+
+All by card [O]. The first three were on the Decisions page, the rest in the session; each row gives what was offered, the choice in bold.
+
+| Question | Offered | What follows |
+| --- | --- | --- |
+| Shall the dock and the builders get their sounds? | **Yes, all five** (the lean) · The dock's three only · Not now | `dl-s3` has its go |
+| Shall the day a hull first floats be a gathering? | **Yes, with guests** (the lean) · Your own people only · Only the looks · Not now | `dl-s4` has its go, DL27 with it |
+| Which crane shall stand over the dock? | **The gantry crane** (the lean) · A small crane of the dock's own · No crane | DL30 stands; DL31 is not built |
+| May the gantry be built, and its pictures bought? | **Yes, up to US$2** (the lean) · Up to US$4 · Code now, pictures later · Not yet | `hm-s5.1` and `hm-s5.2` have their go, with that cap |
+| What does the gantry do for a submarine's hull? | **Heavy for new boats** (the lean) · It only speeds a build · Looks only | Ring stages of boats begun from then on are heavy (HM246 to HM248). A boat under way keeps its terms |
+| When may the graphics card make the sounds? | **Any time today** (the lean) · Only when I say go · On the processor | On 1 Jan 2027, with RimWorld closed |
+| What is a launch day worth? | **Modest** (the lean) · A great day · Mood only | The figures in DL25 and DL27 |
 
 ## The four questions
 
@@ -83,7 +97,7 @@ left out, and one temperature stands for the whole basin. **A floor that was wet
   in its name, and ours is dock water, so neither comes to a dock. Its rings of rain on water do, and look right there.
 - **Our wet floor lies lower than its meshes**, on the layer of floors and not of dirt, so the two cannot flicker over one another.
 
-## Part 3: sounds, each with its sign (`dl-s3`, designed only)
+## Part 3: sounds, each with its sign (`dl-s3`, has its go)
 
 | Row | Sound | When | Its visible sign | Sound to make |
 | --- | --- | --- | --- | --- |
@@ -97,9 +111,9 @@ left out, and one temperature stands for the whole basin. **A floor that was wet
 - **Made on this PC** with Stable Audio 3, each from three or four tries, levelled against a sound of the game's, and picked by the owner on a listening page. Nothing is bought.
 - **Cost**: two loops at most at a dock, and one at each build on screen.
 - **Building effects Off takes the signs away and leaves the sounds.** The setting's own words will say so.
-- **Needs**: its go; and a time when the graphics card is free.
+- **Needs**: the owner's picks. The graphics card was free for it on 1 Jan 2027 [O].
 
-## Part 4: launch day (`dl-s4`, designed only)
+## Part 4: launch day (`dl-s4`, has its go)
 
 **The day a hull first floats, if you choose to mark it.** Flooding the dock under a new hull works as it does today, with no party.
 
@@ -107,18 +121,18 @@ left out, and one temperature stands for the whole basin. **A floor that was wet
 | --- | --- | --- | --- |
 | DL23 | **A button on the gate, "Launch her with a gathering"**, beside Open the gate, once a hull built there has never floated. It says who would come and what it needs | **Lets** the player pick the day. **Stops** nothing | None |
 | DL24 | **The gathering is the game's own kind**, at the dock's side: free colonists come as to a party. It is over once the dock is full, about 3 hours | **Changes** the day's work: for those hours they do no other | None |
-| DL25 | **Her builders think well of it**: a good memory for some days for everybody there, and a better one for whoever built her | **Changes** a hard season's end. Figures [A] when built | None |
+| DL25 | **Her builders think well of it**: a good memory for some days for everybody there, and a better one for whoever built her: +5 for 5 days, and +10 for 10 days for her builders [O] | **Changes** a hard season's end | None |
 | DL26 | **She lifts off the floor as the water reaches her length**: a line of foam round her waterline, a slow rise in her size of about 1 %, the horn, the beacons | Looks only, by the setting | None |
-| DL27 | **Guests.** Friendly visitors on the map come too. They have seen her afloat, and go home with word of her, as anybody does who sees her (YD29) | **Lets** a launch win a little goodwill. **Noticed by** their factions, so a secret boat is launched with nobody there | Low |
+| DL27 | **Guests.** Friendly visitors on the map come too. They have seen her afloat, and go home with word of her, as anybody does who sees her (YD29) | **Lets** a launch win a little goodwill: +3 for each friendly faction with guests there, once a boat [O]. **Noticed by** their factions, so a secret boat is launched with nobody there | Low |
 | DL28 | **Bad weather, a raid or a fire ends it**, as it ends the game's parties. The flood goes on | **Stops** a party in a storm | None |
 | DL29 | **It is told**: a line in the gazette and in her own log, with the date | **Noticed by** readers, once D'thorga Signals and Society is there | None |
 
 - **Real life**: launches are ceremonies the world over, with a sponsor, a crowd and a bottle. From a dry dock a ship is floated out, not slid down a slip [general knowledge].
 - **Storyteller**: nothing comes to the colony because of it but what the guests carry home. No raid is made or moved by it.
 - **Not in it** [A]: a bottle broken on her bow, and a chosen sponsor. Either can come later as an upgrade of the day.
-- **Needs**: its go. It is better after the horn (`dl-s3`), and works without.
+- **Needs**: nothing. It is better after the horn (`dl-s3`), and works without.
 
-## Part 5: a crane over the dock (`dl-s5`, designed only, last)
+## Part 5: a crane over the dock (`dl-s5`, has its go, last)
 
 **Read this first: a crane that spans the dock is designed already.** The gantry crane of [heavy lifts](../machines-and-chemistry/heavy-lifts.md) (`hm-s5.2`, HM234 to HM239)
 is 15 cells wide "enough for the dry dock's basin of 11", sets heavy stages, and waits for its go and its pictures. A second crane that does the same work would be a
@@ -126,8 +140,8 @@ second price for one thing.
 
 | Row | What | Notes |
 | --- | --- | --- |
-| DL30 | **The gantry is the dock's crane** [A, the lean]. This slice then adds only what a dock asks of it: it stands over a hull in the dock, hangs the next ring over the seam while the builders work, and sets it down as the ring comes (DL1, DL8) | No picture beyond the gantry's own |
-| DL31 | **Or a smaller crane of the dock's own**: a jib crane on a 4 by 4 portal beside one wall, reaching 12 cells. It answers as a crane does (`IPhobosHeavyCrane`), so heavy stages in its reach take their written work | Cheaper and sooner, and it covers a third of the hull |
+| DL30 | **The gantry is the dock's crane** [O]. This slice then adds only what a dock asks of it: it stands over a hull in the dock, hangs the next ring over the seam while the builders work, and sets it down as the ring comes (DL1, DL8) | No picture beyond the gantry's own |
+| DL31 | **Not chosen, not built: a smaller crane of the dock's own**: a jib crane on a 4 by 4 portal beside one wall, reaching 12 cells. It answers as a crane does (`IPhobosHeavyCrane`), so heavy stages in its reach take their written work | Cheaper and sooner, and it covers a third of the hull |
 | DL32 | **Its sign and its sound together**: an amber lamp on the jib while it moves | As the gate's beacons |
 
 Picture budget for DL31 (picture-budget, kit 1.387.0, RimWorld's rule): 2 pieces, 2 files; 2.67 MiB packed, 10.7 MiB unpacked. Arithmetic, not read from a graphics card. DL30 costs none
@@ -155,8 +169,8 @@ of its own.
 | --- | --- | --- |
 | `dl-s1` | The hull grows, with welding | Built: Framework 0.1051.0 |
 | `dl-s2` | The dock's water | Built: Framework 0.1051.0 |
-| `dl-s3` | Sounds | Card `dl-dock-sounds` |
-| `dl-s4` | Launch day | Card `dl-launch-day` |
-| `dl-s5` | The crane | Card `dl-dock-crane`, and `hm-s5.2` for the lean |
+| `dl-s3` | Sounds | Nothing but the owner's picks |
+| `dl-s4` | Launch day | Nothing |
+| `dl-s5` | The crane | `hm-s5.1` and `hm-s5.2`, built in the same work |
 
 The list with its go and versions is `config/designs/dl.json`.

@@ -8,7 +8,7 @@ Working boats, the strategic submarine in her parts, and the Seabed Crawler.
 
 Part is built; each status says what is left.
 
-- [A livelier dock](dock-looks.md) (1 Jan 2027): DL1 to DL32: hulls that grow, running water; sounds, launch day and a crane. s1 and s2 built.
+- [A livelier dock](dock-looks.md) (1 Jan 2027): DL1 to DL32: hulls that grow, running water; s1, s2 built; sounds, launch day, crane have a go.
 - [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a missile boat with rooms that close; the hub, SB1 to SB74. Being built.
 - [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1 to LS34: loss, escape, rescue, the wreck. LS1 to LS9 built.
 - [Buying her whole](strategic-submarine-order.md) (29 Dec 2026): Part M, SO1 to SO30: one bought or ordered. s1 to s4 built; s5 a sketch.

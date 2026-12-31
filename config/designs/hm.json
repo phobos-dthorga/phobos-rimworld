@@ -245,7 +245,7 @@
       "name": "Machines on rails: a carriage on one line, as a gantry crane, a travelling hoist in a hall, and a stacker over a stockyard",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
-      "waits": ["the go covers hm-s5.4 only; the carriage, the crane, the hoist and the stacker ask their own", "the crane's and the stacker's pictures"],
+      "waits": ["the carriage and the crane, hm-s5.1 and hm-s5.2, have their go (1 Jan 2027, by card: \"Yes, up to US$2\" for the pictures) and are built with the dry dock's crane, dl-s5; the hoist and the stacker ask their own", "the stacker's picture"],
       "rows": ["HM29-HM32", "HM230-HM238", "HM250-HM256"],
       "pieces": [
         {

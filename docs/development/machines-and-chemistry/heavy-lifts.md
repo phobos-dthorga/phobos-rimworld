@@ -2,7 +2,7 @@
 
 **Status (31 Dec 2026):** built: the stockyard (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1), and heavy parts with their gang and heavy stages (hm-s3.1 and
 hm-s3.3: Framework 0.1043.0). Rows HM230 to HM259. **Designed only:** a carriage on rails, a gantry crane, a travelling hoist and a stacker over the stockyard (hm-s5), and the low
-loader's deck (hm-s3.2). **Waits on:** the crane's pictures, the low loader (ll-s1), and the owner's go for each.
+loader's deck (hm-s3.2). **Has its go** (1 Jan 2027): the carriage and the gantry, with its pictures. **Waits on:** the low loader (ll-s1), and the owner's go for the rest.
 
 **What this is:** the full design of "Machines on rails" and "Plants that go up in stages, with heavy lifts" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM23, HM24 and HM29 to HM32 there). They are
@@ -20,6 +20,8 @@ unsourced; **[mine]** the agent's arithmetic.
   also have that yet to be programmed low loader trailer"]. Everything else is carried as now.
 - **"Too heavy to carry" is a new rule** [code]. The game counts the room a thing takes, not its weight: a 130 kg hull section
   goes in one trip, and a 2,300 kg missile is only an item. No item of ours changes; the rule is for new parts alone (HM240).
+- **The carriage and the gantry (hm-s5.1, hm-s5.2) have their go** [O, 1 Jan 2027, by card: "Yes, up to US$2" for its pictures], and the gantry is
+  [the dry dock's crane](../boats-and-submarines/dock-looks.md) (DL30). Ring stages of a submarine begun from then on count as heavy ("Heavy for new boats", HM248).
 - **In a storm the crane stops and pins itself** [O, by card]. The map's own weather decides. **A crane without power running away in a
   storm is on the back bench** [O, 30 Dec 2026: "The only one I wish to keep on a back bench"]: HM239 keeps the idea, as the sketch
   hm-s17, and is not built with the crane.

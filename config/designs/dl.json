@@ -48,9 +48,9 @@
         "src/PhobosFramework/Effects/",
         "record: docs/development/boats-and-submarines/dock-looks.md"
       ],
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card: Yes, all five"},
       "after": ["dl-s1", "dl-s2"],
-      "waits": ["the owner's go, card dl-dock-sounds", "a time when the graphics card is free, and the owner's picks"],
+      "waits": ["the owner's picks of the sounds"],
       "rows": ["DL18-DL22"]
     },
     {
@@ -62,9 +62,8 @@
         "src/PhobosFramework.Vehicles/Hulls/",
         "record: docs/development/boats-and-submarines/dock-looks.md"
       ],
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card: Yes, with guests"},
       "after": ["dl-s2"],
-      "waits": ["the owner's go, card dl-launch-day"],
       "rows": ["DL23-DL29"]
     },
     {
@@ -75,9 +74,9 @@
         "src/PhobosFramework.Vehicles/Harbour/",
         "record: docs/development/boats-and-submarines/dock-looks.md"
       ],
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card: The gantry crane"},
       "after": ["dl-s1"],
-      "waits": ["the owner's go, card dl-dock-crane", "the gantry crane, hm-s5.2, for the lean", "paid pictures"],
+      "waits": ["the gantry crane, hm-s5.1 and hm-s5.2, which have their go (1 Jan 2027, pictures up to US$2)"],
       "rows": ["DL30-DL32"]
     }
   ]

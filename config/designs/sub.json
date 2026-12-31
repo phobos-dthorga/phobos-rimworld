@@ -1681,6 +1681,15 @@
       "built": [{"mod": "D'thorga Framework", "version": "0.1049.0"}, {"mod": "D'thorga Vehicles", "version": "0.210.0"}]
     },
     {
+      "id": "sub-yd-s11",
+      "name": "Set-in dock floor straight into shallow water and onto plain wooden bridges, with no heavy bridge first",
+      "touches": ["src/PhobosFramework.Vehicles/Harbour/DryDock.cs", "mods/PhobosVehicles/Defs/Phobos/Vehicles/Harbour/DryDock.xml"],
+      "state": "firm",
+      "go": {"date": "2027-01-01", "words": "By card: Straight into the shallows too"},
+      "after": ["sub-yd-s10"],
+      "rows": ["YD36"]
+    },
+    {
       "id": "sub-so-s1",
       "name": "Buy the missile boat a close friend has, for 105,000 silver: who sells, the order window, collecting her at their town, what the seller knows, treaties, their ledger (Part M)",
       "touches": [
