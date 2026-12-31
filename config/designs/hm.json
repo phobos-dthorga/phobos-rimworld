@@ -664,6 +664,27 @@
       "after": ["hm-s5"],
       "waits": ["on the back bench: the owner's word, 30 Dec 2026"],
       "rows": ["HM239"]
+    },
+    {
+      "id": "hm-s18",
+      "name": "Amortis, the company behind the machines: names, lore and brochure descriptions for every huge and process machine there is",
+      "state": "firm",
+      "go": {"date": "2026-12-31", "words": "By card: Amortis; all huge and process machines, old and new; words now, letters as a design"},
+      "touches": ["mods/PhobosChemistry/", "mods/PhobosIndustry/", "record: docs/development/machines-and-chemistry/amortis.md"]
+    },
+    {
+      "id": "hm-s19",
+      "name": "Letters from Amortis: invoices, safety bulletins and condolences that follow what truly happened, with a setting",
+      "state": "sketch",
+      "after": ["hm-s18"],
+      "waits": ["its design, written with hm-s20's and shown to the owner before anything is built"]
+    },
+    {
+      "id": "hm-s20",
+      "name": "Amortis in play: a faction in orbit, registered machines and their clauses, silence for silver, shares in everybody, reclamation, and a long ending",
+      "state": "sketch",
+      "after": ["hm-s18"],
+      "waits": ["a design, shown to the owner before anything is built (31 Dec 2026, by card: all five loops, an orbital faction, a broken clause as a reason for a raid)"]
     }
   ]
 }

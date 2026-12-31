@@ -20,6 +20,9 @@ The order and the split are the agent's [A]. **At most three sessions at once, e
 - **The money** [O, by card]: "Up to US$8, all at once", for every picture of both waves. It replaces the US$5 for the three trials. The estimate was about 38 pictures at two tries
   each, roughly US$7 [mine].
 - **The human dead** [O, by card] has its go, after the bone works. Its rules stand: a tick that is off on every bill, the witnesses, and its setting.
+- **Everything huge or for a process is made by Amortis** [O], a company that sees life as one more source of profit. Every new machine takes its name and its
+  description by [its record](amortis.md): a brochure whose every claim is true. The machines that exist are slice hm-s18; the company in play, a faction in orbit, and its
+  letters are sketches to design, hm-s20 and hm-s19.
 - **A good ships with its first use**: no billet before the arc furnace, no salt before the hall (card `hm-salt-first`), no heavy part before a stage that wants it.
 
 ## The twelve full designs (30 Dec 2026)
