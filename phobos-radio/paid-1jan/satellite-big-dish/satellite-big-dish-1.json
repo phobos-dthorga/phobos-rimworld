@@ -1,0 +1,51 @@
+{
+  "file": "satellite-big-dish-1.png",
+  "sha256": "cc3efefd1165e1efab0a01e71b216bbde6b75b1f7267611418375ce4f97e0879",
+  "date": "2027-01-01T09:37:29",
+  "prompt": "A SINGLE MAP ICON, seen slightly from above as Image 1 is, floating free with nothing under it, centred and filling about 90 percent of a square canvas on a plain pure white background.\n\nCreate an ORIGINAL icon for a world map. Image 1 is our approved satellite icon from the same game: match its outline weight, flat shading, bright clean colours and simplicity only. Draw a completely different object with a clearly different OUTLINE, because the two must be told apart when drawn 30 pixels wide.\n\nOne great solid smooth white round bowl facing us and a little to the right, filling nearly the whole picture, with a thick grey rim and one short black arm ending in an orange knob at its centre. Only the corner of a small gold box and the tip of one dark blue panel show from behind it at the lower left.\n\nStyle: a map icon for the game RimWorld: one thick near-black outline round every shape, flat cel shading with two or three tones per material, very few and very large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly at 30 pixels wide.\n\nNo text, letters, numbers, logos, flags, people, planet, stars, glow, cast shadow, frame or border.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/satellite-kinds-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 342,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 278
+    },
+    "output_tokens": 1449,
+    "output_tokens_details": {
+      "image_tokens": 1449,
+      "text_tokens": 0
+    },
+    "total_tokens": 1791
+  },
+  "cost_usd": 0.0454,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 15.9,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+      "sha256": "0676018474ee81853b285098ada29e26bf3bbd6498c1fa8329501b594df29b04",
+      "role": "our approved satellite map icon from the same game: match its outline weight, flat shading and simplicity; do not copy its shape, its gold base or its blue wings"
+    }
+  ]
+}
