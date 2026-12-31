@@ -252,6 +252,50 @@
         {"repository": "phobos-modkit", "path": "tests/"}
       ],
       "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.372.0"}]
+    },
+    {
+      "id": "sc-s11",
+      "name": "The quick checks run before the wait: a landing with a small fault in its texts stops in seconds, before it joins the line",
+      "state": "firm",
+      "go": "waits",
+      "after": ["sc-s6"],
+      "rows": ["SC67"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/landing.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/gate/"},
+        {"repository": "phobos-modkit", "path": "docs/landing.md"},
+        {"repository": "phobos-modkit", "path": "docs/gate.md"},
+        {"repository": "phobos-modkit", "path": "tests/"},
+        "config/gate.json",
+        {"repository": "phobos-companion", "path": "config/gate.json"}
+      ]
+    },
+    {
+      "id": "sc-s12",
+      "name": "The Companion's slow checks name the files they read, so a landing of documents alone runs only the text checks",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["SC68-SC69"],
+      "touches": [
+        {"repository": "phobos-companion", "path": "config/gate.json"},
+        {"repository": "phobos-companion", "path": "playwright.config.ts"},
+        {"repository": "phobos-companion", "path": "scripts/"}
+      ]
+    },
+    {
+      "id": "sc-s13",
+      "name": "A wait that is only a courtesy: another goes first while it can, and the wait ends by itself when that one fails",
+      "state": "sketch"
+    },
+    {
+      "id": "sc-s14",
+      "name": "Two raises of one page's word budget add up, and a landing is told of a newer version of what it pins",
+      "state": "sketch"
+    },
+    {
+      "id": "sc-s15",
+      "name": "A session's second piece may be landed on its first, before the first is on main",
+      "state": "sketch"
     }
   ]
 }
