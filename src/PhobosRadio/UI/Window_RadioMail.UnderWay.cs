@@ -19,7 +19,7 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public sealed partial class Window_RadioMail
 {
-    const float SatelliteHeight = 40f, PieceHeight = 50f;
+    const float SatelliteHeight = 40f, PieceHeight = 62f;
 
     sealed record SatelliteRow(WorldObject_PhobosSatellite Satellite, double Held, string Pass, bool Serves);
     /// <summary>The list of what is under way's name, as saves and other mods know it (<see cref="PhobosLists"/>); its rows are <see cref="PieceRow"/>.</summary>
@@ -31,7 +31,10 @@ public sealed partial class Window_RadioMail
     /// <param name="State">What it is doing: one of the Piece words above.</param>
     /// <param name="Way">The way it goes, where it goes by one.</param>
     /// <param name="LeftTicks">How long until it is done; <see cref="int.MaxValue"/> where that is not known.</param>
-    public sealed record PieceRow(SatelliteMailItem? Item, SatelliteMailDef? Def, string Title, string Doing, string Left, string State = PieceWaiting, PhobosMailWayDef? Way = null, int LeftTicks = int.MaxValue);
+    /// <param name="Size">How big it is, in words (Radio 0.635.0): how much of it is across while it crosses. "" for what has no size.</param>
+    /// <param name="Bits">The same in bits, for the order by size.</param>
+    /// <param name="Long">What takes the time, where that is not the crossing; or "".</param>
+    public sealed record PieceRow(SatelliteMailItem? Item, SatelliteMailDef? Def, string Title, string Doing, string Left, string State = PieceWaiting, PhobosMailWayDef? Way = null, int LeftTicks = int.MaxValue, string Size = "", double Bits = 0, string Long = "");
 
     static readonly Color Writing = BudgetSteps.Needed;
 
@@ -51,6 +54,7 @@ public sealed partial class Window_RadioMail
                 ListOrder<PieceRow>.Given("sent", "PhobosRadioList_AsSent".Translate()),
                 new("soonest", "PhobosRadioList_BySoonest".Translate(), static (a, b) => a.LeftTicks.CompareTo(b.LeftTicks)),
                 new("urgency", "PhobosRadioList_ByUrgency".Translate(), static (a, b) => (a.Item?.grade ?? MailGrade.Routine).CompareTo(b.Item?.grade ?? MailGrade.Routine), reversedFirst: true),
+                new("size", "PhobosRadioList_BySize".Translate(), static (a, b) => a.Bits.CompareTo(b.Bits), reversedFirst: true),
                 new("place", "PhobosRadioList_ByPlace".Translate(), static (a, b) => string.Compare(a.Item?.townName ?? "", b.Item?.townName ?? "", StringComparison.CurrentCultureIgnoreCase)),
             }, changed: () => piecesScroll = Vector2.zero);
             var filters = new List<ListFilter<PieceRow>>();
@@ -95,16 +99,17 @@ public sealed partial class Window_RadioMail
             {
                 int? left = SatelliteMail.LeftTicks(item);
                 pieces.Add(new PieceRow(item, item.def, TitleOf(item), SatelliteMail.WaitText(item), left is { } ticks
-                    ? (item.OneWay ? "PhobosRadioHomes_Left" : "PhobosRadioMail_Left").Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "", StateOf(item), MailRoutes.WayOf(item), left ?? int.MaxValue));
+                    ? (item.OneWay ? "PhobosRadioHomes_Left" : "PhobosRadioMail_Left").Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "", StateOf(item), MailRoutes.WayOf(item), left ?? int.MaxValue,
+                    SatelliteMail.SizeText(item), MailRule.Bits(item, item.Stage), SatelliteMail.LongPart(item, left)));
             }
         ReadRoadPieces();
         foreach (PrintWaiting print in HomePrinting.All)
             if (print is { def: { } def, content: { } content } && print.HomeMap == home)
                 pieces.Add(new PieceRow(null, def, "PhobosRadioHomes_PrintTitle".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), print.from.Named("FROM")).Resolve(),
-                    "PhobosRadioHomes_PrintWaits".Translate(HomePrinting.CostText(def).Named("COST")).Resolve(), "", PiecePrinting));
+                    "PhobosRadioHomes_PrintWaits".Translate(HomePrinting.CostText(def).Named("COST")).Resolve(), "", PiecePrinting, Size: RadioData.Size(print.FileBits), Bits: print.FileBits));
         // Radio 0.197.0 (ML13): what goes by hand belongs to no one home until it is opened.
-        foreach (BagWaiting bag in Mailbags.Waiting) pieces.Add(Hand(bag.def, Mailbags.Row(bag)));
-        foreach (BagOut bag in Mailbags.Out) pieces.Add(Hand(bag.bag?.item?.def, Mailbags.Row(bag)));
+        foreach (BagWaiting bag in Mailbags.Waiting) pieces.Add(Hand(bag.def, Mailbags.Row(bag), bag.def?.ReplyBits ?? 0));
+        foreach (BagOut bag in Mailbags.Out) pieces.Add(Hand(bag.bag?.item?.def, Mailbags.Row(bag), bag.bag?.item is { } packed ? packed.OneWay ? packed.RequestBits : packed.ReplyBits : 0));
         // Radio 0.268.0 (MA13): each open promise made from this home, or to it, with the days it has left.
         foreach (MailPromise promise in MailPromises.All)
             if (promise.Open && (promise.from == home.Parent || promise.to == home.Parent))
@@ -114,17 +119,18 @@ public sealed partial class Window_RadioMail
                     "PhobosRadioPromise_RowLeft".Translate(left.ToStringTicksToPeriod().Named("TIME")).Resolve(), "", PiecePromise, null, left));
             }
 
-        static PieceRow Hand(SatelliteMailDef? def, (string Title, string State) row) => new(null, def, row.Title, row.State, "", PieceByHand, RadioMailDefOf.PhobosRadio_ByHand);
+        static PieceRow Hand(SatelliteMailDef? def, (string Title, string State) row, double bits) =>
+            new(null, def, row.Title, row.State, "", PieceByHand, RadioMailDefOf.PhobosRadio_ByHand, Size: bits > 0 ? RadioData.Size(bits) : "", Bits: bits);
     }
 
     static string TitleOf(SatelliteMailItem item)
     {
-        string by = item.Route.Worker.ByText(item);
+        NamedArgument by = item.Route.Worker.ByText(item).Named("BY");
         // Radio 0.189.0: what one of the colony's own has written.
-        if (item.letter is { } letter) return "PhobosRadioAway_Piece".Translate(letter.from.Named("FROM"), letter.subject.Named("SUBJECT"), by.Named("CALL")).Resolve();
+        if (item.letter is { } letter) return "PhobosRadioAway_Piece".Translate(letter.from.Named("FROM"), letter.subject.Named("SUBJECT"), by).Resolve();
         return item.content is { } content
-            ? "PhobosRadioHomes_PieceThing".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), item.townName.Named("HOME"), by.Named("CALL")).Resolve()
-            : "PhobosRadioMail_Piece".Translate((item.def?.LabelCap ?? "?").Named("KIND"), item.townName.Named("TOWN"), by.Named("CALL")).Resolve();
+            ? "PhobosRadioHomes_PieceThing".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), item.townName.Named("HOME"), by).Resolve()
+            : "PhobosRadioMail_Piece".Translate((item.def?.LabelCap ?? "?").Named("KIND"), item.townName.Named("TOWN"), by).Resolve();
     }
 
     string PassOf(WorldObject_PhobosSatellite satellite, SkyGround? ground)
@@ -213,9 +219,13 @@ public sealed partial class Window_RadioMail
             PieceRow piece = shown[i];
             var row = new Rect(0f, i * PieceHeight, view.width, PieceHeight - 4f);
             Widgets.DrawBoxSolid(row, new Color(1f, 1f, 1f, 0.03f));
-            if (piece.Def is { } def) GUI.DrawTexture(new Rect(6f, row.y + 8f, 28f, 28f), def.Icon, ScaleMode.ScaleToFit);
+            if (piece.Def is { } def) GUI.DrawTexture(new Rect(6f, row.y + 14f, 28f, 28f), def.Icon, ScaleMode.ScaleToFit);
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(42f, row.y + 2f, row.width - 300f, 24f), piece.Title.Truncate(row.width - 302f));
-            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(42f, row.y + 25f, row.width - 300f, 20f), piece.Doing.Truncate(row.width - 302f));
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(42f, row.y + 23f, row.width - 300f, 20f), piece.Doing.Truncate(row.width - 302f));
+            if (piece.Long.Length > 0)
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Writing)) Widgets.Label(new Rect(42f, row.y + 39f, row.width - 300f, 20f), piece.Long.Truncate(row.width - 302f));
+            if (piece.Size.Length > 0)
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft)) Widgets.Label(new Rect(row.xMax - 250f, row.y + 3f, 210f, 20f), piece.Size);
             if (piece.Item is { grade: > MailGrade.Routine } urgent)
             {
                 KitRows.Edge(row, GradeColour(urgent.grade));
@@ -223,14 +233,14 @@ public sealed partial class Window_RadioMail
             }
             if (piece.Item is not { } item)
             {
-                TooltipHandler.TipRegion(row, piece.Title + "\n\n" + piece.Doing);
+                TooltipHandler.TipRegion(row, TipOf(piece));
                 continue;
             }
-            Legs(new Rect(row.xMax - 250f, row.y + 8f, 210f, 10f), item);
-            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(row.xMax - 250f, row.y + 23f, 210f, 20f), piece.Left);
-            TooltipHandler.TipRegion(new Rect(0f, row.y, row.width - 36f, row.height), piece.Title + "\n\n" + piece.Doing + "\n\n" + (item.OneWay ? "PhobosRadioHomes_LegsTip" : "PhobosRadioMail_LegsTip").Translate().Resolve());
+            Legs(new Rect(row.xMax - 250f, row.y + 24f, 210f, 9f), item);
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(row.xMax - 250f, row.y + 37f, 210f, 20f), piece.Left);
+            TooltipHandler.TipRegion(new Rect(0f, row.y, row.width - 36f, row.height), TipOf(piece) + "\n\n" + (item.OneWay ? "PhobosRadioHomes_LegsTip" : "PhobosRadioMail_LegsTip").Translate().Resolve());
             if (!SatelliteMail.CanCancel(item)) continue;
-            var cancel = new Rect(row.xMax - 30f, row.y + 10f, 24f, 24f);
+            var cancel = new Rect(row.xMax - 30f, row.y + 17f, 24f, 24f);
             TooltipHandler.TipRegion(cancel, "PhobosRadioMail_CancelTip".Translate());
             if (!Widgets.ButtonImage(cancel, TexButton.CloseXSmall)) continue;
             SatelliteMail.Cancel(item);
@@ -240,6 +250,10 @@ public sealed partial class Window_RadioMail
         Widgets.EndScrollView();
         Widgets.EndGroup();
     }
+
+    /// <summary>All a row says, in full: what does not fit on it is cut short there.</summary>
+    static string TipOf(PieceRow piece) =>
+        piece.Title + (piece.Size.Length > 0 ? "\n" + piece.Size : "") + "\n\n" + piece.Doing + (piece.Long.Length > 0 ? "\n\n" + piece.Long : "");
 
     /// <summary>The way there and back as five bars: up, down, the town's answer, up, down. With no answer, the first two.</summary>
     static void Legs(Rect rect, SatelliteMailItem item)

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The kinds of file a home keeps (docs/development/mail-and-data/files-and-sizes.md, DF9): what its Files window and its store call them. counted is several of them, with {COUNT} where
+       their number goes. Another mod adds its own beside these. -->
+  <Phobos.Framework.Computing.PhobosFileKindDef>
+    <defName>PhobosFile_Picture</defName>
+    <label>recon picture</label>
+    <counted>{COUNT} recon pictures</counted>
+    <colour>(0.92, 0.70, 0.28)</colour>
+    <order>10</order>
+  </Phobos.Framework.Computing.PhobosFileKindDef>
+  <Phobos.Framework.Computing.PhobosFileKindDef>
+    <defName>PhobosFile_Copy</defName>
+    <label>copy to print</label>
+    <counted>{COUNT} copies waiting to be printed</counted>
+    <colour>(0.36, 0.72, 0.36)</colour>
+    <order>30</order>
+  </Phobos.Framework.Computing.PhobosFileKindDef>
+  <Phobos.Framework.Computing.PhobosFileKindDef>
+    <defName>PhobosFile_Intercept</defName>
+    <label>radio log</label>
+    <counted>{COUNT} logs of overheard radio calls</counted>
+    <colour>(0.72, 0.55, 0.90)</colour>
+    <order>40</order>
+  </Phobos.Framework.Computing.PhobosFileKindDef>
+
+</Defs>

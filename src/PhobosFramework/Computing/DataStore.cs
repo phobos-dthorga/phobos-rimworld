@@ -11,16 +11,6 @@ using Verse;
 
 namespace Phobos.Framework.Computing;
 
-/// <summary>What a file is, for the words and the store's page (Framework 0.640.0; docs/development/computers-kit.md, CK13).</summary>
-public enum DataFileKind
-{
-    Picture,
-    Mail,
-    Copy,
-    /// <summary>A log of others' radio calls the home took down (Framework 0.1004.0).</summary>
-    Intercept,
-}
-
 /// <summary>
 /// For modders (Framework 0.640.0; computers kit, CK13; the owner's card of 13 Dec 2026, "Files as one record"): one shape for every piece of data a
 /// home keeps, whatever made it: a recon picture, a letter, a copy sent between homes. The store, the network and later the uses list them alike.
@@ -32,7 +22,7 @@ public interface IDataFile
     /// <summary>What it is, as a player reads it.</summary>
     string FileLabel { get; }
     double FileBits { get; }
-    DataFileKind FileKind { get; }
+    PhobosFileKindDef FileKind { get; }
     /// <summary>When it was made or came, in ticks: the store takes the oldest first.</summary>
     long FileSince { get; }
     /// <summary>Asked for, marked to keep or pinned: never deleted to make room.</summary>
@@ -42,6 +32,13 @@ public interface IDataFile
     /// store's setting. Its own mod keeps their number down.
     /// </summary>
     bool FileQuiet => false;
+    /// <summary>Whether the player can choose to keep it or let it go (Framework 0.1064.0; docs/development/mail-and-data/files-and-sizes.md, DF7).</summary>
+    bool FileCanKeep => false;
+    /// <summary>The player's choice to keep it, for a file that can be.</summary>
+    void KeepFile(bool keep) { }
+    /// <summary>Whether it opens from the Files window, and opening it: in a window of its own mod's.</summary>
+    bool FileOpens => false;
+    void OpenFile() { }
 }
 
 /// <summary>For modders (Framework 0.640.0): a kind of file a home keeps, registered once (<see cref="DataFiles.Register"/>).</summary>
@@ -59,6 +56,21 @@ public interface IDataFileSource
     bool Lose(IDataFile file) => Drop(file);
 }
 
+/// <summary>A file as the Files window shows it.</summary>
+/// <param name="Where">Where it lies, in words: a disk, the store, or the station.</param>
+/// <param name="AgeTicks">How long ago it was made or came.</param>
+/// <param name="Copied">Whether the second rack has a copy of it.</param>
+public sealed record HomeFile(IDataFile File, IDataFileSource Source, string Label, PhobosFileKindDef Kind, double Bits, long AgeTicks, string Where, bool Copied = false);
+
+/// <summary>What a home keeps, and the room for it.</summary>
+/// <param name="AllBits">The size of every file, on the store or not.</param>
+/// <param name="RoomBits">The store's room; nought where no store works.</param>
+/// <param name="UsedBits">How much of that is in use.</param>
+/// <param name="State">What is worth saying about the store; or null.</param>
+/// <param name="Days">How long the room lasts, where that is worth saying.</param>
+/// <param name="Copies">How the copies on a second rack stand; or null where there is none.</param>
+public sealed record HomeFiles(string Home, double AllBits, double RoomBits, double UsedBits, string? State, string? Days, IReadOnlyList<HomeFile> Files, string? Copies = null);
+
 /// <summary>
 /// The kinds of file a home keeps, and what a home's store does with a new one (Framework 0.640.0; CK13 to CK15). The Radio Framework registers its
 /// recon pictures, and D'thorga Framework its mail, so the kit names neither.
@@ -70,6 +82,9 @@ public static class DataFiles
 
     /// <summary>What a full store does: the Framework's setting, given here by the Framework (the kit reads no setting of its own).</summary>
     public static Func<StoreFull> Full = static () => StoreFull.Waits;
+
+    /// <summary>Opens a home's Files window (Framework 0.1064.0), given here by the Framework: it is made of the Framework's lists, which the kit does without.</summary>
+    public static Action<Map> ShowFiles = static _ => { };
 
     public static void Register(IDataFileSource source)
     {
@@ -149,7 +164,7 @@ public enum StoreWhy { None, NoStore, Off, NoDisks, TooFewDisks, NoWayIn }
 /// with the last look's, and the file being copied and the disk being filled settled. Saved: the rack, the names of the files on it, the copy under
 /// way, the array's kind, width and disks holding it, and the fill under way.</para>
 /// </summary>
-public sealed class MapComponent_PhobosDataStore : MapComponent
+public sealed partial class MapComponent_PhobosDataStore : MapComponent
 {
     public const int LookTicks = 250;
     /// <summary>The most files one look settles, so a home with thousands of small letters copies them over several looks [authored].</summary>
@@ -174,6 +189,12 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
     int files, waiting;
     StoreWhy why = StoreWhy.NoStore;
     bool dirty = true;
+    /// <summary>The player has been told that the store is filling, and there has been no room to spare since (Framework 0.1064.0). Saved.</summary>
+    bool toldFilling;
+    /// <summary>How many days of room are left at the store's pace, and when that was last worked out. Never saved.</summary>
+    double? daysLeft;
+    int paceAt = -PaceTicks;
+    const int PaceTicks = GenDate.TicksPerHour;
 
     public MapComponent_PhobosDataStore(Map map) : base(map) { }
 
@@ -234,13 +255,24 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         store.Look();
     }
 
-    public void Changed() => dirty = true;
+    public void Changed()
+    {
+        dirty = true;
+        Version++;
+    }
+
+    /// <summary>Goes up when what the store holds may have changed, for a window that lists it.</summary>
+    public int Version { get; private set; }
 
     /// <summary>Makes a rack the home's store; its files come to it from the station. Its disks start separate.</summary>
     public void Mark(Thing thing)
     {
+        // Framework 0.1064.0 (DF10): the rack that held the copies becomes the store with them on it.
+        List<string>? brought = IsCopyRack(thing) ? new List<string>(onCopy) : null;
+        if (brought != null) ForgetCopies();
         rack = thing;
         Clear(DiskArray.Separate);
+        if (brought != null) onStore.AddRange(brought);
         if (Seen.Wants("computing.store-marked")) Seen.Note("computing.store-marked", null, map.Parent.Label + ": " + thing.LabelShort);
     }
 
@@ -263,6 +295,7 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         width = held = 0;
         filling = false;
         fillDone = 0;
+        (daysLeft, toldFilling, paceAt) = (null, false, -PaceTicks);
         Changed();
     }
 
@@ -440,37 +473,37 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
 
     void Lose(List<(IDataFile File, IDataFileSource Source)> lost, string key, string variant)
     {
-        int pictures = 0, mail = 0, copies = 0, logs = 0, kept = 0;
+        int kept = 0, back = 0;
+        var gone = new SortedDictionary<PhobosFileKindDef, int>(PhobosFileKindDef.InOrder);
         foreach ((IDataFile file, IDataFileSource source) in lost)
         {
             onStore.Remove(file.FileKey);
+            // Framework 0.1064.0 (DF10): one with a copy on the second rack is not lost.
+            if (HasCopy(file))
+            {
+                back++;
+                continue;
+            }
             if (!source.Lose(file))
             {
                 kept++;
                 continue;
             }
-            switch (file.FileKind)
-            {
-                case DataFileKind.Picture: pictures++; break;
-                case DataFileKind.Mail: mail++; break;
-                case DataFileKind.Intercept: logs++; break;
-                default: copies++; break;
-            }
+            PhobosFileKindDef kind = file.FileKind;
+            gone[kind] = gone.TryGetValue(kind, out int count) ? count + 1 : 1;
         }
         onSet = null;
-        var words = new List<string>();
-        if (pictures > 0) words.Add("PhobosComputing_FilesPictures".Translate(pictures.Named("COUNT")).Resolve());
-        if (mail > 0) words.Add("PhobosComputing_FilesMail".Translate(mail.Named("COUNT")).Resolve());
-        if (copies > 0) words.Add("PhobosComputing_FilesCopies".Translate(copies.Named("COUNT")).Resolve());
-        if (logs > 0) words.Add("PhobosComputing_FilesIntercepts".Translate(logs.Named("COUNT")).Resolve());
+        List<string> words = gone.Select(static one => one.Key.Counted(one.Value)).ToList();
         string text = words.Count == 0
             ? "PhobosComputing_DiskLostNothing".Translate(map.Parent.LabelCap.Named("HOME")).Resolve()
             : key == "PhobosComputing_ArrayLost"
                 ? "PhobosComputing_ArrayLost".Translate(map.Parent.LabelCap.Named("HOME"), ArrayWord(array).Named("ARRAY"), words.ToCommaList(useAnd: true).Named("FILES")).Resolve()
                 : "PhobosComputing_DiskLost".Translate(map.Parent.LabelCap.Named("HOME"), words.ToCommaList(useAnd: true).Named("FILES")).Resolve();
+        if (back > 0) text += " " + "PhobosCopies_ComeBack".Translate(back.Named("COUNT")).Resolve();
         if (kept > 0) text += " " + "PhobosComputing_DiskLostKept".Translate(kept.Named("COUNT")).Resolve();
         Notices.PhobosNotices.Send(ComputingNotices.PhobosComputing_StoreDisk, text, Rack);
-        if (Seen.Wants("computing.disk-lost", Rack, variant)) Seen.Note("computing.disk-lost", Rack, map.Parent.Label + ": " + (pictures + mail + copies + logs) + " lost, " + kept + " kept", variant);
+        if (Seen.Wants("computing.disk-lost", Rack, variant)) Seen.Note("computing.disk-lost", Rack, map.Parent.Label + ": " + gone.Values.Sum() + " lost, " + kept + " kept", variant);
+        if (back > 0 && Seen.Wants("computing.copies-came-back")) Seen.Note("computing.copies-came-back", null, map.Parent.Label, null, new[] { new KeyValuePair<string, double>("files", back) });
     }
 
     /// <summary>An array lost a disk it could spare.</summary>
@@ -512,6 +545,7 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
             waiting = files;
             usedBits = 0;
             fillAt = now;
+            LookAtCopies(all, now);
             return;
         }
         using (PhobosTiming.Measure("data store"))
@@ -563,12 +597,72 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
                 usedBits += next.FileBits;
                 copying = "";
                 copyDone = 0;
-                if (Seen.Wants("computing.store-copied", null, next.FileKind.ToString()))
-                    Seen.Note("computing.store-copied", null, map.Parent.Label + ": " + next.FileLabel, next.FileKind.ToString());
+                Version++;
+                if (Seen.Wants("computing.store-copied", null, next.FileKind.NoteName))
+                    Seen.Note("computing.store-copied", null, map.Parent.Label + ": " + next.FileLabel, next.FileKind.NoteName);
             }
             if (copying.Length == 0) copyAt = now;
             waiting = files - onStore.Count;
+            LookAtCopies(all, now);
+            Pace(all);
         }
+    }
+
+    /// <summary>Once an hour: how many days of room are left at the pace of the last days, and a warning, once, when they are few (Framework 0.1064.0; DF8).</summary>
+    void Pace(List<(IDataFile File, IDataFileSource Source)> all)
+    {
+        int tick = Find.TickManager.TicksGame;
+        if (tick - paceAt < PaceTicks) return;
+        paceAt = tick;
+        double days = Math.Clamp((double)tick / GenDate.TicksPerDay, 1, StoreRule.PaceDays), came = 0;
+        long from = Find.TickManager.TicksAbs - (long)(days * GenDate.TicksPerDay);
+        // Oldest first: only the newest need looking at.
+        for (int i = all.Count - 1; i >= 0 && all[i].File.FileSince >= from; i--) came += all[i].File.FileBits;
+        daysLeft = StoreRule.DaysLeft(usedBits, Room, came, days);
+        (bool tell, toldFilling) = StoreRule.Warn(daysLeft, StoreRule.Share(usedBits, Room), toldFilling);
+        if (!tell) return;
+        Notices.PhobosNotices.Send(ComputingNotices.PhobosComputing_StoreFull, "PhobosComputing_StoreFilling".Translate(map.Parent.LabelCap.Named("HOME"), DataWords.Size(Math.Max(0, Room - usedBits)).Named("FREE"),
+            DaysWord(daysLeft!.Value).Named("DAYS")), Rack);
+        if (Seen.Wants("computing.store-filling")) Seen.Note("computing.store-filling", null, map.Parent.Label, null, new[] { new KeyValuePair<string, double>("days", daysLeft.Value) });
+    }
+
+    static string DaysWord(double days) => ((int)(Math.Max(days, 0.1) * GenDate.TicksPerDay)).ToStringTicksToPeriod();
+
+    /// <summary>The most days of room left that are worth a line on the rack's pane.</summary>
+    const int DaysShown = 60;
+
+    /// <summary>How long the room lasts at the store's pace, in words; null while there is plenty.</summary>
+    string? DaysLine => daysLeft is { } left && left <= DaysShown ? "PhobosComputing_StoreDaysLeft".Translate(DaysWord(left).Named("DAYS"), StoreRule.PaceDays.Named("PACE")).Resolve() : null;
+
+    /// <summary>
+    /// Everything this home keeps, for the Files window (Framework 0.1064.0; docs/development/mail-and-data/files-and-sizes.md, DF7): each file with where it lies. Worked out when it is
+    /// asked for, and only then.
+    /// </summary>
+    public HomeFiles ReadFiles()
+    {
+        if (dirty && rack != null) Look();
+        List<(IDataFile File, IDataFileSource Source)> all = DataFiles.At(map);
+        bool works = Works;
+        var on = new Dictionary<string, string>();
+        if (works)
+        {
+            string array = "PhobosComputing_FileOnStore".Translate().Resolve();
+            foreach (string key in onStore) on[key] = array;
+            if (this.array == DiskArray.Separate && members is { Count: > 1 } disks)
+            {
+                var byKey = all.ToDictionary(static one => one.File.FileKey, static one => one.File.FileBits);
+                List<string> stored = onStore.FindAll(byKey.ContainsKey);
+                int[] places = DiskArrayRule.Placement(stored.ConvertAll(key => byKey[key]), disks.ConvertAll(static part => (part.def?.GetModExtension<PhobosComputerPartExtension>()?.storageGb ?? 0) * 8e9));
+                for (int i = 0; i < stored.Count; i++)
+                    if (places[i] >= 0) on[stored[i]] = "PhobosComputing_FileOnDisk".Translate((places[i] + 1).Named("NUMBER")).Resolve();
+            }
+        }
+        string station = "PhobosComputing_FileAtStation".Translate().Resolve();
+        long now = Find.TickManager.TicksAbs;
+        List<HomeFile> rows = all.ConvertAll(one => new HomeFile(one.File, one.Source, one.File.FileLabel.CapitalizeFirst(), one.File.FileKind, one.File.FileBits, Math.Max(0, now - one.File.FileSince),
+            on.TryGetValue(one.File.FileKey, out string? where) ? where
+            : one.File.FileKey == copying && works ? "PhobosComputing_FileComing".Translate(DataWords.PartOf(copyDone, one.File.FileBits).Named("PART")).Resolve() : station, HasCopy(one.File)));
+        return new HomeFiles(map.Parent.LabelCap, rows.Sum(static row => row.Bits), works ? Room : 0, works ? usedBits : 0, Rack == null ? "PhobosComputing_FilesNoStore".Translate().Resolve() : WaitLine(), works ? DaysLine : null, rows, CopiesLine());
     }
 
     /// <summary>Moves the filling of a new disk on to now, at the slowest working disk's speed; once whole, the array holds on every disk again.</summary>
@@ -609,19 +703,23 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         var text = new StringBuilder("PhobosComputing_StoreLine".Translate(DataWords.Size(usedBits).Named("USED"), DataWords.Size(Room).Named("ROOM"),
             (files - waiting).Named("COUNT")).Resolve());
         if (ArrayLine() is { } disks) text.Append("\n" + disks);
-        string? wait = why switch
-        {
-            StoreWhy.Off => "PhobosComputing_StoreOff".Translate().Resolve(),
-            StoreWhy.NoDisks => "PhobosComputing_StoreNoDisks".Translate().Resolve(),
-            StoreWhy.TooFewDisks => "PhobosComputing_ArrayTooFew".Translate(ArrayWord(array).Named("ARRAY"), DiskArrayRule.Fewest(array).Named("COUNT")).Resolve(),
-            StoreWhy.NoWayIn when waiting > 0 => "PhobosComputing_StoreNoWayIn".Translate(waiting.Named("COUNT")).Resolve(),
-            _ when copying.Length > 0 => "PhobosComputing_StoreCopying".Translate(waiting.Named("COUNT")).Resolve(),
-            _ when waiting > 0 => "PhobosComputing_StoreFull".Translate(waiting.Named("COUNT")).Resolve(),
-            _ => null,
-        };
-        if (wait != null) text.Append("\n" + wait);
+        if (Works && DaysLine is { } days) text.Append("\n" + days);
+        if (WaitLine() is { } wait) text.Append("\n" + wait);
+        if (CopiesLine() is { } copies) text.Append("\n" + copies);
         return text.ToString();
     }
+
+    /// <summary>What keeps the home's files from being on the store, in words; null when nothing does.</summary>
+    string? WaitLine() => why switch
+    {
+        StoreWhy.Off => "PhobosComputing_StoreOff".Translate().Resolve(),
+        StoreWhy.NoDisks => "PhobosComputing_StoreNoDisks".Translate().Resolve(),
+        StoreWhy.TooFewDisks => "PhobosComputing_ArrayTooFew".Translate(ArrayWord(array).Named("ARRAY"), DiskArrayRule.Fewest(array).Named("COUNT")).Resolve(),
+        StoreWhy.NoWayIn when waiting > 0 => "PhobosComputing_StoreNoWayIn".Translate(waiting.Named("COUNT")).Resolve(),
+        _ when copying.Length > 0 => "PhobosComputing_StoreCopying".Translate(waiting.Named("COUNT")).Resolve(),
+        _ when waiting > 0 => "PhobosComputing_StoreFull".Translate(waiting.Named("COUNT")).Resolve(),
+        _ => null,
+    };
 
     /// <summary>How its disks are joined and what they can lose (CK16's "one copy only"; CK37's "can lose one disk").</summary>
     string? ArrayLine()
@@ -656,6 +754,8 @@ public sealed class MapComponent_PhobosDataStore : MapComponent
         Scribe_Values.Look(ref fillTo, "PhobosStoreFillTo");
         Scribe_Values.Look(ref fillDone, "PhobosStoreFillDone");
         Scribe_Values.Look(ref fillAt, "PhobosStoreFillAt");
+        Scribe_Values.Look(ref toldFilling, "PhobosStoreToldFilling");
+        ExposeCopies();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             onStore ??= new List<string>();

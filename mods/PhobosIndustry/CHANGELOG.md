@@ -4,6 +4,20 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.25.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1064.0 and D'thorga Signals and Society 0.635.0. Survey sheets in small, normal and full copies: this mod's part of slice df-s1 and slice df-s3 (docs/development/mail-and-data/files-and-sizes.md, DF1 and DF6), on the owner's cards of 1 Jan 2027. Sizes and prices are the agent's figures, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Buy a town's survey sheet small**, at half the price. It only says poor, fair or rich for each tile.
+- **Sell a town your own sheet in full**, with every lump drawn in, for a third more silver. It is four times as big, and a large one will not go by HF.
+- **The survey desk says how big each sheet is** and when it would be done.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.24.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1062.0. The survey desk shows rich ground and what is left of mined ground: this mod's part of slice pr-s10, slice pr-s11, slice pr-s12 and slice pr-s13 (docs/development/world/prospecting.md, PR20 to PR27), on the owner's cards of 1 Jan 2027. Words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

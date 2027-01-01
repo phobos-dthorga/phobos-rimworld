@@ -86,6 +86,68 @@
   <PhobosComputing_StoreNoWayIn>{COUNT} files are waiting at the radio station, which is not on this rack's network. Lay data cable between them.</PhobosComputing_StoreNoWayIn>
   <PhobosComputing_StoreCopying>{COUNT} files are coming from the radio station.</PhobosComputing_StoreCopying>
   <PhobosComputing_StoreFull>Full: {COUNT} files are waiting at the radio station. Free room, or fit another disk.</PhobosComputing_StoreFull>
+  <PhobosComputing_StoreFilling>The store at {HOME} is filling up: {FREE} are free, enough for about {DAYS}. Read or delete files, or fit another disk.</PhobosComputing_StoreFilling>
+  <PhobosComputing_StoreDaysLeft>Room for about {DAYS} more, at the pace of the last {PACE} days.</PhobosComputing_StoreDaysLeft>
+  <PhobosComputing_FileOnStore>on the store</PhobosComputing_FileOnStore>
+  <PhobosComputing_FileOnDisk>on disk {NUMBER}</PhobosComputing_FileOnDisk>
+  <PhobosComputing_FileAtStation>at the radio station</PhobosComputing_FileAtStation>
+  <PhobosComputing_FileComing>coming, {PART}</PhobosComputing_FileComing>
+  <PhobosComputing_FilesNoStore>No server rack is this home's store. Its files are kept at the radio station, and read there.</PhobosComputing_FilesNoStore>
+
+  <!-- The Files window (Framework 0.1064.0; docs/development/mail-and-data/files-and-sizes.md, DF7). -->
+  <PhobosFiles_Button>Files</PhobosFiles_Button>
+  <PhobosFiles_ButtonDesc>Everything this home keeps: each file's size, its age and the disk it is on. Keep one for good, or delete what you no longer need.</PhobosFiles_ButtonDesc>
+  <PhobosFiles_Title>Files at {HOME}</PhobosFiles_Title>
+  <PhobosFiles_Room>{USED} of {ROOM} in use. {COUNT} files.</PhobosFiles_Room>
+  <PhobosFiles_NoRoom>{SIZE} in {COUNT} files.</PhobosFiles_NoRoom>
+  <PhobosFiles_KindSays>{COUNTED}, {SIZE}</PhobosFiles_KindSays>
+  <PhobosFiles_BySize>size</PhobosFiles_BySize>
+  <PhobosFiles_ByAge>age</PhobosFiles_ByAge>
+  <PhobosFiles_ByName>name</PhobosFiles_ByName>
+  <PhobosFiles_ByKind>kind</PhobosFiles_ByKind>
+  <PhobosFiles_ByWhere>where it is</PhobosFiles_ByWhere>
+  <PhobosFiles_Kept>kept</PhobosFiles_Kept>
+  <PhobosFiles_KeptYes>Kept for good</PhobosFiles_KeptYes>
+  <PhobosFiles_KeptNo>Not kept</PhobosFiles_KeptNo>
+  <PhobosFiles_None>This home has no files yet.</PhobosFiles_None>
+  <PhobosFiles_NoneShown>No file is like that.</PhobosFiles_NoneShown>
+  <PhobosFiles_Ago>{TIME} ago</PhobosFiles_Ago>
+  <PhobosFiles_KeepOn>Keep it for good: it is never deleted to make room.</PhobosFiles_KeepOn>
+  <PhobosFiles_KeepOff>Kept for good. Click to let it go when room is needed.</PhobosFiles_KeepOff>
+  <PhobosFiles_KeptAlways>Kept by itself: it is still needed, or it is the only one.</PhobosFiles_KeptAlways>
+  <PhobosFiles_KeepCannot>This kind cannot be kept for good.</PhobosFiles_KeepCannot>
+  <PhobosFiles_DeleteTip>Delete this file.</PhobosFiles_DeleteTip>
+  <PhobosFiles_DeleteOne>Delete this file?\n\n{FILE}, {SIZE}\n\nIt cannot be brought back.</PhobosFiles_DeleteOne>
+  <PhobosFiles_DeleteShown>Delete the {COUNT} shown ({SIZE})</PhobosFiles_DeleteShown>
+  <PhobosFiles_DeleteShownTip>Deletes every file the list shows now, but for those kept for good.</PhobosFiles_DeleteShownTip>
+  <PhobosFiles_DeleteMany>Delete {COUNT} files, {SIZE} together?\n\nThey cannot be brought back. Files kept for good stay.</PhobosFiles_DeleteMany>
+  <PhobosFiles_Deleted>Deleted: {COUNT}.</PhobosFiles_Deleted>
+  <PhobosFiles_DeletedSome>Deleted: {COUNT}. Still needed, so kept: {LEFT}.</PhobosFiles_DeletedSome>
+  <PhobosFiles_NothingToDelete>Nothing shown can be deleted.</PhobosFiles_NothingToDelete>
+  <PhobosFiles_NarrowFirst>Search or filter the list first, so that only what should go is shown.</PhobosFiles_NarrowFirst>
+
+  <PhobosFiles_Copies>copies</PhobosFiles_Copies>
+  <PhobosFiles_CopiedYes>With a copy</PhobosFiles_CopiedYes>
+  <PhobosFiles_CopiedNo>Without a copy</PhobosFiles_CopiedNo>
+  <PhobosFiles_WhereCopied>{WHERE}, and copied</PhobosFiles_WhereCopied>
+  <PhobosFiles_CopyKinds>What is copied...</PhobosFiles_CopyKinds>
+  <PhobosFiles_CopyKindsTip>Which kinds of file the second rack keeps copies of. What is kept for good is copied first, then the oldest.</PhobosFiles_CopyKindsTip>
+  <PhobosFiles_CopyKindOn>{KIND}: copied. Click to stop</PhobosFiles_CopyKindOn>
+  <PhobosFiles_CopyKindOff>{KIND}: not copied. Click to copy</PhobosFiles_CopyKindOff>
+
+  <!-- Copies on a second rack (Framework 0.1064.0; DF10). -->
+  <PhobosCopies_Mark>Holds copies</PhobosCopies_Mark>
+  <PhobosCopies_MarkDesc>Keep a copy of every file on the home's store on this rack's disks. If the store loses a file, it comes back from here by itself. The two racks must be on the same data cable. Put them in different rooms, so that one fire cannot take both.</PhobosCopies_MarkDesc>
+  <PhobosCopies_NoStore>Make another rack the home's store first.</PhobosCopies_NoStore>
+  <PhobosCopies_IsStore>This rack is the home's store.</PhobosCopies_IsStore>
+  <PhobosCopies_Line>Copies on a second rack: {COUNT} files, {USED} of {ROOM}.</PhobosCopies_Line>
+  <PhobosCopies_Off>It is off or without power, so no more are made.</PhobosCopies_Off>
+  <PhobosCopies_NoDisks>It has no working disk.</PhobosCopies_NoDisks>
+  <PhobosCopies_NotJoined>It is not on the store's network: lay data cable between them.</PhobosCopies_NotJoined>
+  <PhobosCopies_Making>{COUNT} are still to be copied.</PhobosCopies_Making>
+  <PhobosCopies_Full>It is full: {COUNT} have no copy.</PhobosCopies_Full>
+  <PhobosCopies_ComeBack>With a copy on the second rack, so coming back: {COUNT}.</PhobosCopies_ComeBack>
+
   <PhobosComputing_StoreRefused>The store at {HOME} is full: the {FILE} did not fit, and was lost.</PhobosComputing_StoreRefused>
   <PhobosComputing_StoreDropped>The store at {HOME} was full: {COUNT} old files were deleted to make room for the {FILE}.</PhobosComputing_StoreDropped>
   <!-- Disk arrays (Framework 0.661.0; CK8, CK37; the owner's cards of 13 Dec 2026). Words are the agent's [A]. -->
@@ -114,10 +176,6 @@ A new choice starts the store again: its files wait at the radio station and are
   <PhobosComputing_ArrayLine>Disks {ARRAY}, across {COUNT}: it can lose {LOSE} disks and keep every file.</PhobosComputing_ArrayLine>
   <PhobosComputing_ArrayLineShort>Disks {ARRAY}, short of a disk: {HELD} of {COUNT} hold its files, and it can lose {LOSE} more. Fit a new disk and it fills by itself.</PhobosComputing_ArrayLineShort>
   <PhobosComputing_ArrayFilling>Filling a new disk of its {ARRAY} array: {DONE} of {ALL}.</PhobosComputing_ArrayFilling>
-  <PhobosComputing_FilesPictures>{COUNT} recon pictures</PhobosComputing_FilesPictures>
-  <PhobosComputing_FilesMail>{COUNT} letters</PhobosComputing_FilesMail>
-  <PhobosComputing_FilesCopies>{COUNT} copies waiting to be printed</PhobosComputing_FilesCopies>
-  <PhobosComputing_FilesIntercepts>{COUNT} logs of overheard radio calls</PhobosComputing_FilesIntercepts>
   <PhobosComputing_DiskLost>A disk of the store at {HOME} failed, and the files on it were lost: {FILES}.</PhobosComputing_DiskLost>
   <PhobosComputing_ArrayLost>The store at {HOME} lost a disk its {ARRAY} array could not spare, and every file on it was lost: {FILES}.</PhobosComputing_ArrayLost>
   <PhobosComputing_DiskLostNothing>A disk of the store at {HOME} failed. Nothing was on it.</PhobosComputing_DiskLostNothing>

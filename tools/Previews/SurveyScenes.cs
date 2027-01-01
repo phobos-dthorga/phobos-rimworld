@@ -84,8 +84,11 @@ public sealed class SurveyScenes : IScenes
             : new DeskEstimate("PhobosProspect_EstimateMade".Translate("Vesna".Named("BY"), "3 days".Named("AGO"), 1204.Named("COUNT"), 163.Named("GOOD")).Resolve(), null, "PhobosProspect_EstimateNoBench".Translate().Resolve());
         public void PressEstimate() { }
 
-        static string Buys(int tiles) => "PhobosProspect_SheetBuySays".Translate(tiles.Named("COUNT"), (tiles * SheetRule.BuyTile).Named("SILVER")).Resolve();
-        static string Sells(int tiles) => "PhobosProspect_SheetSellSays".Translate(tiles.Named("COUNT"), (tiles * SheetRule.SellTile).Named("SILVER")).Resolve();
+        public string SheetCopy(bool buying) => (buying ? "PhobosRadioQuality_Normal" : "PhobosRadioQuality_Full").Translate().Resolve();
+        public void PickSheetCopy(bool buying) { }
+        static string Carried(int tiles, float times, string time) => " " + "PhobosProspect_SheetCarried".Translate(DataWords.Size(SheetRule.Kilobytes(tiles, times) * 8000.0).Named("SIZE"), time.Named("TIME")).Resolve();
+        static string Buys(int tiles) => "PhobosProspect_SheetBuySays".Translate(tiles.Named("COUNT"), SheetRule.Silver(tiles, SheetRule.BuyTile).Named("SILVER")).Resolve() + Carried(tiles, 1f, "4.3 hours");
+        static string Sells(int tiles) => "PhobosProspect_SheetSellSays".Translate(tiles.Named("COUNT"), SheetRule.Silver(tiles, SheetRule.SellTile, 1.3334f).Named("SILVER")).Resolve() + Carried(tiles, 4f, "6.1 hours");
         static string Town(string faction, int tiles, string way) => "PhobosProspect_SheetTown".Translate(faction.Named("FACTION"), Where(tiles, way).Named("WHERE")).Resolve();
 
         public IReadOnlyList<DeskSheetTown> Sheets { get; } = new[]

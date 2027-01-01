@@ -18,6 +18,10 @@
   <PhobosProspect_SheetTown>{FACTION}, {WHERE}</PhobosProspect_SheetTown>
   <PhobosProspect_SheetBuySays>Its sheet: {COUNT} tiles new to you, for {SILVER} silver.</PhobosProspect_SheetBuySays>
   <PhobosProspect_SheetSellSays>Yours: {COUNT} tiles it would pay {SILVER} silver for.</PhobosProspect_SheetSellSays>
+  <PhobosProspect_SheetCarried>{SIZE}, done in about {TIME}.</PhobosProspect_SheetCarried>
+  <PhobosProspect_SheetCopyBuy>Buy copies: {QUALITY}</PhobosProspect_SheetCopyBuy>
+  <PhobosProspect_SheetCopySell>Sell copies: {QUALITY}</PhobosProspect_SheetCopySell>
+  <PhobosProspect_SheetCopyTip>How good a copy of a sheet goes by the mail. A smaller one gets through a slow link sooner and holds less; a fuller one is bigger and worth more.</PhobosProspect_SheetCopyTip>
   <PhobosProspect_SheetBuy>Buy</PhobosProspect_SheetBuy>
   <PhobosProspect_SheetBuyTip>Send for this town's sheet. The silver goes now, from beside your trade beacon, and the tiles count as surveyed when the sheet comes. If it never comes, the silver comes back.</PhobosProspect_SheetBuyTip>
   <PhobosProspect_SheetSell>Sell</PhobosProspect_SheetSell>

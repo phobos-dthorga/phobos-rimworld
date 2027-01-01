@@ -13,7 +13,7 @@
   <PhobosRadioRecon_SwitchedOff>{SATELLITE} has stopped using its {PAYLOAD}.</PhobosRadioRecon_SwitchedOff>
   <PhobosRadioRecon_LaunchedCarries>It carries its {PAYLOADS}.</PhobosRadioRecon_LaunchedCarries>
   <PhobosRadioRecon_AskDark>In the dark, its infra-red camera or imaging radar takes the close look instead, coarser than the camera's.</PhobosRadioRecon_AskDark>
-  <PhobosRadioRecon_Memory>Memory {FULL} full: {COUNT} pictures aboard, {CLOSE} of them close looks.</PhobosRadioRecon_Memory>
+  <PhobosRadioRecon_Memory>Memory {FULL} full ({SIZE}): {COUNT} pictures aboard, {CLOSE} of them close looks.</PhobosRadioRecon_Memory>
   <PhobosRadioRecon_MemoryWarn>Nearly full: the next picture will push out the oldest one nobody asked for.</PhobosRadioRecon_MemoryWarn>
   <PhobosRadioRecon_MemoryWarnWaits>Full: it takes no new pictures until some come down.</PhobosRadioRecon_MemoryWarnWaits>
   <PhobosRadioRecon_Asked>Close looks asked for: {COUNT}, each taken on the next daylight pass over it.</PhobosRadioRecon_Asked>

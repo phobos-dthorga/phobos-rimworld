@@ -40,7 +40,8 @@ public sealed partial class Window_RadioMail
     /// <summary>What a row says, made once and kept until the mail changes: its names cut to fit, how long ago it came, and its marks with their widths.</summary>
     sealed class RowWords
     {
-        public string From = "", When = "", Subject = "";
+        public string From = "", When = "", Subject = "", Size = "";
+        public float SizeWide;
         public readonly List<(string text, Color colour, float wide)> Marks = new();
     }
 
@@ -423,7 +424,9 @@ public sealed partial class Window_RadioMail
             if (message.grade > MailGrade.Routine) Mark(GradeText(message.grade), GradeColour(message.grade));
             if (message.pinned) Mark("PhobosRadioPost_Pinned".Translate(), PhobosWidgets.Good);
             if (Stranger(message)) Mark("PhobosRadioPost_Stranger".Translate(), PhobosWidgets.Caution);
-            words.Subject = message.subject.Truncate(wide - TickWide - 54f - marks);
+            // Radio 0.635.0 (files-and-sizes.md, DF1): how big it is, under when it came.
+            if (message.kilobytes > 0f) (words.Size, words.SizeWide) = (RadioData.Size(message.kilobytes * 8000.0), Text.CalcSize(RadioData.Size(message.kilobytes * 8000.0)).x + 6f);
+            words.Subject = message.subject.Truncate(wide - TickWide - 54f - marks - words.SizeWide);
         }
         using (new TextBlock(GameFont.Small)) words.From = (message.read ? message.from : "<b>" + message.from + "</b>").Truncate(wide - TickWide - 108f);
         rowWords[message.id] = words;
@@ -470,7 +473,9 @@ public sealed partial class Window_RadioMail
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, message.read ? Soft : Color.white))
             Widgets.Label(new Rect(left + 46f, row.y + 2f, row.width - TickWide - 106f, 24f), words.From);
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Soft)) Widgets.Label(new Rect(row.xMax - 64f, row.y + 5f, 60f, 18f), words.When);
-        float right = row.xMax - 4f;
+        float right = row.xMax - 4f - words.SizeWide;
+        if (words.Size.Length > 0)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Soft)) Widgets.Label(new Rect(right, row.y + 26f, words.SizeWide, 20f), words.Size);
         foreach ((string text, Color colour, float wide) in words.Marks)
         {
             right -= wide;

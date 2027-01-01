@@ -105,6 +105,28 @@ Without a store, everything still works.
   off, no disk fails of age.
 - **A disk taken out by hand loses nothing**: its files wait at the station again. So do a destroyed rack's, whatever its disks.
 
+### A home's files
+
+**Press Files** on the store, or in the mail window, to see everything a home keeps. It works without a store too.
+
+- **Each file** shows its kind, its size, its age and where it is: a disk, the radio station, or on its way between them.
+- **The bar at the top** shows what takes the room, by kind.
+- **Click the star to keep a letter or a picture for good.** It is then never deleted to make room. A failed disk still takes it, unless it has a copy.
+- **Click a letter's name** to open it.
+- **To clear many at once**, search or filter the list, then press **Delete the ... shown**. It asks first, and kept files stay.
+
+**You are told once when a store is filling**: at least half full, with room for 5 days or less at the pace of the last 10.
+
+### Copies on a second rack
+
+**Select another rack on the same data cable and press Holds copies.** It needs disks or a tape drive of its own.
+
+- **Every file on the store is copied to it**, kept files first, then the oldest. In **Files**, press **What is copied...** to leave a kind out.
+- **A file the store loses comes back from its copy by itself**, as fast as the disks and the cable allow.
+- **If the store rack is lost**, press **Home's store** on the second rack. Its copies are the store's files at once.
+- **Put the two racks in different rooms**, so that one fire cannot take both.
+- Deleting a file deletes its copy too.
+
 **Disk arrays** (research **disk arrays**, after servers): the store's **Disks** button joins its disks, each choice greyed until it
 can be made.
 
@@ -223,6 +245,7 @@ How it works: [the computers record](../development/mail-and-data/computers-kit.
 <!-- guide covers: PhobosRadio_Part* at the-parts -->
 <!-- guide covers: PhobosRadio_DataCable*, PhobosRadio_DataSwitch at join-them-up -->
 <!-- guide covers: PhobosRadio_DiskArrays at the-homes-store -->
+<!-- guide covers: window home files at a-homes-files -->
 <!-- guide covers: PhobosRadio_NeuralPictureAnalysis, PhobosRadio_PictureFusion at recon-pictures -->
 <!-- guide covers: PhobosRadio_PersonaCoreAnalyst, PhobosRadio_PersonaRestraints at a-persona-core-as-a-racks-mind -->
 <!-- guide covers: PhobosRadio_SubpersonaOperators at jobs-and-research-help -->

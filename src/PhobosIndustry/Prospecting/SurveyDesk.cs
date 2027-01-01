@@ -6,6 +6,7 @@ using Phobos.Industry.Places;
 using Phobos.Industry.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Recon;
+using Phobos.Radio;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -316,7 +317,23 @@ sealed class SurveyDesk : ISurveyDesk
 
     /// <summary>What an offer holds and costs, in words; nothing for one too small to draw up, whose refusal says it all.</summary>
     static string Says(SheetOffer offer, string key) => offer.Refused != null && offer.Tiles.Count < SheetRule.LeastTiles ? ""
-        : key.Translate(offer.Tiles.Count.Named("COUNT"), offer.Silver.Named("SILVER")).Resolve();
+        : key.Translate(offer.Tiles.Count.Named("COUNT"), offer.Silver.Named("SILVER")).Resolve() + " " + (offer.Takes is { } takes
+            ? "PhobosProspect_SheetCarried".Translate(DataWords.Size(offer.Kilobytes * 8000.0).Named("SIZE"), takes.ToStringTicksToPeriod().Named("TIME")).Resolve() : DataWords.Size(offer.Kilobytes * 8000.0) + ".");
+
+    static SatelliteMailDef SheetOf(bool buying) => buying ? SheetDefOf.PhobosIndustry_BuySurveySheet : SheetDefOf.PhobosIndustry_SellSurveySheet;
+
+    public string SheetCopy(bool buying) => SatelliteMail.QualityWord(SatelliteMail.QualityOf(SheetOf(buying)));
+
+    public void PickSheetCopy(bool buying)
+    {
+        SatelliteMailDef def = SheetOf(buying);
+        Find.WindowStack.Add(new FloatMenu(SatelliteMail.QualitiesOf(def).Select(quality => new FloatMenuOption(
+            SatelliteMail.QualityWord(quality).CapitalizeFirst() + ": " + SatelliteMail.QualityDoes(def, quality), () =>
+            {
+                SatelliteMail.ChooseQuality(def, quality);
+                sheetsAt = -99f;
+            })).ToList()));
+    }
 
     public void BuySheet(int town)
     {

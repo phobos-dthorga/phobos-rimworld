@@ -115,6 +115,7 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
     {
         string line = Net?.Line(this) ?? "";
         if (Store is { } store && store.IsStore(parent)) line = (line.Length > 0 ? line + "\n" : "") + store.Line();
+        else if (Store is { } home && home.IsCopyRack(parent) && home.CopiesLine() is { } copies) line = (line.Length > 0 ? line + "\n" : "") + copies;
         return line;
     }
 
@@ -136,7 +137,34 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
                 else store.Mark(parent);
             },
         };
-        if (!isStore) yield break;
+        if (!isStore)
+        {
+            // Framework 0.1064.0 (files-and-sizes.md, DF10): a second rack may hold copies of what is on the store.
+            bool holds = store.IsCopyRack(parent);
+            var copies = new Command_Toggle
+            {
+                defaultLabel = "PhobosCopies_Mark".Translate(),
+                defaultDesc = "PhobosCopies_MarkDesc".Translate(),
+                icon = Interface.PhobosMarks.Pages,
+                isActive = () => holds,
+                toggleAction = () =>
+                {
+                    if (store.IsCopyRack(parent)) store.StopCopies(parent);
+                    else store.KeepCopiesOn(parent);
+                },
+            };
+            if (!holds && store.CannotCopyTo(parent) is { } cannot) copies.Disable(cannot);
+            yield return copies;
+            yield break;
+        }
+        // Framework 0.1064.0 (files-and-sizes.md, DF7): what it keeps, file by file.
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosFiles_Button".Translate(),
+            defaultDesc = "PhobosFiles_ButtonDesc".Translate(),
+            icon = Interface.PhobosMarks.Page,
+            action = () => DataFiles.ShowFiles(parent.Map),
+        };
         // Framework 0.661.0 (CK37, the owner's card "A button on the rack"): how its disks are joined. Each choice shows, greyed with its reason.
         var join = new Command_Action
         {
@@ -181,7 +209,9 @@ public class CompPhobosDataPort : ThingComp, IMachinePartsWatcher
     {
         base.PostDeSpawn(map, mode);
         map.GetComponent<MapComponent_PhobosDataNet>()?.Remove(this);
-        map.GetComponent<MapComponent_PhobosDataStore>()?.Unmark(parent);
+        if (map.GetComponent<MapComponent_PhobosDataStore>() is not { } store) return;
+        store.Unmark(parent);
+        store.StopCopies(parent);
     }
 }
 

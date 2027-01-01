@@ -217,7 +217,9 @@ class SatelliteSaveKeys(unittest.TestCase):
                                                   # Radio 0.609.0 (signals intelligence SI8): the calls a signals payload heard on that pass.
                                                   'PhobosReconCalls',
                                                   # Radio 0.633.0 (PR11): the tiles of ground a strip of a region shows.
-                                                  'PhobosReconGround'},
+                                                  'PhobosReconGround',
+                                                  # Radio 0.635.0 (files and sizes DF7): kept for good by the player.
+                                                  'PhobosReconKept'},
             ('ReconPicture.cs', 'ReconTask'): {'PhobosReconTaskTile', 'PhobosReconTaskAsked'},
             ('ReconPicture.cs', 'ReconMark'): {'PhobosReconMarkTile', 'PhobosReconMarkPlace', 'PhobosReconMarkTaken', 'PhobosReconMarkRead',
                                                'PhobosReconMarkReader', 'PhobosReconMarkFirst', 'PhobosReconMarkQuick', 'PhobosReconMarkLines',

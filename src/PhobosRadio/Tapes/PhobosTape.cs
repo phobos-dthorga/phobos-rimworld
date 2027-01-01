@@ -169,6 +169,9 @@ public class PhobosTape : Book, IPhobosNotRead
         return copy;
     }
 
+    /// <summary>This copy is less good than what it was copied from (Radio 0.635.0; files-and-sizes.md, DF6): it was sent small.</summary>
+    internal void Weaken(float share) => strength = Mathf.Clamp01(strength * share);
+
     /// <summary>A tape's words are its maker's, never the game's book namer's.</summary>
     public override void GenerateBook(Pawn? author = null, long? fixedDate = null) { }
 

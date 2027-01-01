@@ -47,6 +47,20 @@
     <iconThing>PhobosRadio_SstvPrint</iconThing>
     <requestKilobytes>30</requestKilobytes>
     <replyKilobytes>30</replyKilobytes>
+    <qualities>
+      <li>
+        <quality>Small</quality>
+        <size>0.25</size>
+        <worth>0</worth>
+        <does>Coarse and grainy in the album, both ways, and it earns no goodwill.</does>
+      </li>
+      <li>
+        <quality>Full</quality>
+        <size>6</size>
+        <worth>2</worth>
+        <does>Every leaf on the trees, both ways, and it earns twice the goodwill.</does>
+      </li>
+    </qualities>
     <answerHours>2~10</answerHours>
     <everyDays>2</everyDays>
   </Phobos.Radio.SatelliteMailDef>

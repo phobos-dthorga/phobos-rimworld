@@ -1,6 +1,6 @@
 # Files and their sizes
 
-**Status (1 Jan 2027):** designed from the owner's cards of 1 Jan 2027, all six slices with their go and none built yet. Two sessions may build side by side: `df-s1` to `df-s3` (mail) and `df-s4` to `df-s6` (computers). The last asks its own cards first. The slices are in `config/designs/df.json`.
+**Status (1 Jan 2027):** `df-s1` to `df-s5.1` built in D'thorga Framework 0.1064.0, D'thorga Signals and Society 0.635.0 and D'thorga Industry 0.25.0, from the owner's cards of 1 Jan 2027: sizes on every row, letters that weigh their words, small and full copies, the Files window, and copies on a second rack (`df-s5.1`). Left: `df-s5.2` (copies on tape and at another home) and `df-s6` (recordings, whose cards are in `config/decisions.json`). The slices are in `config/designs/df.json`.
 
 **In one line:** everything that is data says how big it is, a letter weighs what it holds, you choose how good a copy to send, and a home's files are things you can see, keep, copy and lose.
 
@@ -52,6 +52,17 @@ The owner, 1 Jan 2027, with a picture of the mail window: "there's not many plac
 | **Radar**, hour by hour | [A] some GB a day | Where the last raid came from, and which way they always come |
 | **A scan of a patient** | Hundreds of MB | A doctor who can compare two sees what has changed |
 | **The data behind research** | [A] tens of GB a project | A little help with the next project of its kind; worth something to a partner |
+
+## As built (1 Jan 2027)
+
+| Row | What was decided on the way, all [A] |
+| --- | --- |
+| DF1 | A tape's own size is left for the copies (`df-s5.2`), when something is written to one |
+| DF5 | A letter a town writes only when the answer arrives counts on its way as its Def's figure: its words do not exist yet. Every letter kept weighs its words and 0.3 kB of heading. What is written and read at home and never carried keeps no size |
+| DF6 | **Only the copies that change something are offered.** Pictures to a town: small a quarter the size, no goodwill; full six times, twice the goodwill. Pictures of home: small. Voice: small a third, and a quarter less good. Video: small a fifth, and a quarter less good. Sheets: buy small (a third, half the price, tiles only graded); sell full (four times, a third more). A counsellor's answer already chooses its own form |
+| DF7 | A file is printed from the letter it opens, not from the list. Letters and recon pictures can be kept for good; radio logs cannot, since their own rule keeps their number down. It works with no store: then all is at the station. Opened from the rack and the mail window, and not by a button on the station, to keep its command bar short |
+| DF10 | **The second rack first** (`df-s5.1`): any rack but the store can hold the copies, over the same network, at the slowest of both racks' disks and the cable. Kept files go first, then the oldest. Chosen by kind; file by file is the star. A file with a copy is not lost to a failed disk or a rogue core: it waits like a new one and comes again. A second rack made the store brings its copies with it. Its own disks are separate. Cost: with no second rack, nothing; with one, its disks summed and one file moved at the store's own look, every 250 ticks |
+| DF8 | At most 5 days left and at least half full; told again only once there were 10 days again. Worked out once an hour |
 
 ## The four questions
 

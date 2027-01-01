@@ -145,6 +145,12 @@ public static class MailRule
         return home;
     }
 
+    /// <summary>Whether the far end's own work on an answer is at least half of what is left of a wait, and half an hour or more (Radio 0.635.0, DF3): then it is worth saying.</summary>
+    public static bool AnswerIsTheLongPart(double answerTicks, double leftTicks) => answerTicks >= LeastLongTicks && answerTicks * 2.0 >= leftTicks;
+
+    /// <summary>Half an hour of the game's, in ticks [A].</summary>
+    public const double LeastLongTicks = 1250;
+
     /// <summary>The leg after this one: an answer only where one is wanted.</summary>
     public static MailStage After(IMailPiece piece, MailStage stage) => piece.OneWay && stage >= MailStage.DownToTown ? MailStage.Home : stage + 1;
 

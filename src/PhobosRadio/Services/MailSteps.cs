@@ -543,9 +543,20 @@ public static class MailSteps
         return (open ? "PhobosRadioSteps_WaitHour" : "PhobosRadioSteps_WaitBand").Translate(held, on, (next.band?.label ?? "?").Named("BAND"), time).Resolve();
     }
 
-    /// <summary>By what a piece goes, in a word or two: the way of its one step, or that it goes step by step.</summary>
+    /// <summary>By what a piece goes, as a phrase: "by HF" for the way of its one step, or "in steps".</summary>
     public static string ByText(SatelliteMailItem item) =>
-        item.held != null || item.stops > 0 || (item.plan?.Count ?? 0) + (item.step != null ? 1 : 0) > 1 ? "PhobosRadioSteps_ByStep".Translate().Resolve() : MailRoutes.WayOf(item).label;
+        item.held != null || item.stops > 0 || (item.plan?.Count ?? 0) + (item.step != null ? 1 : 0) > 1 ? "PhobosRadioSteps_ByStep".Translate().Resolve() : MailRoutes.WayOf(item).By;
+
+    /// <summary>
+    /// How much of a piece is across on the step it is on, in bits (Radio 0.635.0; docs/development/mail-and-data/files-and-sizes.md, DF2). By a satellite, what has gone up to it;
+    /// nought while it waits, and once it is aboard.
+    /// </summary>
+    public static double Across(SatelliteMailItem item)
+    {
+        if (item.step is not { } step) return 0;
+        double now = TicksAbs, ends = step.satellite != null ? step.aboard : step.ends;
+        return now >= ends || ends <= step.begins ? 0 : MailRule.Bits(item, item.Stage) * Math.Clamp((now - step.begins) / (ends - step.begins), 0, 1);
+    }
 
     static string Wait(double until) => ((int)Math.Max(0, until - TicksAbs)).ToStringTicksToPeriod();
 

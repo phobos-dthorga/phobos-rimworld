@@ -172,6 +172,14 @@
     <order>42</order>
     <iconThing>Phobos_Tape</iconThing>
     <requestKilobytes>90</requestKilobytes>
+    <qualities>
+      <li>
+        <quality>Small</quality>
+        <size>0.33</size>
+        <worth>0.75</worth>
+        <does>Thin and crackly: hearing it does a quarter less good. Your own tape stays as it is.</does>
+      </li>
+    </qualities>
     <everyDays>0</everyDays>
     <writes>
       <li>This is for one person at {HOME}, and they will know who. Everybody else, look busy.</li>

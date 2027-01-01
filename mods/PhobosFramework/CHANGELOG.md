@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1064.0] - 2027-01-01 - Draft
+
+A home's files in a window of their own, and letters that weigh their words: this mod's part of slice df-s1 and slice df-s2, slice df-s4, and slice df-s5.1 (docs/development/mail-and-data/files-and-sizes.md, DF1 to DF10 and DF12), on the owner's cards of 1 Jan 2027. The days a warning goes by, a letter's heading and the window's layout are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A Files window for each home**: everything it keeps, with each file's kind, size, age and the disk it is on. A bar shows what takes the room. Search it, put it in any order, and filter it.
+- **Keep a letter or a recon picture for good** with a click on its star. It is never deleted to make room.
+- **Delete one file, or everything the list shows** once you have searched or filtered it. It asks first, and kept files stay.
+- **You are told once when a home's store is filling up**, with about how many days of room are left at the pace of the last ten. The rack's own text says it too.
+- **A second rack can hold copies of what is on the store.** Press Holds copies on it. If the store loses a file, it comes back from there by itself. Choose which kinds are copied in the Files window.
+- **If the store is lost, make the second rack the store** and its copies are there already.
+
+### Changed
+
+- **A letter is as big as its words**, where every one was 2 kB before. Letters already sent keep the size they had.
+- **Sizes of a thousand gigabytes and more read as terabytes.**
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Going back, a picture kept for good is an ordinary one again.
+
+### For modders
+
+- **Kinds of file are Defs now**: PhobosFileKindDef takes the place of the DataFileKind list, and IDataFile.FileKind gives one. Add your own, with counted for several of them, and the store, its notices and the Files window list your files.
+- **IDataFile** has four new members with answers of their own, so older code builds: whether the player can keep the file, keeping it, whether it opens, and opening it.
+- **PhobosMessage.Weigh** gives a letter its real size once it is written. Call it before anything carries the letter, with whatever is attached.
+- **PhobosMailWayDef.by** is how a way reads after a title, as in "by hand"; leave it out and it is "by" and the label.
+
 ## [0.1063.0] - 2027-01-01 - Draft
 
 A plant's book says what the plant asks of people and what its work costs it: slice hm-s9.4 (docs/development/world/scale-up.md, HM442), the first step towards works copied from a plant of your own. With it, what a stack tells whatever stands on it: this mod's part of slice hm-s12.4 (docs/development/machines-and-chemistry/tall-things.md, HM427). No setting is added, removed or given a new default.

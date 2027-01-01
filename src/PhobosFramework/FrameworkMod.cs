@@ -470,7 +470,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1063.0";
+    public const string ModVersion = "0.1064.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -492,6 +492,7 @@ public class FrameworkMod : SettingsBookMod
         Settings = GetSettings<FrameworkSettings>();
         // Framework 0.640.0: the computers kit reads no setting of its own; its full store's is given to it here.
         Computing.DataFiles.Full = static () => Settings.storeFull;
+        Computing.DataFiles.ShowFiles = static home => Interface.Window_HomeFiles.OpenAt(home);
         // Framework 0.870.0 (IG15): the guide's "?" on a computer's main button, given to the kit here, as it knows nothing of the guide.
         Computing.CompPhobosComputerJobs.MainButton = static def => new Guide.Command_PhobosGuided(def);
         Computing.DataFiles.Register(Mail.MailFiles.Instance);

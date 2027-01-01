@@ -45,6 +45,8 @@ public sealed class MailPostmark : IExposable
 
     /// <summary>By which way it came, in words: "satellite"; "" for where it was written.</summary>
     public string WayLabel => way?.label ?? wayLabel;
+    /// <summary>The same in a sentence: "by satellite"; "" for where it was written.</summary>
+    public string By => way?.By ?? (wayLabel.Length > 0 ? PhobosMailWayDef.ByWords(wayLabel) : "");
 
     public void ExposeData()
     {
@@ -138,9 +140,13 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
     public string FileKey => "mail:" + id;
     public string FileLabel => "PhobosComputing_FileMail".Translate(from.Named("FROM"), subject.Named("SUBJECT")).Resolve();
     public double FileBits => sizeKeptApart ? 0 : kilobytes * 8000.0;
-    public Computing.DataFileKind FileKind => Computing.DataFileKind.Mail;
+    public Computing.PhobosFileKindDef FileKind => Computing.PhobosFileKindDefOf.PhobosFile_Mail;
     public long FileSince => arrivedAt;
     public bool FileKeep => pinned || KeptFromArrival;
+    public bool FileCanKeep => !KeptFromArrival;
+    public void KeepFile(bool keep) => PhobosMail.SetPinned(this, keep);
+    public bool FileOpens => PhobosMail.Reader != null;
+    public void OpenFile() => PhobosMail.Reader?.Invoke(this);
     /// <summary>The first from somebody the colony does not know.</summary>
     public bool stranger;
     /// <summary>How it made itself known.</summary>
@@ -166,6 +172,18 @@ public sealed class PhobosMessage : IExposable, Computing.IDataFile
         if (faction is { IsPlayer: false }) fromWhere = who == null ? faction.Name : "PhobosMail_PersonAt".Translate(place.Label.Named("PLACE"), faction.Name.Named("FACTION")).Resolve();
         stamp = faction?.def;
         stampColour = faction?.Color ?? Color.grey;
+        return this;
+    }
+
+    /// <summary>
+    /// Gives it its real size (Framework 0.1064.0; docs/development/mail-and-data/files-and-sizes.md, DF5): its words, and <paramref name="attached"/> kilobytes of whatever goes with
+    /// them. Called once it is written and before anything carries it; until then <see cref="kilobytes"/> is a guess.
+    /// </summary>
+    public PhobosMessage Weigh(float attached = 0f)
+    {
+        kilobytes = (float)MailTextRule.Kilobytes(subject, words, signed) + attached;
+        if (Seen.Wants("framework.letter-weighed"))
+            Seen.Note("framework.letter-weighed", null, from + ": " + subject, null, new[] { new KeyValuePair<string, double>("kilobytes", kilobytes), new KeyValuePair<string, double>("characters", words.Length) });
         return this;
     }
 

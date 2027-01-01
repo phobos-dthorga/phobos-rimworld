@@ -262,6 +262,14 @@
     <iconThing>PhobosRadio_SstvPrint</iconThing>
     <requestKilobytes>30</requestKilobytes>
     <replyKilobytes>30</replyKilobytes>
+    <qualities>
+      <li>
+        <quality>Small</quality>
+        <size>0.25</size>
+        <worth>1</worth>
+        <does>Coarse and grainy in the album, both ways.</does>
+      </li>
+    </qualities>
     <answerHours>1~4</answerHours>
     <everyDays>2</everyDays>
   </Phobos.Radio.SatelliteMailDef>

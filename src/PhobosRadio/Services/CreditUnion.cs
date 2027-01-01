@@ -744,8 +744,8 @@ public static partial class CreditUnion
             LedgerRule.Free(statement.balance, account.share).Named("FREE")).Resolve();
         PhobosMessage message = new PhobosMessage(RadioMailDefOf.PhobosRadio_Letter, MailGrade.Routine, subject, words)
         {
-            signed = SenderName(town), kilobytes = 1f,
-        }.From(town, SenderName(town)).To(home.Parent);
+            signed = SenderName(town),
+        }.Weigh().From(town, SenderName(town)).To(home.Parent);
         message.sender = SenderKey(town);
         PhobosMailWayDef way = statement.radio ? RadioMailDefOf.PhobosRadio_ByDataRadio : RadioMailDefOf.PhobosRadio_ByHand;
         message.marks = marks ?? MailRoutes.Straight(town, home.Parent, way, GenDate.TickGameToAbs(statement.written), Find.TickManager.TicksAbs);

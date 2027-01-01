@@ -18,6 +18,7 @@
   <PhobosMail_Full>The mail is full: a routine letter from {FROM} was turned away, and they were told so. Nothing could make room for it, as each of the {MOST} letters kept is unread or pinned. Read some, unpin some, or throw some away. More can be kept: see Mail in D'thorga Framework's settings.</PhobosMail_Full>
 
   <PhobosMail_PersonAt>{PLACE}, {FACTION}</PhobosMail_PersonAt>
+  <PhobosMail_By>by {WAY}</PhobosMail_By>
   <PhobosMail_ShowPlace>Show {PLACE}</PhobosMail_ShowPlace>
   <!-- Framework 0.978.0: a report about several places at once, and the reports' own limit. Words are the agent's [A], for the owner to revise. -->
   <PhobosMail_ShowPlaces>Show one of {COUNT} places</PhobosMail_ShowPlaces>

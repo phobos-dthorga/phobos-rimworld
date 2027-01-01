@@ -118,7 +118,7 @@ Click to write to them and to see their trail.</PhobosRadioAway_MapTip>
   <PhobosRadioAway_ShowLastLabel>Show where last heard</PhobosRadioAway_ShowLastLabel>
   <PhobosRadioAway_ShowLastTip>Go to the place on the world map that home last heard them from.</PhobosRadioAway_ShowLastTip>
   <PhobosRadioAway_PieceTo>{WRITER}'s letter to {NAME}</PhobosRadioAway_PieceTo>
-  <PhobosRadioAway_Piece>{FROM}: {SUBJECT}, by {CALL}</PhobosRadioAway_Piece>
+  <PhobosRadioAway_Piece>{FROM}: {SUBJECT}, {BY}</PhobosRadioAway_Piece>
   <PhobosRadioAway_SendLabel>Send {COUNT} {THING}</PhobosRadioAway_SendLabel>
   <PhobosRadioAway_SendTip>Form a caravan at {HOME} with this already in its load. In store at {HOME}: {HERE} {THING}. Choose who goes, and their way to {ASKS}. Nothing leaves until you say so.</PhobosRadioAway_SendTip>
   <PhobosRadioAway_SendNone>{HOME} has no {THING} in store.</PhobosRadioAway_SendNone>

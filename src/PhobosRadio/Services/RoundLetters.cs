@@ -95,7 +95,11 @@ public static class RoundLetters
                 Seen.Note("radio.round-letter", null, home.Parent.LabelCap + ", " + message.marks.Count + " postmarks", "back");
             return false;
         }
-        if (WriterAt(home) is { } writer) message.words += "\n\n" + Line(home, writer);
+        if (WriterAt(home) is { } writer) 
+        {
+            message.words += "\n\n" + Line(home, writer);
+            message.Weigh();
+        }
         Read(message, home, StagePassed);
         var next = new HashSet<int>(MailFactsRule.Numbers(message.data, FactNext));
         List<MapParent> ahead = Reached(home, Find.Maps.Select(static map => map.Parent).Where(parent => next.Contains(parent.ID)));

@@ -444,6 +444,8 @@
   <PhobosFramework_SizeKilo>{SIZE} kB</PhobosFramework_SizeKilo>
   <PhobosFramework_SizeMega>{SIZE} MB</PhobosFramework_SizeMega>
   <PhobosFramework_SizeGiga>{SIZE} GB</PhobosFramework_SizeGiga>
+  <PhobosFramework_SizeTera>{SIZE} TB</PhobosFramework_SizeTera>
+  <PhobosFramework_SizePart>{PART} of {SIZE}</PhobosFramework_SizePart>
   <!-- A cold liquid boiling off its flasks (Framework 0.669.0). -->
   <PhobosFramework_BoilOff>Boils off: {SHARE}% a day, about one flask every {DAYS} days.</PhobosFramework_BoilOff>
   <!-- A person's care choices as buttons (Framework 0.1030.0). DIFFERS stands where one person's answer would: "Doctors fit a neural stack: differs". -->

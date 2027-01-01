@@ -120,8 +120,7 @@ public static class RadioMailReplies
     /// <summary>Its size there and back, how soon an answer would be home, and what it costs in goodwill, as the Write page shows them.</summary>
     public static void Figures(MailReply reply, SatelliteMailDef def, Map home, MapParent far)
     {
-        reply.Figures.Add((def.oneWay ? RadioData.Size(def.RequestBits)
-            : "PhobosRadioMail_PillSize".Translate(RadioData.Size(def.RequestBits).Named("THERE"), RadioData.Size(def.ReplyBits).Named("BACK")).Resolve(), SkyArc.DownColour));
+        reply.Figures.Add((SatelliteMail.SizesText(SatelliteMail.ThereBits(def), SatelliteMail.BackBits(def)), SkyArc.DownColour));
         reply.Figures.Add((SatelliteMail.Estimate(def, home, far) is { } ticks
             ? "PhobosRadioMail_Takes".Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "PhobosRadioMail_TakesNever".Translate().Resolve(), KitColours.Quiet));
         if (def.goodwillCost > 0)

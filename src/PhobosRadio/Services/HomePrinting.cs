@@ -25,7 +25,7 @@ public sealed class PrintWaiting : IExposable, IDataFile
     public string FileKey => "copy:" + id;
     public string FileLabel => content?.LabelNoCount ?? def?.label ?? "?";
     public double FileBits => def?.RequestBits ?? 0;
-    public DataFileKind FileKind => DataFileKind.Copy;
+    public PhobosFileKindDef FileKind => RadioFileKinds.PhobosFile_Copy;
     public long FileSince => arrived;
     /// <summary>Drawings sent away whole (the set left the other home) are kept: deleting them would lose the only set.</summary>
     public bool FileKeep => def is { sendingTakesIt: true };

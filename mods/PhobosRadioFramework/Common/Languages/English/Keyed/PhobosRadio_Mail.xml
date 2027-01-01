@@ -38,7 +38,7 @@
 
   <!-- The satellite's panel and the station's pane. -->
   <PhobosRadioMail_Memory>Mail aboard: {HELD} of {ALL}</PhobosRadioMail_Memory>
-  <PhobosRadioMail_StationLine>Mail under way: {COUNT}. {DOING}</PhobosRadioMail_StationLine>
+  <PhobosRadioMail_StationLine>Mail under way: {COUNT}, {SIZE} in all. {DOING}</PhobosRadioMail_StationLine>
 
   <!-- The mail window. -->
   <PhobosRadioMail_Button>Mail and data</PhobosRadioMail_Button>
@@ -70,9 +70,20 @@
   <PhobosRadioMail_Takes>about {TIME}</PhobosRadioMail_Takes>
   <PhobosRadioMail_TakesNever>never gets through</PhobosRadioMail_TakesNever>
   <PhobosRadioMail_Send>Send</PhobosRadioMail_Send>
-  <PhobosRadioMail_Piece>{KIND} with {TOWN}, by {CALL}</PhobosRadioMail_Piece>
+  <PhobosRadioMail_Piece>{KIND} with {TOWN}, {BY}</PhobosRadioMail_Piece>
   <PhobosRadioMail_NoneYet>no satellite yet</PhobosRadioMail_NoneYet>
   <PhobosRadioMail_Left>home in about {TIME}</PhobosRadioMail_Left>
+  <PhobosRadioQuality_Small>small</PhobosRadioQuality_Small>
+  <PhobosRadioQuality_Normal>normal</PhobosRadioQuality_Normal>
+  <PhobosRadioQuality_Full>full</PhobosRadioQuality_Full>
+  <PhobosRadioQuality_Button>Copy: {QUALITY}</PhobosRadioQuality_Button>
+  <PhobosRadioQuality_Tip>How good a copy is sent. A small one gets through a slow link sooner and does less; a full one takes longer and does more. The choice is kept for the next time.</PhobosRadioQuality_Tip>
+  <PhobosRadioQuality_AsUsual>As usual.</PhobosRadioQuality_AsUsual>
+  <PhobosRadioQuality_Option>{QUALITY}: {SIZE}. Done in about {TIME}, {BY}. {DOES}</PhobosRadioQuality_Option>
+  <PhobosRadioQuality_OptionNever>{QUALITY}: {SIZE}. Nothing would carry it now. {DOES}</PhobosRadioQuality_OptionNever>
+  <PhobosRadioMail_SizeAcross>{PART} across</PhobosRadioMail_SizeAcross>
+  <PhobosRadioMail_LongNow>{TOWN} needs about {TIME} more for it. The way back takes {REST}.</PhobosRadioMail_LongNow>
+  <PhobosRadioMail_LongLater>Crossing is the short part: {TOWN} needs about {TIME} for its answer.</PhobosRadioMail_LongLater>
   <PhobosRadioMail_LegsTip>The bars: up from you, down to them, their answer, up from them, down to you. What has crossed stays across: if the satellite sets half-way, the rest goes at its next pass.</PhobosRadioMail_LegsTip>
   <PhobosRadioMail_CancelTip>Do not send this after all. Only until it has all left the station.</PhobosRadioMail_CancelTip>
 

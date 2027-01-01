@@ -19,7 +19,8 @@
   <PhobosRadioSent_None>Nothing sent from here has finished yet. What is still going is under Under way.</PhobosRadioSent_None>
   <PhobosRadioSent_Title>{WHAT} to {TO}</PhobosRadioSent_Title>
   <PhobosRadioSent_TitleAnswering>{WHAT} to {TO}, in answer to "{SUBJECT}"</PhobosRadioSent_TitleAnswering>
-  <PhobosRadioSent_When>Sent {SENT}, by {WAY}. Done {ENDED}.</PhobosRadioSent_When>
+  <PhobosRadioSent_When>Sent {SENT}, done {ENDED}. Way: {WAY}.</PhobosRadioSent_When>
+  <PhobosRadioSent_Size>Size: {SIZE}.</PhobosRadioSent_Size>
   <PhobosRadioSent_Answered>Answered</PhobosRadioSent_Answered>
   <PhobosRadioSent_Arrived>Arrived</PhobosRadioSent_Arrived>
   <PhobosRadioSent_Lost>Lost</PhobosRadioSent_Lost>
@@ -95,7 +96,7 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <PhobosRadioPost_RouteWords>In words</PhobosRadioPost_RouteWords>
   <PhobosRadioPost_RouteSwitchTip>Show how it came as a strip, each hop as long as it took, or as words with each date on the mouse.</PhobosRadioPost_RouteSwitchTip>
   <PhobosRadioPost_HopHours>{HOURS} h</PhobosRadioPost_HopHours>
-  <PhobosRadioPost_HopTip>To {PLACE} by {WAY}: {HOURS} hours.</PhobosRadioPost_HopTip>
+  <PhobosRadioPost_HopTip>To {PLACE} {BY}: {HOURS} hours.</PhobosRadioPost_HopTip>
   <PhobosRadioPost_HopTipNoWay>To {PLACE}: {HOURS} hours.</PhobosRadioPost_HopTipNoWay>
   <PhobosRadioPost_HopWaitPass>{HOURS} hours of it, drawn pale, waiting for the satellite to pass.</PhobosRadioPost_HopWaitPass>
   <PhobosRadioPost_HopWaitOpening>{HOURS} hours of it, drawn pale, waiting for an opening on the band.</PhobosRadioPost_HopWaitOpening>

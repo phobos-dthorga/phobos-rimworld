@@ -317,7 +317,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     private protected PhobosMessage Compose(PhobosCorrespondence pair, Pawn writer, string subject, string words)
     {
         string key = WorldPost.KeyOf(writer);
-        var letter = new PhobosMessage(Rules.mail, MailGrade.Routine, subject, words) { signed = writer.LabelShortCap, kilobytes = Rules.kilobytes };
+        var letter = new PhobosMessage(Rules.mail, MailGrade.Routine, subject, words) { signed = writer.LabelShortCap }.Weigh();
         if (writer.IsColonist) return OwnPost.From(letter, key, writer.LabelShortCap);
         if (pair.place is { Destroyed: false } place) letter.From(place);
         (letter.sender, letter.from, letter.fromWhere) = (key, writer.LabelShortCap, WhereOf(pair));

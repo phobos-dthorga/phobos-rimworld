@@ -651,7 +651,12 @@
       "files": [
         "src/PhobosFramework/Computing/**/*.cs"
       ],
-      "except": []
+      "except": [
+        {
+          "path": "src/PhobosFramework/UI/Window_HomeFiles.cs",
+          "why": "the answer to the player's own click on Delete, as a refusal is: how many files went, and how many are still needed"
+        }
+      ]
     },
     {
       "id": "game-clock-while-no-game",

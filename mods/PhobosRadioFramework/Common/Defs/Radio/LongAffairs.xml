@@ -100,6 +100,7 @@
     <kind>PhobosRadio_MetWrites</kind>
     <grade>Priority</grade>
     <kilobytes>4</kilobytes>
+    <attachedKilobytes>3</attachedKilobytes>
     <words>PhobosRadio_SealedEnvelopeWords</words>
     <facts><li>refuge</li><li>work</li></facts>
     <waitsFor>PhobosRadio_FactTownFell</waitsFor>

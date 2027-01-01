@@ -133,6 +133,7 @@ public static class RadioMail
             // A letter with no papers is as small as any other.
             kilobytes = item != null ? (float)(item.ReplyBits / 8000.0) : way.letterKilobytes,
         }.From(town, partner.researcher).To(home.Parent);
+        if (item == null) message.Weigh();
         message.sender = KeyOf(town);
         message.marks = item != null ? item.marks.ToList() : MailRoutes.Straight(town, home.Parent, way.Worker.Postmark(home, town), left, now);
         PhobosMail.Deliver(message, offer ? () => JointInitiative.OfferLetter(partner, subject, note + (words.Length > 0 ? "\n\n" + words : "")) : null);

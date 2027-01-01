@@ -223,6 +223,103 @@
    "from": "docs/development/machines-and-chemistry/heavy-lifts.md",
    "asked": "2027-01-01",
    "slices": ["hm-s5.3", "hm-s5.5"]
+  },
+  {
+   "id": "df-recordings-first",
+   "question": "Which recordings shall your homes learn to keep first?",
+   "context": "You chose big things worth recording, each with its true size and a use while you keep it. All five are on the list; this is only which comes first. A 500 GB disk holds about 2,500 raw close pictures at 200 MB each, or about 35 hours of radio at 1 MHz wide.",
+   "options": [
+    {
+     "id": "raw-pictures",
+     "label": "Raw satellite pictures",
+     "detail": "The full picture is kept as well as what was read from it. A better reader, or a later discovery, reads it again and finds more."
+    },
+    {
+     "id": "spectrum",
+     "label": "Radio, as a software radio hears it",
+     "detail": "About 14 GB an hour. Go back and find the call nobody heard. A receiver, an antenna and a large store are needed."
+    },
+    {
+     "id": "radar",
+     "label": "Radar, hour by hour",
+     "detail": "Where the last raid came from, and which way they always come."
+    },
+    {
+     "id": "patients",
+     "label": "Scans of patients",
+     "detail": "Hundreds of megabytes each. A doctor who can compare two sees what has changed."
+    },
+    {
+     "id": "all",
+     "label": "All of them, with the data behind research too",
+     "detail": "The longest wait before you have any of it in play."
+    }
+   ],
+   "lean": "raw-pictures",
+   "why": "Recon pictures are real files with sizes already, so this needs no new machine. It shows soonest whether keeping big things is fun. The radio recording is the one I would do second.",
+   "from": "docs/development/mail-and-data/files-and-sizes.md",
+   "slices": [
+    "df-s6"
+   ],
+   "asked": "2027-01-01"
+  },
+  {
+   "id": "df-copies-far",
+   "question": "Copies kept at another of your homes: how shall they go?",
+   "context": "Copies on a second rack work now. The next part is a copy at another home, so that a fire or a raid at one does not lose everything. It would go as mail between homes does, at the real speed of your links.",
+   "options": [
+    {
+     "id": "by-itself",
+     "label": "By themselves, each night",
+     "detail": "You choose the other home once. What is new goes each night, of the kinds you have picked for copying, and only when the link has nothing else to carry."
+    },
+    {
+     "id": "kept-only",
+     "label": "By themselves, but only what you starred",
+     "detail": "Far less to send. Anything without a star is lost if the store is."
+    },
+    {
+     "id": "by-hand",
+     "label": "Only when you press a button",
+     "detail": "Nothing crosses unless you ask. Easy to forget."
+    }
+   ],
+   "lean": "by-itself",
+   "why": "A copy nobody has to remember is the one that is there when it is needed, and letters are small enough that most nights take seconds.",
+   "from": "docs/development/mail-and-data/files-and-sizes.md",
+   "slices": [
+    "df-s5"
+   ],
+   "asked": "2027-01-01"
+  },
+  {
+   "id": "df-copies-tape",
+   "question": "Copies on a tape: what shall the tape be?",
+   "context": "A tape of copies is a thing you can carry to another place, lock away, lose in a fire, or have stolen. The tapes we have now hold one person's voice for somebody dear.",
+   "options": [
+    {
+     "id": "cartridge",
+     "label": "A data cartridge of its own",
+     "detail": "A new item with its own picture, made at a machining table. It needs a paid picture, two tries, and a place at traders."
+    },
+    {
+     "id": "same-tapes",
+     "label": "The tapes we have",
+     "detail": "No new item. A voice tape and a tape of files would look alike on the shelf."
+    },
+    {
+     "id": "no-tape",
+     "label": "No tape",
+     "detail": "A second rack and another home are enough."
+    }
+   ],
+   "lean": "cartridge",
+   "why": "Somebody's last words and last month's mail should not be mistaken for each other. One small item, and it stacks.",
+   "from": "docs/development/mail-and-data/files-and-sizes.md",
+   "slices": [
+    "df-s5"
+   ],
+   "asked": "2027-01-01"
   }
  ]
 }

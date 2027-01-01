@@ -73,6 +73,9 @@ send for it, and comes back if the sheet never does.
 **It buys yours** of the land around it that its people do not hold, 6 silver a tile, with whatever silver it has. Its people never pay twice for
 the same ground, and **a sheet you bought cannot be sold on**. Both go by the [mail](radio-mail.md), so you need a station that can reach the town.
 
+**Two buttons choose how good a copy goes.** **Small** to buy: half the price, a third the size, and each tile only poor, fair or rich. **Full** to
+sell: 8 silver a tile, four times the size, and a large one is too big for HF.
+
 ### Satellites
 
 **Each recon satellite you have, with all its buttons**, wherever over the world it is: how full its memory is, how it sweeps, which senses are on,

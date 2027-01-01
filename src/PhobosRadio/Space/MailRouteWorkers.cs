@@ -45,7 +45,7 @@ public class MailRouteMicrowave : MailRouteWorker
 
     public override double? Finish(SatelliteMailItem item, Map home, MapParent far) => SatelliteMail.Way(home, far) is { } way ? MailRule.FinishDirect(item, SatelliteMail.BitsPerTick(way)) : null;
     public override (MailWait Wait, int Ticks) WaitOf(SatelliteMailItem item, Map? home) => (MailWait.Microwave, 0);
-    public override string ByText(SatelliteMailItem item) => "PhobosRadioHomes_ByMicrowave".Translate().Resolve();
+    public override string ByText(SatelliteMailItem item) => RadioMailDefOf.PhobosRadio_ByMicrowave.By;
     public override string SentText(SatelliteMailItem item, MapParent far) => "PhobosRadioHomes_SentMicrowave".Translate(item.def!.label.Named("KIND"), far.LabelCap.Named("HOME")).Resolve();
 
     public override List<(string Name, PlanetTile Tile)> Passed(SatelliteMailItem item)
@@ -65,7 +65,7 @@ public class MailRouteDataRadio : MailRouteWorker
     public override void Move(SatelliteMailItem item, Map? home, double now) => MailRule.AdvanceDirect(item, now, SatelliteMail.RadioBitsPerTick(item, home!));
     public override double? Finish(SatelliteMailItem item, Map home, MapParent far) => SatelliteMail.RadioFinish(item, home, far);
     public override (MailWait Wait, int Ticks) WaitOf(SatelliteMailItem item, Map? home) => (home == null ? MailWait.NoRadio : SatelliteMail.RadioWaitOf(item, home), 0);
-    public override string ByText(SatelliteMailItem item) => "PhobosRadioHomes_ByRadio".Translate().Resolve();
+    public override string ByText(SatelliteMailItem item) => RadioMailDefOf.PhobosRadio_ByDataRadio.By;
     public override string SentText(SatelliteMailItem item, MapParent far) => "PhobosRadioHomes_SentRadio".Translate(item.def!.label.Named("KIND"), far.LabelCap.Named("HOME")).Resolve();
     public override string Carrier(SatelliteMailItem item) => "data radio";
 
@@ -94,7 +94,7 @@ public class MailRouteSatellite : MailRouteWorker
         item.satellite is { } satellite ? MailRule.Finish(item, satellite.LaunchedTick, SatelliteMail.Skies(satellite, home), SatelliteMail.Skies(satellite, far)) : null;
 
     public override (MailWait Wait, int Ticks) WaitOf(SatelliteMailItem item, Map? home) => SatelliteMail.SatelliteWaitOf(item, home!);
-    public override string ByText(SatelliteMailItem item) => item.satellite?.Label ?? "PhobosRadioMail_NoneYet".Translate().Resolve();
+    public override string ByText(SatelliteMailItem item) => item.satellite is { } satellite ? PhobosMailWayDef.ByWords(satellite.Label) : "PhobosRadioMail_NoneYet".Translate().Resolve();
 
     public override string SentText(SatelliteMailItem item, MapParent far) =>
         "PhobosRadioMail_Sent".Translate(item.def!.label.Named("KIND"), far.LabelCap.Named("TOWN"), (item.satellite?.Label ?? "?").Named("CALL")).Resolve();

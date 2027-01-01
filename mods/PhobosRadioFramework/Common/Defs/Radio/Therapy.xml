@@ -132,6 +132,14 @@ At most one letter an hour is written at each home, and one of a sort every 5 da
     <order>43</order>
     <iconThing>Phobos_Tape</iconThing>
     <requestKilobytes>22000</requestKilobytes>
+    <qualities>
+      <li>
+        <quality>Small</quality>
+        <size>0.2</size>
+        <worth>0.75</worth>
+        <does>Small and blurred: watching it does a quarter less good. Your own tape stays as it is.</does>
+      </li>
+    </qualities>
     <everyDays>0</everyDays>
     <writes>
       <li>This one has pictures. Find something with a screen, and somebody who knows how to switch it on.</li>

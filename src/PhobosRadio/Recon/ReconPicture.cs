@@ -62,9 +62,11 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
     public string FileLabel => (Words("File") + (quick ? "Quick" : "")).Translate(place.Named("PLACE")).Resolve();
     /// <summary>At home, what came down: the quick look's bits, or the whole's.</summary>
     public double FileBits => quick ? quickDown : down;
-    public Phobos.Framework.Computing.DataFileKind FileKind => Phobos.Framework.Computing.DataFileKind.Picture;
+    public Phobos.Framework.Computing.PhobosFileKindDef FileKind => Services.RadioFileKinds.PhobosFile_Picture;
     public long FileSince => taken + Find.TickManager.gameStartAbsTick;
-    public bool FileKeep => tasked;
+    public bool FileKeep => tasked || kept;
+    public bool FileCanKeep => !tasked;
+    public void KeepFile(bool keep) => kept = keep;
 
     public int id;
     public PlanetTile tile;
@@ -79,6 +81,8 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
     public float sharpness;
     /// <summary>Whether the player asked for it (a close look): such a picture is never pushed out for room (RS6).</summary>
     public bool tasked;
+    /// <summary>Whether the player keeps it for good, from the home's files (Radio 0.635.0): it is not deleted to make room.</summary>
+    public bool kept;
     /// <summary>The satellite that took it, by call sign, or the aircraft, by name.</summary>
     public string by = "";
     /// <summary>Taken from an aircraft that passed the place and brought it home (Radio 0.569.0; <see cref="AircraftPictures"/>).</summary>
@@ -107,6 +111,7 @@ public sealed class ReconPicture : IExposable, Phobos.Framework.Computing.IDataF
         Scribe_Values.Look(ref sense, "PhobosReconSense", ReconSense.Light);
         Scribe_Values.Look(ref sharpness, "PhobosReconSharpness");
         Scribe_Values.Look(ref tasked, "PhobosReconTasked");
+        Scribe_Values.Look(ref kept, "PhobosReconKept");
         Scribe_Values.Look(ref by, "PhobosReconBy", "");
         Scribe_Values.Look(ref fromAircraft, "PhobosReconFromAircraft");
         Scribe_Values.Look(ref quickDown, "PhobosReconQuickDown");

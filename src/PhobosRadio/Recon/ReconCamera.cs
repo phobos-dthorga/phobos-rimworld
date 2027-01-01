@@ -382,7 +382,7 @@ public partial class WorldObjectComp_ReconCamera : WorldObjectComp_PhobosSpacePa
         if (Working.Any(one => !IsOn(one.sense)))
             text.Append("PhobosRadioRecon_OffList".Translate(Working.Where(one => !IsOn(one.sense)).Select(one => one.Label).ToCommaList(useAnd: true).Named("PAYLOADS")).Resolve() + "\n");
         double share = MemoryBits > 0 ? UsedBits / MemoryBits : 0;
-        text.Append("PhobosRadioRecon_Memory".Translate(((float)share).ToStringPercent().Named("FULL"), aboard.Count.Named("COUNT"),
+        text.Append("PhobosRadioRecon_Memory".Translate(((float)share).ToStringPercent().Named("FULL"), Phobos.Framework.Kit.DataWords.PartOf(UsedBits, MemoryBits).Named("SIZE"), aboard.Count.Named("COUNT"),
             aboard.Count(one => one.look == ReconLook.Close).Named("CLOSE")).Resolve());
         if (NearlyFull) text.Append(" " + FullKey("PhobosRadioRecon_MemoryWarn").Translate().Resolve());
         text.Append("\n" + "PhobosRadioRecon_Sweep".Translate(SweepLabel(sweep).Named("SWEEP")).Resolve());

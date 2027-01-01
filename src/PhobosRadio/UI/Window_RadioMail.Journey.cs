@@ -52,7 +52,7 @@ public sealed partial class Window_RadioMail
             long ticks = System.Math.Max(0L, to.at - from.at), wait = System.Math.Min(ticks, System.Math.Max(0L, to.waited));
             string hours = Hours(ticks);
             string tip = to.WayLabel.Length > 0
-                ? "PhobosRadioPost_HopTip".Translate(to.place.Named("PLACE"), to.WayLabel.Named("WAY"), hours.Named("HOURS")).Resolve()
+                ? "PhobosRadioPost_HopTip".Translate(to.place.Named("PLACE"), to.By.Named("BY"), hours.Named("HOURS")).Resolve()
                 : "PhobosRadioPost_HopTipNoWay".Translate(to.place.Named("PLACE"), hours.Named("HOURS")).Resolve();
             if (wait > 0)
             {

@@ -6,6 +6,16 @@ namespace Phobos.Framework.Rules.Tests;
 public class MailTextRuleTests
 {
     [Fact]
+    public void ALetterWeighsItsWordsAndItsHeading()
+    {
+        Assert.Equal(MailTextRule.HeadingKilobytes, MailTextRule.Kilobytes(null, "", null), 9);
+        Assert.Equal(MailTextRule.HeadingKilobytes + 1.5, MailTextRule.Kilobytes(new string('a', 1000), null, new string('b', 500)), 9);
+    }
+
+    [Fact]
+    public void LettersOfAnotherScriptWeighMore() => Assert.True(MailTextRule.Kilobytes("竜穴竜穴") > MailTextRule.Kilobytes("abcd"));
+
+    [Fact]
     public void ColourComesOffAndBoldStays() =>
         Assert.Equal("New stock is due in <b>23 days</b>.", MailTextRule.OnPaper("New stock is due in <b><color=#D09B61FF>23 days</color></b>."));
 

@@ -375,7 +375,7 @@ public static class WorldPost
         if (affair is not { def: { } def, town: { } town } || affair.HomeMap is not { } home || !Takes(town, home, def.kilobytes)) return false;
         HandIn(new PhobosMessage(def.kind, def.grade, Words(affair, subject).CapitalizeFirst(), Words(affair, letter))
         {
-            signed = JointResearchers.Of(town).Name, kilobytes = def.kilobytes, data = affair.id + ":" + AsideMark, isSealed = CodeBooks.Between(town, home.Parent),
+            signed = JointResearchers.Of(town).Name, data = affair.id + ":" + AsideMark, isSealed = CodeBooks.Between(town, home.Parent),
         }.From(town), town, home);
         return true;
     }
@@ -407,7 +407,7 @@ public static class WorldPost
             else PhobosMail.Know(affair.sender, affair.writer);
         }
         def.Worker.Dress(affair, message);
-        return message;
+        return message.Weigh(def.attachedKilobytes);
     }
 
     static string DataOf(WorldAffair affair) => affair.id + ":" + affair.letters;

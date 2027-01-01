@@ -26,8 +26,12 @@ public static class SheetRule
     /// <summary>How large a sheet is on the air, and how long the town takes over it, in hours.</summary>
     public const float KilobytesATile = 0.5f, Hours = 4f;
 
-    public static float Kilobytes(int tiles) => 1f + tiles * KilobytesATile;
+    /// <param name="times">How many times the usual it is, for one drawn up small or in full (D'thorga Industry 0.25.0; docs/development/mail-and-data/files-and-sizes.md, DF6).</param>
+    public static float Kilobytes(int tiles, float times = 1f) => 1f + tiles * KilobytesATile * times;
+
+    /// <summary>What so many tiles cost or bring, in silver, where each is worth so many times the usual.</summary>
+    public static int Silver(int tiles, int each, float worth = 1f) => (int)Math.Floor(tiles * each * (double)worth + 1e-3);
 
     /// <summary>How many of a sheet's tiles a town pays for with the silver it has.</summary>
-    public static int PaidFor(int tiles, int silver) => Math.Clamp(silver / SellTile, 0, Math.Max(0, tiles));
+    public static int PaidFor(int tiles, int silver, float worth = 1f) => Math.Clamp((int)Math.Floor(silver / (SellTile * (double)Math.Max(0.01f, worth)) + 1e-6), 0, Math.Max(0, tiles));
 }

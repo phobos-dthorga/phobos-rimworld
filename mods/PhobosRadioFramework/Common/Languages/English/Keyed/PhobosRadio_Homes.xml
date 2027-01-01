@@ -5,9 +5,7 @@
   <!-- The mail window. -->
   <PhobosRadioHomes_Ours>ours</PhobosRadioHomes_Ours>
   <PhobosRadioHomes_HomeTip>{HOME}, a home of yours. Send letters, pictures, copies of books, lessons and drawings: by microwave at once where your links join the two homes. Otherwise by data radio or by a mail satellite, whichever is sooner.</PhobosRadioHomes_HomeTip>
-  <PhobosRadioHomes_ByMicrowave>microwave</PhobosRadioHomes_ByMicrowave>
-  <PhobosRadioHomes_ByRadio>data radio</PhobosRadioHomes_ByRadio>
-  <PhobosRadioHomes_PieceThing>{THING} to {HOME}, by {CALL}</PhobosRadioHomes_PieceThing>
+  <PhobosRadioHomes_PieceThing>{THING} to {HOME}, {BY}</PhobosRadioHomes_PieceThing>
   <PhobosRadioHomes_Left>there in about {TIME}</PhobosRadioHomes_Left>
   <PhobosRadioHomes_LegsTip>The bars: up from you, down to them. What has crossed stays across: if the satellite sets half-way, the rest goes at its next pass.</PhobosRadioHomes_LegsTip>
   <PhobosRadioHomes_Crossing>Crossing to {HOME} by microwave.</PhobosRadioHomes_Crossing>

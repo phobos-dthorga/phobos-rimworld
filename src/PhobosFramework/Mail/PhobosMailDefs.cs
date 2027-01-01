@@ -19,6 +19,14 @@ public class PhobosMailWayDef : Def
     public Color colour = Color.white;
     /// <summary>It goes over the top, as by a satellite: its line on the map bows up, where the others lie nearly straight.</summary>
     public bool high;
+    /// <summary>How it goes, in a sentence, where "by" and the label do not make one (Framework 0.1064.0): "by hand", "read out". Left out, it is "by" and the label.</summary>
+    [MustTranslate] public string by = "";
+
+    /// <summary>How something goes by it, in a sentence: "by satellite", "by hand".</summary>
+    public string By => by.Length > 0 ? by : ByWords(label);
+
+    /// <summary>"by" and a way's name, in the player's language.</summary>
+    public static string ByWords(string way) => "PhobosMail_By".Translate(way.Named("WAY")).Resolve();
 }
 
 /// <summary>Something the player can do about a message: a button under it.</summary>

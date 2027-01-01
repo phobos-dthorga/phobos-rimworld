@@ -88,6 +88,9 @@ public interface ISurveyDesk
 
     /// <summary>The towns that trade survey sheets, the nearest first.</summary>
     IReadOnlyList<DeskSheetTown> Sheets { get; }
+    /// <summary>How good a copy of a sheet is bought or sold, in a word, and choosing another (D'thorga Industry 0.25.0).</summary>
+    string SheetCopy(bool buying);
+    void PickSheetCopy(bool buying);
     void BuySheet(int town);
     void SellSheet(int town);
     void GoToTown(int town);

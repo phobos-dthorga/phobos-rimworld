@@ -66,6 +66,20 @@ public class SatelliteMailDef : Def
     /// <summary>The quests one of which a lead is, where the game has none of its own that traders pass on (Radio 0.191.0).</summary>
     public List<QuestScriptDef> leads = new();
 
+    /// <summary>
+    /// The smaller and the larger copy it may be sent as, beside the normal one (Radio 0.635.0; docs/development/mail-and-data/files-and-sizes.md, DF6). Only what changes something is
+    /// listed: a kind with none is always sent as it is.
+    /// </summary>
+    public List<MailQualityLevel> qualities = new();
+
+    /// <summary>What a quality means for this kind; null for normal, and for one it does not have.</summary>
+    public MailQualityLevel? LevelOf(MailQuality quality)
+    {
+        foreach (MailQualityLevel level in qualities)
+            if (level.quality == quality) return level;
+        return null;
+    }
+
     [Unsaved] SatelliteMailWorker? worker;
     [Unsaved] Texture2D? icon;
 
@@ -82,11 +96,27 @@ public class SatelliteMailDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (requestKilobytes <= 0f || !oneWay && replyKilobytes <= 0f) yield return "satellite mail needs a size each way";
+        foreach (MailQualityLevel level in qualities)
+            if (level.quality == MailQuality.Normal || level.size <= 0f || level.does.NullOrEmpty() || qualities.Exists(other => other != level && other.quality == level.quality))
+                yield return "a quality is Small or Full, once each, with a size above 0 and what it does; normal is the kind itself";
         if (betweenHomes && (goodwillCost != 0 || goodwillGain != 0)) yield return "mail between homes has no goodwill";
         if (asked && (betweenHomes || oneWay)) yield return "only a town is asked, and it answers";
         if (repeatDays.Count > 0 && (!asked || goodwillCost > 0 || repeatDays.Exists(days => days < everyDays))) yield return "only what is asked for, costs no goodwill and may be sent that often can be ordered for good";
         if (DefWorkers.Problem<SatelliteMailWorker>(workerClass) is { } workerProblem) yield return workerProblem;
     }
+}
+
+/// <summary>How good a copy is sent (Radio 0.635.0, DF6). Saved by name: never rename one.</summary>
+public enum MailQuality { Normal, Small, Full }
+
+/// <summary>What sending a kind of mail small, or full, comes to beside sending it as usual.</summary>
+public sealed class MailQualityLevel
+{
+    public MailQuality quality;
+    /// <summary>How many times the usual size it is, and how many times as good: what "good" is, is the kind's worker's to say.</summary>
+    public float size = 1f, worth = 1f;
+    /// <summary>What is different about it, as the player reads it.</summary>
+    [MustTranslate] public string does = "";
 }
 
 [DefOf]

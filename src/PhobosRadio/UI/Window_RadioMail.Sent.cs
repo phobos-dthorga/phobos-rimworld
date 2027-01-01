@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
-
+using Phobos.Radio.Services;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -41,6 +41,7 @@ public sealed partial class Window_RadioMail
             Texture2D icon = DefDatabase<SatelliteMailDef>.GetNamedSilentFail(record.kindName)?.Icon ?? SatelliteTextures.Mail;
             PlanetTile tile = home.Tile;
             string when = "PhobosRadioSent_When".Translate(MailPaper.DateAt(record.sentAt, tile).Named("SENT"), record.way.Named("WAY"), MailPaper.DateAt(record.endedAt, tile).Named("ENDED")).Resolve();
+            if (SizeOf(record) is { Length: > 0 } size) when += " " + "PhobosRadioSent_Size".Translate(size.Named("SIZE")).Resolve();
             (string state, Color colour) = record.state switch
             {
                 MailSentState.Answered => ("PhobosRadioSent_Answered".Translate().Resolve(), PhobosWidgets.Good),
@@ -55,6 +56,9 @@ public sealed partial class Window_RadioMail
             sentRows.Add(new SentRow(record, icon, title, when, state, colour, MailResultsView.Lines(record.results)));
         }
     }
+
+    /// <summary>How big what was sent was, and its answer where one came; "" where that was not kept.</summary>
+    static string SizeOf(MailSent record) => record.kilobytesThere <= 0f ? "" : SatelliteMail.SizesText(record.kilobytesThere * 8000.0, record.kilobytesBack * 8000.0);
 
     void Sent(Rect rect)
     {

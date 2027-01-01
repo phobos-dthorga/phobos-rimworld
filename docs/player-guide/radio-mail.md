@@ -32,7 +32,7 @@
 | Pane | What it is for |
 | --- | --- |
 | **Inbox** | Read, answer, pin and throw away. Its folders are **Inbox**, [**Care**](care-and-tapes.md#the-care-folder), [**Personal**](friends-by-letter.md) and [**Machines**](#machines-that-write) |
-| **Under way** | What is on its way, and the one thing each piece waits for. What has not left can be called back |
+| **Under way** | What is on its way, how big it is and how much is across, and the one thing it waits for. Where the town's own work takes most of the time, the row says so. What has not left can be called back |
 | **Sent** | What this home sent that is done, and what came of it. **Show the answer** opens the letter that answered it |
 | **Write** | Send from this home |
 | **Ask** | [Ask a town for something](#ask-a-town-for-something) |
@@ -188,11 +188,24 @@ Its parts: **Its land**, **On the air**, **What it saves for**, **With us**, **I
 
 | What you send | Size | What you get | How often |
 | --- | --- | --- | --- |
-| **Letter** | 2 kB each way | A letter back, and 2 goodwill | Every 4 days, each faction |
+| **Letter** | About 2 kB each way | A letter back, and 2 goodwill | Every 4 days, each faction |
 | **Picture** | 30 kB each way | A view of their place for the album; a little goodwill, once a day at most | Every 2 days |
 | **An echo** | Tiny | It comes straight back, and tells you which way your mail goes and how long it takes. Free | Any time |
 | **Radar report** | 6 kB | What your radars at that home followed in the last 3 days. **A town within 10 world tiles** gives 1 goodwill for each hostile one, up to 4; any town grows closer. Needs something on your radar | Every 3 days, each town |
 | [**A patient's readings**](care-and-tapes.md#a-patients-readings) | | Their doctor's advice, for three days | |
+
+### How good a copy to send
+
+**Every piece of mail shows its size.** A letter is as big as its words. A slow link takes long over a big piece, and **HF carries nothing over 120 kB**.
+
+**Press Copy: normal** beside a picture or a tape to choose. Each choice says its size, the way it would go and how long it takes. The choice is kept for next time.
+
+| What | Small | Normal | Full |
+| --- | --- | --- | --- |
+| **Picture** to a town | 7.5 kB, grainy, no goodwill | 30 kB, 1 goodwill | 180 kB, 2 goodwill |
+| **Picture of home** | 7.5 kB, grainy | 30 kB | |
+| [**A tape**](care-and-tapes.md#tapes-for-a-bad-day) | 30 kB, does a quarter less good | 90 kB | |
+| **A tape with pictures** | 4.4 MB, does a quarter less good | 22 MB | |
 
 ### Ask a town for something
 

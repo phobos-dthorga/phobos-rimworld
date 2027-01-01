@@ -172,6 +172,8 @@ public static class RogueCores
         int spoil = (int)System.Math.Ceiling(files.Count * SpoiledShare), lost = 0;
         foreach ((IDataFile file, IDataFileSource source) in files.OrderByDescending(static one => one.File.FileSince).Take(spoil))
         {
+            // Radio 0.635.0 (files-and-sizes.md, DF10): one with a copy on a second rack comes back.
+            if (map.GetComponent<MapComponent_PhobosDataStore>()?.ComesBack(file) == true) continue;
             if (source.Drop(file)) lost++;
         }
         return lost;

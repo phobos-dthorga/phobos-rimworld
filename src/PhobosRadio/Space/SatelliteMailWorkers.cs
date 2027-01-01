@@ -114,7 +114,7 @@ public class SatelliteMailPicture : SatelliteMailWorker
 
     public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {
-        RadioMail.Picture(item, home, town, RadioSstv.MailedBack(town));
+        RadioMail.Picture(item, home, town, RadioSstv.MailedBack(town, item.quality, item.Worth));
         RadioLog.Add(RadioLogKind.Friend, "PhobosRadioMail_PictureHome".Translate(town.Label.Named("TOWN")).Resolve());
     }
 }

@@ -163,7 +163,7 @@ public sealed partial class Window_RadioMail
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, may ? Soft : PhobosWidgets.Caution)) Widgets.Label(new Rect(row.x + 84f, row.y + 25f, row.width - 94f - (side ? 150f : 0f), 48f), ask.Refusal ?? def.description);
         float x = row.x + 84f;
         void Pill(string text, Color colour) => x += KitRows.Pill(x, row.yMax - KitRows.PillHeight - 5f, text, colour) + 5f;
-        Pill("PhobosRadioMail_PillSize".Translate(RadioData.Size(def.RequestBits).Named("THERE"), RadioData.Size(def.ReplyBits).Named("BACK")).Resolve(), SkyArc.DownColour);
+        Pill(SatelliteMail.SizesText(def.RequestBits, def.ReplyBits), SkyArc.DownColour);
         Pill(ask.Takes, Soft);
         if (def.goodwillCost > 0) Pill("PhobosRadioMail_PillGoodwill".Translate((-def.goodwillCost).ToStringWithSign().Named("GOODWILL")).Resolve(), PhobosWidgets.Caution);
         if (ask.Last.Length > 0) Pill(ask.Last, Soft);
@@ -221,7 +221,7 @@ public sealed partial class Window_RadioMail
         }
         if (chosen.Count == 0) return;
         int costs = chosen.Sum(static def => def.goodwillCost);
-        string text = "PhobosRadioMail_PillSize".Translate(RadioData.Size(chosen.Sum(static def => def.RequestBits)).Named("THERE"), RadioData.Size(chosen.Sum(static def => def.ReplyBits)).Named("BACK")).Resolve();
+        string text = SatelliteMail.SizesText(chosen.Sum(static def => def.RequestBits), chosen.Sum(static def => def.ReplyBits));
         if (costs > 0) text += "   " + "PhobosRadioMail_PillGoodwill".Translate((-costs).ToStringWithSign().Named("GOODWILL")).Resolve();
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(button.xMax + 12f, rect.y, rect.width - button.width - 12f, rect.height), text);
     }
@@ -251,6 +251,8 @@ public sealed partial class Window_RadioMail
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
                 Widgets.Label(new Rect(32f, row.y, left - 34f, row.height), "PhobosRadioAsk_OrderLine".Translate(def.LabelCap.Named("KIND"), order.townName.Named("TOWN"), order.days.Named("DAYS")).Resolve().Truncate(left - 36f));
             string state = order.waits ?? (now >= order.nextAt ? "PhobosRadioAsk_OrderSoon".Translate().Resolve() : "PhobosRadioAsk_OrderNext".Translate(((int)(order.nextAt - now)).ToStringTicksToPeriod(allowSeconds: false).Named("TIME")).Resolve());
+            // Radio 0.635.0 (files-and-sizes.md, DF1): what each asking takes of the air.
+            state = SatelliteMail.SizesText(def.RequestBits, def.ReplyBits) + ". " + state.CapitalizeFirst();
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, order.waits != null ? PhobosWidgets.Caution : Soft)) Widgets.Label(new Rect(left, row.y, row.width - left - 88f, row.height), state.Truncate(row.width - left - 90f));
             if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, state);
             if (Widgets.ButtonText(new Rect(row.xMax - 84f, row.y + 1f, 80f, row.height - 2f), "PhobosRadioAsk_OrderStop".Translate())) stop = order;

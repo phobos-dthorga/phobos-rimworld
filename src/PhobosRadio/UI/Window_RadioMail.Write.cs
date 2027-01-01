@@ -373,10 +373,10 @@ public sealed partial class Window_RadioMail
             Widgets.DrawBoxSolid(row, new Color(1f, 1f, 1f, 0.03f));
             GUI.DrawTexture(new Rect(8f, row.y + 8f, 34f, 34f), kind.Def.Icon, ScaleMode.ScaleToFit);
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(50f, row.y + 4f, 200f, 24f), "<b>" + kind.Def.LabelCap + "</b>");
+            if (kind.Def.qualities.Count > 0) QualityButton(new Rect(256f, row.y + 4f, Mathf.Min(150f, row.width - 360f), 22f), kind.Def, place);
             float x = 50f;
             void Pill(string text, Color colour) => x += KitRows.Pill(x, row.yMax - KitRows.PillHeight - 5f, text, colour) + 5f;
-            Pill(kind.Def.oneWay ? RadioData.Size(kind.Def.RequestBits)
-                : "PhobosRadioMail_PillSize".Translate(RadioData.Size(kind.Def.RequestBits).Named("THERE"), RadioData.Size(kind.Def.ReplyBits).Named("BACK")).Resolve(), SkyArc.DownColour);
+            Pill(SatelliteMail.SizesText(SatelliteMail.ThereBits(kind.Def), SatelliteMail.BackBits(kind.Def)), SkyArc.DownColour);
             Pill(kind.Takes, Soft);
             if (kind.Def.goodwillGain > 0) Pill("PhobosRadioMail_PillGoodwill".Translate(kind.Def.goodwillGain.ToStringWithSign().Named("GOODWILL")).Resolve(), PhobosWidgets.Good);
             if (kind.Def.goodwillCost > 0) Pill("PhobosRadioMail_PillGoodwill".Translate((-kind.Def.goodwillCost).ToStringWithSign().Named("GOODWILL")).Resolve(), PhobosWidgets.Caution);
@@ -394,6 +394,18 @@ public sealed partial class Window_RadioMail
         }
         Widgets.EndScrollView();
         Widgets.EndGroup();
+    }
+
+    /// <summary>How good a copy is sent (Radio 0.635.0; docs/development/mail-and-data/files-and-sizes.md, DF6): each choice with its size, its way and when it would be there.</summary>
+    void QualityButton(Rect rect, SatelliteMailDef def, MapParent far)
+    {
+        TooltipHandler.TipRegion(rect, "PhobosRadioQuality_Tip".Translate());
+        if (!Widgets.ButtonText(rect, "PhobosRadioQuality_Button".Translate(SatelliteMail.QualityWord(SatelliteMail.QualityOf(def)).Named("QUALITY")))) return;
+        Find.WindowStack.Add(new FloatMenu(SatelliteMail.QualitiesOf(def).Select(quality => new FloatMenuOption(SatelliteMail.QualityText(def, quality, home, far), () =>
+        {
+            SatelliteMail.ChooseQuality(def, quality);
+            kindsTick = -99999;
+        })).ToList()));
     }
 
     /// <summary>How urgent it is, as four toggles with a word each. Returns the y below them.</summary>

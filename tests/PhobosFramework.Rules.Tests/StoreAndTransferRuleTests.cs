@@ -10,6 +10,28 @@ public class StoreAndTransferRuleTests
     static readonly List<StoredFile> Three = new() { new(40, false), new(30, true), new(20, false) };
 
     [Fact]
+    public void Days_left_go_by_what_came_and_was_kept()
+    {
+        Assert.Equal(4, StoreRule.DaysLeft(60, 100, 100, 10)!.Value, 9);
+        Assert.Equal(0, StoreRule.DaysLeft(120, 100, 100, 10)!.Value, 9);
+        Assert.Null(StoreRule.DaysLeft(60, 100, 0, 10));
+        Assert.Null(StoreRule.DaysLeft(0, 0, 100, 10));
+    }
+
+    [Fact]
+    public void A_filling_store_is_told_of_once_until_there_is_room_again()
+    {
+        Assert.Equal((true, true), StoreRule.Warn(4, 0.9, false));
+        Assert.Equal((false, true), StoreRule.Warn(3, 0.95, true));
+        // A little better is not room to spare.
+        Assert.Equal((false, true), StoreRule.Warn(8, 0.9, true));
+        Assert.Equal((false, false), StoreRule.Warn(30, 0.9, true));
+        Assert.Equal((false, false), StoreRule.Warn(null, 0.9, true));
+        // A nearly empty store is never warned of.
+        Assert.Equal((false, false), StoreRule.Warn(1, 0.2, false));
+    }
+
+    [Fact]
     public void A_file_that_fits_goes_in_under_every_setting()
     {
         foreach (StoreFull full in new[] { StoreFull.Waits, StoreFull.OldestGoes, StoreFull.Refused })

@@ -15,7 +15,7 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class OwnPost
 {
-    /// <summary>The sizes of what they write [authored]: a page, and a few lines of figures.</summary>
+    /// <summary>What is reckoned for what they write before it is written [authored]: a page, and a few lines of figures. Written, it weighs its words (<see cref="PhobosMessage.Weigh"/>).</summary>
     public const float LetterKilobytes = 2f, ReportKilobytes = 1f;
 
     static long Now => Find.TickManager.TicksAbs;
@@ -25,6 +25,8 @@ public static class OwnPost
     {
         (message.sender, message.from, message.fromWhere) = (key, name, "PhobosRadioAway_Ours".Translate().Resolve());
         (message.stamp, message.stampColour) = (Faction.OfPlayer.def, Faction.OfPlayer.Color);
+        // Radio 0.635.0 (files-and-sizes.md, DF5): what is written is as big as its words. One with no size is written and read at home, and nothing carries it.
+        if (message.kilobytes > 0f) message.Weigh();
         if (PhobosMail.SenderOf(key) is { blocked: true } or { known: true }) return message;
         PhobosMail.Know(key, name);
         if (Seen.Wants("radio.own-known", null)) Seen.Note("radio.own-known", null, name);

@@ -49,6 +49,10 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public float kilobytes;
     /// <summary>A size of its own for the answer alone, set as it is written (Radio 0.222.0: a counsellor sends a letter, a voice or a video); nought for <see cref="kilobytes"/> or its kind's.</summary>
     public float replyKilobytes;
+    /// <summary>How good a copy it is (Radio 0.635.0; docs/development/mail-and-data/files-and-sizes.md, DF6), as it was chosen when it was sent.</summary>
+    public MailQuality quality;
+    /// <summary>How good what it brings is beside the usual: 1 for normal.</summary>
+    public float Worth => def?.LevelOf(quality)?.worth ?? 1f;
     /// <summary>What goes with it on the way there only, in kilobytes (Radio 0.165.0: a log or a picture a town asked for).</summary>
     public float attached;
     /// <summary>
@@ -135,6 +139,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_Values.Look(ref kilobytes, "PhobosMailKilobytes");
         Scribe_Values.Look(ref replyKilobytes, "PhobosMailReplyKilobytes");
         Scribe_Values.Look(ref attached, "PhobosMailAttached");
+        Scribe_Values.Look(ref quality, "PhobosMailQuality");
         Scribe_Values.Look(ref goodwillSpent, "PhobosMailGoodwillSpent");
         Scribe_Values.Look(ref stage, "PhobosMailStage");
         Scribe_Values.Look(ref done, "PhobosMailDone");
@@ -247,6 +252,8 @@ public static class SatelliteMail
     static List<SatelliteMailTurn> turns = new();
     static int nextId = 1;
     static List<SatelliteMailDef>? kinds;
+    /// <summary>How each kind was last chosen to be sent (Radio 0.635.0, DF6); one not in it goes as usual. Saved.</summary>
+    static Dictionary<SatelliteMailDef, MailQuality> qualities = new();
 
     /// <summary>Goes up whenever a piece starts, moves on to its next leg or is gone, for whoever shows them (Radio 0.184.0).</summary>
     public static int Version { get; private set; }
@@ -260,6 +267,7 @@ public static class SatelliteMail
     {
         items = new List<SatelliteMailItem>();
         turns = new List<SatelliteMailTurn>();
+        qualities = new Dictionary<SatelliteMailDef, MailQuality>();
         nextId = 1;
         SatelliteSky.Clear();
         DataChannels.Begin();
@@ -280,6 +288,7 @@ public static class SatelliteMail
         Scribe_Collections.Look(ref items, "PhobosRadioMailItems", LookMode.Deep);
         Scribe_Collections.Look(ref turns, "PhobosRadioMailTurns", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosRadioMailNextId", 1);
+        Scribe_Collections.Look(ref qualities, "PhobosRadioMailQualities", LookMode.Def, LookMode.Value);
         MailSteps.ExposeData();
         MailOrders.ExposeData();
         TownPrices.ExposeData();
@@ -291,6 +300,7 @@ public static class SatelliteMail
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         items ??= new List<SatelliteMailItem>();
         turns ??= new List<SatelliteMailTurn>();
+        qualities ??= new Dictionary<SatelliteMailDef, MailQuality>();
         items.RemoveAll(item => item?.def == null);
         turns.RemoveAll(turn => turn?.def == null || turn.faction == null && turn.home == null);
     }
@@ -425,6 +435,60 @@ public static class SatelliteMail
         return found.OrderBy(town => town.Label).ToList();
     }
 
+    // ---- How good a copy (Radio 0.635.0; docs/development/mail-and-data/files-and-sizes.md, DF6) ----
+
+    /// <summary>How a kind is sent, as last chosen.</summary>
+    public static MailQuality QualityOf(SatelliteMailDef def) => qualities.TryGetValue(def, out MailQuality quality) && def.LevelOf(quality) != null ? quality : MailQuality.Normal;
+
+    public static void ChooseQuality(SatelliteMailDef def, MailQuality quality)
+    {
+        if (quality == MailQuality.Normal) qualities.Remove(def);
+        else qualities[def] = quality;
+        Version++;
+    }
+
+    /// <summary>How many times its usual size a kind is, as it would be sent now.</summary>
+    static float SizeTimes(SatelliteMailDef def, MailQuality quality) => def.LevelOf(quality)?.size ?? 1f;
+
+    /// <summary>What goes there and what comes back, in bits, as a kind would be sent now.</summary>
+    public static double ThereBits(SatelliteMailDef def) => def.RequestBits * SizeTimes(def, QualityOf(def));
+    public static double BackBits(SatelliteMailDef def) => def.oneWay ? 0 : def.ReplyBits * SizeTimes(def, QualityOf(def));
+
+    /// <summary>The same in words: one size where nothing comes back.</summary>
+    public static string SizesText(double there, double back) => back <= 0 ? RadioData.Size(there)
+        : "PhobosRadioMail_PillSize".Translate(RadioData.Size(there).Named("THERE"), RadioData.Size(back).Named("BACK")).Resolve();
+
+    /// <summary>A quality in a word.</summary>
+    public static string QualityWord(MailQuality quality) => quality switch
+    {
+        MailQuality.Small => "PhobosRadioQuality_Small".Translate().Resolve(),
+        MailQuality.Full => "PhobosRadioQuality_Full".Translate().Resolve(),
+        _ => "PhobosRadioQuality_Normal".Translate().Resolve(),
+    };
+
+    /// <summary>What is different about a kind sent in a quality, in words.</summary>
+    public static string QualityDoes(SatelliteMailDef def, MailQuality quality) => def.LevelOf(quality)?.does ?? "PhobosRadioQuality_AsUsual".Translate().Resolve();
+
+    /// <summary>The qualities a kind may be sent in, the smallest first.</summary>
+    public static IEnumerable<MailQuality> QualitiesOf(SatelliteMailDef def)
+    {
+        if (def.LevelOf(MailQuality.Small) != null) yield return MailQuality.Small;
+        yield return MailQuality.Normal;
+        if (def.LevelOf(MailQuality.Full) != null) yield return MailQuality.Full;
+    }
+
+    /// <summary>What sending a kind to a place in a quality comes to, in words: its size, when it would be done and by what, and what is different about it.</summary>
+    public static string QualityText(SatelliteMailDef def, MailQuality quality, Map home, MapParent far)
+    {
+        float times = SizeTimes(def, quality);
+        SatelliteMailItem draft = Draft(def, home, far, def.answerHours.Average * TownPost.AnswerShare(far), quality: quality);
+        string sizes = SizesText(def.RequestBits * times, def.oneWay ? 0 : def.ReplyBits * times), does = QualityDoes(def, quality);
+        return Soonest(draft, home, far, out MailRouteDef? route) is { } at && route != null
+            ? "PhobosRadioQuality_Option".Translate(QualityWord(quality).CapitalizeFirst().Named("QUALITY"), sizes.Named("SIZE"), Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)).ToStringTicksToPeriod().Named("TIME"),
+                route.label.Named("BY"), does.Named("DOES")).Resolve()
+            : "PhobosRadioQuality_OptionNever".Translate(QualityWord(quality).CapitalizeFirst().Named("QUALITY"), sizes.Named("SIZE"), does.Named("DOES")).Resolve();
+    }
+
     /// <summary>When a kind's answer would be home were it sent now, in ticks from now, counting how long such a town takes on average; null when never.</summary>
     public static int? Estimate(SatelliteMailDef def, Map home, MapParent far) => Estimate(Draft(def, home, far, def.answerHours.Average * TownPost.AnswerShare(far)), home, far);
 
@@ -438,13 +502,21 @@ public static class SatelliteMail
     }
 
     /// <summary>When a piece not yet on its way would be done, by whatever would carry it: the first route that always takes what it can, else the soonest of the rest.</summary>
-    static double? Soonest(SatelliteMailItem draft, Map home, MapParent far)
+    static double? Soonest(SatelliteMailItem draft, Map home, MapParent far) => Soonest(draft, home, far, out _);
+
+    /// <summary>The same, and by which route.</summary>
+    static double? Soonest(SatelliteMailItem draft, Map home, MapParent far, out MailRouteDef? by)
     {
         foreach (MailRouteDef route in MailRouteDef.InOrder)
-            if (route.always && route.Worker.Finish(draft, home, far) is { } sure) return sure;
+            if (route.always && route.Worker.Finish(draft, home, far) is { } sure)
+            {
+                by = route;
+                return sure;
+            }
         double? best = null;
+        by = null;
         foreach (MailRouteDef route in MailRouteDef.InOrder)
-            if (!route.always) best = Sooner(best, route.Worker.Finish(draft, home, far));
+            if (!route.always && route.Worker.Finish(draft, home, far) is { } at && (best == null || at < best)) (best, by) = (at, route);
         return best;
     }
 
@@ -484,7 +556,16 @@ public static class SatelliteMail
 
     static double? Sooner(double? a, double? b) => a is not { } first ? b : b is not { } second ? a : System.Math.Min(first, second);
 
-    static SatelliteMailItem Draft(SatelliteMailDef def, Map home, MapParent far, float answerHours, float kilobytes = 0f, float attached = 0f) => new()
+    static SatelliteMailItem Draft(SatelliteMailDef def, Map home, MapParent far, float answerHours, float kilobytes = 0f, float attached = 0f, MailQuality? quality = null)
+    {
+        SatelliteMailItem draft = Drafted(def, home, far, answerHours, kilobytes, attached);
+        // Radio 0.635.0 (DF6): a kind sent small or full is that much smaller or larger each way. One with a size of its own has been sized by whoever sends it.
+        draft.quality = quality ?? QualityOf(def);
+        if (kilobytes <= 0f && def.LevelOf(draft.quality) is { } level) (draft.kilobytes, draft.replyKilobytes) = (def.requestKilobytes * level.size, def.oneWay ? 0f : def.replyKilobytes * level.size);
+        return draft;
+    }
+
+    static SatelliteMailItem Drafted(SatelliteMailDef def, Map home, MapParent far, float answerHours, float kilobytes, float attached) => new()
     {
         kilobytes = kilobytes, attached = attached, def = def, home = home.Parent, town = OwnHome(far) ? null : far as Settlement, otherHome = OwnHome(far) ? far : null, townName = far.Label, answerTicks = answerHours * GenDate.TicksPerHour, sentAt = Find.TickManager.TicksAbs, At = Find.TickManager.TicksAbs,
     };
@@ -587,6 +668,7 @@ public static class SatelliteMail
             piece = item.id, what = item.content?.LabelNoCount.CapitalizeFirst() ?? def.LabelCap.ToString(), kindName = def.defName, to = item.townName, place = item.Far, home = item.home,
             sentAt = item.sentAt, endedAt = Find.TickManager.TicksAbs, way = item.marks.Count > 1 ? MailRoutes.Text(item.marks) : MailRoutes.WayOf(item).LabelCap.ToString(), state = state,
             answers = item.answers, results = item.results.ToList(),
+            kilobytesThere = (float)(item.RequestBits / 8000.0), kilobytesBack = item.OneWay || state != MailSentState.Answered ? 0f : (float)(item.ReplyBits / 8000.0),
         });
     }
 
@@ -607,7 +689,7 @@ public static class SatelliteMail
         if (far is not Settlement town) return "PhobosRadioMail_WillNotTalk".Translate(far.LabelCap.Named("TOWN")).Resolve();
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (TurnRefusal(def, town, faction) is { } turn) return turn;
-        return (estimated ? estimate : Estimate(def, home, town)) == null ? NoEstimate(def.RequestBits, def.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : OwnRefusal(def, home, town);
+        return (estimated ? estimate : Estimate(def, home, town)) == null ? NoEstimate(ThereBits(def), BackBits(def), home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : OwnRefusal(def, home, town);
     }
 
     /// <summary>Why a town's faction would not be asked for this kind now, whatever carries it: their goodwill, or that it is too soon. Or null.</summary>
@@ -645,7 +727,7 @@ public static class SatelliteMail
     {
         if (!HasStation(far.Map)) return "PhobosRadioHomes_NoStationThere".Translate(far.LabelCap.Named("HOME")).Resolve();
         if (HomeTurnRefusal(def, far) is { } turn) return turn;
-        return Estimate(def, home, far) == null ? NoEstimate(def.RequestBits, def.oneWay ? 0 : def.ReplyBits, home, far) ?? "PhobosRadioHomes_NoWay".Translate(far.LabelCap.Named("HOME")).Resolve() : OwnRefusal(def, home, far);
+        return Estimate(def, home, far) == null ? NoEstimate(ThereBits(def), BackBits(def), home, far) ?? "PhobosRadioHomes_NoWay".Translate(far.LabelCap.Named("HOME")).Resolve() : OwnRefusal(def, home, far);
     }
 
     /// <summary>Why a kind cannot go to another home yet, whatever carries it, or null.</summary>
@@ -696,6 +778,9 @@ public static class SatelliteMail
         RadioLog.Add(LogKind(item), text);
         if (!quiet) Messages.Message(text, new GlobalTargetInfo(far), MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.mail-sent", null, def.defName)) Seen.Note("radio.mail-sent", null, far.LabelCap + " by " + CarrierOf(item), def.defName);
+        if (item.quality != MailQuality.Normal && Seen.Wants("radio.mail-quality", null, item.quality.ToString()))
+            Seen.Note("radio.mail-quality", null, def.label + " to " + far.LabelCap + " by " + CarrierOf(item), item.quality.ToString(), new[] { new KeyValuePair<string, double>("kilobytes", item.RequestBits / 8000.0),
+                new KeyValuePair<string, double>("times", item.RequestBits / def.RequestBits) });
         return item;
     }
 
@@ -791,12 +876,23 @@ public static class SatelliteMail
     public static string? SizedRefusal(SatelliteMailDef def, Map home, Settlement town, float kilobytes, float answerHours, float attached = 0f) =>
         SizedRefusal(Draft(def, home, town, answerHours, kilobytes, attached), home, town);
 
-    static string? SizedRefusal(SatelliteMailItem draft, Map home, Settlement town)
+    /// <summary>The same for a piece whose two ways are not alike, and when its answer would be home were it sent now, in ticks from now (Radio 0.635.0).</summary>
+    public static string? SizedRefusal(SatelliteMailDef def, Map home, Settlement town, float kilobytesThere, float kilobytesBack, float answerHours, out int? takes)
     {
+        SatelliteMailItem draft = Draft(def, home, town, answerHours, kilobytesThere);
+        draft.replyKilobytes = kilobytesBack;
+        return SizedRefusal(draft, home, town, out takes);
+    }
+
+    static string? SizedRefusal(SatelliteMailItem draft, Map home, Settlement town) => SizedRefusal(draft, home, town, out _);
+
+    static string? SizedRefusal(SatelliteMailItem draft, Map home, Settlement town, out int? takes)
+    {
+        takes = null;
         if ((draft.def is { uncounted: true } ? StationRefusal(home) : HomeRefusal(home)) is { } why) return why;
         if (NoWayAtAll(home, town) is { } none) return none;
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        return Estimate(draft, home, town) == null ? NoEstimate(draft.RequestBits, draft.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
+        return (takes = Estimate(draft, home, town)) == null ? NoEstimate(draft.RequestBits, draft.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
     }
 
     // ---- What our own people write (Radio 0.189.0) ----
@@ -900,6 +996,9 @@ public static class SatelliteMail
     static readonly Dictionary<(int Satellite, PlanetTile Tile), MailLink> links = new();
     static readonly MailLink NoLink = new();
 
+    /// <summary>The pieces of the look under way. Never saved.</summary>
+    static readonly List<SatelliteMailItem> looking = new();
+
     /// <summary>Moves every piece on to now. Called every <see cref="LookTicks"/>.</summary>
     public static void Look()
     {
@@ -925,8 +1024,12 @@ public static class SatelliteMail
             RadioLog.Add(LogKind(item), text);
             Messages.Message(text, MessageTypeDefOf.NegativeEvent, historical: false);
         }
-        foreach (SatelliteMailItem item in items)
+        // Radio 0.635.0: over a copy, since a route's or a kind's own work may send another piece or let one go meanwhile.
+        looking.Clear();
+        looking.AddRange(items);
+        foreach (SatelliteMailItem item in looking)
         {
+            if (!items.Contains(item)) continue;
             Map? home = item.HomeMap;
             if (Taken(item, home) is not { } route) continue;
             // A route that moves a piece as it takes it has told of that itself; the others begin from here.
@@ -1374,6 +1477,32 @@ public static class SatelliteMail
         return whole <= 0 ? 0f : Mathf.Clamp01((float)(item.Done / whole));
     }
 
+    /// <summary>
+    /// How big a piece is, in words (Radio 0.635.0; docs/development/mail-and-data/files-and-sizes.md, DF1 and DF2): how much of the leg it is on is across while it crosses, else what
+    /// goes there and what comes back. Before the answer is written, its size is its kind's usual.
+    /// </summary>
+    public static string SizeText(SatelliteMailItem item)
+    {
+        double all = MailRule.Bits(item, item.Stage), across = item.Stage == MailStage.Answering ? 0 : item.bySteps && MailRule.GoesUp(item.Stage) ? MailSteps.Across(item) : item.Done;
+        if (across > 0) return "PhobosRadioMail_SizeAcross".Translate(Phobos.Framework.Kit.DataWords.PartOf(across, all).Named("PART")).Resolve();
+        return item.OneWay || item.Stage > MailStage.Answering ? RadioData.Size(all) : SizesText(item.RequestBits, item.ReplyBits);
+    }
+
+    /// <summary>
+    /// What takes the time, where that is the far end's own work on its answer and not the crossing (DF3), or "". <paramref name="left"/> is how long it all takes yet
+    /// (<see cref="LeftTicks"/>).
+    /// </summary>
+    public static string LongPart(SatelliteMailItem item, int? left)
+    {
+        if (item.OneWay || item.Stage > MailStage.Answering || left is not { } all) return "";
+        double answer = item.AnswerTicks - (item.Stage == MailStage.Answering ? item.Done : 0);
+        if (!MailRule.AnswerIsTheLongPart(answer, all)) return "";
+        NamedArgument town = (item.Far?.Label ?? item.townName).Named("TOWN"), time = ((int)answer).ToStringTicksToPeriod().Named("TIME");
+        return item.Stage == MailStage.Answering
+            ? "PhobosRadioMail_LongNow".Translate(town, time, System.Math.Max(0, all - (int)answer).ToStringTicksToPeriod().Named("REST")).Resolve()
+            : "PhobosRadioMail_LongLater".Translate(town, time).Resolve();
+    }
+
     /// <summary>The station's line while its home has mail under way: how many, and what the first of them is doing; or null.</summary>
     public static string? StationText(Map home) => items.Count == 0 ? null : stationTexts.Get(home, static map => StationTextNow(map));
 
@@ -1384,13 +1513,15 @@ public static class SatelliteMail
     {
         SatelliteMailItem? first = null;
         int count = 0;
+        double bits = 0;
         foreach (SatelliteMailItem item in items)
         {
             if (item.HomeMap != home) continue;
             first ??= item;
             count++;
+            bits += MailRule.Bits(item, item.Stage);
         }
-        return first == null ? null : "PhobosRadioMail_StationLine".Translate(count.Named("COUNT"), WaitText(first).Named("DOING")).Resolve();
+        return first == null ? null : "PhobosRadioMail_StationLine".Translate(count.Named("COUNT"), RadioData.Size(bits).Named("SIZE"), WaitText(first).Named("DOING")).Resolve();
     }
 
     /// <summary>The satellite's panel: what its memory holds.</summary>

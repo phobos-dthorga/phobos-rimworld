@@ -5,6 +5,39 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.635.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1064.0. Sizes you can see and choose: slice df-s1, and this mod's part of slice df-s2, slice df-s3, slice df-s4 and slice df-s5.1 (docs/development/mail-and-data/files-and-sizes.md, DF1 to DF10), on the owner's cards of 1 Jan 2027. The sizes of small and full copies and what they are worth are the agent's figures, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Every piece of mail says how big it is**: in the inbox, under way, in Sent, waiting to be printed, in a mailbag, and on the mail map.
+- **A piece that is crossing says how much of it is across**, such as 6.2 of 14.5 kB.
+- **A row says when the wait is the town's own work**, so a slow answer is not blamed on the radio.
+- **Choose how good a copy to send.** A picture to a town can go small, normal or full; a picture of home or a tape can go small or normal. Small gets through a slow link sooner and does less. Full takes longer and earns more goodwill. Each choice shows its size, its way and its time, and is kept for next time.
+- **Under way can be put in order by size.**
+- **A Files button in the mail window** opens everything the home keeps.
+- **A rogue core cannot spoil a file that has a copy** on a second rack: it comes back.
+
+### Changed
+
+- **Letters your people, towns and pen friends write are as big as their words.** An answer a town writes still counts as about 2 kB on its way.
+
+### Fixed
+
+- **Mail under way read "by in steps"**, or named a list of places after "by". It now says "in steps", "by hand", or the satellite's name.
+- **Mail under way could stop for a moment with a red error** ("Collection was modified") when one piece sent another as it arrived.
+
+### Save compatibility
+
+- Safe to update or go back mid-game. Mail under way goes on as it was sent.
+
+### For modders
+
+- **SatelliteMailDef takes qualities**: a small and a full copy, each with its size, its worth and what it does in words. A worker reads the worth from the piece that came.
+- **MailRouteWorker.ByText is a whole phrase now**, such as "by satellite": nothing adds "by" in front of it.
+- **WorldLetterDef.attachedKilobytes** is what goes with a letter's words. Its kilobytes is only the guess before the words are written.
+
 ## [0.634.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1063.0. An aerial on a stack: slice hm-s12.4 (docs/development/machines-and-chemistry/tall-things.md, HM424 to HM428), on the owner's word of 1 Jan 2027: "I want to get quite a number of parts of it done as rapidly as achievable". Costs, work, the soot's figures and every text are the agent's, for the owner to revise. The picture is the mod's own ground-plane without its footing. No setting is added, removed or given a new default.

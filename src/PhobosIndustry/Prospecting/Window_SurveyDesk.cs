@@ -303,6 +303,10 @@ public sealed class Window_SurveyDesk : KitEdgePanel
         string about = "PhobosProspect_SheetsAbout".Translate();
         float tall = Tiny(about, rect.width);
         Wrap(new Rect(rect.x, rect.y, rect.width, tall), about, KitColours.Quiet);
+        float half = (rect.width - Gap) / 2f;
+        Copy(new Rect(rect.x, rect.y + tall + Gap, half, Line), true);
+        Copy(new Rect(rect.x + half + Gap, rect.y + tall + Gap, half, Line), false);
+        tall += Gap + Line;
         var room = new Rect(rect.x, rect.y + tall + Gap, rect.width, rect.height - tall - Gap);
         IReadOnlyList<DeskSheetTown> towns = desk.Sheets;
         if (towns.Count == 0)
@@ -320,6 +324,12 @@ public sealed class Window_SurveyDesk : KitEdgePanel
             at += height;
         }
         sheets.End(at);
+
+        void Copy(Rect button, bool buying)
+        {
+            TooltipHandler.TipRegion(button, "PhobosProspect_SheetCopyTip".Translate());
+            if (Widgets.ButtonText(button, (buying ? "PhobosProspect_SheetCopyBuy" : "PhobosProspect_SheetCopySell").Translate(desk.SheetCopy(buying).Named("QUALITY")))) desk.PickSheetCopy(buying);
+        }
     }
 
     /// <summary>What a sheet would hold and cost, and why it cannot be had when it cannot.</summary>

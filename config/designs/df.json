@@ -24,6 +24,20 @@
     "src/PhobosRadio/Space/SatelliteMail.cs",
     "src/PhobosRadio/Services/MailSteps.cs",
     "record: docs/development/mail-and-data/files-and-sizes.md"
+   ],
+   "built": [
+    {
+     "mod": "PhobosRadioFramework",
+     "version": "0.635.0"
+    },
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1064.0"
+    },
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.25.0"
+    }
    ]
   },
   {
@@ -44,6 +58,16 @@
    ],
    "after": [
     "df-s1"
+   ],
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1064.0"
+    },
+    {
+     "mod": "PhobosRadioFramework",
+     "version": "0.635.0"
+    }
    ]
   },
   {
@@ -65,6 +89,16 @@
    ],
    "after": [
     "df-s1"
+   ],
+   "built": [
+    {
+     "mod": "PhobosRadioFramework",
+     "version": "0.635.0"
+    },
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.25.0"
+    }
    ]
   },
   {
@@ -83,11 +117,21 @@
     "src/PhobosFramework/Computing/",
     "src/PhobosFramework/Kit/DataWords.cs",
     "record: docs/development/mail-and-data/files-and-sizes.md"
+   ],
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1064.0"
+    },
+    {
+     "mod": "PhobosRadioFramework",
+     "version": "0.635.0"
+    }
    ]
   },
   {
    "id": "df-s5",
-   "name": "Copies on a second rack, on a tape or at another home, which come back by themselves after a loss",
+   "name": "Copies of a home's files, which come back by themselves after a loss: the whole of it, in two parts",
    "state": "firm",
    "go": {
     "date": "2027-01-01",
@@ -102,6 +146,45 @@
    ],
    "after": [
     "df-s4"
+   ],
+   "pieces": [
+    {
+     "id": "df-s5.1",
+     "name": "Copies on a second rack, by kind, which come back by themselves after a loss",
+     "state": "firm",
+     "rows": [
+      "DF10"
+     ],
+     "touches": [
+      "src/PhobosFramework/Computing/",
+      "record: docs/development/mail-and-data/files-and-sizes.md"
+     ],
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1064.0"
+      },
+      {
+       "mod": "PhobosRadioFramework",
+       "version": "0.635.0"
+      }
+     ]
+    },
+    {
+     "id": "df-s5.2",
+     "name": "Copies on a tape that can be carried, stolen or burnt, and at another home over the link",
+     "state": "firm",
+     "rows": [
+      "DF10"
+     ],
+     "touches": [
+      "src/PhobosFramework/Computing/",
+      "record: docs/development/mail-and-data/files-and-sizes.md"
+     ],
+     "after": [
+      "df-s5.1"
+     ]
+    }
    ]
   },
   {

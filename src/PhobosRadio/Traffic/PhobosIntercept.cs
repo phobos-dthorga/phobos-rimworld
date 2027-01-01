@@ -137,7 +137,7 @@ public sealed class PhobosIntercept : IExposable, IDataFile
     public string FileLabel => "PhobosRadioIntercept_File".Translate(Intercepts.NameOf(this).Named("NET"), Heard.Named("COUNT"),
         GenDate.DateShortStringAt((long)day * GenDate.TicksPerDay, home != null ? Find.WorldGrid.LongLatOf(home.Tile) : default).Named("DATE")).Resolve();
     public double FileBits => bits;
-    public DataFileKind FileKind => DataFileKind.Intercept;
+    public PhobosFileKindDef FileKind => Services.RadioFileKinds.PhobosFile_Intercept;
     public long FileSince => (long)day * GenDate.TicksPerDay;
     public bool FileKeep => false;
     public bool FileQuiet => true;

@@ -19,6 +19,14 @@
     <replyKilobytes>20</replyKilobytes>
     <answerHours>4~4</answerHours>
     <everyDays>0</everyDays>
+    <qualities>
+      <li>
+        <quality>Small</quality>
+        <size>0.33</size>
+        <worth>0.5</worth>
+        <does>Each tile only as poor, fair or rich, at half the price.</does>
+      </li>
+    </qualities>
     <replies>
       <li>Here is the sheet you asked for. Mind the old pencil marks, they are from before the fences.</li>
       <li>Your silver came and here is the ground, as our people walked it.</li>
@@ -41,6 +49,14 @@
     <replyKilobytes>1</replyKilobytes>
     <answerHours>4~4</answerHours>
     <everyDays>0</everyDays>
+    <qualities>
+      <li>
+        <quality>Full</quality>
+        <size>4</size>
+        <worth>1.3334</worth>
+        <does>With every lump drawn in. Four times as big, and worth a third more to them.</does>
+      </li>
+    </qualities>
     <replies>
       <li>We laid your sheet out on the big table and half the town came to look.</li>
       <li>Good clear work. Our diggers have been guessing at those hills for years.</li>

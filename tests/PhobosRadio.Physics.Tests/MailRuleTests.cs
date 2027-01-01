@@ -15,6 +15,13 @@ public class MailRuleTests
     const int Lap = 15_000;
     const double Launched = 1_000_000;
 
+    [Theory]
+    [InlineData(10_000, 11_000, true)]
+    [InlineData(5_000, 10_000, true)]
+    [InlineData(4_999, 10_000, false)]
+    [InlineData(1_249, 1_249, false)]
+    public void TheAnswerIsNamedWhenItIsHalfTheWaitOrMore(double answer, double left, bool named) => Assert.Equal(named, MailRule.AnswerIsTheLongPart(answer, left));
+
     sealed class Piece : IMailPiece
     {
         public double RequestBits { get; init; } = 16_000;

@@ -101,7 +101,7 @@ public class HomeDataPicture : SatelliteMailWorker
 
     public override void AnsweredHome(SatelliteMailItem item, Map home, Map there)
     {
-        RadioMail.Picture(item, home, there.Parent, RadioSstv.MailedFrom(there));
+        RadioMail.Picture(item, home, there.Parent, RadioSstv.MailedFrom(there, item.quality));
         RadioLog.Add(RadioLogKind.Talk, "PhobosRadioHomes_PictureBack".Translate(there.Parent.LabelCap.Named("FROM")).Resolve());
     }
 }
@@ -139,6 +139,8 @@ public class HomeDataTape : SatelliteMailWorker
     public override void Reached(SatelliteMailItem item, Map there)
     {
         string title = (item.content as PhobosTape)?.Title ?? "?";
+        // Radio 0.635.0 (DF6): a small copy does less for whoever hears it. The tape it was copied from is as good as it was.
+        (item.content as PhobosTape)?.Weaken(item.Worth);
         HomePrinting.Take(item, there, Covering(item, there));
         if (Seen.Wants("radio.tape-sent-home")) Seen.Note("radio.tape-sent-home", null, title + " to " + there.Parent.Label);
     }

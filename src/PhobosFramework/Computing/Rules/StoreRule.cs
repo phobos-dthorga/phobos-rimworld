@@ -86,6 +86,30 @@ public static class StoreRule
         };
     }
 
+    /// <summary>How many days back a store's pace is looked at, and how few days of room are worth a warning [A] (Framework 0.1064.0; docs/development/mail-and-data/files-and-sizes.md, DF8).</summary>
+    public const int PaceDays = 10, WarnDays = 5;
+
+    /// <summary>A store emptier than this is never warned of, whatever its pace [A]: one large file in a nearly empty store is no trend.</summary>
+    public const double WarnFrom = 0.5;
+
+    /// <summary>
+    /// How many days of room are left at the pace of the last days: what came in them and is still kept, a day. Null where nothing came, or there is no room to speak of.
+    /// </summary>
+    /// <param name="cameBits">The size of the files still kept that came in the days looked at.</param>
+    /// <param name="days">How many days those were: fewer than <see cref="PaceDays"/> in a young colony.</param>
+    public static double? DaysLeft(double usedBits, double roomBits, double cameBits, double days) =>
+        roomBits <= 0 || cameBits <= 0 || days <= 0 ? null : System.Math.Max(0, roomBits - usedBits) / (cameBits / days);
+
+    /// <summary>
+    /// Whether the player is to be warned that a store is filling, and whether one already given still stands: given once as few days are left, and again only after there was room to
+    /// spare in between.
+    /// </summary>
+    public static (bool Tell, bool Told) Warn(double? daysLeft, double share, bool told)
+    {
+        if (daysLeft is { } left && share >= WarnFrom && left <= WarnDays) return (!told, true);
+        return (false, told && (daysLeft ?? double.MaxValue) <= WarnDays * 2 && share >= WarnFrom);
+    }
+
     /// <summary>The share of a store in use, nought to one; nought for a store with no room.</summary>
     public static double Share(double usedBits, double roomBits) => roomBits > 0 ? System.Math.Clamp(usedBits / roomBits, 0, 1) : 0;
 }

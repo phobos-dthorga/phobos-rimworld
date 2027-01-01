@@ -84,7 +84,7 @@ public abstract class MailRouteWorker
     /// <summary>The same in words, for a route with words of its own; null for ours.</summary>
     public virtual string? WaitText(SatelliteMailItem item) => null;
 
-    /// <summary>What carries the piece, in a word or two, for the list of mail under way.</summary>
+    /// <summary>What carries the piece, as a phrase to end a line with: "by satellite", "in steps" (<see cref="PhobosMailWayDef.By"/>; until Radio 0.635.0 without the "by").</summary>
     public abstract string ByText(SatelliteMailItem item);
 
     /// <summary>What the player is told of a piece that has just been handed over.</summary>

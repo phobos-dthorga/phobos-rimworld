@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The kinds of file a home keeps (docs/development/mail-and-data/files-and-sizes.md, DF9): what its Files window and its store call them. counted is several of them, with {COUNT} where
+       their number goes. Another mod adds its own beside these. -->
+  <Phobos.Framework.Computing.PhobosFileKindDef>
+    <defName>PhobosFile_Mail</defName>
+    <label>letter</label>
+    <counted>{COUNT} letters</counted>
+    <colour>(0.45, 0.72, 0.95)</colour>
+    <order>20</order>
+  </Phobos.Framework.Computing.PhobosFileKindDef>
+
+</Defs>

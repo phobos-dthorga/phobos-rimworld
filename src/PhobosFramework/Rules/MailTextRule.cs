@@ -8,6 +8,21 @@ namespace Phobos.Framework.Rules;
 /// </summary>
 public static class MailTextRule
 {
+    /// <summary>What goes with any letter besides its words, in kilobytes [A]: who it is from and for, its date and its postmarks.</summary>
+    public const double HeadingKilobytes = 0.3;
+
+    /// <summary>
+    /// What a letter weighs, in kilobytes (Framework 0.1064.0; docs/development/mail-and-data/files-and-sizes.md, DF5): every character of it as a computer writes it, so a language with
+    /// letters of its own weighs more than plain English, and its heading.
+    /// </summary>
+    public static double Kilobytes(params string?[] texts)
+    {
+        long bytes = 0;
+        foreach (string? text in texts)
+            if (text != null) bytes += System.Text.Encoding.UTF8.GetByteCount(text);
+        return HeadingKilobytes + bytes / 1000.0;
+    }
+
     const string ColourOpen = "<color=", ColourClose = "</color>";
 
     /// <summary>

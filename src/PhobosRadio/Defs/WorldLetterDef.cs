@@ -40,7 +40,10 @@ public class WorldLetterDef : Def
     public float everyDays = 10f;
     public PhobosMailKindDef? kind;
     public MailGrade grade;
+    /// <summary>What is reckoned for it before it is written, in kilobytes; written, it weighs its words.</summary>
     public float kilobytes = 2f;
+    /// <summary>What goes with its words, in kilobytes (Radio 0.635.0; docs/development/mail-and-data/files-and-sizes.md, DF5): a picture, or papers under seal.</summary>
+    public float attachedKilobytes;
     /// <summary>Its words: r_subject and r_letter, and whatever else its worker writes later.</summary>
     public RulePackDef? words;
     /// <summary>What its worker tells the words, beside what every letter knows (writer, home, town, faction, weather): only these may stand in them.</summary>

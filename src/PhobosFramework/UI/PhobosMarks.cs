@@ -39,6 +39,29 @@ public static class PhobosMarks
     /// <summary>A ring.</summary>
     public static Texture2D Ring => ring ??= Make(32, static (x, y) => 2.6f - Mathf.Abs(Mathf.Sqrt((x - 15.5f) * (x - 15.5f) + (y - 15.5f) * (y - 15.5f)) - 11.5f));
 
+    static Texture2D? page;
+
+    /// <summary>A page with lines of writing (Framework 0.1064.0, for a home's files).</summary>
+    public static Texture2D Page => page ??= Make(64, static (x, y) =>
+    {
+        float side = Mathf.Abs(x - 31.5f), high = Mathf.Abs(y - 31.5f);
+        float edge = 2.2f - Mathf.Abs(Mathf.Max(side - 19f, high - 26f));
+        float line = side <= 12f ? 1.9f - Mathf.Min(Mathf.Abs(y - 44f), Mathf.Min(Mathf.Abs(y - 35.5f), Mathf.Min(Mathf.Abs(y - 27f), Mathf.Abs(y - 18.5f)))) : -1f;
+        return Mathf.Max(edge, line);
+    });
+
+    static Texture2D? pages;
+
+    /// <summary>A page before another (Framework 0.1064.0, for the copies of a home's files).</summary>
+    public static Texture2D Pages => pages ??= Make(64, static (x, y) =>
+    {
+        float side = Mathf.Abs(x - 25.5f), high = Mathf.Abs(y - 26.5f);
+        float front = Mathf.Max(side - 16f, high - 21f), behind = Mathf.Max(Mathf.Abs(x - 37.5f) - 16f, Mathf.Abs(y - 37.5f) - 21f);
+        float line = side <= 9f ? 1.9f - Mathf.Min(Mathf.Abs(y - 37f), Mathf.Min(Mathf.Abs(y - 26.5f), Mathf.Abs(y - 16f))) : -1f;
+        float back = front > 3.5f ? 2.2f - Mathf.Abs(behind) : -1f;
+        return Mathf.Max(back, Mathf.Max(2.2f - Mathf.Abs(front), line));
+    });
+
     static Texture2D Make(int size, Func<int, int, float> alpha)
     {
         var made = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "PhobosMark" };

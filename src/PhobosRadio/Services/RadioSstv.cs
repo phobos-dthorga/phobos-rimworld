@@ -216,12 +216,15 @@ public static class RadioSstv
     }
 
     /// <summary>A swap's goodwill, at most once a day a faction, however the pictures went (Radio 0.144.0: by satellite too).</summary>
-    private static void SwapGoodwill(Settlement settlement)
+    /// <param name="worth">How many times the usual goodwill it earns (Radio 0.635.0): a picture sent small earns none, and a full one more.</param>
+    private static void SwapGoodwill(Settlement settlement, float worth = 1f)
     {
+        int goodwill = UnityEngine.Mathf.RoundToInt(RadioRulesDef.Current.sstvGoodwill * worth);
+        if (goodwill <= 0) return;
         if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction)
             || lastGoodwill.TryGetValue(faction, out int last) && Find.TickManager.TicksGame - last <= GenDate.TicksPerDay) return;
         lastGoodwill[faction] = Find.TickManager.TicksGame;
-        faction.TryAffectGoodwillWith(Faction.OfPlayer, RadioRulesDef.Current.sstvGoodwill, canSendMessage: false, canSendHostilityLetter: false,
+        faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: false, canSendHostilityLetter: false,
             reason: RadioFriendDefOf.PhobosRadio_RadioFriendship);
     }
 
@@ -230,14 +233,14 @@ public static class RadioSstv
         Add(new SstvPicture { Kind = SstvKind.Place, Sent = true, From = home.Parent.Label, Call = QslCalls.Home(home.Tile), TileId = home.Tile.tileId });
 
     /// <summary>Another home's picture came as data (Radio 0.153.0), as clean as it was taken.</summary>
-    public static SstvPicture MailedFrom(Map there) =>
-        Add(new SstvPicture { Kind = SstvKind.Place, From = there.Parent.Label, Call = QslCalls.Home(there.Tile), TileId = there.Tile.tileId, MarginDb = CleanMarginDb });
+    public static SstvPicture MailedFrom(Map there, MailQuality quality = MailQuality.Normal) =>
+        Add(new SstvPicture { Kind = SstvKind.Place, From = there.Parent.Label, Call = QslCalls.Home(there.Tile), TileId = there.Tile.tileId, MarginDb = MarginOf(quality) });
 
     /// <summary>A town's picture came by satellite (Radio 0.144.0): sent as data, it is as clean as it was taken.</summary>
-    public static SstvPicture MailedBack(Settlement town)
+    public static SstvPicture MailedBack(Settlement town, MailQuality quality = MailQuality.Normal, float worth = 1f)
     {
-        SstvPicture picture = Add(new SstvPicture { Kind = SstvKind.Place, From = town.Label, Call = QslCalls.Of(town), Settlement = town, TileId = town.Tile.tileId, MarginDb = CleanMarginDb });
-        SwapGoodwill(town);
+        SstvPicture picture = Add(new SstvPicture { Kind = SstvKind.Place, From = town.Label, Call = QslCalls.Of(town), Settlement = town, TileId = town.Tile.tileId, MarginDb = MarginOf(quality) });
+        SwapGoodwill(town, worth);
         return picture;
     }
 
@@ -251,6 +254,10 @@ public static class RadioSstv
 
     /// <summary>A margin at which a picture shows no noise at all.</summary>
     private const float CleanMarginDb = 60f;
+    /// <summary>The margin whose grain a picture sent small is shown with [A] (Radio 0.635.0): plain to see, and still plainly the place.</summary>
+    private const float SmallMarginDb = 7f;
+
+    private static float MarginOf(MailQuality quality) => quality == MailQuality.Small ? SmallMarginDb : CleanMarginDb;
 
     /// <summary>Once a game hour: by chance, a radio friend sends a picture while someone listens and the friend's people are in reach.</summary>
     public static void Hourly()

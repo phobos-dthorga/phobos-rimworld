@@ -124,6 +124,8 @@ public sealed class MailSent : IExposable
     public long sentAt, endedAt;
     public string way = "";
     public MailSentState state;
+    /// <summary>How big it was, there and back, in kilobytes (Framework 0.1064.0; files-and-sizes.md, DF1): nought for what was not sent, or was sent before that.</summary>
+    public float kilobytesThere, kilobytesBack;
     /// <summary>The letter of ours it answered, by its number; nought for none (MA41: threads).</summary>
     public int answers;
     public List<MailResult> results = new();
@@ -143,6 +145,8 @@ public sealed class MailSent : IExposable
         Scribe_Values.Look(ref way, "PhobosWay", "");
         Scribe_Values.Look(ref state, "PhobosState");
         Scribe_Values.Look(ref answers, "PhobosAnswers");
+        Scribe_Values.Look(ref kilobytesThere, "PhobosKilobytesThere");
+        Scribe_Values.Look(ref kilobytesBack, "PhobosKilobytesBack");
         Scribe_Collections.Look(ref results, "PhobosResults", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         results ??= new List<MailResult>();

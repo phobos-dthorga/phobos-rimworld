@@ -208,7 +208,7 @@ public sealed partial class Window_RadioMail : KitPanel
         foreach (SatelliteMailItem item in SatelliteMail.Items)
         {
             if (item.Far is { } far) Town(far, places.Contains(far));
-            mapWays.Add(new MailMapWay(MailMap.LegsOf(item), item, item.def?.Icon ?? SatelliteTextures.Mail, TitleOf(item) + "\n\n" + SatelliteMail.WaitText(item)));
+            mapWays.Add(new MailMapWay(MailMap.LegsOf(item), item, item.def?.Icon ?? SatelliteTextures.Mail, TitleOf(item) + "\n" + SatelliteMail.SizeText(item) + "\n\n" + SatelliteMail.WaitText(item)));
         }
         shownWay = pane == Pane.Inbox && selected is { marks.Count: > 1 } letter ? new MailMapWay(MailMap.LegsOf(letter.marks), null, letter.kind?.Icon ?? SatelliteTextures.Mail, MailRoutes.Text(letter.marks)) : null;
         // Radio 0.274.0 (MA59): on the Ties tab the map shows what holds, in place of what moves.
@@ -239,8 +239,12 @@ public sealed partial class Window_RadioMail : KitPanel
         float mapHigh = Mathf.Clamp(inRect.height * 0.27f, 150f, 250f);
         map ??= NewMap(inRect.width / mapHigh);
         Read();
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 260f, 34f), "PhobosRadioMail_Title".Translate(home.Parent.LabelCap.Named("HOME")));
+        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 360f, 34f), "PhobosRadioMail_Title".Translate(home.Parent.LabelCap.Named("HOME")));
         HomeButton(new Rect(inRect.xMax - 250f, inRect.y + 2f, 215f, 28f));
+        // Radio 0.635.0 (files-and-sizes.md, DF7): everything this home keeps, mail among it.
+        var filesButton = new Rect(inRect.xMax - 350f, inRect.y + 2f, 94f, 28f);
+        TooltipHandler.TipRegion(filesButton, "PhobosFiles_ButtonDesc".Translate());
+        if (Widgets.ButtonText(filesButton, "PhobosFiles_Button".Translate())) Phobos.Framework.Interface.Window_HomeFiles.OpenAt(home);
         var top = new Rect(inRect.x, inRect.y + TitleHigh, inRect.width, mapHigh + MailMap.FootHigh);
         map.OwnLegend = pane == Pane.Ties ? TieLegend : null;
         WorldObject? looked = pane switch

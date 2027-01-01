@@ -1061,6 +1061,30 @@
   ],
   "shared": [
     {
+      "path": "Computing/PhobosFileKindDef.cs",
+      "mods": [
+        "core",
+        "Signals and Society"
+      ],
+      "why": "the kinds of file the computers kit's store lists (Framework 0.1064.0, slice df-s4): the core's own mail is one, and any mod may add its own. A Def class: unused, it costs nothing"
+    },
+    {
+      "path": "Computing/DataStore.Copies.cs",
+      "mods": [
+        "core",
+        "Signals and Society"
+      ],
+      "why": "the copies half of the computers kit's store, a part of its one map component split out to be readable (Framework 0.1064.0, slice df-s5.1). With no second rack it costs nothing"
+    },
+    {
+      "path": "UI/Window_HomeFiles.cs",
+      "mods": [
+        "core",
+        "Signals and Society"
+      ],
+      "why": "the computers kit's own window on a home's store (Framework 0.1064.0, slice df-s4): the kit's rack opens it, and it must work for a mod that brings a rack without the radio. Unused, it costs nothing"
+    },
+    {
       "path": "Kit/KitWorldButtons.cs",
       "mods": [
         "world part",
