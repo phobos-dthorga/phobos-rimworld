@@ -526,5 +526,348 @@
     }
    ]
   }
+ ],
+ "bursts": [
+  {
+   "name": "lincoln",
+   "role": "ac130u-gun25-burst",
+   "note": "USS Abraham Lincoln's 25 mm: close, hard and clean",
+   "rounds": 45,
+   "per_second": 30,
+   "beside": [
+    15,
+    1
+   ],
+   "shots": [
+    [
+     {
+      "source": "907100",
+      "start": 84.75,
+      "seconds": 1.45,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.8
+     }
+    ],
+    [
+     {
+      "source": "907100",
+      "start": 87.33,
+      "seconds": 1.5,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.8
+     }
+    ]
+   ],
+   "voices": 12
+  },
+  {
+   "name": "lav",
+   "role": "ac130u-gun25-burst",
+   "note": "A Marine LAV-25's 25 mm in Norway's snow: softer, with more body",
+   "rounds": 45,
+   "per_second": 30,
+   "beside": [
+    15,
+    1
+   ],
+   "shots": [
+    [
+     {
+      "source": "953062",
+      "start": 206.68,
+      "seconds": 1.15,
+      "fade": 0.6
+     }
+    ],
+    [
+     {
+      "source": "953062",
+      "start": 186.02,
+      "seconds": 1.65,
+      "fade": 0.8
+     }
+    ],
+    [
+     {
+      "source": "953062",
+      "start": 189.53,
+      "seconds": 1.2,
+      "fade": 0.6
+     }
+    ]
+   ],
+   "voices": 12
+  },
+  {
+   "name": "mustin",
+   "role": "ac130u-gun25-burst",
+   "note": "USS Mustin's 25 mm: close, drier",
+   "rounds": 45,
+   "per_second": 30,
+   "beside": [
+    15,
+    1
+   ],
+   "shots": [
+    [
+     {
+      "source": "1005696",
+      "start": 6.075,
+      "seconds": 1.5,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.9
+     }
+    ]
+   ],
+   "voices": 12
+  },
+  {
+   "name": "lincoln-lav",
+   "role": "ac130u-gun25-burst",
+   "note": "The Lincoln's and the LAV's shots in turn: hard and full together",
+   "rounds": 45,
+   "per_second": 30,
+   "beside": [
+    15,
+    1
+   ],
+   "shots": [
+    [
+     {
+      "source": "907100",
+      "start": 84.75,
+      "seconds": 1.45,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.8
+     }
+    ],
+    [
+     {
+      "source": "953062",
+      "start": 206.68,
+      "seconds": 1.15,
+      "fade": 0.6
+     }
+    ],
+    [
+     {
+      "source": "907100",
+      "start": 87.33,
+      "seconds": 1.5,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.8
+     }
+    ],
+    [
+     {
+      "source": "953062",
+      "start": 186.02,
+      "seconds": 1.65,
+      "fade": 0.8
+     }
+    ]
+   ],
+   "voices": 12
+  },
+  {
+   "name": "lincoln-echo",
+   "role": "ac130u-gun25-burst",
+   "note": "USS Abraham Lincoln's 25 mm, then one long rolling echo from a Marine range",
+   "rounds": 45,
+   "per_second": 30,
+   "beside": [
+    15,
+    1
+   ],
+   "shots": [
+    [
+     {
+      "source": "907100",
+      "start": 84.75,
+      "seconds": 1.45,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.8
+     }
+    ],
+    [
+     {
+      "source": "907100",
+      "start": 87.33,
+      "seconds": 1.5,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.8
+     }
+    ]
+   ],
+   "last": [
+    {
+     "source": "693656",
+     "start": 51.1,
+     "seconds": 3.9,
+     "filter": "volume=-6dB,adeclip,lowpass=f=2500,lowpass=f=2500",
+     "fade": 2.5,
+     "at": 0.12,
+     "gain_db": 3
+    }
+   ]
+  },
+  {
+   "name": "range",
+   "role": "ac130u-gun25-burst",
+   "note": "A Marine LAV-25 on a range, every shot with its own rolling echo: it roars",
+   "rounds": 45,
+   "per_second": 30,
+   "beside": [
+    15,
+    1
+   ],
+   "shots": [
+    [
+     {
+      "source": "693656",
+      "start": 50.975,
+      "seconds": 0.3,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.2
+     },
+     {
+      "source": "693656",
+      "start": 50.975,
+      "seconds": 4.0,
+      "filter": "volume=-6dB,adeclip,lowpass=f=2500,lowpass=f=2500",
+      "fade": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "name": "charleston-1",
+   "role": "ac130u-gun40-long",
+   "note": "a real 57 mm Bofors, the 40 mm's bigger relative, USS Charleston: the whole shot and its long ring",
+   "rounds": 1,
+   "per_second": 1.6667,
+   "beside": [
+    4
+   ],
+   "over_db": 0,
+   "shots": [
+    [
+     {
+      "source": "806414",
+      "start": 6.78,
+      "seconds": 3.0,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 1.5
+     }
+    ]
+   ]
+  },
+  {
+   "name": "charleston-2",
+   "role": "ac130u-gun40-long",
+   "note": "a real 57 mm Bofors, the 40 mm's bigger relative, USS Charleston: another shot, to where the recording ends",
+   "rounds": 1,
+   "per_second": 1.6667,
+   "beside": [
+    4
+   ],
+   "over_db": 0,
+   "shots": [
+    [
+     {
+      "source": "806414",
+      "start": 13.7,
+      "seconds": 1.48,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "name": "montgomery-ring",
+   "role": "ac130u-gun40-long",
+   "note": "Built: a close 57 mm Bofors shot from USS Montgomery, with USS Charleston's ring behind it",
+   "rounds": 1,
+   "per_second": 1.6667,
+   "beside": [
+    4
+   ],
+   "over_db": 2,
+   "shots": [
+    [
+     {
+      "source": "612573",
+      "start": 39.88,
+      "seconds": 0.3,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.18
+     },
+     {
+      "source": "806414",
+      "start": 6.95,
+      "seconds": 2.8,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 1.5,
+      "at": 0.08,
+      "gain_db": -3
+     }
+    ]
+   ]
+  },
+  {
+   "name": "range-lowered",
+   "role": "ac130u-gun40-long",
+   "note": "Built: a Marine LAV-25's 25 mm shot and its rolling echo, lowered by a quarter to sound bigger",
+   "rounds": 1,
+   "per_second": 1.6667,
+   "beside": [
+    4
+   ],
+   "over_db": 2,
+   "shots": [
+    [
+     {
+      "source": "693656",
+      "start": 50.975,
+      "seconds": 0.3,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 0.2,
+      "lower": 0.75
+     },
+     {
+      "source": "693656",
+      "start": 50.975,
+      "seconds": 2.8,
+      "filter": "volume=-6dB,adeclip,lowpass=f=2500,lowpass=f=2500",
+      "fade": 1.8,
+      "lower": 0.75
+     }
+    ]
+   ]
+  },
+  {
+   "name": "lincoln-lowered",
+   "role": "ac130u-gun40-long",
+   "note": "Built: USS Abraham Lincoln's 25 mm shot, lowered by a third: clean and dry",
+   "rounds": 1,
+   "per_second": 1.6667,
+   "beside": [
+    4
+   ],
+   "over_db": 2,
+   "shots": [
+    [
+     {
+      "source": "907100",
+      "start": 84.75,
+      "seconds": 1.45,
+      "filter": "volume=-6dB,adeclip",
+      "fade": 1.2,
+      "lower": 0.67
+     }
+    ]
+   ]
+  }
  ]
 }

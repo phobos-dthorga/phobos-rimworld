@@ -251,8 +251,8 @@ and doors are the C-27J's.
 | S277 | In flight (loop) | XML | Three recordings made aboard; heard from the ground, and in the cabin from the world map (agent's choice) |
 | S278 | Engine start | XML | One propeller turning from standstill |
 | S279 | 105 mm side gun | XML | Two recordings of an M119 howitzer, one at random; dry. 3 dB over the game's mortar (agent's choice) |
-| S280 | 40 mm side gun | XML | **Not built**: the first cuts were refused as too short; new ones wait on the Picks page |
-| S281 | 25 mm side gun | XML | **Not built**: as S280 |
+| S280 | 40 mm side gun | XML | **Not built**: the first cuts were refused as too short; five new ones, 1.5 to 3.7 s, wait on the Picks page |
+| S281 | 25 mm side gun | XML | **Not built**: as S280; six whole bursts built from real single shots, 2.9 to 5.5 s. The four without a long echo can play shot by shot (`maxVoices` 12, so a shot rings for 0.4 s before the game cuts it); the two with one need one sound for the whole burst, a small Framework change |
 
 ### Thane tractors (`Phobos_TractorT60Standard` and `T60F`, `T130Standard` and `T130RC`, the T400 to come; D'thorga Farming)
 

@@ -142,6 +142,15 @@ class DatasetTests(unittest.TestCase):
         self.assertIsNone(recordings.dataset_refusal(self.record(), []))
         self.assertIsNone(recordings.dataset_refusal(self.record(licence='CC0 1.0'), []))
 
+    def test_a_burst_fires_its_shots_in_turn_and_each_rings_on(self):
+        mixed = recordings.mix_burst([[1.0] * 30, [2.0] * 30], rounds=3, per_second=10, rate=100)
+        self.assertEqual(len(mixed), 50)
+        self.assertEqual([mixed[5], mixed[15], mixed[25], mixed[35], mixed[45]], [1.0, 3.0, 4.0, 3.0, 1.0])
+
+    def test_a_burst_with_few_voices_cuts_its_oldest_shots_and_leaves_its_echo_once(self):
+        mixed = recordings.mix_burst([[1.0] * 30], rounds=3, per_second=10, rate=100, voices=1, last=[5.0] * 40)
+        self.assertEqual([mixed[5], mixed[15], mixed[25], mixed[55]], [1.0, 1.0, 6.0, 5.0])
+
     def test_cc_by_never_trains(self):
         self.assertIn('licence', recordings.dataset_refusal(self.record(licence='CC BY 4.0'), []))
 

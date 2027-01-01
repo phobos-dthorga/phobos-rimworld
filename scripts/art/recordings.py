@@ -23,6 +23,9 @@ build (20 Nov 2026, the Thane T400): a manifest's "builds" make a candidate from
 (pitch and speed together, as a slower, bigger engine) and mixed at a gain, for a machine no open recording exists of. Its record
 credits every source it uses and says it was built, a simplification.
 
+bursts (1 Jan 2027, the AC-130U's guns): a manifest's "bursts" fire real single shots one after another at a gun's own rate, for a gun whose
+whole burst no open recording holds, each shot ringing on under the next. Offer the owner these, not only the one shot.
+
 dataset (20 Dec 2026, the sound LoRA pilot, docs/development/sound-lora-pilot.md): a dataset manifest
 (assets/phobos-sounds/lora/<name>.json) names cuts already made by cut, each with a caption and an optional ffmpeg repair, and
 writes them as a training set for Stability's train_lora.py: each clip as FLAC beside a same-named .txt caption (the trigger word
@@ -210,6 +213,85 @@ def build(manifest_path):
         print(f'built {out.name}')
 
 
+def burst_times(rounds, per_second):
+    """When each round of a burst is fired, in seconds from its start."""
+    return [i / float(per_second) for i in range(int(rounds))]
+
+
+def mix_burst(shots, rounds, per_second, rate, voices=0, last=None):
+    """One burst as samples: the shots (mono arrays) fired in turn, each ringing on under those after it. With `voices`, a round falls
+    silent when that many later ones have begun, as the game cuts the oldest when a sound reaches its maxVoices. `last` is added once,
+    with the last round: the echo a burst leaves behind it. Game-free, so it is tested."""
+    import numpy as np  # noqa: PLC0415  (only for bursts)
+    times = burst_times(rounds, per_second)
+    placed = []
+    for i, when in enumerate(times):
+        shot = shots[i % len(shots)]
+        if voices and i + voices < len(times):
+            shot = shot[:int(round((times[i + voices] - when) * rate))]
+        placed.append((int(round(when * rate)), shot))
+    if last is not None:
+        placed.append((int(round(times[-1] * rate)), last))
+    out = np.zeros(max(start + len(shot) for start, shot in placed), dtype=np.float64)
+    for start, shot in placed:
+        out[start:start + len(shot)] += shot
+    return out
+
+
+def shot_samples(exe, folder, layers, rate=48000):
+    """One shot as samples: its layers (source, start, seconds, and where wanted filter, lower, gain_db, at, fade), mixed. `fade` is how
+    long the end takes to die away, so the background behind a tail does not stop dead; `at` is when a layer comes in."""
+    import numpy as np  # noqa: PLC0415
+    parts = []
+    for layer in layers:
+        path = folder / 'audio' / f'{layer["source"]}.flac'
+        chain = ['aformat=channel_layouts=mono'] + ([layer['filter']] if layer.get('filter') else [])
+        if float(layer.get('lower', 1)) != 1:
+            chain.append(f'aresample={rate},asetrate={int(rate * float(layer["lower"]))}')
+        chain += [f'aresample={rate}', f'volume={float(layer.get("gain_db", 0))}dB']
+        raw = subprocess.run([exe, '-v', 'error', '-ss', str(layer['start']), '-t', str(layer['seconds']), '-i', str(path), '-af', ','.join(chain),
+                              '-f', 'f32le', '-ac', '1', '-ar', str(rate), '-'], capture_output=True, check=True).stdout
+        samples = np.frombuffer(raw, np.float32).astype(np.float64)
+        start = min(len(samples), int(rate * 0.003))
+        samples[:start] *= np.linspace(0, 1, start)
+        end = min(len(samples), int(rate * float(layer.get('fade', 0.02))))
+        samples[len(samples) - end:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, end))
+        parts.append((int(rate * float(layer.get('at', 0))), samples))
+    out = np.zeros(max(at + len(samples) for at, samples in parts))
+    for at, samples in parts:
+        out[at:at + len(samples)] += samples
+    return out
+
+
+def bursts(manifest_path):
+    """A manifest's "bursts": a gun's shots fired one after another at its own rate, from real single shots, for a gun whose whole burst no
+    open recording holds (1 Jan 2027, the AC-130U's 25 mm Gatling). Each item's "beside" are other counts of rounds to hear next to it."""
+    manifest = json.loads(Path(manifest_path).read_text(encoding='utf-8'))
+    exe, folder, rate = find_ffmpeg(), set_folder(manifest), 48000
+    for item in manifest.get('bursts', []):
+        layers = [layer for shot in item['shots'] for layer in shot] + item.get('last', [])
+        missing = [layer['source'] for layer in layers if not (folder / 'audio' / f'{layer["source"]}.flac').is_file()]
+        if missing:
+            print(f'{item["name"]}: skipped, {missing[0]} is missing (run fetch first)')
+            continue
+        shots = [shot_samples(exe, folder, shot) for shot in item['shots']]
+        last = shot_samples(exe, folder, item['last']) if item.get('last') else None
+        out = folder / 'candidates' / item['role'] / f'{item["role"]}-{item["name"]}.flac'
+        (out.parent / 'beside').mkdir(parents=True, exist_ok=True)
+        takes = [(out, item['rounds'])] + [(out.parent / 'beside' / f'{out.stem}-{rounds}.flac', rounds) for rounds in item.get('beside', [])]
+        for path, rounds in takes:
+            mixed = mix_burst(shots, rounds, item['per_second'], rate, int(item.get('voices', 0)), last)
+            mixed = mixed * (10 ** (float(item.get('over_db', 3)) / 20) / max(abs(mixed).max(), 1e-9))
+            subprocess.run([exe, '-v', 'error', '-y', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-', '-af',
+                            'alimiter=level=0:limit=0.85:attack=1:release=60', '-c:a', 'flac', str(path)],
+                           input=mixed.astype('<f4').tobytes(), check=True)
+            print(f'built {path.name}: {len(mixed) / rate:.1f} s')
+        record = {**build_record(manifest, {**item, 'layers': layers, 'seconds': round(len(mix_burst(
+            shots, item['rounds'], item['per_second'], rate, int(item.get('voices', 0)), last)) / rate, 2)}),
+                  'rounds': item['rounds'], 'per_second': item['per_second'], 'voices': int(item.get('voices', 0))}
+        out.with_suffix('.json').write_text(json.dumps(record, indent=1, ensure_ascii=False), encoding='utf-8')
+
+
 def cut(manifest_path):
     manifest = json.loads(Path(manifest_path).read_text(encoding='utf-8'))
     exe = find_ffmpeg()
@@ -292,7 +374,7 @@ def dataset(manifest_path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    parser.add_argument('command', choices=('fetch', 'import', 'cut', 'build', 'dataset'))
+    parser.add_argument('command', choices=('fetch', 'import', 'cut', 'build', 'bursts', 'dataset'))
     parser.add_argument('manifest')
     parser.add_argument('--record', action='store_true', help='fetch: write each file\'s SHA-256 into the manifest')
     args = parser.parse_args(argv)
@@ -302,6 +384,8 @@ def main(argv=None):
         import_local(args.manifest, args.record)
     elif args.command == 'build':
         build(args.manifest)
+    elif args.command == 'bursts':
+        bursts(args.manifest)
     elif args.command == 'dataset':
         dataset(args.manifest)
     else:
