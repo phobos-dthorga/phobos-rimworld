@@ -421,6 +421,14 @@ class ExportLevelTests(unittest.TestCase):
         # No ffmpeg is needed: a span in the spec is used as it stands, without measuring the master.
         self.assertEqual(export_sound.loop_span(None, None, {'span': [1.5, 6.2]}), (1.5, 6.2))
 
+    def test_only_takes_names_and_patterns(self):
+        self.assertTrue(export_sound.wanted('AC130UTaxi', ['OspreyLanding', 'AC130U*']))
+        self.assertFalse(export_sound.wanted('ClutchSlip', ['OspreyLanding', 'AC130U*']))
+
+    def test_a_numbered_take_of_an_engine_loop_is_one_too(self):
+        self.assertTrue(export_sound.is_engine_loop('OspreyEngineIdle4'))
+        self.assertFalse(export_sound.is_engine_loop('OspreyLanding2'))
+
     def test_a_rerun_leaves_unchanged_sounds_alone(self):
         exports = Path(ROOT, 'assets', 'phobos-sounds', 'exports.json')
         spec = json.loads(exports.read_text(encoding='utf-8'))['exports'][0]

@@ -11,7 +11,7 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.211.1, built 1 January 2027 for House D'thorga.
+Version 0.212.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -151,6 +151,23 @@ This mod has no settings of its own. Its vehicles use **D'thorga Framework's** v
 | D'thorga sounds volume | 100% | Every sound here, down to silent |
 
 Every other vehicle setting is in [D'thorga Framework's README](../PhobosFramework/README.md#settings).
+
+## Credits for the real recordings
+
+The Osprey, the Spartan and the Spooky II use sounds cut from public-domain videos on [DVIDS](https://www.dvidshub.net), the US
+military's media service. Thank you to those who recorded them:
+
+- **V-22 Osprey**: Sgt. Daniel Childs ([1011671](https://www.dvidshub.net/video/1011671)), Lance Cpl. Joshua Chacon
+  ([403034](https://www.dvidshub.net/video/403034)), Cpl. Eric Ramirez ([903486](https://www.dvidshub.net/video/903486)), Lance Cpl. Brooke
+  Pedersen and Lance Cpl. Madison Luciano ([978528](https://www.dvidshub.net/video/978528)), and Airman 1st Class Hannah Strobel
+  ([736106](https://www.dvidshub.net/video/736106)).
+- **AC-130U Spooky II**: Staff Sgt. Cory Boatwright ([107113](https://www.dvidshub.net/video/107113)) and Richard Kaulfers
+  ([842045](https://www.dvidshub.net/video/842045)); her 105 mm gun, Sgt. 1st Class Shane Smith
+  ([929233](https://www.dvidshub.net/video/929233)) and Sgt. Bob Yarbrough ([307525](https://www.dvidshub.net/video/307525)).
+- **C-27J Spartan**: Sgt. 1st Class W. Michael Houk ([130803](https://www.dvidshub.net/video/130803)) and Staff Sgt. Steven Engle
+  ([140398](https://www.dvidshub.net/video/140398)).
+
+The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement.
 
 ## More
 

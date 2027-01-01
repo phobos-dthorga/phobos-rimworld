@@ -1,7 +1,7 @@
 # Sound catalogue: every sound we need, now and planned (10 Nov 2026)
 
-**Status (30 Dec 2026):** kept current: the register of every sound's number (S1 onwards), what it is for and where it came from.
-**Built:** 232 sounds in the export list, among them every vehicle's voice, the medical machines, the radio and the aircraft.
+**Status (1 Jan 2027):** kept current: the register of every sound's number (S1 onwards), what it is for and where it came from.
+**Built:** 263 sounds in the export list, among them every vehicle's voice, the medical machines, the radio and the aircraft.
 **Not built:** sounds of features not made yet, such as the Crawler's later fittings and ventilation. **Waits on:** those
 features.
 
@@ -203,9 +203,9 @@ Osprey holds nearly steady.
 
 | ID | Sound | Hook | Note |
 | --- | --- | --- | --- |
-| S130 | Engines and proprotors idling (loop) | XML | Real recording (USNS Mercy, on deck at night) |
-| S131 | Working hard (loop) | XML | Real recording (an air show pass) |
-| S132 | Coming in to land (22 s) | Code | Real recording; played as a descent or rolling landing begins on our own flight |
+| S130 | Engines and proprotors idling (loop) | XML | Four real recordings, fading from one to the next every 24 to 40 seconds (Vehicles 0.212.0: the owner's picks of 1 Jan 2027, in place of USNS Mercy's) |
+| S131 | Working hard (loop) | XML | Five real recordings, in the same way: the air show pass and four picked with the idle |
+| S132 | Coming in to land (22 and 24 s) | Code | One of two real recordings, in snow and in dust (Vehicles 0.212.0); played as a descent or rolling landing begins on our own flight |
 | S133 | Engine start | XML | Generated |
 | S134 | Engine shutdown | XML | Generated |
 | S135 | Cargo ramp | XML | Generated; as cargo goes in or out |
@@ -235,6 +235,24 @@ clean but for one try's strong highs. The export refuses a clip or a whine, so a
 | S160 | Crew door | XML | **Shipped** (Vehicles 0.127.0): generated, try 171, as people board or leave |
 | S161 | Taxiing (loop) | Code | **Shipped** (Vehicles 0.129.0, Framework 0.331.0's taxiSound): the owner's pick, a real recording (DVIDS 130803), in place of the engine loops while it moves on the ground |
 | S162 | Inside the cabin in flight (loop) | Code | **Shipped** (Vehicles 0.129.0, Framework 0.331.0's cabinSound): the owner's pick, a real recording (DVIDS 140398), on the camera while the player follows it on the world map |
+
+### AC-130U Spooky II (`Phobos_AC130U`; four T56 turboprops, four-bladed propellers)
+
+**Shipped in D'thorga Vehicles 0.212.0**: the owner's picks of 1 Jan 2027, all real recordings (`assets/phobos-sounds/recordings/ac130u.json`:
+a real AC-130U, and a C-130H with the same engines and propellers). The propellers beat at 66 to 68 Hz in them, so no pitch is mapped. Where
+several were picked, each loops for 24 to 40 seconds and fades into another over two, which the game does at equal power. Engine stop, ramp
+and doors are the C-27J's.
+
+| ID | Sound | Hook | Note |
+| --- | --- | --- | --- |
+| S274 | Engines idling (loop) | XML | Four recordings |
+| S275 | Engines at take-off power (loop) | XML | Her own take-off run, heard from the flight deck |
+| S276 | Taxiing (loop) | XML | A C-130H taxiing past |
+| S277 | In flight (loop) | XML | Three recordings made aboard; heard from the ground, and in the cabin from the world map (agent's choice) |
+| S278 | Engine start | XML | One propeller turning from standstill |
+| S279 | 105 mm side gun | XML | Two recordings of an M119 howitzer, one at random; dry. 3 dB over the game's mortar (agent's choice) |
+| S280 | 40 mm side gun | XML | **Not built**: the first cuts were refused as too short; new ones wait on the Picks page |
+| S281 | 25 mm side gun | XML | **Not built**: as S280 |
 
 ### Thane tractors (`Phobos_TractorT60Standard` and `T60F`, `T130Standard` and `T130RC`, the T400 to come; D'thorga Farming)
 

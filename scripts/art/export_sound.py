@@ -24,11 +24,12 @@ endorsement, in place of the model and prompt a generated sound's record gives. 
 record says "kind": "synthesis") names the script and what it was modelled on instead.
 
     python scripts/art/export_sound.py assets/phobos-sounds/exports.json
-    python scripts/art/export_sound.py assets/phobos-sounds/exports.json --only ConcentratorHum
+    python scripts/art/export_sound.py assets/phobos-sounds/exports.json --only ConcentratorHum "AC130U*"
     python scripts/art/export_sound.py assets/phobos-sounds/exports.json --check
 """
 import argparse
 import datetime as _dt
+import fnmatch
 import hashlib
 import json
 import math
@@ -330,6 +331,16 @@ def export_one(exe, spec, generated, game):
     return entry
 
 
+def wanted(name, patterns):
+    """Whether --only asks for this sound: by its name, or by a pattern such as AC130U*."""
+    return any(fnmatch.fnmatchcase(name, pattern) for pattern in patterns)
+
+
+def is_engine_loop(name):
+    """Whether an export is an engine loop, or a numbered take of one (EngineIdle, EngineIdle2)."""
+    return name.rstrip('0123456789').endswith(ENGINE_LOOPS)
+
+
 def refusals(spec, entry):
     """Why an exported sound may not ship: its serious flags, and a loop that is too short."""
     short = too_short(spec, entry['result'].get('seconds'))
@@ -379,7 +390,7 @@ def sounddef_problems(specs, defs):
         for name, sub in playing:
             if sub['volume'] != (float(spec['volume']), float(spec['volume'])):
                 problems.append(f'{spec["name"]}: {name} plays it at volume {sub["volume"][0]:g}, but it was levelled through {spec["volume"]}')
-        if not spec['name'].endswith(ENGINE_LOOPS):
+        if not is_engine_loop(spec['name']):
             continue
         if spec['reference'] != PARKED_GENERATOR or spec.get('offset_db', 0) <= 0:
             problems.append(f'{spec["name"]}: a vehicle engine loop sits above the game\'s parked generator; level it against {PARKED_GENERATOR} '
@@ -394,7 +405,8 @@ def sounddef_problems(specs, defs):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('exports', help='the exports file, such as assets/phobos-sounds/exports.json')
-    parser.add_argument('--only', help='export only the sound with this name')
+    parser.add_argument('--only', nargs='+', metavar='NAME', help='export only the sounds with these names or patterns (AC130U*); name your own, as '
+                        'without it every sound whose spec or master changed is made again')
     parser.add_argument('--check', action='store_true', help='verify the exported files against their records')
     parser.add_argument('--force', action='store_true', help='remake every file, and write one even when its flags would refuse it')
     args = parser.parse_args(argv)
@@ -414,16 +426,20 @@ def main(argv=None):
     generated = exports_path.parent / 'generated'
     refused = []
     for spec in specs:
-        if args.only and spec['name'] != args.only:
+        if args.only and not wanted(spec['name'], args.only):
             continue
         if not args.force and unchanged(spec, records.get(spec['name']), master_of(spec, generated)):
             print(f'{spec["name"]}: unchanged, left as it is')
             continue
+        target = ROOT / spec['target']
+        files = [target, art_paths.record_path(target.with_name(target.name + '.record.md'), make=False)]
+        before = [path.read_bytes() if path.is_file() else None for path in files]
         entry = export_one(exe, spec, generated, game)
         bad = refusals(spec, entry)
         if bad and not args.force:
-            (ROOT / spec['target']).unlink()
-            art_paths.record_path((ROOT / spec['target']).with_name(Path(spec['target']).name + '.record.md'), make=False).unlink()
+            # What shipped before a refused export stays (1 Jan 2027: a refusal had taken a shipped sound out of the mod).
+            for path, old in zip(files, before):
+                path.unlink() if old is None else path.write_bytes(old)
             refused.append(f'{spec["name"]}: refused, flagged {", ".join(bad)}')
             continue
         records[spec['name']] = entry

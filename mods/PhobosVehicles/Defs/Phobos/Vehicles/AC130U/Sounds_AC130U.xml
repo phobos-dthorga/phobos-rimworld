@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The AC-130U Spooky II's own voice (D'thorga Vehicles 0.212.0; docs/development/art-and-sound/sound-catalogue.md, S274 to S279; slice gs-s7). The
+       owner's picks of 1 Jan 2027 on the Picks page, every one a real recording from public-domain DVIDS videos: an AC-130U itself, and a C-130H with
+       the same engines and four-bladed propellers (each sound file's record names its video and credits it). Levelled by scripts/art/export_sound.py.
+       The loops are played by D'thorga Framework from PhobosEngineSoundExtension on the VehicleDef, and carry no pitch mapping: the recordings beat at
+       the real propellers' 66 to 68 Hz, which a turboprop holds nearly steady.
+
+       Where several recordings were picked, each loops for 24 to 40 seconds, then fades into another over two (agent's figures): the join inside a loop
+       is the export's, and a change of recording is never a cut. Her engine stop, ramp and doors are the C-27J's: no recording was found. -->
+  <SoundDef>
+    <!-- Engines idling: the AC-130U parked with its engines running (DVIDS 107113), and a C-130H taxiing close by (842045). -->
+    <defName>PhobosVehicles_AC130UEngineIdle</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/EngineIdle</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/EngineIdle2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/EngineIdle3</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/EngineIdle4</clipPath>
+          </li>
+        </grains>
+        <volumeRange>21</volumeRange>
+        <distRange>25~70</distRange>
+        <sustainLoopDurationRange>24~40</sustainLoopDurationRange>
+        <sustainIntervalRange>-2~-2</sustainIntervalRange>
+        <sustainAttack>2</sustainAttack>
+        <sustainRelease>2</sustainRelease>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>PhobosEngineLoad</inParamName>
+              <defaultValue>0</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                  <li>(0,1)</li>
+                  <li>(1,0.35)</li>
+              </points>
+            </curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+  <SoundDef>
+    <!-- Take-off power: the AC-130U's own take-off run, heard from its flight deck (DVIDS 107113). -->
+    <defName>PhobosVehicles_AC130UEngineLoad</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/EngineLoad</clipPath>
+          </li>
+        </grains>
+        <volumeRange>21</volumeRange>
+        <distRange>25~70</distRange>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>PhobosEngineLoad</inParamName>
+              <defaultValue>0</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                  <li>(0,0.25)</li>
+                  <li>(1,1)</li>
+              </points>
+            </curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+  <SoundDef>
+    <!-- Taxiing: a C-130H taxiing past (DVIDS 842045). Played in place of the engine loops while she moves on the ground. -->
+    <defName>PhobosVehicles_AC130UTaxi</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Taxi</clipPath>
+          </li>
+        </grains>
+        <volumeRange>21</volumeRange>
+        <distRange>25~70</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+  <SoundDef>
+    <!-- In the air, heard from the ground: the AC-130U in flight (DVIDS 107113). Played in place of the engine loops once she is off the ground. -->
+    <defName>PhobosVehicles_AC130UAloft</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Cruise</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Cruise2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Cruise3</clipPath>
+          </li>
+        </grains>
+        <volumeRange>21</volumeRange>
+        <distRange>30~90</distRange>
+        <sustainLoopDurationRange>24~40</sustainLoopDurationRange>
+        <sustainIntervalRange>-2~-2</sustainIntervalRange>
+        <sustainAttack>2</sustainAttack>
+        <sustainRelease>2</sustainRelease>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+  <SoundDef>
+    <!-- Inside her in flight: the same three, which were recorded aboard. Played on the camera while the player follows her between tiles on the world map. -->
+    <defName>PhobosVehicles_AC130UCabin</defName>
+    <sustain>True</sustain>
+    <context>Any</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Cruise</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Cruise2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Cruise3</clipPath>
+          </li>
+        </grains>
+        <volumeRange>21</volumeRange>
+        <sustainLoopDurationRange>24~40</sustainLoopDurationRange>
+        <sustainIntervalRange>-2~-2</sustainIntervalRange>
+        <sustainAttack>2</sustainAttack>
+        <sustainRelease>2</sustainRelease>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+  <SoundDef>
+    <!-- Engine start: one of the AC-130U's propellers turning from standstill (DVIDS 107113). -->
+    <defName>PhobosVehicles_AC130UEngineStart</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/EngineStart</clipPath>
+          </li>
+        </grains>
+        <volumeRange>21</volumeRange>
+        <distRange>25~70</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+  <SoundDef>
+    <!-- The 105 mm side gun: a real field howitzer of the same calibre, the Army's M119 (DVIDS 929233 and 307525), one of the two at random. Dry, with no echo added. -->
+    <defName>PhobosVehicles_AC130UGun105</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Gun105</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/AC130U/Gun1052</clipPath>
+          </li>
+        </grains>
+        <volumeRange>100</volumeRange>
+        <distRange>25~70</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+</Defs>

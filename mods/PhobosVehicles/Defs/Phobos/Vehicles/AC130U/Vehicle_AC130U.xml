@@ -862,14 +862,14 @@
       <li Class="Phobos.VehicleSystems.PhobosVehicleCabinExtension">
         <climateControl>true</climateControl>
       </li>
-      <!-- The C-27J's voice until she has her own (slice gs-s7), at one pitch, a little lower for her older engines [A]. -->
+      <!-- Her own voice (slice gs-s7; Sounds_AC130U.xml), at the recordings' own pitch. -->
       <li Class="Phobos.VehicleSystems.PhobosEngineSoundExtension">
-        <idleSound>PhobosVehicles_C27JEngineIdle</idleSound>
-        <loadSound>PhobosVehicles_C27JEngineLoad</loadSound>
-        <aloftSound>PhobosVehicles_C27JAloft</aloftSound>
-        <taxiSound>PhobosVehicles_C27JTaxi</taxiSound>
-        <idlePitch>0.9</idlePitch>
-        <ratedPitch>0.9</ratedPitch>
+        <idleSound>PhobosVehicles_AC130UEngineIdle</idleSound>
+        <loadSound>PhobosVehicles_AC130UEngineLoad</loadSound>
+        <aloftSound>PhobosVehicles_AC130UAloft</aloftSound>
+        <taxiSound>PhobosVehicles_AC130UTaxi</taxiSound>
+        <idlePitch>1</idlePitch>
+        <ratedPitch>1</ratedPitch>
       </li>
       <li Class="Phobos.VehicleSystems.PhobosVehicleSoundsExtension">
         <sounds>
@@ -880,7 +880,7 @@
     <soundOneShotsOnEvent Inherit="False">
       <li>
         <key>IgnitionOn</key>
-        <value>PhobosVehicles_C27JEngineStart</value>
+        <value>PhobosVehicles_AC130UEngineStart</value>
       </li>
       <li>
         <key>IgnitionOff</key>

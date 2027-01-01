@@ -53,8 +53,8 @@
         <rotorDegreesPerTick>36</rotorDegreesPerTick>
         <rotorSpinUpSeconds>18</rotorSpinUpSeconds>
         <rotorRunDownSeconds>24</rotorRunDownSeconds>
-        <!-- The C-27J's cabin, until she has a voice of her own (slice gs-s7). -->
-        <cabinSound>PhobosVehicles_C27JCabin</cabinSound>
+        <!-- Her own, recorded aboard an AC-130U in flight (slice gs-s7). -->
+        <cabinSound>PhobosVehicles_AC130UCabin</cabinSound>
       </li>
     </value>
   </Operation>

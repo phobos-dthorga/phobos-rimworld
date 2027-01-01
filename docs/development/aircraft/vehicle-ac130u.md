@@ -1,8 +1,8 @@
 # The AC-130U Spooky II: design (29 Dec 2026)
 
-**Status (30 Dec 2026):** she flies, fires, sees at night and looks after herself. **Built:** the aircraft, her armour, thirteen seats, price, all her
+**Status (1 Jan 2027):** she flies, fires, sees at night and looks after herself. **Built:** the aircraft, her armour, thirteen seats, price, all her
 pictures and icons, her three guns, each an upgrade (`gs-s3`), her sensors (`gs-s4`), her defences (`gs-s5`), and the Ghostrider's fits (`gs-s6`): the 30 mm gun,
-the fire-control console, the wing bombs and the ramp missiles. **Not built:** her own sounds (`gs-s7`), which wait for the owner's picks, and the sketch `gs-s8`, for a go.
+the fire-control console, the wing bombs and the ramp missiles; and her engines' and 105 mm gun's own sounds (`gs-s7.1`). **Not built:** the 40 and 25 mm guns' sounds (`gs-s7.2`), for the owner's picks, and the sketch `gs-s8`.
 
 The owner, 29 Dec 2026, after flying the [C-27J](../archive/vehicle-c27j.md) as a gunship: "Then, I want to introduce the baddest one of them all. The Spook!"
 
@@ -375,7 +375,8 @@ Read on 30 Dec 2026 from search summaries, not page by page; open a page before 
     staged until the slice that makes each work, since the game loads every picture in a mod's folder.
   - **She leaves the factory in dark gunship grey** [O, card `ac130u-grey`, 29 Dec 2026]: her Def's `color` is (96, 103, 109). The player can repaint her.
 - **GS35. Her own sounds** [A]: four turboprops, and each gun's own voice. **Real recordings where possible** [O, 1 Jan 2027: "We've gotta change this then,
-  immediately", and real recordings as the better choice]. The sources, cuts and credits are in `assets/phobos-sounds/recordings/ac130u.json`, all public domain from DVIDS, and wait on the Picks page:
+  immediately", and real recordings as the better choice]. The sources, cuts and credits are in `assets/phobos-sounds/recordings/ac130u.json`, all public domain from DVIDS. **Her engines and the 105 mm shipped in D'thorga Vehicles 0.212.0** (`gs-s7.1`,
+  the owner's picks of 1 Jan 2027: [the catalogue](../art-and-sound/sound-catalogue.md), S274 to S279). The 40 and 25 mm were refused as "cut too short" and are cut again (`gs-s7.2`):
   - **Her engines**: a real AC-130U starting, idling and flying; a C-130H with the same four-bladed propellers for taxi and take-off. Both beat at 68 Hz, four blades at 1,020 rpm [our measurement].
   - **105 mm**: the Army's M119, a different howitzer of the same calibre; the one M102 video found was too muffled.
   - **25 mm**: single shots of the same 25 x 137 mm round from the M242 chain gun, repeated at her own gun's rate.
@@ -435,7 +436,7 @@ The tree, kept current from the Def: [AC-130U Spooky II](../vehicles/upgrade-tre
 - **She is a Transport to Vehicle Framework, not Combat.** Its own raids choose vehicles by that word (land vehicles only, today). `tests/test_ac130u_not_raided.py` holds that and three more ways a raider could
   get her: our raid flights, VehicleRaid's lists, the sky's traffic. **For the owner's switch (GS30)** a template entry is still to be written, in `gs-s8`.
 - **Two ammunition racks are parts of hers now**, empty until `gs-s3`: a part added later in the middle would shift every saved part after it.
-- **Sounds are the Spartan's**, a little lower, until `gs-s7`.
+- **Sounds were the Spartan's**, a little lower, until `gs-s7.1` (D'thorga Vehicles 0.212.0).
 - **The engine kit has its own icon** since D'thorga Vehicles 0.198.1 (try 4201, the owner's pick of 30 Dec 2026).
 - **No missile warner, flares or jammers yet**: all of GS19 but her armour came with [`gs-s5`](#as-built-keeping-her-alive-slice-gs-s5-30-dec-2026).
 
@@ -631,7 +632,7 @@ D'thorga Framework 0.1014.0 and D'thorga Vehicles 0.207.0 (GS25, GS38, GS40).
 | `gs-s4` | Her eyes: strike radar, heat camera, television, and being heard (GS14 to GS18) | **Built, 30 Dec 2026** ([as built](#as-built-her-eyes-slice-gs-s4-30-dec-2026)) |
 | `gs-s5` | Keeping her alive: her factory fit and the protection menu, but the spall liner, built in `gs-s2` (GS19 to GS21) | **Built, 30 Dec 2026** ([as built](#as-built-keeping-her-alive-slice-gs-s5-30-dec-2026)) |
 | `gs-s6` | The Ghostrider's fits: the 30 mm in place of both smaller guns [O], the fire-control console, wing bombs, ramp missiles (GS22 to GS25, GS37 to GS40) | **Built, 30 Dec 2026**, in four [pieces](#the-pieces) ([as built](#as-built-the-ghostriders-fits-slice-gs-s6-30-dec-2026)) |
-| `gs-s7` | Her own sounds (GS35) | `gs-s2`; the owner's picks |
+| `gs-s7` | Her own sounds (GS35): her engines and the 105 mm are built (`gs-s7.1`), the 40 and 25 mm are not (`gs-s7.2`) | `gs-s2`; the owner's picks |
 | `gs-s8` (sketch) | The laser, a burst barrel, a raid list entry the player must switch on [O], a friend's gunship, what a town keeps, firing on those who run (GS26, GS27, GS30 to GS33) | `fa-s7` |
 
 **Each build must also** mind the low loader's uncommitted draft (worktree `ll-build`), which shares `config/fitting-depth.json`, `config/test-evidence.json` and D'thorga Vehicles'

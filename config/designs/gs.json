@@ -209,10 +209,26 @@
       ],
       "go": {"date": "2027-01-01", "words": "We've gotta change this then, immediately."},
       "after": ["gs-s2"],
-      "waits": [
-        "the owner's picks of the real recordings (Picks page)"
-      ],
-      "rows": ["GS35"]
+      "rows": ["GS35"],
+      "pieces": [
+        {
+          "id": "gs-s7.1",
+          "name": "Her engines, in flight and in her cabin, and the 105 mm gun, from real recordings",
+          "rows": ["GS35"],
+          "tests": ["4450", "4451", "4452"],
+          "built": [
+            {"mod": "PhobosVehicles", "version": "0.212.0"}
+          ]
+        },
+        {
+          "id": "gs-s7.2",
+          "name": "The 40 mm and 25 mm guns, cut again so that each shot rings out",
+          "rows": ["GS35"],
+          "waits": [
+            "the owner's picks of the new cuts (Picks page: sound-ac130u-gun40-long and sound-ac130u-gun25-burst)"
+          ]
+        }
+      ]
     },
     {
       "id": "gs-s8",

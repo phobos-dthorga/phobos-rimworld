@@ -4,6 +4,27 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.212.0] - 2027-01-01 - Draft
+
+Real recordings for the AC-130U Spooky II and the V-22 Osprey: slice gs-s7.1 (docs/development/aircraft/vehicle-ac130u.md, GS35), the owner's picks of 1 Jan 2027. All are public-domain DVIDS videos, credited in the README; each sound's record under assets/records says how it was made. How loud each plays, how recordings take turns, and her cabin sound are the agent's choices. Her 40 mm and 25 mm guns wait for new cuts. No setting is added, removed or given a new default.
+
+### Added
+
+- **The AC-130U Spooky II has a voice of her own**: her engines start, idle, taxi, take off and cruise with real recordings of an AC-130U and of a C-130H with the same engines and propellers. Follow her on the world map and you hear the flight from inside her.
+- **Her 105 mm gun sounds like a real one**: one of two recordings of a 105 mm field howitzer, in place of the game's mortar. No echo is added, so a reverb mod can add its own.
+
+### Changed
+
+- **The V-22 Osprey sounds better**: four new recordings of it idling, four more of it working hard beside the one it had, and two of it landing. While it runs, one fades into another every half minute or so, so it never repeats the same few seconds for long.
+
+### Compatibility and limits
+
+- The Spooky II's engine stop, ramp and doors are still the C-27J's, as no recording was found. Her 25, 30 and 40 mm guns still use the game's sounds.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
 ## [0.211.1] - 2027-01-01 - Draft
 
 Older pictures cut out again from the same paintings: 30 of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.

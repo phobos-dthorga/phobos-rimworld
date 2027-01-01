@@ -1,14 +1,14 @@
 # EngineLoad.ogg
 
-**V-22 Osprey: engines and proprotors working hard (blended by load).** A real recording, not generated: cut from "America's Air Show 2025 B-Roll Day 1: MV-22B Osprey Demo" by Lance Cpl. Brooke Pedersen and Lance Cpl. Madison Luciano, US Marine Corps, https://www.dvidshub.net/video/978528, from 0.5 s for 8 s, then prepared by scripts/art/export_sound.py. Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line.
+**V-22 Osprey: engines and proprotors working hard (blended by load) (one of 5, in turn).** A real recording, not generated: cut from "LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll)" by Sgt. Daniel Childs, 24th Marine Expeditionary Unit, https://www.dvidshub.net/video/1011671, from 700 s for 8 s, then prepared by scripts/art/export_sound.py. Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line.
 
 The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement.
 
 | | |
 | --- | --- |
-| Picked by | the owner, 2026-11-19 |
-| Master | the art tools' working folder, recordings/osprey/candidates/osprey-labour/osprey-labour-978528-00005.flac (sha256 ee9bd31fef9a1db07508863e981834aafccc5bc39393958c5509fbcaa458eb78); the source video sha256 8fcdca052dcf6b620bcbd5dba89b047a69f8ac0f9be5811de250ed48ca626054 |
-| Made into | loop, mono, 44100 Hz, Ogg Vorbis quality 5; loop_span_s [0.2, 7.3697], loop_match 0.327, loop_crossfade_s 0.25, loop_curve equal power, loop_seam_dip_db 2.15, levelled_by loudness, to -13.94 LUFS, gain_db 10.4 |
-| Levelled against | the game's ChemfuelFiredGenerator_Ambience (effective -36.5 LUFS) +9 dB, through volume 21 |
-| Result | -15.5 LUFS, true peak -1.0 dBTP, 6.92 s; flags: none |
-| File | sha256 b4373b37e4cbf29849f18ab0fcad35862d83138f57e5b40e5019e3fbadd71bf5, made 2026-11-19 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
+| Picked by | the owner, 2027-01-01 |
+| Master | the art tools' working folder, recordings/osprey-3/candidates/osprey-better-labour/osprey-better-labour-1011671-07000.flac (sha256 99d2676a0709fb2706ddceec117238faff34d449e77731ff90986341d4c883ed); the source video sha256 da67bfde54ef5c4b8d961f9a624f3437b4c4a7eb634d1ca3566aab0480bd464b |
+| Made into | loop, mono, 44100 Hz, Ogg Vorbis quality 5; loop_span_s [0.2, 7.4043], loop_match 0.221, loop_crossfade_s 0.25, loop_curve equal power, loop_seam_dip_db 0.0, filter pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.359:attack=2:release=40:level=0, levelled_by loudness, to -15.44 LUFS, gain_db 6.9 |
+| Levelled against | the game's ChemfuelFiredGenerator_Ambience (effective -36.5 LUFS) +7.5 dB, through volume 21 |
+| Result | -15.9 LUFS, true peak -1.3 dBTP, 6.95 s; flags: none |
+| File | sha256 e26035829550728c9ad0362beadfcdc76e897125a36f12e8dc9cca515e10f9ed, made 2027-01-01 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |

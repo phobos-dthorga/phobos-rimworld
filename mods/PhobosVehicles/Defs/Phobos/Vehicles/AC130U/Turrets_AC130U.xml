@@ -159,7 +159,7 @@
     <minRange>6</minRange>
     <maxRange>65</maxRange>
     <projectile>Bullet_Shell_HighExplosive</projectile>
-    <shotSound>Mortar_LaunchA</shotSound>
+    <shotSound>PhobosVehicles_AC130UGun105</shotSound>
     <fireModes>
       <li>
         <label>Single shell</label>

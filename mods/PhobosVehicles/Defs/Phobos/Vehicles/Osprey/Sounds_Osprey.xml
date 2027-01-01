@@ -3,12 +3,14 @@
   <!-- The V-22 Osprey's own voice (D'thorga Vehicles 0.85.0; assets/phobos-vehicles/requests/osprey-night7-picks-record.md). The owner's
        picks of 19 Nov 2026: the idle, the working-hard loop and the landing are real recordings of the Osprey from public-domain DVIDS
        videos (each sound file's record names its video and credits it); the start, shutdown, ramp, crew door and fast rope are generated.
-       Levelled by scripts/art/export_sound.py against the game sound each export names. The engine loops are played by D'thorga Framework
+       Levelled by scripts/art/export_sound.py against the game sound each export names. The idle,
+       working-hard loop and landing were bettered by the owner's picks of 1 Jan 2027 (Vehicles 0.212.0). The engine loops are played by D'thorga Framework
        from PhobosEngineSoundExtension on the VehicleDef, which sets PhobosEngineLoad (0 to 1): these fade the idle out and the working-hard
        loop in. Unlike our trucks' loops they carry no pitch mapping: the recordings' rotor beat is the real proprotors' 411 rpm (the comb
        measured at 20.55 Hz), which a real Osprey holds nearly steady, so pitching it with engine speed would put it wrong. -->
   <SoundDef>
-    <!-- Engines and proprotors idling: a real recording, on deck at night (USNS Mercy). -->
+    <!-- Engines and proprotors idling: four real recordings (the owner's picks of 1 Jan 2027, in place of the first): two on USS Fort Lauderdale's deck
+         (DVIDS 1011671), one just landed in dust (403034), one on USS New York (903486). Each loops for 24 to 40 seconds, then fades into another. -->
     <defName>PhobosVehicles_OspreyEngineIdle</defName>
     <sustain>True</sustain>
     <context>MapOnly</context>
@@ -21,9 +23,22 @@
           <li Class="AudioGrain_Clip">
             <clipPath>Phobos/Vehicles/Osprey/EngineIdle</clipPath>
           </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/Osprey/EngineIdle2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/Osprey/EngineIdle3</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/Osprey/EngineIdle4</clipPath>
+          </li>
         </grains>
         <volumeRange>21</volumeRange>
         <distRange>25~70</distRange>
+        <sustainLoopDurationRange>24~40</sustainLoopDurationRange>
+        <sustainIntervalRange>-2~-2</sustainIntervalRange>
+        <sustainAttack>2</sustainAttack>
+        <sustainRelease>2</sustainRelease>
         <paramMappings>
           <li>
             <inParam Class="SoundParamSource_External">
@@ -47,7 +62,8 @@
     </modExtensions>
   </SoundDef>
   <SoundDef>
-    <!-- Working hard, a lift or climb: a real recording of a pass at an air show. -->
+    <!-- Working hard, a lift or climb: five real recordings (the owner's picks of 1 Jan 2027): three hovers over a ship's deck (DVIDS 1011671), a landing in
+         dust (403034), and the air show pass used since 0.85.0 (978528). Each loops for 24 to 40 seconds, then fades into another. -->
     <defName>PhobosVehicles_OspreyEngineLoad</defName>
     <sustain>True</sustain>
     <context>MapOnly</context>
@@ -60,9 +76,25 @@
           <li Class="AudioGrain_Clip">
             <clipPath>Phobos/Vehicles/Osprey/EngineLoad</clipPath>
           </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/Osprey/EngineLoad2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/Osprey/EngineLoad3</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/Osprey/EngineLoad4</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/Osprey/EngineLoad5</clipPath>
+          </li>
         </grains>
         <volumeRange>21</volumeRange>
         <distRange>25~70</distRange>
+        <sustainLoopDurationRange>24~40</sustainLoopDurationRange>
+        <sustainIntervalRange>-2~-2</sustainIntervalRange>
+        <sustainAttack>2</sustainAttack>
+        <sustainRelease>2</sustainRelease>
         <paramMappings>
           <li>
             <inParam Class="SoundParamSource_External">
@@ -86,7 +118,8 @@
     </modExtensions>
   </SoundDef>
   <SoundDef>
-    <!-- Coming in to land: a real recording of a night landing, played as the descent begins. -->
+    <!-- Coming in to land: one of two real recordings at random (the owner's picks of 1 Jan 2027), in snow (DVIDS 736106) and in dust (403034), played as
+         the descent begins. -->
     <defName>PhobosVehicles_OspreyLanding</defName>
     <context>MapOnly</context>
     <maxSimultaneous>1</maxSimultaneous>
@@ -95,6 +128,9 @@
         <grains>
           <li Class="AudioGrain_Clip">
             <clipPath>Phobos/Vehicles/Osprey/Landing</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Vehicles/Osprey/Landing2</clipPath>
           </li>
         </grains>
         <volumeRange>21</volumeRange>

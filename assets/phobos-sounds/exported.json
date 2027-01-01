@@ -5613,22 +5613,23 @@
   "OspreyEngineIdle": {
     "name": "OspreyEngineIdle",
     "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineIdle.ogg",
-    "sha256": "780ed681e9d07728f24b8bb4588f1ef97797c976309f35a0e8d9369fd49e4ac0",
-    "master_sha256": "f0734c5ace9545dc20a33e377d98453efdcd40c145225d7392c01df6b3c17b22",
-    "fingerprint": "4994424fa17cf6ca5cf29a85605269d714ed3491fec715df46f8e072612174ef",
-    "date": "2026-11-19",
+    "sha256": "5a144426066a923cafadc4f8484d826739256ee80999a4f68085b778f6c06e6a",
+    "master_sha256": "51ceb50ca1ab44841becab6892dad41be2a131944ce09c3e617d1f9b8cc82e82",
+    "fingerprint": "f8ef072b5055cf8fe4f47664adf53b2edc757cbe6c2970bc89e93141bbacf2f6",
+    "date": "2027-01-01",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
       "loop_span_s": [
         0.2,
-        7.7878
+        7.7941
       ],
-      "loop_match": 0.339,
-      "loop_crossfade_s": 0.5,
+      "loop_match": 0.209,
+      "loop_crossfade_s": 0.25,
       "loop_curve": "equal power",
-      "loop_seam_dip_db": 0.02,
+      "loop_seam_dip_db": 0.04,
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.299:attack=2:release=40:level=0",
       "levelled_by": "loudness, to -16.94 LUFS",
-      "gain_db": -3.14
+      "gain_db": 8.86
     },
     "reference": {
       "defName": "ChemfuelFiredGenerator_Ambience",
@@ -5645,44 +5646,43 @@
     },
     "result": {
       "lufs": -17.1,
-      "true_peak": -7.8,
-      "seconds": 7.09,
-      "flags": [
-        "highs"
-      ],
-      "seam_dip_db": 0.0,
+      "true_peak": -1.4,
+      "seconds": 7.34,
+      "flags": [],
+      "seam_dip_db": 0.16,
       "loop_gap_s": 0.0
     },
     "source": {
       "kind": "recording",
-      "source_page": "https://www.dvidshub.net/video/791592",
-      "source_title": "MV-22B Osprey Flight Operations Aboard USNS Mercy",
-      "credit": "Mass Communication Specialist 3rd Class Luke Cunningham, US Navy",
+      "source_page": "https://www.dvidshub.net/video/1011671",
+      "source_title": "LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll)",
+      "credit": "Sgt. Daniel Childs, 24th Marine Expeditionary Unit",
       "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
-      "source_sha256": "f46d3f1aa7d1a34117234cb1665543cf0efc327ba3c2b895655969a4bbf663e9",
-      "start": 80,
+      "source_sha256": "da67bfde54ef5c4b8d961f9a624f3437b4c4a7eb634d1ca3566aab0480bd464b",
+      "start": 724,
       "seconds": 8
     }
   },
   "OspreyEngineLoad": {
     "name": "OspreyEngineLoad",
     "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineLoad.ogg",
-    "sha256": "b4373b37e4cbf29849f18ab0fcad35862d83138f57e5b40e5019e3fbadd71bf5",
-    "master_sha256": "ee9bd31fef9a1db07508863e981834aafccc5bc39393958c5509fbcaa458eb78",
-    "fingerprint": "2fb6046c2abd66d559123cf43c0982b4f834aa38c00297b12f7a4801b8a7abec",
-    "date": "2026-11-19",
+    "sha256": "e26035829550728c9ad0362beadfcdc76e897125a36f12e8dc9cca515e10f9ed",
+    "master_sha256": "99d2676a0709fb2706ddceec117238faff34d449e77731ff90986341d4c883ed",
+    "fingerprint": "c7b4b7735f22ac133e920be60861cbe1e7de56588f587101cb21f038ad4d1ccb",
+    "date": "2027-01-01",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
       "loop_span_s": [
         0.2,
-        7.3697
+        7.4043
       ],
-      "loop_match": 0.327,
+      "loop_match": 0.221,
       "loop_crossfade_s": 0.25,
       "loop_curve": "equal power",
-      "loop_seam_dip_db": 2.15,
-      "levelled_by": "loudness, to -13.94 LUFS",
-      "gain_db": 10.4
+      "loop_seam_dip_db": 0.0,
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.359:attack=2:release=40:level=0",
+      "levelled_by": "loudness, to -15.44 LUFS",
+      "gain_db": 6.9
     },
     "reference": {
       "defName": "ChemfuelFiredGenerator_Ambience",
@@ -5698,35 +5698,36 @@
       "channels": 1
     },
     "result": {
-      "lufs": -15.5,
-      "true_peak": -1.0,
-      "seconds": 6.92,
+      "lufs": -15.9,
+      "true_peak": -1.3,
+      "seconds": 6.95,
       "flags": [],
-      "seam_dip_db": 2.27,
+      "seam_dip_db": 0.0,
       "loop_gap_s": 0.0
     },
     "source": {
       "kind": "recording",
-      "source_page": "https://www.dvidshub.net/video/978528",
-      "source_title": "America's Air Show 2025 B-Roll Day 1: MV-22B Osprey Demo",
-      "credit": "Lance Cpl. Brooke Pedersen and Lance Cpl. Madison Luciano, US Marine Corps",
+      "source_page": "https://www.dvidshub.net/video/1011671",
+      "source_title": "LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll)",
+      "credit": "Sgt. Daniel Childs, 24th Marine Expeditionary Unit",
       "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
-      "source_sha256": "8fcdca052dcf6b620bcbd5dba89b047a69f8ac0f9be5811de250ed48ca626054",
-      "start": 0.5,
+      "source_sha256": "da67bfde54ef5c4b8d961f9a624f3437b4c4a7eb634d1ca3566aab0480bd464b",
+      "start": 700,
       "seconds": 8
     }
   },
   "OspreyLanding": {
     "name": "OspreyLanding",
     "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/Landing.ogg",
-    "sha256": "58ba749cbf9e9b881b4a2190b58476321d9165b214233b9db7d3b60f84173112",
-    "master_sha256": "76faec1d2f8375d9b6082b81e9e803f199da7ab5223454db45a36469d56fa861",
-    "fingerprint": "16dc566745bb055ab69c42555989ef90a8b989c3f3a5b9bd835f0d3b7250d8a8",
-    "date": "2026-11-19",
+    "sha256": "4c0875b55b8a6320a2d5cbe8f48e38a220ffc26ed6d283f81f39e43f7a2d3b86",
+    "master_sha256": "0d8f389a047835a4b12350bb998ba90c109da4d484a322eb7a78b520dff53bb9",
+    "fingerprint": "49065926907713ae96b829544eafc50e9f7502e8ab57c976ae6f0f7d69aae60d",
+    "date": "2027-01-01",
     "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "processing": {
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.272:attack=2:release=40:level=0",
       "levelled_by": "loudness, to -16.94 LUFS",
-      "gain_db": -3.34
+      "gain_db": 10.06
     },
     "reference": {
       "defName": "ChemfuelFiredGenerator_Ambience",
@@ -5742,23 +5743,21 @@
       "channels": 1
     },
     "result": {
-      "lufs": -17.1,
-      "true_peak": -5.9,
+      "lufs": -17.0,
+      "true_peak": -0.8,
       "seconds": 22.0,
-      "flags": [
-        "highs"
-      ],
+      "flags": [],
       "seam_dip_db": null,
       "loop_gap_s": null
     },
     "source": {
       "kind": "recording",
-      "source_page": "https://www.dvidshub.net/video/791592",
-      "source_title": "MV-22B Osprey Flight Operations Aboard USNS Mercy",
-      "credit": "Mass Communication Specialist 3rd Class Luke Cunningham, US Navy",
+      "source_page": "https://www.dvidshub.net/video/736106",
+      "source_title": "CV-22 Osprey Take Offs at Emerald Warrior 20-1",
+      "credit": "Airman 1st Class Hannah Strobel, Air Force Special Operations Command",
       "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
-      "source_sha256": "f46d3f1aa7d1a34117234cb1665543cf0efc327ba3c2b895655969a4bbf663e9",
-      "start": 40,
+      "source_sha256": "26c33fcd023a58e7dd2d50d3ec9cf787e51db6cfea1a9ee805ade9e107642097",
+      "start": 4,
       "seconds": 22
     }
   },
@@ -11188,6 +11187,1026 @@
       "steps": 8,
       "cfg": 1.0,
       "prompt": "A very large steel gantry crane rolling slowly along rails outdoors: a low, heavy, even rumble of steel wheels on steel track, deep electric motors humming, the frame creaking softly now and then. Steady from start to end, no bell, no music, no voices. Not harsh, no squeal, no shrill high notes. Length: 12 seconds"
+    }
+  },
+  "OspreyEngineIdle2": {
+    "name": "OspreyEngineIdle2",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineIdle2.ogg",
+    "sha256": "b13fa1bf792e9df8c078140d8daff1b06b99461ee02e12e9fd1b8b0829e7313d",
+    "master_sha256": "05b90fe7c03a3d4ccc4f5391b7a974d3ab2dd1cc0fcc375fa1e46067c20e58f7",
+    "fingerprint": "07eb85e406c04f6d2d81282bfa5624d4ce45599f520e753c8ff4406d4a88f751",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.6093
+      ],
+      "loop_match": 0.133,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.49,
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.347:attack=2:release=40:level=0",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 7.66
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.1,
+      "true_peak": -1.3,
+      "seconds": 7.16,
+      "flags": [],
+      "seam_dip_db": 0.5,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/1011671",
+      "source_title": "LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll)",
+      "credit": "Sgt. Daniel Childs, 24th Marine Expeditionary Unit",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "da67bfde54ef5c4b8d961f9a624f3437b4c4a7eb634d1ca3566aab0480bd464b",
+      "start": 716,
+      "seconds": 8
+    }
+  },
+  "OspreyEngineIdle3": {
+    "name": "OspreyEngineIdle3",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineIdle3.ogg",
+    "sha256": "b2fc3e8d26079150b5d50293a944bb0462580fe032e723abcbcaf1f4201bccb6",
+    "master_sha256": "5a68934a8b17d4b15a16296db32bb5ee00aa1645eef98332abe724620540b8f8",
+    "fingerprint": "1fa7d907e53bb1411f6089f20e0c2d80c83ceb127aa0fd117e1c00f115208fea",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.3825
+      ],
+      "loop_match": 0.214,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.251:attack=2:release=40:level=0",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 10.76
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.1,
+      "true_peak": -1.0,
+      "seconds": 6.93,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/403034",
+      "source_title": "MV-22 Osprey Drop Off",
+      "credit": "Lance Cpl. Joshua Chacon, Marine Corps Installations Pacific",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "5ea115e12795d0f9f3a4a7287adf5ebb2400cbe43884b167f0eaba0cac3ae257",
+      "start": 124,
+      "seconds": 8
+    }
+  },
+  "OspreyEngineIdle4": {
+    "name": "OspreyEngineIdle4",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineIdle4.ogg",
+    "sha256": "b016260c0ed29c2eb5c7f3c7fa8c2245fcf8ab3e4d5b935ede99028dfd203f57",
+    "master_sha256": "864bab26d78fdb1c35e65e727a387854c7e379e619b3864e0652108b78207a7a",
+    "fingerprint": "c083711f82d1f0ae59eae935f1eb594a7b6a55b8532b91e33508d6a6ca298b80",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.6887
+      ],
+      "loop_match": 0.099,
+      "loop_crossfade_s": 0.75,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 16.06
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.1,
+      "true_peak": -3.3,
+      "seconds": 6.74,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/903486",
+      "source_title": "MV-22B Ospreys Landing on USS New York",
+      "credit": "Cpl. Eric Ramirez, II Marine Expeditionary Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "bb302077f1a288dea8ccff11d77d0200d22dff196062b4f008f583e1b59b73f0",
+      "start": 20,
+      "seconds": 8
+    }
+  },
+  "OspreyEngineLoad2": {
+    "name": "OspreyEngineLoad2",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineLoad2.ogg",
+    "sha256": "f9107a338419a28950a07349f25f9ee2c81e05fc8a7d175094c4bfb2fb208d3d",
+    "master_sha256": "e1d7102fe189d733fc3e694c317bfd629d8921ff5486f38d2e48a79a76425568",
+    "fingerprint": "028380aa7a031c3238ac219749c81a5f32a12b57e3959b6eda6944b8c51819ea",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.6351
+      ],
+      "loop_match": 0.224,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.320:attack=2:release=40:level=0",
+      "levelled_by": "loudness, to -15.44 LUFS",
+      "gain_db": 8.36
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -15.5,
+      "true_peak": -1.1,
+      "seconds": 7.19,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/403034",
+      "source_title": "MV-22 Osprey Drop Off",
+      "credit": "Lance Cpl. Joshua Chacon, Marine Corps Installations Pacific",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "5ea115e12795d0f9f3a4a7287adf5ebb2400cbe43884b167f0eaba0cac3ae257",
+      "start": 116,
+      "seconds": 8
+    }
+  },
+  "OspreyEngineLoad3": {
+    "name": "OspreyEngineLoad3",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineLoad3.ogg",
+    "sha256": "900e0a44d5bfbe0cce10e4b82911c43df27486770da42a3b6f5fd824edbd5936",
+    "master_sha256": "ee9bd31fef9a1db07508863e981834aafccc5bc39393958c5509fbcaa458eb78",
+    "fingerprint": "665d1353de8b9093e6cd5c8e8c914e55409bfa5943b425f3cc65b120eb8cc6d2",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.3697
+      ],
+      "loop_match": 0.327,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 2.15,
+      "levelled_by": "loudness, to -15.44 LUFS",
+      "gain_db": 10.36
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -15.5,
+      "true_peak": -1.0,
+      "seconds": 6.92,
+      "flags": [],
+      "seam_dip_db": 2.13,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/978528",
+      "source_title": "America's Air Show 2025 B-Roll Day 1: MV-22B Osprey Demo",
+      "credit": "Lance Cpl. Brooke Pedersen and Lance Cpl. Madison Luciano, US Marine Corps",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "8fcdca052dcf6b620bcbd5dba89b047a69f8ac0f9be5811de250ed48ca626054",
+      "start": 0.5,
+      "seconds": 8
+    }
+  },
+  "OspreyEngineLoad4": {
+    "name": "OspreyEngineLoad4",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineLoad4.ogg",
+    "sha256": "8a0c26a45aa5fc98f46c60c55e9afad9dea96a7f9216a851fb8a8b97380770b7",
+    "master_sha256": "0e4e2e02a8e940ace502205f6650a1cace52e464e339b33f85db8f640b74fcc4",
+    "fingerprint": "75b750787c52610aa308ec42b45379bb9e3e28f3b84c40e56eb79f15f6eb9235",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.7081
+      ],
+      "loop_match": 0.246,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.324:attack=2:release=40:level=0",
+      "levelled_by": "loudness, to -15.44 LUFS",
+      "gain_db": 7.86
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -15.5,
+      "true_peak": -1.6,
+      "seconds": 7.26,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/1011671",
+      "source_title": "LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll)",
+      "credit": "Sgt. Daniel Childs, 24th Marine Expeditionary Unit",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "da67bfde54ef5c4b8d961f9a624f3437b4c4a7eb634d1ca3566aab0480bd464b",
+      "start": 620,
+      "seconds": 8
+    }
+  },
+  "OspreyEngineLoad5": {
+    "name": "OspreyEngineLoad5",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/EngineLoad5.ogg",
+    "sha256": "dd922f02b9d9f68072d1bcdf282094f089bcda3f4196477e9f72857a837c5d93",
+    "master_sha256": "dfcf2edd73f0ad03c51c249d693035e9e939f09f8f209a9cd3fd4eb5c092cfd7",
+    "fingerprint": "86bea7d15e416e020785b14cd0eac9f801c6cc6412b7aa43e69284084e8482c4",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.4021
+      ],
+      "loop_match": 0.193,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.367:attack=2:release=40:level=0",
+      "levelled_by": "loudness, to -15.44 LUFS",
+      "gain_db": 6.96
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -15.6,
+      "true_peak": -1.5,
+      "seconds": 6.95,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/1011671",
+      "source_title": "LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll)",
+      "credit": "Sgt. Daniel Childs, 24th Marine Expeditionary Unit",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "da67bfde54ef5c4b8d961f9a624f3437b4c4a7eb634d1ca3566aab0480bd464b",
+      "start": 544,
+      "seconds": 8
+    }
+  },
+  "OspreyLanding2": {
+    "name": "OspreyLanding2",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/Osprey/Landing2.ogg",
+    "sha256": "34e68c64a78fe562b7498ad593776e1987896cde57376388244a7e39539e0908",
+    "master_sha256": "ace50dfb4194a78ce2fe3302e92f6e29e63b3d83f81971897bc704d729e52ccd",
+    "fingerprint": "a9d7eb89a87895475ea17a8b2cdc7be5040a1171c21b0d53e54e5938e1f52d9f",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "pan=stereo|c0=0.5*c0+0.5*c1|c1=0.5*c0+0.5*c1,alimiter=limit=0.452:attack=2:release=40:level=0",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 5.56
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.1,
+      "true_peak": -1.1,
+      "seconds": 24.0,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/403034",
+      "source_title": "MV-22 Osprey Drop Off",
+      "credit": "Lance Cpl. Joshua Chacon, Marine Corps Installations Pacific",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "5ea115e12795d0f9f3a4a7287adf5ebb2400cbe43884b167f0eaba0cac3ae257",
+      "start": 100,
+      "seconds": 24
+    }
+  },
+  "AC130UEngineIdle": {
+    "name": "AC130UEngineIdle",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/EngineIdle.ogg",
+    "sha256": "128328d12ca40a0e58526abdd4f18f4664b38df95c3467dbda338d0817e353c6",
+    "master_sha256": "5d7d8017460e05e0bfc492bbc8185ad18f874478e739cc58583badd311f27ee7",
+    "fingerprint": "46f1e115789d1580a915fe39add85c13c85d6f3adfa5f37c08efe89beab915e4",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.3386
+      ],
+      "loop_match": 0.287,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "equalizer=f=7500:width_type=h:width=1500:g=-5,equalizer=f=9100:width_type=h:width=1200:g=-4",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 14.16
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.0,
+      "true_peak": -3.1,
+      "seconds": 6.89,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/107113",
+      "source_title": "AFSOC AC-130 Gunship",
+      "credit": "Staff Sgt. Cory Boatwright, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "0dd5ef248f2fdc0b8745b9f9b2d9957fb3b72f03699d68055e8da5411ca22506",
+      "start": 48,
+      "seconds": 8
+    }
+  },
+  "AC130UEngineIdle2": {
+    "name": "AC130UEngineIdle2",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/EngineIdle2.ogg",
+    "sha256": "beb7f820c831cf42f7f4283e9cc9e87e6af34c92f08c3377aade4b49d747df1a",
+    "master_sha256": "1313e733ab6fc988e54be98ed1a66ca59e1544b525c26494f98bf313b77d9c96",
+    "fingerprint": "1c41079439c63f82b005e5b9cf31383c53714a4bc71293300592f4d5c68cab26",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.37
+      ],
+      "loop_match": 0.257,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "equalizer=f=7500:width_type=h:width=1500:g=-5,equalizer=f=9100:width_type=h:width=1200:g=-4",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 14.06
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.1,
+      "true_peak": -4.2,
+      "seconds": 6.92,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/107113",
+      "source_title": "AFSOC AC-130 Gunship",
+      "credit": "Staff Sgt. Cory Boatwright, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "0dd5ef248f2fdc0b8745b9f9b2d9957fb3b72f03699d68055e8da5411ca22506",
+      "start": 55,
+      "seconds": 8
+    }
+  },
+  "AC130UEngineIdle3": {
+    "name": "AC130UEngineIdle3",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/EngineIdle3.ogg",
+    "sha256": "37d99ba2db62562a644ec0d5437f27d2b49431158b5677d86b58de5b049f9563",
+    "master_sha256": "8626a52d2e315cdc056f635e1c23feba8c008c80b001f9df7de4dfda8e0d0b7e",
+    "fingerprint": "2029f778ecdc12320666ae0e10191edb14e108d1041811760cc35f08714e19ea",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.4997
+      ],
+      "loop_match": 0.273,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "equalizer=f=8000:width_type=h:width=1500:g=-4",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 8.16
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.1,
+      "true_peak": -3.7,
+      "seconds": 6.8,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/842045",
+      "source_title": "B-Roll Stringer 14 Clips C-130 Hercules Flight line Taxi Start-up Take-off final deployment Pittsburgh 911th 2017",
+      "credit": "Richard Kaulfers, 911th Airlift Wing, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "971c191bcf6d397090da13630a5ef13bacf23c60c351eb0e57ddbfc68d3734e2",
+      "start": 452,
+      "seconds": 8
+    }
+  },
+  "AC130UEngineLoad": {
+    "name": "AC130UEngineLoad",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/EngineLoad.ogg",
+    "sha256": "8d74a72712993ca510774b99362cea8296ecac9a9c954a7c547a07386a8ca836",
+    "master_sha256": "e6e9b8682e63a4b50d21b18f98d3facd2cfec9849261de7568d80f31312a7c30",
+    "fingerprint": "c9f7191072ecb4e30dcbba9d5f9c5e98b3a9a764fe82d116d18ca0f6fac21d04",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.7884
+      ],
+      "loop_match": 0.346,
+      "loop_crossfade_s": 1.0,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.44,
+      "filter": "equalizer=f=7500:width_type=h:width=1500:g=-5,equalizer=f=9300:width_type=h:width=1200:g=-5",
+      "levelled_by": "loudness, to -13.94 LUFS",
+      "gain_db": 12.5
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -14.3,
+      "true_peak": -1.1,
+      "seconds": 6.59,
+      "flags": [],
+      "seam_dip_db": 0.44,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/107113",
+      "source_title": "AFSOC AC-130 Gunship",
+      "credit": "Staff Sgt. Cory Boatwright, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "0dd5ef248f2fdc0b8745b9f9b2d9957fb3b72f03699d68055e8da5411ca22506",
+      "start": 72,
+      "seconds": 8
+    }
+  },
+  "AC130UTaxi": {
+    "name": "AC130UTaxi",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/Taxi.ogg",
+    "sha256": "48e2f728513977f86a7bc88380c34522bb9bfdecf9b44f85027ce809c188d905",
+    "master_sha256": "36d79e513a0970273f435d3aae762e27378f25f770cde11300b84fd343b6fa31",
+    "fingerprint": "fecb3a53c8bab67cc40167f0f9b641b904388bd05cc782a4fa0e124a4289baee",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.6564
+      ],
+      "loop_match": 0.318,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal gain",
+      "loop_seam_dip_db": 1.12,
+      "filter": "equalizer=f=8000:width_type=h:width=1500:g=-4",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 8.86
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.0,
+      "true_peak": -3.8,
+      "seconds": 6.96,
+      "flags": [],
+      "seam_dip_db": 1.07,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/842045",
+      "source_title": "B-Roll Stringer 14 Clips C-130 Hercules Flight line Taxi Start-up Take-off final deployment Pittsburgh 911th 2017",
+      "credit": "Richard Kaulfers, 911th Airlift Wing, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "971c191bcf6d397090da13630a5ef13bacf23c60c351eb0e57ddbfc68d3734e2",
+      "start": 446,
+      "seconds": 8
+    }
+  },
+  "AC130UCruise": {
+    "name": "AC130UCruise",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/Cruise.ogg",
+    "sha256": "ad62894a3d7625be6dcc36ff98d811329d8dd57763e8c58fd2594eed7d6db1b4",
+    "master_sha256": "f6383069a6354d809f5afbf556954c4a66bb136a27446f8945ad752f3d0302a2",
+    "fingerprint": "5878ea695be1aeb583e9f1fb071d9653b83c367c0ef959e4760a1d3574c89739",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.5212
+      ],
+      "loop_match": 0.668,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal gain",
+      "loop_seam_dip_db": 0.42,
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 13.26
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.0,
+      "true_peak": -4.3,
+      "seconds": 6.82,
+      "flags": [],
+      "seam_dip_db": 0.48,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/107113",
+      "source_title": "AFSOC AC-130 Gunship",
+      "credit": "Staff Sgt. Cory Boatwright, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "0dd5ef248f2fdc0b8745b9f9b2d9957fb3b72f03699d68055e8da5411ca22506",
+      "start": 104,
+      "seconds": 8
+    }
+  },
+  "AC130UCruise2": {
+    "name": "AC130UCruise2",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/Cruise2.ogg",
+    "sha256": "4fed75cb5e1d15284dbedaacd6ef57cf90a493336640c4407d2c176f7d6f006e",
+    "master_sha256": "da2ca302865ab8dcda22a9b1e54cb06d946247ba4fe13bfa3c3098870a90cf6d",
+    "fingerprint": "613739aa490c1f20a26dd34d8160470dab9b8c984609cf6c6743bda550f15234",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.5016
+      ],
+      "loop_match": 0.576,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 12.96
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.0,
+      "true_peak": -4.0,
+      "seconds": 7.05,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/107113",
+      "source_title": "AFSOC AC-130 Gunship",
+      "credit": "Staff Sgt. Cory Boatwright, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "0dd5ef248f2fdc0b8745b9f9b2d9957fb3b72f03699d68055e8da5411ca22506",
+      "start": 164,
+      "seconds": 8
+    }
+  },
+  "AC130UCruise3": {
+    "name": "AC130UCruise3",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/Cruise3.ogg",
+    "sha256": "269e825c8e7ece8a723ef4ceee7257c34a165d3d8400d3d029624ad09ac5d33a",
+    "master_sha256": "ac076e3161ebccc526562e9c9558db8f1a82c59fbe21f55ae65847116b27e6be",
+    "fingerprint": "930d76ec58cfeaa5412dff045d66f7fa430353ea1ea0401c20877958ee25fa6d",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.3019
+      ],
+      "loop_match": 0.514,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 12.86
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.0,
+      "true_peak": -4.5,
+      "seconds": 6.6,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/107113",
+      "source_title": "AFSOC AC-130 Gunship",
+      "credit": "Staff Sgt. Cory Boatwright, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "0dd5ef248f2fdc0b8745b9f9b2d9957fb3b72f03699d68055e8da5411ca22506",
+      "start": 136,
+      "seconds": 8
+    }
+  },
+  "AC130UEngineStart": {
+    "name": "AC130UEngineStart",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/EngineStart.ogg",
+    "sha256": "323b2b8c4f2bcd2e9889886c7d4b3666ba6584cb2fe5f35f9412632bc23fd862",
+    "master_sha256": "184985e5812bc554e3721db6586f7211a042e9f64f07a62aacb5b16bc67b08ef",
+    "fingerprint": "4f0221766d0795bb6a9e378ea9e23937a382be4c95558cc72f99add72d7f9d75",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "equalizer=f=9300:width_type=h:width=1200:g=-9",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 13.66
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.1,
+      "true_peak": -4.4,
+      "seconds": 15.42,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/107113",
+      "source_title": "AFSOC AC-130 Gunship",
+      "credit": "Staff Sgt. Cory Boatwright, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "0dd5ef248f2fdc0b8745b9f9b2d9957fb3b72f03699d68055e8da5411ca22506",
+      "start": 8,
+      "seconds": 15.5
+    }
+  },
+  "AC130UGun105": {
+    "name": "AC130UGun105",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/Gun105.ogg",
+    "sha256": "7020f0b872bc01b09aa781ee5a11696a7065f61364e750e8a437f0ab7c2a17e7",
+    "master_sha256": "a3e7a5eb74b49ca607bc3b6627b2d43756e24f53091d6469471289d0ab89d101",
+    "fingerprint": "9a9f4f92af351e543688ded2be961c052004cf7869d1262dcdbf9282ab640107",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -22.1 LUFS",
+      "gain_db": 0.8
+    },
+    "reference": {
+      "defName": "Mortar_LaunchA",
+      "effective": "-25.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.2,
+      "true_peak": -4.0,
+      "seconds": 2.6,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/929233",
+      "source_title": "Cannon crewmember artillery live-fire",
+      "credit": "Sgt. 1st Class Shane Smith, Pennsylvania National Guard",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "374b6738d9a6aff7bd8172528cdbea0d8c55952ede888a72a3e48c7c8f26602c",
+      "start": 77.404,
+      "seconds": 2.6
+    }
+  },
+  "AC130UGun1052": {
+    "name": "AC130UGun1052",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/Gun1052.ogg",
+    "sha256": "c0482d1f50dd14450a4a64993ceb701132e4a0ea709cf7e0610a8c481b72aad5",
+    "master_sha256": "f3f8e7e40ba2fd04aaa0d45dc6656a9af4d57091d404b1b4574d0bf4171bc87a",
+    "fingerprint": "4b06046e2d2c3e25ba6f5b2b7f99551ea4145ceeae4d608cba60ee2e1cbd09fd",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -22.1 LUFS",
+      "gain_db": 8.7
+    },
+    "reference": {
+      "defName": "Mortar_LaunchA",
+      "effective": "-25.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.6,
+      "true_peak": -0.1,
+      "seconds": 2.39,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/307525",
+      "source_title": "1-76 FA Fire M119 Howitzer",
+      "credit": "Sgt. Bob Yarbrough, 4th Infantry Brigade Combat Team, 3rd Infantry Division, US Army",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "e4df0364eff2d26de226a4fa20023a3238315888a97afa0584cbdc29c1be4c03",
+      "start": 43.446,
+      "seconds": 2.4
+    }
+  },
+  "AC130UEngineIdle4": {
+    "name": "AC130UEngineIdle4",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/AC130U/EngineIdle4.ogg",
+    "sha256": "8753c415f1f976fa115473efd3f555dc41f01d48bbc5363da3e7e36cc05903d6",
+    "master_sha256": "dea5c6ed7dac13fd251b0305573b39436ccb027a9269f8c467e74f87e6249433",
+    "fingerprint": "08342a06b388e3d37ce04995fd4d828b008c69df8be532b3a1ae150aeeb5e367",
+    "date": "2027-01-01",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        7.6809
+      ],
+      "loop_match": 0.332,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "filter": "equalizer=f=8000:width_type=h:width=1500:g=-5,equalizer=f=7000:width_type=h:width=1200:g=-4",
+      "levelled_by": "loudness, to -16.94 LUFS",
+      "gain_db": 7.96
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.0,
+      "true_peak": -2.5,
+      "seconds": 7.23,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "kind": "recording",
+      "source_page": "https://www.dvidshub.net/video/842045",
+      "source_title": "B-Roll Stringer 14 Clips C-130 Hercules Flight line Taxi Start-up Take-off final deployment Pittsburgh 911th 2017",
+      "credit": "Richard Kaulfers, 911th Airlift Wing, US Air Force",
+      "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+      "source_sha256": "971c191bcf6d397090da13630a5ef13bacf23c60c351eb0e57ddbfc68d3734e2",
+      "start": 462,
+      "seconds": 8
     }
   }
 }
