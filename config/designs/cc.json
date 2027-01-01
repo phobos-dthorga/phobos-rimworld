@@ -542,6 +542,232 @@
       "go": {"date": "2027-01-01", "words": "By card: Try it, build if it passes"},
       "rows": ["CC96-CC99", "CC108"],
       "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/asked_before.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"}]
+    },
+    {
+      "id": "cc-s32",
+      "name": "A handoff keeps the work: it owns the files it leaves, names its slices, and is saved by one command that lets the claims go last",
+      "state": "firm",
+      "rows": [
+        "CC135-CC151",
+        "CC159"
+      ],
+      "pieces": [
+        {
+          "id": "cc-s32.1",
+          "name": "A handoff keeps a list of its files, and claims, landing and clashes say whose they are: the handoff's, then the taker's",
+          "rows": [
+            "CC135-CC140"
+          ],
+          "touches": [
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/design_queue.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/checkout_state.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/landing.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/clashes.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "docs/claims.md"
+            }
+          ]
+        },
+        {
+          "id": "cc-s32.2",
+          "name": "A handoff in own words names its slices, which are then not offered or queued again",
+          "after": [
+            "cc-s32.1"
+          ],
+          "rows": [
+            "CC141-CC144"
+          ],
+          "touches": [
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/design_queue.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/design_progress.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/next_work.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/handoff_page.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "docs/design-progress.md"
+            }
+          ]
+        },
+        {
+          "id": "cc-s32.3",
+          "name": "queue-save: the patch, the copies, the base commit, the queue, and the claims last",
+          "after": [
+            "cc-s32.1",
+            "cc-s32.2"
+          ],
+          "rows": [
+            "CC145-CC151"
+          ],
+          "touches": [
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/design_queue.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/design_progress.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/landing.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/kit_settings.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "docs/design-progress.md"
+            }
+          ]
+        },
+        {
+          "id": "cc-s32.4",
+          "name": "A message that asks for a handoff, and the handoff that answers it",
+          "after": [
+            "cc-s32.3"
+          ],
+          "rows": [
+            "CC159"
+          ],
+          "touches": [
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/messages.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/design_queue.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "docs/messages.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cc-s33",
+      "name": "Who probably changed a file by a shell command, always called a guess (the card hk-who chooses how)",
+      "state": "firm",
+      "after": [
+        "cc-s32"
+      ],
+      "rows": [
+        "CC152-CC155"
+      ],
+      "touches": [
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/checkout_state.py"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/session_records.py"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/landing.py"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "docs/claims.md"
+        }
+      ]
+    },
+    {
+      "id": "cc-s34",
+      "name": "A landing that ends well tells a session grown long that now is a good moment to hand over",
+      "state": "firm",
+      "after": [
+        "cc-s32"
+      ],
+      "rows": [
+        "CC156-CC158"
+      ],
+      "touches": [
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/landing.py"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/session_notices.py"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "docs/landing.md"
+        }
+      ]
+    },
+    {
+      "id": "cc-s35",
+      "name": "A shorter command for what a session is told to type, the same in every shell",
+      "state": "firm",
+      "rows": [
+        "CC163-CC165"
+      ],
+      "touches": [
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/agent_setup.py"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/messages.py"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "docs/sessions.md"
+        }
+      ]
+    },
+    {
+      "id": "cc-s36",
+      "name": "The Sessions page: a message that was answered by a handoff, and what a waiting handoff holds",
+      "state": "firm",
+      "after": [
+        "cc-s32"
+      ],
+      "rows": [
+        "CC160-CC162"
+      ],
+      "touches": [
+        {
+          "repository": "phobos-companion",
+          "path": "src/lib/sessions/"
+        },
+        {
+          "repository": "phobos-companion",
+          "path": "docs/test-list.md"
+        }
+      ]
     }
   ]
 }

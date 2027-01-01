@@ -19,6 +19,8 @@ preview (cc-s16; D'thorga Companion 0.237.0 to 0.255.0). A winget entry (cc-s17.
 - [`docs/session-plugin.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/session-plugin.md) (CC60 to CC69, cc-s17).
 - [`docs/what-next.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/what-next.md) (CC70 to CC90, cc-s25 to cc-s29): what to do
   next, how sessions are related, notices, and what plain code does and an AI may suggest.
+- [`docs/handoffs-that-keep-the-work.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/handoffs-that-keep-the-work.md) (CC135 to CC165,
+  cc-s32 to cc-s36): a plan of 2 Jan 2027, with no go yet. A handoff owns the files it leaves, names its slices and is saved by one command.
 - [`docs/linux-and-servers.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/linux-and-servers.md): Linux, and a home server (cc-s16, cc-s22 to cc-s24).
 - [`docs/codex-research.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/codex-research.md): what Codex lets a coordinator do.
 - [`docs/other-tools.md`](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/other-tools.md): about 65 other tools for many agents.
