@@ -3,4 +3,6 @@
 **AI-generated, picked by the owner on 10 November 2026.** Made on 2026-11-10 with ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0): 50 steps, seed 13, with the owner's private style model (a LoRA trained on this PC, never published). Style references: two of the game's own medicine pictures, used on this PC only, never uploaded or shipped; the near-copy check found this picture clear of the game's art. Exported by `scripts/art/export_sprite.py` (white background to transparency, 128 x 128 px). The prompt is in `assets/phobos-vehicles/requests/gizmos-more.json`; the master and its record are on the `art-masters` branch. No game or other author's art is in this file.
 
 - Master: `gizmo-overdrive-13`, SHA-256 `e6ddce5b0674ac791c7c38f71836f9954b9ea071dc6121565ce72247234ae30e`
-- `Overdrive.png`: SHA-256 `fa2360be214e63d22c4e8deef47d1e19a6b42199450647d7e880d7fda2d07950`
+- `Overdrive.png`: SHA-256 `362f6bf7a1e2cf4bfa21a5546b515b2d7921520992d7adc0ce191b50e365c787`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

@@ -4,6 +4,18 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.50.1] - 2027-01-01 - Draft
+
+Older pictures cut out again from the same paintings: one of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The hull ring has a clean edge.** The pale line round it is gone.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Every picture keeps its size and place.
+
 ## [0.50.0] - 2027-01-01 - Draft
 
 Her two great lifts: this mod's part of slice dl-s5 (docs/development/boats-and-submarines/dock-looks.md, DL30) and of HM248 (docs/development/machines-and-chemistry/heavy-lifts.md), on the owner's cards of 1 Jan 2027: "Pressure hulls and outer hull", for boats begun from now on. The two and a half times and the 60 wood are the agent's, as for every heavy stage. Needs D'thorga Framework 0.1054.0. No setting is added, removed or given a new default.

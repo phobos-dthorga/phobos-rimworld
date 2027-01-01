@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteMissileHatch.png",
   "source": "assets/phobos-radio/generated/satellite-missile-hatch/satellite-missile-hatch-1.png",
   "source_sha256": "86a465e6762ffe3221f03e257da94d8f9957df093450b4be226acccb25aabada",
-  "target_sha256": "759af50a2ff72d15167b4cb9c06c93dfadfae322aa371d3a221d79b625aaf963",
+  "target_sha256": "77ed6ec59730fa8f2cbf52dc6215be6c9ad356ba34951b28f69f15b5c1d85ec9",
   "size": [
     256,
     384
@@ -14,6 +14,17 @@
   "ai_mask": "86a465e6762ffe3221f03e257da94d8f9957df093450b4be226acccb25aabada",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-13T00:11:52",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "was": "759af50a2ff72d15167b4cb9c06c93dfadfae322aa371d3a221d79b625aaf963",
+    "date": "2027-01-01"
+  }
 }

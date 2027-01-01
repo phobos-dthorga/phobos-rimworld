@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.76.1] - 2027-01-01 - Draft
+
+Older pictures cut out again from the same paintings: one of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The Mk 82 bomb case has a clean edge.** The pale line round it is gone.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Every picture keeps its size and place.
+
 ## [0.76.0] - 2027-01-01 - Draft
 
 The necro-ripper leaves a promised body alone: this mod's part of slice sv-s24.1 (docs/development/medical/the-dead-brought-back.md). No setting is added, removed or given a new default. Needs D'thorga Framework 0.1066.0.

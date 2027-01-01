@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/SupplyLarge.png",
   "source": "assets/phobos-radio/generated/computer-supply-large/computer-supply-large-1.png",
   "source_sha256": "42f4f2db14b20acb8f08e714f5cd27756afc5d143d848eb926b74c3d966808bc",
-  "target_sha256": "29b26cb11b198d1f547f6d899aa7b17254f8168e11218e02cec9bd6b79e5a84e",
+  "target_sha256": "b00b7b27e6258aac5e357cf9d102a9cdca3a07bf56cd801c4e484d62d7a196d5",
   "size": [
     128,
     128
@@ -14,6 +14,17 @@
   "ai_mask": null,
   "holes": [],
   "white_left": [],
-  "date": "2026-12-12T22:43:37",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      6,
+      -21,
+      1018,
+      1018
+    ],
+    "was": "29b26cb11b198d1f547f6d899aa7b17254f8168e11218e02cec9bd6b79e5a84e",
+    "date": "2027-01-01"
+  }
 }

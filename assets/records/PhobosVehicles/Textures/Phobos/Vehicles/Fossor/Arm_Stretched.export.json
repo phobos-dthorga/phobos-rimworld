@@ -2,12 +2,32 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Arm_Stretched.png",
   "source": "assets/phobos-vehicles/generated/fossor-arm/fossor-arm-1.png",
   "source_sha256": "d3f297822ebd3956027f4ed564a06fa51b0a6332f0b01bd7469ac5b45efcb1bc",
-  "target_sha256": "12694c29f58567b2e67efe051939f36508a3cde0d3d918ad6de4c4d6c0d01684",
+  "target_sha256": "aea2422a43973e12b904f7b686c4489e096ba925b9ca305fbeb3711d03f9b133",
   "size": [
     52,
     510
   ],
   "square": 3,
-  "date": "2026-12-18T18:08:05",
-  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "spaces": true,
+    "sheet": {
+      "grid": [
+        1,
+        3
+      ],
+      "box": [
+        37,
+        790,
+        1488,
+        938
+      ],
+      "size": 510,
+      "turn": 270
+    },
+    "was": "12694c29f58567b2e67efe051939f36508a3cde0d3d918ad6de4c4d6c0d01684",
+    "date": "2027-01-01"
+  }
 }

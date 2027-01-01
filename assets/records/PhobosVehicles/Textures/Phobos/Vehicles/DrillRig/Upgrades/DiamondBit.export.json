@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/DiamondBit.png",
   "source": "assets/phobos-vehicles/generated/upgrade-diamond-bit/upgrade-diamond-bit-3.png",
   "source_sha256": "6e4f1beb8b7a3506139d786e303410d926d353b681cc5497be2b2fb4d68cb45c",
-  "target_sha256": "f1c450ae5c97724ab88bac4c2de1a353e5426fce85e4aac4ad22d912c41afd0f",
+  "target_sha256": "ad7e595b19f3d3425e7e5f0f65ca61375ab3256dbee268cb4f5046786ab1e3b8",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:28",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      25,
+      21,
+      972,
+      972
+    ],
+    "was": "f1c450ae5c97724ab88bac4c2de1a353e5426fce85e4aac4ad22d912c41afd0f",
+    "date": "2027-01-01"
+  }
 }

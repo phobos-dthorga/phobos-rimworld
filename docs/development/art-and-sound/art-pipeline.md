@@ -156,6 +156,9 @@ wait for night runs from the plugin), a try whose original is not on this PC, an
    tune). **Apply a re-export with `clean_backgrounds.py apply --only NAME`** when only some staged changes are wanted: a full stage
    also rebuilds textures nobody asked to change (21 Nov 2026: the stock engine tune's gauge would have lost a blotch of its face).
    Re-exporting existing textures goes through `clean_backgrounds.py stage`, its review page and `apply`.
+   **157 older pictures were cut again by their outline on 1 Jan 2027** (the owner's yes), from the same paintings and in the frame each had, so nothing
+   drawn on them moved. How each was cut is under `recut` in its `.export.json`; `stage` makes it again from that, and `python scripts/art/recut.py
+   check` says whether every one still comes out as shipped. Nobody has measured the vehicle bodies and overlays for the same faults yet.
 8. **Paint (vehicles).** Run `scripts/art/paint_segments.py` on the new master, then
    `python scripts/art/repaint_vehicles.py stage --paint repaired`, `review` and `apply --paint repaired`; then
    `python scripts/art/paint_check.py` counts the visible flecks before the owner sees it ([vehicle paint masks](cut-outs-and-paint-masks.md#vehicle-paint-masks-by-region-repaired-by-parts-16-nov-2026)).

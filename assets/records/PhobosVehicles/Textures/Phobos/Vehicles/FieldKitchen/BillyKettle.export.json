@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FieldKitchen/BillyKettle.png",
   "source": "assets/phobos-vehicles/generated/billy-kettle/billy-kettle-13.png",
   "source_sha256": "77abb90173b86aadb0be671fead2f3dd197832a3fa2945e031d097c319c0ff4a",
-  "target_sha256": "cfc942aeb6142409104b485d4c18655368be11d4b48d6433d229b66d6f07caee",
+  "target_sha256": "c1d2bfc4fd33b38bff5311510f298d34cfd5c0d85e2fd0d3c5da937758a2e227",
   "size": [
     256,
     256
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "77abb90173b86aadb0be671fead2f3dd197832a3fa2945e031d097c319c0ff4a",
-  "date": "2026-11-17T10:44:46",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      52,
+      77,
+      920,
+      920
+    ],
+    "was": "cfc942aeb6142409104b485d4c18655368be11d4b48d6433d229b66d6f07caee",
+    "date": "2027-01-01"
+  }
 }

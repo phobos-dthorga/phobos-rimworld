@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Gazette/TypewriterDesk.png",
   "source": "assets/phobos-radio/generated/gazette-typewriter-desk/gazette-typewriter-desk-1.png",
   "source_sha256": "a0dfcc85924e1abca86f4bb96e9127e5f489b88839504be0e2419ecc18058a93",
-  "target_sha256": "9337b049c4e5f7a49accb84ca801e7ea16e7b11b6747596419626fd2914f5bff",
+  "target_sha256": "ded562920d1a64b3639eae2b3ac14fe90b0b0981cab8ff348a0da7474fb5625c",
   "size": [
     768,
     384
@@ -14,6 +14,17 @@
   "ai_mask": "a0dfcc85924e1abca86f4bb96e9127e5f489b88839504be0e2419ecc18058a93",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-12T12:14:22",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      -28,
+      133,
+      1592,
+      796
+    ],
+    "was": "9337b049c4e5f7a49accb84ca801e7ea16e7b11b6747596419626fd2914f5bff",
+    "date": "2027-01-01"
+  }
 }

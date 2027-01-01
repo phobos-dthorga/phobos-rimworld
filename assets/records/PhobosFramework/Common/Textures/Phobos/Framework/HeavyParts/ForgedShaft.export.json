@@ -2,12 +2,31 @@
   "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/HeavyParts/ForgedShaft.png",
   "source": "assets/phobos-chemistry/generated/heavy-parts-two/heavy-parts-two-2.png",
   "source_sha256": "8134e467cc4b6e292c2ed8b9dc4ba593a11f0a36bb8fe787743e407598448bb6",
-  "target_sha256": "fd5d39cf10153b6d10fd78276d07125f2ac62e91a27f8e9e1aaf287ccb326973",
+  "target_sha256": "e22faa9784475c473ab8a7921513cdfd955bb319d7988fe3a5fc8ca9b947087e",
   "size": [
     576,
     576
   ],
   "square": 4,
-  "date": "2026-12-31T17:51:51",
-  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency; cut again by its outline",
+  "recut": {
+    "gaps": "own",
+    "sheet": {
+      "grid": [
+        2,
+        2
+      ],
+      "box": [
+        816,
+        868,
+        1500,
+        1472
+      ],
+      "size": 576,
+      "square": true
+    },
+    "was": "fd5d39cf10153b6d10fd78276d07125f2ac62e91a27f8e9e1aaf287ccb326973",
+    "date": "2027-01-01"
+  }
 }

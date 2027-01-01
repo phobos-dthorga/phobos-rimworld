@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FieldKitchen/BillyRange.png",
   "source": "assets/phobos-vehicles/generated/billy-range/billy-range-11.png",
   "source_sha256": "dac3d2eef3ae040a3a9686aee069dfbf91cee19f6fd69160644e2e5f0cbb0980",
-  "target_sha256": "7f876cb0b78471f6149f2350195193158666d65c8378fbfa5050a410a541001d",
+  "target_sha256": "02fa23dc6f05a5647c3681f39aed545220fe50a1ed134fe6a7c19d3c5d905fae",
   "size": [
     512,
     256
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "dac3d2eef3ae040a3a9686aee069dfbf91cee19f6fd69160644e2e5f0cbb0980",
-  "date": "2026-11-17T10:44:45",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      2,
+      -7,
+      1534,
+      767
+    ],
+    "was": "7f876cb0b78471f6149f2350195193158666d65c8378fbfa5050a410a541001d",
+    "date": "2027-01-01"
+  }
 }

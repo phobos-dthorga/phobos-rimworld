@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BoneWorks.png",
   "source": "assets/phobos-chemistry/generated/bone-works-map/bone-works-map-2.png",
   "source_sha256": "ee51f4166d5f6daecf0514e9b5956ee7efb392f034969519f5d07e0d3eee3092",
-  "target_sha256": "9c4f694593268ea794a60c087d99a7fa2397baeed1624259592ac6df94e6a845",
+  "target_sha256": "06d4c23ed61bfeb3b56f52e348b135914c017a8d1547bdb6d7e4819d83739241",
   "size": [
     768,
     1024
@@ -15,6 +15,17 @@
   "holes": [],
   "ai_off": true,
   "white_left": [],
-  "date": "2026-12-31T17:03:26",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      0,
+      1152,
+      1536
+    ],
+    "was": "9c4f694593268ea794a60c087d99a7fa2397baeed1624259592ac6df94e6a845",
+    "date": "2027-01-01"
+  }
 }

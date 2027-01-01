@@ -377,7 +377,7 @@ def sweep(root):
     suspects, missing, checked = [], [], 0
     for record_path in art_paths.records_under(root, '*.export.json', recursive=True):
         record = json.loads(record_path.read_text(encoding='utf-8'))
-        if record.get('silhouette') or record.get('all_white') or record.get('outlined') or 'source' not in record:
+        if record.get('silhouette') or record.get('all_white') or record.get('outlined') or record.get('recut') or 'source' not in record:
             continue
         source = REPO / record['source']
         if not source.is_file():

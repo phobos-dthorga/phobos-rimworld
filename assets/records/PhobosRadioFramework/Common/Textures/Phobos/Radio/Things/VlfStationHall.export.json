@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfStationHall.png",
   "source": "assets/phobos-radio/generated/vlf-station/vlf-station-1.png",
   "source_sha256": "707b1f67b06cd0cb56219d774a90942de1244d8eedc3c5dcf2962988df3f3e8e",
-  "target_sha256": "636f70744b0122c47accf66d5eac56c493c4961b92c55f29fffe364e52c7417e",
+  "target_sha256": "54ea59b352a1f7e05953f1b0afb3232ab35e8e90fd9b0a9afa1030744bddd968",
   "size": [
     1024,
     512
@@ -14,8 +14,8 @@
   "ai_mask": null,
   "holes": [],
   "white_left": [],
-  "date": "2026-12-17T18:11:14",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale",
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
   "cut_from": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfStation.png",
   "keeps_rows": [
     1612,
@@ -24,5 +24,25 @@
   "canvas_rows": [
     1536,
     2048
-  ]
+  ],
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      30,
+      0,
+      983,
+      1966
+    ],
+    "canvas": [
+      1024,
+      2048
+    ],
+    "slice": [
+      1612,
+      1536,
+      2048
+    ],
+    "was": "636f70744b0122c47accf66d5eac56c493c4961b92c55f29fffe364e52c7417e",
+    "date": "2027-01-01"
+  }
 }

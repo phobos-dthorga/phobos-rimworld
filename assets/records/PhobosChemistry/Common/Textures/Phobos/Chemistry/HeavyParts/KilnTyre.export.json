@@ -2,12 +2,31 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/HeavyParts/KilnTyre.png",
   "source": "assets/phobos-chemistry/generated/heavy-parts-one/heavy-parts-one-1.png",
   "source_sha256": "1dfa1fac52c2fee3af166f25983822da0a1428eab3c3a34078c758f7ad304c6a",
-  "target_sha256": "25081c972bb085953bb3e08ee2c17c8f7c229a189c8208bae5999ed5bb36a725",
+  "target_sha256": "dbbe616a7b4eb4b24613e39d93cab6c526a2847eb79a6305a86b5d9168674e58",
   "size": [
     576,
     576
   ],
   "square": 4,
-  "date": "2026-12-31T17:51:52",
-  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency; cut again by its outline",
+  "recut": {
+    "gaps": "own",
+    "sheet": {
+      "grid": [
+        2,
+        2
+      ],
+      "box": [
+        800,
+        890,
+        1500,
+        1513
+      ],
+      "size": 576,
+      "square": true
+    },
+    "was": "25081c972bb085953bb3e08ee2c17c8f7c229a189c8208bae5999ed5bb36a725",
+    "date": "2027-01-01"
+  }
 }

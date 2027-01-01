@@ -4,6 +4,18 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.25.1] - 2027-01-01 - Draft
+
+Older pictures cut out again from the same paintings: two of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The conveyor's head and the dredger's wheel have clean edges.** The pale line round them is gone.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Every picture keeps its size and place.
+
 ## [0.25.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1064.0 and D'thorga Signals and Society 0.635.0. Survey sheets in small, normal and full copies: this mod's part of slice df-s1 and slice df-s3 (docs/development/mail-and-data/files-and-sizes.md, DF1 and DF6), on the owner's cards of 1 Jan 2027. Sizes and prices are the agent's figures, for the owner to revise. No setting is added, removed or given a new default.

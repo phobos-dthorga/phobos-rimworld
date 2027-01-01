@@ -2,7 +2,7 @@
   "target": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/Ventilator.png",
   "source": "assets/phobos-medical/generated/ventilator/ventilator-12.png",
   "source_sha256": "250916ba9e16d6abda606889cb9d567894fb2546bdf0d467132558107488a85f",
-  "target_sha256": "8ead4fa276c07513471a2130c442404ed53674288dc34b9f865948d8e8ff9d72",
+  "target_sha256": "2db2b015c89320806d7ca4f97ca7ae524fb3ecc1de53fc13809a9f4df80c3e24",
   "size": [
     256,
     256
@@ -11,6 +11,17 @@
   "soft_edge": 20,
   "all_white": false,
   "silhouette": false,
-  "date": "2026-11-12T01:13:53",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      118,
+      71,
+      915,
+      915
+    ],
+    "was": "8ead4fa276c07513471a2130c442404ed53674288dc34b9f865948d8e8ff9d72",
+    "date": "2027-01-01"
+  }
 }

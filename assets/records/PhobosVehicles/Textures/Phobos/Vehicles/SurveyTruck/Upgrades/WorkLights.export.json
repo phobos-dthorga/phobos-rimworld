@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/Upgrades/WorkLights.png",
   "source": "assets/phobos-vehicles/generated/upgrade-survey-WorkLights/upgrade-survey-WorkLights-1.png",
   "source_sha256": "5584e2f17ec0875de8dae62af95c0459f9b5a881b7dab6dd30b8e9edf078fe84",
-  "target_sha256": "bb4895eca4d23cce9a3d9ea5b91ef5337225ea052c2b5b31b150e68156f1c9b2",
+  "target_sha256": "8a609a7794368cb70e94b67aa46db39078a8df4502505fcef75f91cf7f1c4d59",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:32",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      20,
+      12,
+      795,
+      795
+    ],
+    "was": "bb4895eca4d23cce9a3d9ea5b91ef5337225ea052c2b5b31b150e68156f1c9b2",
+    "date": "2027-01-01"
+  }
 }

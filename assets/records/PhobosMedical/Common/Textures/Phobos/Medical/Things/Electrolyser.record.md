@@ -11,4 +11,6 @@
 - Model SHA-256: `44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840`
 - LoRA SHA-256: `392b164f1bbe52b0cfd96c629e31e3214bd2571c0de1ab1ab3e8f8d366a88ef6`
 - Master `electrolyser-top-down-12.png`, SHA-256 `e9462de6d112d188a34c35b44803920585dea6b455b7b8694328ac4bc2066b0b`
-- `Electrolyser.png`: 256 x 256 px, from `scripts/art/export_sprite.py`. SHA-256 `3093f4daf87c0953f718ff450f0828007cea52ba020f8c5f17f967343145c667`
+- `Electrolyser.png`: 256 x 256 px, from `scripts/art/export_sprite.py`. SHA-256 `ad9117d2445fa2f952a9263bedf541cb82f3399699e13492cd58b2d03de34bda`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

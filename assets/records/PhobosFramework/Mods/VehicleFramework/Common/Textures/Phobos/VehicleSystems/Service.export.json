@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Service.png",
   "source": "assets/phobos-vehicles/generated/gizmo-service/gizmo-service-13.png",
   "source_sha256": "4e572236ff9b1cdaa287f0d2500f3b22f53f8c441d37ca505812c0f366365472",
-  "target_sha256": "ea289eae6c14398b7a222feedf3ccd7efe03d8d23af88df8dc627f6b02a14e0e",
+  "target_sha256": "f1ea5cc965252155bba982f41ca07485eaf91e8007b0b8020f3ce53959b95202",
   "size": [
     128,
     128
@@ -19,6 +19,23 @@
     ]
   ],
   "white_left": [],
-  "date": "2026-11-21T21:13:30",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        690,
+        243
+      ]
+    ],
+    "frame": [
+      66,
+      87,
+      861,
+      861
+    ],
+    "was": "ea289eae6c14398b7a222feedf3ccd7efe03d8d23af88df8dc627f6b02a14e0e",
+    "date": "2027-01-01"
+  }
 }

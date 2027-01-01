@@ -6,6 +6,18 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.66.1] - 2027-01-01 - Draft
+
+Older pictures cut out again from the same paintings: 10 of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Ten pictures have clean edges**: the ventilator, the oxygen trolley, the anaesthesia machine, the electrolyser, the nebuliser, the safety shower, the kits and dressings. The pale line round them is gone.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Every picture keeps its size and place.
+
 ## [0.66.0] - 2027-01-01 - Draft
 
 The dead brought back by standing order, with Altered Carbon 2: slice sv-s24.1 and slice sv-s24.2 (docs/development/medical/the-dead-brought-back.md), on the owner's card of 1 Jan 2027, "Pieces 1 and 2, then look". Every row starts at never, so nothing happens until you choose it. The words, the hour at the body, the six hours' wait and two operations at once are the agent's, for the owner to revise. No setting is added, removed or given a new default. Needs D'thorga Framework 0.1066.0.

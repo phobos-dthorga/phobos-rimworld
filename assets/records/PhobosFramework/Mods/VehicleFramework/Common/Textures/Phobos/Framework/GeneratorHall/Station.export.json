@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Station.png",
   "source": "assets/phobos-framework/generated/generator-station-map/generator-station-map-2.png",
   "source_sha256": "8f5ec7fd0211e5fbc73f95ef4aa6a85de08b158fdb1292f59bbfbdd4c66fc6c0",
-  "target_sha256": "41b7b98c294cd954ba7b8a2837bb7b399362cff24f03dc80b29f4928ca06394a",
+  "target_sha256": "5e34340db5960f200e7ab4471446a080e8b1e55bde12a48fe061d6fab5d17e42",
   "size": [
     1152,
     768
@@ -14,6 +14,17 @@
   "ai_mask": "8f5ec7fd0211e5fbc73f95ef4aa6a85de08b158fdb1292f59bbfbdd4c66fc6c0",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-16T03:04:02",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "was": "41b7b98c294cd954ba7b8a2837bb7b399362cff24f03dc80b29f4928ca06394a",
+    "date": "2027-01-01"
+  }
 }

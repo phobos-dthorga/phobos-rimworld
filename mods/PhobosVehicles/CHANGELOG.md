@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.211.1] - 2027-01-01 - Draft
+
+Older pictures cut out again from the same paintings: 30 of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **30 pictures have clean edges**: upgrades for the drill rig, the survey truck, the tipper and the generator set, the field kitchen's things, the large bombs and the dry dock's gate.
+- **Lamps, dishes and bare steel in the upgrade pictures are solid again**, where the ground used to show through.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Every picture keeps its size and place.
+
 ## [0.211.0] - 2027-01-01 - Draft
 
 A dry dock straight into the shallows: slice sub-yd-s11 (docs/development/archive/strategic-submarine-yard.md, YD36), on the owner's card of 1 Jan 2027: "Straight into the shallows too". Its cost and work are the agent's, authored, for the owner to revise. Needs D'thorga Framework 0.1052.0. No setting is added, removed or given a new default.

@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
   "source": "assets/phobos-framework/generated/generator-hall-map/generator-hall-map-2.png",
   "source_sha256": "ce73f647e6194e489d505727be7dbae372495bd6858b80b802978a7e9943473c",
-  "target_sha256": "c2eee2929dcc7d4248d02900b9bb108ec99c564a9e2b8492c6ee3f418a3a35e1",
+  "target_sha256": "af7db1be7db444cdd68c3811d3d70dc3a3a307732272eb6738d4e4076e67b808",
   "size": [
     768,
     512
@@ -14,6 +14,17 @@
   "ai_mask": "ce73f647e6194e489d505727be7dbae372495bd6858b80b802978a7e9943473c",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-16T03:03:58",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "was": "c2eee2929dcc7d4248d02900b9bb108ec99c564a9e2b8492c6ee3f418a3a35e1",
+    "date": "2027-01-01"
+  }
 }

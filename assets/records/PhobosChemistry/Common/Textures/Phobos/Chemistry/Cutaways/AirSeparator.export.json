@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AirSeparator.png",
   "source": "assets/phobos-chemistry/generated/air-separator-cutaway/air-separator-cutaway-1.png",
   "source_sha256": "7f9922cdd7b6cb5bdeff7ce7dfbf18a96162016e9a1bc997c286e4772d2c5ed8",
-  "target_sha256": "c0196f58aaadd4653b09c3d1c572351fa8e69ed40ca08b9c473ba4dc917b884f",
+  "target_sha256": "baaf962a7e3bf523123a1fae1f15f02c675bc523a6334098f1e9c5a2f67edbed",
   "size": [
     1536,
     1024
@@ -45,6 +45,49 @@
       0.041
     ]
   ],
-  "date": "2026-12-04T00:20:19",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        517,
+        829
+      ],
+      [
+        986,
+        828
+      ],
+      [
+        207,
+        832
+      ],
+      [
+        388,
+        880
+      ],
+      [
+        979,
+        891
+      ],
+      [
+        1299,
+        895
+      ],
+      [
+        544,
+        896
+      ],
+      [
+        692,
+        897
+      ],
+      [
+        822,
+        898
+      ]
+    ],
+    "was": "c0196f58aaadd4653b09c3d1c572351fa8e69ed40ca08b9c473ba4dc917b884f",
+    "date": "2027-01-01"
+  }
 }

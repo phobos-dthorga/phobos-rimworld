@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HydrogenCell.png",
   "source": "assets/phobos-chemistry/generated/hydrogen-cell-map/hydrogen-cell-map-1.png",
   "source_sha256": "7ce8a72f4848afae19ae81c5c2e2a9fcd5b35f0c77a5e840add8a158bc5a7459",
-  "target_sha256": "89894d1749b63d9f614840b3d290e9523c9eccf2f74052bbffe3d307a919f36e",
+  "target_sha256": "5faac004c6b5b640baa9785a2315b43196069ccd4e2c62ff75c3bc839c733ab7",
   "size": [
     576,
     384
@@ -15,6 +15,17 @@
   "holes": [],
   "ai_off": true,
   "white_left": [],
-  "date": "2026-12-04T00:18:57",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      10,
+      0,
+      1536,
+      1024
+    ],
+    "was": "89894d1749b63d9f614840b3d290e9523c9eccf2f74052bbffe3d307a919f36e",
+    "date": "2027-01-01"
+  }
 }

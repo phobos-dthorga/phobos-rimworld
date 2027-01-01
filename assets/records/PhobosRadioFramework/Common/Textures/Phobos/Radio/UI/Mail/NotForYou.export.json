@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/NotForYou.png",
   "source": "assets/phobos-radio/generated/n24-mail-not-for-you/n24-mail-not-for-you-737.png",
   "source_sha256": "5b45e9ad78ecf4272f1a8e0363cdbef3469603e98c8b7e4e8541d4081b414919",
-  "target_sha256": "61ecc7941045b0d1277ad2678aab5f34468dea51a1498e37e0cb61c7616df993",
+  "target_sha256": "f32aa1959f957f655f6372d0e88b4cd7c7fc07d2098656488cffc330b93881e2",
   "size": [
     128,
     128
@@ -14,6 +14,17 @@
   "ai_mask": "5b45e9ad78ecf4272f1a8e0363cdbef3469603e98c8b7e4e8541d4081b414919",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-05T20:21:31",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      154,
+      139,
+      711,
+      711
+    ],
+    "was": "61ecc7941045b0d1277ad2678aab5f34468dea51a1498e37e0cb61c7616df993",
+    "date": "2027-01-01"
+  }
 }

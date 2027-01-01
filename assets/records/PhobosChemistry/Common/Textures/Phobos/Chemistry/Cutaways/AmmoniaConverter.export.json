@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AmmoniaConverter.png",
   "source": "assets/phobos-chemistry/generated/ammonia-converter-cutaway/ammonia-converter-cutaway-2.png",
   "source_sha256": "19c9f67441a02414da4b97d535a28147eda9c070e7864a305fd57aad9dbac20b",
-  "target_sha256": "df548815f5c0818809d6f468c8e3e85b7a3406f9715301485cf9f516199a2892",
+  "target_sha256": "47181e4aae6fb15ec10d3631f13c3f8c05f3c3a4c5645f12fb2c33f38edb5629",
   "size": [
     1536,
     1024
@@ -51,6 +51,41 @@
       0.2764
     ]
   ],
-  "date": "2026-12-04T00:20:21",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        364,
+        561
+      ],
+      [
+        363,
+        665
+      ],
+      [
+        11,
+        724
+      ],
+      [
+        971,
+        820
+      ],
+      [
+        1133,
+        843
+      ],
+      [
+        577,
+        846
+      ],
+      [
+        352,
+        854
+      ]
+    ],
+    "was": "df548815f5c0818809d6f468c8e3e85b7a3406f9715301485cf9f516199a2892",
+    "date": "2027-01-01"
+  }
 }

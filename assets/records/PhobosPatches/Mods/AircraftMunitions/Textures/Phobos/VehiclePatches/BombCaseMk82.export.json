@@ -2,7 +2,7 @@
   "target": "mods/PhobosPatches/Mods/AircraftMunitions/Textures/Phobos/VehiclePatches/BombCaseMk82.png",
   "source": "assets/vehicle-patches/generated/bomb-case-mk82/bomb-case-mk82-12.png",
   "source_sha256": "03abaa0525898951225a80b1d878cd151938e6206351f1c77318883825affcb1",
-  "target_sha256": "765f854e2b2f33ba83d948b573ab5ce2d4e01530ec126babbe47b22665bb0702",
+  "target_sha256": "0300333f2fff5c3da09ecdcf659e69e114ed38973eaf695a36fbd1c36015a6d6",
   "size": [
     128,
     128
@@ -11,6 +11,17 @@
   "soft_edge": 20,
   "all_white": false,
   "silhouette": false,
-  "date": "2026-11-12T01:14:04",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      89,
+      81,
+      853,
+      853
+    ],
+    "was": "765f854e2b2f33ba83d948b573ab5ce2d4e01530ec126babbe47b22665bb0702",
+    "date": "2027-01-01"
+  }
 }

@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CableHut_south.png",
   "source": "assets/phobos-radio/generated/cable-hut-back/cable-hut-back-1-turned.png",
   "source_sha256": "0bbf2b6149b4a229de9976e26dc014a6ef2453a4d0c613c8035f318a44b9505e",
-  "target_sha256": "dc3d8854a65c8dfaf729973a998f37db96d1ba97188179aa61bb62b27d9ee7df",
+  "target_sha256": "2f1c8bd9fecbad39a8fd6012505ca50aa962f2d7a91fa6bbee722fd3ba4765bd",
   "size": [
     256,
     256
@@ -14,6 +14,17 @@
   "ai_mask": null,
   "holes": [],
   "white_left": [],
-  "date": "2026-12-27T19:25:51",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      5,
+      0,
+      1024,
+      1024
+    ],
+    "was": "dc3d8854a65c8dfaf729973a998f37db96d1ba97188179aa61bb62b27d9ee7df",
+    "date": "2027-01-01"
+  }
 }

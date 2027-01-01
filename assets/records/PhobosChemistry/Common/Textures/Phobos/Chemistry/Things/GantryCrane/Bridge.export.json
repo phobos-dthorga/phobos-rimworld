@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GantryCrane/Bridge.png",
   "source": "assets/phobos-chemistry/generated/gantry-crane-bridge/gantry-crane-bridge-2.png",
   "source_sha256": "45dc565079d3933d9c242384b918ee1da94fb958e7e9f0ff1dea9511db5c736a",
-  "target_sha256": "acac25453fccb5da5493547b18c253d0903f33fa3049765b4cfe8f87be7821ce",
+  "target_sha256": "7750f025fd39c48aa4c0305529e06b81aad2eb13aa7414f08abb4d0c52a3a7a7",
   "size": [
     3072,
     768
@@ -65,6 +65,63 @@
   "ai_off": true,
   "margin": 0.0,
   "white_left": [],
-  "date": "2027-01-01T01:51:14",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        136,
+        291
+      ],
+      [
+        425,
+        291
+      ],
+      [
+        735,
+        291
+      ],
+      [
+        1019,
+        291
+      ],
+      [
+        1302,
+        291
+      ],
+      [
+        1574,
+        291
+      ],
+      [
+        1839,
+        291
+      ],
+      [
+        2108,
+        291
+      ],
+      [
+        2402,
+        291
+      ],
+      [
+        2715,
+        291
+      ],
+      [
+        277,
+        563
+      ]
+    ],
+    "frame": [
+      20,
+      185,
+      3032,
+      758
+    ],
+    "was": "acac25453fccb5da5493547b18c253d0903f33fa3049765b4cfe8f87be7821ce",
+    "date": "2027-01-01"
+  }
 }

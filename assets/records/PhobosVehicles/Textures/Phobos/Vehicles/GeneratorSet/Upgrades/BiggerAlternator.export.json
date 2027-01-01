@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/GeneratorSet/Upgrades/BiggerAlternator.png",
   "source": "assets/phobos-vehicles/generated/upgrade-generator-BiggerAlternator/upgrade-generator-BiggerAlternator-1.png",
   "source_sha256": "0ec7d787f4d93be95ca28630223432b0036a9ef817898802663b4ea3557403f6",
-  "target_sha256": "7b634ce53131e8a7aec0733830fcfd32825d80f0d59f9fdafea7029260b597cd",
+  "target_sha256": "5c3aa26d6c70210773185c150d27cb820c57c5b020b92a1ff51b21fe879fdadf",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:30",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      22,
+      10,
+      778,
+      778
+    ],
+    "was": "7b634ce53131e8a7aec0733830fcfd32825d80f0d59f9fdafea7029260b597cd",
+    "date": "2027-01-01"
+  }
 }

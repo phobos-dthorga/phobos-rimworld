@@ -8,4 +8,6 @@ Its only reference was our own chaser bin, for style. No game or other author's 
 cleared with the background AI's mask, cropped, 384 px square for 3 by 3 cells). Round from above, so one picture
 does for every facing. Checked on dark ground on 20 Nov 2026.
 
-- `FieldBin.png`: SHA-256 `2344da8946b1cc9ca8b867926af265ebfc810d5efdf94644f228206dc094c0fe`
+- `FieldBin.png`: SHA-256 `35467bb813d2cd14220f7626d221b4640cdb944050fbe95d24359cf3e4e1818f`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

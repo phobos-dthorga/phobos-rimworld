@@ -2,12 +2,111 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/BombMOAB.png",
   "source": "assets/phobos-vehicles/generated/ramp-bombs-large/ramp-bombs-large-2.png",
   "source_sha256": "e64644424ed144dcaf57f245cdd276cba0fb2bdf4e9c491584db63066b45b8ce",
-  "target_sha256": "d0e41ac3763b448d3a13237bf49344774fd2fd348a0d051a900e3fa7c1744e00",
+  "target_sha256": "4107ffb7e05e517c37ddc1bafcb40f127c90bbf4e1d524f015d20a37c610988c",
   "size": [
     1024,
     1024
   ],
   "square": 3,
-  "date": "2026-12-29T02:36:02",
-  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1330,
+        547
+      ],
+      [
+        904,
+        914
+      ],
+      [
+        991,
+        914
+      ],
+      [
+        1006,
+        914
+      ],
+      [
+        921,
+        915
+      ],
+      [
+        904,
+        931
+      ],
+      [
+        921,
+        931
+      ],
+      [
+        991,
+        931
+      ],
+      [
+        1006,
+        931
+      ],
+      [
+        904,
+        973
+      ],
+      [
+        922,
+        973
+      ],
+      [
+        992,
+        973
+      ],
+      [
+        1007,
+        973
+      ],
+      [
+        904,
+        991
+      ],
+      [
+        922,
+        991
+      ],
+      [
+        989,
+        991
+      ],
+      [
+        1007,
+        991
+      ]
+    ],
+    "frame": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "canvas": [
+      1536,
+      1024
+    ],
+    "sheet": {
+      "grid": [
+        4,
+        1
+      ],
+      "box": [
+        882,
+        11,
+        1038,
+        1009
+      ],
+      "size": 1024,
+      "square": true
+    },
+    "was": "d0e41ac3763b448d3a13237bf49344774fd2fd348a0d051a900e3fa7c1744e00",
+    "date": "2027-01-01"
+  }
 }

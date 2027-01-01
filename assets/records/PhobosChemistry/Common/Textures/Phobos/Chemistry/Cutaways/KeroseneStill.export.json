@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/KeroseneStill.png",
   "source": "assets/phobos-chemistry/generated/kerosene-still-cutaway/kerosene-still-cutaway-1.png",
   "source_sha256": "2ca7592a20fadbc6366d135ff38bcf9018723bd58dbd6cd1bd2a9c7f4e456a56",
-  "target_sha256": "41cc48c5b24f2fa99953ce5c2436e7a14375522460e32174c729cab198e085d2",
+  "target_sha256": "4bf9cd6c14bb4ad6debcb9fa788ef05e4b2bf10f87a37575ea58aefceea7008b",
   "size": [
     1536,
     1024
@@ -93,6 +93,49 @@
       0.2803
     ]
   ],
-  "date": "2026-12-13T17:09:15",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        766,
+        951
+      ],
+      [
+        829,
+        951
+      ],
+      [
+        1380,
+        924
+      ],
+      [
+        1436,
+        924
+      ],
+      [
+        1147,
+        923
+      ],
+      [
+        401,
+        928
+      ],
+      [
+        285,
+        932
+      ],
+      [
+        161,
+        938
+      ],
+      [
+        467,
+        938
+      ]
+    ],
+    "was": "41cc48c5b24f2fa99953ce5c2436e7a14375522460e32174c729cab198e085d2",
+    "date": "2027-01-01"
+  }
 }

@@ -11,4 +11,6 @@
 - Model SHA-256: `44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840`
 - LoRA SHA-256: `392b164f1bbe52b0cfd96c629e31e3214bd2571c0de1ab1ab3e8f8d366a88ef6` (the first private LoRA, phobos-private-vanilla)
 - Master SHA-256: `9bfeb79f1987f570cd1149020bc6ef9fc3c2d429e5127f717eccaf9b2d46c39a`
-- This file: 128 x 128 px, from `scripts/art/export_sprite.py`. SHA-256 `279eb0c83a553cc6ab89b25d21d929391b30940fcec89b2383c72e39d4cbfe09`.
+- This file: 128 x 128 px, from `scripts/art/export_sprite.py`. SHA-256 `7d82795f9e3592cb7ad71c7c2e10ee0f434cb2758a9ff4ff68cb6a4fdadb39f4`.
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

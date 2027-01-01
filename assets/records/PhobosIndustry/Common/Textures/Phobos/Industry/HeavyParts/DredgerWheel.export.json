@@ -2,12 +2,31 @@
   "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/HeavyParts/DredgerWheel.png",
   "source": "assets/phobos-chemistry/generated/heavy-parts-two/heavy-parts-two-2.png",
   "source_sha256": "8134e467cc4b6e292c2ed8b9dc4ba593a11f0a36bb8fe787743e407598448bb6",
-  "target_sha256": "424ffae0840e7b000f29e4d6b8334633a716824159a49aca527fd959ba15eff8",
+  "target_sha256": "26bbf13c31b752130c4b24772400f470d84de06efc4352bc089bf788c38b7a39",
   "size": [
     576,
     576
   ],
   "square": 2,
-  "date": "2026-12-31T17:56:03",
-  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency; cut again by its outline",
+  "recut": {
+    "gaps": "own",
+    "sheet": {
+      "grid": [
+        2,
+        2
+      ],
+      "box": [
+        794,
+        65,
+        1517,
+        739
+      ],
+      "size": 576,
+      "square": true
+    },
+    "was": "424ffae0840e7b000f29e4d6b8334633a716824159a49aca527fd959ba15eff8",
+    "date": "2027-01-01"
+  }
 }

@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/TurbineHouse.png",
   "source": "assets/phobos-chemistry/generated/turbine-house-cutaway/turbine-house-cutaway-1.png",
   "source_sha256": "0e01ef2499238dec1b800b26b10ec27b4434cf79d409a565b5744c5527506ccd",
-  "target_sha256": "c6e1b46f6637278132d392875c9ca58f2b3557984da9fca3cf69ff6e50eeda8c",
+  "target_sha256": "bb65d80b9e3d790d029729d54e861aa80927da822cedb0f0c6d5aa3e3fc1a9e0",
   "size": [
     1536,
     1024
@@ -75,6 +75,29 @@
       0.1768
     ]
   ],
-  "date": "2026-12-31T09:51:26",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1373,
+        210
+      ],
+      [
+        1172,
+        210
+      ],
+      [
+        1379,
+        210
+      ],
+      [
+        348,
+        927
+      ]
+    ],
+    "was": "c6e1b46f6637278132d392875c9ca58f2b3557984da9fca3cf69ff6e50eeda8c",
+    "date": "2027-01-01"
+  }
 }

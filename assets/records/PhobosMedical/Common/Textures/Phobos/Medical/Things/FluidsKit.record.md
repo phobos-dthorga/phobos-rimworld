@@ -11,4 +11,6 @@
 - Model SHA-256: `44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840`
 - LoRA SHA-256: `392b164f1bbe52b0cfd96c629e31e3214bd2571c0de1ab1ab3e8f8d366a88ef6`
 - Master `fluids-kit-12.png`, SHA-256 `f058685c663e361984bee93222c356e9188a7a2af66c23744f2da57cbe3b72fd`
-- `FluidsKit.png`: 128 x 128 px, from `scripts/art/export_sprite.py`. SHA-256 `3e386dcd73ffe98d6e5f4ef72fca11aabb530c9ff058580679aaf5e2831db647`
+- `FluidsKit.png`: 128 x 128 px, from `scripts/art/export_sprite.py`. SHA-256 `aeffb59136a49b715098f1b234b759ffeb5cfcf0a839f46680cb38613b9a2723`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

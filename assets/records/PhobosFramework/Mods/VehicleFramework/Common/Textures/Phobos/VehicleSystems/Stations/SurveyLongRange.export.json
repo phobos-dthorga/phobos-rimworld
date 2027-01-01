@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Stations/SurveyLongRange.png",
   "source": "assets/phobos-vehicles/generated/gizmo-surveylongrange/gizmo-surveylongrange-14.png",
   "source_sha256": "5e03f42b73494d057407ee5178e7376a320249566cb4222fa6bc146b13adf147",
-  "target_sha256": "a0536d18104df6307ed2eae666c9c0b22f9492f7b50c375e99fa74331ed5eade",
+  "target_sha256": "0228230096eaaac6a629567f52b1c0c265dcd1df12b0bbcda81d190f81457943",
   "size": [
     128,
     128
@@ -11,6 +11,17 @@
   "soft_edge": 30,
   "all_white": false,
   "silhouette": false,
-  "date": "2026-11-10T14:26:09",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outer",
+    "frame": [
+      157,
+      141,
+      757,
+      757
+    ],
+    "was": "a0536d18104df6307ed2eae666c9c0b22f9492f7b50c375e99fa74331ed5eade",
+    "date": "2027-01-01"
+  }
 }

@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/FireMode/Single.png",
   "source": "assets/vehicle-systems/generated/firemode-single/firemode-single-11.png",
   "source_sha256": "a87dec75ae1d7cc07db91b56418c6ed554c0d9a511c08ea58d7dd751504e63b9",
-  "target_sha256": "cf78fdf45d56ac47c0f67b99feff9f223eed64f8fcf637bd430b19ec3465f9de",
+  "target_sha256": "5fe7caa63eaf96f161041d3571a14630478f0de1b388bdc85e9d69f15e9470b2",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "a87dec75ae1d7cc07db91b56418c6ed554c0d9a511c08ea58d7dd751504e63b9",
-  "date": "2026-11-19T15:52:36",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      14,
+      29,
+      995,
+      995
+    ],
+    "was": "cf78fdf45d56ac47c0f67b99feff9f223eed64f8fcf637bd430b19ec3465f9de",
+    "date": "2027-01-01"
+  }
 }

@@ -5,4 +5,6 @@ Made on 19 Nov 2026 with ComfyUI, local, FLUX.2 Klein 4B base (Black Forest Labs
 **Re-exported 21 Nov 2026** with the owner's go: the tyre's middle had kept the master's background white, found by `export_sprite.py --sweep`. The export now names a hole there (`holes` in its `.export.json`), cleared as far as the outline, so the ground shows through; nothing else in the picture changed (`clean_backgrounds.py` stage, review and `apply --only`).
 
 - Master: `truck-kit-runflattyres-12.png`, SHA-256 `2d053ee099120519ee64bf81227d7387de9a07d0dc089b4cdd6d2d0db9d939ee`
-- `RunFlatTyres.png`: SHA-256 `d768a4db513d69e19c95bd13e932a25e0842714dd567321af8c941c9b7091f49`
+- `RunFlatTyres.png`: SHA-256 `958c23b808c7fabdea222260e08932120ba057a7ea1513c7094b7a2dda93dcd3`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

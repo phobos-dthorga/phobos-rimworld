@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/WorksBoiler.png",
   "source": "assets/phobos-chemistry/generated/works-boiler-cutaway/works-boiler-cutaway-2.png",
   "source_sha256": "df7aa95b4deb6716927e058b3682e9eb8b7ad632ee1d343fb295bab945f44b14",
-  "target_sha256": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+  "target_sha256": "5d605f9a110bd3345fc8ce1b6ab624004d471dc2206f2942ca8f4ac49fec26e7",
   "size": [
     1536,
     1024
@@ -63,6 +63,21 @@
       0.1846
     ]
   ],
-  "date": "2026-12-30T22:32:48",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1387,
+        650
+      ],
+      [
+        1164,
+        893
+      ]
+    ],
+    "was": "9e65daff26cabb2ecea919821fd1cd7ab4e869a9a410d5a6e728ca7f8a4160f9",
+    "date": "2027-01-01"
+  }
 }

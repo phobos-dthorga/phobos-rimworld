@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/Upgrades/GeophoneArray.png",
   "source": "assets/phobos-vehicles/generated/upgrade-survey-GeophoneArray/upgrade-survey-GeophoneArray-1.png",
   "source_sha256": "97be74f70e98ddddc091a218ffeecd8a76bd63b09853a506665fcb23d1eff1e3",
-  "target_sha256": "5d5572ecca2b150d7fa13f559a2ce9005d21be3a459cf5186fe1093af59cb472",
+  "target_sha256": "cc2d0ad668e1e70b90cbf35f94011059d20fd58671e3c5d62b5a54dab0b5241f",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:30",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      4,
+      -22,
+      812,
+      812
+    ],
+    "was": "5d5572ecca2b150d7fa13f559a2ce9005d21be3a459cf5186fe1093af59cb472",
+    "date": "2027-01-01"
+  }
 }

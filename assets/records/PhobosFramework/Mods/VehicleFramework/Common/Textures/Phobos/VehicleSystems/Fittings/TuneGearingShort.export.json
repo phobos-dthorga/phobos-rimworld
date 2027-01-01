@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/TuneGearingShort.png",
   "source": "assets/phobos-vehicles/generated/tune-gearing-short/tune-gearing-short-2.png",
   "source_sha256": "e61c758d582e5805be2c0309101e0427cbbbbccc3a74266c72cfca81d5011beb",
-  "target_sha256": "1b6b8037c00613e2238cc892bf28f912f6a7fe4e1cb5e6885889d94328c7ddde",
+  "target_sha256": "d17d9698d979ddc1f2f89c429282eb56c6d230f1cf01729a7abdbd95ebda9d18",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "e61c758d582e5805be2c0309101e0427cbbbbccc3a74266c72cfca81d5011beb",
-  "date": "2026-11-13T00:07:17",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      -19,
+      1024,
+      1024
+    ],
+    "was": "1b6b8037c00613e2238cc892bf28f912f6a7fe4e1cb5e6885889d94328c7ddde",
+    "date": "2027-01-01"
+  }
 }

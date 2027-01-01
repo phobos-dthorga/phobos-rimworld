@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Stations/InspectionPit.png",
   "source": "assets/phobos-vehicles/generated/station-inspection-pit/station-inspection-pit-1.png",
   "source_sha256": "4e0edbf632cbf4c2b7d10fbc72409a4afec92e8935d566ccdfc786030a594bd4",
-  "target_sha256": "92d990867dafaad35d11c0fac1480bf08bd8b008b9337e2d32589521a958879c",
+  "target_sha256": "36119cbc3a3500ff6ab60cd1f0aa111bb9de707b602755a1a0df1756a50af43e",
   "size": [
     384,
     128
@@ -11,6 +11,17 @@
   "soft_edge": 30,
   "all_white": true,
   "silhouette": false,
-  "date": "2026-11-10T23:00:06",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      34,
+      2,
+      1467,
+      489
+    ],
+    "was": "92d990867dafaad35d11c0fac1480bf08bd8b008b9337e2d32589521a958879c",
+    "date": "2027-01-01"
+  }
 }

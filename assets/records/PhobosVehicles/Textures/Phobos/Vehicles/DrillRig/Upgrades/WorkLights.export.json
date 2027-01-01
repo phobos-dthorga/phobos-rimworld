@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/WorkLights.png",
   "source": "assets/phobos-vehicles/generated/upgrade-rig-WorkLights/upgrade-rig-WorkLights-1.png",
   "source_sha256": "8f59bb0a11f7521c2273e7423b8e15b75422f6687184739da5c0bd57dab5ecf7",
-  "target_sha256": "630b84ea6add8674669649be77801d0358f27d3454f28af46d7acebb0e8c2d29",
+  "target_sha256": "5404f8bcb5a5fb1c75e67d32f8f003c44c5d1e35316b53b935871fbe00050b76",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:30",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      17,
+      1,
+      793,
+      793
+    ],
+    "was": "630b84ea6add8674669649be77801d0358f27d3454f28af46d7acebb0e8c2d29",
+    "date": "2027-01-01"
+  }
 }

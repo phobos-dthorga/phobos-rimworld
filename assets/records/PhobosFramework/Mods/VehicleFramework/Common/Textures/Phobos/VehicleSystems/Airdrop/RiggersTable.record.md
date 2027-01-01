@@ -4,11 +4,13 @@ Made on 25 Nov 2026 with OpenAI gpt-image-2 through the image API, at medium qua
 The north facing is the master, the rigger standing at its bottom edge; east, south and west are it turned by script (90 degrees clockwise, 180 degrees and 90 degrees anticlockwise), so the four facings register exactly. The colour masks (`_northm` and the rest, red where the stuff tints, for CutoutComplex) are drawn by script (`table_mask` in the ship script): the steel frame and the wooden top only, never the canopy, pack, paddle, tools or bags on it, and turned with their facings.
 
 - Master: `airdrop-riggers-table-2.png`, SHA-256 `ee7d444d4fcc77d9147d6ccb0d4863618b38a0ceeedbfeeb7d461591d9680662`
-- `RiggersTable_north.png`: SHA-256 `cb38bd7aac2fc1929fbb73f3416f2eee237ebffc647049e043f73ef8a22a0f14` (see its export.json)
-- `RiggersTable_east.png`: SHA-256 `dbf30807ed9f0e9c4f3ba09a10e8f273b7fe6828380049a3c52ded2b0a0e6482`
-- `RiggersTable_south.png`: SHA-256 `a381901095c59b5624bdb382c77dc1ef5bf7930ba48d1005c0578bc66d9fe1fb`
-- `RiggersTable_west.png`: SHA-256 `dc22c04a9b9eb22bfe4ac95e3302fcc0029eedda65ae0851a49a8392dfb90997`
-- `RiggersTable_northm.png`: SHA-256 `a3b70977d946fe8038b4d0e60d333f63d6b80d91771550ca0f85660382a144e3`
-- `RiggersTable_eastm.png`: SHA-256 `4fe507d71e79fcda45a3f683916c6d836c0a2a72b9877a721710af2867aec601`
-- `RiggersTable_southm.png`: SHA-256 `339b171194d694b62cc7464b47a543428fb84f746565d04c7f39b6df5ea69e2e`
-- `RiggersTable_westm.png`: SHA-256 `6ee9a6511d2d235b22b66e12f7e483666dd1c0e7c16b4be995a9e06cc318ebb6`
+- `RiggersTable_north.png`: SHA-256 `f2a8e88a57dda66c9bcda957889a9c267ab7aec5040f78158d9d0114686c20f3` (see its export.json)
+- `RiggersTable_east.png`: SHA-256 `4908a9526f4d2845e7751e0af334fc323182dafbc7fad20cc54af8fff16bfd17`
+- `RiggersTable_south.png`: SHA-256 `7ac9334ca82528dd8ea27589ec5d99b8a148ffeaae2eba3b712656d514094264`
+- `RiggersTable_west.png`: SHA-256 `1ccb93770de95b9c9ed4f0ef381c071747997b9ae36eec8892a56624e3256206`
+- `RiggersTable_northm.png`: SHA-256 `ee348052ed9eb69ef8dd7106fe96d61d8e7c4bd796745b281a217232d3d39119`
+- `RiggersTable_eastm.png`: SHA-256 `37d2bd1aa7b1ad527fdd9a9990322e23e6dcb5b0cfc31ec0a2567c452f0ef5a2`
+- `RiggersTable_southm.png`: SHA-256 `a60e2872df897a34f0cbbd9c9fe0892ba9c15e254bf2b6b7d07f89a04d936376`
+- `RiggersTable_westm.png`: SHA-256 `133b678d7d2c9a978e855eb5fea44054f4bd8b0434b3447fdaab86bbec5e1909`
+
+On 1 Jan 2027 the other three facings were turned again from the recut north facing. The masks are the old ones joined with what `table_mask` finds on the recut picture, so the steel frame the old cut had lost is tinted too, and were turned alike.

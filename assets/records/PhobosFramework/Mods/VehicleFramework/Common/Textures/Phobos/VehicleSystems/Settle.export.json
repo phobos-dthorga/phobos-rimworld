@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Settle.png",
   "source": "assets/phobos-vehicles/generated/gizmo-settle/gizmo-settle-11.png",
   "source_sha256": "a06ec4ed45a6cfe3615d0f9bad1f9eb8c81af685af03cb42b5c2e3d59dda0463",
-  "target_sha256": "d27aaa9774ce3309595d237220cd064f1ce86aa88805e9b6686082c2d63b4b18",
+  "target_sha256": "afe92d741046fd2ddac4480df606d2d2483039cf697a658b5a4e2308c9f66a20",
   "size": [
     128,
     128
@@ -11,6 +11,17 @@
   "soft_edge": 30,
   "all_white": false,
   "silhouette": false,
-  "date": "2026-11-10T14:26:05",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      154,
+      200,
+      717,
+      717
+    ],
+    "was": "d27aaa9774ce3309595d237220cd064f1ce86aa88805e9b6686082c2d63b4b18",
+    "date": "2027-01-01"
+  }
 }

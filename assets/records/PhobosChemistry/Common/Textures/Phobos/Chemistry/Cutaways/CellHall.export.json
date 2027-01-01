@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CellHall.png",
   "source": "assets/phobos-chemistry/generated/cell-hall-cutaway/cell-hall-cutaway-2.png",
   "source_sha256": "cc05fd0a06fbd514332695fe5e4c5765f35412493b57c3d9f762272c6c7fef88",
-  "target_sha256": "65c89ad4e4f64bc0c2667669df3c3d625fc371a23f531bf6b4046ac34cf6cc0a",
+  "target_sha256": "7b48e81e508ecb4def427fc84e429af45dad0d7cb4abf10fbc1334fb7a7d91f0",
   "size": [
     1536,
     1024
@@ -45,6 +45,57 @@
       0.168
     ]
   ],
-  "date": "2026-12-31T17:03:28",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        337,
+        905
+      ],
+      [
+        508,
+        25
+      ],
+      [
+        896,
+        25
+      ],
+      [
+        511,
+        24
+      ],
+      [
+        900,
+        24
+      ],
+      [
+        700,
+        287
+      ],
+      [
+        887,
+        283
+      ],
+      [
+        519,
+        283
+      ],
+      [
+        147,
+        888
+      ],
+      [
+        180,
+        824
+      ],
+      [
+        1070,
+        892
+      ]
+    ],
+    "was": "65c89ad4e4f64bc0c2667669df3c3d625fc371a23f531bf6b4046ac34cf6cc0a",
+    "date": "2027-01-01"
+  }
 }

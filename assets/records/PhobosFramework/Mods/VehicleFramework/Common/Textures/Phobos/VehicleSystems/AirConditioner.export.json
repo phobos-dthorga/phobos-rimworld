@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/AirConditioner.png",
   "source": "assets/phobos-vehicles/generated/gizmo-aircon/gizmo-aircon-12.png",
   "source_sha256": "e17cdc987af7447b82279ef696fe32280ba8627f28900390de9e76459845a015",
-  "target_sha256": "52aedac3c2b99cd4dd1d617feda84ed78b6256d5e89398d2261738ddc7a7973b",
+  "target_sha256": "0d0bdf1690358dcdc8f6d4b31ba3efe9a1bc276bb59f0fd4d0a426f39e6ff82b",
   "size": [
     128,
     128
@@ -11,6 +11,17 @@
   "soft_edge": 30,
   "all_white": false,
   "silhouette": false,
-  "date": "2026-11-10T14:25:50",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      110,
+      134,
+      816,
+      816
+    ],
+    "was": "52aedac3c2b99cd4dd1d617feda84ed78b6256d5e89398d2261738ddc7a7973b",
+    "date": "2027-01-01"
+  }
 }

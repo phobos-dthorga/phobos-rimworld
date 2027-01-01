@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/ForgingPress.png",
   "source": "assets/phobos-chemistry/generated/forging-press-map/forging-press-map-1.png",
   "source_sha256": "0a1c5ed741a46f65c41a051f24b86bffc4dcfd681ca6b7420e82ebd1aded1a8b",
-  "target_sha256": "aeb5ca31aa0e28a489a4ad526bf2e2aedb86fb4ce1468c5410d6c3af67ba4aa0",
+  "target_sha256": "5d9ed4d043010c247c21820db2d39cc770449b683eb103124860bbbc83594ae4",
   "size": [
     1024,
     1280
@@ -15,6 +15,17 @@
   "holes": [],
   "ai_off": true,
   "white_left": [],
-  "date": "2026-12-31T17:03:25",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      0,
+      1024,
+      1280
+    ],
+    "was": "aeb5ca31aa0e28a489a4ad526bf2e2aedb86fb4ce1468c5410d6c3af67ba4aa0",
+    "date": "2027-01-01"
+  }
 }

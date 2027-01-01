@@ -8,4 +8,6 @@ Its only reference was our own chaser bin, for style. No game or other author's 
 cleared with the background AI's mask, cropped, 512 px square for 4 by 4 cells). Round from above, so one picture
 does for every facing. Checked on dark ground on 20 Nov 2026.
 
-- `Silo.png`: SHA-256 `f2b25c20b3feb6a24ea36d750818ff3223cddd295f33d59bd55bc49fc0028b68`
+- `Silo.png`: SHA-256 `fa991a9f7da7d3ffb25ad3928fd476c0e81c8fe9f302e838730a34b966b61535`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

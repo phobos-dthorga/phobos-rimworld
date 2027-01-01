@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/BoneWorks.png",
   "source": "assets/phobos-chemistry/generated/bone-works-cutaway/bone-works-cutaway-1.png",
   "source_sha256": "8b92079db86bff3da8650361a9d605327c8c48fd9e7b15e76c3a7ed7bd06b360",
-  "target_sha256": "98d2e190ae1519165b4d9afbee7f1f763b04bfa9e5734d6a9d103494654072e9",
+  "target_sha256": "625851a6ad200bb54914ef94ba92ee2bb053fb9cb3983e2493ae262741f9c36c",
   "size": [
     1536,
     1024
@@ -45,6 +45,53 @@
       0.1787
     ]
   ],
-  "date": "2026-12-31T17:03:26",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1079,
+        207
+      ],
+      [
+        1124,
+        207
+      ],
+      [
+        1039,
+        222
+      ],
+      [
+        1174,
+        222
+      ],
+      [
+        1085,
+        405
+      ],
+      [
+        1146,
+        405
+      ],
+      [
+        1068,
+        664
+      ],
+      [
+        1179,
+        665
+      ],
+      [
+        214,
+        661
+      ],
+      [
+        1364,
+        668
+      ]
+    ],
+    "was": "98d2e190ae1519165b4d9afbee7f1f763b04bfa9e5734d6a9d103494654072e9",
+    "date": "2027-01-01"
+  }
 }

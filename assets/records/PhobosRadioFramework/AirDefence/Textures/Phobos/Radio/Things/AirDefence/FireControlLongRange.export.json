@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlLongRange.png",
   "source": "assets/phobos-radio/generated/sam-long-firecontrol-base/sam-long-firecontrol-base-2.png",
   "source_sha256": "d6acc1ef0b7df6d637ad44ab23fd9bde0f0749d1cb5fb7f4463fa09a981eda5c",
-  "target_sha256": "94699324f0a42c006d707232935c1bc58f01b9ec9783f8df970381f06acf2391",
+  "target_sha256": "48a02ae9ed2507dd0d7d95549851594011c2586eb873af31f4fa497493fc5b5a",
   "size": [
     512,
     512
@@ -14,6 +14,27 @@
   "ai_mask": "d6acc1ef0b7df6d637ad44ab23fd9bde0f0749d1cb5fb7f4463fa09a981eda5c",
   "holes": [],
   "white_left": [],
-  "date": "2026-11-30T03:18:47",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        456,
+        661
+      ],
+      [
+        838,
+        800
+      ]
+    ],
+    "frame": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "was": "94699324f0a42c006d707232935c1bc58f01b9ec9783f8df970381f06acf2391",
+    "date": "2027-01-01"
+  }
 }

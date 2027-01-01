@@ -2,12 +2,31 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/HeavyParts/ColumnShell.png",
   "source": "assets/phobos-chemistry/generated/heavy-parts-one/heavy-parts-one-1.png",
   "source_sha256": "1dfa1fac52c2fee3af166f25983822da0a1428eab3c3a34078c758f7ad304c6a",
-  "target_sha256": "ccad3d7bde8d73aaf366555fe92232ac0e162b04b10c39d017448c6870a81717",
+  "target_sha256": "3badfb613ead100c8529c9c576a7b2b67d94908bf2beeb5a41e5e60c10930830",
   "size": [
     576,
     576
   ],
   "square": 3,
-  "date": "2026-12-31T17:51:51",
-  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency; cut again by its outline",
+  "recut": {
+    "gaps": "own",
+    "sheet": {
+      "grid": [
+        2,
+        2
+      ],
+      "box": [
+        37,
+        839,
+        735,
+        1521
+      ],
+      "size": 576,
+      "square": true
+    },
+    "was": "ccad3d7bde8d73aaf366555fe92232ac0e162b04b10c39d017448c6870a81717",
+    "date": "2027-01-01"
+  }
 }

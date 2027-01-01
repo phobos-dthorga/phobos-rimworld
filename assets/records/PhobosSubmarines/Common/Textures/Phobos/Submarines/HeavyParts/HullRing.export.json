@@ -2,12 +2,31 @@
   "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/HeavyParts/HullRing.png",
   "source": "assets/phobos-chemistry/generated/heavy-parts-two/heavy-parts-two-2.png",
   "source_sha256": "8134e467cc4b6e292c2ed8b9dc4ba593a11f0a36bb8fe787743e407598448bb6",
-  "target_sha256": "942bdd48da9e67a7156e9d3b86e0ac23bd74bd77d5035d9db32798789b37eb65",
+  "target_sha256": "17b59dcea2d453b483f79f7ceef3989cc94378ef221209672ac2c9ea0d258ce1",
   "size": [
     576,
     576
   ],
   "square": 3,
-  "date": "2026-12-31T17:51:51",
-  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency; cut again by its outline",
+  "recut": {
+    "gaps": "own",
+    "sheet": {
+      "grid": [
+        2,
+        2
+      ],
+      "box": [
+        48,
+        901,
+        712,
+        1486
+      ],
+      "size": 576,
+      "square": true
+    },
+    "was": "942bdd48da9e67a7156e9d3b86e0ac23bd74bd77d5035d9db32798789b37eb65",
+    "date": "2027-01-01"
+  }
 }

@@ -2,7 +2,7 @@
   "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/FieldBin/FieldBin.png",
   "source": "assets/phobos-vehicles/generated/farming-field-bin/farming-field-bin-2.png",
   "source_sha256": "106582a7f84de09e7a8e1af85695ef7241a740185de3e11aacb1ad5864a46be0",
-  "target_sha256": "2344da8946b1cc9ca8b867926af265ebfc810d5efdf94644f228206dc094c0fe",
+  "target_sha256": "35467bb813d2cd14220f7626d221b4640cdb944050fbe95d24359cf3e4e1818f",
   "size": [
     384,
     384
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "106582a7f84de09e7a8e1af85695ef7241a740185de3e11aacb1ad5864a46be0",
-  "date": "2026-11-20T06:15:34",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      5,
+      -2,
+      1014,
+      1014
+    ],
+    "was": "2344da8946b1cc9ca8b867926af265ebfc810d5efdf94644f228206dc094c0fe",
+    "date": "2027-01-01"
+  }
 }

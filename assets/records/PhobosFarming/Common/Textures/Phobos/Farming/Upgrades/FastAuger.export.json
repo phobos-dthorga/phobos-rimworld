@@ -2,7 +2,7 @@
   "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/FastAuger.png",
   "source": "assets/phobos-vehicles/generated/farming-fast-auger-b/farming-fast-auger-b-11.png",
   "source_sha256": "2c5751450e9461b9066508eb12edbffdaccafec13a451b1627ea4501b9193a93",
-  "target_sha256": "f93f13fdfddce7522ee41a973b592264c5b09cab4914a72038fa96316454bd18",
+  "target_sha256": "1f0668da0574d7a0829eb2a0e212835e6af8cd6c82438f237cf7e3047f0d9200",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "2c5751450e9461b9066508eb12edbffdaccafec13a451b1627ea4501b9193a93",
-  "date": "2026-11-20T17:25:25",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "was": "f93f13fdfddce7522ee41a973b592264c5b09cab4914a72038fa96316454bd18",
+    "date": "2027-01-01"
+  }
 }

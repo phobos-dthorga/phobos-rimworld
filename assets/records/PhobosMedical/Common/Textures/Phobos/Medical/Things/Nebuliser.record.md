@@ -11,4 +11,6 @@
 - Model SHA-256: `44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840`
 - LoRA SHA-256: `392b164f1bbe52b0cfd96c629e31e3214bd2571c0de1ab1ab3e8f8d366a88ef6`
 - Master `nebuliser-13.png`, SHA-256 `02c5f90c8d594d626bb5dcec3c8aa54dc6caffa5cd317bd0cd30c03bacb08d01`
-- `Nebuliser.png`: 256 x 256 px, from `scripts/art/export_sprite.py`. SHA-256 `b8a9b058095cc9d1c53b62a366e5147ad960403d22e9ac4df869df731363efb0`
+- `Nebuliser.png`: 256 x 256 px, from `scripts/art/export_sprite.py`. SHA-256 `c43d0d7f975833b11f5a67397281a95b9955f5826ca34e468cc1fe66a635cabe`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

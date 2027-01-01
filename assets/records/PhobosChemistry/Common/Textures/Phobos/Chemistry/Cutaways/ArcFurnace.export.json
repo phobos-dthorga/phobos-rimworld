@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/ArcFurnace.png",
   "source": "assets/phobos-chemistry/generated/arc-furnace-cutaway/arc-furnace-cutaway-2.png",
   "source_sha256": "8a891198487b8df80268835f6fa850c417463c508e0d6a3b79252dade0253f2e",
-  "target_sha256": "eddc5976c6ab58b59828dff7b675d2d0d8a6f193f200ca04226a87d07a55cb2f",
+  "target_sha256": "23c968e53ce83a13394a8fbcaac11cd6cfb8ac8bdd90ee962266a278338c3450",
   "size": [
     1536,
     1024
@@ -27,6 +27,53 @@
       0.1094
     ]
   ],
-  "date": "2026-12-31T17:03:25",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        744,
+        124
+      ],
+      [
+        204,
+        355
+      ],
+      [
+        902,
+        273
+      ],
+      [
+        804,
+        209
+      ],
+      [
+        666,
+        208
+      ],
+      [
+        660,
+        284
+      ],
+      [
+        581,
+        230
+      ],
+      [
+        245,
+        390
+      ],
+      [
+        84,
+        557
+      ],
+      [
+        288,
+        557
+      ]
+    ],
+    "was": "eddc5976c6ab58b59828dff7b675d2d0d8a6f193f200ca04226a87d07a55cb2f",
+    "date": "2027-01-01"
+  }
 }

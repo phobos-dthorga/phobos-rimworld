@@ -2,7 +2,7 @@
   "target": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/FluidsKit.png",
   "source": "assets/phobos-medical/generated/fluids-kit/fluids-kit-12.png",
   "source_sha256": "f058685c663e361984bee93222c356e9188a7a2af66c23744f2da57cbe3b72fd",
-  "target_sha256": "3e386dcd73ffe98d6e5f4ef72fca11aabb530c9ff058580679aaf5e2831db647",
+  "target_sha256": "aeffb59136a49b715098f1b234b759ffeb5cfcf0a839f46680cb38613b9a2723",
   "size": [
     128,
     128
@@ -11,6 +11,17 @@
   "soft_edge": 20,
   "all_white": false,
   "silhouette": false,
-  "date": "2026-11-12T01:14:00",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      171,
+      148,
+      667,
+      667
+    ],
+    "was": "3e386dcd73ffe98d6e5f4ef72fca11aabb530c9ff058580679aaf5e2831db647",
+    "date": "2027-01-01"
+  }
 }

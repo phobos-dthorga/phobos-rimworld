@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/SteelConverter.png",
   "source": "assets/phobos-chemistry/generated/steel-converter-cutaway/steel-converter-cutaway-1.png",
   "source_sha256": "799fa11dab5ca461f2597315ec511b314534709f8d06f8479a3fc02bcc63c893",
-  "target_sha256": "bbcd14f3c34489006ce326921f19cf313eccd21e98811a48abc0f69008c0cfde",
+  "target_sha256": "51f948871b2c4193982a78e3493e13b16a472b3480ab4c4f50f1435b0b732be1",
   "size": [
     1536,
     1024
@@ -51,6 +51,37 @@
       0.1719
     ]
   ],
-  "date": "2026-12-31T17:03:31",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        467,
+        887
+      ],
+      [
+        915,
+        887
+      ],
+      [
+        1146,
+        795
+      ],
+      [
+        1419,
+        793
+      ],
+      [
+        126,
+        909
+      ],
+      [
+        231,
+        909
+      ]
+    ],
+    "was": "bbcd14f3c34489006ce326921f19cf313eccd21e98811a48abc0f69008c0cfde",
+    "date": "2027-01-01"
+  }
 }

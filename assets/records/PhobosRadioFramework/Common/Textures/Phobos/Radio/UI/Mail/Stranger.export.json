@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/Stranger.png",
   "source": "assets/phobos-radio/generated/n24-mail-stranger/n24-mail-stranger-734.png",
   "source_sha256": "c335eefe9e4347efd275c4d173ecba9fa02311a6ad1b0124a50be426e3e7ba12",
-  "target_sha256": "ff94cdf2db7a6c45eef91f027f08607d027e897efe2b7a4d63bf10f00f649be2",
+  "target_sha256": "30c1599440843c6336f2301911ed9233094c0aeac123d9a0ec1bd149576cd472",
   "size": [
     128,
     128
@@ -14,6 +14,27 @@
   "ai_mask": "c335eefe9e4347efd275c4d173ecba9fa02311a6ad1b0124a50be426e3e7ba12",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-05T20:21:29",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outer",
+    "holes": [
+      [
+        808,
+        582
+      ],
+      [
+        193,
+        380
+      ]
+    ],
+    "frame": [
+      120,
+      126,
+      778,
+      778
+    ],
+    "was": "ff94cdf2db7a6c45eef91f027f08607d027e897efe2b7a4d63bf10f00f649be2",
+    "date": "2027-01-01"
+  }
 }

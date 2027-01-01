@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfYagiHead.png",
   "source": "assets/phobos-radio/generated/hf-yagi-head/hf-yagi-head-1.png",
   "source_sha256": "03bedb152335ce9cf9d865d6ff27f3b58856439f36646ae4348bff4ebad103d8",
-  "target_sha256": "3af361b95ee708b01ec3a69c54b05b78b1288efbdb816502833a70c24fb1ef21",
+  "target_sha256": "ffb90b792a6cd55a9b30ea13d0c6e1e74f1ea5e6606b00f119476bf66fcb3d9e",
   "size": [
     640,
     640
@@ -14,6 +14,17 @@
   "ai_mask": "03bedb152335ce9cf9d865d6ff27f3b58856439f36646ae4348bff4ebad103d8",
   "holes": [],
   "white_left": [],
-  "date": "2026-11-30T18:11:32",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      9,
+      -12,
+      1013,
+      1013
+    ],
+    "was": "3af361b95ee708b01ec3a69c54b05b78b1288efbdb816502833a70c24fb1ef21",
+    "date": "2027-01-01"
+  }
 }

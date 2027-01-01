@@ -11,4 +11,6 @@
 - Model SHA-256: `44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840`
 - LoRA SHA-256: `392b164f1bbe52b0cfd96c629e31e3214bd2571c0de1ab1ab3e8f8d366a88ef6`
 - Master `anaesthesia-machine-14.png`, SHA-256 `f4bb5d75031fc7bde32ab5207b1fac83c6e48dcb4608c1841699f384d41d3602`
-- `AnaesthesiaMachine.png`: 256 x 256 px, from `scripts/art/export_sprite.py`. SHA-256 `e844c0e79c672479c51f3376f40556d8c5196f50f94d3b38b676d6bb2c9d80f5`
+- `AnaesthesiaMachine.png`: 256 x 256 px, from `scripts/art/export_sprite.py`. SHA-256 `72771fc2795cb82cbc5c2f988ee39f83a2d54e279202ff3573b15d6f45a06a60`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

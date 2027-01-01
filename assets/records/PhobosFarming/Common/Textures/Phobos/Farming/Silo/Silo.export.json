@@ -2,7 +2,7 @@
   "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Silo/Silo.png",
   "source": "assets/phobos-vehicles/generated/farming-silo/farming-silo-2.png",
   "source_sha256": "1081b9347288684c6ca48564378499719bb59b624feaed17e598244e15e0e807",
-  "target_sha256": "f2b25c20b3feb6a24ea36d750818ff3223cddd295f33d59bd55bc49fc0028b68",
+  "target_sha256": "fa991a9f7da7d3ffb25ad3928fd476c0e81c8fe9f302e838730a34b966b61535",
   "size": [
     512,
     512
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "1081b9347288684c6ca48564378499719bb59b624feaed17e598244e15e0e807",
-  "date": "2026-11-20T06:15:35",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      -11,
+      1006,
+      1006
+    ],
+    "was": "f2b25c20b3feb6a24ea36d750818ff3223cddd295f33d59bd55bc49fc0028b68",
+    "date": "2027-01-01"
+  }
 }

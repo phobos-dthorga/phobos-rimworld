@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CharcoalRetort.png",
   "source": "assets/phobos-chemistry/generated/charcoal-retort-cutaway/charcoal-retort-cutaway-1.png",
   "source_sha256": "c828e1b027f0382d76600f28c24948102c5bc9ea909a0650a346360e6db3acbf",
-  "target_sha256": "eb5e643b5206e3c55907fb603dfe192d03e95b3676f7f0aac40b32c4a15e9ca9",
+  "target_sha256": "8dc7070eba6feefbb74576fd3eb6f9442b2334c3a9779b01e246b22a9e88e4c9",
   "size": [
     1536,
     1024
@@ -45,6 +45,161 @@
       0.1445
     ]
   ],
-  "date": "2026-12-31T17:03:31",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1201,
+        735
+      ],
+      [
+        1113,
+        735
+      ],
+      [
+        1450,
+        736
+      ],
+      [
+        1360,
+        735
+      ],
+      [
+        1438,
+        730
+      ],
+      [
+        1438,
+        731
+      ],
+      [
+        1438,
+        732
+      ],
+      [
+        1438,
+        733
+      ],
+      [
+        1438,
+        734
+      ],
+      [
+        1439,
+        730
+      ],
+      [
+        1439,
+        731
+      ],
+      [
+        1439,
+        732
+      ],
+      [
+        1439,
+        733
+      ],
+      [
+        1439,
+        734
+      ],
+      [
+        1440,
+        730
+      ],
+      [
+        1440,
+        731
+      ],
+      [
+        1440,
+        732
+      ],
+      [
+        1440,
+        733
+      ],
+      [
+        1440,
+        734
+      ],
+      [
+        1441,
+        730
+      ],
+      [
+        1441,
+        731
+      ],
+      [
+        1441,
+        732
+      ],
+      [
+        1441,
+        733
+      ],
+      [
+        1441,
+        734
+      ],
+      [
+        1442,
+        730
+      ],
+      [
+        1442,
+        731
+      ],
+      [
+        1442,
+        732
+      ],
+      [
+        1442,
+        733
+      ],
+      [
+        1442,
+        734
+      ],
+      [
+        230,
+        811
+      ],
+      [
+        466,
+        312
+      ],
+      [
+        920,
+        312
+      ],
+      [
+        291,
+        641
+      ],
+      [
+        1253,
+        723
+      ],
+      [
+        1114,
+        735
+      ],
+      [
+        1202,
+        735
+      ],
+      [
+        1451,
+        735
+      ]
+    ],
+    "was": "eb5e643b5206e3c55907fb603dfe192d03e95b3676f7f0aac40b32c4a15e9ca9",
+    "date": "2027-01-01"
+  }
 }

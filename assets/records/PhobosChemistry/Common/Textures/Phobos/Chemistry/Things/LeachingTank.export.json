@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
   "source": "assets/phobos-chemistry/generated/leaching-tank-map/leaching-tank-map-1.png",
   "source_sha256": "2036bb5043b7a41a52c6b34263e1ed5363f236b9e31881ad1f69b66a7b049ffb",
-  "target_sha256": "5be4dcd6a338e08c185f07fe804dae3eaa459f55b01f4af85561822ff5d9b775",
+  "target_sha256": "7976ab58bcd48f81d794c4cfa87aac0136e4435ada39b7e3ef2273fa79f2b474",
   "size": [
     512,
     512
@@ -14,6 +14,17 @@
   "ai_mask": "2036bb5043b7a41a52c6b34263e1ed5363f236b9e31881ad1f69b66a7b049ffb",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-30T17:54:54",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      -1,
+      1024,
+      1024
+    ],
+    "was": "5be4dcd6a338e08c185f07fe804dae3eaa459f55b01f4af85561822ff5d9b775",
+    "date": "2027-01-01"
+  }
 }

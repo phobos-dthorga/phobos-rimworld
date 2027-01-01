@@ -2,12 +2,41 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/RampStores/BombBLU.png",
   "source": "assets/phobos-vehicles/generated/ramp-bombs-large/ramp-bombs-large-1.png",
   "source_sha256": "bd31559a3a9bea2127c242eaf29fb34ca162f7f72dcd6a4b56e9c1216ede98cb",
-  "target_sha256": "f22e32352d729d0422b2c959684c7f13747a7b0697452773cc997b491979745b",
+  "target_sha256": "3558b119ca5f390cf8d5e56c78c91dc0251f8f15874c31bc41d17406e3c79964",
   "size": [
     512,
     512
   ],
   "square": 2,
-  "date": "2026-12-29T02:35:57",
-  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, through the background AI's masks; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "canvas": [
+      1536,
+      1024
+    ],
+    "sheet": {
+      "grid": [
+        4,
+        1
+      ],
+      "box": [
+        439,
+        66,
+        715,
+        948
+      ],
+      "size": 512,
+      "square": true
+    },
+    "was": "f22e32352d729d0422b2c959684c7f13747a7b0697452773cc997b491979745b",
+    "date": "2027-01-01"
+  }
 }

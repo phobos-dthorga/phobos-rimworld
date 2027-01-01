@@ -15,7 +15,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/archive/mod-consolidation.md)).
 
-Version 0.76.0, built 1 January 2027 for House D'thorga.
+Version 0.76.1, built 1 January 2027 for House D'thorga.
 
 **How to play with it is in the player guide's [Patches chapter](../../docs/player-guide/patches.md).**
 

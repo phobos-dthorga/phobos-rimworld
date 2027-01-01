@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SSTVKit.png",
   "source": "assets/phobos-radio/generated/item-sstv-kit/item-sstv-kit-2.png",
   "source_sha256": "e1da708bac6966b6203e5bd6ab8a9ec70953291eef448c8098560f43d003d0ab",
-  "target_sha256": "6cf28dd0a2a067e8d10831c4ddec4579d0a530cc38a0ee987f676124fc4751ea",
+  "target_sha256": "fdb36aaf699820420563ffaa8597879026dbebe7d5972c49870e7d899f3391fe",
   "size": [
     128,
     128
@@ -14,6 +14,17 @@
   "ai_mask": "e1da708bac6966b6203e5bd6ab8a9ec70953291eef448c8098560f43d003d0ab",
   "holes": [],
   "white_left": [],
-  "date": "2026-11-27T18:30:55",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      1,
+      0,
+      1022,
+      1022
+    ],
+    "was": "6cf28dd0a2a067e8d10831c4ddec4579d0a530cc38a0ee987f676124fc4751ea",
+    "date": "2027-01-01"
+  }
 }

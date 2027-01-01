@@ -2,12 +2,31 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Tallow/Tallow_a.png",
   "source": "assets/phobos-chemistry/generated/yard-goods/yard-goods-1.png",
   "source_sha256": "32d6aa3442db98c2c26775c8997bc529c42dabf2e32be40ca074b9ab788e4a58",
-  "target_sha256": "8100609262f3d69822f744aad03b07923f3c4afe3a828bfd26b82814f9ac474c",
+  "target_sha256": "fd5e18470f021a5af0d340eb232be4c84dcadf702085dd5a5c7a12ee493c364f",
   "size": [
     128,
     128
   ],
   "square": 4,
-  "date": "2026-12-31T17:03:25",
-  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency; cut again by its outline",
+  "recut": {
+    "gaps": "own",
+    "sheet": {
+      "grid": [
+        3,
+        3
+      ],
+      "box": [
+        89,
+        612,
+        442,
+        991
+      ],
+      "size": 128,
+      "square": true
+    },
+    "was": "8100609262f3d69822f744aad03b07923f3c4afe3a828bfd26b82814f9ac474c",
+    "date": "2027-01-01"
+  }
 }

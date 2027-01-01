@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FieldKitchen/BillyTentLamp.png",
   "source": "assets/phobos-vehicles/generated/billy-tent-lamp/billy-tent-lamp-12.png",
   "source_sha256": "06d74db979256352d4605c1012babe644d861e948c8ab96e316a65312fad438c",
-  "target_sha256": "8663f2d102033d167d5110cb8f4192af3f1a24bed6d5a830bc5a54b3bb9224d8",
+  "target_sha256": "0ff533fc8627fdd29fcf68778771e0e15b632b6ff54cda84824b6d59ffe2379b",
   "size": [
     256,
     256
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "06d74db979256352d4605c1012babe644d861e948c8ab96e316a65312fad438c",
-  "date": "2026-11-18T13:00:09",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      9,
+      1,
+      1023,
+      1023
+    ],
+    "was": "8663f2d102033d167d5110cb8f4192af3f1a24bed6d5a830bc5a54b3bb9224d8",
+    "date": "2027-01-01"
+  }
 }

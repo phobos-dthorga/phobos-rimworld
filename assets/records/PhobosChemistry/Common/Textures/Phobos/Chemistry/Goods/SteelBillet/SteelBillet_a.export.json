@@ -2,12 +2,31 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/SteelBillet/SteelBillet_a.png",
   "source": "assets/phobos-chemistry/generated/yard-goods/yard-goods-1.png",
   "source_sha256": "32d6aa3442db98c2c26775c8997bc529c42dabf2e32be40ca074b9ab788e4a58",
-  "target_sha256": "bf01a8f3e58503df873e11c85fd0c31a84c3eb0028911f1b8ec826742652478f",
+  "target_sha256": "5d2c6aa9df31bdf335255a20c61491550010fe5990291a0afc0a8bdd77a433aa",
   "size": [
     128,
     128
   ],
   "square": 1,
-  "date": "2026-12-31T17:03:25",
-  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+  "date": "2027-01-01T19:00:00",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency; cut again by its outline",
+  "recut": {
+    "gaps": "own",
+    "sheet": {
+      "grid": [
+        3,
+        3
+      ],
+      "box": [
+        108,
+        151,
+        437,
+        460
+      ],
+      "size": 128,
+      "square": true
+    },
+    "was": "bf01a8f3e58503df873e11c85fd0c31a84c3eb0028911f1b8ec826742652478f",
+    "date": "2027-01-01"
+  }
 }

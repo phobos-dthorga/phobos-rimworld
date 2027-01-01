@@ -1648,6 +1648,9 @@ alpha = share
 **Look at every cut picture at its full size, on a strong colour that is not in it**, such as green. White on white, or a small picture on a grey page, hides all of this. Ours were six machines of steel and white enamel, shown to the owner with holes in them;
 the paintings themselves were whole, and only the cutting had to be done again. The cutter is `scripts/art/painted_cutaway.py`, and a request asks for these rules with `art_plan.gaps` set to `outlined`.
 
+**White of the thing's own can be ringed by an outline too**: a clipboard's paper, an enamel door, a radar dish. No rule tells those from a gap, so somebody has to look. Ours has a second way for them, `outer`, which cuts only the outside. We then measured
+every older picture against a cut made this way, and mended 157.
+
 ## Catching these before players do
 
 - **Run the game with only your mod and its hard dependencies**, as well as with your usual list. Missing-mod errors only appear

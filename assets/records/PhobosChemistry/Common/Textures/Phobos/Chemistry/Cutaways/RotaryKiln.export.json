@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/RotaryKiln.png",
   "source": "assets/phobos-chemistry/generated/rotary-kiln-cutaway/rotary-kiln-cutaway-1.png",
   "source_sha256": "a273c69958f059e8aa35b396eef2d6adafe4273b362377597c9afe307de58ba2",
-  "target_sha256": "1a5de2899db5bc5ab888977a1de1f5a4560b9c647d059254ef543d10735d4ccd",
+  "target_sha256": "a0f827328864a90c77e23628c73dce4065d5352dfbe0f2c4faf881938c92a5e3",
   "size": [
     1536,
     1024
@@ -45,6 +45,41 @@
       0.1387
     ]
   ],
-  "date": "2026-12-31T17:03:31",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        189,
+        450
+      ],
+      [
+        1265,
+        468
+      ],
+      [
+        263,
+        482
+      ],
+      [
+        265,
+        805
+      ],
+      [
+        1327,
+        902
+      ],
+      [
+        1444,
+        902
+      ],
+      [
+        802,
+        895
+      ]
+    ],
+    "was": "1a5de2899db5bc5ab888977a1de1f5a4560b9c647d059254ef543d10735d4ccd",
+    "date": "2027-01-01"
+  }
 }

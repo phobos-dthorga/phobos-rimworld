@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Tank/Unload.png",
   "source": "assets/phobos-vehicles/generated/gizmo-unload/gizmo-unload-12.png",
   "source_sha256": "c80567263a5d6b0fc328d92af479b40ef89075d5344b61697e0c8832ed06c706",
-  "target_sha256": "8c308c0106e30ae050a98910e699953f70a314e1403f3eb578b96de731b933a1",
+  "target_sha256": "b53d0918fd3c43dab10a1771c6dbe678ef917a7720d4c484719516cadb28aab1",
   "size": [
     128,
     128
@@ -11,6 +11,17 @@
   "soft_edge": 30,
   "all_white": false,
   "silhouette": false,
-  "date": "2026-11-10T14:26:11",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      -7,
+      0,
+      1024,
+      1024
+    ],
+    "was": "8c308c0106e30ae050a98910e699953f70a314e1403f3eb578b96de731b933a1",
+    "date": "2027-01-01"
+  }
 }

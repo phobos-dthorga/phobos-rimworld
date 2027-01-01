@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Signal.png",
   "source": "assets/phobos-radio/generated/signal-icon/signal-icon-12.png",
   "source_sha256": "6a1d8cf62a622f40d0f32154a0f6e2d78346444964b34a78cbf6277b7b66b2fb",
-  "target_sha256": "c94131eab7fe348fdee7dd8cdb20c35b352764b7535bca8d7278232ad3d23d90",
+  "target_sha256": "457b1bd420fb72043762d27946872b5ff83671887477a1bca556ef411055820f",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:28",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      228,
+      227,
+      568,
+      568
+    ],
+    "was": "c94131eab7fe348fdee7dd8cdb20c35b352764b7535bca8d7278232ad3d23d90",
+    "date": "2027-01-01"
+  }
 }

@@ -10,4 +10,6 @@
 
 - Model SHA-256: `44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840`
 - Master SHA-256: `a52f57012ce59d56f18b0d6d06b4a4e9a3251b0afd4127be8030bdf7966e0119`
-- This file: 128 x 128 px, from `scripts/art/export_sprite.py`. SHA-256 `e95d412f58ab7f073111e1f964784810f648c3dade886064c28a4b6fd3690072`.
+- This file: 128 x 128 px, from `scripts/art/export_sprite.py`. SHA-256 `9ddff4d4fd78b8f7b086dc5cdbc706ec0feba9a3a348f8bcdebc3e5074a5bcbc`.
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

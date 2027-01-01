@@ -155,6 +155,7 @@ def stage():
     import shutil
     from export_sprite import export
     import export_vehicle
+    import recut
     from PIL import Image
     if STAGE.exists():
         shutil.rmtree(STAGE)
@@ -164,6 +165,14 @@ def stage():
         source = resolve(record.get('source', ''))
         if not source:
             skipped.append(f'{record.get("target")}: its original {record.get("source")} is not on this PC')
+            continue
+        if record.get('recut'):  # Cut again by its outline on 1 Jan 2027, in a frame and with holes its record keeps (recut.py).
+            staged = STAGE / 'textures' / record['target']
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            recut.redo(record, Image.open(source)).save(staged, optimize=True)
+            continue
+        if 'white_threshold' not in record:
+            skipped.append(f'{record.get("target")}: not made by the sprite exporter ({record.get("tool")})')
             continue
         width, height = record['size']
         divisor = math.gcd(width, height)

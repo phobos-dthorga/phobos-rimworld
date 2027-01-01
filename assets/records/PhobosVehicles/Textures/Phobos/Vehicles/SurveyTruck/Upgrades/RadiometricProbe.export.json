@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/Upgrades/RadiometricProbe.png",
   "source": "assets/phobos-vehicles/generated/upgrade-survey-RadiometricProbe/upgrade-survey-RadiometricProbe-1.png",
   "source_sha256": "affa5e5ab964d66c27038be9013fab843dc86e66917bafbf6fec1d3100fd0ed0",
-  "target_sha256": "52d3f14206daa3b96ce18bfaac71a8263f1299369395f83b73dc678326a156e2",
+  "target_sha256": "28d749509237dfb6e6d099e47dc84ab58b15d6b2225d53a672d9d5712b5229db",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:31",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      11,
+      2,
+      793,
+      793
+    ],
+    "was": "52d3f14206daa3b96ce18bfaac71a8263f1299369395f83b73dc678326a156e2",
+    "date": "2027-01-01"
+  }
 }

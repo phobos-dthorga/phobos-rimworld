@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Flight/FlyTo.png",
   "source": "assets/vehicle-systems/generated/flight-flyto/flight-flyto-12.png",
   "source_sha256": "db558386e4da299043b0c257b85c7bfe39b7b3517a328b111cf8d9c44f8fd3c8",
-  "target_sha256": "9572a59353d0ef8c247dc4f5e120df25a558e6a01d1fa28cc89806696e971c0b",
+  "target_sha256": "6e8fb80127a79a8318b8a277480e2ecdf7009649f9c7807d25fd8a22ec4100a3",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "db558386e4da299043b0c257b85c7bfe39b7b3517a328b111cf8d9c44f8fd3c8",
-  "date": "2026-11-19T16:48:54",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      134,
+      173,
+      752,
+      752
+    ],
+    "was": "9572a59353d0ef8c247dc4f5e120df25a558e6a01d1fa28cc89806696e971c0b",
+    "date": "2027-01-01"
+  }
 }

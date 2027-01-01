@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/ElfTransmitterFuelled.png",
   "source": "assets/phobos-radio/generated/elf-transmitter-fuelled/elf-transmitter-fuelled-1.png",
   "source_sha256": "a07834bf574575c7185187f7edf7043aa115ba716f80bcb219724d7ff1238315",
-  "target_sha256": "767c53dab7157b56174957fbd0f0c68fca246061d37ed60a7a7a7b90b6bc7563",
+  "target_sha256": "bd3702dbdb7b9b66d6cb9a0045be114a0b0b186428a61dd02b3bf038599d9828",
   "size": [
     1024,
     2048
@@ -14,6 +14,43 @@
   "ai_mask": "a07834bf574575c7185187f7edf7043aa115ba716f80bcb219724d7ff1238315",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-17T16:42:34",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        471,
+        327
+      ],
+      [
+        526,
+        327
+      ],
+      [
+        473,
+        359
+      ],
+      [
+        528,
+        359
+      ],
+      [
+        679,
+        1335
+      ],
+      [
+        679,
+        1367
+      ]
+    ],
+    "frame": [
+      36,
+      0,
+      999,
+      1998
+    ],
+    "was": "767c53dab7157b56174957fbd0f0c68fca246061d37ed60a7a7a7b90b6bc7563",
+    "date": "2027-01-01"
+  }
 }

@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/BoilerHouse.png",
   "source": "assets/phobos-chemistry/generated/boiler-house-map/boiler-house-map-1.png",
   "source_sha256": "85c20c8ad50b453b9d2867da7a120e73a343bf64e2a39156982a89ebb0d98f1a",
-  "target_sha256": "0d3676188e7f9454671d3ef07f01b36f3ee94856d1e2cdfa42fd8bdb0ac3af95",
+  "target_sha256": "c0ab4a64aa69b431cac59c29d0bfb325ce69f1f8bd8af13e2a52e0919bb89a29",
   "size": [
     1024,
     768
@@ -14,6 +14,17 @@
   "ai_mask": "85c20c8ad50b453b9d2867da7a120e73a343bf64e2a39156982a89ebb0d98f1a",
   "holes": [],
   "white_left": [],
-  "date": "2026-12-31T09:51:24",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      0,
+      1536,
+      1152
+    ],
+    "was": "0d3676188e7f9454671d3ef07f01b36f3ee94856d1e2cdfa42fd8bdb0ac3af95",
+    "date": "2027-01-01"
+  }
 }

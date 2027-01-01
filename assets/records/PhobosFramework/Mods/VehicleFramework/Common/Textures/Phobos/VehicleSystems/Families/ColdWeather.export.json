@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Families/ColdWeather.png",
   "source": "assets/phobos-vehicles/generated/family-coldweather/family-coldweather-12.png",
   "source_sha256": "336588ba38dea950ebfed37c2646f2a6876facc1569ff8a701935271b62e6768",
-  "target_sha256": "e7b0a4f0f0281f64f9ce6298437b66c8fd8eca05d46fb9ceb3307cb7292cd23a",
+  "target_sha256": "c2e30666025c57dd6ca34cd0cf271b125f576d3983502bd33cf2a3e475679a26",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "336588ba38dea950ebfed37c2646f2a6876facc1569ff8a701935271b62e6768",
-  "date": "2026-11-18T12:59:53",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      3,
+      0,
+      1024,
+      1024
+    ],
+    "was": "e7b0a4f0f0281f64f9ce6298437b66c8fd8eca05d46fb9ceb3307cb7292cd23a",
+    "date": "2027-01-01"
+  }
 }

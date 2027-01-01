@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
   "source": "assets/phobos-vehicles/generated/dry-dock-gate/dry-dock-gate-1.png",
   "source_sha256": "f8fa887fa79206976726c34a57f9ec6e6662c040f319b7d506bb38464190a4da",
-  "target_sha256": "ca7a4bc8555aabb731fe537986ede2765f5fcba80632cabc34712449d432f19a",
+  "target_sha256": "42da0557b20dea59a4f1fa6b139c7e7d6595d40da29b779d2dd53234a267fe7f",
   "size": [
     704,
     128
@@ -15,6 +15,17 @@
   "holes": [],
   "margin": 0.0,
   "white_left": [],
-  "date": "2026-12-19T20:42:13",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      6,
+      377,
+      1524,
+      277
+    ],
+    "was": "ca7a4bc8555aabb731fe537986ede2765f5fcba80632cabc34712449d432f19a",
+    "date": "2027-01-01"
+  }
 }

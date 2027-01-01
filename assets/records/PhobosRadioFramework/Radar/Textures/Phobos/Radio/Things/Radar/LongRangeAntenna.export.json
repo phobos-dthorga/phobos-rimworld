@@ -2,7 +2,7 @@
   "target": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/LongRangeAntenna.png",
   "source": "assets/phobos-radio/generated/radar-longrange-antenna/radar-longrange-antenna-1.png",
   "source_sha256": "1961d68cd293cd65a734f8dba939d22aff4b9e9fe5c1fdcf23ddd6749d98aabb",
-  "target_sha256": "44787fc49e19e9217bc23139f72617f967e9d16cb7b287186c2b2eb877558f37",
+  "target_sha256": "7bc9ed93af3c1da96c0efc154d31f8c778698a84c7b9f8395c68dc3045fa5432",
   "size": [
     1152,
     1152
@@ -14,6 +14,17 @@
   "ai_mask": "1961d68cd293cd65a734f8dba939d22aff4b9e9fe5c1fdcf23ddd6749d98aabb",
   "holes": [],
   "white_left": [],
-  "date": "2026-11-29T23:17:49",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      0,
+      -6,
+      2048,
+      2048
+    ],
+    "was": "44787fc49e19e9217bc23139f72617f967e9d16cb7b287186c2b2eb877558f37",
+    "date": "2027-01-01"
+  }
 }

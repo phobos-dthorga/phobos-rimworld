@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts1200.png",
   "source": "assets/phobos-framework/generated/radioisotope-large/radioisotope-large-1.png",
   "source_sha256": "3bf7971b8a4eef9da14a74c04e67a7b4faaff2e842f31d91dbe8b8991f068880",
-  "target_sha256": "23d898acaa6934d1be962160d18e60f4443d32e32550b61dcbec2b9465ff9921",
+  "target_sha256": "f0d94e0a3b2221a23cae8c69ac3649e5677a76fa01857d5d74cd8e7ef1e9e2c0",
   "size": [
     288,
     288
@@ -32,6 +32,35 @@
   ],
   "ai_off": true,
   "white_left": [],
-  "date": "2026-12-04T18:25:46",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        92,
+        87
+      ],
+      [
+        929,
+        87
+      ],
+      [
+        92,
+        923
+      ],
+      [
+        929,
+        922
+      ]
+    ],
+    "frame": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "was": "23d898acaa6934d1be962160d18e60f4443d32e32550b61dcbec2b9465ff9921",
+    "date": "2027-01-01"
+  }
 }

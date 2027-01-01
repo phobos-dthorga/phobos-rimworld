@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/BlastFurnace.png",
   "source": "assets/phobos-chemistry/generated/blast-furnace-cutaway/blast-furnace-cutaway-2.png",
   "source_sha256": "60e494ab58c0e8109a00807f389ba02ef485e1578afdf4c57818281f89c1285e",
-  "target_sha256": "e83475315a82c7f3d3f6bb25ad7ad81497b23949dfe157485620d58e3a9c7bdb",
+  "target_sha256": "57987a1e277d2723d695211b36b61f6fccf31775b289b4a3ae56b86ab88f35a8",
   "size": [
     1536,
     1024
@@ -21,6 +21,125 @@
       0.7402
     ]
   ],
-  "date": "2026-12-31T17:03:31",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1225,
+        185
+      ],
+      [
+        997,
+        85
+      ],
+      [
+        1058,
+        103
+      ],
+      [
+        993,
+        108
+      ],
+      [
+        1089,
+        127
+      ],
+      [
+        1047,
+        126
+      ],
+      [
+        1084,
+        150
+      ],
+      [
+        1116,
+        147
+      ],
+      [
+        1168,
+        187
+      ],
+      [
+        1253,
+        205
+      ],
+      [
+        1223,
+        210
+      ],
+      [
+        1344,
+        240
+      ],
+      [
+        1255,
+        230
+      ],
+      [
+        1332,
+        264
+      ],
+      [
+        1426,
+        288
+      ],
+      [
+        1418,
+        312
+      ],
+      [
+        1353,
+        373
+      ],
+      [
+        1359,
+        431
+      ],
+      [
+        1359,
+        488
+      ],
+      [
+        1430,
+        488
+      ],
+      [
+        1358,
+        548
+      ],
+      [
+        1409,
+        617
+      ],
+      [
+        1357,
+        689
+      ],
+      [
+        1429,
+        691
+      ],
+      [
+        1413,
+        836
+      ],
+      [
+        1082,
+        884
+      ],
+      [
+        1098,
+        854
+      ],
+      [
+        1280,
+        854
+      ]
+    ],
+    "was": "e83475315a82c7f3d3f6bb25ad7ad81497b23949dfe157485620d58e3a9c7bdb",
+    "date": "2027-01-01"
+  }
 }

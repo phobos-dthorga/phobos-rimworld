@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/WellDrillingKit.png",
   "source": "assets/phobos-vehicles/generated/upgrade-rig-WellDrillingKit/upgrade-rig-WellDrillingKit-1.png",
   "source_sha256": "6928999b4700f459ceef67ec4f77bb29dd6fce1b1c00fa9ed9c63bb4fb481394",
-  "target_sha256": "45ea105c8c59673da88222cca5da8e4d74ae8637fcd9ec1a84608093ee11994e",
+  "target_sha256": "95d82c9d34611de0799c71c38c8360f119d2397a27c7bae917d9f9cd40578378",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:29",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      34,
+      36,
+      758,
+      758
+    ],
+    "was": "45ea105c8c59673da88222cca5da8e4d74ae8637fcd9ec1a84608093ee11994e",
+    "date": "2027-01-01"
+  }
 }

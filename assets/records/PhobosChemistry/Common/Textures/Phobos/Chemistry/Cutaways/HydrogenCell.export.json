@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/HydrogenCell.png",
   "source": "assets/phobos-chemistry/generated/hydrogen-cell-cutaway/hydrogen-cell-cutaway-1.png",
   "source_sha256": "562d65e6cac03e21d997cfe21e8ed98d397ddd8b9b7cb401ae057f402704cd94",
-  "target_sha256": "8bfd8ba5b1d4477f393ba3c8b97296c0cc42e5960a9e7f76430cc7ddf1390f29",
+  "target_sha256": "678ba055a1fcbf135855f5197b34e9fcbc3f75c746472d73136f1ce0932fd6f6",
   "size": [
     1536,
     1024
@@ -39,6 +39,37 @@
       0.1562
     ]
   ],
-  "date": "2026-12-04T00:20:18",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1163,
+        674
+      ],
+      [
+        1167,
+        842
+      ],
+      [
+        309,
+        828
+      ],
+      [
+        411,
+        839
+      ],
+      [
+        156,
+        855
+      ],
+      [
+        1427,
+        851
+      ]
+    ],
+    "was": "8bfd8ba5b1d4477f393ba3c8b97296c0cc42e5960a9e7f76430cc7ddf1390f29",
+    "date": "2027-01-01"
+  }
 }

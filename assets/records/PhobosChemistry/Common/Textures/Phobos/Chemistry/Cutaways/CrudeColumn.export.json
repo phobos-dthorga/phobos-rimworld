@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CrudeColumn.png",
   "source": "assets/phobos-chemistry/generated/crude-column-cutaway/crude-column-cutaway-2.png",
   "source_sha256": "d73bcf9cc384a6b1f292f1dfc2cd0a50a53584d8f6188f09fccf9a4e76373346",
-  "target_sha256": "c0bc682b87d78a943be8f89a3ca0606e09b94cb07b9a2d420f605b65f547cec5",
+  "target_sha256": "741cc6bada3a70795772143f053c29dc479b2750928fa71b061239ab5cdb1ea9",
   "size": [
     1536,
     1024
@@ -111,6 +111,73 @@
       0.2383
     ]
   ],
-  "date": "2026-12-14T08:42:32",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        371,
+        956
+      ],
+      [
+        414,
+        956
+      ],
+      [
+        434,
+        956
+      ],
+      [
+        901,
+        826
+      ],
+      [
+        558,
+        925
+      ],
+      [
+        242,
+        902
+      ],
+      [
+        669,
+        939
+      ],
+      [
+        729,
+        939
+      ],
+      [
+        1145,
+        945
+      ],
+      [
+        1009,
+        944
+      ],
+      [
+        223,
+        945
+      ],
+      [
+        302,
+        946
+      ],
+      [
+        1410,
+        947
+      ],
+      [
+        128,
+        948
+      ],
+      [
+        1356,
+        948
+      ]
+    ],
+    "was": "c0bc682b87d78a943be8f89a3ca0606e09b94cb07b9a2d420f605b65f547cec5",
+    "date": "2027-01-01"
+  }
 }

@@ -82,6 +82,7 @@ def cut(master, shut_in=True, holes=(), spaces=True, keeps=()):
     """The picture with its spaces and its outside clear, and the spaces' boxes. With shut_in False, white the thing shuts in is its own.
     `holes` are points of the master in white it shuts in that is background all the same, though too grey or too small to tell.
     With shut_in 'outlined', white is background only where the outline meets it (see `outlined`), whether it is shut in or runs off the picture's edge as a pipe's shine does.
+    With shut_in 'outer' it is the same, and all white the thing shuts in is its own but `holes`: for paper, enamel or a dish, ringed by an outline as a gap is.
     With spaces False nothing magenta is cut, for a thing with no hollow in it and red or pink paint of its own.
     `keeps` are boxes (left, top, right, bottom) whose white is the thing's own though it joins the outside, as the shine of a pipe that ends in the open does."""
     a = np.asarray(master.convert('RGB')).astype(np.float32)
@@ -96,15 +97,15 @@ def cut(master, shut_in=True, holes=(), spaces=True, keeps=()):
     sizes = ndimage.sum_labels(white, labels, range(patches + 1))
     pale = ndimage.mean(a.mean(axis=2), labels, range(patches + 1))
     named = {labels[y, x] for x, y in holes}
-    if shut_in == 'outlined':
+    if shut_in in ('outlined', 'outer'):
         paper = np.median(a[np.isin(labels, list(edge))], axis=0)
         boxes = ndimage.find_objects(labels)
         outer = max(edge, key=lambda n: sizes[n], default=0)
-        background = [n for n in range(1, patches + 1) if n == outer or n in named or (sizes[n] >= GAP_LEAST and outlined(a, labels, n, boxes[n - 1], paper))]
+        background = [n for n in range(1, patches + 1) if n == outer or n in named or ((shut_in == 'outlined' or n in edge) and sizes[n] >= GAP_LEAST and outlined(a, labels, n, boxes[n - 1], paper))]
     else:
         background = [n for n in range(1, patches + 1) if n in edge or n in named or (shut_in and sizes[n] >= SHUT_IN_SHARE * count and pale[n] >= SHUT_IN_WHITE)]
     outside = np.isin(labels, background)
-    if shut_in == 'outlined':
+    if shut_in in ('outlined', 'outer'):
         alpha, rgb = faded(a, outside)
         soft = space > 0
         rgb[soft] = np.minimum(a[soft], a[soft][:, 1:2] * 1.02 + 2)

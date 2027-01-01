@@ -2,7 +2,7 @@
   "target": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/Electrolyser.png",
   "source": "assets/phobos-medical/generated/electrolyser-top-down/electrolyser-top-down-12.png",
   "source_sha256": "e9462de6d112d188a34c35b44803920585dea6b455b7b8694328ac4bc2066b0b",
-  "target_sha256": "3093f4daf87c0953f718ff450f0828007cea52ba020f8c5f17f967343145c667",
+  "target_sha256": "ad9117d2445fa2f952a9263bedf541cb82f3399699e13492cd58b2d03de34bda",
   "size": [
     256,
     256
@@ -11,6 +11,17 @@
   "soft_edge": 20,
   "all_white": false,
   "silhouette": false,
-  "date": "2026-11-12T01:14:02",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      -19,
+      0,
+      1006,
+      1006
+    ],
+    "was": "3093f4daf87c0953f718ff450f0828007cea52ba020f8c5f17f967343145c667",
+    "date": "2027-01-01"
+  }
 }

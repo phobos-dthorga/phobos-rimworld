@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/OpenHearth.png",
   "source": "assets/phobos-chemistry/generated/open-hearth-cutaway/open-hearth-cutaway-2.png",
   "source_sha256": "47f8f93e2d4fc9992b8806e0de6b97688a0ff84764ff1f3badaec9bdec918204",
-  "target_sha256": "fc567e25af3c03da8a1afa125de174cc9443b46acb6531ac0aa3954663e99790",
+  "target_sha256": "a5fcf47060491c7fb2eefe551a292e706f92ee8b1e671d3b97333281ed3f9c51",
   "size": [
     1536,
     1024
@@ -39,6 +39,45 @@
       0.8076
     ]
   ],
-  "date": "2026-12-31T17:03:31",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1077,
+        265
+      ],
+      [
+        424,
+        264
+      ],
+      [
+        469,
+        265
+      ],
+      [
+        608,
+        260
+      ],
+      [
+        712,
+        265
+      ],
+      [
+        819,
+        262
+      ],
+      [
+        874,
+        266
+      ],
+      [
+        1322,
+        901
+      ]
+    ],
+    "was": "fc567e25af3c03da8a1afa125de174cc9443b46acb6531ac0aa3954663e99790",
+    "date": "2027-01-01"
+  }
 }

@@ -2,7 +2,7 @@
   "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/Upgrades/ElectricPowerPack.png",
   "source": "assets/phobos-vehicles/generated/upgrade-rig-ElectricPowerPack/upgrade-rig-ElectricPowerPack-1.png",
   "source_sha256": "a57adaf1b424f70bbd6263d3f4c877b609090dcfa5cb6eda7270607811993224",
-  "target_sha256": "8945d9f06df934920da3cb02bdcf4789df054bf91cba5bfb642134f673ef6cee",
+  "target_sha256": "97cbf1ec92507f84b3c212fc1ce9b1eaf2c6f2b9d4cbfd29e8a2017b96e918e8",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": true,
   "silhouette": false,
   "ai_mask": null,
-  "date": "2026-11-13T00:08:28",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      39,
+      28,
+      732,
+      732
+    ],
+    "was": "8945d9f06df934920da3cb02bdcf4789df054bf91cba5bfb642134f673ef6cee",
+    "date": "2027-01-01"
+  }
 }

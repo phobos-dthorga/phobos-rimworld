@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/BoilerHouse.png",
   "source": "assets/phobos-chemistry/generated/boiler-house-cutaway/boiler-house-cutaway-2.png",
   "source_sha256": "9959b498537b052d5b280949fc2a891ee7273ab9d1d3e7239d8a09ea26fbd622",
-  "target_sha256": "80fcdf53422c99fa9274e582f6caa9b8dcb41db7195a0c5b29696cf413988696",
+  "target_sha256": "8310a40a9883df9cd8c8d66c757619fe698936f0f712edd015d6bb49f227bca1",
   "size": [
     1536,
     1024
@@ -93,6 +93,29 @@
       0.1631
     ]
   ],
-  "date": "2026-12-31T19:26:22",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1269,
+        626
+      ],
+      [
+        1442,
+        682
+      ],
+      [
+        1318,
+        901
+      ],
+      [
+        1227,
+        900
+      ]
+    ],
+    "was": "80fcdf53422c99fa9274e582f6caa9b8dcb41db7195a0c5b29696cf413988696",
+    "date": "2027-01-01"
+  }
 }

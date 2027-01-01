@@ -5,4 +5,6 @@
 **Re-exported 21 Nov 2026** with the owner's go: the spanner's ring had kept the master's background white, found by `export_sprite.py --sweep`. The export now names a hole there (`holes` in its `.export.json`), cleared as far as the outline, so the ground shows through; nothing else in the picture changed (`clean_backgrounds.py` stage, review and `apply --only`).
 
 - Master: `gizmo-service-13`, SHA-256 `4e572236ff9b1cdaa287f0d2500f3b22f53f8c441d37ca505812c0f366365472`
-- `Service.png`: SHA-256 `ea289eae6c14398b7a222feedf3ccd7efe03d8d23af88df8dc627f6b02a14e0e`
+- `Service.png`: SHA-256 `f1ea5cc965252155bba982f41ca07485eaf91e8007b0b8020f3ce53959b95202`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

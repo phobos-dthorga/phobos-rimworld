@@ -4,6 +4,20 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.51.1] - 2027-01-01 - Draft
+
+Older pictures cut out again from the same paintings: 46 of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The machines have clean edges**, on the map and in the picture inside their windows. The pale line round 46 of them is gone.
+- **The boiler house and the turbine house have their dark outline back** on the map.
+- **Polished metal and white tanks have no holes in them any more**, as in the cryogenic air plant, the leaching tank, the steel converter, the turbine house and the rotary kiln. Gaps between parts no longer show white.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Every picture keeps its size and place.
+
 ## [0.51.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1067.0. The rest of the boron line, and carbide from the arc furnace: slice fc-s21.1, slice fc-s21.2 and slice fc-s21.3 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67 and FC71 to FC74), on the owner's go and their card on carbide of 1 Jan 2027. Costs, times, wear, prices and every text are the agent's, for the owner to revise. The owner picked the painted pictures, which are AI-generated. No setting is added, removed or given a new default.

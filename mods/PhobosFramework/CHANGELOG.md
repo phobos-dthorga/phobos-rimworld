@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1067.1] - 2027-01-01 - Draft
+
+Older pictures cut out again from the same paintings: 40 of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **40 pictures have clean edges**: icons and buttons for vehicles, the workshop's stations, and the generator hall. The pale line round them is gone.
+- **The riggers' table has its frame back**, whichever way it faces, and the clipboard on the gathering button has its paper.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Every picture keeps its size and place.
+
 ## [0.1067.0] - 2027-01-01 - Draft
 
 A works can make more than one kind of thing in batches: this mod's part of slice fc-s21.1, slice fc-s21.2 and slice fc-s21.3 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC71), on the owner's go of 1 Jan 2027, for D'thorga Chemistry 0.51.0. No setting is added, removed or given a new default.

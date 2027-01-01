@@ -11,4 +11,6 @@
 - Model SHA-256: `44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840`
 - LoRA SHA-256: `392b164f1bbe52b0cfd96c629e31e3214bd2571c0de1ab1ab3e8f8d366a88ef6`
 - Master `safety-shower-14.png`, SHA-256 `a529ff9eb94396340d5a74c78561cd0ca774de9c672d2b50cc074eff009900b4`
-- `SafetyShower.png`: 256 x 256 px, from `scripts/art/export_sprite.py`. SHA-256 `087db145ebef7fae5b129183f94876b85980e1c163a4e1bbb222e15648a898c0`
+- `SafetyShower.png`: 256 x 256 px, from `scripts/art/export_sprite.py`. SHA-256 `c000b2ce5340d8d605418ad57956a05601afce7e389945bcfdf69da4a73f251a`
+
+Cut again from the same painting by the dark outline round it on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `scripts/art/recut.py`, as `recut` in its export.json says.

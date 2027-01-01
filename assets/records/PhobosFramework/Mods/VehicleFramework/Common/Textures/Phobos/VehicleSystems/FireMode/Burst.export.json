@@ -2,7 +2,7 @@
   "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/FireMode/Burst.png",
   "source": "assets/vehicle-systems/generated/firemode-burst/firemode-burst-11.png",
   "source_sha256": "814e3b2cdec4560c7dd1f4f849dc47c35b97be5c72c3db1808d63fa119a8b6a8",
-  "target_sha256": "e339b9713db0cc30218cd28959206173a1e10b09e3f7086bf890229615743b94",
+  "target_sha256": "da4fe274a567b95041ee6deb7b85edaabeff9d6bb9a2e935fcd7b0210288b96c",
   "size": [
     128,
     128
@@ -12,6 +12,17 @@
   "all_white": false,
   "silhouette": false,
   "ai_mask": "814e3b2cdec4560c7dd1f4f849dc47c35b97be5c72c3db1808d63fa119a8b6a8",
-  "date": "2026-11-19T15:52:38",
-  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+  "date": "2027-01-01T19:00:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "frame": [
+      133,
+      124,
+      757,
+      757
+    ],
+    "was": "e339b9713db0cc30218cd28959206173a1e10b09e3f7086bf890229615743b94",
+    "date": "2027-01-01"
+  }
 }

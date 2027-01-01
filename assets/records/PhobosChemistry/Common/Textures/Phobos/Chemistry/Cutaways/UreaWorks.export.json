@@ -2,7 +2,7 @@
   "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/UreaWorks.png",
   "source": "assets/phobos-chemistry/generated/urea-works-cutaway/urea-works-cutaway-2-mended.png",
   "source_sha256": "cbab1b401b839fd8e7213272e2af3d4b3a9a0342edb95daef8e709c64535e7da",
-  "target_sha256": "e4fc84d71c5c4c7dc3dd43cc0889afc81ebfcf53b1c0eb429207d9b981d873f5",
+  "target_sha256": "9b0cb1f3331446c5b161aa082c18b7e6d83d98c6334ae73779a2155124030fc8",
   "size": [
     1536,
     1024
@@ -33,6 +33,49 @@
       0.1289
     ]
   ],
-  "date": "2026-12-04T00:20:23",
-  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+  "date": "2027-01-01T19:00:00",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha; cut again by its outline",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        1444,
+        400
+      ],
+      [
+        561,
+        721
+      ],
+      [
+        1274,
+        789
+      ],
+      [
+        8,
+        782
+      ],
+      [
+        78,
+        783
+      ],
+      [
+        182,
+        807
+      ],
+      [
+        248,
+        825
+      ],
+      [
+        554,
+        837
+      ],
+      [
+        710,
+        852
+      ]
+    ],
+    "was": "e4fc84d71c5c4c7dc3dd43cc0889afc81ebfcf53b1c0eb429207d9b981d873f5",
+    "date": "2027-01-01"
+  }
 }
